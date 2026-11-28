@@ -62,3 +62,7 @@ GRAPH.CONSTRAINT CREATE UNIQUE NODE StayLoad PROPERTIES 1 id;
 
 // Shared expenses: (:Expense)-[:FOR]->(:Trip); shares are a JSON string. Settlements are Expense {kind: "settlement"}.
 GRAPH.CONSTRAINT CREATE UNIQUE NODE Expense PROPERTIES 1 id;
+
+// Daily reminders: one ReminderSent per trip and reminder key, so a nudge goes out once.
+GRAPH.CONSTRAINT CREATE UNIQUE NODE ReminderSent PROPERTIES 1 id;
+CREATE INDEX FOR (n:ReminderSent) ON (n.tripId);

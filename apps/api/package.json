@@ -18,6 +18,7 @@
     "flights:snapshot": "tsx --env-file-if-exists=../../.env src/flight-snapshots.ts",
     "load-bundle": "tsx --env-file-if-exists=../../.env src/load-bundle.ts",
     "backup": "tsx --env-file-if-exists=../../.env src/backup.ts",
+    "reminders": "tsx --env-file-if-exists=../../.env src/reminders.ts",
     "eval-search": "tsx --env-file-if-exists=../../.env src/eval-search.ts",
     "eval-recommend": "tsx src/eval-recommend.ts",
     "fake-embeddings": "tsx src/fake-embeddings.ts",

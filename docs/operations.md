@@ -1,4 +1,4 @@
-# Operations: backups, restore and the restore drill
+# Operations: backups, restore, the restore drill and daily reminders
 
 Production keeps everything the group has done (routes, votes, comments,
 bookings, expenses, inbox items) in one FalkorDB graph on a small VM. This page
@@ -135,3 +135,41 @@ at the bottom of this page.
 | Date | Backup | Time to restore | By |
 |---|---|---|---|
 | | | | |
+
+## 5. Daily reminders (Cloud Run Job)
+
+`node dist/reminders.js` works out each trip's digest for the day and sends
+only what hasn't gone out before: free cancellation ending (7, 3 and 1 days
+before, and on the day), the countdown (90, 60, 30, 14, 7, 3 and 1 days out,
+with the top things still to book), fares that fell under their previous low,
+and money still owed 1, 7 and 21 days after the trip. A quiet day sends
+nothing. Sent reminders are recorded as `ReminderSent` nodes, so a re-run the
+same day sends nothing new, and a failed day is retried the next.
+
+It sends to each trip's linked Telegram chats (needs the bot's
+`TELEGRAM_BOT_TOKEN`; editors can switch it off per trip on the Bookings page),
+and by email to members who switch it on there, through Postmark when
+`POSTMARK_SERVER_TOKEN` (a secret) and `REMINDERS_FROM_EMAIL` (a sender
+signature in Postmark) are set.
+
+```bash
+gcloud run jobs create trippr-reminders \
+  --image us-central1-docker.pkg.dev/PROJECT/trippr/api:latest \
+  --region us-central1 \
+  --command node --args dist/reminders.js \
+  --network default --subnet default --vpc-egress private-ranges-only \
+  --set-env-vars NODE_ENV=production,PUBLIC_WEB_URL=https://trippr-chi.vercel.app,REMINDERS_FROM_EMAIL=trips@YOUR_DOMAIN \
+  --set-secrets FALKORDB_URL=trippr-falkordb-url:latest,APP_JWT_SECRET=trippr-app-jwt-secret:latest,TELEGRAM_BOT_TOKEN=TELEGRAM_SECRET:latest,POSTMARK_SERVER_TOKEN=POSTMARK_SECRET:latest \
+  --task-timeout 600 --max-retries 0
+```
+
+```bash
+gcloud scheduler jobs create http trippr-reminders-daily \
+  --location us-central1 --schedule "41 22 * * *" --time-zone UTC \
+  --uri "https://run.googleapis.com/v2/projects/PROJECT/locations/us-central1/jobs/trippr-reminders:run" \
+  --http-method POST --oauth-service-account-email SCHEDULER_SA@PROJECT.iam.gserviceaccount.com
+```
+
+22:41 UTC is early morning across East and Southeast Asia, where the trip is.
+Try it first with `pnpm reminders --dry-run`, or `--today 2027-04-10` to see
+what a given day would send.

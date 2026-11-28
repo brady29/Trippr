@@ -149,6 +149,14 @@ const envSchema = z.object({
   LIVE_BUS: z.enum(["memory", "redis"]).default("memory"),
   LIVE_REDIS_URL: optional(z.string()),
 
+  /**
+   * The daily reminders job (dist/reminders.js) sends digests to each trip's linked Telegram chats (with the bot set
+   * up) and, when these are set, by email through Postmark to members who opt in. The token is a secret.
+   */
+  POSTMARK_SERVER_TOKEN: optional(z.string()),
+  REMINDERS_FROM_EMAIL: optional(z.string().email()),
+  POSTMARK_API_BASE: z.string().default("https://api.postmarkapp.com"),
+
   /** Comma-separated origins allowed by CORS. */
   WEB_ORIGIN: z.string().default("http://localhost:3000"),
   /** Base URL of the web app, used to build invite links. */

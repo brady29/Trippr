@@ -34,6 +34,7 @@ import { createClaudeLookup, type PlaceLookup } from "./services/inbox/lookup";
 import { metaRoutes } from "./routes/meta";
 import { routeRoutes } from "./routes/routes";
 import { recommendRoutes } from "./routes/recommend";
+import { reminderRoutes } from "./routes/reminders";
 import { searchRoutes } from "./routes/search";
 import { stayRoutes } from "./routes/stay";
 import { tripRoutes } from "./routes/trips";
@@ -268,6 +269,7 @@ export async function buildApp({
     travelRoutes(scope, ctx);
     bookingsRoutes(scope, ctx);
     expenseRoutes(scope, ctx);
+    reminderRoutes(scope, ctx);
     inboxRoutes(scope, ctx);
     telegramRoutes(scope, ctx, telegram);
     explorerRoutes(scope, ctx);

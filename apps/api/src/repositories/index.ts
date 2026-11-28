@@ -11,6 +11,7 @@ import { graphRepository } from "./graph";
 import { inboxRepository } from "./inbox";
 import { placesRepository } from "./places";
 import { recommendRepository } from "./recommend";
+import { remindersRepository } from "./reminders";
 import { routesRepository } from "./routes";
 import { searchRepository } from "./search";
 import { stayRepository } from "./stay";
@@ -38,6 +39,7 @@ export function createRepositories(db: GraphClient) {
     data: dataRepository(db),
     search: searchRepository(db),
     recommend: recommendRepository(db),
+    reminders: remindersRepository(db),
     stay: stayRepository(db),
     telegram: telegramRepository(db),
   };

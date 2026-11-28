@@ -1,0 +1,143 @@
+import { addDays, daysBetween, shortDate } from "./dates";
+import type { NextToBookItem } from "./next-to-book";
+
+/**
+ * The daily digest: the few things worth a nudge today, so nobody has to open
+ * the app to catch them. Each reminder has a key; the job records the keys it
+ * has sent, so the same nudge never goes out twice and a quiet day sends
+ * nothing at all.
+ *
+ *  - Free cancellation ending: 7, 3 and 1 days before, and on the last day.
+ *  - The trip getting close: 90, 60, 30, 14, 7, 3 and 1 days out, with the
+ *    top things still to book.
+ *  - A fare that fell well under its previous low.
+ *  - Money still owed between people, 1, 7 and 21 days after the trip ends.
+ */
+
+export type ReminderKind = "deadline" | "countdown" | "price" | "settle";
+
+export interface Reminder {
+  key: string;
+  kind: ReminderKind;
+  title: string;
+  lines: string[];
+  /** Higher first in the digest. */
+  urgency: number;
+}
+
+export interface PriceDropNotice {
+  legId: string;
+  cityName: string;
+  departDate: string;
+  pct: number;
+  priceCad: number;
+  previousLowCad: number;
+  snapshotDate: string;
+}
+
+export interface ReminderInput {
+  today: string;
+  startDate: string;
+  /** The day the trip ends (home), when known. */
+  endDate: string | null;
+  /** Next to book, computed with `today` so cancellation deadlines are included. */
+  nextToBook: readonly NextToBookItem[];
+  priceDrops?: readonly PriceDropNotice[];
+  /** "Cy pays Ana 130.00 CAD" lines; empty when everyone is square. */
+  settleUp?: readonly string[];
+}
+
+const COUNTDOWN = [90, 60, 30, 14, 7, 3, 1];
+const DEADLINE = [7, 3, 1, 0];
+const AFTER_TRIP = [1, 7, 21];
+
+/** The smallest milestone at or above `days`, so a missed day still sends the next one once. */
+function bucket(days: number, milestones: readonly number[]): number | null {
+  const fitting = milestones.filter((m) => days <= m);
+  return fitting.length ? Math.min(...fitting) : null;
+}
+
+export function buildReminders(input: ReminderInput): Reminder[] {
+  const { today } = input;
+  const out: Reminder[] = [];
+
+  for (const item of input.nextToBook) {
+    if (item.kind !== "deadline") continue;
+    const left = daysBetween(today, item.date);
+    if (left < 0) continue;
+    const b = bucket(left, DEADLINE);
+    if (b === null) continue;
+    out.push({
+      key: `deadline:${item.stopId ?? "home"}:${item.title}:${item.date}:${b}`,
+      kind: "deadline",
+      title: left === 0 ? `Today is the last day to cancel for free: ${item.title.replace(/^Free cancellation on /, "").replace(/ ends$/, "")}` : `${item.title} ${shortDate(item.date)}`,
+      lines: [left === 0 ? "After today the booking is final." : `${left} day${left === 1 ? "" : "s"} left to cancel for free, then it's final.`],
+      urgency: 100 - left,
+    });
+  }
+
+  const toStart = daysBetween(today, input.startDate);
+  if (toStart >= 0) {
+    const b = bucket(toStart, COUNTDOWN);
+    if (b !== null) {
+      const open = input.nextToBook.filter((i) => i.kind !== "deadline").slice(0, 3);
+      out.push({
+        key: `countdown:${input.startDate}:${b}`,
+        kind: "countdown",
+        title: toStart === 0 ? "The trip starts today" : `${toStart} day${toStart === 1 ? "" : "s"} to go`,
+        lines: open.length ? ["Still to book, most pressing first:", ...open.map((i) => `${i.title} (${shortDate(i.date)}): ${i.reasons[0] ?? ""}`.replace(/: $/, ""))] : ["Everything is booked."],
+        urgency: 40 - Math.min(30, toStart / 3),
+      });
+    }
+  }
+
+  for (const d of input.priceDrops ?? []) {
+    if (d.departDate < today) continue;
+    out.push({
+      key: `price:${d.legId}:${d.snapshotDate}`,
+      kind: "price",
+      title: `The fare to ${d.cityName} fell ${Math.round(d.pct)}%`,
+      lines: [`About $${Math.round(d.priceCad)} for ${shortDate(d.departDate)}, down from a low of $${Math.round(d.previousLowCad)}. Cached fares are estimates; check before booking.`],
+      urgency: 60,
+    });
+  }
+
+  if (input.endDate && input.settleUp?.length) {
+    const since = daysBetween(input.endDate, today);
+    // Milestones after the trip: the largest one we've passed.
+    const passed = AFTER_TRIP.filter((m) => since >= m);
+    if (passed.length && since <= AFTER_TRIP[AFTER_TRIP.length - 1]! + 7) {
+      const m = Math.max(...passed);
+      out.push({
+        key: `settle:${input.endDate}:${m}`,
+        kind: "settle",
+        title: "Settle up from the trip",
+        lines: [...input.settleUp, "Mark each payment as paid on the Expenses page."],
+        urgency: 50,
+      });
+    }
+  }
+
+  return out.sort((a, b) => b.urgency - a.urgency);
+}
+
+/** Reminders not sent before, by key. */
+export function unsent(reminders: readonly Reminder[], sentKeys: ReadonlySet<string>): Reminder[] {
+  return reminders.filter((r) => !sentKeys.has(r.key));
+}
+
+/** The digest as plain text, for Telegram and the text part of an email. */
+export function digestText(tripName: string, reminders: readonly Reminder[], link?: string): string {
+  const parts = [`${tripName}: today's reminders`, ""];
+  for (const r of reminders) {
+    parts.push(`• ${r.title}`);
+    for (const line of r.lines) parts.push(`  ${line}`);
+  }
+  if (link) parts.push("", link);
+  return parts.join("\n");
+}
+
+/** Keys older than this can be forgotten: their dates are long past. */
+export function reminderKeyExpired(sentAt: string, today: string, days = 120): boolean {
+  return addDays(sentAt.slice(0, 10), days) < today;
+}

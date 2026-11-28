@@ -9,6 +9,7 @@ import { Suspense, type ReactNode } from "react";
 import { BookingLinks } from "@/components/booking-links";
 import { ModeIcon } from "@/components/icons";
 import { MapsLink } from "@/components/maps-link";
+import { RemindersCard } from "@/components/reminders-card";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
 import { Button, ErrorNote, Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
@@ -347,6 +348,7 @@ function Bookings({ tripId }: { tripId: string }) {
                 <ItemList items={b.pending} travellers={b.trip.travellers} />
               </section>
             ) : null}
+            <RemindersCard tripId={tripId} />
             {!b.canSeePrivate ? <p className="text-xs text-ink-faint">Booking references and seats are visible to editors and the owner.</p> : null}
           </>
         ) : null}
