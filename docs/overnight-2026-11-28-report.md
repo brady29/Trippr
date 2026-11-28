@@ -1,0 +1,106 @@
+# Overnight run, 2026-11-28: the ten improvements
+
+All ten improvements from the review are built, tested and pushed to the branch `claude/upbeat-fermi-2dtc9b`
+(no pull request was opened). Each commit passed lint, typecheck, the unit tests and the API test suite against a
+local FalkorDB before it was pushed. Further work after the ten is listed at the end.
+
+| # | Improvement | Commit | Where to look |
+|---|---|---|---|
+| 1 | Works offline | `45d0bc8` | Trip overview → Offline; `public/sw.js`, `lib/persist.ts`, `lib/outbox.ts` |
+| 2 | Shared expenses | `6923cba` | `/trips/:id/expenses`; `rules/ledger.ts`, `routes/expenses.ts` |
+| 3 | Daily reminders | `ca31400` | Bookings → Daily reminders; `rules/reminders.ts`, `dist/reminders.js` |
+| 4 | Backups you can restore | `ec1238f` | `docs/operations.md`; `dist/backup.js`, `pnpm db:restore` |
+| 5 | API hardening and scaling | `7d102de` | `services/rate-limit.ts`, `live.ts` (Redis bus) |
+| 6 | Better order by travel time | `8b36fc5` | Route sidebar → Less travel; `rules/order.ts`, `GET /travel-matrix` |
+| 7 | Route editor speed | `c7b4123` | `docs/performance.md` |
+| 8 | Data coverage and real-group recommendations | `1cf44c1` | `/data` → Recommendations in use; `--cities trip` |
+| 9 | Logic out of the biggest screens, component tests | `f6af589` | `apps/web/src/lib/*`, `components.test.tsx` |
+| 10 | README and docs | this commit | `README.md`, this report |
+
+## What each one does
+
+**1. Offline.** A service worker keeps the app itself (built files cache-first; pages network-first with the saved
+copy as the fallback). Each account's API answers are kept in IndexedDB, merged across tabs, and restored on start;
+signing out forgets them. When the API or Clerk can't be reached, sign-in falls back to the last account on the
+device and the banner says you're looking at the saved copy. "Save for offline" on the trip overview opens the key
+pages (overview, current route, itinerary, bookings, expenses) in hidden frames so they're saved. New expenses
+recorded offline wait in an outbox and are sent when the API answers; the Expenses page lists them. The app is
+installable (manifest and icons). Tested end to end on the production build: a saved trip opens with the network
+off.
+
+**2. Expenses.** Any currency, with the rate to the trip's ledger currency (a rough default you can override);
+equal, weighted ("2 for a couple") or exact splits that always add up to the cent; balances; the fewest payments
+that settle everyone up, each with "Mark as paid"; guests for travellers who haven't joined (merged into their
+account later, with their splits); spending by category; CSV export; live updates.
+
+**3. Reminders.** A daily job works out each trip's digest and sends only what hasn't gone out: free cancellation
+ending (7, 3, 1 days and the day), the countdown (90 to 1 days, with the top three things still to book), fare
+drops, and settling up 1, 7 and 21 days after the trip. Telegram goes to the trip's linked chats; email goes through
+Postmark to members who switch it on. Keys are recorded only when something was delivered, so a failed day retries.
+
+**4. Backups.** The old weekly workflow could not reach the VM (it's inside the VPC), so production had no backup.
+Now a Cloud Run Job from the API image exports the graph daily to Cloud Storage, restores it into a scratch graph and
+checks every label and relationship count, then prunes to 14 daily, 8 weekly and 12 monthly. `pnpm db:restore`
+rebuilds a backup into an empty graph (FalkorDB or Neo4j). The runbook covers disk snapshots and a restore drill.
+
+**5. Hardening.** Per-address rate limits (600/min overall; 20/min for sign-in shortcuts and invite links; more for
+calendar feeds and webhooks) with `Retry-After`; security headers on the API and the web app; live updates and
+presence can go over Redis pub/sub (`LIVE_BUS=redis`, FalkorDB's own Redis), so the API can run more than one
+instance (`API_MAX_INSTANCES`, `API_MIN_INSTANCES` repository variables).
+
+**6. Better order.** Door-to-door minutes from stored timetables where the trip has them, travelOptions' estimates
+otherwise; a local search (2-opt plus moving single stops) seeded with the shortest-distance order. On the e2e's
+scrambled route it finds 46 h of travel instead of 85 h. Offline it falls back to the straight line.
+
+**7. Speed.** A nights change shows in 17 ms (11 stops) and 21 ms (20 stops) on the production build; the quality
+suite now holds CI to the spec's 100 ms on both. The route editor's JavaScript fell from 345 KB to 272 KB gzipped:
+h3-js no longer loads with it, and the drawers load when opened.
+
+**8. Data and recommendations.** Suggestions shown are recorded (once per member, stop and place; never the demo
+account); `GET /data/recommendations` and the Data page show the share voted up or planned, and turned down, by
+reason and position. "Not for us" on each suggestion. The pipeline takes `--cities trip` / `trip:current` to run
+the trip's own cities first.
+
+**9. Structure and tests.** The route editor, assistant panel, inbox, map page, leg form and left menu now use
+small tested modules in `lib/`. Vitest runs component tests in jsdom (expense form, reminders card, better order).
+
+## What you need to do
+
+Nothing is broken without these, but the new jobs only run once they exist. Commands are in
+[docs/operations.md](operations.md).
+
+1. **Backups:** create the bucket, the `trippr-backup` Cloud Run Job and its Cloud Scheduler trigger, and the disk
+   snapshot schedule for the VM. Then run the job once (`gcloud run jobs execute trippr-backup --wait`).
+2. **Reminders:** create the `trippr-reminders` job and its trigger. For email, add a Postmark server token to
+   Secret Manager and a verified sender (`REMINDERS_FROM_EMAIL`); without them only Telegram is used.
+3. **Optional:** `LIVE_BUS=redis` and `API_MAX_INSTANCES` if you want more than one API instance;
+   `API_MIN_INSTANCES=1` for no cold starts (costs a little).
+4. **Before the trip:** on each phone, add Trippr to the home screen and press "Save for offline" on the trip.
+
+`deploy.yml` updates both jobs' images on every deploy once they exist. The web app deploys through Vercel as before.
+
+## How it was checked
+
+- Unit tests: rules 235, contracts 31, web 99 (including 7 component tests). All pass.
+- API: 480 tests against FalkorDB 4.22.1 in Docker. All pass. **Neo4j was not run here** (Docker Hub rate-limited
+  image pulls, and the Neo4j image never came down); CI runs both when a pull request is opened.
+- End to end: the full Playwright suite on the production build passed 109 of 110. The one failure is the 3D globe
+  test: this container's network blocks `tiles.openfreemap.org`, so the globe draws an empty canvas. It isn't
+  related to these changes.
+- Pipeline: ruff passes; pytest passes except 5 tests that need DuckDB's `icu` extension, which this container
+  can't download. They fail the same way on `main`.
+
+## Decisions worth a look
+
+- Offline writes: only **new expenses** go to the outbox, because nothing can conflict with them. Route edits made
+  offline still wait in the open tab (as before) and are lost if it's closed; the banner says to keep it open.
+- Exchange rates are a built-in rough table (labelled as such), not a live feed. Each expense stores the rate it was
+  entered with, so balances never move after the fact.
+- The ledger currency can only change before the first expense, because shares are stored in it.
+- `X-Frame-Options` is `SAMEORIGIN` (not `DENY`) so "Save for offline" can load pages in same-origin frames.
+- Rate limits and the search allowance count per API instance.
+- The reminders job runs at 22:41 UTC: early morning across East and Southeast Asia.
+
+## Further work after the ten
+
+(Added as it lands.)
