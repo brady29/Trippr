@@ -337,6 +337,29 @@ A plumbing run on the checked-in golden bundle with fake hashing vectors (`pnpm 
 - **Status: not run against a database.** Docker would not start on the machine this was written on, so the Cypher (`apps/api/src/repositories/cypher/recommend/`), the integration test and the Playwright spec were written from the existing queries' patterns and typechecked, not executed. CI is the first run. What only CI can settle: that both databases accept `collect({userId: u.id, value: v.value})` over an `OPTIONAL MATCH` (the repository drops the one empty entry an unvoted place gets), the grouped `sum` and `count(DISTINCT a)` in the tag reads, and the order of the e2e's fake-vector neighbours.
 - Memory and time: a request reads one city (a few hundred rows) and compares at most a few hundred 1,024-dimension vectors with each other: milliseconds. The vectors are the search service's matrix (33 MB for 8,000), loaded on first use and shared, not a second copy.
 
+### Recommendations in use
+
+The offline evaluation (`pnpm eval:recommend`) uses simulated groups. To see how suggestions do with real ones, the
+API records each suggestion a member is shown, once per member, stop and place (`(:SuggestionShown)`, with its
+position, its reason and the basis; the demo account's views are not counted). A suggestion counts as **taken** when
+the member votes it up after seeing it, or it is planned at that stop, and as **turned down** when they vote it down
+("Not for us" on the card). `GET /data/recommendations` (public, counts only, the last 180 days) feeds the
+"Recommendations in use" panel on the Data page: the share taken overall, by reason given and by position in the
+list. Below 30 suggestions shown it says the rates are too thin to read.
+
+### Coverage for the trip's own cities first
+
+OpenStreetMap (one Overpass query per city, 15 s apart) and stay data are the thin sources. `--cities trip` runs the
+pipeline for every city in the seeded trip's routes, the current route's first, and `--cities trip:current` for the
+current route only, so a run that has to stop early still covers the cities the group is going to:
+
+```bash
+uv run python -m trippr_data run --cities trip:current
+```
+
+Inside Airbnb only publishes some cities, so its coverage can't grow beyond its list; the hotel and OSM lodging
+sources cover the rest.
+
 ## Running it in Cloud Run (nothing here is created by the code)
 
 The job is the API image run with another command. After the one-time setup below, `deploy.yml` keeps its image current and `load-catalogue.yml` runs it, both only when the repository variable `CATALOGUE_LOAD_JOB` is set.

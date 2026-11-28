@@ -1,4 +1,4 @@
-import type { RouteView, SuggestionsResponse } from "@trippr/contracts";
+import type { OnlineRecommendationMetrics, RouteView, SuggestionsResponse } from "@trippr/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { localStore } from "../src/services/catalogue/bundle";
 import { runLoadJob, type JobArgs } from "../src/services/catalogue/job";
@@ -241,5 +241,42 @@ describe("GET /stops/:id/suggestions", () => {
     const a = await suggest(tokyoStop, "?limit=20");
     const b = await suggest(otherTokyo, "?limit=20");
     expect(new Set(ids(b))).toEqual(new Set(ids(a)));
+  });
+});
+
+describe("recommendations in use (GET /data/recommendations)", () => {
+  const metrics = () => client(h.app).get<OnlineRecommendationMetrics>("/data/recommendations");
+  const settle = async (check: () => Promise<boolean>) => {
+    for (let i = 0; i < 40 && !(await check()); i++) await new Promise((r) => setTimeout(r, 25));
+  };
+
+  it("counts what members were shown and what they went on to like, plan or turn down", async () => {
+    const shown = await suggest(saigonStop, "?limit=6");
+    const [first, second, third] = shown.body.suggestions;
+    expect(third).toBeDefined();
+    await settle(async () => (await metrics()).body.shown > 0);
+    const before = (await metrics()).body;
+    expect(before.shown).toBeGreaterThan(0);
+    expect(before.byPosition[0]!.position).toBe(1);
+
+    expect((await owner.api.put(`/activities/${first!.activity.id}/vote`, { value: 1 })).status).toBe(200);
+    expect((await owner.api.put(`/stops/${saigonStop}/plans/${second!.activity.id}`, {})).status).toBe(200);
+    expect((await owner.api.put(`/activities/${third!.activity.id}/vote`, { value: -1 })).status).toBe(200);
+    const after = (await metrics()).body;
+    expect(after.taken).toBeGreaterThanOrEqual(before.taken + 2);
+    expect(after.turnedDown).toBeGreaterThanOrEqual(before.turnedDown + 1);
+    expect(after.takenRate).toBeGreaterThan(0);
+    expect(after.byReason.reduce((s, r) => s + r.shown, 0)).toBe(after.shown);
+    // Counts only: nothing about who or which trip.
+    expect(JSON.stringify(after)).not.toMatch(/asia-2027|Suggest Owner/);
+  });
+
+  it("doesn't count the same suggestion twice, or the demo account's views", async () => {
+    const before = (await metrics()).body.shown;
+    await suggest(saigonStop, "?limit=6");
+    const demo = await client(h.app).post("/auth/demo");
+    await suggest(tokyoStop, "?limit=20", client(h.app, demo.body.token));
+    await new Promise((r) => setTimeout(r, 150));
+    expect((await metrics()).body.shown).toBe(before);
   });
 });

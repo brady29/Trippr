@@ -66,3 +66,6 @@ GRAPH.CONSTRAINT CREATE UNIQUE NODE Expense PROPERTIES 1 id;
 // Daily reminders: one ReminderSent per trip and reminder key, so a nudge goes out once.
 GRAPH.CONSTRAINT CREATE UNIQUE NODE ReminderSent PROPERTIES 1 id;
 CREATE INDEX FOR (n:ReminderSent) ON (n.tripId);
+
+// Recommendations in use: which suggestions members were shown, to measure how many they go on to like or plan.
+GRAPH.CONSTRAINT CREATE UNIQUE NODE SuggestionShown PROPERTIES 1 id;

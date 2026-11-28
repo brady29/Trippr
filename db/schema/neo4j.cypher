@@ -61,3 +61,6 @@ CREATE CONSTRAINT expense_id IF NOT EXISTS FOR (n:Expense) REQUIRE n.id IS UNIQU
 // Daily reminders: one ReminderSent per trip and reminder key, so a nudge goes out once.
 CREATE CONSTRAINT reminder_sent_id IF NOT EXISTS FOR (n:ReminderSent) REQUIRE n.id IS UNIQUE;
 CREATE INDEX reminder_sent_trip IF NOT EXISTS FOR (n:ReminderSent) ON (n.tripId);
+
+// Recommendations in use: which suggestions members were shown, to measure how many they go on to like or plan.
+CREATE CONSTRAINT suggestion_shown_id IF NOT EXISTS FOR (n:SuggestionShown) REQUIRE n.id IS UNIQUE;

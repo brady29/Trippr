@@ -23,7 +23,8 @@ export function recommendRoutes(app: FastifyInstance, ctx: AppContext, options: 
     const { id } = ctx.parse(idParams, req.params);
     await guards.stop(user, id, "viewer");
     const params = ctx.parse(suggestionsQuery, req.query);
-    const response = await recommend.run(user.id, id, params);
+    // The read-only demo account's views aren't counted.
+    const response = await recommend.run(user.id, id, params, { record: !user.isDemo });
     if (!response) throw notFound("Stop");
     return response;
   });

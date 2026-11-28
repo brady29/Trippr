@@ -31,6 +31,16 @@ export interface CityActivity {
   tags: string[];
 }
 
+export interface ShownOutcome {
+  because: string;
+  basis: string;
+  position: number;
+  shownAt: string;
+  vote: number | null;
+  votedAt: string | null;
+  planned: boolean;
+}
+
 export interface TagWeight {
   tag: string;
   weight: number;
@@ -57,6 +67,26 @@ export function recommendRepository(db: GraphClient) {
   const read = { readOnly: true };
 
   return {
+    /** Remember which suggestions a member was shown at a stop (the first showing keeps its position and time). */
+    async recordShown(input: { tripId: string; stopId: string; userId: string; basis: string; rows: { activityId: string; position: number; because: string }[]; now: string }) {
+      if (!input.rows.length) return;
+      await db.query(q("recommend/shown-add"), input);
+    },
+
+    /** Each shown suggestion since `since`, with the member's vote on it and whether it's planned at that stop. */
+    async onlineOutcomes(since: string): Promise<ShownOutcome[]> {
+      const rows = await db.query<ShownOutcome>(q("recommend/online-outcomes"), { since }, read);
+      return rows.map((r) => ({
+        because: String(r.because ?? "rank"),
+        basis: String(r.basis ?? "catalogue_rank"),
+        position: num(r.position),
+        shownAt: String(r.shownAt),
+        vote: r.vote == null ? null : num(r.vote),
+        votedAt: r.votedAt == null ? null : String(r.votedAt),
+        planned: r.planned === true,
+      }));
+    },
+
     /** The stop's trip and city, or null when there is no such stop. */
     async stop(stopId: string): Promise<StopCity | null> {
       const [row] = await db.query<StopCity>(q("recommend/stop"), { stopId }, read);
