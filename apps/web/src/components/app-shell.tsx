@@ -1,6 +1,6 @@
 "use client";
 
-import { OfflineBanner } from "./offline";
+import { OfflineBanner, OfflineManager } from "./offline";
 import type { RouteSummary } from "@trippr/contracts";
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -562,6 +562,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       ) : null}
       <div className={`min-w-0 flex-1 ${phone ? "pl-14" : ""}`}>
         <OfflineBanner />
+        <OfflineManager />
         {children}
       </div>
     </div>

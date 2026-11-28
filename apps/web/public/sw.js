@@ -1,0 +1,112 @@
+/*
+ * Trippr's service worker: keeps the app itself working without a connection.
+ *
+ *  - Built files (/_next/static, fonts, icons) never change once published:
+ *    served from the cache first.
+ *  - Pages: the network first (so a deploy shows up), the copy saved last time
+ *    when the network fails or is too slow, and a small offline page when a page
+ *    was never opened online.
+ *  - Nothing from other origins is touched: the API's answers are kept by the
+ *    app itself (per account, in IndexedDB), and map tiles stay online-only.
+ */
+const VERSION = "v1";
+const STATIC = `trippr-static-${VERSION}`;
+const PAGES = `trippr-pages-${VERSION}`;
+const PAGE_TIMEOUT_MS = 4000;
+
+const OFFLINE_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline · Trippr</title>
+<style>body{font-family:system-ui,sans-serif;background:#1b1c1f;color:#f3c969;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;text-align:center}a{color:#f3c969}</style></head>
+<body><main><h1>You're offline</h1><p>This page wasn't saved on this device yet. Pages you've opened before, and trips you saved for offline, still work.</p><p><a href="/">Back to my trips</a></p></main></body></html>`;
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches
+      .open(PAGES)
+      .then((cache) => cache.add(new Request("/", { cache: "reload" })).catch(() => undefined))
+      .then(() => self.skipWaiting()),
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("trippr-") && ![STATIC, PAGES].includes(k)).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim()),
+  );
+});
+
+self.addEventListener("message", (event) => {
+  // Signing out forgets every saved page, so the next person on this device starts clean.
+  if (event.data && event.data.type === "trippr:clear") event.waitUntil(caches.delete(PAGES));
+});
+
+const isStatic = (url) =>
+  url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/") || /\.(woff2|png|svg|ico)$/.test(url.pathname) || url.pathname === "/manifest.webmanifest";
+
+function withTimeout(promise, ms) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("timeout")), ms);
+    promise.then(
+      (value) => {
+        clearTimeout(timer);
+        resolve(value);
+      },
+      (error) => {
+        clearTimeout(timer);
+        reject(error);
+      },
+    );
+  });
+}
+
+async function cacheFirst(request) {
+  const cache = await caches.open(STATIC);
+  const hit = await cache.match(request);
+  if (hit) return hit;
+  const response = await fetch(request);
+  if (response.ok) cache.put(request, response.clone());
+  return response;
+}
+
+async function networkFirst(request, { navigate }) {
+  const cache = await caches.open(PAGES);
+  const network = fetch(request).then((response) => {
+    if (response.ok && response.type === "basic") cache.put(request, response.clone());
+    return response;
+  });
+  try {
+    return await withTimeout(network, navigate ? PAGE_TIMEOUT_MS : PAGE_TIMEOUT_MS * 2);
+  } catch {
+    const saved = await cache.match(request, { ignoreVary: true });
+    if (saved) return saved;
+    if (!navigate) {
+      // A slow network still wins if it answers eventually.
+      return network;
+    }
+    try {
+      return await network;
+    } catch {
+      return new Response(OFFLINE_HTML, { status: 503, headers: { "content-type": "text/html; charset=utf-8" } });
+    }
+  }
+}
+
+self.addEventListener("fetch", (event) => {
+  const { request } = event;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+  if (isStatic(url)) {
+    event.respondWith(cacheFirst(request));
+    return;
+  }
+  if (request.mode === "navigate") {
+    event.respondWith(networkFirst(request, { navigate: true }));
+    return;
+  }
+  // The app router's page data for client-side navigation (?_rsc=…).
+  if (url.searchParams.has("_rsc") || request.headers.get("RSC") === "1") {
+    event.respondWith(networkFirst(request, { navigate: false }));
+  }
+});

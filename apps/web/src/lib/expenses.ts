@@ -5,6 +5,7 @@ import {
   convertMinor,
   decimalsOf,
   defaultRate,
+  formatMoney,
   parseMoney,
   splitByWeights,
   splitEqual,
@@ -14,6 +15,7 @@ import {
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./api";
 import { useAuth } from "./auth";
+import { enqueue, isNetworkError } from "./outbox";
 
 export const ledgerKey = (tripId: string) => ["expenses", tripId] as const;
 
@@ -25,9 +27,28 @@ export function useLedger(tripId: string) {
 /** Every ledger write refetches the ledger: balances depend on all of it. */
 export function useLedgerWrite(tripId: string) {
   const qc = useQueryClient();
+  const userId = useAuth().me?.id;
   const done = () => qc.invalidateQueries({ queryKey: ledgerKey(tripId) });
   return {
-    create: useMutation({ mutationFn: (body: ExpenseBody) => api<ExpenseView>(`/trips/${tripId}/expenses`, { method: "POST", body }), onSettled: done }),
+    /**
+     * A new expense. Without a connection it goes to this device's outbox and is sent when the API answers again
+     * (the result is then "queued").
+     */
+    create: useMutation({
+      networkMode: "always",
+      retry: false,
+      mutationFn: async (body: ExpenseBody): Promise<ExpenseView | "queued"> => {
+        const path = `/trips/${tripId}/expenses`;
+        try {
+          return await api<ExpenseView>(path, { method: "POST", body });
+        } catch (error) {
+          if (!isNetworkError(error) || !userId) throw error;
+          await enqueue(userId, { tripId, kind: "expense", method: "POST", path, body, label: `${body.title}, ${formatMoney(body.amount, body.currency)}` });
+          return "queued";
+        }
+      },
+      onSettled: done,
+    }),
     update: useMutation({
       mutationFn: ({ id, body }: { id: string; body: ExpensePatchBody }) => api<ExpenseView>(`/expenses/${id}`, { method: "PATCH", body }),
       onSettled: done,

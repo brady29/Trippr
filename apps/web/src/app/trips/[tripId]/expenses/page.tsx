@@ -11,6 +11,7 @@ import { Button, ErrorNote, Input, Select, Spinner } from "@/components/ui";
 import { download } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useLedger, useLedgerWrite } from "@/lib/expenses";
+import { discard, useOutbox } from "@/lib/outbox";
 import { useTrip } from "@/lib/queries";
 
 const errorText = (e: unknown) => (e instanceof Error ? e.message : "Something went wrong");
@@ -201,6 +202,7 @@ function Expenses({ tripId }: { tripId: string }) {
   const view = q.data;
   const [editing, setEditing] = useState<ExpenseView | "new" | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
+  const waiting = useOutbox(me?.id, tripId);
   const myBalance = view?.balances.find((b) => b.personId === me?.id)?.net ?? 0;
 
   const byDate = useMemo(() => {
@@ -284,6 +286,23 @@ function Expenses({ tripId }: { tripId: string }) {
               </Section>
             ) : null}
 
+            {waiting.length ? (
+              <Section title="Waiting to be sent" note="Recorded offline on this device" testId="outbox">
+                <ul className="divide-y divide-line">
+                  {waiting.map((w) => (
+                    <li key={w.id} className="flex items-center gap-3 py-2 text-sm" data-testid="outbox-item">
+                      <span className="flex-1">{w.label}</span>
+                      <span className="text-xs text-ink-faint">{new Date(w.at).toLocaleString("en-CA", { dateStyle: "medium", timeStyle: "short" })}</span>
+                      <Button size="sm" variant="ghost" onClick={() => me && void discard(me.id, w.id)}>
+                        Discard
+                      </Button>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-2 text-xs text-ink-soft">These are sent on their own as soon as Trippr can be reached, and then count in the balances.</p>
+              </Section>
+            ) : null}
+
             <Section title="Everything recorded" note={view.expenses.length ? `${view.expenses.length} item${view.expenses.length === 1 ? "" : "s"}` : undefined}>
               {view.expenses.length === 0 ? (
                 <p className="text-sm text-ink-soft">
@@ -327,7 +346,10 @@ function Expenses({ tripId }: { tripId: string }) {
           onSave={(body) => {
             setFormError(null);
             if (editing === "new") {
-              write.create.mutate(body, { onSuccess: () => (close(), toast("Expense added", "ok")), onError: (e) => setFormError(errorText(e)) });
+              write.create.mutate(body, {
+                onSuccess: (r) => (close(), toast(r === "queued" ? "Saved on this device: it will be sent when you're back online" : "Expense added", "ok")),
+                onError: (e) => setFormError(errorText(e)),
+              });
             } else {
               const patch =
                 editing.kind === "settlement" ? { amount: body.amount, date: body.date, version: editing.version } : { ...body, notes: body.notes ?? "", version: editing.version };

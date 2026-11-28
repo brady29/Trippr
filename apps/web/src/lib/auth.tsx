@@ -4,8 +4,22 @@ import type { AuthToken, Me } from "@trippr/contracts";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { api, ApiError, setTokenGetter, storage } from "./api";
+import { forgetDevice } from "./persist";
 
 const TOKEN_KEY = "trippr.token";
+/** The last account that signed in on this device, so the app can open offline. */
+const ME_KEY = "trippr.me";
+/** How long to wait for Clerk before opening this device's saved copy (Clerk may be unreachable). */
+const CLERK_GRACE_MS = 6000;
+
+function cachedMe(): Me | null {
+  try {
+    const raw = storage.get(ME_KEY);
+    return raw ? (JSON.parse(raw) as Me) : null;
+  } catch {
+    return null;
+  }
+}
 
 export interface ClerkState {
   loaded: boolean;
@@ -24,6 +38,8 @@ interface AuthConfig {
 interface AuthContextValue {
   status: "loading" | "signedIn" | "signedOut";
   me: Me | null;
+  /** Signed in from this device's saved copy because the API (or Clerk) can't be reached. */
+  offline: boolean;
   config: AuthConfig | undefined;
   clerkEnabled: boolean;
   signInDev(name: string, email?: string): Promise<void>;
@@ -46,6 +62,9 @@ export function AuthProvider({ children, clerkEnabled }: { children: ReactNode; 
   const [clerk, setClerk] = useState<ClerkState>({ loaded: !clerkEnabled, signedIn: false });
   const [me, setMe] = useState<Me | null>(null);
   const [status, setStatus] = useState<AuthContextValue["status"]>("loading");
+  const [offline, setOffline] = useState(false);
+  // Bumped when the connection comes back, to check the account again.
+  const [attempt, setAttempt] = useState(0);
   const clerkRef = useRef(clerk);
   clerkRef.current = clerk;
   const localRef = useRef(localToken);
@@ -72,7 +91,28 @@ export function AuthProvider({ children, clerkEnabled }: { children: ReactNode; 
 
   useEffect(() => {
     setLocalToken(storage.get(TOKEN_KEY));
+    const onOnline = () => setAttempt((n) => n + 1);
+    window.addEventListener("online", onOnline);
+    return () => window.removeEventListener("online", onOnline);
   }, []);
+
+  // Clerk loads from its own servers. Offline, or where they can't be reached, open the saved copy instead of waiting forever.
+  useEffect(() => {
+    if (clerk.loaded || localToken === undefined || localToken) return;
+    const saved = cachedMe();
+    if (!saved) return;
+    const goOffline = () => {
+      setMe(saved);
+      setOffline(true);
+      setStatus("signedIn");
+    };
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      goOffline();
+      return;
+    }
+    const timer = setTimeout(goOffline, CLERK_GRACE_MS);
+    return () => clearTimeout(timer);
+  }, [clerk.loaded, localToken]);
 
   useEffect(() => {
     if (localToken === undefined || !clerk.loaded) return;
@@ -96,11 +136,21 @@ export function AuthProvider({ children, clerkEnabled }: { children: ReactNode; 
           if (Object.keys(patch).length) user = (await api<Me>("/me", { method: "PATCH", body: patch })) ?? user;
         }
         if (!cancelled) {
+          storage.set(ME_KEY, JSON.stringify(user));
           setMe(user);
+          setOffline(false);
           setStatus("signedIn");
         }
       } catch (error) {
         if (cancelled) return;
+        const saved = cachedMe();
+        if (error instanceof ApiError && error.code === "network" && saved) {
+          // Can't reach the API: open what this device saved last time.
+          setMe(saved);
+          setOffline(true);
+          setStatus("signedIn");
+          return;
+        }
         if (error instanceof ApiError && error.status === 401 && localToken) {
           storage.set(TOKEN_KEY, null);
           setLocalToken(null);
@@ -112,7 +162,7 @@ export function AuthProvider({ children, clerkEnabled }: { children: ReactNode; 
     return () => {
       cancelled = true;
     };
-  }, [localToken, clerk.loaded, clerk.signedIn, clerk.profile]);
+  }, [localToken, clerk.loaded, clerk.signedIn, clerk.profile, attempt]);
 
   const adoptToken = useCallback(
     (auth: AuthToken) => {
@@ -127,6 +177,7 @@ export function AuthProvider({ children, clerkEnabled }: { children: ReactNode; 
     () => ({
       status,
       me,
+      offline,
       config: config.data,
       clerkEnabled,
       async signInDev(name, email) {
@@ -137,13 +188,15 @@ export function AuthProvider({ children, clerkEnabled }: { children: ReactNode; 
       },
       async signOut() {
         queryClient.clear();
+        storage.set(ME_KEY, null);
+        await forgetDevice();
         storage.set(TOKEN_KEY, null);
         setLocalToken(null);
         if (!localToken && clerk.signOut) await clerk.signOut();
       },
       setClerkState: setClerk,
     }),
-    [status, me, config.data, clerkEnabled, adoptToken, queryClient, localToken, clerk],
+    [status, me, offline, config.data, clerkEnabled, adoptToken, queryClient, localToken, clerk],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
