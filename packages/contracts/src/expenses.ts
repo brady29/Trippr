@@ -111,3 +111,13 @@ export interface LedgerView {
   };
   canEdit: boolean;
 }
+
+/** The exchange rates the expense form starts from. */
+export interface FxRatesView {
+  /** "boc": the Bank of Canada's daily averages (with the table for currencies it doesn't publish); "table": the rough built-in table. */
+  source: "boc" | "table";
+  date: string | null;
+  /** CAD per one unit of each currency. */
+  cadPer: Record<string, number>;
+  attribution: string | null;
+}

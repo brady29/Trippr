@@ -7,6 +7,7 @@ import {
   mergeGuestBody,
   settlementBody,
   type ExpenseView,
+  type FxRatesView,
   type LedgerPerson,
   type LedgerView,
   type SplitBody,
@@ -60,6 +61,12 @@ export function expenseRoutes(app: FastifyInstance, ctx: AppContext) {
     return row.tripId;
   }
 
+  /** The rates the expense form starts from: the Bank of Canada's latest, or the built-in table. */
+  app.get("/fx", async (req): Promise<FxRatesView> => {
+    ctx.user(req);
+    return ctx.fx.current();
+  });
+
   app.get("/trips/:id/expenses", async (req): Promise<LedgerView> => {
     const user = ctx.user(req);
     const { id } = ctx.parse(idParams, req.params);
@@ -85,7 +92,8 @@ export function expenseRoutes(app: FastifyInstance, ctx: AppContext) {
     const body = ctx.parse(expenseBody, req.body);
     const { settings, ids } = await peopleOf(id);
     if (!ids.has(body.paidBy)) throw badRequest("Whoever paid has to be on this trip's ledger");
-    const fields = expenseFields(body, settings.currency, ids);
+    const rates = body.currency !== settings.currency && !body.rate ? await ctx.fx.current() : undefined;
+    const fields = expenseFields(body, settings.currency, ids, rates);
     const now = nowIso();
     const props: ExpenseProps = {
       id: newId("ex"),
@@ -149,7 +157,8 @@ export function expenseRoutes(app: FastifyInstance, ctx: AppContext) {
       const split = body.split ?? (current.split && current.split.mode !== "exact" ? current.split : null);
       if (!split) throw badRequest("Send the split again with exact amounts that match the new total");
       const rate = body.rate ?? (currency === current.currency ? current.rate : undefined);
-      const fields = expenseFields({ amount: body.amount ?? current.amount, currency, split, ...(rate ? { rate } : {}) }, settings.currency, ids);
+      const rates = !rate && currency !== settings.currency ? await ctx.fx.current() : undefined;
+      const fields = expenseFields({ amount: body.amount ?? current.amount, currency, split, ...(rate ? { rate } : {}) }, settings.currency, ids, rates);
       Object.assign(props, {
         amount: body.amount ?? current.amount,
         currency,

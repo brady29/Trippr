@@ -157,6 +157,12 @@ const envSchema = z.object({
   REMINDERS_FROM_EMAIL: optional(z.string().email()),
   POSTMARK_API_BASE: z.string().default("https://api.postmarkapp.com"),
 
+  /**
+   * Default exchange rates for expenses: "boc" fetches the Bank of Canada's daily averages (public, no key) at most
+   * once a day; "off" uses the built-in rough table. Defaults to boc, or off when NODE_ENV=test.
+   */
+  FX_RATES: optional(z.enum(["boc", "off"])),
+
   /** Comma-separated origins allowed by CORS. */
   WEB_ORIGIN: z.string().default("http://localhost:3000"),
   /** Base URL of the web app, used to build invite links. */

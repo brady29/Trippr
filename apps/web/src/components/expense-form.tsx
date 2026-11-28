@@ -1,9 +1,9 @@
 "use client";
 
 import type { ExpenseView, LedgerView } from "@trippr/contracts";
-import { CURRENCIES, EXPENSE_CATEGORIES, EXPENSE_CATEGORY_LABEL, defaultRate, formatMoney, type ExpenseCategory } from "@trippr/rules";
+import { CURRENCIES, EXPENSE_CATEGORIES, EXPENSE_CATEGORY_LABEL, formatMoney, shortDate, type ExpenseCategory } from "@trippr/rules";
 import { useRef, useState } from "react";
-import { checkDraft, draftFrom, newDraft, type ExpenseDraft } from "@/lib/expenses";
+import { checkDraft, draftFrom, newDraft, startingRate, useFxRates, type ExpenseDraft } from "@/lib/expenses";
 import { useDialogFocus } from "@/lib/focus";
 import { Button, Input, Label, Select } from "./ui";
 
@@ -47,9 +47,11 @@ export function ExpenseForm({
   const [d, setD] = useState<ExpenseDraft>(() => (expense ? draftFrom(expense, view) : newDraft(view, me, new Date().toISOString().slice(0, 10), initial)));
   const [tried, setTried] = useState(false);
   const set = <K extends keyof ExpenseDraft>(key: K, value: ExpenseDraft[K]) => setD((x) => ({ ...x, [key]: value }));
-  const check = checkDraft(d, view.currency);
+  const fx = useFxRates().data;
+  const check = checkDraft(d, view.currency, fx);
   const name = (id: string) => view.people.find((p) => p.id === id)?.name ?? "Someone";
-  const fallbackRate = defaultRate(d.currency, view.currency);
+  const fallbackRate = startingRate(d.currency, view.currency, fx);
+  const fromBank = fx?.source === "boc" && fx.date && fx.cadPer[d.currency] && fx.cadPer[view.currency];
   const settlement = expense?.kind === "settlement";
 
   const submit = (e: React.FormEvent) => {
@@ -94,7 +96,13 @@ export function ExpenseForm({
               </Label>
               <Input id="ex-rate" inputMode="decimal" value={d.rate} onChange={(e) => set("rate", e.target.value)} placeholder={fallbackRate ? String(Number(fallbackRate.toPrecision(4))) : "rate"} />
               <p className="mt-1 text-xs text-ink-soft">
-                {d.rate ? "Your rate." : fallbackRate ? "A rough rate is filled in; type the one on your card statement for an exact split." : "Type the rate."}
+                {d.rate
+                  ? "Your rate."
+                  : fallbackRate
+                    ? fromBank
+                      ? `The Bank of Canada's rate for ${shortDate(fx!.date!)} is filled in; type the one on your card statement for an exact split.`
+                      : "A rough rate is filled in; type the one on your card statement for an exact split."
+                    : "Type the rate."}
                 {check.ledgerAmount ? ` That's ${formatMoney(check.ledgerAmount, view.currency)}.` : ""}
               </p>
             </div>

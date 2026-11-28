@@ -12,6 +12,7 @@ import {
   type Share,
 } from "@trippr/rules";
 import { badRequest } from "../errors";
+import { rateBetween, type FxRates } from "./fx/rates";
 
 /** Ledger-currency shares for a split, checked against the people on the trip's ledger. */
 export function computeShares(split: SplitBody, input: { amount: number; currency: string; rate: number; ledgerCurrency: string; ledgerAmount: number }, people: Set<string>): Share[] {
@@ -41,17 +42,22 @@ export function computeShares(split: SplitBody, input: { amount: number; currenc
   }
 }
 
-/** The rate to store: the one given, else the rough default; 1 for the ledger currency itself. */
-export function resolveRate(currency: string, ledgerCurrency: string, rate?: number): number {
+/** The rate to store: the one given, else the day's rate (Bank of Canada) or the rough table; 1 for the ledger currency itself. */
+export function resolveRate(currency: string, ledgerCurrency: string, rate?: number, rates?: FxRates): number {
   if (currency === ledgerCurrency) return 1;
   if (rate) return rate;
-  const fallback = defaultRate(currency, ledgerCurrency);
+  const fallback = (rates ? rateBetween(rates, currency, ledgerCurrency) : null) ?? defaultRate(currency, ledgerCurrency);
   if (!fallback) throw badRequest(`Enter the rate from ${currency} to ${ledgerCurrency}`);
   return fallback;
 }
 
-export function expenseFields(body: Required<Pick<ExpenseBody, "amount" | "currency" | "split">> & { rate?: number }, ledgerCurrency: string, people: Set<string>) {
-  const rate = resolveRate(body.currency, ledgerCurrency, body.rate);
+export function expenseFields(
+  body: Required<Pick<ExpenseBody, "amount" | "currency" | "split">> & { rate?: number },
+  ledgerCurrency: string,
+  people: Set<string>,
+  rates?: FxRates,
+) {
+  const rate = resolveRate(body.currency, ledgerCurrency, body.rate, rates);
   const ledgerAmount = convertMinor(body.amount, body.currency, ledgerCurrency, rate);
   if (ledgerAmount <= 0) throw badRequest("That amount is too small to record");
   const shares = computeShares(body.split, { amount: body.amount, currency: body.currency, rate, ledgerCurrency, ledgerAmount }, people);

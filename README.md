@@ -72,7 +72,7 @@ Version one plans the Asia 2027 graduation trip: 11 stops, 40 nights, 5 to 6 tra
 | 25 | Where the money goes: a budget flow from the total to categories to cities, and a budget per person with fixes when over | Route sidebar |
 | 26 | Split-flap boards that turn like a real departure board, offline-friendly saving, keyboard-safe dialogs and phone layouts | Everywhere |
 | 27 | Places with map pins, a Map tab, a day-by-day itinerary with a private calendar feed, and Ask: a trip assistant that answers from the trip and suggests changes to apply ([spec](docs/places-map-itinerary-assistant-spec.md)) | Map, Itinerary, Ask |
-| 28 | Shared expenses: who paid what in any currency (with the rate to the trip's currency), equal, weighted or exact splits, everyone's balance, the fewest payments that settle up with "Mark as paid", guests who haven't joined yet (merged into their account later), spending by category, a spreadsheet export, and "Record as expense" on every booking | `/trips/:id/expenses` |
+| 28 | Shared expenses: who paid what in any currency (the rate to the trip's currency starts at the Bank of Canada's daily average), equal, weighted or exact splits, everyone's balance, the fewest payments that settle up with "Mark as paid", guests who haven't joined yet (merged into their account later), spending by category, a spreadsheet export, and "Record as expense" on every booking | `/trips/:id/expenses` |
 | 29 | Daily reminders on Telegram and by email: free cancellation ending, the countdown with what's still to book, fare drops, a morning brief during the trip (today's tickets, tonight's hotel, the plans) and settling up after it. Each nudge goes out once; a quiet day sends nothing | Bookings → Daily reminders |
 | 30 | Works offline: install it on a phone, "Save for offline" keeps the itinerary, bookings and expenses on the device, the app opens from the saved copy when the API or sign-in can't be reached, and expenses recorded offline wait in an outbox until they can be sent | Trip overview → Offline |
 | 31 | Suggest a better order by door-to-door time: stored timetables where the trip has them, estimates for flights, trains, buses and driving otherwise, and the straight line when offline | Route sidebar |
@@ -80,7 +80,7 @@ Version one plans the Asia 2027 graduation trip: 11 stops, 40 nights, 5 to 6 tra
 | 33 | Today: the current route's day as you live it, with tonight's hotel (check-in and check-out), today's tickets with references and seats, the plans in time order and tomorrow at a glance; step day by day; saved for offline with the rest | `/trips/:id/today` |
 | 34 | To-dos before we go: once for the group (book the rail pass, assigned to someone) or for everyone (passport, insurance, eSIM), with due dates, suggestions for the route (China entry, Alipay, a VPN, e-visas, a Japan Rail Pass) and nudges in the daily reminders naming who still has to do them | `/trips/:id/todos` |
 
-Not built yet: splitting expenses by item on one receipt, live exchange rates (rates are a rough table you can override per expense), and push notifications on the phone itself (reminders go to Telegram and email). The run that added rows 28 to 34 is written up in [docs/overnight-2026-11-28-report.md](docs/overnight-2026-11-28-report.md).
+Not built yet: splitting expenses by item on one receipt, and push notifications on the phone itself (reminders go to Telegram and email). The run that added rows 28 to 34 is written up in [docs/overnight-2026-11-28-report.md](docs/overnight-2026-11-28-report.md).
 
 ## Architecture
 

@@ -95,8 +95,9 @@ Nothing is broken without these, but the new jobs only run once they exist. Comm
 
 - Offline writes: only **new expenses** go to the outbox, because nothing can conflict with them. Route edits made
   offline still wait in the open tab (as before) and are lost if it's closed; the banner says to keep it open.
-- Exchange rates are a built-in rough table (labelled as such), not a live feed. Each expense stores the rate it was
-  entered with, so balances never move after the fact.
+- Exchange rates start at the Bank of Canada's daily average (fetched at most once a day when someone asks, kept in
+  the graph; the built-in table covers currencies the bank doesn't publish, and everything when it can't be
+  reached). Each expense stores the rate it was entered with, so balances never move after the fact.
 - The ledger currency can only change before the first expense, because shares are stored in it.
 - `X-Frame-Options` is `SAMEORIGIN` (not `DENY`) so "Save for offline" can load pages in same-origin frames.
 - Rate limits and the search allowance count per API instance.
@@ -134,3 +135,10 @@ eSIM, saving the trip for offline; for China the entry check, Alipay or WeChat P
 Cambodia, Indonesia and Korea; a Japan Rail Pass when the route has rail legs in Japan), live updates, offline
 copy, and nudges in the daily reminders three days before, the day before, on the day and once when late, naming
 who still has to do it. Viewers can tick their own part of an each-person to-do.
+
+**15. Day rates for expenses.** `GET /fx` and the expense form start from the Bank of Canada's latest daily
+averages (Valet API, public, no key, free with attribution: the form says where the rate came from). The API fetches
+them at most once a day, when someone asks, and keeps them in the graph for every instance; currencies the bank
+doesn't publish (VND, THB and others) and an unreachable bank fall back to the built-in table, and stale stored rates
+beat the table. `FX_RATES=off` turns it off. Expenses entered through the API or the inbox without a rate use the
+same rates.

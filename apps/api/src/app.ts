@@ -41,6 +41,7 @@ import { stayRoutes } from "./routes/stay";
 import { tripRoutes } from "./routes/trips";
 import { createGuards, type Guards } from "./services/guards";
 import { createFlightPrices, type FlightPrices, type FlightPricesOptions } from "./services/flights/service";
+import { createFx, type Fx } from "./services/fx/service";
 
 declare module "fastify" {
   interface FastifyRequest {
@@ -60,6 +61,8 @@ export interface AppContext {
   guards: Guards;
   /** Flight price history and booking signal; off unless FLIGHT_PRICES_ENABLED and a provider is configured. */
   flights: FlightPrices;
+  /** Exchange rates for expenses (Bank of Canada, else the built-in table). */
+  fx: Fx;
   live: LiveHub;
   /** Tell everyone viewing the trip that `by` just changed something. */
   notify(tripId: string, change: LiveChange, by: string): void;
@@ -103,6 +106,8 @@ export interface BuildOptions {
   liveBus?: LiveBus | null;
   /** Overrides the clock the rate limiter uses (tests). */
   rateLimitClock?: () => number;
+  /** Overrides how exchange rates are fetched (tests); they're fetched only when FX_RATES is on. */
+  fxFetch?: typeof fetch;
 }
 
 export async function buildApp({
@@ -120,6 +125,7 @@ export async function buildApp({
   telegramApi,
   liveBus,
   rateLimitClock,
+  fxFetch,
 }: BuildOptions): Promise<FastifyInstance> {
   preloadQueries(db.dialect);
   const app = Fastify({
@@ -216,6 +222,7 @@ export async function buildApp({
     auth,
     guards: createGuards(repos),
     flights: createFlightPrices({ config, repos, ...flightPrices }),
+    fx: createFx({ repos, enabled: (config.FX_RATES ?? (config.NODE_ENV === "test" ? "off" : "boc")) === "boc", ...(fxFetch ? { fetchImpl: fxFetch } : {}), log: app.log }),
     live,
     notify(tripId, change, by) {
       live.publish(tripId, change, by);

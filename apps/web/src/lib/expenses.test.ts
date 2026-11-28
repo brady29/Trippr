@@ -108,3 +108,16 @@ describe("from the Bookings page", () => {
     expect(initialFromParams(new URLSearchParams("title=x"))).toBeNull();
   });
 });
+
+describe("starting rates", () => {
+  it("uses the day's rates when they cover both currencies, else the rough table", async () => {
+    const { startingRate } = await import("./expenses");
+    const fx = { cadPer: { CAD: 1, JPY: 0.0095, USD: 1.4 } };
+    expect(startingRate("JPY", "CAD", fx)).toBeCloseTo(0.0095);
+    expect(startingRate("JPY", "USD", fx)).toBeCloseTo(0.0095 / 1.4);
+    expect(startingRate("THB", "CAD", fx)).toBeCloseTo(0.039);
+    expect(startingRate("CAD", "CAD", fx)).toBe(1);
+    const d = { ...newDraft(view, "ana", "2027-05-01"), title: "Lunch", amount: "1000", currency: "JPY" };
+    expect(checkDraft(d, "CAD", fx).rate).toBeCloseTo(0.0095);
+  });
+});

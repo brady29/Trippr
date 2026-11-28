@@ -40,7 +40,7 @@ const ledger: LedgerView = {
 describe("ExpenseForm", () => {
   it("previews each person's share as you type, and sends the expense", () => {
     const onSave = vi.fn();
-    render(<ExpenseForm view={ledger} me="ana" busy={false} error={null} onSave={onSave} onClose={() => {}} />);
+    render(wrap(<ExpenseForm view={ledger} me="ana" busy={false} error={null} onSave={onSave} onClose={() => {}} />));
     fireEvent.change(screen.getByLabelText("What was it?"), { target: { value: "Dinner" } });
     fireEvent.change(screen.getByLabelText("Amount"), { target: { value: "60" } });
     expect(screen.getByTestId("split-people").textContent).toContain("30.00 CAD");
@@ -50,7 +50,7 @@ describe("ExpenseForm", () => {
 
   it("asks for the rate in another currency and explains exact amounts that don't add up", () => {
     const onSave = vi.fn();
-    render(<ExpenseForm view={ledger} me="ana" busy={false} error={null} onSave={onSave} onClose={() => {}} />);
+    render(wrap(<ExpenseForm view={ledger} me="ana" busy={false} error={null} onSave={onSave} onClose={() => {}} />));
     fireEvent.change(screen.getByLabelText("What was it?"), { target: { value: "Hotel" } });
     fireEvent.change(screen.getByLabelText("Amount"), { target: { value: "10000" } });
     fireEvent.change(screen.getByLabelText("Currency"), { target: { value: "JPY" } });
@@ -64,7 +64,7 @@ describe("ExpenseForm", () => {
 
   it("closes on Escape", () => {
     const onClose = vi.fn();
-    render(<ExpenseForm view={ledger} me="ana" busy={false} error={null} onSave={() => {}} onClose={onClose} />);
+    render(wrap(<ExpenseForm view={ledger} me="ana" busy={false} error={null} onSave={() => {}} onClose={onClose} />));
     fireEvent.keyDown(document, { key: "Escape" });
     expect(onClose).toHaveBeenCalled();
   });

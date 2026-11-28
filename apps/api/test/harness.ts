@@ -49,6 +49,8 @@ export async function startHarness(
     queryEmbedder?: QueryEmbedder | null;
     /** A fake Telegram Bot API; the bot is on only when the test also sets TELEGRAM_BOT_TOKEN and TELEGRAM_WEBHOOK_SECRET. */
     telegramApi?: TelegramApi;
+    /** A fake fetch for exchange rates; used only when the test also sets FX_RATES=boc. */
+    fxFetch?: typeof fetch;
   } = {},
 ): Promise<Harness> {
   const graph = `trippr_test_${randomBytes(4).toString("hex")}`;
@@ -87,6 +89,7 @@ export async function startHarness(
     ...(options.flightPrices ? { flightPrices: options.flightPrices } : {}),
     ...(options.queryEmbedder !== undefined ? { queryEmbedder: options.queryEmbedder } : {}),
     ...(options.telegramApi ? { telegramApi: options.telegramApi } : {}),
+    ...(options.fxFetch ? { fxFetch: options.fxFetch } : {}),
   });
   return {
     app,

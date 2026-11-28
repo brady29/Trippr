@@ -1,6 +1,6 @@
 "use client";
 
-import type { BookingItem, ExpenseBody, ExpensePatchBody, ExpenseView, LedgerPerson, LedgerView, SettlementBody, SplitBody } from "@trippr/contracts";
+import type { BookingItem, ExpenseBody, ExpensePatchBody, ExpenseView, FxRatesView, LedgerPerson, LedgerView, SettlementBody, SplitBody } from "@trippr/contracts";
 import {
   convertMinor,
   decimalsOf,
@@ -18,6 +18,20 @@ import { useAuth } from "./auth";
 import { enqueue, isNetworkError } from "./outbox";
 
 export const ledgerKey = (tripId: string) => ["expenses", tripId] as const;
+
+/** The day's exchange rates (Bank of Canada, or the built-in table): what the form's rate starts at. */
+export function useFxRates() {
+  const ready = useAuth().status === "signedIn";
+  return useQuery({ queryKey: ["fx"], queryFn: () => api<FxRatesView>("/fx"), enabled: ready, staleTime: 60 * 60 * 1000 });
+}
+
+/** How many `to` one `from` buys at the day's rates, else the rough table. */
+export function startingRate(from: string, to: string, rates?: Pick<FxRatesView, "cadPer"> | null): number | null {
+  if (from === to) return 1;
+  const a = rates?.cadPer[from];
+  const b = rates?.cadPer[to];
+  return a && b ? a / b : defaultRate(from, to);
+}
 
 export function useLedger(tripId: string) {
   const ready = useAuth().status === "signedIn";
@@ -147,14 +161,14 @@ export interface DraftCheck {
 }
 
 /** Turn the draft into a request body, or say what is missing. Mirrors the API's own checks. */
-export function checkDraft(d: ExpenseDraft, ledgerCurrency: string): DraftCheck {
+export function checkDraft(d: ExpenseDraft, ledgerCurrency: string, rates?: Pick<FxRatesView, "cadPer"> | null): DraftCheck {
   const none = (problem: string, extra: Partial<DraftCheck> = {}): DraftCheck => ({ body: null, preview: [], ledgerAmount: null, rate: null, problem, ...extra });
   if (!d.title.trim()) return none("Give it a short title");
   const amount = parseMoney(d.amount, d.currency);
   if (!amount) return none("Enter the amount");
   const typedRate = d.rate.trim() ? Number(d.rate.replace(/,/g, "")) : null;
   if (typedRate !== null && !(typedRate > 0)) return none("The rate should be a positive number");
-  const rate = d.currency === ledgerCurrency ? 1 : (typedRate ?? defaultRate(d.currency, ledgerCurrency));
+  const rate = d.currency === ledgerCurrency ? 1 : (typedRate ?? startingRate(d.currency, ledgerCurrency, rates));
   if (!rate) return none(`Enter the rate from ${d.currency} to ${ledgerCurrency}`);
   const ledgerAmount = convertMinor(amount, d.currency, ledgerCurrency, rate);
   if (ledgerAmount <= 0) return none("That amount is too small to record");
