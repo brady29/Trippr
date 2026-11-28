@@ -64,3 +64,6 @@ CREATE INDEX reminder_sent_trip IF NOT EXISTS FOR (n:ReminderSent) ON (n.tripId)
 
 // Recommendations in use: which suggestions members were shown, to measure how many they go on to like or plan.
 CREATE CONSTRAINT suggestion_shown_id IF NOT EXISTS FOR (n:SuggestionShown) REQUIRE n.id IS UNIQUE;
+
+// Trip to-dos: (:Todo)-[:FOR]->(:Trip); doneBy is a JSON list of member ids for each-person to-dos.
+CREATE CONSTRAINT todo_id IF NOT EXISTS FOR (n:Todo) REQUIRE n.id IS UNIQUE;

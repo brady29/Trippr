@@ -126,3 +126,11 @@ member sent a photo, so the expense waits in the Inbox for whoever paid to accep
 straight away. A currency Trippr doesn't list waits for a person too. Tested with the fake reader and a fake
 Telegram (the real Claude call is the existing reader with a new section in its instructions; `pnpm eval:inbox`
 hasn't been rerun with receipts).
+
+**14. To-dos before we go.** `/trips/:id/todos` (Book → To-dos): a to-do is done once for the group (and can be
+assigned to someone) or by everyone (each member ticks their own; the list says who it's waiting on). Due dates,
+suggestions worked out from the current route (passport validity six months past the return date, insurance, an
+eSIM, saving the trip for offline; for China the entry check, Alipay or WeChat Pay and a VPN; e-visas for Vietnam,
+Cambodia, Indonesia and Korea; a Japan Rail Pass when the route has rail legs in Japan), live updates, offline
+copy, and nudges in the daily reminders three days before, the day before, on the day and once when late, naming
+who still has to do it. Viewers can tick their own part of an each-person to-do.

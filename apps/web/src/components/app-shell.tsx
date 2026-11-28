@@ -307,6 +307,7 @@ function TripLinks({ tripId, routeId, path, open }: { tripId: string; routeId?: 
       <Group label="Book" open={open}>
         <NavItem href={`${base}/bookings`} icon={TicketIcon} label="Bookings" active={at("bookings")} open={open} />
         <NavItem href={`${base}/expenses`} icon={WalletIcon} label="Expenses" active={at("expenses")} open={open} />
+        <NavItem href={`${base}/todos`} icon={CheckIcon} label="To-dos" active={at("todos")} open={open} />
       </Group>
       <Group label="Explore" open={open}>
         <NavItem href={`${base}/compare`} icon={CompareIcon} label="Compare routes" active={at("compare")} open={open} />

@@ -69,3 +69,6 @@ CREATE INDEX FOR (n:ReminderSent) ON (n.tripId);
 
 // Recommendations in use: which suggestions members were shown, to measure how many they go on to like or plan.
 GRAPH.CONSTRAINT CREATE UNIQUE NODE SuggestionShown PROPERTIES 1 id;
+
+// Trip to-dos: (:Todo)-[:FOR]->(:Trip); doneBy is a JSON list of member ids for each-person to-dos.
+GRAPH.CONSTRAINT CREATE UNIQUE NODE Todo PROPERTIES 1 id;

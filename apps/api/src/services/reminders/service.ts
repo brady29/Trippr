@@ -58,7 +58,15 @@ export async function tripReminders(deps: ReminderDeps, tripId: string, today: s
   }
 
   const days = buildItinerary(view.stops).days;
-  const reminders = buildReminders({ today, startDate: view.trip.startDate, endDate: view.checks.returnDate, nextToBook: toBook, priceDrops, settleUp, days });
+  // Unfinished to-dos with a due date, and who still has to do them.
+  const memberName = new Map(members.map((m) => [m.id, m.name]));
+  const todos = (await repos.todos.list(tripId)).flatMap((t) => {
+    if (!t.due) return [];
+    const waitingOn =
+      t.scope === "each" ? members.filter((m) => !t.doneBy.includes(m.id)).map((m) => m.name) : t.done ? null : [t.assignee ? (memberName.get(t.assignee) ?? "someone") : "anyone"];
+    return waitingOn && waitingOn.length ? [{ id: t.id, title: t.title, due: t.due, waitingOn }] : [];
+  });
+  const reminders = buildReminders({ today, startDate: view.trip.startDate, endDate: view.checks.returnDate, nextToBook: toBook, priceDrops, settleUp, days, todos });
   return { settings, reminders, sentKeys };
 }
 

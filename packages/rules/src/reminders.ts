@@ -15,9 +15,11 @@ import type { NextToBookItem } from "./next-to-book";
  *  - Money still owed between people, 1, 7 and 21 days after the trip ends.
  *  - During the trip, a morning brief: today's tickets, tonight's hotel and
  *    what's planned.
+ *  - To-dos coming due: three days before, the day before, on the day, and
+ *    once when three days late, naming who still has to do them.
  */
 
-export type ReminderKind = "deadline" | "countdown" | "price" | "settle" | "today";
+export type ReminderKind = "deadline" | "countdown" | "price" | "settle" | "today" | "todo";
 
 export interface Reminder {
   key: string;
@@ -50,6 +52,8 @@ export interface ReminderInput {
   settleUp?: readonly string[];
   /** The current route's itinerary days, for the morning brief during the trip. */
   days?: readonly ItineraryDay[];
+  /** Unfinished to-dos with a due date, and who still has to do them. */
+  todos?: readonly { id: string; title: string; due: string; waitingOn: readonly string[] }[];
 }
 
 const hhmm = (t: string | null | undefined) => (t && /T(\d{2}:\d{2})/.test(t) ? t.match(/T(\d{2}:\d{2})/)![1]! : null);
@@ -128,6 +132,20 @@ export function buildReminders(input: ReminderInput): Reminder[] {
       title: `The fare to ${d.cityName} fell ${Math.round(d.pct)}%`,
       lines: [`About $${Math.round(d.priceCad)} for ${shortDate(d.departDate)}, down from a low of $${Math.round(d.previousLowCad)}. Cached fares are estimates; check before booking.`],
       urgency: 60,
+    });
+  }
+
+  // To-dos: three days before, the day before, on the day, and once when three days late.
+  for (const t of input.todos ?? []) {
+    const left = daysBetween(today, t.due);
+    const b = left >= 0 ? bucket(left, [3, 1, 0]) : left >= -3 ? -3 : null;
+    if (b === null) continue;
+    out.push({
+      key: `todo:${t.id}:${b}`,
+      kind: "todo",
+      title: left > 0 ? `Due ${left === 1 ? "tomorrow" : `in ${left} days`}: ${t.title}` : left === 0 ? `Due today: ${t.title}` : `Overdue: ${t.title}`,
+      lines: t.waitingOn.length ? [`Still to do: ${t.waitingOn.join(", ")}.`] : [],
+      urgency: 65 - left,
     });
   }
 

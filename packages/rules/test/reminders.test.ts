@@ -106,3 +106,17 @@ describe("morning brief during the trip", () => {
     expect(dayBrief({ ...day, legs: [], items: [], stay: null, cityName: null } as never, 40)).toBeNull();
   });
 });
+
+describe("to-dos coming due", () => {
+  const todo = { id: "td1", title: "Travel insurance", due: "2027-04-10", waitingOn: ["Ana", "Ben"] };
+  const at = (today: string) => buildReminders({ today, startDate: "2027-09-01", endDate: null, nextToBook: [], todos: [todo] });
+
+  it("nudges three days before, the day before, on the day and once when late", () => {
+    expect(at("2027-04-01")).toEqual([]);
+    expect(at("2027-04-07")[0]).toMatchObject({ kind: "todo", key: "todo:td1:3", title: "Due in 3 days: Travel insurance", lines: ["Still to do: Ana, Ben."] });
+    expect(at("2027-04-09")[0]).toMatchObject({ key: "todo:td1:1", title: "Due tomorrow: Travel insurance" });
+    expect(at("2027-04-10")[0]).toMatchObject({ key: "todo:td1:0", title: "Due today: Travel insurance" });
+    expect(at("2027-04-12")[0]).toMatchObject({ key: "todo:td1:-3", title: "Overdue: Travel insurance" });
+    expect(at("2027-04-20")).toEqual([]);
+  });
+});

@@ -22,6 +22,7 @@ import { bookingsRoutes } from "./routes/bookings";
 import { calendarRoutes } from "./routes/calendar";
 import { inboxRoutes } from "./routes/inbox";
 import { telegramRoutes } from "./routes/telegram";
+import { todoRoutes } from "./routes/todos";
 import { createTelegramApi, type TelegramApi } from "./services/telegram/api";
 import { createTelegramBot } from "./services/telegram/bot";
 import type { AssistantModel } from "./services/assistant/model";
@@ -270,6 +271,7 @@ export async function buildApp({
     bookingsRoutes(scope, ctx);
     expenseRoutes(scope, ctx);
     reminderRoutes(scope, ctx);
+    todoRoutes(scope, ctx);
     inboxRoutes(scope, ctx);
     telegramRoutes(scope, ctx, telegram);
     explorerRoutes(scope, ctx);

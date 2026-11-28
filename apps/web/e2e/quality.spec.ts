@@ -26,6 +26,7 @@ const PAGES = [
   ["bookings", "/trips/asia-2027/bookings", '[data-testid="booking-progress"]'],
   ["today", "/trips/asia-2027/today", '[data-testid="today-tonight"]'],
   ["expenses", "/trips/asia-2027/expenses", '[data-testid="balances-section"]'],
+  ["to-dos", "/trips/asia-2027/todos", '[aria-label="The list"]'],
   ["my trips", "/", '[data-testid="trip-row"]'],
 ] as const;
 

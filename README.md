@@ -78,8 +78,9 @@ Version one plans the Asia 2027 graduation trip: 11 stops, 40 nights, 5 to 6 tra
 | 31 | Suggest a better order by door-to-door time: stored timetables where the trip has them, estimates for flights, trains, buses and driving otherwise, and the straight line when offline | Route sidebar |
 | 32 | Recommendations measured with real groups: "Not for us" on suggestions, and the Data page shows how many suggestions people went on to like or plan, by reason and position | Activity drawer, `/data` |
 | 33 | Today: the current route's day as you live it, with tonight's hotel (check-in and check-out), today's tickets with references and seats, the plans in time order and tomorrow at a glance; step day by day; saved for offline with the rest | `/trips/:id/today` |
+| 34 | To-dos before we go: once for the group (book the rail pass, assigned to someone) or for everyone (passport, insurance, eSIM), with due dates, suggestions for the route (China entry, Alipay, a VPN, e-visas, a Japan Rail Pass) and nudges in the daily reminders naming who still has to do them | `/trips/:id/todos` |
 
-Not built yet: splitting expenses by item on one receipt, live exchange rates (rates are a rough table you can override per expense), and push notifications on the phone itself (reminders go to Telegram and email). The run that added rows 28 to 33 is written up in [docs/overnight-2026-11-28-report.md](docs/overnight-2026-11-28-report.md).
+Not built yet: splitting expenses by item on one receipt, live exchange rates (rates are a rough table you can override per expense), and push notifications on the phone itself (reminders go to Telegram and email). The run that added rows 28 to 34 is written up in [docs/overnight-2026-11-28-report.md](docs/overnight-2026-11-28-report.md).
 
 ## Architecture
 

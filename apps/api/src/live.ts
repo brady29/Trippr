@@ -7,7 +7,8 @@ export type LiveChange =
   | { kind: "activities" }
   | { kind: "members" }
   | { kind: "inbox" }
-  | { kind: "expenses" };
+  | { kind: "expenses" }
+  | { kind: "todos" };
 
 export interface LivePresence {
   id: string;
