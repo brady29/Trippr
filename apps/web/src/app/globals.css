@@ -312,3 +312,17 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Printing (the trip pack): plain paper colours, no shadows, and each day kept together where it fits. */
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .print-avoid-break {
+    break-inside: avoid;
+  }
+}

@@ -85,9 +85,10 @@ Nothing is broken without these, but the new jobs only run once they exist. Comm
 - API: the whole suite against FalkorDB 4.22.1 **and Neo4j 5.26** in Docker (Docker Hub rate-limited the Neo4j pull
   for a few hours; it came down later in the run). All pass on both. Restoring a backup is tested on both: into a
   scratch graph on FalkorDB, and into the wiped database on Neo4j (Community has one database).
-- End to end: the full Playwright suite on the production build passed 109 of 110. The one failure is the 3D globe
-  test: this container's network blocks `tiles.openfreemap.org`, so the globe draws an empty canvas. It isn't
-  related to these changes.
+- End to end: the full Playwright suite on the production build, rerun after items 11 to 14, passed 124 tests with
+  one skipped. The one failure is the 3D globe test: this container's network blocks `tiles.openfreemap.org`, so the
+  globe draws an empty canvas. It isn't related to these changes. A nights change showed in about 20 ms on 11 and
+  20 stops.
 - Pipeline: ruff passes; pytest passes except 5 tests that need DuckDB's `icu` extension, which this container
   can't download. They fail the same way on `main`.
 
@@ -142,3 +143,8 @@ them at most once a day, when someone asks, and keeps them in the graph for ever
 doesn't publish (VND, THB and others) and an unreachable bank fall back to the built-in table, and stale stored rates
 beat the table. `FX_RATES=off` turns it off. Expenses entered through the API or the inbox without a rate use the
 same rates.
+
+**16. The trip on paper.** `/trips/:id/print` (Itinerary → Print, or "Trip on paper" on Today): every day of the
+current route with its tickets (times, numbers, and references and seats for editors), where you sleep and the plans,
+in plain black on white. The menu, the offline banner and the button disappear when printing, and each day stays on
+one page where it fits. It's one of the pages "Save for offline" keeps, so it can be printed from a saved copy.

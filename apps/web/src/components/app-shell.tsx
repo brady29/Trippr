@@ -472,7 +472,7 @@ function Sidebar({
       `sticky top-0 z-40 shrink-0 ${open ? "w-60" : "w-14"}`;
   return (
     <aside
-      className={`${size} flex h-dvh flex-col gap-3 overflow-y-auto overflow-x-hidden bg-board px-2 py-3 text-amber-soft transition-[width] duration-200 ease-out`}
+      className={`${size} flex h-dvh flex-col gap-3 overflow-y-auto overflow-x-hidden bg-board px-2 py-3 text-amber-soft transition-[width] duration-200 ease-out print:hidden`}
       aria-label="Main menu"
       data-testid="sidebar"
       data-fold={open ? "out" : "in"}
@@ -563,7 +563,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       {phone && fold.open ? (
         <button aria-label="Close menu" className="fixed inset-0 z-30 bg-board/50" onClick={() => set(false)} />
       ) : null}
-      <div className={`min-w-0 flex-1 ${phone ? "pl-14" : ""}`}>
+      <div className={`min-w-0 flex-1 ${phone ? "pl-14 print:pl-0" : ""}`}>
         <OfflineBanner />
         <OfflineManager />
         {children}

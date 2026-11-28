@@ -7,7 +7,7 @@ import { Button, Panel } from "./ui";
 /** The pages worth having on a phone with no signal: where to be, what's booked, who owes what. */
 export function offlinePages(tripId: string, currentRouteId: string | null): string[] {
   const base = `/trips/${tripId}`;
-  return [base, `${base}/today`, ...(currentRouteId ? [`${base}/routes/${currentRouteId}`] : []), `${base}/itinerary`, `${base}/bookings`, `${base}/expenses`, `${base}/todos`];
+  return [base, `${base}/today`, ...(currentRouteId ? [`${base}/routes/${currentRouteId}`] : []), `${base}/itinerary`, `${base}/bookings`, `${base}/expenses`, `${base}/todos`, `${base}/print`];
 }
 
 const when = (at: number) => new Date(at).toLocaleString("en-CA", { dateStyle: "medium", timeStyle: "short" });

@@ -122,7 +122,9 @@ function Today({ tripId }: { tripId: string }) {
                       <ModeIcon mode={leg.mode === "maglev" ? "train" : leg.mode} className="mt-0.5 h-5 w-5 shrink-0 text-rail" />
                       <div className="min-w-0 flex-1 space-y-0.5 text-sm">
                         <div className="font-semibold">
-                          {clock(leg.departAt) ?? "–"} {leg.from.name} → {clock(leg.arriveAt) ?? "–"} {leg.to.name}
+                          {clock(leg.departAt) ? `${clock(leg.departAt)} ` : ""}
+                          {leg.from.name} → {clock(leg.arriveAt) ? `${clock(leg.arriveAt)} ` : ""}
+                          {leg.to.name}
                         </div>
                         <div className="text-xs text-ink-soft">
                           {[MODE[leg.mode] ?? leg.mode, [leg.operator, leg.number].filter(Boolean).join(" "), legDuration(leg.departAt, leg.arriveAt), `to ${cityName}`]
@@ -221,6 +223,11 @@ function Today({ tripId }: { tripId: string }) {
               <Link href={`/trips/${tripId}/itinerary`}>
                 <Button size="sm" variant="ghost">
                   Whole itinerary
+                </Button>
+              </Link>
+              <Link href={`/trips/${tripId}/print`}>
+                <Button size="sm" variant="ghost">
+                  Trip on paper
                 </Button>
               </Link>
               {current ? (

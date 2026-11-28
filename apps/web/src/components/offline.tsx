@@ -34,7 +34,7 @@ export function OfflineBanner() {
   if (online && !waiting && !savedCopy) return null;
   const changes = waiting ? `${waiting} change${waiting === 1 ? "" : "s"} will save when the connection is back; keep this tab open.` : "";
   return (
-    <div className="sticky top-0 z-30 flex items-center justify-center gap-2 bg-warn px-4 py-1.5 text-center text-xs font-medium text-white" role="status" aria-live="polite" data-testid="offline-banner">
+    <div className="sticky top-0 z-30 flex items-center justify-center gap-2 bg-warn px-4 py-1.5 text-center text-xs font-medium text-white print:hidden" role="status" aria-live="polite" data-testid="offline-banner">
       {online && !savedCopy
         ? `Reconnecting… ${waiting} change${waiting === 1 ? "" : "s"} waiting to save.`
         : `${online ? "Can't reach Trippr right now." : "You're offline."} Showing what this device saved. ${changes || "New expenses are kept here and sent later."}`}
