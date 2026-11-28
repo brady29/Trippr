@@ -142,7 +142,8 @@ at the bottom of this page.
 only what hasn't gone out before: free cancellation ending (7, 3 and 1 days
 before, and on the day), the countdown (90, 60, 30, 14, 7, 3 and 1 days out,
 with the top things still to book), fares that fell under their previous low,
-and money still owed 1, 7 and 21 days after the trip. A quiet day sends
+a morning brief on each day of the trip (today's tickets, tonight's hotel, the
+plans), and money still owed 1, 7 and 21 days after the trip. A quiet day sends
 nothing. Sent reminders are recorded as `ReminderSent` nodes, so a re-run the
 same day sends nothing new, and a failed day is retried the next.
 

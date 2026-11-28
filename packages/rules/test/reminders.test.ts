@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { NextToBookItem } from "../src/next-to-book";
-import { buildReminders, digestText, reminderKeyExpired, unsent } from "../src/reminders";
+import { buildReminders, dayBrief, digestText, reminderKeyExpired, unsent } from "../src/reminders";
 
 const deadline = (date: string): NextToBookItem => ({
   kind: "deadline",
@@ -65,5 +65,44 @@ describe("buildReminders", () => {
     expect(text).toContain("• 30 days to go");
     expect(text.endsWith("https://example.test/trips/asia-2027")).toBe(true);
     expect(reminderKeyExpired("2027-01-01T00:00:00Z", "2027-06-01")).toBe(true);
+  });
+});
+
+describe("morning brief during the trip", () => {
+  const day = {
+    index: 5,
+    date: "2027-05-14",
+    stopId: "s2",
+    cityCode: "OSA",
+    cityName: "Osaka",
+    tz: "Asia/Tokyo",
+    stopDay: 1,
+    kind: "travel",
+    stay: { name: "Namba Hotel", status: "chosen" },
+    legs: [{ id: "l2", stopId: "s2", mode: "hsr", from: { name: "Tokyo Station" }, to: { name: "Shin-Osaka" }, operator: "JR", number: "Nozomi 21", departAt: "2027-05-14T09:00+09:00", arriveAt: "2027-05-14T11:30+09:00", status: "booked" }],
+    items: [
+      { activityId: "a2", stopId: "s2", stopDay: 1, title: "Dotonbori", startTime: "19:00", durationMin: null, conflicts: [] },
+      { activityId: "a1", stopId: "s2", stopDay: 1, title: "Osaka Castle", startTime: "14:00", durationMin: null, conflicts: [] },
+    ],
+  } as unknown as Parameters<typeof dayBrief>[0];
+
+  it("says today's tickets, tonight's hotel and the plans in time order", () => {
+    const r = dayBrief(day, 40)!;
+    expect(r).toMatchObject({ key: "today:2027-05-14", kind: "today", title: "Today in Osaka: day 5 of 40" });
+    expect(r.lines).toEqual([
+      "09:00 → 11:30 Tokyo Station to Shin-Osaka (JR Nozomi 21)",
+      "Tonight: Namba Hotel (not booked yet)",
+      "Planned: 14:00 Osaka Castle, 19:00 Dotonbori",
+    ]);
+  });
+
+  it("is part of the day's reminders only on that day", () => {
+    const on = buildReminders({ today: "2027-05-14", startDate: "2027-05-10", endDate: "2027-06-19", nextToBook: [], days: [day] });
+    expect(on.map((r) => r.kind)).toEqual(["today"]);
+    expect(buildReminders({ today: "2027-05-15", startDate: "2027-05-10", endDate: "2027-06-19", nextToBook: [], days: [day] })).toEqual([]);
+  });
+
+  it("stays quiet on a day with nothing at all", () => {
+    expect(dayBrief({ ...day, legs: [], items: [], stay: null, cityName: null } as never, 40)).toBeNull();
   });
 });

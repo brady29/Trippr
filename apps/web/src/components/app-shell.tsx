@@ -288,6 +288,7 @@ function TripLinks({ tripId, routeId, path, open }: { tripId: string; routeId?: 
     <nav aria-label="Trip" className="grid gap-2">
       <Group label="Plan" open={open}>
         <NavItem href={base} icon={HomeIcon} label="Overview" active={path === base} open={open} />
+        <NavItem href={`${base}/today`} icon={SunIcon} label="Today" active={at("today")} open={open} />
         <NavItem
           href={route ? routeHref(tripId, route.id) : base}
           icon={RouteIcon}

@@ -1,5 +1,5 @@
 import { ruleHome, ruleStops } from "@trippr/contracts";
-import { addDays, buildReminders, digestText, formatMoney, nextToBook, unsent, type PriceDropNotice, type Reminder } from "@trippr/rules";
+import { addDays, buildItinerary, buildReminders, digestText, formatMoney, nextToBook, unsent, type PriceDropNotice, type Reminder } from "@trippr/rules";
 import type { Repositories } from "../../repositories";
 import type { ReminderSettings } from "../../repositories/reminders";
 import type { FlightPrices } from "../flights/service";
@@ -57,7 +57,8 @@ export async function tripReminders(deps: ReminderDeps, tripId: string, today: s
     settleUp = ledger.settleUp.map((t) => `${name.get(t.from)} pays ${name.get(t.to)} ${formatMoney(t.cents, ledger.currency)}`);
   }
 
-  const reminders = buildReminders({ today, startDate: view.trip.startDate, endDate: view.checks.returnDate, nextToBook: toBook, priceDrops, settleUp });
+  const days = buildItinerary(view.stops).days;
+  const reminders = buildReminders({ today, startDate: view.trip.startDate, endDate: view.checks.returnDate, nextToBook: toBook, priceDrops, settleUp, days });
   return { settings, reminders, sentKeys };
 }
 

@@ -7,7 +7,7 @@ import { Button, Panel } from "./ui";
 /** The pages worth having on a phone with no signal: where to be, what's booked, who owes what. */
 export function offlinePages(tripId: string, currentRouteId: string | null): string[] {
   const base = `/trips/${tripId}`;
-  return [base, ...(currentRouteId ? [`${base}/routes/${currentRouteId}`] : []), `${base}/itinerary`, `${base}/bookings`, `${base}/expenses`];
+  return [base, `${base}/today`, ...(currentRouteId ? [`${base}/routes/${currentRouteId}`] : []), `${base}/itinerary`, `${base}/bookings`, `${base}/expenses`];
 }
 
 const when = (at: number) => new Date(at).toLocaleString("en-CA", { dateStyle: "medium", timeStyle: "short" });
@@ -36,7 +36,7 @@ export function SaveOffline({ tripId, currentRouteId }: { tripId: string; curren
     <Panel title="Offline">
       <div className="space-y-2 text-sm" data-testid="save-offline">
         <p className="text-ink-soft">
-          Keep the itinerary, bookings and expenses on this device for when there&apos;s no signal. New expenses made offline are sent later.
+          Keep today&apos;s plan, the itinerary, bookings and expenses on this device for when there&apos;s no signal. New expenses made offline are sent later.
         </p>
         {savedAt ? (
           <p className="text-xs text-ok" data-testid="saved-at">

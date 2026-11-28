@@ -103,4 +103,11 @@ Nothing is broken without these, but the new jobs only run once they exist. Comm
 
 ## Further work after the ten
 
-(Added as it lands.)
+**11. Today.** `/trips/:id/today` (Plan → Today in the menu): the current route's day as the group lives it. Before
+the trip it shows day 1 with a countdown; after, the last day with a link to settle up. Tonight's hotel (check in or
+out today, map link, hotel page), today's tickets with times, duration, operator and number, and the booking
+reference and seat for editors (from the Bookings answer, so it's in the offline copy too), the plans in time
+order with map links, and tomorrow at a glance. Step day by day with ← and →. It's one of the pages "Save for
+offline" keeps. The daily reminders gained a **morning brief** on each day of the trip with the same facts.
+Unit tests (`lib/today.test.ts`, `rules` reminders), API and e2e tests, and the accessibility and phone-width
+checks for Today and Expenses.

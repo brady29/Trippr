@@ -24,6 +24,8 @@ const PAGES = [
   ["swipe", "/trips/asia-2027/swipe", '[data-testid="swipe-deck"]'],
   ["compare", "/trips/asia-2027/compare?a=route-main&b=route-with-shanghai", '[data-testid="compare-budget"]'],
   ["bookings", "/trips/asia-2027/bookings", '[data-testid="booking-progress"]'],
+  ["today", "/trips/asia-2027/today", '[data-testid="today-tonight"]'],
+  ["expenses", "/trips/asia-2027/expenses", '[data-testid="balances-section"]'],
   ["my trips", "/", '[data-testid="trip-row"]'],
 ] as const;
 

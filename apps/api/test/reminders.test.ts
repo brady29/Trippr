@@ -101,3 +101,14 @@ describe("daily reminders", () => {
     expect(html).toContain('href="https://x.test/trips/a"');
   });
 });
+
+describe("morning brief", () => {
+  it("sends today's plan during the trip", async () => {
+    const first = view.stops[0]!;
+    const res = await runReminders(deps, { today: first.arrive, log });
+    expect(res.digests).toBe(1);
+    const text = sentTelegram.at(-1)!.text;
+    expect(text).toContain(`Today in ${first.city.name}: day`);
+    expect(text).toContain("Tonight:");
+  });
+});

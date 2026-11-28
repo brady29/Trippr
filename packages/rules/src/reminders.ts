@@ -1,4 +1,5 @@
 import { addDays, daysBetween, shortDate } from "./dates";
+import type { ItineraryDay } from "./itinerary";
 import type { NextToBookItem } from "./next-to-book";
 
 /**
@@ -12,9 +13,11 @@ import type { NextToBookItem } from "./next-to-book";
  *    top things still to book.
  *  - A fare that fell well under its previous low.
  *  - Money still owed between people, 1, 7 and 21 days after the trip ends.
+ *  - During the trip, a morning brief: today's tickets, tonight's hotel and
+ *    what's planned.
  */
 
-export type ReminderKind = "deadline" | "countdown" | "price" | "settle";
+export type ReminderKind = "deadline" | "countdown" | "price" | "settle" | "today";
 
 export interface Reminder {
   key: string;
@@ -45,6 +48,32 @@ export interface ReminderInput {
   priceDrops?: readonly PriceDropNotice[];
   /** "Cy pays Ana 130.00 CAD" lines; empty when everyone is square. */
   settleUp?: readonly string[];
+  /** The current route's itinerary days, for the morning brief during the trip. */
+  days?: readonly ItineraryDay[];
+}
+
+const hhmm = (t: string | null | undefined) => (t && /T(\d{2}:\d{2})/.test(t) ? t.match(/T(\d{2}:\d{2})/)![1]! : null);
+
+/** The morning brief for one day of the trip; null on a day with nothing to say. */
+export function dayBrief(day: ItineraryDay, totalDays: number): Reminder | null {
+  const lines: string[] = [];
+  for (const l of day.legs) {
+    const when = [hhmm(l.departAt), hhmm(l.arriveAt)].filter(Boolean).join(" → ");
+    const what = [l.operator, l.number].filter(Boolean).join(" ");
+    lines.push(`${when ? `${when} ` : ""}${l.from.name} to ${l.to.name}${what ? ` (${what})` : ""}${l.status && l.status !== "booked" ? ", not booked yet" : ""}`);
+  }
+  if (day.stay) lines.push(`Tonight: ${day.stay.name}${day.stay.status !== "booked" ? " (not booked yet)" : ""}`);
+  else if (day.cityName) lines.push(`Tonight: no hotel picked in ${day.cityName} yet`);
+  const items = [...day.items].sort((a, b) => (a.startTime ?? "99").localeCompare(b.startTime ?? "99"));
+  if (items.length) lines.push(`Planned: ${items.map((i) => `${i.startTime ? `${i.startTime} ` : ""}${i.title}`).join(", ")}`);
+  if (!lines.length) return null;
+  return {
+    key: `today:${day.date}`,
+    kind: "today",
+    title: `Today${day.cityName ? ` in ${day.cityName}` : ""}: day ${day.index} of ${totalDays}`,
+    lines,
+    urgency: 70,
+  };
 }
 
 const COUNTDOWN = [90, 60, 30, 14, 7, 3, 1];
@@ -100,6 +129,12 @@ export function buildReminders(input: ReminderInput): Reminder[] {
       lines: [`About $${Math.round(d.priceCad)} for ${shortDate(d.departDate)}, down from a low of $${Math.round(d.previousLowCad)}. Cached fares are estimates; check before booking.`],
       urgency: 60,
     });
+  }
+
+  const day = input.days?.find((d) => d.date === today);
+  if (day && input.days) {
+    const brief = dayBrief(day, input.days.length);
+    if (brief) out.push(brief);
   }
 
   if (input.endDate && input.settleUp?.length) {
