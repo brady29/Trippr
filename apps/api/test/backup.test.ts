@@ -16,8 +16,24 @@ describe("backup and restore", () => {
   });
   afterAll(async () => h?.close());
 
+  it("on Neo4j (one database): exports, wipes and rebuilds the same database identically", async () => {
+    if (h.db.dialect !== "neo4j") return;
+    const backup = decodeBackup(encodeBackup(await exportGraph(h.db)));
+    const counts = backupCounts(backup);
+    expect(counts.nodes).toBeGreaterThan(50);
+    await h.db.dropAll();
+    await applySchema(h.db, readFileSync(resolve(ROOT, "db/schema/neo4j.cypher"), "utf8"));
+    await restoreGraph(h.db, backup, { batchSize: 50 });
+    expect(compareCounts(counts, await graphCounts(h.db))).toEqual([]);
+    const [left] = await h.db.query<{ n: number }>("MATCH (n:RestoreTmp) RETURN count(n) AS n");
+    expect(left?.n).toBe(0);
+    // The app still works on the restored database.
+    const route = await h.db.query<{ id: string }>("MATCH (:Trip {id: 'asia-2027'})-[:HAS_ROUTE]->(r:Route) RETURN r.id AS id");
+    expect(route.length).toBeGreaterThan(0);
+  });
+
   it("exports the seeded trip and rebuilds an identical graph from it", async () => {
-    if (h.db.dialect !== "falkordb") return; // Neo4j Community has one database; the drill needs a second graph.
+    if (h.db.dialect !== "falkordb") return; // Neo4j Community has one database: the test above covers it.
     const backup = decodeBackup(encodeBackup(await exportGraph(h.db)));
     const counts = backupCounts(backup);
     expect(counts.nodes).toBeGreaterThan(50);

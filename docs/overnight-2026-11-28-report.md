@@ -82,8 +82,9 @@ Nothing is broken without these, but the new jobs only run once they exist. Comm
 ## How it was checked
 
 - Unit tests: rules 235, contracts 31, web 99 (including 7 component tests). All pass.
-- API: 480 tests against FalkorDB 4.22.1 in Docker. All pass. **Neo4j was not run here** (Docker Hub rate-limited
-  image pulls, and the Neo4j image never came down); CI runs both when a pull request is opened.
+- API: the whole suite against FalkorDB 4.22.1 **and Neo4j 5.26** in Docker (Docker Hub rate-limited the Neo4j pull
+  for a few hours; it came down later in the run). All pass on both. Restoring a backup is tested on both: into a
+  scratch graph on FalkorDB, and into the wiped database on Neo4j (Community has one database).
 - End to end: the full Playwright suite on the production build passed 109 of 110. The one failure is the 3D globe
   test: this container's network blocks `tiles.openfreemap.org`, so the globe draws an empty canvas. It isn't
   related to these changes.
