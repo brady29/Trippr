@@ -11,3 +11,4 @@ export * from "./search";
 export * from "./stay";
 export * from "./recommend";
 export * from "./telegram";
+export * from "./expenses";

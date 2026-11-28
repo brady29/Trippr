@@ -1,0 +1,104 @@
+import { CURRENCIES, EXPENSE_CATEGORIES, type Balance, type ExpenseCategory, type Share, type SplitMode, type Transfer } from "@trippr/rules";
+import { z } from "zod";
+import { isoDate } from "./schemas";
+
+export const currencyCode = z
+  .string()
+  .trim()
+  .toUpperCase()
+  .refine((c) => c in CURRENCIES, { message: "Pick one of the listed currencies" });
+
+const personId = z.string().min(1).max(64);
+const cents = z.number().int().positive().max(1_000_000_000_00);
+
+/**
+ * How the expense is split. `equal` between the listed people; `shares` by
+ * weight (2 for a couple); `exact` amounts in the currency it was paid in,
+ * which must add up to the amount.
+ */
+export const splitBody = z.discriminatedUnion("mode", [
+  z.object({ mode: z.literal("equal"), people: z.array(personId).min(1).max(30) }),
+  z.object({ mode: z.literal("shares"), weights: z.array(z.object({ personId, weight: z.number().int().min(0).max(100) })).min(1).max(30) }),
+  z.object({ mode: z.literal("exact"), amounts: z.array(z.object({ personId, amount: z.number().int().min(0) })).min(1).max(30) }),
+]);
+export type SplitBody = z.infer<typeof splitBody>;
+
+export const expenseBody = z.object({
+  title: z.string().trim().min(1).max(100),
+  /** Minor units of `currency` (cents; whole yen, đồng, rupiah). */
+  amount: cents,
+  currency: currencyCode,
+  /** Ledger currency per one unit of `currency`; omit for the rough default (always 1 for the ledger currency). */
+  rate: z.number().positive().max(1_000_000).optional(),
+  paidBy: personId,
+  date: isoDate,
+  category: z.enum(EXPENSE_CATEGORIES).default("other"),
+  split: splitBody,
+  notes: z.string().trim().max(500).optional(),
+});
+export type ExpenseBody = z.input<typeof expenseBody>;
+
+export const expensePatchBody = expenseBody.partial().extend({ version: z.number().int().nonnegative() });
+export type ExpensePatchBody = z.input<typeof expensePatchBody>;
+
+/** Record that `from` paid `to` back: a payment, not spending. */
+export const settlementBody = z.object({
+  from: personId,
+  to: personId,
+  /** Ledger-currency minor units. */
+  amount: cents,
+  date: isoDate.optional(),
+});
+export type SettlementBody = z.infer<typeof settlementBody>;
+
+export const ledgerSettingsBody = z.object({ currency: currencyCode });
+export const guestBody = z.object({ name: z.string().trim().min(1).max(60) });
+export const mergeGuestBody = z.object({ guestId: personId, userId: personId });
+
+export interface LedgerPerson {
+  id: string;
+  name: string;
+  /** Members sign in; guests are travellers who haven't joined yet and can later be merged into their account. */
+  kind: "member" | "guest";
+}
+
+export interface ExpenseView {
+  id: string;
+  kind: "expense" | "settlement";
+  title: string;
+  amount: number;
+  currency: string;
+  rate: number;
+  /** The amount in the ledger currency. */
+  ledgerAmount: number;
+  paidBy: string;
+  date: string;
+  category: ExpenseCategory;
+  splitMode: SplitMode;
+  /** The split as it was asked for (null for expenses recorded before it was kept). */
+  split: SplitBody | null;
+  /** Ledger-currency shares; for a settlement, the person paid back. */
+  shares: Share[];
+  notes: string | null;
+  createdBy: string;
+  createdAt: string;
+  updatedAt: string;
+  version: number;
+}
+
+export interface LedgerView {
+  tripId: string;
+  currency: string;
+  people: LedgerPerson[];
+  expenses: ExpenseView[];
+  balances: Balance[];
+  settleUp: Transfer[];
+  totals: {
+    /** Spending only (payments between people are not spending). */
+    spent: number;
+    byCategory: { category: ExpenseCategory; amount: number }[];
+    /** Each person's share of the spending. */
+    byPerson: { personId: string; amount: number }[];
+  };
+  canEdit: boolean;
+}

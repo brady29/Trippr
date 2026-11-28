@@ -59,3 +59,6 @@ CREATE INDEX FOR (n:Activity) ON (n.bestTime);
 // as catalogue Hotel nodes ((:Hotel {catalogue: true})-[:IN]->(:Area), -[:FROM_SOURCE]->(:DataSource)).
 GRAPH.CONSTRAINT CREATE UNIQUE NODE StayMarket PROPERTIES 1 id;
 GRAPH.CONSTRAINT CREATE UNIQUE NODE StayLoad PROPERTIES 1 id;
+
+// Shared expenses: (:Expense)-[:FOR]->(:Trip); shares are a JSON string. Settlements are Expense {kind: "settlement"}.
+GRAPH.CONSTRAINT CREATE UNIQUE NODE Expense PROPERTIES 1 id;

@@ -11,7 +11,7 @@ export interface Present {
   name: string;
 }
 
-type Change = ({ kind: "route"; routeId: string } | { kind: "trip" } | { kind: "activities" } | { kind: "members" } | { kind: "inbox" }) & {
+type Change = ({ kind: "route"; routeId: string } | { kind: "trip" } | { kind: "activities" } | { kind: "members" } | { kind: "inbox" } | { kind: "expenses" }) & {
   by: string;
 };
 
@@ -55,6 +55,9 @@ export function useTripLive(tripId: string | undefined): { present: Present[]; c
           break;
         case "inbox":
           void qc.invalidateQueries({ queryKey: ["inbox", tripId] });
+          break;
+        case "expenses":
+          void qc.invalidateQueries({ queryKey: ["expenses", tripId] });
           break;
         case "activities":
           void qc.invalidateQueries({ queryKey: ["library"] });

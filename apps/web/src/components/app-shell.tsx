@@ -33,6 +33,7 @@ import {
   SuitcaseIcon,
   SunIcon,
   TicketIcon,
+  WalletIcon,
 } from "./icons";
 
 // The Ask panel (and its streaming code) loads only when someone opens it.
@@ -303,6 +304,7 @@ function TripLinks({ tripId, routeId, path, open }: { tripId: string; routeId?: 
       </Group>
       <Group label="Book" open={open}>
         <NavItem href={`${base}/bookings`} icon={TicketIcon} label="Bookings" active={at("bookings")} open={open} />
+        <NavItem href={`${base}/expenses`} icon={WalletIcon} label="Expenses" active={at("expenses")} open={open} />
       </Group>
       <Group label="Explore" open={open}>
         <NavItem href={`${base}/compare`} icon={CompareIcon} label="Compare routes" active={at("compare")} open={open} />

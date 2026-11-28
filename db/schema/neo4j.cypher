@@ -54,3 +54,6 @@ CREATE INDEX activity_best_time IF NOT EXISTS FOR (n:Activity) ON (n.bestTime);
 // as catalogue Hotel nodes ((:Hotel {catalogue: true})-[:IN]->(:Area), -[:FROM_SOURCE]->(:DataSource)).
 CREATE CONSTRAINT stay_market_id IF NOT EXISTS FOR (n:StayMarket) REQUIRE n.id IS UNIQUE;
 CREATE CONSTRAINT stay_load_id IF NOT EXISTS FOR (n:StayLoad) REQUIRE n.id IS UNIQUE;
+
+// Shared expenses: (:Expense)-[:FOR]->(:Trip); shares are a JSON string. Settlements are Expense {kind: "settlement"}.
+CREATE CONSTRAINT expense_id IF NOT EXISTS FOR (n:Expense) REQUIRE n.id IS UNIQUE;

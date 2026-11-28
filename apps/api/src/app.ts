@@ -13,6 +13,7 @@ import { activityRoutes } from "./routes/activities";
 import { assistantRoutes } from "./routes/assistant";
 import { authRoutes } from "./routes/auth";
 import { dataRoutes } from "./routes/data";
+import { expenseRoutes } from "./routes/expenses";
 import { explorerRoutes } from "./routes/explorer";
 import { flightRoutes } from "./routes/flights";
 import { liveRoutes } from "./routes/live";
@@ -266,6 +267,7 @@ export async function buildApp({
     liveRoutes(scope, ctx);
     travelRoutes(scope, ctx);
     bookingsRoutes(scope, ctx);
+    expenseRoutes(scope, ctx);
     inboxRoutes(scope, ctx);
     telegramRoutes(scope, ctx, telegram);
     explorerRoutes(scope, ctx);
