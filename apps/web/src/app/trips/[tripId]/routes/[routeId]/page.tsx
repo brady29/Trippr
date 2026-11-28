@@ -37,7 +37,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ActivityDrawer } from "@/components/activity-drawer";
+import dynamic from "next/dynamic";
 import { AddStop } from "@/components/add-stop";
 import { ChangeBar, GuardDialog, impactParts, impactSentences, IssueStrip, nightsMessage, today, TradePanel, type Change, type Guard } from "@/components/anchors";
 import { HomeCard } from "@/components/home-card";
@@ -52,13 +52,17 @@ import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
 import { StopCard } from "@/components/stop-card";
 import { StopLegs } from "@/components/stop-legs";
 import { TravelOptions } from "@/components/travel-options";
-import { HotelDrawer, StaySummary } from "@/components/hotel-drawer";
+import { StaySummary } from "@/components/stay-summary";
 import { TripStrip } from "@/components/trip-strip";
 import { useToast } from "@/components/toast";
 import { ActionMenu, Button, ErrorNote, Tag } from "@/components/ui";
 import { api, download } from "@/lib/api";
 import { useTripFlightPrices } from "@/lib/flights";
 import { ruleHome, ruleStops, useCitySearch, useRoute, useRouteEdit, useRouteLibrary, type RouteEdit } from "@/lib/queries";
+
+// The drawers open on demand, so their code loads then rather than with the page.
+const ActivityDrawer = dynamic(() => import("@/components/activity-drawer").then((m) => m.ActivityDrawer), { ssr: false });
+const HotelDrawer = dynamic(() => import("@/components/hotel-drawer").then((m) => m.HotelDrawer), { ssr: false });
 
 function Editor({ view }: { view: RouteView }) {
   const routeId = view.route.id;

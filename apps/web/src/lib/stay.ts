@@ -4,7 +4,7 @@ import type { AreaStay, HotelSuggestionsResponse, StayCellsResponse } from "@tri
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { api } from "./api";
 import { useAuth } from "./auth";
-import { bboxParam, type Bbox } from "./stay-cells";
+import { bboxParam, type Bbox } from "./bbox";
 
 const useReady = () => useAuth().status === "signedIn";
 
