@@ -6,7 +6,7 @@ import { z } from "zod";
  * activity ideas.
  */
 
-export const INBOX_KINDS = ["leg", "stay", "activity", "unknown"] as const;
+export const INBOX_KINDS = ["leg", "stay", "activity", "expense", "unknown"] as const;
 export type InboxKind = (typeof INBOX_KINDS)[number];
 
 export const INBOX_STATUSES = ["applied", "pending", "dismissed", "failed"] as const;
@@ -95,7 +95,22 @@ export interface ActivitySuggestion {
   activityId?: string | null;
 }
 
-export type InboxSuggestion = LegSuggestion | StaySuggestion | ActivitySuggestion;
+/** A receipt or bill someone paid for the group: it becomes a shared expense, paid by the sender and split between everyone. */
+export interface ExpenseSuggestion {
+  kind: "expense";
+  title: string;
+  /** Minor units of `currency` (cents; whole yen). */
+  amount: number;
+  /** ISO 4217, as on the receipt. */
+  currency: string;
+  date: string | null;
+  category: import("@trippr/rules").ExpenseCategory;
+  note: string | null;
+  /** The expense it became, once added. */
+  expenseId?: string | null;
+}
+
+export type InboxSuggestion = LegSuggestion | StaySuggestion | ActivitySuggestion | ExpenseSuggestion;
 
 export interface InboxItem {
   id: string;

@@ -39,6 +39,7 @@ const fakeGeocoder: Geocoder = {
 const idea = (title: string, url: string | null, cityCode: string | null = "TYO"): Extracted["items"][number] => ({
   kind: "activity",
   summary: `${title} (from the inbox)`,
+  expense: null,
   leg: null,
   stay: null,
   activity: { title, cityCode, url, tags: ["view"], costCad: null, note: null },
@@ -258,6 +259,7 @@ describe("inbox link lookup", () => {
         {
           kind: "leg",
           summary: "Flight",
+          expense: null,
           stay: null,
           activity: null,
           leg: {

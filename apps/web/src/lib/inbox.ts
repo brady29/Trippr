@@ -1,4 +1,5 @@
 import type { InboxItem, InboxSuggestion } from "@trippr/contracts";
+import { EXPENSE_CATEGORY_LABEL, formatMoney } from "@trippr/rules";
 import { formatLegTime } from "./leg-time";
 
 /** The trip inbox's text, kept apart from the page so it can be tested. */
@@ -27,6 +28,8 @@ export function suggestionFacts(s: InboxSuggestion, canSeePrivate: boolean): str
       money(s.perNightCad) ? `${money(s.perNightCad)} a room a night` : null,
       canSeePrivate && s.bookingRef ? `Ref ${s.bookingRef}` : null,
     );
+  } else if (s.kind === "expense") {
+    bits.push(formatMoney(s.amount, s.currency), EXPENSE_CATEGORY_LABEL[s.category], s.date, s.note);
   } else {
     bits.push(s.tags.length ? s.tags.join(", ") : null, money(s.costCad));
   }

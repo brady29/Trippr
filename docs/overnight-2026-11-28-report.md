@@ -117,3 +117,12 @@ checks for Today and Expenses.
 expense": the Expenses form opens filled in (what it was, the group's price in CAD, the day, transport or stay)
 and, once saved, the booking shows "In the expenses". Expenses keep the booking they came from (`source`, checked
 by the API), so nothing is recorded twice by accident.
+
+**13. Receipts through the inbox.** Forward a receipt by email (text, PDF or a photo attachment), paste it, or send
+a photo to the Telegram bot, and Claude reads it into a shared expense in its own currency: paid by the sender,
+split equally between everyone, with a note saying where to change it. Photos are passed to Claude as images (up to
+three per email, 4 MB each; the largest Telegram size under 5 MB). In a Telegram group the bot can't tell which
+member sent a photo, so the expense waits in the Inbox for whoever paid to accept it; in a direct chat it's recorded
+straight away. A currency Trippr doesn't list waits for a person too. Tested with the fake reader and a fake
+Telegram (the real Claude call is the existing reader with a new section in its instructions; `pnpm eval:inbox`
+hasn't been rerun with receipts).

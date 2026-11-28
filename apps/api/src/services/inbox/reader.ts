@@ -7,7 +7,7 @@ import type { LinkPreview } from "./links";
 export const extractedSchema = z.object({
   items: z.array(
     z.object({
-      kind: z.enum(["leg", "stay", "activity"]),
+      kind: z.enum(["leg", "stay", "activity", "expense"]),
       summary: z.string(),
       leg: z
         .object({
@@ -52,6 +52,16 @@ export const extractedSchema = z.object({
           note: z.string().nullable(),
         })
         .nullable(),
+      expense: z
+        .object({
+          title: z.string(),
+          total: z.number(),
+          currency: z.string(),
+          date: z.string().nullable(),
+          category: z.enum(["food", "transport", "activities", "shopping", "fees", "other"]),
+          note: z.string().nullable(),
+        })
+        .nullable(),
     }),
   ),
 });
@@ -79,6 +89,8 @@ export interface ReaderMessage {
   links: LinkPreview[];
   /** PDF attachments (tickets, invoices) as base64. */
   pdfs: { name: string; base64: string }[];
+  /** Photos (receipts, screenshots of bookings) as base64. */
+  images?: { name: string; mediaType: "image/jpeg" | "image/png" | "image/webp" | "image/gif"; base64: string }[];
 }
 
 export interface InboxReader {
@@ -113,11 +125,17 @@ Activities
 - tags: one to three short lowercase words such as food, view, museum, nightlife, nature, shopping, temple.
 - note: one sentence on why it is worth going, drawn from the post. costCad when a price is stated.
 
+Receipts and bills
+- Things already paid for the group that are not tickets or hotel stays: meals, taxis and rides, entry tickets, tours, SIM cards, shopping, visa fees. One item per receipt or bill.
+- total: the amount paid as printed, in its own currency (do not convert). currency: its ISO 4217 code (JPY, CNY, KRW, THB, VND, HKD, CAD...). date: YYYY-MM-DD from the receipt, or null.
+- category: food, transport, activities, shopping, fees or other. title: short, like "Dinner at Ichiran" or "Taxi to Haneda".
+- A ticket or hotel booking confirmation is a leg or stay, not an expense. Photos of receipts count.
+
 Everywhere
 - City codes (fromCityCode, toCityCode, cityCode) must be codes from the city list in the trip context, or null when the place is not in it.
 - Use only what the message says, plus well-known facts needed to place it (which city an airport or landmark is in). Do not invent times, prices or references.
 - Ignore marketing, upsells, loyalty offers, footers and unrelated links.
-- summary: one short line, like "Flight AC 1 Toronto → Tokyo Haneda, May 9" or "Shibuya Sky, Tokyo (from TikTok)".
+- summary: one short line, like "Flight AC 1 Toronto → Tokyo Haneda, May 9", "Shibuya Sky, Tokyo (from TikTok)" or "Dinner at Ichiran, 6,400 JPY".
 - Return an empty list when nothing in the message belongs in the trip plan.`;
 
 function contextBlock(ctx: ReaderContext): string {
@@ -150,6 +168,12 @@ export function createClaudeReader(options: { apiKey: string; model: string }): 
             type: "document",
             title: pdf.name,
             source: { type: "base64", media_type: "application/pdf", data: pdf.base64 },
+          }),
+        ),
+        ...(message.images ?? []).map(
+          (img): Anthropic.Beta.BetaContentBlockParam => ({
+            type: "image",
+            source: { type: "base64", media_type: img.mediaType, data: img.base64 },
           }),
         ),
         { type: "text", text: `${contextBlock(ctx)}\n\nMessage:\n${messageBlock(message)}` },
@@ -219,6 +243,7 @@ export const basicReader: InboxReader = {
         summary: `${title}${city ? `, ${city.name}` : ""}${link.social ? ` (from ${link.host})` : ""}`,
         leg: null,
         stay: null,
+        expense: null,
         activity: {
           title,
           cityCode: city?.code ?? null,

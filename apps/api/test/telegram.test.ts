@@ -1,4 +1,4 @@
-import type { InboxResult, TelegramStatus } from "@trippr/contracts";
+import type { InboxResult, LedgerView, TelegramStatus } from "@trippr/contracts";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import type { Extracted, InboxReader } from "../src/services/inbox/reader";
 import { parseCommand, replyFor } from "../src/services/telegram/bot";
@@ -12,10 +12,12 @@ const BOT = "trippr_test_bot";
 /** Stands in for Claude: returns whatever the test queues next. */
 let next: Extracted = { items: [] };
 let reads = 0;
+let lastImages: unknown[] = [];
 const fakeReader: InboxReader = {
   name: "claude",
-  async read() {
+  async read(message) {
     reads++;
+    lastImages = message.images ?? [];
     return next;
   },
 };
@@ -27,6 +29,9 @@ const fakeTelegram: TelegramApi = {
     sent.push({ chatId, text });
   },
   async setWebhook() {},
+  async downloadFile(fileId) {
+    return Buffer.from(`photo ${fileId}`);
+  },
 };
 
 let h: Harness;
@@ -38,6 +43,7 @@ let updateId = 1000;
 const idea = (title: string) => ({
   kind: "activity" as const,
   summary: `${title}, Tokyo (from Instagram)`,
+  expense: null,
   leg: null,
   stay: null,
   activity: { title, cityCode: "TYO", url: "https://www.instagram.com/reel/abc/", tags: [], costCad: null, note: null },
@@ -164,6 +170,39 @@ describe("the Telegram bot", () => {
     const unlinked = await owner.api.del<TelegramStatus>(`/trips/${TRIP}/telegram/chats/88`);
     expect(unlinked.status).toBe(200);
     expect(unlinked.body.chats).toEqual([]);
+  });
+});
+
+describe("receipt photos", () => {
+  const receipt = { kind: "expense" as const, summary: "Ramen, 2,400 JPY", leg: null, stay: null, activity: null, expense: { title: "Ramen", total: 2400, currency: "JPY", date: null, category: "food" as const, note: null } };
+  const photo = (chatId: number, opts: { group?: boolean; caption?: string } = {}) => {
+    const m = message(chatId, "", opts);
+    const { text: _text, ...rest } = m.message;
+    return { ...m, message: { ...rest, ...(opts.caption ? { caption: opts.caption } : {}), photo: [{ file_id: "small", width: 90, height: 90, file_size: 1000 }, { file_id: "big", width: 1280, height: 960, file_size: 200_000 }] } };
+  };
+
+  it("reads a receipt photo in a direct chat and records the expense as paid by whoever linked it", async () => {
+    const code = (await owner.api.post<TelegramStatus>(`/trips/${TRIP}/telegram/code`)).body.code!;
+    await hook(message(-555, `/start ${code}`));
+    next = { items: [receipt] };
+    expect((await hook(photo(-555))).statusCode).toBe(200);
+    expect(lastImages).toEqual([{ name: "photo.jpg", mediaType: "image/jpeg", base64: Buffer.from("photo big").toString("base64") }]);
+    expect(lastReply(-555)).toMatch(/^Added: /);
+    const ledger = (await owner.api.get<LedgerView>(`/trips/${TRIP}/expenses`)).body;
+    expect(ledger.expenses.find((e) => e.title === "Ramen")).toMatchObject({ paidBy: owner.id, amount: 2400, currency: "JPY" });
+  });
+
+  it("in a group, needs a mention, and leaves the expense for whoever paid to accept", async () => {
+    const code = (await owner.api.post<TelegramStatus>(`/trips/${TRIP}/telegram/code`)).body.code!;
+    await hook(message(-777, `/start@${BOT} ${code}`, { group: true }));
+    const before = reads;
+    await hook(photo(-777, { group: true }));
+    expect(reads).toBe(before);
+    next = { items: [{ ...receipt, expense: { ...receipt.expense, title: "Group dinner" } }] };
+    await hook(photo(-777, { group: true, caption: `@${BOT} dinner` }));
+    const inbox = (await owner.api.get<InboxResult>(`/trips/${TRIP}/inbox`)).body;
+    const item = inbox.items.find((i) => i.summary === "Ramen, 2,400 JPY" && i.status === "pending");
+    expect(item?.note).toContain("can't tell who paid");
   });
 });
 

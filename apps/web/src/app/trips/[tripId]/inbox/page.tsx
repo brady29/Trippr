@@ -16,7 +16,7 @@ import { inboxGroups, suggestionFacts } from "@/lib/inbox";
 import { keys, useRoute, useTrip } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
 
-const KIND_LABEL: Record<InboxItem["kind"], string> = { leg: "Ticket", stay: "Hotel", activity: "Idea", unknown: "Message" };
+const KIND_LABEL: Record<InboxItem["kind"], string> = { leg: "Ticket", stay: "Hotel", activity: "Idea", expense: "Expense", unknown: "Message" };
 const STATUS: Record<InboxItem["status"], { label: string; style: string }> = {
   applied: { label: "Added", style: "bg-ok/15 text-ok" },
   pending: { label: "Waiting", style: "bg-warn/15 text-warn" },
