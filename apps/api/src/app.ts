@@ -5,7 +5,8 @@ import { createAuth, type Auth, type AuthUser } from "./auth";
 import type { Config } from "./config";
 import type { GraphClient } from "./db/graph";
 import { AppError, badRequest, forbidden, unauthorized } from "./errors";
-import { LiveHub, type LiveChange } from "./live";
+import { createRedisBus, LiveHub, type LiveBus, type LiveChange } from "./live";
+import { publicRules, RateLimiter } from "./services/rate-limit";
 import { createRepositories, type Repositories } from "./repositories";
 import { preloadQueries } from "./repositories/queries";
 import { activityRoutes } from "./routes/activities";
@@ -95,6 +96,10 @@ export interface BuildOptions {
   queryEmbedder?: QueryEmbedder | null;
   /** Overrides the Telegram Bot API (tests); the bot is on only when TELEGRAM_BOT_TOKEN and TELEGRAM_WEBHOOK_SECRET are set. */
   telegramApi?: TelegramApi;
+  /** Overrides the bus between API instances (tests); otherwise LIVE_BUS decides. */
+  liveBus?: LiveBus | null;
+  /** Overrides the clock the rate limiter uses (tests). */
+  rateLimitClock?: () => number;
 }
 
 export async function buildApp({
@@ -110,6 +115,8 @@ export async function buildApp({
   flightPrices,
   queryEmbedder,
   telegramApi,
+  liveBus,
+  rateLimitClock,
 }: BuildOptions): Promise<FastifyInstance> {
   preloadQueries(db.dialect);
   const app = Fastify({
@@ -123,11 +130,46 @@ export async function buildApp({
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
   });
 
+  // Basic hardening headers on every API answer (the API serves JSON and calendar files, never pages).
+  app.addHook("onSend", async (_req, reply) => {
+    reply.header("x-content-type-options", "nosniff");
+    reply.header("referrer-policy", "no-referrer");
+    reply.header("x-frame-options", "DENY");
+    reply.header("cross-origin-resource-policy", "cross-origin");
+    if (config.NODE_ENV === "production") reply.header("strict-transport-security", "max-age=31536000; includeSubDomains");
+  });
+
+  // Rate limits per address: a general one for everything, and stricter ones for what anyone can call unsigned.
+  const perMinute = config.RATE_LIMIT_PER_MINUTE ?? (config.NODE_ENV === "test" ? 0 : 600);
+  if (perMinute > 0) {
+    const limiter = new RateLimiter(rateLimitClock);
+    const rules = publicRules(config.RATE_LIMIT_PUBLIC_PER_MINUTE);
+    app.addHook("onRequest", async (req, reply) => {
+      const route = req.routeOptions.url ?? "";
+      if (route === "/health" || req.method === "OPTIONS") return;
+      const rule = rules.find((r) => r.matches(req.method, route));
+      const wait = limiter.take(`all:${req.ip}`, perMinute) ?? (rule ? limiter.take(`${rule.name}:${req.ip}`, rule.perMinute) : null);
+      if (wait !== null) {
+        reply.header("retry-after", String(wait));
+        throw new AppError(429, "rate_limited", `Too many requests. Try again in ${wait} second${wait === 1 ? "" : "s"}.`);
+      }
+    });
+  }
+
   const repos = createRepositories(db);
   const auth = createAuth(config);
   const knownUsers = new Map<string, number>();
-  const live = new LiveHub();
-  app.addHook("onClose", async () => live.closeAll());
+  const bus =
+    liveBus !== undefined
+      ? liveBus
+      : config.LIVE_BUS === "redis"
+        ? await createRedisBus(config.LIVE_REDIS_URL ?? config.FALKORDB_URL, app.log)
+        : null;
+  const live = new LiveHub({ bus });
+  app.addHook("onClose", async () => {
+    live.closeAll();
+    await bus?.close();
+  });
 
   // Verify the bearer token (if any) and map it to a User node.
   app.addHook("preHandler", async (req) => {
@@ -137,6 +179,7 @@ export async function buildApp({
     const seen = knownUsers.get(user.id);
     if (!seen || Date.now() - seen > 10 * 60_000) {
       await repos.users.upsert(user);
+      if (knownUsers.size > 10_000) knownUsers.clear();
       knownUsers.set(user.id, Date.now());
     }
     req.authUser = user;

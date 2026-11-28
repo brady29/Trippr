@@ -9,6 +9,20 @@ const config: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
   // The left menu's account button sits in the bottom-left corner.
   devIndicators: { position: "bottom-right" },
+  // Hardening headers on every page. No CSP yet: Clerk, MapLibre's workers and Sentry need a carefully tuned one.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self)" },
+        ],
+      },
+    ];
+  },
 };
 
 export default config;

@@ -133,6 +133,22 @@ const envSchema = z.object({
   /** A snapshot this many percent below the previous low raises a price-drop notice. */
   FLIGHT_PRICES_DROP_PCT: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().min(1).max(90).default(15)),
 
+  /**
+   * Requests per minute from one address to the API as a whole (429 above it); 0 turns the limits off.
+   * Defaults to 600, or off when NODE_ENV=test.
+   */
+  RATE_LIMIT_PER_MINUTE: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(0).optional()),
+  /** Requests per minute from one address to the sign-in shortcuts and invite links (calendar feeds get 3x, webhooks 6x). */
+  RATE_LIMIT_PUBLIC_PER_MINUTE: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(1).default(20)),
+
+  /**
+   * Shares live updates and presence between API instances over Redis pub/sub, so the API can run more than one
+   * instance. "redis" uses LIVE_REDIS_URL, or FALKORDB_URL (FalkorDB is a Redis server); "memory" (the default)
+   * keeps them in this process, which is right for one instance.
+   */
+  LIVE_BUS: z.enum(["memory", "redis"]).default("memory"),
+  LIVE_REDIS_URL: optional(z.string()),
+
   /** Comma-separated origins allowed by CORS. */
   WEB_ORIGIN: z.string().default("http://localhost:3000"),
   /** Base URL of the web app, used to build invite links. */
