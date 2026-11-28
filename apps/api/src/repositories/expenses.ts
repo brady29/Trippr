@@ -22,6 +22,8 @@ export interface ExpenseProps {
   shares: string;
   notes: string | null;
   source: string | null;
+  /** The id a device gave an expense it queued offline, so a resend isn't saved twice. */
+  clientRef?: string | null;
   createdBy: string;
   createdAt: string;
   updatedAt: string;
@@ -94,6 +96,12 @@ export function expensesRepository(db: GraphClient) {
     async get(id: string): Promise<{ expense: ExpenseView; tripId: string } | null> {
       const [row] = await db.query<{ e: Record<string, unknown>; tripId: string }>(q("expenses/get"), { id }, read);
       return row ? { expense: toExpenseView(row.e), tripId: String(row.tripId) } : null;
+    },
+    /** The expense a device already sent under `clientRef`, if any. */
+    async byClientRef(tripId: string, clientRef: string): Promise<ExpenseView | null> {
+      const rows = await db.query<{ e: Record<string, unknown> }>(q("expenses/list"), { tripId }, read);
+      const hit = rows.find((r) => r.e.clientRef === clientRef);
+      return hit ? toExpenseView(hit.e) : null;
     },
     async create(tripId: string, props: ExpenseProps): Promise<ExpenseView | null> {
       const [row] = await db.query<{ e: Record<string, unknown> }>(q("expenses/create"), { tripId, props });

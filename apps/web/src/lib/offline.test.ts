@@ -9,6 +9,9 @@ vi.mock("./offline-store", () => ({
     set: async (k: string, v: unknown) => void store.set(k, structuredClone(v)),
     remove: async (k: string) => void store.delete(k),
     clear: async () => store.clear(),
+    clearExcept: async (keep: string) => {
+      for (const k of [...store.keys()]) if (!k.startsWith(keep)) store.delete(k);
+    },
   },
 }));
 
@@ -81,5 +84,16 @@ describe("outbox", () => {
     expect((await listOutbox("u1")).map((i) => i.label)).toEqual(["Offline", "Later"]);
     await discard("u1", (await listOutbox("u1"))[0]!.id);
     expect((await listOutbox("u1")).map((i) => i.label)).toEqual(["Later"]);
+  });
+});
+
+describe("signing out", () => {
+  it("forgets saved answers but keeps expenses that haven't been sent", async () => {
+    const { forgetDevice } = await import("./persist");
+    await enqueue("u1", { tripId: "t1", kind: "expense", method: "POST", path: "/x", body: {}, label: "Taxi" });
+    store.set(cacheKey("u1"), { savedAt: 1, state: { queries: [], mutations: [] } });
+    await forgetDevice();
+    expect(store.has(cacheKey("u1"))).toBe(false);
+    expect((await listOutbox("u1")).map((i) => i.label)).toEqual(["Taxi"]);
   });
 });

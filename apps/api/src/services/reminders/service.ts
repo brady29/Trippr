@@ -80,6 +80,23 @@ export interface RunResult {
 
 type Log = { info(obj: unknown, msg?: string): void; warn(obj: unknown, msg?: string): void };
 
+/** Telegram refuses messages over 4096 characters: split a long digest at line breaks. */
+export function telegramChunks(text: string, max = 4000): string[] {
+  const parts: string[] = [];
+  let current = "";
+  for (const line of text.split("\n")) {
+    const piece = line.length > max ? line.slice(0, max - 1) + "…" : line;
+    if (current && current.length + 1 + piece.length > max) {
+      parts.push(current);
+      current = piece;
+    } else {
+      current = current ? `${current}\n${piece}` : piece;
+    }
+  }
+  if (current) parts.push(current);
+  return parts;
+}
+
 /**
  * The daily job: for each trip, send what hasn't been sent to its linked
  * Telegram chats and to members who asked for email, then remember the keys.
@@ -109,7 +126,7 @@ export async function runReminders(deps: ReminderDeps, options: { today: string;
       let delivered = 0;
       for (const chat of chats) {
         try {
-          await deps.telegram!.sendMessage(chat.chatId, text);
+          for (const part of telegramChunks(text)) await deps.telegram!.sendMessage(chat.chatId, part);
           delivered++;
           result.telegramSent++;
         } catch (error) {

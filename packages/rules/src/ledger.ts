@@ -107,14 +107,16 @@ export function splitByWeights(total: number, weights: readonly { personId: stri
   return shares.map(({ personId, cents }) => ({ personId, cents }));
 }
 
-/** Exact amounts must add up to the total (within one cent per person, which is put on the first person). */
+/** Exact amounts must add up to the total (within one cent per person, which is put on the largest share). */
 export function splitExact(total: number, amounts: readonly Share[]): Share[] {
   const live = amounts.filter((a) => a.cents > 0);
   if (!live.length) throw new Error("Split the expense between at least one person");
   const sum = live.reduce((s, a) => s + a.cents, 0);
   if (Math.abs(sum - total) > live.length) throw new Error("The amounts don't add up to the total");
   const shares = live.map((a) => ({ ...a }));
-  shares[0]!.cents += total - sum;
+  // The rounding gap goes on the largest share, so no share can go below zero.
+  const largest = shares.reduce((best, s, i) => (s.cents > shares[best]!.cents ? i : best), 0);
+  shares[largest]!.cents += total - sum;
   return shares;
 }
 

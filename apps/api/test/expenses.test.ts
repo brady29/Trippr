@@ -148,6 +148,16 @@ describe("shared expenses", () => {
     await ana.api.del(`/expenses/${res.body.id}`);
   });
 
+  it("saves an expense sent twice from an offline queue only once", async () => {
+    const body = { title: "Queued taxi", amount: 1500, currency: "CAD", paidBy: ana.id, date: "2027-05-12", split: { mode: "equal", people: [ana.id] }, clientRef: "obabc12345" };
+    const first = await ana.api.post<ExpenseView>(`/trips/${TRIP}/expenses`, body);
+    const again = await ana.api.post<ExpenseView>(`/trips/${TRIP}/expenses`, body);
+    expect(first.status).toBe(201);
+    expect(again.body.id).toBe(first.body.id);
+    expect((await ledger()).expenses.filter((e) => e.title === "Queued taxi")).toHaveLength(1);
+    await ana.api.del(`/expenses/${first.body.id}`);
+  });
+
   it("only lets editors change the ledger, and keeps strangers out", async () => {
     const body = { title: "x", amount: 1000, currency: "CAD", paidBy: viewer.id, date: "2027-05-04", split: { mode: "equal", people: [viewer.id] } };
     expect((await viewer.api.post(`/trips/${TRIP}/expenses`, body)).status).toBe(403);
@@ -194,6 +204,11 @@ describe("shared expenses", () => {
     expect(csv.headers["content-type"]).toMatch(/text\/csv/);
     expect(csv.text.split("\n")[0]).toMatch(/^Date,Type,Title,Category,Amount,Currency,Rate,Amount \(CAD\),Paid by/);
     expect(csv.text).toContain("Izakaya dinner");
+    // A title a spreadsheet would run as a formula is written as text.
+    const evil = await ana.api.post<ExpenseView>(`/trips/${TRIP}/expenses`, { title: "=HYPERLINK(1)", amount: 100, currency: "CAD", paidBy: ana.id, date: "2027-05-12", split: { mode: "equal", people: [ana.id] } });
+    const csv2 = await ana.api.get(`/trips/${TRIP}/expenses.csv`);
+    expect(csv2.text).toContain("'=HYPERLINK(1)");
+    await ana.api.del(`/expenses/${evil.body.id}`);
     expect((await ana.api.put(`/trips/${TRIP}/ledger`, { currency: "USD" })).status).toBe(400);
     expect((await ana.api.put(`/trips/${TRIP}/ledger`, { currency: "CAD" })).status).toBe(200);
   });

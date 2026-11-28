@@ -96,6 +96,15 @@ export function AuthProvider({ children, clerkEnabled }: { children: ReactNode; 
     return () => window.removeEventListener("online", onOnline);
   }, []);
 
+  // Opened from the saved copy: as soon as any request gets an answer again (the network came back, or a VPN was
+  // turned on without the browser noticing a change), check the account again so the app leaves offline mode.
+  useEffect(() => {
+    if (!offline) return;
+    return queryClient.getQueryCache().subscribe((event) => {
+      if (event.type === "updated" && event.action.type === "success" && event.query.queryKey[0] !== "auth-config") setAttempt((n) => n + 1);
+    });
+  }, [offline, queryClient]);
+
   // Clerk loads from its own servers. Offline, or where they can't be reached, open the saved copy instead of waiting forever.
   useEffect(() => {
     if (clerk.loaded || localToken === undefined || localToken) return;
@@ -118,6 +127,7 @@ export function AuthProvider({ children, clerkEnabled }: { children: ReactNode; 
     if (localToken === undefined || !clerk.loaded) return;
     if (!localToken && !clerk.signedIn) {
       setMe(null);
+      setOffline(false);
       setStatus("signedOut");
       return;
     }
@@ -156,6 +166,7 @@ export function AuthProvider({ children, clerkEnabled }: { children: ReactNode; 
           setLocalToken(null);
         }
         setMe(null);
+        setOffline(false);
         setStatus("signedOut");
       }
     })();

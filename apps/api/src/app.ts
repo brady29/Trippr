@@ -130,7 +130,9 @@ export async function buildApp({
   preloadQueries(db.dialect);
   const app = Fastify({
     logger: logger === true ? { level: config.LOG_LEVEL } : logger,
-    trustProxy: true,
+    // Only the proxies we know about: with `true`, the left-most X-Forwarded-For entry (which the client writes) would
+    // become req.ip, and per-address rate limits could be dodged with a made-up header.
+    trustProxy: config.TRUST_PROXY_HOPS > 0 ? (_address: string, hop: number) => hop < config.TRUST_PROXY_HOPS : false,
     bodyLimit: 64 * 1024,
   });
 
@@ -157,7 +159,10 @@ export async function buildApp({
       const route = req.routeOptions.url ?? "";
       if (route === "/health" || req.method === "OPTIONS") return;
       const rule = rules.find((r) => r.matches(req.method, route));
-      const wait = limiter.take(`all:${req.ip}`, perMinute) ?? (rule ? limiter.take(`${rule.name}:${req.ip}`, rule.perMinute) : null);
+      // Calendar feeds are fetched by calendar services from a few shared addresses for all their users, so they
+      // are limited per feed (its token) rather than per address, and don't count against the address.
+      const key = rule?.keyBy === "path" ? `${rule.name}:${req.url.split("?")[0]}` : `${rule?.name}:${req.ip}`;
+      const wait = (rule?.keyBy === "path" ? null : limiter.take(`all:${req.ip}`, perMinute)) ?? (rule ? limiter.take(key, rule.perMinute) : null);
       if (wait !== null) {
         reply.header("retry-after", String(wait));
         throw new AppError(429, "rate_limited", `Too many requests. Try again in ${wait} second${wait === 1 ? "" : "s"}.`);

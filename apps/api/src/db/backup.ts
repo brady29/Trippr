@@ -156,7 +156,10 @@ export async function restoreGraph(db: GraphClient, backup: GraphBackup, options
     db.dialect === "neo4j"
       ? { create: `CREATE INDEX restore_tmp IF NOT EXISTS FOR (n:${TMP_LABEL}) ON (n.${TMP_PROP})`, drop: "DROP INDEX restore_tmp IF EXISTS" }
       : { create: `CREATE INDEX FOR (n:${TMP_LABEL}) ON (n.${TMP_PROP})`, drop: `DROP INDEX FOR (n:${TMP_LABEL}) ON (n.${TMP_PROP})` };
-  await db.query(index.create, {}, { timeoutMs: 60_000 });
+  // A restore that was killed part way leaves the index behind (FalkorDB has no IF NOT EXISTS); reuse it.
+  await db.query(index.create, {}, { timeoutMs: 60_000 }).catch((error: unknown) => {
+    if (!(error instanceof Error && /already indexed|already exists/i.test(error.message))) throw error;
+  });
   if (db.dialect === "neo4j") await db.query("CALL db.awaitIndexes(300)", {}, { timeoutMs: 310_000 });
 
   try {

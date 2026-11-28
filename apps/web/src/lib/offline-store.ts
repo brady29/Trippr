@@ -45,6 +45,11 @@ export const offlineStore = {
   get: <T>(key: string) => run<T>("readonly", (s) => s.get(key) as IDBRequest<T>),
   set: (key: string, value: unknown) => run("readwrite", (s) => s.put(value, key)).then(() => undefined),
   remove: (key: string) => run("readwrite", (s) => s.delete(key)).then(() => undefined),
-  /** Forget everything (signing out). */
+  /** Forget everything (tests). */
   clear: () => run("readwrite", (s) => s.clear()).then(() => undefined),
+  /** Forget everything except keys starting with `keep` (signing out keeps the outbox of unsent changes). */
+  async clearExcept(keep: string): Promise<void> {
+    const keys = (await run<IDBValidKey[]>("readonly", (s) => s.getAllKeys())) ?? [];
+    for (const key of keys) if (!String(key).startsWith(keep)) await run("readwrite", (s) => s.delete(key));
+  },
 };

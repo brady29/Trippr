@@ -138,6 +138,12 @@ const envSchema = z.object({
    * Defaults to 600, or off when NODE_ENV=test.
    */
   RATE_LIMIT_PER_MINUTE: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(0).optional()),
+  /**
+   * How many proxies in front of the API to trust for the client's address (X-Forwarded-For). Cloud Run has one
+   * (Google's front end), so the address it appended is the client's; anything further left was sent by the client
+   * and is ignored. 0 trusts none (the socket address).
+   */
+  TRUST_PROXY_HOPS: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(0).max(5).default(1)),
   /** Requests per minute from one address to the sign-in shortcuts and invite links (calendar feeds get 3x, webhooks 6x). */
   RATE_LIMIT_PUBLIC_PER_MINUTE: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(1).default(20)),
 

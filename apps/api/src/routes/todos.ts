@@ -97,8 +97,9 @@ export function todoRoutes(app: FastifyInstance, ctx: AppContext) {
     if (!hasRole(found.role, "editor")) throw forbidden("This needs the editor role on the trip");
     const body = ctx.parse(todoPatchBody, req.body);
     const scope = body.scope ?? found.todo.scope;
-    const assignee = body.assignee === undefined ? found.todo.assignee : body.assignee;
-    if (assignee && scope === "each") throw badRequest("An each-person to-do is for everyone; it can't be assigned");
+    // Becoming an each-person to-do drops the old assignee; asking for both at once is refused.
+    if (body.assignee && scope === "each") throw badRequest("An each-person to-do is for everyone; it can't be assigned");
+    const assignee = scope === "each" ? null : body.assignee === undefined ? found.todo.assignee : body.assignee;
     if (body.assignee) {
       const members = await repos.trips.members(found.tripId);
       if (!members.some((m) => m.id === body.assignee)) throw badRequest("Assign it to someone on the trip");

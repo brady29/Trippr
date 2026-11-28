@@ -148,3 +148,13 @@ same rates.
 current route with its tickets (times, numbers, and references and seats for editors), where you sleep and the plans,
 in plain black on white. The menu, the offline banner and the button disappear when printing, and each day stays on
 one page where it fits. It's one of the pages "Save for offline" keeps, so it can be printed from a saved copy.
+
+**Review pass.** A code review of everything above found ten issues, all fixed with regression tests: the rate
+limits could be dodged with a made-up `X-Forwarded-For` (the API now trusts only `TRUST_PROXY_HOPS` proxies, 1 on
+Cloud Run); an expense queued offline could be saved twice (two tabs flushing at once, or a lost answer: each queued
+expense now carries an id the API recognises, and tabs take a lock to send); signing out threw away unsent offline
+expenses (the outbox now survives sign-out); the spreadsheet export allowed formula injection; the offline banner
+could stay after the API came back without a network change; an exact split could give one person a negative share;
+a killed restore left an index that blocked the next; long digests broke Telegram's 4096-character limit; switching
+an assigned to-do to everyone failed; and calendar feeds were limited per address, which Google's shared fetchers
+would hit (now per feed).

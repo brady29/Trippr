@@ -90,6 +90,11 @@ export function expenseRoutes(app: FastifyInstance, ctx: AppContext) {
     const { id } = ctx.parse(idParams, req.params);
     await guards.trip(user, id, "editor");
     const body = ctx.parse(expenseBody, req.body);
+    // A device resending an expense it queued offline (its first try may have arrived): answer with the saved one.
+    if (body.clientRef) {
+      const already = await repos.expenses.byClientRef(id, body.clientRef);
+      if (already) return already;
+    }
     const { settings, ids } = await peopleOf(id);
     if (!ids.has(body.paidBy)) throw badRequest("Whoever paid has to be on this trip's ledger");
     const rates = body.currency !== settings.currency && !body.rate ? await ctx.fx.current() : undefined;
@@ -111,6 +116,7 @@ export function expenseRoutes(app: FastifyInstance, ctx: AppContext) {
       shares: JSON.stringify(fields.shares),
       notes: body.notes ?? null,
       source: body.source ?? null,
+      ...(body.clientRef ? { clientRef: body.clientRef } : {}),
       createdBy: user.id,
       createdAt: now,
       updatedAt: now,

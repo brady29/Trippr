@@ -83,9 +83,12 @@ export function startPersisting(client: QueryClient, userId: string): () => void
   };
 }
 
-/** Forget this device's saved answers and pages (signing out). */
+/**
+ * Forget this device's saved answers and pages (signing out). Expenses recorded offline and not sent yet stay in
+ * their outbox (per account), so they go out the next time that account signs in here.
+ */
 export async function forgetDevice(): Promise<void> {
-  await offlineStore.clear();
+  await offlineStore.clearExcept("outbox:");
   try {
     navigator.serviceWorker?.controller?.postMessage({ type: "trippr:clear" });
   } catch {

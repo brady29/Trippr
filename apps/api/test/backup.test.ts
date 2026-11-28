@@ -61,6 +61,12 @@ describe("backup and restore", () => {
 
       // A second restore into the same graph is refused.
       await expect(restoreGraph(scratch, backup)).rejects.toThrow(/already has/);
+      // A restore killed part way leaves its index behind; the next one reuses it instead of failing.
+      await scratch.dropAll();
+      await applySchema(scratch, readFileSync(resolve(ROOT, "db/schema/falkordb.cypher"), "utf8"));
+      await scratch.query("CREATE INDEX FOR (n:RestoreTmp) ON (n.restoreBid)");
+      await restoreGraph(scratch, backup, { batchSize: 200 });
+      expect(compareCounts(counts, await graphCounts(scratch))).toEqual([]);
     } finally {
       await scratch.dropAll();
       await scratch.close();

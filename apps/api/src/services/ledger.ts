@@ -95,7 +95,9 @@ export function buildLedger(tripId: string, currency: string, people: LedgerPers
 }
 
 const csvCell = (v: string | number) => {
-  const s = String(v);
+  // Text that a spreadsheet would run as a formula (=, +, -, @, tab, carriage return) is prefixed with a quote.
+  const raw = String(v);
+  const s = typeof v === "string" && /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 

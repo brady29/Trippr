@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createRedisBus, LiveHub, MemoryBus, type LivePresence } from "../src/live";
 import { publicRules, RateLimiter } from "../src/services/rate-limit";
+import { telegramChunks } from "../src/services/reminders/service";
 import { client, startHarness, type Harness } from "./harness";
 
 function sink() {
@@ -41,6 +42,17 @@ describe("rate limiter", () => {
     expect(find("GET", "/cal/:file")).toBe("calendar");
     expect(find("POST", "/inbound/postmark")).toBe("webhook");
     expect(find("GET", "/trips/:id")).toBeNull();
+  });
+});
+
+describe("telegram chunks", () => {
+  it("splits a long digest at line breaks under Telegram's limit", () => {
+    const text = Array.from({ length: 300 }, (_, i) => `• Reminder number ${i} with some words`).join("\n");
+    const parts = telegramChunks(text);
+    expect(parts.length).toBeGreaterThan(1);
+    expect(parts.every((p) => p.length <= 4000)).toBe(true);
+    expect(parts.join("\n")).toBe(text);
+    expect(telegramChunks("short")).toEqual(["short"]);
   });
 });
 
@@ -129,6 +141,25 @@ describe("API hardening", () => {
     expect(Number(res.headers["retry-after"])).toBeGreaterThan(0);
     // Health checks are never limited.
     expect((await anon.get("/health")).status).toBe(200);
+  });
+
+  it("ignores a made-up X-Forwarded-For: the address is the one the trusted proxy added", async () => {
+    const codes: number[] = [];
+    for (let i = 0; i < 6; i++) {
+      const res = await h.app.inject({ method: "GET", url: `/invites/spoof-${i}`, headers: { "x-forwarded-for": `10.0.0.${i}, 203.0.113.9` } });
+      codes.push(res.statusCode);
+    }
+    // All six come from 203.0.113.9 (the right-most entry), so the invite limit of 3 applies to them together.
+    expect(codes.filter((c) => c === 429).length).toBeGreaterThanOrEqual(3);
+  });
+
+  it("limits calendar feeds per feed, not per address", async () => {
+    const hit = (file: string) => h.app.inject({ method: "GET", url: `/cal/${file}`, headers: { "x-forwarded-for": "198.51.100.7" } });
+    const feed = `${"a".repeat(43)}.ics`;
+    for (let i = 0; i < 9; i++) await hit(feed);
+    expect((await hit(feed)).statusCode).toBe(429);
+    // Another feed fetched from the same (shared) address is unaffected.
+    expect((await hit(`${"b".repeat(43)}.ics`)).statusCode).not.toBe(429);
   });
 
   it("limits everything else at the general rate", async () => {

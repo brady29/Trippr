@@ -82,7 +82,13 @@ export function OfflineManager() {
       if (running || !navigator.onLine || !(await listOutbox(userId)).length) return;
       running = true;
       try {
-        const { sent, refused } = await flushOutbox(userId);
+        // One tab at a time: another tab already sending holds the lock, and this one skips this round.
+        const result =
+          typeof navigator !== "undefined" && "locks" in navigator
+            ? await navigator.locks.request("trippr-outbox", { ifAvailable: true }, (lock) => (lock ? flushOutbox(userId) : null))
+            : await flushOutbox(userId);
+        if (!result) return;
+        const { sent, refused } = result;
         if (sent.length) {
           void qc.invalidateQueries({ queryKey: ["expenses"] });
           toast(`${sent.length} expense${sent.length === 1 ? "" : "s"} recorded offline ${sent.length === 1 ? "is" : "are"} now saved`, "ok");

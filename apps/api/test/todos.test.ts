@@ -77,6 +77,10 @@ describe("trip to-dos", () => {
     const renamed = await owner.api.patch<TodoView>(`/todos/${pass.id}`, { title: "Buy the JR Pass", due: null });
     expect(renamed.body).toMatchObject({ title: "Buy the JR Pass", due: null, assignee: editor.id });
     expect((await viewer.api.del(`/todos/${pass.id}`)).status).toBe(403);
+    // Becoming an each-person to-do drops the assignee.
+    const each = await owner.api.patch<TodoView>(`/todos/${pass.id}`, { scope: "each" });
+    expect(each.status).toBe(200);
+    expect(each.body).toMatchObject({ scope: "each", assignee: null });
     const stranger = await signIn(h.app, "Todo Stranger");
     expect((await stranger.api.get(`/trips/${TRIP}/todos`)).status).toBe(404);
     expect((await stranger.api.post(`/todos/${pass.id}/check`, { done: true })).status).toBe(404);

@@ -42,6 +42,11 @@ export const expenseBody = z.object({
     .max(120)
     .regex(/^(leg|stay):[A-Za-z0-9_:-]+$/)
     .optional(),
+  /** Set by a device that queued the expense offline: sending it again returns the one already saved instead of a copy. */
+  clientRef: z
+    .string()
+    .regex(/^[A-Za-z0-9_-]{8,64}$/)
+    .optional(),
 });
 export type ExpenseBody = z.input<typeof expenseBody>;
 

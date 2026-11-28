@@ -47,6 +47,12 @@ describe("splitting", () => {
       { personId: "c", cents: 333 },
     ]);
     expect(() => splitExact(1000, [{ personId: "a", cents: 500 }])).toThrow(/add up/);
+    // The rounding gap goes on the largest share, never pushing a small one below zero.
+    expect(splitExact(100, [{ personId: "tiny", cents: 1 }, { personId: "big", cents: 100 }, { personId: "mid", cents: 1 }])).toEqual([
+      { personId: "tiny", cents: 1 },
+      { personId: "big", cents: 98 },
+      { personId: "mid", cents: 1 },
+    ]);
     expect(() => splitEqual(100, [])).toThrow();
   });
 });

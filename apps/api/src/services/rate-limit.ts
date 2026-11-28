@@ -34,6 +34,8 @@ export interface RateRule {
   perMinute: number;
   /** Fastify's route pattern (e.g. "/invites/:token") and the method. */
   matches(method: string, route: string): boolean;
+  /** "ip" (default): per client address. "path": per URL (calendar feeds, fetched from shared addresses). */
+  keyBy?: "ip" | "path";
 }
 
 /**
@@ -45,7 +47,7 @@ export function publicRules(strictPerMinute: number): RateRule[] {
   return [
     { name: "sign-in", perMinute: strictPerMinute, matches: (m, r) => m === "POST" && r.startsWith("/auth/") },
     { name: "invite", perMinute: strictPerMinute, matches: (_m, r) => r.startsWith("/invites/") },
-    { name: "calendar", perMinute: strictPerMinute * 3, matches: (_m, r) => r === "/cal/:file" },
+    { name: "calendar", perMinute: strictPerMinute * 3, keyBy: "path", matches: (_m, r) => r === "/cal/:file" },
     { name: "webhook", perMinute: strictPerMinute * 6, matches: (m, r) => m === "POST" && (r.startsWith("/inbound/") || r.startsWith("/telegram/")) },
   ];
 }

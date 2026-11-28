@@ -57,7 +57,9 @@ export function useLedgerWrite(tripId: string) {
           return await api<ExpenseView>(path, { method: "POST", body });
         } catch (error) {
           if (!isNetworkError(error) || !userId) throw error;
-          await enqueue(userId, { tripId, kind: "expense", method: "POST", path, body, label: `${body.title}, ${formatMoney(body.amount, body.currency)}` });
+          // The id lets the API recognise a resend, so a send whose answer was lost isn't saved twice.
+          const clientRef = `ob${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`;
+          await enqueue(userId, { tripId, kind: "expense", method: "POST", path, body: { ...body, clientRef }, label: `${body.title}, ${formatMoney(body.amount, body.currency)}` });
           return "queued";
         }
       },
