@@ -6,6 +6,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode, type SVGProps } from "react";
+import { navActive } from "@/lib/hubs";
 import { useAuth } from "@/lib/auth";
 import { useTripLive } from "@/lib/live";
 import { useTrip, useTrips } from "@/lib/queries";
@@ -282,7 +283,7 @@ function TripLinks({ tripId, routeId, path, open }: { tripId: string; routeId?: 
   const trip = useTrip(tripId);
   const base = `/trips/${tripId}`;
   const route = selectedRoute(trip.data?.routes, routeId);
-  const at = (seg: string) => path === `${base}/${seg}` || path.startsWith(`${base}/${seg}/`);
+  const at = (seg: string) => navActive(path, base, seg);
   return (
     <nav aria-label="Trip" className="grid gap-2">
       <Group label="Plan" open={open}>
