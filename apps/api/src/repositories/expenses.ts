@@ -21,6 +21,7 @@ export interface ExpenseProps {
   split: string;
   shares: string;
   notes: string | null;
+  source: string | null;
   createdBy: string;
   createdAt: string;
   updatedAt: string;
@@ -68,6 +69,7 @@ export function toExpenseView(p: Record<string, unknown>): ExpenseView {
     split: parseSplit(p.split),
     shares: parseShares(p.shares),
     notes: p.notes == null || p.notes === "" ? null : String(p.notes),
+    source: p.source == null || p.source === "" ? null : String(p.source),
     createdBy: String(p.createdBy ?? ""),
     createdAt: String(p.createdAt ?? ""),
     updatedAt: String(p.updatedAt ?? p.createdAt ?? ""),

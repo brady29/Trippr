@@ -76,3 +76,29 @@ test("the bookings page shows today's reminders and where they go", async ({ pag
   await expect(card).toContainText("isn't set up on this server");
   await expect(card.getByTestId("reminders-email")).toBeDisabled();
 });
+
+test("a booked ticket is recorded as an expense in one go, and then says so", async ({ page, request }) => {
+  const headers = auth();
+  const view = await (await request.get(`${E2E_API_URL}/trips/${tripId}`, { headers })).json();
+  const routeId = view.routes[0].id as string;
+  let route = await (await request.get(`${E2E_API_URL}/routes/${routeId}`, { headers })).json();
+  route = await (await request.post(`${E2E_API_URL}/routes/${routeId}/stops`, { headers, data: { cityCode: "SIA", nights: 2, version: route.route.version } })).json();
+  const sia = route.stops.find((s: { city: { code: string } }) => s.city.code === "SIA");
+  const leg = await request.post(`${E2E_API_URL}/stops/${sia.id}/legs`, {
+    headers,
+    data: { mode: "hsr", from: { kind: "station", id: "stn-beijing-west" }, to: { kind: "station", id: "stn-xian-north" }, number: "G87", departAt: `${sia.arrive}T08:00+08:00`, priceCad: 110, status: "booked", version: route.route.version },
+  });
+  expect(leg.ok(), await leg.text()).toBeTruthy();
+
+  await page.goto(`/trips/${tripId}/bookings`);
+  await page.getByTestId("booking-to-expense").first().click();
+  const form = page.getByTestId("expense-form");
+  await expect(form.getByLabel("What was it?")).toHaveValue(/G87/);
+  await expect(form.getByLabel("Amount")).toHaveValue("220.00");
+  await form.getByTestId("save-expense").click();
+  await expect(form).toBeHidden();
+  await expect(page.getByTestId("expense").filter({ hasText: "G87" })).toBeVisible();
+
+  await page.goto(`/trips/${tripId}/bookings`);
+  await expect(page.getByTestId("booking-expensed").first()).toBeVisible();
+});

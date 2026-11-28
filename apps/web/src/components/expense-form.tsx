@@ -22,6 +22,7 @@ export function ExpenseForm({
   view,
   me,
   expense,
+  initial,
   busy,
   error,
   onSave,
@@ -32,6 +33,8 @@ export function ExpenseForm({
   me: string | undefined;
   /** Editing this expense; a new one otherwise. */
   expense?: ExpenseView;
+  /** For a new expense: what to start from (a booking). */
+  initial?: Parameters<typeof newDraft>[3];
   busy: boolean;
   error: string | null;
   onSave: (body: NonNullable<ReturnType<typeof checkDraft>["body"]>) => void;
@@ -41,7 +44,7 @@ export function ExpenseForm({
   const panel = useRef<HTMLFormElement>(null);
   const first = useRef<HTMLInputElement>(null);
   useDialogFocus(panel, onClose, first);
-  const [d, setD] = useState<ExpenseDraft>(() => (expense ? draftFrom(expense, view) : newDraft(view, me, new Date().toISOString().slice(0, 10))));
+  const [d, setD] = useState<ExpenseDraft>(() => (expense ? draftFrom(expense, view) : newDraft(view, me, new Date().toISOString().slice(0, 10), initial)));
   const [tried, setTried] = useState(false);
   const set = <K extends keyof ExpenseDraft>(key: K, value: ExpenseDraft[K]) => setD((x) => ({ ...x, [key]: value }));
   const check = checkDraft(d, view.currency);

@@ -138,6 +138,16 @@ describe("shared expenses", () => {
     expect(thb.body.rate).toBeGreaterThan(0);
   });
 
+  it("remembers which booking an expense came from, and refuses anything else there", async () => {
+    const base = { title: "Train", amount: 6600, currency: "CAD", paidBy: ana.id, date: "2027-05-14", category: "transport", split: { mode: "equal", people: [ana.id] } };
+    const res = await ana.api.post<ExpenseView>(`/trips/${TRIP}/expenses`, { ...base, source: "leg:lg_123" });
+    expect(res.status).toBe(201);
+    expect(res.body.source).toBe("leg:lg_123");
+    expect((await ana.api.post(`/trips/${TRIP}/expenses`, { ...base, source: "javascript:alert(1)" })).status).toBe(400);
+    expect((await ledger()).expenses.find((e) => e.id === res.body.id)?.source).toBe("leg:lg_123");
+    await ana.api.del(`/expenses/${res.body.id}`);
+  });
+
   it("only lets editors change the ledger, and keeps strangers out", async () => {
     const body = { title: "x", amount: 1000, currency: "CAD", paidBy: viewer.id, date: "2027-05-04", split: { mode: "equal", people: [viewer.id] } };
     expect((await viewer.api.post(`/trips/${TRIP}/expenses`, body)).status).toBe(403);

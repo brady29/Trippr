@@ -2,15 +2,15 @@
 
 import type { ExpenseView, LedgerView } from "@trippr/contracts";
 import { CURRENCIES, EXPENSE_CATEGORY_LABEL, dayDate, formatMoney } from "@trippr/rules";
-import { useParams } from "next/navigation";
-import { useMemo, useState, type ReactNode } from "react";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
 import { ExpenseForm } from "@/components/expense-form";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
 import { useToast } from "@/components/toast";
 import { Button, ErrorNote, Input, Select, Spinner } from "@/components/ui";
 import { download } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
-import { useLedger, useLedgerWrite } from "@/lib/expenses";
+import { initialFromParams, useLedger, useLedgerWrite } from "@/lib/expenses";
 import { discard, useOutbox } from "@/lib/outbox";
 import { useTrip } from "@/lib/queries";
 
@@ -202,6 +202,17 @@ function Expenses({ tripId }: { tripId: string }) {
   const view = q.data;
   const [editing, setEditing] = useState<ExpenseView | "new" | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
+  // Opened from a booking ("Record as expense"): the form starts filled in; the address is cleaned up after.
+  const params = useSearchParams();
+  const router = useRouter();
+  const [initial, setInitial] = useState<ReturnType<typeof initialFromParams>>(null);
+  useEffect(() => {
+    const fromBooking = initialFromParams(new URLSearchParams(params.toString()));
+    if (!fromBooking || !view?.canEdit) return;
+    setInitial(fromBooking);
+    setEditing("new");
+    router.replace(`/trips/${tripId}/expenses`);
+  }, [params, view?.canEdit, router, tripId]);
   const waiting = useOutbox(me?.id, tripId);
   const myBalance = view?.balances.find((b) => b.personId === me?.id)?.net ?? 0;
 
@@ -214,6 +225,7 @@ function Expenses({ tripId }: { tripId: string }) {
   const close = () => {
     setEditing(null);
     setFormError(null);
+    setInitial(null);
   };
   const saving = write.create.isPending || write.update.isPending || write.remove.isPending;
 
@@ -335,6 +347,7 @@ function Expenses({ tripId }: { tripId: string }) {
           view={view}
           me={me?.id}
           expense={editing === "new" ? undefined : editing}
+          initial={editing === "new" ? (initial ?? undefined) : undefined}
           busy={saving}
           error={formError}
           onClose={close}
@@ -366,7 +379,9 @@ export default function ExpensesPage() {
   const { tripId } = useParams<{ tripId: string }>();
   return (
     <RequireAuth>
-      <Expenses tripId={tripId} />
+      <Suspense fallback={<Spinner />}>
+        <Expenses tripId={tripId} />
+      </Suspense>
     </RequireAuth>
   );
 }

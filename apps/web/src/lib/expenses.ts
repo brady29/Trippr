@@ -1,6 +1,6 @@
 "use client";
 
-import type { ExpenseBody, ExpensePatchBody, ExpenseView, LedgerPerson, LedgerView, SettlementBody, SplitBody } from "@trippr/contracts";
+import type { BookingItem, ExpenseBody, ExpensePatchBody, ExpenseView, LedgerPerson, LedgerView, SettlementBody, SplitBody } from "@trippr/contracts";
 import {
   convertMinor,
   decimalsOf,
@@ -83,9 +83,16 @@ export interface ExpenseDraft {
   /** Exact amounts (in the expense's currency), by person. */
   exact: Record<string, string>;
   notes: string;
+  /** Set when the expense comes from a booking ("leg:…" or "stay:…"). */
+  source?: string;
 }
 
-export function newDraft(view: Pick<LedgerView, "people" | "currency">, me: string | undefined, today: string): ExpenseDraft {
+export function newDraft(
+  view: Pick<LedgerView, "people" | "currency">,
+  me: string | undefined,
+  today: string,
+  initial: Partial<Pick<ExpenseDraft, "title" | "amount" | "currency" | "category" | "date" | "source" | "notes">> = {},
+): ExpenseDraft {
   const everyone = view.people.map((p) => p.id);
   return {
     title: "",
@@ -100,6 +107,7 @@ export function newDraft(view: Pick<LedgerView, "people" | "currency">, me: stri
     weights: Object.fromEntries(everyone.map((id) => [id, "1"])),
     exact: {},
     notes: "",
+    ...initial,
   };
 }
 
@@ -125,6 +133,7 @@ export function draftFrom(e: ExpenseView, view: Pick<LedgerView, "people" | "cur
     ),
     exact: split?.mode === "exact" ? Object.fromEntries(split.amounts.map((a) => [a.personId, minorText(a.amount, e.currency)])) : {},
     notes: e.notes ?? "",
+    ...(e.source ? { source: e.source } : {}),
   };
 }
 
@@ -196,10 +205,51 @@ export function checkDraft(d: ExpenseDraft, ledgerCurrency: string): DraftCheck 
       category: d.category,
       split,
       ...(d.notes.trim() ? { notes: d.notes.trim() } : {}),
+      ...(d.source ? { source: d.source } : {}),
     },
     preview,
     ledgerAmount,
     rate,
     problem: null,
+  };
+}
+
+/** The expense a booking stands for: "leg:<id>" or "stay:<stop>:<hotel>", so it's only recorded once. */
+export const bookingSource = (b: BookingItem) => (b.kind === "leg" ? `leg:${b.id}` : `stay:${b.stopId}:${b.hotelId}`);
+
+const MODE_NAME: Record<string, string> = { flight: "Flight", hsr: "Train", train: "Train", maglev: "Maglev", road: "Bus", boat: "Ferry" };
+
+/**
+ * The Expenses page with the form open and filled in from a booking: what it was, the group's price in CAD (the
+ * bookings are priced in CAD), the day, and where it came from.
+ */
+export function bookingExpenseHref(tripId: string, b: BookingItem): string {
+  const title =
+    b.kind === "leg"
+      ? `${MODE_NAME[b.mode] ?? "Ticket"} ${b.from.name} to ${b.to.name}${b.number ? ` (${b.number})` : ""}`
+      : `${b.hotelName}, ${b.nights} night${b.nights === 1 ? "" : "s"}`;
+  const params = new URLSearchParams({
+    add: "1",
+    title: title.slice(0, 100),
+    category: b.kind === "leg" ? "transport" : "stay",
+    date: b.date,
+    currency: "CAD",
+    source: bookingSource(b),
+  });
+  if (b.groupCad != null) params.set("amount", (Math.round(b.groupCad * 100) / 100).toFixed(2));
+  return `/trips/${tripId}/expenses?${params.toString()}`;
+}
+
+/** The form's starting point from the Expenses page's address (see bookingExpenseHref). */
+export function initialFromParams(params: URLSearchParams): Parameters<typeof newDraft>[3] | null {
+  if (params.get("add") !== "1") return null;
+  const category = params.get("category");
+  return {
+    title: params.get("title") ?? "",
+    amount: params.get("amount") ?? "",
+    ...(params.get("currency") ? { currency: params.get("currency")! } : {}),
+    ...(category && ["food", "stay", "transport", "activities", "shopping", "fees", "other"].includes(category) ? { category: category as ExpenseCategory } : {}),
+    ...(params.get("date") ? { date: params.get("date")! } : {}),
+    ...(params.get("source") ? { source: params.get("source")! } : {}),
   };
 }

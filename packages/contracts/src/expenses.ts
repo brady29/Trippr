@@ -35,6 +35,13 @@ export const expenseBody = z.object({
   category: z.enum(EXPENSE_CATEGORIES).default("other"),
   split: splitBody,
   notes: z.string().trim().max(500).optional(),
+  /** What it was recorded from, e.g. "leg:lg_123" or "stay:st_1:ht_2", so the booking can show it's in the expenses. */
+  source: z
+    .string()
+    .trim()
+    .max(120)
+    .regex(/^(leg|stay):[A-Za-z0-9_:-]+$/)
+    .optional(),
 });
 export type ExpenseBody = z.input<typeof expenseBody>;
 
@@ -80,6 +87,8 @@ export interface ExpenseView {
   /** Ledger-currency shares; for a settlement, the person paid back. */
   shares: Share[];
   notes: string | null;
+  /** What it was recorded from ("leg:…" or "stay:…"), when it came from a booking. */
+  source: string | null;
   createdBy: string;
   createdAt: string;
   updatedAt: string;

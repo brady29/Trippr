@@ -111,3 +111,8 @@ order with map links, and tomorrow at a glance. Step day by day with ← and →
 offline" keeps. The daily reminders gained a **morning brief** on each day of the trip with the same facts.
 Unit tests (`lib/today.test.ts`, `rules` reminders), API and e2e tests, and the accessibility and phone-width
 checks for Today and Expenses.
+
+**12. Bookings become expenses in one go.** Each booked ticket and hotel on the Bookings page has "Record as
+expense": the Expenses form opens filled in (what it was, the group's price in CAD, the day, transport or stay)
+and, once saved, the booking shows "In the expenses". Expenses keep the booking they came from (`source`, checked
+by the API), so nothing is recorded twice by accident.

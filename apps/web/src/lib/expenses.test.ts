@@ -1,6 +1,6 @@
 import type { ExpenseView } from "@trippr/contracts";
 import { describe, expect, it } from "vitest";
-import { checkDraft, draftFrom, newDraft } from "./expenses";
+import { bookingExpenseHref, bookingSource, checkDraft, draftFrom, initialFromParams, newDraft } from "./expenses";
 
 const view = {
   currency: "CAD",
@@ -74,6 +74,7 @@ describe("expense drafts", () => {
       split: { mode: "shares", weights: [{ personId: "ana", weight: 1 }, { personId: "ben", weight: 2 }] },
       shares: [],
       notes: null,
+      source: null,
       createdBy: "ben",
       createdAt: "",
       updatedAt: "",
@@ -82,5 +83,28 @@ describe("expense drafts", () => {
     const d = draftFrom(stored, view);
     expect(d).toMatchObject({ amount: "500000", currency: "JPY", rate: "0.0092", mode: "shares", weights: { ana: "1", ben: "2", g1: "0" } });
     expect(checkDraft(d, "CAD").body).toMatchObject({ amount: 500000, rate: 0.0092 });
+  });
+});
+
+describe("drafts from a booking", () => {
+  it("starts from what the booking says and keeps where it came from", () => {
+    const d = { ...newDraft(view, "ana", "2027-05-01", { title: "Train to Xi'an", amount: "660", category: "transport", date: "2027-05-14", source: "leg:lg_1" }) };
+    expect(d).toMatchObject({ title: "Train to Xi'an", amount: "660", category: "transport", date: "2027-05-14", paidBy: "ana", people: ["ana", "ben", "g1"] });
+    expect(checkDraft(d, "CAD").body).toMatchObject({ amount: 66000, source: "leg:lg_1" });
+  });
+});
+
+describe("from the Bookings page", () => {
+  const leg = { kind: "leg", id: "lg_1", stopId: "s1", mode: "hsr", from: { name: "Beijing West" }, to: { name: "Xi'an North" }, number: "G87", date: "2027-05-14", groupCad: 660, pricePerPersonCad: 110 } as never;
+  const stay = { kind: "stay", id: "x", stopId: "s2", hotelId: "ht_1", hotelName: "Bell Tower Inn", nights: 3, date: "2027-05-14", groupCad: null } as never;
+
+  it("links to the Expenses page with the form filled in, and reads it back", () => {
+    const href = bookingExpenseHref("t1", leg);
+    expect(href.startsWith("/trips/t1/expenses?")).toBe(true);
+    const initial = initialFromParams(new URL(href, "https://x.test").searchParams)!;
+    expect(initial).toEqual({ title: "Train Beijing West to Xi'an North (G87)", amount: "660.00", currency: "CAD", category: "transport", date: "2027-05-14", source: "leg:lg_1" });
+    expect(bookingSource(stay)).toBe("stay:s2:ht_1");
+    expect(new URL(bookingExpenseHref("t1", stay), "https://x.test").searchParams.has("amount")).toBe(false);
+    expect(initialFromParams(new URLSearchParams("title=x"))).toBeNull();
   });
 });
