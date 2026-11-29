@@ -2,6 +2,7 @@
 
 import { LEG_MODES, LEG_STATUSES, type Hub, type HubKind, type Leg, type LegMode, type LegStatus, type StopView } from "@trippr/contracts";
 import { useEffect, useId, useState, type ComponentProps, type ReactNode } from "react";
+import { hubCode, hubKindFor } from "@/lib/hubs";
 import {
   defaultOffset,
   formatLegTime,
@@ -30,9 +31,6 @@ const STATUS_STYLE: Record<LegStatus, string> = {
   held: "bg-warn/15 text-warn",
   booked: "bg-ok/15 text-ok",
 };
-const hubKindFor = (mode: LegMode): HubKind | undefined =>
-  mode === "flight" ? "airport" : mode === "boat" || mode === "road" ? undefined : "station";
-const hubCode = (h: Hub) => (h.kind === "airport" ? h.id : (h.code ?? h.name));
 
 /** Search stations or airports; picking one fills the field. */
 function HubPicker({

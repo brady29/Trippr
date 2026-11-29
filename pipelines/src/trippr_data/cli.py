@@ -196,7 +196,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--source",
         help="overture, foursquare, osm, wikidata, wikivoyage or a comma list (default: enabled sources)",
     )
-    p.add_argument("--cities", default="all", help="'all' or city codes, e.g. TYO,OSA")
+    p.add_argument(
+        "--cities",
+        default="all",
+        help="'all', city codes (e.g. TYO,OSA), 'trip' (the seeded trip's cities) or 'trip:current'",
+    )
     p.add_argument("--release", help="Overture release (default: latest from the STAC catalog)")
 
     p = add("stage", cmd_stage, "map raw rows onto staged_place in staging/")
@@ -227,7 +231,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = add("run", cmd_run, "extract, stage, check, report and upload")
     p.add_argument("--source", help="comma list (default: enabled sources)")
-    p.add_argument("--cities", default="all", help="'all' or city codes")
+    p.add_argument("--cities", default="all", help="'all', city codes, 'trip' or 'trip:current'")
     p.add_argument("--release", help="Overture release (default: latest)")
     p.add_argument("--no-upload", action="store_true", help="skip the upload even when DATA_BUCKET is set")
     p.add_argument(

@@ -92,3 +92,19 @@ export interface SuggestionsRequest {
   bestTime?: string;
   indoor?: boolean;
 }
+
+/** Recommendations with real groups: of the suggestions members were shown, how many they went on to like or plan. */
+export interface OnlineRecommendationMetrics {
+  since: string;
+  shown: number;
+  /** Voted up after being shown, or planned at the stop. */
+  taken: number;
+  /** Voted down after being shown. */
+  turnedDown: number;
+  takenRate: number | null;
+  /** Enough suggestions shown to read anything into the rates (30 or more). */
+  enough: boolean;
+  byReason: { because: string; shown: number; taken: number; turnedDown: number; takenRate: number | null }[];
+  /** Position 6 stands for 6 and below. */
+  byPosition: { position: number; shown: number; taken: number; turnedDown: number; takenRate: number | null }[];
+}

@@ -4,16 +4,21 @@ import { calendarRepository } from "./calendar";
 import { catalogueRepository } from "./catalogue";
 import { citiesRepository } from "./cities";
 import { dataRepository } from "./data";
+import { expensesRepository } from "./expenses";
 import { explorerRepository } from "./explorer";
 import { flightsRepository } from "./flights";
+import { fxRepository } from "./fx";
 import { graphRepository } from "./graph";
 import { inboxRepository } from "./inbox";
+import { mediaRepository } from "./media";
 import { placesRepository } from "./places";
 import { recommendRepository } from "./recommend";
+import { remindersRepository } from "./reminders";
 import { routesRepository } from "./routes";
 import { searchRepository } from "./search";
 import { stayRepository } from "./stay";
 import { telegramRepository } from "./telegram";
+import { todosRepository } from "./todos";
 import { tripsRepository } from "./trips";
 import { accessRepository, usersRepository } from "./users";
 
@@ -27,17 +32,22 @@ export function createRepositories(db: GraphClient) {
     activities: activitiesRepository(db),
     cities: citiesRepository(db),
     explorer: explorerRepository(db),
+    expenses: expensesRepository(db),
     graph: graphRepository(db),
     inbox: inboxRepository(db),
     places: placesRepository(db),
+    media: mediaRepository(db),
     calendar: calendarRepository(db),
     flights: flightsRepository(db),
+    fx: fxRepository(db),
     catalogue: catalogueRepository(db),
     data: dataRepository(db),
     search: searchRepository(db),
     recommend: recommendRepository(db),
+    reminders: remindersRepository(db),
     stay: stayRepository(db),
     telegram: telegramRepository(db),
+    todos: todosRepository(db),
   };
 }
 

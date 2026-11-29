@@ -289,6 +289,11 @@ function Itinerary({ tripId }: { tripId: string }) {
               <CalendarIcon className="h-3.5 w-3.5" />
               Add to calendar
             </Button>
+            <Link href={`/trips/${tripId}/print`}>
+              <Button size="sm" variant="board">
+                Print
+              </Button>
+            </Link>
           </>
         }
       />

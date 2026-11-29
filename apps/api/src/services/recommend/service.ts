@@ -53,7 +53,7 @@ export function noticeFor(
 export function createRecommend(deps: RecommendDeps) {
   const { repos, search, log } = deps;
 
-  async function run(userId: string, stopId: string, params: SuggestionsParams): Promise<SuggestionsResponse | null> {
+  async function run(userId: string, stopId: string, params: SuggestionsParams, options: { record?: boolean } = {}): Promise<SuggestionsResponse | null> {
     const stop = await repos.recommend.stop(stopId);
     if (!stop) return null;
     const [rows, otherTags, matrix] = await Promise.all([
@@ -91,6 +91,19 @@ export function createRecommend(deps: RecommendDeps) {
           : null,
         closeness: pick.reason.closeness,
       });
+    }
+    // Remember what was shown, to measure how suggestions do with real groups. Never holds up the answer.
+    if (options.record && suggestions.length) {
+      repos.recommend
+        .recordShown({
+          tripId: stop.tripId,
+          stopId,
+          userId,
+          basis: result.basis,
+          rows: suggestions.map((s, i) => ({ activityId: s.activity.id, position: i + 1, because: s.because })),
+          now: new Date().toISOString(),
+        })
+        .catch((error: unknown) => log.warn({ err: String(error) }, "could not record shown suggestions"));
     }
     return {
       stopId,

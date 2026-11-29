@@ -24,6 +24,9 @@ const PAGES = [
   ["swipe", "/trips/asia-2027/swipe", '[data-testid="swipe-deck"]'],
   ["compare", "/trips/asia-2027/compare?a=route-main&b=route-with-shanghai", '[data-testid="compare-budget"]'],
   ["bookings", "/trips/asia-2027/bookings", '[data-testid="booking-progress"]'],
+  ["today", "/trips/asia-2027/today", '[data-testid="today-tonight"]'],
+  ["expenses", "/trips/asia-2027/expenses", '[data-testid="balances-section"]'],
+  ["to-dos", "/trips/asia-2027/todos", '[aria-label="The list"]'],
   ["my trips", "/", '[data-testid="trip-row"]'],
 ] as const;
 
@@ -96,29 +99,59 @@ test("a change made while offline waits, then saves when the connection is back"
   await expect(page.getByTestId("change-bar")).toBeVisible();
 });
 
-test("a nights change shows on screen quickly", async ({ page }) => {
-  await page.goto("/trips/asia-2027/routes/route-main");
-  const card = page.locator('[data-testid="stop-card"][data-city="DPS"]');
+/** Time from pressing "one more night" to the new number on screen, on the given route. */
+async function nightsChangeMs(page: Page, url: string, city: string, cityName: string) {
+  await page.goto(url);
+  const card = page.locator(`[data-testid="stop-card"][data-city="${city}"]`);
   await expect(card.getByTestId("stop-nights")).toBeVisible();
-  const ms = await page.evaluate(async () => {
-    const el = document.querySelector('[data-testid="stop-card"][data-city="DPS"] [data-testid="stop-nights"]')!;
-    const btn = document.querySelector<HTMLButtonElement>('[data-testid="stop-card"][data-city="DPS"] button[aria-label="One more night in Bali"]')!;
-    const before = el.textContent;
-    const t0 = performance.now();
-    const done = new Promise<number>((resolve) => {
-      const mo = new MutationObserver(() => {
-        if (el.textContent !== before) {
-          mo.disconnect();
-          resolve(performance.now() - t0);
-        }
+  // Let the page settle (fonts, the line map's first animation) before timing.
+  await page.waitForTimeout(800);
+  return page.evaluate(
+    async ({ city, cityName }) => {
+      const el = document.querySelector(`[data-testid="stop-card"][data-city="${city}"] [data-testid="stop-nights"]`)!;
+      const btn = document.querySelector<HTMLButtonElement>(`[data-testid="stop-card"][data-city="${city}"] button[aria-label="One more night in ${cityName}"]`)!;
+      const before = el.textContent;
+      const t0 = performance.now();
+      const done = new Promise<number>((resolve) => {
+        const mo = new MutationObserver(() => {
+          if (el.textContent !== before) {
+            mo.disconnect();
+            resolve(performance.now() - t0);
+          }
+        });
+        mo.observe(el, { characterData: true, childList: true, subtree: true });
       });
-      mo.observe(el, { characterData: true, childList: true, subtree: true });
-    });
-    btn.click();
-    return done;
-  });
-  console.log(`nights change on screen in ${Math.round(ms)} ms`);
-  expect(ms).toBeLessThan(400);
+      btn.click();
+      return done;
+    },
+    { city, cityName },
+  );
+}
+
+/** The production build (CI) is held to the spec's 100 ms (it measures about 20 ms); the dev server is several times slower. */
+const NIGHTS_BUDGET_MS = process.env.CI ? 100 : 400;
+
+test("a nights change shows on screen quickly", async ({ page }) => {
+  const ms = await nightsChangeMs(page, "/trips/asia-2027/routes/route-main", "DPS", "Bali");
+  console.log(`nights change on screen in ${Math.round(ms)} ms (11 stops)`);
+  expect(ms).toBeLessThan(NIGHTS_BUDGET_MS);
+  const card = page.locator('[data-testid="stop-card"][data-city="DPS"]');
   await card.getByRole("button", { name: "One fewer night in Bali" }).click();
   await expect(page.getByTestId("change-bar")).toBeVisible();
+});
+
+test("a nights change on a 20-stop route is quick too", async ({ page, request }) => {
+  const headers = { authorization: `Bearer ${token}` };
+  const trip = await (await request.post(`${E2E_API_URL}/trips`, { headers, data: { name: "Twenty stops", startDate: "2027-03-01", travellers: 4 } })).json();
+  const codes = ["TYO", "OSA", "HIJ", "FUK", "SEL", "PUS", "BJS", "SIA", "CKG", "CTU", "CAN", "HKG", "TPE", "HAN", "DAD", "SGN", "BKK", "CNX", "KUL", "SIN"];
+  let view = await (await request.get(`${E2E_API_URL}/routes/${trip.routeId}`, { headers })).json();
+  for (const cityCode of codes) {
+    const res = await request.post(`${E2E_API_URL}/routes/${trip.routeId}/stops`, { headers, data: { cityCode, nights: 2, version: view.route.version } });
+    expect(res.ok(), await res.text()).toBeTruthy();
+    view = await res.json();
+  }
+  expect(view.stops.length).toBeGreaterThanOrEqual(20);
+  const ms = await nightsChangeMs(page, `/trips/${trip.id}/routes/${trip.routeId}`, "HKG", "Hong Kong");
+  console.log(`nights change on screen in ${Math.round(ms)} ms (${view.stops.length} stops)`);
+  expect(ms).toBeLessThan(NIGHTS_BUDGET_MS);
 });

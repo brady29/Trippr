@@ -10,7 +10,6 @@ import {
   type AssistantProposal,
   type AssistantProposalResult,
   type AssistantProposalStatus,
-  type AssistantProposalTarget,
   type AssistantRefLabel,
   type AssistantThread,
   type AssistantTurn,
@@ -18,11 +17,11 @@ import {
 import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { keysAfter, mapHref, nodeId, targetLink, threadKey, withProposal } from "@/lib/assistant";
 import { api, API_URL, ApiError, authHeaders } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { XIcon } from "./icons";
 import { Button, ErrorNote, Spinner } from "./ui";
-import { routeHref } from "@/lib/routes";
 
 /**
  * The Ask panel: questions about the trip, answered by the trip assistant
@@ -30,13 +29,6 @@ import { routeHref } from "@/lib/routes";
  * Ask button, so none of this is in the main bundle.
  */
 
-const threadKey = (tripId: string) => ["assistant", tripId] as const;
-
-/** Map node ids for one or more references, as the Map tab's ?focus= expects. */
-const mapHref = (tripId: string, ids: string[]) => `/trips/${tripId}/map?focus=${ids.map(encodeURIComponent).join(",")}`;
-
-const nodeId = (l: AssistantRefLabel) =>
-  ({ stop: `stop:${l.id}`, activity: `act:${l.id}`, leg: `leg:${l.id}`, hotel: `hotel:${l.id}`, city: `city:${l.id}` })[l.kind];
 
 const CHIP_STYLE: Record<AssistantRefLabel["kind"], string> = {
   stop: "border-board/30 bg-board/5",
@@ -128,18 +120,6 @@ function ToolLines({ tools }: { tools: string[] }) {
   );
 }
 
-/** Where to look at an applied suggestion. */
-function targetLink(tripId: string, target: AssistantProposalTarget): { href: string; label: string } {
-  switch (target.kind) {
-    case "route":
-      return { href: routeHref(tripId, target.routeId), label: "Open the route" };
-    case "itinerary":
-      return { href: `/trips/${tripId}/itinerary?route=${encodeURIComponent(target.routeId)}`, label: "See the itinerary" };
-    case "map":
-      return { href: mapHref(tripId, target.focus), label: "Show on map" };
-  }
-}
-
 const STATUS_LABEL: Record<AssistantProposalStatus, string> = {
   open: "Suggested",
   applied: "Applied",
@@ -157,16 +137,7 @@ const STATUS_STYLE: Record<AssistantProposalStatus, string> = {
 
 /** Refreshes what a suggestion changed; live updates skip your own changes, so the panel does it. */
 function invalidateAfter(qc: QueryClient, tripId: string, proposal: AssistantProposal) {
-  void qc.invalidateQueries({ queryKey: ["trip", tripId] });
-  void qc.invalidateQueries({ queryKey: ["route"] });
-  void qc.invalidateQueries({ queryKey: ["library"] });
-  void qc.invalidateQueries({ queryKey: ["graph"] });
-  if (proposal.kind === "add_activity") {
-    void qc.invalidateQueries({ queryKey: ["trip-activities"] });
-  } else {
-    void qc.invalidateQueries({ queryKey: ["compare"] });
-    void qc.invalidateQueries({ queryKey: ["bookings"] });
-  }
+  for (const queryKey of keysAfter(tripId, proposal)) void qc.invalidateQueries({ queryKey });
 }
 
 /** One suggested change: what it does, Apply and Dismiss, and what happened. Editors and owners only. */
@@ -175,12 +146,7 @@ function ProposalCard({ proposal, tripId, onNavigate }: { proposal: AssistantPro
   const [busy, setBusy] = useState<"apply" | "dismiss" | null>(null);
   const [error, setError] = useState<unknown>(null);
 
-  const store = (next: AssistantProposal) =>
-    qc.setQueryData<AssistantThread>(threadKey(tripId), (old) =>
-      old
-        ? { ...old, turns: old.turns.map((t) => (t.proposals?.some((p) => p.id === next.id) ? { ...t, proposals: t.proposals.map((p) => (p.id === next.id ? next : p)) } : t)) }
-        : old,
-    );
+  const store = (next: AssistantProposal) => qc.setQueryData<AssistantThread>(threadKey(tripId), (old) => withProposal(old, next));
 
   const act = async (action: "apply" | "dismiss") => {
     setBusy(action);

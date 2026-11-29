@@ -1,4 +1,5 @@
-import type { DataSourcesResponse } from "@trippr/contracts";
+import type { DataSourcesResponse, OnlineRecommendationMetrics } from "@trippr/contracts";
+import { onlineMetrics } from "../services/recommend/online";
 import type { FastifyInstance } from "fastify";
 import type { AppContext } from "../app";
 
@@ -17,5 +18,14 @@ export function dataRoutes(app: FastifyInstance, ctx: AppContext) {
    */
   app.get("/data/sources", async (): Promise<DataSourcesResponse> => {
     return { ...(await ctx.repos.data.sources()), notes: NOTES };
+  });
+
+  /**
+   * Recommendations in use, for the Data page: of the suggestions members were shown in the last 180 days, how many
+   * they voted up or planned. Counts only, across every trip; public like the rest of the page.
+   */
+  app.get("/data/recommendations", async (): Promise<OnlineRecommendationMetrics> => {
+    const since = new Date(Date.now() - 180 * 86_400_000).toISOString();
+    return onlineMetrics(await ctx.repos.recommend.onlineOutcomes(since), since.slice(0, 10));
   });
 }

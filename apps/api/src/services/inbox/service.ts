@@ -2,11 +2,13 @@ import {
   hasRole,
   type AcceptBody,
   type ActivitySuggestion,
+  type ExpenseSuggestion,
   type InboxItem,
   type InboxLookupState,
   type InboxSource,
   type FoundPlace,
   type InboxSuggestion,
+  type LedgerView,
   type LegSuggestion,
   type LibraryActivity,
   type Role,
@@ -14,7 +16,7 @@ import {
   type StaySuggestion,
   type StopView,
 } from "@trippr/contracts";
-import { classifyLink, urlsIn } from "@trippr/rules";
+import { classifyLink, CURRENCIES, decimalsOf, formatMoney, urlsIn } from "@trippr/rules";
 import type { AppContext } from "../../app";
 import { AppError, badRequest } from "../../errors";
 import { nowIso } from "../../ids";
@@ -39,8 +41,12 @@ export interface Incoming {
   text: string;
   html?: string | null;
   pdfs?: { name: string; base64: string }[];
+  /** Photos (receipts, screenshots); only read when Claude is the reader. */
+  images?: NonNullable<import("./reader").ReaderMessage["images"]>;
   /** The trip member who sent it, when known. */
   sender: Sender | null;
+  /** False when the sender stands in for someone else (a Telegram group): expenses then wait for whoever paid. */
+  payerKnown?: boolean;
   /** Whether the sender is who they say they are (signed in, or SPF/DKIM passed). */
   trusted: boolean;
 }
@@ -168,12 +174,27 @@ export function createInbox(ctx: AppContext) {
         thumbnailUrl: links.find((l) => l.url === url)?.thumbnailUrl ?? null,
       };
     }
+    if (ex.kind === "expense" && ex.expense) {
+      const e = ex.expense;
+      const currency = e.currency.trim().toUpperCase().slice(0, 3);
+      const amount = Math.round(e.total * 10 ** decimalsOf(currency));
+      if (!Number.isFinite(amount) || amount <= 0) return null;
+      return {
+        kind: "expense",
+        title: cut(e.title, 100) ?? "Expense",
+        amount,
+        currency,
+        date: dateOrNull(e.date),
+        category: e.category,
+        note: cut(e.note, 240),
+      };
+    }
     return null;
   }
 
   /** The stop a suggestion belongs to: same city, closest arrival date. */
   function matchStop(view: RouteView | null, s: InboxSuggestion, override?: AcceptBody): StopView | null {
-    if (!view) return null;
+    if (!view || s.kind === "expense") return null;
     if (override?.stopId) return view.stops.find((st) => st.id === override.stopId) ?? null;
     const city = s.kind === "leg" ? s.toCityCode : s.cityCode;
     const date = s.kind === "leg" ? (s.arriveAt ?? s.departAt) : s.kind === "stay" ? s.checkIn : null;
@@ -184,6 +205,7 @@ export function createInbox(ctx: AppContext) {
 
   function waitingNote(s: InboxSuggestion, target: StopView | null, cityName: (code: string | null) => string | null): string | null {
     if (s.kind === "activity") return s.cityCode ? null : "Which city is this in? Pick one to add it.";
+    if (s.kind === "expense") return s.currency in CURRENCIES ? null : `Trippr doesn't know the currency ${s.currency}. Record it on the Expenses page.`;
     if (target) return null;
     const city = cityName(s.kind === "leg" ? s.toCityCode : s.cityCode);
     return `${city ?? "This place"} isn't on the current route. Pick a stop to add it to.`;
@@ -424,6 +446,27 @@ export function createInbox(ctx: AppContext) {
   }
 
   /** Adds an item's suggestion to the trip as `actor`. Failures are recorded on the item, not thrown. */
+  /** A receipt becomes a shared expense: paid by whoever sent it (or accepts it), split equally between everyone on the ledger. */
+  async function addExpense(call: Call, tripId: string, actor: { id: string; name: string | null }, s: ExpenseSuggestion): Promise<{ note: string; expenseId: string }> {
+    if (!(s.currency in CURRENCIES)) throw new ApplyError(`Trippr doesn't know the currency ${s.currency}. Record it on the Expenses page.`);
+    const ledger = await call<LedgerView>("GET", `/trips/${tripId}/expenses`);
+    if (!ledger.people.some((p) => p.id === actor.id)) throw new ApplyError("Only someone on the trip's ledger can add an expense.");
+    const created = await call<{ id: string }>("POST", `/trips/${tripId}/expenses`, {
+      title: s.title,
+      amount: s.amount,
+      currency: s.currency,
+      paidBy: actor.id,
+      date: s.date ?? nowIso().slice(0, 10),
+      category: s.category,
+      split: { mode: "equal", people: ledger.people.map((p) => p.id) },
+      notes: ["From the trip inbox.", s.note].filter(Boolean).join(" "),
+    });
+    return {
+      expenseId: created.id,
+      note: `Added to the expenses: ${formatMoney(s.amount, s.currency)} paid by ${actor.name ?? "the sender"}, split between everyone. Change who paid or the split there.`,
+    };
+  }
+
   async function apply(itemId: string, actor: { id: string; name: string | null }, override?: AcceptBody): Promise<InboxItem> {
     const item = await repos.inbox.get(itemId);
     if (!item) throw badRequest("That inbox item is gone");
@@ -448,7 +491,11 @@ export function createInbox(ctx: AppContext) {
     try {
       const call = await actingAs(actor);
       let note: string;
-      if (suggestion.kind === "activity") {
+      if (suggestion.kind === "expense") {
+        const added = await addExpense(call, item.tripId, actor, suggestion);
+        suggestion = { ...suggestion, expenseId: added.expenseId };
+        note = added.note;
+      } else if (suggestion.kind === "activity") {
         if (!suggestion.cityCode) throw new ApplyError("Pick the city this is in first.");
         const added = await addActivity(call, item.tripId, actor.id, suggestion);
         suggestion = { ...suggestion, activityId: added.activityId };
@@ -471,7 +518,7 @@ export function createInbox(ctx: AppContext) {
 
   /** Ideas and hotels get a place lookup; tickets and transport pages don't. */
   function needsLookup(s: InboxSuggestion): boolean {
-    if (s.kind === "leg") return false;
+    if (s.kind === "leg" || s.kind === "expense") return false;
     if (s.kind === "activity" && s.url && classifyLink(s.url) === "transport") return false;
     return true;
   }
@@ -498,7 +545,7 @@ export function createInbox(ctx: AppContext) {
 
   /** The suggestion with what the lookup found; an idea without a city takes the lookup's. */
   function withPlace(s: InboxSuggestion, result: FindOutcome): InboxSuggestion {
-    if (s.kind === "leg") return s;
+    if (s.kind === "leg" || s.kind === "expense") return s;
     const cityCode = s.cityCode ?? result.cityCode;
     return { ...s, cityCode, place: result.place };
   }
@@ -562,7 +609,7 @@ export function createInbox(ctx: AppContext) {
 
     let found: ExtractedItem[];
     try {
-      found = (await ctx.inboxReader.read({ from: msg.from, subject: msg.subject, text, links: previews, pdfs: msg.pdfs ?? [] }, rctx)).items;
+      found = (await ctx.inboxReader.read({ from: msg.from, subject: msg.subject, text, links: previews, pdfs: msg.pdfs ?? [], images: msg.images ?? [] }, rctx)).items;
     } catch (e) {
       ctx.log.warn({ err: e }, "inbox reader failed");
       const id = await repos.inbox.create({
@@ -592,7 +639,10 @@ export function createInbox(ctx: AppContext) {
       const suggestion = toSuggestion(ex, known, previews);
       if (!suggestion) continue;
       const target = matchStop(view, suggestion);
-      const waiting = waitingNote(suggestion, target, cityName);
+      const waiting =
+        suggestion.kind === "expense" && msg.payerKnown === false
+          ? "Sent in the group chat, so Trippr can't tell who paid. Whoever paid can accept it here, and it's recorded as theirs."
+          : waitingNote(suggestion, target, cityName);
       const lookup = ctx.placeLookup && needsLookup(suggestion) && lookups < MAX_LOOKUPS_PER_MESSAGE;
       if (lookup) lookups++;
       const id = await repos.inbox.create({
@@ -617,7 +667,9 @@ export function createInbox(ctx: AppContext) {
       const context = { message: [msg.subject, text].filter(Boolean).join("\n"), messageUrls: [...urlsIn(text), ...previews.map((p) => p.url)] };
       const outcomes = await lookUp(
         created.flatMap((c) =>
-          c.lookup && c.suggestion.kind !== "leg" ? [{ suggestion: c.suggestion, input: lookupInput(c.suggestion, rctx, view, previews, context.message) }] : [],
+          c.lookup && c.suggestion.kind !== "leg" && c.suggestion.kind !== "expense"
+            ? [{ suggestion: c.suggestion, input: lookupInput(c.suggestion, rctx, view, previews, context.message) }]
+            : [],
         ),
         context.messageUrls,
         known,
@@ -682,7 +734,7 @@ export function createInbox(ctx: AppContext) {
     if (!item) throw badRequest("That inbox item is gone");
     if (!ctx.placeLookup) throw new AppError(503, "unavailable", "Finding places is turned off on this server");
     const suggestion = item.suggestion;
-    if (!suggestion || suggestion.kind === "leg") throw badRequest("There is no place to find for this one");
+    if (!suggestion || suggestion.kind === "leg" || suggestion.kind === "expense") throw badRequest("There is no place to find for this one");
     const keep = { status: item.status, note: item.note, stopId: item.stopId, stopLabel: item.stopLabel, appliedBy: item.appliedBy, appliedAt: item.appliedAt };
     await repos.inbox.update(itemId, { ...keep, suggestion, lookup: "pending" });
     ctx.notify(item.tripId, { kind: "inbox" }, actor.id);

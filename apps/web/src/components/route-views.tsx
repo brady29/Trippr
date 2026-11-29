@@ -1,7 +1,8 @@
 "use client";
 
-import type { RouteView, StopView } from "@trippr/contracts";
-import { bestOrder, editImpact, type RuleLeg, type RuleStop } from "@trippr/rules";
+import type { RouteView, StopView, TravelMatrixResult } from "@trippr/contracts";
+import { bestOrder, bestOrderByTime, editImpact, formatDuration, travelTimes, type RuleLeg, type RuleStop } from "@trippr/rules";
+import { api } from "@/lib/api";
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
 import { LineMap } from "./line-map";
@@ -62,11 +63,24 @@ export function MapOrLine({ view, pinned }: { view: RouteView; pinned: Set<strin
 }
 
 const km = (n: number) => `${Math.round(n).toLocaleString("en-CA")} km`;
+/** Rounded to the half hour above two hours, so a suggestion doesn't read more precise than the estimates are. */
+const hours = (minutes: number) => formatDuration(minutes >= 120 ? Math.round(minutes / 30) * 30 : Math.round(minutes / 5) * 5);
+
+type Suggestion =
+  | { by: "time"; ids: string[]; minutes: number; currentMinutes: number; km: number; currentKm: number; storedLegs: number }
+  | { by: "distance"; ids: string[]; km: number; currentKm: number };
+
+/** What the suggestion saves, in words: travel time when the trip's travel data was available, else distance. */
+export function savesLabel(s: Suggestion): string {
+  return s.by === "time" ? `${hours(s.currentMinutes - s.minutes)} of travel` : km(s.currentKm - s.km);
+}
 
 /**
- * Suggest a better order: the order with the least travel that keeps the
- * first stop first and moves no booking, shown as the line redrawn over the
- * old one. Apply reorders, with Undo.
+ * Suggest a better order: the order with the least door-to-door travel that
+ * keeps the first stop first and moves no booking, shown as the line redrawn
+ * over the old one. Times come from the trip's stored timetables where it has
+ * them and estimates otherwise; without a connection it falls back to the
+ * straight line. Apply reorders, with Undo.
  */
 export function BetterOrder({
   view,
@@ -81,7 +95,8 @@ export function BetterOrder({
   canEdit: boolean;
   onApply: (ids: string[], label: string) => void;
 }) {
-  const [result, setResult] = useState<{ ids: string[]; km: number; currentKm: number } | "same" | null>(null);
+  const [result, setResult] = useState<Suggestion | "same" | null>(null);
+  const [busy, setBusy] = useState(false);
   // A new route version makes an old suggestion stale.
   const version = view.route.version;
   useEffect(() => setResult(null), [version]);
@@ -89,14 +104,29 @@ export function BetterOrder({
 
   if (!canEdit || view.stops.length < 3) return null;
 
-  const suggest = () => {
+  const suggest = async () => {
     const ruleById = new Map(rules.map((r) => [r.id, r]));
-    const best = bestOrder(
-      view.stops.map((s) => ({ id: s.id, lat: s.city.lat, lon: s.city.lon })),
-      (ids) => editImpact(view.trip.startDate, rules, ids.map((id) => ruleById.get(id)!), home).breaks.length === 0,
-    );
+    const allowed = (ids: string[]) => editImpact(view.trip.startDate, rules, ids.map((id) => ruleById.get(id)!), home).breaks.length === 0;
+    const stops = view.stops.map((s) => ({ id: s.id, lat: s.city.lat, lon: s.city.lon, code: s.city.code }));
+    setBusy(true);
+    let matrix: TravelMatrixResult | null = null;
+    try {
+      const codes = [...new Set(stops.map((s) => s.code))].join(",");
+      matrix = await api<TravelMatrixResult>(`/travel-matrix?codes=${encodeURIComponent(codes)}`);
+    } catch {
+      matrix = null; // Offline or an older API: the straight line still gives a useful answer.
+    } finally {
+      setBusy(false);
+    }
+    if (matrix) {
+      const best = bestOrderByTime(stops, travelTimes(matrix.places, matrix.links), allowed);
+      const saves = best.currentMinutes - best.minutes;
+      setResult(saves >= 60 && saves / Math.max(1, best.currentMinutes) >= 0.03 ? { by: "time", ...best } : "same");
+      return;
+    }
+    const best = bestOrder(stops, allowed);
     const saves = best.currentKm - best.km;
-    setResult(saves >= 50 && saves / best.currentKm >= 0.03 ? best : "same");
+    setResult(saves >= 50 && saves / best.currentKm >= 0.03 ? { by: "distance", ...best } : "same");
   };
 
   const proposed: StopView[] | null = result && result !== "same" ? result.ids.map((id) => byId.get(id)!) : null;
@@ -105,26 +135,40 @@ export function BetterOrder({
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-sm font-semibold">Less travel</h2>
         {!proposed ? (
-          <Button size="sm" onClick={suggest} data-testid="suggest-order">
-            Suggest a better order
+          <Button size="sm" onClick={() => void suggest()} disabled={busy} data-testid="suggest-order">
+            {busy ? "Working it out…" : "Suggest a better order"}
           </Button>
         ) : null}
       </div>
       {result === "same" ? (
         <p className="text-xs text-ink-soft" data-testid="order-same">
-          This is already the shortest order that starts in {view.stops[0]!.city.name} and keeps every booking.
+          This is already the quickest order that starts in {view.stops[0]!.city.name} and keeps every booking.
         </p>
       ) : null}
       {proposed && result && result !== "same" ? (
         <>
           <p className="text-sm">
             <span className="font-semibold text-ok" data-testid="order-saves">
-              Saves about {km(result.currentKm - result.km)}
+              Saves about {savesLabel(result)}
             </span>{" "}
             <span className="text-ink-soft">
-              ({km(result.currentKm)} → {km(result.km)}, as the crow flies). Every booking stays put.
+              {result.by === "time" ? (
+                <>
+                  ({hours(result.currentMinutes)} → {hours(result.minutes)} door to door; {km(result.currentKm)} → {km(result.km)}). Every booking stays put.
+                </>
+              ) : (
+                <>
+                  ({km(result.currentKm)} → {km(result.km)}, as the crow flies). Every booking stays put.
+                </>
+              )}
             </span>
           </p>
+          {result.by === "time" ? (
+            <p className="text-xs text-ink-soft" data-testid="order-basis">
+              Times use the trip&apos;s stored timetables for {result.storedLegs} of {result.ids.length - 1} legs and estimates for the rest, including getting to
+              stations and airports.
+            </p>
+          ) : null}
           <LineMap lines={[{ stops: proposed, color: "var(--color-accent)" }]} ghost={view.stops} playKey={result.ids.join(",")} label="The suggested order" width={320} height={360} />
           <ol className="flex flex-wrap gap-1 text-xs text-ink-soft" aria-label="Suggested order">
             {proposed.map((s, i) => (
@@ -139,7 +183,7 @@ export function BetterOrder({
               size="sm"
               variant="primary"
               onClick={() => {
-                onApply(result.ids, `Reordered to save about ${km(result.currentKm - result.km)}`);
+                onApply(result.ids, `Reordered to save about ${savesLabel(result)}`);
                 setResult(null);
               }}
               data-testid="apply-order"

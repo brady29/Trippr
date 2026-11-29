@@ -31,6 +31,8 @@ const mono = localFont({
 export const metadata: Metadata = {
   title: { default: "Trippr", template: "%s · Trippr" },
   description: "A shared trip planner backed by a graph database: tagged routes, a shared activity library and automatic checks.",
+  icons: { icon: "/icons/icon.svg", apple: "/icons/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "Trippr", statusBarStyle: "black-translucent" },
 };
 
 export const viewport: Viewport = {

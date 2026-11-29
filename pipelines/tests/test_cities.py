@@ -1,6 +1,13 @@
 import pytest
 
-from trippr_data.cities import bbox_around, haversine_km, load_cities, load_countries, select_cities
+from trippr_data.cities import (
+    bbox_around,
+    haversine_km,
+    load_cities,
+    load_countries,
+    select_cities,
+    trip_city_codes,
+)
 from trippr_data.duck import connect, rows, run
 from trippr_data.stage import assign_cities_sql, load_cities_table
 
@@ -87,3 +94,14 @@ def test_city_assignment(con):
     assert result["tsim-sha-tsui"] == ("HKG", True)
     assert result["zhuhai-gongbei"] == ("MFM", False)
     assert result["unknown-country"] == ("HKG", True)
+
+
+def test_select_trip_cities(cities):
+    """'trip' picks the seeded trip's cities, the current route's first; 'trip:current' only those."""
+    current = select_cities(cities, "trip:current")
+    every = select_cities(cities, "trip")
+    assert current[0].code == "TYO"
+    assert [c.code for c in every][: len(current)] == [c.code for c in current]
+    assert len(every) > len(current)
+    assert len({c.code for c in every}) == len(every)
+    assert set(trip_city_codes()) == {c.code for c in every}

@@ -8,6 +8,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { cad } from "@/components/budget-panel";
+import { SaveOffline } from "@/components/save-offline";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
 import { Timeline } from "@/components/timeline";
 import { useToast } from "@/components/toast";
@@ -516,6 +517,7 @@ function TripHome({ tripId }: { tripId: string }) {
         </div>
         <aside className="space-y-4">
           <TravellersPanel trip={t} />
+          <SaveOffline tripId={tripId} currentRouteId={current?.id ?? null} />
         </aside>
       </main>
     </>

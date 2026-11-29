@@ -59,3 +59,19 @@ CREATE INDEX FOR (n:Activity) ON (n.bestTime);
 // as catalogue Hotel nodes ((:Hotel {catalogue: true})-[:IN]->(:Area), -[:FROM_SOURCE]->(:DataSource)).
 GRAPH.CONSTRAINT CREATE UNIQUE NODE StayMarket PROPERTIES 1 id;
 GRAPH.CONSTRAINT CREATE UNIQUE NODE StayLoad PROPERTIES 1 id;
+
+// Shared expenses: (:Expense)-[:FOR]->(:Trip); shares are a JSON string. Settlements are Expense {kind: "settlement"}.
+GRAPH.CONSTRAINT CREATE UNIQUE NODE Expense PROPERTIES 1 id;
+
+// Daily reminders: one ReminderSent per trip and reminder key, so a nudge goes out once.
+GRAPH.CONSTRAINT CREATE UNIQUE NODE ReminderSent PROPERTIES 1 id;
+CREATE INDEX FOR (n:ReminderSent) ON (n.tripId);
+
+// Recommendations in use: which suggestions members were shown, to measure how many they go on to like or plan.
+GRAPH.CONSTRAINT CREATE UNIQUE NODE SuggestionShown PROPERTIES 1 id;
+
+// Trip to-dos: (:Todo)-[:FOR]->(:Trip); doneBy is a JSON list of member ids for each-person to-dos.
+GRAPH.CONSTRAINT CREATE UNIQUE NODE Todo PROPERTIES 1 id;
+
+// Swipe card media: photos and clips found for an activity, cached (JSON) so the lookups run rarely.
+GRAPH.CONSTRAINT CREATE UNIQUE NODE MediaCache PROPERTIES 1 id;

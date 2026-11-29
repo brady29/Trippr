@@ -133,6 +133,48 @@ const envSchema = z.object({
   /** A snapshot this many percent below the previous low raises a price-drop notice. */
   FLIGHT_PRICES_DROP_PCT: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().min(1).max(90).default(15)),
 
+  /**
+   * Requests per minute from one address to the API as a whole (429 above it); 0 turns the limits off.
+   * Defaults to 600, or off when NODE_ENV=test.
+   */
+  RATE_LIMIT_PER_MINUTE: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(0).optional()),
+  /**
+   * How many proxies in front of the API to trust for the client's address (X-Forwarded-For). Cloud Run has one
+   * (Google's front end), so the address it appended is the client's; anything further left was sent by the client
+   * and is ignored. 0 trusts none (the socket address).
+   */
+  TRUST_PROXY_HOPS: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(0).max(5).default(1)),
+  /** Requests per minute from one address to the sign-in shortcuts and invite links (calendar feeds get 3x, webhooks 6x). */
+  RATE_LIMIT_PUBLIC_PER_MINUTE: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(1).default(20)),
+
+  /**
+   * Shares live updates and presence between API instances over Redis pub/sub, so the API can run more than one
+   * instance. "redis" uses LIVE_REDIS_URL, or FALKORDB_URL (FalkorDB is a Redis server); "memory" (the default)
+   * keeps them in this process, which is right for one instance.
+   */
+  LIVE_BUS: z.enum(["memory", "redis"]).default("memory"),
+  LIVE_REDIS_URL: optional(z.string()),
+
+  /**
+   * The daily reminders job (dist/reminders.js) sends digests to each trip's linked Telegram chats (with the bot set
+   * up) and, when these are set, by email through Postmark to members who opt in. The token is a secret.
+   */
+  POSTMARK_SERVER_TOKEN: optional(z.string()),
+  REMINDERS_FROM_EMAIL: optional(z.string().email()),
+  POSTMARK_API_BASE: z.string().default("https://api.postmarkapp.com"),
+
+  /**
+   * Default exchange rates for expenses: "boc" fetches the Bank of Canada's daily averages (public, no key) at most
+   * once a day; "off" uses the built-in rough table. Defaults to boc, or off when NODE_ENV=test.
+   */
+  FX_RATES: optional(z.enum(["boc", "off"])),
+
+  /**
+   * Photos and short clips on swipe cards from Wikidata and Wikimedia Commons (public APIs, no key). "on" looks them
+   * up (once per place, cached); "off" shows only clips the group shared. Defaults to on, or off when NODE_ENV=test.
+   */
+  MEDIA: optional(z.enum(["on", "off"])),
+
   /** Comma-separated origins allowed by CORS. */
   WEB_ORIGIN: z.string().default("http://localhost:3000"),
   /** Base URL of the web app, used to build invite links. */

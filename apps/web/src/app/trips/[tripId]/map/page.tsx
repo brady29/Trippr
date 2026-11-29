@@ -1,7 +1,7 @@
 "use client";
 
 import { hasRole, type GraphNode, type StopView } from "@trippr/contracts";
-import { buildItinerary, dayDate, shortDate, type Itinerary, type When } from "@trippr/rules";
+import { buildItinerary, dayDate, type Itinerary } from "@trippr/rules";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useParams, usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -14,6 +14,7 @@ import { PlaceLinks } from "@/components/place-links";
 import { StayCellCard, StayLegend, StayToggle, useStayHeat } from "@/components/stay-heat";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
 import { Button, ErrorNote, Input, Select, Spinner, Tag } from "@/components/ui";
+import { plannedDay, whenText } from "@/lib/when";
 import { useGraph } from "@/lib/graph";
 import { ACTIVITY_TAGS, NODE_FILL, TAG_COLOR, TAG_LABEL, type ActivityTag } from "@/lib/graph-palette";
 import {
@@ -60,20 +61,6 @@ const LAYER_GLYPH: Record<MapLayer, { shape: MapShape; color: string }[]> = {
   ],
   areas: [{ shape: "area", color: NODE_FILL.area.paper }],
 };
-
-function whenText(when: When | null | undefined): string | null {
-  if (!when) return null;
-  if ("on" in when) return `On ${shortDate(when.on)}`;
-  if ("from" in when) return `${shortDate(when.from)} to ${shortDate(when.to)}`;
-  const names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  return `Usually ${when.weekdays.map((d) => names[d] ?? d).join(", ")}`;
-}
-
-/** Where the activity sits in the itinerary, if it's planned on a day. */
-function plannedDay(itinerary: Itinerary | null, activityId: string): string | null {
-  const day = itinerary?.days.find((d) => d.items.some((i) => i.activityId === activityId));
-  return day ? `Day ${day.index}, ${dayDate(day.date)}` : null;
-}
 
 function DetailCard({
   item,

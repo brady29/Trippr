@@ -9,12 +9,14 @@ import { Suspense, type ReactNode } from "react";
 import { BookingLinks } from "@/components/booking-links";
 import { ModeIcon } from "@/components/icons";
 import { MapsLink } from "@/components/maps-link";
+import { RemindersCard } from "@/components/reminders-card";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
 import { Button, ErrorNote, Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
 import { cad, useTripFlightPrices } from "@/lib/flights";
 import { useAuth } from "@/lib/auth";
 import { formatLegTime } from "@/lib/explorer";
+import { bookingExpenseHref, bookingSource, useLedger } from "@/lib/expenses";
 import { useTrip } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
 
@@ -35,7 +37,7 @@ function useBookings(tripId: string, routeId: string | null) {
   });
 }
 
-function LegCard({ item, travellers }: { item: LegBooking; travellers: number }) {
+function LegCard({ item, travellers, extra }: { item: LegBooking; travellers: number; extra?: ReactNode }) {
   return (
     <li className="ticket flex flex-col sm:flex-row" data-testid="booking-item" data-kind="leg">
       <div className="flex items-center gap-3 p-3 sm:w-44 sm:flex-col sm:items-start sm:justify-center sm:p-4">
@@ -75,12 +77,13 @@ function LegCard({ item, travellers }: { item: LegBooking; travellers: number })
             </span>
           ) : null}
         </div>
+        {extra}
       </div>
     </li>
   );
 }
 
-function StayCard({ item, travellers }: { item: StayBooking; travellers: number }) {
+function StayCard({ item, travellers, extra }: { item: StayBooking; travellers: number; extra?: ReactNode }) {
   return (
     <li className="ticket flex flex-col sm:flex-row" data-testid="booking-item" data-kind="stay">
       <div className="flex items-center gap-3 p-3 sm:w-44 sm:flex-col sm:items-start sm:justify-center sm:p-4">
@@ -117,17 +120,32 @@ function StayCard({ item, travellers }: { item: StayBooking; travellers: number 
           {item.perPersonPerNightCad != null ? `${money(item.perPersonPerNightCad)} pp a night · ` : ""}
           {money(item.pricePerPersonCad)} pp{item.groupCad != null ? ` · ${money(item.groupCad)} for ${travellers}` : ""}
         </div>
+        {extra}
       </div>
     </li>
   );
 }
 
-function ItemList({ items, travellers }: { items: BookingItem[]; travellers: number }) {
+/** "Record as expense" for a booked item, or a note that it's already in the expenses. */
+function ExpenseLink({ tripId, item, recorded }: { tripId: string; item: BookingItem; recorded: boolean }) {
+  return recorded ? (
+    <span className="text-xs text-ok" data-testid="booking-expensed">
+      In the expenses
+    </span>
+  ) : (
+    <Link href={bookingExpenseHref(tripId, item)} className="text-xs font-medium text-sky hover:underline" data-testid="booking-to-expense">
+      Record as expense
+    </Link>
+  );
+}
+
+function ItemList({ items, travellers, expense }: { items: BookingItem[]; travellers: number; expense?: { tripId: string; sources: Set<string> } }) {
   return (
     <ol className="space-y-3">
-      {items.map((i) =>
-        i.kind === "leg" ? <LegCard key={i.id} item={i} travellers={travellers} /> : <StayCard key={i.id} item={i} travellers={travellers} />,
-      )}
+      {items.map((i) => {
+        const extra = expense ? <ExpenseLink tripId={expense.tripId} item={i} recorded={expense.sources.has(bookingSource(i))} /> : undefined;
+        return i.kind === "leg" ? <LegCard key={i.id} item={i} travellers={travellers} extra={extra} /> : <StayCard key={i.id} item={i} travellers={travellers} extra={extra} />;
+      })}
     </ol>
   );
 }
@@ -148,6 +166,8 @@ function Bookings({ tripId }: { tripId: string }) {
   const q = useBookings(tripId, routeId);
   const b = q.data;
   const trip = useTrip(tripId);
+  const ledger = useLedger(tripId);
+  const expense = ledger.data?.canEdit ? { tripId, sources: new Set(ledger.data.expenses.map((e) => e.source).filter((x): x is string => Boolean(x))) } : undefined;
   // Latest flight fares are tracked for the current route only.
   const fares = useTripFlightPrices(tripId).data;
   const fareFor = (stopId: string) => (b?.route.isCurrent && fares?.enabled ? fares.items.find((i) => i.stopId === stopId && i.latestCad != null) : undefined);
@@ -331,7 +351,7 @@ function Bookings({ tripId }: { tripId: string }) {
                 <span id="booked-heading">Booked · {b.booked.length}</span>
               </SectionHeading>
               {b.booked.length ? (
-                <ItemList items={b.booked} travellers={b.trip.travellers} />
+                <ItemList items={b.booked} travellers={b.trip.travellers} expense={expense} />
               ) : (
                 <p className="rounded-2xl border border-dashed border-line px-4 py-6 text-center text-sm text-ink-soft">
                   Nothing booked on {b.route.name} yet. Mark a ticket or hotel as booked in the route editor and it shows up here.
@@ -347,6 +367,7 @@ function Bookings({ tripId }: { tripId: string }) {
                 <ItemList items={b.pending} travellers={b.trip.travellers} />
               </section>
             ) : null}
+            <RemindersCard tripId={tripId} />
             {!b.canSeePrivate ? <p className="text-xs text-ink-faint">Booking references and seats are visible to editors and the owner.</p> : null}
           </>
         ) : null}

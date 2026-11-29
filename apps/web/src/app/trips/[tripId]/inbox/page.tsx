@@ -12,19 +12,17 @@ import { useToast } from "@/components/toast";
 import { Button, ErrorNote, Select, Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
-import { formatLegTime } from "@/lib/explorer";
+import { inboxGroups, suggestionFacts } from "@/lib/inbox";
 import { keys, useRoute, useTrip } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
 
-const KIND_LABEL: Record<InboxItem["kind"], string> = { leg: "Ticket", stay: "Hotel", activity: "Idea", unknown: "Message" };
+const KIND_LABEL: Record<InboxItem["kind"], string> = { leg: "Ticket", stay: "Hotel", activity: "Idea", expense: "Expense", unknown: "Message" };
 const STATUS: Record<InboxItem["status"], { label: string; style: string }> = {
   applied: { label: "Added", style: "bg-ok/15 text-ok" },
   pending: { label: "Waiting", style: "bg-warn/15 text-warn" },
   failed: { label: "Needs a look", style: "bg-err/15 text-err" },
   dismissed: { label: "Dismissed", style: "bg-paper-2 text-ink-faint" },
 };
-const MODE: Record<string, string> = { flight: "Flight", hsr: "High-speed train", train: "Train", road: "Bus or road", boat: "Boat" };
-const money = (n: number | null | undefined) => (n == null ? null : `$${Math.round(n).toLocaleString()}`);
 const when = (iso: string) =>
   new Date(iso).toLocaleString("en-CA", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 
@@ -99,29 +97,7 @@ function LookupState({ item, tripId }: { item: InboxItem; tripId: string }) {
 }
 
 function Details({ s, canSeePrivate, cities }: { s: InboxSuggestion; canSeePrivate: boolean; cities: Map<string, City> }) {
-  const bits: (string | null)[] = [];
-  if (s.kind === "leg") {
-    bits.push(
-      MODE[s.mode] ?? s.mode,
-      [s.operator, s.number].filter(Boolean).join(" ") || null,
-      s.departAt ? `Departs ${formatLegTime(s.departAt)}` : null,
-      s.arriveAt ? `Arrives ${formatLegTime(s.arriveAt)}` : null,
-      money(s.pricePerPersonCad) ? `${money(s.pricePerPersonCad)} pp` : null,
-      canSeePrivate && s.bookingRef ? `Ref ${s.bookingRef}` : null,
-      canSeePrivate && s.seat ? `Seat ${s.seat}` : null,
-    );
-  } else if (s.kind === "stay") {
-    bits.push(
-      s.areaName,
-      s.checkIn && s.checkOut ? `${s.checkIn} → ${s.checkOut}` : null,
-      s.rooms ? `${s.rooms} room${s.rooms === 1 ? "" : "s"}` : null,
-      money(s.perNightCad) ? `${money(s.perNightCad)} a room a night` : null,
-      canSeePrivate && s.bookingRef ? `Ref ${s.bookingRef}` : null,
-    );
-  } else {
-    bits.push(s.tags.length ? s.tags.join(", ") : null, money(s.costCad));
-  }
-  const shown = bits.filter(Boolean);
+  const shown = suggestionFacts(s, canSeePrivate);
   return (
     <>
       {shown.length ? <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-ink-soft">{shown.map((b, i) => <span key={i}>{b}</span>)}</div> : null}
@@ -442,8 +418,7 @@ function Inbox({ tripId }: { tripId: string }) {
   const canEdit = trip.data ? hasRole(trip.data.role, "editor") : false;
   const q = useInbox(tripId);
   const items = q.data?.items ?? [];
-  const waiting = items.filter((i) => i.status === "pending" || i.status === "failed");
-  const done = items.filter((i) => i.status === "applied" || i.status === "dismissed");
+  const { waiting, done, added } = inboxGroups(items);
   const currentRouteId = trip.data?.routes.find((r) => r.isCurrent)?.id ?? trip.data?.routes[0]?.id;
 
   if (trip.data && !canEdit) {
@@ -520,7 +495,7 @@ function Inbox({ tripId }: { tripId: string }) {
           q.data ? (
             <>
               <BoardStat label="Waiting" value={waiting.length} />
-              <BoardStat label="Added" value={items.filter((i) => i.status === "applied").length} />
+              <BoardStat label="Added" value={added} />
               <BoardStat label="Reader" value={q.data.reader === "claude" ? "Claude" : "Links only"} />
             </>
           ) : null

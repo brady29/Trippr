@@ -2,6 +2,7 @@
 
 import type { CheckStatus, DataCheckView, DataLoadView, DataSourceView } from "@trippr/contracts";
 import Link from "next/link";
+import { DataRecommendations } from "@/components/data-recommendations";
 import { EnrichmentStats } from "@/components/data-enrichment";
 import { DataStay } from "@/components/data-stay";
 import { BoardHeader, BoardStat } from "@/components/shell";
@@ -281,6 +282,7 @@ export default function DataPage() {
             {load ? <Checks load={load} /> : null}
             {load ? <Evals load={load} /> : null}
             <DataStay stay={data.data.stay} />
+            <DataRecommendations />
 
             <Panel title="Licences and attribution">
               <ul className="list-disc space-y-1.5 pl-5 text-sm text-ink-soft" data-testid="licence-notes">

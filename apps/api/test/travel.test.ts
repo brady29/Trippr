@@ -1,4 +1,5 @@
-import type { TravelOptionsResult } from "@trippr/contracts";
+import type { TravelMatrixResult, TravelOptionsResult } from "@trippr/contracts";
+import { travelTimes } from "@trippr/rules";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { client, signIn, startHarness, type Harness } from "./harness";
 
@@ -42,5 +43,27 @@ describe("GET /travel-options", () => {
     expect((await api.get("/travel-options?from=CKG&to=CKG")).status).toBe(400);
     expect((await api.get("/travel-options?from=CKG&to=ZZZ")).status).toBe(404);
     expect((await client(h.app).get("/travel-options?from=CKG&to=CAN")).status).toBe(401);
+  });
+});
+
+describe("GET /travel-matrix", () => {
+  it("returns the facts and stored links a route needs for door-to-door times", async () => {
+    const res = await api.get<TravelMatrixResult>("/travel-matrix?codes=ckg,CAN,TYO,CKG");
+    expect(res.status).toBe(200);
+    expect(res.body.places.map((p) => p.code).sort()).toEqual(["CAN", "CKG", "TYO"]);
+    expect(res.body.places.find((p) => p.code === "TYO")).toMatchObject({ airport: true });
+    const hsr = res.body.links.find((l) => l.mode === "hsr" && [l.from, l.to].sort().join() === "CAN,CKG");
+    expect(hsr).toMatchObject({ minutes: 345 });
+    expect(res.body.links.every((l) => ["CAN", "CKG", "TYO"].includes(l.from) && ["CAN", "CKG", "TYO"].includes(l.to))).toBe(true);
+
+    // The rules turn it into times: the stored high-speed link is used between Chongqing and Guangzhou.
+    const time = travelTimes(res.body.places, res.body.links);
+    expect(time("CKG", "CAN")?.minutes).toBeGreaterThan(0);
+    expect(time("TYO", "CKG")?.minutes).toBeGreaterThan(120);
+  });
+
+  it("validates input and requires sign-in", async () => {
+    expect((await api.get("/travel-matrix?codes=")).status).toBe(400);
+    expect((await client(h.app).get("/travel-matrix?codes=CKG")).status).toBe(401);
   });
 });
