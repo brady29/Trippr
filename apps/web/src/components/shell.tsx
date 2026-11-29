@@ -5,6 +5,7 @@ import { useAuth } from "@/lib/auth";
 import { alignBoard, flapSequence } from "@/lib/flaps";
 import { ClerkSignIn } from "@/lib/clerk";
 import { Button, Input, Spinner } from "./ui";
+import { Welcome } from "./welcome";
 
 /** Split-flap text: one tile per character, for the departure-board look. */
 export function Flaps({ text, className = "", size = "md" }: { text: string; className?: string; size?: "md" | "sm" }) {
@@ -155,16 +156,11 @@ function SignInPanel() {
   };
 
   return (
-    <div className="mx-auto mt-10 max-w-md px-4">
-      <div className="ticket overflow-hidden">
-        <div className="bg-board px-6 py-5">
-          <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-amber-soft/60">Boarding pass</div>
-          <div className="mt-2 text-2xl">
-            <Flaps text="Trippr" />
-          </div>
-          <p className="mt-3 text-sm text-amber-soft/80">
-            One shared plan for the whole group: tagged routes, a shared activity library, and checks for visa days and fixed-date events.
-          </p>
+    <Welcome>
+      <div className="ticket overflow-hidden shadow-[0_24px_60px_-28px_rgb(0_0_0/0.6)]">
+        <div className="flex items-center justify-between border-b-2 border-dashed border-line px-6 py-3">
+          <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-ink-soft">Boarding pass</span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-ink-faint">Gate · Sign in</span>
         </div>
         <div className="space-y-4 px-6 py-5">
           {clerkEnabled ? (
@@ -205,7 +201,7 @@ function SignInPanel() {
           {error ? <p className="text-sm text-err">{error}</p> : null}
         </div>
       </div>
-    </div>
+    </Welcome>
   );
 }
 

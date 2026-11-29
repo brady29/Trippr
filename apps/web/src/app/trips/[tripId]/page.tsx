@@ -10,6 +10,8 @@ import { useState, type ReactNode } from "react";
 import { cad } from "@/components/budget-panel";
 import { SaveOffline } from "@/components/save-offline";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
+import { mapStops } from "@/lib/geo/stops";
+import { NightMap, NightMapKey } from "@/components/night-map";
 import { Timeline } from "@/components/timeline";
 import { useToast } from "@/components/toast";
 import { ActionMenu, Button, ChecksBadge, ErrorNote, Input, Panel, Select, Spinner, Tag, type MenuAction } from "@/components/ui";
@@ -197,6 +199,18 @@ function CurrentRoute({ trip, route }: { trip: TripDetail; route: RouteSummary }
   const href = routeHref(trip.trip.id, route.id);
   return (
     <section className="ticket" aria-label="Current route">
+      {view.data?.stops.length ? (
+        <NightMap stops={mapStops(view.data.stops)} className="h-60 rounded-t-[13px] sm:h-72" label={`Map of ${route.name}`} insetBottom={28}>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-black/70 to-transparent px-4 pb-3 pt-8">
+            <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.14em] text-amber-soft/80">
+              {route.totalNights} nights · {route.stopCount} stops
+            </span>
+            <NightMapKey modes={view.data.stops.slice(1).map((s) => s.legs.at(-1)?.mode ?? s.arriveMode)} />
+          </div>
+        </NightMap>
+      ) : view.isPending ? (
+        <div className="h-60 animate-pulse rounded-t-[13px] bg-board sm:h-72" />
+      ) : null}
       <div className="flex flex-wrap items-start justify-between gap-3 p-4 sm:p-5">
         <div className="min-w-0">
           <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-faint">Current route</div>
