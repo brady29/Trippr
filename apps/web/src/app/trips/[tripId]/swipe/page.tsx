@@ -1,15 +1,18 @@
 "use client";
 
-import { hasRole, type ActivityPage, type LibraryActivity, type RouteView } from "@trippr/contracts";
+import { hasRole, type ActivityPage, type LibraryActivity, type MediaItem, type RouteView } from "@trippr/contracts";
 import { isFixedDate, shortDate, whenLabel } from "@trippr/rules";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { GroupTaste } from "@/components/group-taste";
 import { DownIcon, StarIcon, ThumbDownIcon, ThumbUpIcon, UndoIcon, UpIcon } from "@/components/icons";
 import { BoardHeader, BoardStat, Flaps, RequireAuth } from "@/components/shell";
+import { MediaCredit, MediaProgress, SwipeMedia } from "@/components/swipe-media";
 import { Button, ErrorNote, Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
+import { loadMedia, stepMedia, useMedia } from "@/lib/media";
 import { usePlanToggle, useRoute, useTrip, useVote } from "@/lib/queries";
 
 type Dir = "yes" | "no" | "must" | "skip";
@@ -37,6 +40,74 @@ async function fetchDeck(tripId: string, city: string | null, seen: Set<string>)
 
 function Chip({ children }: { children: React.ReactNode }) {
   return <span className="rounded-full bg-paper-2 px-2.5 py-0.5 text-xs text-ink-soft">{children}</span>;
+}
+
+/**
+ * One idea with its photos and clips filling the card, what it is laid over the bottom, and what the group thinks so
+ * far. Tap the left or right of the card to step through the photos.
+ */
+function PhotoCard({ a, media, index, active, onBroken }: { a: LibraryActivity; media: MediaItem[]; index: number; active: boolean; onBroken: (i: number) => void }) {
+  const e = a.enrichment;
+  const yes = a.ups ?? Math.max(0, a.votes);
+  const no = a.downs ?? 0;
+  const item = media[index]!;
+  return (
+    <div className="relative h-full" data-testid="photo-card">
+      <SwipeMedia items={media} index={index} active={active} onBroken={onBroken} />
+      <MediaProgress count={media.length} index={index} />
+      <div className="absolute right-3 top-5 z-10 flex max-w-[70%] justify-end">
+        <MediaCredit item={item} />
+      </div>
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/85 via-black/55 to-transparent px-5 pb-4 pt-20 text-white">
+        <div className="flex items-baseline justify-between gap-3 text-xs text-white/75">
+          <span className="font-mono uppercase tracking-[0.18em]">{a.cityName}</span>
+          {a.category ? <span className="capitalize">{a.category.replace(/_/g, " ")}</span> : null}
+        </div>
+        <h2 className="mt-1 text-2xl font-semibold leading-tight text-balance drop-shadow">{a.title}</h2>
+        {isFixedDate(a.when) ? (
+          <p className="mt-1 inline-flex items-center gap-1.5 text-sm text-amber">
+            <StarIcon className="h-4 w-4" /> {whenLabel(a.when)}
+          </p>
+        ) : null}
+        {e?.summary ? (
+          <p className="mt-1.5 line-clamp-3 text-[14px] leading-snug text-white/90">
+            {e.summary}
+            {e.summaryAi && e.aiLabel ? <span className="ml-1 text-[10px] text-white/60">({e.aiLabel})</span> : null}
+          </p>
+        ) : null}
+        <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
+          {e?.durationMin ? <span className="rounded-full bg-white/15 px-2 py-0.5">About {e.durationMin >= 90 ? `${Math.round(e.durationMin / 60)} h` : `${e.durationMin} min`}</span> : null}
+          {e?.priceLevel ? <span className="rounded-full bg-white/15 px-2 py-0.5">{PRICE[e.priceLevel] ?? e.priceLevel}</span> : null}
+          {e?.bestTime ? <span className="rounded-full bg-white/15 px-2 py-0.5">{BEST[e.bestTime] ?? e.bestTime}</span> : null}
+          {a.tags.slice(0, 3).map((t) => (
+            <span key={t} className="rounded-full bg-white/15 px-2 py-0.5">
+              #{t}
+            </span>
+          ))}
+        </div>
+        <div className="mt-2 flex items-center justify-between text-xs text-white/75">
+          <span data-testid="swipe-tally">{yes + no === 0 ? "Nobody has voted yet" : `${yes} yes · ${no} no so far`}</span>
+          {a.plannedIn.length ? <span className="text-ok">Planned on {a.plannedIn.length} route{a.plannedIn.length === 1 ? "" : "s"}</span> : null}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** A card waiting behind the top one: its first photo, if it has one, already showing. */
+function PeekCard({ tripId, a, depth }: { tripId: string; a: LibraryActivity; depth: number }) {
+  const media = useMedia(tripId, a.id).data ?? [];
+  const first = media.find((m) => m.kind === "image" || m.poster);
+  const src = first ? (first.kind === "image" ? first.url : first.poster) : null;
+  return (
+    <div
+      aria-hidden
+      className={`${CARD} overflow-hidden`}
+      style={{ transform: `translateY(${depth * 10}px) scale(${1 - depth * 0.04})`, zIndex: 3 - depth, opacity: 1 - depth * 0.25 }}
+    >
+      {src ? <img src={src} alt="" className="h-full w-full object-cover" draggable={false} referrerPolicy="no-referrer" /> : null}
+    </div>
+  );
 }
 
 /** One idea as a postcard: the city on the board, what it is, and what the group thinks so far. */
@@ -156,6 +227,32 @@ function Deck({ tripId, route }: { tripId: string; route: RouteView | undefined 
   }, [queue.length, loading, exhausted, error, load]);
 
   const top = queue[0];
+
+  // The top card's photos and clips; a broken one (a moved file, a blocked site) drops out.
+  const qc = useQueryClient();
+  const topMedia = useMedia(tripId, top?.id);
+  const [broken, setBroken] = useState<Set<number>>(new Set());
+  const [mediaIndex, setMediaIndex] = useState(0);
+  const media = (topMedia.data ?? []).filter((_, i) => !broken.has(i));
+  useEffect(() => {
+    setBroken(new Set());
+    setMediaIndex(0);
+  }, [top?.id]);
+  const shownIndex = Math.min(mediaIndex, Math.max(0, media.length - 1));
+  // Fetch the next few cards' media now (one request), and warm their first photos, so they appear at once.
+  const upcoming = queue.slice(1, 6).map((a) => a.id).join(",");
+  useEffect(() => {
+    for (const id of upcoming ? upcoming.split(",") : []) {
+      void qc
+        .fetchQuery({ queryKey: ["media", tripId, id], queryFn: () => loadMedia(tripId, id), staleTime: 60 * 60 * 1000 })
+        .then((items) => {
+          const first = items.find((m) => m.kind === "image");
+          if (first && first.kind === "image") new Image().src = first.url;
+        })
+        .catch(() => {});
+    }
+  }, [upcoming, tripId, qc]);
+
   const stampFor = (code: string) => {
     const stop = route?.stops.find((s) => s.city.code === code);
     return stop ? `${shortDate(stop.arrive)}–${shortDate(stop.depart).replace(/^[A-Za-z]+ /, (m) => (shortDate(stop.arrive).startsWith(m) ? "" : m))}` : undefined;
@@ -203,6 +300,9 @@ function Deck({ tripId, route }: { tripId: string; route: RouteView | undefined 
       if (map[e.key]) {
         e.preventDefault();
         fling(map[e.key]!);
+      } else if (e.key === " " && media.length > 1) {
+        e.preventDefault();
+        setMediaIndex((i) => (i + 1) % media.length);
       } else if (e.key === "u" || e.key === "U" || e.key === "Backspace") {
         e.preventDefault();
         undo();
@@ -240,9 +340,16 @@ function Deck({ tripId, route }: { tripId: string; route: RouteView | undefined 
     if (!start.current || start.current.id !== e.pointerId) return;
     setDrag({ x: e.clientX - start.current.x, y: e.clientY - start.current.y });
   };
-  const onUp = () => {
+  const onUp = (e: ReactPointerEvent) => {
     if (!start.current || !drag) return;
     start.current = null;
+    // A tap (no real movement) steps through the photos: the left third goes back, the rest goes on.
+    if (Math.abs(drag.x) < 8 && Math.abs(drag.y) < 8) {
+      setDrag(null);
+      const rect = cardRef.current?.getBoundingClientRect();
+      if (rect && media.length > 1) setMediaIndex(stepMedia(shownIndex, media.length, (e.clientX - rect.left) / rect.width));
+      return;
+    }
     const w = cardRef.current?.offsetWidth ?? 320;
     const h = cardRef.current?.offsetHeight ?? 480;
     if (drag.x > w * 0.35) return fling("yes");
@@ -279,7 +386,7 @@ function Deck({ tripId, route }: { tripId: string; route: RouteView | undefined 
           </div>
         ) : null}
 
-        <div className="relative h-[30rem] select-none" data-testid="swipe-deck">
+        <div className="relative h-[32rem] select-none sm:h-[34rem]" data-testid="swipe-deck">
           {error ? <ErrorNote error={error} /> : null}
           {!top && loading ? (
             <div className="grid h-full place-items-center rounded-3xl border border-dashed border-line">
@@ -305,12 +412,7 @@ function Deck({ tripId, route }: { tripId: string; route: RouteView | undefined 
           ) : null}
           {/* The next two cards peek out behind the top one. */}
           {queue.slice(1, 3).map((a, i) => (
-            <div
-              key={a.id}
-              aria-hidden
-              className={`${CARD} overflow-hidden`}
-              style={{ transform: `translateY(${(i + 1) * 10}px) scale(${1 - (i + 1) * 0.04})`, zIndex: 2 - i, opacity: 1 - (i + 1) * 0.25 }}
-            />
+            <PeekCard key={a.id} tripId={tripId} a={a} depth={i + 1} />
           ))}
           {top ? (
             <div
@@ -331,7 +433,17 @@ function Deck({ tripId, route }: { tripId: string; route: RouteView | undefined 
                 setDrag(null);
               }}
             >
-              <Card a={top} stamp={stampFor(top.cityCode)} />
+              {media.length ? (
+                <PhotoCard
+                  a={top}
+                  media={media}
+                  index={shownIndex}
+                  active={!leaving}
+                  onBroken={(i) => setBroken((b) => new Set(b).add((topMedia.data ?? []).indexOf(media[i]!)))}
+                />
+              ) : (
+                <Card a={top} stamp={stampFor(top.cityCode)} />
+              )}
               <span className="pointer-events-none absolute left-5 top-14 -rotate-12 rounded-lg border-4 border-ok px-3 py-1 text-2xl font-black tracking-widest text-ok" style={{ opacity: yesFade }} aria-hidden>
                 YES
               </span>
@@ -346,23 +458,25 @@ function Deck({ tripId, route }: { tripId: string; route: RouteView | undefined 
         </div>
 
         <div className="flex items-center justify-center gap-3" aria-label="Vote">
-          <Button size="md" variant="secondary" onClick={undo} disabled={!history.length} aria-label="Undo the last swipe" className="h-11 w-11 rounded-full p-0">
+          <Button size="md" variant="secondary" onClick={undo} disabled={!history.length} aria-label="Undo the last swipe" className="h-11 w-11 rounded-full! p-0">
             <UndoIcon />
           </Button>
-          <Button size="md" variant="danger" onClick={() => fling("no")} disabled={!top} aria-label="No" className="h-14 w-14 rounded-full p-0">
+          <Button size="md" variant="danger" onClick={() => fling("no")} disabled={!top} aria-label="No" className="h-14 w-14 rounded-full! p-0 shadow-md">
             <ThumbDownIcon className="h-6 w-6" />
           </Button>
-          <Button size="md" variant="secondary" onClick={() => fling("must")} disabled={!top} aria-label={canPlan ? "Must do: yes, and plan it" : "Must do"} className="h-12 w-12 rounded-full p-0">
+          <Button size="md" variant="secondary" onClick={() => fling("must")} disabled={!top} aria-label={canPlan ? "Must do: yes, and plan it" : "Must do"} className="h-12 w-12 rounded-full! p-0">
             <UpIcon className="h-6 w-6 text-mark" />
           </Button>
-          <Button size="md" variant="primary" onClick={() => fling("yes")} disabled={!top} aria-label="Yes" className="h-14 w-14 rounded-full p-0">
+          <Button size="md" variant="primary" onClick={() => fling("yes")} disabled={!top} aria-label="Yes" className="h-14 w-14 rounded-full! p-0 shadow-md">
             <ThumbUpIcon className="h-6 w-6" />
           </Button>
-          <Button size="md" variant="ghost" onClick={() => fling("skip")} disabled={!top} aria-label="Skip for now" className="h-11 w-11 rounded-full p-0">
+          <Button size="md" variant="ghost" onClick={() => fling("skip")} disabled={!top} aria-label="Skip for now" className="h-11 w-11 rounded-full! p-0">
             <DownIcon />
           </Button>
         </div>
-        <p className="text-center text-xs text-ink-faint">Swipe or use the arrow keys: → yes, ← no, ↑ must do, ↓ skip, U undo.</p>
+        <p className="text-center text-xs text-ink-faint">
+          Swipe or use the arrow keys: → yes, ← no, ↑ must do, ↓ skip, U undo. Tap the card&apos;s sides (or Space) for more photos.
+        </p>
         <p className="min-h-[1.25rem] text-center text-sm text-ink-soft" role="status" aria-live="polite" data-testid="swipe-status">
           {said}
         </p>

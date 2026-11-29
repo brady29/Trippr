@@ -72,3 +72,6 @@ GRAPH.CONSTRAINT CREATE UNIQUE NODE SuggestionShown PROPERTIES 1 id;
 
 // Trip to-dos: (:Todo)-[:FOR]->(:Trip); doneBy is a JSON list of member ids for each-person to-dos.
 GRAPH.CONSTRAINT CREATE UNIQUE NODE Todo PROPERTIES 1 id;
+
+// Swipe card media: photos and clips found for an activity, cached (JSON) so the lookups run rarely.
+GRAPH.CONSTRAINT CREATE UNIQUE NODE MediaCache PROPERTIES 1 id;

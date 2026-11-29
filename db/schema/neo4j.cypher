@@ -67,3 +67,6 @@ CREATE CONSTRAINT suggestion_shown_id IF NOT EXISTS FOR (n:SuggestionShown) REQU
 
 // Trip to-dos: (:Todo)-[:FOR]->(:Trip); doneBy is a JSON list of member ids for each-person to-dos.
 CREATE CONSTRAINT todo_id IF NOT EXISTS FOR (n:Todo) REQUIRE n.id IS UNIQUE;
+
+// Swipe card media: photos and clips found for an activity, cached (JSON) so the lookups run rarely.
+CREATE CONSTRAINT media_cache_id IF NOT EXISTS FOR (n:MediaCache) REQUIRE n.id IS UNIQUE;

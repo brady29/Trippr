@@ -10,6 +10,7 @@ import { flightsRepository } from "./flights";
 import { fxRepository } from "./fx";
 import { graphRepository } from "./graph";
 import { inboxRepository } from "./inbox";
+import { mediaRepository } from "./media";
 import { placesRepository } from "./places";
 import { recommendRepository } from "./recommend";
 import { remindersRepository } from "./reminders";
@@ -35,6 +36,7 @@ export function createRepositories(db: GraphClient) {
     graph: graphRepository(db),
     inbox: inboxRepository(db),
     places: placesRepository(db),
+    media: mediaRepository(db),
     calendar: calendarRepository(db),
     flights: flightsRepository(db),
     fx: fxRepository(db),

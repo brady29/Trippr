@@ -51,6 +51,8 @@ export async function startHarness(
     telegramApi?: TelegramApi;
     /** A fake fetch for exchange rates; used only when the test also sets FX_RATES=boc. */
     fxFetch?: typeof fetch;
+    /** A fake fetch for card photos; used only when the test also sets MEDIA=on. */
+    mediaFetch?: typeof fetch;
   } = {},
 ): Promise<Harness> {
   const graph = `trippr_test_${randomBytes(4).toString("hex")}`;
@@ -90,6 +92,7 @@ export async function startHarness(
     ...(options.queryEmbedder !== undefined ? { queryEmbedder: options.queryEmbedder } : {}),
     ...(options.telegramApi ? { telegramApi: options.telegramApi } : {}),
     ...(options.fxFetch ? { fxFetch: options.fxFetch } : {}),
+    ...(options.mediaFetch ? { mediaFetch: options.mediaFetch } : {}),
   });
   return {
     app,

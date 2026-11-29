@@ -174,3 +174,13 @@ gcloud scheduler jobs create http trippr-reminders-daily \
 22:41 UTC is early morning across East and Southeast Asia, where the trip is.
 Try it first with `pnpm reminders --dry-run`, or `--today 2027-04-10` to see
 what a given day would send.
+
+## 6. Photos and clips on swipe cards
+
+The API looks up each place's media the first time a swipe card needs it and caches the answer in the graph
+(`MediaCache`, 30 days; 7 when nothing was found; 2 for TikTok stills, which expire): the place's Wikidata photo
+(P18) and video (P10), then freely licensed Wikimedia Commons photos taken within 200 m of its pin (400 m for parks,
+temples and other big places), skipping maps, logos and small files, up to five. A clip the group shared (TikTok,
+YouTube, Instagram) comes first and plays in the platform's own player. Wikimedia's public APIs need no key; requests
+carry `GEOCODER_USER_AGENT`, which names the app as Wikimedia asks. `MEDIA=off` turns the lookups off (shared clips
+still show). Photos load straight from `upload.wikimedia.org` in the browser, each with its author and licence.

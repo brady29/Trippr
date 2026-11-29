@@ -34,6 +34,7 @@ import { basicReader, createClaudeReader, type InboxReader } from "./services/in
 import { createClaudeLookup, type PlaceLookup } from "./services/inbox/lookup";
 import { metaRoutes } from "./routes/meta";
 import { routeRoutes } from "./routes/routes";
+import { mediaRoutes } from "./routes/media";
 import { recommendRoutes } from "./routes/recommend";
 import { reminderRoutes } from "./routes/reminders";
 import { searchRoutes } from "./routes/search";
@@ -42,6 +43,7 @@ import { tripRoutes } from "./routes/trips";
 import { createGuards, type Guards } from "./services/guards";
 import { createFlightPrices, type FlightPrices, type FlightPricesOptions } from "./services/flights/service";
 import { createFx, type Fx } from "./services/fx/service";
+import { createMedia, type Media } from "./services/media/service";
 
 declare module "fastify" {
   interface FastifyRequest {
@@ -63,6 +65,8 @@ export interface AppContext {
   flights: FlightPrices;
   /** Exchange rates for expenses (Bank of Canada, else the built-in table). */
   fx: Fx;
+  /** Photos and clips for swipe cards (Wikimedia Commons, and clips the group shared). */
+  media: Media;
   live: LiveHub;
   /** Tell everyone viewing the trip that `by` just changed something. */
   notify(tripId: string, change: LiveChange, by: string): void;
@@ -108,6 +112,8 @@ export interface BuildOptions {
   rateLimitClock?: () => number;
   /** Overrides how exchange rates are fetched (tests); they're fetched only when FX_RATES is on. */
   fxFetch?: typeof fetch;
+  /** Overrides how card photos are fetched (tests); they're fetched only when MEDIA is on. */
+  mediaFetch?: typeof fetch;
 }
 
 export async function buildApp({
@@ -126,6 +132,7 @@ export async function buildApp({
   liveBus,
   rateLimitClock,
   fxFetch,
+  mediaFetch,
 }: BuildOptions): Promise<FastifyInstance> {
   preloadQueries(db.dialect);
   const app = Fastify({
@@ -227,6 +234,12 @@ export async function buildApp({
     auth,
     guards: createGuards(repos),
     flights: createFlightPrices({ config, repos, ...flightPrices }),
+    media: createMedia({
+      repos,
+      enabled: (config.MEDIA ?? (config.NODE_ENV === "test" ? "off" : "on")) === "on",
+      commons: { fetchImpl: mediaFetch ?? fetch, userAgent: config.GEOCODER_USER_AGENT },
+      log: app.log,
+    }),
     fx: createFx({ repos, enabled: (config.FX_RATES ?? (config.NODE_ENV === "test" ? "off" : "boc")) === "boc", ...(fxFetch ? { fetchImpl: fxFetch } : {}), log: app.log }),
     live,
     notify(tripId, change, by) {
@@ -284,6 +297,7 @@ export async function buildApp({
     expenseRoutes(scope, ctx);
     reminderRoutes(scope, ctx);
     todoRoutes(scope, ctx);
+    mediaRoutes(scope, ctx);
     inboxRoutes(scope, ctx);
     telegramRoutes(scope, ctx, telegram);
     explorerRoutes(scope, ctx);

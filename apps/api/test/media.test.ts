@@ -1,0 +1,141 @@
+import type { MediaResponse } from "@trippr/contracts";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { parseCommonsPages, parseWikidataFiles, toMediaItem } from "../src/services/media/commons";
+import { lookUpMedia, mediaKey, ttlDaysFor } from "../src/services/media/service";
+import { client, signIn, startHarness, type Harness } from "./harness";
+
+const TRIP = "asia-2027";
+
+const info = (name: string, over: Record<string, unknown> = {}) => ({
+  title: `File:${name}`,
+  imageinfo: [
+    {
+      url: `https://upload.wikimedia.org/wikipedia/commons/a/ab/${encodeURIComponent(name)}`,
+      descriptionurl: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(name)}`,
+      thumburl: `https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/${encodeURIComponent(name)}/960px-x.jpg`,
+      thumbwidth: 960,
+      thumbheight: 640,
+      width: 4000,
+      height: 2667,
+      mime: name.endsWith(".webm") ? "video/webm" : "image/jpeg",
+      extmetadata: { Artist: { value: '<a href="//commons.wikimedia.org/wiki/User:Kakidai">Kakidai</a>' }, LicenseShortName: { value: "CC BY-SA 4.0" }, LicenseUrl: { value: "https://creativecommons.org/licenses/by-sa/4.0" } },
+      ...over,
+    },
+  ],
+});
+
+/** Answers like Wikidata and Commons do, and counts the calls. */
+function fakeWikimedia() {
+  const calls: string[] = [];
+  const fetchImpl = (async (input: string | URL) => {
+    const url = new URL(String(input));
+    calls.push(url.hostname + url.search);
+    let body: unknown = {};
+    if (url.hostname === "www.wikidata.org") {
+      const id = url.searchParams.get("ids")!;
+      body = { entities: { [id]: { claims: { P18: [{ mainsnak: { datavalue: { value: "Tokyo Dome night.jpg" } } }], P10: [{ mainsnak: { datavalue: { value: "Tokyo Dome crowd.webm" } } }] } } } };
+    } else if (url.searchParams.get("generator") === "geosearch") {
+      body = {
+        query: {
+          pages: [
+            { ...info("Area map.jpg"), coordinates: [{ dist: 10 }] },
+            { ...info("Tokyo Dome gate 12.jpg"), coordinates: [{ dist: 120 }] },
+            { ...info("Corner shop.jpg"), coordinates: [{ dist: 40 }] },
+          ],
+        },
+      };
+    } else if (url.searchParams.get("titles")) {
+      body = { query: { pages: url.searchParams.get("titles")!.split("|").map((t) => info(t.replace(/^File:/, ""))) } };
+    } else if (url.hostname === "www.tiktok.com") {
+      body = { thumbnail_url: "https://p16.tiktokcdn.com/still.jpg" };
+    }
+    return new Response(JSON.stringify(body), { status: 200, headers: { "content-type": "application/json" } });
+  }) as unknown as typeof fetch;
+  return { fetchImpl, calls };
+}
+
+describe("reading Wikidata and Commons", () => {
+  it("finds the photo and video files of an item", () => {
+    const body = { entities: { Q1: { claims: { P18: [{ mainsnak: { datavalue: { value: "A.jpg" } } }, { mainsnak: {} }], P10: [{ mainsnak: { datavalue: { value: "B.webm" } } }] } } } };
+    expect(parseWikidataFiles(body, "Q1")).toEqual({ images: ["A.jpg"], videos: ["B.webm"] });
+    expect(parseWikidataFiles({}, "Q1")).toEqual({ images: [], videos: [] });
+  });
+
+  it("turns Commons pages into card items with credit, and leaves out missing pages", () => {
+    const hits = parseCommonsPages({ query: { pages: [info("Senso-ji.jpg"), { title: "File:Gone.jpg", missing: true }, info("Clip.webm")] } });
+    expect(hits).toHaveLength(2);
+    expect(toMediaItem(hits[0]!)).toMatchObject({
+      kind: "image",
+      width: 960,
+      credit: { author: "Kakidai", licence: "CC BY-SA 4.0", source: "Wikimedia Commons", sourceUrl: expect.stringContaining("commons.wikimedia.org/wiki/File:") },
+    });
+    expect(toMediaItem(hits[1]!)).toMatchObject({ kind: "video", poster: expect.stringContaining("960px") });
+  });
+});
+
+describe("looking up a place", () => {
+  const place = { id: "a1", title: "Tokyo Dome", url: "https://www.tiktok.com/@fan/video/7212345678901234567", lat: 35.7056, lon: 139.7519, wikidataQid: "Q1053418", category: "stadium" };
+
+  it("puts the group's clip first, then the place's own photo and video, then photos taken nearby", async () => {
+    const { fetchImpl } = fakeWikimedia();
+    const items = await lookUpMedia({ fetchImpl, userAgent: "test" }, place);
+    expect(items.map((i) => i.kind)).toEqual(["embed", "image", "video", "image", "image"]);
+    expect(items[0]).toMatchObject({ provider: "tiktok", poster: "https://p16.tiktokcdn.com/still.jpg", credit: { author: "Shared by the group" } });
+    expect(items.some((i) => i.kind === "image" && i.credit.sourceUrl.includes("Area%20map"))).toBe(false);
+    expect(ttlDaysFor(items)).toBe(2);
+  });
+
+  it("still shows the shared clip when nothing else can be reached", async () => {
+    const down = (async () => {
+      throw new Error("offline");
+    }) as unknown as typeof fetch;
+    const items = await lookUpMedia({ fetchImpl: down, userAgent: "test" }, { ...place, url: "https://youtu.be/dQw4w9WgXcQ" });
+    expect(items).toEqual([expect.objectContaining({ kind: "embed", provider: "youtube", poster: "https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg" })]);
+    expect(ttlDaysFor([])).toBe(7);
+    expect(mediaKey(place)).not.toBe(mediaKey({ ...place, lat: 35.7 }));
+  });
+});
+
+describe("GET /trips/:id/media", () => {
+  let h: Harness;
+  let api: Awaited<ReturnType<typeof signIn>>["api"];
+  const wiki = fakeWikimedia();
+  let ids: string[] = [];
+
+  beforeAll(async () => {
+    h = await startHarness({ env: { MEDIA: "on" }, mediaFetch: wiki.fetchImpl });
+    const owner = await signIn(h.app, "Media Owner");
+    api = owner.api;
+    await api.post(`/invites/${h.ownerInvite}/accept`);
+    const rows = await h.db.query<{ id: string }>("MATCH (a:Activity)-[:FOR]->(:Trip {id: $trip}) RETURN a.id AS id ORDER BY id LIMIT 2", { trip: TRIP });
+    ids = rows.map((r) => r.id);
+    await h.db.query("MATCH (a:Activity {id: $id}) SET a.wikidataQid = 'Q1053418', a.lat = 35.7056, a.lon = 139.7519", { id: ids[0] });
+  });
+  afterAll(async () => h?.close());
+
+  it("returns photos for the cards asked for, and caches them", async () => {
+    const res = await api.get<MediaResponse>(`/trips/${TRIP}/media?ids=${ids.join(",")},not-in-this-trip`);
+    expect(res.status).toBe(200);
+    expect(res.headers["cache-control"]).toContain("private");
+    expect(Object.keys(res.body.items).sort()).toEqual([...ids].sort());
+    expect(res.body.items[ids[0]!]!.length).toBeGreaterThan(1);
+    expect(res.body.items[ids[0]!]![0]).toMatchObject({ kind: "image", credit: { licence: "CC BY-SA 4.0" } });
+
+    const before = wiki.calls.length;
+    await api.get(`/trips/${TRIP}/media?ids=${ids[0]}`);
+    expect(wiki.calls.length).toBe(before);
+
+    // A new pin is a different place to look: it's looked up again.
+    await h.db.query("MATCH (a:Activity {id: $id}) SET a.lat = 35.71", { id: ids[0] });
+    await api.get(`/trips/${TRIP}/media?ids=${ids[0]}`);
+    expect(wiki.calls.length).toBeGreaterThan(before);
+  });
+
+  it("checks the request and the caller", async () => {
+    expect((await api.get(`/trips/${TRIP}/media?ids=`)).status).toBe(400);
+    expect((await api.get(`/trips/${TRIP}/media?ids=${Array.from({ length: 21 }, (_, i) => `a${i}`).join(",")}`)).status).toBe(400);
+    const stranger = await signIn(h.app, "Media Stranger");
+    expect((await stranger.api.get(`/trips/${TRIP}/media?ids=${ids[0]}`)).status).toBe(404);
+    expect((await client(h.app).get(`/trips/${TRIP}/media?ids=${ids[0]}`)).status).toBe(401);
+  });
+});

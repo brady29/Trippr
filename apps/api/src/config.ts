@@ -169,6 +169,12 @@ const envSchema = z.object({
    */
   FX_RATES: optional(z.enum(["boc", "off"])),
 
+  /**
+   * Photos and short clips on swipe cards from Wikidata and Wikimedia Commons (public APIs, no key). "on" looks them
+   * up (once per place, cached); "off" shows only clips the group shared. Defaults to on, or off when NODE_ENV=test.
+   */
+  MEDIA: optional(z.enum(["on", "off"])),
+
   /** Comma-separated origins allowed by CORS. */
   WEB_ORIGIN: z.string().default("http://localhost:3000"),
   /** Base URL of the web app, used to build invite links. */
