@@ -173,7 +173,8 @@ export function planLoad(existing: ExistingActivity[], bundle: LoadedBundle, now
   for (const place of unmatched) if (!adoptedPlaces.has(place.id)) plan.create.push(toRow(place, place.id, bundle.date, now, bundle.enrichment.get(place.id)));
 
   for (const a of existing) {
-    if (!a.catalogue || a.hidden || used.has(a.id)) continue;
+    // Ideas looked up live are not the bundle's to remove: the bundle never listed them.
+    if (!a.catalogue || a.hidden || a.liveSource || used.has(a.id)) continue;
     if (engaged(a)) {
       if (a.listed) plan.unlist.push(a.id);
     } else plan.remove.push(a.id);

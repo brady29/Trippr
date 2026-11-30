@@ -80,6 +80,7 @@ Version one plans the Asia 2027 graduation trip: 11 stops, 40 nights, 5 to 6 tra
 | 33 | Today: the current route's day as you live it, with tonight's hotel (check-in and check-out), today's tickets with references and seats, the plans in time order and tomorrow at a glance; step day by day; saved for offline with the rest | `/trips/:id/today` |
 | 34 | To-dos before we go: once for the group (book the rail pass, assigned to someone) or for everyone (passport, insurance, eSIM), with due dates, suggestions for the route (China entry, Alipay, a VPN, e-visas, a Japan Rail Pass) and nudges in the daily reminders naming who still has to do them | `/trips/:id/todos` |
 | 35 | The trip on paper: every day of the current route with its tickets (references and seats for editors), hotels and plans in plain black on white, printed or saved as a PDF without the app around it | Itinerary → Print, `/trips/:id/print` |
+| 36 | Plan a trip anywhere: about 10,700 more cities in 218 more countries (every city of 50,000 people or more, every capital, and towns with their own airport, from GeoNames) and 2,600 airports with scheduled flights (OurAirports), found by name, code or country without worrying about accents, and any smaller town looked up on OpenStreetMap from the same box; the first time a route goes to a city with hardly any ideas, its best-known sights (museums, temples, parks, landmarks) are looked up on Wikidata and land in the swipe deck with their photos; expenses in any of 155 currencies ([world data](docs/world-data.md)) | Add stop, Swipe, Expenses |
 
 Not built yet: splitting expenses by item on one receipt, and push notifications on the phone itself (reminders go to Telegram and email). The run that added rows 28 to 35 is written up in [docs/overnight-2026-11-28-report.md](docs/overnight-2026-11-28-report.md).
 
@@ -251,6 +252,8 @@ uv run pytest                                        # offline tests on checked-
 ```
 
 CI runs ruff and pytest for the pipeline; `.github/workflows/data-pipeline.yml` runs it monthly and uploads to Cloud Storage once `DATA_BUCKET` is set. Details in [pipelines/README.md](pipelines/README.md).
+
+Beyond those 108 cities, `seed/world/` holds the rest of the world's cities, countries and airports (`scripts/world-data.py` builds it from GeoNames and OurAirports), and cities outside the catalogue get ideas from Wikidata the first time a trip goes there; see [docs/world-data.md](docs/world-data.md).
 
 The pipeline now ends by ranking the places per city (a graph budget of about 8,000, a category mix, provenance on every place) and writing a checked **bundle**. A load job, the API image run as a Cloud Run Job, merges the newest passing bundle into the graph without touching votes, plans or hand edits; the Activities page filters and pages the result, and the public **Data** page (at /data) shows each source's licence, attribution, counts, freshness and the latest quality checks. Run it locally with `pnpm db:load-bundle --bundle pipelines/out/bundles --dry-run`; see [docs/data-platform.md](docs/data-platform.md).
 

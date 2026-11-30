@@ -22,9 +22,23 @@ export interface GeoResult {
   osmId: string | null;
 }
 
+/** A town or village found by name, to add as a city. */
+export interface TownHit {
+  name: string;
+  lat: number;
+  lon: number;
+  countryIso: string;
+  /** The state, province or county, to tell same-named towns apart. */
+  region: string | null;
+  population: number | null;
+  osmId: string | null;
+}
+
 export interface Geocoder {
   name: string;
   search(query: GeoQuery): Promise<GeoResult | null>;
+  /** Towns and villages by name (one request per search a person asks for; never as they type). */
+  towns?(text: string): Promise<TownHit[]>;
 }
 
 export const noGeocoder: Geocoder = { name: "none", search: async () => null };
@@ -45,7 +59,39 @@ export function spacedQueue(gapMs: number, now = () => Date.now(), sleep = (ms: 
   };
 }
 
-type NominatimHit = { lat?: string; lon?: string; display_name?: string; osm_type?: string; osm_id?: number | string };
+type NominatimHit = {
+  lat?: string;
+  lon?: string;
+  name?: string;
+  display_name?: string;
+  osm_type?: string;
+  osm_id?: number | string;
+  address?: Record<string, string | undefined>;
+  extratags?: Record<string, string | undefined> | null;
+};
+
+/** Settlements from a Nominatim answer (featureType=settlement, addressdetails, extratags). */
+export function parseTowns(hits: NominatimHit[]): TownHit[] {
+  const out: TownHit[] = [];
+  for (const h of hits) {
+    const lat = Number(h.lat);
+    const lon = Number(h.lon);
+    const name = (h.name || h.display_name?.split(",")[0] || "").trim();
+    const countryIso = h.address?.country_code?.toUpperCase();
+    if (!name || !countryIso || !Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+    const population = Number(h.extratags?.population?.replace(/[\s,]/g, ""));
+    out.push({
+      name,
+      lat,
+      lon,
+      countryIso,
+      region: h.address?.state ?? h.address?.province ?? h.address?.county ?? h.address?.region ?? null,
+      population: Number.isFinite(population) && population > 0 ? population : null,
+      osmId: h.osm_type && h.osm_id != null ? `${h.osm_type}/${h.osm_id}` : null,
+    });
+  }
+  return out;
+}
 
 export function createNominatim(options: {
   userAgent: string;
@@ -86,6 +132,28 @@ export function createNominatim(options: {
           };
         } catch {
           return null;
+        }
+      });
+    },
+    towns(text) {
+      return queue(async () => {
+        const params = new URLSearchParams({
+          q: text,
+          format: "jsonv2",
+          limit: "6",
+          featureType: "settlement",
+          addressdetails: "1",
+          extratags: "1",
+          "accept-language": "en",
+        });
+        try {
+          const res = await doFetch(`${base}/search?${params.toString()}`, {
+            headers: { "user-agent": options.userAgent, accept: "application/json" },
+            signal: AbortSignal.timeout(options.timeoutMs ?? 6000),
+          });
+          return res.ok ? parseTowns((await res.json()) as NominatimHit[]) : [];
+        } catch {
+          return [];
         }
       });
     },

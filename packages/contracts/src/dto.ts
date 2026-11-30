@@ -104,6 +104,19 @@ export interface Country {
   color?: string | null;
 }
 
+/** A town found by name on OpenStreetMap; `cityCode` is set when Trippr already has it as a city. */
+export interface TownResult {
+  name: string;
+  lat: number;
+  lon: number;
+  countryIso: string;
+  countryName: string | null;
+  region: string | null;
+  population: number | null;
+  osmId: string | null;
+  cityCode: string | null;
+}
+
 export interface City {
   code: string;
   name: string;
