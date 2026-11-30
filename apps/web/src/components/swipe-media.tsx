@@ -1,7 +1,7 @@
 "use client";
 
 import type { MediaItem } from "@trippr/contracts";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { creditLine } from "@/lib/media";
 
 /**
@@ -14,14 +14,27 @@ import { creditLine } from "@/lib/media";
 export function SwipeMedia({ items, index, active, onBroken }: { items: MediaItem[]; index: number; active: boolean; onBroken: (i: number) => void }) {
   const item = items[index];
   const [playing, setPlaying] = useState(false);
+  const [sound, setSound] = useState(false);
+  const frame = useRef<HTMLIFrameElement>(null);
   // A player only starts a moment after its card reaches the top, so a fast swiper doesn't load one per card.
   useEffect(() => {
     setPlaying(false);
+    setSound(false);
     if (!active || item?.kind !== "embed") return;
     const t = setTimeout(() => setPlaying(true), 600);
     return () => clearTimeout(t);
   }, [active, item]);
   if (!item) return null;
+
+  /** Clips start muted (browsers only autoplay muted video); this asks the platform's player to turn sound on or off. */
+  const toggleSound = () => {
+    const win = frame.current?.contentWindow;
+    if (!win || item.kind !== "embed") return;
+    const on = !sound;
+    if (item.provider === "youtube") win.postMessage(JSON.stringify({ event: "command", func: on ? "unMute" : "mute", args: [] }), "*");
+    if (item.provider === "tiktok") win.postMessage({ type: on ? "unMute" : "mute", "x-tiktok-player": true }, "*");
+    setSound(on);
+  };
 
   return (
     <div className="absolute inset-0 bg-board" data-testid="swipe-media" data-kind={item.kind}>
@@ -54,6 +67,7 @@ export function SwipeMedia({ items, index, active, onBroken }: { items: MediaIte
           )}
           {active && playing ? (
             <iframe
+              ref={frame}
               src={item.embedUrl}
               title={`Clip from ${item.credit.source}`}
               className="pointer-events-none absolute inset-0 h-full w-full border-0"
@@ -62,7 +76,24 @@ export function SwipeMedia({ items, index, active, onBroken }: { items: MediaIte
               loading="lazy"
               data-testid="swipe-embed"
             />
-          ) : (
+          ) : null}
+          {active && playing && item.provider !== "instagram" ? (
+            <button
+              type="button"
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={(e) => {
+                e.stopPropagation();
+                toggleSound();
+              }}
+              aria-label={sound ? "Turn sound off" : "Turn sound on"}
+              aria-pressed={sound}
+              className="absolute right-3 top-5 z-20 grid h-9 w-9 place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm hover:bg-black/70"
+              data-testid="clip-sound"
+            >
+              <span aria-hidden>{sound ? "🔊" : "🔇"}</span>
+            </button>
+          ) : null}
+          {active && playing ? null : (
             <span className="pointer-events-none absolute left-1/2 top-1/2 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-black/45 text-white" aria-hidden>
               ▶
             </span>

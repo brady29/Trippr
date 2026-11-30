@@ -11,6 +11,7 @@ export interface MediaPlace {
   lon: number | null;
   wikidataQid: string | null;
   category: string | null;
+  cityName?: string | null;
 }
 
 export interface CachedMedia {
@@ -31,6 +32,7 @@ export function mediaRepository(db: GraphClient) {
         id: String(r.id),
         title: String(r.title ?? ""),
         url: r.url ? String(r.url) : null,
+        cityName: r.cityName ? String(r.cityName) : null,
         lat: optNum(r.lat),
         lon: optNum(r.lon),
         wikidataQid: r.wikidataQid ? String(r.wikidataQid) : null,

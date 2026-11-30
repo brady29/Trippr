@@ -244,6 +244,7 @@ export async function buildApp({
       repos,
       enabled: (config.MEDIA ?? (config.NODE_ENV === "test" ? "off" : "on")) === "on",
       commons: { fetchImpl: mediaFetch ?? fetch, userAgent: config.GEOCODER_USER_AGENT },
+      youtube: config.YOUTUBE_API_KEY ? { fetchImpl: mediaFetch ?? fetch, apiKey: config.YOUTUBE_API_KEY } : null,
       log: app.log,
     }),
     ideas: createIdeas({

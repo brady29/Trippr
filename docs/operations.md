@@ -177,10 +177,49 @@ what a given day would send.
 
 ## 6. Photos and clips on swipe cards
 
-The API looks up each place's media the first time a swipe card needs it and caches the answer in the graph
-(`MediaCache`, 30 days; 7 when nothing was found; 2 for TikTok stills, which expire): the place's Wikidata photo
-(P18) and video (P10), then freely licensed Wikimedia Commons photos taken within 200 m of its pin (400 m for parks,
-temples and other big places), skipping maps, logos and small files, up to five. A clip the group shared (TikTok,
-YouTube, Instagram) comes first and plays in the platform's own player. Wikimedia's public APIs need no key; requests
-carry `GEOCODER_USER_AGENT`, which names the app as Wikimedia asks. `MEDIA=off` turns the lookups off (shared clips
-still show). Photos load straight from `upload.wikimedia.org` in the browser, each with its author and licence.
+Every photo and clip on a card is about the place. The API looks up each place's media the first time a swipe
+card needs it, in this order, up to five items:
+
+1. **The clip the group shared** (TikTok, YouTube, Instagram), played in the platform's own player.
+2. **Short YouTube videos whose title names the place** (once a YouTube key is set; see below). "Chongqing hot
+   pot" finds hot pot videos, and a title that doesn't name the place is skipped.
+3. **The place's own Wikidata photo (P18) and video (P10).**
+4. **Wikimedia Commons photos found by searching for the place** ("Chongqing hot pot"). Files whose name says so
+   come first.
+5. **For sights only, photos taken near its pin**, and only those whose file name names it. Restaurants, food and
+   markets never get nearby photos: around a hot pot restaurant they showed whatever the photographer saw (a
+   market's pig carcasses), not hot pot.
+
+**Caching.** Answers are cached in the graph (`MediaCache`): 30 days, 7 when nothing was found, and 2 for TikTok
+stills, which expire. Changing how the lookup works, or turning YouTube on, looks every place up again.
+
+**Wikimedia.** Its APIs need no key. Requests carry `GEOCODER_USER_AGENT`, which names the app as Wikimedia asks.
+
+**Turning lookups off.** `MEDIA=off` turns them off; shared clips still show.
+
+**In the browser.** Photos load straight from `upload.wikimedia.org`, each with its author and licence. Clips start
+muted, and the speaker button on the card turns sound on.
+
+### Turning on YouTube clips
+
+YouTube's search needs a key. The free quota is 10,000 units a day and each search costs 100, so about 100 new
+places a day. Each place is searched once a month at most, so a trip's cards fit easily.
+
+1. In the Google Cloud console for the project, open **APIs & Services → Library** and enable **YouTube Data API
+   v3**.
+2. Open **APIs & Services → Credentials**, choose **Create credentials → API key**, then restrict the key to the
+   YouTube Data API v3.
+3. Store the key in Secret Manager:
+
+   ```bash
+   printf %s 'THE_KEY' | gcloud secrets create trippr-youtube-api-key --data-file=-
+   ```
+
+   ```bash
+   gcloud secrets add-iam-policy-binding trippr-youtube-api-key --member serviceAccount:RUNTIME_SA --role roles/secretmanager.secretAccessor
+   ```
+
+4. Set the repository variable `YOUTUBE_KEY_SECRET=trippr-youtube-api-key` (GitHub → Settings → Secrets and
+   variables → Actions → Variables) and deploy again. The deploy maps it to `YOUTUBE_API_KEY`.
+
+Locally, put `YOUTUBE_API_KEY=...` in `.env`.

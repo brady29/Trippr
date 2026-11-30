@@ -34,6 +34,19 @@ function fakeWikimedia() {
     if (url.hostname === "www.wikidata.org") {
       const id = url.searchParams.get("ids")!;
       body = { entities: { [id]: { claims: { P18: [{ mainsnak: { datavalue: { value: "Tokyo Dome night.jpg" } } }], P10: [{ mainsnak: { datavalue: { value: "Tokyo Dome crowd.webm" } } }] } } } };
+    } else if (url.hostname === "www.googleapis.com") {
+      body = {
+        items: [
+          { id: { videoId: "abcdefghijk" }, snippet: { title: "Random city vlog", channelTitle: "Someone" } },
+          { id: { videoId: "Dome1234567" }, snippet: { title: "Inside the Tokyo Dome! #shorts", channelTitle: "Ballpark Fan", thumbnails: { high: { url: "https://i.ytimg.com/vi/Dome1234567/hq.jpg" } } } },
+          { id: { videoId: "HotPot12345" }, snippet: { title: "Chongqing hot pot &amp; chili 🔥", channelTitle: "Food Fan" } },
+        ],
+      };
+    } else if (url.searchParams.get("generator") === "search") {
+      const q = url.searchParams.get("gsrsearch") ?? "";
+      body = q.toLowerCase().includes("hot pot")
+        ? { query: { pages: [{ ...info("IMG 2231.jpg"), index: 2 }, { ...info("Chongqing hot pot.jpg"), index: 1 }] } }
+        : { query: { pages: [{ ...info("Stadium crowd.jpg"), index: 1 }, { ...info("Tokyo Dome from above.jpg"), index: 2 }] } };
     } else if (url.searchParams.get("generator") === "geosearch") {
       body = {
         query: {
@@ -76,13 +89,42 @@ describe("reading Wikidata and Commons", () => {
 describe("looking up a place", () => {
   const place = { id: "a1", title: "Tokyo Dome", url: "https://www.tiktok.com/@fan/video/7212345678901234567", lat: 35.7056, lon: 139.7519, wikidataQid: "Q1053418", category: "stadium" };
 
-  it("puts the group's clip first, then the place's own photo and video, then photos taken nearby", async () => {
-    const { fetchImpl } = fakeWikimedia();
-    const items = await lookUpMedia({ fetchImpl, userAgent: "test" }, place);
-    expect(items.map((i) => i.kind)).toEqual(["embed", "image", "video", "image", "image"]);
+  it("puts the group's clip first, then a short video, the place's own photo and video, then photos found by name", async () => {
+    const { fetchImpl, calls } = fakeWikimedia();
+    const items = await lookUpMedia({ fetchImpl, userAgent: "test", youtube: { fetchImpl, apiKey: "test-key-123" } }, { ...place, cityName: "Tokyo" });
+    expect(items.map((i) => i.kind)).toEqual(["embed", "embed", "image", "video", "image"]);
     expect(items[0]).toMatchObject({ provider: "tiktok", poster: "https://p16.tiktokcdn.com/still.jpg", credit: { author: "Shared by the group" } });
-    expect(items.some((i) => i.kind === "image" && i.credit.sourceUrl.includes("Area%20map"))).toBe(false);
+    // Only the video whose title names the place; one, since the group already shared a clip.
+    expect(items[1]).toMatchObject({ provider: "youtube", embedUrl: expect.stringContaining("Dome1234567"), credit: { author: "Ballpark Fan", source: "YouTube" } });
+    // The search's file named after the place comes first.
+    expect(items[4]).toMatchObject({ kind: "image", credit: { sourceUrl: expect.stringContaining("Tokyo%20Dome%20from%20above") } });
+    expect(calls.some((c) => c.includes("geosearch"))).toBe(false);
     expect(ttlDaysFor(items)).toBe(2);
+  });
+
+  it("shows hot pot for hot pot: no photos of whatever was near the restaurant", async () => {
+    const { fetchImpl, calls } = fakeWikimedia();
+    const hotpot = { id: "a2", title: "Chongqing hot pot", url: null, lat: 29.56, lon: 106.55, wikidataQid: null, category: "restaurant", cityName: "Chongqing" };
+    const items = await lookUpMedia({ fetchImpl, userAgent: "test", youtube: { fetchImpl, apiKey: "test-key-123" } }, hotpot);
+    expect(items.map((i) => (i.kind === "embed" ? i.embedUrl.match(/embed\/(\w+)/)?.[1] : i.credit.sourceUrl.split("File:")[1]))).toEqual([
+      "HotPot12345",
+      "Chongqing%20hot%20pot.jpg",
+      "IMG%202231.jpg",
+    ]);
+    expect(items[0]).toMatchObject({ kind: "embed", credit: { author: "Food Fan" } });
+    expect(calls.some((c) => c.includes("geosearch"))).toBe(false);
+    expect(calls.find((c) => c.startsWith("www.googleapis.com"))).toContain("q=Chongqing+hot+pot+%23shorts");
+  });
+
+  it("uses photos taken near a sight only when their names say what they show", async () => {
+    const { fetchImpl, calls } = fakeWikimedia();
+    const sight = { id: "a3", title: "Tokyo Dome", url: null, lat: 35.7056, lon: 139.7519, wikidataQid: null, category: "sports_venue", cityName: "Tokyo" };
+    // Without search results to fill it, the nearby photos are asked for; only "Tokyo Dome gate 12" names the place.
+    const noSearch = (async (input: string | URL) =>
+      String(input).includes("generator=search") ? new Response(JSON.stringify({ query: { pages: [] } })) : fetchImpl(input)) as unknown as typeof fetch;
+    const items = await lookUpMedia({ fetchImpl: noSearch, userAgent: "test" }, sight);
+    expect(items.map((i) => (i.kind === "image" ? decodeURIComponent(i.credit.sourceUrl.split("File:")[1]!) : i.kind))).toEqual(["Tokyo Dome gate 12.jpg"]);
+    expect(calls.some((c) => c.includes("geosearch"))).toBe(true);
   });
 
   it("still shows the shared clip when nothing else can be reached", async () => {
@@ -93,6 +135,8 @@ describe("looking up a place", () => {
     expect(items).toEqual([expect.objectContaining({ kind: "embed", provider: "youtube", poster: "https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg" })]);
     expect(ttlDaysFor([])).toBe(7);
     expect(mediaKey(place)).not.toBe(mediaKey({ ...place, lat: 35.7 }));
+    // Turning YouTube on looks every place up again.
+    expect(mediaKey(place)).not.toBe(mediaKey(place, true));
   });
 });
 

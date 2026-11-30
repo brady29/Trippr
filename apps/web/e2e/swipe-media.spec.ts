@@ -84,4 +84,11 @@ test("a clip the group shared plays on its card", async ({ page }) => {
   await expect(card.getByTestId("media-credit")).toContainText("Shared by the group");
   await expect(card.getByTestId("media-credit")).toContainText("Open on YouTube");
   await expect(card.getByTestId("swipe-embed")).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/dQw4w9WgXcQ\?autoplay=1&mute=1/);
+  // Clips start muted; the speaker turns sound on without swiping the card away.
+  const sound = card.getByTestId("clip-sound");
+  await expect(sound).toHaveAttribute("aria-pressed", "false");
+  await sound.click();
+  await expect(sound).toHaveAttribute("aria-pressed", "true");
+  await expect(sound).toHaveAccessibleName("Turn sound off");
+  await expect(card).toContainText("Clip place");
 });

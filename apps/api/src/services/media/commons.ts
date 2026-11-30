@@ -54,6 +54,8 @@ interface ImageInfo {
 
 interface CommonsPage {
   title?: string;
+  /** Position in a search's results (generator=search). */
+  index?: number;
   missing?: boolean;
   imageinfo?: ImageInfo[];
   coordinates?: { dist?: number }[];
@@ -63,7 +65,7 @@ export type CommonsHit = CommonsFile & { info: ImageInfo };
 
 /** Pages of a Commons query as files with their image info; missing pages and pages without info are left out. */
 export function parseCommonsPages(body: unknown): CommonsHit[] {
-  const pages = (body as { query?: { pages?: CommonsPage[] } })?.query?.pages ?? [];
+  const pages = [...((body as { query?: { pages?: CommonsPage[] } })?.query?.pages ?? [])].sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
   return pages.flatMap((p) => {
     const info = p.imageinfo?.[0];
     if (p.missing || !p.title || !info?.url) return [];
@@ -95,6 +97,20 @@ export async function commonsNear(deps: CommonsDeps, lat: number, lon: number, r
       prop: "imageinfo|coordinates",
       coprop: "dist",
       codistancefrompoint: point,
+    }),
+  );
+}
+
+/** Photos whose page matches a search ("Chongqing hot pot"), best match first. */
+export async function commonsSearch(deps: CommonsDeps, text: string, limit = 12): Promise<CommonsHit[]> {
+  return parseCommonsPages(
+    await getJson(deps, COMMONS, {
+      action: "query",
+      generator: "search",
+      gsrsearch: `${text} filetype:bitmap`,
+      gsrnamespace: "6",
+      gsrlimit: String(limit),
+      ...INFO,
     }),
   );
 }
