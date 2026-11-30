@@ -22,10 +22,12 @@ export function dataRoutes(app: FastifyInstance, ctx: AppContext) {
 
   /**
    * Recommendations in use, for the Data page: of the suggestions members were shown in the last 180 days, how many
-   * they voted up or planned. Counts only, across every trip; public like the rest of the page.
+   * they voted up or planned, and how the swipe deck does (the share of yes by ranker, by why a card was there and by
+   * position). Counts only, across every trip; public like the rest of the page.
    */
   app.get("/data/recommendations", async (): Promise<OnlineRecommendationMetrics> => {
     const since = new Date(Date.now() - 180 * 86_400_000).toISOString();
-    return onlineMetrics(await ctx.repos.recommend.onlineOutcomes(since), since.slice(0, 10));
+    const [shown, swipes] = await Promise.all([ctx.repos.recommend.onlineOutcomes(since), ctx.repos.recommend.swipeOutcomes(since)]);
+    return onlineMetrics(shown, since.slice(0, 10), swipes);
   });
 }

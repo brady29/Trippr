@@ -310,6 +310,11 @@ export interface SuggestInput {
   limit: number;
   bestTime?: string | undefined;
   indoor?: boolean | undefined;
+  /**
+   * The learned model's relevance of a candidate (0..1), replacing the rules' relevance when given. The exclusions (a
+   * near-copy of a voted-down place), the diversity and the reason stay the rules'.
+   */
+  relevanceOf?: ((id: string) => number) | undefined;
 }
 
 export interface SuggestionPick {
@@ -358,6 +363,9 @@ export function suggestForCity(input: SuggestInput, tuning: Tuning = TUNING): Su
     basis = tags.some((t) => t.weight > 0) ? "tag_preferences" : "catalogue_rank";
     scored = candidates.map((c) => scoreCold(c, tags, tuning));
   }
+
+  const learned = input.relevanceOf;
+  if (learned) scored = scored.map((s) => ({ ...s, relevance: learned(s.candidate.row.id) }));
 
   const likedNames = tags.filter((t) => t.weight > 0).slice(0, tuning.likedTagsMax).map((t) => t.tag);
   const picks = selectMmr(scored, input.limit, tuning).map((s): SuggestionPick => {

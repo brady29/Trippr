@@ -1,4 +1,4 @@
-import type { OnlineRecommendationMetrics, RouteView, SuggestionsResponse } from "@trippr/contracts";
+import type { DeckResponse, OnlineRecommendationMetrics, RouteView, SuggestionsResponse } from "@trippr/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { localStore } from "../src/services/catalogue/bundle";
 import { runLoadJob, type JobArgs } from "../src/services/catalogue/job";
@@ -244,6 +244,84 @@ describe("GET /stops/:id/suggestions", () => {
   });
 });
 
+describe("the swipe deck (GET /trips/:id/deck, PUT and DELETE /activities/:id/swipe)", () => {
+  const deck = (query = "?city=TYO", api = owner.api) => api.get<DeckResponse>(`/trips/${TRIP}/deck${query}`);
+  const deckIds = (r: { body: DeckResponse }) => r.body.cards.map((c) => c.activity.id);
+
+  it("deals the member's likeliest yes first, from the learned model, and leaves out what they voted on", async () => {
+    // So far the owner voted the shrine up and the ramen twin down; the viewer voted the shrine up.
+    const r = await deck();
+    expect(r.status).toBe(200);
+    expect(r.body.ranker).toBe("model");
+    expect(r.body.model).toMatchObject({ members: expect.any(Number), examples: expect.any(Number) });
+    const got = deckIds(r);
+    expect(got).not.toContain(P.shrine.id);
+    expect(got).not.toContain(P.ramenTwin.id);
+    expect(got[0]).toBe(P.shrineTwin.id); // nearly the same place as the one they liked
+    expect(r.body.cards.map((c) => c.position)).toEqual(got.map((_, i) => i + 1));
+    for (const c of r.body.cards) {
+      expect(c.activity.cityCode).toBe("TYO");
+      expect(c.activity.myVote).toBe(0);
+      expect(["model", "explore"]).toContain(c.source);
+      expect(c.score).toBeGreaterThanOrEqual(0);
+      expect(c.score).toBeLessThanOrEqual(1);
+    }
+    if (r.body.cards.length >= 5) expect(r.body.cards[4]!.source).toBe("explore");
+    // The viewer has not voted on the ramen twin, so it is in their deck.
+    expect(deckIds(await deck("?city=TYO&limit=100", viewer.api))).toContain(P.ramenTwin.id);
+  });
+
+  it("covers every city without a city, and respects the limit", async () => {
+    const all = await deck("?limit=100");
+    expect(new Set(all.body.cards.map((c) => c.activity.cityCode)).size).toBeGreaterThan(1);
+    expect((await deck("?limit=3")).body.cards).toHaveLength(3);
+    expect((await deck("?limit=0")).status).toBe(400);
+    expect((await deck("?limit=500")).status).toBe(400);
+  });
+
+  it("records swipes, sends skipped cards to the back, and forgets a swipe on undo", async () => {
+    const before = deckIds(await deck("?city=TYO&limit=100"));
+    const first = before[0]!;
+    expect((await owner.api.put(`/activities/${first}/swipe`, { dir: "skip", position: 1, source: "model", ranker: "model", score: 0.9 })).status).toBe(204);
+    const after = deckIds(await deck("?city=TYO&limit=100"));
+    expect(after.at(-1)).toBe(first);
+    expect((await owner.api.del(`/activities/${first}/swipe`)).status).toBe(204);
+    expect(deckIds(await deck("?city=TYO&limit=100"))[0]).toBe(first);
+    expect((await owner.api.put(`/activities/${first}/swipe`, { dir: "sideways" })).status).toBe(400);
+    expect((await owner.api.put(`/activities/${first}/swipe`, { dir: "yes", score: 3 })).status).toBe(400);
+  });
+
+  it("a must do counts as a yes in the model, and every swipe is a row on the Data page", async () => {
+    const card = deckIds(await deck("?city=TYO&limit=100"))[0]!;
+    expect((await owner.api.put(`/activities/${card}/vote`, { value: 1 })).status).toBe(200);
+    expect((await owner.api.put(`/activities/${card}/swipe`, { dir: "must", position: 1, source: "model", ranker: "model", score: 0.8 })).status).toBe(204);
+    expect(deckIds(await deck("?city=TYO&limit=100"))).not.toContain(card);
+    const metrics = (await client(h.app).get<OnlineRecommendationMetrics>("/data/recommendations")).body;
+    expect(metrics.swipes.swipes).toBeGreaterThanOrEqual(1);
+    expect(metrics.swipes.yes).toBeGreaterThanOrEqual(1);
+    expect(metrics.swipes.byRanker.find((g) => g.key === "model")).toBeDefined();
+    expect(metrics.swipes.byPosition[0]).toMatchObject({ key: "1-5" });
+    expect(JSON.stringify(metrics.swipes)).not.toMatch(/asia-2027|Suggest Owner/);
+  });
+
+  it("follows the trip's access rules; the demo account can look but not swipe", async () => {
+    expect((await deck("", stranger.api)).status).toBe(404);
+    expect((await deck("", client(h.app))).status).toBe(401);
+    expect((await stranger.api.put(`/activities/${P.museum.id}/swipe`, { dir: "yes" })).status).toBe(404);
+    expect((await viewer.api.put(`/activities/${P.museum.id}/swipe`, { dir: "no", position: 2 })).status).toBe(204);
+    const demo = await client(h.app).post("/auth/demo");
+    const asDemo = client(h.app, demo.body.token);
+    expect((await asDemo.get<DeckResponse>(`/trips/${TRIP}/deck`)).status).toBe(200);
+    expect((await asDemo.put(`/activities/${P.museum.id}/swipe`, { dir: "yes" })).status).toBe(403);
+  });
+
+  it("suggestions say they were ordered by the learned model", async () => {
+    const r = await suggest(tokyoStop);
+    expect(r.body.ranker).toBe("model");
+    expect(r.body.model).toMatchObject({ fitted: expect.any(Boolean), examples: expect.any(Number) });
+  });
+});
+
 describe("recommendations in use (GET /data/recommendations)", () => {
   const metrics = () => client(h.app).get<OnlineRecommendationMetrics>("/data/recommendations");
   const settle = async (check: () => Promise<boolean>) => {
@@ -267,6 +345,7 @@ describe("recommendations in use (GET /data/recommendations)", () => {
     expect(after.turnedDown).toBeGreaterThanOrEqual(before.turnedDown + 1);
     expect(after.takenRate).toBeGreaterThan(0);
     expect(after.byReason.reduce((s, r) => s + r.shown, 0)).toBe(after.shown);
+    expect(after.byRanker.reduce((s, r) => s + r.shown, 0)).toBe(after.shown);
     // Counts only: nothing about who or which trip.
     expect(JSON.stringify(after)).not.toMatch(/asia-2027|Suggest Owner/);
   });

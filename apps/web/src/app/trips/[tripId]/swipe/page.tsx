@@ -1,6 +1,6 @@
 "use client";
 
-import { hasRole, type ActivityPage, type LibraryActivity, type MediaItem, type RouteView } from "@trippr/contracts";
+import { hasRole, type DeckResponse, type LibraryActivity, type MediaItem, type RouteView, type SwipeBody } from "@trippr/contracts";
 import { isFixedDate, shortDate, whenLabel } from "@trippr/rules";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -30,12 +30,33 @@ const DIR_VALUE: Record<Dir, -1 | 0 | 1> = { yes: 1, must: 1, no: -1, skip: 0 };
 const PRICE: Record<string, string> = { free: "Free", $: "$", $$: "$$", $$$: "$$$" };
 const BEST: Record<string, string> = { morning: "Best in the morning", afternoon: "Best in the afternoon", evening: "Best in the evening", night: "Best at night", any: "Good any time" };
 
-/** Fetches the next ideas this member hasn't voted on in one city, leaving out ones already on screen this session. */
-async function fetchDeck(tripId: string, city: string | null, seen: Set<string>): Promise<LibraryActivity[]> {
-  const qs = new URLSearchParams({ unvoted: "true", limit: "40", sort: "relevance" });
+/** Where a card came from, sent back with the swipe so the Data page can say how the deck's order does. */
+interface Dealt {
+  position: number;
+  source: SwipeBody["source"];
+  ranker: SwipeBody["ranker"];
+  score: number | null;
+}
+
+/**
+ * Fetches the next ideas this member hasn't voted on in one city, ordered for them by the server (the learned model, or
+ * the rules), leaving out ones already on screen this session.
+ */
+async function fetchDeck(tripId: string, city: string | null, seen: Set<string>): Promise<{ cards: LibraryActivity[]; dealt: Map<string, Omit<Dealt, "position">> }> {
+  const qs = new URLSearchParams({ limit: "40" });
   if (city) qs.set("city", city);
-  const page = await api<ActivityPage>(`/trips/${tripId}/activities/page?${qs}`);
-  return page.items.filter((a) => !seen.has(a.id));
+  const deck = await api<DeckResponse>(`/trips/${tripId}/deck?${qs}`);
+  const fresh = deck.cards.filter((c) => !seen.has(c.activity.id));
+  return {
+    cards: fresh.map((c) => c.activity),
+    dealt: new Map(fresh.map((c) => [c.activity.id, { source: c.source, ranker: deck.ranker, score: c.score }])),
+  };
+}
+
+/** Remembers the swipe for the recommendations (never blocks or fails the swipe itself). */
+function logSwipe(activityId: string, body: SwipeBody | null) {
+  const request = body ? api(`/activities/${activityId}/swipe`, { method: "PUT", body }) : api(`/activities/${activityId}/swipe`, { method: "DELETE" });
+  request.catch(() => {});
 }
 
 function Chip({ children }: { children: React.ReactNode }) {
@@ -188,6 +209,8 @@ function Deck({ tripId, route }: { tripId: string; route: RouteView | undefined 
   const [history, setHistory] = useState<Done[]>([]);
   const [said, setSaid] = useState<string | null>(null);
   const seen = useRef(new Set<string>());
+  // Each card's place in the order this member was dealt them this session, and why it was there.
+  const dealt = useRef(new Map<string, Dealt>());
   const vote = useVote();
   const plan = usePlanToggle(route?.route.id ?? "");
   const canPlan = Boolean(route && hasRole(route.role, "editor"));
@@ -197,13 +220,19 @@ function Deck({ tripId, route }: { tripId: string; route: RouteView | undefined 
   const load = useCallback(
     async (reset: boolean) => {
       const mine = ++request.current;
-      if (reset) seen.current = new Set();
+      if (reset) {
+        seen.current = new Set();
+        dealt.current = new Map();
+      }
       setLoading(true);
       setError(null);
       try {
-        const more = await fetchDeck(tripId, activeCity, seen.current);
+        const { cards: more, dealt: why } = await fetchDeck(tripId, activeCity, seen.current);
         if (mine !== request.current) return;
-        for (const m of more) seen.current.add(m.id);
+        for (const m of more) {
+          seen.current.add(m.id);
+          dealt.current.set(m.id, { position: dealt.current.size + 1, source: null, ranker: null, score: null, ...why.get(m.id) });
+        }
         setQueue((q) => (reset ? more : [...q, ...more]));
         setExhausted(more.length === 0);
       } catch (e) {
@@ -262,6 +291,8 @@ function Deck({ tripId, route }: { tripId: string; route: RouteView | undefined 
       if (!top) return;
       const done: Done = { card: top, dir };
       if (dir !== "skip") vote.mutate({ activityId: top.id, value: DIR_VALUE[dir] });
+      const why = dealt.current.get(top.id);
+      logSwipe(top.id, { dir, position: why?.position ?? null, source: why?.source ?? null, ranker: why?.ranker ?? null, score: why?.score ?? null });
       if (dir === "must" && canPlan) {
         const stop = route?.stops.find((s) => s.city.code === top.cityCode);
         if (stop && !stop.planned.some((p) => p.id === top.id)) {
@@ -285,6 +316,7 @@ function Deck({ tripId, route }: { tripId: string; route: RouteView | undefined 
     const last = history.at(-1);
     if (!last) return;
     if (last.dir !== "skip") vote.mutate({ activityId: last.card.id, value: last.card.myVote });
+    logSwipe(last.card.id, null);
     if (last.plannedAt) plan.mutate({ stopId: last.plannedAt, activityId: last.card.id, planned: false, title: last.card.title });
     setHistory((h) => h.slice(0, -1));
     setQueue((q) => [last.card, ...q]);

@@ -100,6 +100,11 @@ const envSchema = z.object({
   SEARCH_VECTOR_PATH: z.enum(["auto", "index", "exact"]).default("auto"),
   /** How long the API reuses what it knows about the loaded vectors; a new load shows up within this (tests set 0). */
   SEARCH_STATE_TTL_MS: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(0).default(10_000)),
+  /**
+   * What orders the swipe deck and "Suggested for this stop": the learned preference model, the hand-tuned rules, or
+   * ab (each member is given one of the two, by a hash of their id, and the Data page compares them).
+   */
+  RECOMMEND_RANKER: z.enum(["model", "rules", "ab"]).default("model"),
   /** Searches per member per minute (429 above this). */
   SEARCH_RATE_PER_MINUTE: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(1).default(30)),
   /** Meaning-based searches (the ones that call the embedder) per member per UTC day; above it, words only. */

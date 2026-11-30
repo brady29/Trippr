@@ -70,3 +70,8 @@ CREATE CONSTRAINT todo_id IF NOT EXISTS FOR (n:Todo) REQUIRE n.id IS UNIQUE;
 
 // Swipe card media: photos and clips found for an activity, cached (JSON) so the lookups run rarely.
 CREATE CONSTRAINT media_cache_id IF NOT EXISTS FOR (n:MediaCache) REQUIRE n.id IS UNIQUE;
+
+// Swipes: one Swipe per member and activity (the latest direction, incl. skip and must do), where it sat in the deck and
+// which ranker ordered it. Training data for the learned ranking and the swipe numbers on the Data page.
+CREATE CONSTRAINT swipe_id IF NOT EXISTS FOR (n:Swipe) REQUIRE n.id IS UNIQUE;
+CREATE INDEX swipe_trip IF NOT EXISTS FOR (n:Swipe) ON (n.tripId);

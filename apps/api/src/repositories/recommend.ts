@@ -34,11 +34,53 @@ export interface CityActivity {
 export interface ShownOutcome {
   because: string;
   basis: string;
+  /** "model" or "rules"; "rules" for suggestions shown before the learned ranking existed. */
+  ranker: string;
   position: number;
   shownAt: string;
   vote: number | null;
   votedAt: string | null;
   planned: boolean;
+}
+
+/** One activity of the trip somebody voted on or planned: what the learned ranking trains on. */
+export interface TripSignal {
+  id: string;
+  catalogue: boolean;
+  category: string | null;
+  rank: number | null;
+  tags: string[];
+  votes: { userId: string; value: number; at: string | null }[];
+  planCount: number;
+}
+
+export type SwipeDir = "yes" | "no" | "must" | "skip";
+
+/** A member's must do or skip (yes and no are votes). */
+export interface SwipeMark {
+  userId: string;
+  activityId: string;
+  dir: "must" | "skip";
+}
+
+/** One card the swipe deck may show a member: not voted on by them, with the others' net votes. */
+export interface DeckCandidate {
+  id: string;
+  title: string;
+  cityCode: string;
+  catalogue: boolean;
+  category: string | null;
+  rank: number | null;
+  score: number | null;
+  tags: string[];
+  votes: number;
+}
+
+export interface SwipeOutcome {
+  dir: string;
+  position: number | null;
+  source: string;
+  ranker: string;
 }
 
 export interface TagWeight {
@@ -68,9 +110,70 @@ export function recommendRepository(db: GraphClient) {
 
   return {
     /** Remember which suggestions a member was shown at a stop (the first showing keeps its position and time). */
-    async recordShown(input: { tripId: string; stopId: string; userId: string; basis: string; rows: { activityId: string; position: number; because: string }[]; now: string }) {
+    async recordShown(input: { tripId: string; stopId: string; userId: string; basis: string; ranker: string; rows: { activityId: string; position: number; because: string }[]; now: string }) {
       if (!input.rows.length) return;
       await db.query(q("recommend/shown-add"), input);
+    },
+
+    /** Remember a member's swipe (the latest direction per activity wins). */
+    async recordSwipe(input: { userId: string; activityId: string; dir: SwipeDir; position: number | null; source: string | null; ranker: string | null; score: number | null; now: string }) {
+      await db.query(q("recommend/swipe-set"), input);
+    },
+
+    /** Forget a member's swipe on an activity (undo). */
+    async removeSwipe(userId: string, activityId: string) {
+      await db.query(q("recommend/swipe-delete"), { userId, activityId });
+    },
+
+    /** Every activity of the trip someone voted on or planned, with each vote and its time. */
+    async tripSignals(tripId: string): Promise<TripSignal[]> {
+      type Row = { id: string; catalogue: unknown; category: string | null; rank: unknown; tags: string[] | null; votes: { userId: string | null; value: unknown; at: unknown }[] | null; planCount: unknown };
+      const rows = await db.query<Row>(q("recommend/trip-signals"), { tripId }, read);
+      return rows.map((r) => ({
+        id: r.id,
+        catalogue: r.catalogue === true,
+        category: r.category ?? null,
+        rank: optNum(r.rank),
+        tags: [...(r.tags ?? [])],
+        votes: (r.votes ?? [])
+          .filter((v) => v && v.userId != null && v.value != null && num(v.value) !== 0)
+          .map((v) => ({ userId: String(v.userId), value: Math.sign(num(v.value)), at: v.at == null ? null : String(v.at) })),
+        planCount: num(r.planCount),
+      }));
+    },
+
+    /** The trip's must dos and skips. */
+    async tripSwipes(tripId: string): Promise<SwipeMark[]> {
+      const rows = await db.query<{ userId: string; activityId: string; dir: string }>(q("recommend/trip-swipes"), { tripId }, read);
+      return rows.filter((r) => r.dir === "must" || r.dir === "skip").map((r) => ({ userId: String(r.userId), activityId: String(r.activityId), dir: r.dir as "must" | "skip" }));
+    },
+
+    /** The cards the deck may show a member: visible, listed, not voted on by them; in one city or the whole trip. */
+    async deckCandidates(tripId: string, userId: string, cityCode: string | null): Promise<DeckCandidate[]> {
+      type Row = { id: string; title: string; cityCode: string; catalogue: unknown; category: string | null; rank: unknown; score: unknown; tags: string[] | null; votes: unknown };
+      const rows = await db.query<Row>(q("recommend/deck-candidates"), { tripId, userId, cityCode }, read);
+      return rows.map((r) => ({
+        id: r.id,
+        title: r.title,
+        cityCode: r.cityCode,
+        catalogue: r.catalogue === true,
+        category: r.category ?? null,
+        rank: optNum(r.rank),
+        score: optNum(r.score),
+        tags: [...(r.tags ?? [])],
+        votes: num(r.votes),
+      }));
+    },
+
+    /** Every swipe since `since`, for the Data page: direction, position, why the card was there, which ranker. */
+    async swipeOutcomes(since: string): Promise<SwipeOutcome[]> {
+      const rows = await db.query<{ dir: unknown; position: unknown; source: unknown; ranker: unknown }>(q("recommend/swipe-outcomes"), { since }, read);
+      return rows.map((r) => ({
+        dir: String(r.dir ?? "skip"),
+        position: optNum(r.position),
+        source: String(r.source ?? "unknown"),
+        ranker: String(r.ranker ?? "unknown"),
+      }));
     },
 
     /** Each shown suggestion since `since`, with the member's vote on it and whether it's planned at that stop. */
@@ -79,6 +182,7 @@ export function recommendRepository(db: GraphClient) {
       return rows.map((r) => ({
         because: String(r.because ?? "rank"),
         basis: String(r.basis ?? "catalogue_rank"),
+        ranker: String(r.ranker ?? "rules"),
         position: num(r.position),
         shownAt: String(r.shownAt),
         vote: r.vote == null ? null : num(r.vote),

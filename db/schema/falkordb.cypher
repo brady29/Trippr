@@ -75,3 +75,8 @@ GRAPH.CONSTRAINT CREATE UNIQUE NODE Todo PROPERTIES 1 id;
 
 // Swipe card media: photos and clips found for an activity, cached (JSON) so the lookups run rarely.
 GRAPH.CONSTRAINT CREATE UNIQUE NODE MediaCache PROPERTIES 1 id;
+
+// Swipes: one Swipe per member and activity (the latest direction, incl. skip and must do), where it sat in the deck and
+// which ranker ordered it. Training data for the learned ranking and the swipe numbers on the Data page.
+GRAPH.CONSTRAINT CREATE UNIQUE NODE Swipe PROPERTIES 1 id;
+CREATE INDEX FOR (n:Swipe) ON (n.tripId);

@@ -73,6 +73,18 @@ export interface SuggestionNotice {
   message: string;
 }
 
+/** What ordered a list: the learned preference model, or the hand-tuned rules. */
+export type Ranker = "model" | "rules";
+
+/** The learned model behind a list, in counts only. */
+export interface ModelSummary {
+  /** False while the trip has too few yes and no opinions: the starting weights are used as they are. */
+  fitted: boolean;
+  /** Opinions (votes, a must do counting as a yes) it was fitted on, and the members who gave them. */
+  examples: number;
+  members: number;
+}
+
 export interface SuggestionsResponse {
   stopId: string;
   cityCode: string;
@@ -84,6 +96,10 @@ export interface SuggestionsResponse {
   /** The tags the group likes most (colour tags like "culture"), when they shaped the list. */
   likedTags: string[];
   suggestions: Suggestion[];
+  /** What ordered the suggestions (the reasons are written by the same rules either way). */
+  ranker: Ranker;
+  /** The learned model, when it ordered them. */
+  model: ModelSummary | null;
 }
 
 /** What a client sends. */
@@ -107,4 +123,80 @@ export interface OnlineRecommendationMetrics {
   byReason: { because: string; shown: number; taken: number; turnedDown: number; takenRate: number | null }[];
   /** Position 6 stands for 6 and below. */
   byPosition: { position: number; shown: number; taken: number; turnedDown: number; takenRate: number | null }[];
+  /** The same counts by what ordered the list ("rules" for everything shown before the learned ranking). */
+  byRanker: { ranker: string; shown: number; taken: number; turnedDown: number; takenRate: number | null }[];
+  swipes: SwipeMetrics;
+}
+
+// --- the swipe deck ----------------------------------------------------------------------------------
+
+export const DECK_LIMIT_MAX = 100;
+export const DECK_LIMIT_DEFAULT = 40;
+
+/** GET /trips/:id/deck?city=&limit= : the next cards for the member asking, best first. */
+export const deckQuery = z.object({
+  city: optional(z.string().min(1).max(16)),
+  limit: z.coerce.number().int().min(1).max(DECK_LIMIT_MAX).default(DECK_LIMIT_DEFAULT),
+});
+export type DeckParams = z.output<typeof deckQuery>;
+
+/**
+ * Why a card is where it is: "model" (the member's likeliest yes first), "explore" (a kind of place the member has said
+ * little about, so the model learns it too) or "rules" (net votes, own ideas, catalogue score: the order the deck had).
+ */
+export type DeckSource = "model" | "explore" | "rules";
+
+export interface DeckCard {
+  activity: LibraryActivity;
+  /** 1 = first in this deck. */
+  position: number;
+  source: DeckSource;
+  /** The model's chance this member says yes, 0..1 (sent back with the swipe; not for display). Null for the rules. */
+  score: number | null;
+}
+
+export interface DeckResponse {
+  ranker: Ranker;
+  model: ModelSummary | null;
+  cards: DeckCard[];
+}
+
+export const SWIPE_DIRS = ["yes", "no", "must", "skip"] as const;
+export type SwipeDir = (typeof SWIPE_DIRS)[number];
+
+/** PUT /activities/:id/swipe : what a member did with a card, and where it was in their deck. The vote is set separately. */
+export const swipeBody = z.object({
+  dir: z.enum(SWIPE_DIRS),
+  position: z.number().int().min(1).max(10_000).nullable().optional(),
+  source: z.enum(["model", "explore", "rules"]).nullable().optional(),
+  ranker: z.enum(["model", "rules"]).nullable().optional(),
+  score: z.number().min(0).max(1).nullable().optional(),
+});
+export type SwipeBody = z.output<typeof swipeBody>;
+
+/** How swipes go: of the cards members swiped, how many they said yes to, by ranker, by why the card was there and by position. */
+export interface SwipeMetrics {
+  since: string;
+  swipes: number;
+  /** Yes and must do. */
+  yes: number;
+  no: number;
+  skip: number;
+  /** Yes and must do over yes, must do and no (skips left out). */
+  yesRate: number | null;
+  /** 30 or more yes-or-no swipes. */
+  enough: boolean;
+  byRanker: SwipeGroup[];
+  bySource: SwipeGroup[];
+  /** Buckets "1-5", "6-10", "11-20", "21+". */
+  byPosition: SwipeGroup[];
+}
+
+export interface SwipeGroup {
+  key: string;
+  swipes: number;
+  yes: number;
+  no: number;
+  skip: number;
+  yesRate: number | null;
 }
