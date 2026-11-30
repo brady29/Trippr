@@ -11,8 +11,17 @@
  * --fake-dims 64 (vectors made in memory when --embeddings is not given), --sweep (rows for other diversity settings), --json,
  * --min-hit10 0.5 (exit 1 below it).
  * It exits 1 when an invariant check fails (a planned place suggested, a missing reason, ...), whatever the vectors.
+ *
+ * The learned ranking (services/recommend/model.ts) has a time-ordered replay instead (services/recommend/replay.ts):
+ *   pnpm eval:recommend --replay trippr-export.json.gz --embeddings pipelines/out/embeddings   # real trips from a db export
+ *   pnpm eval:recommend --simulate [--bundle ... --embeddings ...]                            # simulated groups on the catalogue
+ * with --groups 3 (simulated groups), --warmup 30, --block 25, --lambda 4 (the pull toward the starting weights).
  */
 import { readFileSync } from "node:fs";
+import { decodeBackup } from "./db/backup-store";
+import { MODEL_TUNING } from "./services/recommend/model";
+import { renderReplay, replay, simulateGroup, type ReplayPlace } from "./services/recommend/replay";
+import { tripsFromExport } from "./services/recommend/replay-export";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { ExistingActivity } from "./repositories/catalogue";
@@ -32,6 +41,42 @@ function arg(name: string): string | undefined {
   return i >= 0 ? process.argv[i + 1] : undefined;
 }
 const num = (name: string, fallback: number) => (arg(name) !== undefined ? Number(arg(name)) : fallback);
+
+const replayOptions = () => ({
+  warmup: num("--warmup", 30),
+  block: num("--block", 25),
+  tuning: { ...MODEL_TUNING, lambda: num("--lambda", MODEL_TUNING.lambda) },
+});
+
+// --replay: real trips from a database export, no bundle needed.
+const replayFile = arg("--replay");
+if (replayFile) {
+  const raw = readFileSync(replayFile);
+  const backup = replayFile.endsWith(".gz") ? decodeBackup(raw) : JSON.parse(raw.toString("utf8"));
+  let vectorOf: (id: string) => Float32Array | null = () => null;
+  let from = "no place vectors (similarity features are 0; pass --embeddings)";
+  const emb = arg("--embeddings");
+  if (emb) {
+    const store = await openStore(emb);
+    const date = arg("--embeddings-date") ?? (await store.dates()).at(-1);
+    if (!date) throw new Error(`no embeddings run in ${emb}`);
+    const run = await readEmbeddingsRun(store, date);
+    const rows = new Map(run.placeIds.map((id, row) => [id, row]));
+    const d = run.manifest.dims;
+    vectorOf = (id) => (rows.has(id) ? unit(run.matrix.subarray(rows.get(id)! * d, (rows.get(id)! + 1) * d)) : null);
+    from = `${run.manifest.model} vectors from ${emb} (${date})`;
+  }
+  const trips = tripsFromExport(backup, vectorOf);
+  if (!trips.length) console.log("No trip in this export has votes to replay.");
+  for (const trip of trips) {
+    if (trip.opinions.length < 40) {
+      console.log(`Trip ${trip.tripId}: ${trip.opinions.length} opinions, too few to replay (40 or more).\n`);
+      continue;
+    }
+    console.log(renderReplay(replay(trip.opinions, trip.places, replayOptions()), `# Replay of trip ${trip.tripId} (${from})`));
+  }
+  process.exit(0);
+}
 
 const bundleLocation = arg("--bundle") ?? join(ROOT, "pipelines/tests/fixtures/expected/bundle");
 const embeddingsLocation = arg("--embeddings");
@@ -75,6 +120,16 @@ const places: EvalPlace[] = bundle.places.flatMap((p) => {
     },
   ];
 });
+
+// --simulate: simulated groups swiping the catalogue, replayed in time order.
+if (process.argv.includes("--simulate")) {
+  const sims: ReplayPlace[] = places.map((p) => ({ id: p.id, city: p.city, category: p.category, tags: [p.tag], rank: p.rank, catalogue: true, planned: false, vector: p.vector }));
+  for (let g = 0; g < num("--groups", 3); g++) {
+    const { opinions, truth } = simulateGroup(sims, { seed: num("--seed", 20261130) + g });
+    console.log(renderReplay(replay(opinions, sims, { ...replayOptions(), truth }), `# Simulated group ${g + 1} on the ${bundle.date} bundle (${vectorsFrom})`));
+  }
+  process.exit(0);
+}
 
 const options: EvalOptions = {
   ...DEFAULT_EVAL,

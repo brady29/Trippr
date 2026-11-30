@@ -105,6 +105,11 @@ const envSchema = z.object({
    * ab (each member is given one of the two, by a hash of their id, and the Data page compares them).
    */
   RECOMMEND_RANKER: z.enum(["model", "rules", "ab"]).default("model"),
+  /**
+   * Where the photo vectors of the swipe cards are (gs://bucket/photo-vectors or a local folder of dated runs, written by
+   * `pnpm photo-embeddings`). Unset: the learned model works without photo features.
+   */
+  PHOTO_VECTORS_LOCATION: optional(z.string().min(1)),
   /** Searches per member per minute (429 above this). */
   SEARCH_RATE_PER_MINUTE: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(1).default(30)),
   /** Meaning-based searches (the ones that call the embedder) per member per UTC day; above it, words only. */

@@ -23,7 +23,10 @@
     "eval-recommend": "tsx src/eval-recommend.ts",
     "fake-embeddings": "tsx src/fake-embeddings.ts",
     "typecheck": "tsc --noEmit",
-    "test:integration": "vitest run"
+    "test:integration": "vitest run",
+    "photo-embeddings": "tsx --env-file-if-exists=../../.env src/photo-embeddings.ts",
+    "persona-sims": "tsx --env-file-if-exists=../../.env src/persona-sims.ts",
+    "recommend-export": "tsx --env-file-if-exists=../../.env src/recommend-export.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.12.0",

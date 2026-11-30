@@ -4,6 +4,7 @@ import { z } from "zod";
 import type { AppContext } from "../app";
 import { notFound } from "../errors";
 import { createLearner } from "../services/recommend/learn";
+import { createPhotoVectors } from "../services/recommend/photos";
 import { createRecommend } from "../services/recommend/service";
 import type { Search } from "../services/search/service";
 
@@ -17,7 +18,8 @@ const idParams = z.object({ id: z.string().min(1) });
  */
 export function recommendRoutes(app: FastifyInstance, ctx: AppContext, options: { search: Pick<Search, "vectorMatrix"> }) {
   const { guards, repos, log } = ctx;
-  const learner = createLearner({ repos, search: options.search, log });
+  const photos = createPhotoVectors({ location: ctx.config.PHOTO_VECTORS_LOCATION, log });
+  const learner = createLearner({ repos, search: options.search, log, photos });
   const recommend = createRecommend({ repos, search: options.search, log, ranker: ctx.config.RECOMMEND_RANKER, learner });
 
   /** ?limit=&bestTime=&indoor= : the places the group is likely to like next in this stop's city, each with its reason. */

@@ -41,6 +41,14 @@ export const FEATURES = [
   "planned",
   /** The place has no vector, so the similarity features are 0. */
   "noVector",
+  /** Cosine of the card's photos to the average photo of what this member liked (photo vectors, when loaded). */
+  "mePhotoLiked",
+  /** Cosine of the card's photos to the average photo of what this member turned down. */
+  "mePhotoDisliked",
+  /** Cosine of the card's photos to the average photo of what the rest of the group liked. */
+  "groupPhoto",
+  /** The card has no photo vector, so the photo features are 0. */
+  "noPhoto",
 ] as const;
 export type Feature = (typeof FEATURES)[number];
 export const DIMS = FEATURES.length;
@@ -64,6 +72,10 @@ export const PRIOR: Record<Feature, number> = {
   ownIdea: 0.3,
   planned: 0.5,
   noVector: 0,
+  mePhotoLiked: 1,
+  mePhotoDisliked: -1,
+  groupPhoto: 0.5,
+  noPhoto: 0,
 };
 
 export const MODEL_TUNING = {
@@ -94,6 +106,8 @@ export interface PlaceInfo {
   planned: boolean;
   /** Unit vector, or null. */
   vector: Float32Array | null;
+  /** Unit photo vector (the card's photos), or null; absent when no photo vectors are loaded. */
+  photo?: Float32Array | null;
 }
 
 /** One member's yes or no on one place. A "must do" is a yes with more weight. */
@@ -119,6 +133,9 @@ interface MemberTaste {
   disliked: { id: string; vector: Float32Array; weight: number }[];
   /** Weighted sum of liked vectors. */
   likedSum: Float32Array | null;
+  /** Weighted sums of the photo vectors of what they liked and turned down. */
+  photoLiked: Float32Array | null;
+  photoDisliked: Float32Array | null;
   category: Map<string, Lean>;
   tag: Map<string, Lean>;
   /** placeId -> this member's opinion. */
@@ -130,6 +147,8 @@ export interface TasteIndex {
   members: Map<string, MemberTaste>;
   /** Everyone's liked vectors, weighted, plus the planned places: the group's taste. */
   groupSum: Float32Array | null;
+  /** Everyone's liked photo vectors, weighted. */
+  groupPhotoSum: Float32Array | null;
   /** Category and tag leans over every member. */
   category: Map<string, Lean>;
   /** placeId -> every opinion on it. */
@@ -164,21 +183,33 @@ export function buildIndex(
   const tuning = options.tuning ?? MODEL_TUNING;
   const planWeight = options.planWeight ?? 1.5;
   let dims = 0;
-  for (const p of places.values()) if (p.vector) {
-    dims = p.vector.length;
-    break;
+  let photoDims = 0;
+  for (const p of places.values()) {
+    if (!dims && p.vector) dims = p.vector.length;
+    if (!photoDims && p.photo) photoDims = p.photo.length;
+    if (dims && photoDims) break;
   }
   const members = new Map<string, MemberTaste>();
   const opinionsOn = new Map<string, Opinion[]>();
   const category = new Map<string, Lean>();
   const groupSum = dims ? new Float32Array(dims) : null;
+  const groupPhotoSum = photoDims ? new Float32Array(photoDims) : null;
 
   for (const o of [...opinions].sort(byRecent)) {
     const place = places.get(o.placeId);
     if (!place) continue;
     let m = members.get(o.userId);
     if (!m) {
-      m = { liked: [], disliked: [], likedSum: dims ? new Float32Array(dims) : null, category: new Map(), tag: new Map(), on: new Map() };
+      m = {
+        liked: [],
+        disliked: [],
+        likedSum: dims ? new Float32Array(dims) : null,
+        photoLiked: photoDims ? new Float32Array(photoDims) : null,
+        photoDisliked: photoDims ? new Float32Array(photoDims) : null,
+        category: new Map(),
+        tag: new Map(),
+        on: new Map(),
+      };
       members.set(o.userId, m);
     }
     if (m.on.has(o.placeId)) continue; // one opinion per member and place: the most recent
@@ -197,10 +228,14 @@ export function buildIndex(
         add(groupSum!, place.vector, o.weight);
       }
     }
+    if (place.photo && photoDims) {
+      add(o.value > 0 ? m.photoLiked! : m.photoDisliked!, place.photo, o.weight);
+      if (o.value > 0) add(groupPhotoSum!, place.photo, o.weight);
+    }
   }
   const usePlans = options.usePlans ?? true;
   if (groupSum && usePlans) for (const p of places.values()) if (p.planned && p.vector) add(groupSum, p.vector, planWeight);
-  const index: TasteIndex = { places, members, groupSum, category, opinionsOn, planWeight, dims };
+  const index: TasteIndex = { places, members, groupSum, groupPhotoSum, category, opinionsOn, planWeight, dims };
   if (!usePlans) {
     const unplanned = new Map<string, PlaceInfo>();
     for (const [id, p] of places) unplanned.set(id, p.planned ? { ...p, planned: false } : p);
@@ -309,6 +344,23 @@ export function features(index: TasteIndex, userId: string, placeId: string): Fl
   x[10] = place.catalogue ? 0 : 1;
   x[11] = place.planned ? 1 : 0;
   x[12] = v ? 0 : 1;
+
+  const photo = place.photo ?? null;
+  if (photo) {
+    if (me) {
+      x[13] = cosToSum(photo, me.photoLiked, mine && mine.value > 0 ? [{ vector: photo, weight: mine.weight }] : []);
+      x[14] = cosToSum(photo, me.photoDisliked, mine && mine.value < 0 ? [{ vector: photo, weight: mine.weight }] : []);
+    }
+    if (index.groupPhotoSum) {
+      const minus: { vector: Float32Array; weight: number }[] = [];
+      if (me?.photoLiked) minus.push({ vector: me.photoLiked, weight: 1 });
+      let othersLikes = 0;
+      for (const o of onIt) if (o.userId !== userId && o.value > 0) othersLikes += o.weight;
+      if (othersLikes) minus.push({ vector: photo, weight: othersLikes });
+      x[15] = cosToSum(photo, index.groupPhotoSum, minus);
+    }
+  }
+  x[16] = photo ? 0 : 1;
   return x;
 }
 
@@ -354,9 +406,12 @@ export function solveSpd(A: Float64Array, b: Float64Array, n: number): Float64Ar
 }
 
 /**
- * Weighted logistic regression with an L2 pull toward `prior`, by Newton's method: maximise
- * sum c_i [y_i log p_i + (1 - y_i) log(1 - p_i)] - (lambda / 2) |w - prior|^2 (the bias held by `biasLambda` instead).
- * The objective is strictly concave, so this converges to the one answer from any start, in a handful of steps.
+ * Weighted logistic regression with an L2 pull toward `prior`, by Newton's method with a backtracking line search: minimise
+ * sum c_i [log(1 + e^z_i) - y_i z_i] + (1/2) sum_j lambda_j (w_j - prior_j)^2, the bias held by `biasLambda` instead of
+ * `lambda`. The objective is strictly convex, so there is one answer; the line search makes every step lower the objective,
+ * so a far-off start or nearly separable data cannot make it diverge. A feature that is the same on every row (all zeros,
+ * or a constant like `noPhoto` when no photo vectors are loaded) carries no information apart from the bias and is held at
+ * its prior.
  */
 export function fitLogistic(
   rows: readonly Float64Array[],
@@ -367,36 +422,74 @@ export function fitLogistic(
 ): Float64Array {
   const n = prior.length;
   const w = Float64Array.from(prior);
+  if (!rows.length) return w;
   const reg = (j: number) => (j === 0 ? tuning.biasLambda : tuning.lambda);
-  for (let iter = 0; iter < 50; iter++) {
-    const g = new Float64Array(n);
-    const H = new Float64Array(n * n);
+  // Columns that vary; the others stay at the prior.
+  const free: number[] = [0];
+  for (let j = 1; j < n; j++) {
+    const first = rows[0]![j]!;
+    if (rows.some((x) => x[j] !== first)) free.push(j);
+  }
+  const m = free.length;
+  const softplus = (z: number) => (z > 0 ? z + Math.log1p(Math.exp(-z)) : Math.log1p(Math.exp(z)));
+  const zOf = (x: Float64Array, v: Float64Array) => {
+    let z = 0;
+    for (let j = 0; j < n; j++) z += v[j]! * x[j]!;
+    return z;
+  };
+  const objective = (v: Float64Array) => {
+    let f = 0;
+    for (let r = 0; r < rows.length; r++) {
+      const z = zOf(rows[r]!, v);
+      f += weights[r]! * (softplus(z) - labels[r]! * z);
+    }
+    for (const j of free) f += 0.5 * reg(j) * (v[j]! - prior[j]!) ** 2;
+    return f;
+  };
+
+  let current = objective(w);
+  for (let iter = 0; iter < 100; iter++) {
+    const g = new Float64Array(m);
+    const H = new Float64Array(m * m);
     for (let r = 0; r < rows.length; r++) {
       const x = rows[r]!;
-      let z = 0;
-      for (let j = 0; j < n; j++) z += w[j]! * x[j]!;
-      const p = sigmoid(z);
+      const p = sigmoid(zOf(x, w));
       const c = weights[r]!;
-      const err = c * (labels[r]! - p);
+      const err = c * (p - labels[r]!);
       const curv = c * p * (1 - p);
-      for (let j = 0; j < n; j++) {
-        if (x[j] === 0) continue;
-        g[j] = g[j]! + err * x[j]!;
-        for (let k = 0; k <= j; k++) H[j * n + k] = H[j * n + k]! + curv * x[j]! * x[k]!;
+      for (let a = 0; a < m; a++) {
+        const xa = x[free[a]!]!;
+        if (xa === 0) continue;
+        g[a] = g[a]! + err * xa;
+        for (let b = 0; b <= a; b++) H[a * m + b] = H[a * m + b]! + curv * xa * x[free[b]!]!;
       }
     }
-    for (let j = 0; j < n; j++) {
-      g[j] = g[j]! - reg(j) * (w[j]! - prior[j]!);
-      H[j * n + j] = H[j * n + j]! + reg(j);
-      for (let k = 0; k < j; k++) H[k * n + j] = H[j * n + k]!;
+    for (let a = 0; a < m; a++) {
+      const j = free[a]!;
+      g[a] = g[a]! + reg(j) * (w[j]! - prior[j]!);
+      H[a * m + a] = H[a * m + a]! + reg(j);
+      for (let b = 0; b < a; b++) H[b * m + a] = H[a * m + b]!;
     }
-    const step = solveSpd(H, g, n);
+    const step = solveSpd(H, g, m); // the Newton direction is -step
+    let slope = 0;
+    for (let a = 0; a < m; a++) slope -= g[a]! * step[a]!;
+    if (-slope < 1e-10) break; // the decrease Newton promises is negligible: converged
+    let t = 1;
+    let next = w;
+    let value = current;
+    for (let k = 0; k < 40; k++) {
+      next = Float64Array.from(w);
+      for (let a = 0; a < m; a++) next[free[a]!] = w[free[a]!]! - t * step[a]!;
+      value = objective(next);
+      if (value <= current + 1e-4 * t * slope) break;
+      t /= 2;
+    }
+    if (value > current) break; // no step lowers it any more
     let biggest = 0;
-    for (let j = 0; j < n; j++) {
-      w[j] = w[j]! + step[j]!;
-      biggest = Math.max(biggest, Math.abs(step[j]!));
-    }
-    if (biggest < 1e-7) break;
+    for (let a = 0; a < m; a++) biggest = Math.max(biggest, Math.abs(next[free[a]!]! - w[free[a]!]!));
+    w.set(next);
+    current = value;
+    if (biggest < 1e-8) break;
   }
   return w;
 }

@@ -46,6 +46,7 @@ export interface ShownOutcome {
 /** One activity of the trip somebody voted on or planned: what the learned ranking trains on. */
 export interface TripSignal {
   id: string;
+  cityCode?: string | null;
   catalogue: boolean;
   category: string | null;
   rank: number | null;
@@ -74,6 +75,18 @@ export interface DeckCandidate {
   score: number | null;
   tags: string[];
   votes: number;
+}
+
+export interface SwipeEvent {
+  tripId: string;
+  userId: string;
+  activityId: string;
+  dir: string;
+  at: string;
+  position: number | null;
+  source: string | null;
+  ranker: string | null;
+  score: number | null;
 }
 
 export interface SwipeOutcome {
@@ -127,10 +140,11 @@ export function recommendRepository(db: GraphClient) {
 
     /** Every activity of the trip someone voted on or planned, with each vote and its time. */
     async tripSignals(tripId: string): Promise<TripSignal[]> {
-      type Row = { id: string; catalogue: unknown; category: string | null; rank: unknown; tags: string[] | null; votes: { userId: string | null; value: unknown; at: unknown }[] | null; planCount: unknown };
+      type Row = { id: string; cityCode?: string | null; catalogue: unknown; category: string | null; rank: unknown; tags: string[] | null; votes: { userId: string | null; value: unknown; at: unknown }[] | null; planCount: unknown };
       const rows = await db.query<Row>(q("recommend/trip-signals"), { tripId }, read);
       return rows.map((r) => ({
         id: r.id,
+        cityCode: r.cityCode ?? null,
         catalogue: r.catalogue === true,
         category: r.category ?? null,
         rank: optNum(r.rank),
@@ -162,6 +176,29 @@ export function recommendRepository(db: GraphClient) {
         score: optNum(r.score),
         tags: [...(r.tags ?? [])],
         votes: num(r.votes),
+      }));
+    },
+
+    /** Every visible, listed activity of every trip (or one), by trip: what the photo-embedding job covers. */
+    async photoTargets(tripId: string | null = null): Promise<{ tripId: string; activityIds: string[] }[]> {
+      const rows = await db.query<{ tripId: string; activityIds: string[] | null }>(q("recommend/photo-targets"), { tripId }, read);
+      return rows.map((r) => ({ tripId: String(r.tripId), activityIds: [...(r.activityIds ?? [])].map(String) }));
+    },
+
+    /** Every swipe since `since` with its trip, member and time: the BigQuery export's swipes table. */
+    async swipeEvents(since: string): Promise<SwipeEvent[]> {
+      type Row = { tripId: unknown; userId: unknown; activityId: unknown; dir: unknown; at: unknown; position: unknown; source: unknown; ranker: unknown; score: unknown };
+      const rows = await db.query<Row>(q("recommend/swipe-events"), { since }, read);
+      return rows.map((r) => ({
+        tripId: String(r.tripId),
+        userId: String(r.userId),
+        activityId: String(r.activityId),
+        dir: String(r.dir ?? "skip"),
+        at: String(r.at),
+        position: optNum(r.position),
+        source: r.source == null ? null : String(r.source),
+        ranker: r.ranker == null ? null : String(r.ranker),
+        score: optNum(r.score),
       }));
     },
 

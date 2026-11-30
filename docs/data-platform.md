@@ -347,6 +347,46 @@ the member votes it up after seeing it, or it is planned at that stop, and as **
 "Recommendations in use" panel on the Data page: the share taken overall, by reason given and by position in the
 list. Below 30 suggestions shown it says the rates are too thin to read.
 
+### Learned ranking
+
+The swipe deck and "Suggested for this stop" are ordered by a preference model fitted on each trip's own swipes and votes (`apps/api/src/services/recommend/model.ts`, `learn.ts`, `deck.ts`). `RECOMMEND_RANKER` switches between `model` (the default), `rules` (the hand-tuned ranking above, and the deck's old order: net votes, own ideas, score), and `ab`, where each member gets one of the two for good, by a hash of their id.
+
+**The model.** A logistic regression for "will this member say yes to this card?". It has 17 features, and each is relative to the member being scored:
+- the cosine to the nearest place they liked, to the average of what they liked, and to the nearest place they turned down, in any city of the trip, not just this one;
+- the cosine to the rest of the group's taste;
+- the others' net votes on this card;
+- the member's and the group's lean on its category, and the member's lean on its tags;
+- the catalogue rank; whether it is the group's own idea or already planned;
+- three photo similarities when photo vectors are loaded ([recommendations-gcp.md](recommendations-gcp.md));
+- flags for a missing vector or photo.
+
+One set of weights serves every member; the features make it personal. A must do counts as two yes votes. The fit is Newton's method with a line search and an L2 pull toward starting weights that rank like the rules did (strength `lambda` = 4, chosen with the replay below). A trip with fewer than three yes and three no opinions uses the starting weights as they are, and a feature that never varies stays at its starting weight. The fit is cached per trip until an opinion changes and takes milliseconds. Nothing is embedded and no model is called on the request path.
+
+**The deck.** `GET /trips/:id/deck?city=&limit=` returns the member's unvoted cards, likeliest yes first, with three guards:
+- every fifth card is an **explore** card: the best card in the category this member has said least about;
+- never three cards of one category in a row while another is available;
+- cards they skipped before go to the back.
+
+Each swipe is recorded (`PUT /activities/:id/swipe`, `(:Swipe)`, one per member and card; undo deletes it): its direction including skip and must do, its position in the deck, why it was there and which ranker ordered it. The Data page shows the swipe yes-rate by ranker, by why the card was there and by position.
+
+**Suggestions.** The model's group chance (half the member asking, half the average of the other members) replaces the rules' relevance. The exclusions (nothing planned, voted, commented on; no near-copy of a voted-down place), the diversity step and the rule-written reasons stay as they were.
+
+**Is it any good? The replay.** It walks a trip's opinions in time order. At each checkpoint it fits on everything said so far and scores the next 25 opinions, which it has not seen. It compares the learned model, its starting weights, the rules and the catalogue rank (`apps/api/src/services/recommend/replay.ts`):
+
+- `pnpm eval:recommend --replay export.json.gz --embeddings …` replays real trips from a database export. This is the test that counts. Not run yet: the seeded trip has no member votes with times.
+- `pnpm eval:recommend --simulate` runs simulated groups on the catalogue. Here is the mean of 3 seeds on a synthetic catalogue (6 cities × 60 places, 8 categories), 5 members and 600 opinions per group (`test/recommend-model-unit.test.ts` holds the same protocol, smaller):
+
+| simulated group | learned model AUC | starting weights AUC | rules AUC | catalogue rank AUC | learned / starting log loss |
+|---|---|---|---|---|---|
+| default | 0.814 | 0.813 | 0.711 | 0.495 | 0.526 / 0.575 |
+| prefers lesser-known places | 0.839 | 0.829 | 0.721 | 0.379 | 0.440 / 0.478 |
+| loose taste | 0.643 | 0.647 | 0.592 | 0.471 | 0.676 / 0.767 |
+| mostly the group's taste | 0.869 | 0.864 | 0.784 | 0.455 | 0.446 / 0.483 |
+
+What this says:
+- The big gain over the rules (+0.07 to +0.12 AUC) comes from the member-relative, cross-city features. The fitting adds a little ranking (0 to +0.01) and clearly better-calibrated probabilities, which the group average and the explore cards rely on.
+- The simulated taste is made from the same vectors the model reads, so it flatters any vector method. The Gemini persona runs ([recommendations-gcp.md](recommendations-gcp.md)) are a harder test, and real trips are the judge.
+
 ### Coverage for the trip's own cities first
 
 OpenStreetMap (one Overpass query per city, 15 s apart) and stay data are the thin sources. `--cities trip` runs the

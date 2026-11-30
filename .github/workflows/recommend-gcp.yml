@@ -1,0 +1,212 @@
+name: Recommendations on Google Cloud
+
+# The learned ranking's offline work on Google Cloud, started by hand (Actions > Recommendations on Google Cloud > Run):
+#
+#   photos       Vertex AI multimodal embeddings of every swipe card's photos -> gs://$DATA_BUCKET/photo-vectors/<date>/,
+#                which the API loads when its PHOTO_VECTORS_LOCATION points there (deploy.yml passes it).
+#   personas     Gemini on Vertex AI plays groups of traveller personas swiping real catalogue cards; the report (replay
+#                AUCs, fitted weights) goes to gs://$DATA_BUCKET/persona-sims/<date>/ and this run's summary.
+#   bigquery     The opinions (with the model's features), swipes and suggestion outcomes, pseudonymised, loaded into
+#                BigQuery; BQML logistic regression and boosted trees trained and compared with the in-app model; views.
+#
+# Every paid step has a spend cap (max_usd, per step; the steps stop before crossing it). See docs/recommendations-gcp.md
+# for the one-time setup (APIs, roles, dataset), what each step costs and what its numbers can and cannot say.
+#
+# Repository variables: GCP_PROJECT_ID, GCP_REGION (us-central1), GCP_WORKLOAD_IDENTITY_PROVIDER, GCP_SERVICE_ACCOUNT,
+#   DATA_BUCKET (bucket name, no gs://; the pipeline's bundles/ and embeddings/ are read from it), BQ_DATASET (default
+#   trippr_recs), DB_DIALECT, and RECOMMEND_JOBS_ON_CLOUD_RUN=true when the database is only reachable inside the VPC
+#   (then photos and the export run as the Cloud Run Jobs trippr-photo-embeddings and trippr-recommend-export).
+# Repository secrets: EXPORT_SALT (a long random string; keep it stable), and when the jobs run here: FALKORDB_URL, or
+#   NEO4J_URI / NEO4J_USER / NEO4J_PASSWORD.
+
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: What to run
+        type: choice
+        options: [all, photos, personas, bigquery]
+        default: all
+      max_usd:
+        description: Spend cap per paid step, in US dollars
+        type: string
+        default: "25"
+      photos_dry_run:
+        description: "Photos: find and count the photos and print the cost, embed nothing"
+        type: boolean
+        default: false
+      persona_scale:
+        description: "Personas: small (~3k swipes), medium (~14k) or large (~54k)"
+        type: choice
+        options: [small, medium, large]
+        default: small
+      gemini_model:
+        description: "Personas: the Gemini model on Vertex AI"
+        type: string
+        default: gemini-2.5-flash
+      with_matrix_factorization:
+        description: "BigQuery: also train a matrix factorisation (needs an Enterprise edition reservation)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: recommend-gcp
+  cancel-in-progress: false
+
+env:
+  REGION: ${{ vars.GCP_REGION || 'us-central1' }}
+  GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+  VERTEX_LOCATION: ${{ vars.GCP_REGION || 'us-central1' }}
+  DATASET: ${{ vars.GCP_PROJECT_ID }}:${{ vars.BQ_DATASET || 'trippr_recs' }}
+  DATASET_SQL: ${{ vars.GCP_PROJECT_ID }}.${{ vars.BQ_DATASET || 'trippr_recs' }}
+  DB_DIALECT: ${{ vars.DB_DIALECT || 'falkordb' }}
+
+jobs:
+  photos:
+    if: vars.DATA_BUCKET != '' && (inputs.step == 'all' || inputs.step == 'photos')
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      FALKORDB_URL: ${{ secrets.FALKORDB_URL }}
+      NEO4J_URI: ${{ secrets.NEO4J_URI }}
+      NEO4J_USER: ${{ secrets.NEO4J_USER }}
+      NEO4J_PASSWORD: ${{ secrets.NEO4J_PASSWORD }}
+      OUT: gs://${{ vars.DATA_BUCKET }}/photo-vectors
+    steps:
+      - uses: actions/checkout@v7
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v3
+      - name: Run as a Cloud Run Job (database inside the VPC)
+        if: vars.RECOMMEND_JOBS_ON_CLOUD_RUN == 'true'
+        run: |
+          ARGS="dist/photo-embeddings.js,--out,$OUT,--max-usd,${{ inputs.max_usd }}"
+          if [ "${{ inputs.photos_dry_run }}" = "true" ]; then ARGS="$ARGS,--dry-run"; fi
+          gcloud run jobs execute trippr-photo-embeddings --region "$REGION" --wait --args="$ARGS"
+      - uses: pnpm/action-setup@v6
+        if: vars.RECOMMEND_JOBS_ON_CLOUD_RUN != 'true'
+      - uses: actions/setup-node@v7
+        if: vars.RECOMMEND_JOBS_ON_CLOUD_RUN != 'true'
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Run here
+        if: vars.RECOMMEND_JOBS_ON_CLOUD_RUN != 'true'
+        run: |
+          pnpm install --frozen-lockfile
+          FLAGS="--out $OUT --max-usd ${{ inputs.max_usd }}"
+          if [ "${{ inputs.photos_dry_run }}" = "true" ]; then FLAGS="$FLAGS --dry-run"; fi
+          pnpm --filter @trippr/api photo-embeddings $FLAGS
+
+  personas:
+    if: vars.DATA_BUCKET != '' && (inputs.step == 'all' || inputs.step == 'personas')
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      GEMINI_MODEL: ${{ inputs.gemini_model }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v3
+      - name: Simulate
+        run: |
+          case "${{ inputs.persona_scale }}" in
+            medium) SCALE="--groups 16 --members 5 --sessions 12 --cards-per-session 15 --cities 12" ;;
+            large)  SCALE="--groups 40 --members 6 --sessions 15 --cards-per-session 15 --cities 16 --cards-per-city 60" ;;
+            *)      SCALE="--groups 6 --members 5 --sessions 8 --cards-per-session 12" ;;
+          esac
+          pnpm --filter @trippr/api persona-sims \
+            --bundle "gs://${{ vars.DATA_BUCKET }}/bundles" \
+            --embeddings "gs://${{ vars.DATA_BUCKET }}/embeddings" \
+            --out "gs://${{ vars.DATA_BUCKET }}/persona-sims" \
+            --max-usd "${{ inputs.max_usd }}" $SCALE | tee persona-report.md
+      - name: Summary
+        if: always()
+        run: sed -n '/^# Persona simulations/,$p' persona-report.md >> "$GITHUB_STEP_SUMMARY" || true
+
+  bigquery:
+    needs: [photos]
+    # Runs after the photos step when both were asked for (so the export carries the new photo features), alone otherwise.
+    if: always() && vars.DATA_BUCKET != '' && (inputs.step == 'all' || inputs.step == 'bigquery') && needs.photos.result != 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      FALKORDB_URL: ${{ secrets.FALKORDB_URL }}
+      NEO4J_URI: ${{ secrets.NEO4J_URI }}
+      NEO4J_USER: ${{ secrets.NEO4J_USER }}
+      NEO4J_PASSWORD: ${{ secrets.NEO4J_PASSWORD }}
+      EXPORT_SALT: ${{ secrets.EXPORT_SALT }}
+      PHOTO_VECTORS_LOCATION: gs://${{ vars.DATA_BUCKET }}/photo-vectors
+      OUT: gs://${{ vars.DATA_BUCKET }}/recommend-export
+    steps:
+      - uses: actions/checkout@v7
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v3
+      - run: echo "DATE=$(date -u +%Y-%m-%d)" >> "$GITHUB_ENV"
+      - name: Export as a Cloud Run Job (database inside the VPC)
+        if: vars.RECOMMEND_JOBS_ON_CLOUD_RUN == 'true'
+        run: gcloud run jobs execute trippr-recommend-export --region "$REGION" --wait --args="dist/recommend-export.js,--out,$OUT,--date,$DATE"
+      - uses: pnpm/action-setup@v6
+        if: vars.RECOMMEND_JOBS_ON_CLOUD_RUN != 'true'
+      - uses: actions/setup-node@v7
+        if: vars.RECOMMEND_JOBS_ON_CLOUD_RUN != 'true'
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Export here
+        if: vars.RECOMMEND_JOBS_ON_CLOUD_RUN != 'true'
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm --filter @trippr/api recommend-export --out "$OUT" --date "$DATE"
+      - name: Load into BigQuery
+        run: |
+          gcloud storage cp "$OUT/$DATE/manifest.json" "$OUT/$DATE/schema-*.json" .
+          cat manifest.json
+          bq --location=US mk --dataset --force "$DATASET" >/dev/null
+          for t in opinions swipes shown; do
+            bq load --replace --source_format=NEWLINE_DELIMITED_JSON "$DATASET.$t" "$OUT/$DATE/$t.ndjson" "schema-$t.json"
+          done
+      - name: Train and compare (BQML)
+        run: |
+          OPINIONS=$(jq .opinions manifest.json)
+          run_sql() { sed "s/\${DATASET}/$DATASET_SQL/g" "apps/api/bigquery/$1" | bq query --use_legacy_sql=false --nouse_cache --format=prettyjson >/dev/null; }
+          if [ "$OPINIONS" -lt 100 ]; then
+            echo "Only $OPINIONS opinions: too few to train BQML models; the views are made, the models are not." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            run_sql 01_split.sql
+            run_sql 02_models.sql
+            run_sql 03_compare.sql
+            if [ "${{ inputs.with_matrix_factorization }}" = "true" ]; then run_sql 04_matrix_factorization.sql || echo "Matrix factorisation failed (it needs an Enterprise edition reservation)." | tee -a "$GITHUB_STEP_SUMMARY"; fi
+            {
+              echo "## Held-out AUC ($DATE export, latest 20% of $OPINIONS opinions)"
+              echo
+              echo "| method | n | AUC |"
+              echo "|---|---|---|"
+              bq query --use_legacy_sql=false --format=json "SELECT method, n, ROUND(auc, 3) AS auc FROM \`$DATASET_SQL.model_comparison\` ORDER BY auc DESC" \
+                | jq -r '.[] | "| \(.method) | \(.n) | \(.auc) |"'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          run_sql 05_views.sql

@@ -17,6 +17,8 @@ name: Deploy
 #   address), ANTHROPIC_KEY_SECRET and INBOX_WEBHOOK_SECRET_NAME (names of Secret
 #   Manager secrets holding the Claude API key and the webhook secret)
 #   Error reporting (optional): SENTRY_DSN (the API's Sentry DSN; not a secret)
+#   Recommendations (optional): RECOMMEND_RANKER (model | rules | ab, default model), PHOTO_VECTORS_LOCATION
+#   (gs://DATA_BUCKET/photo-vectors once the recommend-gcp workflow has written photo vectors; docs/recommendations-gcp.md)
 #   Calendar feeds (optional): PUBLIC_API_URL, only when the API sits behind a custom domain;
 #   otherwise feed links use the Cloud Run address requests arrive on. Add it to --set-env-vars to use it.
 #   Trip assistant (optional; uses the same Claude key as the inbox): ASSISTANT_ENABLED
@@ -94,7 +96,7 @@ jobs:
             --min-instances "${{ vars.API_MIN_INSTANCES || 0 }}" --max-instances "${{ vars.API_MAX_INSTANCES || 1 }}" --timeout 3600 \
             --memory 512Mi \
             --network default --subnet default --vpc-egress private-ranges-only \
-            --set-env-vars "^##^NODE_ENV=production##DB_DIALECT=${{ vars.DB_DIALECT || 'falkordb' }}##DB_AUTO_MIGRATE=true##DB_AUTO_SEED=true##PUBLIC_WEB_URL=${{ vars.PUBLIC_WEB_URL }}##WEB_ORIGIN=${{ vars.WEB_ORIGIN }}##DEMO_TRIP_ID=${{ vars.DEMO_TRIP_ID }}##AUTH_JWKS_URL=${{ vars.AUTH_JWKS_URL }}##AUTH_ISSUER=${{ vars.AUTH_ISSUER }}##INBOX_EMAIL_ADDRESS=${{ vars.INBOX_EMAIL_ADDRESS }}##SENTRY_DSN=${{ vars.SENTRY_DSN }}##SENTRY_RELEASE=${{ github.sha }}##ASSISTANT_ENABLED=${{ vars.ASSISTANT_ENABLED }}##ASSISTANT_DAILY_LIMIT=${{ vars.ASSISTANT_DAILY_LIMIT }}##FLIGHT_PRICES_ENABLED=${{ vars.FLIGHT_PRICES_ENABLED || 'false' }}##FLIGHT_PRICES_PROVIDER=${{ vars.FLIGHT_PRICES_PROVIDER || 'travelpayouts' }}##TELEGRAM_BOT_USERNAME=${{ vars.TELEGRAM_BOT_USERNAME }}##TELEGRAM_WEBHOOK_URL=${{ vars.TELEGRAM_WEBHOOK_URL }}##LIVE_BUS=${{ vars.LIVE_BUS || 'memory' }}" \
+            --set-env-vars "^##^NODE_ENV=production##DB_DIALECT=${{ vars.DB_DIALECT || 'falkordb' }}##DB_AUTO_MIGRATE=true##DB_AUTO_SEED=true##PUBLIC_WEB_URL=${{ vars.PUBLIC_WEB_URL }}##WEB_ORIGIN=${{ vars.WEB_ORIGIN }}##DEMO_TRIP_ID=${{ vars.DEMO_TRIP_ID }}##AUTH_JWKS_URL=${{ vars.AUTH_JWKS_URL }}##AUTH_ISSUER=${{ vars.AUTH_ISSUER }}##INBOX_EMAIL_ADDRESS=${{ vars.INBOX_EMAIL_ADDRESS }}##SENTRY_DSN=${{ vars.SENTRY_DSN }}##SENTRY_RELEASE=${{ github.sha }}##ASSISTANT_ENABLED=${{ vars.ASSISTANT_ENABLED }}##ASSISTANT_DAILY_LIMIT=${{ vars.ASSISTANT_DAILY_LIMIT }}##FLIGHT_PRICES_ENABLED=${{ vars.FLIGHT_PRICES_ENABLED || 'false' }}##FLIGHT_PRICES_PROVIDER=${{ vars.FLIGHT_PRICES_PROVIDER || 'travelpayouts' }}##TELEGRAM_BOT_USERNAME=${{ vars.TELEGRAM_BOT_USERNAME }}##TELEGRAM_WEBHOOK_URL=${{ vars.TELEGRAM_WEBHOOK_URL }}##LIVE_BUS=${{ vars.LIVE_BUS || 'memory' }}##RECOMMEND_RANKER=${{ vars.RECOMMEND_RANKER || 'model' }}##PHOTO_VECTORS_LOCATION=${{ vars.PHOTO_VECTORS_LOCATION }}" \
             --set-secrets "$SECRETS"
       - name: Update the flight price job's image
         # The daily snapshot job runs the same image. Skipped until the job exists.
@@ -117,6 +119,15 @@ jobs:
           if gcloud run jobs describe trippr-reminders --region "$REGION" >/dev/null 2>&1; then
             gcloud run jobs update trippr-reminders --image "$IMAGE" --region "$REGION"
           fi
+      - name: Update the recommendation jobs' images
+        # The photo embeddings and the BigQuery export (docs/recommendations-gcp.md) run the same image. Skipped until they exist.
+        continue-on-error: true
+        run: |
+          for job in trippr-photo-embeddings trippr-recommend-export; do
+            if gcloud run jobs describe "$job" --region "$REGION" >/dev/null 2>&1; then
+              gcloud run jobs update "$job" --image "$IMAGE" --region "$REGION"
+            fi
+          done
       - name: Update the data load job's image
         # The load job (docs/data-platform.md) runs the same image with another command. Only an existing job is
         # updated; nothing is created.

@@ -1,6 +1,8 @@
 import type { DeckResponse, OnlineRecommendationMetrics, RouteView, SuggestionsResponse } from "@trippr/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { createRepositories } from "../src/repositories";
 import { localStore } from "../src/services/catalogue/bundle";
+import { opinionRows, SCHEMAS, shownRows, swipeRows } from "../src/services/gcp/export";
 import { runLoadJob, type JobArgs } from "../src/services/catalogue/job";
 import { createFakeEmbedder } from "../src/services/search/embedder";
 import { fakePlaceText, writeFakeRun } from "../src/services/search/fake-run";
@@ -357,5 +359,34 @@ describe("recommendations in use (GET /data/recommendations)", () => {
     await suggest(tokyoStop, "?limit=20", client(h.app, demo.body.token));
     await new Promise((r) => setTimeout(r, 150));
     expect((await metrics()).body.shown).toBe(before);
+  });
+});
+
+describe("the BigQuery export (pnpm recommend-export)", () => {
+  it("exports the trip's opinions with features from before each one, the swipes and the suggestions, under pseudonyms", async () => {
+    const repos = createRepositories(h.db);
+    const [signals, swipes] = await Promise.all([repos.recommend.tripSignals(TRIP), repos.recommend.tripSwipes(TRIP)]);
+    expect(signals.find((s) => s.id === P.shrine.id)).toMatchObject({ cityCode: "TYO", category: "temple_shrine" });
+    const rows = opinionRows({ trips: [{ tripId: TRIP, signals, swipes }], vectorOf: () => null, salt: "a-test-salt-0123456789", block: 2 });
+    expect(rows.length).toBeGreaterThanOrEqual(3);
+    const shrine = rows.filter((r) => r.place_id === P.shrine.id);
+    expect(shrine).toHaveLength(2);
+    expect(rows.some((r) => r.must)).toBe(true);
+    for (const r of rows) {
+      expect(r.member).toMatch(/^[0-9a-f]{16}$/);
+      expect(r.trip).not.toBe(TRIP);
+      expect(Object.keys(r).sort()).toEqual(SCHEMAS.opinions.map((f) => f.name).sort());
+    }
+    expect(JSON.stringify(rows)).not.toContain(owner.id);
+    // The rows are in time order and each was scored by a model fitted only on the rows before it.
+    expect(rows.map((r) => r.at)).toEqual([...rows.map((r) => r.at)].sort());
+    expect(rows[0]!.model_fitted).toBe(false);
+
+    const events = swipeRows(await repos.recommend.swipeEvents("2000-01-01"), "a-test-salt-0123456789");
+    expect(events.some((e) => e.dir === "must" && e.yes && e.position === 1 && e.ranker === "model")).toBe(true);
+    for (const e of events) expect(Object.keys(e).sort()).toEqual(SCHEMAS.swipes.map((f) => f.name).sort());
+    const shown = shownRows(await repos.recommend.onlineOutcomes("2000-01-01"));
+    expect(shown.length).toBeGreaterThan(0);
+    for (const s of shown) expect(Object.keys(s).sort()).toEqual(SCHEMAS.shown.map((f) => f.name).sort());
   });
 });

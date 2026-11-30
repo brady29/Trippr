@@ -2,6 +2,7 @@ import type { FastifyBaseLogger } from "fastify";
 import type { Repositories } from "../../repositories";
 import type { SwipeMark, TripSignal } from "../../repositories/recommend";
 import type { Search } from "../search/service";
+import type { PhotoVectors } from "./photos";
 import { MODEL_TUNING, buildIndex, namedWeights, trainModel, type Model, type ModelTuning, type Opinion, type PlaceInfo, type TasteIndex } from "./model";
 
 /**
@@ -43,20 +44,21 @@ export function placesFrom(
   signals: readonly TripSignal[],
   extra: readonly Pick<PlaceInfo, "id" | "category" | "tags" | "rank" | "catalogue">[],
   vectorOf: (id: string) => Float32Array | null,
+  photoOf: (id: string) => Float32Array | null = () => null,
 ): Map<string, PlaceInfo> {
   const places = new Map<string, PlaceInfo>();
   for (const s of signals) {
-    places.set(s.id, { id: s.id, category: s.category, tags: s.tags, rank: s.rank, catalogue: s.catalogue, planned: s.planCount > 0, vector: vectorOf(s.id) });
+    places.set(s.id, { id: s.id, category: s.category, tags: s.tags, rank: s.rank, catalogue: s.catalogue, planned: s.planCount > 0, vector: vectorOf(s.id), photo: photoOf(s.id) });
   }
   for (const e of extra) {
     if (places.has(e.id)) continue;
-    places.set(e.id, { id: e.id, category: e.category, tags: e.tags, rank: e.rank, catalogue: e.catalogue, planned: false, vector: vectorOf(e.id) });
+    places.set(e.id, { id: e.id, category: e.category, tags: e.tags, rank: e.rank, catalogue: e.catalogue, planned: false, vector: vectorOf(e.id), photo: photoOf(e.id) });
   }
   return places;
 }
 
 /** Changes whenever an opinion, a must do or a plan does, so the cached fit is never stale. */
-function signatureOf(signals: readonly TripSignal[], swipes: readonly SwipeMark[], vectors: boolean): string {
+function signatureOf(signals: readonly TripSignal[], swipes: readonly SwipeMark[], vectors: boolean, photos: string): string {
   let h = 0x811c9dc5;
   const mix = (text: string) => {
     for (let i = 0; i < text.length; i++) {
@@ -65,6 +67,7 @@ function signatureOf(signals: readonly TripSignal[], swipes: readonly SwipeMark[
     }
   };
   mix(vectors ? "v" : "-");
+  mix(photos);
   for (const s of signals) {
     mix(`${s.id}:${s.planCount}`);
     for (const v of s.votes) mix(`${v.userId}${v.value}${v.at ?? ""}`);
@@ -80,12 +83,16 @@ export interface TripModel {
   swipes: SwipeMark[];
   signals: TripSignal[];
   vectors: boolean;
+  /** Photo vectors were loaded and used. */
+  photos: boolean;
 }
 
 export interface LearnerDeps {
   repos: Pick<Repositories, "recommend">;
   search: Pick<Search, "vectorMatrix">;
   log: Pick<FastifyBaseLogger, "info">;
+  /** Photo vectors of the swipe cards (PHOTO_VECTORS_LOCATION); without them the photo features are 0. */
+  photos?: PhotoVectors;
   tuning?: ModelTuning;
   /** Trips whose fit is kept in memory. */
   cacheSize?: number;
@@ -100,14 +107,20 @@ export function createLearner(deps: LearnerDeps) {
 
   /** The trip's model, with an index that also covers `candidates` so they can be scored. */
   async function forTrip(tripId: string, candidates: readonly Pick<PlaceInfo, "id" | "category" | "tags" | "rank" | "catalogue">[] = []): Promise<TripModel> {
-    const [signals, swipes, matrix] = await Promise.all([deps.repos.recommend.tripSignals(tripId), deps.repos.recommend.tripSwipes(tripId), deps.search.vectorMatrix()]);
+    const [signals, swipes, matrix, photoMatrix] = await Promise.all([
+      deps.repos.recommend.tripSignals(tripId),
+      deps.repos.recommend.tripSwipes(tripId),
+      deps.search.vectorMatrix(),
+      deps.photos ? deps.photos.get() : Promise.resolve(null),
+    ]);
     const vectorOf = (id: string) => (matrix ? matrix.unitVector(id) : null);
+    const photoOf = (id: string) => (photoMatrix ? photoMatrix.unitVector(id) : null);
     const opinions = opinionsFrom(signals, swipes, tuning);
-    const signature = signatureOf(signals, swipes, matrix !== null);
+    const signature = signatureOf(signals, swipes, matrix !== null, photoMatrix ? `${photoMatrix.manifest.created_at}:${photoMatrix.size}` : "-");
     let model = cache.get(tripId)?.signature === signature ? cache.get(tripId)!.model : null;
     if (!model) {
       const started = Date.now();
-      model = trainModel(buildIndex(opinions, placesFrom(signals, [], vectorOf), { tuning }), tuning);
+      model = trainModel(buildIndex(opinions, placesFrom(signals, [], vectorOf, photoOf), { tuning }), tuning);
       cache.delete(tripId);
       cache.set(tripId, { signature, model });
       while (cache.size > cacheSize) cache.delete(cache.keys().next().value!);
@@ -116,8 +129,8 @@ export function createLearner(deps: LearnerDeps) {
         "recommend model fitted",
       );
     }
-    const index = buildIndex(opinions, placesFrom(signals, candidates, vectorOf), { tuning });
-    return { model, index, swipes, signals, vectors: matrix !== null };
+    const index = buildIndex(opinions, placesFrom(signals, candidates, vectorOf, photoOf), { tuning });
+    return { model, index, swipes, signals, vectors: matrix !== null, photos: photoMatrix !== null };
   }
 
   return { forTrip };

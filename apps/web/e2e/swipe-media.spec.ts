@@ -44,8 +44,15 @@ test.beforeEach(async ({ page }) => {
 
 const title = (page: Page) => page.getByTestId("swipe-card").locator("h2").innerText();
 
+/** Skips cards until `name` is on top, whatever order the deck deals them in (it is ordered per member). */
 async function skipTo(page: Page, name: string) {
-  for (let i = 0; i < 10 && (await title(page)) !== name; i++) await page.keyboard.press("ArrowDown");
+  for (let i = 0; i < 10; i++) {
+    const now = await title(page);
+    if (now === name) return;
+    await page.keyboard.press("ArrowDown");
+    // Wait for the card to leave before the next press: a press during the animation is ignored.
+    await expect.poll(() => title(page)).not.toBe(now);
+  }
   await expect.poll(() => title(page)).toBe(name);
 }
 

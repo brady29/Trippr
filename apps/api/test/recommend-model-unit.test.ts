@@ -60,6 +60,21 @@ describe("solveSpd and fitLogistic", () => {
     truth.forEach((t, j) => expect(w[j]!).toBeCloseTo(t, 0));
   });
 
+  it("does not diverge on a constant column (a copy of the bias) or on data a feature splits perfectly", () => {
+    const rows: Float64Array[] = [];
+    const labels: number[] = [];
+    for (let i = 0; i < 400; i++) {
+      const x = i % 2 ? 1 : -1;
+      rows.push(Float64Array.from([1, x, 1, 0])); // column 2 is always 1, column 3 always 0
+      labels.push(x > 0 ? 1 : 0); // column 1 separates the classes exactly
+    }
+    const prior = Float64Array.from([0, 1, 0.5, 0.25]);
+    const w = fitLogistic(rows, labels, rows.map(() => 1), prior, { lambda: 4, biasLambda: 0.1 });
+    expect(w.every((x) => Number.isFinite(x) && Math.abs(x) < 50)).toBe(true);
+    expect(w[1]!).toBeGreaterThan(1); // learned that column 1 matters more than the prior said
+    expect([w[2], w[3]]).toEqual([0.5, 0.25]); // the constant columns stay at the prior
+  });
+
   it("stays at the prior with no data, and close to it with little", () => {
     const prior = Float64Array.from([0, 1, -1]);
     expect([...fitLogistic([], [], [], prior)]).toEqual([0, 1, -1]);

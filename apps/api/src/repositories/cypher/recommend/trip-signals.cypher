@@ -10,5 +10,6 @@ WITH a, planCount, collect({userId: u.id, value: v.value, at: v.at}) AS votes, c
 WHERE planCount > 0 OR voteCount > 0
 OPTIONAL MATCH (a)-[:TAGGED]->(tg:Tag)
 WITH a, planCount, votes, collect(tg.name) AS tags
-RETURN a.id AS id, coalesce(a.catalogue, false) AS catalogue, a.category AS category, a.rank AS rank, tags, votes, planCount
+OPTIONAL MATCH (a)-[:IN]->(c:City)
+RETURN a.id AS id, c.code AS cityCode, coalesce(a.catalogue, false) AS catalogue, a.category AS category, a.rank AS rank, tags, votes, planCount
 ORDER BY id
