@@ -46,7 +46,9 @@ export function explorerRoutes(app: FastifyInstance, ctx: AppContext) {
   async function afterWrite(routeId: string, newVersion: number | null, role: Role, who: { tripId: string; by: string }) {
     if (newVersion === null) throw versionConflict((await loadOrThrow(routeId)).route.version);
     ctx.notify(who.tripId, { kind: "route", routeId }, who.by);
-    return buildRouteView(await loadOrThrow(routeId), role);
+    const built = buildRouteView(await loadOrThrow(routeId), role);
+    void ctx.ideas.ensure(who.tripId, built.stops.map((s) => s.city.code));
+    return built;
   }
 
   async function requireHubs(refs: HubRef[]): Promise<Map<string, Hub>> {

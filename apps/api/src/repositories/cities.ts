@@ -1,9 +1,22 @@
 import type { City, PathLeg, PathResult } from "@trippr/contracts";
+import { distanceKm } from "@trippr/rules";
 import type { GraphClient } from "../db/graph";
 import { cypher } from "./queries";
 import { num, optNum } from "./util";
 
-type CityRow = { city: { code: string; name: string; lat: number; lon: number }; countryIso: string; countryName: string };
+type CityRow = {
+  city: { code: string; name: string; lat: number; lon: number; population?: number | null; searchName?: string | null };
+  countryIso: string;
+  countryName: string;
+};
+
+/** Lower case without accents, so "sao paulo" finds São Paulo and "zurich" Zürich. */
+export const foldName = (s: string) =>
+  s
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
 
 const toCity = (r: CityRow): City => ({
   code: r.city.code,
@@ -22,15 +35,49 @@ export function citiesRepository(db: GraphClient) {
   const read = { readOnly: true };
   return {
     async search(text: string, limit: number): Promise<City[]> {
-      const rows = await db.query<CityRow>(q("cities/search"), { q: text, limit: 200 }, read);
-      const needle = text.toLowerCase();
-      // Rank exact code, then name prefix, then anything else that matched.
-      const rank = (c: City) =>
-        c.code.toLowerCase() === needle ? 0 : c.name.toLowerCase().startsWith(needle) ? 1 : 2;
+      const needle = foldName(text);
+      const rows = await db.query<CityRow>(q("cities/search"), { q: needle, limit: 200 }, read);
+      // The exact name first, then names starting with the text (or its code), then the rest; bigger places first within each.
+      const rank = (r: CityRow) => {
+        const name = r.city.searchName ?? foldName(r.city.name);
+        if (name === needle) return 0;
+        if (name.startsWith(needle) || r.city.code.toLowerCase() === needle) return 1;
+        if (name.split(/[\s-]+/).some((w) => w.startsWith(needle))) return 2;
+        return 3;
+      };
       return rows
-        .map(toCity)
-        .sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name))
-        .slice(0, limit);
+        .map((r) => ({ r, rank: rank(r), pop: num(r.city.population ?? 0) }))
+        .sort((a, b) => a.rank - b.rank || b.pop - a.pop || a.r.city.name.localeCompare(b.r.city.name))
+        .slice(0, limit)
+        .map(({ r }) => toCity(r));
+    },
+
+    /** Cities within `km` of a point, nearest first, with how far each is. */
+    async near(lat: number, lon: number, km: number): Promise<{ city: City; km: number; searchName: string }[]> {
+      const dLat = km / 111;
+      const dLon = km / (111 * Math.max(0.2, Math.cos((lat * Math.PI) / 180)));
+      const rows = await db.query<CityRow>(q("cities/near"), { south: lat - dLat, north: lat + dLat, west: lon - dLon, east: lon + dLon }, read);
+      return rows
+        .map((r) => ({ city: toCity(r), km: distanceKm({ lat, lon }, { lat: num(r.city.lat), lon: num(r.city.lon) }), searchName: r.city.searchName ?? foldName(r.city.name) }))
+        .filter((r) => r.km <= km)
+        .sort((a, b) => a.km - b.km);
+    },
+
+    /** Which of these codes are already used by a city. */
+    async codesTaken(codes: string[]): Promise<Set<string>> {
+      const rows = await db.query<{ code: string }>(q("cities/codes-taken"), { codes }, read);
+      return new Set(rows.map((r) => r.code));
+    },
+
+    async createTown(town: { code: string; name: string; countryIso: string; lat: number; lon: number; population: number | null; osmId: string | null; userId: string; now: string }): Promise<City | null> {
+      const [row] = await db.query<CityRow>(q("cities/create-town"), { ...town, searchName: foldName(town.name) });
+      return row ? toCity(row) : null;
+    },
+
+    /** Names of the countries Trippr knows, by ISO code. */
+    async countryNames(isos: string[]): Promise<Map<string, string>> {
+      const rows = await db.query<{ iso: string; name: string }>(q("cities/countries"), { isos }, read);
+      return new Map(rows.map((r) => [r.iso, r.name]));
     },
 
     async get(code: string): Promise<City | null> {

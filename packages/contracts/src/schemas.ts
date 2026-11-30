@@ -212,6 +212,19 @@ export const citySearchQuery = z.object({
   limit: z.coerce.number().int().min(1).max(50).default(12),
 });
 
+/** "Not in the list? Look it up": towns and villages by name, from OpenStreetMap. */
+export const townSearchQuery = z.object({ q: z.string().trim().min(2).max(80) });
+
+/** Add a town found by the lookup as a city. */
+export const createTownBody = z.object({
+  name: z.string().trim().min(1).max(80),
+  lat: z.number().min(-90).max(90),
+  lon: z.number().min(-180).max(180),
+  countryIso: z.string().trim().toUpperCase().regex(/^[A-Z]{2}$/),
+  population: z.number().int().positive().nullish(),
+  osmId: z.string().max(40).nullish(),
+});
+
 export const compareQuery = z.object({ a: id, b: id });
 
 export const pathQuery = z.object({

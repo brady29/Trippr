@@ -26,7 +26,7 @@ const trip = read("trip.json");
 
 const isos = unique(countries, "iso", "country");
 const codes = unique(cities, "code", "city");
-codes.add("YTO"); // home city, used only by the home airport
+codes.add("YTO"); // home city: Toronto is in seed/world/, which the hubs may refer to
 const actIds = unique(activities, "id", "activity");
 const hubIds = unique(hubs.hubs, "hubId", "hub");
 unique(areas, "id", "area");
@@ -62,6 +62,20 @@ for (const a of areas) {
   if (a.radiusKm !== undefined && !(typeof a.radiusKm === "number" && a.radiusKm >= 0.2 && a.radiusKm <= 10)) fail(`area ${a.id}: radiusKm must be a number from 0.2 to 10 (default 1.5)`);
 }
 
+// The world (seed/world/): every code unique across both lists, every city in a known country, every airport
+// serving a city that exists.
+const world = { countries: read("world/countries.json").countries, cities: read("world/cities.json").cities, airports: read("world/airports.json").airports };
+for (const k of world.countries) if (isos.has(k.iso)) fail(`world country ${k.iso} is also in countries.json`);
+const allIsos = new Set([...isos, ...world.countries.map((k) => k.iso)]);
+const allCodes = new Set(cities.map((c) => c.code));
+for (const c of world.cities) {
+  if (allCodes.has(c.code)) fail(`world city ${c.code} (${c.name}): code already used`);
+  allCodes.add(c.code);
+  if (!/^[A-Z]{3}$/.test(c.code)) fail(`world city ${c.code}: code must be three capital letters`);
+  if (!allIsos.has(c.country)) fail(`world city ${c.code}: unknown country ${c.country}`);
+}
+for (const a of world.airports) if (!allCodes.has(a.cityCode)) fail(`world airport ${a.code}: unknown city ${a.cityCode}`);
+
 const routeIds = new Set();
 const summary = [];
 for (const file of trip.routes) {
@@ -82,7 +96,8 @@ for (const file of trip.routes) {
 
 console.log(
   `${countries.length} countries, ${cities.length} cities, ${hubs.hubs.length} hubs, ${links.length} links, ` +
-    `${activities.length} activities, ${areas.length} areas, ${trip.routes.length} routes`,
+    `${activities.length} activities, ${areas.length} areas, ${trip.routes.length} routes; world: ` +
+    `${world.countries.length} countries, ${world.cities.length} cities, ${world.airports.length} airports`,
 );
 for (const s of summary) console.log(`  ${s}`);
 if (errors.length) {

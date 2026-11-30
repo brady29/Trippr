@@ -27,7 +27,10 @@ export function routeRoutes(app: FastifyInstance, ctx: AppContext) {
   async function view(routeId: string, role: Role): Promise<RouteView> {
     const stored = await repos.routes.load(routeId);
     if (!stored) throw notFound("Route");
-    return buildRouteView(stored, role);
+    const built = buildRouteView(stored, role);
+    // Cities the catalogue doesn't cover get ideas looked up in the background (once per trip and city).
+    void ctx.ideas.ensure(built.route.tripId, built.stops.map((s) => s.city.code));
+    return built;
   }
 
   async function loadOrThrow(routeId: string) {

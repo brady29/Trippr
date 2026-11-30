@@ -22,7 +22,8 @@ export const BOC_ATTRIBUTION = "Exchange rates from the Bank of Canada (bankofca
 
 /** The built-in table, as rates. */
 export function tableRates(): FxRates {
-  return { source: "table", date: null, cadPer: Object.fromEntries(Object.entries(CURRENCIES).map(([code, c]) => [code, c.cad])), attribution: null };
+  const cadPer = Object.fromEntries(Object.entries(CURRENCIES).flatMap(([code, c]) => (c.cad ? [[code, c.cad]] : [])));
+  return { source: "table", date: null, cadPer, attribution: null };
 }
 
 /** Parse the Valet group answer: { observations: [{ d: "2026-11-27", FXUSDCAD: { v: "1.3912" }, ... }] }. */

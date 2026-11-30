@@ -1,6 +1,8 @@
 import { randomBytes } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { foldName } from "../repositories/cities";
+import { loadWorld, type WorldResult } from "./world";
 import { cypher } from "../repositories/queries";
 import type { GraphClient } from "./graph";
 
@@ -75,6 +77,8 @@ export interface SeedOptions {
   /** Token for the one-time owner invite; random when omitted. */
   ownerInviteToken?: string;
   now?: () => string;
+  /** Also load seed/world/ (every country, about 11,000 cities, airports); on by default. */
+  world?: boolean;
 }
 
 export interface SeedResult {
@@ -82,6 +86,8 @@ export interface SeedResult {
   tripCreated: boolean;
   routesSeeded: string[];
   counts: { countries: number; cities: number; activities: number; links: number };
+  /** The world data: whether it was loaded this time (it's skipped when that version is already in), and its size. */
+  world: WorldResult | null;
   ownerInvite?: { token: string; expiresAt: string };
 }
 
@@ -109,8 +115,9 @@ export async function seedDatabase(db: GraphClient, options: SeedOptions): Promi
     countries: countries.map((c) => ({ iso: c.iso, name: c.name, color: c.color ?? null, visaRule: json(c.visaRule), tz: c.tz ?? null })),
   });
   await db.query(q("city"), {
-    cities: cities.map((c) => ({ ...c, kind: c.kind ?? "city", tz: c.tz ?? null })),
+    cities: cities.map((c) => ({ ...c, kind: c.kind ?? "city", tz: c.tz ?? null, population: null, searchName: foldName(c.name) })),
   });
+  const world = options.world === false ? null : await loadWorld(db, { seedDir: dir, now });
   const edges = links.flatMap((l) => {
     const edge = {
       from: l.from,
@@ -202,6 +209,7 @@ export async function seedDatabase(db: GraphClient, options: SeedOptions): Promi
     tripCreated,
     routesSeeded,
     counts: { countries: countries.length, cities: cities.length, activities: activities.length, links: edges.length },
+    world,
     ...(invite ? { ownerInvite: invite } : {}),
   };
 }

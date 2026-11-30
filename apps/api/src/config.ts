@@ -175,6 +175,12 @@ const envSchema = z.object({
    */
   MEDIA: optional(z.enum(["on", "off"])),
 
+  /**
+   * Ideas for cities the catalogue doesn't cover: the first time a route goes somewhere new, its best-known sights are
+   * looked up on Wikidata (public, no key) and added to the trip's library. Defaults to on, or off when NODE_ENV=test.
+   */
+  IDEAS: optional(z.enum(["on", "off"])),
+
   /** Comma-separated origins allowed by CORS. */
   WEB_ORIGIN: z.string().default("http://localhost:3000"),
   /** Base URL of the web app, used to build invite links. */

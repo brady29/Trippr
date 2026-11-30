@@ -43,6 +43,7 @@ import { tripRoutes } from "./routes/trips";
 import { createGuards, type Guards } from "./services/guards";
 import { createFlightPrices, type FlightPrices, type FlightPricesOptions } from "./services/flights/service";
 import { createFx, type Fx } from "./services/fx/service";
+import { createIdeas, type Ideas } from "./services/ideas/service";
 import { createMedia, type Media } from "./services/media/service";
 
 declare module "fastify" {
@@ -67,6 +68,8 @@ export interface AppContext {
   fx: Fx;
   /** Photos and clips for swipe cards (Wikimedia Commons, and clips the group shared). */
   media: Media;
+  /** Ideas looked up on Wikidata for cities the catalogue doesn't cover. */
+  ideas: Ideas;
   live: LiveHub;
   /** Tell everyone viewing the trip that `by` just changed something. */
   notify(tripId: string, change: LiveChange, by: string): void;
@@ -114,6 +117,8 @@ export interface BuildOptions {
   fxFetch?: typeof fetch;
   /** Overrides how card photos are fetched (tests); they're fetched only when MEDIA is on. */
   mediaFetch?: typeof fetch;
+  /** Overrides how city ideas are fetched from Wikidata (tests); fetched only when IDEAS is on. */
+  ideasFetch?: typeof fetch;
 }
 
 export async function buildApp({
@@ -133,6 +138,7 @@ export async function buildApp({
   rateLimitClock,
   fxFetch,
   mediaFetch,
+  ideasFetch,
 }: BuildOptions): Promise<FastifyInstance> {
   preloadQueries(db.dialect);
   const app = Fastify({
@@ -239,6 +245,13 @@ export async function buildApp({
       enabled: (config.MEDIA ?? (config.NODE_ENV === "test" ? "off" : "on")) === "on",
       commons: { fetchImpl: mediaFetch ?? fetch, userAgent: config.GEOCODER_USER_AGENT },
       log: app.log,
+    }),
+    ideas: createIdeas({
+      repos,
+      enabled: (config.IDEAS ?? (config.NODE_ENV === "test" ? "off" : "on")) === "on",
+      wikidata: { fetchImpl: ideasFetch ?? fetch, userAgent: config.GEOCODER_USER_AGENT },
+      log: app.log,
+      notify: (tripId) => live.publish(tripId, { kind: "activities" }, "system"),
     }),
     fx: createFx({ repos, enabled: (config.FX_RATES ?? (config.NODE_ENV === "test" ? "off" : "boc")) === "boc", ...(fxFetch ? { fetchImpl: fxFetch } : {}), log: app.log }),
     live,
