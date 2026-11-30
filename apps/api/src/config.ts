@@ -174,6 +174,11 @@ const envSchema = z.object({
    * up (once per place, cached); "off" shows only clips the group shared. Defaults to on, or off when NODE_ENV=test.
    */
   MEDIA: optional(z.enum(["on", "off"])),
+  /**
+   * YouTube Data API key (a secret): with it, swipe cards also show short YouTube videos whose title names the
+   * place. Each search costs 100 of a key's 10,000 free daily units; results are cached with the rest of the media.
+   */
+  YOUTUBE_API_KEY: optional(z.string().min(10)),
 
   /**
    * Ideas for cities the catalogue doesn't cover: the first time a route goes somewhere new, its best-known sights are

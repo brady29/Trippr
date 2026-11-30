@@ -46,7 +46,7 @@ export function socialVideo(raw: string | null | undefined): SocialVideo | null 
     return {
       provider: "youtube",
       id: yt,
-      embedUrl: `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&mute=1&loop=1&playlist=${yt}&playsinline=1&controls=0&modestbranding=1&rel=0`,
+      embedUrl: `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&mute=1&loop=1&playlist=${yt}&playsinline=1&controls=0&modestbranding=1&rel=0&enablejsapi=1`,
       thumbUrl: `https://i.ytimg.com/vi/${yt}/hqdefault.jpg`,
       watchUrl: `https://www.youtube.com/watch?v=${yt}`,
     };
@@ -96,6 +96,37 @@ const words = (s: string) =>
     .replace(/[̀-ͯ]/g, "")
     .split(/[^a-z0-9]+/)
     .filter((w) => w.length > 2 && !["the", "and", "file", "jpg", "jpeg", "png", "webp", "img", "dsc"].includes(w));
+
+/** Words that name a kind of place rather than this one: "museum" alone says nothing about which museum. */
+const GENERIC = new Set([
+  "museum", "museo", "musee", "temple", "shrine", "park", "garden", "gardens", "market", "street", "restaurant", "cafe",
+  "bar", "night", "old", "new", "national", "city", "tower", "square", "station", "centre", "center", "house", "hall",
+  "food", "local", "best", "famous", "tour", "visit", "trip", "travel", "with", "from",
+]);
+
+/**
+ * The words that pick this place out from others: its name's words, without the city's (every video of
+ * "Chongqing hot pot" mentions Chongqing, so do videos of everything else there) and without generic ones.
+ */
+export function placeKeywords(title: string, cityName?: string | null): string[] {
+  const city = new Set(words(cityName ?? ""));
+  return [...new Set(words(title).filter((w) => !city.has(w) && !GENERIC.has(w)))];
+}
+
+/** Whether a caption or file name is about the place: it names its key words (two of them when it has two or more). */
+export function mentionsPlace(text: string, keywords: string[]): boolean {
+  if (!keywords.length) return false;
+  const have = new Set(words(text));
+  const hits = keywords.filter((k) => have.has(k)).length;
+  return hits >= Math.min(2, keywords.length);
+}
+
+/** What to search photo and video sites for: the name, with the city when the name doesn't already say it. */
+export function mediaSearchText(title: string, cityName?: string | null): string {
+  const t = title.trim();
+  if (!cityName || words(t).some((w) => words(cityName).includes(w))) return t;
+  return `${t} ${cityName}`;
+}
 
 /** Whether a Commons file looks like a photo or clip of a place (not a map, a logo or a tiny thumbnail). */
 export function usableCommonsFile(f: CommonsFile): "image" | "video" | null {

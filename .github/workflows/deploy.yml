@@ -36,6 +36,8 @@ name: Deploy
 #   secrets holding the bot token and the webhook secret), TELEGRAM_BOT_USERNAME (without the @) and
 #   TELEGRAM_WEBHOOK_URL (the API's address plus /telegram/webhook; the API registers it on startup).
 #   Setup steps: docs/overnight-2026-11-26-spec.md, "Setting up the Telegram bot".
+#   YouTube clips on swipe cards (optional): YOUTUBE_KEY_SECRET, the name of a Secret Manager secret holding a
+#   YouTube Data API v3 key (docs/operations.md, "Photos and clips on swipe cards").
 #   Scaling (optional): API_MIN_INSTANCES (default 0; 1 keeps one instance warm, so no cold starts),
 #   API_MAX_INSTANCES (default 1) and LIVE_BUS. More than one instance needs LIVE_BUS=redis, so live
 #   updates and presence reach browsers connected to any instance (it uses the FalkorDB URL's Redis).
@@ -80,9 +82,11 @@ jobs:
           CLOUDFLARE_API_TOKEN_SECRET: ${{ vars.CLOUDFLARE_API_TOKEN_SECRET || 'trippr-cloudflare-api-token' }}
           TELEGRAM_BOT_TOKEN_SECRET: ${{ vars.TELEGRAM_BOT_TOKEN_SECRET }}
           TELEGRAM_WEBHOOK_SECRET_NAME: ${{ vars.TELEGRAM_WEBHOOK_SECRET_NAME }}
+          YOUTUBE_KEY_SECRET: ${{ vars.YOUTUBE_KEY_SECRET }}
         run: |
           SECRETS="APP_JWT_SECRET=trippr-app-jwt-secret:latest,FALKORDB_URL=trippr-falkordb-url:latest"
           if [ -n "$ANTHROPIC_KEY_SECRET" ]; then SECRETS="$SECRETS,ANTHROPIC_API_KEY=$ANTHROPIC_KEY_SECRET:latest"; fi
+          if [ -n "$YOUTUBE_KEY_SECRET" ]; then SECRETS="$SECRETS,YOUTUBE_API_KEY=$YOUTUBE_KEY_SECRET:latest"; fi
           if [ -n "$INBOX_WEBHOOK_SECRET_NAME" ]; then SECRETS="$SECRETS,INBOX_WEBHOOK_SECRET=$INBOX_WEBHOOK_SECRET_NAME:latest"; fi
           if [ "$CLOUDFLARE_QUERY_EMBEDDING" = "true" ]; then SECRETS="$SECRETS,CLOUDFLARE_ACCOUNT_ID=$CLOUDFLARE_ACCOUNT_ID_SECRET:latest,CLOUDFLARE_API_TOKEN=$CLOUDFLARE_API_TOKEN_SECRET:latest"; fi
           # The Telegram bot: both secrets, only once both variables name them (a missing secret would fail the deploy).

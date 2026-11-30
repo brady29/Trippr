@@ -63,3 +63,22 @@ describe("Commons files", () => {
     expect(plainCredit("x".repeat(100))!.length).toBe(80);
   });
 });
+
+describe("telling whether media is about the place", () => {
+  it("keeps the words that pick the place out, without the city and generic words", async () => {
+    const { placeKeywords, mentionsPlace, mediaSearchText } = await import("../src/media");
+    expect(placeKeywords("Chongqing hot pot", "Chongqing")).toEqual(["hot", "pot"]);
+    expect(placeKeywords("Museo Larco", "Lima")).toEqual(["larco"]);
+    expect(placeKeywords("National Museum", "Tokyo")).toEqual([]);
+
+    const hotpot = placeKeywords("Chongqing hot pot", "Chongqing");
+    expect(mentionsPlace("Spicy Chongqing HOT POT 🔥 #shorts", hotpot)).toBe(true);
+    expect(mentionsPlace("Pig farm near Chongqing", hotpot)).toBe(false);
+    expect(mentionsPlace("Hot weather in Chongqing", hotpot)).toBe(false);
+    expect(mentionsPlace("Larco Museum, Lima.jpg", placeKeywords("Museo Larco", "Lima"))).toBe(true);
+    expect(mentionsPlace("anything", [])).toBe(false);
+
+    expect(mediaSearchText("Chongqing hot pot", "Chongqing")).toBe("Chongqing hot pot");
+    expect(mediaSearchText("Senso-ji", "Tokyo")).toBe("Senso-ji Tokyo");
+  });
+});
