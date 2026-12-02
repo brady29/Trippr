@@ -56,18 +56,48 @@ export function safeName(name: string): string {
   return name;
 }
 
-export async function exportGraph(db: GraphClient, now: () => Date = () => new Date()): Promise<GraphBackup> {
-  const nodes = await db.query<BackupNode>("MATCH (n) RETURN id(n) AS id, labels(n) AS labels, properties(n) AS props", {}, { readOnly: true, timeoutMs: 120_000 });
-  for (const n of nodes) {
-    n.props = { ...(n.props ?? {}) };
-    delete n.props.embedding;
+/** Rows per export query. Each page is one reply, so this bounds what the client holds at once. */
+export const EXPORT_PAGE_SIZE = 5000;
+
+/**
+ * Nodes leave the vectors in the database: the query lists each node's properties except `embedding`. Fetching
+ * them and dropping them afterwards ran a 1 GiB job out of memory on 8,000 places with 1,024-number vectors.
+ */
+const NODES_PAGE = `MATCH (n) WHERE id(n) > $after
+WITH n ORDER BY id(n) LIMIT $limit
+RETURN id(n) AS id, labels(n) AS labels, [k IN keys(n) WHERE k <> 'embedding' | [k, n[k]]] AS pairs`;
+
+const RELATIONSHIPS_PAGE = `MATCH (a)-[r]->(b) WHERE id(r) > $after
+WITH a, r, b ORDER BY id(r) LIMIT $limit
+RETURN id(r) AS rid, id(a) AS start, id(b) AS end, type(r) AS type, properties(r) AS props`;
+
+/** Runs a keyset-paged query (`id > $after ORDER BY id LIMIT $limit`) to the end, one page at a time. */
+async function allPages<Row, Out>(db: GraphClient, cypher: string, key: (row: Row) => number, map: (row: Row) => Out, pageSize: number): Promise<Out[]> {
+  const out: Out[] = [];
+  let after = -1;
+  for (;;) {
+    const rows = await db.query<Row>(cypher, { after, limit: pageSize }, { readOnly: true, timeoutMs: 120_000 });
+    for (const row of rows) out.push(map(row));
+    if (rows.length < pageSize) return out;
+    after = key(rows[rows.length - 1]!);
   }
-  const relationships = await db.query<BackupRelationship>(
-    "MATCH (a)-[r]->(b) RETURN id(a) AS start, id(b) AS end, type(r) AS type, properties(r) AS props",
-    {},
-    { readOnly: true, timeoutMs: 120_000 },
+}
+
+export async function exportGraph(db: GraphClient, now: () => Date = () => new Date(), pageSize = EXPORT_PAGE_SIZE): Promise<GraphBackup> {
+  const nodes = await allPages<{ id: number; labels: string[]; pairs: [string, unknown][] | null }, BackupNode>(
+    db,
+    NODES_PAGE,
+    (row) => row.id,
+    (row) => ({ id: row.id, labels: row.labels, props: Object.fromEntries(row.pairs ?? []) }),
+    pageSize,
   );
-  for (const r of relationships) r.props = { ...(r.props ?? {}) };
+  const relationships = await allPages<BackupRelationship & { rid: number }, BackupRelationship>(
+    db,
+    RELATIONSHIPS_PAGE,
+    (row) => row.rid,
+    (row) => ({ start: row.start, end: row.end, type: row.type, props: { ...(row.props ?? {}) } }),
+    pageSize,
+  );
   return { format: BACKUP_FORMAT, exportedAt: now().toISOString(), dialect: db.dialect, nodes, relationships };
 }
 
