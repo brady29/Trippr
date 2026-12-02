@@ -16,6 +16,25 @@ describe("backup and restore", () => {
   });
   afterAll(async () => h?.close());
 
+  it("exports page by page, the same as in one page, and leaves place vectors in the database", async () => {
+    const vector = h.db.dialect === "falkordb" ? "vecf32([0.25, 0.5, 0.75])" : "[0.25, 0.5, 0.75]";
+    await h.db.query(`CREATE (:BackupVecProbe {id: 'probe', name: 'kept', embedding: ${vector}})`);
+    try {
+      const whole = await exportGraph(h.db, undefined, 1_000_000);
+      const paged = await exportGraph(h.db, undefined, 7);
+      expect(paged.nodes.length).toBeGreaterThan(50);
+      expect(paged.nodes).toEqual(whole.nodes);
+      expect(paged.relationships).toEqual(whole.relationships);
+      expect(new Set(paged.nodes.map((n) => n.id)).size).toBe(paged.nodes.length);
+
+      const probe = paged.nodes.find((n) => n.labels.includes("BackupVecProbe"));
+      expect(probe?.props).toEqual({ id: "probe", name: "kept" });
+      expect(paged.nodes.some((n) => "embedding" in n.props)).toBe(false);
+    } finally {
+      await h.db.query("MATCH (n:BackupVecProbe) DELETE n");
+    }
+  });
+
   it("on Neo4j (one database): exports, wipes and rebuilds the same database identically", async () => {
     if (h.db.dialect !== "neo4j") return;
     const backup = decodeBackup(encodeBackup(await exportGraph(h.db)));
