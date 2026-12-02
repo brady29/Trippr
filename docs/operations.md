@@ -21,7 +21,14 @@ into a scratch graph and checks every label and relationship count matches,
 then prunes old backups. Exit code 1 (a failed export, upload or drill) shows
 up as a failed execution.
 
-One-time setup (replace the values in capitals):
+**Quickest:** run `scripts/setup-ops-jobs.sh` in Cloud Shell with the project selected. It creates the bucket,
+this job, the reminders job (section 5), both daily schedules and the VM's snapshot schedule (section 2), using
+the image, service account and web URL the live `trippr-api` service already has, then runs the first backup. It
+is safe to run again, for example after setting up Telegram or Postmark.
+
+By hand instead (replace the values in capitals; IMAGE is the image `trippr-api` runs, shown by
+`gcloud run services describe trippr-api --region us-central1 --format='value(spec.template.spec.containers[0].image)'`.
+Deploys push images tagged by commit, so there is no `:latest` tag):
 
 ```bash
 gcloud storage buckets create gs://BUCKET --location us-central1 --uniform-bucket-level-access
@@ -29,7 +36,7 @@ gcloud storage buckets create gs://BUCKET --location us-central1 --uniform-bucke
 
 ```bash
 gcloud run jobs create trippr-backup \
-  --image us-central1-docker.pkg.dev/PROJECT/trippr/api:latest \
+  --image IMAGE \
   --region us-central1 \
   --command node --args dist/backup.js,--drill \
   --network default --subnet default --vpc-egress private-ranges-only \
@@ -155,7 +162,7 @@ signature in Postmark) are set.
 
 ```bash
 gcloud run jobs create trippr-reminders \
-  --image us-central1-docker.pkg.dev/PROJECT/trippr/api:latest \
+  --image IMAGE \
   --region us-central1 \
   --command node --args dist/reminders.js \
   --network default --subnet default --vpc-egress private-ranges-only \
