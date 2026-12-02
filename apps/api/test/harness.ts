@@ -49,6 +49,14 @@ export async function startHarness(
     queryEmbedder?: QueryEmbedder | null;
     /** A fake Telegram Bot API; the bot is on only when the test also sets TELEGRAM_BOT_TOKEN and TELEGRAM_WEBHOOK_SECRET. */
     telegramApi?: TelegramApi;
+    /** A fake fetch for exchange rates; used only when the test also sets FX_RATES=boc. */
+    fxFetch?: typeof fetch;
+    /** A fake fetch for card photos; used only when the test also sets MEDIA=on. */
+    mediaFetch?: typeof fetch;
+    /** A fake fetch for Wikidata city ideas; used only when the test also sets IDEAS=on. */
+    ideasFetch?: typeof fetch;
+    /** Load seed/world/ too (about 11,000 cities); off by default to keep test graphs small. */
+    world?: boolean;
   } = {},
 ): Promise<Harness> {
   const graph = `trippr_test_${randomBytes(4).toString("hex")}`;
@@ -73,7 +81,7 @@ export async function startHarness(
   if (db.dialect === "neo4j") await db.dropAll();
   await applySchema(db, readFileSync(resolve(ROOT, `db/schema/${db.dialect}.cypher`), "utf8"));
   const ownerInvite = `owner-${randomBytes(8).toString("hex")}`;
-  const seed = await seedDatabase(db, { seedDir: resolve(ROOT, "seed"), ownerInviteToken: ownerInvite });
+  const seed = await seedDatabase(db, { seedDir: resolve(ROOT, "seed"), ownerInviteToken: ownerInvite, world: options.world ?? false });
   const explorer = await migrateGraphExplorer(db, { seedDir: SEED_DIR });
   const app = await buildApp({
     config,
@@ -87,6 +95,9 @@ export async function startHarness(
     ...(options.flightPrices ? { flightPrices: options.flightPrices } : {}),
     ...(options.queryEmbedder !== undefined ? { queryEmbedder: options.queryEmbedder } : {}),
     ...(options.telegramApi ? { telegramApi: options.telegramApi } : {}),
+    ...(options.fxFetch ? { fxFetch: options.fxFetch } : {}),
+    ...(options.mediaFetch ? { mediaFetch: options.mediaFetch } : {}),
+    ...(options.ideasFetch ? { ideasFetch: options.ideasFetch } : {}),
   });
   return {
     app,

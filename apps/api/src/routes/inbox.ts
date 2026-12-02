@@ -29,7 +29,7 @@ const postmarkInbound = z
 
 /** Keep booking references to the people allowed to see them. */
 function redact(item: InboxItem, canSeePrivate: boolean): InboxItem {
-  if (canSeePrivate || !item.suggestion || item.suggestion.kind === "activity") return item;
+  if (canSeePrivate || !item.suggestion || item.suggestion.kind === "activity" || item.suggestion.kind === "expense") return item;
   const suggestion = item.suggestion.kind === "leg" ? { ...item.suggestion, bookingRef: null, seat: null } : { ...item.suggestion, bookingRef: null };
   return { ...item, suggestion };
 }
@@ -166,9 +166,19 @@ export function inboxRoutes(app: FastifyInstance, ctx: AppContext) {
             .slice(0, 2)
             .map((a) => ({ name: a.Name ?? "attachment.pdf", base64: a.Content! }))
         : [];
+    // Photos of receipts and booking screenshots, for Claude to read (the basic reader can't).
+    const imageTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"] as const;
+    const images =
+      ctx.inboxReader.name === "claude"
+        ? (mail.Attachments ?? [])
+            .filter((a) => imageTypes.includes(a.ContentType as (typeof imageTypes)[number]) && a.Content && (a.ContentLength ?? a.Content.length) <= 4_000_000)
+            .slice(0, 3)
+            .map((a) => ({ name: a.Name ?? "photo", mediaType: a.ContentType as (typeof imageTypes)[number], base64: a.Content! }))
+        : [];
     await ctx.inbox.receive({
       tripId,
       source: "email",
+      images,
       from: fromEmail,
       fromName: mail.FromFull?.Name ?? mail.FromName ?? null,
       subject: mail.Subject ?? null,

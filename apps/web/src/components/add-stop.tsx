@@ -14,6 +14,7 @@ import {
 } from "@trippr/rules";
 import { useEffect, useId, useMemo, useState } from "react";
 import { useCitySearch } from "@/lib/queries";
+import { TownRows, useTownLookup } from "./town-lookup";
 import { MODE_LABEL } from "./stop-card";
 import { Button, Input, Select } from "./ui";
 
@@ -54,6 +55,7 @@ export function AddStop({
   const [position, setPosition] = useState<number>(-1);
   const [choice, setChoice] = useState<number>(0);
   const search = useCitySearch(useDebounced(q.trim()));
+  const towns = useTownLookup();
 
   const fit = useMemo(() => (city ? bestInsertion(stops.map((s) => ({ lat: s.city.lat, lon: s.city.lon })), city) : null), [city, stops]);
   const at = position < 0 ? stops.length : position;
@@ -100,13 +102,14 @@ export function AddStop({
               setCity(null);
               setQ(e.target.value);
               setOpen(true);
+              towns.reset();
             }}
             onFocus={() => setOpen(true)}
             onBlur={() => setTimeout(() => setOpen(false), 150)}
           />
-          {open && !city && search.data?.length ? (
-            <ul id={listId} role="listbox" className="absolute z-20 mt-1 max-h-72 w-full overflow-auto rounded-lg border border-line bg-card py-1 shadow-lg">
-              {search.data.map((c) => (
+          {open && !city && (search.data?.length || q.trim().length >= 3) ? (
+            <ul id={listId} role="listbox" className="absolute z-20 mt-1 max-h-80 w-full overflow-auto rounded-lg border border-line bg-card py-1 shadow-lg">
+              {(search.data ?? []).map((c) => (
                 <li key={c.code}>
                   <button
                     type="button"
@@ -122,6 +125,9 @@ export function AddStop({
                   </button>
                 </li>
               ))}
+              {q.trim().length >= 3 ? (
+                <TownRows q={q.trim()} lookup={towns} onPick={pick} />
+              ) : null}
             </ul>
           ) : null}
         </div>

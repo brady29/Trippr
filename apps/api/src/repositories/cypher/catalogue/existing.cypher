@@ -8,5 +8,5 @@ WITH a, c, votes, count(p) AS plans
 OPTIONAL MATCH (cm:Comment)-[:ON]->(a)
 WITH a, c, votes, plans, count(cm) AS comments
 RETURN a {.id, .title, .mapsQuery, .lat, .lon, .placeStatus, .geoSource, .catalogue, .adopted, .catalogueId, .sourceKeys,
-          .listed, .hidden, .edited, .contentHash} AS activity,
+          .listed, .hidden, .edited, .contentHash, .liveSource} AS activity,
        c.code AS cityCode, c.name AS cityName, votes, plans, comments

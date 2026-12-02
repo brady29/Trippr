@@ -1,6 +1,6 @@
 import { activityPageQuery, hasRole, type InboxItem } from "@trippr/contracts";
 import type { AppContext } from "../../app";
-import type { TelegramApi } from "./api";
+import { MAX_PHOTO_BYTES, type TelegramApi } from "./api";
 
 /** The parts of a Telegram update Trippr reads; everything else is ignored. */
 export interface TelegramUpdate {
@@ -13,11 +13,14 @@ export interface TelegramUpdate {
     caption?: string;
     entities?: { type: string; offset: number; length: number }[];
     caption_entities?: { type: string; offset: number; length: number }[];
+    /** A photo in several sizes, smallest first. */
+    photo?: { file_id: string; file_size?: number; width: number; height: number }[];
   };
 }
 
 const HELP = [
   "Share reels, TikToks, Google Maps links or notes here and they go straight into your Trippr trip's Inbox.",
+  "Send a photo of a receipt and it becomes a shared expense (in a group, mention me in the caption).",
   "In a group I only read messages with a link, a command, or ones that mention me.",
   "/trip which trip this chat feeds · /top the group's favourite ideas · /unlink stop sending here",
 ].join("\n");
@@ -84,7 +87,9 @@ export function createTelegramBot(ctx: AppContext, api: TelegramApi) {
     const chatId = String(msg.chat.id);
     const group = msg.chat.type !== "private";
     const text = (msg.text ?? msg.caption ?? "").trim();
-    if (!text) return;
+    // The largest size of a photo that fits the download limit.
+    const photo = [...(msg.photo ?? [])].reverse().find((p) => (p.file_size ?? 0) <= MAX_PHOTO_BYTES) ?? null;
+    if (!text && !photo) return;
     const cmd = parseCommand(text, config.TELEGRAM_BOT_USERNAME ?? null);
 
     if (cmd?.name === "start" && cmd.arg) {
@@ -121,6 +126,21 @@ export function createTelegramBot(ctx: AppContext, api: TelegramApi) {
     if (group && !hasLink(text) && !mentioned) return;
     if (!allow(chatId)) return say(chatId, "That's a lot at once. I'll take more in a minute.", msg.message_id);
 
+    // A photo (a receipt, a booking screenshot) is read by Claude; the basic reader only knows links.
+    let images: { name: string; mediaType: "image/jpeg"; base64: string }[] = [];
+    if (photo) {
+      if (ctx.inboxReader.name !== "claude" || !api.downloadFile) {
+        if (!text) return say(chatId, "I can only read photos once Claude is set up for the trip inbox.", msg.message_id);
+      } else {
+        try {
+          images = [{ name: "photo.jpg", mediaType: "image/jpeg", base64: (await api.downloadFile(photo.file_id)).toString("base64") }];
+        } catch (e) {
+          ctx.log.warn({ err: String(e) }, "telegram photo download failed");
+          if (!text) return say(chatId, "I couldn't fetch that photo. Try sending it again.", msg.message_id);
+        }
+      }
+    }
+
     const name = [msg.from?.first_name, msg.from?.last_name].filter(Boolean).join(" ") || null;
     const items = await ctx.inbox.receive({
       tripId: link.tripId,
@@ -129,9 +149,12 @@ export function createTelegramBot(ctx: AppContext, api: TelegramApi) {
       fromName: name,
       subject: null,
       text: config.TELEGRAM_BOT_USERNAME ? text.replace(new RegExp(`@${config.TELEGRAM_BOT_USERNAME}\\b`, "gi"), "").trim() : text,
+      images,
       // Applied as the member who linked the chat; if they're a viewer (or left), items wait for an editor.
       sender: link.userId ? { id: link.userId, name: link.userName, role: link.role } : null,
       trusted: Boolean(link.role),
+      // In a group the bot can't tell which member sent it, so an expense waits for whoever paid to accept it.
+      payerKnown: !group,
     });
     await say(chatId, replyFor(items, `${web}/trips/${link.tripId}/inbox`), msg.message_id);
   }

@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       cities:
-        description: "'all' or city codes, e.g. TYO,OSA,CKG"
+        description: "'all', city codes (e.g. TYO,OSA,CKG), or 'trip' / 'trip:current' for the seeded trip's cities"
         default: all
   # The monthly schedule is off until the full run (Wikidata about 95 minutes, matching about 110) has been
   # proven on a hosted runner. Re-enable with:

@@ -125,6 +125,17 @@ export function SuggestedForStop({
                       >
                         Add to ideas
                       </Button>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        disabled={!canVote || vote.isPending}
+                        onClick={() => vote.mutate({ activityId: s.activity.id, value: -1 })}
+                        aria-label={`Not for us: ${s.activity.title}`}
+                        title="A vote down: it leaves these suggestions and steers them away from places like it"
+                        data-testid="suggestion-not-for-us"
+                      >
+                        Not for us
+                      </Button>
                       {canEdit ? (
                         <Button
                           size="sm"

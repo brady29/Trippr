@@ -106,10 +106,32 @@ def load_countries(config_dir: Path = CONFIG_DIR) -> dict[str, Country]:
     }
 
 
-def select_cities(cities: list[City], spec: str) -> list[City]:
-    """'all' or a comma-separated list of city codes, e.g. 'TYO,OSA'."""
+def trip_city_codes(seed_dir: Path = SEED_DIR, current_only: bool = False) -> list[str]:
+    """City codes of the seeded trip's routes (seed/trip.json), in route order, the current route first."""
+    trip = json.loads((seed_dir / "trip.json").read_text(encoding="utf-8"))
+    routes = [json.loads((seed_dir / name).read_text(encoding="utf-8")) for name in trip.get("routes", [])]
+    routes.sort(key=lambda r: not r.get("isCurrent", False))
+    if current_only:
+        routes = routes[:1]
+    codes: list[str] = []
+    for route in routes:
+        for stop in route.get("stops", []):
+            code = str(stop.get("city", "")).upper()
+            if code and code not in codes:
+                codes.append(code)
+    return codes
+
+
+def select_cities(cities: list[City], spec: str, seed_dir: Path = SEED_DIR) -> list[City]:
+    """
+    'all'; a comma-separated list of city codes, e.g. 'TYO,OSA'; 'trip' for every city in the seeded trip's
+    routes (the current route's first), or 'trip:current' for the current route's only. Sources with thin
+    coverage (OpenStreetMap, stay data) are worth running for the trip's own cities first.
+    """
     if spec.strip().lower() == "all":
         return list(cities)
+    if spec.strip().lower() in ("trip", "trip:current"):
+        spec = ",".join(trip_city_codes(seed_dir, current_only=spec.strip().lower() == "trip:current"))
     by_code = {c.code: c for c in cities}
     codes = [code.strip().upper() for code in spec.split(",") if code.strip()]
     missing = [code for code in codes if code not in by_code]

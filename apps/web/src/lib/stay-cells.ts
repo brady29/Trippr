@@ -1,6 +1,9 @@
 import type { StayCell, StayCellsResponse } from "@trippr/contracts";
 import { cellToBoundary, isValidCell } from "h3-js";
 
+// The map-bounds helpers have no H3 in them, so pages that only fetch stay data never load h3-js (about 200 KB).
+export { bboxParam, snapBbox, type Bbox } from "./bbox";
+
 /**
  * The "Stay prices" map layer: H3 cells from the API as GeoJSON hexagons, coloured on a sequential scale from each
  * city's 10th to 90th percentile cell price (so a dear city and a cheap one both use the whole range).
@@ -10,7 +13,6 @@ import { cellToBoundary, isValidCell } from "h3-js";
 /** Light (cheaper) to dark (dearer). Five stops, each distinct on the pale basemap and in greyscale. */
 export const STAY_RAMP = ["#fbeec1", "#f5c76a", "#e39a3b", "#c4452a", "#7a1f12"] as const;
 
-export type Bbox = { minLon: number; minLat: number; maxLon: number; maxLat: number };
 
 /** Where a price falls between the city's low and high (0 to 1); 0.5 when the city has a single price. */
 export function priceRatio(price: number, scale: { low: number; high: number } | null): number {
@@ -81,19 +83,6 @@ export const legendRows = (res: Pick<StayCellsResponse, "cities">): LegendRow[] 
   res.cities.flatMap((c) => (c.scale ? [{ cityCode: c.cityCode, cityName: c.cityName, low: c.scale.low, high: c.scale.high, snapshotDate: c.snapshotDate }] : []));
 
 /** The viewport as the API's bbox parameter, snapped outward to 0.1 degrees so panning a little does not refetch. */
-export function snapBbox(b: [[number, number], [number, number]]): Bbox {
-  const [[west, south], [east, north]] = b;
-  const clampLon = (v: number) => Math.min(180, Math.max(-180, v));
-  const clampLat = (v: number) => Math.min(90, Math.max(-90, v));
-  return {
-    minLon: clampLon(Math.floor(west * 10) / 10),
-    minLat: clampLat(Math.floor(south * 10) / 10),
-    maxLon: clampLon(Math.ceil(east * 10) / 10),
-    maxLat: clampLat(Math.ceil(north * 10) / 10),
-  };
-}
-
-export const bboxParam = (b: Bbox) => [b.minLon, b.minLat, b.maxLon, b.maxLat].map((v) => v.toFixed(1)).join(",");
 
 export const cadNight = (n: number | null | undefined) => (n == null ? "n/a" : `CAD ${Math.round(n).toLocaleString("en-CA")}`);
 

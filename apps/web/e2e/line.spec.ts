@@ -58,7 +58,8 @@ test("a scrambled route gets a better order, applied with Undo", async ({ page }
   await expect.poll(cities).toEqual(["TYO", "DPS", "BJS", "SGN", "SIA", "HAN", "CKG", "KOM", "CAN", "HKG", "SZX"]);
   await page.getByTestId("suggest-order").click();
   const panel = page.getByTestId("better-order");
-  await expect(panel.getByTestId("order-saves")).toContainText(/Saves about [\d,]+ km/);
+  await expect(panel.getByTestId("order-saves")).toContainText(/Saves about .+ of travel/);
+  await expect(panel.getByTestId("order-basis")).toContainText("stored timetables");
   await expect(panel.getByTestId("line-ghost")).toBeVisible();
   await panel.getByTestId("apply-order").click();
   await expect(page.getByTestId("change-bar")).toContainText("Reordered to save about");
@@ -71,5 +72,5 @@ test("a scrambled route gets a better order, applied with Undo", async ({ page }
 test("Main is already in a sensible order", async ({ page }) => {
   await page.goto("/trips/asia-2027/routes/route-main");
   await page.getByTestId("suggest-order").click();
-  await expect(page.getByTestId("better-order")).toContainText(/already the shortest order|Saves about/);
+  await expect(page.getByTestId("better-order")).toContainText(/already the quickest order|Saves about/);
 });

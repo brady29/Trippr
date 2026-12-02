@@ -5,13 +5,15 @@ import { createAuth, type Auth, type AuthUser } from "./auth";
 import type { Config } from "./config";
 import type { GraphClient } from "./db/graph";
 import { AppError, badRequest, forbidden, unauthorized } from "./errors";
-import { LiveHub, type LiveChange } from "./live";
+import { createRedisBus, LiveHub, type LiveBus, type LiveChange } from "./live";
+import { publicRules, RateLimiter } from "./services/rate-limit";
 import { createRepositories, type Repositories } from "./repositories";
 import { preloadQueries } from "./repositories/queries";
 import { activityRoutes } from "./routes/activities";
 import { assistantRoutes } from "./routes/assistant";
 import { authRoutes } from "./routes/auth";
 import { dataRoutes } from "./routes/data";
+import { expenseRoutes } from "./routes/expenses";
 import { explorerRoutes } from "./routes/explorer";
 import { flightRoutes } from "./routes/flights";
 import { liveRoutes } from "./routes/live";
@@ -20,6 +22,7 @@ import { bookingsRoutes } from "./routes/bookings";
 import { calendarRoutes } from "./routes/calendar";
 import { inboxRoutes } from "./routes/inbox";
 import { telegramRoutes } from "./routes/telegram";
+import { todoRoutes } from "./routes/todos";
 import { createTelegramApi, type TelegramApi } from "./services/telegram/api";
 import { createTelegramBot } from "./services/telegram/bot";
 import type { AssistantModel } from "./services/assistant/model";
@@ -31,12 +34,17 @@ import { basicReader, createClaudeReader, type InboxReader } from "./services/in
 import { createClaudeLookup, type PlaceLookup } from "./services/inbox/lookup";
 import { metaRoutes } from "./routes/meta";
 import { routeRoutes } from "./routes/routes";
+import { mediaRoutes } from "./routes/media";
 import { recommendRoutes } from "./routes/recommend";
+import { reminderRoutes } from "./routes/reminders";
 import { searchRoutes } from "./routes/search";
 import { stayRoutes } from "./routes/stay";
 import { tripRoutes } from "./routes/trips";
 import { createGuards, type Guards } from "./services/guards";
 import { createFlightPrices, type FlightPrices, type FlightPricesOptions } from "./services/flights/service";
+import { createFx, type Fx } from "./services/fx/service";
+import { createIdeas, type Ideas } from "./services/ideas/service";
+import { createMedia, type Media } from "./services/media/service";
 
 declare module "fastify" {
   interface FastifyRequest {
@@ -56,6 +64,12 @@ export interface AppContext {
   guards: Guards;
   /** Flight price history and booking signal; off unless FLIGHT_PRICES_ENABLED and a provider is configured. */
   flights: FlightPrices;
+  /** Exchange rates for expenses (Bank of Canada, else the built-in table). */
+  fx: Fx;
+  /** Photos and clips for swipe cards (Wikimedia Commons, and clips the group shared). */
+  media: Media;
+  /** Ideas looked up on Wikidata for cities the catalogue doesn't cover. */
+  ideas: Ideas;
   live: LiveHub;
   /** Tell everyone viewing the trip that `by` just changed something. */
   notify(tripId: string, change: LiveChange, by: string): void;
@@ -95,6 +109,16 @@ export interface BuildOptions {
   queryEmbedder?: QueryEmbedder | null;
   /** Overrides the Telegram Bot API (tests); the bot is on only when TELEGRAM_BOT_TOKEN and TELEGRAM_WEBHOOK_SECRET are set. */
   telegramApi?: TelegramApi;
+  /** Overrides the bus between API instances (tests); otherwise LIVE_BUS decides. */
+  liveBus?: LiveBus | null;
+  /** Overrides the clock the rate limiter uses (tests). */
+  rateLimitClock?: () => number;
+  /** Overrides how exchange rates are fetched (tests); they're fetched only when FX_RATES is on. */
+  fxFetch?: typeof fetch;
+  /** Overrides how card photos are fetched (tests); they're fetched only when MEDIA is on. */
+  mediaFetch?: typeof fetch;
+  /** Overrides how city ideas are fetched from Wikidata (tests); fetched only when IDEAS is on. */
+  ideasFetch?: typeof fetch;
 }
 
 export async function buildApp({
@@ -110,11 +134,18 @@ export async function buildApp({
   flightPrices,
   queryEmbedder,
   telegramApi,
+  liveBus,
+  rateLimitClock,
+  fxFetch,
+  mediaFetch,
+  ideasFetch,
 }: BuildOptions): Promise<FastifyInstance> {
   preloadQueries(db.dialect);
   const app = Fastify({
     logger: logger === true ? { level: config.LOG_LEVEL } : logger,
-    trustProxy: true,
+    // Only the proxies we know about: with `true`, the left-most X-Forwarded-For entry (which the client writes) would
+    // become req.ip, and per-address rate limits could be dodged with a made-up header.
+    trustProxy: config.TRUST_PROXY_HOPS > 0 ? (_address: string, hop: number) => hop < config.TRUST_PROXY_HOPS : false,
     bodyLimit: 64 * 1024,
   });
 
@@ -123,11 +154,49 @@ export async function buildApp({
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
   });
 
+  // Basic hardening headers on every API answer (the API serves JSON and calendar files, never pages).
+  app.addHook("onSend", async (_req, reply) => {
+    reply.header("x-content-type-options", "nosniff");
+    reply.header("referrer-policy", "no-referrer");
+    reply.header("x-frame-options", "DENY");
+    reply.header("cross-origin-resource-policy", "cross-origin");
+    if (config.NODE_ENV === "production") reply.header("strict-transport-security", "max-age=31536000; includeSubDomains");
+  });
+
+  // Rate limits per address: a general one for everything, and stricter ones for what anyone can call unsigned.
+  const perMinute = config.RATE_LIMIT_PER_MINUTE ?? (config.NODE_ENV === "test" ? 0 : 600);
+  if (perMinute > 0) {
+    const limiter = new RateLimiter(rateLimitClock);
+    const rules = publicRules(config.RATE_LIMIT_PUBLIC_PER_MINUTE);
+    app.addHook("onRequest", async (req, reply) => {
+      const route = req.routeOptions.url ?? "";
+      if (route === "/health" || req.method === "OPTIONS") return;
+      const rule = rules.find((r) => r.matches(req.method, route));
+      // Calendar feeds are fetched by calendar services from a few shared addresses for all their users, so they
+      // are limited per feed (its token) rather than per address, and don't count against the address.
+      const key = rule?.keyBy === "path" ? `${rule.name}:${req.url.split("?")[0]}` : `${rule?.name}:${req.ip}`;
+      const wait = (rule?.keyBy === "path" ? null : limiter.take(`all:${req.ip}`, perMinute)) ?? (rule ? limiter.take(key, rule.perMinute) : null);
+      if (wait !== null) {
+        reply.header("retry-after", String(wait));
+        throw new AppError(429, "rate_limited", `Too many requests. Try again in ${wait} second${wait === 1 ? "" : "s"}.`);
+      }
+    });
+  }
+
   const repos = createRepositories(db);
   const auth = createAuth(config);
   const knownUsers = new Map<string, number>();
-  const live = new LiveHub();
-  app.addHook("onClose", async () => live.closeAll());
+  const bus =
+    liveBus !== undefined
+      ? liveBus
+      : config.LIVE_BUS === "redis"
+        ? await createRedisBus(config.LIVE_REDIS_URL ?? config.FALKORDB_URL, app.log)
+        : null;
+  const live = new LiveHub({ bus });
+  app.addHook("onClose", async () => {
+    live.closeAll();
+    await bus?.close();
+  });
 
   // Verify the bearer token (if any) and map it to a User node.
   app.addHook("preHandler", async (req) => {
@@ -137,6 +206,7 @@ export async function buildApp({
     const seen = knownUsers.get(user.id);
     if (!seen || Date.now() - seen > 10 * 60_000) {
       await repos.users.upsert(user);
+      if (knownUsers.size > 10_000) knownUsers.clear();
       knownUsers.set(user.id, Date.now());
     }
     req.authUser = user;
@@ -170,6 +240,21 @@ export async function buildApp({
     auth,
     guards: createGuards(repos),
     flights: createFlightPrices({ config, repos, ...flightPrices }),
+    media: createMedia({
+      repos,
+      enabled: (config.MEDIA ?? (config.NODE_ENV === "test" ? "off" : "on")) === "on",
+      commons: { fetchImpl: mediaFetch ?? fetch, userAgent: config.GEOCODER_USER_AGENT },
+      youtube: config.YOUTUBE_API_KEY ? { fetchImpl: mediaFetch ?? fetch, apiKey: config.YOUTUBE_API_KEY } : null,
+      log: app.log,
+    }),
+    ideas: createIdeas({
+      repos,
+      enabled: (config.IDEAS ?? (config.NODE_ENV === "test" ? "off" : "on")) === "on",
+      wikidata: { fetchImpl: ideasFetch ?? fetch, userAgent: config.GEOCODER_USER_AGENT },
+      log: app.log,
+      notify: (tripId) => live.publish(tripId, { kind: "activities" }, "system"),
+    }),
+    fx: createFx({ repos, enabled: (config.FX_RATES ?? (config.NODE_ENV === "test" ? "off" : "boc")) === "boc", ...(fxFetch ? { fetchImpl: fxFetch } : {}), log: app.log }),
     live,
     notify(tripId, change, by) {
       live.publish(tripId, change, by);
@@ -223,6 +308,10 @@ export async function buildApp({
     liveRoutes(scope, ctx);
     travelRoutes(scope, ctx);
     bookingsRoutes(scope, ctx);
+    expenseRoutes(scope, ctx);
+    reminderRoutes(scope, ctx);
+    todoRoutes(scope, ctx);
+    mediaRoutes(scope, ctx);
     inboxRoutes(scope, ctx);
     telegramRoutes(scope, ctx, telegram);
     explorerRoutes(scope, ctx);

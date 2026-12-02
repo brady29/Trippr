@@ -2,7 +2,7 @@ import type { City, LibraryActivity, PlaceBody, PlaceLookupResult } from "@tripp
 import { isGoogleMapsLink, isShortMapsLink, judgeDistance, parseMapLink, type LatLon } from "@trippr/rules";
 import { badRequest, notFound } from "../../errors";
 import type { Repositories } from "../../repositories";
-import type { Geocoder, GeoResult } from "./geocoder";
+import type { Geocoder, GeoResult, TownHit } from "./geocoder";
 
 /** A remembered "not found" is retried after a week; a found point is reused for 90 days. */
 const MISS_TTL_MS = 7 * 24 * 3600_000;
@@ -59,7 +59,21 @@ export function createPlaces({ repos, geocoder, resolveShortLink = followShortMa
     return hit;
   }
 
+  // Town searches are kept for an hour, as Nominatim asks; the same name typed twice is one request.
+  const townCache = new Map<string, { at: number; hits: TownHit[] }>();
+  async function towns(text: string): Promise<TownHit[]> {
+    if (!geocoder.towns) return [];
+    const key = normalise(text);
+    const hit = townCache.get(key);
+    if (hit && Date.now() - hit.at < 3_600_000) return hit.hits;
+    const hits = await geocoder.towns(text);
+    if (townCache.size > 500) townCache.clear();
+    townCache.set(key, { at: Date.now(), hits });
+    return hits;
+  }
+
   return {
+    towns,
     get enabled() {
       return geocoder.name !== "none";
     },

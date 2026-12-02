@@ -1,5 +1,5 @@
-import { travelOptionsQuery, type TravelOptionsResult } from "@trippr/contracts";
-import { distanceKm, travelOptions, type KnownLink, type PlaceFacts } from "@trippr/rules";
+import { travelMatrixQuery, travelOptionsQuery, type TravelMatrixResult, type TravelOptionsResult } from "@trippr/contracts";
+import { distanceKm, travelOptions, type KnownLink, type MatrixLink, type PlaceFacts } from "@trippr/rules";
 import type { FastifyInstance } from "fastify";
 import type { AppContext } from "../app";
 import { badRequest, notFound } from "../errors";
@@ -14,9 +14,49 @@ type FactsRow = {
   hubs: { kind: string | null; stationKind: string | null }[];
 };
 
+function toFacts(r: FactsRow): PlaceFacts {
+  const hubs = (r.hubs ?? []).filter((h) => h && h.kind);
+  return {
+    code: r.code,
+    name: r.name,
+    countryIso: r.countryIso,
+    lat: Number(r.lat),
+    lon: Number(r.lon),
+    airport: hubs.some((h) => h.kind === "airport"),
+    hsr: hubs.some((h) => h.kind === "station" && h.stationKind === "hsr"),
+    rail: hubs.some((h) => h.kind === "station" && h.stationKind !== "maglev" && h.stationKind !== "metro"),
+  };
+}
+
 export function travelRoutes(app: FastifyInstance, ctx: AppContext) {
   const { db } = ctx;
   const read = { readOnly: true };
+
+  /**
+   * What the browser needs to work out door-to-door times between every pair
+   * of a route's cities (rules: travelTimes): each city's facts and the
+   * stored links among them. Used by "Suggest a better order".
+   */
+  app.get("/travel-matrix", async (req): Promise<TravelMatrixResult> => {
+    ctx.user(req);
+    const { codes } = ctx.parse(travelMatrixQuery, req.query);
+    const [rows, links] = await Promise.all([
+      db.query<FactsRow>(cypher("travel/facts", db.dialect), { codes }, read),
+      db.query<MatrixLink>(cypher("travel/matrix-links", db.dialect), { codes }, read),
+    ]);
+    return {
+      places: rows.map(toFacts),
+      links: links.map((l) => ({
+        from: l.from,
+        to: l.to,
+        mode: l.mode,
+        minutes: l.minutes == null ? null : Number(l.minutes),
+        costCad: l.costCad == null ? null : Number(l.costCad),
+        source: l.source ?? null,
+        note: l.note ?? null,
+      })),
+    };
+  });
 
   /**
    * Recommended ways between two places: stored links first, then estimates
@@ -31,17 +71,7 @@ export function travelRoutes(app: FastifyInstance, ctx: AppContext) {
     const facts = (code: string): PlaceFacts => {
       const r = rows.find((x) => x.code === code);
       if (!r) throw notFound(`City ${code}`);
-      const hubs = (r.hubs ?? []).filter((h) => h && h.kind);
-      return {
-        code: r.code,
-        name: r.name,
-        countryIso: r.countryIso,
-        lat: Number(r.lat),
-        lon: Number(r.lon),
-        airport: hubs.some((h) => h.kind === "airport"),
-        hsr: hubs.some((h) => h.kind === "station" && h.stationKind === "hsr"),
-        rail: hubs.some((h) => h.kind === "station" && h.stationKind !== "maglev" && h.stationKind !== "metro"),
-      };
+      return toFacts(r);
     };
     const from = facts(q.from);
     const to = facts(q.to);

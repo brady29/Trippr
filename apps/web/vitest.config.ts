@@ -1,6 +1,14 @@
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
-// Unit tests only; Playwright specs live in e2e/ and run with `pnpm test:e2e`.
+// Unit tests (src/**/*.test.ts, Node) and component tests (src/**/*.test.tsx, jsdom). Playwright specs live in e2e/
+// and run with `pnpm test:e2e`.
 export default defineConfig({
-  test: { include: ["src/**/*.test.ts"], environment: "node" },
+  esbuild: { jsx: "automatic" },
+  resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
+  test: {
+    include: ["src/**/*.test.ts", "src/**/*.test.tsx"],
+    environment: "node",
+    environmentMatchGlobs: [["src/**/*.test.tsx", "jsdom"]],
+  },
 });

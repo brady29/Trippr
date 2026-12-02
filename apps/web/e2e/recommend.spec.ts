@@ -176,3 +176,17 @@ test.describe("states", () => {
     await expect(page.getByRole("dialog", { name: "Activities in Tokyo" }).getByText("Finding suggestions")).toBeVisible();
   });
 });
+
+test("Not for us votes the place down and it leaves the suggestions; the Data page counts what was taken", async ({ page }) => {
+  const drawer = await openTokyo(page);
+  const cards = drawer.getByTestId("suggestions-list").getByTestId("activity-item");
+  await expect(cards.first()).toBeVisible();
+  const name = (await cards.first().locator("div.font-medium").first().textContent())!.trim();
+  await cards.first().getByRole("button", { name: `Not for us: ${name}` }).click();
+  await expect(cardTitled(page, drawer.getByTestId("suggestions-list"), name)).toHaveCount(0);
+
+  await page.goto("/data");
+  const panel = page.getByTestId("data-recommendations");
+  await expect(panel).toContainText("people were shown");
+  await expect(panel).toContainText("By reason given");
+});

@@ -32,12 +32,12 @@ import {
   type DragEndEvent,
   type DragOverEvent,
 } from "@dnd-kit/core";
-import { arrayMove, SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy } from "@dnd-kit/sortable";
+import { SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ActivityDrawer } from "@/components/activity-drawer";
+import dynamic from "next/dynamic";
 import { AddStop } from "@/components/add-stop";
 import { ChangeBar, GuardDialog, impactParts, impactSentences, IssueStrip, nightsMessage, today, TradePanel, type Change, type Guard } from "@/components/anchors";
 import { HomeCard } from "@/components/home-card";
@@ -52,13 +52,18 @@ import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
 import { StopCard } from "@/components/stop-card";
 import { StopLegs } from "@/components/stop-legs";
 import { TravelOptions } from "@/components/travel-options";
-import { HotelDrawer, StaySummary } from "@/components/hotel-drawer";
+import { StaySummary } from "@/components/stay-summary";
 import { TripStrip } from "@/components/trip-strip";
 import { useToast } from "@/components/toast";
 import { ActionMenu, Button, ErrorNote, Tag } from "@/components/ui";
 import { api, download } from "@/lib/api";
 import { useTripFlightPrices } from "@/lib/flights";
 import { ruleHome, ruleStops, useCitySearch, useRoute, useRouteEdit, useRouteLibrary, type RouteEdit } from "@/lib/queries";
+import { changeBar, dragOrder, moveLabel as describeMove, nightsInverse, pushUndo, stepOrder } from "@/lib/route-edits";
+
+// The drawers open on demand, so their code loads then rather than with the page.
+const ActivityDrawer = dynamic(() => import("@/components/activity-drawer").then((m) => m.ActivityDrawer), { ssr: false });
+const HotelDrawer = dynamic(() => import("@/components/hotel-drawer").then((m) => m.HotelDrawer), { ssr: false });
 
 function Editor({ view }: { view: RouteView }) {
   const routeId = view.route.id;
@@ -156,7 +161,7 @@ function Editor({ view }: { view: RouteView }) {
   useEffect(() => setStack([]), [stopCount]);
 
   const record = (message: string, inverse?: RouteEdit) => {
-    if (inverse) setStack((s) => [...s, { message, inverse }].slice(-20));
+    if (inverse) setStack((s) => pushUndo(s, { message, inverse }));
     setNotice(message);
   };
   const undo = () => {
@@ -165,15 +170,12 @@ function Editor({ view }: { view: RouteView }) {
     setStack((s) => s.slice(0, -1));
     edit.mutate(top.inverse, { onSuccess: () => setNotice(`Undone: ${top.message}`) });
   };
-  const bar: Change | null = edit.isPaused
-    ? { id: 0, message: "Saving when you're back online. Keep planning; changes wait their turn." }
-    : notice
-      ? { id: 0, message: notice, undo: stack.length ? undo : undefined }
-      : null;
+  const barState = changeBar({ paused: edit.isPaused, notice, undoable: stack.length });
+  const bar: Change | null = barState ? { id: 0, message: barState.message, undo: barState.canUndo ? undo : undefined } : null;
 
   const setNights = (next: NightsChange[], impact: EditImpact) => {
     const message = nightsMessage(view.stops, next, impact, hasBookings);
-    const inverse: RouteEdit = { kind: "setNights", nights: next.map((c) => ({ stopId: c.stopId, nights: view.stops.find((s) => s.id === c.stopId)!.nights })) };
+    const inverse: RouteEdit = { kind: "setNights", nights: nightsInverse(view.stops, next) };
     edit.mutate({ kind: "setNights", nights: next }, { onSuccess: () => record(message, inverse) });
     setTrade(null);
   };
@@ -200,12 +202,7 @@ function Editor({ view }: { view: RouteView }) {
     setGuard({ title: `${what}?`, body: impactSentences(impact), confirmLabel: "Move it anyway", onConfirm: run });
   };
 
-  const moveLabel = (stopIds: string[], movedId: string) => {
-    const at = stopIds.indexOf(movedId);
-    const name = (id?: string) => view.stops.find((s) => s.id === id)?.city.name;
-    const moved = name(movedId);
-    return at === 0 ? `Moved ${moved} to the start` : `Moved ${moved} after ${name(stopIds[at - 1])}`;
-  };
+  const moveLabel = (stopIds: string[], movedId: string) => describeMove(view.stops, stopIds, movedId);
 
   const removeStop = (stop: StopView) => {
     const impact = editImpact(start, rules, rules.filter((r) => r.id !== stop.id), home);
@@ -229,7 +226,7 @@ function Editor({ view }: { view: RouteView }) {
     });
   };
 
-  const prospective = (active: string, over: string) => arrayMove(ids, ids.indexOf(active), ids.indexOf(over));
+  const prospective = (active: string, over: string) => dragOrder(ids, active, over);
 
   const onDragOver = ({ active, over }: DragOverEvent) => {
     if (!over || active.id === over.id) return setDragHint(null);
@@ -395,8 +392,8 @@ function Editor({ view }: { view: RouteView }) {
                       onNotes: (notes) => edit.mutate({ kind: "patchStop", stopId: stop.id, body: { notes } }),
                       onCosts: (costs) => edit.mutate({ kind: "patchStop", stopId: stop.id, body: costs }),
                       onMove: (delta) => {
-                        const next = arrayMove(ids, i, i + delta);
-                        reorderTo(next, moveLabel(next, stop.id));
+                        const next = stepOrder(ids, i, delta);
+                        if (next) reorderTo(next, moveLabel(next, stop.id));
                       },
                       onRemove: () => removeStop(stop),
                       onOpenActivities: () => setDrawerStop(stop.id),

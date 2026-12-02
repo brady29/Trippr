@@ -24,6 +24,8 @@ export interface ExistingActivity {
   /** A person edited its text. */
   edited: boolean;
   contentHash: string | null;
+  /** Looked up live (e.g. "wikidata") for a city the bundle doesn't cover; a bundle load never removes it. */
+  liveSource?: string | null;
   cityCode: string;
   cityName: string;
   votes: number;
@@ -161,6 +163,7 @@ export function catalogueRepository(db: GraphClient) {
           hidden: a.hidden === true,
           edited: a.edited === true,
           contentHash: (a.contentHash as string | null | undefined) ?? null,
+          liveSource: (a.liveSource as string | null | undefined) ?? null,
           cityCode: r.cityCode,
           cityName: r.cityName,
           votes: num(r.votes),

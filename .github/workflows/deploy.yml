@@ -36,6 +36,11 @@ name: Deploy
 #   secrets holding the bot token and the webhook secret), TELEGRAM_BOT_USERNAME (without the @) and
 #   TELEGRAM_WEBHOOK_URL (the API's address plus /telegram/webhook; the API registers it on startup).
 #   Setup steps: docs/overnight-2026-11-26-spec.md, "Setting up the Telegram bot".
+#   YouTube clips on swipe cards (optional): YOUTUBE_KEY_SECRET, the name of a Secret Manager secret holding a
+#   YouTube Data API v3 key (docs/operations.md, "Photos and clips on swipe cards").
+#   Scaling (optional): API_MIN_INSTANCES (default 0; 1 keeps one instance warm, so no cold starts),
+#   API_MAX_INSTANCES (default 1) and LIVE_BUS. More than one instance needs LIVE_BUS=redis, so live
+#   updates and presence reach browsers connected to any instance (it uses the FalkorDB URL's Redis).
 # GCP Secret Manager: trippr-app-jwt-secret, trippr-falkordb-url
 
 on:
@@ -77,9 +82,11 @@ jobs:
           CLOUDFLARE_API_TOKEN_SECRET: ${{ vars.CLOUDFLARE_API_TOKEN_SECRET || 'trippr-cloudflare-api-token' }}
           TELEGRAM_BOT_TOKEN_SECRET: ${{ vars.TELEGRAM_BOT_TOKEN_SECRET }}
           TELEGRAM_WEBHOOK_SECRET_NAME: ${{ vars.TELEGRAM_WEBHOOK_SECRET_NAME }}
+          YOUTUBE_KEY_SECRET: ${{ vars.YOUTUBE_KEY_SECRET }}
         run: |
           SECRETS="APP_JWT_SECRET=trippr-app-jwt-secret:latest,FALKORDB_URL=trippr-falkordb-url:latest"
           if [ -n "$ANTHROPIC_KEY_SECRET" ]; then SECRETS="$SECRETS,ANTHROPIC_API_KEY=$ANTHROPIC_KEY_SECRET:latest"; fi
+          if [ -n "$YOUTUBE_KEY_SECRET" ]; then SECRETS="$SECRETS,YOUTUBE_API_KEY=$YOUTUBE_KEY_SECRET:latest"; fi
           if [ -n "$INBOX_WEBHOOK_SECRET_NAME" ]; then SECRETS="$SECRETS,INBOX_WEBHOOK_SECRET=$INBOX_WEBHOOK_SECRET_NAME:latest"; fi
           if [ "$CLOUDFLARE_QUERY_EMBEDDING" = "true" ]; then SECRETS="$SECRETS,CLOUDFLARE_ACCOUNT_ID=$CLOUDFLARE_ACCOUNT_ID_SECRET:latest,CLOUDFLARE_API_TOKEN=$CLOUDFLARE_API_TOKEN_SECRET:latest"; fi
           # The Telegram bot: both secrets, only once both variables name them (a missing secret would fail the deploy).
@@ -88,10 +95,10 @@ jobs:
             --image "$IMAGE" \
             --region "$REGION" \
             --allow-unauthenticated \
-            --min-instances 0 --max-instances 1 --timeout 3600 \
+            --min-instances "${{ vars.API_MIN_INSTANCES || 0 }}" --max-instances "${{ vars.API_MAX_INSTANCES || 1 }}" --timeout 3600 \
             --memory 512Mi \
             --network default --subnet default --vpc-egress private-ranges-only \
-            --set-env-vars "^##^NODE_ENV=production##DB_DIALECT=${{ vars.DB_DIALECT || 'falkordb' }}##DB_AUTO_MIGRATE=true##DB_AUTO_SEED=true##PUBLIC_WEB_URL=${{ vars.PUBLIC_WEB_URL }}##WEB_ORIGIN=${{ vars.WEB_ORIGIN }}##DEMO_TRIP_ID=${{ vars.DEMO_TRIP_ID }}##AUTH_JWKS_URL=${{ vars.AUTH_JWKS_URL }}##AUTH_ISSUER=${{ vars.AUTH_ISSUER }}##INBOX_EMAIL_ADDRESS=${{ vars.INBOX_EMAIL_ADDRESS }}##SENTRY_DSN=${{ vars.SENTRY_DSN }}##SENTRY_RELEASE=${{ github.sha }}##ASSISTANT_ENABLED=${{ vars.ASSISTANT_ENABLED }}##ASSISTANT_DAILY_LIMIT=${{ vars.ASSISTANT_DAILY_LIMIT }}##FLIGHT_PRICES_ENABLED=${{ vars.FLIGHT_PRICES_ENABLED || 'false' }}##FLIGHT_PRICES_PROVIDER=${{ vars.FLIGHT_PRICES_PROVIDER || 'travelpayouts' }}##TELEGRAM_BOT_USERNAME=${{ vars.TELEGRAM_BOT_USERNAME }}##TELEGRAM_WEBHOOK_URL=${{ vars.TELEGRAM_WEBHOOK_URL }}" \
+            --set-env-vars "^##^NODE_ENV=production##DB_DIALECT=${{ vars.DB_DIALECT || 'falkordb' }}##DB_AUTO_MIGRATE=true##DB_AUTO_SEED=true##PUBLIC_WEB_URL=${{ vars.PUBLIC_WEB_URL }}##WEB_ORIGIN=${{ vars.WEB_ORIGIN }}##DEMO_TRIP_ID=${{ vars.DEMO_TRIP_ID }}##AUTH_JWKS_URL=${{ vars.AUTH_JWKS_URL }}##AUTH_ISSUER=${{ vars.AUTH_ISSUER }}##INBOX_EMAIL_ADDRESS=${{ vars.INBOX_EMAIL_ADDRESS }}##SENTRY_DSN=${{ vars.SENTRY_DSN }}##SENTRY_RELEASE=${{ github.sha }}##ASSISTANT_ENABLED=${{ vars.ASSISTANT_ENABLED }}##ASSISTANT_DAILY_LIMIT=${{ vars.ASSISTANT_DAILY_LIMIT }}##FLIGHT_PRICES_ENABLED=${{ vars.FLIGHT_PRICES_ENABLED || 'false' }}##FLIGHT_PRICES_PROVIDER=${{ vars.FLIGHT_PRICES_PROVIDER || 'travelpayouts' }}##TELEGRAM_BOT_USERNAME=${{ vars.TELEGRAM_BOT_USERNAME }}##TELEGRAM_WEBHOOK_URL=${{ vars.TELEGRAM_WEBHOOK_URL }}##LIVE_BUS=${{ vars.LIVE_BUS || 'memory' }}" \
             --set-secrets "$SECRETS"
       - name: Update the flight price job's image
         # The daily snapshot job runs the same image. Skipped until the job exists.
@@ -99,6 +106,20 @@ jobs:
         run: |
           if gcloud run jobs describe trippr-flight-snapshots --region "$REGION" >/dev/null 2>&1; then
             gcloud run jobs update trippr-flight-snapshots --image "$IMAGE" --region "$REGION"
+          fi
+      - name: Update the backup job's image
+        # The daily backup (docs/operations.md) runs the same image. Skipped until the job exists.
+        continue-on-error: true
+        run: |
+          if gcloud run jobs describe trippr-backup --region "$REGION" >/dev/null 2>&1; then
+            gcloud run jobs update trippr-backup --image "$IMAGE" --region "$REGION"
+          fi
+      - name: Update the reminders job's image
+        # The daily reminders (docs/operations.md) run the same image. Skipped until the job exists.
+        continue-on-error: true
+        run: |
+          if gcloud run jobs describe trippr-reminders --region "$REGION" >/dev/null 2>&1; then
+            gcloud run jobs update trippr-reminders --image "$IMAGE" --region "$REGION"
           fi
       - name: Update the data load job's image
         # The load job (docs/data-platform.md) runs the same image with another command. Only an existing job is

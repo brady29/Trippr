@@ -1,4 +1,4 @@
-import type { BookingsResult, InboxItem, InboxResult, LegPrivate, LibraryActivity, RouteView } from "@trippr/contracts";
+import type { BookingsResult, InboxItem, InboxResult, LedgerView, LegPrivate, LibraryActivity, RouteView } from "@trippr/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Extracted, InboxReader } from "../src/services/inbox/reader";
 import { client, signIn, startHarness, type Harness } from "./harness";
@@ -7,15 +7,26 @@ const TRIP = "asia-2027";
 const MAIN = "route-main";
 const SECRET = "inbound-secret-0123456789";
 
-/** Stands in for Claude: returns whatever the test queues next. */
+/** Stands in for Claude: returns whatever the test queues next, and remembers what it was given. */
 let next: Extracted | Error = { items: [] };
+let lastRead: Parameters<InboxReader["read"]>[0] | null = null;
 const fakeReader: InboxReader = {
   name: "claude",
-  async read() {
+  async read(message) {
+    lastRead = message;
     if (next instanceof Error) throw next;
     return next;
   },
 };
+
+const receipt = (total: number, currency: string, title = "Dinner at Ichiran") => ({
+  kind: "expense" as const,
+  summary: `${title}, ${total} ${currency}`,
+  leg: null,
+  stay: null,
+  activity: null,
+  expense: { title, total, currency, date: "2027-05-11", category: "food" as const, note: "Two bowls each" },
+});
 
 let h: Harness;
 let owner: Awaited<ReturnType<typeof signIn>>;
@@ -25,6 +36,7 @@ let sia: RouteView["stops"][number];
 const leg = (over: Partial<NonNullable<Extracted["items"][number]["leg"]>> = {}) => ({
   kind: "leg" as const,
   summary: "Train G89 Beijing West → Xi'an North",
+  expense: null,
   stay: null,
   activity: null,
   leg: {
@@ -72,6 +84,7 @@ describe("trip inbox", () => {
         {
           kind: "stay",
           summary: "Inbox Hotel, Xi'an",
+          expense: null,
           leg: null,
           activity: null,
           stay: {
@@ -90,6 +103,7 @@ describe("trip inbox", () => {
         {
           kind: "activity",
           summary: "Terracotta Warriors at night, Xi'an (from TikTok)",
+          expense: null,
           leg: null,
           stay: null,
           activity: {
@@ -215,6 +229,48 @@ describe("trip inbox", () => {
     const rotated = await owner.api.post<{ address: string }>(`/trips/${TRIP}/inbox/address`);
     expect(rotated.body.address).not.toContain(token);
     expect((await viewer.api.post(`/trips/${TRIP}/inbox/address`)).status).toBe(403);
+  });
+});
+
+describe("receipts in the inbox", () => {
+  it("turns a receipt into a shared expense paid by the sender and split between everyone", async () => {
+    next = { items: [receipt(6400, "JPY")] };
+    const [item] = (await owner.api.post<InboxItem[]>(`/trips/${TRIP}/inbox`, { text: "Receipt from tonight" })).body;
+    expect(item).toMatchObject({ kind: "expense", status: "applied", stopId: null });
+    expect(item!.note).toMatch(/Added to the expenses: 6,400 JPY paid by Inbox Owner/);
+    const ledger = (await owner.api.get<LedgerView>(`/trips/${TRIP}/expenses`)).body;
+    const expense = ledger.expenses.find((e) => e.title === "Dinner at Ichiran")!;
+    expect(expense).toMatchObject({ amount: 6400, currency: "JPY", paidBy: owner.id, category: "food", date: "2027-05-11" });
+    expect(expense.shares.map((s) => s.personId).sort()).toEqual(ledger.people.map((p) => p.id).sort());
+    expect(item!.suggestion).toMatchObject({ kind: "expense", expenseId: expense.id });
+  });
+
+  it("waits for a person when the currency is one Trippr doesn't know", async () => {
+    next = { items: [receipt(12, "XAU", "Gold leaf ice cream")] };
+    const [item] = (await owner.api.post<InboxItem[]>(`/trips/${TRIP}/inbox`, { text: "Fancy" })).body;
+    expect(item).toMatchObject({ kind: "expense", status: "pending" });
+    expect(item!.note).toContain("doesn't know the currency XAU");
+  });
+
+  it("passes photos sent by email to the reader", async () => {
+    const list = (await owner.api.get<InboxResult>(`/trips/${TRIP}/inbox`)).body;
+    const token = list.address!.split("+")[1]!.split("@")[0]!;
+    next = { items: [receipt(980, "HKD", "Dim sum")] };
+    const res = await client(h.app).post(`/inbound/postmark?secret=${SECRET}`, {
+      FromFull: { Email: "owner@example.com", Name: "Inbox Owner" },
+      MailboxHash: token,
+      Subject: "receipt",
+      TextBody: "",
+      Headers: [{ Name: "Received-SPF", Value: "Pass (sender SPF authorized)" }],
+      Attachments: [
+        { Name: "receipt.jpg", ContentType: "image/jpeg", Content: Buffer.from("fake jpeg").toString("base64"), ContentLength: 9 },
+        { Name: "notes.txt", ContentType: "text/plain", Content: "aGk=", ContentLength: 2 },
+      ],
+    });
+    expect(res.status).toBe(200);
+    expect(lastRead?.images).toEqual([{ name: "receipt.jpg", mediaType: "image/jpeg", base64: Buffer.from("fake jpeg").toString("base64") }]);
+    const items = (await owner.api.get<InboxResult>(`/trips/${TRIP}/inbox`)).body.items;
+    expect(items.find((i) => i.summary.startsWith("Dim sum"))).toMatchObject({ kind: "expense", status: "applied" });
   });
 });
 

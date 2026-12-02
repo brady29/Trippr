@@ -54,3 +54,19 @@ CREATE INDEX activity_best_time IF NOT EXISTS FOR (n:Activity) ON (n.bestTime);
 // as catalogue Hotel nodes ((:Hotel {catalogue: true})-[:IN]->(:Area), -[:FROM_SOURCE]->(:DataSource)).
 CREATE CONSTRAINT stay_market_id IF NOT EXISTS FOR (n:StayMarket) REQUIRE n.id IS UNIQUE;
 CREATE CONSTRAINT stay_load_id IF NOT EXISTS FOR (n:StayLoad) REQUIRE n.id IS UNIQUE;
+
+// Shared expenses: (:Expense)-[:FOR]->(:Trip); shares are a JSON string. Settlements are Expense {kind: "settlement"}.
+CREATE CONSTRAINT expense_id IF NOT EXISTS FOR (n:Expense) REQUIRE n.id IS UNIQUE;
+
+// Daily reminders: one ReminderSent per trip and reminder key, so a nudge goes out once.
+CREATE CONSTRAINT reminder_sent_id IF NOT EXISTS FOR (n:ReminderSent) REQUIRE n.id IS UNIQUE;
+CREATE INDEX reminder_sent_trip IF NOT EXISTS FOR (n:ReminderSent) ON (n.tripId);
+
+// Recommendations in use: which suggestions members were shown, to measure how many they go on to like or plan.
+CREATE CONSTRAINT suggestion_shown_id IF NOT EXISTS FOR (n:SuggestionShown) REQUIRE n.id IS UNIQUE;
+
+// Trip to-dos: (:Todo)-[:FOR]->(:Trip); doneBy is a JSON list of member ids for each-person to-dos.
+CREATE CONSTRAINT todo_id IF NOT EXISTS FOR (n:Todo) REQUIRE n.id IS UNIQUE;
+
+// Swipe card media: photos and clips found for an activity, cached (JSON) so the lookups run rarely.
+CREATE CONSTRAINT media_cache_id IF NOT EXISTS FOR (n:MediaCache) REQUIRE n.id IS UNIQUE;

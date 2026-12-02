@@ -339,6 +339,20 @@ export const travelOptionsQuery = z.object({
 });
 export type TravelOptionsQuery = z.input<typeof travelOptionsQuery>;
 
+/** Up to 30 city codes, comma-separated: the cities of a route, for door-to-door times between every pair. */
+export const travelMatrixQuery = z.object({
+  codes: z
+    .string()
+    .transform((s) => [...new Set(s.split(",").map((c) => c.trim().toUpperCase()).filter(Boolean))])
+    .pipe(z.array(cityCode).min(1).max(30)),
+});
+export type TravelMatrixQuery = z.input<typeof travelMatrixQuery>;
+
+export interface TravelMatrixResult {
+  places: import("@trippr/rules").PlaceFacts[];
+  links: import("@trippr/rules").MatrixLink[];
+}
+
 export interface TravelOptionsResult {
   from: { code: string; name: string };
   to: { code: string; name: string };

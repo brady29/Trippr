@@ -60,19 +60,29 @@ Version one plans the Asia 2027 graduation trip: 11 stops, 40 nights, 5 to 6 tra
 | 13 | *Stretch:* export as text and as a calendar (.ics) | Route editor |
 | 14 | Graph explorer: the trip as a 2D knowledge graph (Cytoscape) and on a 3D globe, with hotels, areas, stations, airports and legs as nodes | `/trips/:id/graph` |
 | 15 | Bookings: every ticket and hotel in one list, what's still to book, and search links into Trip.com, Google Flights, 12Go, Booking.com and Klook filled in with the trip's cities, dates and group size | `/trips/:id/bookings` |
-| 16 | Trip inbox: forward a booking confirmation or a TikTok, and Claude adds the ticket, hotel or activity idea to the trip | `/trips/:id/inbox` |
+| 16 | Trip inbox: forward a booking confirmation, a TikTok or a receipt (email, photo or Telegram), and Claude adds the ticket, hotel, activity idea or shared expense to the trip | `/trips/:id/inbox` |
 | 17 | Bookings as anchors: booked tickets, hotels and the flight home fix their dates. Changing nights suggests a trade with another stop that keeps every booking, moving a booking has to be chosen on purpose, and every change shows what it did with Undo ([`rules/anchors.ts`](packages/rules/src/anchors.ts), [design notes](docs/redesign/route-builder-anchors.html)) | Route editor |
 | 18 | Building help: problems on the stop card with one-click fixes (visa days, events, bookings off their dates, home-by date), Next to book ranked by risk with "Did you book it?", smart add stop (where it fits, nights, the effect on bookings), a pace meter, a compact view, and an assistant that keeps bookings in place | Route editor |
 | 19 | Trip setup: a date range (start and home-by), where you fly from, and must-dos on fixed dates that draft the first route | My trips → Plan a new trip |
-| 20 | Swipe to vote: a deck of the ideas you haven't voted on, by city (right yes, left no, up must do, down skip, with undo), and group taste charts built from yes and no counts only | `/trips/:id/swipe`, Activities → Group taste |
+| 20 | Swipe to vote: a deck of the ideas you haven't voted on, by city (right yes, left no, up must do, down skip, with undo), with every photo and clip about the place: the TikTok, YouTube Short or Instagram Reel the group shared, short YouTube videos that name it (with a YouTube key), its Wikidata photo and freely licensed Wikimedia Commons photos found by name, each credited; tap the sides to step through them, and turn a clip's sound on; group taste charts built from yes and no counts only | `/trips/:id/swipe`, Activities → Group taste |
 | 21 | Telegram bot: add it to the group chat and shared reels and links land in the trip's Inbox; it replies with what it added. Off until its token is set | Inbox → Share from Telegram |
 | 22 | Trip strip: drag the line between two stops to move nights (booked dates ask first), with weekends, busy holidays, events, booking pins and pace | Route editor header |
 | 23 | Free cancellation dates on tickets and hotels: refundable bookings say so, and deadlines top Next to book | Route editor, hotel drawer |
 | 24 | Line map: the route as a rail-network diagram, both routes on one map in Compare, and Suggest a better order (least travel, no booking moved) | Route sidebar (Map / Line), Compare |
 | 25 | Where the money goes: a budget flow from the total to categories to cities, and a budget per person with fixes when over | Route sidebar |
 | 26 | Split-flap boards that turn like a real departure board, offline-friendly saving, keyboard-safe dialogs and phone layouts | Everywhere |
+| 27 | Places with map pins, a Map tab, a day-by-day itinerary with a private calendar feed, and Ask: a trip assistant that answers from the trip and suggests changes to apply ([spec](docs/places-map-itinerary-assistant-spec.md)) | Map, Itinerary, Ask |
+| 28 | Shared expenses: who paid what in any currency (the rate to the trip's currency starts at the Bank of Canada's daily average), equal, weighted or exact splits, everyone's balance, the fewest payments that settle up with "Mark as paid", guests who haven't joined yet (merged into their account later), spending by category, a spreadsheet export, and "Record as expense" on every booking | `/trips/:id/expenses` |
+| 29 | Daily reminders on Telegram and by email: free cancellation ending, the countdown with what's still to book, fare drops, a morning brief during the trip (today's tickets, tonight's hotel, the plans) and settling up after it. Each nudge goes out once; a quiet day sends nothing | Bookings → Daily reminders |
+| 30 | Works offline: install it on a phone, "Save for offline" keeps the itinerary, bookings and expenses on the device, the app opens from the saved copy when the API or sign-in can't be reached, and expenses recorded offline wait in an outbox until they can be sent | Trip overview → Offline |
+| 31 | Suggest a better order by door-to-door time: stored timetables where the trip has them, estimates for flights, trains, buses and driving otherwise, and the straight line when offline | Route sidebar |
+| 32 | Recommendations measured with real groups: "Not for us" on suggestions, and the Data page shows how many suggestions people went on to like or plan, by reason and position | Activity drawer, `/data` |
+| 33 | Today: the current route's day as you live it, with tonight's hotel (check-in and check-out), today's tickets with references and seats, the plans in time order and tomorrow at a glance; step day by day; saved for offline with the rest | `/trips/:id/today` |
+| 34 | To-dos before we go: once for the group (book the rail pass, assigned to someone) or for everyone (passport, insurance, eSIM), with due dates, suggestions for the route (China entry, Alipay, a VPN, e-visas, a Japan Rail Pass) and nudges in the daily reminders naming who still has to do them | `/trips/:id/todos` |
+| 35 | The trip on paper: every day of the current route with its tickets (references and seats for editors), hotels and plans in plain black on white, printed or saved as a PDF without the app around it | Itinerary → Print, `/trips/:id/print` |
+| 36 | Plan a trip anywhere: about 10,700 more cities in 218 more countries (every city of 50,000 people or more, every capital, and towns with their own airport, from GeoNames) and 2,600 airports with scheduled flights (OurAirports), found by name, code or country without worrying about accents, and any smaller town looked up on OpenStreetMap from the same box; the first time a route goes to a city with hardly any ideas, its best-known sights (museums, temples, parks, landmarks) are looked up on Wikidata and land in the swipe deck with their photos; expenses in any of 155 currencies ([world data](docs/world-data.md)) | Add stop, Swipe, Expenses |
 
-Not built yet: Ask the trip (10) and the full budget layer (12; planned activity cost per route is shown, per-person totals are not). Next up is in [docs/places-map-itinerary-assistant-spec.md](docs/places-map-itinerary-assistant-spec.md): places with map pins, a map tab, a day-by-day itinerary with a calendar feed, and a trip assistant.
+Not built yet: splitting expenses by item on one receipt, and push notifications on the phone itself (reminders go to Telegram and email). The run that added rows 28 to 35 is written up in [docs/overnight-2026-11-28-report.md](docs/overnight-2026-11-28-report.md).
 
 ## Architecture
 
@@ -185,7 +195,7 @@ RETURN ... ORDER BY total LIMIT 1
 ## Trade-offs
 
 - **Why a graph.** The core questions are traversals: which activities can this route reach, what do two routes share, how do I get from Xi'an to Hong Kong by train. The schema is also a clean demonstration of the "shared node, route-specific edge" pattern.
-- **FalkorDB vs Neo4j.** Both speak Cypher, so one repository layer serves both. FalkorDB runs free in Docker and has built-in weighted shortest paths; AuraDB Free needs no maintenance but pauses after 72 idle hours. The differences are isolated in a few dialect files (`shortestPath` is only allowed in `WITH`/`RETURN` on FalkorDB; constraints use `GRAPH.CONSTRAINT`) and in the adapters (Neo4j integers). **The same 84 integration tests run against both in CI.**
+- **FalkorDB vs Neo4j.** Both speak Cypher, so one repository layer serves both. FalkorDB runs free in Docker and has built-in weighted shortest paths; AuraDB Free needs no maintenance but pauses after 72 idle hours. The differences are isolated in a few dialect files (`shortestPath` is only allowed in `WITH`/`RETURN` on FalkorDB; constraints use `GRAPH.CONSTRAINT`) and in the adapters (Neo4j integers). **The same API test suite (480 tests: integration against the database, and unit tests) runs against both in CI.**
 - **A FalkorDB bug caught by tests.** FalkorDB 4.4 assigned relationship properties to the wrong edges when `MERGE` ran inside `UNWIND` (modes and minutes were shuffled between edges). The integration suite has a regression test, and Compose and CI pin 4.22.1, which fixes it.
 - **Computed dates.** Dates come from `rules.ts`, not the database, so reordering is a single write and the rules are unit-tested in isolation. The browser runs the same module, so optimistic edits show the right dates instantly.
 - **Optimistic locking.** Every structural write sends the route's `version`; the Cypher only matches when it is unchanged and bumps it. A mismatch returns 409, and the client rolls back and refetches, so two friends editing at once never overwrite each other silently. Edits to one route are queued so each reads the version the last one returned.
@@ -225,9 +235,9 @@ To use Neo4j instead: `docker compose --profile neo4j up -d neo4j`, set `DB_DIAL
 
 | Area | Command | What it covers |
 |---|---|---|
-| Rules | `pnpm test` | Dates across month ends, China entries split by Hong Kong, an event on the arrival day, a 31-day entry flagged, reorders, policy end date |
-| API | `pnpm test:integration` | 84 tests against a throwaway graph seeded with the real trip: roles and invites, reorder and 409s, add/edit/remove stops, duplicate, shared library, votes and comments, compare, pathfinding, export, the graph explorer, bookings and the inbox (with a fake reader). Set `DB_DIALECT=neo4j` to run them on Neo4j |
-| UI | `pnpm test:e2e` | Playwright: add a stop, reorder, duplicate a route, compare, plan an activity from the library, the graph explorer, booking links, the inbox, phone-width layout |
+| Rules and web | `pnpm test` | 365 tests. The rules (235): dates across month ends, China entries split by Hong Kong, an event on the arrival day, a 31-day entry flagged, reorders, policy end date, splits and settling up, reminders, ordering by travel time. Contracts (31). The web app (99): its pure modules, the offline store and outbox, and components in jsdom (the expense form, the reminders card, Suggest a better order) |
+| API | `pnpm test:integration` | 480 tests, most against a throwaway graph seeded with the real trip: roles and invites, reorder and 409s, add/edit/remove stops, duplicate, shared library, votes and comments, compare, pathfinding, export, the graph explorer, bookings, the inbox (with a fake reader), expenses, reminders (with a fake Telegram and mailer), rate limits, live updates over Redis, backup and restore, search and recommendations. Set `DB_DIALECT=neo4j` to run them on Neo4j |
+| UI | `pnpm test:e2e` | Playwright (about 110 tests): add a stop, reorder, duplicate a route, compare, plan an activity from the library, the graph explorer, booking links, the inbox, expenses and settling up, reminders, offline (a saved trip opening with no network needs the production build, as in CI), a nights change under 100 ms on 11 and 20 stops, phone-width layout |
 
 CI runs all of these on every pull request, plus lint, typecheck and a Docker build of the API.
 
@@ -242,6 +252,8 @@ uv run pytest                                        # offline tests on checked-
 ```
 
 CI runs ruff and pytest for the pipeline; `.github/workflows/data-pipeline.yml` runs it monthly and uploads to Cloud Storage once `DATA_BUCKET` is set. Details in [pipelines/README.md](pipelines/README.md).
+
+Beyond those 108 cities, `seed/world/` holds the rest of the world's cities, countries and airports (`scripts/world-data.py` builds it from GeoNames and OurAirports), and cities outside the catalogue get ideas from Wikidata the first time a trip goes there; see [docs/world-data.md](docs/world-data.md).
 
 The pipeline now ends by ranking the places per city (a graph budget of about 8,000, a category mix, provenance on every place) and writing a checked **bundle**. A load job, the API image run as a Cloud Run Job, merges the newest passing bundle into the graph without touching votes, plans or hand edits; the Activities page filters and pages the result, and the public **Data** page (at /data) shows each source's licence, attribution, counts, freshness and the latest quality checks. Run it locally with `pnpm db:load-bundle --bundle pipelines/out/bundles --dry-run`; see [docs/data-platform.md](docs/data-platform.md).
 
@@ -262,11 +274,17 @@ Production runs in `us-central1`:
 - **Web:** Vercel's GitHub integration deploys `apps/web` on every push to main.
 - **CI identity:** GitHub Actions signs in to Google Cloud with workload identity federation, so no service-account key exists anywhere.
 
-`deploy.yml` builds the API image to Artifact Registry, deploys it to Cloud Run and checks `/health`. It is skipped until its repository variables exist (listed at the top of the workflow). Its `web` job is only for token-based Vercel deploys and stays skipped without `VERCEL_TOKEN`. `backup.yml` exports the graph to Cloud Storage every Monday.
+`deploy.yml` builds the API image to Artifact Registry, deploys it to Cloud Run and checks `/health`. It is skipped until its repository variables exist (listed at the top of the workflow). Its `web` job is only for token-based Vercel deploys and stays skipped without `VERCEL_TOKEN`. It also points the `trippr-backup`, `trippr-reminders` and flight-price jobs at the new image when they exist.
+
+**Backups and reminders** ([docs/operations.md](docs/operations.md)): the VM is only reachable inside the VPC, so the daily backup runs as a Cloud Run Job from the API image (`node dist/backup.js --drill`): it exports the graph to Cloud Storage, restores it into a scratch graph to prove it can be restored, and keeps 14 daily, 8 weekly and 12 monthly copies. Add disk snapshots of the VM for the layer below. `pnpm db:restore` rebuilds any backup into an empty graph. The daily reminders run the same way (`node dist/reminders.js`). `backup.yml` does the export daily for a database GitHub can reach.
+
+**Scaling:** the API runs one instance by default. For more (`API_MAX_INSTANCES`), set `LIVE_BUS=redis` so live updates and presence go through FalkorDB's own Redis; `API_MIN_INSTANCES=1` removes cold starts. Requests are rate-limited per address (600 a minute overall, 20 for sign-in shortcuts and invite links).
+
+**Reaching it from mainland China:** Vercel, Clerk and `*.run.app` are often blocked or slow there. Save the trip for offline on each phone before leaving (trip overview → Offline): the saved itinerary, bookings and expenses open without the network, and expenses recorded there are sent once a connection gets through.
 
 Production settings:
 
-- **API secrets** (Secret Manager): `trippr-app-jwt-secret` (generated) and `trippr-falkordb-url` (`redis://<VM internal IP>:6379`).
+- **API secrets** (Secret Manager): `trippr-app-jwt-secret` (generated) and `trippr-falkordb-url` (`redis://<VM internal IP>:6379`); for email reminders, a Postmark server token (mapped into the reminders job as `POSTMARK_SERVER_TOKEN`).
 - **API settings** (repository variables): `AUTH_JWKS_URL` and `AUTH_ISSUER` from Clerk (public values), `DEMO_TRIP_ID=asia-2027`, and `WEB_ORIGIN` and `PUBLIC_WEB_URL` set to the Vercel URL. `AUTH_DEV_LOGIN` must stay off; the API refuses to start with it on in production.
 - **Web** (Vercel environment variables): `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`. `CLERK_SECRET_KEY` is optional; without it Clerk runs client-side only and the Next.js middleware stays off.
 
@@ -279,8 +297,8 @@ Production settings:
 | Separate API or route handlers | Separate Fastify API, as in the spec. |
 | Accounts for friends | Everyone signs in; an invite link adds them with a role. |
 | Library per trip or global | Per trip (`(Activity)-[:FOR]->(Trip)`), so strangers' trips never leak into yours. |
-| Live presence | Built: server-sent events from the API, one Cloud Run instance. |
-| Budget layer | Partial: planned activity cost per route in CAD. |
+| Live presence | Built: server-sent events from the API; one Cloud Run instance by default, more with `LIVE_BUS=redis`. |
+| Budget layer | Built: planned costs per route and per person with a target, and shared expenses with balances and settling up. |
 | Domain | Not chosen. |
 
 ## 90-second demo script

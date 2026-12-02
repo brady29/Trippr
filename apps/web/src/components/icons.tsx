@@ -152,6 +152,13 @@ export const TicketIcon = (p: P) => (
     <path d="M14 7v10" strokeDasharray="2 2.5" />
   </svg>
 );
+export const WalletIcon = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M4 7a2 2 0 0 1 2-2h11v4" />
+    <path d="M4 7v10a2 2 0 0 0 2 2h14V9H6a2 2 0 0 1-2-2z" />
+    <path d="M16 14h.01" />
+  </svg>
+);
 export const CompareIcon = (p: P) => (
   <svg {...base(p)}>
     <rect x="3" y="4" width="7" height="16" rx="1.5" />
