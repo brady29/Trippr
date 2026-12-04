@@ -26,8 +26,13 @@ export interface FlightPriceProvider {
   readonly id: string;
   /** True when the prices are invented (demo mode). The web labels them as sample data. */
   readonly sample: boolean;
-  /** The cheapest price for the date, or null when the provider has none. One call is one request against the budget. */
+  /** The cheapest price for the date, or null when the provider has none. */
   quote(query: FlightQuery): Promise<FlightQuote | null>;
+  /**
+   * Requests actually sent so far, for a provider that answers several days from one request. Without it, each
+   * quote counts as one request against the budget.
+   */
+  requestsMade?(): number;
 }
 
 /** The provider asked us to slow down. The job stops and tries again tomorrow. */

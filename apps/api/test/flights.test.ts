@@ -310,6 +310,28 @@ describe("flight prices: snapshots, history, signal and notices", () => {
     expect(res.points.every((p) => p.snapshotDate !== day(24))).toBe(true);
   });
 
+  it("counts the requests a provider really sent, when it answers several days from one", async () => {
+    clock.today = day(25);
+    const months = new Set<string>();
+    const monthly: FlightPriceProvider = {
+      id: "fixture",
+      sample: false,
+      requestsMade: () => months.size,
+      async quote(q) {
+        months.add(`${q.origin}-${q.destination}-${q.date.slice(0, 7)}`);
+        return { priceCad: 500, airline: "XX", stops: 0 };
+      },
+    };
+    const cfg = config();
+    const flights = createFlightPrices({ config: cfg, repos: createRepositories(h.db), provider: monthly, today: () => clock.today });
+    const r = await runSnapshotJob({ config: cfg, db: h.db, flights, today: clock.today });
+    expect(r.written).toBe(hops.length);
+    expect(r.requests).toBe(months.size);
+    expect(r.requests).toBeLessThan(hops.length * 7);
+    const runs = await h.db.query<{ requests: number }>("MATCH (r:FlightPriceRun {id: $id}) RETURN r.requests AS requests", { id: `fixture:${day(25)}` });
+    expect(Number(runs[0]!.requests)).toBe(months.size);
+  });
+
   it("lets viewers read prices, and keeps strangers and signed-out callers out", async () => {
     clock.today = day(9);
     const leg = hops[0]!.legId;
