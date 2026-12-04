@@ -41,12 +41,12 @@ Why not simply Duffel: its test mode has no real prices, and live mode is built 
 
 ```
 GET https://api.travelpayouts.com/aviasales/v3/prices_for_dates
-    ?origin=YYZ&destination=NRT&departure_at=2027-05-12
+    ?origin=YYZ&destination=NRT&departure_at=2027-05
     &one_way=true&currency=cad&sorting=price&limit=1&unique=false
 X-Access-Token: <TRAVELPAYOUTS_TOKEN>
 ```
 
-One request per departure date, 7 per hop per day with the default window. The adapter keeps to a minimum gap between requests (default 250 ms, well under the 600 a minute limit), stops the run on a 429 and honours a per-day request budget. The response field names used are `data[].price`, `airline`, `transfers`, `departure_at`; the adapter is written to tolerate missing fields, and the **first real run should be checked against a live response** (this spike had no token, so the live API was never called).
+One request per route and month: the adapter asks for the whole month and picks each day of the window out of the answer, so a flight's 7 days usually cost one request (two when the window crosses a month). It first asked for each exact day, but live runs in December 2026 showed that exact-day queries months ahead return no offers while the month query does (see the case study). The adapter keeps to a minimum gap between requests (default 250 ms, well under the 600 a minute limit), stops the run on a 429 and honours a per-day request budget. The response field names used are `data[].price`, `airline`, `transfers`, `departure_at`; an offer without `departure_at` is skipped, since it can't be placed on a day.
 
 ## Settings
 

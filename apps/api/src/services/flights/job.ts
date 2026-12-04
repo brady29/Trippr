@@ -105,11 +105,12 @@ export async function runSnapshotJob({ config, db, flights, today, log, dryRun =
     }
 
     const window: FlightWindowDay[] = [];
-    let made = 0;
+    const sentBefore = provider.requestsMade?.();
+    let calls = 0;
     let stop: SnapshotJobStatus | null = null;
     try {
       for (const date of dates) {
-        made++;
+        calls++;
         const quote = await provider.quote({ origin: hop.origin, destination: hop.destination, date, asOf: today });
         window.push({ date, priceCad: quote?.priceCad ?? null, airline: quote?.airline ?? null, stops: quote?.stops ?? null });
       }
@@ -121,6 +122,7 @@ export async function runSnapshotJob({ config, db, flights, today, log, dryRun =
         log?.warn({ origin: hop.origin, destination: hop.destination, err: error instanceof Error ? error.message : String(error) }, "flight price request failed");
       }
     }
+    const made = sentBefore === undefined ? calls : (provider.requestsMade?.() ?? sentBefore) - sentBefore;
     remaining -= made;
     result.requests += made;
     await repos.flights.addRequests(runId, provider.id, today, made);

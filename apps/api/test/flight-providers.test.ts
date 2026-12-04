@@ -31,7 +31,7 @@ function adapter(respond: (url: URL, init: RequestInit) => Response | Promise<Re
 const query = { origin: "YYZ", destination: "NRT", date: "2027-05-12", asOf: "2027-03-01" };
 
 describe("Travelpayouts adapter", () => {
-  it("asks for one-way prices in CAD for one date, with the token in a header", async () => {
+  it("asks for one-way prices in CAD for the date's month, with the token in a header", async () => {
     const { provider, seen } = adapter(() => json({ success: true, currency: "cad", data: [] }));
     await provider.quote(query);
     const { url, headers } = seen[0]!;
@@ -39,7 +39,7 @@ describe("Travelpayouts adapter", () => {
     expect(Object.fromEntries(url.searchParams)).toMatchObject({
       origin: "YYZ",
       destination: "NRT",
-      departure_at: "2027-05-12",
+      departure_at: "2027-05",
       one_way: "true",
       currency: "cad",
       sorting: "price",
@@ -67,7 +67,8 @@ describe("Travelpayouts adapter", () => {
   });
 
   it("tolerates missing airline and stop fields", async () => {
-    const { provider } = adapter(() => json({ success: true, data: [{ price: 500 }] }));
+    const { provider } = adapter(() => json({ success: true, data: [{ price: 500, departure_at: "2027-05-12T07:00:00Z" }, { price: 100 }] }));
+    // An offer without a date can't be placed on a day, so it is skipped.
     expect(await provider.quote(query)).toEqual({ priceCad: 500, airline: null, stops: null });
   });
 
@@ -94,11 +95,65 @@ describe("Travelpayouts adapter", () => {
   it("keeps a minimum gap between requests", async () => {
     const { provider, sleeps, tick } = adapter(() => json({ success: true, data: [] }), 250);
     await provider.quote(query);
-    await provider.quote(query);
+    await provider.quote({ ...query, date: "2027-06-12" });
     tick(1000);
-    await provider.quote(query);
+    await provider.quote({ ...query, date: "2027-07-12" });
     // The first needs no wait; the second waits out the gap; the third comes late enough.
     expect(sleeps).toEqual([250]);
+  });
+
+  it("answers every day of a month from one request per route", async () => {
+    const { provider, seen } = adapter(() =>
+      json({
+        success: true,
+        currency: "cad",
+        data: [
+          { price: 410, airline: "NH", transfers: 0, departure_at: "2027-05-11T10:00:00+09:00" },
+          { price: 372, airline: "CA", transfers: 0, departure_at: "2027-05-14T09:00:00+09:00" },
+          { price: 390, airline: "MU", transfers: 1, departure_at: "2027-05-14T18:00:00+09:00" },
+        ],
+      }),
+    );
+    const days = ["2027-05-11", "2027-05-12", "2027-05-13", "2027-05-14", "2027-05-15"];
+    const quotes = [];
+    for (const date of days) quotes.push(await provider.quote({ ...query, date }));
+    expect(quotes).toEqual([
+      { priceCad: 410, airline: "NH", stops: 0 },
+      null,
+      null,
+      { priceCad: 372, airline: "CA", stops: 0 },
+      null,
+    ]);
+    expect(seen).toHaveLength(1);
+    expect(provider.requestsMade?.()).toBe(1);
+
+    // Another route, or the next month, is its own request.
+    await provider.quote({ ...query, destination: "HND" });
+    await provider.quote({ ...query, date: "2027-06-01" });
+    expect(seen.map((s) => `${s.url.searchParams.get("destination")} ${s.url.searchParams.get("departure_at")}`)).toEqual([
+      "NRT 2027-05",
+      "HND 2027-05",
+      "NRT 2027-06",
+    ]);
+    expect(provider.requestsMade?.()).toBe(3);
+  });
+
+  it("asks again after an hour, and after a failed request", async () => {
+    let fail = true;
+    const { provider, seen, tick } = adapter(() => {
+      if (fail) {
+        fail = false;
+        return new Response("", { status: 500 });
+      }
+      return json({ success: true, data: [{ price: 300, departure_at: "2027-05-12T08:00:00Z" }] });
+    });
+    await expect(provider.quote(query)).rejects.toThrow(/HTTP 500/);
+    expect(await provider.quote(query)).toMatchObject({ priceCad: 300 });
+    expect(await provider.quote(query)).toMatchObject({ priceCad: 300 });
+    expect(seen).toHaveLength(2);
+    tick(61 * 60 * 1000);
+    await provider.quote(query);
+    expect(seen).toHaveLength(3);
   });
 });
 
