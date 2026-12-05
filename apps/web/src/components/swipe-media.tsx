@@ -19,8 +19,8 @@ const PLAY_RETRIES_MS = [0, 500, 1500];
  * A playing clip takes no pointer events, so swiping works over it. A clip
  * starts by itself, muted: the address asks for it and the player is asked
  * again once it loads. Where the phone still refuses (low power mode, a
- * browser inside another app), the player says it isn't playing, and the
- * middle of the card then lets a tap through to the player's own play button.
+ * browser inside another app), the player says it isn't playing, and a window
+ * in the middle of the card then lets a tap through to the player's own play button.
  * Instagram's player never starts by itself, so it is like that from the start.
  */
 export function SwipeMedia({ items, index, active, onBroken }: { items: MediaItem[]; index: number; active: boolean; onBroken: (i: number) => void }) {
@@ -140,10 +140,13 @@ export function SwipeMedia({ items, index, active, onBroken }: { items: MediaIte
           ) : null}
           {active && playing && stuck ? (
             <>
-              {/* The sides of the card still step through the photos and start a swipe; the middle belongs to the player. */}
-              <div className="absolute inset-y-0 left-0 z-[5] w-1/4" aria-hidden />
-              <div className="absolute inset-y-0 right-0 z-[5] w-1/4" aria-hidden />
-              <span className="pointer-events-none absolute left-1/2 top-[62%] z-[5] -translate-x-1/2 whitespace-nowrap rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white" data-testid="clip-tap-hint">
+              {/* Only a window in the middle, over the player's play button, belongs to the player. Everything around it
+                  is still the card: it steps through the photos and starts a swipe, and a drag there can't scroll the page. */}
+              <div className="absolute inset-x-0 top-0 z-[5] h-[36%]" aria-hidden />
+              <div className="absolute inset-x-0 bottom-0 z-[5] h-[36%]" aria-hidden />
+              <div className="absolute left-0 top-[36%] z-[5] h-[28%] w-[30%]" aria-hidden />
+              <div className="absolute right-0 top-[36%] z-[5] h-[28%] w-[30%]" aria-hidden />
+              <span className="pointer-events-none absolute left-1/2 top-[66%] z-[5] -translate-x-1/2 whitespace-nowrap rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white" data-testid="clip-tap-hint">
                 Tap the video to play it
               </span>
             </>
