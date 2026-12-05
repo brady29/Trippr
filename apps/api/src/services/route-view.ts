@@ -1,5 +1,5 @@
 import type { Leg, Role, RouteSummary, RouteView, StopStay, StopView } from "@trippr/contracts";
-import { computeBudget, effectiveStopCosts, perPersonNightly, runChecks, type RuleLeg, type RuleStop } from "@trippr/rules";
+import { computeBudget, effectiveStopCosts, estimateRoute, perPersonNightly, runChecks, type RuleLeg, type RuleStop } from "@trippr/rules";
 import type { StoredRoute, StoredStop } from "../repositories";
 import type { StoredLeg, StoredStay } from "../repositories/routes";
 
@@ -88,12 +88,13 @@ export function buildRouteView(stored: StoredRoute, role: Role): RouteView {
     stored.trip.travellers ?? 1,
   );
 
+  const homeLegs = stored.homeLegs.map(publicLeg);
   return {
     route: { ...stored.route, tripId: stored.trip.id },
     trip: stored.trip,
     role,
     stops,
-    homeLegs: stored.homeLegs.map(publicLeg),
+    homeLegs,
     checks: {
       level: result.level,
       totalNights: result.schedule.totalNights,
@@ -104,6 +105,7 @@ export function buildRouteView(stored: StoredRoute, role: Role): RouteView {
     },
     plannedCostCad: budget.perPerson.activities,
     budget,
+    estimate: estimateRoute({ trip: stored.trip, stops, homeLegs }),
   };
 }
 
@@ -138,5 +140,6 @@ export function summarize(view: RouteView): RouteSummary {
     checksLevel: view.checks.level,
     cities: view.stops.map((s) => s.city.name),
     perPersonCad: view.budget.perPerson.total,
+    estimatePerPersonCad: view.estimate.perPerson.total,
   };
 }

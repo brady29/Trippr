@@ -1,4 +1,4 @@
-import type { ArriveMode, Budget, Check, CheckLevel, EventCheck, PlaceStatus, VisaRule, VisaSummary, When } from "@trippr/rules";
+import type { ArriveMode, Budget, TripEstimate, Check, CheckLevel, EventCheck, PlaceStatus, VisaRule, VisaSummary, When } from "@trippr/rules";
 import type { BestTime, GoodFor, PriceLevel } from "./catalogue";
 import type { Leg, StopStay } from "./explorer";
 import type { Role } from "./schemas";
@@ -42,6 +42,10 @@ export interface TripRef {
   latestReturn?: string | null;
   /** The group's budget per person in CAD; routes over it get ways back under. */
   budgetPerPerson?: number | null;
+  /** How comfortable the group wants to travel, 1 (cheapest) to 5, for the cost estimate. Unset means 3. */
+  styleStay?: number | null;
+  styleFood?: number | null;
+  styleActivities?: number | null;
 }
 
 export interface TripListItem extends TripRef {
@@ -71,8 +75,10 @@ export interface RouteSummary extends RouteRef {
   returnDate: string;
   checksLevel: CheckLevel;
   cities: string[];
-  /** Estimated cost per person in CAD (stay + travel + planned activities). */
+  /** What is booked or entered so far, per person in CAD (stay + travel + planned activities). */
   perPersonCad: number;
+  /** A rough cost for the whole trip per person in CAD: the known amounts plus a model for the rest. */
+  estimatePerPersonCad: number;
 }
 
 export interface TripDetail {
@@ -271,7 +277,10 @@ export interface RouteView {
   checks: RouteChecks;
   /** Kept for compatibility: the planned-activities part of the budget, per person. */
   plannedCostCad: number;
+  /** What is booked or entered so far: a floor, with gaps counted as zero. */
   budget: Budget;
+  /** A rough cost for the whole trip: the known amounts plus a modelled figure for the rest. */
+  estimate: TripEstimate;
 }
 
 export interface StopLibrary {
@@ -299,6 +308,8 @@ export interface CompareResult {
   /** Planned in A but not in B. */
   activitiesLost: ActivityRef[];
   budget: { a: Budget; b: Budget };
+  /** Each side's whole-trip estimate, at the trip's saved style. */
+  estimate: { a: TripEstimate; b: TripEstimate };
 }
 
 export interface PathLeg {

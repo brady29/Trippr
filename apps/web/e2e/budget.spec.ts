@@ -47,7 +47,7 @@ test("the flow splits the money by kind and by city", async ({ page }) => {
   await page.goto(`/trips/${tripId}/routes/${routeId}`);
   const flow = page.getByTestId("budget-flow");
   await expect(flow.getByTestId("flow-band").first()).toBeVisible();
-  await expect(flow.locator("svg")).toHaveAttribute("aria-label", /Stays .*Getting around/);
+  await expect(flow.locator("svg")).toHaveAttribute("aria-label", /Stays .*Food and drink .*Flights and trains/);
   await flow.getByRole("tab", { name: "All 2" }).click();
   await expect(flow).toContainText("All 2");
 });
@@ -65,4 +65,35 @@ test("a budget target over the plan shows the gap and a fix that keeps every boo
   await fix.click();
   await expect(flow.getByTestId("under-budget")).toContainText("under budget");
   await expect(page.getByTestId("change-bar")).toBeVisible();
+});
+
+test("the estimate covers the whole trip and follows the style sliders", async ({ page }) => {
+  await page.goto(`/trips/${tripId}/routes/${routeId}`);
+  const money = async (id: string) => Number((await page.getByTestId(id).innerText()).replace(/[^\d.]/g, ""));
+  await expect(page.getByTestId("trip-estimate")).toBeVisible();
+  // Food, getting around town and activities are estimated on top of the stays and the flight that were entered.
+  const before = await money("budget-per-person");
+  expect(before).toBeGreaterThan(await money("budget-known"));
+  const food = await money("estimate-food");
+  expect(food).toBeGreaterThan(0);
+  await expect(page.getByTestId("estimate-range")).toContainText("for all 2");
+  await expect(page.getByTestId("style-food-label")).toHaveText("Sit-down meals");
+
+  // Two steps up on food: the label, the food line and the total move at once, and the owner's choice is saved.
+  const saved = page.waitForResponse((r) => r.request().method() === "PATCH" && r.url().includes(`/trips/${tripId}`));
+  const slider = page.getByLabel("What you eat");
+  await slider.focus();
+  await slider.press("ArrowRight");
+  await slider.press("ArrowRight");
+  await expect(page.getByTestId("style-food-label")).toHaveText("Fine dining");
+  await expect.poll(() => money("estimate-food")).toBeGreaterThan(food * 2);
+  expect(await money("budget-per-person")).toBeGreaterThan(before);
+  expect((await saved).ok()).toBeTruthy();
+
+  await page.reload();
+  await expect(page.getByTestId("style-food-label")).toHaveText("Fine dining");
+  // The trip page's route list shows the same estimate, not just what was entered.
+  await page.goto(`/trips/${tripId}`);
+  const listed = Number((await page.getByTestId("route-per-person").first().innerText()).replace(/[^\d.]/g, ""));
+  expect(listed).toBeGreaterThan(before);
 });

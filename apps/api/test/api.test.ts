@@ -510,6 +510,68 @@ describe("budget (stretch)", () => {
     const res = await viewer.api.get<CompareResult>(`/compare?a=${MAIN}&b=${routeId}`);
     expect(res.body.budget.b.perPerson.travel).toBe(900);
     expect(res.body.budget.a.travellers).toBe(6);
+    expect(res.body.estimate.a.perPerson.total).toBeGreaterThan(res.body.budget.a.perPerson.total);
+    expect(res.body.estimate.b.known.travel).toBe(900);
+  });
+});
+
+describe("the whole-trip cost estimate", () => {
+  it("estimates every kind of spending for the seeded route, flights from and to home included", async () => {
+    const view = (await viewer.api.get<RouteView>(`/routes/${MAIN}`)).body;
+    const e = view.estimate;
+    // 40 nights across Japan, China, Hong Kong, Vietnam and Indonesia from Toronto, mid-range: far above the
+    // few planned activities that were the whole "budget" before.
+    expect(e.perPerson.total).toBeGreaterThan(6000);
+    expect(e.perPerson.total).toBeLessThan(14000);
+    for (const k of ["stay", "food", "activities", "local", "travel"] as const) expect(e.perPerson[k], k).toBeGreaterThan(0);
+    expect(e.style).toEqual({ stay: 3, food: 3, activities: 3 });
+    expect(e.notIncluded).toEqual([]);
+    expect(e.homeTravel).toBeGreaterThan(800);
+    expect(e.stops).toHaveLength(view.stops.length);
+    expect(e.low).toBeLessThan(e.perPerson.total);
+    expect(e.high).toBeGreaterThan(e.perPerson.total);
+    expect(e.travellers).toBe(6);
+    expect(e.group.total).toBeCloseTo(e.perPerson.total * 6, 0);
+    expect(e.known.total).toBeCloseTo(view.budget.perPerson.total, 0);
+
+    const trip = (await viewer.api.get<TripDetail>(`/trips/${TRIP}`)).body;
+    expect(trip.routes.find((r) => r.id === MAIN)!.estimatePerPersonCad).toBe(e.perPerson.total);
+  });
+
+  it("lets only the owner save the style, and the estimate follows it", async () => {
+    const before = (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body.estimate;
+    expect((await editor.api.patch(`/trips/${TRIP}`, { styleStay: 5 })).status).toBe(403);
+    for (const bad of [{ styleStay: 0 }, { styleFood: 6 }, { styleActivities: 2.5 }]) {
+      expect((await owner.api.patch(`/trips/${TRIP}`, bad)).status).toBe(400);
+    }
+    const saved = await owner.api.patch<{ styleStay: number; styleFood: number; styleActivities: number }>(`/trips/${TRIP}`, { styleStay: 5, styleFood: 1 });
+    expect(saved.status).toBe(200);
+    expect(saved.body).toMatchObject({ styleStay: 5, styleFood: 1 });
+
+    const view = (await viewer.api.get<RouteView>(`/routes/${MAIN}`)).body;
+    expect(view.trip).toMatchObject({ styleStay: 5, styleFood: 1 });
+    expect(view.estimate.style).toEqual({ stay: 5, food: 1, activities: 3 });
+    expect(view.estimate.perPerson.stay).toBeGreaterThan(before.perPerson.stay * 2);
+    expect(view.estimate.perPerson.food).toBeLessThan(before.perPerson.food);
+    expect(view.estimate.perPerson.activities).toBe(before.perPerson.activities);
+    expect(view.estimate.perPerson.travel).toBe(before.perPerson.travel);
+
+    // Another setting leaves the style alone.
+    await owner.api.patch(`/trips/${TRIP}`, { budgetPerPerson: 9000 });
+    expect((await owner.api.get<RouteView>(`/routes/${MAIN}`)).body.estimate.style).toEqual({ stay: 5, food: 1, activities: 3 });
+    await owner.api.patch(`/trips/${TRIP}`, { styleStay: 3, styleFood: 3, styleActivities: 3, budgetPerPerson: null });
+    expect((await owner.api.get<RouteView>(`/routes/${MAIN}`)).body.estimate.perPerson.total).toBe(before.perPerson.total);
+  });
+
+  it("uses a chosen hotel's price and a ticket's price in place of the model", async () => {
+    const dup = await editor.api.post<RouteView>(`/trips/${TRIP}/routes`, { fromRouteId: MAIN, name: "Estimate test" });
+    const tokyo = dup.body.stops[0]!;
+    const modelled = dup.body.estimate.stops[0]!;
+    expect(modelled).toMatchObject({ stayKnown: false, travelKnown: false });
+    const res = await editor.api.patch<RouteView>(`/stops/${tokyo.id}`, { stayCadPerNight: 60, arriveCostCad: 900, version: dup.body.route.version });
+    expect(res.body.estimate.stops[0]).toMatchObject({ stay: 60 * tokyo.nights, travel: 900, stayKnown: true, travelKnown: true });
+    expect(res.body.estimate.known).toMatchObject({ stay: 60 * tokyo.nights, travel: 900 });
+    expect(res.body.estimate.stops[0]!.food).toBe(modelled.food);
   });
 });
 

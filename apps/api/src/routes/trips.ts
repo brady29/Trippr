@@ -228,6 +228,7 @@ export function tripRoutes(app: FastifyInstance, ctx: AppContext) {
       activitiesGained: [...pb.values()].filter((p) => !pa.has(p.id)),
       activitiesLost: [...pa.values()].filter((p) => !pb.has(p.id)),
       budget: { a: viewA.budget, b: viewB.budget },
+      estimate: { a: viewA.estimate, b: viewB.estimate },
     };
   });
 }

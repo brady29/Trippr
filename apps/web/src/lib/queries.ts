@@ -28,7 +28,7 @@ import type {
   TripListItem,
 } from "@trippr/contracts";
 import { ruleHome, ruleStops } from "@trippr/contracts";
-import { computeBudget, effectiveStopCosts, runChecks } from "@trippr/rules";
+import { computeBudget, effectiveStopCosts, estimateRoute, runChecks } from "@trippr/rules";
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { api, isConflict } from "./api";
 import { useToast } from "@/components/toast";
@@ -205,6 +205,7 @@ export function recompute(view: RouteView, stops: StopView[]): RouteView {
     ...view,
     stops: result.schedule.stops.map(({ stop, arrive, depart }, i) => ({ ...stop.view, order: i, arrive, depart })),
     budget,
+    estimate: estimateRoute({ trip: view.trip, stops, homeLegs: view.homeLegs }),
     plannedCostCad: budget.perPerson.activities,
     checks: {
       level: result.level,
