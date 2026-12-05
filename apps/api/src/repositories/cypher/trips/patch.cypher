@@ -5,7 +5,12 @@ SET t.name = coalesce($name, t.name),
     t.travellers = coalesce($travellers, t.travellers),
     t.latestReturn = CASE WHEN $setLatestReturn THEN $latestReturn ELSE t.latestReturn END,
     t.budgetPerPerson = CASE WHEN $setBudget THEN $budgetPerPerson ELSE t.budgetPerPerson END,
+    t.budgetMode = CASE WHEN $setBudget THEN (CASE WHEN $budgetPerPerson IS NULL THEN null ELSE 'set' END) ELSE t.budgetMode END,
     t.styleStay = coalesce($styleStay, t.styleStay),
     t.styleFood = coalesce($styleFood, t.styleFood),
-    t.styleActivities = coalesce($styleActivities, t.styleActivities)
+    t.styleActivities = coalesce($styleActivities, t.styleActivities),
+    t.styleFlight = coalesce($styleFlight, t.styleFlight),
+    t.homeCityCode = CASE WHEN $setHome THEN $homeCityCode ELSE t.homeCityCode END,
+    t.homeLat = CASE WHEN $setHome THEN $homeLat ELSE t.homeLat END,
+    t.homeLon = CASE WHEN $setHome THEN $homeLon ELSE t.homeLon END
 RETURN t.id AS id

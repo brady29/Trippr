@@ -18,7 +18,25 @@ export function tripsRepository(db: GraphClient) {
     },
 
     /** Returns the trip id and its first (current) route's id. */
-    async create(userId: string, input: { name: string; startDate: string; homeCity?: string; travellers?: number; latestReturn?: string | null }) {
+    async create(
+      userId: string,
+      input: {
+        name: string;
+        startDate: string;
+        homeCity?: string;
+        travellers?: number;
+        latestReturn?: string | null;
+        home?: { code: string; lat: number; lon: number } | null;
+        styleStay?: number;
+        styleFood?: number;
+        styleActivities?: number;
+        styleFlight?: number;
+        budgetPerPerson?: number | null;
+        budgetMode?: "set" | "flexible" | "unknown" | null;
+        /** The quiz answers as JSON, when the trip was made with them. */
+        setupAnswers?: string | null;
+      },
+    ) {
       const id = newId("trip");
       const routeId = newId("rt");
       await db.query(q("trips/create"), {
@@ -30,6 +48,16 @@ export function tripsRepository(db: GraphClient) {
         homeCity: input.homeCity ?? null,
         travellers: input.travellers ?? 1,
         latestReturn: input.latestReturn ?? null,
+        homeCityCode: input.home?.code ?? null,
+        homeLat: input.home?.lat ?? null,
+        homeLon: input.home?.lon ?? null,
+        styleStay: input.styleStay ?? null,
+        styleFood: input.styleFood ?? null,
+        styleActivities: input.styleActivities ?? null,
+        styleFlight: input.styleFlight ?? null,
+        budgetPerPerson: input.budgetPerPerson ?? null,
+        budgetMode: input.budgetMode ?? null,
+        setupAnswers: input.setupAnswers ?? null,
         now: nowIso(),
       });
       return { id, routeId };
@@ -40,8 +68,23 @@ export function tripsRepository(db: GraphClient) {
       return row?.trip ?? null;
     },
 
-    /** latestReturn: undefined leaves it, null clears it. */
-    async patch(tripId: string, input: { name?: string; startDate?: string; homeCity?: string; travellers?: number; latestReturn?: string | null; budgetPerPerson?: number | null; styleStay?: number; styleFood?: number; styleActivities?: number }) {
+    /** latestReturn, budgetPerPerson and home: undefined leaves them, null clears them. */
+    async patch(
+      tripId: string,
+      input: {
+        name?: string;
+        startDate?: string;
+        homeCity?: string;
+        travellers?: number;
+        latestReturn?: string | null;
+        budgetPerPerson?: number | null;
+        styleStay?: number;
+        styleFood?: number;
+        styleActivities?: number;
+        styleFlight?: number;
+        home?: { code: string; lat: number; lon: number } | null;
+      },
+    ) {
       await db.query(q("trips/patch"), {
         tripId,
         name: input.name ?? null,
@@ -55,6 +98,11 @@ export function tripsRepository(db: GraphClient) {
         styleStay: input.styleStay ?? null,
         styleFood: input.styleFood ?? null,
         styleActivities: input.styleActivities ?? null,
+        styleFlight: input.styleFlight ?? null,
+        setHome: input.home !== undefined,
+        homeCityCode: input.home?.code ?? null,
+        homeLat: input.home?.lat ?? null,
+        homeLon: input.home?.lon ?? null,
       });
     },
 

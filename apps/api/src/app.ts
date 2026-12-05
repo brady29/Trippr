@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import cors from "@fastify/cors";
 import Fastify, { type FastifyBaseLogger, type FastifyInstance, type FastifyRequest, type InjectOptions } from "fastify";
 import { ZodError, type ZodTypeAny, type z } from "zod";
@@ -44,6 +45,11 @@ import { createGuards, type Guards } from "./services/guards";
 import { createFlightPrices, type FlightPrices, type FlightPricesOptions } from "./services/flights/service";
 import { createFx, type Fx } from "./services/fx/service";
 import { createIdeas, type Ideas } from "./services/ideas/service";
+import { createAnthropicPlannerModel, createClaudePlanner, createVertexPlannerModel, type PlannerModel } from "./services/setup/claude-planner";
+import { createRulesPlanner } from "./services/setup/rules-planner";
+import { createTripSetup, type TripSetup } from "./services/setup/service";
+import { loadKnownAreas } from "./services/setup/tools";
+import type { Planner } from "./services/setup/types";
 import { createMedia, type Media } from "./services/media/service";
 
 declare module "fastify" {
@@ -70,6 +76,8 @@ export interface AppContext {
   media: Media;
   /** Ideas looked up on Wikidata for cities the catalogue doesn't cover. */
   ideas: Ideas;
+  /** Trip setup: plans a new trip from its quiz answers (Claude on Vertex AI, the Anthropic API, or rules). */
+  setup: TripSetup;
   live: LiveHub;
   /** Tell everyone viewing the trip that `by` just changed something. */
   notify(tripId: string, change: LiveChange, by: string): void;
@@ -119,6 +127,22 @@ export interface BuildOptions {
   mediaFetch?: typeof fetch;
   /** Overrides how city ideas are fetched from Wikidata (tests); fetched only when IDEAS is on. */
   ideasFetch?: typeof fetch;
+  /** Overrides trip setup's model (tests use a scripted fake); null means the rules planner only. */
+  plannerModel?: PlannerModel | null;
+}
+
+/** The trip setup planner the settings ask for; null means the rules planner alone. */
+export function choosePlanner(config: Config, override?: PlannerModel | null): Planner | null {
+  if (override !== undefined) return override ? createClaudePlanner(override) : null;
+  const project = config.VERTEX_PROJECT_ID ?? config.GOOGLE_CLOUD_PROJECT;
+  const provider = config.PLANNER_PROVIDER ?? (project ? "vertex" : config.ANTHROPIC_API_KEY ? "anthropic" : "rules");
+  if (provider === "vertex" && project) {
+    return createClaudePlanner(createVertexPlannerModel({ projectId: project, region: config.VERTEX_REGION, model: config.PLANNER_MODEL }));
+  }
+  if (provider === "anthropic" && config.ANTHROPIC_API_KEY) {
+    return createClaudePlanner(createAnthropicPlannerModel({ apiKey: config.ANTHROPIC_API_KEY, model: config.PLANNER_MODEL }));
+  }
+  return null;
 }
 
 export async function buildApp({
@@ -139,6 +163,7 @@ export async function buildApp({
   fxFetch,
   mediaFetch,
   ideasFetch,
+  plannerModel,
 }: BuildOptions): Promise<FastifyInstance> {
   preloadQueries(db.dialect);
   const app = Fastify({
@@ -227,6 +252,7 @@ export async function buildApp({
     inboxReader: reader,
     placeLookup: lookup,
     inbox: undefined as unknown as Inbox,
+    setup: undefined as unknown as TripSetup,
     places: createPlaces({
       repos,
       geocoder: geocoder ?? (config.GEOCODER === "nominatim" ? createNominatim({ userAgent: config.GEOCODER_USER_AGENT }) : noGeocoder),
@@ -271,6 +297,18 @@ export async function buildApp({
   };
 
   ctx.inbox = createInbox(ctx);
+  const knownAreas = loadKnownAreas(config.SEED_DIR ?? fileURLToPath(new URL("../../../seed", import.meta.url)));
+  ctx.setup = createTripSetup({
+    db,
+    repos,
+    planner: choosePlanner(config, plannerModel),
+    rules: createRulesPlanner(knownAreas),
+    knownAreas,
+    ensureIdeas: (tripId, codes) => ctx.ideas.ensure(tripId, codes),
+    notify: (tripId, kind, by) => live.publish(tripId, { kind }, by),
+    log: app.log,
+    plannerTimeoutMs: config.PLANNER_TIMEOUT_MS,
+  });
   const telegram =
     config.TELEGRAM_BOT_TOKEN && config.TELEGRAM_WEBHOOK_SECRET
       ? createTelegramBot(ctx, telegramApi ?? createTelegramApi(config.TELEGRAM_BOT_TOKEN, config.TELEGRAM_API_BASE))

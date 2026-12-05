@@ -79,6 +79,21 @@ const envSchema = z.object({
   /** Trip assistant kill switch. Unset: on when ANTHROPIC_API_KEY is set. */
   ASSISTANT_ENABLED: optional(z.enum(["true", "false", "1", "0"]).transform((v) => v === "true" || v === "1")),
   ASSISTANT_MODEL: z.string().default("claude-opus-5-5"),
+
+  /**
+   * Trip setup planner, which reads the new-trip quiz and drafts the route, stays, ideas and flight estimates.
+   * vertex: Claude on Google Cloud Vertex AI with the service account's credentials (needs VERTEX_PROJECT_ID, or
+   * GOOGLE_CLOUD_PROJECT). anthropic: Claude through the Anthropic API (needs ANTHROPIC_API_KEY). rules: no model.
+   * Unset: vertex when a project is set, else anthropic when a key is set, else rules.
+   */
+  PLANNER_PROVIDER: optional(z.enum(["vertex", "anthropic", "rules"])),
+  PLANNER_MODEL: z.string().default("claude-opus-5-5"),
+  VERTEX_PROJECT_ID: optional(z.string()),
+  GOOGLE_CLOUD_PROJECT: optional(z.string()),
+  /** Vertex AI region for Claude: "global" (recommended), "us" or "eu". */
+  VERTEX_REGION: z.string().default("global"),
+  /** How long the planner may take before the rules take over, in milliseconds. */
+  PLANNER_TIMEOUT_MS: z.coerce.number().int().min(5_000).default(150_000),
   /** Questions each member can ask per day (UTC), across trips. */
   ASSISTANT_DAILY_LIMIT: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(0).default(30)),
 

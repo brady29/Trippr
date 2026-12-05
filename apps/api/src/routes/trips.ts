@@ -4,6 +4,7 @@ import {
   createRouteBody,
   createTripBody,
   hasRole,
+  tripSetupBody,
   patchTripBody,
   roleSchema,
   type CompareResult,
@@ -16,7 +17,7 @@ import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";
 import { badRequest, inviteExpired, notFound } from "../errors";
-import { draftRoute } from "@trippr/rules";
+import { budgetPerPerson, draftRoute } from "@trippr/rules";
 import { newId, newToken } from "../ids";
 import { buildRouteView, summarize } from "../services/route-view";
 
@@ -36,7 +37,9 @@ export function tripRoutes(app: FastifyInstance, ctx: AppContext) {
   /**
    * A new trip. With must-dos (fixed-date things in cities), the first route is
    * drafted around them: one stop per city in date order, each must-do added to
-   * its city's ideas and planned at that stop.
+   * its city's ideas and planned at that stop. With the setup quiz and `plan` on,
+   * nothing is drafted here: POST /trips/:id/setup plans the whole route, must-dos
+   * included.
    */
   app.post("/trips", async (req, reply) => {
     const user = ctx.user(req);
@@ -44,7 +47,22 @@ export function tripRoutes(app: FastifyInstance, ctx: AppContext) {
     const mustDos = body.mustDos ?? [];
     const unknown = (await Promise.all(mustDos.map(async (m) => ((await repos.cities.get(m.cityCode)) ? null : m.cityCode)))).filter(Boolean);
     if (unknown.length) throw badRequest(`Unknown city ${unknown.join(", ")}`);
-    const { id, routeId } = await repos.trips.create(user.id, body);
+    const homeCity = body.homeCityCode ? await repos.cities.get(body.homeCityCode) : null;
+    if (body.homeCityCode && !homeCity) throw badRequest(`Unknown city ${body.homeCityCode}`);
+    const setup = body.setup ?? null;
+    const travellers = body.travellers ?? 1;
+    const { id, routeId } = await repos.trips.create(user.id, {
+      ...body,
+      homeCity: body.homeCity ?? homeCity?.name,
+      home: homeCity ? { code: homeCity.code, lat: homeCity.lat, lon: homeCity.lon } : null,
+      budgetPerPerson: setup ? budgetPerPerson(setup.budget, travellers) : null,
+      budgetMode: setup ? setup.budget.mode : null,
+      setupAnswers: setup ? JSON.stringify({ ...setup, mustDos }) : null,
+    });
+    if (setup?.plan) {
+      reply.status(201);
+      return { id, routeId, missed: [], setup: "ready" as const };
+    }
     const draft = draftRoute(body.startDate, mustDos, body.latestReturn ?? null);
     let version = 0;
     const stopIds: string[] = [];
@@ -74,6 +92,38 @@ export function tripRoutes(app: FastifyInstance, ctx: AppContext) {
     return { id, routeId, missed: draft.missed };
   });
 
+  /** Trip setup's answers, progress and last result. Poll it while POST /trips/:id/setup runs. */
+  app.get("/trips/:id/setup", async (req) => {
+    const user = ctx.user(req);
+    const { id } = ctx.parse(idParams, req.params);
+    await guards.trip(user, id, "viewer");
+    return ctx.setup.status(id);
+  });
+
+  /**
+   * Plans the trip from its quiz: a route with nights, neighbourhoods to stay in, ideas to swipe on, flight
+   * estimates and a budget check. The owner can send new answers to plan again (a second plan goes on a new route).
+   */
+  app.post("/trips/:id/setup", async (req) => {
+    const user = ctx.user(req);
+    const { id } = ctx.parse(idParams, req.params);
+    await guards.trip(user, id, "owner");
+    const body = ctx.parse(z.object({ answers: tripSetupBody.optional() }), req.body);
+    if (body.answers) {
+      const stored = await repos.setup.get(id);
+      const previous = stored?.answers ? (JSON.parse(stored.answers) as { mustDos?: unknown[] }) : {};
+      await repos.setup.save(id, { state: "ready", answers: JSON.stringify({ ...body.answers, mustDos: previous.mustDos ?? [] }) });
+    }
+    return ctx.setup.run(id, user.id);
+  });
+
+  /** Countries by name, for the trip setup "where" box. */
+  app.get("/countries", async (req) => {
+    ctx.user(req);
+    const { q } = ctx.parse(z.object({ q: z.string().max(60).default("") }), req.query);
+    return repos.setup.countries(q);
+  });
+
   /** Trip, members and routes with summary stats (and a checks level for the badge). */
   app.get("/trips/:id", async (req): Promise<TripDetail> => {
     const user = ctx.user(req);
@@ -94,7 +144,16 @@ export function tripRoutes(app: FastifyInstance, ctx: AppContext) {
     const user = ctx.user(req);
     const { id } = ctx.parse(idParams, req.params);
     await guards.trip(user, id, "owner");
-    await repos.trips.patch(id, ctx.parse(patchTripBody, req.body));
+    const { homeCityCode, ...patch } = ctx.parse(patchTripBody, req.body);
+    let home: { code: string; lat: number; lon: number } | null | undefined = undefined;
+    if (homeCityCode === null) home = null;
+    else if (homeCityCode) {
+      const city = await repos.cities.get(homeCityCode);
+      if (!city) throw badRequest(`Unknown city ${homeCityCode}`);
+      home = { code: city.code, lat: city.lat, lon: city.lon };
+      if (!patch.homeCity) patch.homeCity = city.name;
+    }
+    await repos.trips.patch(id, { ...patch, home });
     ctx.notify(id, { kind: "trip" }, user.id);
     return repos.trips.get(id);
   });
