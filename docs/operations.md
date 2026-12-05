@@ -224,6 +224,23 @@ each, the next time somebody sees them; nothing else about them is looked up aga
 **How many cards have photos.** The Data page (`/data`) shows, of the ideas looked up so far, how many have a photo or
 clip, and how many have a Flickr photo (`GET /data/media`, counts only).
 
+### What a stop's dates are usually like (climate)
+
+Each stop in the route editor says what its dates are usually like in that city: "23° / 15° · rain 2 of 5 days", with
+"hot" (usual highs of 32° or more), "cold" (5° or less) and "rainy season" (rain on about half the days or more)
+flagged.
+
+- **Where it comes from.** [Open-Meteo](https://open-meteo.com)'s historical weather API
+  (`archive-api.open-meteo.com`, ERA5 reanalysis, CC BY 4.0): no key, free for non-commercial use (10,000 calls a
+  day when this was written). The API asks for ten years of daily highs, lows and rain (2016 to 2025) at the city's
+  pin and averages them by month (`packages/rules/src/climate.ts`); a stay across two months is blended day by day.
+- **Once per city.** The twelve months are kept in the graph (`ClimateCache`) and never asked for again unless the
+  city's pin moves. A route's cities are looked up three at a time within eight seconds; the rest arrive when the
+  page asks again a few seconds later.
+- **How good it is.** Reanalysis is a model of past weather on a grid of about 10 km, not a station: rainy days run a
+  little high in cities (Tokyo in May: 12 against the station's 10 or 11). It says nothing about typhoons.
+- **Turning it off.** `CLIMATE=off` (the default when `NODE_ENV=test`); stops then show nothing new.
+
 ### Turning on YouTube clips
 
 YouTube's search needs a key. The free quota is 10,000 units a day and each search costs 100, so about 100 new

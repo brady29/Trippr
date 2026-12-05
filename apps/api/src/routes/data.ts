@@ -9,6 +9,7 @@ const NOTES = [
   "Nothing is scraped: places come from open datasets and official downloads.",
   "Places from OpenStreetMap, when loaded, are ODbL-licensed: the data stays traceable to its source records here, and Trippr does not publish the catalogue as a dataset.",
   "Text from Wikivoyage is CC BY-SA 4.0 and keeps its attribution; AI-written summaries are marked as such.",
+  "The usual weather shown on a route's stops is an average of 2016 to 2025 daily records from Open-Meteo (ERA5 reanalysis), CC BY 4.0.",
 ];
 
 export function dataRoutes(app: FastifyInstance, ctx: AppContext) {

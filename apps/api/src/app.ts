@@ -34,6 +34,7 @@ import { basicReader, createClaudeReader, type InboxReader } from "./services/in
 import { createClaudeLookup, type PlaceLookup } from "./services/inbox/lookup";
 import { metaRoutes } from "./routes/meta";
 import { routeRoutes } from "./routes/routes";
+import { climateRoutes } from "./routes/climate";
 import { mediaRoutes } from "./routes/media";
 import { recommendRoutes } from "./routes/recommend";
 import { reminderRoutes } from "./routes/reminders";
@@ -44,6 +45,7 @@ import { createGuards, type Guards } from "./services/guards";
 import { createFlightPrices, type FlightPrices, type FlightPricesOptions } from "./services/flights/service";
 import { createFx, type Fx } from "./services/fx/service";
 import { createIdeas, type Ideas } from "./services/ideas/service";
+import { createClimate, type Climate } from "./services/climate/service";
 import { createOpenverse } from "./services/media/openverse";
 import { createMedia, type Media } from "./services/media/service";
 
@@ -69,6 +71,8 @@ export interface AppContext {
   fx: Fx;
   /** Photos and clips for swipe cards (Wikimedia Commons, and clips the group shared). */
   media: Media;
+  /** What each month is usually like in a city (Open-Meteo's weather archive, looked up once per city). */
+  climate: Climate;
   /** Ideas looked up on Wikidata for cities the catalogue doesn't cover. */
   ideas: Ideas;
   live: LiveHub;
@@ -118,6 +122,8 @@ export interface BuildOptions {
   fxFetch?: typeof fetch;
   /** Overrides how card photos are fetched (tests); they're fetched only when MEDIA is on. */
   mediaFetch?: typeof fetch;
+  /** A fake fetch for the weather archive; used only with CLIMATE=on. */
+  climateFetch?: typeof fetch;
   /** Overrides how city ideas are fetched from Wikidata (tests); fetched only when IDEAS is on. */
   ideasFetch?: typeof fetch;
 }
@@ -139,6 +145,7 @@ export async function buildApp({
   rateLimitClock,
   fxFetch,
   mediaFetch,
+  climateFetch,
   ideasFetch,
 }: BuildOptions): Promise<FastifyInstance> {
   preloadQueries(db.dialect);
@@ -252,6 +259,12 @@ export async function buildApp({
           : null,
       log: app.log,
     }),
+    climate: createClimate({
+      repos,
+      enabled: (config.CLIMATE ?? (config.NODE_ENV === "test" ? "off" : "on")) === "on",
+      source: { fetchImpl: climateFetch ?? fetch, userAgent: config.GEOCODER_USER_AGENT },
+      log: app.log,
+    }),
     ideas: createIdeas({
       repos,
       enabled: (config.IDEAS ?? (config.NODE_ENV === "test" ? "off" : "on")) === "on",
@@ -317,6 +330,7 @@ export async function buildApp({
     reminderRoutes(scope, ctx);
     todoRoutes(scope, ctx);
     mediaRoutes(scope, ctx);
+    climateRoutes(scope, ctx);
     inboxRoutes(scope, ctx);
     telegramRoutes(scope, ctx, telegram);
     explorerRoutes(scope, ctx);

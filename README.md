@@ -49,7 +49,7 @@ Version one plans the Asia 2027 graduation trip: 11 stops, 40 nights, 5 to 6 tra
 |---|---|---|
 | 1 | Sign-in, invite links, owner / editor / viewer roles | Trip home → Invite friends |
 | 2 | Trips and tagged routes: create, duplicate, rename, tag, mark as current | Trip home |
-| 3 | Route editor: drag to reorder, inline nights / travel mode / notes, dates recomputed from the trip start; each stop suggests the ideas the group said yes to in Trippr Taste, one tap to plan (nothing is planned by itself) | `/trips/:id/routes/:routeId` (old `/routes/:id` links redirect) |
+| 3 | Route editor: drag to reorder, inline nights / travel mode / notes, dates recomputed from the trip start; each stop suggests the ideas the group said yes to in Trippr Taste, one tap to plan (nothing is planned by itself), and says what its dates are usually like there (highs, lows and rainy days from ten years of Open-Meteo records, with hot, cold and rainy times of year flagged) | `/trips/:id/routes/:routeId` (old `/routes/:id` links redirect) |
 | 4 | Shared activity library per city, with planned toggles | Activity drawer, Activities page |
 | 5 | Map (solid lines for trains, dashed arcs for flights) and a timeline sized by nights | Route editor |
 | 6 | Checks: China visa-free days per entry against 30, number of entries, policy end date, fixed-date events, return date | Route editor |

@@ -26,6 +26,7 @@ import type {
   StopView,
   TripDetail,
   TripListItem,
+  ClimateResponse,
 } from "@trippr/contracts";
 import { ruleHome, ruleStops } from "@trippr/contracts";
 import { computeBudget, effectiveStopCosts, estimateRoute, runChecks } from "@trippr/rules";
@@ -63,6 +64,20 @@ export const useTrip = (id: string) => {
 export const useRoute = (id: string) => {
   const ready = useReady();
   return useQuery({ queryKey: keys.route(id), queryFn: () => api<RouteView>(`/routes/${id}`), enabled: ready && Boolean(id) });
+};
+
+/** What each month is usually like in the cities given (a route's stops). The averages don't change, so they are kept all day. */
+export const useClimate = (cityCodes: readonly string[]) => {
+  const ready = useReady();
+  const codes = [...new Set(cityCodes)].sort();
+  return useQuery({
+    queryKey: ["climate", codes.join(",")],
+    queryFn: () => api<ClimateResponse>(`/climate?cities=${codes.map(encodeURIComponent).join(",")}`),
+    enabled: ready && codes.length > 0,
+    staleTime: 24 * 60 * 60 * 1000,
+    // A city still being looked up arrives on the next ask.
+    refetchInterval: (q) => (q.state.data && codes.some((c) => !q.state.data!.items[c]) && q.state.dataUpdateCount < 4 ? 6000 : false),
+  });
 };
 
 export const useRouteLibrary = (routeId: string, enabled = true) => {

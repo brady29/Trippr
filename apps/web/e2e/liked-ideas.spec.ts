@@ -66,3 +66,31 @@ test("ideas the group said yes to are suggested on the stop, and one tap plans o
   await page.reload();
   await expect(page.locator('[data-testid="stop-card"][data-city="TYO"]').first().getByTestId("liked-idea")).toHaveText([/Liked rooftop view/]);
 });
+
+test("a stop says what its dates are usually like there, and flags a hot, rainy time of year", async ({ page }) => {
+  // The weather archive is never called in tests: the API's answer is stood in for here.
+  const month = (m: number, highC: number, lowC: number, rainDays: number) => ({ month: m, highC, lowC, rainMm: rainDays * 10, rainDays });
+  let hot = false;
+  await page.route(`${E2E_API_URL}/climate?*`, (route) =>
+    route.fulfill({
+      json: {
+        items: { TYO: Array.from({ length: 12 }, (_, i) => (hot ? month(i + 1, 33.2, 26.1, 18) : month(i + 1, 17.4, 9.2, 6))) },
+        source: "Averages for 2016 to 2025 from Open-Meteo (ERA5 reanalysis), CC BY 4.0",
+      },
+    }),
+  );
+  await page.goto(`/trips/${tripId}/routes/${routeId}`);
+  const tokyo = page.locator('[data-testid="stop-card"][data-city="TYO"]').first();
+  const climate = tokyo.getByTestId("stop-climate");
+  // Nov 1 to Nov 5: five days, about one of them wet.
+  await expect(climate).toContainText("17° / 9° · rain 1 of 5 days");
+  await expect(climate).toContainText("Usually about 17° by day and 9° at night in November, with rain on about 1 of your 5 days.");
+  await expect(climate).toHaveAttribute("title", /Open-Meteo/);
+  await expect(climate).not.toHaveAttribute("data-feel", /.+/);
+
+  hot = true;
+  await page.reload();
+  const again = page.locator('[data-testid="stop-card"][data-city="TYO"]').first().getByTestId("stop-climate");
+  await expect(again).toContainText("33° / 26° · rain 3 of 5 days · hot · rainy season");
+  await expect(again).toHaveAttribute("data-feel", "hot");
+});

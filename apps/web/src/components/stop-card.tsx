@@ -3,7 +3,7 @@
 import type React from "react";
 
 import type { StopView } from "@trippr/contracts";
-import { ARRIVE_MODES, dayDate, isFixedDate, whenLabel, type AnchorState, type ArriveMode, type Pace, type StopLock } from "@trippr/rules";
+import { ARRIVE_MODES, dayDate, isFixedDate, stayClimateChip, stayClimateText, whenLabel, type AnchorState, type ArriveMode, type Pace, type StayClimate, type StopLock } from "@trippr/rules";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { useEffect, useState } from "react";
@@ -175,6 +175,8 @@ export function StopCard({
   canEdit,
   libraryCount,
   liked,
+  climate,
+  climateSource,
   actions,
   getHere,
   stay,
@@ -193,6 +195,10 @@ export function StopCard({
   libraryCount?: number;
   /** Ideas in this city the group said yes to in Trippr Taste and hasn't planned here: suggested, one tap to plan. */
   liked?: { top: LikedIdea[]; more: number };
+  /** What the stop's dates are usually like there, from the city's monthly averages. */
+  climate?: StayClimate | null;
+  /** Where those averages come from, said with them. */
+  climateSource?: string;
   actions: StopCardActions;
   /** Tickets and travel options, given the travel-mode row to show at their head. */
   getHere?: (lead: React.ReactNode) => React.ReactNode;
@@ -403,8 +409,30 @@ export function StopCard({
 
       <div className="flex min-w-0 flex-col gap-3.5 p-3 sm:p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="font-mono text-sm font-medium" data-testid="stop-dates">
-            {dayDate(stop.arrive)} <span className="text-ink-faint">→</span> {dayDate(stop.depart)}
+          <div className="min-w-0">
+            <div className="font-mono text-sm font-medium" data-testid="stop-dates">
+              {dayDate(stop.arrive)} <span className="text-ink-faint">→</span> {dayDate(stop.depart)}
+            </div>
+            {climate ? (
+              <div
+                className={`mt-0.5 text-xs ${climate.feel === "hot" || climate.wet ? "text-warn" : climate.feel === "cold" ? "text-sky" : "text-ink-soft"}`}
+                title={`${stayClimateText(climate)}${climateSource ? ` ${climateSource}.` : ""}`}
+                data-testid="stop-climate"
+                data-feel={climate.feel ?? undefined}
+                data-wet={climate.wet || undefined}
+              >
+                <span aria-hidden>
+                  {stayClimateChip(climate)}
+                  {climate.feel === "hot" ? " · hot" : climate.feel === "cold" ? " · cold" : ""}
+                  {climate.wet ? " · rainy season" : ""}
+                </span>
+                <span className="sr-only">
+                  {stayClimateText(climate)}
+                  {climate.feel === "hot" ? " Hot." : climate.feel === "cold" ? " Cold." : ""}
+                  {climate.wet ? " A rainy time of year." : ""}
+                </span>
+              </div>
+            ) : null}
           </div>
           {stepper}
         </div>

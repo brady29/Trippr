@@ -25,6 +25,7 @@ export * from "./flow";
 export * from "./ledger";
 export * from "./reminders";
 export * from "./todos";
+export * from "./climate";
 export * from "./media";
 export * from "./city-codes";
 export * from "./price-levels";
