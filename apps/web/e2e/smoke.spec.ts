@@ -177,6 +177,9 @@ test("To book lists what is still to book on the route, and Booked what is booke
   await expect(page.getByLabel("Route")).toBeVisible();
   await expect(page.getByTestId("to-book")).toBeVisible();
   await expect(page.getByTestId("to-book").locator('a[data-provider="booking"]').first()).toHaveAttribute("href", /booking\.com\/searchresults/);
+  // Agoda and Trip.com are offered too, for cities whose number on those sites is known.
+  await expect(page.getByTestId("to-book").locator('a[data-provider="agoda"]').first()).toHaveAttribute("href", /agoda\.com\/search\?city=\d+&checkIn=\d{4}-\d{2}-\d{2}&los=\d+&rooms=3&adults=6&currency=CAD/);
+  await expect(page.getByTestId("to-book").locator('a[data-provider="tripcom-hotels"]').first()).toHaveAttribute("href", /trip\.com\/hotels\/list\?city=\d+&cityName=/);
   await page.getByLabel("Route").selectOption("route-with-shanghai");
   await expect(page).toHaveURL(/route=route-with-shanghai/);
 });

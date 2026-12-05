@@ -39,6 +39,32 @@ describe("booking links", () => {
     expect(hotelLinks(TYO, null, null, 5, 2)[0]!.url).toContain("no_rooms=2");
   });
 
+  it("adds Agoda and Trip.com where the site's number for the city is known", () => {
+    const links = hotelLinks(TYO, "2027-05-10", "2027-05-14", 6);
+    expect(links.map((l) => [l.provider, l.label])).toEqual([
+      ["booking", "Booking.com"],
+      ["agoda", "Agoda"],
+      ["tripcom-hotels", "Trip.com"],
+    ]);
+    // Agoda: its number for Tokyo, the first night and the number of nights.
+    expect(links[1]!.url).toBe("https://www.agoda.com/search?city=5085&checkIn=2027-05-10&los=4&rooms=3&adults=6&currency=CAD");
+    // Trip.com: its number for Tokyo, and dates with slashes.
+    expect(links[2]!.url).toBe("https://www.trip.com/hotels/list?city=228&cityName=Tokyo&checkin=2027%2F05%2F10&checkout=2027%2F05%2F14&adult=6&crn=3&curr=CAD&locale=en-US");
+    // Without dates the searches still open on the city.
+    const undated = hotelLinks(TYO, null, null, 2);
+    expect(undated[1]!.url).toBe("https://www.agoda.com/search?city=5085&rooms=1&adults=2&currency=CAD");
+    expect(undated[2]!.url).toBe("https://www.trip.com/hotels/list?city=228&cityName=Tokyo&adult=2&crn=1&curr=CAD&locale=en-US");
+  });
+
+  it("links only the sites that have a number for the city", () => {
+    // Kyoto is on Agoda's list but not among the cities Trip.com's pages name.
+    expect(hotelLinks({ code: "UKY", name: "Kyoto", countryIso: "JP" }, "2027-05-10", "2027-05-12", 2).map((l) => l.provider)).toEqual(["booking", "agoda"]);
+    // A town neither site was matched for, and a city from the world list, get Booking.com alone.
+    expect(hotelLinks({ code: "USU", name: "Coron", countryIso: "PH" }, null, null, 2).map((l) => l.provider)).toEqual(["booking"]);
+    expect(hotelLinks({ code: "lisbon-pt", name: "Lisbon", countryIso: "PT" }, null, null, 2).map((l) => l.provider)).toEqual(["booking"]);
+    for (const l of hotelLinks(TYO, "2027-05-10", "2027-05-14", 6)) expect(l.url).not.toMatch(/aid=|cid=|affiliate|utm_|ref=|Allianceid|SID=/i);
+  });
+
   it("searches activities by name and city", () => {
     expect(activityLinks(TYO, "Shibuya Sky")[0]!.url).toBe("https://www.klook.com/en-CA/search/result/?query=Shibuya%20Sky%20Tokyo");
   });

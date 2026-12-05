@@ -4,7 +4,10 @@
  * it only builds URLs whose query formats were checked by hand.
  */
 
-export type BookingProvider = "tripcom" | "google-flights" | "booking" | "airbnb" | "12go" | "klook" | "tripcom-trains" | "smartex" | "korail";
+import { daysBetween } from "./dates";
+import { HOTEL_SITE_CITY } from "./hotel-site-cities";
+
+export type BookingProvider = "tripcom" | "google-flights" | "booking" | "agoda" | "tripcom-hotels" | "airbnb" | "12go" | "klook" | "tripcom-trains" | "smartex" | "korail";
 
 export interface BookingLink {
   provider: BookingProvider;
@@ -120,6 +123,11 @@ export function travelLinks(mode: LinkMode, from: LinkCity, to: LinkCity, date: 
   return groundLinks(mode, from, to, date, travellers);
 }
 
+/**
+ * Hotel searches for a stop: Booking.com everywhere, and Agoda and Trip.com (both stronger in Asia) for the cities
+ * whose number on those sites is known (hotel-site-cities.ts). Booking.com takes the city's name; the other two only
+ * take their own number for the city. Formats checked against the live pages on 2026-12-05.
+ */
 export function hotelLinks(
   city: LinkCity,
   checkIn: string | null | undefined,
@@ -129,20 +137,49 @@ export function hotelLinks(
 ): BookingLink[] {
   const n = people(travellers);
   const r = Math.min(Math.max(rooms ?? Math.ceil(n / 2), 1), n);
-  return [
+  const from = day(checkIn);
+  const to = day(checkOut);
+  const nights = from && to ? daysBetween(from, to) : 0;
+  const links: BookingLink[] = [
     {
       provider: "booking",
       label: "Booking.com",
       url: `https://www.booking.com/searchresults.html?${qs({
         ss: `${city.name}`,
-        checkin: day(checkIn),
-        checkout: day(checkOut),
+        checkin: from,
+        checkout: to,
         group_adults: n,
         no_rooms: r,
         selected_currency: "CAD",
       })}`,
     },
   ];
+  const site = HOTEL_SITE_CITY[city.code.toUpperCase()];
+  if (site?.agoda) {
+    // Agoda takes the first night and how many nights, not a check-out date.
+    links.push({
+      provider: "agoda",
+      label: "Agoda",
+      url: `https://www.agoda.com/search?${qs({ city: site.agoda, ...(nights > 0 ? { checkIn: from, los: nights } : {}), rooms: r, adults: n, currency: "CAD" })}`,
+    });
+  }
+  if (site?.tripcom) {
+    // Trip.com writes dates with slashes.
+    links.push({
+      provider: "tripcom-hotels",
+      label: "Trip.com",
+      url: `https://www.trip.com/hotels/list?${qs({
+        city: site.tripcom,
+        cityName: city.name,
+        ...(nights > 0 ? { checkin: from!.replace(/-/g, "/"), checkout: to!.replace(/-/g, "/") } : {}),
+        adult: n,
+        crn: r,
+        curr: "CAD",
+        locale: "en-US",
+      })}`,
+    });
+  }
+  return links;
 }
 
 /**
@@ -166,6 +203,7 @@ export function stayLinks(
     adults: n,
     currency: "CAD",
   })}`;
+  // An Area is searched by name, which only Booking.com takes.
   const hotels = hotelLinks({ ...place.city, name: where }, checkIn, checkOut, n, rooms)[0]!;
   return [
     { provider: "airbnb", label: `Search Airbnb`, url: airbnb, hint: `Opens Airbnb's own search for ${what}.` },
