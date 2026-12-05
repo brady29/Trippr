@@ -19,7 +19,7 @@ import type { Candidate, Tool } from "@google/genai";
 import type { City, FoundPlace } from "@trippr/contracts";
 import { isIsoDate, judgeDistance, namesMatch, safeWebUrl, urlBackedBy, type LinkKind } from "@trippr/rules";
 import { z } from "zod";
-import { MAPS_GROUNDING, SCHEMA_WITH_TOOLS, blocked, createDowngrades, parseJsonText, textOf, type Gemini } from "../gemini/client";
+import { MAPS_GROUNDING, SCHEMA_WITH_TOOLS, SEARCH_GROUNDING, blocked, createDowngrades, parseJsonText, textOf, type Gemini } from "../gemini/client";
 import type { Repositories } from "../../repositories";
 import type { Places } from "../places/service";
 
@@ -184,7 +184,7 @@ export function collectGroundingUrls(candidate: Candidate | undefined): { urls: 
  * isn't offered.
  */
 export function createGeminiLookup(gemini: Gemini, options: { model: string }): PlaceLookup {
-  const downgrades = createDowngrades([SCHEMA_WITH_TOOLS, MAPS_GROUNDING]);
+  const downgrades = createDowngrades([SCHEMA_WITH_TOOLS, MAPS_GROUNDING, SEARCH_GROUNDING]);
   return {
     name: "gemini",
     async lookup(input, { signal } = {}) {
