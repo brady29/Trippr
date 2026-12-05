@@ -2,11 +2,11 @@
 
 import type { RouteView } from "@trippr/contracts";
 import type { TripEstimate } from "@trippr/rules";
-import { shortDate } from "@trippr/rules";
+import { entryKindLabel, shortDate } from "@trippr/rules";
 import { roughCad } from "./budget-panel";
 import { ChecksBadge, LevelIcon, Panel } from "./ui";
 
-/** China visa-free days per entry against the limit, entries, fixed-date events, and the return date. */
+/** What each country on the route needs to get in and the days used against what it allows, fixed-date events, and the return date. */
 export function ChecksPanel({ view, estimate = view.estimate }: { view: RouteView; estimate?: TripEstimate }) {
   const { checks } = view;
   const problems = checks.checks.filter((c) => c.kind !== "total-nights" && c.kind !== "return-date" && c.kind !== "visa-days");
@@ -33,36 +33,73 @@ export function ChecksPanel({ view, estimate = view.estimate }: { view: RouteVie
         </div>
       </dl>
 
-      {checks.visa.map((country) => (
-        <div key={country.countryIso} className="mb-4">
-          <div className="mb-2 flex items-baseline justify-between text-sm">
-            <span className="font-medium">{country.countryName} visa-free</span>
-            <span className="text-xs text-ink-soft">
-              {country.entries.length} entr{country.entries.length === 1 ? "y" : "ies"} · limit {country.limitDays} days each
-            </span>
+      {checks.visa.length ? (
+        <div className="mb-4 space-y-3" data-testid="entry-rules">
+          <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-faint">
+            Getting in{checks.visa.some((c) => c.passport === "CA") ? " · Canadian passports" : ""}
           </div>
-          <ul className="space-y-2">
-            {country.entries.map((e, i) => {
-              const pct = Math.min(100, (e.days / country.limitDays) * 100);
-              return (
-                <li key={i} data-testid="visa-entry">
-                  <div className="mb-1 flex justify-between text-xs">
-                    <span className="truncate pr-2 text-ink-soft">
-                      {shortDate(e.arrive)} to {shortDate(e.depart)} · {e.cities.join(", ")}
-                    </span>
-                    <span className={`font-mono font-semibold ${e.overLimit ? "text-err" : "text-ink"}`}>
-                      {e.days}/{country.limitDays}
-                    </span>
-                  </div>
-                  <div className="h-2 overflow-hidden rounded-full bg-paper-2" role="meter" aria-valuenow={e.days} aria-valuemin={0} aria-valuemax={country.limitDays} aria-label={`${country.countryName} entry ${i + 1} days`}>
-                    <div className={`h-full rounded-full ${e.overLimit ? "bg-err" : pct > 85 ? "bg-warn" : "bg-ok"}`} style={{ width: `${pct}%` }} />
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+          {checks.visa.map((country) => {
+            const needsAction = country.kind !== "visa-free";
+            const details = country.note || country.arrivalForm || country.sourceUrl;
+            return (
+              <div key={country.countryIso} data-testid="entry-rule" data-country={country.countryIso} data-kind={country.kind}>
+                <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-x-2 text-sm">
+                  <span className="font-medium">
+                    {country.countryName}{" "}
+                    <span className={`ml-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${needsAction ? "bg-warn/15 text-warn" : "bg-ok/10 text-ok"}`}>{entryKindLabel(country.kind)}</span>
+                  </span>
+                  <span className="text-xs text-ink-soft">
+                    {country.entries.length} entr{country.entries.length === 1 ? "y" : "ies"} · up to {country.limitDays} days each
+                  </span>
+                </div>
+                <ul className="space-y-2">
+                  {country.entries.map((e, i) => {
+                    const pct = Math.min(100, (e.days / country.limitDays) * 100);
+                    return (
+                      <li key={i} data-testid="visa-entry">
+                        <div className="mb-1 flex justify-between text-xs">
+                          <span className="truncate pr-2 text-ink-soft">
+                            {shortDate(e.arrive)} to {shortDate(e.depart)} · {e.cities.join(", ")}
+                          </span>
+                          <span className={`font-mono font-semibold ${e.overLimit ? "text-err" : "text-ink"}`}>
+                            {e.days}/{country.limitDays}
+                          </span>
+                        </div>
+                        <div className="h-2 overflow-hidden rounded-full bg-paper-2" role="meter" aria-valuenow={e.days} aria-valuemin={0} aria-valuemax={country.limitDays} aria-label={`${country.countryName} entry ${i + 1} days`}>
+                          <div className={`h-full rounded-full ${e.overLimit ? "bg-err" : pct > 85 ? "bg-warn" : "bg-ok"}`} style={{ width: `${pct}%` }} />
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+                {details ? (
+                  // What needs doing before the trip is open; the rest is a tap away.
+                  <details className="mt-1.5 text-xs text-ink-soft" open={needsAction}>
+                    <summary className="cursor-pointer text-sky hover:underline">What you need</summary>
+                    <div className="mt-1 space-y-1">
+                      {country.note ? <p>{country.note}</p> : null}
+                      {country.arrivalForm ? (
+                        <p>
+                          <span className="font-medium text-ink">Arrival form:</span> {country.arrivalForm}
+                        </p>
+                      ) : null}
+                      {country.sourceUrl ? (
+                        <p className="text-ink-faint">
+                          {country.checkedOn ? `Checked ${shortDate(country.checkedOn)}, ${country.checkedOn.slice(0, 4)}. ` : ""}Rules change:{" "}
+                          <a href={country.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-sky hover:underline">
+                            confirm on {new URL(country.sourceUrl).hostname.replace(/^www\./, "")}
+                          </a>{" "}
+                          before booking.
+                        </p>
+                      ) : null}
+                    </div>
+                  </details>
+                ) : null}
+              </div>
+            );
+          })}
         </div>
-      ))}
+      ) : null}
 
       {problems.length ? (
         <ul className="space-y-2.5">

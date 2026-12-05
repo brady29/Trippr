@@ -291,8 +291,11 @@ describe("route editor", () => {
     const view = (await owner.api.get<RouteView>(`/routes/${SHANGHAI}`)).body;
     const beijing = view.stops.find((s) => s.city.code === "BJS")!;
     const res = await owner.api.patch<RouteView>(`/stops/${beijing.id}`, { nights: 18, version: view.route.version });
-    const check = res.body.checks.checks.find((c) => c.kind === "visa-days")!;
+    // Every country on the route has an entry rule now; this is China's.
+    const check = res.body.checks.checks.find((c) => c.id === "visa-days-CN-1")!;
     expect(check).toMatchObject({ level: "error", title: "China entry 1: 31 of 30 days" });
+    expect(res.body.checks.checks.find((c) => c.id === "visa-days-JP-1")).toMatchObject({ level: "ok", title: "Japan entry 1: 5 of 90 days" });
+    expect(res.body.checks.visa.find((v) => v.countryIso === "CN")).toMatchObject({ kind: "visa-free", passport: "CA", checkedOn: "2026-12-05", sourceUrl: "https://travel.gc.ca/destinations/china" });
     // Put it back.
     await owner.api.patch(`/stops/${beijing.id}`, { nights: 8, version: res.body.route.version });
   });

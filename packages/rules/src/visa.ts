@@ -1,4 +1,4 @@
-import type { CountryEntry, RuleStop, Schedule, VisaSummary } from "./types";
+import type { CountryEntry, EntryKind, RuleStop, Schedule, VisaRule, VisaSummary } from "./types";
 
 /**
  * Group consecutive stops in the same country into one entry. A China stop,
@@ -32,23 +32,47 @@ export function countryEntries<S extends RuleStop>(schedule: Schedule<S>): Count
   return entries;
 }
 
-/** Entries for every country that has a visa-free rule, flagged against its limit. */
+/** Entries for every country that has an entry rule, flagged against the days it allows. */
 export function visaSummaries<S extends RuleStop>(schedule: Schedule<S>): VisaSummary[] {
-  const rules = new Map<string, { name: string; limit: number; until?: string }>();
+  const rules = new Map<string, { name: string; rule: VisaRule }>();
   for (const { stop } of schedule.stops) {
     const rule = stop.visaRule;
-    if (rule && Number.isFinite(rule.visaFreeDays) && !rules.has(stop.countryIso)) {
-      rules.set(stop.countryIso, { name: stop.countryName, limit: rule.visaFreeDays, until: rule.entriesUntil });
-    }
+    if (rule && Number.isFinite(rule.visaFreeDays) && !rules.has(stop.countryIso)) rules.set(stop.countryIso, { name: stop.countryName, rule });
   }
   const entries = countryEntries(schedule);
-  return [...rules].map(([iso, rule]) => ({
+  return [...rules].map(([iso, { name, rule }]) => ({
     countryIso: iso,
-    countryName: rule.name,
-    limitDays: rule.limit,
-    ...(rule.until ? { entriesUntil: rule.until } : {}),
+    countryName: name,
+    limitDays: rule.visaFreeDays,
+    ...(rule.entriesUntil ? { entriesUntil: rule.entriesUntil } : {}),
+    kind: rule.kind ?? "visa-free",
+    ...(rule.passport ? { passport: rule.passport } : {}),
+    ...(rule.note ? { note: rule.note } : {}),
+    ...(rule.arrivalForm ? { arrivalForm: rule.arrivalForm } : {}),
+    ...(rule.sourceUrl ? { sourceUrl: rule.sourceUrl } : {}),
+    ...(rule.checkedOn ? { checkedOn: rule.checkedOn } : {}),
+    ...(rule.untilNote ? { untilNote: rule.untilNote } : {}),
     entries: entries
       .filter((e) => e.countryIso === iso)
-      .map((e) => ({ ...e, overLimit: e.days > rule.limit })),
+      .map((e) => ({ ...e, overLimit: e.days > rule.visaFreeDays })),
   }));
+}
+
+const ENTRY_WORDS: Record<EntryKind, string> = {
+  "visa-free": "Visa-free",
+  eta: "Travel authorisation online before you go",
+  "e-visa": "E-visa before you go",
+  "visa-on-arrival": "Visa on arrival",
+  "visa-required": "Visa from the embassy before you go",
+};
+
+/** "Visa-free", "E-visa before you go": what getting in takes, in a few words. */
+export const entryKindLabel = (kind: EntryKind): string => ENTRY_WORDS[kind];
+
+/**
+ * Whether coming back into a country a second time is worth a warning: it is where each entry is a short stay of
+ * its own (30 days or less), where the visa-free policy has an end date, or where each entry needs a visa.
+ */
+export function reentryMatters(country: Pick<VisaSummary, "limitDays" | "kind" | "entriesUntil">): boolean {
+  return country.kind !== "visa-free" || country.limitDays <= 30 || Boolean(country.entriesUntil);
 }

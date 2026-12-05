@@ -42,4 +42,18 @@ describe("to-dos", () => {
     expect(china.map((t) => t.title)).toEqual(expect.arrayContaining(["A VPN that works in mainland China", "Decide on a Japan Rail Pass"]));
     expect(china.length).toBeGreaterThan(base.length);
   });
+
+  it("suggests the visas and arrival forms the route's countries need", () => {
+    const titles = (countries: string[], startDate = "2027-05-10") => suggestedTodos({ countries, startDate, returnDate: "2027-06-19", hasFlights: false, japanRail: false }).map((t) => t.title);
+    expect(titles(["VN", "LA", "LK"])).toEqual(expect.arrayContaining(["Vietnam e-visa", "Laos eVisa or visa on arrival", "Sri Lanka ETA"]));
+    // One line for all the arrival forms, naming the countries that have one.
+    const forms = suggestedTodos({ countries: ["JP", "TH", "MY", "ID"], startDate: "2027-05-10", returnDate: "2027-06-19", hasFlights: false, japanRail: false }).find((t) => t.title.startsWith("Know the arrival forms"))!;
+    expect(forms.title).toBe("Know the arrival forms: Thailand, Malaysia, Indonesia");
+    expect(forms.notes).toContain("Thailand: TDAC, within 3 days before");
+    expect(forms.due).toBe("2027-05-07");
+    expect(titles(["JP"]).some((t) => t.startsWith("Know the arrival forms"))).toBe(false);
+    // Canadians are exempt from the K-ETA until the end of 2027.
+    expect(titles(["KR"])).not.toContain("K-ETA for South Korea (if required)");
+    expect(titles(["KR"], "2028-03-01")).toContain("K-ETA for South Korea (if required)");
+  });
 });
