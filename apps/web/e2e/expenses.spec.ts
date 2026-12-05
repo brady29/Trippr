@@ -68,7 +68,7 @@ test("an expense can be changed, and exact amounts must add up", async ({ page }
   await expect(page.getByTestId("transfer")).toContainText("20.00 CAD");
 });
 
-test("the bookings page shows today's reminders and where they go", async ({ page }) => {
+test("the Booked page shows today's reminders and where they go", async ({ page }) => {
   await page.goto(`/trips/${tripId}/bookings`);
   const card = page.getByTestId("reminders-card");
   await expect(card).toBeVisible();

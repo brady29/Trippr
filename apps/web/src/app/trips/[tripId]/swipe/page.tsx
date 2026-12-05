@@ -369,7 +369,7 @@ function Deck({ tripId, route }: { tripId: string; route: RouteView | undefined 
 
   return (
     <div className="mx-auto grid max-w-5xl gap-6 px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
-      <section aria-label="Swipe ideas" className="min-w-0 space-y-4">
+      <section aria-label="Trippr Taste" className="min-w-0 space-y-4">
         {cities.length ? (
           <div className="flex gap-1.5 overflow-x-auto pb-1" role="tablist" aria-label="City">
             {cities.map((c) => (
@@ -497,7 +497,7 @@ function SwipeScreen({ tripId }: { tripId: string }) {
     <>
       <BoardHeader
         eyebrow={`${trip.data?.trip.name ?? "Trip"} · ideas`}
-        title="Swipe"
+        title="Trippr Taste"
         width="max-w-5xl"
         meta={route.data ? <BoardStat label="Route" value={route.data.route.name} /> : null}
         actions={

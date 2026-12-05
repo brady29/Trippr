@@ -458,7 +458,7 @@ function TripHome({ tripId }: { tripId: string }) {
   return (
     <>
       <BoardHeader
-        eyebrow={`Trip · ${t.role}`}
+        eyebrow={`Home · ${t.role}`}
         title={t.trip.name}
         meta={
           <>

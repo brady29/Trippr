@@ -98,18 +98,54 @@ test("the left menu folds to icons and slides out on a phone @phone", async ({ p
   await page.goto("/trips/asia-2027");
   const menu = page.getByTestId("sidebar");
   await expect(menu).toHaveAttribute("data-fold", "in");
-  await expect(menu.getByRole("link", { name: "Map", exact: true })).toBeVisible();
+  // Folded: one icon per group, and a group's pages open beside it.
+  await expect(menu.getByRole("link", { name: "Trippr Taste", exact: true })).toBeVisible();
+  await menu.getByRole("button", { name: "Bookings", exact: true }).click();
+  await page.getByRole("menuitem", { name: "Expenses" }).click();
+  await expect(page).toHaveURL(/\/trips\/asia-2027\/expenses/);
   await page.getByTestId("fold-menu").click();
   await expect(menu).toHaveAttribute("data-fold", "out");
-  await menu.getByRole("link", { name: "Itinerary", exact: true }).click();
-  await expect(page).toHaveURL(/\/trips\/asia-2027\/itinerary/);
+  await menu.getByRole("link", { name: "Map", exact: true }).click();
+  await expect(page).toHaveURL(/\/trips\/asia-2027\/map/);
   await expect(menu).toHaveAttribute("data-fold", "in");
 });
 
-test("Bookings lists the route's bookings and what is still to book", async ({ page }) => {
+test("the menu sorts the pages into dropdowns and remembers which are open", async ({ page, isMobile }) => {
+  test.skip(isMobile, "On a phone the menu starts folded");
   await page.goto("/trips/asia-2027");
-  await page.getByRole("link", { name: "Bookings", exact: true }).click();
-  await expect(page).toHaveURL(/\/trips\/asia-2027\/bookings/);
+  const menu = page.getByTestId("sidebar");
+  // Overview starts open with Home, Route and Map; the rest start closed.
+  await expect(menu.getByRole("link", { name: "Home", exact: true })).toHaveAttribute("aria-current", "page");
+  await expect(menu.getByRole("link", { name: "Route", exact: true })).toBeVisible();
+  await expect(menu.getByRole("link", { name: "Map", exact: true })).toBeVisible();
+  await expect(menu.getByRole("link", { name: "Trippr Taste", exact: true })).toBeVisible();
+  await expect(menu.getByRole("link", { name: "Booked", exact: true })).toHaveCount(0);
+  for (const gone of ["Today", "Itinerary", "To-dos", "Swipe ideas"]) await expect(menu.getByRole("link", { name: gone, exact: true })).toHaveCount(0);
+
+  await menu.getByRole("button", { name: "Bookings", exact: true }).click();
+  await expect(menu.getByRole("link", { name: "Booked", exact: true })).toBeVisible();
+  await expect(menu.getByRole("link", { name: "Expenses", exact: true })).toBeVisible();
+  await menu.getByRole("link", { name: "To book", exact: true }).click();
+  await expect(page).toHaveURL(/\/trips\/asia-2027\/to-book/);
+  await expect(menu.getByRole("link", { name: "To book", exact: true })).toHaveAttribute("aria-current", "page");
+
+  await menu.getByRole("button", { name: "Overview", exact: true }).click();
+  await expect(menu.getByRole("link", { name: "Map", exact: true })).toHaveCount(0);
+  await page.reload();
+  await expect(menu.getByRole("link", { name: "Booked", exact: true })).toBeVisible();
+  await expect(menu.getByRole("link", { name: "Map", exact: true })).toHaveCount(0);
+
+  // Arriving on a page opens the dropdown it is in.
+  await page.goto("/trips/asia-2027/graph");
+  await expect(menu.getByRole("link", { name: "Graph", exact: true })).toHaveAttribute("aria-current", "page");
+});
+
+test("To book lists what is still to book on the route, and Booked what is booked", async ({ page }) => {
+  await page.goto("/trips/asia-2027/bookings");
+  await expect(page.getByRole("heading", { name: "Booked", level: 1 })).toBeVisible();
+  await expect(page.getByTestId("to-book")).toHaveCount(0);
+  await page.getByTestId("to-book-link").getByRole("link").click();
+  await expect(page).toHaveURL(/\/trips\/asia-2027\/to-book/);
   await expect(page.getByLabel("Route")).toBeVisible();
   await expect(page.getByTestId("to-book")).toBeVisible();
   await expect(page.getByTestId("to-book").locator('a[data-provider="booking"]').first()).toHaveAttribute("href", /booking\.com\/searchresults/);
@@ -119,6 +155,7 @@ test("Bookings lists the route's bookings and what is still to book", async ({ p
 
 test("Inbox turns a pasted link into an activity idea", async ({ page }) => {
   await page.goto("/trips/asia-2027");
+  await page.getByRole("button", { name: "Explore", exact: true }).click();
   await page.getByRole("link", { name: "Inbox", exact: true }).click();
   await expect(page).toHaveURL(/\/trips\/asia-2027\/inbox/);
   await page.getByLabel("Paste a confirmation or a link").fill("Night view from Shibuya Sky in Tokyo\nhttps://www.youtube.com/watch?v=e2e123");

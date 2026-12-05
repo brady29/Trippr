@@ -74,8 +74,8 @@ test("price drops show as a notice on the route", async ({ page }) => {
   await expect(notices.getByTestId("flight-notice").first()).toContainText("below its previous low");
 });
 
-test("the booked page shows the latest fare for a stop still to book", async ({ page }) => {
-  await page.goto("/trips/asia-2027/bookings");
+test("the To book page shows the latest fare for a stop still to book", async ({ page }) => {
+  await page.goto("/trips/asia-2027/to-book");
   const fare = page.getByTestId("to-book-fare").first();
   await expect(fare).toBeVisible();
   await expect(fare).toContainText("sample data");

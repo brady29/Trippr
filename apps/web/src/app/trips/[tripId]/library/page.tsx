@@ -214,7 +214,7 @@ function Library({ tripId }: { tripId: string }) {
             </Button>
             <Link href={`/trips/${tripId}/swipe`}>
               <Button size="sm" variant="board">
-                Swipe ideas
+                Trippr Taste
               </Button>
             </Link>
           </>

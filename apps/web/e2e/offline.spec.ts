@@ -54,6 +54,6 @@ test("a trip saved for offline opens with no network", async ({ page, context })
   await expect(page.getByTestId("offline-banner")).toBeVisible();
   await expect(page.getByTestId("expense")).toContainText("Train snacks");
   await page.goto(`/trips/${tripId}/bookings`);
-  await expect(page.getByRole("heading", { name: /Bookings/i }).first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Booked/i }).first()).toBeVisible();
   await context.setOffline(false);
 });

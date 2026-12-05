@@ -79,7 +79,7 @@ test("the group taste charts show counts, never who voted", async ({ page, reque
 test("board titles turn like split flaps and land on the text", async ({ page }) => {
   await page.goto("/trips/asia-2027/bookings");
   const tiles = page.locator("h1").getByTestId("flap");
-  await expect.poll(async () => (await tiles.allInnerTexts()).join("")).toBe("BOOKINGS");
+  await expect.poll(async () => (await tiles.allInnerTexts()).join("")).toBe("BOOKED");
 });
 
 test("with reduced motion the board shows the text at once", async ({ page }) => {
@@ -87,5 +87,5 @@ test("with reduced motion the board shows the text at once", async ({ page }) =>
   await page.goto("/trips/asia-2027/bookings");
   const tiles = page.locator("h1").getByTestId("flap");
   await expect(tiles.first()).toBeVisible();
-  expect((await tiles.allInnerTexts()).join("")).toBe("BOOKINGS");
+  expect((await tiles.allInnerTexts()).join("")).toBe("BOOKED");
 });

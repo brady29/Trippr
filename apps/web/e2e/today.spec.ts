@@ -35,6 +35,4 @@ test("a day in the first city shows where you sleep and what's planned", async (
   await expect(page.getByTestId("today-tonight")).toContainText(`Tonight in ${first.city.name}`);
   await expect(page.getByTestId("today-tonight")).toContainText(`Night 1 of ${first.nights}`);
   await expect(page.getByTestId("today-plans")).toBeVisible();
-  // The menu has the page.
-  await expect(page.getByRole("link", { name: "Today" }).first()).toBeVisible();
 });
