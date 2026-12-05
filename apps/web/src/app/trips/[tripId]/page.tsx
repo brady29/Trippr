@@ -7,7 +7,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
-import { cad } from "@/components/budget-panel";
+import { roughCad } from "@/components/budget-panel";
 import { SaveOffline } from "@/components/save-offline";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
 import { mapStops } from "@/lib/geo/stops";
@@ -182,8 +182,8 @@ function RouteRow({
       <div className="col-span-3 flex flex-wrap items-center gap-x-4 gap-y-1 pl-7 sm:col-span-1 sm:contents sm:pl-0">
         <Cell label="Nights">{route.totalNights}</Cell>
         <Cell label="Home">{shortDate(route.returnDate)}</Cell>
-        <Cell label="Per person" testId="route-per-person">
-          {cad(route.perPersonCad)}
+        <Cell label="Per person, about" testId="route-per-person">
+          {roughCad(route.estimatePerPersonCad ?? route.perPersonCad)}
         </Cell>
         <div>
           <ChecksBadge level={route.checksLevel} />
@@ -232,7 +232,7 @@ function CurrentRoute({ trip, route }: { trip: TripDetail; route: RouteSummary }
             ["Nights", String(route.totalNights)],
             ["Stops", String(route.stopCount)],
             ["Home", shortDate(route.returnDate)],
-            ["Per person", cad(route.perPersonCad)],
+            ["Per person, about", roughCad(route.estimatePerPersonCad ?? route.perPersonCad)],
           ].map(([label, value]) => (
             <div key={label} className="rounded-lg bg-paper px-3 py-2">
               <dt className="text-[10px] uppercase tracking-[0.16em] text-ink-faint">{label}</dt>

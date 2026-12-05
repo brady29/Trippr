@@ -189,7 +189,12 @@ export function trimRoute(view: RouteView, seen: Seen) {
       planned: s.planned.map((p) => ({ id: p.id, title: p.title, day: p.day, start: p.startTime, cad: money(p.costCad) })),
     })),
     checks: view.checks.checks.filter((c) => c.level !== "ok").map((c) => ({ level: c.level, title: c.title, detail: c.detail, stopId: c.stopId })),
+    // Only what is booked or entered so far; gaps count as zero.
     budgetPerPersonCad: { total: money(view.budget.perPerson.total), stay: money(view.budget.perPerson.stay), travel: money(view.budget.perPerson.travel), activities: money(view.budget.perPerson.activities) },
+    // What the whole trip will roughly cost: the known amounts plus a modelled figure for the rest. Use this for "how much will it cost".
+    estimatePerPersonCad: view.estimate
+      ? { total: money(view.estimate.perPerson.total), likelyFrom: money(view.estimate.low), likelyTo: money(view.estimate.high), bookedOrEntered: money(view.estimate.known.total) }
+      : null,
   };
 }
 

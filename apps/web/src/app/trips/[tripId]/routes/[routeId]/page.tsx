@@ -5,6 +5,9 @@ import {
   bookingNames,
   describeAnchors,
   editImpact,
+  estimateRoute,
+  tripStyle,
+  type BudgetStyle,
   fixesFor,
   HOME,
   listNames,
@@ -36,7 +39,7 @@ import { SortableContext, sortableKeyboardCoordinates, verticalListSortingStrate
 import { useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { AddStop } from "@/components/add-stop";
 import { ChangeBar, GuardDialog, impactParts, impactSentences, IssueStrip, nightsMessage, today, TradePanel, type Change, type Guard } from "@/components/anchors";
@@ -84,6 +87,33 @@ function Editor({ view }: { view: RouteView }) {
   const start = view.trip.startDate;
   const rules = useMemo(() => ruleStops(view.stops), [view.stops]);
   const home = useMemo(() => ruleHome(view), [view]);
+  // The cost estimate follows the three style sliders at once; the owner's choice is saved a moment later.
+  const { styleStay, styleFood, styleActivities } = view.trip;
+  const savedStyle = useMemo(() => tripStyle({ styleStay, styleFood, styleActivities }), [styleStay, styleFood, styleActivities]);
+  const [style, setStyle] = useState<BudgetStyle>(savedStyle);
+  const styleSave = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => {
+    if (!styleSave.current) setStyle(savedStyle);
+  }, [savedStyle]);
+  useEffect(() => () => void (styleSave.current && clearTimeout(styleSave.current)), []);
+  const estimate = useMemo(() => estimateRoute(view, style), [view, style]);
+  const changeStyle = (next: BudgetStyle) => {
+    setStyle(next);
+    if (view.role !== "owner") return;
+    if (styleSave.current) clearTimeout(styleSave.current);
+    styleSave.current = setTimeout(() => {
+      void api(`/trips/${view.trip.id}`, { method: "PATCH", body: { styleStay: next.stay, styleFood: next.food, styleActivities: next.activities } })
+        .then(() => {
+          styleSave.current = null;
+          void qc.invalidateQueries({ queryKey: ["route", routeId] });
+          void qc.invalidateQueries({ queryKey: ["trip", view.trip.id] });
+        })
+        .catch((e: Error) => {
+          styleSave.current = null;
+          toast(e.message, "error");
+        });
+    }, 500);
+  };
   const anchors = useMemo(() => describeAnchors(start, rules, home), [start, rules, home]);
   const hasBookings = anchors.anchors.some((a) => a.strength === "booked");
   // Checks that belong to a stop (or the trip home), each with the fixes the engine finds.
@@ -467,9 +497,11 @@ function Editor({ view }: { view: RouteView }) {
           <MapOrLine view={view} pinned={new Set(anchors.anchors.filter((a) => a.strength === "booked").map((a) => a.stopId))} />
           <BetterOrder view={view} rules={rules} home={home} canEdit={canEdit} onApply={(ids, label) => reorderTo(ids, label)} />
           <NextToBook items={nextItems} view={view} homeCity={homeCity} canEdit={canEdit} onSearch={prompt.opened} onMark={markBooked} />
-          <ChecksPanel view={view} />
+          <ChecksPanel view={view} estimate={estimate} />
+          <BudgetPanel view={view} estimate={estimate} style={style} onStyle={changeStyle} saves={view.role === "owner"} />
           <BudgetFlow
             view={view}
+            estimate={estimate}
             rules={rules}
             home={home}
             canSetTarget={view.role === "owner"}
@@ -485,7 +517,6 @@ function Editor({ view }: { view: RouteView }) {
             }
             onFix={(changes) => setNights(changes, editImpact(start, rules, withNights(rules, changes), home))}
           />
-          <BudgetPanel view={view} />
         </aside>
       </main>
       {hotelDrawer ? (

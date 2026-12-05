@@ -1,7 +1,7 @@
 "use client";
 
 import type { CompareResult } from "@trippr/contracts";
-import { shortDate } from "@trippr/rules";
+import { ESTIMATE_CATEGORIES, ESTIMATE_LABEL, shortDate } from "@trippr/rules";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
@@ -53,18 +53,12 @@ function CompareView({ data }: { data: CompareResult }) {
     { label: "Nights", a: String(data.a.totalNights), b: String(data.b.totalNights), diff: delta(data.a.totalNights, data.b.totalNights) },
     { label: "Stops", a: String(data.a.stopCount), b: String(data.b.stopCount), diff: delta(data.a.stopCount, data.b.stopCount) },
     { label: "Home", a: shortDate(data.a.returnDate), b: shortDate(data.b.returnDate), diff: null },
-    ...(
-      [
-        ["Stays", "stay"],
-        ["Getting around", "travel"],
-        ["Planned activities", "activities"],
-        ["Total per person", "total"],
-      ] as const
-    ).map(([label, key]) => ({
-      label,
-      a: cad(data.budget.a.perPerson[key]),
-      b: cad(data.budget.b.perPerson[key]),
-      diff: delta(data.budget.a.perPerson[key], data.budget.b.perPerson[key], true),
+    // A comparison saved for offline before the estimate existed has none: leave the money rows out.
+    ...(data.estimate ? ([...ESTIMATE_CATEGORIES, "total"] as const) : []).map((key) => ({
+      label: key === "total" ? "Total per person, about" : ESTIMATE_LABEL[key],
+      a: cad(data.estimate.a.perPerson[key]),
+      b: cad(data.estimate.b.perPerson[key]),
+      diff: delta(Math.round(data.estimate.a.perPerson[key]), Math.round(data.estimate.b.perPerson[key]), true),
       total: key === "total",
     })),
   ];
@@ -111,11 +105,9 @@ function CompareView({ data }: { data: CompareResult }) {
             </tr>
           </tbody>
         </table>
-        {data.budget.a.missing.stayNights + data.budget.a.missing.travelLegs + data.budget.b.missing.stayNights + data.budget.b.missing.travelLegs > 0 ? (
-          <p className="border-t border-line px-4 py-2 text-xs text-ink-faint">
-            Costs in CAD. Stays or legs without an estimate count as $0; fill them in on each route&apos;s stop cards.
-          </p>
-        ) : null}
+        <p className="border-t border-line px-4 py-2 text-xs text-ink-faint">
+          Costs in CAD per person: what is booked or entered, plus an estimate for the rest at the trip&apos;s saved style. Change the style on a route&apos;s page.
+        </p>
       </section>
 
       <Panel title="Stops">

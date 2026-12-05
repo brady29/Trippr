@@ -77,6 +77,8 @@ export const createTripBody = z
   })
   .refine((t) => !t.latestReturn || t.latestReturn > t.startDate, { message: "The latest return has to be after the start", path: ["latestReturn"] });
 
+const styleLevel = z.number().int().min(1).max(5);
+
 export const patchTripBody = z.object({
   name: shortText(80).min(1).optional(),
   startDate: isoDate.optional(),
@@ -87,6 +89,10 @@ export const patchTripBody = z.object({
   latestReturn: isoDate.nullable().optional(),
   /** Budget per person in CAD; null clears it. */
   budgetPerPerson: z.number().positive().max(1_000_000).nullable().optional(),
+  /** Comfort levels for the cost estimate, 1 (cheapest) to 5. */
+  styleStay: styleLevel.optional(),
+  styleFood: styleLevel.optional(),
+  styleActivities: styleLevel.optional(),
 });
 
 export const createInviteBody = z.object({

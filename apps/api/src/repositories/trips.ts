@@ -41,7 +41,7 @@ export function tripsRepository(db: GraphClient) {
     },
 
     /** latestReturn: undefined leaves it, null clears it. */
-    async patch(tripId: string, input: { name?: string; startDate?: string; homeCity?: string; travellers?: number; latestReturn?: string | null; budgetPerPerson?: number | null }) {
+    async patch(tripId: string, input: { name?: string; startDate?: string; homeCity?: string; travellers?: number; latestReturn?: string | null; budgetPerPerson?: number | null; styleStay?: number; styleFood?: number; styleActivities?: number }) {
       await db.query(q("trips/patch"), {
         tripId,
         name: input.name ?? null,
@@ -52,6 +52,9 @@ export function tripsRepository(db: GraphClient) {
         latestReturn: input.latestReturn ?? null,
         setBudget: input.budgetPerPerson !== undefined,
         budgetPerPerson: input.budgetPerPerson ?? null,
+        styleStay: input.styleStay ?? null,
+        styleFood: input.styleFood ?? null,
+        styleActivities: input.styleActivities ?? null,
       });
     },
 

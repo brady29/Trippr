@@ -128,6 +128,50 @@ The expense form offers every currency a country uses (155). The common ones hav
 the form, and the Bank of Canada's daily rates replace those where it publishes one. For the rest, the form asks
 for the rate, as it does when a rate is missing.
 
+## What the trip will cost
+
+The route sidebar's estimate (`packages/rules/src/estimate.ts`) answers "roughly what will this trip cost each of
+us": everything booked or entered, plus a modelled figure for whatever has no price yet. Before it, the total
+counted only what had been entered, so a 40-night trip with no hotels chosen read as a few hundred dollars.
+
+**The model.** A daily amount per person at United States prices for four kinds of spending, at three set points:
+
+| CAD per person per day, at US prices | Level 1 | Level 3 | Level 5 |
+|---|---|---|---|
+| Stay (one person's share of a room for two) | 60 | 140 | 430 |
+| Food and drink | 45 | 90 | 220 |
+| Activities | 20 | 50 | 130 |
+| Around town and extras (metro, taxis, a SIM card, laundry) | 25 | 40 | 80 |
+
+Each is multiplied by the country's **price level**: the World Bank's PPP conversion factor divided by the market
+exchange rate, with the United States at 1.0 (Japan 0.65, China 0.47, Vietnam 0.29 in the 2025 figures).
+`scripts/price-levels.mjs` writes `packages/rules/src/price-levels.ts` from the World Bank API (indicators
+`PA.NUS.PPP` and `PA.NUS.FCRF`, CC BY 4.0; 197 countries). Taiwan has no World Bank figure and uses a stated
+assumption; the panel lists any such country.
+
+The three sliders (where you sleep, what you eat, what you do) each go from 1 to 5; levels 2 and 4 sit at equal
+ratios between the set points. "Around town" follows the stay and food sliders. The owner's sliders are saved on the
+trip (`styleStay`, `styleFood`, `styleActivities`), so everyone sees the same estimate; anyone else can move them
+to try a style without saving.
+
+**Tickets.** A flight is `40 + 0.10/km` for the first 1,500 km and `0.085/km` after that, one way, economy, the
+same everywhere. High-speed rail, trains, buses and boats are a per-km rate at US prices times the arrival
+country's price level. Distances are straight lines between cities. Home is read off the tickets: where the first
+ticket into the first stop leaves from, or where the last ticket home lands. A trip with neither yet has its
+flights from and to home left out, and the panel says so.
+
+**What replaces the model.** A chosen or booked hotel's price, a stay or travel figure entered on a stop, priced
+tickets (the daily flight snapshot's prices included), and planned activities' costs, which count as the least a
+stop's activities cost. The panel shows how much of each line is booked or entered.
+
+**How it was set, and how far to trust it.** The set points were chosen so that a day's total lands inside the
+daily budgets 2026 travel guides give for Japan, China, Vietnam and Bali at budget, mid-range and luxury level;
+`packages/rules/test/estimate.test.ts` holds those ranges. It is a model of typical spending, not a quote: the
+panel shows a range (the modelled part from 20% under to 30% over), a whole-economy price level is not a tourist
+price index (Bali costs more than Indonesia's average), one level covers a whole country, and flight prices ignore
+season and how far ahead you book. Nobody's actual spending has been compared against it yet; the Expenses page
+will have the real figures once the trip happens.
+
 ## Not covered (yet)
 
 - **Visa rules** exist only for the trip's Asian countries. Elsewhere there's no visa check.

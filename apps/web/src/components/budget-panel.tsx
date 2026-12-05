@@ -1,77 +1,154 @@
 "use client";
 
 import type { RouteView } from "@trippr/contracts";
+import { ESTIMATE_CATEGORIES, ESTIMATE_LABEL, PRICE_LEVELS_SOURCE, STYLE_LABELS, STYLE_MAX, STYLE_MIN, type BudgetStyle, type StyleKey, type TripEstimate } from "@trippr/rules";
 import { Panel } from "./ui";
 
 export const cad = (n: number) =>
   n.toLocaleString("en-CA", { style: "currency", currency: "CAD", maximumFractionDigits: 0 });
 
-/**
- * Per-person and group estimates in CAD: stays, getting between stops and
- * planned activities. Missing estimates count as zero and are listed, so the
- * totals are a floor, not a guess.
- */
-export function BudgetPanel({ view }: { view: RouteView }) {
-  const { budget } = view;
-  const rows: [string, number, number][] = [
-    ["Stays", budget.perPerson.stay, budget.group.stay],
-    ["Getting around", budget.perPerson.travel, budget.group.travel],
-    ["Planned activities", budget.perPerson.activities, budget.group.activities],
-  ];
-  const cityOf = (id: string) => view.stops.find((s) => s.id === id)?.city.name ?? id;
-  const missingStays = budget.missing.stayStopIds.map(cityOf);
-  const missingTravel = budget.missing.travelStopIds.map(cityOf);
+/** A rough figure reads better rounded: to the nearest $50 from $1,000 up, the nearest $10 below. */
+export const roughCad = (n: number) => cad(n >= 1000 ? Math.round(n / 50) * 50 : Math.round(n / 10) * 10);
 
+const SLIDERS: { key: StyleKey; label: string }[] = [
+  { key: "stay", label: "Where you sleep" },
+  { key: "food", label: "What you eat" },
+  { key: "activities", label: "What you do" },
+];
+
+/**
+ * What the whole trip will roughly cost, per person and for the group: what is booked or entered, plus a
+ * modelled figure for the rest, at the comfort level the three sliders set. The owner's sliders are saved for
+ * everyone; anyone else can move them to see what a different style would cost.
+ */
+export function BudgetPanel({
+  view,
+  estimate,
+  style,
+  onStyle,
+  saves,
+}: {
+  view: RouteView;
+  estimate: TripEstimate;
+  style: BudgetStyle;
+  onStyle: (style: BudgetStyle) => void;
+  /** The viewer's slider changes are saved to the trip (the owner). */
+  saves: boolean;
+}) {
+  const people = estimate.travellers;
+  const nights = view.checks.totalNights;
+  const modelled = estimate.perPerson.total - estimate.known.total;
   return (
-    <Panel title="Budget (CAD)">
-      <table className="w-full text-sm" data-testid="budget-table">
+    <Panel title="What the trip will cost">
+      <div data-testid="trip-estimate">
+        <p className="text-sm text-ink-soft">About</p>
+        <p className="flex flex-wrap items-baseline gap-x-2">
+          <span className="font-mono text-3xl font-semibold" data-testid="budget-per-person">
+            {roughCad(estimate.perPerson.total)}
+          </span>
+          <span className="text-sm text-ink-soft">per person</span>
+        </p>
+        <p className="mt-0.5 text-xs text-ink-soft" data-testid="estimate-range">
+          Likely {roughCad(estimate.low)} to {roughCad(estimate.high)}
+          {people > 1 ? (
+            <>
+              {" "}
+              · about <span className="font-mono text-ink">{roughCad(estimate.group.total)}</span> for all {people}
+            </>
+          ) : null}
+          {nights > 0 ? ` · ${cad(estimate.perPerson.total / nights)} a night` : ""}
+        </p>
+      </div>
+
+      <div className="mt-4 space-y-3 border-t border-line pt-3">
+        {SLIDERS.map(({ key, label }) => {
+          const level = Math.round(style[key]);
+          return (
+            <div key={key}>
+              <div className="flex items-baseline justify-between gap-2 text-xs">
+                <label htmlFor={`style-${key}`} className="font-medium">
+                  {label}
+                </label>
+                <span className="text-ink-soft" data-testid={`style-${key}-label`}>
+                  {STYLE_LABELS[key][level - 1]}
+                </span>
+              </div>
+              <input
+                id={`style-${key}`}
+                type="range"
+                min={STYLE_MIN}
+                max={STYLE_MAX}
+                step={1}
+                value={level}
+                onChange={(e) => onStyle({ ...style, [key]: Number(e.target.value) })}
+                aria-valuetext={STYLE_LABELS[key][level - 1]}
+                className="mt-1 w-full accent-[var(--color-accent)]"
+              />
+            </div>
+          );
+        })}
+        <p className="text-[11px] text-ink-faint">{saves ? "Your choice is saved for the whole group." : "Try a different style here; only the owner's choice is saved."}</p>
+      </div>
+
+      <table className="mt-3 w-full border-t border-line text-sm" data-testid="budget-table">
         <thead>
           <tr className="text-[10px] uppercase tracking-[0.15em] text-ink-faint">
-            <th className="pb-1 text-left font-medium" scope="col">
-              <span className="sr-only">Category</span>
+            <th className="pb-1 pt-3 text-left font-medium" scope="col">
+              <span className="sr-only">Kind of spending</span>
             </th>
-            <th className="pb-1 text-right font-medium" scope="col">
+            <th className="pb-1 pt-3 text-right font-medium" scope="col">
               Per person
             </th>
-            <th className="pb-1 text-right font-medium" scope="col">
-              {budget.travellers} traveller{budget.travellers === 1 ? "" : "s"}
+            <th className="pb-1 pt-3 text-right font-medium" scope="col">
+              Booked or entered
             </th>
           </tr>
         </thead>
         <tbody>
-          {rows.map(([label, each, group]) => (
-            <tr key={label}>
+          {ESTIMATE_CATEGORIES.map((c) => (
+            <tr key={c}>
               <th scope="row" className="py-1 text-left font-normal text-ink-soft">
-                {label}
+                {ESTIMATE_LABEL[c]}
               </th>
-              <td className="py-1 text-right font-mono">{cad(each)}</td>
-              <td className="py-1 text-right font-mono text-ink-soft">{cad(group)}</td>
+              <td className="py-1 text-right font-mono" data-testid={`estimate-${c}`}>
+                {cad(estimate.perPerson[c])}
+              </td>
+              <td className={`py-1 text-right text-ink-soft ${estimate.known[c] > 0 ? "font-mono" : "text-xs"}`}>{estimate.known[c] > 0 ? cad(estimate.known[c]) : "none yet"}</td>
             </tr>
           ))}
           <tr className="border-t border-line">
             <th scope="row" className="pt-2 text-left font-semibold">
               Total
             </th>
-            <td className="pt-2 text-right font-mono font-semibold" data-testid="budget-per-person">
-              {cad(budget.perPerson.total)}
+            <td className="pt-2 text-right font-mono font-semibold">{cad(estimate.perPerson.total)}</td>
+            <td className="pt-2 text-right font-mono text-ink-soft" data-testid="budget-known">
+              {cad(estimate.known.total)}
             </td>
-            <td className="pt-2 text-right font-mono font-semibold">{cad(budget.group.total)}</td>
           </tr>
         </tbody>
       </table>
-      {missingStays.length || missingTravel.length ? (
-        <div className="mt-3 space-y-1 rounded-lg bg-warn/10 px-3 py-2 text-xs text-ink-soft">
-          <p className="font-medium text-warn">Not estimated yet, so counted as $0:</p>
-          {missingStays.length ? (
-            <p>
-              Stays for {budget.missing.stayNights} night{budget.missing.stayNights === 1 ? "" : "s"}: {missingStays.join(", ")}
-            </p>
-          ) : null}
-          {missingTravel.length ? <p>Getting to: {missingTravel.join(", ")}</p> : null}
-        </div>
-      ) : (
-        <p className="mt-3 text-xs text-ok">Every stay and leg has an estimate.</p>
-      )}
+
+      <div className="mt-3 space-y-1 text-xs text-ink-soft">
+        <p>
+          {estimate.known.total > 0 ? `${cad(estimate.known.total)} of this is booked or entered. ` : ""}
+          {modelled > 0
+            ? `The other ${cad(modelled)} is an estimate from each country's price level: a room shared by two, economy tickets, and the styles above. A hotel you choose or a ticket price you enter replaces it.`
+            : "Every part of this is booked or entered."}
+        </p>
+        {estimate.notIncluded.length ? (
+          <p className="rounded-lg bg-warn/10 px-2 py-1.5 text-warn" data-testid="estimate-not-included">
+            Not included yet: {estimate.notIncluded.map((n) => (n === "from_home" ? "getting to the first stop from home" : "the way home")).join(" and ")}. Add those tickets (even without a price) and they are estimated too.
+          </p>
+        ) : null}
+        {estimate.assumedCountries.length ? <p>No published price level for {estimate.assumedCountries.join(", ")}; a nearby figure is used.</p> : null}
+        <p className="text-[11px] text-ink-faint">
+          Price levels:{" "}
+          <a href={PRICE_LEVELS_SOURCE.url} className="underline" target="_blank" rel="noreferrer">
+            {PRICE_LEVELS_SOURCE.name}
+          </a>{" "}
+          ({PRICE_LEVELS_SOURCE.licence}), {estimate.priceLevelsYear}. An estimate, not a quote.
+        </p>
+      </div>
     </Panel>
   );
 }

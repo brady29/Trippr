@@ -1,11 +1,13 @@
 "use client";
 
 import type { RouteView } from "@trippr/contracts";
+import type { TripEstimate } from "@trippr/rules";
 import { shortDate } from "@trippr/rules";
+import { roughCad } from "./budget-panel";
 import { ChecksBadge, LevelIcon, Panel } from "./ui";
 
 /** China visa-free days per entry against the limit, entries, fixed-date events, and the return date. */
-export function ChecksPanel({ view }: { view: RouteView }) {
+export function ChecksPanel({ view, estimate = view.estimate }: { view: RouteView; estimate?: TripEstimate }) {
   const { checks } = view;
   const problems = checks.checks.filter((c) => c.kind !== "total-nights" && c.kind !== "return-date" && c.kind !== "visa-days");
   return (
@@ -24,8 +26,10 @@ export function ChecksPanel({ view }: { view: RouteView }) {
           </dd>
         </div>
         <div className="rounded-lg bg-paper px-2 py-2">
-          <dt className="text-[10px] uppercase tracking-[0.15em] text-ink-faint">Per person</dt>
-          <dd className="font-mono text-lg font-semibold">${Math.round(view.budget.perPerson.total)}</dd>
+          <dt className="text-[10px] uppercase tracking-[0.15em] text-ink-faint">Per person, about</dt>
+          <dd className="font-mono text-lg font-semibold" data-testid="checks-per-person">
+            {roughCad(estimate.perPerson.total)}
+          </dd>
         </div>
       </dl>
 

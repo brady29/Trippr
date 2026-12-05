@@ -1,25 +1,32 @@
 "use client";
 
 import type { RouteView } from "@trippr/contracts";
-import { budgetFlows, effectiveStopCosts, overBudgetFixes, sankeyLayout, type BudgetFix, type NightsChange, type RuleLeg, type RuleStop } from "@trippr/rules";
+import { estimateFlows, estimateNightly, overBudgetFixes, sankeyLayout, type BudgetFix, type NightsChange, type RuleLeg, type RuleStop, type TripEstimate } from "@trippr/rules";
 import { useEffect, useMemo, useState } from "react";
 import { cad } from "./budget-panel";
 import { Button, Input } from "./ui";
 
-const COLOR: Record<string, string> = { stay: "var(--color-sky)", travel: "var(--color-rail)", activities: "var(--color-stamp)" };
-const W = 340;
-const H = 230;
+const COLOR: Record<string, string> = {
+  stay: "var(--color-sky)",
+  food: "var(--color-tag-food)",
+  activities: "var(--color-stamp)",
+  local: "var(--color-tag-other)",
+  travel: "var(--color-rail)",
+};
+const W = 372;
+const H = 270;
 const LEFT = 74;
-const RIGHT = 86;
+const RIGHT = 122;
 
 /**
- * Where the money goes: the per-person total, split into stays, getting
- * around and activities, then into the cities. Booked money is solid,
- * estimates are hatched. With a budget target, going over it comes with ways
- * back under that move no booking.
+ * Where the money goes: the estimated per-person total, split by kind of
+ * spending, then into the cities. Booked money is solid, estimates are
+ * hatched. With a budget target, going over it comes with ways back under
+ * that move no booking.
  */
 export function BudgetFlow({
   view,
+  estimate,
   rules,
   home,
   canSetTarget,
@@ -28,6 +35,8 @@ export function BudgetFlow({
   onFix,
 }: {
   view: RouteView;
+  /** The whole-trip estimate at the style the sliders show. */
+  estimate: TripEstimate;
   rules: RuleStop[];
   home: RuleLeg[];
   /** Only the owner can set the trip's budget. */
@@ -43,30 +52,28 @@ export function BudgetFlow({
   const [draft, setDraft] = useState(target != null ? String(target) : "");
   useEffect(() => setDraft(target != null ? String(target) : ""), [target]);
 
-  const costed = useMemo(
+  const flows = useMemo(
     () =>
-      view.stops.map((s) => {
-        const c = effectiveStopCosts(s);
-        return {
+      estimateFlows(
+        estimate,
+        view.stops.map((s) => ({
           id: s.id,
           cityName: s.city.name,
-          nights: s.nights,
-          stayCadPerNight: c.stayCadPerNight,
-          arriveCostCad: c.arriveCostCad,
-          planned: s.planned,
           stayBooked: s.stays.some((x) => x.status === "booked"),
           travelBooked: s.legs.some((l) => l.status === "booked" && l.priceCad != null),
-        };
-      }),
-    [view.stops],
+        })),
+        view.homeLegs.some((l) => l.status === "booked" && l.priceCad != null),
+      ),
+    [estimate, view.stops, view.homeLegs],
   );
-  const flows = useMemo(() => budgetFlows(costed), [costed]);
   const { nodes, bands } = useMemo(() => sankeyLayout(flows, { width: W - LEFT - RIGHT, height: H - 20 }), [flows]);
   const fixes: BudgetFix[] = useMemo(() => {
     if (target == null || flows.total <= target) return [];
-    const withCosts = rules.map((r, i) => ({ ...r, ...costed[i]!, planned: view.stops[i]!.planned }));
-    return overBudgetFixes(view.trip.startDate, withCosts, target, home);
-  }, [target, flows.total, rules, costed, view.stops, view.trip.startDate, home]);
+    // Everything spent per night counts toward what a night saves; the way home doesn't change with nights.
+    const nightly = estimateNightly(estimate, view.stops);
+    const withCosts = rules.map((r, i) => ({ ...r, ...nightly[i]!, planned: view.stops[i]!.planned }));
+    return overBudgetFixes(view.trip.startDate, withCosts, target - estimate.homeTravel, home);
+  }, [target, flows.total, rules, estimate, view.stops, view.trip.startDate, home]);
 
   const money = (n: number) => cad(group ? n * people : n);
   const over = target != null ? flows.total - target : null;
@@ -165,7 +172,7 @@ export function BudgetFlow({
           </figcaption>
         </figure>
       ) : (
-        <p className="rounded-xl bg-paper px-3 py-5 text-center text-sm text-ink-soft">Add costs or pick hotels and the flow fills in.</p>
+        <p className="rounded-xl bg-paper px-3 py-5 text-center text-sm text-ink-soft">Add a stop and the flow fills in.</p>
       )}
 
       <div className="space-y-2 border-t border-line pt-3">
@@ -207,7 +214,7 @@ export function BudgetFlow({
                   ))}
                 </div>
               ) : (
-                <p className="text-ink-soft">No change to nights gets there without moving a booking; look for cheaper stays instead.</p>
+                <p className="text-ink-soft">No change to nights gets there without moving a booking; try a cheaper style above instead.</p>
               )}
             </div>
           ) : (
