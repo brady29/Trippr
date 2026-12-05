@@ -75,6 +75,13 @@ export interface PlannerModelOptions {
   log?: (feature: string, error: unknown) => void;
   /** Called after every model request. */
   onRound?: (round: PlannerRound) => void;
+  /**
+   * How long one request may take, in milliseconds. Vertex can sit for a minute or two before the round that
+   * writes the plan starts answering, so this is the planner's whole time limit rather than the client's shorter
+   * default: the SDK sends it to Vertex as the server deadline, and a shorter one ends a healthy round with a 504.
+   * The planner's own time limit still stops the run.
+   */
+  timeoutMs?: number;
 }
 
 const THINKING: Record<NonNullable<PlannerModelOptions["thinking"]>, ThinkingLevel> = {
@@ -99,6 +106,7 @@ export function createGeminiPlannerModel(gemini: Gemini, options: PlannerModelOp
         maxOutputTokens: 16000,
         thinkingConfig: { thinkingLevel: THINKING[options.thinking ?? "low"] },
         abortSignal: signal,
+        ...(options.timeoutMs ? { httpOptions: { timeout: options.timeoutMs } } : {}),
       };
       const started = Date.now();
       const response = await downgrades.send(config, (c) => gemini.client.models.generateContent({ model: options.model, contents: request.contents, config: c }));
@@ -270,6 +278,9 @@ function brief(input: PlannerInput): string {
 
 const MAX_ROUNDS = 10;
 
+/** The route step's detail while the planner waits on the model after its lookups. */
+export const WRITING_PROGRESS = "Putting the plan together. This can take a minute or two";
+
 const GROUNDING: Tool[] = [{ googleMaps: {} }, { googleSearch: {} }];
 
 const simple = (s: string) =>
@@ -321,6 +332,9 @@ export function createGeminiPlanner(model: PlannerModel): Planner {
         if (calls.length) {
           const results = await Promise.all(calls.map((p) => runTool(p.functionCall!, tools, progress)));
           contents.push({ role: "user", parts: results });
+          // The next request can sit quietly for a minute or more (often the one that writes the plan), so the step
+          // says what it is waiting on rather than still naming the last lookup.
+          progress(WRITING_PROGRESS);
           continue;
         }
         let json: unknown;
