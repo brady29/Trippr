@@ -3,14 +3,15 @@
 import type React from "react";
 
 import type { StopView } from "@trippr/contracts";
-import { ARRIVE_MODES, dayDate, isFixedDate, whenLabel, type AnchorState, type ArriveMode, type Pace, type StopLock } from "@trippr/rules";
+import { ARRIVE_MODES, dayDate, isFixedDate, stayClimateChip, stayClimateText, whenLabel, type AnchorState, type ArriveMode, type Pace, type StayClimate, type StopLock } from "@trippr/rules";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { useEffect, useState } from "react";
 import { PinRow } from "./anchors";
 import { MapsLink } from "./maps-link";
 import { Flaps } from "./shell";
-import { DownIcon, GripIcon, LockIcon, MinusIcon, ModeIcon, PlusIcon, StarIcon, UpIcon, XIcon } from "./icons";
+import { DownIcon, GripIcon, LockIcon, MinusIcon, ModeIcon, PlusIcon, StarIcon, ThumbUpIcon, UpIcon, XIcon } from "./icons";
+import type { LikedIdea } from "@/lib/liked";
 
 export const MODE_LABEL: Record<ArriveMode, string> = {
   flight: "Flight",
@@ -30,6 +31,8 @@ export interface StopCardActions {
   onMove(delta: -1 | 1): void;
   onRemove(): void;
   onOpenActivities(): void;
+  /** Plan an idea the group said yes to at this stop. */
+  onPlanIdea?(idea: LikedIdea): void;
 }
 
 /** Save a text field when it loses focus, if it changed. */
@@ -171,6 +174,9 @@ export function StopCard({
   count,
   canEdit,
   libraryCount,
+  liked,
+  climate,
+  climateSource,
   actions,
   getHere,
   stay,
@@ -187,6 +193,12 @@ export function StopCard({
   count: number;
   canEdit: boolean;
   libraryCount?: number;
+  /** Ideas in this city the group said yes to in Trippr Taste and hasn't planned here: suggested, one tap to plan. */
+  liked?: { top: LikedIdea[]; more: number };
+  /** What the stop's dates are usually like there, from the city's monthly averages. */
+  climate?: StayClimate | null;
+  /** Where those averages come from, said with them. */
+  climateSource?: string;
   actions: StopCardActions;
   /** Tickets and travel options, given the travel-mode row to show at their head. */
   getHere?: (lead: React.ReactNode) => React.ReactNode;
@@ -397,8 +409,30 @@ export function StopCard({
 
       <div className="flex min-w-0 flex-col gap-3.5 p-3 sm:p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="font-mono text-sm font-medium" data-testid="stop-dates">
-            {dayDate(stop.arrive)} <span className="text-ink-faint">→</span> {dayDate(stop.depart)}
+          <div className="min-w-0">
+            <div className="font-mono text-sm font-medium" data-testid="stop-dates">
+              {dayDate(stop.arrive)} <span className="text-ink-faint">→</span> {dayDate(stop.depart)}
+            </div>
+            {climate ? (
+              <div
+                className={`mt-0.5 text-xs ${climate.feel === "hot" || climate.wet ? "text-warn" : climate.feel === "cold" ? "text-sky" : "text-ink-soft"}`}
+                title={`${stayClimateText(climate)}${climateSource ? ` ${climateSource}.` : ""}`}
+                data-testid="stop-climate"
+                data-feel={climate.feel ?? undefined}
+                data-wet={climate.wet || undefined}
+              >
+                <span aria-hidden>
+                  {stayClimateChip(climate)}
+                  {climate.feel === "hot" ? " · hot" : climate.feel === "cold" ? " · cold" : ""}
+                  {climate.wet ? " · rainy season" : ""}
+                </span>
+                <span className="sr-only">
+                  {stayClimateText(climate)}
+                  {climate.feel === "hot" ? " Hot." : climate.feel === "cold" ? " Cold." : ""}
+                  {climate.wet ? " A rainy time of year." : ""}
+                </span>
+              </div>
+            ) : null}
           </div>
           {stepper}
         </div>
@@ -443,6 +477,45 @@ export function StopCard({
               {libraryCount !== undefined ? <span className="font-mono text-ink-soft">· {libraryCount}</span> : null}
             </button>
           </div>
+          {liked?.top.length ? (
+            <div className="flex flex-wrap items-center gap-1.5" data-testid="liked-ideas">
+              <span className="text-[11px] text-ink-soft">The group said yes:</span>
+              {liked.top.map((idea) => {
+                const tally = (
+                  <span className="inline-flex shrink-0 items-center gap-0.5 font-mono text-ok">
+                    <ThumbUpIcon className="h-3 w-3" />
+                    {idea.yes}
+                  </span>
+                );
+                const votes = `${idea.yes} said yes${idea.no ? `, ${idea.no} said no` : ""}`;
+                return canEdit && actions.onPlanIdea ? (
+                  <button
+                    key={idea.id}
+                    onClick={() => actions.onPlanIdea!(idea)}
+                    aria-label={`Plan ${idea.title} in ${stop.city.name}: ${votes}`}
+                    title={`${votes}. Plan it here`}
+                    className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-dashed border-ok/60 px-2.5 py-0.5 text-xs hover:border-solid hover:bg-ok/10"
+                    data-testid="liked-idea"
+                  >
+                    <PlusIcon className="h-3 w-3 shrink-0 text-ok" />
+                    <span className="truncate">{idea.title}</span>
+                    {tally}
+                  </button>
+                ) : (
+                  <span key={idea.id} title={votes} className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-dashed border-ok/60 px-2.5 py-0.5 text-xs" data-testid="liked-idea">
+                    <span className="truncate">{idea.title}</span>
+                    {tally}
+                    <span className="sr-only">: {votes}</span>
+                  </span>
+                );
+              })}
+              {liked.more ? (
+                <button onClick={actions.onOpenActivities} className="rounded-full px-2 py-0.5 text-xs font-medium text-sky hover:bg-sky/10" aria-label={`${liked.more} more ideas the group said yes to in ${stop.city.name}`}>
+                  +{liked.more} more
+                </button>
+              ) : null}
+            </div>
+          ) : null}
         </section>
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-3 text-xs">

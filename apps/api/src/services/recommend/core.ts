@@ -27,8 +27,12 @@ export const TUNING = {
   priorWeight: 0.05,
   /** Maximal marginal relevance: 1 is relevance only, 0 is diversity only. */
   mmrLambda: 0.7,
-  /** Taken off a candidate for each pick already made in its category. */
-  categoryPenalty: 0.04,
+  /**
+   * Taken off a candidate for each pick already made in its category. 0.04 until 2026-12-05: on real vectors that
+   * drowned relevance (a group that voted only for temples saw about two temples in ten), so it was lowered to the
+   * middle of the 0.01 to 0.02 the evaluation pointed at (docs/data-platform.md).
+   */
+  categoryPenalty: 0.015,
   /** Cosine at which the reason may name a liked place ("close") and at which the word becomes "very close", as in search. */
   anchorClose: 0.45,
   anchorVeryClose: 0.6,

@@ -39,6 +39,18 @@ export interface MediaCredit {
   source: string;
 }
 
+/** How many of the ideas looked up so far (ones somebody has seen in Trippr Taste) have photos or clips. Counts only. */
+export interface MediaCoverage {
+  lookedUp: number;
+  /** With at least one photo or clip. */
+  withMedia: number;
+  withPhoto: number;
+  /** With a clip played by YouTube, TikTok or Instagram. */
+  withClip: number;
+  /** With at least one photo from Flickr (found through Openverse). */
+  withFlickr: number;
+}
+
 export interface MediaResponse {
   /** By activity id; an empty list when nothing was found. */
   items: Record<string, MediaItem[]>;

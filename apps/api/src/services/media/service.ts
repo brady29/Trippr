@@ -3,6 +3,7 @@ import { mediaSearchText, mentionsPlace, placeKeywords, socialVideo } from "@tri
 import type { MediaPlace } from "../../repositories/media";
 import type { Repositories } from "../../repositories";
 import { commonsFiles, commonsNear, commonsSearch, rankNearbyFiles, toMediaItem, wikidataFiles, type CommonsDeps } from "./commons";
+import { openverseItem, pickOpenverse, type Openverse } from "./openverse";
 import { youtubeShorts, type YouTubeDeps } from "./youtube";
 
 /**
@@ -11,7 +12,8 @@ import { youtubeShorts, type YouTubeDeps } from "./youtube";
  *   2. short YouTube videos whose title names the place (when a YOUTUBE_API_KEY is set);
  *   3. its Wikidata photo and video;
  *   4. Wikimedia Commons photos found by searching for it ("Chongqing hot pot");
- *   5. for sights only, photos taken near its pin whose file name names it.
+ *   5. openly licensed photos from Flickr and other collections that name it, found through Openverse;
+ *   6. for sights only, photos taken near its pin whose file name names it.
  * Up to five in all. Looked up once and cached in the graph; places that changed (a new pin or link) are
  * looked up again. Photos merely taken nearby are no longer shown: near a hot pot restaurant they were of
  * whatever the photographer saw (a market's pig carcasses), not of hot pot.
@@ -28,14 +30,56 @@ const LOOKUP_VERSION = "m2";
 
 type Log = { warn(obj: unknown, msg?: string): void };
 
-/** What a place's media were looked up from: when this changes, the cache is stale. */
-export const mediaKey = (p: MediaPlace, youtube = false) =>
-  [LOOKUP_VERSION, youtube ? "yt" : "", p.url ?? "", p.wikidataQid ?? "", p.lat?.toFixed(4) ?? "", p.lon?.toFixed(4) ?? "", p.title].join("|");
+/** Ends the key of a lookup that also asked Openverse. Without it the lookup is otherwise the same, so it is only topped up. */
+const OPENVERSE_MARK = "|ov";
 
-export type MediaDeps = CommonsDeps & { youtube?: YouTubeDeps | null };
+/** What a place's media were looked up from: when this changes, the cache is stale. */
+export const mediaKey = (p: MediaPlace, youtube = false, openverse = false) =>
+  [LOOKUP_VERSION, youtube ? "yt" : "", p.url ?? "", p.wikidataQid ?? "", p.lat?.toFixed(4) ?? "", p.lon?.toFixed(4) ?? "", p.title].join("|") + (openverse ? OPENVERSE_MARK : "");
+
+export type MediaDeps = CommonsDeps & { youtube?: YouTubeDeps | null; openverse?: Openverse | null };
+
+const photoCount = (items: MediaItem[]) => items.filter((i) => i.kind !== "embed").length;
+const itemKey = (item: MediaItem) => (item.kind === "embed" ? item.embedUrl : item.credit.sourceUrl);
+
+/** Adds Openverse photos that name the place to a card that has fewer than three photos. Returns false when it couldn't ask. */
+async function addOpenverse(deps: MediaDeps, place: MediaPlace, items: MediaItem[], log?: Log): Promise<boolean> {
+  const keywords = placeKeywords(place.title, place.cityName);
+  if (!deps.openverse || !keywords.length || photoCount(items) >= 3 || items.length >= MAX_ITEMS) return true;
+  try {
+    const hits = await deps.openverse.search(mediaSearchText(place.title, place.cityName));
+    const seen = new Set(items.map(itemKey));
+    for (const hit of pickOpenverse(hits, keywords, MAX_ITEMS)) {
+      if (items.length >= MAX_ITEMS || photoCount(items) >= 4) break;
+      const item = openverseItem(hit);
+      if (seen.has(itemKey(item))) continue;
+      seen.add(itemKey(item));
+      items.push(item);
+    }
+    return true;
+  } catch (error) {
+    log?.warn({ err: String(error), activityId: place.id }, "media: Openverse search failed");
+    return false;
+  }
+}
+
+/**
+ * A card looked up before Openverse was asked: its other media are kept and only Openverse is added. Null when
+ * Openverse couldn't be asked, so the card is tried again later.
+ */
+export async function topUpMedia(deps: MediaDeps, place: MediaPlace, cached: MediaItem[], log?: Log): Promise<MediaItem[] | null> {
+  const items = [...cached];
+  return (await addOpenverse(deps, place, items, log)) ? items : null;
+}
 
 export async function lookUpMedia(deps: MediaDeps, place: MediaPlace, log?: Log): Promise<MediaItem[]> {
+  return (await lookUpMediaResult(deps, place, log)).items;
+}
+
+/** The media for a place, and whether a source couldn't be reached (then the answer is kept for a day, not a month). */
+export async function lookUpMediaResult(deps: MediaDeps, place: MediaPlace, log?: Log): Promise<{ items: MediaItem[]; failed: boolean }> {
   const items: MediaItem[] = [];
+  let failed = false;
 
   const clip = socialVideo(place.url);
   if (clip) {
@@ -81,6 +125,7 @@ export async function lookUpMedia(deps: MediaDeps, place: MediaPlace, log?: Log)
       add(await youtubeShorts(deps.youtube, query, keywords, clip ? 1 : 2));
     } catch (error) {
       log?.warn({ err: String(error), activityId: place.id }, "media: YouTube search failed");
+      failed = true;
     }
   }
 
@@ -91,6 +136,7 @@ export async function lookUpMedia(deps: MediaDeps, place: MediaPlace, log?: Log)
       add(hits.map(toMediaItem));
     } catch (error) {
       log?.warn({ err: String(error), activityId: place.id }, "media: wikidata lookup failed");
+      failed = true;
     }
   }
 
@@ -104,8 +150,11 @@ export async function lookUpMedia(deps: MediaDeps, place: MediaPlace, log?: Log)
       add(hits.slice(0, 6).map(({ h }) => toMediaItem(h)));
     } catch (error) {
       log?.warn({ err: String(error), activityId: place.id }, "media: Commons search failed");
+      failed = true;
     }
   }
+
+  if (!(await addOpenverse(deps, place, items, log))) failed = true;
 
   const food = FOOD.test(place.category ?? "") || FOOD.test(place.title);
   if (!food && keywords.length && place.lat != null && place.lon != null && photos() < 2 && items.length < MAX_ITEMS) {
@@ -115,9 +164,10 @@ export async function lookUpMedia(deps: MediaDeps, place: MediaPlace, log?: Log)
       add(rankNearbyFiles(near, place.title, MAX_ITEMS).map(toMediaItem));
     } catch (error) {
       log?.warn({ err: String(error), activityId: place.id }, "media: nearby photos lookup failed");
+      failed = true;
     }
   }
-  return items;
+  return { items, failed };
 }
 
 /** How long a lookup stays good: TikTok stills expire, and an empty answer is worth trying again sooner. */
@@ -126,9 +176,14 @@ export function ttlDaysFor(items: MediaItem[]): number {
   return items.length ? 30 : 7;
 }
 
-export function createMedia(deps: { repos: Repositories; enabled: boolean; commons: CommonsDeps; youtube?: YouTubeDeps | null; log?: Log; now?: () => number }) {
+/** A lookup that couldn't reach one of its sources is tried again the next day. */
+const FAILED_TTL_DAYS = 1;
+
+export function createMedia(deps: { repos: Repositories; enabled: boolean; commons: CommonsDeps; youtube?: YouTubeDeps | null; openverse?: Openverse | null; log?: Log; now?: () => number }) {
   const youtubeOn = Boolean(deps.youtube);
-  const key = (p: MediaPlace) => mediaKey(p, youtubeOn);
+  const openverseOn = Boolean(deps.openverse) && deps.enabled;
+  const key = (p: MediaPlace) => mediaKey(p, youtubeOn, openverseOn);
+  const sources: MediaDeps = { ...deps.commons, youtube: deps.youtube ?? null, openverse: deps.openverse ?? null };
   const now = deps.now ?? Date.now;
 
   async function forActivities(tripId: string, ids: string[]): Promise<Record<string, MediaItem[]>> {
@@ -136,11 +191,15 @@ export function createMedia(deps: { repos: Repositories; enabled: boolean; commo
     const out: Record<string, MediaItem[]> = Object.fromEntries(places.map((p) => [p.id, []]));
     const cached = await deps.repos.media.cached(places.map((p) => p.id));
     const stale: MediaPlace[] = [];
+    /** Looked up before Openverse was a source, and otherwise still good: only Openverse is asked. */
+    const topUp: { place: MediaPlace; items: MediaItem[] }[] = [];
     for (const p of places) {
       const hit = cached.get(p.id);
-      const fresh = hit && hit.key === key(p) && now() - Date.parse(hit.fetchedAt) < hit.ttlDays * 86_400_000;
+      const inTime = hit && now() - Date.parse(hit.fetchedAt) < hit.ttlDays * 86_400_000;
       if (hit) out[p.id] = hit.items;
-      if (!fresh) stale.push(p);
+      if (hit && inTime && hit.key === key(p)) continue;
+      if (hit && inTime && openverseOn && hit.key + OPENVERSE_MARK === key(p)) topUp.push({ place: p, items: hit.items });
+      else stale.push(p);
     }
     // Without lookups (tests, MEDIA=off) a clip the group shared still shows: it needs no call.
     if (!deps.enabled) {
@@ -150,16 +209,27 @@ export function createMedia(deps: { repos: Repositories; enabled: boolean; commo
 
     // Look up the rest a few at a time, within a time budget; what doesn't finish is tried on the next request.
     const deadline = now() + BUDGET_MS;
-    const queue = [...stale];
-    const worker = async () => {
-      for (let p = queue.shift(); p; p = queue.shift()) {
-        if (now() > deadline) return;
-        const items = await lookUpMedia({ ...deps.commons, youtube: deps.youtube ?? null }, p, deps.log);
+    const stamp = () => new Date(now()).toISOString();
+    const jobs: (() => Promise<void>)[] = [
+      ...stale.map((p) => async () => {
+        const { items, failed } = await lookUpMediaResult(sources, p, deps.log);
         out[p.id] = items;
-        await deps.repos.media.save(p.id, items, key(p), ttlDaysFor(items), new Date(now()).toISOString()).catch(() => {});
+        await deps.repos.media.save(p.id, items, key(p), failed ? FAILED_TTL_DAYS : ttlDaysFor(items), stamp()).catch(() => {});
+      }),
+      ...topUp.map(({ place, items: had }) => async () => {
+        const items = await topUpMedia(sources, place, had, deps.log);
+        if (!items) return;
+        out[place.id] = items;
+        await deps.repos.media.save(place.id, items, key(place), ttlDaysFor(items), stamp()).catch(() => {});
+      }),
+    ];
+    const worker = async () => {
+      for (let job = jobs.shift(); job; job = jobs.shift()) {
+        if (now() > deadline) return;
+        await job();
       }
     };
-    await Promise.all(Array.from({ length: Math.min(CONCURRENCY, queue.length) }, worker));
+    await Promise.all(Array.from({ length: Math.min(CONCURRENCY, jobs.length) }, worker));
     return out;
   }
 

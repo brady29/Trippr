@@ -174,7 +174,15 @@ will have the real figures once the trip happens.
 
 ## Not covered (yet)
 
-- **Visa rules** exist only for the trip's Asian countries. Elsewhere there's no visa check.
+- **Entry rules** exist for the 19 Asian countries in `seed/countries.json`, and only for **Canadian passports**:
+  what is needed (visa-free, an online authorisation, an e-visa, a visa on arrival), the days a stay may last, any
+  arrival form, and a sentence of what to do. Each rule names the Government of Canada page it was read from
+  (`sourceUrl`) and the day (`checkedOn`, 2026-12-05); the checks panel shows both and says to confirm before
+  booking. They were read from search excerpts of those pages, not the full pages, and fees came from secondary
+  sources, so fees are not stored. Known loose ends on that day: China's visa-free policy officially ended
+  2026-12-31, with an extension to 2028-12-31 reported in the news only (the route warns until the rule is
+  updated); Brunei (90 days officially, 14 by other sources); Mongolia (possibly a temporary scheme); Nepal
+  (whether applying online first is required). Elsewhere, and for other passports, there's no entry check.
 - **Stay prices and Areas** (the neighbourhood cards) come from the pipeline, so only the 108 cities have them.
 - **Travel between world cities** uses the built-in estimates for flights, trains, buses and driving; there are no
   stored timetables.

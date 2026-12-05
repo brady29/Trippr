@@ -4,9 +4,12 @@ import {
   computeSchedule,
   countryEntries,
   daysBetween,
+  entryKindLabel,
   eventFits,
   parseDate,
+  reentryMatters,
   runChecks,
+  visaSummaries,
   weekday,
   whenLabel,
   type RuleStop,
@@ -203,5 +206,47 @@ describe("runChecks summary", () => {
     expect(result.checks.find((c) => c.kind === "return-date")!.title).toBe("Home Jun 19");
     // The only non-ok item on Main is the policy end-date warning.
     expect(result.level).toBe("warn");
+  });
+});
+
+describe("entry rules beyond visa-free days", () => {
+  const stop = (id: string, iso: string, name: string, nights: number, visaRule: VisaRule | null): RuleStop => ({ id, nights, cityName: `${name} city`, countryIso: iso, countryName: name, visaRule });
+  const JP: VisaRule = { visaFreeDays: 90, kind: "visa-free", passport: "CA" };
+  const VN: VisaRule = { visaFreeDays: 90, kind: "e-visa", passport: "CA", note: "Get an e-visa before you go.", sourceUrl: "https://travel.gc.ca/destinations/vietnam", checkedOn: "2026-12-05" };
+  const TH: VisaRule = { visaFreeDays: 30, kind: "visa-free", arrivalForm: "TDAC, within 3 days before arrival." };
+
+  it("carries what a country needs into the summary, and treats an older rule as visa-free", () => {
+    const schedule = computeSchedule("2027-05-10", [stop("a", "VN", "Vietnam", 4, VN), stop("b", "CN", "China", 3, { visaFreeDays: 30 })]);
+    const [vn, cn] = visaSummaries(schedule);
+    expect(vn).toMatchObject({ countryIso: "VN", kind: "e-visa", passport: "CA", note: "Get an e-visa before you go.", sourceUrl: "https://travel.gc.ca/destinations/vietnam", checkedOn: "2026-12-05", limitDays: 90 });
+    expect(cn).toMatchObject({ countryIso: "CN", kind: "visa-free", limitDays: 30 });
+    expect(cn).not.toHaveProperty("note");
+    expect(entryKindLabel("e-visa")).toBe("E-visa before you go");
+    expect(entryKindLabel("visa-on-arrival")).toBe("Visa on arrival");
+  });
+
+  it("warns about coming back only where each entry is short or needs a visa", () => {
+    const entriesWarning = (stops: RuleStop[]) => runChecks("2027-05-10", stops).checks.filter((c) => c.kind === "visa-entries").map((c) => `${c.title}: ${c.detail}`);
+    // Japan twice, 90 days visa-free each time: nothing to say.
+    expect(entriesWarning([stop("a", "JP", "Japan", 3, JP), stop("b", "KR", "South Korea", 2, null), stop("c", "JP", "Japan", 3, JP)])).toEqual([]);
+    // Thailand twice: each entry is its own 30 days.
+    expect(entriesWarning([stop("a", "TH", "Thailand", 3, TH), stop("b", "KR", "South Korea", 2, null), stop("c", "TH", "Thailand", 3, TH)])).toEqual([
+      "2 entries into Thailand: Each entry is its own visa-free stay; consider merging the visits.",
+    ]);
+    // Vietnam twice: a single-entry e-visa covers one.
+    expect(entriesWarning([stop("a", "VN", "Vietnam", 3, VN), stop("b", "KR", "South Korea", 2, null), stop("c", "VN", "Vietnam", 3, VN)])).toEqual([
+      "2 entries into Vietnam: Each entry needs its own visa unless you get a multiple-entry one; consider merging the visits.",
+    ]);
+    expect(reentryMatters({ limitDays: 90, kind: "visa-free" })).toBe(false);
+    expect(reentryMatters({ limitDays: 90, kind: "visa-free", entriesUntil: "2026-12-31" })).toBe(true);
+  });
+
+  it("says what is known about a policy's end date, and words an overstay by what the country needs", () => {
+    const cn: VisaRule = { visaFreeDays: 30, entriesUntil: "2026-12-31", untilNote: "An extension was reported; check before booking." };
+    const policy = runChecks("2027-05-10", [stop("a", "CN", "China", 3, cn)]).checks.find((c) => c.kind === "visa-policy")!;
+    expect(policy.detail).toBe("Entries qualify until 2026-12-31; this entry is on 2027-05-10. An extension was reported; check before booking.");
+    const over = runChecks("2027-05-10", [stop("a", "VN", "Vietnam", 95, VN)]).checks.find((c) => c.kind === "visa-days")!;
+    expect(over.level).toBe("error");
+    expect(over.detail).toContain("6 days over the stay the visa allows");
   });
 });

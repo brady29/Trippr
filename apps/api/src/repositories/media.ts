@@ -1,4 +1,4 @@
-import type { MediaItem } from "@trippr/contracts";
+import type { MediaCoverage, MediaItem } from "@trippr/contracts";
 import type { GraphClient } from "../db/graph";
 import { cypher } from "./queries";
 import { optNum } from "./util";
@@ -50,6 +50,11 @@ export function mediaRepository(db: GraphClient) {
         }
       }
       return out;
+    },
+    async coverage(): Promise<MediaCoverage> {
+      const [r] = await db.query<Record<keyof MediaCoverage, unknown>>(q("media/coverage"), {}, read);
+      const n = (v: unknown) => optNum(v) ?? 0;
+      return { lookedUp: n(r?.lookedUp), withMedia: n(r?.withMedia), withPhoto: n(r?.withPhoto), withClip: n(r?.withClip), withFlickr: n(r?.withFlickr) };
     },
     async save(id: string, items: MediaItem[], key: string, ttlDays: number, now: string): Promise<void> {
       await db.query(q("media/cache-set"), { id, items: JSON.stringify(items), key, ttlDays, now });
