@@ -1,7 +1,10 @@
 "use client";
 
-import { LEG_MODES, LEG_STATUSES, type Hub, type HubKind, type Leg, type LegMode, type LegStatus, type StopView } from "@trippr/contracts";
+import { LEG_MODES, LEG_STATUSES, type Hub, type HubKind, type Leg, type LegMode, type LegStatus, type StopView, type TravelOptionsResult } from "@trippr/contracts";
+import type { TravelMode } from "@trippr/rules";
+import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useId, useState, type ComponentProps, type ReactNode } from "react";
+import { api } from "@/lib/api";
 import { hubCode, hubKindFor } from "@/lib/hubs";
 import {
   defaultOffset,
@@ -16,6 +19,7 @@ import {
 import { ModeIcon, PlusIcon, XIcon } from "./icons";
 import { FlightPricePanel } from "./flight-prices";
 import { MapsLink } from "./maps-link";
+import { useToast } from "./toast";
 import { Button, Input, Label, Select } from "./ui";
 
 const MODE_LABEL: Record<LegMode, string> = {
@@ -292,6 +296,7 @@ function LegList({
   testId,
   openNew,
   onAdd,
+  extra,
 }: {
   routeId: string;
   legs: Leg[];
@@ -307,6 +312,8 @@ function LegList({
   /** Changes when something outside asks for the new-leg form ("Did you book it?"). */
   openNew?: number;
   onAdd: (body: Parameters<ComponentProps<typeof LegForm>["onSave"]>[0], done: () => void) => void;
+  /** Extra quick actions under "Add leg"; given a way to open the new-leg form. */
+  extra?: (openForm: () => void) => ReactNode;
 }) {
   const write = useRouteWrite(routeId);
   const [editing, setEditing] = useState<string | "new" | null>(null);
@@ -314,15 +321,19 @@ function LegList({
   useEffect(() => {
     if (openNew && canEdit) setEditing("new");
   }, [openNew, canEdit]);
+  const extraNode = canEdit && editing === null ? extra?.(() => setEditing("new")) : null;
 
   return (
     <div className="space-y-1.5" data-testid={testId}>
-      <div className="flex items-center justify-between gap-3">
+      <div className={`flex justify-between gap-3 ${extraNode ? "items-start" : "items-center"}`}>
         {lead}
         {canEdit && editing === null ? (
-          <button onClick={() => setEditing("new")} className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-sky hover:underline">
-            <PlusIcon className="h-3.5 w-3.5" /> Add leg
-          </button>
+          <div className="flex shrink-0 flex-col items-end gap-1">
+            <button onClick={() => setEditing("new")} className="inline-flex items-center gap-1 text-xs font-medium text-sky hover:underline">
+              <PlusIcon className="h-3.5 w-3.5" /> Add leg
+            </button>
+            {extraNode}
+          </div>
         ) : null}
       </div>
       {legs.length === 0 && editing === null && canEdit ? <p className="text-xs text-ink-faint">{emptyText}</p> : null}
@@ -452,12 +463,97 @@ export function StopLegs({
   );
 }
 
+/** How a "best way" option becomes a ticket: the leg mode and the station kinds that suit it, best first. */
+const OPTION_LEG: Record<TravelMode, { mode: LegMode; stations: string[] }> = {
+  flight: { mode: "flight", stations: [] },
+  hsr: { mode: "hsr", stations: ["hsr", "rail"] },
+  train: { mode: "train", stations: ["rail", "hsr"] },
+  bus: { mode: "road", stations: [] },
+  car: { mode: "road", stations: [] },
+  boat: { mode: "boat", stations: ["ferry"] },
+};
+
+/**
+ * "+ Return home": one click adds the recommended way from the last stop back
+ * home (flight, train, whatever ranks best) as an idea ticket, between the
+ * main airports or stations. If no hubs fit, it opens the form instead.
+ */
+function ReturnHomeButton({
+  routeId,
+  lastCityCode,
+  homeCityCode,
+  travellers,
+  openForm,
+}: {
+  routeId: string;
+  lastCityCode: string;
+  homeCityCode: string;
+  travellers: number;
+  openForm: () => void;
+}) {
+  const qc = useQueryClient();
+  const toast = useToast();
+  const write = useRouteWrite(routeId);
+  const [busy, setBusy] = useState(false);
+
+  const hubFor = async (city: string, mode: LegMode, stations: string[]) => {
+    const kind = hubKindFor(mode);
+    const params = new URLSearchParams({ q: "", city, limit: "50" });
+    if (kind) params.set("kind", kind);
+    const found = await qc.fetchQuery({ queryKey: ["hubs", "return-home", city, kind], queryFn: () => api<Hub[]>(`/hubs?${params}`), staleTime: 10 * 60_000 });
+    return stations.map((k) => found.find((h) => h.stationKind === k)).find(Boolean) ?? found[0];
+  };
+
+  const add = async () => {
+    setBusy(true);
+    try {
+      const result = await qc.fetchQuery({
+        queryKey: ["travel-options", lastCityCode, homeCityCode, travellers, "balanced"],
+        queryFn: () => api<TravelOptionsResult>(`/travel-options?from=${lastCityCode}&to=${homeCityCode}&travellers=${travellers}&priority=balanced`),
+        staleTime: 10 * 60_000,
+      });
+      const ranked = [...result.options].sort((a, b) => Number(b.recommended) - Number(a.recommended));
+      for (const option of ranked) {
+        const { mode, stations } = OPTION_LEG[option.mode];
+        const [from, to] = await Promise.all([hubFor(lastCityCode, mode, stations), hubFor(homeCityCode, mode, stations)]);
+        if (!from || !to || from.id === to.id) continue;
+        write.mutate(
+          {
+            kind: "addHomeLeg",
+            body: { mode, from: { kind: from.kind, id: from.id }, to: { kind: to.kind, id: to.id }, priceCad: option.costPerPersonCad, durationMin: option.minutes, status: "idea" },
+          },
+          { onSuccess: () => toast(`Added ${option.label.toLowerCase()} home: ${hubCode(from)} → ${hubCode(to)}`, "ok") },
+        );
+        return;
+      }
+      toast("Couldn't find a ready-made way home. Add the ticket by hand.", "error");
+      openForm();
+    } catch (e) {
+      toast(e instanceof Error ? e.message : "Couldn't work out the way home", "error");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <button
+      onClick={() => void add()}
+      disabled={busy || write.isPending}
+      className="inline-flex items-center gap-1 text-xs font-medium text-sky hover:underline disabled:opacity-50"
+      data-testid="return-home"
+    >
+      <PlusIcon className="h-3.5 w-3.5" /> {busy ? "Finding the way home…" : "Return home"}
+    </button>
+  );
+}
+
 /** "Getting home": the tickets after the last stop. A booked one fixes the home date. */
 export function HomeLegs({
   routeId,
   legs,
   lastCityCode,
   homeCityCode,
+  travellers = 1,
   canEdit,
   pricesOn = false,
   openNew,
@@ -466,11 +562,13 @@ export function HomeLegs({
   legs: Leg[];
   lastCityCode?: string;
   homeCityCode?: string | null;
+  travellers?: number;
   canEdit: boolean;
   pricesOn?: boolean;
   openNew?: number;
 }) {
   const write = useRouteWrite(routeId);
+  const canReturn = Boolean(lastCityCode && homeCityCode && lastCityCode !== homeCityCode && legs.length === 0);
   return (
     <LegList
       routeId={routeId}
@@ -486,6 +584,13 @@ export function HomeLegs({
       testId="home-legs"
       openNew={openNew}
       onAdd={(body, done) => write.mutate({ kind: "addHomeLeg", body }, { onSuccess: done })}
+      extra={
+        canReturn
+          ? (openForm) => (
+              <ReturnHomeButton routeId={routeId} lastCityCode={lastCityCode!} homeCityCode={homeCityCode!} travellers={travellers} openForm={openForm} />
+            )
+          : undefined
+      }
     />
   );
 }

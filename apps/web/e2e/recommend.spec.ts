@@ -189,4 +189,7 @@ test("Not for us votes the place down and it leaves the suggestions; the Data pa
   const panel = page.getByTestId("data-recommendations");
   await expect(panel).toContainText("people were shown");
   await expect(panel).toContainText("By reason given");
+  // The same page says how many idea cards have photos, and where photos come from.
+  await expect(page.getByTestId("data-media")).toContainText("Wikimedia Commons");
+  await expect(page.getByTestId("data-media")).toContainText("Openverse");
 });

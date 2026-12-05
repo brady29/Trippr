@@ -1,4 +1,4 @@
-import type { DataSourcesResponse, OnlineRecommendationMetrics } from "@trippr/contracts";
+import type { DataSourcesResponse, MediaCoverage, OnlineRecommendationMetrics } from "@trippr/contracts";
 import { onlineMetrics } from "../services/recommend/online";
 import type { FastifyInstance } from "fastify";
 import type { AppContext } from "../app";
@@ -9,6 +9,7 @@ const NOTES = [
   "Nothing is scraped: places come from open datasets and official downloads.",
   "Places from OpenStreetMap, when loaded, are ODbL-licensed: the data stays traceable to its source records here, and Trippr does not publish the catalogue as a dataset.",
   "Text from Wikivoyage is CC BY-SA 4.0 and keeps its attribution; AI-written summaries are marked as such.",
+  "The usual weather shown on a route's stops is an average of 2016 to 2025 daily records from Open-Meteo (ERA5 reanalysis), CC BY 4.0.",
 ];
 
 export function dataRoutes(app: FastifyInstance, ctx: AppContext) {
@@ -19,6 +20,12 @@ export function dataRoutes(app: FastifyInstance, ctx: AppContext) {
   app.get("/data/sources", async (): Promise<DataSourcesResponse> => {
     return { ...(await ctx.repos.data.sources()), notes: NOTES };
   });
+
+  /**
+   * Photos and clips on idea cards, for the Data page: of the ideas looked up so far, how many have any. Counts only,
+   * across every trip; public like the rest of the page.
+   */
+  app.get("/data/media", async (): Promise<MediaCoverage> => ctx.repos.media.coverage());
 
   /**
    * Recommendations in use, for the Data page: of the suggestions members were shown in the last 180 days, how many

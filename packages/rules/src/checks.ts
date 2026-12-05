@@ -2,7 +2,7 @@ import { addDays, daysBetween, shortDate } from "./dates";
 import { eventFits, isFixedDate, whenLabel } from "./events";
 import { computeSchedule } from "./schedule";
 import type { Check, CheckLevel, ChecksResult, EventCheck, RuleLeg, RuleStop } from "./types";
-import { visaSummaries } from "./visa";
+import { reentryMatters, visaSummaries } from "./visa";
 
 const LEVEL_RANK: Record<CheckLevel, number> = { ok: 0, info: 1, warn: 2, error: 3 };
 
@@ -55,7 +55,7 @@ export function runChecks<S extends RuleStop>(
         title: `${country.countryName} entry ${i + 1}: ${entry.days} of ${country.limitDays} days`,
         detail:
           `${shortDate(entry.arrive)} to ${shortDate(entry.depart)} via ${entry.cities.join(", ")}` +
-          (entry.overLimit ? `; ${plural(over, "day")} over the visa-free limit` : ""),
+          (entry.overLimit ? `; ${plural(over, "day")} over the ${country.kind === "visa-free" ? "visa-free limit" : "stay the visa allows"}` : ""),
         stopId: entry.stopIds[0],
       });
       if (country.entriesUntil && entry.arrive > country.entriesUntil) {
@@ -64,18 +64,22 @@ export function runChecks<S extends RuleStop>(
           kind: "visa-policy",
           level: "warn",
           title: `${country.countryName} visa-free policy ends before entry ${i + 1}`,
-          detail: `Entries qualify until ${country.entriesUntil}; this entry is on ${entry.arrive}. Check whether it has been extended.`,
+          detail: `Entries qualify until ${country.entriesUntil}; this entry is on ${entry.arrive}. ${country.untilNote ?? "Check whether it has been extended."}`,
           stopId: entry.stopIds[0],
         });
       }
     });
-    if (country.entries.length > 1) {
+    // Coming back to a country with a long visa-free stay (Japan, Malaysia) is nothing to warn about.
+    if (country.entries.length > 1 && reentryMatters(country)) {
       checks.push({
         id: `visa-entries-${country.countryIso}`,
         kind: "visa-entries",
         level: "warn",
         title: `${plural(country.entries.length, "entry", "entries")} into ${country.countryName}`,
-        detail: "Each entry is its own visa-free stay; consider merging the visits.",
+        detail:
+          country.kind === "visa-free"
+            ? "Each entry is its own visa-free stay; consider merging the visits."
+            : "Each entry needs its own visa unless you get a multiple-entry one; consider merging the visits.",
       });
     }
   }

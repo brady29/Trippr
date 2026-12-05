@@ -6,12 +6,32 @@ export const ARRIVE_MODES: readonly ArriveMode[] = ["flight", "hsr", "train", "r
 /** Rail modes draw as solid lines on the map; flights are dashed. */
 export const RAIL_MODES: readonly ArriveMode[] = ["hsr", "train"];
 
-/** Country-level visa-free rule, stored as JSON on the Country node. */
+/** What a traveller needs to get into a country. Absent on older data, which only held visa-free rules. */
+export type EntryKind = "visa-free" | "eta" | "e-visa" | "visa-on-arrival" | "visa-required";
+
+/**
+ * A country's entry rule for tourists, stored as JSON on the Country node. The seeded rules are for Canadian
+ * passports (`passport: "CA"`), each with the page it was read from and the day it was checked.
+ */
 export interface VisaRule {
-  /** Maximum days per entry, counting the arrival and departure days. */
+  /** Maximum days per entry, counting the arrival and departure days (visa-free, or what the visa gives). */
   visaFreeDays: number;
   /** Last date (inclusive) on which an entry qualifies, when the policy has an end date. */
   entriesUntil?: string;
+  /** What is known about that end date being moved, said with the warning. */
+  untilNote?: string;
+  /** What is needed to get in; visa-free when absent. */
+  kind?: EntryKind;
+  /** Whose passport the rule is for (ISO country code). */
+  passport?: string;
+  /** What a traveller should know or do, in a sentence or two. */
+  note?: string;
+  /** A form to file before or on arrival, and when. */
+  arrivalForm?: string;
+  /** Where the rule was read. */
+  sourceUrl?: string;
+  /** The day it was read, YYYY-MM-DD. */
+  checkedOn?: string;
 }
 
 /**
@@ -116,6 +136,14 @@ export interface VisaSummary {
   countryName: string;
   limitDays: number;
   entriesUntil?: string;
+  /** The rest of the country's entry rule: what is needed, what to file, and where it was read. */
+  kind: EntryKind;
+  passport?: string;
+  note?: string;
+  arrivalForm?: string;
+  sourceUrl?: string;
+  checkedOn?: string;
+  untilNote?: string;
   entries: VisaEntry[];
 }
 

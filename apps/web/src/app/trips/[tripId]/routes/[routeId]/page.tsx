@@ -9,6 +9,7 @@ import {
   tripStyle,
   type BudgetStyle,
   fixesFor,
+  stayClimate,
   HOME,
   listNames,
   nextToBook,
@@ -62,7 +63,8 @@ import { ActionMenu, ErrorNote, Tag } from "@/components/ui";
 import { api, download } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useTripFlightPrices } from "@/lib/flights";
-import { ruleHome, ruleStops, useCitySearch, useRoute, useRouteEdit, useRouteLibrary, type RouteEdit } from "@/lib/queries";
+import { likedIdeas } from "@/lib/liked";
+import { ruleHome, ruleStops, useCitySearch, useClimate, usePlanToggle, useRoute, useRouteEdit, useRouteLibrary, type RouteEdit } from "@/lib/queries";
 import { changeBar, dragOrder, moveLabel as describeMove, nightsInverse, pushUndo, stepOrder } from "@/lib/route-edits";
 
 // The drawers open on demand, so their code loads then rather than with the page.
@@ -80,6 +82,8 @@ function Editor({ view }: { view: RouteView }) {
   const edit = useRouteEdit(routeId);
   const qc = useQueryClient();
   const library = useRouteLibrary(routeId);
+  const plan = usePlanToggle(routeId);
+  const climate = useClimate(view.stops.map((s) => s.city.code));
   const flightPrices = useTripFlightPrices(view.trip.id);
   const toast = useToast();
   const [drawerStop, setDrawerStop] = useState<string | null>(null);
@@ -417,6 +421,9 @@ function Editor({ view }: { view: RouteView }) {
                     count={view.stops.length}
                     canEdit={canEdit}
                     libraryCount={library.data?.find((l) => l.stopId === stop.id)?.activities.length}
+                    liked={likedIdeas(library.data?.find((l) => l.stopId === stop.id)?.activities ?? [], stop)}
+                    climate={climate.data?.items[stop.city.code] ? stayClimate(climate.data.items[stop.city.code]!, stop.arrive, stop.depart) : null}
+                    climateSource={climate.data?.source}
                     lock={anchors.locks[stop.id]}
                     pins={anchors.anchors.filter((a) => a.stopId === stop.id)}
                     compact={compact}
@@ -451,6 +458,7 @@ function Editor({ view }: { view: RouteView }) {
                       },
                       onRemove: () => removeStop(stop),
                       onOpenActivities: () => setDrawerStop(stop.id),
+                      onPlanIdea: (idea) => plan.mutate({ stopId: stop.id, activityId: idea.id, planned: true, title: idea.title }),
                     }}
                     getHere={(lead) => (
                       <>

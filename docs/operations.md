@@ -193,19 +193,53 @@ card needs it, in this order, up to five items:
 3. **The place's own Wikidata photo (P18) and video (P10).**
 4. **Wikimedia Commons photos found by searching for the place** ("Chongqing hot pot"). Files whose name says so
    come first.
-5. **For sights only, photos taken near its pin**, and only those whose file name names it. Restaurants, food and
+5. **Openly licensed photos from Flickr and other collections that name the place**, found through Openverse (see
+   below).
+6. **For sights only, photos taken near its pin**, and only those whose file name names it. Restaurants, food and
    markets never get nearby photos: around a hot pot restaurant they showed whatever the photographer saw (a
    market's pig carcasses), not hot pot.
 
-**Caching.** Answers are cached in the graph (`MediaCache`): 30 days, 7 when nothing was found, and 2 for TikTok
-stills, which expire. Changing how the lookup works, or turning YouTube on, looks every place up again.
+**Caching.** Answers are cached in the graph (`MediaCache`): 30 days, 7 when nothing was found, 2 for TikTok
+stills, which expire, and 1 when a source could not be reached (a rate limit, a timeout), so the card is tried again
+the next day instead of staying empty for a month. Changing how the lookup works, or turning YouTube on, looks every place up again.
 
 **Wikimedia.** Its APIs need no key. Requests carry `GEOCODER_USER_AGENT`, which names the app as Wikimedia asks.
 
 **Turning lookups off.** `MEDIA=off` turns them off; shared clips still show.
 
-**In the browser.** Photos load straight from `upload.wikimedia.org`, each with its author and licence. Clips start
-muted, and the speaker button on the card turns sound on.
+**In the browser.** Photos load straight from `upload.wikimedia.org` and, for Flickr photos, `live.staticflickr.com`,
+each with its author and licence. Clips start muted, and the speaker button on the card turns sound on.
+
+**Flickr and other open collections (Openverse).** A card with fewer than three photos is also searched for on
+[Openverse](https://openverse.org) (`api.openverse.org`), which indexes openly licensed photos from Flickr and other
+collections. Only photos whose title or tags name the place are used, and never "no derivatives" licences, because a
+card crops the photo. No key is needed: anonymous use allows 100 searches a minute and 1,000 a day per address (as
+read from its response headers on 2026-12-05). Cloud Run shares its outgoing addresses with other projects, so that
+allowance can run out; when Openverse says to slow down the API stops asking for the time it names, and the cards
+it missed are tried again the next day. `OPENVERSE=off` turns it off. To give the app its own allowance, register an
+application with Openverse and set `OPENVERSE_CLIENT_ID` and `OPENVERSE_CLIENT_SECRET` (the secret is a secret; the
+deploy does not map these yet). Cards looked up before this source existed are topped up with one Openverse search
+each, the next time somebody sees them; nothing else about them is looked up again.
+
+**How many cards have photos.** The Data page (`/data`) shows, of the ideas looked up so far, how many have a photo or
+clip, and how many have a Flickr photo (`GET /data/media`, counts only).
+
+### What a stop's dates are usually like (climate)
+
+Each stop in the route editor says what its dates are usually like in that city: "23° / 15° · rain 2 of 5 days", with
+"hot" (usual highs of 32° or more), "cold" (5° or less) and "rainy season" (rain on about half the days or more)
+flagged.
+
+- **Where it comes from.** [Open-Meteo](https://open-meteo.com)'s historical weather API
+  (`archive-api.open-meteo.com`, ERA5 reanalysis, CC BY 4.0): no key, free for non-commercial use (10,000 calls a
+  day when this was written). The API asks for ten years of daily highs, lows and rain (2016 to 2025) at the city's
+  pin and averages them by month (`packages/rules/src/climate.ts`); a stay across two months is blended day by day.
+- **Once per city.** The twelve months are kept in the graph (`ClimateCache`) and never asked for again unless the
+  city's pin moves. A route's cities are looked up three at a time within eight seconds; the rest arrive when the
+  page asks again a few seconds later.
+- **How good it is.** Reanalysis is a model of past weather on a grid of about 10 km, not a station: rainy days run a
+  little high in cities (Tokyo in May: 12 against the station's 10 or 11). It says nothing about typhoons.
+- **Turning it off.** `CLIMATE=off` (the default when `NODE_ENV=test`); stops then show nothing new.
 
 ### Turning on YouTube clips
 

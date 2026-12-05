@@ -2,6 +2,7 @@
 
 import type { CheckStatus, DataCheckView, DataLoadView, DataSourceView } from "@trippr/contracts";
 import Link from "next/link";
+import { DataMedia } from "@/components/data-media";
 import { DataRecommendations } from "@/components/data-recommendations";
 import { EnrichmentStats } from "@/components/data-enrichment";
 import { DataStay } from "@/components/data-stay";
@@ -282,6 +283,7 @@ export default function DataPage() {
             {load ? <Checks load={load} /> : null}
             {load ? <Evals load={load} /> : null}
             <DataStay stay={data.data.stay} />
+            <DataMedia />
             <DataRecommendations />
 
             <Panel title="Licences and attribution">

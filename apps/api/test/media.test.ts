@@ -1,4 +1,4 @@
-import type { MediaResponse } from "@trippr/contracts";
+import type { MediaCoverage, MediaResponse } from "@trippr/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { parseCommonsPages, parseWikidataFiles, toMediaItem } from "../src/services/media/commons";
 import { lookUpMedia, mediaKey, ttlDaysFor } from "../src/services/media/service";
@@ -173,6 +173,36 @@ describe("GET /trips/:id/media", () => {
     await h.db.query("MATCH (a:Activity {id: $id}) SET a.lat = 35.71", { id: ids[0] });
     await api.get(`/trips/${TRIP}/media?ids=${ids[0]}`);
     expect(wiki.calls.length).toBeGreaterThan(before);
+  });
+
+  it("only asks Openverse for a card that was looked up before Openverse was a source", async () => {
+    await api.get(`/trips/${TRIP}/media?ids=${ids[1]}`);
+    const key = async () => (await h.db.query<{ key: string }>("MATCH (m:MediaCache {id: $id}) RETURN m.key AS key", { id: ids[1] }))[0]!.key;
+    const full = await key();
+    expect(full.endsWith("|ov")).toBe(true);
+    await h.db.query("MATCH (m:MediaCache {id: $id}) SET m.key = $key", { id: ids[1], key: full.slice(0, -3) });
+    const before = wiki.calls.length;
+    const res = await api.get<MediaResponse>(`/trips/${TRIP}/media?ids=${ids[1]}`);
+    const asked = wiki.calls.slice(before);
+    expect(asked.length).toBe(1);
+    expect(asked[0]).toContain("api.openverse.org");
+    expect(asked[0]).toContain("excluded_source=wikimedia");
+    // What it had is kept, and it is marked as asked so the next request costs nothing.
+    expect(res.body.items[ids[1]!]!.length).toBeGreaterThan(0);
+    expect(await key()).toBe(full);
+    await api.get(`/trips/${TRIP}/media?ids=${ids[1]}`);
+    expect(wiki.calls.length).toBe(before + 1);
+  });
+
+  it("counts, for the Data page, how many looked-up ideas have something to show", async () => {
+    await h.db.query("MERGE (m:MediaCache {id: 'cover-empty'}) SET m.items = '[]', m.key = 'k', m.ttlDays = 7, m.fetchedAt = '2026-12-01T00:00:00.000Z'");
+    const res = await client(h.app).get<MediaCoverage>("/data/media");
+    expect(res.status).toBe(200);
+    expect(res.body.lookedUp).toBeGreaterThanOrEqual(3);
+    expect(res.body.withMedia).toBeGreaterThanOrEqual(1);
+    expect(res.body.withMedia).toBeLessThan(res.body.lookedUp);
+    expect(res.body.withPhoto).toBeGreaterThanOrEqual(1);
+    expect(res.body.withFlickr).toBe(0);
   });
 
   it("checks the request and the caller", async () => {

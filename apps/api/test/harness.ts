@@ -54,6 +54,8 @@ export async function startHarness(
     fxFetch?: typeof fetch;
     /** A fake fetch for card photos; used only when the test also sets MEDIA=on. */
     mediaFetch?: typeof fetch;
+    /** A fake fetch for the weather archive; used only when the test also sets CLIMATE=on. */
+    climateFetch?: typeof fetch;
     /** A fake fetch for Wikidata city ideas; used only when the test also sets IDEAS=on. */
     ideasFetch?: typeof fetch;
     /** Load seed/world/ too (about 11,000 cities); off by default to keep test graphs small. */
@@ -103,6 +105,7 @@ export async function startHarness(
     ...(options.telegramApi ? { telegramApi: options.telegramApi } : {}),
     ...(options.fxFetch ? { fxFetch: options.fxFetch } : {}),
     ...(options.mediaFetch ? { mediaFetch: options.mediaFetch } : {}),
+    ...(options.climateFetch ? { climateFetch: options.climateFetch } : {}),
     ...(options.ideasFetch ? { ideasFetch: options.ideasFetch } : {}),
     plannerModel: options.plannerModel ?? null,
   });
