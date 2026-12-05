@@ -288,6 +288,30 @@ body {
   -webkit-mask-image: radial-gradient(ellipse 80% 78% at 50% 50%, #000 60%, transparent 100%);
   mask-image: radial-gradient(ellipse 80% 78% at 50% 50%, #000 60%, transparent 100%);
 }
+/* The opening scene: the map of the way from home fades in, then slides off the way the traveller came as the route's map slides in. */
+.nm-intro {
+  animation:
+    nm-intro-in 350ms ease-out both,
+    nm-slide-out var(--nm-slide-ms, 900ms) cubic-bezier(0.65, 0, 0.35, 1) var(--nm-slide-delay, 0ms) both;
+}
+@keyframes nm-intro-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes nm-slide-out {
+  to {
+    transform: translateX(var(--nm-shift, 100%));
+  }
+}
+.nm-slide-in {
+  animation: nm-slide-in var(--nm-slide-ms, 900ms) cubic-bezier(0.65, 0, 0.35, 1) var(--nm-slide-delay, 0ms) both;
+}
+@keyframes nm-slide-in {
+  from {
+    transform: translateX(calc(-1 * var(--nm-shift, 100%)));
+  }
+}
 .night-map[data-paused] * {
   animation-play-state: paused !important;
 }

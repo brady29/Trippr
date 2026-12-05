@@ -93,6 +93,34 @@ test("route editor fits a phone screen @phone", async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(0);
 });
 
+test("the Home map opens with the flight from home, then travels each leg by its own vehicle", async ({ page }) => {
+  await page.goto("/trips/asia-2027");
+  const map = page.getByTestId("night-map");
+  // The opening scene: from where the first ticket leaves (Toronto) to the first stop, by plane.
+  const intro = map.getByTestId("night-map-intro");
+  await expect(intro).toHaveAttribute("data-from", "Toronto");
+  await expect(intro).toContainText("TORONTO");
+  await expect(intro.getByTestId("night-map-home-vehicle")).toHaveAttribute("data-kind", "plane");
+  await expect(map).toHaveAccessibleName(/from Toronto, Tokyo/);
+  // The route: a plane on the flights, a train on the rail legs, each shown only on its own legs.
+  const kinds = ((await map.getByTestId("night-map-vehicles").getAttribute("data-kinds")) ?? "").split(" ");
+  expect(kinds).toContain("plane");
+  expect(kinds).toContain("train");
+  await expect(map.getByTestId("night-map-plane")).toHaveCount(1);
+  await expect(map.locator('[data-testid="night-map-vehicle"][data-kind="train"]')).toHaveCount(1);
+  await expect(map.locator('[data-testid="night-map-vehicle"][data-kind="bus"]')).toHaveCount(0);
+});
+
+test("with reduced motion the Home map shows the route and nothing moves", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/trips/asia-2027");
+  const map = page.getByTestId("night-map");
+  await expect(map).toBeVisible();
+  await expect(map.locator("svg text").first()).toBeVisible();
+  await expect(map.getByTestId("night-map-intro")).toHaveCount(0);
+  await expect(map.getByTestId("night-map-vehicles")).toHaveCount(0);
+});
+
 test("the left menu folds to icons and slides out on a phone @phone", async ({ page, isMobile }) => {
   test.skip(!isMobile, "On a laptop the menu starts open");
   await page.goto("/trips/asia-2027");
