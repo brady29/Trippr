@@ -1,0 +1,219 @@
+"use client";
+
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { BoardHeader } from "@/components/shell";
+
+type Section = { id: string; title: string; minutes?: string; body: ReactNode };
+
+const K = ({ children }: { children: ReactNode }) => <span className="rounded bg-paper-2 px-1.5 py-0.5 text-[13px] font-medium text-ink">{children}</span>;
+
+/** The first ten minutes with Trippr, in the order a new group does them. */
+const SECTIONS: Section[] = [
+  {
+    id: "start",
+    title: "Start a trip",
+    body: (
+      <>
+        <p>
+          On <K>My trips</K>, press <K>Plan a new trip</K>. A five-step quiz asks:
+        </p>
+        <ol className="list-decimal space-y-1 pl-5">
+          <li>
+            <b>The trip</b>: a name, the start date, the latest you can be home, and where you fly from (for flight estimates).
+          </li>
+          <li>
+            <b>Where</b>: cities you have in mind, or just a country and let Trippr choose. Add what you&apos;re into, the pace, and any
+            must-dos on fixed dates (a festival, a match, a wedding).
+          </li>
+          <li>
+            <b>Group and budget</b>: slide to the group size; give a budget per person or for the group, or say it&apos;s flexible or you&apos;re
+            not sure yet.
+          </li>
+          <li>
+            <b>Comfort</b>: flight cabin, where you sleep, what you eat and what you do. The box underneath shows what a day costs at those
+            levels.
+          </li>
+          <li>
+            <b>Review</b>: check it, then <K>Create trip and set it up</K>.
+          </li>
+        </ol>
+        <p>Only the first step is required: press <K>Skip to review</K> whenever you&apos;ve said enough.</p>
+      </>
+    ),
+  },
+  {
+    id: "setup",
+    title: "Let Trippr set it up",
+    body: (
+      <>
+        <p>With <K>Let Trippr set it up</K> ticked, the planner reads your answers and, in about a minute, makes:</p>
+        <ul className="list-disc space-y-1 pl-5">
+          <li>a route with nights in each city, fitted to your dates, with every must-do on its day;</li>
+          <li>neighbourhoods to stay in, chosen for what you&apos;re into;</li>
+          <li>ideas in each city for the group to swipe on;</li>
+          <li>flight estimates there, between cities and home, in your cabin;</li>
+          <li>a budget check, and tips when something doesn&apos;t fit.</li>
+        </ul>
+        <p>
+          Everything is a first draft you can change. <K>Plan again</K> on the setup page makes a fresh plan on a new route, so nothing is lost. The
+          plan is always on the trip&apos;s home page under <K>Set up by</K>.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "invite",
+    title: "Invite the group",
+    body: (
+      <>
+        <p>
+          On the trip&apos;s <K>Home</K>, <K>Invite friends</K> makes a link. <b>Editors</b> can change routes and add things; <b>viewers</b> can vote and
+          comment. Send the link in your group chat. Everyone sees changes live, and the dot at the bottom of the menu shows who else is looking.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "route",
+    title: "Shape the route",
+    body: (
+      <>
+        <p>
+          Open <K>Route</K>. Each stop is a card: drag to reorder, change nights and how you travel. The strip at the top shows the whole trip; drag the
+          line between two stops to move a night from one to the other.
+        </p>
+        <p>
+          <b>Checks</b> appear on the card they&apos;re about (visa days, an event you&apos;d miss, a booking off its dates, getting home late), each with a
+          one-click fix. <K>Add stop</K> suggests where a city fits and what it does to your bookings.
+        </p>
+        <p>
+          Want to try another version? <K>New route</K> on the trip home, or duplicate one, then <K>Compare routes</K> side by side.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "decide",
+    title: "Decide what to do together",
+    body: (
+      <>
+        <p>
+          <K>Trippr Taste</K> is a deck of ideas: swipe right for yes, left for no, or press <K>Must do</K>. Votes and short comments work everywhere an idea
+          appears. <K>Explore</K> → <K>Activities</K> lists every idea with filters; tick one to plan it on a stop.
+        </p>
+        <p>
+          Seen something on TikTok or Instagram? Share it to the trip&apos;s <K>Inbox</K> (forward an email, upload a photo, or add the Telegram bot to the
+          group chat) and it becomes an idea in the right city.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "money",
+    title: "Know what it costs",
+    body: (
+      <>
+        <p>
+          The <K>What the trip will cost</K> panel on the route estimates the whole trip per person and for the group. Move the sliders (flights, stays,
+          food, activities) to see the difference; the owner&apos;s choice is saved for everyone. Set a budget per person and Trippr says when you&apos;re over
+          and what would bring it back.
+        </p>
+        <p>
+          Once you&apos;re spending, <K>Bookings</K> → <K>Expenses</K> tracks who paid what in any currency and the fewest payments to settle up.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "book",
+    title: "Book it",
+    body: (
+      <>
+        <p>
+          <K>Bookings</K> → <K>To book</K> lists what&apos;s left, riskiest first, with search links filled in with your cities, dates and group size. After
+          booking, forward the confirmation to the Inbox, or press <K>Did you book it?</K>. Booked tickets and hotels hold their dates: changing nights
+          around them suggests a trade that keeps every booking.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "go",
+    title: "On the trip",
+    body: (
+      <>
+        <p>
+          On the trip home, <K>More for this trip</K> has <K>To-dos</K> (passports, passes, who still has to do what), the <K>Itinerary</K> (day by day,
+          with a calendar feed and a printable copy) and <K>Today</K> (tonight&apos;s hotel, today&apos;s tickets and plans). <K>Save for offline</K>, also
+          on the trip home, keeps the itinerary, bookings and expenses on your phone. <K>Ask about this trip</K> answers questions from the trip and can suggest
+          changes for you to apply.
+        </p>
+      </>
+    ),
+  },
+];
+
+const WORDS: [string, string][] = [
+  ["Route", "One version of the trip: stops in order with nights. A trip can have several; one is current."],
+  ["Stop", "A city on the route, with its nights, how you get there, where you stay and what you plan."],
+  ["Must-do", "Something on a fixed date that the route is built around."],
+  ["Home by", "The latest the group can be home. Routes that end later get a check."],
+  ["Idea", "A place or activity anyone can vote on. Planned ideas show on the itinerary."],
+  ["Check", "A problem Trippr found (visa days, a missed event, a booking off its dates) with ways to fix it."],
+];
+
+export default function GuidePage() {
+  return (
+    <>
+      <BoardHeader eyebrow="Help" title="Quick guide" width="max-w-3xl" />
+      <main className="mx-auto max-w-3xl space-y-6 px-4 py-6 sm:px-6">
+        <section className="rounded-2xl border border-line bg-card p-4 sm:p-5">
+          <p className="text-[15px] leading-relaxed">
+            Trippr is a shared planner for group trips. You answer a few questions, Trippr drafts a route, and the group shapes it together: votes on
+            ideas, moves nights around, books, and tracks the money. This page takes about three minutes.
+          </p>
+          <nav aria-label="On this page" className="mt-3 flex flex-wrap gap-1.5">
+            {SECTIONS.map((s, i) => (
+              <a key={s.id} href={`#${s.id}`} className="rounded-full border border-line px-2.5 py-1 text-xs hover:border-ink-faint">
+                {i + 1}. {s.title}
+              </a>
+            ))}
+          </nav>
+        </section>
+
+        <ol className="space-y-4">
+          {SECTIONS.map((s, i) => (
+            <li key={s.id} id={s.id} className="scroll-mt-4 rounded-2xl border border-line bg-card p-4 sm:p-5">
+              <h2 className="flex items-center gap-2.5 text-base font-semibold">
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-board font-mono text-xs text-amber">{i + 1}</span>
+                {s.title}
+              </h2>
+              <div className="mt-2 space-y-2 text-sm leading-relaxed text-ink-soft [&_b]:text-ink">{s.body}</div>
+            </li>
+          ))}
+        </ol>
+
+        <section className="rounded-2xl border border-line bg-card p-4 sm:p-5" aria-labelledby="words">
+          <h2 id="words" className="text-base font-semibold">
+            Words you&apos;ll see
+          </h2>
+          <dl className="mt-2 divide-y divide-line text-sm">
+            {WORDS.map(([w, d]) => (
+              <div key={w} className="grid gap-1 py-2 sm:grid-cols-[8rem_1fr]">
+                <dt className="font-medium">{w}</dt>
+                <dd className="text-ink-soft">{d}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <p className="text-center text-sm">
+          <Link href="/" className="inline-flex h-10 items-center rounded-lg border border-accent bg-accent px-3.5 font-medium text-on-accent hover:bg-accent-hover">
+            Go to my trips
+          </Link>
+        </p>
+      </main>
+    </>
+  );
+}

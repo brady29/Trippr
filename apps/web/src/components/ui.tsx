@@ -118,9 +118,19 @@ export function Spinner({ label = "Loading" }: { label?: string }) {
 }
 
 export function ErrorNote({ error }: { error: unknown }) {
+  // A trip that isn't there (or isn't yours) is a dead end without a way back.
+  const missing = error instanceof Error && "status" in error && (error as { status: number }).status === 404;
   return (
     <div role="alert" className="rounded-lg border border-err/30 bg-err/5 px-4 py-3 text-sm text-err">
       {error instanceof Error ? error.message : "Something went wrong"}
+      {missing ? (
+        <>
+          {" "}
+          <a href="/" className="font-medium text-ink underline underline-offset-2">
+            Back to my trips
+          </a>
+        </>
+      ) : null}
     </div>
   );
 }

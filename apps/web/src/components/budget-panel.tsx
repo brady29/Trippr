@@ -132,13 +132,15 @@ export function BudgetPanel({
       <div className="mt-3 space-y-1 text-xs text-ink-soft">
         <p>
           {estimate.known.total > 0 ? `${cad(estimate.known.total)} of this is booked or entered. ` : ""}
-          {modelled > 0
-            ? `The other ${cad(modelled)} is an estimate from each country's price level: a room shared by two, economy tickets, and the styles above. A hotel you choose or a ticket price you enter replaces it.`
-            : "Every part of this is booked or entered."}
+          {view.stops.length === 0
+            ? "Add stops to the route and the estimate fills in from each country's price level."
+            : modelled > 0
+              ? `The other ${cad(modelled)} is an estimate from each country's price level: a room shared by two, ${STYLE_LABELS.flight[Math.round(style.flight) - 1]?.toLowerCase() ?? "economy"} flights, and the styles above. A hotel you choose or a ticket price you enter replaces it. All amounts in Canadian dollars.`
+              : "Every part of this is booked or entered."}
         </p>
         {estimate.notIncluded.length ? (
           <p className="rounded-lg bg-warn/10 px-2 py-1.5 text-warn" data-testid="estimate-not-included">
-            Not included yet: {estimate.notIncluded.map((n) => (n === "from_home" ? "getting to the first stop from home" : "the way home")).join(" and ")}. Add those tickets (even without a price) and they are estimated too.
+            Not included yet: {estimate.notIncluded.map((n) => (n === "from_home" ? "getting to the first stop from home" : "the way home")).join(" and ")}. {view.trip.homeLat == null ? "Pick where you fly from on the trip home, or add" : "Add"} those tickets (even without a price) and they are estimated too.
           </p>
         ) : null}
         {estimate.assumedCountries.length ? <p>No published price level for {estimate.assumedCountries.join(", ")}; a nearby figure is used.</p> : null}

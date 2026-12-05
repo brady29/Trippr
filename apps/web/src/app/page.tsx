@@ -118,10 +118,28 @@ function Trips() {
       <main className="mx-auto max-w-3xl space-y-5 px-4 py-6 sm:px-6">
         {trips.isPending ? <Spinner /> : null}
         {trips.error ? <ErrorNote error={trips.error} /> : null}
+        {me?.isDemo ? (
+          <div className="rounded-2xl border border-mark/60 bg-mark/10 px-4 py-3 text-sm" data-testid="demo-banner">
+            <p className="font-semibold">You&apos;re looking around the demo</p>
+            <p className="mt-0.5 text-ink-soft">
+              This is a sample trip, read-only: open it, swipe through ideas and explore. To plan your own, sign out from the menu at the bottom left
+              and sign in with your name.{" "}
+              <Link href="/guide" className="font-medium text-accent hover:underline">
+                How Trippr works
+              </Link>
+            </p>
+          </div>
+        ) : null}
         {empty ? (
           <div className="rounded-2xl border border-dashed border-line bg-card px-5 py-8 text-center">
             <p className="font-semibold">No trips yet</p>
             <p className="mt-1 text-sm text-ink-soft">Plan one below, or open an invite link a friend sent you.</p>
+            <p className="mt-2 text-sm">
+              New to Trippr?{" "}
+              <Link href="/guide" className="font-medium text-accent hover:underline">
+                Read the three-minute guide
+              </Link>
+            </p>
           </div>
         ) : null}
         {next ? <NextDeparture trip={next} /> : null}

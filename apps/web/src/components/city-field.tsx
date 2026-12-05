@@ -1,7 +1,7 @@
 "use client";
 
 import type { City } from "@trippr/contracts";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useCitySearch } from "@/lib/queries";
 import { Input, Label } from "./ui";
 
@@ -28,11 +28,15 @@ export function CityField({
 }) {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const listId = useId();
   const search = useCitySearch(q.trim());
   const matches = q.trim() ? (search.data ?? []) : [];
+  const shown = open && !value && matches.length > 0;
   const pick = (c: City) => {
     onChange(c);
     setOpen(false);
+    setActive(0);
     if (clearOnPick) setQ("");
   };
   return (
@@ -41,7 +45,9 @@ export function CityField({
       <Input
         id={id}
         role="combobox"
-        aria-expanded={open}
+        aria-expanded={shown}
+        aria-controls={shown ? listId : undefined}
+        aria-activedescendant={shown ? `${listId}-${Math.min(active, matches.length - 1)}` : undefined}
         aria-autocomplete="list"
         autoComplete="off"
         value={value ? `${value.name} (${value.code})` : q}
@@ -50,11 +56,17 @@ export function CityField({
           if (value) onChange(null);
           setQ(e.target.value);
           setOpen(true);
+          setActive(0);
         }}
         onKeyDown={(e) => {
-          if (e.key === "Enter" && open && !value && matches[0]) {
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            if (!matches.length) return;
             e.preventDefault();
-            pick(matches[0]);
+            setOpen(true);
+            setActive((i) => (e.key === "ArrowDown" ? Math.min(matches.length - 1, i + 1) : Math.max(0, i - 1)));
+          } else if (e.key === "Enter" && shown) {
+            e.preventDefault();
+            pick(matches[Math.min(active, matches.length - 1)]!);
           } else if (e.key === "Escape") setOpen(false);
         }}
         onFocus={() => setOpen(true)}
@@ -64,15 +76,17 @@ export function CityField({
       {open && !value && q.trim() && search.data && !search.data.length ? (
         <p className="absolute z-20 mt-1 w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-ink-soft shadow-lg">No city called &ldquo;{q.trim()}&rdquo; yet.</p>
       ) : null}
-      {open && !value && matches.length ? (
-        <ul role="listbox" className="absolute z-20 mt-1 max-h-60 w-full overflow-auto rounded-lg border border-line bg-card py-1 shadow-lg">
-          {matches.map((c) => (
+      {shown ? (
+        <ul role="listbox" id={listId} className="absolute z-20 mt-1 max-h-60 w-full overflow-auto rounded-lg border border-line bg-card py-1 shadow-lg">
+          {matches.map((c, i) => (
             <li key={c.code}>
               <button
                 type="button"
                 role="option"
-                aria-selected={false}
-                className="flex w-full items-center gap-3 px-3 py-2 text-left text-sm hover:bg-paper"
+                id={`${listId}-${i}`}
+                aria-selected={i === active}
+                tabIndex={-1}
+                className={`flex w-full items-center gap-3 px-3 py-2 text-left text-sm hover:bg-paper ${i === active ? "bg-paper" : ""}`}
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => pick(c)}
               >

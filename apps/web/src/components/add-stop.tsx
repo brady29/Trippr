@@ -5,6 +5,7 @@ import {
   ARRIVE_MODES,
   bestInsertion,
   bookingNames,
+  distanceKm,
   listNames,
   shortDate,
   suggestedNights,
@@ -39,8 +40,11 @@ export function AddStop({
   pending,
   plan,
   onAdd,
+  latestReturn,
 }: {
   stops: StopView[];
+  /** The trip's home-by date: the preview warns when adding a stop goes past it. */
+  latestReturn?: string | null;
   pending: boolean;
   /** What adding this city at this position does to the bookings (from the rules engine). */
   plan: (city: City, nights: number, position: number) => InsertPlan;
@@ -51,7 +55,7 @@ export function AddStop({
   const [city, setCity] = useState<City | null>(null);
   const [open, setOpen] = useState(false);
   const [nights, setNights] = useState(2);
-  const [mode, setMode] = useState<ArriveMode>("flight");
+  const [chosenMode, setMode] = useState<ArriveMode | null>(null);
   const [position, setPosition] = useState<number>(-1);
   const [choice, setChoice] = useState<number>(0);
   const search = useCitySearch(useDebounced(q.trim()));
@@ -59,6 +63,9 @@ export function AddStop({
 
   const fit = useMemo(() => (city ? bestInsertion(stops.map((s) => ({ lat: s.city.lat, lon: s.city.lon })), city) : null), [city, stops]);
   const at = position < 0 ? stops.length : position;
+  // Until someone picks, the way in follows the distance from the stop before: a train for a short hop in the same country, a flight otherwise.
+  const before = at > 0 ? stops[at - 1] : undefined;
+  const mode: ArriveMode = chosenMode ?? (city && before && before.city.countryIso === city.countryIso && distanceKm(before.city, city) < 450 ? "train" : "flight");
   const preview = useMemo(() => (city ? plan(city, nights, at) : null), [city, nights, at, plan]);
   const name = (i: number) => stops[i]?.city.name;
   const where = (p: number) => (p === 0 ? (stops.length ? `before ${name(0)}` : "as the first stop") : p >= stops.length ? `after ${name(stops.length - 1)}, at the end` : `between ${name(p - 1)} and ${name(p)}`);
@@ -79,6 +86,7 @@ export function AddStop({
     setCity(null);
     setQ("");
     setPosition(-1);
+    setMode(null);
   };
 
   return (
@@ -209,6 +217,9 @@ export function AddStop({
           ) : (
             <p className="text-ink-soft" data-testid="add-impact">
               {preview.impact.homeBefore !== preview.impact.homeAfter ? `Home moves from ${shortDate(preview.impact.homeBefore)} to ${shortDate(preview.impact.homeAfter)}. ` : ""}
+              {latestReturn && preview.impact.homeAfter > latestReturn && preview.impact.homeAfter !== preview.impact.homeBefore ? (
+                <span className="font-medium text-warn" data-testid="add-stop-late">{`That's after your home-by date, ${shortDate(latestReturn)}: take nights from another stop or move home-by. `}</span>
+              ) : null}
               No bookings move.
             </p>
           )}

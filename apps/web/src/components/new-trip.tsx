@@ -24,7 +24,7 @@ import {
 } from "@trippr/rules";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { useRef, useState, type ReactNode } from "react";
+import { useId, useRef, useState, type ReactNode } from "react";
 import { api } from "@/lib/api";
 import { keys } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
@@ -134,6 +134,8 @@ function Slider({
 function PlaceSearch({ onPick, taken }: { onPick: (p: Place) => void; taken: (p: Place) => boolean }) {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const listId = useId();
   const text = q.trim();
   const countries = useQuery({
     queryKey: ["countries", text.toLowerCase()],
@@ -155,14 +157,19 @@ function PlaceSearch({ onPick, taken }: { onPick: (p: Place) => void; taken: (p:
     onPick(p);
     setQ("");
     setOpen(false);
+    setActive(0);
   };
+  const shown = open && Boolean(text) && options.length > 0;
+  const at = Math.min(active, options.length - 1);
   return (
     <div className="relative">
       <Label htmlFor="trip-where">Places you want to go</Label>
       <Input
         id="trip-where"
         role="combobox"
-        aria-expanded={open && options.length > 0}
+        aria-expanded={shown}
+        aria-controls={shown ? listId : undefined}
+        aria-activedescendant={shown ? `${listId}-${at}` : undefined}
         aria-autocomplete="list"
         autoComplete="off"
         value={q}
@@ -170,26 +177,34 @@ function PlaceSearch({ onPick, taken }: { onPick: (p: Place) => void; taken: (p:
         onChange={(e) => {
           setQ(e.target.value);
           setOpen(true);
+          setActive(0);
         }}
         onKeyDown={(e) => {
-          if (e.key === "Enter" && options[0]) {
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            if (!options.length) return;
             e.preventDefault();
-            pick(options[0]);
+            setOpen(true);
+            setActive((i) => (e.key === "ArrowDown" ? Math.min(options.length - 1, i + 1) : Math.max(0, i - 1)));
+          } else if (e.key === "Enter" && options[at]) {
+            e.preventDefault();
+            pick(options[at]!);
           } else if (e.key === "Enter") e.preventDefault();
           else if (e.key === "Escape") setOpen(false);
         }}
         onFocus={() => setOpen(true)}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
       />
-      {open && text && options.length ? (
-        <ul role="listbox" className="absolute z-20 mt-1 max-h-72 w-full overflow-auto rounded-lg border border-line bg-card py-1 shadow-lg">
-          {options.map((p) => (
+      {shown ? (
+        <ul role="listbox" id={listId} className="absolute z-20 mt-1 max-h-72 w-full overflow-auto rounded-lg border border-line bg-card py-1 shadow-lg">
+          {options.map((p, i) => (
             <li key={p.kind === "city" ? `c-${p.city.code}` : `n-${p.country.iso}`}>
               <button
                 type="button"
                 role="option"
-                aria-selected={false}
-                className="flex w-full items-center gap-3 px-3 py-2 text-left text-sm hover:bg-paper"
+                id={`${listId}-${i}`}
+                aria-selected={i === at}
+                tabIndex={-1}
+                className={`flex w-full items-center gap-3 px-3 py-2 text-left text-sm hover:bg-paper ${i === at ? "bg-paper" : ""}`}
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => pick(p)}
               >

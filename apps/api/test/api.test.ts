@@ -69,6 +69,11 @@ describe("health and errors", () => {
       ["HKG", 5],
     ]);
     expect(route.stops[0]!.planned.map((p) => p.title)).toEqual(["Fireworks"]);
+    // On its day: Tokyo from Jul 1, so Jul 3 is day 3; Hong Kong from Jul 7, so Jul 8 is day 2.
+    expect(route.stops[0]!.planned[0]!.day).toBe(3);
+    expect(route.stops[1]!.planned[0]!.day).toBe(2);
+    // Tokyo to Hong Kong is too far for a train.
+    expect(route.stops[1]!.arriveMode).toBe("flight");
     expect(route.trip).toMatchObject({ latestReturn: "2027-07-12", travellers: 3 });
     expect(route.checks.returnDate).toBe("2027-07-12");
     expect(route.checks.checks.some((c) => c.kind === "return-window")).toBe(false);
@@ -524,7 +529,7 @@ describe("the whole-trip cost estimate", () => {
     expect(e.perPerson.total).toBeGreaterThan(6000);
     expect(e.perPerson.total).toBeLessThan(14000);
     for (const k of ["stay", "food", "activities", "local", "travel"] as const) expect(e.perPerson[k], k).toBeGreaterThan(0);
-    expect(e.style).toEqual({ stay: 3, food: 3, activities: 3 });
+    expect(e.style).toEqual({ stay: 3, food: 3, activities: 3, flight: 1 });
     expect(e.notIncluded).toEqual([]);
     expect(e.homeTravel).toBeGreaterThan(800);
     expect(e.stops).toHaveLength(view.stops.length);
@@ -550,7 +555,7 @@ describe("the whole-trip cost estimate", () => {
 
     const view = (await viewer.api.get<RouteView>(`/routes/${MAIN}`)).body;
     expect(view.trip).toMatchObject({ styleStay: 5, styleFood: 1 });
-    expect(view.estimate.style).toEqual({ stay: 5, food: 1, activities: 3 });
+    expect(view.estimate.style).toEqual({ stay: 5, food: 1, activities: 3, flight: 1 });
     expect(view.estimate.perPerson.stay).toBeGreaterThan(before.perPerson.stay * 2);
     expect(view.estimate.perPerson.food).toBeLessThan(before.perPerson.food);
     expect(view.estimate.perPerson.activities).toBe(before.perPerson.activities);
@@ -558,7 +563,7 @@ describe("the whole-trip cost estimate", () => {
 
     // Another setting leaves the style alone.
     await owner.api.patch(`/trips/${TRIP}`, { budgetPerPerson: 9000 });
-    expect((await owner.api.get<RouteView>(`/routes/${MAIN}`)).body.estimate.style).toEqual({ stay: 5, food: 1, activities: 3 });
+    expect((await owner.api.get<RouteView>(`/routes/${MAIN}`)).body.estimate.style).toEqual({ stay: 5, food: 1, activities: 3, flight: 1 });
     await owner.api.patch(`/trips/${TRIP}`, { styleStay: 3, styleFood: 3, styleActivities: 3, budgetPerPerson: null });
     expect((await owner.api.get<RouteView>(`/routes/${MAIN}`)).body.estimate.perPerson.total).toBe(before.perPerson.total);
   });

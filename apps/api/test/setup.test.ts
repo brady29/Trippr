@@ -178,6 +178,7 @@ describe("trip setup with the Claude planner", () => {
     expect(view.stops.map((s) => s.city.code)).toEqual(["TYO", "UKY", "OSA"]);
     expect(view.stops[0]!.arriveMode).toBe("flight");
     expect(view.stops[1]!.planned.map((p) => p.title)).toEqual(["Aoi Matsuri"]);
+    expect(view.stops[1]!.planned[0]!.day).not.toBeNull();
     // The estimate now counts the flight from home (the trip knows where home is).
     expect(view.estimate.notIncluded).toEqual([]);
     const tokyo = (await owner.api.get<{ name: string; note: string | null }[]>(`/cities/TYO/areas?tripId=${tripId}`)).body;

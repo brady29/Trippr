@@ -181,9 +181,12 @@ test("the new-trip quiz sets a trip up: route, stays, flights and a budget check
   await page.getByRole("button", { name: "Next: Where" }).click();
 
   const where = page.getByRole("combobox", { name: "Places you want to go" });
+  // Enter picks the highlighted match once the list is there.
   await where.fill("Tokyo");
+  await expect(page.getByRole("option", { name: /Tokyo/ }).first()).toBeVisible();
   await where.press("Enter");
   await where.fill("Kyoto");
+  await expect(page.getByRole("option", { name: /Kyoto/ }).first()).toBeVisible();
   await where.press("Enter");
   await expect(page.getByRole("list", { name: "Places picked" }).getByRole("listitem")).toHaveCount(2);
   await page.getByRole("button", { name: "Food", exact: true }).click();

@@ -17,7 +17,8 @@ import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";
 import { badRequest, inviteExpired, notFound } from "../errors";
-import { budgetPerPerson, draftRoute } from "@trippr/rules";
+import { addDays, budgetPerPerson, draftRoute, mustDoDay, travelOptions } from "@trippr/rules";
+import { placeFacts } from "../services/setup/tools";
 import { newId, newToken } from "../ids";
 import { buildRouteView, summarize } from "../services/route-view";
 
@@ -64,15 +65,20 @@ export function tripRoutes(app: FastifyInstance, ctx: AppContext) {
       return { id, routeId, missed: [], setup: "ready" as const };
     }
     const draft = draftRoute(body.startDate, mustDos, body.latestReturn ?? null);
+    const facts = await placeFacts(ctx.db, [...new Set(draft.stops.map((s) => s.cityCode))]);
     let version = 0;
     const stopIds: string[] = [];
     for (const [order, stop] of draft.stops.entries()) {
       const stopId = newId("st");
       stopIds.push(stopId);
+      // The first stop is reached by air; later ones by whatever suits the distance (a train Osaka to Kyoto, a flight Seoul to Osaka).
+      const prev = order > 0 ? facts.get(draft.stops[order - 1]!.cityCode) : undefined;
+      const here = facts.get(stop.cityCode);
+      const arriveMode = !prev || !here ? "flight" : (travelOptions(prev, here, [], { travellers: body.travellers ?? 1 })[0]?.arriveMode ?? "flight");
       const next = await repos.routes.addStop(
         routeId,
         version,
-        { id: stopId, cityCode: stop.cityCode, nights: stop.nights, arriveMode: order === 0 ? "flight" : "train", order },
+        { id: stopId, cityCode: stop.cityCode, nights: stop.nights, arriveMode, order },
         stopIds.map((sid, i) => ({ id: sid, order: i })),
       );
       if (next === null) break;
@@ -85,7 +91,8 @@ export function tripRoutes(app: FastifyInstance, ctx: AppContext) {
           tags: ["must-do"],
           when: m.from === m.to ? { on: m.from } : { from: m.from, to: m.to },
         });
-        await repos.routes.plan(stopId, activityId);
+        const arrive = addDays(body.startDate, draft.stops.slice(0, order).reduce((n, x) => n + x.nights, 0));
+        await repos.routes.plan(stopId, activityId, { day: mustDoDay(arrive, stop.nights, m.from) });
       }
     }
     reply.status(201);

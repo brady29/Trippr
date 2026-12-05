@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDays, budgetPerPerson, daysBetween, estimateTrip, fitRoute, flightClassFactor, normalizeStyle, orderByNearest, shareNights } from "../src";
+import { addDays, budgetPerPerson, daysBetween, estimateTrip, fitRoute, flightClassFactor, mustDoDay, normalizeStyle, orderByNearest, shareNights } from "../src";
 
 const TYO = { cityCode: "TYO", lat: 35.68, lon: 139.69 };
 const UKY = { cityCode: "UKY", lat: 35.01, lon: 135.77 };
@@ -147,5 +147,14 @@ describe("fitRoute with the planner's order", () => {
     });
     expect(fit.stops.map((s) => s.cityCode)).toEqual(["TYO", "UKY", "OSA"]);
     expect(fit.stops.reduce((n, s) => n + s.nights, 0)).toBe(14);
+  });
+});
+
+describe("mustDoDay", () => {
+  it("puts a dated must-do on its day of the stop, or nowhere when it falls outside", () => {
+    expect(mustDoDay("2027-04-01", 3, "2027-04-01")).toBe(1);
+    expect(mustDoDay("2027-04-01", 3, "2027-04-03")).toBe(3);
+    expect(mustDoDay("2027-04-01", 3, "2027-04-05")).toBeNull();
+    expect(mustDoDay("2027-04-01", 0, "2027-04-01")).toBe(1);
   });
 });

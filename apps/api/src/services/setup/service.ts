@@ -2,6 +2,7 @@ import type { SetupFlight, SetupStep, SetupStepKey, TripSetupResult, TripSetupSt
 import {
   STYLE_LABELS,
   addDays,
+  mustDoDay,
   budgetPerPerson as quizBudget,
   daysBetween,
   distanceKm,
@@ -188,7 +189,8 @@ export function createTripSetup(deps: TripSetupDeps) {
             tags: ["must-do"],
             when: m.from === m.to ? { on: m.from } : { from: m.from, to: m.to },
           });
-          await repos.routes.plan(id, activityId);
+          const arrive = addDays(trip.startDate, fit.stops.slice(0, order).reduce((n, x) => n + x.nights, 0));
+          await repos.routes.plan(id, activityId, { day: mustDoDay(arrive, stop.nights, m.from) });
         }
       }
       const stopCities = new Set(fit.stops.map((s) => s.cityCode));
