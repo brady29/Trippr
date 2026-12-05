@@ -26,12 +26,25 @@ export function listenMessages(provider: ClipProvider): unknown[] {
   return provider === "youtube" ? [JSON.stringify({ event: "listening", id: "trippr", channel: "widget" })] : [];
 }
 
-/** Ask the player to play, muted (the only way a browser lets a clip start without a tap). */
-export function playMessages(provider: ClipProvider): unknown[] {
+/**
+ * Ask the player to play. Muted by default: the only way a browser lets a clip start without a tap. A clip resumed
+ * after a pause keeps whatever sound it had, so that asks without muting.
+ */
+export function playMessages(provider: ClipProvider, muted = true): unknown[] {
   if (provider === "youtube") {
-    return [JSON.stringify({ event: "command", func: "mute", args: [] }), JSON.stringify({ event: "command", func: "playVideo", args: [] })];
+    const play = JSON.stringify({ event: "command", func: "playVideo", args: [] });
+    return muted ? [JSON.stringify({ event: "command", func: "mute", args: [] }), play] : [play];
   }
-  if (provider === "tiktok") return [{ type: "mute", "x-tiktok-player": true }, { type: "play", "x-tiktok-player": true }];
+  if (provider === "tiktok") {
+    const play = { type: "play", "x-tiktok-player": true };
+    return muted ? [{ type: "mute", "x-tiktok-player": true }, play] : [play];
+  }
+  return [];
+}
+
+export function pauseMessages(provider: ClipProvider): unknown[] {
+  if (provider === "youtube") return [JSON.stringify({ event: "command", func: "pauseVideo", args: [] })];
+  if (provider === "tiktok") return [{ type: "pause", "x-tiktok-player": true }];
   return [];
 }
 

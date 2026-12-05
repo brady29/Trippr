@@ -62,8 +62,20 @@ export function creditLine(item: MediaItem): string {
   return [`${what}: ${c.author ?? c.source}`, c.licence, c.author && c.licence ? c.source : null].filter(Boolean).join(" · ");
 }
 
-/** Which item to show after a tap: back on the left third, on otherwise; it stops at either end. */
-export function stepMedia(index: number, count: number, xRatio: number): number {
+/**
+ * Which photo or clip a vertical swipe on the card lands on: up goes on to the next, down goes back, and a short
+ * drag stays where it is. It stops at either end.
+ */
+export function swipeMedia(index: number, count: number, dy: number, height: number): number {
   if (count <= 1) return 0;
-  return xRatio < 1 / 3 ? Math.max(0, index - 1) : Math.min(count - 1, index + 1);
+  const need = Math.min(90, height * 0.18);
+  if (dy <= -need) return Math.min(count - 1, index + 1);
+  if (dy >= need) return Math.max(0, index - 1);
+  return Math.min(count - 1, Math.max(0, index));
+}
+
+/** How far the photos follow a vertical drag: all the way between items, a quarter of the way past either end. */
+export function dragMedia(index: number, count: number, dy: number): number {
+  const pastEnd = (dy > 0 && index <= 0) || (dy < 0 && index >= count - 1);
+  return pastEnd ? dy * 0.25 : dy;
 }
