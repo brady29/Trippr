@@ -194,8 +194,11 @@ function Setup({ tripId }: { tripId: string }) {
   const run = useMutation({
     mutationFn: () => api<TripSetupResult>(`/trips/${tripId}/setup`, { method: "POST", body: {} }),
     onSuccess: () => {
+      // The plan changed the route, its ideas and areas: anything already loaded (the menu loads the route) is stale.
       void qc.invalidateQueries({ queryKey: keys.trip(tripId) });
       void qc.invalidateQueries({ queryKey: keys.trips });
+      void qc.invalidateQueries({ queryKey: ["route"] });
+      void qc.invalidateQueries({ queryKey: keys.tripActivities(tripId) });
     },
     onSettled: () => void qc.invalidateQueries({ queryKey: setupKey(tripId) }),
   });

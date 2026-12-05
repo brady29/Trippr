@@ -211,7 +211,7 @@ test("the new-trip quiz sets a trip up: route, stays, flights and a budget check
   await expect(page).toHaveURL(/\/setup$/);
   const result = page.getByTestId("setup-result");
   await expect(result).toBeVisible({ timeout: 60_000 });
-  await expect(page.getByTestId("setup-stops").locator("li")).toHaveCount(2);
+  await expect(page.getByTestId("setup-stops").locator(":scope > li")).toHaveCount(2);
   await expect(page.getByTestId("setup-stops")).toContainText("Tokyo");
   await expect(page.getByTestId("setup-stops")).toContainText("Kyoto");
   await expect(page.getByTestId("setup-flights")).toContainText("Hong Kong");
