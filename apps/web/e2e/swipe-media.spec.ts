@@ -5,13 +5,30 @@ import { E2E_API_URL } from "../playwright.config";
 /**
  * Photo cards: photos fill the card with their credit, a tap on either side steps through them without voting, and a
  * clip the group shared plays in the platform's player. The media endpoint is stubbed for the photos (the real one
- * reads Wikimedia Commons), and answers for real for the shared clip.
+ * reads Wikimedia Commons), and answers for real for the shared clip. YouTube's player is replaced by a small page
+ * that speaks its messages, so no test loads YouTube and a test can make it refuse to start by itself.
  */
 test.describe.configure({ mode: "serial" });
 
 let token = "";
 let tripId = "";
 let photoId = "";
+let clipId = "";
+/** "allowed": the player starts when asked to. "blocked": it only starts from a tap on its own button, like a phone that refuses autoplay. */
+let player: "allowed" | "blocked" = "allowed";
+
+const fakePlayer = (mode: string) => `<!doctype html><body style="margin:0;background:#123">
+<button id="play" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:24px">play</button>
+<script>
+  let state = -1;
+  const say = () => parent.postMessage(JSON.stringify({ event: "infoDelivery", info: { playerState: state } }), "*");
+  addEventListener("message", (e) => {
+    let m; try { m = JSON.parse(e.data); } catch { return; }
+    if (m.event === "listening") say();
+    if (m.event === "command" && m.func === "playVideo" && "${mode}" === "allowed") { state = 1; say(); }
+  });
+  document.getElementById("play").onclick = () => { state = 1; say(); };
+</script></body>`;
 const auth = () => ({ authorization: `Bearer ${token}` });
 
 test.beforeAll(async ({ request }) => {
@@ -26,7 +43,8 @@ test.beforeAll(async ({ request }) => {
   tripId = trip.id;
   const photo = await request.post(`${E2E_API_URL}/activities`, { headers: auth(), data: { tripId, cityCode: "TYO", title: "Photo place" } });
   photoId = (await photo.json()).id;
-  await request.post(`${E2E_API_URL}/activities`, { headers: auth(), data: { tripId, cityCode: "TYO", title: "Clip place", url: "https://www.youtube.com/shorts/dQw4w9WgXcQ" } });
+  const clip = await request.post(`${E2E_API_URL}/activities`, { headers: auth(), data: { tripId, cityCode: "TYO", title: "Clip place", url: "https://www.youtube.com/shorts/dQw4w9WgXcQ" } });
+  clipId = (await clip.json()).id;
 });
 
 test.beforeEach(async ({ page }) => {
@@ -34,12 +52,18 @@ test.beforeEach(async ({ page }) => {
   await page.route(`${E2E_API_URL}/trips/*/media?*`, async (route) => {
     const res = await route.fetch();
     const body = (await res.json()) as MediaResponse;
+    const credit = { author: "Tester", licence: "CC BY 4.0", licenceUrl: null, sourceUrl: "https://commons.wikimedia.org/wiki/File:Test.jpg", source: "Wikimedia Commons" };
     if (photoId in body.items) {
-      const credit = { author: "Tester", licence: "CC BY 4.0", licenceUrl: null, sourceUrl: "https://commons.wikimedia.org/wiki/File:Test.jpg", source: "Wikimedia Commons" };
       body.items[photoId] = ["/icons/icon-512.png", "/icons/icon-192.png", "/icons/apple-touch-icon.png"].map((url) => ({ kind: "image", url, width: 512, height: 512, credit }));
+    }
+    // The clip first, then one photo, so a tap that steps the slideshow shows.
+    if (clipId in body.items) {
+      body.items[clipId] = [...body.items[clipId]!.filter((i) => i.kind === "embed"), { kind: "image", url: "/icons/icon-512.png", width: 512, height: 512, credit }];
     }
     await route.fulfill({ response: res, json: body });
   });
+  player = "allowed";
+  await page.route("https://www.youtube-nocookie.com/embed/**", (route) => route.fulfill({ contentType: "text/html", body: fakePlayer(player) }));
 });
 
 const title = (page: Page) => page.getByTestId("swipe-card").locator("h2").innerText();
@@ -83,7 +107,12 @@ test("a clip the group shared plays on its card", async ({ page }) => {
   await expect(card.getByTestId("swipe-media")).toHaveAttribute("data-kind", "embed");
   await expect(card.getByTestId("media-credit")).toContainText("Shared by the group");
   await expect(card.getByTestId("media-credit")).toContainText("Open on YouTube");
-  await expect(card.getByTestId("swipe-embed")).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/dQw4w9WgXcQ\?autoplay=1&mute=1/);
+  const embed = card.getByTestId("swipe-embed");
+  await expect(embed).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/dQw4w9WgXcQ\?autoplay=1&mute=1.*&origin=http/);
+  // It starts by itself: the card asks the player to play once it has loaded, and the player says it is playing.
+  await expect(embed).toHaveAttribute("data-clip", "playing");
+  await expect(embed).toHaveClass(/pointer-events-none/);
+  await expect(card.getByTestId("clip-tap-hint")).toHaveCount(0);
   // Clips start muted; the speaker turns sound on without swiping the card away.
   const sound = card.getByTestId("clip-sound");
   await expect(sound).toHaveAttribute("aria-pressed", "false");
@@ -91,4 +120,41 @@ test("a clip the group shared plays on its card", async ({ page }) => {
   await expect(sound).toHaveAttribute("aria-pressed", "true");
   await expect(sound).toHaveAccessibleName("Turn sound off");
   await expect(card).toContainText("Clip place");
+});
+
+test("a clip the phone won't start by itself plays from a tap, which doesn't step the slideshow", async ({ page }) => {
+  player = "blocked";
+  await page.goto(`/trips/${tripId}/swipe`);
+  await expect(page.getByTestId("swipe-card")).toBeVisible();
+  await skipTo(page, "Clip place");
+  const card = page.getByTestId("swipe-card");
+  const embed = card.getByTestId("swipe-embed");
+  await expect(card.getByTestId("media-progress").locator("span")).toHaveCount(2);
+  // The player loads but says it isn't playing: after a moment the middle of the card belongs to the player.
+  await expect(embed).toHaveAttribute("data-clip", "stuck");
+  await expect(embed).not.toHaveClass(/pointer-events-none/);
+  await expect(card.getByTestId("clip-tap-hint")).toHaveText("Tap the video to play it");
+
+  const box = (await card.boundingBox())!;
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(embed).toHaveAttribute("data-clip", "playing");
+  await expect(card.getByTestId("clip-tap-hint")).toHaveCount(0);
+  await expect(card.getByTestId("swipe-media")).toHaveAttribute("data-kind", "embed");
+  await expect.poll(() => title(page)).toBe("Clip place");
+
+  // The sides of the card still step through, playing or not.
+  await page.mouse.click(box.x + box.width * 0.9, box.y + box.height * 0.4);
+  await expect(card.getByTestId("swipe-media")).toHaveAttribute("data-kind", "image");
+});
+
+test("while a clip waits for a tap, the card's sides still step through the photos", async ({ page }) => {
+  player = "blocked";
+  await page.goto(`/trips/${tripId}/swipe`);
+  await expect(page.getByTestId("swipe-card")).toBeVisible();
+  await skipTo(page, "Clip place");
+  const card = page.getByTestId("swipe-card");
+  await expect(card.getByTestId("swipe-embed")).toHaveAttribute("data-clip", "stuck");
+  const box = (await card.boundingBox())!;
+  await page.mouse.click(box.x + box.width * 0.9, box.y + box.height * 0.4);
+  await expect(card.getByTestId("swipe-media")).toHaveAttribute("data-kind", "image");
 });

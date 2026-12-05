@@ -6,6 +6,7 @@ import { createDemoProvider } from "../src/services/flights/demo";
 import { collectHops, runSnapshotJob, seedDemoHistory } from "../src/services/flights/job";
 import { ProviderAuthError, RateLimitedError, type FlightPriceProvider, type FlightQuery } from "../src/services/flights/provider";
 import { createFlightPrices, flightHops, type FlightHop } from "../src/services/flights/service";
+import { tripReminders } from "../src/services/reminders/service";
 import { client, signIn, startHarness, type Harness } from "./harness";
 
 const TRIP = "asia-2027";
@@ -198,7 +199,8 @@ describe("flight prices: snapshots, history, signal and notices", () => {
       departDate: hops[0]!.departDate,
       travellers: 6,
     });
-    expect(res.points).toEqual([{ snapshotDate: day0, priceCad: 1000, airline: "XX", stops: 0 }]);
+    expect(res.points).toEqual([{ snapshotDate: day0, priceCad: 1000, airline: "XX", stops: 0, priceDate: null }]);
+    expect(res.latest).toMatchObject({ priceCad: 1000, priceDate: null });
     expect(res.latest!.window).toHaveLength(7);
     expect(res.latest!.window.map((w) => w.date)).toEqual([-3, -2, -1, 0, 1, 2, 3].map((d) => addDays(hops[0]!.departDate, d)));
     expect(res.latest!.cheapest).toEqual({ date: addDays(hops[0]!.departDate, -3), priceCad: 940, savingCad: 60, isPlanned: false });
@@ -218,13 +220,13 @@ describe("flight prices: snapshots, history, signal and notices", () => {
     expect(res.points.at(-1)).toMatchObject({ snapshotDate: day(8), priceCad: 700 });
     expect(res.signal).toMatchObject({ verdict: "buy", lowestCad: 700, highestCad: 1000, lowerThanPct: 100, samples: 9 });
     expect(res.signal!.reason).toMatch(/Lower than 100%/);
-    expect(res.drop).toMatchObject({ pct: 30, previousLowCad: 1000, priceCad: 700, snapshotDate: day(8) });
+    expect(res.drop).toMatchObject({ pct: 30, previousLowCad: 1000, priceCad: 700, snapshotDate: day(8), priceDate: null });
 
     const trip = (await owner.api.get<TripFlightPrices>(`/trips/${TRIP}/flight-prices`)).body;
     expect(trip).toMatchObject({ enabled: true, sample: false, provider: "fixture" });
     expect(trip.items).toHaveLength(hops.length);
     expect(trip.notices).toHaveLength(hops.length);
-    expect(trip.items[0]).toMatchObject({ latestCad: 700, asOf: day(8), verdict: "buy" });
+    expect(trip.items[0]).toMatchObject({ latestCad: 700, priceDate: null, asOf: day(8), verdict: "buy" });
     expect(trip.notices[0]!.drop).toMatchObject({ pct: 30 });
   });
 
@@ -295,17 +297,17 @@ describe("flight prices: snapshots, history, signal and notices", () => {
     expect((await run()).written).toBe(1);
   });
 
-  it("stores a snapshot without a price when the provider has none, and does not ask again that day", async () => {
+  it("stores a snapshot without a price when the provider has none on the planned date or near it, and does not ask again that day", async () => {
     clock.today = day(24);
     const none = scripted(() => null);
     const cfg = config();
     const flights = createFlightPrices({ config: cfg, repos: createRepositories(h.db), provider: none.provider, today: () => clock.today });
     const r = await runSnapshotJob({ config: cfg, db: h.db, flights, today: clock.today });
-    expect(r).toMatchObject({ written: hops.length, noPrice: hops.length });
+    expect(r).toMatchObject({ written: hops.length, noPrice: hops.length, nearby: 0, legsUpdated: 0 });
     const again = await runSnapshotJob({ config: cfg, db: h.db, flights, today: clock.today });
     expect(again).toMatchObject({ written: 0, skipped: hops.length, requests: 0 });
     const res = await history(hops[0]!.legId);
-    expect(res.latest).toMatchObject({ snapshotDate: day(24), priceCad: null });
+    expect(res.latest).toMatchObject({ snapshotDate: day(24), priceCad: null, priceDate: null });
     expect(res.signal).toBeNull();
     expect(res.points.every((p) => p.snapshotDate !== day(24))).toBe(true);
   });
@@ -330,6 +332,65 @@ describe("flight prices: snapshots, history, signal and notices", () => {
     expect(r.requests).toBeLessThan(hops.length * 7);
     const runs = await h.db.query<{ requests: number }>("MATCH (r:FlightPriceRun {id: $id}) RETURN r.requests AS requests", { id: `fixture:${day(25)}` });
     expect(Number(runs[0]!.requests)).toBe(months.size);
+  });
+
+  it("tracks a flight by the cheapest fare within three days when the planned date has none, and says which day", async () => {
+    clock.today = day(26);
+    // Nothing on the planned date. The day after and two days after tie at 400 (the nearer one wins),
+    // the day before is 450 and the rest 800. The low so far is 500 (day 25), so 400 is a 20% drop.
+    const gap = scripted((q) => {
+      const hop = hops.find((x) => x.origin === q.origin && x.destination === q.destination && Math.abs(daysBetween(x.departDate, q.date)) <= 3);
+      const d = hop ? daysBetween(hop.departDate, q.date) : 0;
+      return d === 0 ? null : d === 1 || d === 2 ? 400 : d === -1 ? 450 : 800;
+    });
+    const cfg = config();
+    const flights = createFlightPrices({ config: cfg, repos: createRepositories(h.db), provider: gap.provider, today: () => clock.today });
+    const r = await runSnapshotJob({ config: cfg, db: h.db, flights, today: clock.today });
+    expect(r).toMatchObject({ status: "done", written: hops.length, noPrice: 0, nearby: hops.length });
+    expect(r.drops).toHaveLength(hops.length);
+    expect(r.drops.find((d) => d.origin === hops[0]!.origin && d.departDate === hops[0]!.departDate)).toMatchObject({
+      pct: 20,
+      priceCad: 400,
+      previousLowCad: 500,
+      priceDate: addDays(hops[0]!.departDate, 1),
+    });
+
+    // The history, the latest price, the signal and the drop all use that fare, each with the day it is for.
+    const nearby = addDays(hops[0]!.departDate, 1);
+    const res = await history(hops[0]!.legId);
+    expect(res.points.at(-1)).toEqual({ snapshotDate: day(26), priceCad: 400, airline: "XX", stops: 0, priceDate: nearby });
+    expect(res.points.filter((p) => p.priceDate != null)).toHaveLength(1);
+    expect(res.latest).toMatchObject({ snapshotDate: day(26), priceCad: 400, priceDate: nearby });
+    expect(res.latest!.window.find((w) => w.date === hops[0]!.departDate)).toMatchObject({ priceCad: null });
+    expect(res.latest!.cheapest).toMatchObject({ priceCad: 400, isPlanned: false, savingCad: null });
+    expect(res.signal).toMatchObject({ lowestCad: 400 });
+    expect(res.drop).toEqual({ pct: 20, previousLowCad: 500, priceCad: 400, snapshotDate: day(26), priceDate: nearby });
+
+    const trip = (await owner.api.get<TripFlightPrices>(`/trips/${TRIP}/flight-prices`)).body;
+    expect(trip.items[0]).toMatchObject({ legId: hops[0]!.legId, latestCad: 400, priceDate: nearby, asOf: day(26) });
+    expect(trip.notices[0]!.drop).toMatchObject({ priceCad: 400, priceDate: nearby });
+
+    // The digest names the day too.
+    const found = await tripReminders({ repos: createRepositories(h.db), flights, telegram: null, mailer: null, publicWebUrl: cfg.PUBLIC_WEB_URL }, TRIP, clock.today);
+    const price = found!.reminders.filter((x) => x.kind === "price");
+    expect(price).toHaveLength(hops.length);
+    expect(price.map((x) => x.lines[0]).join("\n")).toContain("the day after your planned date, down from a low of $500. No fare was found for");
+
+    // A flight still at "idea" takes the nearby fare as its estimate; prices people typed stay theirs.
+    const after = (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body;
+    const leg = (id: string) => after.stops.flatMap((s) => s.legs).find((l) => l.id === id)!;
+    expect(leg(hops[2]!.legId)).toMatchObject({ priceCad: 400, priceSource: "fixture", priceAsOf: day(26) });
+    expect(leg(hops[0]!.legId)).toMatchObject({ priceCad: 950, priceSource: null });
+    expect(leg(hops[1]!.legId)).toMatchObject({ priceCad: 1234, priceSource: null });
+    expect(r.legsUpdated).toBe(hops.length - 2);
+
+    // The next day the planned date has a fare again, and the series goes back to it.
+    clock.today = day(27);
+    const back = await run();
+    expect(back).toMatchObject({ written: hops.length, noPrice: 0, nearby: 0 });
+    const next = await history(hops[0]!.legId);
+    expect(next.points.at(-1)).toMatchObject({ snapshotDate: day(27), priceCad: 1000, priceDate: null });
+    expect(next.latest).toMatchObject({ priceCad: 1000, priceDate: null });
   });
 
   it("lets viewers read prices, and keeps strangers and signed-out callers out", async () => {

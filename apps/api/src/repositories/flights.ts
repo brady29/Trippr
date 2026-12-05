@@ -3,10 +3,15 @@ import { nowIso } from "../ids";
 import { cypher } from "./queries";
 import { optNum, str } from "./util";
 
-/** One stored snapshot: the lowest price for a route's planned date as of one day, plus the days around it. */
+/**
+ * One stored snapshot: the lowest price for a route's planned date as of one day, plus the days around it.
+ * When the planned date had no fare, the price is the cheapest nearby day's and `priceDate` names that day.
+ */
 export interface FlightSnapshotRow {
   snapshotDate: string;
   priceCad: number | null;
+  /** The departure day the price is for, when it is not the planned date. Null on older snapshots and for the planned date. */
+  priceDate: string | null;
   airline: string | null;
   stops: number | null;
   /** The days searched around the planned date. */
@@ -22,6 +27,7 @@ export interface FlightSnapshotWrite {
   departDate: string;
   snapshotDate: string;
   priceCad: number | null;
+  priceDate: string | null;
   airline: string | null;
   stops: number | null;
   window: FlightSnapshotRow["window"];
@@ -66,6 +72,7 @@ export function flightsRepository(db: GraphClient) {
         departDate: s.departDate,
         snapshotDate: s.snapshotDate,
         priceCad: s.priceCad,
+        priceDate: s.priceDate,
         airline: s.airline,
         stops: s.stops,
         windowJson: JSON.stringify(s.window),
@@ -90,6 +97,7 @@ export function flightsRepository(db: GraphClient) {
         return {
           snapshotDate: String(r.snapshotDate),
           priceCad: optNum(r.priceCad),
+          priceDate: str(r.priceDate),
           airline: str(r.airline),
           stops: optNum(r.stops),
           window,

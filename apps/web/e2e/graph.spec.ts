@@ -32,8 +32,9 @@ async function apiGraph(request: import("@playwright/test").APIRequestContext, q
   return (await res.json()) as { nodes: { id: string; type: string; style: { tag?: string; tags?: string[] } }[] };
 }
 
-test("the Graph tab opens the explorer", async ({ page }) => {
+test("Graph, under Explore in the menu, opens the explorer", async ({ page }) => {
   await page.goto(`/trips/${TRIP}`);
+  await page.getByRole("button", { name: "Explore", exact: true }).click();
   await page.getByRole("link", { name: "Graph", exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`/trips/${TRIP}/graph`));
   await expect(page.getByTestId("graph-view-toggle")).toBeVisible();

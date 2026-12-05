@@ -48,6 +48,14 @@ X-Access-Token: <TRAVELPAYOUTS_TOKEN>
 
 One request per route and month: the adapter asks for the whole month and picks each day of the window out of the answer, so a flight's 7 days usually cost one request (two when the window crosses a month). It first asked for each exact day, but live runs in December 2026 showed that exact-day queries months ahead return no offers while the month query does (see the case study). The adapter keeps to a minimum gap between requests (default 250 ms, well under the 600 a minute limit), stops the run on a 429 and honours a per-day request budget. The response field names used are `data[].price`, `airline`, `transfers`, `departure_at`; an offer without `departure_at` is skipped, since it can't be placed on a day.
 
+### When the planned date has no fare
+
+Cached fares have holes: in a probe in early December 2026, Tokyo to Beijing had a fare on most days of May 2027 but none on the planned date, May 14. A flight like that is tracked by the cheapest fare within 3 days either side of the planned date (a tie goes to the nearest day, then the earlier one; the rule is `trackedFare` in `packages/rules/src/flight-signal.ts`). The snapshot stores which day the price is for (`priceDate`, empty when it is the planned date), and the history, the "book now or wait" estimate and the price-drop notice all use that price. Wherever it shows, the app says so: "This fare is for May 13, the day before your planned date. No fare was found for May 14." The chart draws those days as hollow points. A flight still at "idea" takes the nearby fare as its estimated price, as it would the planned date's.
+
+Two limits. Fares for different days are not strictly comparable, so a series that switches between the planned date and a nearby day can move for that reason alone, and a price drop can be a cheaper day and not a cheaper fare; the notice names the day so this is visible. And a nearby day is only looked at when the planned date has no fare at all: a cheaper day next to a priced planned date is shown as the "cheapest nearby day", not tracked.
+
+In the job's log line, `nearby` counts the flights tracked by a nearby day that run and `noPrice` the ones with no fare on the planned date or within 3 days of it.
+
 ## Settings
 
 | Setting | Where | Meaning |

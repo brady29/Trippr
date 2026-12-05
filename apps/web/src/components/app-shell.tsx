@@ -12,30 +12,7 @@ import { useTripLive } from "@/lib/live";
 import { useTrip, useTrips } from "@/lib/queries";
 import { routeHref, tripContext, tripTile } from "@/lib/routes";
 import { applyTheme, readTheme, type ThemeChoice } from "@/lib/theme";
-import {
-  CalendarIcon,
-  CardsIcon,
-  ChatIcon,
-  CheckIcon,
-  CompareIcon,
-  DatabaseIcon,
-  DownIcon,
-  GraphIcon,
-  HomeIcon,
-  InboxIcon,
-  LogOutIcon,
-  MapIcon,
-  MonitorIcon,
-  MoonIcon,
-  PanelIcon,
-  RouteIcon,
-  SignpostIcon,
-  StarIcon,
-  SuitcaseIcon,
-  SunIcon,
-  TicketIcon,
-  WalletIcon,
-} from "./icons";
+import { CardsIcon, ChatIcon, CheckIcon, CompassIcon, DatabaseIcon, DownIcon, HomeIcon, LogOutIcon, MonitorIcon, MoonIcon, PanelIcon, SuitcaseIcon, SunIcon, TicketIcon } from "./icons";
 
 // The Ask panel (and its streaming code) loads only when someone opens it.
 const AssistantPanel = dynamic(() => import("./assistant-panel"), { ssr: false });
@@ -43,6 +20,7 @@ const AssistantPanel = dynamic(() => import("./assistant-panel"), { ssr: false }
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
 
 const FOLD_KEY = "trippr.nav";
+const SECTIONS_KEY = "trippr.nav.sections";
 const PHONE = "(max-width: 767px)";
 
 const initials = (name: string) =>
@@ -232,51 +210,130 @@ function selectedRoute(routes: RouteSummary[] | undefined, routeId?: string) {
   return routes.find((r) => r.id === routeId) ?? routes.find((r) => r.isCurrent) ?? routes[0];
 }
 
-function NavItem({
-  href,
-  icon: Icon,
-  label,
-  active,
-  open,
-  extra,
-}: {
+const ROW = "flex items-center rounded-lg text-sm transition-colors";
+const ROW_ON = "bg-board-3 font-medium text-amber shadow-[inset_2px_0_0_var(--color-accent)]";
+const ROW_OFF = "text-amber-soft hover:bg-board-2 hover:text-amber";
+
+interface NavEntry {
   href: string;
-  icon: Icon;
   label: string;
   active: boolean;
-  open: boolean;
-  extra?: ReactNode;
-}) {
+}
+
+interface NavSection {
+  id: string;
+  label: string;
+  icon: Icon;
+  items: NavEntry[];
+}
+
+/** A page that sits in the menu on its own: its name when the menu is open, its icon when folded. */
+function NavItem({ href, icon: Icon, label, active, open }: NavEntry & { icon: Icon; open: boolean }) {
   return (
     <Link
       href={href}
       aria-label={open ? undefined : label}
       title={open ? undefined : label}
       aria-current={active ? "page" : undefined}
-      className={`flex h-9 items-center gap-3 rounded-lg text-sm transition-colors ${open ? "px-2.5" : "justify-center"} ${
-        active
-          ? "bg-board-3 font-medium text-amber shadow-[inset_2px_0_0_var(--color-accent)]"
-          : "text-amber-soft hover:bg-board-2 hover:text-amber"
-      }`}
+      className={`${ROW} h-9 ${open ? "px-2.5" : "justify-center"} ${active ? ROW_ON : ROW_OFF}`}
     >
-      <Icon className="h-[18px] w-[18px] shrink-0" />
-      {open ? <span className="min-w-0 flex-1 truncate">{label}</span> : null}
-      {open && extra ? extra : null}
+      {open ? <span className="min-w-0 flex-1 truncate">{label}</span> : <Icon className="h-[18px] w-[18px] shrink-0" />}
     </Link>
   );
 }
 
-function Group({ label, open, children }: { label: string; open: boolean; children: ReactNode }) {
+/**
+ * A group of pages. In the open menu it is a dropdown: its name, and its pages
+ * under it when shown. In the folded menu it is one icon whose pages open beside it.
+ */
+function NavGroup({ section, open, shown, onToggle }: { section: NavSection; open: boolean; shown: boolean; onToggle: () => void }) {
+  const btn = useRef<HTMLButtonElement>(null);
+  const [fly, setFly] = useState(false);
+  const close = useCallback(() => setFly(false), []);
+  const here = section.items.some((i) => i.active);
+  const listId = `nav-${section.id}-pages`;
+  if (!open) {
+    const Icon = section.icon;
+    return (
+      <>
+        <button
+          ref={btn}
+          onClick={() => setFly((s) => !s)}
+          aria-haspopup="menu"
+          aria-expanded={fly}
+          aria-label={section.label}
+          title={section.label}
+          data-testid={`nav-${section.id}`}
+          className={`${ROW} h-9 w-full justify-center ${here ? ROW_ON : ROW_OFF}`}
+        >
+          <Icon className="h-[18px] w-[18px] shrink-0" />
+        </button>
+        {fly ? (
+          <Popover anchor={btn.current} onClose={close} label={section.label}>
+            <MenuHeading>{section.label}</MenuHeading>
+            {section.items.map((i) => (
+              <MenuLink key={i.label} href={i.href} active={i.active} onPick={close}>
+                {i.label}
+              </MenuLink>
+            ))}
+          </Popover>
+        ) : null}
+      </>
+    );
+  }
   return (
     <div className="grid gap-0.5">
-      {open ? (
-        <div className="px-2.5 pb-1 pt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-amber-soft/50">{label}</div>
-      ) : (
-        <div className="mx-2.5 my-1.5 h-px bg-board-3" aria-hidden />
-      )}
-      {children}
+      <button
+        onClick={onToggle}
+        aria-expanded={shown}
+        aria-controls={shown ? listId : undefined}
+        data-testid={`nav-${section.id}`}
+        className={`${ROW} h-9 w-full gap-2 px-2.5 text-left font-medium hover:bg-board-2 hover:text-amber ${here && !shown ? "text-amber" : "text-amber-soft"}`}
+      >
+        <span className="min-w-0 flex-1 truncate">{section.label}</span>
+        <DownIcon className={`h-4 w-4 shrink-0 text-amber-soft/70 transition-transform duration-150 ${shown ? "" : "-rotate-90"}`} />
+      </button>
+      {shown ? (
+        <div id={listId} className="ml-2.5 grid gap-0.5 border-l border-board-3 pl-1.5">
+          {section.items.map((i) => (
+            <Link key={i.label} href={i.href} aria-current={i.active ? "page" : undefined} className={`${ROW} h-8 px-2.5 ${i.active ? ROW_ON : ROW_OFF}`}>
+              <span className="min-w-0 flex-1 truncate">{i.label}</span>
+            </Link>
+          ))}
+        </div>
+      ) : null}
     </div>
   );
+}
+
+/**
+ * Which dropdowns are showing their pages. Overview starts shown and the rest
+ * closed; a choice is remembered on this device, and arriving on a page always
+ * shows the dropdown it is in.
+ */
+function useSections(activeId: string | undefined) {
+  const [shown, setShown] = useState<Record<string, boolean>>({ overview: true });
+  useEffect(() => {
+    try {
+      const saved: unknown = JSON.parse(localStorage.getItem(SECTIONS_KEY) ?? "null");
+      if (saved && typeof saved === "object") setShown((s) => ({ ...s, ...(saved as Record<string, boolean>) }));
+    } catch {
+      // Storage can be blocked or hold something else; keep the defaults.
+    }
+  }, []);
+  useEffect(() => {
+    if (activeId) setShown((s) => (s[activeId] ? s : { ...s, [activeId]: true }));
+  }, [activeId]);
+  const toggle = (id: string) => {
+    const next = { ...shown, [id]: !shown[id] };
+    setShown(next);
+    try {
+      localStorage.setItem(SECTIONS_KEY, JSON.stringify(next));
+    } catch {
+      // Not remembered this time.
+    }
+  };
+  return { shown, toggle };
 }
 
 function TripLinks({ tripId, routeId, path, open }: { tripId: string; routeId?: string; path: string; open: boolean }) {
@@ -284,36 +341,38 @@ function TripLinks({ tripId, routeId, path, open }: { tripId: string; routeId?: 
   const base = `/trips/${tripId}`;
   const route = selectedRoute(trip.data?.routes, routeId);
   const at = (seg: string) => navActive(path, base, seg);
+  const page = (seg: string, label: string): NavEntry => ({ href: `${base}/${seg}`, label, active: at(seg) });
+  const overview: NavSection = {
+    id: "overview",
+    label: "Overview",
+    icon: HomeIcon,
+    items: [
+      { href: base, label: "Home", active: path === base },
+      { href: route ? routeHref(tripId, route.id) : base, label: "Route", active: at("routes") },
+      page("map", "Map"),
+    ],
+  };
+  const bookings: NavSection = {
+    id: "bookings",
+    label: "Bookings",
+    icon: TicketIcon,
+    items: [page("bookings", "Booked"), page("to-book", "To book"), page("expenses", "Expenses")],
+  };
+  const explore: NavSection = {
+    id: "explore",
+    label: "Explore",
+    icon: CompassIcon,
+    items: [page("library", "Activities"), page("inbox", "Inbox"), page("compare", "Compare routes"), page("paths", "Find a path"), page("graph", "Graph")],
+  };
+  const sections = [overview, bookings, explore];
+  const { shown, toggle } = useSections(sections.find((s) => s.items.some((i) => i.active))?.id);
+  const group = (s: NavSection) => <NavGroup section={s} open={open} shown={Boolean(shown[s.id])} onToggle={() => toggle(s.id)} />;
   return (
-    <nav aria-label="Trip" className="grid gap-2">
-      <Group label="Plan" open={open}>
-        <NavItem href={base} icon={HomeIcon} label="Overview" active={path === base} open={open} />
-        <NavItem href={`${base}/today`} icon={SunIcon} label="Today" active={at("today")} open={open} />
-        <NavItem
-          href={route ? routeHref(tripId, route.id) : base}
-          icon={RouteIcon}
-          label={route ? `Route · ${route.name}` : "Route"}
-          active={at("routes")}
-          open={open}
-        />
-        <NavItem href={`${base}/itinerary`} icon={CalendarIcon} label="Itinerary" active={at("itinerary")} open={open} />
-        <NavItem href={`${base}/map`} icon={MapIcon} label="Map" active={at("map")} open={open} />
-      </Group>
-      <Group label="Ideas" open={open}>
-        <NavItem href={`${base}/library`} icon={StarIcon} label="Activities" active={at("library")} open={open} />
-        <NavItem href={`${base}/swipe`} icon={CardsIcon} label="Swipe ideas" active={at("swipe")} open={open} />
-        <NavItem href={`${base}/inbox`} icon={InboxIcon} label="Inbox" active={at("inbox")} open={open} />
-      </Group>
-      <Group label="Book" open={open}>
-        <NavItem href={`${base}/bookings`} icon={TicketIcon} label="Bookings" active={at("bookings")} open={open} />
-        <NavItem href={`${base}/expenses`} icon={WalletIcon} label="Expenses" active={at("expenses")} open={open} />
-        <NavItem href={`${base}/todos`} icon={CheckIcon} label="To-dos" active={at("todos")} open={open} />
-      </Group>
-      <Group label="Explore" open={open}>
-        <NavItem href={`${base}/compare`} icon={CompareIcon} label="Compare routes" active={at("compare")} open={open} />
-        <NavItem href={`${base}/paths`} icon={SignpostIcon} label="Find a path" active={at("paths")} open={open} />
-        <NavItem href={`${base}/graph`} icon={GraphIcon} label="Graph" active={at("graph")} open={open} />
-      </Group>
+    <nav aria-label="Trip" className="grid gap-1">
+      {group(overview)}
+      <NavItem {...page("swipe", "Trippr Taste")} icon={CardsIcon} open={open} />
+      {group(bookings)}
+      {group(explore)}
     </nav>
   );
 }
@@ -534,8 +593,9 @@ function PublicBar() {
 }
 
 /**
- * Every signed-in page sits beside one left menu. It folds to an icon rail;
- * on phones the rail stays and the full menu slides out over the page.
+ * Every signed-in page sits beside one left menu: names only, with the pages
+ * sorted into dropdowns. It folds to an icon rail (one icon per dropdown); on
+ * phones the rail stays and the full menu slides out over the page.
  */
 export function AppShell({ children }: { children: ReactNode }) {
   const { status } = useAuth();

@@ -1,4 +1,5 @@
 import { addDays, daysBetween, shortDate } from "./dates";
+import { nearbyDayText } from "./flight-signal";
 import type { ItineraryDay } from "./itinerary";
 import type { NextToBookItem } from "./next-to-book";
 
@@ -38,6 +39,8 @@ export interface PriceDropNotice {
   priceCad: number;
   previousLowCad: number;
   snapshotDate: string;
+  /** The day the fare is for, when the planned date had none and a nearby day's was used. */
+  priceDate?: string | null;
 }
 
 export interface ReminderInput {
@@ -130,7 +133,11 @@ export function buildReminders(input: ReminderInput): Reminder[] {
       key: `price:${d.legId}:${d.snapshotDate}`,
       kind: "price",
       title: `The fare to ${d.cityName} fell ${Math.round(d.pct)}%`,
-      lines: [`About $${Math.round(d.priceCad)} for ${shortDate(d.departDate)}, down from a low of $${Math.round(d.previousLowCad)}. Cached fares are estimates; check before booking.`],
+      lines: [
+        d.priceDate && d.priceDate !== d.departDate
+          ? `About $${Math.round(d.priceCad)} for ${nearbyDayText(d.priceDate, d.departDate)}, down from a low of $${Math.round(d.previousLowCad)}. No fare was found for ${shortDate(d.departDate)}. Cached fares are estimates; check before booking.`
+          : `About $${Math.round(d.priceCad)} for ${shortDate(d.departDate)}, down from a low of $${Math.round(d.previousLowCad)}. Cached fares are estimates; check before booking.`,
+      ],
       urgency: 60,
     });
   }

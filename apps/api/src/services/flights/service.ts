@@ -9,7 +9,7 @@ import {
   type TripFlightItem,
   type TripFlightPrices,
 } from "@trippr/contracts";
-import { bookingSignal, cheapestDay, daysBetween, priceDrop } from "@trippr/rules";
+import { bookingSignal, cheapestDay, daysBetween, priceDrop, trackedFare } from "@trippr/rules";
 import type { Config } from "../../config";
 import type { Repositories } from "../../repositories";
 import { flightRouteKey, type FlightSnapshotRow } from "../../repositories/flights";
@@ -97,7 +97,7 @@ export function createFlightPrices({ config, repos, provider: override, today = 
   function toDrop(row: FlightSnapshotRow | undefined, now: string): FlightDrop | null {
     if (!row || row.dropPct == null || row.priceCad == null || row.prevLowCad == null) return null;
     if (daysBetween(row.snapshotDate, now) > NOTICE_DAYS) return null;
-    return { pct: row.dropPct, previousLowCad: row.prevLowCad, priceCad: row.priceCad, snapshotDate: row.snapshotDate };
+    return { pct: row.dropPct, previousLowCad: row.prevLowCad, priceCad: row.priceCad, snapshotDate: row.snapshotDate, priceDate: row.priceDate };
   }
 
   const empty = (hop: Partial<FlightHop> & { legId: string }, status: FlightPricesStatus, travellers = 1): FlightPriceHistory => ({
@@ -130,7 +130,7 @@ export function createFlightPrices({ config, repos, provider: override, today = 
       if (!rows.length) return { ...empty(hop, hop.departDate < now ? "past" : "no_data", hop.travellers) };
       const points = rows
         .filter((r): r is FlightSnapshotRow & { priceCad: number } => r.priceCad != null)
-        .map((r) => ({ snapshotDate: r.snapshotDate, priceCad: r.priceCad, airline: r.airline, stops: r.stops }));
+        .map((r) => ({ snapshotDate: r.snapshotDate, priceCad: r.priceCad, airline: r.airline, stops: r.stops, priceDate: r.priceDate }));
       const last = rows[rows.length - 1]!;
       const window: FlightWindowDay[] = last.window.map((w) => ({
         date: String(w.date),
@@ -143,6 +143,7 @@ export function createFlightPrices({ config, repos, provider: override, today = 
         priceCad: last.priceCad,
         airline: last.airline,
         stops: last.stops,
+        priceDate: last.priceDate,
         window,
         cheapest: cheapestDay(window, hop.departDate),
       };
@@ -183,6 +184,7 @@ export function createFlightPrices({ config, repos, provider: override, today = 
             destination: hop.destination,
             departDate: hop.departDate,
             latestCad: last?.priceCad ?? null,
+            priceDate: last?.priceCad != null ? last.priceDate : null,
             asOf: last?.snapshotDate ?? null,
             verdict,
             drop: toDrop(last, now),
@@ -193,14 +195,22 @@ export function createFlightPrices({ config, repos, provider: override, today = 
     },
 
     /**
-     * Store one day's snapshot for a flight: the planned date's price (the
-     * series the signal reads) and the days around it. Returns the drop when
-     * the price is far enough under the previous low.
+     * Store one day's snapshot for a flight: the price it is tracked by (the
+     * series the signal reads) and the days around it. That price is the
+     * planned date's when it has one, otherwise the cheapest fare within three
+     * days of it, stored with the day it is for. Returns the price, that day
+     * (null for the planned date) and the drop when the price is far enough
+     * under the previous low.
      */
-    async recordSnapshot(hop: FlightHop, snapshotDate: string, window: FlightWindowDay[]): Promise<{ drop: FlightDrop | null }> {
+    async recordSnapshot(
+      hop: FlightHop,
+      snapshotDate: string,
+      window: FlightWindowDay[],
+    ): Promise<{ drop: FlightDrop | null; priceCad: number | null; priceDate: string | null }> {
       if (!provider) throw new Error("No flight price provider is configured");
-      const planned = window.find((w) => w.date === hop.departDate) ?? null;
-      const priceCad = planned?.priceCad ?? null;
+      const fare = trackedFare(window, hop.departDate);
+      const priceCad = fare?.priceCad ?? null;
+      const priceDate = fare && !fare.isPlanned ? fare.date : null;
       const earlier = (await load(hop)).filter((r) => r.snapshotDate < snapshotDate && r.priceCad != null);
       const previousLow = earlier.length ? Math.min(...earlier.map((r) => r.priceCad as number)) : null;
       const result = priceCad == null ? { dropped: false, pct: 0 } : priceDrop(previousLow, priceCad, config.FLIGHT_PRICES_DROP_PCT);
@@ -211,8 +221,9 @@ export function createFlightPrices({ config, repos, provider: override, today = 
         departDate: hop.departDate,
         snapshotDate,
         priceCad,
-        airline: planned?.airline ?? null,
-        stops: planned?.stops ?? null,
+        priceDate,
+        airline: fare?.airline ?? null,
+        stops: fare?.stops ?? null,
         window,
         sample: provider.sample,
         prevLowCad: result.dropped ? previousLow : null,
@@ -221,8 +232,10 @@ export function createFlightPrices({ config, repos, provider: override, today = 
       return {
         drop:
           result.dropped && priceCad != null && previousLow != null
-            ? { pct: result.pct, previousLowCad: previousLow, priceCad, snapshotDate }
+            ? { pct: result.pct, previousLowCad: previousLow, priceCad, snapshotDate, priceDate }
             : null,
+        priceCad,
+        priceDate,
       };
     },
   };

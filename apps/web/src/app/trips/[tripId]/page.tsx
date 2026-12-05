@@ -6,18 +6,18 @@ import { shortDate } from "@trippr/rules";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { roughCad } from "@/components/budget-panel";
 import { SaveOffline } from "@/components/save-offline";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
-import { mapStops } from "@/lib/geo/stops";
-import { NightMap, NightMapKey } from "@/components/night-map";
+import { mapHome, mapStops } from "@/lib/geo/stops";
+import { NightMap, NightMapKey, type MapHome } from "@/components/night-map";
 import { Timeline } from "@/components/timeline";
 import { useToast } from "@/components/toast";
 import { ActionMenu, Button, ChecksBadge, ErrorNote, Input, Panel, Select, Spinner, Tag, type MenuAction } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
-import { keys, useRoute, useTrip } from "@/lib/queries";
+import { keys, useCitySearch, useRoute, useTrip } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
 
 function RouteTags({ route }: { route: RouteSummary }) {
@@ -197,10 +197,19 @@ function RouteRow({
 function CurrentRoute({ trip, route }: { trip: TripDetail; route: RouteSummary }) {
   const view = useRoute(route.id);
   const href = routeHref(trip.trip.id, route.id);
+  // Where the map's opening scene starts: where the tickets say home is, else the trip's home city by name.
+  const ticketHome = useMemo(() => (view.data ? mapHome(view.data) : null), [view.data]);
+  const homeName = trip.trip.homeCity?.trim().toLowerCase() ?? "";
+  const homeSearch = useCitySearch(ticketHome ? "" : (trip.trip.homeCity?.trim() ?? ""));
+  const namedHome = homeName ? homeSearch.data?.find((c) => c.code.toLowerCase() === homeName || c.name.toLowerCase() === homeName) : undefined;
+  const home = useMemo<MapHome | null>(
+    () => ticketHome ?? (namedHome ? { code: namedHome.code, name: namedHome.name, lat: namedHome.lat, lon: namedHome.lon, mode: "flight" } : null),
+    [ticketHome, namedHome],
+  );
   return (
     <section className="ticket" aria-label="Current route">
       {view.data?.stops.length ? (
-        <NightMap stops={mapStops(view.data.stops)} className="h-60 rounded-t-[13px] sm:h-72" label={`Map of ${route.name}`} insetBottom={28}>
+        <NightMap stops={mapStops(view.data.stops)} home={home} className="h-60 rounded-t-[13px] sm:h-72" label={`Map of ${route.name}`} insetBottom={28}>
           <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-black/70 to-transparent px-4 pb-3 pt-8">
             <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.14em] text-amber-soft/80">
               {route.totalNights} nights · {route.stopCount} stops
@@ -458,7 +467,7 @@ function TripHome({ tripId }: { tripId: string }) {
   return (
     <>
       <BoardHeader
-        eyebrow={`Trip · ${t.role}`}
+        eyebrow={`Home · ${t.role}`}
         title={t.trip.name}
         meta={
           <>

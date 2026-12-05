@@ -37,7 +37,7 @@ export async function tripReminders(deps: ReminderDeps, tripId: string, today: s
 
   const fares = await deps.flights.tripSummary(view).catch(() => null);
   const priceDrops: PriceDropNotice[] = (fares?.notices ?? []).flatMap((n) =>
-    n.drop ? [{ legId: n.legId, cityName: n.cityName, departDate: n.departDate, pct: n.drop.pct, priceCad: n.drop.priceCad, previousLowCad: n.drop.previousLowCad, snapshotDate: n.drop.snapshotDate }] : [],
+    n.drop ? [{ legId: n.legId, cityName: n.cityName, departDate: n.departDate, pct: n.drop.pct, priceCad: n.drop.priceCad, previousLowCad: n.drop.previousLowCad, snapshotDate: n.drop.snapshotDate, priceDate: n.drop.priceDate ?? null }] : [],
   );
   const toBook = nextToBook({
     startDate: view.trip.startDate,

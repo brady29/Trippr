@@ -149,3 +149,88 @@ export function labelPlan(points: Point[], minGap = 30): { show: boolean; above:
     return { show, above: p.y > 34 };
   });
 }
+
+const numbers = (d: string) => d.match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? [];
+
+/** Like arcPath, but always bulging up the screen, whichever way it runs. For a single arc shown on its own. */
+export function arcOver(a: Point, b: Point, mode: string): string {
+  if (b.x >= a.x) return arcPath(a, b, mode);
+  // The same curve drawn the other way bulges up; keep its control point and run it from a to b.
+  const [, , cx, cy] = numbers(arcPath(b, a, mode));
+  return `M${r(a.x)} ${r(a.y)} Q${cx} ${cy} ${r(b.x)} ${r(b.y)}`;
+}
+
+/** The length of an arcPath curve in pixels (the curve is a quadratic, measured in short straight steps). */
+export function arcLength(d: string, steps = 24): number {
+  const [ax, ay, cx, cy, bx, by] = numbers(d);
+  if (ax == null || ay == null || cx == null || cy == null || bx == null || by == null) return 0;
+  let len = 0;
+  let px = ax;
+  let py = ay;
+  for (let i = 1; i <= steps; i++) {
+    const t = i / steps;
+    const u = 1 - t;
+    const x = u * u * ax + 2 * u * t * cx + t * t * bx;
+    const y = u * u * ay + 2 * u * t * cy + t * t * by;
+    len += Math.hypot(x - px, y - py);
+    px = x;
+    py = y;
+  }
+  return len;
+}
+
+/**
+ * Where each leg starts along the whole route, as a share of its length: one
+ * entry per leg, the first 0. Something moving along the joined legs at a
+ * steady speed is on leg i from cuts[i] until cuts[i + 1] (or 1).
+ */
+export function legCuts(paths: string[]): number[] {
+  const lengths = paths.map((d) => arcLength(d));
+  const total = lengths.reduce((a, b) => a + b, 0);
+  if (!total) return paths.map((_, i) => i / Math.max(1, paths.length));
+  let run = 0;
+  return lengths.map((l) => {
+    const at = run / total;
+    run += l;
+    return at;
+  });
+}
+
+/** A longitude moved by whole turns to sit within half a turn of `ref`, so a hop across the Pacific stays one hop on a flat map. */
+export function nearLon(lon: number, ref: number): number {
+  let out = lon;
+  while (out - ref > 180) out -= 360;
+  while (out - ref < -180) out += 360;
+  return out;
+}
+
+export type VehicleKind = "plane" | "train" | "bus" | "ferry";
+
+/** What travels a leg on the map: a plane for flights, a train for every kind of rail, a bus for road, a ferry for boats. */
+export function vehicleKind(mode: string | null | undefined): VehicleKind {
+  if (mode === "hsr" || mode === "train" || mode === "maglev") return "train";
+  if (mode === "road") return "bus";
+  if (mode === "boat") return "ferry";
+  return "plane";
+}
+
+/**
+ * When one kind of vehicle shows during a lap of the route: the `values` and
+ * `keyTimes` of a stepped opacity animation (1 on the legs it travels, 0 on
+ * the others), with neighbouring legs of the same answer merged.
+ */
+export function vehicleSteps(kinds: VehicleKind[], cuts: number[], kind: VehicleKind): { values: string; keyTimes: string } {
+  const values: number[] = [];
+  const times: number[] = [];
+  kinds.forEach((k, i) => {
+    const v = k === kind ? 1 : 0;
+    if (values.length && values[values.length - 1] === v) return;
+    values.push(v);
+    times.push(i === 0 ? 0 : Math.min(1, Math.max(0, cuts[i] ?? 0)));
+  });
+  if (!values.length) return { values: "0;0", keyTimes: "0;1" };
+  // End on 1 with the last value held, so a single-value list is still a valid animation.
+  values.push(values[values.length - 1]!);
+  times.push(1);
+  return { values: values.join(";"), keyTimes: times.map((t) => Math.round(t * 10000) / 10000).join(";") };
+}

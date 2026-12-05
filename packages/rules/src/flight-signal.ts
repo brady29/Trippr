@@ -1,4 +1,4 @@
-import { addDays } from "./dates";
+import { addDays, daysBetween, shortDate } from "./dates";
 
 /**
  * "Book now or wait" for one flight hop, from its own price history.
@@ -235,4 +235,50 @@ export function cheapestDay(window: WindowPrice[], plannedDate: string): Cheapes
     savingCad: planned ? Math.round((planned.priceCad - winner.priceCad) * 100) / 100 : null,
     isPlanned: winner.date === plannedDate,
   };
+}
+
+/** How far from the planned date a fare may be and still stand in for it. */
+export const NEARBY_FARE_DAYS = 3;
+
+export interface TrackedFare {
+  /** The departure day the price is for. */
+  date: string;
+  priceCad: number;
+  airline: string | null;
+  stops: number | null;
+  /** False when the planned date had no fare and this is a nearby day's. */
+  isPlanned: boolean;
+}
+
+/**
+ * The fare a flight is tracked by: the planned date's when it has one,
+ * otherwise the cheapest fare within `maxDays` either side of it. A tie goes
+ * to the day nearest the planned date, then the earlier one. Null when
+ * neither the planned date nor any nearby day has a fare.
+ */
+export function trackedFare(window: WindowPrice[], plannedDate: string, maxDays = NEARBY_FARE_DAYS): TrackedFare | null {
+  const priced = window.filter((w): w is WindowPrice & { priceCad: number } => w.priceCad != null && w.priceCad > 0);
+  const fare = (w: WindowPrice & { priceCad: number }): TrackedFare => ({
+    date: w.date,
+    priceCad: w.priceCad,
+    airline: w.airline ?? null,
+    stops: w.stops ?? null,
+    isPlanned: w.date === plannedDate,
+  });
+  const planned = priced.find((w) => w.date === plannedDate);
+  if (planned) return fare(planned);
+  const away = (w: WindowPrice) => Math.abs(daysBetween(plannedDate, w.date));
+  const nearby = priced
+    .filter((w) => away(w) <= maxDays)
+    .sort((a, b) => a.priceCad - b.priceCad || away(a) - away(b) || a.date.localeCompare(b.date));
+  return nearby.length ? fare(nearby[0]!) : null;
+}
+
+/** "May 13, the day before your planned date": names the nearby day a fare is for. */
+export function nearbyDayText(priceDate: string, plannedDate: string): string {
+  const n = daysBetween(plannedDate, priceDate);
+  if (n === 0) return shortDate(priceDate) + ", your planned date";
+  const side = n < 0 ? "before" : "after";
+  const gap = Math.abs(n) === 1 ? "the day " + side : Math.abs(n) + " days " + side;
+  return shortDate(priceDate) + ", " + gap + " your planned date";
 }

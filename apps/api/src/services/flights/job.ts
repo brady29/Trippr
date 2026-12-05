@@ -35,8 +35,10 @@ export interface SnapshotJobResult {
   written: number;
   /** Already snapshotted today (the job is idempotent per route and day). */
   skipped: number;
-  /** Written, but the provider had no price for the planned date. */
+  /** Written, but the provider had no price for the planned date or any day within three days of it. */
   noPrice: number;
+  /** Written with a nearby day's price, because the planned date had none. */
+  nearby: number;
   requests: number;
   /** What a dry run would have asked for. */
   planned: number;
@@ -72,10 +74,12 @@ export async function collectHops(repos: Repositories, today: string): Promise<{
  * configured (an API key, or demo mode). For each flight on a current route,
  * asks the provider for the planned date and the days around it, stores one
  * snapshot per route and day (so a re-run costs nothing) and stops when the
- * day's request budget or the provider's rate limit is reached.
+ * day's request budget or the provider's rate limit is reached. A flight with
+ * no fare on its planned date is tracked by the cheapest fare within three
+ * days of it; the snapshot records which day that was.
  */
 export async function runSnapshotJob({ config, db, flights, today, log, dryRun = false, force = false }: SnapshotJobOptions): Promise<SnapshotJobResult> {
-  const result: SnapshotJobResult = { status: "done", flights: 0, written: 0, skipped: 0, noPrice: 0, requests: 0, planned: 0, drops: [], legsUpdated: 0 };
+  const result: SnapshotJobResult = { status: "done", flights: 0, written: 0, skipped: 0, noPrice: 0, nearby: 0, requests: 0, planned: 0, drops: [], legsUpdated: 0 };
   if (!config.FLIGHT_PRICES_ENABLED) return { ...result, status: "disabled" };
   const provider = flights.provider;
   if (!provider) return { ...result, status: "not_configured" };
@@ -133,15 +137,16 @@ export async function runSnapshotJob({ config, db, flights, today, log, dryRun =
     }
     if (window.length < dates.length) continue; // failed part-way: leave no half snapshot
 
-    const { drop } = await flights.recordSnapshot(hop, today, window);
+    const { drop, priceCad, priceDate } = await flights.recordSnapshot(hop, today, window);
     result.written++;
-    const planned = window.find((w) => w.date === hop.departDate);
-    if (planned?.priceCad == null) result.noPrice++;
+    if (priceCad == null) result.noPrice++;
+    else if (priceDate) result.nearby++;
     if (drop) result.drops.push({ ...drop, origin: hop.origin, destination: hop.destination, departDate: hop.departDate });
     // Real prices go on flights still at "idea" (never a booked or hand-typed price). Sample prices never do.
-    if (!provider.sample && planned?.priceCad != null) {
+    // A nearby day's price goes on too: the leg shows it as an estimate from recent searches, not as a quote.
+    if (!provider.sample && priceCad != null) {
       for (const legId of legIds) {
-        if (await repos.flights.setLegPrice(legId, planned.priceCad, today, provider.id)) result.legsUpdated++;
+        if (await repos.flights.setLegPrice(legId, priceCad, today, provider.id)) result.legsUpdated++;
       }
     }
   }
