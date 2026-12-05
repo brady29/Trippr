@@ -179,6 +179,18 @@ const envSchema = z.object({
    * place. Each search costs 100 of a key's 10,000 free daily units; results are cached with the rest of the media.
    */
   YOUTUBE_API_KEY: optional(z.string().min(10)),
+  /**
+   * Openly licensed photos from Flickr and other collections, found through Openverse (api.openverse.org), for swipe
+   * cards Wikimedia has few photos for. "on" asks it (no key needed; anonymous use is limited per address); "off"
+   * doesn't. Defaults to on wherever MEDIA is on.
+   */
+  OPENVERSE: optional(z.enum(["on", "off"])),
+  /**
+   * A registered Openverse application's id and secret (the secret is a secret): with both, searches count against
+   * the app's own limits instead of the anonymous ones shared with whoever else uses the same address.
+   */
+  OPENVERSE_CLIENT_ID: optional(z.string().min(8)),
+  OPENVERSE_CLIENT_SECRET: optional(z.string().min(8)),
 
   /**
    * Ideas for cities the catalogue doesn't cover: the first time a route goes somewhere new, its best-known sights are

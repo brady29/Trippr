@@ -1,4 +1,4 @@
-import type { DataSourcesResponse, OnlineRecommendationMetrics } from "@trippr/contracts";
+import type { DataSourcesResponse, MediaCoverage, OnlineRecommendationMetrics } from "@trippr/contracts";
 import { onlineMetrics } from "../services/recommend/online";
 import type { FastifyInstance } from "fastify";
 import type { AppContext } from "../app";
@@ -19,6 +19,12 @@ export function dataRoutes(app: FastifyInstance, ctx: AppContext) {
   app.get("/data/sources", async (): Promise<DataSourcesResponse> => {
     return { ...(await ctx.repos.data.sources()), notes: NOTES };
   });
+
+  /**
+   * Photos and clips on idea cards, for the Data page: of the ideas looked up so far, how many have any. Counts only,
+   * across every trip; public like the rest of the page.
+   */
+  app.get("/data/media", async (): Promise<MediaCoverage> => ctx.repos.media.coverage());
 
   /**
    * Recommendations in use, for the Data page: of the suggestions members were shown in the last 180 days, how many

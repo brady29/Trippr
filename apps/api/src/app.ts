@@ -44,6 +44,7 @@ import { createGuards, type Guards } from "./services/guards";
 import { createFlightPrices, type FlightPrices, type FlightPricesOptions } from "./services/flights/service";
 import { createFx, type Fx } from "./services/fx/service";
 import { createIdeas, type Ideas } from "./services/ideas/service";
+import { createOpenverse } from "./services/media/openverse";
 import { createMedia, type Media } from "./services/media/service";
 
 declare module "fastify" {
@@ -245,6 +246,10 @@ export async function buildApp({
       enabled: (config.MEDIA ?? (config.NODE_ENV === "test" ? "off" : "on")) === "on",
       commons: { fetchImpl: mediaFetch ?? fetch, userAgent: config.GEOCODER_USER_AGENT },
       youtube: config.YOUTUBE_API_KEY ? { fetchImpl: mediaFetch ?? fetch, apiKey: config.YOUTUBE_API_KEY } : null,
+      openverse:
+        (config.OPENVERSE ?? "on") === "on"
+          ? createOpenverse({ fetchImpl: mediaFetch ?? fetch, userAgent: config.GEOCODER_USER_AGENT, clientId: config.OPENVERSE_CLIENT_ID, clientSecret: config.OPENVERSE_CLIENT_SECRET })
+          : null,
       log: app.log,
     }),
     ideas: createIdeas({
