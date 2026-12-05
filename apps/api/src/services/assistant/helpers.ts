@@ -1,4 +1,4 @@
-import type Anthropic from "@anthropic-ai/sdk";
+import type { Content } from "@google/genai";
 import type {
   AssistantCitation,
   AssistantRefLabel,
@@ -515,23 +515,24 @@ export function withSuggestions(turn: AssistantTurn): string {
  * Earlier questions and answers as plain text, the last `max` messages,
  * starting with a question. Tool calls and thinking from earlier answers are
  * not replayed: they stay in the request they were made in, which keeps the
- * history small and free of blocks tied to another request.
+ * history small and free of thought signatures tied to another request.
  */
-export function historyMessages(turns: AssistantTurn[], max = HISTORY_TURNS): Anthropic.Beta.BetaMessageParam[] {
+export function historyMessages(turns: AssistantTurn[], max = HISTORY_TURNS): Content[] {
   const usable = turns.filter((t) => t.text.trim().length > 0);
   let recent = usable.slice(-max);
   while (recent.length && recent[0]!.role !== "user") recent = recent.slice(1);
-  const out: Anthropic.Beta.BetaMessageParam[] = [];
+  const out: { role: "user" | "model"; text: string }[] = [];
   for (const t of recent) {
+    const role = t.role === "user" ? "user" : "model";
     const last = out.at(-1);
     const text = withSuggestions(t);
     // Keep roles alternating: merge two in a row (an answer that failed leaves a lone question).
-    if (last && last.role === t.role) last.content = `${last.content as string}\n\n${text}`;
-    else out.push({ role: t.role, content: text });
+    if (last && last.role === role) last.text = `${last.text}\n\n${text}`;
+    else out.push({ role, text });
   }
   // The new question follows, so the history must end with an answer.
   if (out.at(-1)?.role === "user") out.pop();
-  return out;
+  return out.map(({ role, text }) => ({ role, parts: [{ text }] }));
 }
 
 /** Most places a semantic search hands the model: it reads each one, so fewer and better than a list. */

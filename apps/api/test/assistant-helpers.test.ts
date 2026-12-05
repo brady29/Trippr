@@ -252,16 +252,16 @@ describe("thread history", () => {
   it("sends the last messages back, starting with a question and ending with an answer", () => {
     const turns = Array.from({ length: 30 }, (_, i) => turn(i % 2 ? "assistant" : "user", `m${i}`));
     const messages = historyMessages(turns, 5);
-    expect(messages.map((m) => m.content)).toEqual(["m26", "m27", "m28", "m29"]);
+    expect(messages.map((m) => m.parts![0]!.text)).toEqual(["m26", "m27", "m28", "m29"]);
     expect(messages[0]!.role).toBe("user");
-    expect(messages.at(-1)!.role).toBe("assistant");
+    expect(messages.at(-1)!.role).toBe("model");
   });
 
   it("merges a question whose answer failed into the next one", () => {
     const messages = historyMessages([turn("user", "q1"), turn("assistant", ""), turn("user", "q2"), turn("assistant", "a2")]);
     expect(messages).toEqual([
-      { role: "user", content: "q1\n\nq2" },
-      { role: "assistant", content: "a2" },
+      { role: "user", parts: [{ text: "q1\n\nq2" }] },
+      { role: "model", parts: [{ text: "a2" }] },
     ]);
   });
 });
@@ -269,13 +269,14 @@ describe("thread history", () => {
 describe("tools", () => {
   const ctx = { tripId: "asia-2027", seen: new Seen(), currentRouteId: "route-main", routeIds: ["route-main"], call: async () => ({}) } as unknown as ToolContext;
 
-  it("describes every tool for the API with eager input streaming and no $schema key", () => {
+  it("describes every tool to Gemini as a JSON schema with no $schema key", () => {
     const defs = toolDefinitions();
     expect(defs.map((d) => d.name)).toEqual(["get_route", "get_itinerary", "search_activities", "get_bookings", "find_paths", "near", "compare_routes", "semantic_search"]);
     for (const d of defs) {
-      expect(d.input_schema.type).toBe("object");
-      expect(d.input_schema).not.toHaveProperty("$schema");
-      expect(d.eager_input_streaming).toBe(true);
+      const schema = d.parametersJsonSchema as Record<string, unknown>;
+      expect(schema.type).toBe("object");
+      expect(schema).not.toHaveProperty("$schema");
+      expect(d.description).toBeTruthy();
     }
   });
 

@@ -84,10 +84,10 @@ describe("the daily estimate", () => {
   });
 
   it("treats a missing or odd style as the middle, and keeps levels between 1 and 5", () => {
-    expect(normalizeStyle(null)).toEqual({ stay: 3, food: 3, activities: 3 });
-    expect(normalizeStyle({ stay: 9, food: -2, activities: Number.NaN })).toEqual({ stay: 5, food: 1, activities: 3 });
-    expect(tripStyle({ styleStay: 2, styleFood: null })).toEqual({ stay: 2, food: 3, activities: 3 });
-    for (const labels of Object.values(STYLE_LABELS)) expect(labels).toHaveLength(5);
+    expect(normalizeStyle(null)).toEqual({ stay: 3, food: 3, activities: 3, flight: 1 });
+    expect(normalizeStyle({ stay: 9, food: -2, activities: Number.NaN, flight: 7 })).toEqual({ stay: 5, food: 1, activities: 3, flight: 4 });
+    expect(tripStyle({ styleStay: 2, styleFood: null, styleFlight: 3 })).toEqual({ stay: 2, food: 3, activities: 3, flight: 3 });
+    for (const [key, labels] of Object.entries(STYLE_LABELS)) expect(labels).toHaveLength(key === "flight" ? 4 : 5);
   });
 });
 
@@ -211,7 +211,7 @@ describe("estimateRoute", () => {
   it("reads home off the first ticket, the trip's saved style, a chosen hotel and priced tickets", () => {
     expect(homePoint(view)).toEqual({ lat: 43.68, lon: -79.63 });
     const e = estimateRoute(view);
-    expect(e.style).toEqual({ stay: 2, food: 4, activities: 3 });
+    expect(e.style).toEqual({ stay: 2, food: 4, activities: 3, flight: 1 });
     expect(e.travellers).toBe(2);
     expect(e.stops[0]).toMatchObject({ stay: 480, stayKnown: true, travelKnown: false });
     expect(e.stops[1]).toMatchObject({ travel: 140, travelKnown: true, stayKnown: false });

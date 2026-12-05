@@ -1,4 +1,4 @@
-import type Anthropic from "@anthropic-ai/sdk";
+import type { Part } from "@google/genai";
 import type { AssistantCitation } from "@trippr/contracts";
 import type { AssistantModel, ModelRequest } from "./model";
 
@@ -7,9 +7,10 @@ export interface ScriptStep {
   /** Answer text, streamed in a few chunks (may end with <refs>{...}</refs>). */
   text?: string;
   toolCalls?: { name: string; input: unknown }[];
-  /** Pretends the server ran a web search that returned these pages. */
+  /** Pretends Google Search grounding found these pages. */
   webSearch?: AssistantCitation[];
-  stopReason?: Anthropic.Beta.BetaStopReason;
+  /** Gemini's finish reason; STOP by default. */
+  finishReason?: string;
 }
 
 export type Script = ScriptStep[] | ((request: ModelRequest, index: number) => ScriptStep);
@@ -26,7 +27,7 @@ export interface ScriptedModel extends AssistantModel {
  */
 export function createScriptedModel(script: Script): ScriptedModel {
   const requests: ModelRequest[] = [];
-  let toolId = 0;
+  let callId = 0;
   return {
     name: "scripted",
     requests,
@@ -34,7 +35,7 @@ export function createScriptedModel(script: Script): ScriptedModel {
       const index = requests.length;
       requests.push(structuredClone(request));
       const step = typeof script === "function" ? script(request, index) : (script[index] ?? { text: "Done." });
-      const content: Anthropic.Beta.BetaContentBlock[] = [];
+      const parts: Part[] = [];
       for (const page of step.webSearch ?? []) {
         emit({ type: "server_tool", name: "web_search" });
         emit({ type: "citation", citation: page });
@@ -45,12 +46,12 @@ export function createScriptedModel(script: Script): ScriptedModel {
           if (signal.aborted) throw new Error("aborted");
           emit({ type: "text", text: step.text.slice(i, i + 7) });
         }
-        content.push({ type: "text", text: step.text, citations: null });
+        parts.push({ text: step.text });
       }
       for (const call of step.toolCalls ?? []) {
-        content.push({ type: "tool_use", id: `toolu_fake_${++toolId}`, name: call.name, input: call.input });
+        parts.push({ functionCall: { id: `call_fake_${++callId}`, name: call.name, args: call.input as Record<string, unknown> }, thoughtSignature: "c2lnbmF0dXJl" });
       }
-      return { content, stopReason: step.stopReason ?? (step.toolCalls?.length ? "tool_use" : "end_turn") };
+      return { parts, finishReason: step.finishReason ?? "STOP" };
     },
   };
 }

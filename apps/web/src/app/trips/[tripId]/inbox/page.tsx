@@ -398,11 +398,11 @@ function AddressPanel({ tripId, data, isOwner }: { tripId: string; data: InboxRe
         <p className="text-sm text-ink-soft">Email isn&apos;t set up on this deployment yet. Paste confirmations and links instead.</p>
       )}
       <p className="mt-auto border-t border-line pt-2 text-xs text-ink-faint">
-        {data.reader === "claude"
+        {data.reader === "gemini"
           ? data.lookup
-            ? "Claude reads each message for tickets, hotels and places to go, then looks up each place's website, tickets and pin."
-            : "Claude reads each message for tickets, hotels and places to go."
-          : "Links are turned into activity ideas. Reading tickets and hotels from confirmations needs Claude to be set up."}
+            ? "Gemini reads each message for tickets, hotels and places to go, then looks up each place's website, tickets, Google Maps page and pin."
+            : "Gemini reads each message for tickets, hotels and places to go."
+          : "Links are turned into activity ideas. Reading tickets and hotels from confirmations needs Gemini to be set up."}
       </p>
     </div>
   );
@@ -496,7 +496,7 @@ function Inbox({ tripId }: { tripId: string }) {
             <>
               <BoardStat label="Waiting" value={waiting.length} />
               <BoardStat label="Added" value={added} />
-              <BoardStat label="Reader" value={q.data.reader === "claude" ? "Claude" : "Links only"} />
+              <BoardStat label="Reader" value={q.data.reader === "gemini" ? "Gemini" : "Links only"} />
             </>
           ) : null
         }

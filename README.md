@@ -21,13 +21,13 @@ Screenshots of the read-only public demo (https://trippr-chi.vercel.app, choose 
 | ![Data page: the pipeline stages, the latest load and the sources with their licences](docs/images/data-page.png) | |
 | **Data.** Sources, licences, counts, freshness and quality checks, public. | |
 
-**Stack.** TypeScript (Next.js 15, Fastify 5, zod), FalkorDB or Neo4j (Cypher), Python 3.12 (uv, DuckDB, Parquet, pydantic, pytest), Claude Batch API, BGE-M3 embeddings with Cloudflare Workers AI for queries, GitHub Actions, Google Cloud Run and Cloud Storage, Vercel.
+**Stack.** TypeScript (Next.js 15, Fastify 5, zod), FalkorDB or Neo4j (Cypher), Python 3.12 (uv, DuckDB, Parquet, pydantic, pytest), Gemini (Vertex AI for the app, batch mode for the catalogue), BGE-M3 embeddings with Cloudflare Workers AI for queries, GitHub Actions, Google Cloud Run and Cloud Storage, Vercel.
 
 **Five engineering points, with the numbers** (details and caveats in the [case study](docs/case-study.md)):
 
 1. **Entity resolution at scale.** 6.1 million records from five sources resolved to 5.2 million places, 14.6% confirmed by more than one source; 95.1% precision and 85.0% recall on 383 labelled pairs. The labels were written by the pipeline's author and the threshold was tuned on the same pairs, so these are not independent figures.
 2. **Curated, checked and contract-tested.** 8,000 places chosen from 4.7 million eligible, with a per-city budget and a category mix (the raw pool is 76% food; the catalogue is 19%). The bundle carries SHA-256 checksums and fails its own checks before it can be loaded, and the Python and TypeScript schemas are tested against one committed bundle.
-3. **An LLM stage chosen by an eval, with a spend cap.** Haiku against Sonnet on 174 labelled places: the same tag F1 (0.86), 100% against 94.8% valid answers, $0.05 against $0.88 per 1,000 places. The full run enriched 7,531 of 8,000 places for about $0.65; 469 places were left without enrichment because answers exceeded the 140-character limit. Every AI summary is labelled in the app, and the bundle is rejected if one is not.
+3. **An LLM stage chosen by an eval, with a spend cap.** Haiku against Sonnet on 174 labelled places: the same tag F1 (0.86), 100% against 94.8% valid answers, $0.05 against $0.88 per 1,000 places. The full run enriched 7,531 of 8,000 places for about $0.65; 469 places were left without enrichment because answers exceeded the 140-character limit. Every AI summary is labelled in the app, and the bundle is rejected if one is not. (Those figures were measured with Claude models; the stage now runs on Gemini batch mode, and `eval-enrich --models flash-lite,flash` re-runs the same comparison.)
 4. **Hybrid semantic search.** BGE-M3 beat the next-cheapest multilingual model by 30% in MRR (0.68 against 0.52) on 89 labelled queries in six languages. Place vectors are computed on a laptop and only the question is embedded in the cloud, so the 512 MiB API never loads a model; a model mismatch is refused, and search falls back to words and to an exact scan when the vector path is unavailable.
 5. **An idempotent load job.** Re-running a bundle changes nothing, and it never touches votes, comments, plans, edited titles or hand-placed pins; places nobody used are removed when dropped, the rest are marked "no longer listed". The same integration tests run against FalkorDB and Neo4j in CI.
 
@@ -60,10 +60,10 @@ Version one plans the Asia 2027 graduation trip: 11 stops, 40 nights, 5 to 6 tra
 | 13 | *Stretch:* export as text and as a calendar (.ics) | Route editor |
 | 14 | Graph explorer: the trip as a 2D knowledge graph (Cytoscape) and on a 3D globe, with hotels, areas, stations, airports and legs as nodes | `/trips/:id/graph` |
 | 15 | Bookings, in two pages: Booked (every ticket and hotel in one list) and To book (what's still to book), with search links into Trip.com, Google Flights, 12Go, Booking.com and Klook filled in with the trip's cities, dates and group size | `/trips/:id/bookings` (Booked), `/trips/:id/to-book` (To book) |
-| 16 | Trip inbox: forward a booking confirmation, a TikTok or a receipt (email, photo or Telegram), and Claude adds the ticket, hotel, activity idea or shared expense to the trip | `/trips/:id/inbox` |
+| 16 | Trip inbox: forward a booking confirmation, a TikTok or a receipt (email, photo or Telegram), and Gemini adds the ticket, hotel, activity idea or shared expense to the trip | `/trips/:id/inbox` |
 | 17 | Bookings as anchors: booked tickets, hotels and the flight home fix their dates. Changing nights suggests a trade with another stop that keeps every booking, moving a booking has to be chosen on purpose, and every change shows what it did with Undo ([`rules/anchors.ts`](packages/rules/src/anchors.ts), [design notes](docs/redesign/route-builder-anchors.html)) | Route editor |
 | 18 | Building help: problems on the stop card with one-click fixes (visa days, events, bookings off their dates, home-by date), Next to book ranked by risk with "Did you book it?", smart add stop (where it fits, nights, the effect on bookings), a pace meter, a compact view, and an assistant that keeps bookings in place | Route editor |
-| 19 | Trip setup: a date range (start and home-by), where you fly from, and must-dos on fixed dates that draft the first route | My trips → Plan a new trip |
+| 19 | Trip setup: a five-step quiz (dates and where you fly from; cities or whole countries, notes, interests, pace and must-dos; a group-size slider and a budget that can be a number per person or for the group, "flexible" or "not sure"; comfort sliders for the flight cabin, stays, food and activities) that hands off to a planner agent. Gemini on Vertex AI chooses cities, nights, neighbourhoods and ideas with tools over the graph and Google Maps grounding; the rules fit the nights to the dates with every must-do on its day, estimate flights in the chosen cabin and check the budget. Progress shows live, the plan lands on the route, and without a model the built-in rules plan instead ([how](#trip-setup-agent)) | My trips → Plan a new trip, `/trips/:id/setup` |
 | 20 | Trippr Taste, swipe to vote, full screen: a deck of the ideas you haven't voted on, by city (swipe right for yes, left for no; Must do and Skip are buttons; with undo), with every photo and clip about the place: the TikTok, YouTube Short or Instagram Reel the group shared, short YouTube videos that name it (with a YouTube key), its Wikidata photo, freely licensed Wikimedia Commons photos found by name, and openly licensed Flickr photos that name it (through Openverse), each credited; swipe up or down to move through them, tap a clip to pause or play it, and turn its sound on; the page behind is held still, so a swipe never scrolls it; group taste charts built from yes and no counts only, behind a button | `/trips/:id/swipe`, Activities → Group taste |
 | 21 | Telegram bot: add it to the group chat and shared reels and links land in the trip's Inbox; it replies with what it added. Off until its token is set | Inbox → Share from Telegram |
 | 22 | Trip strip: drag the line between two stops to move nights (booked dates ask first), with weekends, busy holidays, events, booking pins and pace | Route editor header |
@@ -81,6 +81,7 @@ Version one plans the Asia 2027 graduation trip: 11 stops, 40 nights, 5 to 6 tra
 | 34 | To-dos before we go: once for the group (book the rail pass, assigned to someone) or for everyone (passport, insurance, eSIM), with due dates, suggestions for the route (China entry, Alipay, a VPN, e-visas, a Japan Rail Pass) and nudges in the daily reminders naming who still has to do them | `/trips/:id/todos` (not in the menu) |
 | 35 | The trip on paper: every day of the current route with its tickets (references and seats for editors), hotels and plans in plain black on white, printed or saved as a PDF without the app around it | Itinerary (`/trips/:id/itinerary`, not in the menu) → Print, `/trips/:id/print` |
 | 36 | Plan a trip anywhere: about 10,700 more cities in 218 more countries (every city of 50,000 people or more, every capital, and towns with their own airport, from GeoNames) and 2,600 airports with scheduled flights (OurAirports), found by name, code or country without worrying about accents, and any smaller town looked up on OpenStreetMap from the same box; the first time a route goes to a city with hardly any ideas, its best-known sights (museums, temples, parks, landmarks) are looked up on Wikidata and land in the swipe deck with their photos; expenses in any of 155 currencies ([world data](docs/world-data.md)) | Add stop, Swipe, Expenses |
+| 37 | A quick guide for new users, in the app and in [docs/user-guide.md](docs/user-guide.md); findings from the [mock user test](docs/user-test-2026-12-05.md) | Menu → Quick guide, `/guide` |
 
 Not built yet: splitting expenses by item on one receipt, and push notifications on the phone itself (reminders go to Telegram and email). The run that added rows 28 to 35 is written up in [docs/overnight-2026-11-28-report.md](docs/overnight-2026-11-28-report.md).
 
@@ -102,7 +103,7 @@ flowchart LR
   C[Clerk<br/>sign-in]
   D[(FalkorDB or Neo4j<br/>Cypher)]
   P[Postmark<br/>inbound email]
-  AI[Claude API<br/>reads the inbox]
+  AI[Gemini on Vertex AI<br/>inbox, setup, Ask]
   W -- "REST + JWT" --> A
   W -. "session" .-> C
   A -- "verify JWKS" --> C
@@ -125,7 +126,9 @@ The browser never talks to the database. Every read and write goes through the A
 | Rules | `packages/rules`: pure TypeScript, shared by the API and the browser |
 | Contracts | `packages/contracts`: zod request schemas and response types shared by both apps |
 | Auth | Clerk session tokens verified against JWKS; the API also signs its own tokens for local sign-in and the demo |
-| Inbox | Postmark inbound webhook; Claude (`@anthropic-ai/sdk`, structured output) turns emails and links into legs, stays and activities, applied through the API's own routes as the sender |
+| AI | Gemini through `@google/genai`: Vertex AI with the service account's credentials in production, the Gemini Developer API with `GEMINI_API_KEY` locally. Optional request features a model turns down (grounding next to function calls, a schema next to tools, thinking levels, Maps) are dropped and retried, so a model swap degrades instead of failing |
+| Trip setup | A planner agent: Gemini with four functions over the graph (search places, cities in a country, city details, travel between), Google Maps and Search grounding, and a JSON answer checked with zod; the rules fit the route to the dates. Falls back to the built-in rules when no model is set up or the model fails |
+| Inbox | Postmark inbound webhook; Gemini (JSON output, PDFs and photos read natively) turns emails and links into legs, stays and activities, with links looked up through Google Search, Maps and URL context grounding, applied through the API's own routes as the sender |
 | Errors | Sentry on the web app and API (optional; off unless a DSN is set), with request bodies, tokens and query strings scrubbed |
 | CI/CD | GitHub Actions: lint, typecheck, unit, integration (both databases), e2e, Docker build; deploy on merge to main |
 
@@ -265,6 +268,17 @@ Each flight between two airports on a trip's current route gets a daily price sn
 - **Demo mode:** `FLIGHT_PRICES_PROVIDER=demo` with `pnpm flights:snapshot --demo-seed` writes invented history, labelled "Sample data" everywhere it shows. End-to-end tests use it.
 - **API:** `GET /legs/:id/flight-prices` and `GET /trips/:id/flight-prices` (any member, viewers included). The signal is the pure `bookingSignal` in `packages/rules`.
 
+## Trip setup agent
+
+**Plan a new trip** asks five short questions, then `POST /trips/:id/setup` plans the trip:
+
+1. **Read the answers.** The planner gets the quiz as a brief: dates, home, cities and countries, notes, interests, pace, must-dos, group size, budget and comfort levels.
+2. **Choose the places.** Gemini calls functions over the graph (`search_places`, `cities_in_country`, `city_details` with each city's daily cost at the chosen comfort levels and the neighbourhoods Trippr knows, `travel_between` with times and fares in the chosen cabin) and answers with cities in order, rough nights, neighbourhoods to stay in, ideas and tips, in a JSON schema. With Google Maps and Search grounding it can check places against Maps and the web; ideas that match a Maps place get its Maps link. Its answer is checked again with zod.
+3. **Fit the route.** `fitRoute` in `packages/rules` shares the nights to the home-by date and puts each must-do on its day, keeping the planner's order. Cities that don't fit are listed, not squeezed in.
+4. **Set it up.** Stops (with the best way between them), suggested neighbourhoods, ideas tagged "suggested", flight estimates there, between and home, and a budget check against the estimate. If the route is empty the plan goes on it; otherwise on a new route.
+
+The steps report progress while they run (`GET /trips/:id/setup`). If no model is configured, or the model fails or times out, the built-in rules plan instead: the cities named, plus the best-known cities of each country named, ordered from home. The result says which planner made it. To use Gemini on Vertex AI, enable the Vertex AI API in the project, give the API's service account `roles/aiplatform.user`, and set `VERTEX_PROJECT_ID` (and `VERTEX_REGION`, default `global`); see `.env.example`. The same setting turns on the inbox reader and the Ask panel.
+
 ## Deploying
 
 Production runs in `us-central1`:
@@ -285,7 +299,7 @@ Production runs in `us-central1`:
 Production settings:
 
 - **API secrets** (Secret Manager): `trippr-app-jwt-secret` (generated) and `trippr-falkordb-url` (`redis://<VM internal IP>:6379`); for email reminders, a Postmark server token (mapped into the reminders job as `POSTMARK_SERVER_TOKEN`).
-- **API settings** (repository variables): `AUTH_JWKS_URL` and `AUTH_ISSUER` from Clerk (public values), `DEMO_TRIP_ID=asia-2027`, and `WEB_ORIGIN` and `PUBLIC_WEB_URL` set to the Vercel URL. `AUTH_DEV_LOGIN` must stay off; the API refuses to start with it on in production.
+- **API settings** (repository variables): `AUTH_JWKS_URL` and `AUTH_ISSUER` from Clerk (public values), `DEMO_TRIP_ID=asia-2027`, and `WEB_ORIGIN` and `PUBLIC_WEB_URL` set to the Vercel URL. `AUTH_DEV_LOGIN` must stay off; the API refuses to start with it on in production. For the AI features (trip setup, the Ask panel, the inbox), `VERTEX_PROJECT_ID` (optional `VERTEX_REGION`, `PLANNER_PROVIDER`, and `PLANNER_MODEL`, `ASSISTANT_MODEL`, `INBOX_MODEL` to change models), with the Vertex AI API enabled and `roles/aiplatform.user` for the API's service account. No AI key is stored anywhere. Without it the AI features are off and trip setup uses the built-in rules.
 - **Web** (Vercel environment variables): `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`. `CLERK_SECRET_KEY` is optional; without it Clerk runs client-side only and the Next.js middleware stays off.
 
 ## Decisions on the open questions

@@ -24,11 +24,16 @@ function parseEvents(text: string): Event[] {
     .filter((e): e is Event => e !== null);
 }
 
-/** The tool results sent back in a request, by tool_use id order. */
+/** The function responses sent back in a request, in call order. */
 function toolResults(request: ModelRequest): { content: string; is_error?: boolean }[] {
-  const last = request.messages.at(-1);
-  if (!last || last.role !== "user" || typeof last.content === "string") return [];
-  return last.content.filter((b) => b.type === "tool_result") as { content: string; is_error?: boolean }[];
+  const last = request.contents.at(-1);
+  if (!last || last.role !== "user") return [];
+  return (last.parts ?? [])
+    .filter((p) => p.functionResponse)
+    .map((p) => {
+      const r = p.functionResponse!.response ?? {};
+      return "error" in r ? { content: String(r.error), is_error: true } : { content: String(r.output) };
+    });
 }
 
 let h: Harness;
@@ -129,20 +134,20 @@ describe("trip assistant", () => {
     expect(done.usedToday).toBe(2);
   });
 
-  it("asks with a cached system prompt and trip snapshot, the read tools, web search and a token cap", async () => {
+  it("asks with the system prompt and trip snapshot as a stable prefix, the read tools, web search and a token cap", async () => {
     steps = [() => ({ text: "Hi." })];
     await ask(owner.api, "Hello?");
     const request = model.requests.at(-1)!;
     expect(request.maxTokens).toBe(4000);
     expect(request.system).toHaveLength(3);
-    expect(request.system[1]!.cache_control).toEqual({ type: "ephemeral" });
-    expect(request.system[1]!.text).toContain(`${sia.id} | ${sia.city.name} (SIA`);
-    expect(request.system[1]!.text).toContain(`${MAIN} | `);
-    expect(request.system[2]!.text).toContain("Assistant Owner");
-    const names = request.tools.map((t) => ("name" in t ? t.name : ""));
+    expect(request.system[1]).toContain(`${sia.id} | ${sia.city.name} (SIA`);
+    expect(request.system[1]).toContain(`${MAIN} | `);
+    expect(request.system[2]).toContain("Assistant Owner");
+    const names = request.functions.map((t) => t.name);
     // The owner can edit, so it also gets propose_changes (see assistant-proposals.test.ts).
-    expect(names).toEqual(["get_route", "get_itinerary", "search_activities", "get_bookings", "find_paths", "near", "compare_routes", "semantic_search", "propose_changes", "web_search"]);
-    expect(request.tools.at(-1)).toEqual({ type: "web_search_20260209", name: "web_search", max_uses: 2 });
+    expect(names).toEqual(["get_route", "get_itinerary", "search_activities", "get_bookings", "find_paths", "near", "compare_routes", "semantic_search", "propose_changes"]);
+    expect(request.functions.every((f) => f.parametersJsonSchema && f.description)).toBe(true);
+    expect(request.webSearch).toBe(true);
   });
 
   it("passes web citations through to the answer", async () => {
@@ -176,6 +181,16 @@ describe("trip assistant", () => {
     const requests = model.requests.slice(before);
     // Third round: two calls run, the third is refused; the next request turns tools off.
     expect(toolResults(requests[3]!).map((r) => Boolean(r.is_error))).toEqual([false, false, true]);
+    // The model's turn goes back unchanged, thought signature and all, before the answers to its calls.
+    const modelTurn = requests[3]!.contents.at(-2)!;
+    expect(modelTurn.role).toBe("model");
+    expect(modelTurn.parts!.map((p) => [p.functionCall?.name, p.thoughtSignature])).toEqual([
+      ["get_route", "c2lnbmF0dXJl"],
+      ["find_paths", "c2lnbmF0dXJl"],
+      ["get_itinerary", "c2lnbmF0dXJl"],
+    ]);
+    // Each answer names its call.
+    expect(requests[3]!.contents.at(-1)!.parts!.map((p) => p.functionResponse?.name)).toEqual(["get_route", "find_paths", "get_itinerary"]);
     expect(requests[3]!.toolChoice).toBe("none");
     expect(res.events.at(-1)!.data.turn.text).toBe("Here's what I found.");
   });
@@ -204,9 +219,10 @@ describe("trip assistant", () => {
 
     steps = [() => ({ text: "Same answer as before." })];
     await ask(viewer.api, "And again?");
-    const history = model.requests.at(-1)!.messages;
-    expect(history[0]).toEqual({ role: "user", content: "What's still unbooked?" });
-    expect(history.at(-1)).toEqual({ role: "user", content: "And again?" });
+    const history = model.requests.at(-1)!.contents;
+    expect(history[0]).toEqual({ role: "user", parts: [{ text: "What's still unbooked?" }] });
+    expect(history[1]!.role).toBe("model");
+    expect(history.at(-1)).toEqual({ role: "user", parts: [{ text: "And again?" }] });
 
     expect((await viewer.api.del(`/trips/${TRIP}/assistant`)).status).toBe(204);
     const cleared = (await viewer.api.get<AssistantThread>(`/trips/${TRIP}/assistant`)).body;
@@ -251,7 +267,7 @@ describe("trip assistant switched off", () => {
 
   beforeAll(async () => {
     // The kill switch wins even when a model is available. Without a model
-    // (no ANTHROPIC_API_KEY), the assistant is off the same way.
+    // (no Google Cloud project or Gemini key), the assistant is off the same way.
     off = await startHarness({ assistantModel: createScriptedModel([]), env: { ASSISTANT_ENABLED: "false" } });
   });
 

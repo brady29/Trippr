@@ -53,7 +53,9 @@ function ToBook({ tripId }: { tripId: string }) {
                 <div>
                   <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-faint">{b.route.name}</div>
                   <p className="mt-1 text-lg font-semibold">
-                    {b.toBook.length === 0
+                    {stopCount === 0
+                      ? "No stops on this route yet"
+                      : b.toBook.length === 0
                       ? "Every stop is booked"
                       : ready != null
                         ? `${ready} of ${stopCount} stops fully booked`

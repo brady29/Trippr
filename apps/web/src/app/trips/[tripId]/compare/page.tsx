@@ -199,8 +199,17 @@ function Compare({ tripId }: { tripId: string }) {
     <>
       <BoardHeader eyebrow={`${trip.data?.trip.name ?? "Trip"} · compare`} title="Compare routes" width="max-w-5xl" />
       <main className="mx-auto max-w-5xl space-y-5 px-4 py-5 sm:px-6">
+        {trip.data && routes.length < 2 ? (
+          <section className="rounded-2xl border border-dashed border-line bg-card px-5 py-8 text-center" data-testid="compare-one-route">
+            <p className="font-semibold">There&apos;s only one route so far</p>
+            <p className="mt-1 text-sm text-ink-soft">Make another version of the trip to compare: duplicate this one and change it, or start a new route.</p>
+            <Link href={`/trips/${tripId}`} className="mt-3 inline-flex h-10 items-center rounded-lg border border-line px-3.5 text-sm font-medium hover:border-ink-faint">
+              Go to the trip home
+            </Link>
+          </section>
+        ) : null}
         {/* Each side picks its route; swap flips them. */}
-        <div className="grid items-stretch gap-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+        <div className={`${trip.data && routes.length < 2 ? "hidden" : "grid"} items-stretch gap-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]`}>
           {(["a", "b"] as const).map((side, i) => {
             const id = side === "a" ? a : b;
             const r = byId.get(id);
@@ -245,7 +254,7 @@ function Compare({ tripId }: { tripId: string }) {
             );
           })}
         </div>
-        {a === b && a ? <p className="text-sm text-ink-soft">Pick two different routes.</p> : null}
+        {a === b && a && routes.length > 1 ? <p className="text-sm text-ink-soft">Pick two different routes.</p> : null}
         {compare.isFetching && !compare.data ? <Spinner /> : null}
         {compare.error ? <ErrorNote error={compare.error} /> : null}
         {viewA.data && viewB.data && a !== b ? (

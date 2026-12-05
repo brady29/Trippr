@@ -1,9 +1,10 @@
 """What a batch costs. Prices are USD per million tokens at standard (non-batch) rates.
 
-Cached 2026-11-03 from the Claude pricing page; confirm there before relying on them for a large run.
-Haiku 5.5 is $0.10 / $0.50 for prompts up to 100K tokens (each enrichment request is about 1K).
-The Batch API takes 50% off every token. A cache write with the 1 hour TTL costs 2x the input rate and
-a cache read 0.1x (Haiku) or 0.05x (Sonnet 5.5).
+Gemini prices as published in late 2026 (checked 2026-12-05 against third-party summaries of Google's pricing
+page, which this session could not open); confirm them on the Gemini pricing page before relying on them for a
+large run. Gemini 3.8 Flash is listed at its price from 1 January 2027, after its introductory rate ends.
+Batch mode takes 50% off every token. Cached input (Gemini's implicit caching of the shared prompt) is billed
+at a tenth of the input rate, and there is no charge for writing it.
 """
 
 from __future__ import annotations
@@ -12,8 +13,8 @@ from dataclasses import dataclass
 from typing import Any
 
 BATCH_DISCOUNT = 0.5
-CACHE_WRITE_1H_MULTIPLIER = 2.0
-PRICES_CHECKED = "2026-11-03"
+CACHE_WRITE_MULTIPLIER = 1.0
+PRICES_CHECKED = "2026-12-05"
 
 
 @dataclass(frozen=True)
@@ -24,8 +25,8 @@ class ModelPrice:
 
 
 PRICES: dict[str, ModelPrice] = {
-    "claude-haiku-5-5": ModelPrice(input=0.10, output=0.50, cache_read=0.01),
-    "claude-sonnet-5-5": ModelPrice(input=2.00, output=10.00, cache_read=0.10),
+    "gemini-3.1-flash-lite": ModelPrice(input=0.25, output=1.50, cache_read=0.025),
+    "gemini-3.8-flash": ModelPrice(input=1.50, output=7.50, cache_read=0.15),
 }
 
 
@@ -39,12 +40,12 @@ def price_for(model: str) -> ModelPrice:
 
 
 def usage_cost(usage: dict[str, Any], model: str) -> float:
-    """USD for one batch result's usage block, at batch rates."""
+    """USD for one batch result's usage, at batch rates. Output includes the model's thinking tokens."""
     p = price_for(model)
     standard = (
         (usage.get("input_tokens") or 0) * p.input
         + (usage.get("output_tokens") or 0) * p.output
         + (usage.get("cache_read_input_tokens") or 0) * p.cache_read
-        + (usage.get("cache_creation_input_tokens") or 0) * p.input * CACHE_WRITE_1H_MULTIPLIER
+        + (usage.get("cache_creation_input_tokens") or 0) * p.input * CACHE_WRITE_MULTIPLIER
     ) / 1_000_000
     return standard * BATCH_DISCOUNT

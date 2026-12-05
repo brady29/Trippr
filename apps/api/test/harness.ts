@@ -6,6 +6,7 @@ import { buildApp } from "../src/app";
 import type { Geocoder } from "../src/services/places/geocoder";
 import type { InboxReader } from "../src/services/inbox/reader";
 import type { AssistantModel } from "../src/services/assistant/model";
+import type { PlannerModel } from "../src/services/setup/gemini-planner";
 import type { PlaceLookup } from "../src/services/inbox/lookup";
 import { loadConfig, type Config } from "../src/config";
 import { applySchema, createGraphClient, type AdminGraphClient } from "../src/db";
@@ -59,6 +60,8 @@ export async function startHarness(
     ideasFetch?: typeof fetch;
     /** Load seed/world/ too (about 11,000 cities); off by default to keep test graphs small. */
     world?: boolean;
+    /** Trip setup's model (a scripted fake); without one, trip setup uses the rules planner. */
+    plannerModel?: PlannerModel;
   } = {},
 ): Promise<Harness> {
   const graph = `trippr_test_${randomBytes(4).toString("hex")}`;
@@ -72,11 +75,14 @@ export async function startHarness(
     LOG_LEVEL: "warn",
     INBOX_LINK_PREVIEWS: "false",
     GEOCODER: "none",
-    ANTHROPIC_API_KEY: "",
+    GEMINI_API_KEY: "",
     SEARCH_EMBEDDER: "off",
     CLOUDFLARE_ACCOUNT_ID: "",
     CLOUDFLARE_API_TOKEN: "",
     INBOX_LOOKUP: "off",
+    VERTEX_PROJECT_ID: "",
+    GOOGLE_CLOUD_PROJECT: "",
+    PLANNER_PROVIDER: "rules",
     ...options.env,
   });
   const db = await createGraphClient(config);
@@ -101,6 +107,7 @@ export async function startHarness(
     ...(options.mediaFetch ? { mediaFetch: options.mediaFetch } : {}),
     ...(options.climateFetch ? { climateFetch: options.climateFetch } : {}),
     ...(options.ideasFetch ? { ideasFetch: options.ideasFetch } : {}),
+    plannerModel: options.plannerModel ?? null,
   });
   return {
     app,

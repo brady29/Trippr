@@ -1,4 +1,4 @@
-import type Anthropic from "@anthropic-ai/sdk";
+import type { FunctionDeclaration } from "@google/genai";
 import {
   ASSISTANT_MAX_PROPOSALS,
   LEG_MODES,
@@ -115,14 +115,9 @@ export const proposeSchema = z.object({
 
 export const PROPOSE_DESCRIPTION = `Suggest up to ${ASSISTANT_MAX_PROPOSALS} changes to the trip. This changes nothing: each suggestion becomes a card with Apply and Dismiss buttons for the member, and Apply makes the change as them. Kinds: add_activity (a new idea in a city's library), plan_activity (plan an existing idea at a stop, optionally on a day and time), set_nights, add_stop, and add_leg (a travel idea, never booked). Use ids from the snapshot or tool results. Invalid suggestions come back with the reason. Booked tickets and hotels fix their dates: a nights change or new stop that would move one comes back with a trade that keeps it, so suggest the trade unless the member asked to move the booking.`;
 
-export function proposeToolDefinition(): Anthropic.Beta.BetaTool {
+export function proposeToolDefinition(): FunctionDeclaration {
   const { $schema: _ignored, ...schema } = z.toJSONSchema(proposeSchema) as Record<string, unknown>;
-  return {
-    name: PROPOSE_TOOL_NAME,
-    description: PROPOSE_DESCRIPTION,
-    input_schema: schema as Anthropic.Beta.BetaTool.InputSchema,
-    eager_input_streaming: true,
-  };
+  return { name: PROPOSE_TOOL_NAME, description: PROPOSE_DESCRIPTION, parametersJsonSchema: schema };
 }
 
 export interface Dropped {

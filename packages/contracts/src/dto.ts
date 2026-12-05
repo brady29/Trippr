@@ -46,6 +46,14 @@ export interface TripRef {
   styleStay?: number | null;
   styleFood?: number | null;
   styleActivities?: number | null;
+  /** Cabin class for flights, 1 economy to 4 first. Unset means economy. */
+  styleFlight?: number | null;
+  /** The home city when it was picked from the list, and where it is (flights from home are estimated from it). */
+  homeCityCode?: string | null;
+  homeLat?: number | null;
+  homeLon?: number | null;
+  /** How the group answered the budget question: an amount, flexible, or not sure yet. */
+  budgetMode?: "set" | "flexible" | "unknown" | null;
 }
 
 export interface TripListItem extends TripRef {

@@ -443,12 +443,12 @@ Then add the repository variable `DATA_BUCKET=trippr-bucket-data`.
 ## LLM enrichment (PR 4)
 
 `enrich` adds `tags`, a one-line `summary`, `duration_min`, `best_time`, `indoor`, `price_level`,
-`good_for` and a `display_name` / `is_generic_name` suggestion to each curated place with Claude's **Message Batches API** (half price). It does not run in the
+`good_for` and a `display_name` / `is_generic_name` suggestion to each curated place with Gemini's **batch mode** (half price, inline requests through the Gemini Developer API). It does not run in the
 scheduled workflow yet: it reads the curate stage's `curated_place.parquet` (or a bundle's
 `places.parquet` / `places.jsonl.gz`).
 
 ```sh
-export ANTHROPIC_API_KEY=...        # read from the environment only; never stored in a file
+export GEMINI_API_KEY=...           # from Google AI Studio; read from the environment only, never stored in a file
 
 # 1. Cost first. Counts tokens on a sample of the real requests (free) and prints the estimate.
 uv run python -m trippr_data enrich --dry-run                       # newest out/curated/<date>/curated_place.parquet
@@ -461,8 +461,9 @@ uv run python -m trippr_data enrich --yes
 |---|---|
 | Input | Parquet or JSON lines. Columns are named in one place, `enrich/inputs.py`: `place_id`, `name`, `name_local`, `name_en`, `category`, `city_code`, `address`, `opening_hours`, `description` (the golden record's one description), `sources` (names, or records with a `source` field). `place_id` falls back to `id` (bundle), `golden_id`, then `source:source_id` (staged). `--column-map ours=theirs ...` handles any rename. The default path, the newest `out/curated/<date>/curated_place.parquet`, is also set there |
 | Output | `out/enriched/<date>/enrichment.parquet`: the fields above, `content_hash`, `display_name` and `is_generic_name` (suggestions only, nothing is renamed: see below), `ai` (true), `ai_label` ("Summary written by AI from Wikivoyage and OpenStreetMap") and a `provenance` struct (`summary_ai`, `model`, `prompt_version`, `enriched_at`, `batch_id`, `input_sources`) |
-| Model | `--model haiku` (`claude-haiku-5-5`, default) or `sonnet` (`claude-sonnet-5-5`), or `ENRICH_MODEL`. Choose with `eval-enrich --models haiku,sonnet`; the spec's rule is the small model unless it misses the targets |
-| Request | Strict JSON schema in `output_config.format`, `effort: low`, no sampling parameters and no thinking budget (current models reject both), a one-hour prompt cache on the shared system prompt. Place text goes in the user turn as data |
+| Model | `--model flash-lite` (`gemini-3.1-flash-lite`, default) or `flash` (`gemini-3.8-flash`), or `ENRICH_MODEL` (any Gemini model id). Choose with `eval-enrich --models flash-lite,flash`; the spec's rule is the small model unless it misses the targets |
+| Request | JSON output against a strict schema (`response_mime_type` and `response_json_schema`), `thinking_level: LOW`, no sampling parameters and no thinking budget. The shared prompt is the system instruction, identical in every request so Gemini's implicit cache can serve it. Place text goes in the user turn as data |
+| Batch mode | Inline requests (`client.batches.create(src=[...])`) up to `--batch-size`, each tagged with its cache key in `metadata`; results come back in `dest.inlined_responses`. Inline batches are a Gemini Developer API feature, which is why this job uses `GEMINI_API_KEY` while the app uses Vertex AI. Jobs usually finish within hours; one still pending or running after 48 hours expires, and its keys are sent again on the next run |
 | Cache | `out/enrich/enrich.cache.jsonl`, keyed by sha256(kind, model, prompt version, content hash) of exactly the fields the model sees. Unchanged places are never sent again; editing a place, the model or `PROMPT_VERSION` (`enrich/prompt.py`) re-enriches just those |
 | Resume | Each batch is recorded in `out/enrich/enrich.state.json` the moment it is created. `--no-wait` submits and returns; rerunning the same command (or `enrich-status --collect`) collects finished batches and never resubmits a key already in flight. A key that fails validation three times is left out until its input changes |
 | Cost guard | The estimate must be within `ENRICH_BUDGET_USD` (default **25** for the first full run, or `--budget-usd`) or nothing is submitted (exit 3). `--yes` is required to spend at all (exit 3 without it). The cap is re-checked before each batch of `--batch-size` (2000). Output tokens are an assumption (350 each, `--output-tokens`); `eval-enrich` prints the measured average to calibrate it |
@@ -503,12 +504,14 @@ Each request is about 1,900 tokens (the shared prompt and schema are about 1,800
 
 | Model | 8,000 places | 40,000 places (5x) | Fits the $25 cap |
 |---|---|---|---|
-| `claude-haiku-5-5` (default) | $1.3 to $2.2 (about $1.5 expected) | $6.4 to $10.9 (about $7.4) | yes, both |
-| `claude-sonnet-5-5` | $25 to $43 (about $30) | $127 to $217 (about $148) | no |
+| `gemini-3.1-flash-lite` (default) | $3.5 to $5.6 (about $4.1 expected) | $17 to $28 (about $20) | yes; the 5x run only at the expected rate |
+| `gemini-3.8-flash` | $19 to $30 (about $22) | $96 to $149 (about $111) | only the 8,000 run at the expected rate |
 
-Prices are batch rates (50% off) cached 2026-11-03 in `enrich/pricing.py`; with the shared prompt served from
-the cache the Haiku figures drop by about 45%. Worst case, every answer running to the 1,024-token cap, is
-$2.8 to $3.0 for 8,000 Haiku places.
+Prices are batch rates (50% off) checked 2026-12-05 in `enrich/pricing.py`; check them against Google's
+pricing page before a large run. If the implicit cache serves the shared prompt, the flash-lite figure drops
+to about $2.4. Gemini bills thinking tokens as output, and they count toward the 1,024-token cap, so calibrate
+`--output-tokens` with the average `eval-enrich` prints. Worst case, every answer running to the cap, is
+about $8.1 for 8,000 flash-lite places.
 
 ### Eval
 
@@ -521,8 +524,10 @@ places worth reading and the cost per 1,000 places, and exits 1 if no model meet
 
 ```sh
 uv run python -m trippr_data eval-enrich --dry-run --offline --extrapolate-to 8000   # estimate only
-uv run python -m trippr_data eval-enrich --models haiku,sonnet --judge --yes          # cents to about a dollar
+uv run python -m trippr_data eval-enrich --models flash-lite,flash --judge --yes          # cents to about a dollar
 ```
 
-Tests (`tests/enrich/`) use a fake client that implements the Batch API surface. They never touch the
-network, and a guard fails any test that constructs a real `anthropic.Anthropic`.
+Tests (`tests/enrich/`) use a fake client that implements the slice of the Gemini SDK the pipeline uses
+(`models.count_tokens`, `batches.create` and `batches.get`). They never touch the network, and a guard fails
+any test that constructs a real `genai.Client`. Switching models re-enriches every place, because the model is
+part of the cache key.

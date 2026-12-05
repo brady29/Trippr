@@ -9,12 +9,12 @@ const TRIP = "asia-2027";
 const SECRET = "telegram-secret-0123456789";
 const BOT = "trippr_test_bot";
 
-/** Stands in for Claude: returns whatever the test queues next. */
+/** Stands in for Gemini: returns whatever the test queues next. */
 let next: Extracted = { items: [] };
 let reads = 0;
 let lastImages: unknown[] = [];
 const fakeReader: InboxReader = {
-  name: "claude",
+  name: "gemini",
   async read(message) {
     reads++;
     lastImages = message.images ?? [];

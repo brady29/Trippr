@@ -1,27 +1,28 @@
-"""A fake Anthropic client for the enrichment tests: no network, no key, no spend.
+"""A fake Gemini client for the enrichment tests: no network, no key, no spend.
 
-It implements the slice of the SDK the pipeline uses (messages.count_tokens and messages.batches.create,
-retrieve and results) with the same attribute shapes, answers each batch request through a `responder`,
-and records every call so tests can assert exactly what would have been sent and paid for.
+It implements the slice of the SDK the pipeline uses (models.count_tokens, and batches.create and get with inline
+requests and responses) with the same attribute shapes, answers each batch request through a `responder`, and
+records every call so tests can assert exactly what would have been sent and paid for.
 """
 
 from __future__ import annotations
 
 import json
 import re
-from collections.abc import Callable, Iterator
+from collections.abc import Callable
 from types import SimpleNamespace
 from typing import Any
 
 from trippr_data.enrich.evaluate import EvalPlace
 from trippr_data.enrich.inputs import taxonomy
+from trippr_data.enrich.prompt import request_text
 
 Responder = Callable[[dict[str, Any]], "str | Exception"]
 
 
 def place_fields(params: dict[str, Any]) -> dict[str, str]:
     """Parse the labelled lines of the user message back into a dict."""
-    content = params["messages"][0]["content"]
+    content = request_text(params)
     fields: dict[str, str] = {}
     for line in content.splitlines():
         m = re.match(r"^([a-z ()A-Z-]+): (.*)$", line)
@@ -79,78 +80,92 @@ def reference_responder(items: list[EvalPlace]) -> Responder:
 
 
 def usage(input_tokens: int = 900, output_tokens: int = 120) -> SimpleNamespace:
+    """Gemini's usage block: thinking is counted apart from the answer, both billed as output."""
     return SimpleNamespace(
-        input_tokens=input_tokens,
-        output_tokens=output_tokens,
-        cache_read_input_tokens=0,
-        cache_creation_input_tokens=0,
+        prompt_token_count=input_tokens,
+        cached_content_token_count=0,
+        candidates_token_count=output_tokens - 20,
+        thoughts_token_count=20,
     )
 
 
 class FakeBatches:
-    def __init__(self, owner: FakeAnthropic):
+    def __init__(self, owner: FakeGemini):
         self.owner = owner
-        self.batches: dict[str, dict[str, Any]] = {}
+        self.jobs: dict[str, dict[str, Any]] = {}
 
-    def create(self, *, requests: list[dict[str, Any]]) -> SimpleNamespace:
+    def create(self, *, model: str, src: list[dict[str, Any]], config: dict[str, Any]) -> SimpleNamespace:
         owner = self.owner
-        assert requests, "an empty batch would be rejected by the API"
-        for r in requests:
-            assert re.fullmatch(r"[A-Za-z0-9_-]{1,64}", r["custom_id"]), r["custom_id"]
-            p = r["params"]
-            assert "budget_tokens" not in json.dumps(p) and "temperature" not in p
-            assert p["system"][0]["cache_control"]["type"] == "ephemeral"
-        batch_id = f"msgbatch_fake{len(self.batches) + 1:03d}"
-        self.batches[batch_id] = {"requests": requests, "polls": 0}
-        owner.created.append(batch_id)
-        owner.requests_sent += len(requests)
-        return SimpleNamespace(id=batch_id, processing_status="in_progress")
+        assert src, "an empty batch would be rejected by the API"
+        assert config.get("display_name"), "every job gets a name to find it in the console"
+        for r in src:
+            assert set(r) == {"contents", "config", "metadata"}, sorted(r)
+            assert re.fullmatch(r"[0-9a-f]{64}", r["metadata"]["key"]), r["metadata"]
+            cfg = r["config"]
+            assert "temperature" not in cfg and "thinking_budget" not in json.dumps(cfg)
+            assert (
+                cfg["response_mime_type"] == "application/json"
+                and cfg["response_json_schema"]["type"] == "object"
+            )
+            assert cfg["system_instruction"]
+        name = f"batches/fake{len(self.jobs) + 1:03d}"
+        self.jobs[name] = {"model": model, "requests": src, "polls": 0}
+        owner.created.append(name)
+        owner.requests_sent += len(src)
+        return SimpleNamespace(name=name, state=SimpleNamespace(value="JOB_STATE_PENDING"))
 
-    def retrieve(self, batch_id: str) -> SimpleNamespace:
-        batch = self.batches[batch_id]
-        batch["polls"] += 1
-        ended = batch["polls"] > self.owner.polls_before_ended
-        return SimpleNamespace(id=batch_id, processing_status="ended" if ended else "in_progress")
+    def get(self, *, name: str) -> SimpleNamespace:
+        job = self.jobs[name]
+        job["polls"] += 1
+        ended = job["polls"] > self.owner.polls_before_ended
+        if not ended:
+            return SimpleNamespace(name=name, state=SimpleNamespace(value="JOB_STATE_RUNNING"), dest=None)
+        return SimpleNamespace(
+            name=name,
+            state=SimpleNamespace(value="JOB_STATE_SUCCEEDED"),
+            dest=SimpleNamespace(inlined_responses=[self._answer(job["model"], r) for r in job["requests"]]),
+        )
 
-    def results(self, batch_id: str) -> Iterator[SimpleNamespace]:
-        for r in self.batches[batch_id]["requests"]:
-            answer = self.owner.responder(r["params"])
-            if isinstance(answer, Exception):
-                yield SimpleNamespace(
-                    custom_id=r["custom_id"],
-                    result=SimpleNamespace(type="errored", error=SimpleNamespace(type="overloaded_error")),
+    def _answer(self, model: str, request: dict[str, Any]) -> SimpleNamespace:
+        params = {"model": model, "contents": request["contents"], "config": request["config"]}
+        answer = self.owner.responder(params)
+        metadata = request["metadata"]
+        if isinstance(answer, Exception):
+            return SimpleNamespace(
+                metadata=metadata, response=None, error=SimpleNamespace(code=503, message="overloaded")
+            )
+        cut = answer == "<<max_tokens>>"
+        response = SimpleNamespace(
+            prompt_feedback=None,
+            candidates=[
+                SimpleNamespace(
+                    finish_reason=SimpleNamespace(value="MAX_TOKENS" if cut else "STOP"),
+                    content=SimpleNamespace(
+                        parts=[
+                            SimpleNamespace(text="thinking", thought=True),
+                            SimpleNamespace(text="" if cut else answer, thought=None),
+                        ]
+                    ),
                 )
-                continue
-            stop = "max_tokens" if answer == "<<max_tokens>>" else "end_turn"
-            text = "" if stop == "max_tokens" else answer
-            message = SimpleNamespace(
-                stop_reason=stop,
-                content=[
-                    SimpleNamespace(type="thinking", thinking=""),
-                    SimpleNamespace(type="text", text=text),
-                ],
-                usage=usage(output_tokens=self.owner.output_tokens),
-            )
-            yield SimpleNamespace(
-                custom_id=r["custom_id"], result=SimpleNamespace(type="succeeded", message=message)
-            )
+            ],
+            usage_metadata=usage(output_tokens=self.owner.output_tokens),
+        )
+        return SimpleNamespace(metadata=metadata, response=response, error=None)
 
 
-class FakeMessages:
-    def __init__(self, owner: FakeAnthropic):
+class FakeModels:
+    def __init__(self, owner: FakeGemini):
         self.owner = owner
-        self.batches = FakeBatches(owner)
 
-    def count_tokens(self, **kwargs: Any) -> SimpleNamespace:
+    def count_tokens(self, *, model: str, contents: list[dict[str, Any]]) -> SimpleNamespace:
         self.owner.count_calls += 1
-        assert "max_tokens" not in kwargs
-        return SimpleNamespace(input_tokens=max(1, len(json.dumps(kwargs, ensure_ascii=False)) // 4))
+        return SimpleNamespace(total_tokens=max(1, len(json.dumps(contents, ensure_ascii=False)) // 4))
 
-    def create(self, **kwargs: Any) -> Any:
-        raise AssertionError("the pipeline must use the Batch API, never a synchronous call")
+    def generate_content(self, **kwargs: Any) -> Any:
+        raise AssertionError("the pipeline must use batch mode, never a synchronous call")
 
 
-class FakeAnthropic:
+class FakeGemini:
     def __init__(
         self,
         responder: Responder = default_responder,
@@ -164,7 +179,8 @@ class FakeAnthropic:
         self.created: list[str] = []
         self.requests_sent = 0
         self.count_calls = 0
-        self.messages = FakeMessages(self)
+        self.models = FakeModels(self)
+        self.batches = FakeBatches(self)
 
 
 def known_tags() -> set[str]:

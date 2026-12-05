@@ -41,7 +41,7 @@ export interface Incoming {
   text: string;
   html?: string | null;
   pdfs?: { name: string; base64: string }[];
-  /** Photos (receipts, screenshots); only read when Claude is the reader. */
+  /** Photos (receipts, screenshots); only read when Gemini is the reader. */
   images?: NonNullable<import("./reader").ReaderMessage["images"]>;
   /** The trip member who sent it, when known. */
   sender: Sender | null;
@@ -704,9 +704,9 @@ export function createInbox(ctx: AppContext) {
           stopId: null,
           stopLabel: null,
           note:
-            ctx.inboxReader.name === "claude"
+            ctx.inboxReader.name === "gemini"
               ? `Nothing to add was found in this message.${truncated}`
-              : "Only links are recognised until Claude is set up to read bookings. Add this one by hand, or dismiss it.",
+              : "Only links are recognised until Gemini is set up to read bookings. Add this one by hand, or dismiss it.",
         }),
       );
     }

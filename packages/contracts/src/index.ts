@@ -17,3 +17,4 @@ export * from "./reminders";
 export * from "./todos";
 export * from "./climate";
 export * from "./media";
+export * from "./setup";

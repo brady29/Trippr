@@ -8,13 +8,13 @@ import pytest
 
 from trippr_data.enrich.batches import MAX_ATTEMPTS
 from trippr_data.enrich.estimate import BudgetExceededError
-from trippr_data.enrich.prompt import build_params
+from trippr_data.enrich.prompt import build_params, request_text
 from trippr_data.enrich.run import ConfirmationRequiredError, enrich_places, make_runner
 
 from .conftest import make_place
-from .fakes import FakeAnthropic, default_responder
+from .fakes import FakeGemini, default_responder
 
-MODEL = "claude-haiku-5-5"
+MODEL = "gemini-3.1-flash-lite"
 QUIET = {"report": lambda _: None, "sleep": lambda _: None}
 
 
@@ -32,7 +32,7 @@ def read_parquet(path: Path) -> list[dict]:
 
 
 def test_first_run_enriches_everything_and_writes_parquet_with_provenance(places, tmp_path):
-    client = FakeAnthropic()
+    client = FakeGemini()
     out = tmp_path / "enriched.parquet"
     result = run(client, places, tmp_path / "root", output=out)
 
@@ -59,7 +59,7 @@ def test_first_run_enriches_everything_and_writes_parquet_with_provenance(places
 
 def test_second_run_pays_for_nothing_and_third_run_only_for_the_changed_place(places, tmp_path):
     root = tmp_path / "root"
-    client = FakeAnthropic()
+    client = FakeGemini()
     run(client, places, root)
     sent = client.requests_sent
 
@@ -78,7 +78,7 @@ def test_second_run_pays_for_nothing_and_third_run_only_for_the_changed_place(pl
 
 def test_identical_places_share_one_request(tmp_path):
     twins = [make_place("a", "Same Temple"), make_place("b", "Same Temple")]
-    client = FakeAnthropic()
+    client = FakeGemini()
     out = tmp_path / "e.parquet"
     run(client, twins, tmp_path / "root", output=out)
     assert client.requests_sent == 1
@@ -87,9 +87,9 @@ def test_identical_places_share_one_request(tmp_path):
 
 def test_changing_the_model_or_prompt_version_re_enriches(places, tmp_path, monkeypatch):
     root = tmp_path / "root"
-    client = FakeAnthropic()
+    client = FakeGemini()
     run(client, places, root)
-    run(client, places, root, model="claude-sonnet-5-5")
+    run(client, places, root, model="gemini-3.8-flash")
     assert client.requests_sent == 10
     monkeypatch.setattr("trippr_data.enrich.run.PROMPT_VERSION", "next-version")
     run(client, places, root)
@@ -98,7 +98,7 @@ def test_changing_the_model_or_prompt_version_re_enriches(places, tmp_path, monk
 
 def test_dry_run_estimates_and_changes_nothing(places, tmp_path):
     root = tmp_path / "root"
-    client = FakeAnthropic()
+    client = FakeGemini()
     result = run(client, places, root, dry_run=True, yes=False)
     assert result.estimate.n_requests == 5 and result.estimate.method == "count_tokens"
     assert client.requests_sent == 0 and not root.exists()
@@ -107,14 +107,14 @@ def test_dry_run_estimates_and_changes_nothing(places, tmp_path):
 
 
 def test_nothing_is_submitted_without_yes(places, tmp_path):
-    client = FakeAnthropic()
+    client = FakeGemini()
     with pytest.raises(ConfirmationRequiredError, match="--yes"):
         run(client, places, tmp_path / "root", yes=False)
     assert client.requests_sent == 0
 
 
 def test_over_budget_stops_before_anything_is_sent(places, tmp_path):
-    client = FakeAnthropic()
+    client = FakeGemini()
     with pytest.raises(BudgetExceededError, match="over the"):
         run(client, places, tmp_path / "root", budget_usd=0.000001)
     assert client.requests_sent == 0 and client.created == []
@@ -122,7 +122,7 @@ def test_over_budget_stops_before_anything_is_sent(places, tmp_path):
 
 def test_budget_is_rechecked_per_batch_and_the_run_resumes(places, tmp_path):
     root = tmp_path / "root"
-    client = FakeAnthropic()
+    client = FakeGemini()
     est = run(client, places, root, dry_run=True).estimate
     per_place = est.total_usd / 5
     # the cap fits three places; the estimate for five is over it, so it stops before the first batch
@@ -140,9 +140,9 @@ def test_budget_is_rechecked_per_batch_and_the_run_resumes(places, tmp_path):
 
 def test_no_wait_then_resume_collects_without_resubmitting(places, tmp_path):
     root = tmp_path / "root"
-    client = FakeAnthropic(polls_before_ended=2)
+    client = FakeGemini(polls_before_ended=2)
     first = run(client, places, root, wait=False)
-    assert first.batch_ids == ["msgbatch_fake001"] and first.collected.succeeded == 0
+    assert first.batch_ids == ["batches/fake001"] and first.collected.succeeded == 0
     assert make_runner(client, root, MODEL).state.in_flight()
 
     out = tmp_path / "e.parquet"
@@ -157,7 +157,7 @@ def test_no_wait_then_resume_collects_without_resubmitting(places, tmp_path):
 
 def test_state_survives_a_crash_between_submit_and_collect(places, tmp_path):
     root = tmp_path / "root"
-    client = FakeAnthropic()
+    client = FakeGemini()
     run(client, places, root, wait=False)
     state = json.loads((root / "enrich.state.json").read_text(encoding="utf-8"))
     assert state["batches"][0]["status"] == "in_progress" and len(state["batches"][0]["keys"]) == 5
@@ -175,7 +175,7 @@ def test_invalid_and_errored_answers_are_not_cached_and_are_retried_then_given_u
 
     def flaky(params):
         text = default_responder(params)
-        name = params["messages"][0]["content"]
+        name = request_text(params)
         if "Shibuya Sky" in name:
             return json.dumps({"tags": ["not_a_category"]})  # fails the schema
         if "Wat Pho" in name or "วัดโพธิ์" in name:
@@ -184,7 +184,7 @@ def test_invalid_and_errored_answers_are_not_cached_and_are_retried_then_given_u
             return "<<max_tokens>>"  # cut off
         return text
 
-    client = FakeAnthropic(flaky)
+    client = FakeGemini(flaky)
     result = run(client, places, root)
     assert result.collected.succeeded == 2 and result.collected.failed == 3
     assert result.n_to_submit == 5
@@ -223,7 +223,7 @@ def test_empty_summary_is_not_labelled_ai(tmp_path):
         )
 
     out = tmp_path / "e.parquet"
-    run(FakeAnthropic(quiet), [make_place("a", "X", "museum")], tmp_path / "root", output=out)
+    run(FakeGemini(quiet), [make_place("a", "X", "museum")], tmp_path / "root", output=out)
     [row] = read_parquet(out)
     assert row["ai"] is True and row["ai_label"] is None and row["provenance"]["summary_ai"] is False
     assert row["duration_min"] is None
@@ -231,13 +231,13 @@ def test_empty_summary_is_not_labelled_ai(tmp_path):
 
 def test_enriching_zero_places_writes_an_empty_parquet(tmp_path):
     out = tmp_path / "e.parquet"
-    run(FakeAnthropic(), [], tmp_path / "root", output=out)
+    run(FakeGemini(), [], tmp_path / "root", output=out)
     assert read_parquet(out) == []
 
 
 def test_torn_cache_line_is_ignored(places, tmp_path):
     root = tmp_path / "root"
-    client = FakeAnthropic()
+    client = FakeGemini()
     run(client, places, root)
     with open(root / "enrich.cache.jsonl", "a", encoding="utf-8") as fh:
         fh.write('{"key": "abc", "val')  # a crash mid-write

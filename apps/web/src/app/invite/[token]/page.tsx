@@ -3,10 +3,11 @@
 import type { InvitePreview } from "@trippr/contracts";
 import { shortDate } from "@trippr/rules";
 import { useMutation, useQuery } from "@tanstack/react-query";
+import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { BoardHeader, RequireAuth } from "@/components/shell";
 import { Button, ErrorNote, Spinner } from "@/components/ui";
-import { api } from "@/lib/api";
+import { ApiError, api } from "@/lib/api";
 
 function Accept({ token, preview }: { token: string; preview: InvitePreview }) {
   const router = useRouter();
@@ -32,7 +33,17 @@ export default function InvitePage() {
       <BoardHeader eyebrow="You're invited" title={preview.data?.trip.name ?? "Invite"} width="max-w-xl" />
       <main className="mx-auto max-w-xl space-y-4 px-4 py-6 sm:px-6">
         {preview.isPending ? <Spinner /> : null}
-        {preview.error ? <ErrorNote error={preview.error} /> : null}
+        {preview.error instanceof ApiError && preview.error.status === 404 ? (
+          <section className="rounded-2xl border border-line bg-card p-4 sm:p-5" data-testid="invite-gone">
+            <p className="font-semibold">This invite link doesn&apos;t work any more</p>
+            <p className="mt-1 text-sm text-ink-soft">It may have been used already or replaced. Ask whoever sent it for a new link. If you&apos;ve joined before, the trip is in My trips.</p>
+            <Link href="/" className="mt-3 inline-flex h-10 items-center rounded-lg border border-line px-3.5 text-sm font-medium hover:border-ink-faint">
+              Go to my trips
+            </Link>
+          </section>
+        ) : preview.error ? (
+          <ErrorNote error={preview.error} />
+        ) : null}
         {preview.data ? (
           <section className="ticket grid grid-cols-[minmax(0,1fr)_auto]" aria-label="Your invite">
             <div className="space-y-3 p-4 sm:p-5">
@@ -53,7 +64,7 @@ export default function InvitePage() {
           </section>
         ) : null}
         {preview.data ? (
-          <RequireAuth>
+          <RequireAuth compact>
             <Accept token={token} preview={preview.data} />
           </RequireAuth>
         ) : null}
