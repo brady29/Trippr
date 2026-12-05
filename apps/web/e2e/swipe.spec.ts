@@ -61,7 +61,10 @@ test("swipe with the keyboard, undo, drag, and must do plans the idea", async ({
 
 test("the group taste charts show counts, never who voted", async ({ page, request }) => {
   await page.goto("/trips/asia-2027/swipe");
-  const taste = page.getByTestId("group-taste");
+  // The cards take the whole screen; the group's taste opens over them, and Escape goes back to the cards.
+  await page.getByTestId("taste-open").click();
+  const sheet = page.getByRole("dialog", { name: "Group taste" });
+  const taste = sheet.getByTestId("group-taste");
   await expect(taste.getByTestId("consensus-chart").locator("g[role=img]").first()).toBeVisible();
   await expect(taste.getByTestId("taste-radar")).toBeVisible();
   await expect(taste.getByTestId("taste-radar")).toHaveAttribute("aria-label", /for you/);
@@ -71,6 +74,16 @@ test("the group taste charts show counts, never who voted", async ({ page, reque
     expect(typeof item.ups).toBe("number");
     expect(JSON.stringify(item)).not.toMatch(/voters|votedBy|userId/);
   }
+  // While it is open the keys belong to it: an arrow is not a vote.
+  const status = await page.getByTestId("swipe-status").innerText();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Escape");
+  await expect(sheet).toHaveCount(0);
+  expect(await page.getByTestId("swipe-status").innerText()).toBe(status);
+  await expect(page.getByTestId("taste-open")).toBeFocused();
+  // The way out goes back to Home.
+  await page.getByTestId("taste-close").click();
+  await expect(page).toHaveURL(/\/trips\/asia-2027$/);
   await page.goto("/trips/asia-2027/library");
   await page.getByTestId("taste-toggle").click();
   await expect(page.getByTestId("group-taste")).toBeVisible();
