@@ -149,6 +149,16 @@ exchange rate, with the United States at 1.0 (Japan 0.65, China 0.47, Vietnam 0.
 `PA.NUS.PPP` and `PA.NUS.FCRF`, CC BY 4.0; 197 countries). Taiwan has no World Bank figure and uses a stated
 assumption; the panel lists any such country.
 
+**Stays, by city.** One price level covers a whole country, and hotels don't follow it everywhere: a room in Bali
+costs more than Indonesia's average, a room in Kyoto more than one in Hiroshima. So a stop's modelled stay is
+multiplied by its city's factor where one is known (`packages/rules/src/city-stay-levels.ts`): twelve cities, from
+0.75 (Yogyakarta) to 1.5 (Bali, Lombok, Koh Samui), with Tokyo at 1.2 and Kyoto at 1.35. Food, activities and
+getting around are not adjusted. A factor compares the city's median 3-star hotel price with its country's, both
+from Budget Your Trip's hotel pages (read from search excerpts on 2026-12-05); the file says what each one rests
+on and why the rest have none. It is one source whose prices run low and whose resort-island figures are thin, so
+factors are rounded, capped at 1.5 and left out under 15%; every city in mainland China, Hong Kong, Singapore,
+South Korea and Taiwan is unadjusted for want of two comparable figures. The panel names the cities it adjusted.
+
 The three sliders (where you sleep, what you eat, what you do) each go from 1 to 5; levels 2 and 4 sit at equal
 ratios between the set points. "Around town" follows the stay and food sliders. The owner's sliders are saved on the
 trip (`styleStay`, `styleFood`, `styleActivities`), so everyone sees the same estimate; anyone else can move them
@@ -168,7 +178,7 @@ stop's activities cost. The panel shows how much of each line is booked or enter
 daily budgets 2026 travel guides give for Japan, China, Vietnam and Bali at budget, mid-range and luxury level;
 `packages/rules/test/estimate.test.ts` holds those ranges. It is a model of typical spending, not a quote: the
 panel shows a range (the modelled part from 20% under to 30% over), a whole-economy price level is not a tourist
-price index (Bali costs more than Indonesia's average), one level covers a whole country, and flight prices ignore
+price index, one level covers a whole country apart from the twelve cities whose stays are adjusted, and flight prices ignore
 season and how far ahead you book. Nobody's actual spending has been compared against it yet; the Expenses page
 will have the real figures once the trip happens.
 

@@ -1,8 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
+  CITY_STAY_FACTORS,
+  CITY_STAY_MAX,
+  CITY_STAY_MIN,
   DEFAULT_BUDGET_STYLE,
   PRICE_LEVELS,
   STYLE_LABELS,
+  cityStayFactor,
   dailyEstimateCad,
   estimateFlows,
   estimateNightly,
@@ -264,5 +268,59 @@ describe("the estimate as a flow, and ways back under a budget", () => {
     const fixes = overBudgetFixes("2027-05-10", rules, target - e.homeTravel);
     expect(fixes.length).toBeGreaterThan(0);
     expect(fixes[0]!.saves).toBeGreaterThanOrEqual(150);
+  });
+});
+
+describe("stays adjusted for the city", () => {
+  const bali: EstimateStop = { id: "dps", nights: 6, countryIso: "ID", cityCode: "DPS", lat: -8.65, lon: 115.22, arriveMode: "flight" };
+  const jakarta: EstimateStop = { id: "jkt", nights: 3, countryIso: "ID", cityCode: "JKT", lat: -6.2, lon: 106.85, arriveMode: "flight" };
+
+  it("knows a factor for a few cities, each with what it rests on, inside the bounds", () => {
+    expect(cityStayFactor("DPS")).toBe(1.5);
+    expect(cityStayFactor("tyo")).toBe(1.2);
+    expect(cityStayFactor("OSA")).toBe(0.85);
+    expect(cityStayFactor("JKT")).toBe(1);
+    expect(cityStayFactor("lisbon-pt")).toBe(1);
+    expect(cityStayFactor(null)).toBe(1);
+    for (const [code, f] of Object.entries(CITY_STAY_FACTORS)) {
+      expect(f.factor, code).toBeGreaterThanOrEqual(CITY_STAY_MIN);
+      expect(f.factor, code).toBeLessThanOrEqual(CITY_STAY_MAX);
+      // Small differences are left alone.
+      expect(Math.abs(f.factor - 1), code).toBeGreaterThanOrEqual(0.15);
+      expect(f.basis.length, code).toBeGreaterThan(10);
+      expect(code).toBe(code.toUpperCase());
+    }
+  });
+
+  it("prices a night in Bali above a night in Jakarta, and leaves food, activities and getting around alone", () => {
+    const inBali = dailyEstimateCad("ID", all(3), "DPS");
+    const inJakarta = dailyEstimateCad("ID", all(3), "JKT");
+    expect(inJakarta).toEqual(dailyEstimateCad("ID", all(3)));
+    expect(inBali.stay).toBeCloseTo(inJakarta.stay * 1.5, 2);
+    expect(inBali.food).toBe(inJakarta.food);
+    expect(inBali.activities).toBe(inJakarta.activities);
+    expect(inBali.local).toBe(inJakarta.local);
+  });
+
+  it("names the cities it adjusted, and never touches a stay that has a real price", () => {
+    const e = estimateTrip([{ ...tokyo, cityCode: "TYO" }, jakarta, bali], { home: TORONTO });
+    expect(e.stayAdjustedCities).toEqual(["TYO", "DPS"]);
+    const plain = estimateTrip([tokyo, { ...jakarta, cityCode: null }, { ...bali, cityCode: null }], { home: TORONTO });
+    expect(plain.stayAdjustedCities).toEqual([]);
+    expect(e.stops[2]!.stay).toBeCloseTo(plain.stops[2]!.stay * 1.5, 1);
+    expect(e.stops[0]!.stay).toBeCloseTo(plain.stops[0]!.stay * 1.2, 1);
+    expect(e.stops[1]!.stay).toBe(plain.stops[1]!.stay);
+    // A chosen hotel's price is the price: no factor, and the city is not listed.
+    const booked = estimateTrip([{ ...bali, stayCadPerNight: 90 }], { home: TORONTO });
+    expect(booked.stops[0]!.stay).toBe(540);
+    expect(booked.stayAdjustedCities).toEqual([]);
+  });
+
+  it("reads the city off a route's stops", () => {
+    const view = {
+      trip: { travellers: 2 },
+      stops: [{ id: "s1", nights: 2, arriveMode: "flight" as const, city: { code: "DPS", countryIso: "ID", lat: -8.65, lon: 115.22 } }],
+    };
+    expect(estimateRoute(view).stayAdjustedCities).toEqual(["DPS"]);
   });
 });

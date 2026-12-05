@@ -29,5 +29,6 @@ export * from "./climate";
 export * from "./media";
 export * from "./city-codes";
 export * from "./price-levels";
+export * from "./city-stay-levels";
 export * from "./estimate";
 export * from "./setup";
