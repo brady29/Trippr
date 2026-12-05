@@ -40,16 +40,23 @@ const toolList = (config: GenerateContentConfig) => (Array.isArray(config.tools)
  * argument), the first optional feature it uses is dropped and the request is sent again; that feature then stays
  * off for this process, so later requests don't pay for the failure. Everything still works without them: they
  * add grounding or tighten the output, and the code checks the output either way.
+ *
+ * Google Search and Maps grounding can also come back 403: they need a paid billing account in a supported region
+ * (free-trial credit isn't enough), while a plain request on the same project works. So a 403 drops grounding
+ * features only; once none is left the 403 is passed on, since it then means the project itself can't call Gemini.
  */
 export interface Downgrade {
   name: string;
   applies(config: GenerateContentConfig): boolean;
   strip(config: GenerateContentConfig): GenerateContentConfig;
+  /** Google Search or Maps grounding, which a 403 for billing or region can also turn off. */
+  grounding?: boolean;
 }
 
 /** Google Search, Maps or URL context next to Trippr's own functions in one request. */
 export const BUILT_IN_WITH_FUNCTIONS: Downgrade = {
   name: "built-in tools with functions",
+  grounding: true,
   applies: (c) => toolList(c).some(isBuiltIn) && toolList(c).some((t) => t.functionDeclarations?.length),
   strip: (c) => ({ ...c, tools: toolList(c).filter((t) => !isBuiltIn(t)) }),
 };
@@ -78,8 +85,17 @@ export const THINKING_LEVEL: Downgrade = {
 /** Google Maps grounding (not offered by every model or location). */
 export const MAPS_GROUNDING: Downgrade = {
   name: "Google Maps grounding",
+  grounding: true,
   applies: (c) => toolList(c).some((t) => t.googleMaps),
   strip: (c) => ({ ...c, tools: toolList(c).filter((t) => !t.googleMaps) }),
+};
+
+/** Google Search grounding (the link lookup keeps URL context, which reads the linked page itself). */
+export const SEARCH_GROUNDING: Downgrade = {
+  name: "Google Search grounding",
+  grounding: true,
+  applies: (c) => toolList(c).some((t) => t.googleSearch),
+  strip: (c) => ({ ...c, tools: toolList(c).filter((t) => !t.googleSearch) }),
 };
 
 export interface Downgrades {
@@ -104,8 +120,8 @@ export function createDowngrades(options: Downgrade[], onDrop?: (feature: string
         try {
           return await send(current);
         } catch (error) {
-          if (!(error instanceof ApiError) || error.status !== 400) throw error;
-          const next = options.find((d) => !off.has(d.name) && d.applies(current));
+          if (!(error instanceof ApiError) || (error.status !== 400 && error.status !== 403)) throw error;
+          const next = options.find((d) => !off.has(d.name) && d.applies(current) && (error.status === 400 || d.grounding));
           if (!next) throw error;
           off.add(next.name);
           onDrop?.(next.name, error);

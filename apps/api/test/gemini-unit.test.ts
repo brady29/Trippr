@@ -8,6 +8,7 @@ import { createGeminiAssistantModel, citationsFrom, type ModelEvent } from "../s
 import {
   BUILT_IN_WITH_FUNCTIONS,
   MAPS_GROUNDING,
+  SEARCH_GROUNDING,
   SCHEMA_WITH_TOOLS,
   blocked,
   createDowngrades,
@@ -125,6 +126,28 @@ describe("downgrades", () => {
     await expect(d.send({}, async () => Promise.reject(new ApiError({ message: "busy", status: 429 })))).rejects.toThrow("busy");
     await expect(d.send({ tools: [{ googleSearch: {} }] }, async () => Promise.reject(badRequest()))).rejects.toThrow("Invalid argument");
     expect(d.off()).toEqual([]);
+  });
+
+  it("drops grounding, and only grounding, when it needs a paid billing account (403)", async () => {
+    const billing = () =>
+      new ApiError({ message: "Access requires an eligible paid billing account in a supported region", status: 403 });
+    const d = createDowngrades([SCHEMA_WITH_TOOLS, MAPS_GROUNDING, SEARCH_GROUNDING]);
+    const config = { tools: [{ googleSearch: {} }, { googleMaps: {} }, { urlContext: {} }], responseJsonSchema: {}, responseMimeType: "application/json" };
+    const seen: { tools?: unknown[] }[] = [];
+    const send = async (c: { tools?: unknown[] }) => {
+      seen.push(c);
+      if ((c.tools ?? []).some((t) => "googleMaps" in (t as object) || "googleSearch" in (t as object))) throw billing();
+      return "ok";
+    };
+    expect(await d.send(config, send)).toBe("ok");
+    // the schema isn't what was refused, so it stays; URL context reads the page itself and stays too
+    expect(d.off()).toEqual(["Google Maps grounding", "Google Search grounding"]);
+    expect(seen.at(-1)).toEqual({ tools: [{ urlContext: {} }], responseJsonSchema: {}, responseMimeType: "application/json" });
+
+    // a 403 with no grounding left means the project can't call Gemini at all: passed on
+    const plain = createDowngrades([MAPS_GROUNDING, SCHEMA_WITH_TOOLS]);
+    await expect(plain.send({ tools: [{ functionDeclarations: [] }], responseJsonSchema: {} }, async () => Promise.reject(billing()))).rejects.toThrow("paid billing");
+    expect(plain.off()).toEqual([]);
   });
 });
 
