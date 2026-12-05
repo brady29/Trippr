@@ -28,7 +28,7 @@ import { useId, useRef, useState, type ReactNode } from "react";
 import { api } from "@/lib/api";
 import { keys } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
-import { cad } from "./budget-panel";
+import { cad, forGroup } from "./budget-panel";
 import { CityField } from "./city-field";
 import { Button, ErrorNote, Input, Label } from "./ui";
 
@@ -238,7 +238,10 @@ function PlaceSearch({ onPick, taken }: { onPick: (p: Place) => void; taken: (p:
 export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
   const router = useRouter();
   const qc = useQueryClient();
-  const [open, setOpen] = useState(startOpen);
+  // Open by default only while there are no trips. The list can arrive after a stale, empty copy of it (saved for
+  // offline before the first trip), so "no trips" is read each time rather than remembered from the first look.
+  const [choice, setOpen] = useState<boolean | null>(null);
+  const open = choice ?? startOpen;
   const [step, setStep] = useState(0);
   // The trip
   const [name, setName] = useState("");
@@ -265,6 +268,8 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
 
   const ready = mustDos.filter((m) => m.city && m.title.trim() && m.from);
   const nights = startDate && latestReturn && latestReturn > startDate ? daysBetween(startDate, latestReturn) : null;
+  // Today where the person is, as the date boxes write it.
+  const todayLocal = new Date().toLocaleDateString("en-CA");
   const cityPlaces = places.flatMap((p) => (p.kind === "city" ? [p.city] : []));
   const countryPlaces = places.flatMap((p) => (p.kind === "country" ? [p.country] : []));
   const budget = { mode: budgetMode, amountCad: budgetMode === "set" ? amount : null, per: budgetPer };
@@ -392,7 +397,8 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
                   <Label htmlFor="trip-start">Starts</Label>
-                  <Input id="trip-start" type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} required />
+                  {/* The calendar opens on today and greys out the past: a new trip starts today or later. */}
+                  <Input id="trip-start" type="date" value={startDate} min={todayLocal} onChange={(e) => setStartDate(e.target.value)} required />
                 </div>
                 <div>
                   <Label htmlFor="trip-latest">Home by (optional)</Label>
@@ -400,6 +406,12 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
                 </div>
               </div>
               <p className="text-xs text-ink-faint">
+                {startDate && startDate < todayLocal ? (
+                  // A date can still be typed in. Not an error (a trip already under way is fair), but worth a word.
+                  <span className="text-warn" data-testid="start-in-past">
+                    {shortDate(startDate)}, {startDate.slice(0, 4)} has already passed. Check the year.{" "}
+                  </span>
+                ) : null}
                 {nights
                   ? `Up to ${nights} nights. Trippr plans to fit, and routes that run past ${shortDate(latestReturn)} get a check with ways to fix it.`
                   : latestReturn && startDate && latestReturn <= startDate
@@ -588,7 +600,7 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
                     </div>
                     {travellers > 1 && perPersonBudget ? (
                       <p className="pb-2 text-xs text-ink-soft">
-                        {budgetPer === "group" ? `${cad(perPersonBudget)} each` : `${cad(perPersonBudget * travellers)} for all ${travellers}`}
+                        {budgetPer === "group" ? `${cad(perPersonBudget)} each` : `${cad(perPersonBudget * travellers)} ${forGroup(travellers)}`}
                       </p>
                     ) : null}
                   </div>
@@ -629,7 +641,12 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
                 ...(ready.length ? [["Must-dos", ready.map((m) => `${m.title.trim()} (${m.city!.name}, ${shortDate(m.from)})`).join("; "), 1] as const] : []),
                 ["Group", travellers === 1 ? "Just me" : `${travellers} people`, 2],
                 ["Budget", budgetMode === "set" ? `${cad(amount)} ${budgetPer === "person" ? "per person" : "for the group"}` : budgetMode === "flexible" ? "Flexible" : "Not sure yet", 2],
-                ["Comfort", `${STYLE_LABELS.flight[style.flight - 1]} · ${STYLE_LABELS.stay[style.stay - 1]} · ${STYLE_LABELS.food[style.food - 1]}`, 3],
+                // All four choices from the comfort step: the fourth (what you do there) was left out of the summary.
+                [
+                  "Comfort",
+                  (["flight", "stay", "food", "activities"] as const).map((k) => STYLE_LABELS[k][style[k] - 1]).filter(Boolean).join(" · "),
+                  3,
+                ],
               ].map(([k, v, s]) => (
                 <div key={k as string} className="flex items-start gap-3 px-3 py-2">
                   <dt className="w-24 shrink-0 text-ink-soft">{k}</dt>

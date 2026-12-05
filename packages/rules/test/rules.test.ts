@@ -147,7 +147,9 @@ describe("China entries", () => {
     const result = runChecks("2027-05-10", MAIN);
     const policy = result.checks.find((c) => c.kind === "visa-policy");
     expect(policy).toMatchObject({ level: "warn" });
-    expect(policy!.detail).toContain("2026-12-31");
+    // In words, with the year: the rule ends in one year and the trip is in the next.
+    expect(policy!.detail).toContain("Dec 31, 2026");
+    expect(policy!.detail).toContain("May 14, 2027");
   });
 
   it("does not warn about the policy when the entry is before its end date", () => {
@@ -244,7 +246,7 @@ describe("entry rules beyond visa-free days", () => {
   it("says what is known about a policy's end date, and words an overstay by what the country needs", () => {
     const cn: VisaRule = { visaFreeDays: 30, entriesUntil: "2026-12-31", untilNote: "An extension was reported; check before booking." };
     const policy = runChecks("2027-05-10", [stop("a", "CN", "China", 3, cn)]).checks.find((c) => c.kind === "visa-policy")!;
-    expect(policy.detail).toBe("Entries qualify until 2026-12-31; this entry is on 2027-05-10. An extension was reported; check before booking.");
+    expect(policy.detail).toBe("Entries qualify until Dec 31, 2026; this entry is on May 10, 2027. An extension was reported; check before booking.");
     const over = runChecks("2027-05-10", [stop("a", "VN", "Vietnam", 95, VN)]).checks.find((c) => c.kind === "visa-days")!;
     expect(over.level).toBe("error");
     expect(over.detail).toContain("6 days over the stay the visa allows");

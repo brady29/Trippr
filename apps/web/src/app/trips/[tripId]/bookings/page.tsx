@@ -5,7 +5,7 @@ import { dayDate } from "@trippr/rules";
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
-import { BookingsRoutePicker, SectionHeading, money, useBookings } from "@/components/bookings-shared";
+import { BookingsRoutePicker, SectionHeading, money, thingsToBook, useBookings } from "@/components/bookings-shared";
 import { ModeIcon } from "@/components/icons";
 import { MapsLink } from "@/components/maps-link";
 import { RemindersCard } from "@/components/reminders-card";
@@ -139,20 +139,21 @@ function Bookings({ tripId }: { tripId: string }) {
   const b = q.data;
   const ledger = useLedger(tripId);
   const expense = ledger.data?.canEdit ? { tripId, sources: new Set(ledger.data.expenses.map((e) => e.source).filter((x): x is string => Boolean(x))) } : undefined;
-  const left = b ? b.toBook.length + (b.homeToBook ? 1 : 0) : 0;
+  const left = b ? thingsToBook(b).things : 0;
 
   return (
     <>
       <BoardHeader
         eyebrow={`${b?.trip.name ?? "Trip"} · bookings`}
         title="Booked"
+        doc={["Booked", b?.trip.name]}
         width="max-w-5xl"
         meta={
           b ? (
             <>
               <BoardStat label="Booked" value={`${b.totals.bookedCount} item${b.totals.bookedCount === 1 ? "" : "s"}`} />
-              <BoardStat label="Booked pp" value={money(b.totals.bookedPerPersonCad)} />
-              <BoardStat label={`For ${b.trip.travellers}`} value={money(b.totals.bookedGroupCad)} />
+              <BoardStat label="Per person" value={money(b.totals.bookedPerPersonCad)} />
+              <BoardStat label={(b.trip.travellers ?? 1) > 1 ? `For all ${b.trip.travellers}` : "In all"} value={money(b.totals.bookedGroupCad)} />
             </>
           ) : null
         }

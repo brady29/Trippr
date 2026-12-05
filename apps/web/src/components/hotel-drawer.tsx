@@ -5,6 +5,7 @@ import { dayDate, hotelLinks } from "@trippr/rules";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { useAreas, useCreateArea, useCreateHotel, useDeleteHotel, useHotels, useRouteWrite, useVoteOn } from "@/lib/explorer";
+import { useConfirm } from "@/components/confirm";
 import { useDialogFocus } from "@/lib/focus";
 import { keys } from "@/lib/queries";
 import { BookingLinks } from "./booking-links";
@@ -128,38 +129,71 @@ function AddAreaForm({ tripId, cityCode, cityName }: { tripId: string; cityCode:
   );
 }
 
-function AddHotelForm({ tripId, areas, cityName }: { tripId: string; areas: Area[]; cityName: string }) {
+/** The area picker's choice for "none of these: a neighbourhood I'll name". */
+const NEW_AREA = "__new__";
+
+function AddHotelForm({ tripId, areas, cityCode, cityName }: { tripId: string; areas: Area[]; cityCode: string; cityName: string }) {
   const create = useCreateHotel();
-  const [areaId, setAreaId] = useState(areas[0]?.id ?? "");
+  const createArea = useCreateArea();
+  const [areaId, setAreaId] = useState(areas[0]?.id ?? NEW_AREA);
+  const [areaName, setAreaName] = useState("");
   const [name, setName] = useState("");
   const [url, setUrl] = useState("");
   const [price, setPrice] = useState("");
   const [basis, setBasis] = useState<PriceBasis>("room");
   const [sleeps, setSleeps] = useState(2);
+  // Areas arrive after the form mounts, and one made here should become the choice.
   useEffect(() => {
-    if (!areaId && areas[0]) setAreaId(areas[0].id);
-  }, [areas, areaId]);
-  if (!areas.length) return <p className="text-xs text-ink-faint">Add an area first, then hotels in it.</p>;
+    if (areaId === NEW_AREA && !areaName && areas[0]) setAreaId(areas[0].id);
+  }, [areas, areaId, areaName]);
+  const naming = areaId === NEW_AREA || !areas.some((a) => a.id === areaId);
+  const busy = create.isPending || createArea.isPending;
   return (
     <form
       className="space-y-2 rounded-xl border border-dashed border-ink-faint/60 p-3"
-      onSubmit={(e) => {
+      data-testid="add-hotel"
+      onSubmit={async (e) => {
         e.preventDefault();
+        // A hotel sits in a neighbourhood. Naming one here makes it, so nobody has to set an area up first.
+        let inArea = areaId;
+        if (naming) {
+          const wanted = areaName.trim() || `Central ${cityName}`;
+          const known = areas.find((a) => a.name.toLowerCase() === wanted.toLowerCase());
+          try {
+            inArea = known?.id ?? (await createArea.mutateAsync({ tripId, cityCode, name: wanted, vibes: [] })).id;
+          } catch {
+            return; // The error shows under the form.
+          }
+          setAreaId(inArea);
+          setAreaName("");
+        }
         create.mutate(
-          { tripId, areaId, name: name.trim(), url: url.trim() || null, priceCadPerNight: price ? Number(price) : null, priceBasis: basis, sleeps },
+          { tripId, areaId: inArea, name: name.trim(), url: url.trim() || null, priceCadPerNight: price ? Number(price) : null, priceBasis: basis, sleeps },
           { onSuccess: () => { setName(""); setUrl(""); setPrice(""); } },
         );
       }}
     >
       <div className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">Add a hotel in {cityName}</div>
-      <Select value={areaId} onChange={(e) => setAreaId(e.target.value)} aria-label="Area" className="w-full">
-        {areas.map((a) => (
-          <option key={a.id} value={a.id}>
-            {a.name}
-          </option>
-        ))}
-      </Select>
       <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Hotel name" aria-label="Hotel name" required />
+      {areas.length ? (
+        <Select value={naming ? NEW_AREA : areaId} onChange={(e) => setAreaId(e.target.value)} aria-label="Area" className="w-full">
+          {areas.map((a) => (
+            <option key={a.id} value={a.id}>
+              In {a.name}
+            </option>
+          ))}
+          <option value={NEW_AREA}>In another area…</option>
+        </Select>
+      ) : null}
+      {naming ? (
+        <Input
+          value={areaName}
+          onChange={(e) => setAreaName(e.target.value)}
+          placeholder={`Neighbourhood (optional), e.g. Central ${cityName}`}
+          aria-label="Neighbourhood the hotel is in"
+          maxLength={80}
+        />
+      ) : null}
       <Input type="url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="Link (optional)" aria-label="Hotel link" />
       <div className="grid grid-cols-3 gap-2">
         <div>
@@ -178,9 +212,10 @@ function AddHotelForm({ tripId, areas, cityName }: { tripId: string; areas: Area
           <Input id="hotel-sleeps" type="number" min={1} max={12} value={sleeps} onChange={(e) => setSleeps(Math.max(1, Number(e.target.value) || 1))} />
         </div>
       </div>
-      <Button type="submit" size="sm" variant="primary" disabled={create.isPending || !name.trim() || !areaId}>
-        Add hotel
+      <Button type="submit" size="sm" variant="primary" disabled={busy || !name.trim()}>
+        {busy ? "Adding…" : "Add hotel"}
       </Button>
+      {createArea.error ? <ErrorNote error={createArea.error} /> : null}
       {create.error ? <ErrorNote error={create.error} /> : null}
     </form>
   );
@@ -206,6 +241,7 @@ export function HotelDrawer({
   const hotels = useHotels(tripId, stop.city.code);
   const write = useRouteWrite(routeId);
   const remove = useDeleteHotel();
+  const confirm = useConfirm();
   const panel = useRef<HTMLDivElement>(null);
   const stayFor = (h: Hotel) => h.stays.find((s) => s.stopId === stop.id);
   const travellers = useQueryClient().getQueryData<RouteView>(keys.route(routeId))?.trip.travellers ?? 1;
@@ -223,7 +259,7 @@ export function HotelDrawer({
         <div className="bg-board px-4 py-4 text-amber-soft">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-amber-soft/60">Where to stay</div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-amber-soft/70">Where to stay</div>
               <div className="mt-1 text-xl font-semibold text-amber">
                 {stop.city.name} <span className="font-mono text-sm text-amber-soft/70">{stop.city.code}</span>
               </div>
@@ -252,7 +288,7 @@ export function HotelDrawer({
             <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">Areas</h3>
             {areas.data?.length === 0 ? <p className="text-sm text-ink-soft">No areas suggested yet.</p> : null}
             <ul className="space-y-2">
-              {areas.data?.map((a) => (
+              {areas.data?.map((a, areaIndex) => (
                 <li key={a.id} className="flex items-start gap-3 rounded-xl border border-line bg-card p-3">
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 font-medium">
@@ -275,6 +311,7 @@ export function HotelDrawer({
                       travellers={travellers}
                       tripId={tripId}
                       canEdit={canEdit}
+                      first={areaIndex === 0}
                     />
                   </div>
                   <Votes id={a.id} votes={a.votes} myVote={a.myVote} kind="areas" canVote={canVote} label={a.name} />
@@ -337,8 +374,14 @@ export function HotelDrawer({
                           </button>
                         ) : null}
                         <button
-                          onClick={() => {
-                            if (window.confirm(`Delete ${h.name} from the hotel list for every route?`)) remove.mutate(h.id);
+                          onClick={async () => {
+                            const yes = await confirm({
+                              title: `Delete ${h.name}?`,
+                              body: `It leaves ${stop.city.name}'s hotel list on every route${stay ? ", and this stop loses it as its stay" : ""}. This can't be undone.`,
+                              confirmLabel: "Delete hotel",
+                              danger: true,
+                            });
+                            if (yes) remove.mutate(h.id);
                           }}
                           className="ml-auto text-err hover:underline"
                         >
@@ -378,7 +421,7 @@ export function HotelDrawer({
 
           {canEdit ? (
             <div className="space-y-3">
-              <AddHotelForm tripId={tripId} areas={areas.data ?? []} cityName={stop.city.name} />
+              <AddHotelForm tripId={tripId} areas={areas.data ?? []} cityCode={stop.city.code} cityName={stop.city.name} />
               <AddAreaForm tripId={tripId} cityCode={stop.city.code} cityName={stop.city.name} />
             </div>
           ) : null}

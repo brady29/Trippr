@@ -1,11 +1,13 @@
 "use client";
 
 import type { CheckLevel } from "@trippr/rules";
+import Link from "next/link";
 import {
   forwardRef,
   useEffect,
   useRef,
   useState,
+  type AnchorHTMLAttributes,
   type ButtonHTMLAttributes,
   type InputHTMLAttributes,
   type ReactNode,
@@ -13,33 +15,51 @@ import {
 } from "react";
 import { AlertIcon, CheckIcon, InfoIcon } from "./icons";
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+type ButtonLook = {
   /** `board` is for buttons that sit on the dark departure board. */
   variant?: "primary" | "secondary" | "ghost" | "danger" | "board";
   size?: "sm" | "md";
 };
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & ButtonLook;
+
+const BUTTON_VARIANTS = {
+  primary: "bg-accent text-on-accent hover:bg-accent-hover border border-accent hover:border-accent-hover",
+  secondary: "bg-card text-ink border border-line hover:border-ink-faint",
+  ghost: "text-ink-soft hover:text-ink hover:bg-paper-2 border border-transparent",
+  danger: "bg-card text-err border border-line hover:border-err",
+  board: "bg-board-2 text-amber-soft border border-board-3 hover:text-amber hover:border-amber-soft/40",
+};
+const BUTTON_SIZES = { sm: "h-8 px-2.5 text-xs gap-1.5", md: "h-10 px-3.5 text-sm gap-2" };
+
+/** The look of a button, for anything that should match one (a link that goes somewhere, say). */
+export const buttonClass = ({ variant = "secondary", size = "md" }: ButtonLook = {}, className = "") =>
+  `inline-flex shrink-0 items-center justify-center rounded-lg font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${BUTTON_VARIANTS[variant]} ${BUTTON_SIZES[size]} ${className}`;
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   { variant = "secondary", size = "md", className = "", type = "button", ...props },
   ref,
 ) {
-  const variants = {
-    primary: "bg-accent text-on-accent hover:bg-accent-hover border border-accent hover:border-accent-hover",
-    secondary: "bg-card text-ink border border-line hover:border-ink-faint",
-    ghost: "text-ink-soft hover:text-ink hover:bg-paper-2 border border-transparent",
-    danger: "bg-card text-err border border-line hover:border-err",
-    board: "bg-board-2 text-amber-soft border border-board-3 hover:text-amber hover:border-amber-soft/40",
-  };
-  const sizes = { sm: "h-8 px-2.5 text-xs gap-1.5", md: "h-10 px-3.5 text-sm gap-2" };
-  return (
-    <button
-      ref={ref}
-      type={type}
-      className={`inline-flex shrink-0 items-center justify-center rounded-lg font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${variants[variant]} ${sizes[size]} ${className}`}
-      {...props}
-    />
-  );
+  return <button ref={ref} type={type} className={buttonClass({ variant, size }, className)} {...props} />;
 });
+
+/**
+ * A link that looks like a button, for going to another page. One element, so it takes one Tab stop and reads as
+ * a link (a button inside a link takes two, and is invalid HTML).
+ */
+export function ButtonLink({
+  href,
+  variant,
+  size,
+  className = "",
+  children,
+  ...rest
+}: Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & ButtonLook & { href: string }) {
+  return (
+    <Link href={href} className={buttonClass({ variant, size }, className)} {...rest}>
+      {children}
+    </Link>
+  );
+}
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(function Input(
   { className = "", ...props },
@@ -160,11 +180,26 @@ export function ActionMenu({
   const wrap = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
+    const items = () => [...(wrap.current?.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not(:disabled)') ?? [])];
+    const trigger = () => wrap.current?.querySelector<HTMLButtonElement>("[aria-haspopup]");
+    // Opened from the keyboard or not, the first action takes focus so arrows and Enter work straight away.
+    items()[0]?.focus();
     const onDown = (e: MouseEvent) => {
       if (!wrap.current?.contains(e.target as Node)) setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        trigger()?.focus();
+        return;
+      }
+      if (e.key === "Tab") return setOpen(false);
+      const list = items();
+      if (!list.length || !["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
+      e.preventDefault();
+      const at = list.indexOf(document.activeElement as HTMLButtonElement);
+      const next = e.key === "Home" ? 0 : e.key === "End" ? list.length - 1 : e.key === "ArrowDown" ? (at + 1) % list.length : (at - 1 + list.length) % list.length;
+      list[next]?.focus();
     };
     document.addEventListener("mousedown", onDown);
     document.addEventListener("keydown", onKey);
@@ -209,7 +244,7 @@ export function ActionMenu({
                 setOpen(false);
                 a.onSelect();
               }}
-              className={`block w-full rounded-lg px-3 py-2 text-left text-sm disabled:opacity-50 ${a.danger ? "text-err hover:bg-err/10" : "hover:bg-paper-2"}`}
+              className={`block w-full rounded-lg px-3 py-2 text-left text-sm disabled:opacity-50 ${a.danger ? "text-err hover:bg-err/10 focus-visible:bg-err/10" : "hover:bg-paper-2 focus-visible:bg-paper-2"}`}
             >
               {a.label}
             </button>

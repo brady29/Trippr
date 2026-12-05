@@ -156,7 +156,7 @@ describe("loading a bundle with stay tables", () => {
   it("explains an area in a covered city that has no unit, and a city Inside Airbnb does not cover", async () => {
     const shinjuku = await card(SHINJUKU);
     expect(shinjuku).toMatchObject({ availability: "none", cityCovered: true, score: null, attribution: null });
-    expect(shinjuku.note).toContain("not one of the areas the data run measures");
+    expect(shinjuku.note).toContain("covers only some neighbourhoods of Tokyo");
     const bj = await card(BEIJING);
     expect(bj).toMatchObject({ availability: "places", cityCovered: false, score: 58, price: null, market: null, attribution: null });
     expect(bj.note).toContain("No stay data for Beijing");

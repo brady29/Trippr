@@ -3,6 +3,7 @@
 import type { GraphJSON, GraphNodeType } from "@trippr/contracts";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { XIcon } from "@/components/icons";
 import { Flaps } from "@/components/shell";
 import { Button, ErrorNote } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
@@ -22,6 +23,8 @@ import {
   type GraphView,
 } from "@/lib/graph";
 import { type ActivityTag } from "@/lib/graph-palette";
+import { useTrip } from "@/lib/queries";
+import { usePageTitle } from "@/lib/title";
 import { DetailsPanel } from "./DetailsPanel";
 import { FilterBar } from "./FilterBar";
 import type { CameraRequest } from "./GlobeView";
@@ -56,6 +59,48 @@ function boundsOf(points: [number, number][]): CameraRequest["bounds"] | null {
   ];
 }
 
+const INTRO_SEEN = "trippr.graphIntro";
+
+/**
+ * What this screen is, for a first visit. Without it the canvas is a tangle of dots with no way in: nothing said
+ * what a dot was, that it could be clicked, or that the bar at the bottom plays the route.
+ */
+function GraphIntro({ list, onClose }: { list: boolean; onClose: () => void }) {
+  return (
+    <section
+      aria-label="How to read the graph"
+      className={`border-b border-line bg-card px-4 py-3 text-sm ${list ? "" : "lg:absolute lg:left-3 lg:top-3 lg:z-10 lg:w-[23rem] lg:rounded-xl lg:border lg:bg-card/95 lg:shadow-xl lg:backdrop-blur"}`}
+      data-testid="graph-intro"
+    >
+      <div className="flex items-start justify-between gap-3">
+        <h2 className="font-semibold">The trip as a web of connections</h2>
+        <button type="button" onClick={onClose} className="-m-1 rounded p-1.5 text-ink-soft hover:bg-paper-2 hover:text-ink" aria-label="Close this explanation">
+          <XIcon className="h-4 w-4" />
+        </button>
+      </div>
+      <p className="mt-1 text-ink-soft">
+        Every dot is a country, a city, a stop, an idea, a hotel or a ticket. A line joins two that belong together: a stop to its city, an idea to
+        the stop that planned it.
+      </p>
+      <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-ink-soft">
+        <li>
+          <span className="font-medium text-ink">Click a dot</span> to see what it is and what it connects to.
+        </li>
+        <li>
+          <span className="font-medium text-ink">Double-click one</span> to bring in more of what it connects to.
+        </li>
+        <li>
+          <span className="font-medium text-ink">Play</span>, in the bar at the bottom, walks a route stop by stop.
+        </li>
+        <li>
+          <span className="font-medium text-ink">Filters and key</span> says what the colours mean and hides kinds of dots.
+        </li>
+      </ul>
+      <p className="mt-2 text-xs text-ink-faint">Rather read it? LIST at the top shows the same things as a table.</p>
+    </section>
+  );
+}
+
 export function GraphExplorer({ tripId }: { tripId: string }) {
   const [state, update] = useGraphUrlState();
   const { me } = useAuth();
@@ -65,6 +110,24 @@ export function GraphExplorer({ tripId }: { tripId: string }) {
   const [webglNotice, setWebglNotice] = useState<string | null>(null);
   // The canvas comes first; filters and the key open on request (floating over the canvas on wide screens).
   const [showFilters, setShowFilters] = useState(false);
+  // The explanation shows until it is closed once; "What is this?" brings it back.
+  const [intro, setIntro] = useState(false);
+  useEffect(() => {
+    try {
+      if (localStorage.getItem(INTRO_SEEN) !== "1") setIntro(true);
+    } catch {
+      setIntro(true);
+    }
+  }, []);
+  const closeIntro = () => {
+    setIntro(false);
+    try {
+      localStorage.setItem(INTRO_SEEN, "1");
+    } catch {
+      // Not remembered: it shows again next visit, which is harmless.
+    }
+  };
+  const tripName = useTrip(fixture ? "" : tripId).data?.trip.name;
   const [announce, setAnnounce] = useState("");
   const [fitSignal, setFitSignal] = useState(0);
   const [camera, setCamera] = useState<CameraRequest | null>(null);
@@ -161,6 +224,7 @@ export function GraphExplorer({ tripId }: { tripId: string }) {
       : state.scope === "city"
         ? (state.city && index?.byId.get(`city:${state.city}`)?.label) ?? state.city ?? "City"
         : "Trip";
+  usePageTitle(state.scope === "trip" ? "Graph" : `Graph of ${scopeLabel}`, tripName);
   const nFilters = activeFilterCount(filters);
   const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
@@ -195,7 +259,7 @@ export function GraphExplorer({ tripId }: { tripId: string }) {
       <div className="bg-board py-3 text-amber-soft">
         <div className="flex flex-wrap items-center gap-3 px-4 sm:px-6">
           <div className="min-w-0">
-            <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-amber-soft/60">{scopeLabel} · graph</div>
+            <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-amber-soft/70">{scopeLabel} · graph</div>
             <h1 className="mt-1.5 text-xl sm:text-2xl">
               <Flaps text="Graph" />
             </h1>
@@ -274,10 +338,14 @@ export function GraphExplorer({ tripId }: { tripId: string }) {
               {showFilters ? "Hide filters" : "Filters and key"}
               {nFilters ? ` (${nFilters})` : ""}
             </Button>
+            <Button size="sm" variant="board" className="h-10" onClick={() => (intro ? closeIntro() : setIntro(true))} aria-expanded={intro} data-testid="graph-help">
+              What is this?
+            </Button>
           </div>
         </div>
       </div>
 
+      <main className="flex min-h-0 flex-1 flex-col">
       {graphQuery.isPending ? (
         <div className="h-[60dvh]">
           <Skeleton label="Loading graph" />
@@ -290,6 +358,8 @@ export function GraphExplorer({ tripId }: { tripId: string }) {
       ) : full && filtered && index ? (
         <>
         <div className="relative flex min-h-0 flex-1 flex-col lg:flex-row">
+          {/* The explanation takes the filters' place (they float in the same corner) until one of them is opened. */}
+          {intro && !showFilters ? <GraphIntro list={view === "list"} onClose={closeIntro} /> : null}
           {/* Filters: in the flow on phones and in the list view; a card floating over the canvas otherwise. */}
           <div
             className={`border-b border-line bg-card px-4 py-3 ${showFilters ? "block" : "hidden"} ${
@@ -396,6 +466,7 @@ export function GraphExplorer({ tripId }: { tripId: string }) {
           ) : null}
         </>
       ) : null}
+      </main>
       <div aria-live="polite" className="sr-only">
         {announce}
       </div>

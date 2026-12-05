@@ -1,5 +1,6 @@
 import type { Member, Role, TripListItem, TripRef } from "@trippr/contracts";
 import type { GraphClient } from "../db/graph";
+import { DEMO_USER_ID } from "../demo";
 import { newId, nowIso } from "../ids";
 import { cypher } from "./queries";
 import { num } from "./util";
@@ -83,6 +84,8 @@ export function tripsRepository(db: GraphClient) {
         styleActivities?: number;
         styleFlight?: number;
         home?: { code: string; lat: number; lon: number } | null;
+        /** true puts the trip away (stamped with the time), false brings it back, undefined leaves it. */
+        archived?: boolean;
       },
     ) {
       await db.query(q("trips/patch"), {
@@ -103,10 +106,13 @@ export function tripsRepository(db: GraphClient) {
         homeCityCode: input.home?.code ?? null,
         homeLat: input.home?.lat ?? null,
         homeLon: input.home?.lon ?? null,
+        setArchived: input.archived !== undefined,
+        archivedAt: input.archived ? nowIso() : null,
       });
     },
 
-    members: (tripId: string) => db.query<Member>(q("trips/members"), { tripId }, read),
+    /** The people on the trip. The demo account can open the demo trip but is a visitor, never one of the group. */
+    members: async (tripId: string) => (await db.query<Member>(q("trips/members"), { tripId }, read)).filter((m) => m.id !== DEMO_USER_ID),
 
     async routeIds(tripId: string): Promise<string[]> {
       const rows = await db.query<{ id: string }>(q("trips/route-ids"), { tripId }, read);

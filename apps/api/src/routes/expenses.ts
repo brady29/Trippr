@@ -17,6 +17,7 @@ import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";
 import type { AuthUser } from "../auth";
+import { namesFor } from "../demo";
 import { AppError, badRequest, forbidden, notFound } from "../errors";
 import { newId, nowIso } from "../ids";
 import type { ExpenseProps } from "../repositories/expenses";
@@ -71,7 +72,8 @@ export function expenseRoutes(app: FastifyInstance, ctx: AppContext) {
     const user = ctx.user(req);
     const { id } = ctx.parse(idParams, req.params);
     const { role } = await guards.trip(user, id, "viewer");
-    return ledger(id, hasRole(role, "editor") && !user.isDemo);
+    const view = await ledger(id, hasRole(role, "editor") && !user.isDemo);
+    return { ...view, people: namesFor(user, view.people) };
   });
 
   app.get("/trips/:id/expenses.csv", async (req, reply) => {

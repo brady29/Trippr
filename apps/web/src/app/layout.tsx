@@ -28,17 +28,31 @@ const mono = localFont({
   display: "swap",
 });
 
+const DESCRIPTION = "Plan the big trip together: routes you can compare, ideas everyone swipes on, bookings, budgets, and checks for visa days and fixed dates.";
+/** Where the site lives, so a link pasted into the group chat gets its preview. Vercel names its own production address. */
+const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
+
+// No `title` here on purpose. Every screen is drawn in the browser and names itself there (usePageTitle); a title
+// from the framework is re-rendered over it. The <title> below is the one the server sends.
 export const metadata: Metadata = {
-  title: { default: "Trippr", template: "%s · Trippr" },
-  description: "A shared trip planner backed by a graph database: tagged routes, a shared activity library and automatic checks.",
+  metadataBase: new URL(SITE),
+  description: DESCRIPTION,
+  applicationName: "Trippr",
   icons: { icon: "/icons/icon.svg", apple: "/icons/apple-touch-icon.png" },
   appleWebApp: { capable: true, title: "Trippr", statusBarStyle: "black-translucent" },
+  // Invite links get pasted into group chats: say what the link is.
+  openGraph: { type: "website", siteName: "Trippr", title: "Trippr: plan the big trip together", description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: "Trippr: plan the big trip together", description: DESCRIPTION },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#1b1c1f",
+  // The top of every screen is the departure board, which is darker at night.
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#1b1c1f" },
+    { media: "(prefers-color-scheme: dark)", color: "#050506" },
+  ],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -46,6 +60,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     // data-theme is set before paint by the boot script, so React must not warn about it.
     <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
+        <title>Trippr</title>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
       </head>
       <body className="min-h-dvh antialiased">

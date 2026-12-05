@@ -7,11 +7,14 @@
 //   $indoor    true = indoor places, false = outdoor places (places the enrichment could not tell are left out)
 //   $durationMax  places that take at most this many minutes (needs a duration)
 //   $priceLevel   free | $ | $$ | $$$, exactly
+//   $cityCodes a list of city codes (the cities of one route): only ideas in those cities
 //   $unvoted   true = only ideas the member $userId hasn't voted on (swipe to vote)
+//   $voted     true = only ideas somebody has voted on, yes or no (the group-taste chart)
 //   $sort      relevance (votes, then own ideas, then score) | score | title
 MATCH (a:Activity)-[:FOR]->(:Trip {id: $tripId}), (a)-[:IN]->(c:City)
 WHERE coalesce(a.hidden, false) = false
   AND ($cityCode IS NULL OR c.code = $cityCode)
+  AND ($cityCodes IS NULL OR c.code IN $cityCodes)
   AND ($category IS NULL OR a.category = $category)
   AND ($source IS NULL OR $source IN coalesce(a.sourceIds, []))
   AND ($minScore IS NULL OR a.score >= $minScore)
@@ -29,6 +32,7 @@ WITH a, mine
 WHERE $unvoted = false OR mine IS NULL
 OPTIONAL MATCH (:User)-[v:VOTED]->(a)
 WITH a, sum(coalesce(v.value, 0)) AS votes, count(v) AS voters
+WHERE $voted = false OR voters > 0
 OPTIONAL MATCH (:Stop)-[p:PLANS]->(a)
 WITH a, votes, voters, count(p) AS plans
 OPTIONAL MATCH (cm:Comment)-[:ON]->(a)

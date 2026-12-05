@@ -186,7 +186,8 @@ test("Inbox turns a pasted link into an activity idea", async ({ page }) => {
   await page.getByRole("button", { name: "Explore", exact: true }).click();
   await page.getByRole("link", { name: "Inbox", exact: true }).click();
   await expect(page).toHaveURL(/\/trips\/asia-2027\/inbox/);
-  await page.getByLabel("Paste a confirmation or a link").fill("Night view from Shibuya Sky in Tokyo\nhttps://www.youtube.com/watch?v=e2e123");
+  // The box's label follows what this server can read (links only here, bookings too with the AI reader on).
+  await page.getByLabel(/^Paste a (confirmation or a )?link$/).fill("Night view from Shibuya Sky in Tokyo\nhttps://www.youtube.com/watch?v=e2e123");
   await page.getByRole("button", { name: "Read it" }).click();
   const item = page.getByTestId("inbox-item").filter({ hasText: "Night view from Shibuya Sky in Tokyo" });
   await expect(item).toHaveAttribute("data-status", "applied");
@@ -266,7 +267,7 @@ test("Ask opens the trip assistant panel, which says when asking is off @phone",
   await page.getByTestId("ask-button").click();
   const panel = page.getByTestId("assistant-panel");
   await expect(panel).toBeVisible();
-  await expect(panel.getByTestId("assistant-off")).toContainText("turned off");
+  await expect(panel.getByTestId("assistant-off")).toContainText("switched on here");
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
   await page.keyboard.press("Escape");

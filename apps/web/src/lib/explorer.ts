@@ -29,7 +29,7 @@ export const explorerKeys = {
   legPrivate: (legId: string) => ["leg-private", legId] as const,
 };
 
-export function useHubSearch(q: string, city?: string, kind?: HubKind) {
+export function useHubSearch(q: string, city?: string, kind?: HubKind, enabled = true) {
   const ready = useReady();
   return useQuery({
     queryKey: explorerKeys.hubs(q, city, kind),
@@ -39,7 +39,7 @@ export function useHubSearch(q: string, city?: string, kind?: HubKind) {
       if (kind) params.set("kind", kind);
       return api<Hub[]>(`/hubs?${params}`);
     },
-    enabled: ready,
+    enabled: ready && enabled,
     staleTime: 10 * 60_000,
   });
 }
@@ -211,8 +211,8 @@ const OFFSETS: Record<string, string> = {
   REP: "+07:00", PNH: "+07:00", LPQ: "+07:00", VTE: "+07:00", JKT: "+07:00", JOG: "+07:00",
   YTO: "-04:00",
 };
-export const OFFSET_CHOICES = ["-04:00", "+00:00", "+07:00", "+08:00", "+09:00"];
-export const defaultOffset = (cityCode?: string) => (cityCode && OFFSETS[cityCode]) || "+08:00";
+/** Only a last resort now: the form works the offset out from the city's own time zone and the date. */
+export const defaultOffset = (cityCode?: string) => (cityCode && OFFSETS[cityCode]) || "+00:00";
 
 // The date-and-time helpers are plain functions in leg-time.ts, so pages and tests can use them without the hooks here.
-export { formatLegTime, joinDateTime, splitDateTime } from "./leg-time";
+export { deviceZone, formatLegTime, joinDateTime, offsetForZone, splitDateTime, UTC_OFFSETS } from "./leg-time";

@@ -7,6 +7,11 @@ export interface ClimateResponse {
   items: Record<string, ClimateMonth[]>;
   /** Where the figures come from, to show next to them. */
   source: string;
+  /**
+   * Cities that exist but whose figures are still being looked up: ask for these again in a moment. Empty when the
+   * answer is complete; missing only from an API older than this field.
+   */
+  pending?: string[];
 }
 
 export const climateQuery = z.object({

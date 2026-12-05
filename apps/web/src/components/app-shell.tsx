@@ -122,7 +122,7 @@ function Popover({
 }
 
 function MenuHeading({ children }: { children: ReactNode }) {
-  return <div className="px-2.5 pb-1 pt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-amber-soft/50">{children}</div>;
+  return <div className="px-2.5 pb-1 pt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-amber-soft/70">{children}</div>;
 }
 
 function MenuLink({ href, children, active, onPick }: { href: string; children: ReactNode; active?: boolean; onPick: () => void }) {
@@ -148,6 +148,8 @@ function TripSwitcher({ open, tripId, routeId }: { open: boolean; tripId: string
   const close = useCallback(() => setShow(false), []);
   const name = trip.data?.trip.name ?? "Trip";
   const route = selectedRoute(trip.data?.routes, routeId);
+  // Archived trips stay out of the switcher, except the one that is open.
+  const others = (trips.data ?? []).filter((t) => !t.archivedAt || t.id === tripId);
   return (
     <>
       <button
@@ -179,15 +181,15 @@ function TripSwitcher({ open, tripId, routeId }: { open: boolean; tripId: string
               {trip.data.routes.map((r) => (
                 <MenuLink key={r.id} href={routeHref(tripId, r.id)} active={r.id === route?.id} onPick={close}>
                   {r.name}
-                  {r.isCurrent ? <span className="ml-1.5 text-xs text-amber-soft/60">current</span> : null}
+                  {r.isCurrent ? <span className="ml-1.5 text-xs text-amber-soft/70">current</span> : null}
                 </MenuLink>
               ))}
             </>
           ) : null}
-          {trips.data && trips.data.length > 1 ? (
+          {others.length > 1 ? (
             <>
               <MenuHeading>Trips</MenuHeading>
-              {trips.data.map((t) => (
+              {others.map((t) => (
                 <MenuLink key={t.id} href={`/trips/${t.id}`} active={t.id === tripId} onPick={close}>
                   {t.name}
                 </MenuLink>
@@ -533,7 +535,12 @@ function Sidebar({
   onFold: () => void;
   path: string;
 }) {
-  const { tripId, routeId } = tripContext(path);
+  const { tripId: namedTrip, routeId } = tripContext(path);
+  // An address that names a trip which isn't there (or isn't yours) gets the plain menu: the trip's own links
+  // would each lead to another "not found".
+  const named = useTrip(namedTrip ?? "");
+  const status = named.error && "status" in named.error ? Number((named.error as { status: unknown }).status) : null;
+  const tripId = status === 404 || status === 403 ? undefined : namedTrip;
   const size = phone
     ? `fixed inset-y-0 left-0 z-40 ${open ? "w-64 shadow-2xl" : "w-14"}`
     : // Sticky always makes its own stacking layer, so it needs a z-index for its menus to sit above the page.
@@ -629,6 +636,22 @@ export function AppShell({ children }: { children: ReactNode }) {
   }
   return (
     <div className="flex min-h-dvh">
+      {/* First in the tab order: without it, a keyboard goes through the whole menu before reaching any page. */}
+      <a
+        href="#page"
+        onClick={(e) => {
+          e.preventDefault();
+          const main = document.querySelector<HTMLElement>("main");
+          if (!main) return;
+          main.setAttribute("tabindex", "-1");
+          main.focus({ preventScroll: true });
+          main.scrollIntoView({ block: "start" });
+        }}
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[80] focus:rounded-md focus:bg-amber focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-board focus:shadow-xl"
+        data-testid="skip-link"
+      >
+        Skip to the page
+      </a>
       <Sidebar open={fold.open} phone={phone} onFold={() => set(!fold.open)} path={path} />
       {phone && fold.open ? (
         <button aria-label="Close menu" className="fixed inset-0 z-30 bg-board/50" onClick={() => set(false)} />

@@ -206,6 +206,8 @@ const optional = <T extends z.ZodTypeAny>(schema: T) => z.preprocess(emptyToUnde
 export const activityPageQuery = z.object({
   scope: z.enum(ACTIVITY_SCOPES).default("all"),
   city: optional(cityCode),
+  /** One of the trip's routes: only ideas in the cities that route stops in. */
+  route: optional(z.string().trim().min(1).max(64)),
   /** The app's colour tag: sport, tech, nature, culture, food. */
   tag: optional(z.string().trim().toLowerCase().max(24)),
   /** A catalogue category from the taxonomy, e.g. "viewpoint". */
@@ -231,6 +233,8 @@ export const activityPageQuery = z.object({
   priceLevel: optional(z.enum(PRICE_LEVELS)),
   /** Only ideas the current member hasn't voted on yet (swipe to vote). */
   unvoted: z.preprocess((v) => v === "true" || v === "1" || v === true, z.boolean()).default(false),
+  /** Only ideas somebody in the group has voted on, yes or no (the group-taste chart). */
+  voted: z.preprocess((v) => v === "true" || v === "1" || v === true, z.boolean()).default(false),
   sort: z.enum(ACTIVITY_SORTS).default("relevance"),
   offset: z.coerce.number().int().min(0).max(100_000).default(0),
   limit: z.coerce.number().int().min(1).max(100).default(PAGE_SIZE),
@@ -239,6 +243,7 @@ export const activityPageQuery = z.object({
 export interface ActivityPageQuery {
   scope?: (typeof ACTIVITY_SCOPES)[number];
   city?: string;
+  route?: string;
   tag?: string;
   category?: string;
   q?: string;
@@ -251,6 +256,8 @@ export interface ActivityPageQuery {
   indoor?: boolean;
   durationMax?: number;
   priceLevel?: PriceLevel;
+  unvoted?: boolean;
+  voted?: boolean;
   sort?: (typeof ACTIVITY_SORTS)[number];
   offset?: number;
   limit?: number;

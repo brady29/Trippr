@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildItinerary, localInstant, tzOffsetMinutes, type ItineraryStopInput } from "../src/itinerary";
+import { buildItinerary, dayPlaceName, localInstant, tzOffsetMinutes, type ItineraryStopInput } from "../src/itinerary";
 
 const stop = (over: Partial<ItineraryStopInput> & Pick<ItineraryStopInput, "id" | "arrive" | "nights">): ItineraryStopInput => ({
   depart: "",
@@ -113,5 +113,52 @@ describe("time zones", () => {
 
   it("turns a local time into an instant", () => {
     expect(new Date(localInstant("2027-05-10", "09:30", "Asia/Shanghai")!).toISOString()).toBe("2027-05-10T01:30:00.000Z");
+  });
+});
+
+describe("itinerary: dated plans and the way out", () => {
+  const dated = stop({
+    id: "s1",
+    arrive: "2027-05-10",
+    depart: "2027-05-14",
+    nights: 4,
+    legs: [{ id: "out", mode: "flight", from: { name: "Toronto Pearson" }, to: { name: "Haneda" }, departAt: "2027-05-09T01:50-04:00", arriveAt: "2027-05-10T14:08+09:00" }],
+    planned: [
+      { id: "game", title: "Baseball game", when: { on: "2027-05-13" } },
+      { id: "sumo", title: "Sumo tournament", when: { from: "2027-05-09", to: "2027-05-23" } },
+      { id: "races", title: "Wednesday races", when: { weekdays: [3] } },
+      { id: "gone", title: "Festival we miss", when: { on: "2027-05-20" } },
+      { id: "moved", title: "Game someone moved", day: 1, when: { on: "2027-05-13" } },
+      { id: "free", title: "Arcade night" },
+    ],
+  });
+  const trip = buildItinerary([dated]);
+  const on = (date: string) => trip.days.find((d) => d.date === date)!.items.map((i) => i.activityId);
+
+  it("puts a plan on its day when its date allows only one day of the stop", () => {
+    // The game is on the 13th; the races are on Wednesdays, and the stay has one Wednesday (the 12th).
+    expect(on("2027-05-13")).toEqual(["game"]);
+    expect(on("2027-05-12")).toEqual(["races"]);
+    const game = trip.days.find((d) => d.date === "2027-05-13")!.items[0]!;
+    expect(game).toMatchObject({ stopDay: 4, fixedDay: true, conflicts: [] });
+  });
+
+  it("leaves a plan off the days when its date allows several days, or none", () => {
+    expect(trip.stops[0]!.unscheduled.map((i) => i.activityId).sort()).toEqual(["free", "gone", "sumo"]);
+  });
+
+  it("keeps a day someone chose, and says when it is the wrong one", () => {
+    const moved = trip.days.find((d) => d.date === "2027-05-10")!.items.find((i) => i.activityId === "moved")!;
+    expect(moved.fixedDay).toBeUndefined();
+    expect(moved.conflicts.map((c) => c.kind)).toEqual(["wrong_date"]);
+  });
+
+  it("names the day before the first stop as the way out, not the way home", () => {
+    const [first] = trip.days;
+    const last = trip.days.at(-1)!;
+    expect(first!.date).toBe("2027-05-09");
+    expect(dayPlaceName(trip, first!)).toBe("Setting off");
+    expect(dayPlaceName(trip, last)).toBe("Heading home");
+    expect(dayPlaceName(trip, trip.days[1]!)).toBe("Tokyo");
   });
 });

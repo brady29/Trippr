@@ -273,7 +273,7 @@ describe("activityFromNode", () => {
 
   it("describes items for screen readers", () => {
     const { items } = buildMapItems(graph, stops, { layers: all });
-    expect(describeItem(items.find((i) => i.id === "act:act-hotpot")!)).toBe("Chongqing hotpot, Activity idea, Chongqing, food, 4 votes");
+    expect(describeItem(items.find((i) => i.id === "act:act-hotpot")!)).toBe("Chongqing hotpot, Activity idea, Chongqing, food, 4 more yes than no");
     expect(describeItem(items.find((i) => i.id === "stop:s_2")!)).toBe("2. Chongqing, route stop");
   });
 });

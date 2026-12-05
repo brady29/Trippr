@@ -15,6 +15,7 @@ import {
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";
+import { demoName } from "../demo";
 import { AppError, notFound } from "../errors";
 
 const idParams = z.object({ id: z.string().min(1) });
@@ -143,7 +144,8 @@ export function activityRoutes(app: FastifyInstance, ctx: AppContext) {
     const user = ctx.user(req);
     const { id } = ctx.parse(idParams, req.params);
     await guards.activity(user, id, "viewer");
-    return repos.activities.comments(id);
+    const comments = await repos.activities.comments(id);
+    return user.isDemo ? comments.map((c) => ({ ...c, author: { ...c.author, name: demoName(c.author.name) } })) : comments;
   });
 
   app.post("/activities/:id/comments", async (req, reply) => {

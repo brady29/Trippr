@@ -401,7 +401,7 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
         <div className="bg-board px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] text-amber-soft">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-amber-soft/60">Trip assistant</div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-amber-soft/70">Trip assistant</div>
               <h2 className="mt-1 text-xl font-semibold text-amber">Ask the trip</h2>
             </div>
             <div className="flex shrink-0 items-center gap-1">
@@ -443,7 +443,7 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
 
           {data?.reason === "off" ? (
             <div className="rounded-xl border border-line bg-card px-3.5 py-3 text-sm" data-testid="assistant-off">
-              The trip assistant is turned off on this deployment. Everything else works as usual.
+              The trip assistant isn&apos;t switched on here. Everything else works as usual.
             </div>
           ) : null}
 

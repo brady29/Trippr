@@ -89,6 +89,32 @@ describe("health and errors", () => {
     expect((await owner.api.post("/trips", { name: "Bad", startDate: "2027-07-10", latestReturn: "2027-07-01" })).status).toBe(400);
   });
 
+  it("lets an owner put a trip away and bring it back, without losing any of it", async () => {
+    type Listed = { id: string; archivedAt?: string | null };
+    const made = await owner.api.post<{ id: string; routeId: string }>("/trips", { name: "A trial run", startDate: "2027-09-01" });
+    expect(made.status).toBe(201);
+    const id = made.body.id;
+    const listed = async () => (await owner.api.get<Listed[]>("/trips")).body.find((t) => t.id === id);
+    expect((await listed())?.archivedAt ?? null).toBeNull();
+
+    // Only an owner can; a stranger can't even see it.
+    expect((await stranger.api.patch(`/trips/${id}`, { archived: true })).status).toBe(404);
+    expect((await owner.api.patch(`/trips/${id}`, { archived: "yes" })).status).toBe(400);
+    const away = await owner.api.patch<Listed>(`/trips/${id}`, { archived: true });
+    expect(away.status).toBe(200);
+    expect(away.body.archivedAt).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+    // It is still listed (marked, for the screen to tuck away), still opens, and its route is untouched.
+    expect((await listed())?.archivedAt).toBe(away.body.archivedAt);
+    expect((await owner.api.get(`/trips/${id}`)).status).toBe(200);
+    expect((await owner.api.get<RouteView>(`/routes/${made.body.routeId}`)).body.trip.archivedAt).toBe(away.body.archivedAt);
+    // Another change leaves it archived; bringing it back clears the mark.
+    await owner.api.patch(`/trips/${id}`, { travellers: 2 });
+    expect((await listed())?.archivedAt).toBe(away.body.archivedAt);
+    const back = await owner.api.patch<Listed>(`/trips/${id}`, { archived: false });
+    expect(back.body.archivedAt ?? null).toBeNull();
+    expect((await listed())?.archivedAt ?? null).toBeNull();
+  });
+
   // FalkorDB only: Neo4j has no per-graph keys, and dropAll() there would wipe the shared test database.
   it.skipIf(process.env.DB_DIALECT === "neo4j")("pings a brand-new, empty database (regression: read-only queries fail on a missing FalkorDB graph)", async () => {
     const config = loadConfig({
@@ -209,6 +235,28 @@ describe("invites and roles", () => {
     const vote = await api.put("/activities/act-liziba/vote", { value: 1 });
     expect(vote.status).toBe(403);
     expect(vote.body.error.message).toMatch(/read-only/);
+  });
+
+  it("keeps the demo visitor out of the group, and shows it the group by first name only", async () => {
+    const demo = await client(h.app).post("/auth/demo");
+    const api = client(h.app, demo.body.token);
+    // The group never sees the visitor: not as a member, not on the expense ledger, not as a to-do assignee.
+    const forOwner = (await owner.api.get<TripDetail>("/trips/asia-2027")).body;
+    expect(forOwner.members.map((m) => m.id)).not.toContain("demo_viewer");
+    expect(forOwner.members.map((m) => m.name)).toContain("Editor Friend");
+    const ledger = (await owner.api.get<{ people: { id: string }[] }>("/trips/asia-2027/expenses")).body;
+    expect(ledger.people.map((p) => p.id)).not.toContain("demo_viewer");
+    const todos = (await owner.api.get<{ members: { id: string }[] }>("/trips/asia-2027/todos")).body;
+    expect(todos.members.map((m) => m.id)).not.toContain("demo_viewer");
+    // The visitor can still open the trip, and sees "Editor F.", not full names.
+    const forDemo = await api.get<TripDetail>("/trips/asia-2027");
+    expect(forDemo.status).toBe(200);
+    expect(forDemo.body.role).toBe("viewer");
+    expect(forDemo.body.members.map((m) => m.name)).toEqual(expect.arrayContaining(["Brady", "Editor F.", "Viewer F."]));
+    expect(forDemo.body.members.map((m) => m.name)).not.toContain("Editor Friend");
+    expect(forDemo.body.members.every((m) => /^\S+( \S\.)?$/.test(m.name))).toBe(true);
+    const demoLedger = (await api.get<{ people: { name: string }[] }>("/trips/asia-2027/expenses")).body;
+    expect(demoLedger.people.map((p) => p.name)).toContain("Editor F.");
   });
 });
 
@@ -413,6 +461,23 @@ describe("shared activity library", () => {
     expect(stations.body).toEqual([]);
   });
 
+  it("lists only the ideas in the cities a route stops in, when asked for one route", async () => {
+    type Page = { items: LibraryActivity[]; total: number };
+    const stops = (await viewer.api.get<{ stops: { city: { code: string } }[] }>(`/routes/${MAIN}`)).body.stops;
+    const onRoute = new Set(stops.map((s) => s.city.code));
+    const all = (await viewer.api.get<Page>(`/trips/${TRIP}/activities/page?limit=100`)).body;
+    const route = (await viewer.api.get<Page>(`/trips/${TRIP}/activities/page?route=${MAIN}&limit=100`)).body;
+    expect(route.total).toBeGreaterThan(0);
+    expect(route.items.every((a) => onRoute.has(a.cityCode))).toBe(true);
+    // The seed has ideas for cities the main route doesn't visit, so the route's list is the shorter one.
+    expect(route.total).toBeLessThan(all.total);
+    // It combines with the other filters, and a route that isn't this trip's matches nothing.
+    const city = (await viewer.api.get<Page>(`/trips/${TRIP}/activities/page?route=${MAIN}&city=CKG&limit=100`)).body;
+    expect(city.items.length).toBeGreaterThan(0);
+    expect(city.items.every((a) => a.cityCode === "CKG")).toBe(true);
+    expect((await viewer.api.get<Page>(`/trips/${TRIP}/activities/page?route=rt_not_a_route`)).body.total).toBe(0);
+  });
+
   it("collects votes and comments from the group", async () => {
     const up = await viewer.api.put<LibraryActivity>("/activities/act-liziba/vote", { value: 1 });
     expect(up.body).toMatchObject({ votes: 1, myVote: 1 });
@@ -424,6 +489,13 @@ describe("shared activity library", () => {
     expect(unvoted.body.items.map((a) => a.id)).not.toContain("act-liziba");
     const all = await viewer.api.get<{ items: LibraryActivity[] }>(`/trips/${TRIP}/activities/page?city=CKG&limit=100`);
     expect(all.body.items.map((a) => a.id)).toContain("act-liziba");
+    // The group-taste chart asks for every idea anyone voted on, liked or not.
+    await editor.api.put("/activities/act-hotpot/vote", { value: -1 });
+    const voted = await viewer.api.get<{ items: LibraryActivity[]; total: number }>(`/trips/${TRIP}/activities/page?voted=true&limit=100`);
+    expect(voted.body.items.map((a) => a.id)).toEqual(expect.arrayContaining(["act-liziba", "act-hotpot"]));
+    expect(voted.body.items.every((a) => (a.ups ?? 0) + (a.downs ?? 0) > 0)).toBe(true);
+    expect(voted.body.total).toBeLessThan(all.body.items.length + 1000);
+    await editor.api.put("/activities/act-hotpot/vote", { value: 0 });
     const cleared = await viewer.api.put<LibraryActivity>("/activities/act-liziba/vote", { value: 0 });
     expect(cleared.body).toMatchObject({ votes: 1, myVote: 0 });
 
@@ -445,6 +517,10 @@ describe("compare", () => {
     expect(c.shared.sort()).toEqual(["Bali", "Beijing", "Hanoi", "Ho Chi Minh City", "Komodo", "Tokyo", "Xi'an"]);
     expect(c.onlyA.sort()).toEqual(["Chongqing", "Guangzhou", "Hong Kong", "Shenzhen"]);
     expect(c.onlyB.sort()).toEqual(["Labuan Bajo", "Shanghai"]);
+    // Each list runs in its route's own order, not in whatever order the database found the stops.
+    const again = (await viewer.api.get<CompareResult>(`/compare?a=${MAIN}&b=${SHANGHAI}`)).body;
+    expect(again.onlyA).toEqual(["Chongqing", "Guangzhou", "Shenzhen", "Hong Kong"]);
+    expect(again.shared.slice(0, 3)).toEqual(["Tokyo", "Beijing", "Xi'an"]);
     expect(c.nightsByCountry.find((n) => n.iso === "CN")).toMatchObject({ a: 19, b: 20 });
     expect(c.nightsByCountry.find((n) => n.iso === "HK")).toMatchObject({ a: 3, b: 0 });
     expect(c.activitiesGained.map((a) => a.id).sort()).toEqual(["act-bund", "act-forbidden-city", "act-maglev"]);
@@ -590,6 +666,14 @@ describe("pathfinding (stretch)", () => {
     expect(res.body.cities.map((c) => c.code)).toEqual(["CKG", "CAN", "SZX", "HKG"]);
     expect(res.body.legs.map((l) => l.mode)).toEqual(["flight", "hsr", "train"]);
     expect(res.body.totalMinutes).toBe(183);
+  });
+
+  it("reads railOnly=false as false, so an unticked box still finds flights", async () => {
+    const res = await viewer.api.get<PathResult>("/paths?from=CKG&to=HKG&by=minutes&railOnly=false");
+    expect(res.body.railOnly).toBe(false);
+    expect(res.body.legs.map((l) => l.mode)).toEqual(["flight", "hsr", "train"]);
+    expect(res.body.totalMinutes).toBe(183);
+    expect((await viewer.api.get("/paths?from=CKG&to=HKG&railOnly=maybe")).status).toBe(400);
   });
 
   it("finds a rail-only route when one exists", async () => {

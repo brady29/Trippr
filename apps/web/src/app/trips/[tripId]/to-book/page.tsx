@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { BookingLinks } from "@/components/booking-links";
-import { BookingsRoutePicker, SectionHeading, money, useBookings } from "@/components/bookings-shared";
+import { BookingsRoutePicker, SectionHeading, money, thingsToBook, useBookings } from "@/components/bookings-shared";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
 import { ErrorNote, Spinner } from "@/components/ui";
 import { cad, nearbyFareNote, useTripFlightPrices } from "@/lib/flights";
@@ -24,19 +24,20 @@ function ToBook({ tripId }: { tripId: string }) {
   const stopCount = trip.data?.routes.find((r) => r.id === b?.route.id)?.stopCount;
   const ready = stopCount != null && b ? stopCount - b.toBook.length : null;
   const pct = stopCount && ready != null ? Math.round((ready / stopCount) * 100) : 0;
-  const left = b ? b.toBook.length + (b.homeToBook ? 1 : 0) : 0;
+  const left = b ? thingsToBook(b).things : 0;
 
   return (
     <>
       <BoardHeader
         eyebrow={`${b?.trip.name ?? "Trip"} · bookings`}
         title="To book"
+        doc={["To book", b?.trip.name]}
         width="max-w-5xl"
         meta={
           b ? (
             <>
               <BoardStat label="Still to book" value={left} />
-              {ready != null && stopCount ? <BoardStat label="Stops sorted" value={`${ready} of ${stopCount}`} /> : null}
+              {ready != null && stopCount ? <BoardStat label="Stops fully booked" value={`${ready} of ${stopCount}`} /> : null}
             </>
           ) : null
         }
@@ -64,7 +65,7 @@ function ToBook({ tripId }: { tripId: string }) {
                 </div>
                 <dl className="flex gap-5 font-mono text-sm">
                   <div>
-                    <dt className="text-[10px] uppercase tracking-[0.16em] text-ink-faint">Booked pp</dt>
+                    <dt className="text-[10px] uppercase tracking-[0.16em] text-ink-faint">Booked, per person</dt>
                     <dd className="font-semibold">{money(b.totals.bookedPerPersonCad)}</dd>
                   </div>
                   {b.pending.length ? (
@@ -98,7 +99,10 @@ function ToBook({ tripId }: { tripId: string }) {
 
             <section aria-labelledby="to-book-heading">
               <SectionHeading note={b.toBook.length ? "Search links are filled in with the dates and group size" : undefined}>
-                <span id="to-book-heading">Still to book · {left}</span>
+                <span id="to-book-heading">
+                  Still to book · {left} {left === 1 ? "thing" : "things"}
+                  {b.toBook.length ? ` across ${b.toBook.length} stop${b.toBook.length === 1 ? "" : "s"}` : ""}
+                </span>
               </SectionHeading>
               {b.homeToBook ? (
                 <div className="mb-3 rounded-2xl border border-line bg-card p-4" data-testid="home-to-book">

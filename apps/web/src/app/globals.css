@@ -9,15 +9,21 @@
  * amber                       lettering on the board (white flaps); kept as the name the components use
  * amber-soft                  quieter text on the board
  * accent                      signal red: primary actions, the current item
+ * accent-text                 the same red as lettering, tuned to read on paper and on the night card
  * mark                        signal yellow highlight for notices and chips on paper
+ * on-ok / on-warn / on-err / on-sky   lettering on a solid fill of that colour (white by day; dark at night,
+ *                             when the fills are light)
+ *
+ * Every text colour here reaches WCAG AA (4.5:1) on card, paper and paper-2 in both themes; the three greys
+ * (ink, ink-soft, ink-faint) are spaced so the faintest still passes. Check a new value before changing one.
  */
 @theme {
   --color-paper: #f1f2f4;
   --color-paper-2: #e6e8eb;
   --color-card: #ffffff;
   --color-ink: #15171a;
-  --color-ink-soft: #5b616b;
-  --color-ink-faint: #8d929a;
+  --color-ink-soft: #4d535c;
+  --color-ink-faint: #62676f;
   --color-line: #dadde2;
   --color-board: #1b1c1f;
   --color-board-2: #26282c;
@@ -27,14 +33,19 @@
   --color-accent: #d52b1e;
   --color-accent-hover: #b8231a;
   --color-on-accent: #ffffff;
+  --color-accent-text: #c6281c;
   --color-mark: #f2b705;
-  --color-stamp: #d52b1e;
+  --color-stamp: #c6281c;
   --color-rail: #1f7a4d;
-  --color-sky: #2c5fb3;
-  --color-ok: #1f7a4d;
-  --color-info: #2c5fb3;
-  --color-warn: #b46f00;
+  --color-sky: #2a5aab;
+  --color-ok: #1a6b43;
+  --color-info: #2a5aab;
+  --color-warn: #8a5400;
   --color-err: #a3133a;
+  --color-on-ok: #ffffff;
+  --color-on-warn: #ffffff;
+  --color-on-err: #ffffff;
+  --color-on-sky: #ffffff;
 
   --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
@@ -81,17 +92,18 @@
     --color-paper-2: #1c1d21;
     --color-card: #18191c;
     --color-ink: #ebedf0;
-    --color-ink-soft: #9ba1aa;
-    --color-ink-faint: #6d727a;
+    --color-ink-soft: #a9afb8;
+    --color-ink-faint: #8a8f97;
     --color-line: #2a2c31;
     --color-board: #050506;
     --color-board-2: #141518;
     --color-board-3: #222428;
     --color-amber: #f5f5f5;
     --color-amber-soft: #a9adb4;
-    --color-accent: #e0352a;
-    --color-accent-hover: #f0493e;
+    --color-accent: #d42f24;
+    --color-accent-hover: #bd281e;
     --color-on-accent: #ffffff;
+    --color-accent-text: #ed6b63;
     --color-mark: #f2c94c;
     --color-stamp: #ff5a4d;
     --color-rail: #4cc38a;
@@ -100,6 +112,10 @@
     --color-info: #7aa2f7;
     --color-warn: #f0b34a;
     --color-err: #ff6b8a;
+    --color-on-ok: #04120b;
+    --color-on-warn: #1a1202;
+    --color-on-err: #1d0409;
+    --color-on-sky: #060b18;
     color-scheme: dark;
   }
 }
@@ -108,17 +124,18 @@
   --color-paper-2: #1c1d21;
   --color-card: #18191c;
   --color-ink: #ebedf0;
-  --color-ink-soft: #9ba1aa;
-  --color-ink-faint: #6d727a;
+  --color-ink-soft: #a9afb8;
+  --color-ink-faint: #8a8f97;
   --color-line: #2a2c31;
   --color-board: #050506;
   --color-board-2: #141518;
   --color-board-3: #222428;
   --color-amber: #f5f5f5;
   --color-amber-soft: #a9adb4;
-  --color-accent: #e0352a;
-  --color-accent-hover: #f0493e;
+  --color-accent: #d42f24;
+  --color-accent-hover: #bd281e;
   --color-on-accent: #ffffff;
+  --color-accent-text: #ed6b63;
   --color-mark: #f2c94c;
   --color-stamp: #ff5a4d;
   --color-rail: #4cc38a;
@@ -127,6 +144,10 @@
   --color-info: #7aa2f7;
   --color-warn: #f0b34a;
   --color-err: #ff6b8a;
+  --color-on-ok: #04120b;
+  --color-on-warn: #1a1202;
+  --color-on-err: #1d0409;
+  --color-on-sky: #060b18;
   color-scheme: dark;
 }
 
@@ -423,11 +444,56 @@ body {
   outline: 2px solid var(--color-sky);
   outline-offset: 2px;
 }
+/* The page itself takes focus when "Skip to the page" is used: no ring round the whole screen for that. */
+main[tabindex="-1"]:focus {
+  outline: none;
+}
+/* What the browser draws inside the dark board (a scrollbar, a select's arrow) follows the board, not the page's
+   theme: by day the trip strip's scrollbar was a white bar across a graphite header. */
+.bg-board,
+.bg-board-2 {
+  color-scheme: dark;
+  scrollbar-color: var(--color-board-3) transparent;
+}
+
+/* On the dark board (the menu, a page's header) the blue ring all but disappears; signal yellow shows. */
+.bg-board :focus-visible,
+.bg-board-2 :focus-visible,
+.bg-black :focus-visible {
+  outline-color: var(--color-mark);
+}
 
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Touch targets. The small text controls ("Edit", "Where to stay", "Best way here", a map pin) are 14 to 16px
+   high: fine for a mouse, a pinch for a thumb. On a touch screen each gets an invisible margin that counts as
+   part of it, so the target is at least 26px without anything on the page moving. The margin is kept under half
+   a line so two of them stacked on consecutive lines never swallow each other's middle. In the base layer, so a
+   control that is positioned some other way (absolute, sticky, sr-only) keeps its own rule. `.tap` is for the
+   icon buttons the selector can't recognise. */
+@layer base {
+  @media (pointer: coarse) {
+    :where(button, a, summary)[class*="hover:underline"],
+    .tap {
+      position: relative;
+    }
+    :where(button, a, summary)[class*="hover:underline"]::after,
+    .tap::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+    }
+    /* A bare tick box is 13 to 16px: give it a size a finger can find. */
+    input[type="checkbox"],
+    input[type="radio"] {
+      min-width: 1.25rem;
+      min-height: 1.25rem;
+    }
   }
 }
 

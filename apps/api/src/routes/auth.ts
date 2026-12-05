@@ -1,6 +1,7 @@
 import { devLoginBody, updateMeBody, type AuthToken } from "@trippr/contracts";
 import type { FastifyInstance } from "fastify";
 import type { AppContext } from "../app";
+import { DEMO_USER_ID } from "../demo";
 import { notFound } from "../errors";
 
 const slug = (s: string) =>
@@ -33,7 +34,7 @@ export function authRoutes(app: FastifyInstance, ctx: AppContext) {
   app.post("/auth/demo", async (): Promise<AuthToken> => {
     const tripId = config.DEMO_TRIP_ID;
     if (!tripId || !(await repos.trips.get(tripId))) throw notFound("Demo");
-    const id = "demo_viewer";
+    const id = DEMO_USER_ID;
     const user = await repos.users.upsert({ id, name: "Demo viewer" });
     const existing = await repos.access.tripRole(tripId, id);
     if (!existing?.role) await repos.trips.setMemberRole(tripId, id, "viewer");

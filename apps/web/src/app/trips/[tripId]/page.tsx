@@ -2,19 +2,21 @@
 
 import type { Invite, Member, Role, RouteSummary, RouteView, TripDetail } from "@trippr/contracts";
 import { hasRole } from "@trippr/contracts";
-import { shortDate } from "@trippr/rules";
+import { setOffDate, shortDate } from "@trippr/rules";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
-import { useMemo, useState, type ReactNode } from "react";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useMemo, useState, type ReactNode } from "react";
 import { roughCad } from "@/components/budget-panel";
+import { useConfirm } from "@/components/confirm";
 import { SaveOffline } from "@/components/save-offline";
+import { ScreenError } from "@/components/screen-error";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
 import { mapHome, mapStops } from "@/lib/geo/stops";
 import { NightMap, NightMapKey, type MapHome } from "@/components/night-map";
 import { Timeline } from "@/components/timeline";
 import { useToast } from "@/components/toast";
-import { ActionMenu, Button, ChecksBadge, ErrorNote, Input, Panel, Select, Spinner, Tag, type MenuAction } from "@/components/ui";
+import { ActionMenu, Button, ButtonLink, ChecksBadge, ErrorNote, Input, Panel, Select, Spinner, Tag, type MenuAction } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { keys, useCitySearch, useRoute, useTrip } from "@/lib/queries";
@@ -38,8 +40,8 @@ function RouteTags({ route }: { route: RouteSummary }) {
 /** A labelled number; the label sits above it on wide screens and beside it on phones. */
 function Cell({ label, children, testId }: { label: string; children: ReactNode; testId?: string }) {
   return (
-    <div className="flex items-baseline gap-1.5 sm:block">
-      <span className="text-[10px] uppercase tracking-[0.16em] text-ink-faint sm:hidden">{label}</span>
+    <div className="flex items-baseline gap-1.5 @[36rem]:block">
+      <span className="text-[10px] uppercase tracking-[0.16em] text-ink-faint @[36rem]:hidden">{label}</span>
       <span className="font-mono text-sm" data-testid={testId}>
         {children}
       </span>
@@ -61,6 +63,7 @@ function RouteRow({
 }) {
   const qc = useQueryClient();
   const toast = useToast();
+  const confirm = useConfirm();
   const tripId = trip.trip.id;
   const canEdit = hasRole(trip.role, "editor");
   const [editing, setEditing] = useState(false);
@@ -109,8 +112,14 @@ function RouteRow({
                 label: "Delete",
                 danger: true,
                 disabled: remove.isPending,
-                onSelect: () => {
-                  if (window.confirm(`Delete "${route.name}" and its stops? This can't be undone.`)) remove.mutate();
+                onSelect: async () => {
+                  const yes = await confirm({
+                    title: `Delete "${route.name}"?`,
+                    body: "Its stops, and the plans and tickets on them, go with it. This can't be undone.",
+                    confirmLabel: "Delete route",
+                    danger: true,
+                  });
+                  if (yes) remove.mutate();
                 },
               },
             ]
@@ -121,15 +130,18 @@ function RouteRow({
   return (
     <li
       data-testid="route-card"
-      className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2 px-4 py-3.5 hover:bg-paper/60 sm:grid-cols-[auto_minmax(0,1fr)_3.5rem_4.25rem_5rem_7.25rem_2rem] sm:items-center"
+      className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2 px-4 py-3.5 hover:bg-paper/60 @[36rem]:grid-cols-[auto_minmax(0,1fr)_3.5rem_4.25rem_5rem_7.25rem_2rem] @[36rem]:items-center"
     >
-      <input
-        type="checkbox"
-        aria-label={`Select ${route.name} to compare`}
-        checked={selected}
-        onChange={(e) => onSelect(e.target.checked)}
-        className="mt-1 h-4 w-4 accent-accent sm:mt-0"
-      />
+      {/* The label is the target: the box alone is 16px, with nothing beside it to tap instead. */}
+      <label className="-m-2 grid cursor-pointer place-items-center p-2">
+        <input
+          type="checkbox"
+          aria-label={`Select ${route.name} to compare`}
+          checked={selected}
+          onChange={(e) => onSelect(e.target.checked)}
+          className="mt-1 h-4 w-4 accent-accent @[36rem]:mt-0"
+        />
+      </label>
       <div className="min-w-0">
         {editing ? (
           <form
@@ -171,17 +183,17 @@ function RouteRow({
           </>
         )}
       </div>
-      <div className="col-start-3 row-start-1 sm:col-start-auto sm:row-start-auto sm:order-last">
+      <div className="col-start-3 row-start-1 @[36rem]:order-last @[36rem]:col-start-auto @[36rem]:row-start-auto">
         {actions.length ? (
           <ActionMenu label={`More actions for ${route.name}`} actions={actions} />
         ) : (
-          <Link href={routeHref(tripId, route.id)} className="text-xs font-medium text-sky hover:underline sm:sr-only">
+          <Link href={routeHref(tripId, route.id)} className="text-xs font-medium text-sky hover:underline @[36rem]:sr-only">
             Open
           </Link>
         )}
       </div>
-      {/* On phones these wrap under the name; on wide screens they become table columns. */}
-      <div className="col-span-3 flex flex-wrap items-center gap-x-4 gap-y-1 pl-7 sm:col-span-1 sm:contents sm:pl-0">
+      {/* In a narrow list these wrap under the name; in a wide one they become table columns. */}
+      <div className="col-span-3 flex flex-wrap items-center gap-x-4 gap-y-1 pl-7 @[36rem]:col-span-1 @[36rem]:contents @[36rem]:pl-0">
         <Cell label="Nights">{route.totalNights}</Cell>
         <Cell label="Home">{shortDate(route.returnDate)}</Cell>
         <Cell label="Per person, about" testId="route-per-person">
@@ -232,9 +244,9 @@ function CurrentRoute({ trip, route }: { trip: TripDetail; route: RouteSummary }
           </h2>
           <p className="mt-1 text-sm text-ink-soft">{route.cities.join(" → ") || "No stops yet"}</p>
         </div>
-        <Link href={href}>
-          <Button variant="primary">Open route</Button>
-        </Link>
+        <ButtonLink href={href} variant="primary">
+          Open route
+        </ButtonLink>
       </div>
       <div className="border-t-2 border-dashed border-line px-4 py-4 sm:px-5">
         {view.data ? <Timeline view={view.data} variant="inline" /> : <div className="h-9 animate-pulse rounded-md bg-paper-2" />}
@@ -361,6 +373,7 @@ function TravellersPanel({ trip }: { trip: TripDetail }) {
   const qc = useQueryClient();
   const router = useRouter();
   const toast = useToast();
+  const confirm = useConfirm();
   const { me } = useAuth();
   const tripId = trip.trip.id;
   const isOwner = trip.role === "owner";
@@ -421,11 +434,18 @@ function TravellersPanel({ trip }: { trip: TripDetail }) {
                   className="text-xs text-err hover:underline disabled:opacity-50"
                   disabled={remove.isPending}
                   aria-label={self ? "Leave this trip" : `Remove ${m.name}`}
-                  onClick={() => {
-                    const question = self
-                      ? `Leave ${trip.trip.name}? You'll need a new invite to come back.`
-                      : `Remove ${m.name} from ${trip.trip.name}?`;
-                    if (window.confirm(question)) remove.mutate(m.id);
+                  onClick={async () => {
+                    const yes = await confirm(
+                      self
+                        ? { title: `Leave ${trip.trip.name}?`, body: "You'll need a new invite to come back.", confirmLabel: "Leave the trip", danger: true }
+                        : {
+                            title: `Remove ${m.name} from ${trip.trip.name}?`,
+                            body: "They lose access straight away. Their votes and what they added stay.",
+                            confirmLabel: "Remove",
+                            danger: true,
+                          },
+                    );
+                    if (yes) remove.mutate(m.id);
                   }}
                 >
                   {self ? "Leave" : "Remove"}
@@ -522,11 +542,117 @@ function SetupCard({ tripId, isOwner }: { tripId: string; isOwner: boolean }) {
         <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
           {s.state === "done" && s.result ? `Set up by ${PLANNER_NAME[s.result.planner]}` : "Trip setup"}
         </h2>
-        <Link href={href} className="text-sm font-medium text-accent hover:underline">
+        <Link href={href} className="text-sm font-medium text-accent-text hover:underline">
           {s.state === "done" ? "See the plan" : s.state === "running" ? "Watch" : isOwner ? "Set it up" : "Open"}
         </Link>
       </div>
       <p className="mt-1.5 line-clamp-3 text-sm text-ink-soft">{text}</p>
+    </section>
+  );
+}
+
+/**
+ * Putting a trip away, and bringing it back. There is no deleting a trip: tickets, hotels and what everyone owes
+ * live in it. Archiving takes it off everyone's list of trips (and stops its reminders) with nothing lost.
+ */
+function useArchive(trip: TripDetail) {
+  const qc = useQueryClient();
+  const toast = useToast();
+  return useMutation({
+    mutationFn: (archived: boolean) => api(`/trips/${trip.trip.id}`, { method: "PATCH", body: { archived } }),
+    onSuccess: (_data, archived) => {
+      void qc.invalidateQueries({ queryKey: keys.trip(trip.trip.id) });
+      void qc.invalidateQueries({ queryKey: keys.trips });
+      toast(archived ? `${trip.trip.name} is archived. It's under Archived on My trips.` : `${trip.trip.name} is back on My trips.`, "ok");
+    },
+    onError: (e: unknown) => toast(e instanceof Error ? e.message : "That didn't save", "error"),
+  });
+}
+
+function ArchivedBanner({ trip }: { trip: TripDetail }) {
+  const archive = useArchive(trip);
+  if (!trip.trip.archivedAt) return null;
+  return (
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-mark/60 bg-mark/10 px-4 py-3 text-sm" data-testid="archived-banner" role="status">
+      <p className="min-w-0 flex-1">
+        <span className="font-semibold">This trip is archived.</span>{" "}
+        <span className="text-ink-soft">It's off everyone's list of trips and sends no reminders. Nothing was deleted.</span>
+      </p>
+      {trip.role === "owner" ? (
+        <Button size="sm" onClick={() => archive.mutate(false)} disabled={archive.isPending} data-testid="restore-trip">
+          Bring it back
+        </Button>
+      ) : null}
+    </div>
+  );
+}
+
+function ArchiveTrip({ trip }: { trip: TripDetail }) {
+  const archive = useArchive(trip);
+  const confirm = useConfirm();
+  if (trip.role !== "owner" || trip.trip.archivedAt) return null;
+  return (
+    <section className="rounded-2xl border border-line bg-card p-4 text-sm" aria-labelledby="archive-heading">
+      <h2 id="archive-heading" className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
+        Finished with this trip?
+      </h2>
+      <p className="mt-1.5 text-ink-soft">Archive it to take it off everyone's list of trips. Nothing is deleted, and you can bring it back.</p>
+      <Button
+        size="sm"
+        className="mt-3"
+        disabled={archive.isPending}
+        data-testid="archive-trip"
+        onClick={async () => {
+          const yes = await confirm({
+            title: `Archive ${trip.trip.name}?`,
+            body: "It leaves everyone's list of trips and stops sending reminders. Nothing is deleted: it stays under Archived on My trips, and an owner can bring it back.",
+            confirmLabel: "Archive trip",
+          });
+          if (yes) archive.mutate(true);
+        }}
+      >
+        Archive this trip
+      </Button>
+    </section>
+  );
+}
+
+/**
+ * Shown once to someone who has just joined from an invite link. They used to land on the trip's home page with no
+ * word about what they could now do or where to start; voting on the ideas is the first useful thing a friend does.
+ */
+function Welcome({ trip }: { trip: TripDetail }) {
+  const router = useRouter();
+  const params = useSearchParams();
+  if (params.get("welcome") !== "1") return null;
+  const base = `/trips/${trip.trip.id}`;
+  const current = trip.routes.find((r) => r.isCurrent) ?? trip.routes[0];
+  const can =
+    trip.role === "viewer"
+      ? "You can look around, vote on ideas and comment."
+      : "You can vote on ideas, comment, and change the plan: stops, nights, tickets and hotels.";
+  return (
+    <section className="rounded-2xl border border-ok/40 bg-ok/10 p-4" aria-labelledby="welcome-heading" data-testid="welcome-card">
+      <h2 id="welcome-heading" className="font-semibold">
+        You&apos;re in. Welcome to {trip.trip.name}
+      </h2>
+      <p className="mt-1 text-sm text-ink-soft">{can} A good place to start is saying what you&apos;d like to do.</p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <ButtonLink href={`${base}/swipe`} variant="primary" size="sm">
+          Swipe through the ideas
+        </ButtonLink>
+        {current ? (
+          <ButtonLink href={routeHref(trip.trip.id, current.id)} size="sm">
+            See the route
+          </ButtonLink>
+        ) : null}
+        <ButtonLink href="/guide" size="sm" variant="ghost">
+          How Trippr works
+        </ButtonLink>
+        <Button size="sm" variant="ghost" className="ml-auto" onClick={() => router.replace(base)}>
+          Got it
+        </Button>
+      </div>
     </section>
   );
 }
@@ -536,6 +662,8 @@ function TripHome({ tripId }: { tripId: string }) {
   const qc = useQueryClient();
   const router = useRouter();
   const [selected, setSelected] = useState<string[]>([]);
+  // The current route is on this page anyway (same request as the card below): its ticket out says when the trip really leaves.
+  const currentView = useRoute(trip.data?.routes.find((r) => r.isCurrent)?.id ?? "");
   const create = useMutation({
     mutationFn: () => api<RouteView>(`/trips/${tripId}/routes`, { method: "POST", body: { name: "New route" } }),
     onSuccess: (view) => {
@@ -545,7 +673,7 @@ function TripHome({ tripId }: { tripId: string }) {
   });
 
   if (trip.isPending) return <div className="mx-auto max-w-6xl px-4 py-8"><Spinner /></div>;
-  if (trip.error) return <div className="mx-auto max-w-6xl px-4 py-8"><ErrorNote error={trip.error} /></div>;
+  if (trip.error) return <ScreenError error={trip.error} what="trip" onRetry={() => void trip.refetch()} />;
   const t = trip.data;
   const current = t.routes.find((r) => r.isCurrent);
   const canEdit = hasRole(t.role, "editor");
@@ -558,7 +686,7 @@ function TripHome({ tripId }: { tripId: string }) {
         title={t.trip.name}
         meta={
           <>
-            <BoardStat label="Departs" value={shortDate(t.trip.startDate)} />
+            <BoardStat label="Departs" value={shortDate(setOffDate(t.trip.startDate, currentView.data?.stops[0]?.legs))} />
             {t.trip.homeCity ? <BoardStat label="From" value={t.trip.homeCity} /> : null}
             <BoardStat label="Routes" value={t.routes.length} />
             <BoardStat label="Group size" value={t.trip.travellers ?? 1} />
@@ -572,66 +700,75 @@ function TripHome({ tripId }: { tripId: string }) {
           ) : undefined
         }
       />
-      <main className="mx-auto grid max-w-6xl grid-cols-1 gap-5 px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_300px]">
-        <div className="min-w-0 space-y-5">
-          <SetupCard tripId={tripId} isOwner={t.role === "owner"} />
-          {current ? <CurrentRoute trip={t} route={current} /> : null}
+      {/* Two columns when the page itself is wide enough (the menu takes 255px of a laptop screen). */}
+      <div className="@container">
+        <main className="mx-auto grid max-w-6xl grid-cols-1 gap-5 px-4 py-5 sm:px-6 @[60rem]:grid-cols-[minmax(0,1fr)_300px]">
+          <div className="min-w-0 space-y-5">
+            <Suspense fallback={null}>
+              <Welcome trip={t} />
+            </Suspense>
+            <ArchivedBanner trip={t} />
+            <SetupCard tripId={tripId} isOwner={t.role === "owner"} />
+            {current ? <CurrentRoute trip={t} route={current} /> : null}
 
-          <section aria-labelledby="routes-heading" className="overflow-visible rounded-2xl border border-line bg-card">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3">
-              <div>
-                <h2 id="routes-heading" className="text-sm font-semibold">
-                  All routes
-                </h2>
-                <p className="text-xs text-ink-soft">Tick two to compare them side by side.</p>
+            {/* The list is its own container: its rows turn into a table when the list is wide enough, wherever it sits. */}
+            <section aria-labelledby="routes-heading" className="@container overflow-visible rounded-2xl border border-line bg-card">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3">
+                <div>
+                  <h2 id="routes-heading" className="text-sm font-semibold">
+                    All routes
+                  </h2>
+                  <p className="text-xs text-ink-soft">Tick two to compare them side by side.</p>
+                </div>
+                <Button
+                  size="sm"
+                  variant={compareReady ? "primary" : "secondary"}
+                  disabled={!compareReady}
+                  onClick={() => router.push(`/trips/${tripId}/compare?a=${selected[0]}&b=${selected[1]}`)}
+                >
+                  {compareReady ? "Compare selected" : `Compare (pick ${2 - selected.length} more)`}
+                </Button>
               </div>
-              <Button
-                size="sm"
-                variant={compareReady ? "primary" : "secondary"}
-                disabled={!compareReady}
-                onClick={() => router.push(`/trips/${tripId}/compare?a=${selected[0]}&b=${selected[1]}`)}
+              <div
+                className="hidden grid-cols-[auto_minmax(0,1fr)_3.5rem_4.25rem_5rem_7.25rem_2rem] gap-x-3 border-b border-line px-4 py-2 text-[10px] uppercase tracking-[0.16em] text-ink-faint @[36rem]:grid"
+                aria-hidden
               >
-                {compareReady ? "Compare selected" : `Compare (pick ${2 - selected.length} more)`}
-              </Button>
-            </div>
-            <div
-              className="hidden grid-cols-[auto_minmax(0,1fr)_3.5rem_4.25rem_5rem_7.25rem_2rem] gap-x-3 border-b border-line px-4 py-2 text-[10px] uppercase tracking-[0.16em] text-ink-faint sm:grid"
-              aria-hidden
-            >
-              <span className="w-4" />
-              <span>Route</span>
-              <span>Nights</span>
-              <span>Home</span>
-              <span>Per person</span>
-              <span>Checks</span>
-              <span />
-            </div>
-            <ul className="divide-y divide-line">
-              {t.routes.map((r) => (
-                <RouteRow
-                  key={`${r.id}-${r.version}`}
-                  route={r}
-                  trip={t}
-                  selected={selected.includes(r.id)}
-                  onSelect={(checked) =>
-                    setSelected((s) => (checked ? [...s.filter((x) => x !== r.id), r.id].slice(-2) : s.filter((x) => x !== r.id)))
-                  }
-                />
-              ))}
-            </ul>
-            {t.routes.length === 0 ? (
-              <p className="px-4 py-6 text-center text-sm text-ink-soft">
-                No routes yet.{canEdit ? " Start one with New route." : ""}
-              </p>
-            ) : null}
-          </section>
-        </div>
-        <aside className="space-y-4">
-          <TravellersPanel trip={t} />
-          <MorePages tripId={tripId} />
-          <SaveOffline tripId={tripId} currentRouteId={current?.id ?? null} />
-        </aside>
-      </main>
+                <span className="w-4" />
+                <span>Route</span>
+                <span>Nights</span>
+                <span>Home</span>
+                <span>Per person</span>
+                <span>Checks</span>
+                <span />
+              </div>
+              <ul className="divide-y divide-line">
+                {t.routes.map((r) => (
+                  <RouteRow
+                    key={`${r.id}-${r.version}`}
+                    route={r}
+                    trip={t}
+                    selected={selected.includes(r.id)}
+                    onSelect={(checked) =>
+                      setSelected((s) => (checked ? [...s.filter((x) => x !== r.id), r.id].slice(-2) : s.filter((x) => x !== r.id)))
+                    }
+                  />
+                ))}
+              </ul>
+              {t.routes.length === 0 ? (
+                <p className="px-4 py-6 text-center text-sm text-ink-soft">
+                  No routes yet.{canEdit ? " Start one with New route." : ""}
+                </p>
+              ) : null}
+            </section>
+          </div>
+          <aside className="space-y-4">
+            <TravellersPanel trip={t} />
+            <MorePages tripId={tripId} />
+            <SaveOffline tripId={tripId} currentRouteId={current?.id ?? null} />
+            <ArchiveTrip trip={t} />
+          </aside>
+        </main>
+      </div>
     </>
   );
 }

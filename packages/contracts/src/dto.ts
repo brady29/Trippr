@@ -54,6 +54,8 @@ export interface TripRef {
   homeLon?: number | null;
   /** How the group answered the budget question: an amount, flexible, or not sure yet. */
   budgetMode?: "set" | "flexible" | "unknown" | null;
+  /** When an owner put the trip away, if they did. An archived trip is kept whole; it is only off the list of trips. */
+  archivedAt?: string | null;
 }
 
 export interface TripListItem extends TripRef {

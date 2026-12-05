@@ -110,7 +110,7 @@ async function loadFixture(): Promise<GraphJSON> {
 export const graphKey = (tripId: string, scope: GraphScope, routeId: string | null, city: string | null) =>
   ["graph", tripId, scope, routeId, city] as const;
 
-export function useGraph(tripId: string, scope: GraphScope, routeId: string | null, city: string | null) {
+export function useGraph(tripId: string, scope: GraphScope, routeId: string | null, city: string | null, enabled = true) {
   const { status } = useAuth();
   const fixture = useFixtureMode();
   return useQuery({
@@ -122,7 +122,7 @@ export function useGraph(tripId: string, scope: GraphScope, routeId: string | nu
       if (scope === "city" && city) q.set("city", city);
       return api<GraphJSON>(`/trips/${encodeURIComponent(tripId)}/graph?${q.toString()}`);
     },
-    enabled: Boolean(tripId) && (fixture || status === "signedIn"),
+    enabled: enabled && Boolean(tripId) && (fixture || status === "signedIn"),
     staleTime: 30_000,
   });
 }

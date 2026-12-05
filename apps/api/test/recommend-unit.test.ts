@@ -369,7 +369,22 @@ describe("suggestForCity", () => {
   it("says when nothing is left", () => {
     const out = suggestForCity({ ...base, rows: [row("only", { planCount: 1 })], vectorOf: () => null });
     expect(out.picks).toEqual([]);
-    expect(noticeFor(out, { cityName: "Osaka", vectors: true })).toMatchObject({ code: "none_left" });
+    const notice = noticeFor(out, { cityName: "Osaka", vectors: true })!;
+    expect(notice.code).toBe("none_left");
+    expect(notice.message).toContain("already planned, voted on or talked about every place");
+  });
+
+  it("tells an empty city, and a filter that hides everything, from a list that is used up", () => {
+    // No places known for the city at all: nothing was ever going to be suggested.
+    const empty = suggestForCity({ ...base, rows: [], vectorOf: () => null });
+    expect(noticeFor(empty, { cityName: "Osaka", vectors: true })).toMatchObject({ code: "no_places" });
+    expect(noticeFor(empty, { cityName: "Osaka", vectors: true })!.message).toContain("no list of places for Osaka yet");
+    // Places are there, but the filter leaves none: say it is the filter.
+    const hidden = suggestForCity({ ...base, rows: [row("evening", { bestTime: "evening", indoor: false })], vectorOf: () => null, indoor: true });
+    expect(hidden.picks).toEqual([]);
+    const notice = noticeFor(hidden, { cityName: "Osaka", vectors: true })!;
+    expect(notice.code).toBe("none_left");
+    expect(notice.message).toContain("fits those two filters");
   });
 
   it("is repeatable", () => {

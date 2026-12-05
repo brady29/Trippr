@@ -49,6 +49,14 @@ export interface PlannedActivity {
 }
 
 /** A ticket as the rules see it; departAt and arriveAt are local ISO 8601 with an offset. */
+/** A station or airport a ticket uses: its name, the city it is in, and where that is. */
+export interface RulePlace {
+  name: string;
+  cityName?: string | null;
+  lat: number;
+  lon: number;
+}
+
 export interface RuleLeg {
   id: string;
   label?: string;
@@ -57,6 +65,9 @@ export interface RuleLeg {
   status?: string;
   /** The last day it can be cancelled for free (booked tickets). */
   freeCancelUntil?: string | null;
+  /** Where the ticket starts and ends, when known: lets a check spot a ticket left behind by a reorder. */
+  from?: RulePlace | null;
+  to?: RulePlace | null;
 }
 
 /** The minimum a rule needs to know about one stop, in route order. */
@@ -64,6 +75,9 @@ export interface RuleStop {
   id: string;
   nights: number;
   cityName: string;
+  /** Where the city is, when known. */
+  lat?: number | null;
+  lon?: number | null;
   countryIso: string;
   countryName: string;
   visaRule?: VisaRule | null;
@@ -111,6 +125,7 @@ export type CheckKind =
   | "visa-policy"
   | "event"
   | "leg-day"
+  | "leg-place"
   | "stay-dates"
   | "home-day"
   | "return-window";

@@ -10,7 +10,7 @@ import { DownIcon } from "@/components/icons";
 import { SemanticSearch } from "@/components/semantic-search";
 import { GroupTaste } from "@/components/group-taste";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
-import { Button, ErrorNote, Input, Select, Spinner, Tag } from "@/components/ui";
+import { Button, ButtonLink, ErrorNote, Input, Select, Spinner, Tag } from "@/components/ui";
 import { BEST_TIME_LABEL, PRICE_LABEL, durationMaxLabel } from "@/lib/enrichment";
 import { useActivityFacets, useActivityPages, useLookupPlace, useTrip, useTripActivities } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
@@ -84,6 +84,8 @@ function useDebounced<T>(value: T, ms: number): T {
 }
 
 const SCOPE_LABEL = { all: "Everything", mine: "Our ideas", catalogue: "From the catalogue" } as const;
+/** The "Where" choice that isn't one city: every city the current route stops in. */
+const ON_ROUTE = "@route";
 const TOP_PICKS = [
   ["", "Any rank"],
   ["10", "Top 10 in each city"],
@@ -145,10 +147,17 @@ function Library({ tripId }: { tripId: string }) {
   const [text, setText] = useState("");
   const q = useDebounced(text.trim(), 300);
 
+  // The library holds ideas for every city anyone has looked at, a hundred of them on a big trip. "On the route"
+  // narrows it to the cities the group is going to.
+  const currentRoute = trip.data?.routes.find((r) => r.isCurrent) ?? trip.data?.routes[0];
+  const onRoute = city === ON_ROUTE && Boolean(currentRoute);
+  const oneCity = city && city !== ON_ROUTE ? city : "";
+
   const filters = useMemo<ActivityPageQuery>(
     () => ({
       scope,
-      ...(city ? { city } : {}),
+      ...(oneCity ? { city: oneCity } : {}),
+      ...(onRoute && currentRoute ? { route: currentRoute.id } : {}),
       ...(tag ? { tag } : {}),
       ...(category ? { category } : {}),
       ...(source ? { source } : {}),
@@ -160,14 +169,14 @@ function Library({ tripId }: { tripId: string }) {
       ...(priceLevel ? { priceLevel: priceLevel as PriceLevel } : {}),
       ...(q ? { q } : {}),
     }),
-    [scope, city, tag, category, source, maxRank, fixedOnly, bestTime, indoor, durationMax, priceLevel, q],
+    [scope, oneCity, onRoute, currentRoute, tag, category, source, maxRank, fixedOnly, bestTime, indoor, durationMax, priceLevel, q],
   );
   const pages = useActivityPages(tripId, filters);
   const shown = useMemo(() => pages.data?.pages.flatMap((p) => p.items) ?? [], [pages.data]);
   const total = pages.data?.pages[0]?.total ?? 0;
 
   const f = facets.data;
-  const cityName = f?.cities.find((c) => c.code === city)?.name ?? city;
+  const cityName = f?.cities.find((c) => c.code === oneCity)?.name ?? oneCity;
   const canEdit = hasRole(trip.data?.role, "editor");
   const isOwner = trip.data?.role === "owner";
   const hasCatalogue = (f?.totals.catalogue ?? 0) > 0;
@@ -198,6 +207,7 @@ function Library({ tripId }: { tripId: string }) {
       <BoardHeader
         eyebrow={`${trip.data?.trip.name ?? "Trip"} · activity library`}
         title="Activities"
+        doc={["Activities", trip.data?.trip.name]}
         meta={
           <>
             <BoardStat label="Ideas" value={f?.totals.ideas ?? 0} />
@@ -212,11 +222,9 @@ function Library({ tripId }: { tripId: string }) {
             <Button size="sm" variant="board" onClick={() => setShowTaste((v) => !v)} aria-expanded={showTaste} data-testid="taste-toggle">
               {showTaste ? "Hide group taste" : "Group taste"}
             </Button>
-            <Link href={`/trips/${tripId}/swipe`}>
-              <Button size="sm" variant="board">
-                Trippr Taste
-              </Button>
-            </Link>
+            <ButtonLink href={`/trips/${tripId}/swipe`} size="sm" variant="board">
+              Trippr Taste
+            </ButtonLink>
           </>
         }
       />
@@ -239,6 +247,7 @@ function Library({ tripId }: { tripId: string }) {
             <FilterGroup label="Where">
               <Select value={city} onChange={(e) => setCity(e.target.value)} aria-label="Filter by city" className={full}>
                 <option value="">All cities</option>
+                {currentRoute ? <option value={ON_ROUTE}>Cities on the {currentRoute.name} route</option> : null}
                 {(f?.cities ?? []).map((c) => (
                   <option key={c.code} value={c.code}>
                     {c.name} ({c.count})
@@ -353,7 +362,7 @@ function Library({ tripId }: { tripId: string }) {
               </button>
             ) : null}
           </div>
-          <AddIdea canEdit={canEdit} tripId={tripId} city={city} cityName={cityName} />
+          <AddIdea canEdit={canEdit} tripId={tripId} city={oneCity} cityName={cityName} />
         </aside>
 
         <section className="min-w-0 space-y-3">
@@ -363,6 +372,11 @@ function Library({ tripId }: { tripId: string }) {
               <CityChip active={!city} onClick={() => setCity("")}>
                 All cities
               </CityChip>
+              {currentRoute ? (
+                <CityChip active={onRoute} onClick={() => setCity(onRoute ? "" : ON_ROUTE)}>
+                  On the route
+                </CityChip>
+              ) : null}
               {topCities.map((c) => (
                 <CityChip key={c.code} active={city === c.code} onClick={() => setCity(city === c.code ? "" : c.code)}>
                   {c.name} <span className="font-mono opacity-70">{c.count}</span>
@@ -371,14 +385,16 @@ function Library({ tripId }: { tripId: string }) {
             </div>
           ) : null}
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold">{city ? `In ${cityName}` : "Everywhere on the trip"}</h2>
+            <h2 className="text-sm font-semibold">
+              {onRoute && currentRoute ? `In the cities on the ${currentRoute.name} route` : oneCity ? `In ${cityName}` : "Everywhere on the trip"}
+            </h2>
             <span className="text-xs text-ink-faint" data-testid="result-count">
               {pages.isPending ? "" : `${shown.length} of ${total} shown`}
             </span>
           </div>
           <SemanticSearch
             tripId={tripId}
-            filters={{ city, tag, category }}
+            filters={{ city: oneCity, tag, category }}
             canEdit={canEdit}
             footerFor={(a) => <CatalogueFooter activity={a} facets={f} />}
           />

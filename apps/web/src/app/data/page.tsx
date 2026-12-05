@@ -1,6 +1,7 @@
 "use client";
 
 import type { CheckStatus, DataCheckView, DataLoadView, DataSourceView } from "@trippr/contracts";
+import { longDate } from "@trippr/rules";
 import Link from "next/link";
 import { DataMedia } from "@/components/data-media";
 import { DataRecommendations } from "@/components/data-recommendations";
@@ -197,10 +198,13 @@ export default function DataPage() {
       <BoardHeader
         eyebrow="Open data behind the activity catalogue"
         title="Data"
+        doc="Data sources"
         meta={
           load ? (
             <>
-              <BoardStat label="Last load" value={`${load.bundleDate} (${ago(load.loadedAt)})`} />
+              {/* Two dates, said apart: "2026-11-18 (today)" read as if the 18th were today. */}
+              <BoardStat label="Data from" value={/^\d{4}-\d{2}-\d{2}$/.test(load.bundleDate) ? longDate(load.bundleDate) : load.bundleDate} />
+              <BoardStat label="Loaded" value={ago(load.loadedAt)} />
               <BoardStat label="Catalogue places" value={(data.data?.totals.listed ?? 0).toLocaleString("en-CA")} />
               <BoardStat label="Cities" value={load.counts.cities} />
               <BoardStat label="Checks" value={load.checks.passed ? "passed" : "FAILED"} />

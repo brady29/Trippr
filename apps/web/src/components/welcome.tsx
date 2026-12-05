@@ -1,8 +1,25 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
+import { usePageTitle } from "@/lib/title";
 import { NightMap, NightMapKey, type MapStop } from "./night-map";
 import { Flaps } from "./shell";
+
+/** Below this width the page is one column, and the sign-in card moves up under the pitch. */
+const ONE_COLUMN = "(max-width: 1023px)";
+
+function useOneColumn() {
+  const [narrow, setNarrow] = useState(() => typeof window !== "undefined" && window.matchMedia(ONE_COLUMN).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(ONE_COLUMN);
+    const sync = () => setNarrow(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+  return narrow;
+}
 
 /** A sample trip for the welcome scene: Japan, Korea, China, then south to Bali. */
 const SAMPLE: MapStop[] = [
@@ -38,7 +55,7 @@ function DeparturesBoard() {
   const rows = [0, 1, 2].map((i) => DEPARTURES[(start + i) % DEPARTURES.length]!);
   return (
     <div className="rounded-xl border border-white/10 bg-black/40 p-3 backdrop-blur-sm" data-testid="departures-board">
-      <div className="mb-2 grid grid-cols-[4.6rem_minmax(0,1fr)_auto] gap-2 font-mono text-[9px] uppercase tracking-[0.2em] text-amber-soft/50">
+      <div className="mb-2 grid grid-cols-[4.6rem_minmax(0,1fr)_auto] gap-2 font-mono text-[9px] uppercase tracking-[0.2em] text-amber-soft/70">
         <span>Time</span>
         <span>Destination</span>
         <span>Status</span>
@@ -53,7 +70,7 @@ function DeparturesBoard() {
               <span className="block truncate text-[13px]">
                 <Flaps text={r.dest.padEnd(9, " ")} size="sm" />
               </span>
-              <span className="block truncate font-mono text-[9px] uppercase tracking-[0.16em] text-amber-soft/50">{r.via}</span>
+              <span className="block truncate font-mono text-[9px] uppercase tracking-[0.16em] text-amber-soft/70">{r.via}</span>
             </span>
             <span className={`flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] ${i === 0 ? "text-[#ff5a4d]" : "text-[#4cc38a]"}`}>
               <span className={`inline-block h-1.5 w-1.5 rounded-full ${i === 0 ? "blink bg-[#ff5a4d]" : "bg-[#4cc38a]"}`} />
@@ -127,8 +144,12 @@ const FEATURES = [
  * flight, a departures board, the sign-in card, and what Trippr does.
  */
 export function Welcome({ children }: { children: ReactNode }) {
+  usePageTitle("Plan the big trip together");
+  // One sign-in card, in one of two places: on a phone it comes straight after the pitch, so signing in is on the
+  // first screen instead of under the map and the board; on a laptop it sits over the bottom edge of the scene.
+  const narrow = useOneColumn();
   return (
-    <div className="pb-12">
+    <main className="pb-12">
       <section className="relative overflow-hidden bg-board text-amber-soft" aria-label="Trippr">
         <div className="pointer-events-none absolute inset-0 opacity-70" aria-hidden>
           {Array.from({ length: 28 }, (_, i) => (
@@ -154,6 +175,11 @@ export function Welcome({ children }: { children: ReactNode }) {
             <p className="max-w-md text-sm leading-relaxed text-amber-soft/80">
               One shared plan for the whole group: routes you can compare, ideas everyone swipes on, bookings, budgets, and checks for visa days and fixed-date events.
             </p>
+            {narrow ? (
+              <div className="max-w-md" data-testid="welcome-sign-in">
+                {children}
+              </div>
+            ) : null}
             <div className="hidden lg:block">
               <DeparturesBoard />
             </div>
@@ -167,12 +193,16 @@ export function Welcome({ children }: { children: ReactNode }) {
             <div className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-board to-transparent lg:hidden" />
           </div>
         </div>
-        <div className="mx-auto max-w-6xl px-4 pb-24 sm:px-6 lg:hidden">
+        <div className="mx-auto max-w-6xl px-4 pb-8 sm:px-6 lg:hidden">
           <DeparturesBoard />
         </div>
       </section>
 
-      <div className="relative z-10 mx-auto -mt-16 max-w-md px-4 lg:-mt-10">{children}</div>
+      {narrow ? null : (
+        <div className="relative z-10 mx-auto -mt-10 max-w-md px-4" data-testid="welcome-sign-in">
+          {children}
+        </div>
+      )}
 
       <section className="mx-auto mt-10 grid max-w-6xl gap-3 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4" aria-label="What Trippr does">
         {FEATURES.map((f, i) => (
@@ -183,6 +213,16 @@ export function Welcome({ children }: { children: ReactNode }) {
           </div>
         ))}
       </section>
-    </div>
+
+      <footer className="mx-auto mt-8 flex max-w-6xl flex-wrap items-center justify-center gap-x-5 gap-y-2 px-4 text-sm text-ink-soft sm:px-6">
+        <Link href="/guide" className="font-medium text-sky hover:underline">
+          How Trippr works
+        </Link>
+        <span aria-hidden>·</span>
+        <Link href="/data" className="font-medium text-sky hover:underline">
+          Where the places come from
+        </Link>
+      </footer>
+    </main>
   );
 }

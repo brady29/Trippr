@@ -136,6 +136,8 @@ export const patchTripBody = z.object({
   styleFlight: flightLevel.optional(),
   /** Where the group flies from, picked from the city list; null clears it. */
   homeCityCode: cityCode.nullable().optional(),
+  /** Put the trip away (true) or bring it back (false). Nothing is deleted: it leaves everyone's list of trips. */
+  archived: z.boolean().optional(),
 });
 
 export const createInviteBody = z.object({
@@ -280,8 +282,15 @@ export const pathQuery = z.object({
   from: cityCode,
   to: cityCode,
   by: z.enum(["hops", "minutes", "costCad"]).default("minutes"),
-  /** Only use rail links; answers "is there a train at all?". */
-  railOnly: z.coerce.boolean().default(false),
+  /**
+   * Only use rail links; answers "is there a train at all?". Read as the word it is: z.coerce.boolean() turns any
+   * non-empty text into true, so "railOnly=false" (what the page sends when the box is unticked) meant rail only,
+   * and every search from the page ignored flights.
+   */
+  railOnly: z
+    .enum(["true", "false", "1", "0"])
+    .default("false")
+    .transform((v) => v === "true" || v === "1"),
 });
 
 export type CreateTripBody = z.infer<typeof createTripBody>;

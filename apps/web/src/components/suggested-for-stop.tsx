@@ -62,7 +62,8 @@ export function SuggestedForStop({
     <section className="space-y-2 rounded-xl border border-line bg-card p-3" data-testid="suggestions" aria-label="Suggested for this stop">
       <div className="flex flex-wrap items-center gap-2">
         <h3 className="text-sm font-semibold">Suggested for this stop</h3>
-        <div className="ml-auto flex gap-1.5">
+        {/* With no places known for the city there is nothing for the filters to filter. */}
+        <div className={`ml-auto flex gap-1.5 ${data?.notice?.code === "no_places" ? "hidden" : ""}`}>
           <Select value={bestTime} onChange={(e) => setBestTime(e.target.value)} aria-label="Suggestions: time of day" className="h-8 text-xs">
             <option value="">Any time</option>
             {(["morning", "afternoon", "evening", "night"] as const).map((t) => (

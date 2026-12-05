@@ -87,7 +87,7 @@ export function suggestedTodos(input: { countries: readonly string[]; startDate:
     { title: "Travel insurance", scope: "each", daysBefore: 30 },
     { title: "Tell the bank and card company about the trip", scope: "each", daysBefore: 7 },
     { title: "eSIM or roaming plan for each country", scope: "each", daysBefore: 7 },
-    { title: "Save the trip for offline on your phone", scope: "each", daysBefore: 2, notes: "Trip overview → Offline. Then the itinerary, tickets and expenses open with no signal." },
+    { title: "Save the trip for offline on your phone", scope: "each", daysBefore: 2, notes: "On the trip's Home page, under Offline. Then the itinerary, tickets and expenses open with no signal." },
   ];
   if (input.countries.includes("CN")) {
     list.push(

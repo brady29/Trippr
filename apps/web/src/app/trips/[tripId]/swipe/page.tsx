@@ -17,6 +17,7 @@ import { useAuth } from "@/lib/auth";
 import { useDialogFocus } from "@/lib/focus";
 import { dragMedia, loadMedia, swipeMedia, useMedia } from "@/lib/media";
 import { usePlanToggle, useRoute, useTrip, useVote } from "@/lib/queries";
+import { usePageTitle } from "@/lib/title";
 
 type Dir = "yes" | "no" | "must" | "skip";
 interface Done {
@@ -29,7 +30,10 @@ interface Done {
 /** A card fills the whole screen. */
 const CARD = "absolute inset-0 overflow-hidden bg-board";
 /** Room at the bottom of a card for the vote buttons laid over it. */
-const UNDER = "pb-[calc(6.5rem+env(safe-area-inset-bottom))]";
+const UNDER = "pb-[calc(7.75rem+env(safe-area-inset-bottom))]";
+/** The word under a vote button: icons alone left people guessing what the star and the arrow do. */
+const CAPTION = "text-[10px] font-semibold uppercase tracking-[0.12em] text-white/90 [text-shadow:0_1px_2px_rgb(0_0_0/0.9)]";
+const VOTE = "pointer-events-none flex w-14 flex-col items-center gap-1";
 /** A round button laid over the card. */
 const ROUND = "pointer-events-auto grid shrink-0 place-items-center rounded-full backdrop-blur-sm transition disabled:cursor-not-allowed disabled:opacity-40";
 const ROUND_DARK = `${ROUND} bg-black/55 text-white ring-1 ring-white/25 hover:bg-black/70`;
@@ -460,7 +464,7 @@ function Deck({ tripId, route }: { tripId: string; route: RouteView | undefined 
     <div className="fixed inset-0 z-50 h-dvh select-none overflow-hidden overscroll-none bg-black text-white" data-testid="taste-screen">
       <h1 className="sr-only">Trippr Taste</h1>
       {/* The whole screen on a phone; a tall column in the middle of a wide one. */}
-      <section aria-label="Trippr Taste" className="relative mx-auto h-full w-full overflow-hidden sm:my-3 sm:h-[calc(100%-1.5rem)] sm:max-w-[30rem] sm:rounded-2xl">
+      <main aria-label="Trippr Taste" className="relative mx-auto h-full w-full overflow-hidden sm:my-3 sm:h-[calc(100%-1.5rem)] sm:max-w-[30rem] sm:rounded-2xl">
         <div ref={deckRef} className="absolute inset-0 touch-none bg-board" data-testid="swipe-deck">
           {error ? (
             <div className="absolute inset-x-5 top-20 rounded-2xl bg-card p-4 text-ink">
@@ -594,25 +598,57 @@ function Deck({ tripId, route }: { tripId: string; route: RouteView | undefined 
           <p className="mx-auto min-h-4 max-w-full truncate text-center text-[11px] text-white/85 [text-shadow:0_1px_2px_rgb(0_0_0/0.9)]" role="status" aria-live="polite" data-testid="swipe-status">
             {said}
           </p>
-          <div className="flex items-center justify-center gap-3" role="group" aria-label="Vote">
-            <button type="button" onClick={undo} disabled={!history.length} aria-label="Undo the last swipe" className={`${ROUND_DARK} h-11 w-11`}>
-              <UndoIcon />
-            </button>
-            <button type="button" onClick={() => fling("no")} disabled={!top} aria-label="No" className={`${ROUND} h-14 w-14 bg-white text-err shadow-lg hover:bg-white/90`}>
-              <ThumbDownIcon className="h-6 w-6" />
-            </button>
-            <button type="button" onClick={() => fling("must")} disabled={!top} aria-label={canPlan ? "Must do: yes, and plan it" : "Must do"} className={`${ROUND_DARK} h-12 w-12`}>
-              <StarIcon className="h-6 w-6 text-mark" />
-            </button>
-            <button type="button" onClick={() => fling("yes")} disabled={!top} aria-label="Yes" className={`${ROUND} h-14 w-14 bg-accent text-on-accent shadow-lg hover:bg-accent-hover`}>
-              <ThumbUpIcon className="h-6 w-6" />
-            </button>
-            <button type="button" onClick={() => fling("skip")} disabled={!top} aria-label="Skip for now" className={`${ROUND_DARK} h-11 w-11`}>
-              <DownIcon />
-            </button>
+          <div className="flex items-end justify-center gap-1.5" role="group" aria-label="Vote">
+            <span className={VOTE}>
+              <button type="button" onClick={undo} disabled={!history.length} aria-label="Undo the last swipe" title="Undo (U)" className={`${ROUND_DARK} h-11 w-11`}>
+                <UndoIcon />
+              </button>
+              <span className={CAPTION} aria-hidden>
+                Undo
+              </span>
+            </span>
+            <span className={VOTE}>
+              <button type="button" onClick={() => fling("no")} disabled={!top} aria-label="No" title="No (left arrow)" className={`${ROUND} h-14 w-14 bg-white text-err shadow-lg hover:bg-white/90`}>
+                <ThumbDownIcon className="h-6 w-6" />
+              </button>
+              <span className={CAPTION} aria-hidden>
+                No
+              </span>
+            </span>
+            <span className={VOTE}>
+              <button
+                type="button"
+                onClick={() => fling("must")}
+                disabled={!top}
+                aria-label={canPlan ? "Must do: yes, and plan it" : "Must do"}
+                title={canPlan ? "Must do: a yes that also plans it (M)" : "Must do (M)"}
+                className={`${ROUND_DARK} h-12 w-12`}
+              >
+                <StarIcon className="h-6 w-6 text-mark" />
+              </button>
+              <span className={CAPTION} aria-hidden>
+                Must do
+              </span>
+            </span>
+            <span className={VOTE}>
+              <button type="button" onClick={() => fling("yes")} disabled={!top} aria-label="Yes" title="Yes (right arrow)" className={`${ROUND} h-14 w-14 bg-accent text-on-accent shadow-lg hover:bg-accent-hover`}>
+                <ThumbUpIcon className="h-6 w-6" />
+              </button>
+              <span className={CAPTION} aria-hidden>
+                Yes
+              </span>
+            </span>
+            <span className={VOTE}>
+              <button type="button" onClick={() => fling("skip")} disabled={!top} aria-label="Skip for now" title="Skip for now (S)" className={`${ROUND_DARK} h-11 w-11`}>
+                <DownIcon />
+              </button>
+              <span className={CAPTION} aria-hidden>
+                Later
+              </span>
+            </span>
           </div>
         </div>
-      </section>
+      </main>
       {sheet ? <TasteSheet tripId={tripId} onClose={() => setSheet(false)} /> : null}
     </div>,
     document.body,
@@ -621,6 +657,7 @@ function Deck({ tripId, route }: { tripId: string; route: RouteView | undefined 
 
 function SwipeScreen({ tripId }: { tripId: string }) {
   const trip = useTrip(tripId);
+  usePageTitle("Trippr Taste", trip.data?.trip.name);
   const routeId = trip.data?.routes.find((r) => r.isCurrent)?.id ?? trip.data?.routes[0]?.id ?? "";
   const route = useRoute(routeId);
   if (trip.error) {

@@ -83,7 +83,8 @@ test("Next to book puts the flight home first, and 'Did you book it?' opens the 
 
   // "I booked it" on the flight home opens the ticket form in Getting home.
   await first.getByRole("button", { name: "I booked it" }).click();
-  await expect(page.getByTestId("home-card").getByRole("button", { name: "Add leg", exact: true })).toBeVisible();
+  // The form is open: its own button ("Add ticket"), not the "Add a ticket" link that opens it.
+  await expect(page.getByTestId("home-card").getByRole("button", { name: "Add ticket", exact: true })).toBeVisible();
 });
 
 test("a booked flight home fixes the home date: the last stop has to trade", async ({ page, request }) => {

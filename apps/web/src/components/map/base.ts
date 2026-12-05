@@ -7,6 +7,41 @@
 import maplibregl, { type LngLatLike } from "maplibre-gl";
 
 export const MAP_STYLE = process.env.NEXT_PUBLIC_MAP_STYLE ?? "https://tiles.openfreemap.org/styles/positron";
+/**
+ * The basemap at night: a pale map in a dark page was the brightest thing on the screen. A deployment that sets
+ * its own day style and no night one keeps its style at night.
+ */
+export const MAP_STYLE_NIGHT =
+  process.env.NEXT_PUBLIC_MAP_STYLE_NIGHT ?? (process.env.NEXT_PUBLIC_MAP_STYLE ? MAP_STYLE : "https://tiles.openfreemap.org/styles/dark");
+
+export const mapStyle = (night: boolean) => (night ? MAP_STYLE_NIGHT : MAP_STYLE);
+
+/** A theme colour as the page has it now, so a line on the map is the colour of its key beside the map. */
+const token = (name: string, fallback: string) =>
+  (typeof document === "undefined" ? "" : getComputedStyle(document.documentElement).getPropertyValue(name).trim()) || fallback;
+
+/** What is drawn over the basemap, for a pale map and a dark one. */
+export interface MapInk {
+  rail: string;
+  flight: string;
+  other: string;
+  /** Text drawn on the map, and the edge that keeps it readable over anything. */
+  label: string;
+  halo: string;
+  /** The ring round whatever is selected. */
+  selected: string;
+}
+
+export function mapInk(night: boolean): MapInk {
+  return {
+    rail: token("--color-rail", night ? "#4cc38a" : "#1f7a4d"),
+    flight: token("--color-sky", night ? "#7aa2f7" : "#2a5aab"),
+    other: night ? "#d6b46a" : "#8a6d3b",
+    label: night ? "#f1f2f4" : "#15171a",
+    halo: night ? "#0f1012" : "#ffffff",
+    selected: night ? "#f1f2f4" : "#1b1c1f",
+  };
+}
 
 /** A font the OpenFreeMap glyph server has; a missing font fails the source's tiles. */
 export const MAP_FONT = ["Noto Sans Regular"];
@@ -23,10 +58,10 @@ export function webglAvailable(): boolean {
 }
 
 /** A map over East Asia with zoom buttons; scroll-zoom needs ctrl/cmd so the page still scrolls. */
-export function createMap(container: HTMLElement, opts: { center?: [number, number]; zoom?: number } = {}): maplibregl.Map {
+export function createMap(container: HTMLElement, opts: { center?: [number, number]; zoom?: number; night?: boolean } = {}): maplibregl.Map {
   const m = new maplibregl.Map({
     container,
-    style: MAP_STYLE,
+    style: mapStyle(opts.night ?? false),
     center: opts.center ?? [112, 18],
     zoom: opts.zoom ?? 2.4,
     attributionControl: { compact: true },
@@ -39,7 +74,8 @@ export function createMap(container: HTMLElement, opts: { center?: [number, numb
 export const EMPTY: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
 
 /** Adds the "route" source and its rail, flight and other line layers. */
-export function addRouteLayers(m: maplibregl.Map, source = "route") {
+export function addRouteLayers(m: maplibregl.Map, source = "route", night = false) {
+  const ink = mapInk(night);
   m.addSource(source, { type: "geojson", data: EMPTY });
   m.addLayer({
     id: `${source}-rail`,
@@ -47,7 +83,7 @@ export function addRouteLayers(m: maplibregl.Map, source = "route") {
     source,
     filter: ["==", ["get", "kind"], "rail"],
     layout: { "line-cap": "round", "line-join": "round" },
-    paint: { "line-color": "#1f7a4d", "line-width": 3.5 },
+    paint: { "line-color": ink.rail, "line-width": 3.5 },
   });
   m.addLayer({
     id: `${source}-flight`,
@@ -55,7 +91,7 @@ export function addRouteLayers(m: maplibregl.Map, source = "route") {
     source,
     filter: ["==", ["get", "kind"], "flight"],
     layout: { "line-cap": "butt" },
-    paint: { "line-color": "#2c5fb3", "line-width": 2.25, "line-dasharray": [3, 2] },
+    paint: { "line-color": ink.flight, "line-width": 2.25, "line-dasharray": [3, 2] },
   });
   m.addLayer({
     id: `${source}-other`,
@@ -63,7 +99,7 @@ export function addRouteLayers(m: maplibregl.Map, source = "route") {
     source,
     filter: ["==", ["get", "kind"], "other"],
     layout: { "line-cap": "round" },
-    paint: { "line-color": "#8a6d3b", "line-width": 2.5, "line-dasharray": [0.4, 1.6] },
+    paint: { "line-color": ink.other, "line-width": 2.5, "line-dasharray": [0.4, 1.6] },
   });
 }
 
@@ -87,7 +123,7 @@ export function stopMarker(
 }
 
 /** Frames the points; a single point gets a sensible zoom instead of the max. */
-export function fitTo(m: maplibregl.Map, points: [number, number][], opts: { padding?: number; maxZoom?: number } = {}) {
+export function fitTo(m: maplibregl.Map, points: [number, number][], opts: { padding?: number | maplibregl.PaddingOptions; maxZoom?: number } = {}) {
   if (!points.length) return;
   const duration = reducedMotion() ? 0 : 600;
   if (points.length === 1) {

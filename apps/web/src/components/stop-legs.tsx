@@ -5,17 +5,20 @@ import type { TravelMode } from "@trippr/rules";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useId, useState, type ComponentProps, type ReactNode } from "react";
 import { api } from "@/lib/api";
-import { hubCode, hubKindFor } from "@/lib/hubs";
+import { hubCode, hubKindFor, likelyHub } from "@/lib/hubs";
 import {
   defaultOffset,
+  deviceZone,
   formatLegTime,
   joinDateTime,
-  OFFSET_CHOICES,
+  offsetForZone,
   splitDateTime,
   useHubSearch,
   useLegPrivate,
   useRouteWrite,
+  UTC_OFFSETS,
 } from "@/lib/explorer";
+import { useConfirm } from "./confirm";
 import { ModeIcon, PlusIcon, XIcon } from "./icons";
 import { FlightPricePanel } from "./flight-prices";
 import { MapsLink } from "./maps-link";
@@ -30,6 +33,8 @@ const MODE_LABEL: Record<LegMode, string> = {
   boat: "Boat",
   maglev: "Maglev",
 };
+// On a ticket, "Idea" read as an activity idea: it means nothing is booked yet.
+const STATUS_LABEL: Record<LegStatus, string> = { idea: "Not booked", held: "On hold", booked: "Booked" };
 const STATUS_STYLE: Record<LegStatus, string> = {
   idea: "border border-dashed border-ink-faint text-ink-soft",
   held: "bg-warn/15 text-warn",
@@ -61,7 +66,7 @@ function HubPicker({
         id={id}
         role="combobox"
         aria-expanded={open}
-        value={open ? q : value ? `${value.name} (${hubCode(value)})` : ""}
+        value={open ? q : value ? (hubCode(value) === value.name ? value.name : `${value.name} (${hubCode(value)})`) : ""}
         placeholder={kind === "airport" ? "Airport name or code" : "Station or airport"}
         onFocus={() => {
           setQ("");
@@ -98,45 +103,93 @@ function HubPicker({
   );
 }
 
-function DateTimeField({ label, value, onChange, cityCode }: { label: string; value?: string | null; onChange: (v: string | null) => void; cityCode?: string }) {
+/** An input sized by its row rather than filling it (the shared Input is always full width). */
+const FIELD = "h-10 min-w-0 rounded-lg border border-line bg-card px-3 text-sm text-ink placeholder:text-ink-faint focus:border-ink-soft focus:outline-none";
+
+/**
+ * A local date and time with its UTC offset. The date starts on the day the plan expects (so nobody pages a
+ * calendar forward from today to next May), and the offset follows the place's own time zone on that date,
+ * daylight saving included, until someone sets it by hand. Nothing is saved until a time is typed.
+ */
+function DateTimeField({
+  label,
+  value,
+  onChange,
+  tz,
+  cityCode,
+  defaultDate,
+}: {
+  label: string;
+  value?: string | null;
+  onChange: (v: string | null) => void;
+  /** The place's IANA zone, when known. */
+  tz?: string | null;
+  cityCode?: string;
+  /** The day to start on when the ticket has no time yet. */
+  defaultDate?: string;
+}) {
   const id = useId();
   const split = splitDateTime(value);
-  const [local, setLocal] = useState(split.local);
-  const [offset, setOffset] = useState(split.offset ?? defaultOffset(cityCode));
+  const [date, setDate] = useState(split.local ? split.local.slice(0, 10) : (defaultDate ?? ""));
+  const [time, setTime] = useState(split.local ? split.local.slice(11, 16) : "");
+  const guess = (d: string, t: string) => offsetForZone(tz, d || defaultDate, t) ?? defaultOffset(cityCode);
+  const [byHand, setByHand] = useState(Boolean(split.offset));
+  const [offset, setOffset] = useState(split.offset ?? guess(date, time));
+  const emit = (d: string, t: string, o: string) => onChange(d && t ? joinDateTime(`${d}T${t}`, o) : null);
+  // A different station (another city, another zone) moves the offset with it, unless it was set by hand.
   useEffect(() => {
-    if (!split.offset) setOffset(defaultOffset(cityCode));
-  }, [cityCode, split.offset]);
+    if (byHand) return;
+    const next = offsetForZone(tz, date || defaultDate, time) ?? defaultOffset(cityCode);
+    if (next !== offset) {
+      setOffset(next);
+      emit(date, time, next);
+    }
+    // Only the place changing should re-run this; date and time changes are handled where they happen.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tz, cityCode]);
+  const change = (d: string, t: string) => {
+    const o = byHand ? offset : guess(d, t);
+    setDate(d);
+    setTime(t);
+    setOffset(o);
+    emit(d, t, o);
+  };
   return (
-    <div>
-      <Label htmlFor={id}>{label}</Label>
-      <div className="flex gap-1.5">
-        <Input
-          id={id}
-          type="datetime-local"
-          value={local}
-          onChange={(e) => {
-            setLocal(e.target.value);
-            onChange(joinDateTime(e.target.value, offset));
-          }}
-        />
+    <fieldset>
+      <legend className="mb-1 block text-xs font-medium uppercase tracking-wide text-ink-soft">{label}</legend>
+      <div className="flex flex-wrap gap-1.5">
+        <input id={id} type="date" aria-label={`${label}: date`} value={date} onChange={(e) => change(e.target.value, time)} className={`${FIELD} min-w-[8.75rem] flex-1`} />
+        <input type="time" aria-label={`${label}: time`} value={time} onChange={(e) => change(date, e.target.value)} className={`${FIELD} w-[7rem] flex-none`} />
         <Select
-          aria-label={`${label} UTC offset`}
+          aria-label={`${label}: UTC offset`}
+          title="The time zone's offset from UTC. It follows the place and the date; change it only if it's wrong."
           value={offset}
           onChange={(e) => {
+            setByHand(true);
             setOffset(e.target.value);
-            onChange(joinDateTime(local, e.target.value));
+            emit(date, time, e.target.value);
           }}
-          className="w-[5.5rem]"
+          className="w-[7.75rem] flex-none"
         >
-          {[...new Set([offset, ...OFFSET_CHOICES])].map((o) => (
+          {[...new Set([offset, ...UTC_OFFSETS])].sort((a, b) => Number(a.replace(":", ".").replace("+", "")) - Number(b.replace(":", ".").replace("+", ""))).map((o) => (
             <option key={o} value={o}>
-              {o}
+              UTC{o}
             </option>
           ))}
         </Select>
       </div>
-    </div>
+      {date && !time ? <p className="mt-1 text-[11px] text-ink-faint">Add a time to save it.</p> : null}
+    </fieldset>
   );
+}
+
+/** The likely station or airport in a city for this way of travelling, to start the form with. */
+function useLikelyHub(cityCode: string | undefined, mode: LegMode, enabled: boolean): Hub | null {
+  const search = useHubSearch("", cityCode, hubKindFor(mode), enabled && Boolean(cityCode));
+  if (!enabled || !cityCode || !search.data) return null;
+  // Its own stations and airports first; ones that merely serve the city (a neighbour's airport) only if it has none.
+  const own = search.data.filter((h) => h.cityCode === cityCode);
+  return likelyHub(own.length ? own : search.data, mode) ?? null;
 }
 
 function LegForm({
@@ -145,6 +198,9 @@ function LegForm({
   defaultMode,
   toCityCode,
   prevCityCode,
+  toTz,
+  prevTz,
+  defaultDate,
   canSeePrivate,
   pending,
   onSave,
@@ -157,6 +213,11 @@ function LegForm({
   /** Where the ticket goes: the stop's city, or home. Used to suggest hubs and time zones. */
   toCityCode?: string;
   prevCityCode?: string;
+  /** The time zones at each end, when known. */
+  toTz?: string | null;
+  prevTz?: string | null;
+  /** The day the plan expects this ticket on (the stop's arrival day, or the day you leave for home). */
+  defaultDate?: string;
   canSeePrivate: boolean;
   pending: boolean;
   onSave: (body: {
@@ -175,8 +236,13 @@ function LegForm({
   onCancel: () => void;
 }) {
   const [mode, setMode] = useState<LegMode>(initial?.mode ?? defaultMode);
-  const [from, setFrom] = useState<Hub | null>(initial?.from ?? null);
-  const [to, setTo] = useState<Hub | null>(initial?.to ?? null);
+  // A new ticket starts with the likely station or airport at each end; picking one by hand keeps that choice.
+  const [pickedFrom, setFrom] = useState<Hub | null | undefined>(initial?.from);
+  const [pickedTo, setTo] = useState<Hub | null | undefined>(initial?.to);
+  const likelyFrom = useLikelyHub(prevCityCode, mode, !initial && pickedFrom === undefined);
+  const likelyTo = useLikelyHub(toCityCode, mode, !initial && pickedTo === undefined);
+  const from = pickedFrom === undefined ? likelyFrom : pickedFrom;
+  const to = pickedTo === undefined ? likelyTo : pickedTo;
   const [operator, setOperator] = useState(initial?.operator ?? "");
   const [number, setNumber] = useState(initial?.number ?? "");
   const [departAt, setDepartAt] = useState<string | null>(initial?.departAt ?? null);
@@ -234,22 +300,36 @@ function LegForm({
         </div>
         <div>
           <Label htmlFor={`leg-price-${formId}`}>Price per person</Label>
-          <Input id={`leg-price-${formId}`} type="number" min={0} value={price} onChange={(e) => setPrice(e.target.value)} placeholder="CAD" />
+          <Input id={`leg-price-${formId}`} type="number" inputMode="decimal" min={0} step="any" value={price} onChange={(e) => setPrice(e.target.value)} placeholder="CAD" />
         </div>
         <div>
           <Label htmlFor={`leg-status-${formId}`}>Status</Label>
           <Select id={`leg-status-${formId}`} value={status} onChange={(e) => setStatus(e.target.value as LegStatus)} className="w-full">
             {LEG_STATUSES.map((s) => (
               <option key={s} value={s}>
-                {s}
+                {STATUS_LABEL[s]}
               </option>
             ))}
           </Select>
         </div>
       </div>
-      <div className="grid gap-2 sm:grid-cols-2">
-        <DateTimeField label="Departs (local time)" value={departAt} onChange={setDepartAt} cityCode={from?.cityCode ?? prevCityCode} />
-        <DateTimeField label="Arrives (local time)" value={arriveAt} onChange={setArriveAt} cityCode={to?.cityCode ?? toCityCode} />
+      <div className="grid gap-2.5">
+        <DateTimeField
+          label="Departs (local time)"
+          value={departAt}
+          onChange={setDepartAt}
+          tz={!from || from.cityCode === prevCityCode ? prevTz : null}
+          cityCode={from?.cityCode ?? prevCityCode}
+          defaultDate={defaultDate}
+        />
+        <DateTimeField
+          label="Arrives (local time)"
+          value={arriveAt}
+          onChange={setArriveAt}
+          tz={!to || to.cityCode === toCityCode ? toTz : null}
+          cityCode={to?.cityCode ?? toCityCode}
+          defaultDate={defaultDate}
+        />
       </div>
       {status === "booked" ? (
         <div className="sm:w-1/2">
@@ -271,7 +351,7 @@ function LegForm({
       ) : null}
       <div className="flex gap-2">
         <Button type="submit" size="sm" variant="primary" disabled={pending || !from || !to}>
-          {initial ? "Save leg" : "Add leg"}
+          {initial ? "Save ticket" : "Add ticket"}
         </Button>
         <Button size="sm" variant="ghost" onClick={onCancel}>
           Cancel
@@ -289,6 +369,9 @@ function LegList({
   defaultMode,
   toCityCode,
   prevCityCode,
+  toTz,
+  prevTz,
+  defaultDate,
   canEdit,
   pricesOn,
   lead,
@@ -304,6 +387,9 @@ function LegList({
   defaultMode: LegMode;
   toCityCode?: string;
   prevCityCode?: string;
+  toTz?: string | null;
+  prevTz?: string | null;
+  defaultDate?: string;
   canEdit: boolean;
   pricesOn: boolean;
   lead: ReactNode;
@@ -312,10 +398,11 @@ function LegList({
   /** Changes when something outside asks for the new-leg form ("Did you book it?"). */
   openNew?: number;
   onAdd: (body: Parameters<ComponentProps<typeof LegForm>["onSave"]>[0], done: () => void) => void;
-  /** Extra quick actions under "Add leg"; given a way to open the new-leg form. */
+  /** Extra quick actions under "Add a ticket"; given a way to open the new-ticket form. */
   extra?: (openForm: () => void) => ReactNode;
 }) {
   const write = useRouteWrite(routeId);
+  const confirm = useConfirm();
   const [editing, setEditing] = useState<string | "new" | null>(null);
   const [pricesFor, setPricesFor] = useState<string | null>(null);
   useEffect(() => {
@@ -329,8 +416,8 @@ function LegList({
         {lead}
         {canEdit && editing === null ? (
           <div className="flex shrink-0 flex-col items-end gap-1">
-            <button onClick={() => setEditing("new")} className="inline-flex items-center gap-1 text-xs font-medium text-sky hover:underline">
-              <PlusIcon className="h-3.5 w-3.5" /> Add leg
+            <button onClick={() => setEditing("new")} className="inline-flex min-h-6 items-center gap-1 text-xs font-medium text-sky hover:underline" data-testid="add-leg">
+              <PlusIcon className="h-3.5 w-3.5" /> Add a ticket
             </button>
             {extraNode}
           </div>
@@ -347,6 +434,9 @@ function LegList({
                 defaultMode={defaultMode}
                 toCityCode={toCityCode}
                 prevCityCode={prevCityCode}
+                toTz={toTz}
+                prevTz={prevTz}
+                defaultDate={defaultDate}
                 canSeePrivate={canEdit}
                 pending={write.isPending}
                 onCancel={() => setEditing(null)}
@@ -371,7 +461,7 @@ function LegList({
                   {leg.priceSource ? "~" : ""}${leg.priceCad}
                 </span>
               ) : null}
-              <span className={`rounded-full px-1.5 py-px text-[10px] font-semibold uppercase tracking-wide ${STATUS_STYLE[leg.status]}`}>{leg.status}</span>
+              <span className={`rounded-full px-1.5 py-px text-[10px] font-semibold uppercase tracking-wide ${STATUS_STYLE[leg.status]}`}>{STATUS_LABEL[leg.status]}</span>
               {pricesOn && leg.mode === "flight" && leg.from.kind === "airport" && leg.to.kind === "airport" ? (
                 <button
                   onClick={() => setPricesFor(pricesFor === leg.id ? null : leg.id)}
@@ -384,17 +474,21 @@ function LegList({
               ) : null}
               {canEdit ? (
                 <span className="ml-auto flex items-center gap-2">
-                  <button onClick={() => setEditing(leg.id)} className="text-sky hover:underline" aria-label={`Edit leg ${hubCode(leg.from)} to ${hubCode(leg.to)}`}>
+                  <button onClick={() => setEditing(leg.id)} className="text-sky hover:underline" aria-label={`Edit the ticket ${hubCode(leg.from)} to ${hubCode(leg.to)}`}>
                     Edit
                   </button>
                   <button
-                    onClick={() => {
-                      if (window.confirm(`Remove the ${MODE_LABEL[leg.mode].toLowerCase()} ${hubCode(leg.from)} → ${hubCode(leg.to)}?`)) {
-                        write.mutate({ kind: "deleteLeg", legId: leg.id });
-                      }
+                    onClick={async () => {
+                      const yes = await confirm({
+                        title: `Remove the ${MODE_LABEL[leg.mode].toLowerCase()} ${leg.from.name} → ${leg.to.name}?`,
+                        body: leg.status === "booked" ? "It's marked as booked. Removing it here doesn't cancel anything with the operator." : undefined,
+                        confirmLabel: "Remove ticket",
+                        danger: true,
+                      });
+                      if (yes) write.mutate({ kind: "deleteLeg", legId: leg.id });
                     }}
-                    className="text-ink-faint hover:text-err"
-                    aria-label={`Remove leg ${hubCode(leg.from)} to ${hubCode(leg.to)}`}
+                    className="tap -m-1 rounded p-1 text-ink-faint hover:bg-err/10 hover:text-err"
+                    aria-label={`Remove the ticket ${hubCode(leg.from)} to ${hubCode(leg.to)}`}
                   >
                     <XIcon className="h-3.5 w-3.5" />
                   </button>
@@ -411,6 +505,9 @@ function LegList({
           defaultMode={defaultMode}
           toCityCode={toCityCode}
           prevCityCode={prevCityCode}
+          toTz={toTz}
+          prevTz={prevTz}
+          defaultDate={defaultDate}
           canSeePrivate={canEdit}
           pending={write.isPending}
           onCancel={() => setEditing(null)}
@@ -428,6 +525,7 @@ export function StopLegs({
   routeId,
   stop,
   prevCityCode,
+  prevTz,
   canEdit,
   pricesOn = false,
   lead,
@@ -436,6 +534,8 @@ export function StopLegs({
   routeId: string;
   stop: StopView;
   prevCityCode?: string;
+  /** The time zone of where the ticket leaves from; without a stop before, that's home (this device's zone). */
+  prevTz?: string | null;
   canEdit: boolean;
   /** Flight price tracking is on: flights between airports get a "Prices" button. */
   pricesOn?: boolean;
@@ -452,6 +552,9 @@ export function StopLegs({
       defaultMode={stop.arriveMode as LegMode}
       toCityCode={stop.city.code}
       prevCityCode={prevCityCode}
+      toTz={stop.city.tz}
+      prevTz={prevCityCode ? prevTz : deviceZone()}
+      defaultDate={stop.arrive}
       canEdit={canEdit}
       pricesOn={pricesOn}
       lead={lead ?? sectionLabel("Getting here")}
@@ -552,6 +655,8 @@ export function HomeLegs({
   routeId,
   legs,
   lastCityCode,
+  lastTz,
+  leaveDate,
   homeCityCode,
   travellers = 1,
   canEdit,
@@ -561,6 +666,9 @@ export function HomeLegs({
   routeId: string;
   legs: Leg[];
   lastCityCode?: string;
+  /** The last stop's time zone and the day the plan leaves it. */
+  lastTz?: string | null;
+  leaveDate?: string;
   homeCityCode?: string | null;
   travellers?: number;
   canEdit: boolean;
@@ -577,6 +685,9 @@ export function HomeLegs({
       defaultMode="flight"
       toCityCode={homeCityCode ?? undefined}
       prevCityCode={lastCityCode}
+      toTz={deviceZone()}
+      prevTz={lastTz}
+      defaultDate={leaveDate}
       canEdit={canEdit}
       pricesOn={pricesOn}
       lead={sectionLabel("Getting home")}

@@ -102,3 +102,36 @@ describe("GET /climate", () => {
     expect((await client(h.app).get("/climate?cities=TYO")).status).toBe(401);
   });
 });
+
+describe("GET /climate while a city is still being looked up", () => {
+  let h: Harness;
+  let api: Awaited<ReturnType<typeof signIn>>["api"];
+  let failing = true;
+
+  beforeAll(async () => {
+    const ok = fakeArchive();
+    // Beijing's lookup fails until the archive "comes back".
+    const fetchImpl = (async (input: string | URL) => {
+      const url = new URL(String(input));
+      if (failing && url.searchParams.get("latitude")?.startsWith("39.9")) return new Response("slow down", { status: 429 });
+      return ok.fetchImpl(input);
+    }) as unknown as typeof fetch;
+    h = await startHarness({ env: { CLIMATE: "on" }, climateFetch: fetchImpl });
+    api = (await signIn(h.app, "Climate Waiter")).api;
+  });
+  afterAll(async () => h?.close());
+
+  it("names the cities still to come, and keeps a half-finished answer out of the browser's cache", async () => {
+    const first = await api.get<ClimateResponse>("/climate?cities=TYO,BJS,NOPE");
+    expect(Object.keys(first.body.items)).toEqual(["TYO"]);
+    // An unknown code is not "pending": nothing will ever arrive for it.
+    expect(first.body.pending).toEqual(["BJS"]);
+    expect(first.headers["cache-control"]).toBe("no-store");
+
+    failing = false;
+    const second = await api.get<ClimateResponse>("/climate?cities=TYO,BJS,NOPE");
+    expect(Object.keys(second.body.items).sort()).toEqual(["BJS", "TYO"]);
+    expect(second.body.pending).toEqual([]);
+    expect(second.headers["cache-control"]).toContain("max-age=86400");
+  });
+});

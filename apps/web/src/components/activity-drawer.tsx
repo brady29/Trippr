@@ -44,7 +44,7 @@ export function ActivityDrawer({
         <div className="bg-board px-4 py-4 text-amber-soft">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-amber-soft/60">Shared library</div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-amber-soft/70">Shared library</div>
               <div className="mt-1 text-xl font-semibold text-amber">
                 {stop.city.name} <span className="font-mono text-sm text-amber-soft/70">{stop.city.code}</span>
               </div>

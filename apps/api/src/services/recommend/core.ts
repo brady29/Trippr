@@ -333,6 +333,10 @@ export interface Suggested {
   members: number;
   /** Places that could have been suggested before the limit: catalogue, listed, nobody voted, planned or commented on, and the filters. */
   candidates: number;
+  /** Catalogue places Trippr lists for the city at all, touched or not: none means there was never anything to suggest. */
+  known: number;
+  /** Fresh places before the time-of-day and indoor filters: more than `candidates` means the filters hid some. */
+  unfiltered: number;
 }
 
 /** A catalogue place nobody in the group has touched yet. */
@@ -386,5 +390,7 @@ export function suggestForCity(input: SuggestInput, tuning: Tuning = TUNING): Su
     disliked: signals.filter((s) => s.weight < 0).length,
     members,
     candidates: candidates.length,
+    known: rows.filter((r) => r.catalogue && r.listed).length,
+    unfiltered: rows.filter(isFresh).length,
   };
 }

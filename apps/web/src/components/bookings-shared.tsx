@@ -2,10 +2,9 @@
 
 import type { BookingsResult } from "@trippr/contracts";
 import { useQuery } from "@tanstack/react-query";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
-import { Button } from "./ui";
+import { ButtonLink } from "./ui";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { routeHref } from "@/lib/routes";
@@ -21,6 +20,15 @@ export function useBookings(tripId: string, routeId: string | null) {
 }
 
 export const money = (n: number | null | undefined) => (n == null ? "price not set" : `$${Math.round(n).toLocaleString()}`);
+
+/**
+ * How many things are left to book: each ticket and each hotel counts once, plus the way home. The same count as
+ * "Next to book" on the route, so the two pages never disagree (a stop missing both its train and its hotel is two).
+ */
+export function thingsToBook(b: Pick<BookingsResult, "toBook" | "homeToBook">): { things: number; stops: number } {
+  const things = b.toBook.reduce((n, t) => n + (t.needsTransport ? 1 : 0) + (t.needsStay ? 1 : 0), 0) + (b.homeToBook ? 1 : 0);
+  return { things, stops: b.toBook.length };
+}
 
 export function SectionHeading({ children, note }: { children: ReactNode; note?: ReactNode }) {
   return (
@@ -52,11 +60,9 @@ export function BookingsRoutePicker({ tripId, page, b }: { tripId: string; page:
           </option>
         ))}
       </select>
-      <Link href={routeHref(tripId, b.route.id)}>
-        <Button size="sm" variant="board">
-          Open the route
-        </Button>
-      </Link>
+      <ButtonLink href={routeHref(tripId, b.route.id)} size="sm" variant="board">
+        Open the route
+      </ButtonLink>
     </>
   );
 }

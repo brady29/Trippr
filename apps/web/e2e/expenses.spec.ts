@@ -73,7 +73,7 @@ test("the Booked page shows today's reminders and where they go", async ({ page 
   const card = page.getByTestId("reminders-card");
   await expect(card).toBeVisible();
   await expect(card.getByTestId("reminders-today")).toContainText("Nothing to nudge about today");
-  await expect(card).toContainText("isn't set up on this server");
+  await expect(card).toContainText("Not available yet");
   await expect(card.getByTestId("reminders-email")).toBeDisabled();
 });
 
