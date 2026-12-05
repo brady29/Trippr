@@ -152,7 +152,9 @@ export function choosePlanner(
   if (override !== undefined) return override ? createGeminiPlanner(override) : null;
   const provider = config.PLANNER_PROVIDER ?? (gemini ? "gemini" : "rules");
   if (provider === "gemini" && gemini) {
-    return createGeminiPlanner(createGeminiPlannerModel(gemini, { model: config.PLANNER_MODEL, thinking: config.PLANNER_THINKING, ...logs }));
+    return createGeminiPlanner(
+      createGeminiPlannerModel(gemini, { model: config.PLANNER_MODEL, thinking: config.PLANNER_THINKING, timeoutMs: config.PLANNER_TIMEOUT_MS, ...logs }),
+    );
   }
   return null;
 }

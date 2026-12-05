@@ -21,7 +21,8 @@ import {
 import { createGeminiLookup } from "../src/services/inbox/lookup";
 import { createGeminiReader, type ReaderContext } from "../src/services/inbox/reader";
 import { cloudSeverity } from "../src/log-severity";
-import { createGeminiPlannerModel, type PlannerRound } from "../src/services/setup/gemini-planner";
+import { WRITING_PROGRESS, createGeminiPlanner, createGeminiPlannerModel, type PlannerRound } from "../src/services/setup/gemini-planner";
+import type { PlannerInput, PlannerTools } from "../src/services/setup/types";
 
 type Reply = Partial<GenerateContentResponse> | Error;
 
@@ -151,6 +152,20 @@ describe("downgrades", () => {
   });
 });
 
+const plannerInput: PlannerInput = {
+  tripName: "Peru 2027",
+  startDate: "2027-04-27",
+  latestReturn: "2027-05-08",
+  totalNights: 11,
+  travellers: 4,
+  homeName: "Toronto",
+  home: null,
+  answers: { cityCodes: [], countries: ["PE"], notes: "", interests: ["food", "culture"], pace: "balanced", budget: { mode: "flexible", per: "person" }, plan: true },
+  mustDos: [],
+  style: { stay: 2, food: 2, activities: 2, flight: 1 } as PlannerInput["style"],
+  budgetPerPerson: null,
+};
+
 describe("trip setup model", () => {
   it("sends Trippr's functions with Maps and Search grounding and a JSON schema, and reads Maps places back", async () => {
     const { gemini, sent } = stub([
@@ -193,6 +208,28 @@ describe("trip setup model", () => {
     expect(rounds).toHaveLength(1);
     expect(rounds[0]).toMatchObject({ model: "gemini-test", functionCalls: ["search_places"], finishReason: "STOP", mapsPlaces: 0 });
     expect(rounds[0]!.ms).toBeGreaterThanOrEqual(0);
+  });
+
+  it("gives each request the planner's whole time limit, not the client's shorter default", async () => {
+    // The SDK sends this to Vertex as the server deadline; at the 120 s default a slow plan round came back 504.
+    const request = { system: "plan", functions: [], grounding: [], contents: [{ role: "user", parts: [{ text: "quiz" }] }], toolMode: "NONE" as const, outputSchema: { type: "object" } };
+    const { gemini, sent } = stub([answer("{}"), answer("{}")]);
+    await createGeminiPlannerModel(gemini, { model: "gemini-test", timeoutMs: 240_000 }).turn(request, new AbortController().signal);
+    expect(sent[0]!.config).toMatchObject({ httpOptions: { timeout: 240_000 } });
+    // without one, the client's own timeout applies
+    await createGeminiPlannerModel(gemini, { model: "gemini-test" }).turn(request, new AbortController().signal);
+    expect(sent[1]!.config?.httpOptions).toBeUndefined();
+  });
+
+  it("says it is putting the plan together while it waits on the model after its lookups", async () => {
+    const call = { functionCall: { id: "c1", name: "search_places", args: { query: "Lima" } } };
+    const plan = { summary: "Peru.", cities: [], stays: [], ideas: [], tips: [] };
+    const progress: string[] = [];
+    const turns = [{ parts: [call], finishReason: "STOP" }, { parts: [{ text: JSON.stringify(plan) }], finishReason: "STOP" }];
+    const planner = createGeminiPlanner({ name: "fake", turn: async () => turns.shift()! });
+    const tools = { searchPlaces: async () => [{ code: "LIM", name: "Lima" }] } as unknown as PlannerTools;
+    await planner.plan(plannerInput, tools, (detail) => progress.push(detail), new AbortController().signal);
+    expect(progress).toEqual(["Looking up Lima", WRITING_PROGRESS]);
   });
 });
 
