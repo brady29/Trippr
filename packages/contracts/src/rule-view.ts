@@ -6,12 +6,22 @@ import type { RouteView, StopView } from "./dto";
  * anchors, Next to book) and the API (reminders).
  */
 
+/** A ticket's station or airport, as the rules see it. */
+const rulePlace = (hub: { name: string; cityName?: string | null; lat: number; lon: number }) => ({
+  name: hub.name,
+  cityName: hub.cityName ?? null,
+  lat: hub.lat,
+  lon: hub.lon,
+});
+
 /** The rules module's view of a stop: what checks and anchors need, with the StopView kept alongside. */
 export function ruleStops(stops: StopView[]): (RuleStop & { view: StopView })[] {
   return stops.map((s) => ({
     id: s.id,
     nights: s.nights,
     cityName: s.city.name,
+    lat: s.city.lat ?? null,
+    lon: s.city.lon ?? null,
     countryIso: s.country.iso,
     countryName: s.country.name,
     visaRule: s.country.visaRule ?? null,
@@ -23,6 +33,8 @@ export function ruleStops(stops: StopView[]): (RuleStop & { view: StopView })[] 
       arriveAt: l.arriveAt ?? null,
       status: l.status,
       freeCancelUntil: l.freeCancelUntil ?? null,
+      from: rulePlace(l.from),
+      to: rulePlace(l.to),
     })),
     stays: (s.stays ?? []).map((st) => ({
       hotelId: st.hotel.id,

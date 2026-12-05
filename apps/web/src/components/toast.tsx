@@ -1,19 +1,30 @@
 "use client";
 
 import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
+import { XIcon } from "./icons";
 
 type Tone = "info" | "error" | "ok";
 type Toast = { id: number; text: string; tone: Tone };
+
+/**
+ * How long a message stays. Something that went wrong stays nearly twice as long as a "saved": it is the one
+ * that must not be missed, and it used to leave after five seconds like the rest, read or not.
+ */
+const LIFE_MS: Record<Tone, number> = { info: 5000, ok: 5000, error: 9000 };
 
 const ToastContext = createContext<(text: string, tone?: Tone) => void>(() => {});
 
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
-  const push = useCallback((text: string, tone: Tone = "info") => {
-    const id = Date.now() + Math.random();
-    setToasts((t) => [...t.slice(-2), { id, text, tone }]);
-    setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 5000);
-  }, []);
+  const remove = useCallback((id: number) => setToasts((t) => t.filter((x) => x.id !== id)), []);
+  const push = useCallback(
+    (text: string, tone: Tone = "info") => {
+      const id = Date.now() + Math.random();
+      setToasts((t) => [...t.slice(-2), { id, text, tone }]);
+      setTimeout(() => remove(id), LIFE_MS[tone]);
+    },
+    [remove],
+  );
   return (
     <ToastContext.Provider value={push}>
       {children}
@@ -25,11 +36,16 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div
             key={t.id}
             role={t.tone === "error" ? "alert" : "status"}
-            className={`pointer-events-auto max-w-md rounded-lg px-4 py-2.5 text-sm shadow-lg ${
-              t.tone === "error" ? "bg-err text-white" : t.tone === "ok" ? "bg-ok text-white" : "bg-board text-amber-soft"
+            data-testid="toast"
+            className={`pointer-events-auto flex max-w-md items-start gap-2 rounded-lg py-2.5 pl-4 pr-2 text-sm shadow-lg ${
+              t.tone === "error" ? "bg-err text-on-err" : t.tone === "ok" ? "bg-ok text-on-ok" : "bg-board text-amber-soft"
             }`}
           >
-            {t.text}
+            <span className="min-w-0 flex-1">{t.text}</span>
+            {/* It can be put away at once, by mouse or keyboard, instead of sitting over the page until its time is up. */}
+            <button type="button" onClick={() => remove(t.id)} aria-label="Dismiss this message" className="-my-1 shrink-0 rounded p-1.5 opacity-80 hover:opacity-100">
+              <XIcon className="h-3.5 w-3.5" />
+            </button>
           </div>
         ))}
       </div>

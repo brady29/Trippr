@@ -84,8 +84,9 @@ const SECTIONS: Section[] = [
           line between two stops to move a night from one to the other.
         </p>
         <p>
-          <b>Checks</b> appear on the card they&apos;re about (visa days, an event you&apos;d miss, a booking off its dates, getting home late), each with a
-          one-click fix. <K>Add stop</K> suggests where a city fits and what it does to your bookings.
+          <b>Checks</b> appear on the card they&apos;re about (visa days, an event you&apos;d miss, a booking off its dates, a ticket left over from an
+          older order of stops, getting home late), most with a one-click fix. <K>Add stop</K> suggests where a city fits and what it does to your
+          bookings.
         </p>
         <p>
           Want to try another version? <K>New route</K> on the trip home, or duplicate one, then <K>Compare routes</K> side by side.
@@ -100,7 +101,8 @@ const SECTIONS: Section[] = [
       <>
         <p>
           <K>Trippr Taste</K> is a deck of ideas: swipe right for yes, left for no, or press <K>Must do</K>. Votes and short comments work everywhere an idea
-          appears. <K>Explore</K> → <K>Activities</K> lists every idea with filters; tick one to plan it on a stop.
+          appears. <K>Explore</K> → <K>Activities</K> lists every idea with filters (<K>On the route</K> keeps it to the cities you&apos;re going to); tick
+          one to plan it on a stop.
         </p>
         <p>
           Seen something on TikTok or Instagram? Share it to the trip&apos;s <K>Inbox</K> (forward an email, upload a photo, or add the Telegram bot to the
@@ -147,7 +149,11 @@ const SECTIONS: Section[] = [
           On the trip home, <K>More for this trip</K> has <K>To-dos</K> (passports, passes, who still has to do what), the <K>Itinerary</K> (day by day,
           with a calendar feed and a printable copy) and <K>Today</K> (tonight&apos;s hotel, today&apos;s tickets and plans). <K>Save for offline</K>, also
           on the trip home, keeps the itinerary, bookings and expenses on your phone. <K>Ask about this trip</K> answers questions from the trip and can suggest
-          changes for you to apply.
+          changes for you to apply. <K>Day by day</K> on the route opens the same itinerary.
+        </p>
+        <p>
+          When it&apos;s over, an owner can <K>Archive this trip</K> on the trip home. It moves to <K>Archived</K> on My trips with everything kept, and
+          can be brought back.
         </p>
       </>
     ),

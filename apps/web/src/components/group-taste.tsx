@@ -9,22 +9,58 @@ import { TAG_COLOR, TAG_LABEL } from "@/lib/graph-palette";
 import { consensusHighlights, consensusPoints, tasteProfile, type ConsensusPoint } from "@/lib/taste";
 import { Spinner } from "./ui";
 
-/** A stable small offset per idea so bubbles with the same score don't sit exactly on top of each other. */
-function jitter(id: string, spread: number) {
-  let h = 0;
-  for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) | 0;
-  return ((((h % 1000) + 1000) % 1000) / 1000 - 0.5) * spread;
-}
-
 const W = 360;
 const H = 250;
 const PAD = 28;
+
+const bubbleRadius = (p: ConsensusPoint) => 4 + 3 * Math.sqrt(p.yes + p.no);
+const clamp = (v: number, low: number, high: number) => (high < low ? (low + high) / 2 : Math.max(low, Math.min(high, v)));
+
+/** How far a crowd of same-voted ideas may spread from its spot, so one corner doesn't take over the chart. */
+const PACK_MAX = 46;
+/** The angle that packs points evenly round a centre, as seeds sit in a sunflower. */
+const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
+
+/**
+ * Where each bubble goes. Ideas with the same votes share a spot on the chart (with a new trip most of them are
+ * "one yes, no noes"), and drawn there they made one blob: a dozen ideas that looked like one, with only the top
+ * one to point at. Each such group fans out in a tight spiral round its spot, most-voted in the middle, and the
+ * whole group is nudged inward where it would run off the edge.
+ */
+function placeBubbles(points: ConsensusPoint[], x: (liking: number) => number, y: (agreement: number) => number) {
+  const groups = new Map<string, ConsensusPoint[]>();
+  for (const p of points) {
+    const key = `${p.liking.toFixed(3)}|${p.agreement.toFixed(3)}`;
+    groups.set(key, [...(groups.get(key) ?? []), p]);
+  }
+  const placed = new Map<string, { cx: number; cy: number; r: number }>();
+  for (const group of groups.values()) {
+    group.sort((a, b) => b.yes + b.no - (a.yes + a.no) || a.id.localeCompare(b.id));
+    const biggest = bubbleRadius(group[0]!);
+    // Just touching when there is room; closer together (overlapping, but each still showing) when the group is large.
+    const step = Math.min(biggest * 1.7, PACK_MAX / Math.sqrt(Math.max(1, group.length - 1)));
+    const reach = step * Math.sqrt(group.length - 1) + biggest;
+    const cx0 = clamp(x(group[0]!.liking), PAD + reach, W - PAD - reach);
+    const cy0 = clamp(y(group[0]!.agreement), PAD + reach, H - PAD - reach);
+    group.forEach((p, k) => {
+      const r = bubbleRadius(p);
+      const d = step * Math.sqrt(k);
+      placed.set(p.id, {
+        cx: clamp(cx0 + Math.cos(k * GOLDEN_ANGLE) * d, r + 2, W - r - 2),
+        cy: clamp(cy0 + Math.sin(k * GOLDEN_ANGLE) * d, r + 2, H - r - 2),
+        r,
+      });
+    });
+  }
+  return placed;
+}
 
 /** Each idea the group voted on: across, how much they like it; up, how much they agree. */
 function ConsensusChart({ points }: { points: ConsensusPoint[] }) {
   const [focus, setFocus] = useState<ConsensusPoint | null>(null);
   const x = (liking: number) => PAD + ((liking + 1) / 2) * (W - PAD * 2);
   const y = (agreement: number) => H - PAD - agreement * (H - PAD * 2);
+  const placed = placeBubbles(points, x, y);
   return (
     <figure className="space-y-2">
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="group" aria-label="Where the group agrees" data-testid="consensus-chart">
@@ -48,9 +84,7 @@ function ConsensusChart({ points }: { points: ConsensusPoint[] }) {
           Yes
         </text>
         {points.map((p, i) => {
-          const r = 4 + 3 * Math.sqrt(p.yes + p.no);
-          const cx = Math.max(PAD, Math.min(W - PAD, x(p.liking) + jitter(p.id, 16)));
-          const cy = Math.max(PAD, Math.min(H - PAD, y(p.agreement) + jitter(p.id + "y", 14)));
+          const { cx, cy, r } = placed.get(p.id)!;
           return (
             <g
               key={p.id}
@@ -130,11 +164,24 @@ export function GroupTaste({ tripId }: { tripId: string }) {
   const ready = useAuth().status === "signedIn";
   // Under the activities prefix, so every vote refreshes it.
   const q = useQuery({
-    queryKey: ["trip-activities", tripId, "taste"],
-    queryFn: () => api<ActivityPage>(`/trips/${tripId}/activities/page?scope=mine&limit=100`),
+    // A key of its own ("taste-votes", not the old "taste"): the answer is now a list, and a copy of the old
+    // answer saved on a device for offline use is a page object, which would be read back in its place.
+    queryKey: ["trip-activities", tripId, "taste-votes"],
+    // Every idea anyone has voted on. It used to take the first hundred of the group's ideas, best-liked first:
+    // on a trip with more than that, everything the group said no to fell off the end and "Everyone passes"
+    // stayed empty.
+    queryFn: async () => {
+      const items: ActivityPage["items"] = [];
+      for (let offset: number | null | undefined = 0, pages = 0; offset != null && pages < 10; pages++) {
+        const page: ActivityPage = await api<ActivityPage>(`/trips/${tripId}/activities/page?voted=true&limit=100&offset=${offset}`);
+        items.push(...page.items);
+        offset = page.nextOffset;
+      }
+      return items;
+    },
     enabled: ready,
   });
-  const items = q.data?.items;
+  const items = Array.isArray(q.data) ? q.data : undefined;
   const points = useMemo(() => consensusPoints(items ?? []), [items]);
   const axes = useMemo(() => tasteProfile(items ?? []), [items]);
   const { loved, split } = useMemo(() => consensusHighlights(points), [points]);

@@ -15,6 +15,7 @@ import {
   nextToBook,
   planInsert,
   planNights,
+  setOffDate,
   shortDate,
   stopPace,
   type Check,
@@ -39,7 +40,7 @@ import {
 import { SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { AddStop } from "@/components/add-stop";
@@ -52,6 +53,7 @@ import { BudgetFlow } from "@/components/budget-flow";
 import { BudgetPanel, roughCad } from "@/components/budget-panel";
 import { ChecksPanel } from "@/components/checks-panel";
 import { FlightNotices } from "@/components/flight-prices";
+import { ScreenError } from "@/components/screen-error";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
 import { StopCard } from "@/components/stop-card";
 import { StopLegs } from "@/components/stop-legs";
@@ -59,7 +61,7 @@ import { TravelOptions } from "@/components/travel-options";
 import { StaySummary } from "@/components/stay-summary";
 import { TripStrip } from "@/components/trip-strip";
 import { useToast } from "@/components/toast";
-import { ActionMenu, ErrorNote, Tag } from "@/components/ui";
+import { ActionMenu, Tag, type MenuAction } from "@/components/ui";
 import { api, download } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useTripFlightPrices } from "@/lib/flights";
@@ -74,6 +76,62 @@ const HotelDrawer = dynamic(() => import("@/components/hotel-drawer").then((m) =
 /** A link that looks like a small board button (a link holding a button would take two Tab stops). */
 const BOARD_LINK =
   "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-board-3 bg-board-2 px-2.5 text-xs font-medium text-amber-soft transition-colors hover:border-amber-soft/40 hover:text-amber";
+
+/** The summary column's sections, in the order they sit. */
+const SUMMARY_SECTIONS = [
+  ["side-map", "Map"],
+  ["side-next", "To book"],
+  ["side-checks", "Checks"],
+  ["trip-cost", "Cost"],
+  ["side-money", "Money"],
+] as const;
+
+/** Brings one of the summary's sections into view. */
+function jumpTo(id: string) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  // Focus goes with the view, so the next Tab carries on from the section and a screen reader reads it. Without
+  // this the page scrolled and the keyboard stayed on the link, 190 Tab stops away from what it had just shown.
+  target.setAttribute("tabindex", "-1");
+  target.focus({ preventScroll: true });
+  // Beside the stops the summary scrolls in its own box: move that and leave the page where it is. (Asking the
+  // browser to bring the section into view would scroll both, and the header would slide away for no reason.)
+  const box = target.closest("aside");
+  if (box && box.scrollHeight > box.clientHeight + 1 && getComputedStyle(box).overflowY !== "visible") {
+    const top = target.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
+    // Leave room for the links, which stay at the top of the box.
+    box.scrollTo({ top: Math.max(0, top - 44), behavior });
+    return;
+  }
+  target.scrollIntoView({ behavior, block: "start" });
+}
+
+/** Links to the summary's sections. A section that isn't on the page (nothing left to book, say) has no link. */
+function JumpLinks({ label, lead, className = "", version }: { label: string; lead?: string; className?: string; version: number }) {
+  const [present, setPresent] = useState<string[]>(SUMMARY_SECTIONS.map(([id]) => id));
+  // Which sections are there depends on the route (nothing left to book, no budget set): look again whenever
+  // the route changes.
+  useEffect(() => {
+    const now = SUMMARY_SECTIONS.map(([id]) => id).filter((id) => document.getElementById(id)?.childElementCount);
+    setPresent((was) => (was.join() === now.join() ? was : now));
+  }, [version]);
+  return (
+    <nav aria-label={label} className={`flex flex-wrap items-center gap-1.5 text-xs ${className}`} data-testid="summary-links">
+      {lead ? <span className="mr-0.5 text-ink-faint">{lead}</span> : null}
+      {SUMMARY_SECTIONS.filter(([id]) => present.includes(id)).map(([id, text]) => (
+        <button
+          key={id}
+          type="button"
+          onClick={() => jumpTo(id)}
+          className="inline-flex min-h-7 items-center rounded-full border border-line bg-card px-2.5 font-medium text-ink-soft hover:border-ink-faint hover:text-ink"
+        >
+          {text}
+        </button>
+      ))}
+    </nav>
+  );
+}
 
 function Editor({ view }: { view: RouteView }) {
   const { me } = useAuth();
@@ -283,7 +341,26 @@ function Editor({ view }: { view: RouteView }) {
     reorderTo(next, moveLabel(next, String(active.id)));
   };
 
+  const router = useRouter();
+  const exports: MenuAction[] = [
+    {
+      label: "As text (.txt)",
+      onSelect: () => void download(`/routes/${routeId}/export.txt`, "itinerary.txt").catch((e) => toast(String(e.message), "error")),
+    },
+    {
+      label: "As a calendar (.ics)",
+      onSelect: () => void download(`/routes/${routeId}/export.ics`, "itinerary.ics").catch((e) => toast(String(e.message), "error")),
+    },
+  ];
+  // A link to one stop (the Itinerary's "pick things to do", "add the ticket") lands on that stop. The stops are
+  // drawn after the page arrives, so the browser's own jump to the #anchor finds nothing to jump to.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (id.startsWith("stop-") || id === "home-card") document.getElementById(id)?.scrollIntoView({ block: "start" });
+  }, []);
   const china = view.checks.visa.find((v) => v.countryIso === "CN");
+  // Warnings and errors only: the figures every route has (nights, the home date) aren't things to look at.
+  const toLookAt = view.checks.checks.filter((c) => c.level === "warn" || c.level === "error").length;
   const drawer = view.stops.find((s) => s.id === drawerStop);
   const hotelDrawer = view.stops.find((s) => s.id === hotelStop);
 
@@ -292,6 +369,7 @@ function Editor({ view }: { view: RouteView }) {
       <BoardHeader
         eyebrow={`${view.trip.name} · route`}
         title={view.route.name}
+        doc={[`${view.route.name} route`, view.trip.name]}
         below={
           <TripStrip
             view={view}
@@ -317,10 +395,11 @@ function Editor({ view }: { view: RouteView }) {
         }
         meta={
           <>
-            <BoardStat label="Departs" value={shortDate(view.trip.startDate)} />
+            {/* The day to be at the airport: a booked flight out can leave the evening before the first night. */}
+            <BoardStat label="Departs" value={shortDate(setOffDate(view.trip.startDate, view.stops[0]?.legs))} />
             <BoardStat label="Home" value={shortDate(view.checks.returnDate)} />
             <BoardStat label="Nights" value={view.checks.totalNights} />
-            <BoardStat label="Stops" value={view.stops.length} />
+            <BoardStat label="Stops" value={view.stops.length} className="max-sm:hidden" />
             {view.stops.length ? (
               <BoardStat
                 label="Per person"
@@ -328,8 +407,9 @@ function Editor({ view }: { view: RouteView }) {
                   <button
                     type="button"
                     className="underline decoration-amber-soft/40 underline-offset-4 hover:decoration-amber"
-                    onClick={() => document.getElementById("trip-cost")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+                    onClick={() => jumpTo("trip-cost")}
                     title="What the trip will cost"
+                    aria-label={`≈${roughCad(estimate.perPerson.total)} per person: what the trip will cost`}
                     data-testid="header-cost"
                   >
                     ≈{roughCad(estimate.perPerson.total)}
@@ -337,223 +417,291 @@ function Editor({ view }: { view: RouteView }) {
                 }
               />
             ) : null}
-            {china ? (
+            {china?.entries.length ? (
               <BoardStat
-                label="China"
-                value={china.entries.map((e) => `${e.days}/${china.limitDays}d`).join(" + ") || "none"}
+                label="China days"
+                hint={`Days in China on each visit, of the ${china.limitDays} ${china.kind === "visa-free" ? "you can stay without a visa" : "the visa allows"}`}
+                value={china.entries.map((e) => `${e.days} of ${china.limitDays}`).join(" · ")}
+                className="max-sm:hidden"
+              />
+            ) : null}
+            {toLookAt ? (
+              <BoardStat
+                label="Checks"
+                value={
+                  <button
+                    type="button"
+                    className="underline decoration-amber-soft/40 underline-offset-4 hover:decoration-amber"
+                    onClick={() => jumpTo("side-checks")}
+                    title="Things the checks found on this route"
+                    aria-label={`Checks: ${toLookAt} to look at`}
+                    data-testid="header-checks"
+                  >
+                    {toLookAt} to look at
+                  </button>
+                }
               />
             ) : null}
           </>
         }
         actions={
           <>
-            <Link href={`/trips/${view.trip.id}/compare?a=${routeId}`} className={BOARD_LINK}>
-              Compare
-            </Link>
-            <Link href={`/trips/${view.trip.id}/graph?scope=route&route=${routeId}`} className={BOARD_LINK}>
-              View as graph
-            </Link>
-            <ActionMenu
-              label="Export"
-              text="Export"
-              onBoard
-              actions={[
-                {
-                  label: "As text (.txt)",
-                  onSelect: () => void download(`/routes/${routeId}/export.txt`, "itinerary.txt").catch((e) => toast(String(e.message), "error")),
-                },
-                {
-                  label: "As a calendar (.ics)",
-                  onSelect: () => void download(`/routes/${routeId}/export.ics`, "itinerary.ics").catch((e) => toast(String(e.message), "error")),
-                },
-              ]}
-            />
+            {canEdit && view.stops.length > 2 ? (
+              <button
+                type="button"
+                className={BOARD_LINK}
+                data-testid="jump-add-stop"
+                onClick={() => {
+                  // The box is at the foot of the stop list, a long scroll away on a big route.
+                  const input = document.getElementById("add-stop-search");
+                  input?.scrollIntoView({ behavior: "smooth", block: "center" });
+                  setTimeout(() => input?.focus({ preventScroll: true }), 350);
+                }}
+              >
+                {/* Not "Add stop": that is the name of the form's own button, and two buttons with one name that do
+                    different things can't be told apart by a screen reader (or by a test). */}
+                + Add a stop
+              </button>
+            ) : null}
+            {/* On a phone four buttons took two rows of the first screen: the ones used now and then go in one menu. */}
+            <span className="contents max-sm:hidden">
+              <Link href={`/trips/${view.trip.id}/itinerary?route=${routeId}`} className={BOARD_LINK}>
+                Day by day
+              </Link>
+              <Link href={`/trips/${view.trip.id}/compare?a=${routeId}`} className={BOARD_LINK}>
+                Compare
+              </Link>
+              <Link href={`/trips/${view.trip.id}/graph?scope=route&route=${routeId}`} className={BOARD_LINK}>
+                View as graph
+              </Link>
+              <ActionMenu label="Export" text="Export" onBoard actions={exports} />
+            </span>
+            <span className="sm:hidden">
+              <ActionMenu
+                label="More for this route"
+                text="More"
+                onBoard
+                actions={[
+                  { label: "Day by day", onSelect: () => router.push(`/trips/${view.trip.id}/itinerary?route=${routeId}`) },
+                  { label: "Compare with another route", onSelect: () => router.push(`/trips/${view.trip.id}/compare?a=${routeId}`) },
+                  { label: "View as a graph", onSelect: () => router.push(`/trips/${view.trip.id}/graph?scope=route&route=${routeId}`) },
+                  ...exports.map((e) => ({ ...e, label: `Export ${e.label.charAt(0).toLowerCase()}${e.label.slice(1)}` })),
+                ]}
+              />
+            </span>
           </>
         }
       />
-      <main className="mx-auto grid max-w-6xl grid-cols-1 gap-5 px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <section className="min-w-0 space-y-3" aria-label="Stops">
-          {view.route.isCurrent ? <FlightNotices tripId={view.trip.id} /> : null}
-          {!canEdit ? (
-            <p className="rounded-lg border border-line bg-card px-3 py-2 text-sm text-ink-soft">
-              {me?.isDemo
-                ? "This is a sample trip in the read-only demo: look around as much as you like. Sign in with your name to plan your own."
-                : "You're a viewer on this trip: you can vote and comment on activities, but not change the route."}
-            </p>
-          ) : null}
-          {prompt.asking ? <BookedPrompt item={prompt.asking} onYes={() => markBooked(prompt.asking!)} onNo={prompt.dismiss} /> : null}
-          {view.stops.length > 1 ? (
-            <div className="flex justify-end">
-              <button
-                onClick={toggleCompact}
-                aria-pressed={compact}
-                className="rounded-lg border border-line bg-card px-2.5 py-1 text-xs font-medium text-ink-soft hover:text-ink"
-                data-testid="compact-toggle"
-              >
-                {compact ? "Show full stops" : "Compact view"}
-              </button>
-            </div>
-          ) : null}
-          <DndContext
-            sensors={sensors}
-            collisionDetection={closestCenter}
-            onDragOver={onDragOver}
-            onDragEnd={onDragEnd}
-            onDragCancel={() => setDragHint(null)}
-          >
-            <SortableContext items={ids} strategy={verticalListSortingStrategy}>
-              {dragHint ? (
-                <p
-                  className={`sticky top-2 z-20 rounded-lg px-3 py-2 text-xs font-medium shadow-lg ${dragHint.startsWith("Dropping here moves") ? "bg-err text-white" : "bg-ok text-white"}`}
-                  role="status"
-                  aria-live="polite"
-                  data-testid="drag-hint"
+      {/* Two columns when the page itself is wide enough, not the window: with the menu open, a 1024px laptop
+          leaves 770px here, and a summary column beside the stops squeezed each stop into 360px. The wrapper holds
+          only the page's own content; the drawers and dialogs are outside it on purpose (a container would trap
+          anything fixed to the screen). */}
+      <div className="@container">
+        <main className="mx-auto grid max-w-6xl grid-cols-1 gap-5 px-4 py-5 sm:px-6 @[56rem]:grid-cols-[minmax(0,1fr)_340px]">
+          <section className="min-w-0 space-y-3" aria-label="Stops">
+            {/* In one column the summary is a long way below the stops: say what is down there and go to it. */}
+            {view.stops.length ? <JumpLinks label="Jump to the route summary" lead="Below the stops:" className="@[56rem]:hidden" version={view.route.version} /> : null}
+            {view.route.isCurrent ? <FlightNotices tripId={view.trip.id} /> : null}
+            {!canEdit ? (
+              <p className="rounded-lg border border-line bg-card px-3 py-2 text-sm text-ink-soft">
+                {me?.isDemo
+                  ? "This is a sample trip in the read-only demo: look around as much as you like. Sign out and sign in to plan your own."
+                  : "You're a viewer on this trip: you can vote and comment on activities, but not change the route."}
+              </p>
+            ) : null}
+            {prompt.asking ? <BookedPrompt item={prompt.asking} onYes={() => markBooked(prompt.asking!)} onNo={prompt.dismiss} /> : null}
+            {view.stops.length > 1 ? (
+              <div className="flex justify-end">
+                <button
+                  onClick={toggleCompact}
+                  aria-pressed={compact}
+                  className="rounded-lg border border-line bg-card px-2.5 py-1 text-xs font-medium text-ink-soft hover:text-ink"
+                  data-testid="compact-toggle"
                 >
-                  {dragHint}
-                </p>
-              ) : null}
-              <ol className="space-y-3">
-                {view.stops.map((stop, i) => (
-                  <StopCard
-                    key={stop.id}
-                    stop={stop}
-                    index={i}
-                    count={view.stops.length}
-                    canEdit={canEdit}
-                    libraryCount={library.data?.find((l) => l.stopId === stop.id)?.activities.length}
-                    liked={likedIdeas(library.data?.find((l) => l.stopId === stop.id)?.activities ?? [], stop)}
-                    climate={climate.data?.items[stop.city.code] ? stayClimate(climate.data.items[stop.city.code]!, stop.arrive, stop.depart) : null}
-                    climateSource={climate.data?.source}
-                    lock={anchors.locks[stop.id]}
-                    pins={anchors.anchors.filter((a) => a.stopId === stop.id)}
-                    compact={compact}
-                    pace={stopPace({ nights: stop.nights, arriveAt: stop.legs.at(-1)?.arriveAt, planned: stop.planned })}
-                    issueCount={issues.get(stop.id)?.length ?? 0}
-                    issues={issues.get(stop.id)?.map(({ check, fixes }) => (
-                      <IssueStrip key={check.id} check={check} fixes={fixes} canEdit={canEdit} pending={edit.isPending} onFix={(f) => setNights(f.changes, f.impact)} />
-                    ))}
-                    trade={
-                      trade?.stopId === stop.id ? (
-                        <TradePanel
-                          stop={stop}
-                          stops={view.stops}
-                          delta={trade.delta}
-                          plan={trade.plan}
-                          lock={anchors.locks[stop.id] ?? "free"}
-                          pending={edit.isPending}
-                          onPick={(o) => setNights(o.changes, o.impact)}
-                          onCancel={() => setTrade(null)}
-                        />
-                      ) : undefined
-                    }
-                    actions={{
-                      onNights: (nights) => changeNights(stop.id, nights),
-                      onMode: (arriveMode) => edit.mutate({ kind: "patchStop", stopId: stop.id, body: { arriveMode } }),
-                      onArriveNote: (arriveNote) => edit.mutate({ kind: "patchStop", stopId: stop.id, body: { arriveNote } }),
-                      onNotes: (notes) => edit.mutate({ kind: "patchStop", stopId: stop.id, body: { notes } }),
-                      onCosts: (costs) => edit.mutate({ kind: "patchStop", stopId: stop.id, body: costs }),
-                      onMove: (delta) => {
-                        const next = stepOrder(ids, i, delta);
-                        if (next) reorderTo(next, moveLabel(next, stop.id));
-                      },
-                      onRemove: () => removeStop(stop),
-                      onOpenActivities: () => setDrawerStop(stop.id),
-                      onPlanIdea: (idea) => plan.mutate({ stopId: stop.id, activityId: idea.id, planned: true, title: idea.title }),
-                    }}
-                    getHere={(lead) => (
-                      <>
-                        <StopLegs
-                          routeId={routeId}
-                          stop={stop}
-                          prevCityCode={view.stops[i - 1]?.city.code}
-                          canEdit={canEdit}
-                          pricesOn={flightPrices.data?.enabled === true}
-                          lead={lead}
-                          openNew={openLeg?.stopId === stop.id ? openLeg.n : undefined}
-                        />
-                        <TravelOptions
-                          stop={stop}
-                          prev={view.stops[i - 1]}
-                          travellers={view.trip.travellers ?? 1}
-                          canEdit={canEdit}
-                          onUse={(o) =>
-                            edit.mutate({
-                              kind: "patchStop",
-                              stopId: stop.id,
-                              body: {
-                                arriveMode: o.arriveMode,
-                                arriveCostCad: o.costPerPersonCad,
-                                ...(stop.arriveNote ? {} : { arriveNote: o.mode === "car" ? "Rental car" : o.mode === "bus" ? "Bus" : o.label }),
-                              },
-                            })
-                          }
-                        />
-                      </>
-                    )}
-                    stay={<StaySummary stop={stop} onOpen={() => setHotelStop(stop.id)} />}
-                  />
+                  {compact ? "Show full stops" : "Compact view"}
+                </button>
+              </div>
+            ) : null}
+            <DndContext
+              sensors={sensors}
+              collisionDetection={closestCenter}
+              onDragOver={onDragOver}
+              onDragEnd={onDragEnd}
+              onDragCancel={() => setDragHint(null)}
+            >
+              <SortableContext items={ids} strategy={verticalListSortingStrategy}>
+                {dragHint ? (
+                  <p
+                    className={`sticky top-2 z-20 rounded-lg px-3 py-2 text-xs font-medium shadow-lg ${dragHint.startsWith("Dropping here moves") ? "bg-err text-on-err" : "bg-ok text-on-ok"}`}
+                    role="status"
+                    aria-live="polite"
+                    data-testid="drag-hint"
+                  >
+                    {dragHint}
+                  </p>
+                ) : null}
+                <ol className="space-y-3">
+                  {view.stops.map((stop, i) => (
+                    <StopCard
+                      key={stop.id}
+                      stop={stop}
+                      index={i}
+                      count={view.stops.length}
+                      canEdit={canEdit}
+                      libraryCount={library.data?.find((l) => l.stopId === stop.id)?.activities.length}
+                      liked={likedIdeas(library.data?.find((l) => l.stopId === stop.id)?.activities ?? [], stop)}
+                      climate={climate.data?.items[stop.city.code] ? stayClimate(climate.data.items[stop.city.code]!, stop.arrive, stop.depart) : null}
+                      climateSource={climate.data?.source}
+                      lock={anchors.locks[stop.id]}
+                      pins={anchors.anchors.filter((a) => a.stopId === stop.id)}
+                      compact={compact}
+                      pace={stopPace({ nights: stop.nights, arriveAt: stop.legs.at(-1)?.arriveAt, planned: stop.planned })}
+                      issueCount={issues.get(stop.id)?.length ?? 0}
+                      issues={issues.get(stop.id)?.map(({ check, fixes }) => (
+                        <IssueStrip key={check.id} check={check} fixes={fixes} canEdit={canEdit} pending={edit.isPending} onFix={(f) => setNights(f.changes, f.impact)} />
+                      ))}
+                      trade={
+                        trade?.stopId === stop.id ? (
+                          <TradePanel
+                            stop={stop}
+                            stops={view.stops}
+                            delta={trade.delta}
+                            plan={trade.plan}
+                            lock={anchors.locks[stop.id] ?? "free"}
+                            pending={edit.isPending}
+                            onPick={(o) => setNights(o.changes, o.impact)}
+                            onCancel={() => setTrade(null)}
+                          />
+                        ) : undefined
+                      }
+                      actions={{
+                        onNights: (nights) => changeNights(stop.id, nights),
+                        onMode: (arriveMode) => edit.mutate({ kind: "patchStop", stopId: stop.id, body: { arriveMode } }),
+                        onArriveNote: (arriveNote) => edit.mutate({ kind: "patchStop", stopId: stop.id, body: { arriveNote } }),
+                        onNotes: (notes) => edit.mutate({ kind: "patchStop", stopId: stop.id, body: { notes } }),
+                        onCosts: (costs) => edit.mutate({ kind: "patchStop", stopId: stop.id, body: costs }),
+                        onMove: (delta) => {
+                          const next = stepOrder(ids, i, delta);
+                          if (next) reorderTo(next, moveLabel(next, stop.id));
+                        },
+                        onRemove: () => removeStop(stop),
+                        onOpenActivities: () => setDrawerStop(stop.id),
+                        onPlanIdea: (idea) => plan.mutate({ stopId: stop.id, activityId: idea.id, planned: true, title: idea.title }),
+                      }}
+                      getHere={(lead) => (
+                        <>
+                          <StopLegs
+                            routeId={routeId}
+                            stop={stop}
+                            prevCityCode={view.stops[i - 1]?.city.code}
+                            prevTz={view.stops[i - 1]?.city.tz}
+                            canEdit={canEdit}
+                            pricesOn={flightPrices.data?.enabled === true}
+                            lead={lead}
+                            openNew={openLeg?.stopId === stop.id ? openLeg.n : undefined}
+                          />
+                          <TravelOptions
+                            stop={stop}
+                            prev={view.stops[i - 1]}
+                            travellers={view.trip.travellers ?? 1}
+                            canEdit={canEdit}
+                            onUse={(o) =>
+                              edit.mutate({
+                                kind: "patchStop",
+                                stopId: stop.id,
+                                body: {
+                                  arriveMode: o.arriveMode,
+                                  arriveCostCad: o.costPerPersonCad,
+                                  ...(stop.arriveNote ? {} : { arriveNote: o.mode === "car" ? "Rental car" : o.mode === "bus" ? "Bus" : o.label }),
+                                },
+                              })
+                            }
+                          />
+                        </>
+                      )}
+                      stay={<StaySummary stop={stop} onOpen={() => setHotelStop(stop.id)} />}
+                    />
+                  ))}
+                </ol>
+              </SortableContext>
+            </DndContext>
+            {view.stops.length === 0 ? (
+              <p className="rounded-2xl border border-line bg-card px-4 py-6 text-center text-sm text-ink-soft">
+                No stops yet. Add the first city below.
+              </p>
+            ) : null}
+            <div id="home-card" className="scroll-mt-4">
+              <HomeCard
+                view={view}
+                pin={anchors.anchors.find((a) => a.stopId === HOME)}
+                canEdit={canEdit}
+                pricesOn={flightPrices.data?.enabled === true}
+                openNew={openLeg?.stopId === HOME ? openLeg.n : undefined}
+                onSearch={() => prompt.opened({ kind: "home", title: "Flight home", reasons: [], date: view.checks.returnDate, score: 0 })}
+                issues={issues.get(HOME)?.map(({ check, fixes }) => (
+                  <IssueStrip key={check.id} check={check} fixes={fixes} canEdit={canEdit} pending={edit.isPending} onFix={(f) => setNights(f.changes, f.impact)} />
                 ))}
-              </ol>
-            </SortableContext>
-          </DndContext>
-          {view.stops.length === 0 ? (
-            <p className="rounded-2xl border border-line bg-card px-4 py-6 text-center text-sm text-ink-soft">
-              No stops yet. Add the first city below.
-            </p>
-          ) : null}
-          <div id="home-card" className="scroll-mt-4">
-            <HomeCard
-              view={view}
-              pin={anchors.anchors.find((a) => a.stopId === HOME)}
-              canEdit={canEdit}
-              pricesOn={flightPrices.data?.enabled === true}
-              openNew={openLeg?.stopId === HOME ? openLeg.n : undefined}
-              onSearch={() => prompt.opened({ kind: "home", title: "Flight home", reasons: [], date: view.checks.returnDate, score: 0 })}
-              issues={issues.get(HOME)?.map(({ check, fixes }) => (
-                <IssueStrip key={check.id} check={check} fixes={fixes} canEdit={canEdit} pending={edit.isPending} onFix={(f) => setNights(f.changes, f.impact)} />
-              ))}
-            />
-          </div>
-          {canEdit ? (
-            <AddStop
-              stops={view.stops}
-              latestReturn={view.trip.latestReturn}
-              pending={edit.isPending}
-              plan={planAdd}
-              onAdd={(input, tradeChanges) => edit.mutate({ kind: "addStop", body: { ...input, ...(tradeChanges?.length ? { alsoNights: tradeChanges } : {}) } })}
-            />
-          ) : null}
-          <ChangeBar change={bar} depth={stack.length} onDismiss={() => setNotice(null)} />
-        </section>
+              />
+            </div>
+            {canEdit ? (
+              <AddStop
+                stops={view.stops}
+                latestReturn={view.trip.latestReturn}
+                pending={edit.isPending}
+                plan={planAdd}
+                onAdd={(input, tradeChanges) => edit.mutate({ kind: "addStop", body: { ...input, ...(tradeChanges?.length ? { alsoNights: tradeChanges } : {}) } })}
+              />
+            ) : null}
+            <ChangeBar change={bar} depth={stack.length} onDismiss={() => setNotice(null)} />
+          </section>
 
-        <aside className="space-y-4 lg:sticky lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:self-start lg:overflow-y-auto lg:pb-1" aria-label="Route summary">
-          <MapOrLine view={view} pinned={new Set(anchors.anchors.filter((a) => a.strength === "booked").map((a) => a.stopId))} />
-          <BetterOrder view={view} rules={rules} home={home} canEdit={canEdit} onApply={(ids, label) => reorderTo(ids, label)} />
-          <NextToBook items={nextItems} view={view} homeCity={homeCity} canEdit={canEdit} onSearch={prompt.opened} onMark={markBooked} />
-          <ChecksPanel view={view} estimate={estimate} />
-          <div id="trip-cost" className="scroll-mt-4">
-            <BudgetPanel view={view} estimate={estimate} style={style} onStyle={changeStyle} saves={view.role === "owner"} />
-          </div>
-          <BudgetFlow
-            view={view}
-            estimate={estimate}
-            rules={rules}
-            home={home}
-            canSetTarget={view.role === "owner"}
-            canEdit={canEdit}
-            onTarget={(budgetPerPerson) =>
-              void api(`/trips/${view.trip.id}`, { method: "PATCH", body: { budgetPerPerson } })
-                .then(() => {
-                  void qc.invalidateQueries({ queryKey: ["route", routeId] });
-                  void qc.invalidateQueries({ queryKey: ["trip", view.trip.id] });
-                  toast(budgetPerPerson == null ? "Budget cleared" : `Budget set to $${budgetPerPerson} per person`, "ok");
-                })
-                .catch((e: Error) => toast(e.message, "error"))
-            }
-            onFix={(changes) => setNights(changes, editImpact(start, rules, withNights(rules, changes), home))}
-          />
-        </aside>
-      </main>
+          <aside
+            className="space-y-4 @[56rem]:sticky @[56rem]:top-4 @[56rem]:max-h-[calc(100dvh-2rem)] @[56rem]:self-start @[56rem]:overflow-y-auto @[56rem]:pb-1"
+            aria-label="Route summary"
+          >
+            {/* Beside the stops this column scrolls in its own box, and it is four screens long: the links stay at
+                its top so Checks and Cost are one tap away instead of a scroll inside a scroll. */}
+            <JumpLinks
+              label="Sections of the route summary"
+              className="hidden bg-paper pb-1 @[56rem]:sticky @[56rem]:top-0 @[56rem]:z-10 @[56rem]:flex"
+              version={view.route.version}
+            />
+            <div id="side-map" className="scroll-mt-12">
+              <MapOrLine view={view} pinned={new Set(anchors.anchors.filter((a) => a.strength === "booked").map((a) => a.stopId))} />
+            </div>
+            <BetterOrder view={view} rules={rules} home={home} canEdit={canEdit} onApply={(ids, label) => reorderTo(ids, label)} />
+            <div id="side-next" className="scroll-mt-12 empty:hidden">
+              <NextToBook items={nextItems} view={view} homeCity={homeCity} canEdit={canEdit} onSearch={prompt.opened} onMark={markBooked} />
+            </div>
+            <div id="side-checks" className="scroll-mt-12">
+              <ChecksPanel view={view} estimate={estimate} />
+            </div>
+            <div id="trip-cost" className="scroll-mt-12">
+              <BudgetPanel view={view} estimate={estimate} style={style} onStyle={changeStyle} saves={view.role === "owner"} />
+            </div>
+            <div id="side-money" className="scroll-mt-12 empty:hidden">
+              <BudgetFlow
+                view={view}
+                estimate={estimate}
+                rules={rules}
+                home={home}
+                canSetTarget={view.role === "owner"}
+                canEdit={canEdit}
+                onTarget={(budgetPerPerson) =>
+                  void api(`/trips/${view.trip.id}`, { method: "PATCH", body: { budgetPerPerson } })
+                    .then(() => {
+                      void qc.invalidateQueries({ queryKey: ["route", routeId] });
+                      void qc.invalidateQueries({ queryKey: ["trip", view.trip.id] });
+                      toast(budgetPerPerson == null ? "Budget cleared" : `Budget set to $${budgetPerPerson} per person`, "ok");
+                    })
+                    .catch((e: Error) => toast(e.message, "error"))
+                }
+                onFix={(changes) => setNights(changes, editImpact(start, rules, withNights(rules, changes), home))}
+              />
+            </div>
+          </aside>
+        </main>
+      </div>
       {hotelDrawer ? (
         <HotelDrawer
           routeId={routeId}
@@ -579,18 +727,21 @@ function Editor({ view }: { view: RouteView }) {
   );
 }
 
-function RouteScreen({ routeId }: { routeId: string }) {
+function RouteScreen({ tripId, routeId }: { tripId: string; routeId: string }) {
   const route = useRoute(routeId);
   if (route.isPending) return <RouteSkeleton />;
-  if (route.error) return <div className="mx-auto max-w-6xl px-4 py-8"><ErrorNote error={route.error} /></div>;
+  if (route.error) {
+    // A route that is gone usually still has its trip: that is the nearest way back.
+    return <ScreenError error={route.error} what="route" back={{ href: `/trips/${tripId}`, label: "Back to the trip" }} onRetry={() => void route.refetch()} />;
+  }
   return <Editor view={route.data} />;
 }
 
 export default function RoutePage() {
-  const { routeId } = useParams<{ routeId: string }>();
+  const { tripId, routeId } = useParams<{ tripId: string; routeId: string }>();
   return (
     <RequireAuth>
-      <RouteScreen routeId={routeId} />
+      <RouteScreen tripId={tripId} routeId={routeId} />
     </RequireAuth>
   );
 }

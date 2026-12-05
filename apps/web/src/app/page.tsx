@@ -3,7 +3,6 @@
 import type { TripListItem } from "@trippr/contracts";
 import { daysBetween, shortDate } from "@trippr/rules";
 import Link from "next/link";
-import { DownIcon } from "@/components/icons";
 import { BoardHeader, Flaps, RequireAuth } from "@/components/shell";
 import { ErrorNote, Spinner, Tag } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
@@ -21,6 +20,8 @@ function departure(startDate: string): { big: string; small: string } {
   if (days > 1) return { big: String(days), small: "days to go" };
   if (days === 1) return { big: "1", small: "day to go" };
   if (days === 0) return { big: "Today", small: "departs" };
+  // The list only knows when a trip starts. Two months on it is over, not "on the road".
+  if (days < -60) return { big: "Past", small: "trip" };
   return { big: "On", small: "the road" };
 }
 
@@ -74,12 +75,14 @@ function Overlay({ trip, d, cities }: { trip: TripListItem; d: { big: string; sm
 
 function TripRow({ trip }: { trip: TripListItem }) {
   const d = departure(trip.startDate);
+  const archived = Boolean(trip.archivedAt);
   return (
     <li>
       <Link
         href={`/trips/${trip.id}`}
-        className="ticket group grid grid-cols-[minmax(0,1fr)_auto] items-stretch hover:border-ink-faint sm:grid-cols-[auto_minmax(0,1fr)_auto]"
+        className={`ticket group grid grid-cols-[minmax(0,1fr)_auto] items-stretch hover:border-ink-faint sm:grid-cols-[auto_minmax(0,1fr)_auto] ${archived ? "opacity-75" : ""}`}
         data-testid="trip-row"
+        data-archived={archived || undefined}
       >
         <div className="hidden place-items-center border-r-2 border-dashed border-line px-4 sm:grid">
           <span className="text-base" aria-hidden>
@@ -97,8 +100,14 @@ function TripRow({ trip }: { trip: TripListItem }) {
           </div>
         </div>
         <div className="flex flex-col items-end justify-center border-l-2 border-dashed border-line px-4 py-3 text-right">
-          <span className="font-mono text-2xl font-semibold leading-none">{d.big}</span>
-          <span className="mt-1 text-[10px] uppercase tracking-[0.16em] text-ink-faint">{d.small}</span>
+          {archived ? (
+            <span className="text-[10px] uppercase tracking-[0.16em] text-ink-faint">Archived</span>
+          ) : (
+            <>
+              <span className="font-mono text-2xl font-semibold leading-none">{d.big}</span>
+              <span className="mt-1 text-[10px] uppercase tracking-[0.16em] text-ink-faint">{d.small}</span>
+            </>
+          )}
         </div>
       </Link>
     </li>
@@ -108,7 +117,10 @@ function TripRow({ trip }: { trip: TripListItem }) {
 function Trips() {
   const { me } = useAuth();
   const trips = useTrips();
-  const list = [...(trips.data ?? [])].sort((a, b) => a.startDate.localeCompare(b.startDate));
+  const all = [...(trips.data ?? [])].sort((a, b) => a.startDate.localeCompare(b.startDate));
+  // Trips an owner put away sit in their own folded list, out of the way and still there.
+  const list = all.filter((t) => !t.archivedAt);
+  const archived = all.filter((t) => t.archivedAt);
   const empty = trips.data?.length === 0;
   // The soonest trip not long past (a trip that started recently may still be under way).
   const next = list.find((t) => daysBetween(today(), t.startDate) > -60) ?? list.at(-1);
@@ -123,8 +135,8 @@ function Trips() {
             <p className="font-semibold">You&apos;re looking around the demo</p>
             <p className="mt-0.5 text-ink-soft">
               This is a sample trip, read-only: open it, swipe through ideas and explore. To plan your own, sign out from the menu at the bottom left
-              and sign in with your name.{" "}
-              <Link href="/guide" className="font-medium text-accent hover:underline">
+              and sign in.{" "}
+              <Link href="/guide" className="font-medium text-accent-text underline-offset-2 hover:underline">
                 How Trippr works
               </Link>
             </p>
@@ -136,7 +148,7 @@ function Trips() {
             <p className="mt-1 text-sm text-ink-soft">Plan one below, or open an invite link a friend sent you.</p>
             <p className="mt-2 text-sm">
               New to Trippr?{" "}
-              <Link href="/guide" className="font-medium text-accent hover:underline">
+              <Link href="/guide" className="font-medium text-accent-text underline-offset-2 hover:underline">
                 Read the three-minute guide
               </Link>
             </p>
@@ -145,18 +157,37 @@ function Trips() {
         {next ? <NextDeparture trip={next} /> : null}
         {list.length ? (
           <section aria-label="Your trips" className="space-y-2.5">
-            <div className="flex items-center justify-between px-1 text-[10px] uppercase tracking-[0.18em] text-ink-faint">
-              <span>Trip</span>
-              <span className="flex items-center gap-1">
-                Soonest first <DownIcon className="h-3 w-3" />
-              </span>
-            </div>
+            {/* Says the order and nothing more (an arrow here read as a sort menu, and there isn't one); a list of
+                one has no order to say. */}
+            {list.length > 1 ? (
+              <div className="flex items-center justify-between px-1 text-[10px] uppercase tracking-[0.18em] text-ink-faint">
+                <span>Trip</span>
+                <span>Soonest first</span>
+              </div>
+            ) : null}
             <ul className="space-y-2.5">
               {list.map((t) => (
                 <TripRow key={t.id} trip={t} />
               ))}
             </ul>
           </section>
+        ) : null}
+        {trips.data && !list.length && archived.length ? (
+          <p className="rounded-2xl border border-dashed border-line bg-card px-5 py-6 text-center text-sm text-ink-soft">
+            No trips on the go. Plan one below, or bring one back from the archive.
+          </p>
+        ) : null}
+        {archived.length ? (
+          <details className="group" data-testid="archived-trips">
+            <summary className="cursor-pointer px-1 text-[10px] uppercase tracking-[0.18em] text-ink-faint hover:text-ink">
+              Archived · {archived.length}
+            </summary>
+            <ul className="mt-2.5 space-y-2.5">
+              {archived.map((t) => (
+                <TripRow key={t.id} trip={t} />
+              ))}
+            </ul>
+          </details>
         ) : null}
         {!me?.isDemo && trips.data ? <NewTripWizard startOpen={empty} /> : null}
       </main>

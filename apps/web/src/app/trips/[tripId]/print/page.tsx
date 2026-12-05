@@ -1,8 +1,9 @@
 "use client";
 
 import type { BookingsResult } from "@trippr/contracts";
-import { buildItinerary, dayDate, shortDate } from "@trippr/rules";
+import { buildItinerary, dayDate, dayPlaceName, shortDate } from "@trippr/rules";
 import { useQuery } from "@tanstack/react-query";
+import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useMemo } from "react";
 import { RequireAuth } from "@/components/shell";
@@ -11,6 +12,7 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useRoute, useTrip } from "@/lib/queries";
 import { clock } from "@/lib/today";
+import { usePageTitle } from "@/lib/title";
 
 const MODE: Record<string, string> = { flight: "Flight", hsr: "High-speed train", train: "Train", road: "Road", boat: "Boat", maglev: "Maglev" };
 
@@ -28,16 +30,38 @@ function Pack({ tripId }: { tripId: string }) {
   const refs = useMemo(() => new Map((bookings.data?.booked ?? []).flatMap((b) => (b.kind === "leg" ? [[b.id, b] as const] : []))), [bookings.data]);
   const itinerary = useMemo(() => (route.data ? buildItinerary(route.data.stops) : null), [route.data]);
   const stopById = useMemo(() => new Map((route.data?.stops ?? []).map((s) => [s.id, s])), [route.data]);
+  // Also the name a browser suggests when saving the page as a PDF.
+  usePageTitle(trip.data ? `${trip.data.trip.name} on paper` : "Trip on paper");
 
-  if (trip.isPending || route.isPending) return <Spinner />;
-  if (trip.error) return <ErrorNote error={trip.error} />;
-  if (route.error) return <ErrorNote error={route.error} />;
-  if (!route.data || !itinerary) return null;
+  if (trip.isPending || (current && route.isPending)) return <div className="mx-auto max-w-3xl px-4 py-8"><Spinner /></div>;
+  if (trip.error) return <div className="mx-auto max-w-3xl px-4 py-8"><ErrorNote error={trip.error} /></div>;
+  if (route.error) return <div className="mx-auto max-w-3xl px-4 py-8"><ErrorNote error={route.error} /></div>;
+  if (!route.data || !itinerary) {
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-8 text-sm text-ink-soft">
+        This trip has no route to print yet.{" "}
+        <Link href={`/trips/${tripId}`} className="font-medium text-sky hover:underline">
+          Back to the trip
+        </Link>
+      </div>
+    );
+  }
   const view = route.data;
   const days = itinerary.days;
 
   return (
-    <main className="mx-auto max-w-3xl px-6 py-6 text-[13px] leading-snug text-black print:max-w-none print:px-0 print:py-0" data-testid="trip-pack">
+    <div className="px-3 py-5 sm:px-6 print:p-0">
+      <p className="mx-auto mb-3 flex max-w-3xl flex-wrap items-center justify-between gap-2 text-sm text-ink-soft print:hidden">
+        <Link href={`/trips/${tripId}/itinerary`} className="font-medium text-sky hover:underline">
+          ← Back to the itinerary
+        </Link>
+        <span>This is how the page prints: black on white, whatever the app&apos;s colours.</span>
+      </p>
+      {/* A white sheet on screen too, so the preview reads the same in night mode as on paper. */}
+      <main
+        className="mx-auto max-w-3xl rounded-lg bg-white px-5 py-6 text-[13px] leading-snug text-black shadow-xl ring-1 ring-black/10 sm:px-8 print:max-w-none print:rounded-none print:px-0 print:py-0 print:shadow-none print:ring-0"
+        data-testid="trip-pack"
+      >
       <div className="mb-4 flex items-start justify-between gap-4">
         <div>
           <h1 className="text-xl font-bold">{view.trip.name}</h1>
@@ -60,8 +84,7 @@ function Pack({ tripId }: { tripId: string }) {
             <li key={d.date} className="print-avoid-break border-t border-neutral-300 pt-2" data-testid="pack-day">
               <div className="flex items-baseline justify-between gap-3">
                 <h2 className="font-semibold">
-                  Day {d.index} · {dayDate(d.date)}
-                  {d.cityName ? ` · ${d.cityName}` : ""}
+                  Day {d.index} · {dayDate(d.date)} · {dayPlaceName(itinerary, d)}
                 </h2>
                 {stop ? (
                   <span className="text-xs text-neutral-600">
@@ -116,7 +139,8 @@ function Pack({ tripId }: { tripId: string }) {
       <p className="mt-4 text-xs text-neutral-600">
         Home on {shortDate(view.checks.returnDate)}. Made with Trippr from the route “{view.route.name}”.
       </p>
-    </main>
+      </main>
+    </div>
   );
 }
 

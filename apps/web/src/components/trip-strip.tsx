@@ -20,6 +20,7 @@ import {
   type RuleStop,
 } from "@trippr/rules";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { inkOn } from "@/lib/contrast";
 
 interface Drag {
   /** Boundary index: the end of stop i (the last one is the home date). */
@@ -166,7 +167,7 @@ export function TripStrip({
   return (
     <div className="border-t border-board-3 bg-board-2" data-testid="trip-strip">
       <div className="mx-auto max-w-6xl px-4 pb-2.5 pt-2 sm:px-6">
-        <div ref={ref} className="overflow-x-auto overflow-y-visible">
+        <div ref={ref} className="overflow-x-auto overflow-y-visible [scrollbar-width:thin]">
           <div className="relative" style={{ width: inner, height: 86 }}>
             {/* Busy holiday periods along the top. */}
             {busy.map((b) => {
@@ -200,15 +201,15 @@ export function TripStrip({
                 return (
                   <li
                     key={s.id}
-                    className={`relative flex flex-col items-center justify-center overflow-hidden text-white transition-[width] duration-75 ${changed ? "ring-2 ring-inset ring-amber" : ""}`}
-                    style={{ width: Math.max(x(n), 3), background: s.country.color ?? "#5b616b", borderRight: "1px solid var(--color-board-2)" }}
+                    className={`relative flex flex-col items-center justify-center overflow-hidden transition-[width] duration-75 ${changed ? "ring-2 ring-inset ring-amber" : ""}`}
+                    style={{ width: Math.max(x(n), 3), background: s.country.color ?? "#5b616b", color: inkOn(s.country.color ?? "#5b616b"), borderRight: "1px solid var(--color-board-2)" }}
                     title={`${s.city.name}: ${n} night${n === 1 ? "" : "s"}, ${shortDate(addDays(start, starts[k]!))} to ${shortDate(addDays(start, starts[k]! + n))}`}
                   >
                     {x(n) > 26 ? <span className="font-mono text-[10px] font-semibold leading-none">{s.city.code}</span> : null}
-                    {x(n) > 26 ? <span className="text-[10px] leading-none opacity-85">{n}</span> : null}
+                    {x(n) > 26 ? <span className="text-[10px] leading-none">{n}</span> : null}
                     {pace.level !== "empty" ? (
                       <span
-                        className={`absolute bottom-0 left-0 h-1 ${pace.level === "over" ? "bg-err" : pace.level === "full" ? "bg-amber" : "bg-white/60"}`}
+                        className={`absolute bottom-0 left-0 h-1 ${pace.level === "over" ? "bg-err" : pace.level === "full" ? "bg-amber" : "bg-current opacity-60"}`}
                         style={{ width: `${Math.min(100, (pace.used / Math.max(pace.slots, 1)) * 100)}%` }}
                         aria-hidden
                       />
@@ -280,21 +281,23 @@ export function TripStrip({
               if (d % every !== 0 && !(every === 7 && weekday(date) === 1)) return null;
               if (every === 7 && weekday(date) !== 1) return null;
               return (
-                <span key={d} className="absolute font-mono text-[9px] text-amber-soft/60" style={{ left: x(d), top: 68 }} aria-hidden>
+                <span key={d} className="absolute font-mono text-[9px] text-amber-soft/70" style={{ left: x(d), top: 68 }} aria-hidden>
                   {shortDate(date)}
                 </span>
               );
             })}
           </div>
         </div>
+        {/* On a phone the dates stay whole and the line between them wraps; it used to cut the hint off mid-word
+            while the dates broke in two. */}
         <div className="flex min-h-[1.25rem] items-center justify-between gap-3 font-mono text-[11px] text-amber-soft/70">
-          <span>{shortDate(start)}</span>
-          <span className={`truncate text-center ${moving.length ? "text-err" : "text-amber"}`} role="status" aria-live="polite" data-testid="strip-status">
+          <span className="shrink-0 whitespace-nowrap">{shortDate(start)}</span>
+          <span className={`min-w-0 text-balance text-center sm:truncate ${moving.length ? "text-err" : "text-amber"}`} role="status" aria-live="polite" data-testid="strip-status">
             {drag && preview
               ? `${labelFor(drag.i, drag.delta)}${moving.length ? ` · moves ${listNames(moving)}` : ""}`
               : said || (canEdit ? "Drag a line between stops to move nights" : "")}
           </span>
-          <span>{shortDate(end)}</span>
+          <span className="shrink-0 whitespace-nowrap">{shortDate(end)}</span>
         </div>
       </div>
     </div>

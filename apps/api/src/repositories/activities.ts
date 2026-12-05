@@ -167,14 +167,21 @@ export function activitiesRepository(db: GraphClient) {
 
   /** The filtered, ordered, paged view of the whole library, catalogue included. */
   async function page(tripId: string, userId: string, query: ActivityPageParams): Promise<ActivityPage> {
+    // "On the route": the cities that route stops in. A route with no stops (or of another trip) has no cities,
+    // so nothing matches, which is the honest answer.
+    const cityCodes = query.route
+      ? (await db.query<{ code: string }>(q("activities/route-cities"), { tripId, routeId: query.route }, read)).map((r) => r.code)
+      : null;
     const matches = await db.query<{ id: string }>(
       q("activities/page-ids"),
       {
         tripId,
         userId,
         unvoted: query.unvoted ?? false,
+        voted: query.voted ?? false,
         scope: query.scope,
         cityCode: query.city ?? null,
+        cityCodes,
         tag: query.tag ?? null,
         category: query.category ?? null,
         source: query.source ?? null,

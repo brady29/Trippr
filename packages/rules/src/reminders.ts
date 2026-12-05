@@ -22,6 +22,9 @@ import type { NextToBookItem } from "./next-to-book";
 
 export type ReminderKind = "deadline" | "countdown" | "price" | "settle" | "today" | "todo";
 
+/** Whole dollars with a thousands separator, as fares are written everywhere else: "$1,288", not "$1288". */
+const dollars = (n: number) => `$${Math.round(n).toLocaleString("en-CA")}`;
+
 export interface Reminder {
   key: string;
   kind: ReminderKind;
@@ -135,8 +138,8 @@ export function buildReminders(input: ReminderInput): Reminder[] {
       title: `The fare to ${d.cityName} fell ${Math.round(d.pct)}%`,
       lines: [
         d.priceDate && d.priceDate !== d.departDate
-          ? `About $${Math.round(d.priceCad)} for ${nearbyDayText(d.priceDate, d.departDate)}, down from a low of $${Math.round(d.previousLowCad)}. No fare was found for ${shortDate(d.departDate)}. Cached fares are estimates; check before booking.`
-          : `About $${Math.round(d.priceCad)} for ${shortDate(d.departDate)}, down from a low of $${Math.round(d.previousLowCad)}. Cached fares are estimates; check before booking.`,
+          ? `About ${dollars(d.priceCad)} for ${nearbyDayText(d.priceDate, d.departDate)}, down from a low of ${dollars(d.previousLowCad)}. No fare was found for ${shortDate(d.departDate)}. Cached fares are estimates; check before booking.`
+          : `About ${dollars(d.priceCad)} for ${shortDate(d.departDate)}, down from a low of ${dollars(d.previousLowCad)}. Cached fares are estimates; check before booking.`,
       ],
       urgency: 60,
     });

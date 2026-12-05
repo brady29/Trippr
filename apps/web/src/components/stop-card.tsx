@@ -146,7 +146,8 @@ const PACE_WORD: Record<Pace["level"], string> = { empty: "", light: "Room to sp
 
 /** Plans against the half-days the stop has, counting a late arrival. */
 function PaceChip({ pace }: { pace: Pace }) {
-  const text = `${pace.used} half-day${pace.used === 1 ? "" : "s"} of plans for about ${pace.slots}${pace.lateArrival ? "; the arrival day is lost to travel" : ""}`;
+  // "2 half-days of plans for about 8" took a second read: say what is filled, of what.
+  const text = `Plans fill ${pace.used} of about ${pace.slots} half-day${pace.slots === 1 ? "" : "s"} here${pace.lateArrival ? "; the arrival day is lost to travel" : ""}`;
   return (
     <span className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium ${PACE_STYLE[pace.level]}`} title={text} data-testid="pace" data-level={pace.level}>
       <span className="flex gap-0.5" aria-hidden>
@@ -329,7 +330,8 @@ export function StopCard({
           {grip}
           <span className="font-mono text-[11px] text-ink-faint">{String(index + 1).padStart(2, "0")}</span>
         </div>
-        <span className="text-[13px]" aria-hidden>
+        {/* The code is decoration next to the name: on a phone there is room for one of them. */}
+        <span className="text-[13px] max-sm:hidden" aria-hidden>
           <Flaps text={stop.city.code} />
         </span>
         <button onClick={() => setExpanded(true)} className="min-w-0 flex-1 text-left" aria-label={`Open ${stop.city.name}`}>
@@ -365,12 +367,16 @@ export function StopCard({
             </button>
           ) : null}
         </div>
-        <div className="text-[15px]" aria-hidden>
+        {/* On a phone the stub is one row, and the code tiles left the city's name about a letter wide ("T…"). The
+            name is what people read, so the tiles wait for a wider screen and the name may run to two lines. */}
+        <div className="text-[15px] max-sm:hidden" aria-hidden>
           <Flaps text={stop.city.code} />
         </div>
         <div className="min-w-0">
           <div className="flex items-center gap-1 text-sm font-semibold leading-tight">
-            <span className="truncate">{stop.city.name}</span>
+            {/* A heading: the stops are what the page is about and had none (its only headings were the side
+                panels'), so there was no going from stop to stop by heading. */}
+            <h2 className="min-w-0 max-sm:line-clamp-2 sm:truncate">{stop.city.name}</h2>
             <MapsLink name={stop.city.name} near={stop.country.name} lat={stop.city.lat} lon={stop.city.lon} label="" />
           </div>
           <div className="flex items-center gap-1.5 text-xs text-ink-soft">
@@ -471,7 +477,7 @@ export function StopCard({
             <button
               onClick={actions.onOpenActivities}
               aria-label={`${stop.planned.length ? "Activities" : "Pick activities"}${libraryCount !== undefined ? ` (${libraryCount} in ${stop.city.name})` : ""}`}
-              className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium text-sky hover:bg-sky/10"
+              className="tap inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium text-sky hover:bg-sky/10"
             >
               {stop.planned.length ? "Activities" : "Pick activities"}
               {libraryCount !== undefined ? <span className="font-mono text-ink-soft">· {libraryCount}</span> : null}
@@ -510,7 +516,7 @@ export function StopCard({
                 );
               })}
               {liked.more ? (
-                <button onClick={actions.onOpenActivities} className="rounded-full px-2 py-0.5 text-xs font-medium text-sky hover:bg-sky/10" aria-label={`${liked.more} more ideas the group said yes to in ${stop.city.name}`}>
+                <button onClick={actions.onOpenActivities} className="rounded-full px-2 py-0.5 text-xs font-medium text-sky hover:bg-sky/10" aria-label={`${liked.more} more idea${liked.more === 1 ? "" : "s"} the group said yes to in ${stop.city.name}`}>
                   +{liked.more} more
                 </button>
               ) : null}

@@ -1,24 +1,54 @@
 "use client";
 
-import type { InvitePreview } from "@trippr/contracts";
+import { hasRole, type InvitePreview, type Role } from "@trippr/contracts";
 import { shortDate } from "@trippr/rules";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { BoardHeader, RequireAuth } from "@/components/shell";
-import { Button, ErrorNote, Spinner } from "@/components/ui";
+import { Button, ButtonLink, ErrorNote, Spinner } from "@/components/ui";
 import { ApiError, api } from "@/lib/api";
+import { keys, useTrips } from "@/lib/queries";
+
+/** What each role can do, as the person joining would say it. */
+const CAN: Record<Role, string> = {
+  viewer: "you can look around, vote and comment",
+  editor: "you can change the plan, vote and comment",
+  owner: "you can change everything, and invite or remove people",
+};
+const a = (role: Role) => (role === "viewer" ? "a" : "an");
 
 function Accept({ token, preview }: { token: string; preview: InvitePreview }) {
   const router = useRouter();
+  const qc = useQueryClient();
+  // Whether this person is on the trip already (people open their own invite link to see that it works).
+  const mine = useTrips().data?.find((t) => t.id === preview.trip.id);
   const accept = useMutation({
     mutationFn: () => api<{ tripId: string }>(`/invites/${token}/accept`, { method: "POST" }),
-    onSuccess: ({ tripId }) => router.replace(`/trips/${tripId}`),
+    // Someone new gets a welcome on the trip's home page; someone who was on it already just goes there.
+    onSuccess: ({ tripId }) => {
+      // The list of trips now has one more in it.
+      void qc.invalidateQueries({ queryKey: keys.trips });
+      router.replace(`/trips/${tripId}${mine ? "" : "?welcome=1"}`);
+    },
   });
+  if (mine && hasRole(mine.role, preview.role)) {
+    return (
+      <div className="space-y-3" data-testid="invite-already">
+        <p className="text-sm text-ink-soft">
+          You&apos;re already on this trip as {a(mine.role)} <strong className="text-ink">{mine.role}</strong>, so there is nothing to join. This link is
+          for the people you send it to.
+        </p>
+        <ButtonLink href={`/trips/${preview.trip.id}`} variant="primary">
+          Open the trip
+        </ButtonLink>
+      </div>
+    );
+  }
   return (
     <div className="space-y-3">
       <Button variant="primary" onClick={() => accept.mutate()} disabled={accept.isPending || preview.expired}>
-        Join as {preview.role}
+        {mine ? `Become ${a(preview.role)} ${preview.role}` : `Join as ${preview.role}`}
       </Button>
       {accept.error ? <ErrorNote error={accept.error} /> : null}
     </div>
@@ -30,7 +60,7 @@ export default function InvitePage() {
   const preview = useQuery({ queryKey: ["invite", token], queryFn: () => api<InvitePreview>(`/invites/${token}`) });
   return (
     <>
-      <BoardHeader eyebrow="You're invited" title={preview.data?.trip.name ?? "Invite"} width="max-w-xl" />
+      <BoardHeader eyebrow="You're invited" title={preview.data?.trip.name ?? "Invite"} doc={["Invite", preview.data?.trip.name]} width="max-w-xl" />
       <main className="mx-auto max-w-xl space-y-4 px-4 py-6 sm:px-6">
         {preview.isPending ? <Spinner /> : null}
         {preview.error instanceof ApiError && preview.error.status === 404 ? (
@@ -52,9 +82,12 @@ export default function InvitePage() {
                 <div className="text-lg font-semibold">{preview.data.trip.name}</div>
               </div>
               <p className="text-sm text-ink-soft">
-                You&apos;ll join as <strong className="text-ink">{preview.data.role}</strong>
-                {preview.data.role === "viewer" ? ": you can look, vote and comment" : ": you can change routes"}.
+                You&apos;ll join as {a(preview.data.role)} <strong className="text-ink">{preview.data.role}</strong>: {CAN[preview.data.role]}.
                 {preview.data.expired ? " This link has expired; ask for a new one." : ""}
+              </p>
+              {/* For a friend who has never seen the app: what they are being invited to. */}
+              <p className="text-xs text-ink-faint">
+                Trippr is where the group plans the trip together: the route, ideas to vote on, bookings and what it all costs.
               </p>
             </div>
             <div className="flex flex-col items-center justify-center border-l-2 border-dashed border-line px-4 text-center">

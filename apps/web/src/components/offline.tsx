@@ -34,7 +34,7 @@ export function OfflineBanner() {
   if (online && !waiting && !savedCopy) return null;
   const changes = waiting ? `${waiting} change${waiting === 1 ? "" : "s"} will save when the connection is back; keep this tab open.` : "";
   return (
-    <div className="sticky top-0 z-30 flex items-center justify-center gap-2 bg-warn px-4 py-1.5 text-center text-xs font-medium text-white print:hidden" role="status" aria-live="polite" data-testid="offline-banner">
+    <div className="sticky top-0 z-30 flex items-center justify-center gap-2 bg-warn px-4 py-1.5 text-center text-xs font-medium text-on-warn print:hidden" role="status" aria-live="polite" data-testid="offline-banner">
       {online && !savedCopy
         ? `Reconnecting… ${waiting} change${waiting === 1 ? "" : "s"} waiting to save.`
         : `${online ? "Can't reach Trippr right now." : "You're offline."} Showing what this device saved. ${changes || "New expenses are kept here and sent later."}`}
@@ -178,15 +178,18 @@ export function RouteSkeleton() {
           <div className="h-9 w-full animate-pulse rounded bg-board-3" />
         </div>
       </div>
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-5 px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="space-y-3">
-          {[0, 1, 2].map((i) => (
-            <Skeleton key={i} className="h-44" />
-          ))}
-        </div>
-        <div className="space-y-4">
-          <Skeleton className="h-56" />
-          <Skeleton className="h-40" />
+      {/* The same columns as the page it stands in for, so nothing jumps when the route arrives. */}
+      <div className="@container">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-5 px-4 py-5 sm:px-6 @[56rem]:grid-cols-[minmax(0,1fr)_340px]">
+          <div className="space-y-3">
+            {[0, 1, 2].map((i) => (
+              <Skeleton key={i} className="h-44" />
+            ))}
+          </div>
+          <div className="space-y-4">
+            <Skeleton className="h-56" />
+            <Skeleton className="h-40" />
+          </div>
         </div>
       </div>
     </div>

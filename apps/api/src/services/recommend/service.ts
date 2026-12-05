@@ -15,27 +15,37 @@ export type Recommend = ReturnType<typeof createRecommend>;
 
 /** What the panel says when it is not working from the group's taste. Plain words, and true. */
 export function noticeFor(
-  result: Pick<Suggested, "basis" | "likedTags" | "liked" | "candidates">,
+  result: Pick<Suggested, "basis" | "likedTags" | "liked" | "candidates"> & Partial<Pick<Suggested, "known" | "unfiltered">>,
   context: { cityName: string; vectors: boolean },
 ): SuggestionNotice | null {
   const { cityName } = context;
   if (result.candidates === 0) {
+    // Three different empty lists, and they used to share one sentence about a "catalogue" the reader never saw.
+    if (result.known === 0) {
+      return {
+        code: "no_places",
+        message: `Trippr has no list of places for ${cityName} yet, so there is nothing to suggest. Add your own ideas below.`,
+      };
+    }
+    if ((result.unfiltered ?? 0) > 0) {
+      return { code: "none_left", message: `Nothing in ${cityName} fits those two filters. Try "Any time" or "In or out".` };
+    }
     return {
       code: "none_left",
-      message: `Nothing left to suggest in ${cityName}: every catalogue place there is planned, voted on or filtered out.`,
+      message: `Nothing left to suggest in ${cityName}: your group has already planned, voted on or talked about every place Trippr knows there.`,
     };
   }
   if (result.basis === "group_taste") return null;
   if (!context.vectors) {
     return {
       code: "no_vectors",
-      message: "Place vectors are not loaded on this server, so similarity was not used. These follow the city's ranking and the tags your group likes.",
+      message: `These are ${cityName}'s best-known places, leaning toward the kinds of thing your group likes. Matching them to the places you liked isn't available right now.`,
     };
   }
   if (result.liked > 0) {
     return {
       code: "no_taste",
-      message: `The places your group liked in ${cityName} have no place vectors yet, so similarity was not used. These follow the city's ranking and the tags your group likes.`,
+      message: `Trippr can't yet compare the places your group liked in ${cityName} with the rest, so these are the city's best-known places and the kinds of thing your group likes.`,
     };
   }
   const elsewhere = result.likedTags.length ? ` leaning toward what your group liked elsewhere (${result.likedTags.join(", ")})` : "";

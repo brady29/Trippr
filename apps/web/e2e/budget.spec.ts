@@ -76,7 +76,7 @@ test("the estimate covers the whole trip and follows the style sliders", async (
   expect(before).toBeGreaterThan(await money("budget-known"));
   const food = await money("estimate-food");
   expect(food).toBeGreaterThan(0);
-  await expect(page.getByTestId("estimate-range")).toContainText("for all 2");
+  await expect(page.getByTestId("estimate-range")).toContainText("for both");
   await expect(page.getByTestId("style-food-label")).toHaveText("Sit-down meals");
 
   // Two steps up on food: the label, the food line and the total move at once, and the owner's choice is saved.

@@ -296,7 +296,7 @@ describe("trip inbox without Gemini", () => {
 
     const note = await me.api.post<InboxItem[]>(`/trips/${TRIP}/inbox`, { text: "Flight AC1 confirmed, ref ABC123" });
     expect(note.body[0]).toMatchObject({ kind: "unknown", status: "pending" });
-    expect(note.body[0]!.note).toContain("Gemini");
+    expect(note.body[0]!.note).toContain("can only read links for now");
     expect((await client(plain.app).post("/inbound/postmark", {})).status).toBe(404);
   });
 });

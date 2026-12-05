@@ -41,15 +41,29 @@ function Part({ part }: { part: StayPart }) {
   );
 }
 
-function NoData({ stay }: { stay: AreaStay }) {
+/**
+ * No prices or score for this area. Kept to a line or two: most cities have no stay data at all, and a boxed
+ * notice repeated on every neighbourhood drowned out the neighbourhoods. A city without data says so on its first
+ * area only.
+ */
+function NoData({ stay, first }: { stay: AreaStay; first: boolean }) {
+  const km = stay.location.centreKm != null ? `${stay.location.centreKm.toFixed(1)} km from the city centre.` : null;
+  if (!stay.cityCovered && !first) {
+    return km ? (
+      <p className="text-[11px] text-ink-faint" data-testid="stay-card" data-state="none">
+        {km}
+      </p>
+    ) : null;
+  }
   return (
-    <div className="rounded-lg border border-dashed border-ink-faint/60 bg-paper px-3 py-2 text-xs text-ink-soft" data-testid="stay-card" data-state="none">
-      <div className="font-medium text-ink" data-testid="stay-empty-title">
+    <p className="text-[11px] text-ink-faint" data-testid="stay-card" data-state="none">
+      <span className="font-medium text-ink-soft" data-testid="stay-empty-title">
         {stay.cityCovered ? "No stay numbers for this area" : "No stay data for this city"}
-      </div>
-      <p className="mt-0.5">{stay.note}</p>
-      {stay.location.centreKm != null ? <p className="mt-0.5">{stay.location.centreKm.toFixed(1)} km from the city centre.</p> : null}
-    </div>
+      </span>
+      {". "}
+      {stay.note}
+      {km ? ` ${km}` : ""}
+    </p>
   );
 }
 
@@ -132,6 +146,7 @@ export function StayCard({
   travellers,
   tripId,
   canEdit,
+  first = true,
 }: {
   areaId: string;
   areaName: string;
@@ -141,6 +156,8 @@ export function StayCard({
   travellers: number;
   tripId: string;
   canEdit: boolean;
+  /** The first area in the list: the one that says so when the whole city has no stay data. */
+  first?: boolean;
 }) {
   const query = useAreaStay(areaId);
   const stay = query.data;
@@ -149,7 +166,7 @@ export function StayCard({
     <div className="mt-2 space-y-2" data-testid="stay-block" data-area={areaId}>
       {query.isPending ? <Spinner label="Loading stay data" /> : null}
       {query.error ? <ErrorNote error={query.error} /> : null}
-      {stay && stay.availability === "none" ? <NoData stay={stay} /> : null}
+      {stay && stay.availability === "none" ? <NoData stay={stay} first={first} /> : null}
       {stay && stay.availability !== "none" ? (
         <div className="rounded-lg border border-line bg-paper px-3 py-2" data-testid="stay-card" data-state={stay.availability}>
           <div className="flex items-baseline justify-between gap-2">

@@ -35,12 +35,18 @@ export function liveRoutes(app: FastifyInstance, ctx: AppContext) {
     res.write(`retry: 5000\n\n`);
 
     let closed = false;
-    const disconnect = live.connect(id, { id: user.id, name }, {
-      write: (chunk) => {
-        if (!closed) res.write(chunk);
+    const disconnect = live.connect(
+      id,
+      { id: user.id, name },
+      {
+        write: (chunk) => {
+          if (!closed) res.write(chunk);
+        },
+        end: () => finish(),
       },
-      end: () => finish(),
-    });
+      // The public demo's visitors get the changes, but are not announced to the group and are not told who is here.
+      { silent: user.isDemo },
+    );
     const heartbeat = setInterval(() => res.write(`: ping\n\n`), HEARTBEAT_MS);
     const limit = setTimeout(() => finish(), MAX_STREAM_MS);
 

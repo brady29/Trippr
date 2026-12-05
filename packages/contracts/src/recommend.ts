@@ -66,7 +66,9 @@ export type SuggestionNoticeCode =
   /** The group liked places here, but none of them has a place vector, so similarity could not be used. */
   | "no_taste"
   /** Everything in the city's catalogue is already planned, voted on or filtered out. */
-  | "none_left";
+  | "none_left"
+  /** Trippr has no list of places for this city at all, so there was never anything to suggest. */
+  | "no_places";
 
 export interface SuggestionNotice {
   code: SuggestionNoticeCode;

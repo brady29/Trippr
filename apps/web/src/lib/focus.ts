@@ -2,7 +2,10 @@
 
 import { useEffect, useRef, type RefObject } from "react";
 
-const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+/** The dialogs and drawers open now, the newest last. */
+const OPEN: object[] = [];
+
+const FOCUSABLE ='a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /**
  * Keyboard behaviour for a dialog or drawer: focus moves into it when it
@@ -16,7 +19,12 @@ export function useDialogFocus(ref: RefObject<HTMLElement | null>, onClose: () =
     const before = document.activeElement as HTMLElement | null;
     const root = ref.current;
     (initial?.current ?? root)?.focus();
+    // A question asked from inside a drawer puts one dialog on another. Only the one on top answers the keyboard:
+    // otherwise Escape closes both, and the drawer underneath pulls Tab back into itself.
+    const me = {};
+    OPEN.push(me);
     const onKey = (e: KeyboardEvent) => {
+      if (OPEN[OPEN.length - 1] !== me) return;
       if (e.key === "Escape") {
         e.stopPropagation();
         close.current();
@@ -42,6 +50,8 @@ export function useDialogFocus(ref: RefObject<HTMLElement | null>, onClose: () =
     document.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("keydown", onKey);
+      const at = OPEN.indexOf(me);
+      if (at >= 0) OPEN.splice(at, 1);
       // Back to the button that opened it, if it's still on the page.
       if (before && document.contains(before)) before.focus();
     };

@@ -2,6 +2,7 @@
 
 import type { RouteView } from "@trippr/contracts";
 import { daysBetween, shortDate } from "@trippr/rules";
+import { inkOn } from "@/lib/contrast";
 import { routeHref } from "@/lib/routes";
 
 /**
@@ -38,11 +39,11 @@ export function Timeline({ view, variant = "card" }: { view: RouteView; variant?
                 e.preventDefault();
                 card.scrollIntoView({ behavior: "smooth", block: "start" });
               }}
-              className="flex w-full flex-col items-center justify-center text-white hover:brightness-110 focus-visible:outline-offset-0"
-              style={{ background: s.country.color ?? "#5b616b" }}
+              className="flex w-full flex-col items-center justify-center hover:brightness-110 focus-visible:outline-offset-[-2px]"
+              style={{ background: s.country.color ?? "#5b616b", color: inkOn(s.country.color ?? "#5b616b") }}
             >
               <span className="font-mono text-[10px] font-semibold leading-none">{s.city.code}</span>
-              <span className="text-[10px] leading-none opacity-80">{s.nights}</span>
+              <span className="text-[10px] leading-none">{s.nights}</span>
             </a>
           </li>
         ))}

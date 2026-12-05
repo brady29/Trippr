@@ -12,16 +12,23 @@ import { LineMap } from "@/components/line-map";
 import { useCompare, useRoute, useTrip } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
 
+/**
+ * One colour per route on the whole page, the same as on the line map: A is ink (dark by day, light at night),
+ * B is signal yellow. Both read on the card in either theme.
+ */
+const SIDE_FILL = { a: "bg-ink text-paper", b: "bg-mark text-board" } as const;
+const SIDE_BAR = { a: "bg-ink", b: "bg-mark" } as const;
+
 function SideBadge({ side }: { side: "A" | "B" }) {
   return (
-    <span className={`inline-grid h-6 w-6 shrink-0 place-items-center rounded font-mono text-xs font-bold ${side === "A" ? "bg-board text-amber" : "bg-sky text-white"}`}>
+    <span className={`inline-grid h-6 w-6 shrink-0 place-items-center rounded font-mono text-xs font-bold ${side === "A" ? SIDE_FILL.a : SIDE_FILL.b}`}>
       {side}
     </span>
   );
 }
 
 function CityList({ title, cities, tone }: { title: string; cities: string[]; tone: "shared" | "a" | "b" }) {
-  const cls = tone === "shared" ? "bg-paper-2 text-ink" : tone === "a" ? "bg-board text-amber" : "bg-sky text-white";
+  const cls = tone === "shared" ? "bg-paper-2 text-ink" : SIDE_FILL[tone];
   return (
     <div>
       <div className="mb-1.5 text-xs font-medium text-ink-soft">
@@ -122,10 +129,10 @@ function CompareView({ data }: { data: CompareResult }) {
         action={
           <span className="flex items-center gap-3 text-[11px] text-ink-soft">
             <span className="flex items-center gap-1">
-              <span className="inline-block h-2 w-3 rounded-full bg-board" /> A
+              <span className={`inline-block h-2 w-3 rounded-full ${SIDE_BAR.a}`} /> A
             </span>
             <span className="flex items-center gap-1">
-              <span className="inline-block h-2 w-3 rounded-full bg-sky" /> B
+              <span className={`inline-block h-2 w-3 rounded-full ${SIDE_BAR.b}`} /> B
             </span>
           </span>
         }
@@ -139,7 +146,7 @@ function CompareView({ data }: { data: CompareResult }) {
                   <div key={side} className="flex items-center gap-2">
                     <div className="h-3 flex-1 overflow-hidden rounded-full bg-paper-2">
                       <div
-                        className={`h-full rounded-full ${side === "a" ? "bg-board" : "bg-sky"}`}
+                        className={`h-full rounded-full ${SIDE_BAR[side]}`}
                         style={{ width: `${(n[side] / max) * 100}%` }}
                       />
                     </div>
@@ -197,7 +204,7 @@ function Compare({ tripId }: { tripId: string }) {
   const byId = new Map(routes.map((r) => [r.id, r]));
   return (
     <>
-      <BoardHeader eyebrow={`${trip.data?.trip.name ?? "Trip"} · compare`} title="Compare routes" width="max-w-5xl" />
+      <BoardHeader eyebrow={`${trip.data?.trip.name ?? "Trip"} · compare`} title="Compare routes" doc={["Compare routes", trip.data?.trip.name]} width="max-w-5xl" />
       <main className="mx-auto max-w-5xl space-y-5 px-4 py-5 sm:px-6">
         {trip.data && routes.length < 2 ? (
           <section className="rounded-2xl border border-dashed border-line bg-card px-5 py-8 text-center" data-testid="compare-one-route">

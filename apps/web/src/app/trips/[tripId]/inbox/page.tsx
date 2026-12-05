@@ -5,6 +5,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
+import { useConfirm } from "@/components/confirm";
 import { MapsLink } from "@/components/maps-link";
 import { PlaceLinks } from "@/components/place-links";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
@@ -26,12 +27,13 @@ const STATUS: Record<InboxItem["status"], { label: string; style: string }> = {
 const when = (iso: string) =>
   new Date(iso).toLocaleString("en-CA", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 
-function useInbox(tripId: string) {
+/** The inbox is for editors: a viewer's page doesn't ask for it (the answer would only be "no"). */
+function useInbox(tripId: string, allowed: boolean) {
   const ready = useAuth().status === "signedIn";
   return useQuery({
     queryKey: ["inbox", tripId],
     queryFn: () => api<InboxResult>(`/trips/${tripId}/inbox`),
-    enabled: ready,
+    enabled: ready && allowed,
   });
 }
 
@@ -226,7 +228,7 @@ function ItemCard({ item, tripId, stops, canSeePrivate, routeId }: { item: Inbox
   );
 }
 
-function PasteBox({ tripId }: { tripId: string }) {
+function PasteBox({ tripId, linksOnly }: { tripId: string; linksOnly: boolean }) {
   const [text, setText] = useState("");
   const refresh = useInboxRefresh(tripId);
   const toast = useToast();
@@ -248,22 +250,29 @@ function PasteBox({ tripId }: { tripId: string }) {
         if (text.trim()) paste.mutate();
       }}
     >
+      {/* The box promises only what this Trippr can read: where bookings can't be read yet, it asks for links. */}
       <label htmlFor="inbox-paste" className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-faint">
-        Paste a confirmation or a link
+        {linksOnly ? "Paste a link" : "Paste a confirmation or a link"}
       </label>
       <textarea
         id="inbox-paste"
         value={text}
         onChange={(e) => setText(e.target.value)}
         rows={4}
-        placeholder="Paste a booking confirmation email, a TikTok, Instagram or YouTube link, or a note like “Shibuya Sky in Tokyo looks amazing”."
+        placeholder={
+          linksOnly
+            ? "Paste a TikTok, Instagram or YouTube link, or the page of somewhere you want to go."
+            : "Paste a booking confirmation email, a TikTok, Instagram or YouTube link, or a note like “Shibuya Sky in Tokyo looks amazing”."
+        }
         className="w-full flex-1 rounded-xl border border-line bg-paper px-3 py-2 text-sm outline-none focus:border-ink-faint"
       />
       <div className="flex flex-wrap items-center gap-3">
         <Button type="submit" variant="primary" disabled={paste.isPending || !text.trim()}>
           {paste.isPending ? "Reading…" : "Read it"}
         </Button>
-        <span className="text-xs text-ink-faint">Tickets and hotels go on the matching stop; ideas go into that city&apos;s activities.</span>
+        <span className="text-xs text-ink-faint">
+          {linksOnly ? "Each link becomes an idea in its city's activities." : "Tickets and hotels go on the matching stop; ideas go into that city's activities."}
+        </span>
       </div>
     </form>
   );
@@ -305,7 +314,8 @@ function TelegramPanel({ tripId }: { tripId: string }) {
       {q.isPending ? <Spinner /> : null}
       {t && !t.enabled ? (
         <p className="text-sm text-ink-soft" data-testid="telegram-off">
-          The Trippr bot isn&apos;t set up on this server yet. Once it is, add it to your group chat and share reels and links there; they land here.
+          Not available yet: Trippr&apos;s Telegram bot isn&apos;t connected. Once it is, you add it to your group chat and share reels and links there; they
+          land here.
         </p>
       ) : null}
       {t?.enabled ? (
@@ -361,6 +371,7 @@ function TelegramPanel({ tripId }: { tripId: string }) {
 function AddressPanel({ tripId, data, isOwner }: { tripId: string; data: InboxResult; isOwner: boolean }) {
   const qc = useQueryClient();
   const toast = useToast();
+  const confirm = useConfirm();
   const rotate = useMutation({
     mutationFn: () => api<{ address: string | null }>(`/trips/${tripId}/inbox/address`, { method: "POST" }),
     onSuccess: () => {
@@ -388,21 +399,28 @@ function AddressPanel({ tripId, data, isOwner }: { tripId: string; data: InboxRe
           {isOwner ? (
             <button
               className="self-start text-xs text-ink-soft hover:underline"
-              onClick={() => window.confirm("Make a new address? The current one will stop working.") && rotate.mutate()}
+              onClick={async () => {
+                const yes = await confirm({
+                  title: "Make a new address?",
+                  body: "The current one will stop working: anything forwarded to it after this is lost.",
+                  confirmLabel: "Make a new address",
+                });
+                if (yes) rotate.mutate();
+              }}
             >
               Make a new address
             </button>
           ) : null}
         </>
       ) : (
-        <p className="text-sm text-ink-soft">Email isn&apos;t set up on this deployment yet. Paste confirmations and links instead.</p>
+        <p className="text-sm text-ink-soft">Forwarding by email isn&apos;t available yet. Paste confirmations and links in the box here instead.</p>
       )}
       <p className="mt-auto border-t border-line pt-2 text-xs text-ink-faint">
         {data.reader === "gemini"
           ? data.lookup
             ? "Gemini reads each message for tickets, hotels and places to go, then looks up each place's website, tickets, Google Maps page and pin."
             : "Gemini reads each message for tickets, hotels and places to go."
-          : "Links are turned into activity ideas. Reading tickets and hotels from confirmations needs Gemini to be set up."}
+          : "Links are turned into activity ideas. Reading tickets and hotels out of confirmation emails isn't available yet."}
       </p>
     </div>
   );
@@ -415,8 +433,9 @@ function CurrentStops({ routeId, children }: { routeId: string; children: (stops
 
 function Inbox({ tripId }: { tripId: string }) {
   const trip = useTrip(tripId);
+  const isDemo = Boolean(useAuth().me?.isDemo);
   const canEdit = trip.data ? hasRole(trip.data.role, "editor") : false;
-  const q = useInbox(tripId);
+  const q = useInbox(tripId, canEdit);
   const items = q.data?.items ?? [];
   const { waiting, done, added } = inboxGroups(items);
   const currentRouteId = trip.data?.routes.find((r) => r.isCurrent)?.id ?? trip.data?.routes[0]?.id;
@@ -424,12 +443,16 @@ function Inbox({ tripId }: { tripId: string }) {
   if (trip.data && !canEdit) {
     return (
       <>
-        <BoardHeader eyebrow={`${trip.data.trip.name} · inbox`} title="Inbox" width="max-w-5xl" />
+        <BoardHeader eyebrow={`${trip.data.trip.name} · inbox`} title="Inbox" doc={["Inbox", trip.data.trip.name]} width="max-w-5xl" />
         <main className="mx-auto max-w-5xl px-4 py-5 sm:px-6">
           <div className="rounded-2xl border border-dashed border-line bg-card px-5 py-8 text-center">
             <p className="font-semibold">The inbox is for editors</p>
             <p className="mx-auto mt-1 max-w-md text-sm text-ink-soft">
-              It holds the booking emails and links people forward to the trip. Ask the trip owner to make you an editor to see it.
+              It holds the booking emails and links people forward to the trip.{" "}
+              {/* Nobody can make the demo visitor an editor: say what the screen is for instead of sending them to ask. */}
+              {isDemo
+                ? "The demo is read-only, so it stays closed here. On your own trip, forwarded tickets and hotel emails land in it, ready to add to the route."
+                : "Ask the trip owner to make you an editor to see it."}
             </p>
           </div>
         </main>
@@ -450,7 +473,7 @@ function Inbox({ tripId }: { tripId: string }) {
       {/* Two ways in, side by side. */}
       <section className="grid gap-4 lg:grid-cols-2" aria-label="Send things to the trip">
         {q.data ? <AddressPanel tripId={tripId} data={q.data} isOwner={trip.data?.role === "owner"} /> : null}
-        <PasteBox tripId={tripId} />
+        <PasteBox tripId={tripId} linksOnly={q.data ? q.data.reader !== "gemini" : false} />
         <TelegramPanel tripId={tripId} />
       </section>
       {q.isPending ? <Spinner /> : null}
@@ -490,13 +513,18 @@ function Inbox({ tripId }: { tripId: string }) {
       <BoardHeader
         eyebrow={`${trip.data?.trip.name ?? "Trip"} · inbox`}
         title="Inbox"
+        doc={["Inbox", trip.data?.trip.name]}
         width="max-w-5xl"
         meta={
           q.data ? (
             <>
               <BoardStat label="Waiting" value={waiting.length} />
               <BoardStat label="Added" value={added} />
-              <BoardStat label="Reader" value={q.data.reader === "gemini" ? "Gemini" : "Links only"} />
+              <BoardStat
+                label="Reads"
+                hint="What Trippr can pick out of a forwarded or pasted message"
+                value={q.data.reader === "gemini" ? "Tickets, hotels, links" : "Links only"}
+              />
             </>
           ) : null
         }

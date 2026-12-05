@@ -59,6 +59,11 @@ export function shortDate(iso: string): string {
   return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}`;
 }
 
+/** "May 14, 2027": for messages where the year matters (a rule that ends this year, a trip next year). */
+export function longDate(iso: string): string {
+  return `${shortDate(iso)}, ${parseDate(iso).getUTCFullYear()}`;
+}
+
 /** "Thu May 13" */
 export function dayDate(iso: string): string {
   return `${WEEKDAYS[weekday(iso)]} ${shortDate(iso)}`;

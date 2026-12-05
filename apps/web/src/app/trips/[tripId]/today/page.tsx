@@ -1,7 +1,7 @@
 "use client";
 
 import type { BookingsResult } from "@trippr/contracts";
-import { buildItinerary, dayDate } from "@trippr/rules";
+import { buildItinerary, dayDate, dayPlaceName, daysBetween } from "@trippr/rules";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
@@ -9,7 +9,7 @@ import { Suspense, useMemo, type ReactNode } from "react";
 import { ModeIcon } from "@/components/icons";
 import { MapsLink } from "@/components/maps-link";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
-import { Button, ErrorNote, Spinner } from "@/components/ui";
+import { Button, ButtonLink, ErrorNote, Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useRoute, useTrip } from "@/lib/queries";
@@ -55,12 +55,18 @@ function Today({ tripId }: { tripId: string }) {
     [route.data, itinerary, params, refs],
   );
   const go = (date: string | null) => date && router.replace(`/trips/${tripId}/today?date=${date}`);
+  // "Starts in" counts to the first night (the trip's start date everywhere else); day 1 here can be the flight out, a day earlier.
+  const firstNight = itinerary?.days.find((d) => d.stopId)?.date ?? plan?.date ?? localToday();
+  const startsIn = Math.max(0, daysBetween(localToday(), firstNight));
+  const setsOffEarly = Boolean(plan && plan.date < firstNight);
+  const noNight = plan?.day && itinerary ? dayPlaceName(itinerary, plan.day) : null;
 
   return (
     <>
       <BoardHeader
         eyebrow={`${trip.data?.trip.name ?? "Trip"} · today`}
-        title={plan?.tonight?.stop.city.name ?? plan?.day?.cityName ?? "Today"}
+        doc={["Today", trip.data?.trip.name]}
+        title={plan?.tonight?.stop.city.name ?? plan?.day?.cityName ?? noNight ?? "Today"}
         width="max-w-3xl"
         meta={
           plan ? (
@@ -99,7 +105,9 @@ function Today({ tripId }: { tripId: string }) {
               </p>
             ) : plan.phase === "before" && !params.get("date") ? (
               <p className="rounded-xl bg-paper-2 px-4 py-3 text-sm" data-testid="today-phase">
-                The trip starts in {plan.daysAway} day{plan.daysAway === 1 ? "" : "s"}. This is how day 1 looks.
+                {/* Counted to the first night, like My trips; the way out can be the day before. */}
+                The trip starts in {startsIn} day{startsIn === 1 ? "" : "s"}.{" "}
+                {setsOffEarly ? `You set off the day before, ${dayDate(plan.date)}: this is how that day looks.` : "This is how day 1 looks."}
               </p>
             ) : null}
             {plan.phase === "after" && !params.get("date") ? (
@@ -177,14 +185,23 @@ function Today({ tripId }: { tripId: string }) {
                       </div>
                     </>
                   ) : (
-                    <p className="text-ink-soft">No hotel picked for {plan.tonight.stop.city.name} yet.</p>
+                    <p className="text-ink-soft">
+                      No hotel picked for {plan.tonight.stop.city.name} yet.{" "}
+                      {current ? (
+                        <Link href={`${routeHref(tripId, current.id)}#stop-${plan.tonight.stop.id}`} className="font-medium text-sky hover:underline">
+                          Pick one on the route
+                        </Link>
+                      ) : null}
+                    </p>
                   )}
                   <div className="text-xs text-ink-faint">
                     Night {plan.tonight.night} of {plan.tonight.nights}
                   </div>
                 </div>
               ) : (
-                <p className="text-sm text-ink-soft">No night here: on the way, or home.</p>
+                <p className="text-sm text-ink-soft">
+                  {noNight === "Setting off" ? "No hotel tonight: you're on the way there." : "No hotel tonight: you're on the way home."}
+                </p>
               )}
             </Section>
 
@@ -203,7 +220,13 @@ function Today({ tripId }: { tripId: string }) {
                   ))}
                 </ol>
               ) : (
-                <p className="text-sm text-ink-soft">Nothing planned on this day. Plan ideas onto it from the Itinerary.</p>
+                <p className="text-sm text-ink-soft">
+                  Nothing planned on this day. Plan ideas onto it from{" "}
+                  <Link href={`/trips/${tripId}/itinerary`} className="font-medium text-sky hover:underline">
+                    the Itinerary
+                  </Link>
+                  .
+                </p>
               )}
             </Section>
 
@@ -214,32 +237,26 @@ function Today({ tripId }: { tripId: string }) {
                     ? `Travel day: ${plan.tomorrow.legs.map((l) => `${l.from.name} → ${l.to.name}`).join(", ")}.`
                     : plan.tomorrow.cityName
                       ? `In ${plan.tomorrow.cityName}.`
-                      : "Heading home."}{" "}
+                      : `${itinerary ? dayPlaceName(itinerary, plan.tomorrow) : "Heading home"}.`}{" "}
                   {plan.tomorrow.items.length ? `${plan.tomorrow.items.length} thing${plan.tomorrow.items.length === 1 ? "" : "s"} planned.` : ""}
                 </p>
               </Section>
             ) : null}
 
             <div className="flex flex-wrap gap-2 text-sm">
-              <Link href={`/trips/${tripId}/expenses`}>
-                <Button size="sm">Record an expense</Button>
-              </Link>
-              <Link href={`/trips/${tripId}/itinerary`}>
-                <Button size="sm" variant="ghost">
-                  Whole itinerary
-                </Button>
-              </Link>
-              <Link href={`/trips/${tripId}/print`}>
-                <Button size="sm" variant="ghost">
-                  Trip on paper
-                </Button>
-              </Link>
+              <ButtonLink href={`/trips/${tripId}/expenses`} size="sm">
+                Record an expense
+              </ButtonLink>
+              <ButtonLink href={`/trips/${tripId}/itinerary`} size="sm" variant="ghost">
+                Whole itinerary
+              </ButtonLink>
+              <ButtonLink href={`/trips/${tripId}/print`} size="sm" variant="ghost">
+                Trip on paper
+              </ButtonLink>
               {current ? (
-                <Link href={routeHref(tripId, current.id)}>
-                  <Button size="sm" variant="ghost">
-                    The route
-                  </Button>
-                </Link>
+                <ButtonLink href={routeHref(tripId, current.id)} size="sm" variant="ghost">
+                  The route
+                </ButtonLink>
               ) : null}
             </div>
           </>

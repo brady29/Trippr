@@ -3,7 +3,7 @@
  * items and GeoJSON out. No browser or MapLibre here, so it runs in unit tests.
  */
 import type { Activity, GraphJSON, GraphNode, GraphNodeType } from "@trippr/contracts";
-import type { Itinerary, PlaceStatus, When } from "@trippr/rules";
+import { dayPlaceName, type Itinerary, type PlaceStatus, type When } from "@trippr/rules";
 import { activityRadius, NODE_FILL, nodeColor, NODE_LABEL } from "./graph-palette";
 
 export const MAP_LAYERS = ["route", "planned", "ideas", "events", "hotels", "hubs", "areas"] as const;
@@ -217,7 +217,7 @@ export function dayScope(itinerary: Itinerary, date: string, graph?: GraphJSON):
 
 /** "Day 12 · Chongqing" options for the day picker. */
 export function dayOptions(itinerary: Itinerary | null): { date: string; label: string }[] {
-  return (itinerary?.days ?? []).map((d) => ({ date: d.date, label: `Day ${d.index} · ${d.cityName ?? "Heading home"}` }));
+  return (itinerary?.days ?? []).map((d) => ({ date: d.date, label: `Day ${d.index} · ${dayPlaceName(itinerary!, d)}` }));
 }
 
 // --- items -----------------------------------------------------------------------
@@ -343,7 +343,8 @@ export function describeItem(i: MapItem): string {
   const parts = [i.label, i.layer === "route" ? "route stop" : itemKind(i)];
   if (i.cityName && i.layer !== "route") parts.push(i.cityName);
   if (i.tags.length) parts.push(i.tags.join(", "));
-  if (i.votes) parts.push(`${i.votes} vote${Math.abs(i.votes) === 1 ? "" : "s"}`);
+  // Votes are yes minus no, so a negative count is not "-1 vote": say which way the group leans.
+  if (i.votes) parts.push(i.votes > 0 ? `${i.votes} more yes than no` : `${-i.votes} more no than yes`);
   return parts.join(", ");
 }
 

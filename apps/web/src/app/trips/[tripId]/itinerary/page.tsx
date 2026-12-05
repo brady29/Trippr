@@ -2,7 +2,7 @@
 
 import { DndContext, PointerSensor, TouchSensor, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
 import { hasRole } from "@trippr/contracts";
-import { buildItinerary, dayDate, type DayKind, type ItineraryDay, type ItineraryItem, type ItineraryLeg, type ItineraryStop } from "@trippr/rules";
+import { buildItinerary, dayDate, dayPlaceName, type DayKind, type Itinerary as TripItinerary, type ItineraryDay, type ItineraryItem, type ItineraryLeg, type ItineraryStop } from "@trippr/rules";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
@@ -10,7 +10,7 @@ import { CalendarFeedPanel } from "@/components/calendar-feed";
 import { CalendarIcon, ModeIcon } from "@/components/icons";
 import { BoardHeader, BoardStat, Flaps, RequireAuth } from "@/components/shell";
 import { useToast } from "@/components/toast";
-import { Button, ErrorNote, Select, Spinner } from "@/components/ui";
+import { Button, ButtonLink, ErrorNote, Select, Spinner } from "@/components/ui";
 import { usePlanDay, useRoute, useTrip } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
 
@@ -64,6 +64,11 @@ function ItemRow({
         <div className="min-w-0 flex-1">
           <div className="font-medium leading-snug">{item.title}</div>
           {item.durationMin ? <div className="text-xs text-ink-faint">{hours(item.durationMin)}</div> : null}
+          {item.fixedDay ? (
+            <div className="text-xs text-ink-soft" data-testid="fixed-day">
+              On this day because that&apos;s its date
+            </div>
+          ) : null}
           {item.conflicts.map((c) => (
             <div key={c.kind} className="mt-0.5 text-xs font-medium text-stamp" data-testid="conflict">
               {c.message}
@@ -132,14 +137,23 @@ function LegRow({ leg }: { leg: ItineraryLeg }) {
 
 function DayCard({
   day,
+  place,
   stops,
   canEdit,
   plan,
+  ticket,
+  pickHref,
 }: {
   day: ItineraryDay;
+  /** The city, or "Setting off" / "Heading home" on a day with no night in a stop. */
+  place: string;
   stops: Map<string, ItineraryStop>;
   canEdit: boolean;
   plan: Plan;
+  /** A travel day with no ticket yet: what is missing, and where on the route to add it. */
+  ticket?: { text: string; href: string } | null;
+  /** Where to pick things to do in this day's city (its stop on the route). */
+  pickHref?: string;
 }) {
   const drop = useDroppable({ id: `day:${day.date}`, data: { stopId: day.stopId, stopDay: day.stopDay }, disabled: !day.stopId });
   const stop = day.stopId ? stops.get(day.stopId) : undefined;
@@ -163,7 +177,7 @@ function DayCard({
         <h2 className="mt-0.5 text-[11px] leading-tight text-ink-soft">
           <span className="block font-semibold text-ink">{weekday}</span>
           {rest.join(" ")}
-          <span className="sr-only">, {day.cityName ?? "heading home"}</span>
+          <span className="sr-only">, {place}</span>
         </h2>
       </div>
       <div className="min-w-0">
@@ -177,6 +191,17 @@ function DayCard({
           ) : null}
         </header>
         {day.legs.length ? <ul className="mt-2 space-y-1">{day.legs.map((l) => <LegRow key={l.id} leg={l} />)}</ul> : null}
+        {/* "Travel day" with nothing under it said neither how nor that anything was missing. */}
+        {ticket ? (
+          <p className="mt-2 text-sm text-ink-soft" data-testid="no-ticket">
+            {ticket.text}{" "}
+            {canEdit ? (
+              <Link href={ticket.href} className="font-medium text-sky hover:underline">
+                Add it on the route
+              </Link>
+            ) : null}
+          </p>
+        ) : null}
         {day.items.length ? (
           <ul className="mt-2 space-y-1.5">
             {day.items.map((it) => (
@@ -184,7 +209,19 @@ function DayCard({
             ))}
           </ul>
         ) : day.kind === "free" ? (
-          <p className="mt-2 text-sm text-ink-faint">Nothing planned yet.{canEdit ? " Drag an activity here." : ""}</p>
+          // A free day used to say "drag an activity here" even when the city had nothing waiting to be dragged.
+          <p className="mt-2 text-sm text-ink-soft" data-testid="free-day">
+            Nothing planned yet.
+            {canEdit && stop && (stop.unscheduled.length || stop.needsNewDay.length) ? " Drag one of the plans waiting above onto this day." : ""}
+            {pickHref ? (
+              <>
+                {" "}
+                <Link href={pickHref} className="font-medium text-sky hover:underline">
+                  {canEdit ? `Pick things to do in ${place}` : `See the ideas for ${place}`}
+                </Link>
+              </>
+            ) : null}
+          </p>
         ) : null}
         {firstDayOfStop && (stop.unscheduled.length || stop.needsNewDay.length) ? (
           <div className="mt-3 rounded-xl border border-dashed border-line bg-paper p-2.5" data-testid="unscheduled">
@@ -210,14 +247,18 @@ interface StopGroup {
   days: ItineraryDay[];
 }
 
-/** Consecutive days in the same place, so each city gets one sticky header. */
-function groupByStop(days: ItineraryDay[], codes: Map<string, string>): StopGroup[] {
+/**
+ * Consecutive days in the same place, so each city gets one sticky header. The way out (a flight the evening before
+ * the first night) and the way home are separate groups with their own names and keys.
+ */
+function groupByStop(itinerary: TripItinerary | null, codes: Map<string, string>): StopGroup[] {
   const groups: StopGroup[] = [];
-  for (const d of days) {
-    const key = d.stopId ?? "home";
+  for (const d of itinerary?.days ?? []) {
+    const cityName = dayPlaceName(itinerary!, d);
+    const key = d.stopId ?? (cityName === "Setting off" ? "out" : "home");
     const last = groups[groups.length - 1];
     if (last && last.key === key) last.days.push(d);
-    else groups.push({ key, cityName: d.cityName ?? "Heading home", code: d.stopId ? (codes.get(d.stopId) ?? null) : null, days: [d] });
+    else groups.push({ key, cityName, code: d.stopId ? (codes.get(d.stopId) ?? null) : null, days: [d] });
   }
   return groups;
 }
@@ -256,12 +297,24 @@ function Itinerary({ tripId }: { tripId: string }) {
   const days = useMemo(() => itinerary?.days ?? [], [itinerary]);
   const clashes = days.reduce((n, d) => n + d.items.filter((i) => i.conflicts.length).length, 0);
   const codes = useMemo(() => new Map((route.data?.stops ?? []).map((s) => [s.id, s.city.code])), [route.data]);
-  const groups = useMemo(() => groupByStop(days, codes), [days, codes]);
+  const groups = useMemo(() => groupByStop(itinerary, codes), [itinerary, codes]);
+  // A travel day whose journey has no ticket at all: the day you arrive somewhere, or the day home. (A day whose
+  // ticket left the evening before has one; it just sits on the day before.)
+  const missingTicket = (d: ItineraryDay): { text: string; href: string } | null => {
+    if (!route.data || d.kind !== "travel" || d.legs.length) return null;
+    const href = routeHref(tripId, routeId);
+    if (d.stopId) {
+      const stop = d.stopDay === 1 ? route.data.stops.find((s) => s.id === d.stopId) : undefined;
+      return stop && !stop.legs.length ? { text: `No ticket to ${stop.city.name} yet.`, href: `${href}#stop-${stop.id}` } : null;
+    }
+    return d.date === route.data.checks.returnDate && !(route.data.homeLegs ?? []).length ? { text: "No ticket home yet.", href: `${href}#home-card` } : null;
+  };
   return (
     <>
       <BoardHeader
-        eyebrow={`${trip.data?.trip.name ?? "Trip"} · itinerary`}
-        title={route.data?.route.name ?? "Itinerary"}
+        eyebrow={`${trip.data?.trip.name ?? "Trip"}${route.data ? ` · ${route.data.route.name}` : ""}`}
+        title="Itinerary"
+        doc={["Itinerary", trip.data?.trip.name]}
         meta={
           <>
             <BoardStat label="Days" value={days.length} />
@@ -289,11 +342,9 @@ function Itinerary({ tripId }: { tripId: string }) {
               <CalendarIcon className="h-3.5 w-3.5" />
               Add to calendar
             </Button>
-            <Link href={`/trips/${tripId}/print`}>
-              <Button size="sm" variant="board">
-                Print
-              </Button>
-            </Link>
+            <ButtonLink href={`/trips/${tripId}/print`} size="sm" variant="board">
+              Print
+            </ButtonLink>
           </>
         }
       />
@@ -340,7 +391,16 @@ function Itinerary({ tripId }: { tripId: string }) {
                 </header>
                 <div className="space-y-2">
                   {g.days.map((d) => (
-                    <DayCard key={d.date} day={d} stops={stops} canEdit={canEdit} plan={plan} />
+                    <DayCard
+                      key={d.date}
+                      day={d}
+                      place={g.cityName}
+                      stops={stops}
+                      canEdit={canEdit}
+                      plan={plan}
+                      ticket={missingTicket(d)}
+                      pickHref={d.stopId && routeId ? `${routeHref(tripId, routeId)}#stop-${d.stopId}` : undefined}
+                    />
                   ))}
                 </div>
               </section>

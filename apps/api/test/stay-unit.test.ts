@@ -49,14 +49,14 @@ describe("the honest card", () => {
   it("says there is no stay data for a city Inside Airbnb does not cover, with the coverage note", () => {
     const card = buildAreaStay(stored({ cityCode: "BJS", cityName: "Beijing" }), { load: LOAD, cityCovered: false });
     expect(card).toMatchObject({ availability: "none", cityCovered: false, score: null, attribution: null });
-    expect(card.note).toBe("No stay data for Beijing. Inside Airbnb covers 5 of 108 cities.");
+    expect(card.note).toBe("Inside Airbnb covers 5 of 108 cities, and Beijing isn't one of them.");
     expect(card.coverage).toEqual({ coveredCities: 5, trippCities: 108, note: "Inside Airbnb covers 5 of 108 cities" });
   });
 
   it("explains an area that is not measured in a covered city", () => {
     const card = buildAreaStay(stored(), { load: LOAD, cityCovered: true });
     expect(card.availability).toBe("none");
-    expect(card.note).toContain("not one of the areas the data run measures");
+    expect(card.note).toContain("covers only some neighbourhoods of");
   });
 
   it("gives market cards the attribution and a sentence about their listings and snapshot", () => {

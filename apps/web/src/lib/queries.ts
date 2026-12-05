@@ -66,17 +66,46 @@ export const useRoute = (id: string) => {
   return useQuery({ queryKey: keys.route(id), queryFn: () => api<RouteView>(`/routes/${id}`), enabled: ready && Boolean(id) });
 };
 
-/** What each month is usually like in the cities given (a route's stops). The averages don't change, so they are kept all day. */
+/** The cities an answer is still waiting on: the API names them; an older API just leaves them out. */
+export const climatePending = (data: ClimateResponse | undefined, codes: readonly string[]): string[] =>
+  !data ? [] : (data.pending ?? codes.filter((c) => !data.items[c])).filter((c) => !data.items[c]);
+
+/**
+ * Fill the gaps in what we have: ask only for the cities still missing and merge the answer in. Asking for the
+ * whole list again would hit the same address, which the browser may hold for a day with the gaps in it.
+ */
+export async function fetchClimate(
+  codes: readonly string[],
+  previous: ClimateResponse | undefined,
+  ask: (codes: readonly string[]) => Promise<ClimateResponse>,
+): Promise<ClimateResponse> {
+  if (!previous) return ask(codes);
+  const want = codes.filter((c) => !previous.items[c]);
+  if (!want.length) return previous;
+  const next = await ask(want);
+  const items = { ...previous.items, ...next.items };
+  return { source: next.source, items, ...(next.pending ? { pending: next.pending.filter((c) => !items[c]) } : {}) };
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** What each month is usually like in the cities given (a route's stops). The averages don't change, so a full answer is kept all day. */
 export const useClimate = (cityCodes: readonly string[]) => {
   const ready = useReady();
+  const qc = useQueryClient();
   const codes = [...new Set(cityCodes)].sort();
+  const queryKey = ["climate", codes.join(",")];
   return useQuery({
-    queryKey: ["climate", codes.join(",")],
-    queryFn: () => api<ClimateResponse>(`/climate?cities=${codes.map(encodeURIComponent).join(",")}`),
+    queryKey,
+    queryFn: () =>
+      fetchClimate(codes, qc.getQueryData<ClimateResponse>(queryKey), (list) =>
+        api<ClimateResponse>(`/climate?cities=${list.map(encodeURIComponent).join(",")}`),
+      ),
     enabled: ready && codes.length > 0,
-    staleTime: 24 * 60 * 60 * 1000,
+    // An answer with a city still to come is never "fresh": the next visit asks for the rest.
+    staleTime: (q) => (climatePending(q.state.data as ClimateResponse | undefined, codes).length ? 0 : DAY_MS),
     // A city still being looked up arrives on the next ask.
-    refetchInterval: (q) => (q.state.data && codes.some((c) => !q.state.data!.items[c]) && q.state.dataUpdateCount < 4 ? 6000 : false),
+    refetchInterval: (q) => (climatePending(q.state.data, codes).length && q.state.dataUpdateCount < 4 ? 6000 : false),
   });
 };
 

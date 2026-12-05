@@ -5,7 +5,8 @@ import type maplibregl from "maplibre-gl";
 import type { GeoJSONSource } from "maplibre-gl";
 import { useEffect, useRef, useState } from "react";
 import { routeSegments } from "@/lib/map-features";
-import { addRouteLayers, createMap, fitTo, stopMarker } from "./map/base";
+import { useNight } from "@/lib/use-night";
+import { addRouteLayers, createMap, fitTo, mapInk, stopMarker } from "./map/base";
 
 /**
  * The route on a real map: solid lines for trains, dashed arcs for flights,
@@ -16,21 +17,25 @@ export default function RouteMap({ stops, className = "h-64 sm:h-80" }: { stops:
   const map = useRef<maplibregl.Map | null>(null);
   const markers = useRef<maplibregl.Marker[]>([]);
   const [loaded, setLoaded] = useState(false);
+  // A dark basemap at night. The basemap is the map's style, so switching theme starts the map again.
+  const night = useNight();
 
   useEffect(() => {
     if (!container.current) return;
-    const m = createMap(container.current);
+    const m = createMap(container.current, { night });
     m.on("load", () => {
-      addRouteLayers(m, "route");
+      addRouteLayers(m, "route", night);
       setLoaded(true);
     });
     map.current = m;
     return () => {
       markers.current.forEach((mk) => mk.remove());
+      markers.current = [];
       m.remove();
       map.current = null;
+      setLoaded(false);
     };
-  }, []);
+  }, [night]);
 
   useEffect(() => {
     const m = map.current;
@@ -60,7 +65,7 @@ export default function RouteMap({ stops, className = "h-64 sm:h-80" }: { stops:
           <span className="inline-block w-5 border-t-2 border-dashed border-sky" /> flight
         </span>
         <span className="flex items-center gap-1">
-          <span className="inline-block w-5 border-t-2 border-dotted border-[#8a6d3b]" /> boat / road
+          <span className="inline-block w-5 border-t-2 border-dotted" style={{ borderColor: mapInk(night).other }} /> boat / road
         </span>
       </div>
     </div>

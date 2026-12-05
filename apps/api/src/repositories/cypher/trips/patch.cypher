@@ -12,5 +12,6 @@ SET t.name = coalesce($name, t.name),
     t.styleFlight = coalesce($styleFlight, t.styleFlight),
     t.homeCityCode = CASE WHEN $setHome THEN $homeCityCode ELSE t.homeCityCode END,
     t.homeLat = CASE WHEN $setHome THEN $homeLat ELSE t.homeLat END,
-    t.homeLon = CASE WHEN $setHome THEN $homeLon ELSE t.homeLon END
+    t.homeLon = CASE WHEN $setHome THEN $homeLon ELSE t.homeLon END,
+    t.archivedAt = CASE WHEN $setArchived THEN $archivedAt ELSE t.archivedAt END
 RETURN t.id AS id

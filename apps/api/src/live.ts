@@ -18,6 +18,8 @@ export interface LivePresence {
 interface Client {
   id: string;
   user: LivePresence;
+  /** Listens for changes but is not one of the people present (the public demo's visitors). */
+  silent: boolean;
   send(event: string, data: unknown): void;
   close(): void;
 }
@@ -76,21 +78,25 @@ export class LiveHub {
     }
   }
 
-  connect(tripId: string, user: LivePresence, sink: { write(chunk: string): void; end(): void }) {
+  connect(tripId: string, user: LivePresence, sink: { write(chunk: string): void; end(): void }, options: { silent?: boolean } = {}) {
+    const silent = options.silent === true;
     const client: Client = {
       id: randomUUID(),
       user,
+      silent,
       send: (event, data) => sink.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`),
       close: () => sink.end(),
     };
     const set = this.trips.get(tripId) ?? new Set<Client>();
     set.add(client);
     this.trips.set(tripId, set);
-    this.presenceChanged(tripId);
+    // A silent listener changes nobody's presence; it still needs the opening event the browser waits for.
+    if (silent) client.send("presence", []);
+    else this.presenceChanged(tripId);
     return () => {
       set.delete(client);
       if (set.size === 0) this.trips.delete(tripId);
-      this.presenceChanged(tripId);
+      if (!silent) this.presenceChanged(tripId);
     };
   }
 
@@ -130,7 +136,7 @@ export class LiveHub {
 
   private localPeople(tripId: string): LivePresence[] {
     const seen = new Map<string, LivePresence>();
-    for (const c of this.trips.get(tripId) ?? []) seen.set(c.user.id, c.user);
+    for (const c of this.trips.get(tripId) ?? []) if (!c.silent) seen.set(c.user.id, c.user);
     return [...seen.values()];
   }
 
@@ -140,7 +146,7 @@ export class LiveHub {
 
   private broadcastPresence(tripId: string) {
     const people = this.presence(tripId);
-    for (const c of this.trips.get(tripId) ?? []) c.send("presence", people);
+    for (const c of this.trips.get(tripId) ?? []) if (!c.silent) c.send("presence", people);
   }
 
   private presenceChanged(tripId: string) {

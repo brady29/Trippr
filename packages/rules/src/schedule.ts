@@ -21,3 +21,13 @@ export function computeSchedule<S extends RuleStop>(startDate: string, stops: re
   });
   return { startDate, stops: scheduled, totalNights, returnDate: cursor };
 }
+
+/**
+ * The day the trip sets off. The start date is the first night away; a ticket out that leaves the evening before
+ * (an overnight flight) makes the day before the one to be at the airport. A ticket dated further back than that
+ * is a mistake for the checks to flag, not a departure.
+ */
+export function setOffDate(startDate: string, firstLegs: readonly { departAt?: string | null }[] | null | undefined): string {
+  const day = firstLegs?.find((l) => l.departAt)?.departAt?.slice(0, 10);
+  return day && day < startDate && day >= addDays(startDate, -2) ? day : startDate;
+}

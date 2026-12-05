@@ -38,7 +38,7 @@ function Balances({ view, me }: { view: LedgerView; me: string | undefined }) {
         <li key={b.personId} className="grid grid-cols-[minmax(0,8rem)_1fr_auto] items-center gap-3 text-sm" data-testid="balance" data-person={b.personId}>
           <span className="truncate font-medium">
             {name.get(b.personId) ?? "Someone"}
-            {b.personId === me ? <span className="text-ink-faint"> (me)</span> : null}
+            {b.personId === me ? <span className="text-ink-faint"> (you)</span> : null}
           </span>
           <span className="relative h-2 rounded-full bg-paper-2" aria-hidden>
             <span
@@ -234,6 +234,7 @@ function Expenses({ tripId }: { tripId: string }) {
       <BoardHeader
         eyebrow={`${trip.data?.trip.name ?? "Trip"} · money`}
         title="Expenses"
+        doc={["Expenses", trip.data?.trip.name]}
         width="max-w-5xl"
         meta={
           view ? (

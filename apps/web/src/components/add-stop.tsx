@@ -13,7 +13,7 @@ import {
   type InsertPlan,
   type NightsChange,
 } from "@trippr/rules";
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useCitySearch } from "@/lib/queries";
 import { TownRows, useTownLookup } from "./town-lookup";
 import { MODE_LABEL } from "./stop-card";
@@ -60,6 +60,20 @@ export function AddStop({
   const [choice, setChoice] = useState<number>(0);
   const search = useCitySearch(useDebounced(q.trim()));
   const towns = useTownLookup();
+  // Keyboard: arrows move through the matches and Enter picks one, as in the trip quiz's city boxes.
+  const [active, setActive] = useState(0);
+  const matches = search.data ?? [];
+  const box = useRef<HTMLInputElement>(null);
+  const form = useRef<HTMLFormElement>(null);
+  // The form sits at the foot of the page, where a list opening downwards falls off the screen: open it upwards
+  // when there is more room above the box than below.
+  const [dropUp, setDropUp] = useState(false);
+  const openList = () => {
+    const r = box.current?.getBoundingClientRect();
+    if (r) setDropUp(window.innerHeight - r.bottom < 300 && r.top > window.innerHeight - r.bottom);
+    setOpen(true);
+  };
+  const listShown = open && !city && (matches.length > 0 || q.trim().length >= 3);
 
   const fit = useMemo(() => (city ? bestInsertion(stops.map((s) => ({ lat: s.city.lat, lon: s.city.lon })), city) : null), [city, stops]);
   const at = position < 0 ? stops.length : position;
@@ -77,6 +91,8 @@ export function AddStop({
     setPosition(f.position >= stops.length ? -1 : f.position);
     setNights(suggestedNights(f));
     setChoice(0);
+    // The preview (where it fits, what it does to the dates) opens under the box: bring it into view.
+    setTimeout(() => form.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
   };
 
   const submit = () => {
@@ -91,39 +107,67 @@ export function AddStop({
 
   return (
     <form
-      className="space-y-2.5 rounded-2xl border border-dashed border-ink-faint/60 bg-card/60 p-3"
+      ref={form}
+      className="scroll-mb-4 scroll-mt-4 space-y-2.5 rounded-2xl border border-dashed border-ink-faint/60 bg-card/60 p-3"
+      aria-label="Add a stop"
+      data-testid="add-stop"
       onSubmit={(e) => {
         e.preventDefault();
         submit();
       }}
     >
-      <div className="grid gap-2 sm:grid-cols-[minmax(0,1.6fr)_5rem_minmax(0,1fr)_minmax(0,1fr)_auto]">
+      <div className="grid gap-2 sm:grid-cols-[minmax(0,1.6fr)_6.75rem_minmax(0,1fr)_minmax(0,1fr)_auto]">
         <div className="relative">
           <Input
+            ref={box}
+            id="add-stop-search"
             role="combobox"
-            aria-expanded={open}
-            aria-controls={listId}
+            aria-expanded={listShown}
+            aria-controls={listShown ? listId : undefined}
+            aria-activedescendant={listShown && matches.length ? `${listId}-${Math.min(active, matches.length - 1)}` : undefined}
+            aria-autocomplete="list"
+            autoComplete="off"
             aria-label="Search for a city to add"
-            placeholder="Add a stop: search a city or code"
+            placeholder="Add a stop: city name"
             value={city ? `${city.name} (${city.code})` : q}
             onChange={(e) => {
               setCity(null);
               setQ(e.target.value);
-              setOpen(true);
+              setActive(0);
+              openList();
               towns.reset();
             }}
-            onFocus={() => setOpen(true)}
+            onKeyDown={(e) => {
+              if (city) return;
+              if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                if (!matches.length) return;
+                e.preventDefault();
+                openList();
+                setActive((i) => (e.key === "ArrowDown" ? Math.min(matches.length - 1, i + 1) : Math.max(0, i - 1)));
+              } else if (e.key === "Enter" && listShown && matches.length) {
+                // Enter picks the highlighted city; a second Enter (with a city picked) adds the stop.
+                e.preventDefault();
+                pick(matches[Math.min(active, matches.length - 1)]!);
+              } else if (e.key === "Escape") setOpen(false);
+            }}
+            onFocus={openList}
             onBlur={() => setTimeout(() => setOpen(false), 150)}
           />
-          {open && !city && (search.data?.length || q.trim().length >= 3) ? (
-            <ul id={listId} role="listbox" className="absolute z-20 mt-1 max-h-80 w-full overflow-auto rounded-lg border border-line bg-card py-1 shadow-lg">
-              {(search.data ?? []).map((c) => (
+          {listShown ? (
+            <ul
+              id={listId}
+              role="listbox"
+              className={`absolute z-20 max-h-80 w-full overflow-auto rounded-lg border border-line bg-card py-1 shadow-lg ${dropUp ? "bottom-full mb-1" : "mt-1"}`}
+            >
+              {matches.map((c, i) => (
                 <li key={c.code}>
                   <button
                     type="button"
                     role="option"
-                    aria-selected={false}
-                    className="flex w-full items-center gap-3 px-3 py-2 text-left text-sm hover:bg-paper"
+                    id={`${listId}-${i}`}
+                    aria-selected={i === active}
+                    tabIndex={-1}
+                    className={`flex w-full items-center gap-3 px-3 py-2 text-left text-sm hover:bg-paper ${i === active ? "bg-paper" : ""}`}
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => pick(c)}
                   >
@@ -139,14 +183,21 @@ export function AddStop({
             </ul>
           ) : null}
         </div>
-        <Input
-          type="number"
-          min={0}
-          max={120}
-          value={nights}
-          onChange={(e) => setNights(Math.max(0, Number(e.target.value) || 0))}
-          aria-label="Nights"
-        />
+        {/* A bare "2" said nothing: the word sits in the box with the number. */}
+        <label className="relative block">
+          <Input
+            type="number"
+            min={0}
+            max={120}
+            value={nights}
+            onChange={(e) => setNights(Math.max(0, Number(e.target.value) || 0))}
+            aria-label="Nights"
+            className="pr-[3.4rem]"
+          />
+          <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-ink-soft" aria-hidden>
+            night{nights === 1 ? "" : "s"}
+          </span>
+        </label>
         <Select value={mode} onChange={(e) => setMode(e.target.value as ArriveMode)} aria-label="Arrive by">
           {ARRIVE_MODES.map((m) => (
             <option key={m} value={m}>

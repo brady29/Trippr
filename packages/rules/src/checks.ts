@@ -1,7 +1,8 @@
-import { addDays, daysBetween, shortDate } from "./dates";
+import { addDays, daysBetween, longDate, shortDate } from "./dates";
 import { eventFits, isFixedDate, whenLabel } from "./events";
 import { computeSchedule } from "./schedule";
-import type { Check, CheckLevel, ChecksResult, EventCheck, RuleLeg, RuleStop } from "./types";
+import { distanceKm } from "./travel";
+import type { Check, CheckLevel, ChecksResult, EventCheck, RuleLeg, RulePlace, RuleStop } from "./types";
 import { reentryMatters, visaSummaries } from "./visa";
 
 const LEVEL_RANK: Record<CheckLevel, number> = { ok: 0, info: 1, warn: 2, error: 3 };
@@ -13,6 +14,22 @@ export function worstLevel(levels: Iterable<CheckLevel>): CheckLevel {
 }
 
 const plural = (n: number, word: string, many = `${word}s`) => `${n} ${n === 1 ? word : many}`;
+
+/**
+ * How far a ticket's station or airport can be from the stop's city and still belong to it. Cities are served by
+ * airports a long way out (Narita is 60 km from Tokyo, Kansai 75 km from Kyoto, some budget airports over 100),
+ * so this is generous: it is there to catch a ticket from a different city, not a far-off terminal.
+ */
+const SAME_PLACE_KM = 250;
+
+/** Whether a ticket's end is known to be somewhere other than this stop's city. Unknown positions are never "far". */
+function farFrom(place: RulePlace | null | undefined, stop: RuleStop): boolean {
+  if (!place || stop.lat == null || stop.lon == null) return false;
+  if (!Number.isFinite(place.lat) || !Number.isFinite(place.lon) || (place.lat === 0 && place.lon === 0)) return false;
+  return distanceKm(place, { lat: stop.lat, lon: stop.lon }) > SAME_PLACE_KM;
+}
+
+const placeCity = (place: RulePlace) => place.cityName || place.name;
 
 /**
  * Every automatic check for one route: total nights, return date, visa-free
@@ -40,7 +57,7 @@ export function runChecks<S extends RuleStop>(
       kind: "return-date",
       level: "info",
       title: `Home ${shortDate(schedule.returnDate)}`,
-      detail: `Return date ${schedule.returnDate}`,
+      detail: `Return date ${longDate(schedule.returnDate)}`,
     },
   ];
 
@@ -64,7 +81,7 @@ export function runChecks<S extends RuleStop>(
           kind: "visa-policy",
           level: "warn",
           title: `${country.countryName} visa-free policy ends before entry ${i + 1}`,
-          detail: `Entries qualify until ${country.entriesUntil}; this entry is on ${entry.arrive}. ${country.untilNote ?? "Check whether it has been extended."}`,
+          detail: `Entries qualify until ${longDate(country.entriesUntil)}; this entry is on ${longDate(entry.arrive)}. ${country.untilNote ?? "Check whether it has been extended."}`,
           stopId: entry.stopIds[0],
         });
       }
@@ -110,6 +127,37 @@ export function runChecks<S extends RuleStop>(
       });
     }
   }
+
+  schedule.stops.forEach(({ stop }, i) => {
+    // The tickets into a stop start where the stop before it is and end here. Reordering the stops can leave a
+    // ticket behind that starts somewhere else entirely, and nothing else on the page would say so.
+    const legs = stop.legs ?? [];
+    const first = legs[0];
+    const last = legs.at(-1);
+    const before = i > 0 ? schedule.stops[i - 1]!.stop : null;
+    if (first && before && farFrom(first.from, before)) {
+      checks.push({
+        id: `leg-place-from-${stop.id}-${first.id}`,
+        kind: "leg-place",
+        level: "warn",
+        title: `${first.label ?? "A ticket"} into ${stop.cityName} starts in ${placeCity(first.from!)}`,
+        detail: `The stop before ${stop.cityName} is ${before.cityName}. The ticket may be left over from an earlier order of stops: change it or remove it.`,
+        stopId: stop.id,
+        legId: first.id,
+      });
+    }
+    if (last && farFrom(last.to, stop)) {
+      checks.push({
+        id: `leg-place-to-${stop.id}-${last.id}`,
+        kind: "leg-place",
+        level: "warn",
+        title: `${last.label ?? "A ticket"} into ${stop.cityName} ends in ${placeCity(last.to!)}`,
+        detail: `It should end in ${stop.cityName}. The ticket may be on the wrong stop: change it or remove it.`,
+        stopId: stop.id,
+        legId: last.id,
+      });
+    }
+  });
 
   for (const { stop, arrive, depart } of schedule.stops) {
     // A leg into a stop departs on the arrival day, or the day before for an overnight train or flight.

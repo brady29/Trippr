@@ -13,7 +13,8 @@ import { useEffect, useRef, useState } from "react";
 import { ICON_PATHS } from "@/lib/graph-palette";
 import { toFeatureCollections, type MapItem, type MapShape } from "@/lib/map-features";
 import type { StayFeatureProps } from "@/lib/stay-cells";
-import { addRouteLayers, createMap, EMPTY, fitTo, MAP_FONT, reducedMotion, stopMarker, webglAvailable } from "./base";
+import { useNight } from "@/lib/use-night";
+import { addRouteLayers, createMap, EMPTY, fitTo, MAP_FONT, mapInk, reducedMotion, stopMarker, webglAvailable } from "./base";
 import { addStayLayers, onStayClick, setStayData } from "./stay-layer";
 
 export type Bounds = [[number, number], [number, number]];
@@ -22,8 +23,8 @@ export interface TripMapProps {
   items: MapItem[];
   segments: GeoJSON.FeatureCollection;
   selected: string | null;
-  /** The camera frames these points whenever the key changes. */
-  fit: { key: string; points: [number, number][] } | null;
+  /** The camera frames these points whenever the key changes; padLeft keeps them clear of controls floating on the left. */
+  fit: { key: string; points: [number, number][]; padLeft?: number } | null;
   /** A list row asked to fly to an item. */
   fly: { key: number; id: string } | null;
   onSelect(id: string): void;
@@ -35,8 +36,10 @@ export interface TripMapProps {
 }
 
 const CLUSTER_MAX_ZOOM = 9;
+/** Areas to stay in show from about the scale of a city and its surroundings. */
+const AREA_MIN_ZOOM = 7.5;
+// The white edge round every marker: it holds on a pale map and a dark one alike.
 const PAPER = "#FFFFFF";
-const INK = "#1B1C1F";
 const FOCUS = "#D52B1E";
 const ICON_SHAPES: MapShape[] = ["diamond", "square", "square-outline", "triangle", "plane"];
 const ICON_PX = 40;
@@ -99,6 +102,9 @@ export default function TripMap({ items, segments, selected, fit, fly, onSelect,
   handlers.current = { onSelect, onView, onUnavailable, onStayPick };
   const stayState = useRef(stay);
   stayState.current = stay;
+  // A dark basemap at night. The basemap is the map's style, so switching theme starts the map again
+  // (the data effects below fill it once it has loaded).
+  const night = useNight();
 
   useEffect(() => {
     if (!container.current) return;
@@ -108,7 +114,7 @@ export default function TripMap({ items, segments, selected, fit, fly, onSelect,
     }
     let m: maplibregl.Map;
     try {
-      m = createMap(container.current);
+      m = createMap(container.current, { night });
     } catch {
       handlers.current.onUnavailable("The map couldn't start. The list has everything on it.");
       return;
@@ -126,8 +132,9 @@ export default function TripMap({ items, segments, selected, fit, fly, onSelect,
       const img = drawIcon(shape as MapShape, color);
       if (img) m.addImage(e.id, img, { pixelRatio: 2 });
     });
+    const ink = mapInk(night);
     m.on("load", () => {
-      addRouteLayers(m, "route");
+      addRouteLayers(m, "route", night);
       m.addLayer(
         {
           id: "route-focus",
@@ -144,11 +151,13 @@ export default function TripMap({ items, segments, selected, fit, fly, onSelect,
       m.addSource("m-acts", { type: "geojson", data: EMPTY, cluster: true, clusterMaxZoom: CLUSTER_MAX_ZOOM, clusterRadius: 40 });
       m.addSource("m-selected", { type: "geojson", data: EMPTY });
 
-      // Areas: translucent circles with a label, under everything else.
+      // Areas: translucent circles with a label, under everything else. A neighbourhood means nothing on a map
+      // of a continent, where its circle (a fixed size on screen) buried the stop it belongs to: city scale only.
       m.addLayer({
         id: "m-areas",
         type: "circle",
         source: "m-places",
+        minzoom: AREA_MIN_ZOOM,
         filter: ["==", ["get", "shape"], "area"],
         paint: {
           "circle-radius": ["get", "radius"],
@@ -167,9 +176,10 @@ export default function TripMap({ items, segments, selected, fit, fly, onSelect,
         id: "m-area-labels",
         type: "symbol",
         source: "m-places",
+        minzoom: AREA_MIN_ZOOM,
         filter: ["==", ["get", "shape"], "area"],
         layout: { "text-field": ["get", "label"], "text-font": MAP_FONT, "text-size": 11, "text-optional": true, "text-max-width": 8 },
-        paint: { "text-color": "#15171A", "text-halo-color": PAPER, "text-halo-width": 1.5 },
+        paint: { "text-color": ink.label, "text-halo-color": ink.halo, "text-halo-width": 1.5 },
       });
       m.addLayer({
         id: "m-places-icons",
@@ -249,7 +259,7 @@ export default function TripMap({ items, segments, selected, fit, fly, onSelect,
         id: "m-selected",
         type: "circle",
         source: "m-selected",
-        paint: { "circle-radius": 17, "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": INK, "circle-stroke-width": 3 },
+        paint: { "circle-radius": 17, "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": ink.selected, "circle-stroke-width": 3 },
       });
 
       const pick = (e: maplibregl.MapLayerMouseEvent) => {
@@ -284,8 +294,9 @@ export default function TripMap({ items, segments, selected, fit, fly, onSelect,
       markers.current = [];
       m.remove();
       map.current = null;
+      setLoaded(false);
     };
-  }, []);
+  }, [night]);
 
   // Data: points, route lines and stop markers.
   useEffect(() => {
@@ -331,10 +342,14 @@ export default function TripMap({ items, segments, selected, fit, fly, onSelect,
   const fitKey = fit?.key;
   const fitPoints = useRef(fit?.points ?? []);
   fitPoints.current = fit?.points ?? [];
+  const fitPadLeft = useRef(fit?.padLeft ?? 0);
+  fitPadLeft.current = fit?.padLeft ?? 0;
   useEffect(() => {
     const m = map.current;
     if (!m || !loaded || !fitKey) return;
-    fitTo(m, fitPoints.current, { padding: 56, maxZoom: 12 });
+    // Padding the map can't afford (a narrow canvas) would be refused, so only as much as leaves room for the route.
+    const left = Math.min(fitPadLeft.current, Math.max(0, m.getContainer().clientWidth - 260));
+    fitTo(m, fitPoints.current, { padding: { top: 56, bottom: 56, right: 56, left: 56 + left }, maxZoom: 12 });
   }, [fitKey, loaded]);
 
   // Camera: fly to a row picked in the list.
@@ -353,5 +368,6 @@ export default function TripMap({ items, segments, selected, fit, fly, onSelect,
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [flyKey, loaded]);
 
-  return <div ref={container} className="h-full w-full" data-testid="map-canvas" />;
+  // The backing colour shows until the first tiles arrive: the page's own, so a dark page doesn't flash white.
+  return <div ref={container} className="h-full w-full bg-paper-2" data-testid="map-canvas" />;
 }

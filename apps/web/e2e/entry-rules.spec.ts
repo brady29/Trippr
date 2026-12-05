@@ -42,5 +42,5 @@ test("each country on the route says what a Canadian passport needs, with its so
   // China's visa-free policy has an end date before this trip: the warning says what is known about an extension.
   await expect(rules.locator('[data-testid="entry-rule"][data-country="CN"]')).toContainText("up to 30 days each");
   await expect(page.getByText("China visa-free policy ends before entry 1").first()).toBeVisible();
-  await expect(page.getByText(/An extension to 2028-12-31 was reported/).first()).toBeVisible();
+  await expect(page.getByText(/An extension to the end of 2028 was reported/).first()).toBeVisible();
 });

@@ -706,7 +706,7 @@ export function createInbox(ctx: AppContext) {
           note:
             ctx.inboxReader.name === "gemini"
               ? `Nothing to add was found in this message.${truncated}`
-              : "Only links are recognised until Gemini is set up to read bookings. Add this one by hand, or dismiss it.",
+              : "Trippr can only read links for now, and this message has none. Add it yourself in Activities, or discard it.",
         }),
       );
     }

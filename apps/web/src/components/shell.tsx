@@ -3,9 +3,16 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useAuth } from "@/lib/auth";
 import { alignBoard, flapSequence } from "@/lib/flaps";
+import { usePageTitle } from "@/lib/title";
 import { ClerkSignIn } from "@/lib/clerk";
 import { Button, Input, Spinner } from "./ui";
 import { Welcome } from "./welcome";
+
+/** Names the browser tab from a page that isn't drawn in the browser itself (the 404 page). */
+export function PageTitle({ parts }: { parts: (string | null | undefined)[] }) {
+  usePageTitle(...parts);
+  return null;
+}
 
 /** Split-flap text: one tile per character, for the departure-board look. */
 export function Flaps({ text, className = "", size = "md" }: { text: string; className?: string; size?: "md" | "sm" }) {
@@ -40,9 +47,13 @@ function useFlapBoard(target: string): { ch: string; turn: number }[] {
     // A background tab gets no animation frames, so a board there would sit blank: show the text at once.
     const hidden = typeof document !== "undefined" && document.visibilityState === "hidden";
     const [from, to] = alignBoard(current.current.join(""), target);
+    // A shorter text turns its spare tiles to blank and then drops them, so no row of empty tiles is left behind.
+    const settle = () => {
+      current.current = [...target];
+      setTiles([...target].map((ch) => ({ ch, turn: 0 })));
+    };
     if (reduce || hidden) {
-      current.current = [...to];
-      setTiles([...to].map((ch) => ({ ch, turn: 0 })));
+      settle();
       return;
     }
     const plans = [...to].map((ch, i) => (from[i] === ch ? [ch] : flapSequence(from[i]!, ch)));
@@ -59,18 +70,22 @@ function useFlapBoard(target: string): { ch: string; turn: number }[] {
         const k = Math.min(step, seq.length - 1);
         return { ch: seq[k]!, turn: k + 1 };
       });
-      current.current = next.map((t) => t.ch);
-      setTiles(next);
-      if (!done) frame = requestAnimationFrame(tick);
-      else current.current = [...to];
+      if (!done) {
+        current.current = next.map((t) => t.ch);
+        setTiles(next);
+        frame = requestAnimationFrame(tick);
+        return;
+      }
+      // Landed: keep the last turn playing on the tiles that stay, and let go of the spare ones.
+      current.current = [...target];
+      setTiles(next.slice(0, target.length));
     };
     frame = requestAnimationFrame(tick);
     // If frames stop (the tab goes to the background mid-turn), land on the text anyway.
     const longest = Math.max(0, ...plans.map((seq, i) => i * STAGGER_MS + seq.length * STEP_MS));
     const safety = window.setTimeout(() => {
       cancelAnimationFrame(frame);
-      current.current = [...to];
-      setTiles([...to].map((ch) => ({ ch, turn: 0 })));
+      settle();
     }, longest + 400);
     // If interrupted, the next run turns on from whatever the tiles show now.
     return () => {
@@ -88,6 +103,7 @@ function useFlapBoard(target: string): { ch: string; turn: number }[] {
 export function BoardHeader({
   eyebrow,
   title,
+  doc,
   badges,
   meta,
   actions,
@@ -96,6 +112,8 @@ export function BoardHeader({
 }: {
   eyebrow: string;
   title: string;
+  /** The browser tab's words, when the board's title alone doesn't say which page and trip this is. */
+  doc?: string | (string | null | undefined)[];
   /** Match the page's content width so the header lines up with it. */
   width?: string;
   /** Small tags beside the title, e.g. "current". */
@@ -105,12 +123,13 @@ export function BoardHeader({
   /** A full-width strip under the header, e.g. the route timeline. */
   below?: ReactNode;
 }) {
+  usePageTitle(...(Array.isArray(doc) ? doc : [doc ?? title]));
   return (
     <div className="bg-board text-amber-soft">
       <div className={`mx-auto ${width} px-4 py-3 sm:px-6`}>
         <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
           <div className="min-w-0">
-            <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-amber-soft/60">{eyebrow}</div>
+            <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-amber-soft/70">{eyebrow}</div>
             <div className="mt-1.5 flex flex-wrap items-center gap-2.5">
               <h1 className="text-xl sm:text-2xl">
                 <Flaps text={title} />
@@ -128,10 +147,21 @@ export function BoardHeader({
 }
 
 /** A label and value on the board. Text and numbers turn like flaps when they change. */
-export function BoardStat({ label, value }: { label: string; value: ReactNode }) {
+export function BoardStat({
+  label,
+  value,
+  hint,
+  className = "",
+}: {
+  label: string;
+  value: ReactNode;
+  /** What the figure means, for a label too short to say it. */
+  hint?: string;
+  className?: string;
+}) {
   return (
-    <div className="flex items-baseline gap-1.5">
-      <span className="text-[10px] uppercase tracking-[0.18em] text-amber-soft/55">{label}</span>
+    <div className={`flex items-baseline gap-1.5 ${className}`} title={hint}>
+      <span className="text-[10px] uppercase tracking-[0.18em] text-amber-soft/70">{label}</span>
       <span className="text-amber">{typeof value === "string" || typeof value === "number" ? <Flaps text={String(value)} size="sm" /> : value}</span>
     </div>
   );
@@ -181,7 +211,7 @@ function SignInPanel({ compact = false }: { compact?: boolean }) {
               Your name (local sign-in)
             </label>
             <div className="flex gap-2">
-              <Input id="dev-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Brady" autoComplete="name" />
+              <Input id="dev-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your first name" autoComplete="name" />
               <Button type="submit" variant="primary" disabled={busy || !name.trim()}>
                 Sign in
               </Button>
@@ -194,9 +224,9 @@ function SignInPanel({ compact = false }: { compact?: boolean }) {
           </Button>
         ) : null}
         {config && !config.devLogin && !config.demo && !clerkEnabled ? (
-          <p className="text-sm text-ink-soft">Sign-in is not configured on this deployment.</p>
+          <p className="text-sm text-ink-soft">Signing in isn&apos;t set up here yet.</p>
         ) : null}
-        {!config ? <Spinner label="Connecting to the API" /> : null}
+        {!config ? <Spinner label="Connecting" /> : null}
         {error ? <p className="text-sm text-err">{error}</p> : null}
       </div>
     </div>

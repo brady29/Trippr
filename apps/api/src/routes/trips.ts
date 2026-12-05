@@ -16,6 +16,7 @@ import {
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";
+import { namesFor } from "../demo";
 import { badRequest, inviteExpired, notFound } from "../errors";
 import { addDays, budgetPerPerson, draftRoute, mustDoDay, travelOptions } from "@trippr/rules";
 import { placeFacts } from "../services/setup/tools";
@@ -144,7 +145,7 @@ export function tripRoutes(app: FastifyInstance, ctx: AppContext) {
     if (!trip) throw notFound("Trip");
     const routes = await Promise.all(routeIds.map(async (rid) => summarize(await routeView(rid, role))));
     routes.sort((a, b) => Number(b.isCurrent) - Number(a.isCurrent) || a.createdAt.localeCompare(b.createdAt));
-    return { trip, role, members, routes };
+    return { trip, role, members: namesFor(user, members), routes };
   });
 
   app.patch("/trips/:id", async (req) => {

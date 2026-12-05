@@ -7,6 +7,9 @@ import { Panel } from "./ui";
 export const cad = (n: number) =>
   n.toLocaleString("en-CA", { style: "currency", currency: "CAD", maximumFractionDigits: 0 });
 
+/** "for both" or "for all 5": how a group total is introduced. */
+export const forGroup = (people: number) => (people === 2 ? "for both" : `for all ${people}`);
+
 /** A rough figure reads better rounded: to the nearest $50 from $1,000 up, the nearest $10 below. */
 export const roughCad = (n: number) => cad(n >= 1000 ? Math.round(n / 50) * 50 : Math.round(n / 10) * 10);
 
@@ -54,7 +57,7 @@ export function BudgetPanel({
           {people > 1 ? (
             <>
               {" "}
-              · about <span className="font-mono text-ink">{roughCad(estimate.group.total)}</span> for all {people}
+              · about <span className="font-mono text-ink">{roughCad(estimate.group.total)}</span> {forGroup(people)}
             </>
           ) : null}
           {nights > 0 ? ` · ${cad(estimate.perPerson.total / nights)} a night` : ""}
@@ -135,8 +138,10 @@ export function BudgetPanel({
           {view.stops.length === 0
             ? "Add stops to the route and the estimate fills in from each country's price level."
             : modelled > 0
-              ? `The other ${cad(modelled)} is an estimate from each country's price level: a room shared by two, ${STYLE_LABELS.flight[Math.round(style.flight) - 1]?.toLowerCase() ?? "economy"} flights, and the styles above. A hotel you choose or a ticket price you enter replaces it. All amounts in Canadian dollars.`
+              ? `${estimate.known.total > 0 ? `The other ${cad(modelled)} is` : "All of it is"} an estimate from each country's price level: a room shared by two, ${STYLE_LABELS.flight[Math.round(style.flight) - 1]?.toLowerCase() ?? "economy"} flights, and the styles above. A hotel you choose or a ticket price you enter replaces it. All amounts in Canadian dollars.`
               : "Every part of this is booked or entered."}
+          {/* The big figure is rounded; the table isn't. Say so, or the two look like a mistake. */}
+          {view.stops.length && roughCad(estimate.perPerson.total) !== cad(estimate.perPerson.total) ? ` The figure at the top is the total rounded to the nearest $${estimate.perPerson.total >= 1000 ? 50 : 10}.` : ""}
         </p>
         {estimate.notIncluded.length ? (
           <p className="rounded-lg bg-warn/10 px-2 py-1.5 text-warn" data-testid="estimate-not-included">

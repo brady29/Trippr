@@ -61,8 +61,11 @@ export const climateKey = (lat: number, lon: number) => `${lat.toFixed(2)},${lon
 export function createClimate(deps: { repos: Repositories; enabled: boolean; source: ClimateDeps; log?: Log; now?: () => number }) {
   const now = deps.now ?? Date.now;
 
-  /** Monthly averages for the cities asked for. Ones still to look up arrive on a later request if time runs out. */
-  async function forCities(codes: string[]): Promise<Record<string, ClimateMonth[]>> {
+  /**
+   * Monthly averages for the cities asked for. Ones still to look up arrive on a later request if time runs out:
+   * `pending` names them, so the answer is never mistaken for a finished one (and cached as such).
+   */
+  async function forCities(codes: string[]): Promise<{ items: Record<string, ClimateMonth[]>; pending: string[] }> {
     const [cities, cached] = await Promise.all([deps.repos.cities.getMany(codes), deps.repos.climate.cached(codes)]);
     const out: Record<string, ClimateMonth[]> = {};
     const missing: { code: string; lat: number; lon: number }[] = [];
@@ -72,7 +75,9 @@ export function createClimate(deps: { repos: Repositories; enabled: boolean; sou
       if (hit && hit.key === climateKey(city.lat, city.lon)) out[code] = hit.months;
       else missing.push({ code, lat: city.lat, lon: city.lon });
     }
-    if (!deps.enabled || !missing.length) return out;
+    // With lookups switched off nothing more will ever arrive, so nothing is pending.
+    if (!deps.enabled || !missing.length) return { items: out, pending: [] };
+    const wanted = missing.map((m) => m.code);
 
     const deadline = now() + BUDGET_MS;
     const worker = async () => {
@@ -88,7 +93,7 @@ export function createClimate(deps: { repos: Repositories; enabled: boolean; sou
       }
     };
     await Promise.all(Array.from({ length: Math.min(CONCURRENCY, missing.length) }, worker));
-    return out;
+    return { items: out, pending: wanted.filter((code) => !out[code]) };
   }
 
   return { forCities };

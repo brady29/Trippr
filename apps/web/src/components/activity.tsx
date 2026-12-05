@@ -11,6 +11,7 @@ import {
   useUpdateActivity,
   useVote,
 } from "@/lib/queries";
+import { useConfirm } from "./confirm";
 import { EnrichmentBlock, GenericNameSubtitle } from "./enrichment";
 import { ChatIcon, StarIcon, ThumbDownIcon, ThumbUpIcon } from "./icons";
 import { PLACE_STATUS_LABEL, PlaceEditor } from "./place-editor";
@@ -75,6 +76,7 @@ export function ActivityItem({
 }) {
   const vote = useVote();
   const remove = useDeleteActivity();
+  const confirm = useConfirm();
   const [showComments, setShowComments] = useState(false);
   const [editing, setEditing] = useState(false);
   const [placing, setPlacing] = useState(false);
@@ -136,7 +138,7 @@ export function ActivityItem({
             aria-pressed={activity.myVote === 1}
             disabled={!canVote}
             onClick={() => cast(1)}
-            className={`rounded p-1 ${activity.myVote === 1 ? "bg-ok/15 text-ok" : "text-ink-faint hover:text-ink"} disabled:opacity-40`}
+            className={`tap rounded p-1 ${activity.myVote === 1 ? "bg-ok/15 text-ok" : "text-ink-faint hover:text-ink"} disabled:opacity-40`}
           >
             <ThumbUpIcon />
           </button>
@@ -148,7 +150,7 @@ export function ActivityItem({
             aria-pressed={activity.myVote === -1}
             disabled={!canVote}
             onClick={() => cast(-1)}
-            className={`rounded p-1 ${activity.myVote === -1 ? "bg-err/15 text-err" : "text-ink-faint hover:text-ink"} disabled:opacity-40`}
+            className={`tap rounded p-1 ${activity.myVote === -1 ? "bg-err/15 text-err" : "text-ink-faint hover:text-ink"} disabled:opacity-40`}
           >
             <ThumbDownIcon />
           </button>
@@ -157,7 +159,7 @@ export function ActivityItem({
       <div className="mt-2 flex items-center gap-3 text-xs">
         <button
           onClick={() => setShowComments((s) => !s)}
-          className="inline-flex items-center gap-1 text-ink-soft hover:text-ink"
+          className="tap inline-flex items-center gap-1 text-ink-soft hover:text-ink"
           aria-expanded={showComments}
         >
           <ChatIcon className="h-3.5 w-3.5" />
@@ -178,10 +180,14 @@ export function ActivityItem({
               Edit
             </button>
             <button
-              onClick={() => {
-                if (window.confirm(`Delete "${activity.title}" from the library? It's removed from every route that planned it.`)) {
-                  remove.mutate(activity.id);
-                }
+              onClick={async () => {
+                const yes = await confirm({
+                  title: `Delete "${activity.title}"?`,
+                  body: "It leaves the library and every route that planned it, with its votes and comments. This can't be undone.",
+                  confirmLabel: "Delete",
+                  danger: true,
+                });
+                if (yes) remove.mutate(activity.id);
               }}
               disabled={remove.isPending}
               className="text-err hover:underline disabled:opacity-50"

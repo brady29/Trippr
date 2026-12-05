@@ -4,6 +4,7 @@ import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";
 import type { AuthUser } from "../auth";
+import { namesFor } from "../demo";
 import { badRequest, forbidden, notFound } from "../errors";
 import { newId, nowIso } from "../ids";
 import { buildRouteView } from "../services/route-view";
@@ -57,7 +58,8 @@ export function todoRoutes(app: FastifyInstance, ctx: AppContext) {
     const user = ctx.user(req);
     const { id } = ctx.parse(idParams, req.params);
     const { role } = await guards.trip(user, id, "viewer");
-    return view(id, hasRole(role, "editor") && !user.isDemo);
+    const todos = await view(id, hasRole(role, "editor") && !user.isDemo);
+    return { ...todos, members: namesFor(user, todos.members) };
   });
 
   app.post("/trips/:id/todos", async (req, reply): Promise<TodoView> => {

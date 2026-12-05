@@ -100,7 +100,7 @@ export function TravelOptions({
               >
                 <OptionIcon option={o} />
                 <span className="font-medium">{o.label}</span>
-                {o.recommended ? <span className="rounded-full bg-ok px-1.5 py-px text-[10px] font-semibold uppercase tracking-wide text-white">Recommended</span> : null}
+                {o.recommended ? <span className="rounded-full bg-ok px-1.5 py-px text-[10px] font-semibold uppercase tracking-wide text-on-ok">Recommended</span> : null}
                 <span className="font-mono">{formatDuration(o.minutes)}</span>
                 <span className="font-mono">${o.costPerPersonCad} pp</span>
                 {o.mode === "car" ? <span className="text-ink-faint">(${o.groupCostCad} for the group)</span> : null}

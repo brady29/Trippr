@@ -59,6 +59,8 @@ export interface ItineraryItem {
   startTime: string | null;
   durationMin: number | null;
   conflicts: ItineraryConflict[];
+  /** True when nobody chose the day: the activity's own date allows only this day of the stop, so it is shown there. */
+  fixedDay?: boolean;
 }
 
 export interface ItineraryLeg extends ItineraryLegInput {
@@ -149,6 +151,27 @@ function whenConflict(when: When | null | undefined, date: string): ItineraryCon
     return { kind: "closed", message: `Usually only on ${when.weekdays.map((d) => weekdayName(d)).join(", ")}` };
   }
   return null;
+}
+
+/**
+ * The days of a stop (1 = arrival day) a dated activity can happen on. One answer means its date decides the day:
+ * a match on May 13 belongs on May 13 whether or not anyone dragged it there.
+ */
+function allowedStopDays(when: When | null | undefined, arrive: string, count: number): number[] {
+  if (!when) return [];
+  const out: number[] = [];
+  for (let i = 0; i < count; i++) if (!whenConflict(when, addDays(arrive, i))) out.push(i + 1);
+  return out;
+}
+
+/**
+ * Where a day is spent, for a label: the city, or which way the group is travelling on a day with no night in a
+ * stop. The day before the first stop is the way out (a flight that leaves the evening before), not the way home.
+ */
+export function dayPlaceName(itinerary: Pick<Itinerary, "days">, day: Pick<ItineraryDay, "date" | "cityName">): string {
+  if (day.cityName) return day.cityName;
+  const first = itinerary.days.find((d) => d.stopId);
+  return first && day.date < first.date ? "Setting off" : "Heading home";
 }
 
 function legLabel(leg: ItineraryLegInput) {
@@ -245,16 +268,25 @@ export function buildItinerary(stops: ItineraryStopInput[]): Itinerary {
         durationMin: a.durationMin ?? null,
         conflicts: [],
       };
-      if (a.day == null) {
-        summary.unscheduled.push(item);
-        continue;
+      const dayCount = Math.max(s.nights, 1);
+      let stopDay = a.day ?? null;
+      if (stopDay == null) {
+        // Nobody put it on a day, but its date may: one possible day of the stop is where it goes.
+        const allowed = allowedStopDays(a.when, s.arrive, dayCount);
+        if (allowed.length !== 1) {
+          summary.unscheduled.push(item);
+          continue;
+        }
+        stopDay = allowed[0]!;
+        item.stopDay = stopDay;
+        item.fixedDay = true;
       }
-      if (a.day > Math.max(s.nights, 1)) {
+      if (stopDay > dayCount) {
         item.conflicts.push({ kind: "outside_stop", message: `${s.city.name} is ${s.nights} night${s.nights === 1 ? "" : "s"} now` });
         summary.needsNewDay.push(item);
         continue;
       }
-      const date = addDays(s.arrive, a.day - 1);
+      const date = addDays(s.arrive, stopDay - 1);
       const target = day(date);
       const when = whenConflict(a.when, date);
       if (when) item.conflicts.push(when);

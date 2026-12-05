@@ -93,3 +93,76 @@ describe("leg and stay checks", () => {
     expect(chosen.checks.some((c) => c.kind === "stay-dates")).toBe(false);
   });
 });
+
+describe("a ticket that no longer matches the order of stops", () => {
+  // Rough positions: enough to tell one city from another.
+  const SGN = { lat: 10.82, lon: 106.63 };
+  const DPS = { lat: -8.65, lon: 115.22 };
+  const tanSonNhat = { name: "Tan Son Nhat", cityName: "Ho Chi Minh City", lat: 10.82, lon: 106.65 };
+  const komodo = { name: "Komodo Airport", cityName: "Labuan Bajo", lat: -8.49, lon: 119.89 };
+  const ngurahRai = { name: "Ngurah Rai", cityName: "Bali", lat: -8.75, lon: 115.17 };
+  const places = (c: { kind: string }) => c.kind === "leg-place";
+
+  it("warns when the ticket into a stop starts somewhere other than the stop before", () => {
+    // Bali used to follow Labuan Bajo; the stops were reordered and the old flight stayed on Bali.
+    const result = runChecks("2027-05-10", [
+      stop("sgn", "Ho Chi Minh City", 3, SGN),
+      stop("dps", "Bali", 4, { ...DPS, legs: [{ id: "l1", label: "Flight", from: komodo, to: ngurahRai }] }),
+    ]);
+    const check = result.checks.find(places)!;
+    expect(check).toMatchObject({ level: "warn", stopId: "dps", legId: "l1" });
+    expect(check.title).toBe("Flight into Bali starts in Labuan Bajo");
+    expect(check.detail).toContain("The stop before Bali is Ho Chi Minh City");
+    expect(result.level).toBe("warn");
+  });
+
+  it("is quiet when the ticket runs from the stop before to this one", () => {
+    const result = runChecks("2027-05-10", [
+      stop("sgn", "Ho Chi Minh City", 3, SGN),
+      stop("dps", "Bali", 4, { ...DPS, legs: [{ id: "l1", from: tanSonNhat, to: ngurahRai }] }),
+    ]);
+    expect(result.checks.some(places)).toBe(false);
+  });
+
+  it("allows an airport a long way out of town", () => {
+    // Narita is about 60 km from the centre of Tokyo, and Kansai about 75 km from Kyoto.
+    const narita = { name: "Narita", cityName: "Narita", lat: 35.77, lon: 140.39 };
+    const kansai = { name: "Kansai", cityName: "Osaka", lat: 34.43, lon: 135.24 };
+    const result = runChecks("2027-05-10", [
+      stop("tyo", "Tokyo", 3, { lat: 35.68, lon: 139.77 }),
+      stop("uky", "Kyoto", 4, { lat: 35.01, lon: 135.77, legs: [{ id: "l1", from: narita, to: kansai }] }),
+    ]);
+    expect(result.checks.some(places)).toBe(false);
+  });
+
+  it("warns when the last ticket into a stop ends in another city", () => {
+    const result = runChecks("2027-05-10", [
+      stop("sgn", "Ho Chi Minh City", 3, SGN),
+      stop("dps", "Bali", 4, { ...DPS, legs: [{ id: "l1", label: "Flight VJ 893", from: tanSonNhat, to: komodo }] }),
+    ]);
+    expect(result.checks.find(places)).toMatchObject({ legId: "l1", title: "Flight VJ 893 into Bali ends in Labuan Bajo" });
+  });
+
+  it("checks only the ends of a journey with a change on the way", () => {
+    // Ho Chi Minh City to Bali by way of Singapore: the middle airport belongs to neither stop, and that's fine.
+    const changi = { name: "Changi", cityName: "Singapore", lat: 1.36, lon: 103.99 };
+    const result = runChecks("2027-05-10", [
+      stop("sgn", "Ho Chi Minh City", 3, SGN),
+      stop("dps", "Bali", 4, { ...DPS, legs: [{ id: "l1", from: tanSonNhat, to: changi }, { id: "l2", from: changi, to: ngurahRai }] }),
+    ]);
+    expect(result.checks.some(places)).toBe(false);
+  });
+
+  it("says nothing when it doesn't know where things are, or for the first stop", () => {
+    // The first stop's ticket starts at home, wherever that is: only where it ends is checked.
+    const first = runChecks("2027-05-10", [stop("sgn", "Ho Chi Minh City", 3, { ...SGN, legs: [{ id: "l0", from: komodo, to: tanSonNhat }] })]);
+    expect(first.checks.some(places)).toBe(false);
+    // Stops with no position, and a ticket with no stations.
+    const unknown = runChecks("2027-05-10", [
+      stop("sgn", "Ho Chi Minh City", 3),
+      stop("dps", "Bali", 4, { legs: [{ id: "l1", from: komodo, to: komodo }] }),
+      stop("lbj", "Labuan Bajo", 2, { lat: -8.49, lon: 119.89, legs: [{ id: "l2" }] }),
+    ]);
+    expect(unknown.checks.some(places)).toBe(false);
+  });
+});

@@ -16,5 +16,5 @@ test("the Inbox explains the Telegram bot when it isn't set up yet", async ({ pa
   await page.goto("/trips/asia-2027/inbox");
   const panel = page.getByTestId("telegram-panel");
   await expect(panel).toContainText("Share from Telegram");
-  await expect(panel.getByTestId("telegram-off")).toContainText("isn't set up on this server yet");
+  await expect(panel.getByTestId("telegram-off")).toContainText("Telegram bot isn't connected");
 });

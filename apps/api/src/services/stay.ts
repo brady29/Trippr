@@ -35,8 +35,10 @@ export function stayNote(card: Pick<AreaStay, "availability" | "cityCovered" | "
         : `No stay data for ${card.cityName}: there is no price data, so the score comes from location and nearby places only.${coverage}`;
     default:
       return card.cityCovered
-        ? `No stay numbers for this area: it is not one of the areas the data run measures. The ${card.cityName} figures are on the map layer.`
-        : `No stay data for ${card.cityName}.${coverage}`;
+        ? `The stay data covers only some neighbourhoods of ${card.cityName}, and this isn't one of them. ${card.cityName}'s prices are on the Map, under Stay prices.`
+        : card.coverage
+          ? `${card.coverage.note}, and ${card.cityName} isn't one of them.`
+          : `No stay data for ${card.cityName}.`;
   }
 }
 

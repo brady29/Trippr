@@ -72,6 +72,8 @@ export function HomeCard({
           routeId={view.route.id}
           legs={view.homeLegs}
           lastCityCode={last.city.code}
+          lastTz={last.city.tz}
+          leaveDate={view.checks.returnDate}
           homeCityCode={homeCode || null}
           travellers={view.trip.travellers ?? 1}
           canEdit={canEdit}

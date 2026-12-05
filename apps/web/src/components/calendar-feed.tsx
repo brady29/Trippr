@@ -4,6 +4,7 @@ import type { CalendarFeedLink } from "@trippr/contracts";
 import { useState } from "react";
 import { useAuth } from "@/lib/auth";
 import { useCalendarFeed, useCreateCalendarFeed, useDeleteCalendarFeed } from "@/lib/calendar";
+import { useConfirm } from "./confirm";
 import { CalendarIcon } from "./icons";
 import { useToast } from "./toast";
 import { Button, ErrorNote, Spinner } from "./ui";
@@ -17,6 +18,7 @@ export function CalendarFeedPanel({ tripId, onClose }: { tripId: string; onClose
   const { me } = useAuth();
   const demo = me?.isDemo === true;
   const toast = useToast();
+  const confirm = useConfirm();
   const status = useCalendarFeed(tripId, !demo);
   const create = useCreateCalendarFeed(tripId);
   const remove = useDeleteCalendarFeed(tripId);
@@ -28,8 +30,8 @@ export function CalendarFeedPanel({ tripId, onClose }: { tripId: string; onClose
   const wantPrivate = canIncludePrivate && (includePrivate ?? status.data?.includePrivate ?? false);
   const busy = create.isPending || remove.isPending;
 
-  const make = (again: boolean) => {
-    if (again && !window.confirm("Make a new link? The current one will stop working in every calendar that uses it.")) return;
+  const make = async (again: boolean) => {
+    if (again && !(await confirm({ title: "Make a new link?", body: "The current one will stop working in every calendar that uses it.", confirmLabel: "Make a new link" }))) return;
     create.mutate(
       { includePrivate: wantPrivate },
       {
@@ -42,8 +44,8 @@ export function CalendarFeedPanel({ tripId, onClose }: { tripId: string; onClose
       },
     );
   };
-  const turnOff = () => {
-    if (!window.confirm("Turn off your calendar link? Calendars subscribed to it will stop updating.")) return;
+  const turnOff = async () => {
+    if (!(await confirm({ title: "Turn off your calendar link?", body: "Calendars subscribed to it will stop updating.", confirmLabel: "Turn it off", danger: true }))) return;
     remove.mutate(undefined, {
       onSuccess: () => {
         setLink(null);
@@ -145,17 +147,17 @@ export function CalendarFeedPanel({ tripId, onClose }: { tripId: string; onClose
               again; make a new link to copy it (the old one stops working).
             </p>
           ) : (
-            <Button variant="primary" onClick={() => make(false)} disabled={busy}>
+            <Button variant="primary" onClick={() => void make(false)} disabled={busy}>
               {create.isPending ? "Making the link…" : "Make my calendar link"}
             </Button>
           )}
 
           {enabled || link ? (
             <div className="flex flex-wrap gap-2">
-              <Button size="sm" onClick={() => make(true)} disabled={busy}>
+              <Button size="sm" onClick={() => void make(true)} disabled={busy}>
                 Make a new link
               </Button>
-              <Button size="sm" variant="danger" onClick={turnOff} disabled={busy}>
+              <Button size="sm" variant="danger" onClick={() => void turnOff()} disabled={busy}>
                 Turn off
               </Button>
             </div>

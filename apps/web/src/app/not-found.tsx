@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { Flaps } from "@/components/shell";
+import { Flaps, PageTitle } from "@/components/shell";
 
 export default function NotFound() {
   return (
     <main className="mx-auto max-w-md px-4 py-20 text-center">
+      <PageTitle parts={["Page not found"]} />
       <div className="flaps-outlined inline-block text-4xl" aria-hidden>
         <Flaps text="404" />
       </div>

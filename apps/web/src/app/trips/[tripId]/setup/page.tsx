@@ -6,7 +6,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { cad, roughCad } from "@/components/budget-panel";
+import { cad, forGroup, roughCad } from "@/components/budget-panel";
+import { useConfirm } from "@/components/confirm";
 import { CheckIcon } from "@/components/icons";
 import { BoardHeader, RequireAuth } from "@/components/shell";
 import { Button, ErrorNote, Panel, Spinner, Tag } from "@/components/ui";
@@ -18,7 +19,7 @@ import { routeHref } from "@/lib/routes";
 function StepRow({ step }: { step: SetupStep }) {
   const icon =
     step.status === "done" ? (
-      <span className="grid h-5 w-5 place-items-center rounded-full bg-ok text-white">
+      <span className="grid h-5 w-5 place-items-center rounded-full bg-ok text-on-ok">
         <CheckIcon className="h-3 w-3" />
       </span>
     ) : step.status === "working" ? (
@@ -105,7 +106,7 @@ function Result({ tripId, result, travellers }: { tripId: string; result: TripSe
                       </span>
                     </p>
                     {s.why ? <p className="text-sm text-ink-soft">{s.why}</p> : null}
-                    {s.mustDos.length ? <p className="mt-1 text-xs font-medium text-accent">For: {s.mustDos.join(", ")}</p> : null}
+                    {s.mustDos.length ? <p className="mt-1 text-xs font-medium text-accent-text">For: {s.mustDos.join(", ")}</p> : null}
                     {place?.stays.length ? (
                       <ul className="mt-1.5 space-y-1">
                         {place.stays.map((st) => (
@@ -158,7 +159,7 @@ function Result({ tripId, result, travellers }: { tripId: string; result: TripSe
           </p>
           <p className="text-xs text-ink-soft">
             per person, likely {roughCad(estimate.low)} to {roughCad(estimate.high)}
-            {estimate.travellers > 1 ? ` · about ${roughCad(estimate.group)} for all ${estimate.travellers}` : ""}
+            {estimate.travellers > 1 ? ` · about ${roughCad(estimate.group)} ${forGroup(estimate.travellers)}` : ""}
           </p>
           {estimate.budgetPerPerson ? (
             estimate.overBy ? (
@@ -189,6 +190,7 @@ function Result({ tripId, result, travellers }: { tripId: string; result: TripSe
 
 function Setup({ tripId }: { tripId: string }) {
   const qc = useQueryClient();
+  const confirm = useConfirm();
   const trip = useTrip(tripId);
   const isOwner = trip.data?.role === "owner";
   const run = useMutation({
@@ -219,7 +221,7 @@ function Setup({ tripId }: { tripId: string }) {
   const name = trip.data?.trip.name ?? "Trip";
   return (
     <>
-      <BoardHeader eyebrow={`${name} · trip setup`} title={s?.state === "done" ? "Your first plan" : "Setting it up"} width="max-w-3xl" />
+      <BoardHeader eyebrow={`${name} · trip setup`} title={s?.state === "done" ? "Your first plan" : "Setting it up"} doc={["Trip setup", name]} width="max-w-3xl" />
       <main className="mx-auto max-w-3xl space-y-4 px-4 py-6 sm:px-6">
         {status.isPending || trip.isPending ? <Spinner /> : null}
         {status.error ? <ErrorNote error={status.error} /> : null}
@@ -253,7 +255,13 @@ function Setup({ tripId }: { tripId: string }) {
         {s?.state === "done" && isOwner && !run.isPending ? (
           <p className="text-xs text-ink-faint">
             Want a different take?{" "}
-            <button type="button" className="underline hover:text-ink" onClick={() => window.confirm("Plan again? The new plan goes on a new route; this one stays.") && run.mutate()}>
+            <button
+              type="button"
+              className="underline hover:text-ink"
+              onClick={async () => {
+                if (await confirm({ title: "Plan again?", body: "The new plan goes on a new route; this one stays.", confirmLabel: "Plan again" })) run.mutate();
+              }}
+            >
               Plan again
             </button>{" "}
             (it goes on a new route, so nothing here is lost).

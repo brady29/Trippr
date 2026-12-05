@@ -33,6 +33,14 @@ export function stopStay(s: StoredStay): StopStay {
 const legLabel = (l: StoredLeg) =>
   [MODE_WORD[l.mode] ?? l.mode, [l.operator, l.number].filter(Boolean).join(" ")].filter(Boolean).join(" ");
 
+/** A ticket's station or airport, as the rules see it: enough to tell which city it is in. */
+const rulePlace = (hub: { name: string; cityName?: string | null; lat: number; lon: number }) => ({
+  name: hub.name,
+  cityName: hub.cityName ?? null,
+  lat: hub.lat,
+  lon: hub.lon,
+});
+
 /**
  * Cypher returns the graph shape; the rules module adds computed dates and
  * every check. This is the only place the two meet.
@@ -42,11 +50,22 @@ export function buildRouteView(stored: StoredRoute, role: Role): RouteView {
     id: s.id,
     nights: s.nights,
     cityName: s.city.name,
+    lat: s.city.lat ?? null,
+    lon: s.city.lon ?? null,
     countryIso: s.country.iso,
     countryName: s.country.name,
     visaRule: s.country.visaRule ?? null,
     planned: s.planned,
-    legs: s.legs.map((l) => ({ id: l.id, departAt: l.departAt, arriveAt: l.arriveAt, status: l.status, label: legLabel(l), freeCancelUntil: l.freeCancelUntil })),
+    legs: s.legs.map((l) => ({
+      id: l.id,
+      departAt: l.departAt,
+      arriveAt: l.arriveAt,
+      status: l.status,
+      label: legLabel(l),
+      freeCancelUntil: l.freeCancelUntil,
+      from: rulePlace(l.from),
+      to: rulePlace(l.to),
+    })),
     stays: s.stays.map((st) => ({
       hotelId: st.hotel.id,
       name: st.hotel.name,
@@ -115,11 +134,22 @@ export function ruleStopsOfView(view: RouteView): RuleStop[] {
     id: s.id,
     nights: s.nights,
     cityName: s.city.name,
+    lat: s.city.lat ?? null,
+    lon: s.city.lon ?? null,
     countryIso: s.country.iso,
     countryName: s.country.name,
     visaRule: s.country.visaRule ?? null,
     planned: s.planned,
-    legs: s.legs.map((l) => ({ id: l.id, departAt: l.departAt, arriveAt: l.arriveAt, status: l.status, label: publicLegLabel(l), freeCancelUntil: l.freeCancelUntil ?? null })),
+    legs: s.legs.map((l) => ({
+      id: l.id,
+      departAt: l.departAt,
+      arriveAt: l.arriveAt,
+      status: l.status,
+      label: publicLegLabel(l),
+      freeCancelUntil: l.freeCancelUntil ?? null,
+      from: rulePlace(l.from),
+      to: rulePlace(l.to),
+    })),
     stays: s.stays.map((st) => ({ hotelId: st.hotel.id, name: st.hotel.name, status: st.status, arrive: st.arrive ?? null, depart: st.depart ?? null, freeCancelUntil: st.freeCancelUntil ?? null })),
   }));
 }

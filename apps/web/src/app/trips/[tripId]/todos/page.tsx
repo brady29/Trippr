@@ -7,7 +7,7 @@ import { useParams } from "next/navigation";
 import { useState } from "react";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
 import { useToast } from "@/components/toast";
-import { Button, ErrorNote, Input, Select, Spinner } from "@/components/ui";
+import { Button, ErrorNote, Input, Label, Select, Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useTrip } from "@/lib/queries";
@@ -137,8 +137,10 @@ function AddTodo({ ops }: { ops: ReturnType<typeof useTodos> }) {
   const [scope, setScope] = useState<"group" | "each">("group");
   const [due, setDue] = useState("");
   return (
+    // Each box says what it is: the date was a bare "yyyy-mm-dd" on a row of its own, with nothing to say it is
+    // the day the to-do is due, or that it can be left empty.
     <form
-      className="flex flex-wrap items-end gap-2"
+      className="grid gap-x-2 gap-y-3 sm:grid-cols-[minmax(0,1fr)_auto_auto_auto] sm:items-end"
       onSubmit={(e) => {
         e.preventDefault();
         if (!title.trim()) return;
@@ -146,12 +148,21 @@ function AddTodo({ ops }: { ops: ReturnType<typeof useTodos> }) {
       }}
       data-testid="add-todo"
     >
-      <Input aria-label="New to-do" placeholder="Something to sort before we go" value={title} onChange={(e) => setTitle(e.target.value)} className="min-w-[12rem] flex-1" maxLength={120} />
-      <Select aria-label="Who does it" value={scope} onChange={(e) => setScope(e.target.value as "group" | "each")}>
-        <option value="group">Once for the group</option>
-        <option value="each">Everyone does their own</option>
-      </Select>
-      <Input aria-label="Due" type="date" value={due} onChange={(e) => setDue(e.target.value)} className="w-40" />
+      <div className="min-w-0">
+        <Label htmlFor="todo-title">New to-do</Label>
+        <Input id="todo-title" placeholder="Something to sort before we go" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} />
+      </div>
+      <div>
+        <Label htmlFor="todo-who">Who does it</Label>
+        <Select id="todo-who" value={scope} onChange={(e) => setScope(e.target.value as "group" | "each")} className="w-full">
+          <option value="group">Once for the group</option>
+          <option value="each">Everyone does their own</option>
+        </Select>
+      </div>
+      <div>
+        <Label htmlFor="todo-due">Due (optional)</Label>
+        <Input id="todo-due" type="date" value={due} onChange={(e) => setDue(e.target.value)} />
+      </div>
       <Button type="submit" variant="primary" disabled={!title.trim() || ops.add.isPending}>
         Add
       </Button>
@@ -173,6 +184,7 @@ function Todos({ tripId }: { tripId: string }) {
       <BoardHeader
         eyebrow={`${trip.data?.trip.name ?? "Trip"} · before we go`}
         title="To-dos"
+        doc={["To-dos", trip.data?.trip.name]}
         width="max-w-3xl"
         meta={
           view ? (

@@ -55,19 +55,21 @@ export function RemindersCard({ tripId }: { tripId: string }) {
             <div className="font-medium">Group chat on Telegram</div>
             <div className="text-xs text-ink-soft">
               {!r.telegram.available ? (
-                "The Telegram bot isn't set up on this server."
+                "Not available yet: Trippr's Telegram bot isn't connected."
               ) : r.telegram.chats ? (
                 `Goes to ${r.telegram.chats} linked chat${r.telegram.chats === 1 ? "" : "s"}.`
               ) : (
                 <>
-                  No chat linked yet. <Link className="underline" href={`/trips/${tripId}/inbox`}>Link one from the Inbox</Link>.
+                  {/* The switch can be on with nowhere to send to: say that nothing goes out until a chat is linked. */}
+                  {r.telegram.enabled ? "Nothing is sent yet: no chat is linked. " : "No chat linked yet. "}
+                  <Link className="underline" href={`/trips/${tripId}/inbox`}>Link one from the Inbox</Link>.
                 </>
               )}
             </div>
           </div>
           <Switch
             label="Send reminders to the group chat"
-            on={r.telegram.enabled}
+            on={r.telegram.enabled && r.telegram.available}
             disabled={!r.telegram.available || !r.telegram.canChange || save.isPending}
             onChange={(on) => save.mutate({ telegram: on })}
             testId="reminders-telegram"
@@ -77,12 +79,12 @@ export function RemindersCard({ tripId }: { tripId: string }) {
           <div className="flex-1">
             <div className="font-medium">Email me</div>
             <div className="text-xs text-ink-soft">
-              {!r.email.available ? "Email reminders aren't set up on this server." : r.email.address ? `To ${r.email.address}.` : "Add an email to your account to get these."}
+              {!r.email.available ? "Not available yet: Trippr can't send email here." : r.email.address ? `To ${r.email.address}.` : "Add an email to your account to get these."}
             </div>
           </div>
           <Switch
             label="Email me the daily reminders"
-            on={r.email.enabled}
+            on={r.email.enabled && r.email.available}
             disabled={!r.email.available || !r.email.address || save.isPending}
             onChange={(on) => save.mutate({ email: on })}
             testId="reminders-email"
