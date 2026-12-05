@@ -87,9 +87,9 @@ function Editor({ view }: { view: RouteView }) {
   const start = view.trip.startDate;
   const rules = useMemo(() => ruleStops(view.stops), [view.stops]);
   const home = useMemo(() => ruleHome(view), [view]);
-  // The cost estimate follows the three style sliders at once; the owner's choice is saved a moment later.
-  const { styleStay, styleFood, styleActivities } = view.trip;
-  const savedStyle = useMemo(() => tripStyle({ styleStay, styleFood, styleActivities }), [styleStay, styleFood, styleActivities]);
+  // The cost estimate follows the style sliders at once; the owner's choice is saved a moment later.
+  const { styleStay, styleFood, styleActivities, styleFlight } = view.trip;
+  const savedStyle = useMemo(() => tripStyle({ styleStay, styleFood, styleActivities, styleFlight }), [styleStay, styleFood, styleActivities, styleFlight]);
   const [style, setStyle] = useState<BudgetStyle>(savedStyle);
   const styleSave = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => {
@@ -102,7 +102,7 @@ function Editor({ view }: { view: RouteView }) {
     if (view.role !== "owner") return;
     if (styleSave.current) clearTimeout(styleSave.current);
     styleSave.current = setTimeout(() => {
-      void api(`/trips/${view.trip.id}`, { method: "PATCH", body: { styleStay: next.stay, styleFood: next.food, styleActivities: next.activities } })
+      void api(`/trips/${view.trip.id}`, { method: "PATCH", body: { styleStay: next.stay, styleFood: next.food, styleActivities: next.activities, styleFlight: next.flight } })
         .then(() => {
           styleSave.current = null;
           void qc.invalidateQueries({ queryKey: ["route", routeId] });

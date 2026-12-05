@@ -1,0 +1,271 @@
+"use client";
+
+import type { SetupStep, TripSetupResult } from "@trippr/contracts";
+import { shortDate } from "@trippr/rules";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { useEffect, useRef } from "react";
+import { cad, roughCad } from "@/components/budget-panel";
+import { CheckIcon } from "@/components/icons";
+import { BoardHeader, RequireAuth } from "@/components/shell";
+import { Button, ErrorNote, Panel, Spinner, Tag } from "@/components/ui";
+import { api } from "@/lib/api";
+import { keys, useTrip } from "@/lib/queries";
+import { PLANNER_NAME, setupKey, useTripSetup } from "@/lib/setup";
+import { routeHref } from "@/lib/routes";
+
+function StepRow({ step }: { step: SetupStep }) {
+  const icon =
+    step.status === "done" ? (
+      <span className="grid h-5 w-5 place-items-center rounded-full bg-ok text-white">
+        <CheckIcon className="h-3 w-3" />
+      </span>
+    ) : step.status === "working" ? (
+      <span className="grid h-5 w-5 place-items-center">
+        <span className="h-4 w-4 animate-spin rounded-full border-2 border-line border-t-accent" />
+      </span>
+    ) : step.status === "skipped" ? (
+      <span className="grid h-5 w-5 place-items-center rounded-full bg-paper-2 text-[10px] text-ink-faint">–</span>
+    ) : (
+      <span className="grid h-5 w-5 place-items-center rounded-full border border-line" />
+    );
+  return (
+    <li className="flex items-start gap-3 py-2" data-status={step.status}>
+      {icon}
+      <div className="min-w-0">
+        <p className={`text-sm ${step.status === "waiting" ? "text-ink-faint" : "font-medium"}`}>{step.label}</p>
+        {step.detail ? <p className="text-xs text-ink-soft">{step.detail}</p> : null}
+      </div>
+    </li>
+  );
+}
+
+function Working({ steps }: { steps: SetupStep[] }) {
+  return (
+    <Panel title="Setting up your trip">
+      <p className="text-sm text-ink-soft">Trippr is reading your answers and building a first plan. This usually takes under a minute; you can leave this page and it keeps going.</p>
+      <ol className="mt-2 divide-y divide-line" aria-label="Progress" data-testid="setup-steps">
+        {steps.map((s) => (
+          <StepRow key={s.key} step={s} />
+        ))}
+      </ol>
+    </Panel>
+  );
+}
+
+function Result({ tripId, result, travellers }: { tripId: string; result: TripSetupResult; travellers: number }) {
+  const nights = result.stops.reduce((n, s) => n + s.nights, 0);
+  const byCity = new Map<string, { name: string; stays: TripSetupResult["stays"]; ideas: TripSetupResult["ideas"] }>();
+  for (const s of result.stops) if (!byCity.has(s.cityCode)) byCity.set(s.cityCode, { name: s.cityName, stays: [], ideas: [] });
+  for (const st of result.stays) byCity.get(st.cityCode)?.stays.push(st);
+  for (const i of result.ideas) byCity.get(i.cityCode)?.ideas.push(i);
+  const flightsPerPerson = result.flights.reduce((n, f) => n + f.perPersonCad, 0);
+  const { estimate } = result;
+  return (
+    <div className="space-y-4" data-testid="setup-result">
+      <section className="rounded-2xl border border-line bg-card p-4 sm:p-5">
+        <div className="flex flex-wrap items-center gap-2">
+          <Tag tone="amber">Planned by {PLANNER_NAME[result.planner]}</Tag>
+          {nights ? <Tag>{nights} nights</Tag> : null}
+          {result.stops.length ? <Tag>{result.stops.length} stops</Tag> : null}
+        </div>
+        <p className="mt-3 text-[15px] leading-relaxed" data-testid="setup-summary">
+          {result.summary}
+        </p>
+        {result.fellBack ? <p className="mt-2 text-xs text-ink-faint">The AI planner wasn&apos;t available this time, so Trippr used its built-in rules. You can plan again later.</p> : null}
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Link href={routeHref(tripId, result.routeId)} className="inline-flex h-10 items-center rounded-lg border border-accent bg-accent px-3.5 text-sm font-medium text-on-accent hover:bg-accent-hover">
+            Open the route
+          </Link>
+          {result.ideas.length ? (
+            <Link href={`/trips/${tripId}/swipe`} className="inline-flex h-10 items-center rounded-lg border border-line bg-card px-3.5 text-sm font-medium hover:border-ink-faint">
+              Swipe on {result.ideas.length} ideas
+            </Link>
+          ) : null}
+          <Link href={`/trips/${tripId}#invite`} className="inline-flex h-10 items-center rounded-lg border border-line bg-card px-3.5 text-sm font-medium hover:border-ink-faint">
+            Invite the group
+          </Link>
+        </div>
+      </section>
+
+      {result.stops.length ? (
+        <Panel title="The route">
+          <ol className="space-y-3" data-testid="setup-stops">
+            {result.stops.map((s, i) => {
+              const place = byCity.get(s.cityCode);
+              return (
+                <li key={s.stopId} className="flex gap-3">
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-board font-mono text-xs text-amber">{i + 1}</span>
+                  <div className="min-w-0 flex-1">
+                    <p className="flex flex-wrap items-baseline gap-x-2">
+                      <span className="font-semibold">{s.cityName}</span>
+                      <span className="text-sm text-ink-soft">
+                        {s.nights} night{s.nights === 1 ? "" : "s"} · from {shortDate(s.arrive)}
+                      </span>
+                    </p>
+                    {s.why ? <p className="text-sm text-ink-soft">{s.why}</p> : null}
+                    {s.mustDos.length ? <p className="mt-1 text-xs font-medium text-accent">For: {s.mustDos.join(", ")}</p> : null}
+                    {place?.stays.length ? (
+                      <ul className="mt-1.5 space-y-1">
+                        {place.stays.map((st) => (
+                          <li key={st.areaId} className="rounded-lg bg-paper px-2.5 py-1.5 text-sm">
+                            <span className="font-medium">Stay in {st.name}</span>
+                            <span className="text-ink-soft"> · {st.why}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                    {place?.ideas.length ? (
+                      <p className="mt-1.5 text-xs text-ink-soft">
+                        Ideas: {place.ideas.slice(0, 4).map((x) => x.title).join(" · ")}
+                        {place.ideas.length > 4 ? ` · and ${place.ideas.length - 4} more` : ""}
+                      </p>
+                    ) : null}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+          {result.dropped.length ? <p className="mt-3 text-xs text-ink-soft">No room in the dates for {result.dropped.map((d) => d.cityName).join(", ")}. Add nights or swap a city on the route if you want them.</p> : null}
+          {result.missed.length ? <p className="mt-2 text-xs text-warn">Outside your dates: {result.missed.join(", ")}.</p> : null}
+        </Panel>
+      ) : null}
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        {result.flights.length ? (
+          <Panel title="Flights (estimates)">
+            <ul className="space-y-1.5 text-sm" data-testid="setup-flights">
+              {result.flights.map((f, i) => (
+                <li key={i} className="flex items-baseline justify-between gap-2">
+                  <span className="min-w-0">
+                    {f.from} → {f.to}
+                    <span className="text-xs text-ink-faint"> · {f.hours} h</span>
+                  </span>
+                  <span className="font-mono">{roughCad(f.perPersonCad)}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 border-t border-line pt-2 text-xs text-ink-soft">
+              About {roughCad(flightsPerPerson)} per person in {result.flights[0]?.cabin.toLowerCase()}
+              {travellers > 1 ? `, ${roughCad(flightsPerPerson * travellers)} for the group` : ""}. Real fares move a lot; check before booking.
+            </p>
+          </Panel>
+        ) : null}
+        <Panel title="Budget check">
+          <p className="font-mono text-2xl font-semibold" data-testid="setup-estimate">
+            {roughCad(estimate.perPerson)}
+          </p>
+          <p className="text-xs text-ink-soft">
+            per person, likely {roughCad(estimate.low)} to {roughCad(estimate.high)}
+            {estimate.travellers > 1 ? ` · about ${roughCad(estimate.group)} for all ${estimate.travellers}` : ""}
+          </p>
+          {estimate.budgetPerPerson ? (
+            estimate.overBy ? (
+              <p className="mt-2 rounded-lg bg-warn/10 px-2.5 py-1.5 text-sm text-warn">
+                About {roughCad(estimate.overBy)} over the {cad(estimate.budgetPerPerson)} budget per person. Try fewer nights, a lower comfort level, or a cheaper city.
+              </p>
+            ) : (
+              <p className="mt-2 rounded-lg bg-ok/10 px-2.5 py-1.5 text-sm text-ok">Within the {cad(estimate.budgetPerPerson)} budget per person.</p>
+            )
+          ) : (
+            <p className="mt-2 text-xs text-ink-faint">No budget set. Add one on the route&apos;s cost panel whenever you like.</p>
+          )}
+        </Panel>
+      </div>
+
+      {result.tips.length ? (
+        <Panel title="Tips">
+          <ul className="list-disc space-y-1 pl-5 text-sm">
+            {result.tips.map((t, i) => (
+              <li key={i}>{t}</li>
+            ))}
+          </ul>
+        </Panel>
+      ) : null}
+    </div>
+  );
+}
+
+function Setup({ tripId }: { tripId: string }) {
+  const qc = useQueryClient();
+  const trip = useTrip(tripId);
+  const isOwner = trip.data?.role === "owner";
+  const run = useMutation({
+    mutationFn: () => api<TripSetupResult>(`/trips/${tripId}/setup`, { method: "POST", body: {} }),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: keys.trip(tripId) });
+      void qc.invalidateQueries({ queryKey: keys.trips });
+    },
+    onSettled: () => void qc.invalidateQueries({ queryKey: setupKey(tripId) }),
+  });
+  const status = useTripSetup(tripId, run.isPending);
+  const started = useRef(false);
+  const state = status.data?.state;
+
+  // A fresh trip from the quiz: start planning as soon as the page opens (once).
+  useEffect(() => {
+    if (state === "ready" && isOwner && !started.current) {
+      started.current = true;
+      run.mutate();
+    }
+  }, [state, isOwner, run]);
+
+  const s = status.data;
+  const working = run.isPending || state === "running" || (state === "ready" && isOwner);
+  const name = trip.data?.trip.name ?? "Trip";
+  return (
+    <>
+      <BoardHeader eyebrow={`${name} · trip setup`} title={s?.state === "done" ? "Your first plan" : "Setting it up"} width="max-w-3xl" />
+      <main className="mx-auto max-w-3xl space-y-4 px-4 py-6 sm:px-6">
+        {status.isPending || trip.isPending ? <Spinner /> : null}
+        {status.error ? <ErrorNote error={status.error} /> : null}
+        {s && working && s.state !== "done" ? <Working steps={s.steps} /> : null}
+        {s?.state === "done" && s.result && !run.isPending ? <Result tripId={tripId} result={s.result} travellers={trip.data?.trip.travellers ?? 1} /> : null}
+        {s?.state === "failed" && !run.isPending ? (
+          <Panel title="That didn't work">
+            <p className="text-sm text-ink-soft">{s.error ?? "Trippr couldn't set this trip up."} Your trip and answers are saved.</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {isOwner ? (
+                <Button variant="primary" onClick={() => run.mutate()}>
+                  Try again
+                </Button>
+              ) : null}
+              <Link href={`/trips/${tripId}`} className="inline-flex h-10 items-center rounded-lg border border-line px-3.5 text-sm font-medium hover:border-ink-faint">
+                Open the trip
+              </Link>
+            </div>
+          </Panel>
+        ) : null}
+        {s?.state === "ready" && !isOwner && trip.data ? <p className="text-sm text-ink-soft">The trip owner hasn&apos;t run the setup yet.</p> : null}
+        {s?.state === "none" ? (
+          <Panel title="Nothing to set up">
+            <p className="text-sm text-ink-soft">This trip was made without the setup quiz.</p>
+            <Link href={`/trips/${tripId}`} className="mt-3 inline-flex text-sm font-medium underline">
+              Back to the trip
+            </Link>
+          </Panel>
+        ) : null}
+        {run.error && !run.isPending ? <ErrorNote error={run.error} /> : null}
+        {s?.state === "done" && isOwner && !run.isPending ? (
+          <p className="text-xs text-ink-faint">
+            Want a different take?{" "}
+            <button type="button" className="underline hover:text-ink" onClick={() => window.confirm("Plan again? The new plan goes on a new route; this one stays.") && run.mutate()}>
+              Plan again
+            </button>{" "}
+            (it goes on a new route, so nothing here is lost).
+          </p>
+        ) : null}
+      </main>
+    </>
+  );
+}
+
+export default function SetupPage() {
+  const { tripId } = useParams<{ tripId: string }>();
+  return (
+    <RequireAuth>
+      <Setup tripId={tripId} />
+    </RequireAuth>
+  );
+}

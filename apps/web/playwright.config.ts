@@ -32,6 +32,10 @@ const apiEnv = {
   GEOCODER: "none",
   // Never call Claude from end-to-end runs; the Ask panel shows its "off" state.
   ASSISTANT_ENABLED: "false",
+  // Trip setup plans with the built-in rules: no model is called.
+  PLANNER_PROVIDER: "rules",
+  VERTEX_PROJECT_ID: "",
+  GOOGLE_CLOUD_PROJECT: "",
   // Flight prices run on invented sample history (see flight-prices.spec.ts); no provider key is ever used.
   FLIGHT_PRICES_ENABLED: "true",
   FLIGHT_PRICES_PROVIDER: "demo",

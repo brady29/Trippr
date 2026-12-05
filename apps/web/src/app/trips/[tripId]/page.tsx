@@ -19,6 +19,7 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { keys, useCitySearch, useRoute, useTrip } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
+import { PLANNER_NAME, useTripSetup } from "@/lib/setup";
 
 function RouteTags({ route }: { route: RouteSummary }) {
   const tags = route.tags.filter((t) => !(route.isCurrent && t === "current"));
@@ -312,7 +313,7 @@ function InviteFriends({ tripId }: { tripId: string }) {
     onSuccess: setInvite,
   });
   return (
-    <div>
+    <div id="invite" className="scroll-mt-20">
       <h3 className="text-xs font-semibold text-ink">Invite friends</h3>
       <div className="mt-1.5 flex gap-2">
         <Select aria-label="Role for the invite" value={role} onChange={(e) => setRole(e.target.value as "editor" | "viewer")} className="h-9 min-w-0 flex-1">
@@ -444,6 +445,35 @@ function TravellersPanel({ trip }: { trip: TripDetail }) {
   );
 }
 
+/** What trip setup did, or is doing, with a link to the full plan. */
+function SetupCard({ tripId, isOwner }: { tripId: string; isOwner: boolean }) {
+  const setup = useTripSetup(tripId);
+  const s = setup.data;
+  if (!s || s.state === "none" || (s.state === "ready" && !isOwner)) return null;
+  const href = `/trips/${tripId}/setup`;
+  const text =
+    s.state === "done" && s.result
+      ? s.result.summary
+      : s.state === "running"
+        ? "Trippr is setting this trip up: choosing cities, stays and ideas."
+        : s.state === "ready"
+          ? "Your setup answers are saved. Let Trippr draft a first plan from them."
+          : "Trip setup didn't finish. Your answers are saved, so you can try again.";
+  return (
+    <section className="rounded-2xl border border-line bg-card p-4" data-testid="setup-card">
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
+          {s.state === "done" && s.result ? `Set up by ${PLANNER_NAME[s.result.planner]}` : "Trip setup"}
+        </h2>
+        <Link href={href} className="text-sm font-medium text-accent hover:underline">
+          {s.state === "done" ? "See the plan" : s.state === "running" ? "Watch" : isOwner ? "Set it up" : "Open"}
+        </Link>
+      </div>
+      <p className="mt-1.5 line-clamp-3 text-sm text-ink-soft">{text}</p>
+    </section>
+  );
+}
+
 function TripHome({ tripId }: { tripId: string }) {
   const trip = useTrip(tripId);
   const qc = useQueryClient();
@@ -487,6 +517,7 @@ function TripHome({ tripId }: { tripId: string }) {
       />
       <main className="mx-auto grid max-w-6xl grid-cols-1 gap-5 px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div className="min-w-0 space-y-5">
+          <SetupCard tripId={tripId} isOwner={t.role === "owner"} />
           {current ? <CurrentRoute trip={t} route={current} /> : null}
 
           <section aria-labelledby="routes-heading" className="overflow-visible rounded-2xl border border-line bg-card">

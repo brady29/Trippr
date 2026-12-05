@@ -1,7 +1,7 @@
 "use client";
 
 import type { RouteView } from "@trippr/contracts";
-import { ESTIMATE_CATEGORIES, ESTIMATE_LABEL, PRICE_LEVELS_SOURCE, STYLE_LABELS, STYLE_MAX, STYLE_MIN, type BudgetStyle, type StyleKey, type TripEstimate } from "@trippr/rules";
+import { ESTIMATE_CATEGORIES, ESTIMATE_LABEL, PRICE_LEVELS_SOURCE, STYLE_LABELS, STYLE_MAX_FOR, STYLE_MIN, type BudgetStyle, type StyleKey, type TripEstimate } from "@trippr/rules";
 import { Panel } from "./ui";
 
 export const cad = (n: number) =>
@@ -11,6 +11,7 @@ export const cad = (n: number) =>
 export const roughCad = (n: number) => cad(n >= 1000 ? Math.round(n / 50) * 50 : Math.round(n / 10) * 10);
 
 const SLIDERS: { key: StyleKey; label: string }[] = [
+  { key: "flight", label: "Flights" },
   { key: "stay", label: "Where you sleep" },
   { key: "food", label: "What you eat" },
   { key: "activities", label: "What you do" },
@@ -18,7 +19,7 @@ const SLIDERS: { key: StyleKey; label: string }[] = [
 
 /**
  * What the whole trip will roughly cost, per person and for the group: what is booked or entered, plus a
- * modelled figure for the rest, at the comfort level the three sliders set. The owner's sliders are saved for
+ * modelled figure for the rest, at the comfort level the sliders set (flight cabin, stays, food, activities). The owner's sliders are saved for
  * everyone; anyone else can move them to see what a different style would cost.
  */
 export function BudgetPanel({
@@ -77,7 +78,7 @@ export function BudgetPanel({
                 id={`style-${key}`}
                 type="range"
                 min={STYLE_MIN}
-                max={STYLE_MAX}
+                max={STYLE_MAX_FOR[key]}
                 step={1}
                 value={level}
                 onChange={(e) => onStyle({ ...style, [key]: Number(e.target.value) })}
