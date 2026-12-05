@@ -53,7 +53,7 @@ test("swipe with the keyboard, undo, drag, and must do plans the idea", async ({
   expect(view.stops.find((s) => s.city.code === "SIA")!.planned.map((p) => p.title)).toContain(second);
 
   // Skip the rest until the city runs out.
-  for (let i = 0; i < 40 && (await page.getByTestId("swipe-card").count()); i++) await page.keyboard.press("ArrowDown");
+  for (let i = 0; i < 40 && (await page.getByTestId("swipe-card").count()); i++) await page.keyboard.press("s");
   await expect(page.getByTestId("swipe-done")).toContainText("That's every idea in Xi'an");
   await page.getByRole("button", { name: /^Next: / }).click();
   await expect(page.getByRole("tab", { name: "Chongqing" })).toHaveAttribute("aria-selected", "true");

@@ -3,8 +3,8 @@ import { expect, test, type Page } from "@playwright/test";
 import { E2E_API_URL } from "../playwright.config";
 
 /**
- * Photo cards: photos fill the card with their credit, a tap on either side steps through them without voting, and a
- * clip the group shared plays in the platform's player. The media endpoint is stubbed for the photos (the real one
+ * Photo cards: photos fill the card with their credit, a swipe up or down moves through them without voting, and a
+ * clip the group shared plays in the platform's player, where a tap pauses and plays it. The media endpoint is stubbed for the photos (the real one
  * reads Wikimedia Commons), and answers for real for the shared clip. YouTube's player is replaced by a small page
  * that speaks its messages, so no test loads YouTube and a test can make it refuse to start by itself.
  */
@@ -21,13 +21,16 @@ const fakePlayer = (mode: string) => `<!doctype html><body style="margin:0;backg
 <button id="play" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:24px">play</button>
 <script>
   let state = -1;
+  // Like a phone that refuses autoplay: the player obeys "play" only once someone has tapped it.
+  let obeys = "${mode}" === "allowed";
   const say = () => parent.postMessage(JSON.stringify({ event: "infoDelivery", info: { playerState: state } }), "*");
   addEventListener("message", (e) => {
     let m; try { m = JSON.parse(e.data); } catch { return; }
     if (m.event === "listening") say();
-    if (m.event === "command" && m.func === "playVideo" && "${mode}" === "allowed") { state = 1; say(); }
+    if (m.event === "command" && m.func === "playVideo" && obeys) { state = 1; say(); }
+    if (m.event === "command" && m.func === "pauseVideo" && state === 1) { state = 2; say(); }
   });
-  document.getElementById("play").onclick = () => { state = 1; say(); };
+  document.getElementById("play").onclick = () => { obeys = true; state = 1; say(); };
 </script></body>`;
 const auth = () => ({ authorization: `Bearer ${token}` });
 
@@ -68,12 +71,23 @@ test.beforeEach(async ({ page }) => {
 
 const title = (page: Page) => page.getByTestId("swipe-card").locator("h2").innerText();
 
+/** Drag on the card from one point to another, as shares of its width and height. */
+async function dragCard(page: Page, from: [number, number], to: [number, number]) {
+  const box = (await page.getByTestId("swipe-card").boundingBox())!;
+  await page.mouse.move(box.x + box.width * from[0], box.y + box.height * from[1]);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * to[0], box.y + box.height * to[1], { steps: 8 });
+  await page.mouse.up();
+}
+const swipeUp = (page: Page) => dragCard(page, [0.5, 0.7], [0.5, 0.3]);
+const swipeDown = (page: Page) => dragCard(page, [0.5, 0.3], [0.5, 0.7]);
+
 async function skipTo(page: Page, name: string) {
-  for (let i = 0; i < 10 && (await title(page)) !== name; i++) await page.keyboard.press("ArrowDown");
+  for (let i = 0; i < 10 && (await title(page)) !== name; i++) await page.keyboard.press("s");
   await expect.poll(() => title(page)).toBe(name);
 }
 
-test("photos fill the card, and a tap steps through them without voting", async ({ page }) => {
+test("photos fill the card, and a swipe up or down moves through them without voting", async ({ page }) => {
   await page.goto(`/trips/${tripId}/swipe`);
   await expect(page.getByTestId("swipe-card")).toBeVisible();
   await skipTo(page, "Photo place");
@@ -81,17 +95,32 @@ test("photos fill the card, and a tap steps through them without voting", async 
   await expect(card.getByTestId("photo-card")).toBeVisible();
   await expect(card.getByTestId("media-credit")).toHaveText("Photo: Tester · CC BY 4.0 · Wikimedia Commons");
   await expect(card.getByTestId("media-progress").locator("span")).toHaveCount(3);
-  const img = card.getByTestId("swipe-media").locator("img");
+  // The photo showing, among the one or two kept ready above and below it.
+  const img = card.locator('[data-testid="media-slide"][data-current] img');
   await expect(img).toHaveAttribute("src", "/icons/icon-512.png");
 
   const status = await page.getByTestId("swipe-status").innerText();
-  const box = (await card.boundingBox())!;
-  await page.mouse.click(box.x + box.width * 0.85, box.y + box.height * 0.4);
+  await swipeUp(page);
   await expect(img).toHaveAttribute("src", "/icons/icon-192.png");
-  await page.mouse.click(box.x + box.width * 0.1, box.y + box.height * 0.4);
+  await swipeDown(page);
   await expect(img).toHaveAttribute("src", "/icons/icon-512.png");
-  await page.keyboard.press("Space");
+  // It stops at the first one, a short drag stays put, and a tap does nothing to a photo.
+  await swipeDown(page);
+  await expect(img).toHaveAttribute("src", "/icons/icon-512.png");
+  await dragCard(page, [0.5, 0.5], [0.5, 0.45]);
+  await page.getByTestId("swipe-card").click({ position: { x: 20, y: 200 } });
+  await expect(img).toHaveAttribute("src", "/icons/icon-512.png");
+  // The arrow keys go the same way.
+  await page.keyboard.press("ArrowDown");
   await expect(img).toHaveAttribute("src", "/icons/icon-192.png");
+  await page.keyboard.press("ArrowDown");
+  await expect(img).toHaveAttribute("src", "/icons/apple-touch-icon.png");
+  await page.keyboard.press("ArrowDown");
+  await expect(img).toHaveAttribute("src", "/icons/apple-touch-icon.png");
+  await page.keyboard.press("ArrowUp");
+  await expect(img).toHaveAttribute("src", "/icons/icon-192.png");
+  // None of that was a vote, and neither is a swipe up or down however long.
+  await dragCard(page, [0.5, 0.9], [0.5, 0.05]);
   expect(await page.getByTestId("swipe-status").innerText()).toBe(status);
   await expect.poll(() => title(page)).toBe("Photo place");
 
@@ -113,6 +142,13 @@ test("a clip the group shared plays on its card", async ({ page }) => {
   await expect(embed).toHaveAttribute("data-clip", "playing");
   await expect(embed).toHaveClass(/pointer-events-none/);
   await expect(card.getByTestId("clip-tap-hint")).toHaveCount(0);
+  // A tap on the card pauses the clip and the next one plays it again; the player itself is never touched.
+  await card.click({ position: { x: 160, y: 250 } });
+  await expect(embed).toHaveAttribute("data-wanted", "pause");
+  await card.click({ position: { x: 160, y: 250 } });
+  await expect(embed).toHaveAttribute("data-wanted", "play");
+  await expect(embed).toHaveAttribute("data-clip", "playing");
+  await expect(card.getByTestId("swipe-media")).toHaveAttribute("data-kind", "embed");
   // Clips start muted; the speaker turns sound on without swiping the card away.
   const sound = card.getByTestId("clip-sound");
   await expect(sound).toHaveAttribute("aria-pressed", "false");
@@ -122,7 +158,7 @@ test("a clip the group shared plays on its card", async ({ page }) => {
   await expect(card).toContainText("Clip place");
 });
 
-test("a clip the phone won't start by itself plays from a tap, which doesn't step the slideshow", async ({ page }) => {
+test("a clip the phone won't start by itself plays from a tap on the player, and then the card takes the taps", async ({ page }) => {
   player = "blocked";
   await page.goto(`/trips/${tripId}/swipe`);
   await expect(page.getByTestId("swipe-card")).toBeVisible();
@@ -130,7 +166,7 @@ test("a clip the phone won't start by itself plays from a tap, which doesn't ste
   const card = page.getByTestId("swipe-card");
   const embed = card.getByTestId("swipe-embed");
   await expect(card.getByTestId("media-progress").locator("span")).toHaveCount(2);
-  // The player loads but says it isn't playing: after a moment the middle of the card belongs to the player.
+  // The player loads but says it isn't playing: after a moment a window in the middle of the card belongs to the player.
   await expect(embed).toHaveAttribute("data-clip", "stuck");
   await expect(embed).not.toHaveClass(/pointer-events-none/);
   await expect(card.getByTestId("clip-tap-hint")).toHaveText("Tap the video to play it");
@@ -138,23 +174,37 @@ test("a clip the phone won't start by itself plays from a tap, which doesn't ste
   const box = (await card.boundingBox())!;
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
   await expect(embed).toHaveAttribute("data-clip", "playing");
+  await expect(embed).toHaveClass(/pointer-events-none/);
   await expect(card.getByTestId("clip-tap-hint")).toHaveCount(0);
-  await expect(card.getByTestId("swipe-media")).toHaveAttribute("data-kind", "embed");
   await expect.poll(() => title(page)).toBe("Clip place");
 
-  // The sides of the card still step through, playing or not.
-  await page.mouse.click(box.x + box.width * 0.9, box.y + box.height * 0.4);
+  // From here the card hears the taps: one pauses, the next plays, and the clip stays on the card.
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(embed).toHaveAttribute("data-wanted", "pause");
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(embed).toHaveAttribute("data-wanted", "play");
+  await expect(card.getByTestId("swipe-media")).toHaveAttribute("data-kind", "embed");
+
+  // A swipe up, even one that starts on the clip, goes on to the photo; a swipe down comes back to the clip.
+  await swipeUp(page);
   await expect(card.getByTestId("swipe-media")).toHaveAttribute("data-kind", "image");
+  await swipeDown(page);
+  await expect(card.getByTestId("swipe-media")).toHaveAttribute("data-kind", "embed");
 });
 
-test("while a clip waits for a tap, the card's sides still step through the photos", async ({ page }) => {
+test("a tap on a clip that won't play when asked lets the next tap through to the player", async ({ page }) => {
   player = "blocked";
   await page.goto(`/trips/${tripId}/swipe`);
   await expect(page.getByTestId("swipe-card")).toBeVisible();
   await skipTo(page, "Clip place");
   const card = page.getByTestId("swipe-card");
-  await expect(card.getByTestId("swipe-embed")).toHaveAttribute("data-clip", "stuck");
+  const embed = card.getByTestId("swipe-embed");
+  await expect(embed).toHaveAttribute("data-clip", "loading");
+  // Tapped before the three seconds are up: the card asks the player to play, it doesn't, so the window opens at once.
   const box = (await card.boundingBox())!;
-  await page.mouse.click(box.x + box.width * 0.9, box.y + box.height * 0.4);
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height * 0.2);
+  await expect(embed).toHaveAttribute("data-clip", "stuck", { timeout: 2000 });
+  // While it waits, swiping from outside the window still works.
+  await dragCard(page, [0.5, 0.9], [0.5, 0.5]);
   await expect(card.getByTestId("swipe-media")).toHaveAttribute("data-kind", "image");
 });

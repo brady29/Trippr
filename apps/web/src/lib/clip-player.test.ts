@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { listenMessages, playMessages, playerSrc, readClipState, soundMessage } from "./clip-player";
+import { listenMessages, pauseMessages, playMessages, playerSrc, readClipState, soundMessage } from "./clip-player";
 
 describe("talking to a clip's player", () => {
   it("tells YouTube the page's origin, once, and leaves other players' addresses alone", () => {
@@ -19,6 +19,12 @@ describe("talking to a clip's player", () => {
       { type: "mute", "x-tiktok-player": true },
       { type: "play", "x-tiktok-player": true },
     ]);
+    // Resuming after a pause keeps the sound as it was, and pausing has its own words.
+    expect(playMessages("youtube", false).map((m) => JSON.parse(m as string).func)).toEqual(["playVideo"]);
+    expect(playMessages("tiktok", false)).toEqual([{ type: "play", "x-tiktok-player": true }]);
+    expect(pauseMessages("youtube").map((m) => JSON.parse(m as string).func)).toEqual(["pauseVideo"]);
+    expect(pauseMessages("tiktok")).toEqual([{ type: "pause", "x-tiktok-player": true }]);
+    expect(pauseMessages("instagram")).toEqual([]);
     expect(listenMessages("tiktok")).toEqual([]);
     expect(playMessages("instagram")).toEqual([]);
     expect(JSON.parse(soundMessage("youtube", true) as string).func).toBe("unMute");

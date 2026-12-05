@@ -12,7 +12,7 @@ import { BoardHeader, BoardStat, Flaps, RequireAuth } from "@/components/shell";
 import { MediaCredit, MediaProgress, SwipeMedia } from "@/components/swipe-media";
 import { Button, ErrorNote, Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
-import { loadMedia, stepMedia, useMedia } from "@/lib/media";
+import { dragMedia, loadMedia, swipeMedia, useMedia } from "@/lib/media";
 import { usePlanToggle, useRoute, useTrip, useVote } from "@/lib/queries";
 
 type Dir = "yes" | "no" | "must" | "skip";
@@ -44,16 +44,34 @@ function Chip({ children }: { children: React.ReactNode }) {
 
 /**
  * One idea with its photos and clips filling the card, what it is laid over the bottom, and what the group thinks so
- * far. Tap the left or right of the card to step through the photos.
+ * far. Swipe up or down on the card to move through the photos and clips; tap a clip to pause or play it.
  */
-function PhotoCard({ a, media, index, active, onBroken }: { a: LibraryActivity; media: MediaItem[]; index: number; active: boolean; onBroken: (i: number) => void }) {
+function PhotoCard({
+  a,
+  media,
+  index,
+  active,
+  onBroken,
+  dragY,
+  dragging,
+  tap,
+}: {
+  a: LibraryActivity;
+  media: MediaItem[];
+  index: number;
+  active: boolean;
+  onBroken: (i: number) => void;
+  dragY: number;
+  dragging: boolean;
+  tap: number;
+}) {
   const e = a.enrichment;
   const yes = a.ups ?? Math.max(0, a.votes);
   const no = a.downs ?? 0;
   const item = media[index]!;
   return (
     <div className="relative h-full" data-testid="photo-card">
-      <SwipeMedia items={media} index={index} active={active} onBroken={onBroken} />
+      <SwipeMedia items={media} index={index} active={active} onBroken={onBroken} dragY={dragY} dragging={dragging} tap={tap} />
       <MediaProgress count={media.length} index={index} />
       <div className="absolute right-3 top-5 z-10 flex max-w-[70%] justify-end">
         <MediaCredit item={item} />
@@ -291,18 +309,22 @@ function Deck({ tripId, route }: { tripId: string; route: RouteView | undefined 
     setSaid(`Undone: ${last.card.title} is back`);
   }, [history, vote, plan]);
 
-  // Keyboard: arrows to vote, U or Backspace to undo.
+  // Keyboard: left and right to vote, up and down through the photos, M must do, S skip, Space to pause or play a clip, U or Backspace to undo.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
       if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
-      const map: Record<string, Dir> = { ArrowRight: "yes", ArrowLeft: "no", ArrowUp: "must", ArrowDown: "skip" };
+      // Left and right vote, as a sideways swipe does; up and down move through the photos and clips, as a swipe up or down does.
+      const map: Record<string, Dir> = { ArrowRight: "yes", ArrowLeft: "no", m: "must", M: "must", s: "skip", S: "skip" };
       if (map[e.key]) {
         e.preventDefault();
         fling(map[e.key]!);
-      } else if (e.key === " " && media.length > 1) {
+      } else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && media.length) {
         e.preventDefault();
-        setMediaIndex((i) => (i + 1) % media.length);
+        setMediaIndex(Math.min(media.length - 1, Math.max(0, shownIndex + (e.key === "ArrowDown" ? 1 : -1))));
+      } else if (e.key === " " && media.length) {
+        e.preventDefault();
+        setTap((n) => n + 1);
       } else if (e.key === "u" || e.key === "U" || e.key === "Backspace") {
         e.preventDefault();
         undo();
@@ -312,10 +334,12 @@ function Deck({ tripId, route }: { tripId: string; route: RouteView | undefined 
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  // Dragging the top card.
+  // Dragging the top card. A drag picks its direction once and keeps it: sideways moves the card (a vote), up or
+  // down moves the photos inside it. A touch that doesn't move is a tap, which pauses or plays a clip.
   const cardRef = useRef<HTMLDivElement>(null);
-  const [drag, setDrag] = useState<{ x: number; y: number } | null>(null);
+  const [drag, setDrag] = useState<{ x: number; y: number; axis: "x" | "y" | null } | null>(null);
   const [leaving, setLeaving] = useState<Dir | null>(null);
+  const [tap, setTap] = useState(0);
   const start = useRef<{ x: number; y: number; id: number } | null>(null);
   const reduce = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
@@ -334,38 +358,34 @@ function Deck({ tripId, route }: { tripId: string; route: RouteView | undefined 
     if (leaving) return;
     start.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
     (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
-    setDrag({ x: 0, y: 0 });
+    setDrag({ x: 0, y: 0, axis: null });
   };
   const onMove = (e: ReactPointerEvent) => {
     if (!start.current || start.current.id !== e.pointerId) return;
-    setDrag({ x: e.clientX - start.current.x, y: e.clientY - start.current.y });
+    const x = e.clientX - start.current.x;
+    const y = e.clientY - start.current.y;
+    setDrag((d) => ({ x, y, axis: d?.axis ?? (Math.max(Math.abs(x), Math.abs(y)) < 8 ? null : Math.abs(x) >= Math.abs(y) ? "x" : "y") }));
   };
-  const onUp = (e: ReactPointerEvent) => {
+  const onUp = () => {
     if (!start.current || !drag) return;
     start.current = null;
-    // A tap (no real movement) steps through the photos: the left third goes back, the rest goes on.
-    if (Math.abs(drag.x) < 8 && Math.abs(drag.y) < 8) {
-      setDrag(null);
-      const rect = cardRef.current?.getBoundingClientRect();
-      if (rect && media.length > 1) setMediaIndex(stepMedia(shownIndex, media.length, (e.clientX - rect.left) / rect.width));
-      return;
-    }
+    setDrag(null);
+    if (drag.axis === null) return setTap((n) => n + 1);
+    if (drag.axis === "y") return setMediaIndex(swipeMedia(shownIndex, media.length, drag.y, cardRef.current?.offsetHeight ?? 480));
     const w = cardRef.current?.offsetWidth ?? 320;
-    const h = cardRef.current?.offsetHeight ?? 480;
     if (drag.x > w * 0.35) return fling("yes");
     if (drag.x < -w * 0.35) return fling("no");
-    if (drag.y < -h * 0.28) return fling("must");
-    if (drag.y > h * 0.28) return fling("skip");
-    setDrag(null);
   };
 
+  // The card itself only moves sideways under a finger; the buttons still send it up (must do) or down (skip).
   const offset = leaving
     ? { x: leaving === "yes" ? 900 : leaving === "no" ? -900 : 0, y: leaving === "must" ? -900 : leaving === "skip" ? 900 : 0 }
-    : (drag ?? { x: 0, y: 0 });
+    : { x: drag?.axis === "x" ? drag.x : 0, y: 0 };
+  const mediaDrag = drag?.axis === "y" ? dragMedia(shownIndex, media.length, drag.y) : 0;
   const w = cardRef.current?.offsetWidth ?? 320;
   const yesFade = Math.max(0, Math.min(1, offset.x / (w * 0.35)));
   const noFade = Math.max(0, Math.min(1, -offset.x / (w * 0.35)));
-  const mustFade = Math.max(0, Math.min(1, -offset.y / 140));
+  const mustFade = leaving === "must" ? 1 : 0;
 
   return (
     // A card dragged or flung sideways is cut off at the edge of the page instead of making the page wider: on a
@@ -425,7 +445,7 @@ function Deck({ tripId, route }: { tripId: string; route: RouteView | undefined 
               className={`${CARD} z-10 cursor-grab touch-none overflow-hidden active:cursor-grabbing`}
               style={{
                 transform: `translate(${offset.x}px, ${offset.y}px) rotate(${offset.x / 22}deg)`,
-                transition: drag && !leaving ? "none" : "transform 220ms cubic-bezier(.2,.7,.3,1)",
+                transition: drag?.axis === "x" && !leaving ? "none" : "transform 220ms cubic-bezier(.2,.7,.3,1)",
               }}
               onPointerDown={onDown}
               onPointerMove={onMove}
@@ -441,6 +461,9 @@ function Deck({ tripId, route }: { tripId: string; route: RouteView | undefined 
                   media={media}
                   index={shownIndex}
                   active={!leaving}
+                  dragY={mediaDrag}
+                  dragging={drag?.axis === "y"}
+                  tap={tap}
                   onBroken={(i) => setBroken((b) => new Set(b).add((topMedia.data ?? []).indexOf(media[i]!)))}
                 />
               ) : (
@@ -477,7 +500,8 @@ function Deck({ tripId, route }: { tripId: string; route: RouteView | undefined 
           </Button>
         </div>
         <p className="text-center text-xs text-ink-faint">
-          Swipe or use the arrow keys: → yes, ← no, ↑ must do, ↓ skip, U undo. Tap the card&apos;s sides (or Space) for more photos.
+          Swipe right for yes, left for no. Swipe up or down for more photos and clips, and tap a clip to pause or play it. Keys: → yes, ← no, ↑ ↓ photos, M must do, S skip, Space
+          pause or play, U undo.
         </p>
         <p className="min-h-[1.25rem] text-center text-sm text-ink-soft" role="status" aria-live="polite" data-testid="swipe-status">
           {said}
