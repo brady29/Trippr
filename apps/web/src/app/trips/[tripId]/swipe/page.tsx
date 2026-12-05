@@ -368,7 +368,9 @@ function Deck({ tripId, route }: { tripId: string; route: RouteView | undefined 
   const mustFade = Math.max(0, Math.min(1, -offset.y / 140));
 
   return (
-    <div className="mx-auto grid max-w-5xl gap-6 px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
+    // A card dragged or flung sideways is cut off at the edge of the page instead of making the page wider: on a
+    // phone a wider page can be panned and zooms out, so the whole view moved with the swipe.
+    <div className="mx-auto grid max-w-5xl gap-6 overflow-x-clip px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
       <section aria-label="Trippr Taste" className="min-w-0 space-y-4">
         {cities.length ? (
           <div className="flex gap-1.5 overflow-x-auto pb-1" role="tablist" aria-label="City">

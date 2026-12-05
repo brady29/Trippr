@@ -89,3 +89,35 @@ test("with reduced motion the board shows the text at once", async ({ page }) =>
   await expect(tiles.first()).toBeVisible();
   expect((await tiles.allInnerTexts()).join("")).toBe("BOOKED");
 });
+
+test("on a phone, dragging and flinging a card never makes the page wider than the screen @phone", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "Touch only: on a phone a wider page can be panned and zooms out, so the whole view moved with the swipe");
+  await openCity(page, "Hanoi");
+  const widths = () => page.evaluate(() => ({ page: document.documentElement.scrollWidth, screen: document.documentElement.clientWidth, viewport: window.innerWidth, panned: window.visualViewport?.offsetLeft ?? 0 }));
+  const atRest = await widths();
+  expect(atRest.page).toBe(atRest.screen);
+  const first = await cardTitle(page);
+
+  const box = (await page.getByTestId("swipe-card").boundingBox())!;
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  const cdp = await page.context().newCDPSession(page);
+  const touch = (type: "touchStart" | "touchMove" | "touchEnd", dx = 0) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x: x + dx, y, id: 1 }] });
+  await touch("touchStart");
+  for (let dx = 20; dx <= 240; dx += 20) await touch("touchMove", dx);
+  // Held far to the right: the card has moved, the page has not grown.
+  await expect(page.getByTestId("swipe-card")).toHaveAttribute("style", /translate\(240px/);
+  expect(await widths()).toEqual(atRest);
+  await touch("touchEnd");
+  // Flying off (it travels 900px in a fifth of a second), and after the next card is up.
+  for (let i = 0; i < 4; i++) {
+    expect(await widths()).toEqual(atRest);
+    await page.waitForTimeout(60);
+  }
+  await expect(page.getByTestId("swipe-status")).toContainText(`Yes to ${first}`);
+  expect(await widths()).toEqual(atRest);
+
+  // Put the vote back so other tests find the deck as it was.
+  await page.keyboard.press("u");
+  await expect(page.getByTestId("swipe-status")).toContainText(`Undone: ${first} is back`);
+});
