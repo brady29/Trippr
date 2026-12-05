@@ -34,6 +34,7 @@ import { createPlaces, type Places } from "./services/places/service";
 import { basicReader, createGeminiReader, type InboxReader } from "./services/inbox/reader";
 import { createGeminiLookup, type PlaceLookup } from "./services/inbox/lookup";
 import { createGemini, type Gemini } from "./services/gemini/client";
+import { cloudSeverity } from "./log-severity";
 import { metaRoutes } from "./routes/meta";
 import { routeRoutes } from "./routes/routes";
 import { climateRoutes } from "./routes/climate";
@@ -47,7 +48,7 @@ import { createGuards, type Guards } from "./services/guards";
 import { createFlightPrices, type FlightPrices, type FlightPricesOptions } from "./services/flights/service";
 import { createFx, type Fx } from "./services/fx/service";
 import { createIdeas, type Ideas } from "./services/ideas/service";
-import { createGeminiPlanner, createGeminiPlannerModel, type PlannerModel } from "./services/setup/gemini-planner";
+import { createGeminiPlanner, createGeminiPlannerModel, type PlannerModel, type PlannerModelOptions } from "./services/setup/gemini-planner";
 import { createRulesPlanner } from "./services/setup/rules-planner";
 import { createTripSetup, type TripSetup } from "./services/setup/service";
 import { loadKnownAreas } from "./services/setup/tools";
@@ -146,11 +147,13 @@ export function choosePlanner(
   config: Config,
   gemini: Gemini | null,
   override?: PlannerModel | null,
-  log?: (feature: string, error: unknown) => void,
+  logs: Pick<PlannerModelOptions, "log" | "onRound"> = {},
 ): Planner | null {
   if (override !== undefined) return override ? createGeminiPlanner(override) : null;
   const provider = config.PLANNER_PROVIDER ?? (gemini ? "gemini" : "rules");
-  if (provider === "gemini" && gemini) return createGeminiPlanner(createGeminiPlannerModel(gemini, { model: config.PLANNER_MODEL, log }));
+  if (provider === "gemini" && gemini) {
+    return createGeminiPlanner(createGeminiPlannerModel(gemini, { model: config.PLANNER_MODEL, thinking: config.PLANNER_THINKING, ...logs }));
+  }
   return null;
 }
 
@@ -177,7 +180,7 @@ export async function buildApp({
 }: BuildOptions): Promise<FastifyInstance> {
   preloadQueries(db.dialect);
   const app = Fastify({
-    logger: logger === true ? { level: config.LOG_LEVEL } : logger,
+    logger: logger === true ? { level: config.LOG_LEVEL, formatters: { level: cloudSeverity } } : logger,
     // Only the proxies we know about: with `true`, the left-most X-Forwarded-For entry (which the client writes) would
     // become req.ip, and per-address rate limits could be dodged with a made-up header.
     trustProxy: config.TRUST_PROXY_HOPS > 0 ? (_address: string, hop: number) => hop < config.TRUST_PROXY_HOPS : false,
@@ -320,7 +323,10 @@ export async function buildApp({
   ctx.setup = createTripSetup({
     db,
     repos,
-    planner: choosePlanner(config, gemini, plannerModel, (feature, err) => app.log.warn({ err, feature }, "trip setup: Gemini turned down a feature; planning without it")),
+    planner: choosePlanner(config, gemini, plannerModel, {
+      log: (feature, err) => app.log.warn({ err, feature }, "trip setup: Gemini turned down a feature; planning without it"),
+      onRound: (round) => app.log.info(round, "trip setup: Gemini round"),
+    }),
     rules: createRulesPlanner(knownAreas),
     knownAreas,
     ensureIdeas: (tripId, codes) => ctx.ideas.ensure(tripId, codes),
