@@ -1,85 +1,92 @@
-import Anthropic from "@anthropic-ai/sdk";
-import { AnthropicVertex } from "@anthropic-ai/vertex-sdk";
-import { INTEREST_LABEL, PACE_LABEL, STYLE_LABELS } from "@trippr/rules";
+import { FunctionCallingConfigMode, type Content, type FunctionCall, type FunctionDeclaration, type GenerateContentConfig, type GroundingChunk, type Part, type Tool } from "@google/genai";
+import { INTEREST_LABEL, PACE_LABEL, STYLE_LABELS, safeWebUrl } from "@trippr/rules";
+import { BUILT_IN_WITH_FUNCTIONS, MAPS_GROUNDING, SCHEMA_WITH_TOOLS, blocked, createDowngrades, modelTurn, parseJsonText, textOf, type Gemini } from "../gemini/client";
 import { planSchema, type Plan, type Planner, type PlannerInput, type PlannerTools } from "./types";
 
 /**
- * Trip setup with Claude: a small agent that reads the group's quiz, looks things up with Trippr's own data (city
+ * Trip setup with Gemini: a small agent that reads the group's quiz, looks things up with Trippr's own data (city
  * search, the best-known cities of a country, what a day costs there, neighbourhoods Trippr already knows, how long
- * and how much it is between two places) and answers with a plan: cities with nights, where to stay, ideas and
- * tips. It runs on Google Cloud Vertex AI (the API's service account, no key), or on the Anthropic API with a key.
- * The dates are worked out afterwards by rules (fitRoute), so a must-do can't land on the wrong day.
+ * and how much it is between two places), checks real places with Google Maps and Google Search grounding, and
+ * answers with a plan: cities with nights, where to stay, ideas and tips. It runs on Vertex AI with the service
+ * account's credentials. The dates are worked out afterwards by rules (fitRoute), so a must-do can't land on the
+ * wrong day.
  */
 
+/** A place Google Maps grounding returned while planning: where the Maps links on ideas come from. */
+export interface MapsPlace {
+  title: string;
+  uri: string;
+  placeId: string | null;
+}
+
 export interface PlannerTurn {
-  content: Anthropic.Beta.BetaContentBlock[];
-  stopReason: Anthropic.Beta.BetaStopReason | null;
+  /** The model's parts, unchanged (thought signatures included), to send back next turn. */
+  parts: Part[];
+  finishReason?: string;
+  /** Places Google Maps grounding found in this turn. */
+  places?: MapsPlace[];
 }
 
 export interface PlannerRequest {
   system: string;
-  tools: Anthropic.Beta.BetaTool[];
-  messages: Anthropic.Beta.BetaMessageParam[];
-  toolChoice: "auto" | "none";
+  /** Trippr's own lookups. */
+  functions: FunctionDeclaration[];
+  /** Google Maps and Google Search grounding. */
+  grounding: Tool[];
+  contents: Content[];
+  /** NONE on the last round, so the model answers with what it has. */
+  toolMode: "AUTO" | "NONE";
   outputSchema: Record<string, unknown>;
 }
 
 /** One model request. Tests swap this for a scripted fake; the tools and the loop still run for real. */
 export interface PlannerModel {
-  provider: "vertex" | "anthropic";
   name: string;
   turn(request: PlannerRequest, signal: AbortSignal): Promise<PlannerTurn>;
 }
 
-function requestBody(model: string, request: PlannerRequest) {
-  return {
-    model,
-    max_tokens: 16000,
-    thinking: { type: "adaptive" as const },
-    output_config: { effort: "medium" as const, format: { type: "json_schema" as const, schema: request.outputSchema } },
-    system: [{ type: "text" as const, text: request.system, cache_control: { type: "ephemeral" as const } }],
-    tools: request.tools,
-    tool_choice: { type: request.toolChoice },
-    messages: request.messages,
-  };
+/** Maps places in a response's grounding metadata. */
+export function mapsPlaces(chunks: readonly GroundingChunk[] | undefined): MapsPlace[] {
+  const out: MapsPlace[] = [];
+  for (const chunk of chunks ?? []) {
+    const uri = safeWebUrl(chunk.maps?.uri);
+    if (chunk.maps?.title && uri) out.push({ title: chunk.maps.title, uri, placeId: chunk.maps.placeId ?? null });
+  }
+  return out;
 }
 
-/** Claude on Vertex AI. Credentials are Google's Application Default Credentials (the Cloud Run service account). */
-export function createVertexPlannerModel(options: { projectId: string; region: string; model: string }): PlannerModel {
-  const client = new AnthropicVertex({ projectId: options.projectId, region: options.region, timeout: 120_000, maxRetries: 2 });
+/** Gemini on Vertex AI (or the Gemini Developer API in local development). */
+export function createGeminiPlannerModel(gemini: Gemini, options: { model: string; log?: (feature: string, error: unknown) => void }): PlannerModel {
+  const downgrades = createDowngrades([MAPS_GROUNDING, BUILT_IN_WITH_FUNCTIONS, SCHEMA_WITH_TOOLS], options.log);
   return {
-    provider: "vertex",
     name: options.model,
     async turn(request, signal) {
-      const message = await client.beta.messages.create(requestBody(options.model, request), { signal });
-      return { content: message.content, stopReason: message.stop_reason };
+      const config: GenerateContentConfig = {
+        systemInstruction: request.system,
+        tools: [{ functionDeclarations: request.functions }, ...request.grounding],
+        toolConfig: { functionCallingConfig: { mode: request.toolMode === "NONE" ? FunctionCallingConfigMode.NONE : FunctionCallingConfigMode.AUTO } },
+        responseMimeType: "application/json",
+        responseJsonSchema: request.outputSchema,
+        maxOutputTokens: 16000,
+        abortSignal: signal,
+      };
+      const response = await downgrades.send(config, (c) => gemini.client.models.generateContent({ model: options.model, contents: request.contents, config: c }));
+      const candidate = response.candidates?.[0];
+      return {
+        parts: candidate?.content?.parts ?? [],
+        finishReason: candidate?.finishReason,
+        places: mapsPlaces(candidate?.groundingMetadata?.groundingChunks),
+      };
     },
   };
 }
 
-/** Claude through the Anthropic API, with the server-side fallback for a declined request. */
-export function createAnthropicPlannerModel(options: { apiKey: string; model: string }): PlannerModel {
-  const client = new Anthropic({ apiKey: options.apiKey, timeout: 120_000, maxRetries: 2 });
-  return {
-    provider: "anthropic",
-    name: options.model,
-    async turn(request, signal) {
-      const message = await client.beta.messages.create(
-        { ...requestBody(options.model, request), betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" },
-        { signal },
-      );
-      return { content: message.content, stopReason: message.stop_reason };
-    },
-  };
-}
-
-const TOOLS: Anthropic.Beta.BetaTool[] = [
+const FUNCTIONS: FunctionDeclaration[] = [
   {
     name: "search_places",
     description:
       "Find cities and towns Trippr knows by name, airport code or country name. Returns each place's three-letter city code, which every other tool and the final plan use. Search before using a city you haven't seen a code for.",
-    strict: true,
-    input_schema: {
+    parametersJsonSchema: {
       type: "object",
       properties: { query: { type: "string", description: "A place name, code or country, e.g. 'Kyoto' or 'Vietnam'." } },
       required: ["query"],
@@ -90,8 +97,7 @@ const TOOLS: Anthropic.Beta.BetaTool[] = [
     name: "cities_in_country",
     description:
       "The best-known cities of one country, biggest and best-covered first, with how many ideas Trippr has there. Use it when the group named a country rather than cities.",
-    strict: true,
-    input_schema: {
+    parametersJsonSchema: {
       type: "object",
       properties: {
         country_iso: { type: "string", description: "Two-letter country code, e.g. JP." },
@@ -105,8 +111,7 @@ const TOOLS: Anthropic.Beta.BetaTool[] = [
     name: "city_details",
     description:
       "For up to 12 city codes: country, what one person's day costs there at the group's comfort level (CAD, stay + food + activities + getting around), whether it has an airport and trains, how many ideas Trippr has, and neighbourhoods Trippr already suggests staying in. Use it to check budget fit and to choose stays.",
-    strict: true,
-    input_schema: {
+    parametersJsonSchema: {
       type: "object",
       properties: { city_codes: { type: "array", items: { type: "string" } } },
       required: ["city_codes"],
@@ -117,8 +122,7 @@ const TOOLS: Anthropic.Beta.BetaTool[] = [
     name: "travel_between",
     description:
       "Distance and the best ways between two places, with door-to-door hours and one-way cost per person in CAD (flights already in the group's cabin class). Use 'HOME' as `from` for the group's home city.",
-    strict: true,
-    input_schema: {
+    parametersJsonSchema: {
       type: "object",
       properties: { from: { type: "string" }, to: { type: "string" } },
       required: ["from", "to"],
@@ -178,7 +182,8 @@ const OUTPUT_SCHEMA: Record<string, unknown> = {
 const SYSTEM = `You set up a new group trip in Trippr, a trip planner for friends travelling together. The group has just answered a short quiz. Your plan becomes their first route, the neighbourhoods they'll vote on for where to stay, and the ideas they'll swipe on, so it should feel like a thoughtful friend who knows these places drafted it.
 
 How to work:
-- Use the tools to look things up. Every city in your plan must use a three-letter city code that a tool returned; never guess a code.
+- Use Trippr's tools to look things up. Every city in your plan must use a three-letter city code that a tool returned; never guess a code.
+- Use Google Maps to check that the neighbourhoods and places you suggest are real and well thought of, and Google Search for things like entry rules or events on their dates. Name places exactly as Google Maps does.
 - Choose cities that fit the dates, the pace and the interests. The nights you give each city are a preference; Trippr's date rules fit them to the exact dates afterwards and place every must-do on its day, so include must-do cities in the order that makes geographic sense but don't do date arithmetic.
 - Order cities so the trip flows from the home city without backtracking. Prefer trains where travel_between shows they're sensible.
 - If the group set a budget, check it: roughly, nights × dailyPerPersonCad plus flights. If it's tight, choose cheaper places, fewer flights or fewer cities, and say so plainly in the summary. If the budget is flexible or unknown, plan for the comfort level they chose.
@@ -186,7 +191,7 @@ How to work:
 - Ideas: three to five specific, real places or experiences per city that match their interests: named places, not generic categories ("Fushimi Inari at sunrise", not "visit a shrine"). Tags are one or two short lowercase words from their interests.
 - Tips: two to five short, practical points this route needs (visas or entry rules, rail passes, the season, booking ahead). No filler.
 - The summary is two to four plain sentences to the group about the shape of the trip and any trade-off you made. No marketing language.
-- Keep tool use focused: a handful of calls is usually enough. Then answer with the JSON plan.`;
+- Keep tool use focused: a handful of calls is usually enough. Then answer with the JSON plan and nothing else.`;
 
 function brief(input: PlannerInput): string {
   const a = input.answers;
@@ -225,49 +230,82 @@ function brief(input: PlannerInput): string {
 
 const MAX_ROUNDS = 10;
 
-export function createClaudePlanner(model: PlannerModel): Planner {
+const GROUNDING: Tool[] = [{ googleMaps: {} }, { googleSearch: {} }];
+
+const simple = (s: string) =>
+  s
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+
+/**
+ * The Maps place an idea names: the same name, or every word of the shorter name in the longer one (at least two
+ * words, so "Market" alone matches nothing).
+ */
+export function matchPlace(title: string, places: readonly MapsPlace[]): MapsPlace | null {
+  const t = simple(title);
+  if (t.length < 4) return null;
+  const exact = places.find((p) => simple(p.title) === t);
+  if (exact) return exact;
+  const words = new Set(t.split(" "));
+  return (
+    places.find((p) => {
+      const other = new Set(simple(p.title).split(" "));
+      const [small, big] = words.size <= other.size ? [words, other] : [other, words];
+      return small.size >= 2 && [...small].every((w) => big.has(w));
+    }) ?? null
+  );
+}
+
+export function createGeminiPlanner(model: PlannerModel): Planner {
   return {
-    kind: model.provider,
+    kind: "gemini",
     model: model.name,
     async plan(input: PlannerInput, tools: PlannerTools, progress, signal): Promise<Plan> {
-      const messages: Anthropic.Beta.BetaMessageParam[] = [
-        { role: "user", content: `Here is the group's quiz. Plan their trip.\n\n${brief(input)}` },
-      ];
+      const contents: Content[] = [{ role: "user", parts: [{ text: `Here is the group's quiz. Plan their trip.\n\n${brief(input)}` }] }];
+      const places: MapsPlace[] = [];
       for (let round = 0; round < MAX_ROUNDS; round++) {
         const turn = await model.turn(
-          { system: SYSTEM, tools: TOOLS, messages, toolChoice: round === MAX_ROUNDS - 1 ? "none" : "auto", outputSchema: OUTPUT_SCHEMA },
+          { system: SYSTEM, functions: FUNCTIONS, grounding: GROUNDING, contents, toolMode: round === MAX_ROUNDS - 1 ? "NONE" : "AUTO", outputSchema: OUTPUT_SCHEMA },
           signal,
         );
-        if (turn.stopReason === "refusal") throw new Error("The model declined to plan this trip");
-        if (turn.stopReason === "max_tokens") throw new Error("The plan was cut off");
-        messages.push({ role: "assistant", content: turn.content });
-        const calls = turn.content.filter((b): b is Anthropic.Beta.BetaToolUseBlock => b.type === "tool_use");
-        if (turn.stopReason === "tool_use" && calls.length) {
-          const results = await Promise.all(calls.map((call) => runTool(call, tools, progress)));
-          messages.push({ role: "user", content: results });
+        const problem = blocked(turn.finishReason);
+        if (problem === "refused") throw new Error("The model declined to plan this trip");
+        if (problem === "cut_off") throw new Error("The plan was cut off");
+        if (problem === "malformed") throw new Error("The model's answer was malformed");
+        places.push(...(turn.places ?? []));
+        contents.push(modelTurn(turn.parts));
+        const calls = turn.parts.filter((p) => p.functionCall);
+        if (calls.length) {
+          const results = await Promise.all(calls.map((p) => runTool(p.functionCall!, tools, progress)));
+          contents.push({ role: "user", parts: results });
           continue;
         }
-        const text = turn.content
-          .filter((b): b is Anthropic.Beta.BetaTextBlock => b.type === "text")
-          .map((b) => b.text)
-          .join("");
         let json: unknown;
         try {
-          json = JSON.parse(text);
+          json = parseJsonText(textOf(turn.parts));
         } catch {
           throw new Error("The plan wasn't valid JSON");
         }
         const parsed = planSchema.safeParse(json);
         if (!parsed.success) throw new Error(`The plan didn't match the expected shape: ${parsed.error.issues[0]?.message ?? "unknown"}`);
-        return parsed.data;
+        // Ideas Google Maps knows get its link, so the group can see the place before they vote.
+        if (places.length) progress("Linking ideas to Google Maps");
+        return {
+          ...parsed.data,
+          ideas: parsed.data.ideas.map((idea) => ({ ...idea, mapsUrl: matchPlace(idea.title, places)?.uri ?? null })),
+        };
       }
       throw new Error("The planner used too many steps");
     },
   };
 }
 
-async function runTool(call: Anthropic.Beta.BetaToolUseBlock, tools: PlannerTools, progress: (detail: string) => void): Promise<Anthropic.Beta.BetaToolResultBlockParam> {
-  const input = (call.input ?? {}) as Record<string, unknown>;
+async function runTool(call: FunctionCall, tools: PlannerTools, progress: (detail: string) => void): Promise<Part> {
+  const input = (call.args ?? {}) as Record<string, unknown>;
+  const reply = (response: Record<string, unknown>): Part => ({ functionResponse: { id: call.id, name: call.name, response } });
   const str = (k: string) => (typeof input[k] === "string" ? (input[k] as string) : "");
   try {
     let result: unknown;
@@ -291,10 +329,10 @@ async function runTool(call: Anthropic.Beta.BetaToolUseBlock, tools: PlannerTool
         result = (await tools.travel(str("from"), str("to"))) ?? { error: "One of those codes isn't a place Trippr knows. Search for it first." };
         break;
       default:
-        return { type: "tool_result", tool_use_id: call.id, content: `There is no tool called ${call.name}.`, is_error: true };
+        return reply({ error: `There is no tool called ${call.name}.` });
     }
-    return { type: "tool_result", tool_use_id: call.id, content: JSON.stringify(result) };
+    return reply({ output: result });
   } catch (error) {
-    return { type: "tool_result", tool_use_id: call.id, content: `The lookup failed: ${error instanceof Error ? error.message : String(error)}`, is_error: true };
+    return reply({ error: `The lookup failed: ${error instanceof Error ? error.message : String(error)}` });
   }
 }

@@ -177,7 +177,9 @@ def cmd_eval(args: argparse.Namespace, registry: Registry, out: Path) -> int:
 
 
 def _common(p: argparse.ArgumentParser, *, cap_help: str) -> None:
-    p.add_argument("--model", help="haiku, sonnet or a model id (default: ENRICH_MODEL or claude-haiku-5-5)")
+    p.add_argument(
+        "--model", help="flash-lite, flash or a model id (default: ENRICH_MODEL or gemini-3.1-flash-lite)"
+    )
     p.add_argument(
         "--effort", default=DEFAULT_EFFORT, choices=["low", "medium", "high"], help="thinking effort"
     )
@@ -201,7 +203,7 @@ def _common(p: argparse.ArgumentParser, *, cap_help: str) -> None:
 def register(sub: Any) -> None:
     """Add the enrichment commands to the main parser's subparsers."""
     p = sub.add_parser(
-        "enrich", help="LLM enrichment through the Batch API (tags, summary, duration, best time)"
+        "enrich", help="LLM enrichment through Gemini batch mode (tags, summary, duration, best time)"
     )
     p.set_defaults(fn=cmd_enrich)
     p.add_argument("--date", help="run date folder, YYYY-MM-DD (default: the newest curated run)")
@@ -228,11 +230,11 @@ def register(sub: Any) -> None:
     )
     p.set_defaults(fn=cmd_eval)
     p.add_argument("--eval-set", default=str(EVAL_SET_PATH))
-    p.add_argument("--models", help="comma list to compare, e.g. haiku,sonnet (default: one model)")
+    p.add_argument("--models", help="comma list to compare, e.g. flash-lite,flash (default: one model)")
     p.add_argument(
         "--judge", action="store_true", help="also check summaries with an LLM judge (a second batch)"
     )
-    p.add_argument("--judge-model", default="haiku")
+    p.add_argument("--judge-model", default="flash-lite")
     p.add_argument(
         "--tolerance", type=int, default=DURATION_TOLERANCE_MIN, help="minutes for the duration metric"
     )

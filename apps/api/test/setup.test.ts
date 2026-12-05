@@ -1,8 +1,8 @@
-import type Anthropic from "@anthropic-ai/sdk";
+import type { Part } from "@google/genai";
 import type { RouteView, TripDetail, TripSetupResult, TripSetupStatus } from "@trippr/contracts";
 import { addDays } from "@trippr/rules";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import type { PlannerModel, PlannerRequest, PlannerTurn } from "../src/services/setup/claude-planner";
+import { matchPlace, type PlannerModel, type PlannerRequest, type PlannerTurn } from "../src/services/setup/gemini-planner";
 import { signIn, startHarness, type Harness } from "./harness";
 
 /** A scripted planner model: each turn answers from the script; the tools it asks for run for real. */
@@ -11,11 +11,10 @@ function scriptedModel() {
   let script: ((req: PlannerRequest) => PlannerTurn)[] = [];
   let fail: Error | null = null;
   const model: PlannerModel = {
-    provider: "vertex",
-    name: "claude-opus-5-5",
+    name: "gemini-test",
     async turn(request) {
       // The request is reused between turns, so keep a copy of what was sent each time.
-      requests.push({ ...request, messages: [...request.messages] });
+      requests.push({ ...request, contents: [...request.contents] });
       if (fail) throw fail;
       const next = script.shift();
       if (!next) throw new Error("script ran out");
@@ -37,9 +36,10 @@ function scriptedModel() {
   };
 }
 
-const toolUse = (id: string, name: string, input: Record<string, unknown>): Anthropic.Beta.BetaToolUseBlock =>
-  ({ type: "tool_use", id, name, input }) as Anthropic.Beta.BetaToolUseBlock;
-const text = (t: string): Anthropic.Beta.BetaTextBlock => ({ type: "text", text: t, citations: null }) as Anthropic.Beta.BetaTextBlock;
+const toolUse = (id: string, name: string, args: Record<string, unknown>): Part => ({ functionCall: { id, name, args }, thoughtSignature: `sig-${id}` });
+const text = (t: string): Part => ({ text: t });
+/** The function responses in the last user turn of a request. */
+const responses = (req: PlannerRequest) => (req.contents.at(-1)!.parts ?? []).map((p) => p.functionResponse!);
 
 const START = "2027-05-01";
 const quiz = {
@@ -64,7 +64,7 @@ const quiz = {
   },
 };
 
-describe("trip setup with the Claude planner", () => {
+describe("trip setup with the Gemini planner", () => {
   let h: Harness;
   let owner: Awaited<ReturnType<typeof signIn>>;
   const fake = scriptedModel();
@@ -95,26 +95,33 @@ describe("trip setup with the Claude planner", () => {
   it("runs the agent: its tool calls are answered from Trippr's data, then the plan is written to the trip", async () => {
     fake.play([
       () => ({
-        stopReason: "tool_use",
-        content: [toolUse("t1", "cities_in_country", { country_iso: "JP", limit: 10 }), toolUse("t2", "travel_between", { from: "HOME", to: "TYO" })],
+        finishReason: "STOP",
+        parts: [toolUse("t1", "cities_in_country", { country_iso: "JP", limit: 10 }), toolUse("t2", "travel_between", { from: "HOME", to: "TYO" })],
       }),
       (req) => {
-        // Both answers came back in one user message, before the plan.
-        const last = req.messages.at(-1)!;
-        const results = (last.content as Anthropic.Beta.BetaToolResultBlockParam[]).filter((b) => b.type === "tool_result");
-        expect(results.map((r) => r.tool_use_id)).toEqual(["t1", "t2"]);
-        expect(String(results[0]!.content)).toContain("Osaka");
-        expect(JSON.parse(String(results[1]!.content))).toMatchObject({ from: "Hong Kong", to: "Tokyo" });
-        return { stopReason: "tool_use", content: [toolUse("t3", "city_details", { city_codes: ["TYO", "OSA", "XXX"] })] };
+        // The model's turn went back unchanged (signatures too), then both answers in one user turn, before the plan.
+        expect(req.contents.at(-2)).toMatchObject({ role: "model", parts: [{ thoughtSignature: "sig-t1" }, { thoughtSignature: "sig-t2" }] });
+        const results = responses(req);
+        expect(results.map((r) => [r.id, r.name])).toEqual([
+          ["t1", "cities_in_country"],
+          ["t2", "travel_between"],
+        ]);
+        expect(JSON.stringify(results[0]!.response)).toContain("Osaka");
+        expect(results[1]!.response!.output).toMatchObject({ from: "Hong Kong", to: "Tokyo" });
+        return {
+          parts: [toolUse("t3", "city_details", { city_codes: ["TYO", "OSA", "XXX"] })],
+          // Google Maps grounding found the market: its idea gets the link.
+          places: [{ title: "Kuromon Ichiba Market", uri: "https://maps.google.com/?cid=123", placeId: "places/abc" }],
+        };
       },
       (req) => {
-        const details = JSON.parse(String((req.messages.at(-1)!.content as Anthropic.Beta.BetaToolResultBlockParam[])[0]!.content));
+        const details = responses(req)[0]!.response!.output as { code: string; knownAreas: { name: string }[]; dailyPerPersonCad: number }[];
         expect(details.map((d: { code: string }) => d.code)).toEqual(["TYO", "OSA"]);
-        expect(details[0].knownAreas.map((a: { name: string }) => a.name)).toContain("Asakusa");
-        expect(details[0].dailyPerPersonCad).toBeGreaterThan(50);
+        expect(details[0]!.knownAreas.map((a: { name: string }) => a.name)).toContain("Asakusa");
+        expect(details[0]!.dailyPerPersonCad).toBeGreaterThan(50);
         return {
-          stopReason: "end_turn",
-          content: [
+          finishReason: "STOP",
+          parts: [
             text(
               JSON.stringify({
                 summary: "Tokyo first, Kyoto for the festival, then Osaka to eat.",
@@ -144,13 +151,16 @@ describe("trip setup with the Claude planner", () => {
     const res = await owner.api.post<TripSetupResult>(`/trips/${tripId}/setup`);
     expect(res.status).toBe(200);
     const r = res.body;
-    expect(r).toMatchObject({ planner: "vertex", model: "claude-opus-5-5", fellBack: null });
+    expect(r).toMatchObject({ planner: "gemini", model: "gemini-test", fellBack: null });
     expect(fake.requests).toHaveLength(3);
-    // The system prompt and tools are the same every turn (so they cache), and the output is structured.
-    expect(fake.requests[0]!.tools.map((t) => t.name)).toEqual(["search_places", "cities_in_country", "city_details", "travel_between"]);
-    expect(fake.requests[0]!.tools.every((t) => t.strict)).toBe(true);
+    // The system prompt and tools are the same every turn (so they cache), with Maps and Search grounding, and the
+    // output is structured.
+    expect(fake.requests[0]!.functions.map((t) => t.name)).toEqual(["search_places", "cities_in_country", "city_details", "travel_between"]);
+    expect(fake.requests[0]!.functions.every((t) => t.parametersJsonSchema)).toBe(true);
+    expect(fake.requests[0]!.grounding).toEqual([{ googleMaps: {} }, { googleSearch: {} }]);
+    expect(fake.requests[0]!.toolMode).toBe("AUTO");
     expect(fake.requests[0]!.outputSchema).toMatchObject({ required: ["summary", "cities", "stays", "ideas", "tips"] });
-    expect(String(fake.requests[0]!.messages[0]!.content)).toContain("Aoi Matsuri");
+    expect(fake.requests[0]!.contents[0]!.parts![0]!.text).toContain("Aoi Matsuri");
 
     // Unknown places are left out; the must-do stays on its day and the dates fill exactly.
     expect(r.stops.map((s) => s.cityCode)).toEqual(["TYO", "UKY", "OSA"]);
@@ -185,8 +195,10 @@ describe("trip setup with the Claude planner", () => {
     const osaka = (await owner.api.get<{ name: string; note: string | null }[]>(`/cities/OSA/areas?tripId=${tripId}`)).body;
     expect(tokyo.map((a) => a.name)).toEqual(["Asakusa"]);
     expect(osaka[0]!.note).toContain("Dotonbori");
-    const ideas = (await owner.api.get<{ title: string; tags: string[] }[]>(`/trips/${tripId}/activities`)).body;
+    const ideas = (await owner.api.get<{ title: string; tags: string[]; url: string | null }[]>(`/trips/${tripId}/activities`)).body;
     expect([...ideas.find((a) => a.title === "Kuromon Market")!.tags].sort()).toEqual(["food", "markets", "suggested"]);
+    expect(ideas.find((a) => a.title === "Kuromon Market")!.url).toBe("https://maps.google.com/?cid=123");
+    expect(ideas.find((a) => a.title === "Fushimi Inari at sunrise")!.url ?? null).toBeNull();
 
     const status = (await owner.api.get<TripSetupStatus>(`/trips/${tripId}/setup`)).body;
     expect(status.state).toBe("done");
@@ -282,5 +294,27 @@ describe("trip setup with the rules planner alone", () => {
     const created = await owner.api.post<{ id: string }>("/trips", { name: "Plain", startDate: START });
     expect((await owner.api.get<TripSetupStatus>(`/trips/${created.body.id}/setup`)).body.state).toBe("none");
     expect((await owner.api.post(`/trips/${created.body.id}/setup`)).status).toBe(400);
+  });
+});
+
+describe("Maps links for planned ideas", () => {
+  const places = [
+    { title: "Kuromon Ichiba Market", uri: "https://maps.google.com/?cid=1", placeId: null },
+    { title: "Fushimi Inari-taisha", uri: "https://maps.google.com/?cid=2", placeId: null },
+    { title: "Tokyo Tower", uri: "https://maps.google.com/?cid=3", placeId: null },
+  ];
+
+  it("matches an idea to the place with the same name, or every word of one name in the other", () => {
+    expect(matchPlace("Tokyo Tower", places)?.uri).toBe("https://maps.google.com/?cid=3");
+    expect(matchPlace("Sunset at Tokyo Tower", places)?.uri).toBe("https://maps.google.com/?cid=3");
+    expect(matchPlace("Fushimi Inari-taisha", places)?.uri).toBe("https://maps.google.com/?cid=2");
+    expect(matchPlace("Kuromon Market", places)?.uri).toBe("https://maps.google.com/?cid=1");
+  });
+
+  it("leaves ideas it can't match without a link", () => {
+    expect(matchPlace("Tokyo Skytree", places)).toBeNull();
+    expect(matchPlace("Fushimi Inari at sunrise", places)).toBeNull();
+    expect(matchPlace("Market", places)).toBeNull();
+    expect(matchPlace("Inn", places)).toBeNull();
   });
 });

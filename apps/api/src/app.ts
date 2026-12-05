@@ -31,8 +31,9 @@ import type { QueryEmbedder } from "./services/search/embedder";
 import { createInbox, type Inbox } from "./services/inbox/service";
 import { createNominatim, noGeocoder, type Geocoder } from "./services/places/geocoder";
 import { createPlaces, type Places } from "./services/places/service";
-import { basicReader, createClaudeReader, type InboxReader } from "./services/inbox/reader";
-import { createClaudeLookup, type PlaceLookup } from "./services/inbox/lookup";
+import { basicReader, createGeminiReader, type InboxReader } from "./services/inbox/reader";
+import { createGeminiLookup, type PlaceLookup } from "./services/inbox/lookup";
+import { createGemini, type Gemini } from "./services/gemini/client";
 import { metaRoutes } from "./routes/meta";
 import { routeRoutes } from "./routes/routes";
 import { mediaRoutes } from "./routes/media";
@@ -45,7 +46,7 @@ import { createGuards, type Guards } from "./services/guards";
 import { createFlightPrices, type FlightPrices, type FlightPricesOptions } from "./services/flights/service";
 import { createFx, type Fx } from "./services/fx/service";
 import { createIdeas, type Ideas } from "./services/ideas/service";
-import { createAnthropicPlannerModel, createClaudePlanner, createVertexPlannerModel, type PlannerModel } from "./services/setup/claude-planner";
+import { createGeminiPlanner, createGeminiPlannerModel, type PlannerModel } from "./services/setup/gemini-planner";
 import { createRulesPlanner } from "./services/setup/rules-planner";
 import { createTripSetup, type TripSetup } from "./services/setup/service";
 import { loadKnownAreas } from "./services/setup/tools";
@@ -65,6 +66,8 @@ declare module "fastify" {
 export interface AppContext {
   config: Config;
   db: GraphClient;
+  /** Gemini on Vertex AI (or the Gemini Developer API in development); null when it isn't set up. */
+  gemini: Gemini | null;
   repos: Repositories;
   auth: Auth;
   guards: Guards;
@@ -76,15 +79,15 @@ export interface AppContext {
   media: Media;
   /** Ideas looked up on Wikidata for cities the catalogue doesn't cover. */
   ideas: Ideas;
-  /** Trip setup: plans a new trip from its quiz answers (Claude on Vertex AI, the Anthropic API, or rules). */
+  /** Trip setup: plans a new trip from its quiz answers (Gemini on Vertex AI, or rules). */
   setup: TripSetup;
   live: LiveHub;
   /** Tell everyone viewing the trip that `by` just changed something. */
   notify(tripId: string, change: LiveChange, by: string): void;
-  /** Reads inbox messages (Claude when configured, otherwise links only). */
+  /** Reads inbox messages (Gemini when configured, otherwise links only). */
   inboxReader: InboxReader;
   inbox: Inbox;
-  /** Finds the place behind an inbox link (Claude with web search); null when INBOX_LOOKUP is off or there is no key. */
+  /** Finds the place behind an inbox link (Gemini with Search and Maps grounding); null when INBOX_LOOKUP is off or Gemini isn't set up. */
   placeLookup: PlaceLookup | null;
   /** Finds and sets activity pins. */
   places: Places;
@@ -132,16 +135,15 @@ export interface BuildOptions {
 }
 
 /** The trip setup planner the settings ask for; null means the rules planner alone. */
-export function choosePlanner(config: Config, override?: PlannerModel | null): Planner | null {
-  if (override !== undefined) return override ? createClaudePlanner(override) : null;
-  const project = config.VERTEX_PROJECT_ID ?? config.GOOGLE_CLOUD_PROJECT;
-  const provider = config.PLANNER_PROVIDER ?? (project ? "vertex" : config.ANTHROPIC_API_KEY ? "anthropic" : "rules");
-  if (provider === "vertex" && project) {
-    return createClaudePlanner(createVertexPlannerModel({ projectId: project, region: config.VERTEX_REGION, model: config.PLANNER_MODEL }));
-  }
-  if (provider === "anthropic" && config.ANTHROPIC_API_KEY) {
-    return createClaudePlanner(createAnthropicPlannerModel({ apiKey: config.ANTHROPIC_API_KEY, model: config.PLANNER_MODEL }));
-  }
+export function choosePlanner(
+  config: Config,
+  gemini: Gemini | null,
+  override?: PlannerModel | null,
+  log?: (feature: string, error: unknown) => void,
+): Planner | null {
+  if (override !== undefined) return override ? createGeminiPlanner(override) : null;
+  const provider = config.PLANNER_PROVIDER ?? (gemini ? "gemini" : "rules");
+  if (provider === "gemini" && gemini) return createGeminiPlanner(createGeminiPlannerModel(gemini, { model: config.PLANNER_MODEL, log }));
   return null;
 }
 
@@ -241,14 +243,13 @@ export async function buildApp({
     }
   });
 
-  const reader =
-    inboxReader ?? (config.ANTHROPIC_API_KEY ? createClaudeReader({ apiKey: config.ANTHROPIC_API_KEY, model: config.INBOX_MODEL }) : basicReader);
-  // On by default when Claude is set up; INBOX_LOOKUP=off turns it off.
-  const lookupOn = config.INBOX_LOOKUP ? config.INBOX_LOOKUP === "on" : Boolean(config.ANTHROPIC_API_KEY);
-  const lookup = !lookupOn
-    ? null
-    : (placeLookup ?? (config.ANTHROPIC_API_KEY ? createClaudeLookup({ apiKey: config.ANTHROPIC_API_KEY, model: config.INBOX_MODEL }) : null));
+  const gemini = createGemini(config);
+  const reader = inboxReader ?? (gemini ? createGeminiReader(gemini, { model: config.INBOX_MODEL }) : basicReader);
+  // On by default when Gemini is set up; INBOX_LOOKUP=off turns it off.
+  const lookupOn = config.INBOX_LOOKUP ? config.INBOX_LOOKUP === "on" : Boolean(gemini);
+  const lookup = !lookupOn ? null : (placeLookup ?? (gemini ? createGeminiLookup(gemini, { model: config.INBOX_MODEL }) : null));
   const ctx: AppContext = {
+    gemini,
     inboxReader: reader,
     placeLookup: lookup,
     inbox: undefined as unknown as Inbox,
@@ -301,7 +302,7 @@ export async function buildApp({
   ctx.setup = createTripSetup({
     db,
     repos,
-    planner: choosePlanner(config, plannerModel),
+    planner: choosePlanner(config, gemini, plannerModel, (feature, err) => app.log.warn({ err, feature }, "trip setup: Gemini turned down a feature; planning without it")),
     rules: createRulesPlanner(knownAreas),
     knownAreas,
     ensureIdeas: (tripId, codes) => ctx.ideas.ensure(tripId, codes),

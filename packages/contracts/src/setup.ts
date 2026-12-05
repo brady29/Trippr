@@ -5,8 +5,8 @@ import type { tripSetupBody } from "./schemas";
 export type TripSetupAnswers = z.output<typeof tripSetupBody>;
 export type TripSetupInput = z.input<typeof tripSetupBody>;
 
-/** Who chose the cities, stays and ideas: Claude on Vertex AI, Claude through the Anthropic API, or the built-in rules. */
-export type PlannerKind = "vertex" | "anthropic" | "rules";
+/** Who chose the cities, stays and ideas: Gemini, or the built-in rules. */
+export type PlannerKind = "gemini" | "rules";
 
 export type SetupStepKey = "read" | "route" | "stays" | "ideas" | "flights" | "budget";
 export type SetupStepStatus = "waiting" | "working" | "done" | "skipped";

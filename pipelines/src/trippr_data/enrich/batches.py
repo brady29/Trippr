@@ -1,11 +1,11 @@
-"""The Message Batches machinery: a content-hash cache, a resumable state file, submit and collect.
+"""The Gemini batch machinery: a content-hash cache, a resumable state file, submit and collect.
 
 Everything the next run needs is on disk:
 - <root>/<kind>.cache.jsonl   one validated answer per request key, appended as results arrive
 - <root>/<kind>.state.json    every batch submitted (its keys, estimated and actual cost) and each key's failures
 
-A request key is sha256(kind | model | prompt version | content hash), and it is also the batch custom_id, so a
-result always finds its place, a run never resubmits a key that is cached or already in flight, and changing
+A request key is sha256(kind | model | prompt version | content hash), and it travels with the request as its
+metadata, so a result always finds its place, a run never resubmits a key that is cached or already in flight, and changing
 the prompt, the model or a place's content re-enriches just what changed.
 """
 
@@ -126,20 +126,56 @@ class CollectSummary:
         self.errors += other.errors
 
 
-def _usage(usage: Any) -> dict[str, int]:
-    names = ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")
-    return {n: int(getattr(usage, n, 0) or 0) for n in names}
+# Batch job states after which a job's results are final.
+ENDED_STATES = {
+    "JOB_STATE_SUCCEEDED",
+    "JOB_STATE_PARTIALLY_SUCCEEDED",
+    "JOB_STATE_FAILED",
+    "JOB_STATE_CANCELLED",
+    "JOB_STATE_EXPIRED",
+}
+REFUSED = {"SAFETY", "PROHIBITED_CONTENT", "BLOCKLIST", "SPII", "RECITATION", "MODEL_ARMOR"}
 
 
-def _answer_text(message: Any) -> str:
-    """The first text block (thinking blocks may come first), or raise ValueError."""
-    stop = getattr(message, "stop_reason", None)
-    if stop in ("max_tokens", "refusal"):
-        raise ValueError(f"model stopped with {stop}")
-    for block in message.content:
-        if block.type == "text":
-            return block.text
-    raise ValueError("no text block in the response")
+def _state(job: Any) -> str:
+    state = getattr(job, "state", None)
+    return str(getattr(state, "value", state) or "")
+
+
+def _usage(meta: Any) -> dict[str, int]:
+    """Gemini's usage, in the shape the cache stores: thinking counts as output, cached input separately."""
+
+    def n(name: str) -> int:
+        return int(getattr(meta, name, 0) or 0)
+
+    cached = n("cached_content_token_count")
+    return {
+        "input_tokens": max(n("prompt_token_count") - cached, 0),
+        "output_tokens": n("candidates_token_count") + n("thoughts_token_count"),
+        "cache_read_input_tokens": cached,
+        "cache_creation_input_tokens": 0,
+    }
+
+
+def _answer_text(response: Any) -> str:
+    """The answer's text (thought parts left out), or raise ValueError."""
+    feedback = getattr(response, "prompt_feedback", None)
+    if getattr(feedback, "block_reason", None):
+        raise ValueError(f"prompt blocked: {feedback.block_reason}")
+    candidates = getattr(response, "candidates", None) or []
+    if not candidates:
+        raise ValueError("no candidate in the response")
+    candidate = candidates[0]
+    reason = str(getattr(candidate.finish_reason, "value", candidate.finish_reason) or "")
+    if reason == "MAX_TOKENS":
+        raise ValueError("model stopped with max_tokens")
+    if reason in REFUSED:
+        raise ValueError(f"model refused ({reason.lower()})")
+    parts = getattr(getattr(candidate, "content", None), "parts", None) or []
+    text = "".join(p.text for p in parts if getattr(p, "text", None) and not getattr(p, "thought", False))
+    if not text:
+        raise ValueError("no text in the response")
+    return text
 
 
 class BatchRunner:
@@ -182,9 +218,9 @@ class BatchRunner:
         waited = 0.0
         while True:
             for entry in self.state.in_flight():
-                batch = self.client.messages.batches.retrieve(entry["batch_id"])
-                if batch.processing_status == "ended":
-                    total.add(self._collect(entry))
+                job = self.client.batches.get(name=entry["batch_id"])
+                if _state(job) in ENDED_STATES:
+                    total.add(self._collect(entry, job))
             remaining = self.state.in_flight()
             if not remaining or not wait:
                 return total
@@ -197,25 +233,31 @@ class BatchRunner:
             self.sleep(poll_seconds)
             waited += poll_seconds
 
-    def _collect(self, entry: dict[str, Any]) -> CollectSummary:
+    def _collect(self, entry: dict[str, Any], job: Any) -> CollectSummary:
         summary = CollectSummary(batches=1)
         seen: set[str] = set()
-        for item in self.client.messages.batches.results(entry["batch_id"]):
-            key = item.custom_id
+        dest = getattr(job, "dest", None)
+        responses = list(getattr(dest, "inlined_responses", None) or [])
+        if not responses and _state(job) != "JOB_STATE_SUCCEEDED":
+            log.warning("batch %s ended as %s with no results", entry["batch_id"], _state(job))
+        keys = entry["keys"]
+        for i, item in enumerate(responses):
+            # Each request carries its key; results also come back in request order.
+            key = (getattr(item, "metadata", None) or {}).get("key") or (keys[i] if i < len(keys) else None)
+            if key is None or key in seen:
+                continue
             seen.add(key)
-            result = item.result
             try:
-                if result.type != "succeeded":
-                    envelope = getattr(result, "error", None)  # ErrorResponse -> .error -> .type
-                    inner = getattr(envelope, "error", envelope)
-                    detail = getattr(inner, "type", None) or result.type
-                    raise ValueError(f"batch result {result.type}: {detail}")
-                message = result.message
-                usage = _usage(message.usage)
+                error = getattr(item, "error", None)
+                if error is not None or getattr(item, "response", None) is None:
+                    detail = getattr(error, "message", None) or getattr(error, "code", None) or "no response"
+                    raise ValueError(f"batch result errored: {detail}")
+                response = item.response
+                usage = _usage(getattr(response, "usage_metadata", None))
                 summary.input_tokens += usage["input_tokens"] + usage["cache_read_input_tokens"]
                 summary.output_tokens += usage["output_tokens"]
                 summary.actual_usd += usage_cost(usage, self.model)
-                value = self.parse(_answer_text(message))
+                value = self.parse(_answer_text(response))
             except ValueError as err:
                 self.state.record_failure(key, str(err))
                 summary.failed += 1
@@ -236,7 +278,9 @@ class BatchRunner:
             self.state.clear_failure(key)
             summary.succeeded += 1
         for key in set(entry["keys"]) - seen:
-            self.state.record_failure(key, "no result returned for this request")
+            self.state.record_failure(
+                key, f"no result returned for this request (job {_state(job) or 'unknown'})"
+            )
             summary.failed += 1
         entry["status"] = "collected"
         entry["collected_at"] = utc_now().isoformat()
@@ -287,12 +331,23 @@ class BatchRunner:
                     f"Submitting {len(chunk)} more requests (~${chunk_usd:,.2f}) would pass the ${budget_usd:,.2f} cap "
                     f"after ${spent:,.2f} already submitted in this run. Stopped; rerun resumes the rest."
                 )
-            batch = self.client.messages.batches.create(
-                requests=[{"custom_id": k, "params": requests[k]} for k in chunk]
+            job = self.client.batches.create(
+                model=self.model,
+                src=[
+                    {
+                        "contents": requests[k]["contents"],
+                        "config": requests[k]["config"],
+                        "metadata": {"key": k},
+                    }
+                    for k in chunk
+                ],
+                config={
+                    "display_name": f"trippr-{self.kind}-{utc_now():%Y%m%d%H%M%S}-{len(self.state.batches) + 1}"
+                },
             )
             self.state.batches.append(
                 {
-                    "batch_id": batch.id,
+                    "batch_id": job.name,
                     "kind": self.kind,
                     "model": self.model,
                     "prompt_version": self.prompt_version,
@@ -306,8 +361,8 @@ class BatchRunner:
             )
             self.state.save()
             spent += chunk_usd
-            submitted.append(batch.id)
-            log.info("submitted batch %s: %d requests, ~$%.2f", batch.id, len(chunk), chunk_usd)
+            submitted.append(job.name)
+            log.info("submitted batch %s: %d requests, ~$%.2f", job.name, len(chunk), chunk_usd)
         return submitted
 
     def status(self) -> list[dict[str, Any]]:

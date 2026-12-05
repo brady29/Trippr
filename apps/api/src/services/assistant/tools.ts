@@ -1,4 +1,4 @@
-import type Anthropic from "@anthropic-ai/sdk";
+import type { FunctionDeclaration } from "@google/genai";
 import type { BookingsResult, CompareResult, Hotel, LibraryActivity, PathResult, RouteView, SearchResponse } from "@trippr/contracts";
 import { buildItinerary } from "@trippr/rules";
 import { z } from "zod/v4";
@@ -182,29 +182,21 @@ export const TOOLS = [
 
 export type ToolName = (typeof TOOLS)[number]["name"];
 
-/** Tool definitions as the Messages API takes them, in a fixed order so the prompt cache holds. */
-export function toolDefinitions(): Anthropic.Beta.BetaTool[] {
+/** Function declarations as Gemini takes them, in a fixed order so the cached prefix holds. */
+export function toolDefinitions(): FunctionDeclaration[] {
   return TOOLS.map((t) => {
     const { $schema: _ignored, ...schema } = z.toJSONSchema(t.schema) as Record<string, unknown>;
-    return {
-      name: t.name,
-      description: t.description,
-      input_schema: schema as Anthropic.Beta.BetaTool.InputSchema,
-      eager_input_streaming: true,
-    };
+    return { name: t.name, description: t.description, parametersJsonSchema: schema };
   });
 }
-
-/** Facts the trip graph doesn't hold: opening hours, visa rules, ticket release dates. */
-export const WEB_SEARCH: Anthropic.Beta.BetaWebSearchTool20260209 = { type: "web_search_20260209", name: "web_search", max_uses: 2 };
 
 export function findTool(name: string) {
   return TOOLS.find((t) => t.name === name);
 }
 
 /**
- * Validates the model's input against the tool's schema (inputs stream
- * eagerly, so the API does not check them) and returns a label for the
+ * Validates the model's input against the tool's schema (the model's
+ * arguments are not guaranteed to match it) and returns a label for the
  * activity line plus a runner that calls the API as the asking member.
  * Throws ToolError for an unknown tool or invalid input.
  */

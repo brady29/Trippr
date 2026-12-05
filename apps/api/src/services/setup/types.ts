@@ -66,6 +66,8 @@ export const planSchema = z.object({
         title: z.string().min(1).max(120),
         tags: z.array(z.string().max(24)).max(4).default([]),
         why: z.string().max(300).nullish(),
+        /** The place on Google Maps, from Maps grounding (filled in by Trippr, never by the model). */
+        mapsUrl: z.string().nullish(),
       }),
     )
     .max(60),
@@ -114,7 +116,7 @@ export interface TravelBetween {
   options: { mode: string; hours: number; perPersonCad: number }[];
 }
 
-/** What a planner can look up. Both planners use the same tools, so the rules planner sees what Claude sees. */
+/** What a planner can look up. Both planners use the same tools, so the rules planner sees what Gemini sees. */
 export interface PlannerTools {
   searchPlaces(query: string): Promise<PlaceSummary[]>;
   citiesInCountry(countryIso: string, limit?: number): Promise<(PlaceSummary & { ideas: number })[]>;

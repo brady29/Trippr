@@ -10,9 +10,9 @@ const SECRET = "inbound-secret-lookup-0123456789";
 
 /** Stands in for the inbox reader: returns whatever the test queues next. */
 let nextRead: Extracted = { items: [] };
-const fakeReader: InboxReader = { name: "claude", read: async () => nextRead };
+const fakeReader: InboxReader = { name: "gemini", read: async () => nextRead };
 
-/** Stands in for Claude with web search: answers by title and records what it was asked. */
+/** Stands in for Gemini with Search and Maps grounding: answers by title and records what it was asked. */
 const answers = new Map<string, LookupResult | null | Error>();
 const lookups: LookupInput[] = [];
 const fakeLookup: PlaceLookup = {

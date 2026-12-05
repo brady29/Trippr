@@ -27,7 +27,7 @@ type Log = { warn(obj: unknown, msg?: string): void; info(obj: unknown, msg?: st
 export interface TripSetupDeps {
   db: GraphClient;
   repos: Repositories;
-  /** The AI planner (Claude on Vertex AI or the Anthropic API); null when none is configured. */
+  /** The AI planner (Gemini on Vertex AI); null when none is configured. */
   planner: Planner | null;
   /** The planner that needs nothing: used when there is no AI planner, and when it fails. */
   rules: Planner;
@@ -231,7 +231,7 @@ export function createTripSetup(deps: TripSetupDeps) {
       for (const idea of plan.ideas) {
         if (ideas.length >= MAX_IDEAS || !stopCities.has(idea.cityCode) || (ideasPer.get(idea.cityCode) ?? 0) >= MAX_IDEAS_PER_CITY) continue;
         const tags = [...new Set(["suggested", ...idea.tags.map(cleanTag).filter((t) => /^[a-z0-9][a-z0-9 -]*$/.test(t))])].slice(0, 4);
-        const activityId = await repos.activities.create(userId, { tripId, cityCode: idea.cityCode, title: idea.title.slice(0, 120), tags });
+        const activityId = await repos.activities.create(userId, { tripId, cityCode: idea.cityCode, title: idea.title.slice(0, 120), tags, url: idea.mapsUrl ?? null });
         ideasPer.set(idea.cityCode, (ideasPer.get(idea.cityCode) ?? 0) + 1);
         ideas.push({ activityId, cityCode: idea.cityCode, title: idea.title, why: idea.why ?? null });
       }

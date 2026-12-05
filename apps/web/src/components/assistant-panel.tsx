@@ -25,7 +25,7 @@ import { Button, ErrorNote, Spinner } from "./ui";
 
 /**
  * The Ask panel: questions about the trip, answered by the trip assistant
- * (Claude with read-only tools over the trip). Loaded on demand from the
+ * (Gemini with read-only tools over the trip). Loaded on demand from the
  * Ask button, so none of this is in the main bundle.
  */
 

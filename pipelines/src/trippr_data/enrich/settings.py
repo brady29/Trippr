@@ -5,12 +5,12 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-DEFAULT_MODEL = "claude-haiku-5-5"
+DEFAULT_MODEL = "gemini-3.1-flash-lite"
 DEFAULT_BUDGET_USD = 25.0
 DEFAULT_EFFORT = "low"
 
 # Model aliases accepted on the command line.
-MODEL_ALIASES = {"haiku": "claude-haiku-5-5", "sonnet": "claude-sonnet-5-5"}
+MODEL_ALIASES = {"flash-lite": "gemini-3.1-flash-lite", "flash": "gemini-3.8-flash"}
 
 
 def resolve_model(name: str) -> str:

@@ -8,8 +8,7 @@ import { useAuth } from "./auth";
 export const setupKey = (tripId: string) => ["trip-setup", tripId] as const;
 
 export const PLANNER_NAME: Record<TripSetupResult["planner"], string> = {
-  vertex: "Claude on Vertex AI",
-  anthropic: "Claude",
+  gemini: "Gemini",
   rules: "Trippr's built-in rules",
 };
 

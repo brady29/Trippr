@@ -160,16 +160,16 @@ export function inboxRoutes(app: FastifyInstance, ctx: AppContext) {
     const fromEmail = mail.FromFull?.Email ?? mail.From ?? null;
     const member = fromEmail ? await repos.inbox.memberByEmail(tripId, fromEmail) : null;
     const pdfs =
-      ctx.inboxReader.name === "claude"
+      ctx.inboxReader.name === "gemini"
         ? (mail.Attachments ?? [])
             .filter((a) => a.ContentType === "application/pdf" && a.Content && (a.ContentLength ?? a.Content.length) <= 4_000_000)
             .slice(0, 2)
             .map((a) => ({ name: a.Name ?? "attachment.pdf", base64: a.Content! }))
         : [];
-    // Photos of receipts and booking screenshots, for Claude to read (the basic reader can't).
+    // Photos of receipts and booking screenshots, for Gemini to read (the basic reader can't).
     const imageTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"] as const;
     const images =
-      ctx.inboxReader.name === "claude"
+      ctx.inboxReader.name === "gemini"
         ? (mail.Attachments ?? [])
             .filter((a) => imageTypes.includes(a.ContentType as (typeof imageTypes)[number]) && a.Content && (a.ContentLength ?? a.Content.length) <= 4_000_000)
             .slice(0, 3)

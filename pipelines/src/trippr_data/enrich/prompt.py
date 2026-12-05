@@ -1,12 +1,13 @@
 """The enrichment prompt and the request built from it.
 
-The system prompt is shared by every request, so it carries the cache breakpoint; everything that varies
+The system prompt is shared by every request, so Gemini can cache it; everything that varies
 by place goes in the user message after it. Change SYSTEM_PROMPT or the schema and bump PROMPT_VERSION:
 it is part of the cache key, so the next run re-enriches instead of serving stale answers.
 """
 
 from __future__ import annotations
 
+import json
 from typing import Any
 
 from .inputs import EnrichInput, cities_by_code, taxonomy
@@ -98,31 +99,51 @@ def user_message(place: EnrichInput) -> str:
     return f"<place>{chr(10)}{body}{chr(10)}</place>"
 
 
-def build_params(place: EnrichInput, model: str, effort: str) -> dict[str, Any]:
-    """Keyword arguments for messages.create / count_tokens (and, with max_tokens, a batch request).
+THINKING_LEVEL = {"low": "LOW", "medium": "MEDIUM", "high": "HIGH"}
 
-    No temperature or other sampling parameters (newer models reject them), no thinking budget (adaptive
-    thinking only; effort sets how much), and a 1 hour cache TTL on the shared system prompt because a
-    batch can take longer than the 5 minute default.
-    """
+
+def gemini_request(
+    model: str, system: str, user: str, schema: dict[str, Any], max_output_tokens: int, effort: str
+) -> dict[str, Any]:
+    """One Gemini request: the model, the contents and the generation config, as plain dicts (batch-ready)."""
     return {
         "model": model,
-        "max_tokens": MAX_OUTPUT_TOKENS,
-        "system": [
-            {
-                "type": "text",
-                "text": SYSTEM_PROMPT,
-                "cache_control": {"type": "ephemeral", "ttl": "1h"},
-            }
-        ],
-        "messages": [{"role": "user", "content": user_message(place)}],
-        "output_config": {
-            "effort": effort,
-            "format": {"type": "json_schema", "schema": response_schema()},
+        "contents": [{"role": "user", "parts": [{"text": user}]}],
+        "config": {
+            "system_instruction": system,
+            "max_output_tokens": max_output_tokens,
+            "response_mime_type": "application/json",
+            "response_json_schema": schema,
+            "thinking_config": {"thinking_level": THINKING_LEVEL.get(effort, "LOW")},
         },
     }
 
 
+def build_params(place: EnrichInput, model: str, effort: str) -> dict[str, Any]:
+    """A Gemini request for one place (see gemini_request).
+
+    No temperature or other sampling parameters, structured output with the response schema, and a thinking
+    level from effort. The system prompt is the same for every request, so Gemini's implicit caching can serve
+    it from cache.
+    """
+    return gemini_request(
+        model, SYSTEM_PROMPT, user_message(place), response_schema(), MAX_OUTPUT_TOKENS, effort
+    )
+
+
+def request_text(params: dict[str, Any]) -> str:
+    """The user text of a request."""
+    return "".join(part.get("text", "") for part in params["contents"][0]["parts"])
+
+
 def count_params(params: dict[str, Any]) -> dict[str, Any]:
-    """The same request minus the arguments count_tokens does not take."""
-    return {k: v for k, v in params.items() if k != "max_tokens"}
+    """The same request as count_tokens takes it on the Gemini Developer API: contents only, so the system
+    prompt and the schema are counted as text ahead of the message."""
+    config = params["config"]
+    prefix = (
+        config["system_instruction"] + "\n" + json.dumps(config["response_json_schema"], ensure_ascii=False)
+    )
+    return {
+        "model": params["model"],
+        "contents": [{"role": "user", "parts": [{"text": prefix}, {"text": request_text(params)}]}],
+    }

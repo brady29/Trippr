@@ -13,19 +13,19 @@ name: Deploy
 # Repository variables: GCP_PROJECT_ID, GCP_REGION, GCP_WORKLOAD_IDENTITY_PROVIDER,
 #   GCP_SERVICE_ACCOUNT, PUBLIC_WEB_URL, WEB_ORIGIN, DEMO_TRIP_ID, DB_DIALECT,
 #   AUTH_JWKS_URL, AUTH_ISSUER (Clerk; public values)
+#   Gemini (optional; every AI feature): VERTEX_PROJECT_ID (the Google Cloud project to call Gemini in, with
+#   the Vertex AI API enabled; the API's service account needs roles/aiplatform.user there; no key, Cloud Run's
+#   service account credentials are used) and VERTEX_REGION (default global). Model overrides: PLANNER_MODEL,
+#   ASSISTANT_MODEL, INBOX_MODEL (defaults in apps/api/src/config.ts). Without VERTEX_PROJECT_ID the AI
+#   features are off and trip setup plans with the built-in rules.
 #   Trip inbox (all optional): INBOX_EMAIL_ADDRESS (the inbound email service's base
-#   address), ANTHROPIC_KEY_SECRET and INBOX_WEBHOOK_SECRET_NAME (names of Secret
-#   Manager secrets holding the Claude API key and the webhook secret)
+#   address) and INBOX_WEBHOOK_SECRET_NAME (name of the Secret Manager secret holding the webhook secret)
 #   Error reporting (optional): SENTRY_DSN (the API's Sentry DSN; not a secret)
 #   Calendar feeds (optional): PUBLIC_API_URL, only when the API sits behind a custom domain;
 #   otherwise feed links use the Cloud Run address requests arrive on. Add it to --set-env-vars to use it.
-#   Trip assistant (optional; uses the same Claude key as the inbox): ASSISTANT_ENABLED
-#   (true/false kill switch; on by default when the key is set), ASSISTANT_DAILY_LIMIT
-#   (questions per member per day, default 30). ASSISTANT_MODEL defaults to claude-opus-5-5.
-#   Trip setup planner (optional): VERTEX_PROJECT_ID (the Google Cloud project where Claude is enabled in
-#   Vertex AI Model Garden; the API's service account needs roles/aiplatform.user there), VERTEX_REGION
-#   (default global), PLANNER_PROVIDER (vertex, anthropic or rules; by default vertex with a project, else
-#   anthropic with the Claude key, else rules). Without any of them, trip setup plans with the built-in rules.
+#   Trip assistant (optional; uses Gemini): ASSISTANT_ENABLED (true/false kill switch; on by default when
+#   Gemini is set up), ASSISTANT_DAILY_LIMIT (questions per member per day, default 30).
+#   Trip setup planner (optional): PLANNER_PROVIDER (gemini or rules; by default gemini when Gemini is set up).
 #   Data load job (optional): CATALOGUE_LOAD_JOB, the name of an existing Cloud Run Job made from this image;
 #   its image is updated on each deploy (see docs/data-platform.md and load-catalogue.yml)
 #   Semantic search query embedding (optional): CLOUDFLARE_QUERY_EMBEDDING (true to map the Cloudflare Workers AI
@@ -79,7 +79,6 @@ jobs:
       - run: docker push "$IMAGE"
       - name: Deploy to Cloud Run
         env:
-          ANTHROPIC_KEY_SECRET: ${{ vars.ANTHROPIC_KEY_SECRET }}
           INBOX_WEBHOOK_SECRET_NAME: ${{ vars.INBOX_WEBHOOK_SECRET_NAME }}
           CLOUDFLARE_QUERY_EMBEDDING: ${{ vars.CLOUDFLARE_QUERY_EMBEDDING }}
           CLOUDFLARE_ACCOUNT_ID_SECRET: ${{ vars.CLOUDFLARE_ACCOUNT_ID_SECRET || 'trippr-cloudflare-account-id' }}
@@ -89,7 +88,6 @@ jobs:
           YOUTUBE_KEY_SECRET: ${{ vars.YOUTUBE_KEY_SECRET }}
         run: |
           SECRETS="APP_JWT_SECRET=trippr-app-jwt-secret:latest,FALKORDB_URL=trippr-falkordb-url:latest"
-          if [ -n "$ANTHROPIC_KEY_SECRET" ]; then SECRETS="$SECRETS,ANTHROPIC_API_KEY=$ANTHROPIC_KEY_SECRET:latest"; fi
           if [ -n "$YOUTUBE_KEY_SECRET" ]; then SECRETS="$SECRETS,YOUTUBE_API_KEY=$YOUTUBE_KEY_SECRET:latest"; fi
           if [ -n "$INBOX_WEBHOOK_SECRET_NAME" ]; then SECRETS="$SECRETS,INBOX_WEBHOOK_SECRET=$INBOX_WEBHOOK_SECRET_NAME:latest"; fi
           if [ "$CLOUDFLARE_QUERY_EMBEDDING" = "true" ]; then SECRETS="$SECRETS,CLOUDFLARE_ACCOUNT_ID=$CLOUDFLARE_ACCOUNT_ID_SECRET:latest,CLOUDFLARE_API_TOKEN=$CLOUDFLARE_API_TOKEN_SECRET:latest"; fi
@@ -102,7 +100,7 @@ jobs:
             --min-instances "${{ vars.API_MIN_INSTANCES || 0 }}" --max-instances "${{ vars.API_MAX_INSTANCES || 1 }}" --timeout 3600 \
             --memory 512Mi \
             --network default --subnet default --vpc-egress private-ranges-only \
-            --set-env-vars "^##^NODE_ENV=production##DB_DIALECT=${{ vars.DB_DIALECT || 'falkordb' }}##DB_AUTO_MIGRATE=true##DB_AUTO_SEED=true##PUBLIC_WEB_URL=${{ vars.PUBLIC_WEB_URL }}##WEB_ORIGIN=${{ vars.WEB_ORIGIN }}##DEMO_TRIP_ID=${{ vars.DEMO_TRIP_ID }}##AUTH_JWKS_URL=${{ vars.AUTH_JWKS_URL }}##AUTH_ISSUER=${{ vars.AUTH_ISSUER }}##INBOX_EMAIL_ADDRESS=${{ vars.INBOX_EMAIL_ADDRESS }}##SENTRY_DSN=${{ vars.SENTRY_DSN }}##SENTRY_RELEASE=${{ github.sha }}##ASSISTANT_ENABLED=${{ vars.ASSISTANT_ENABLED }}##ASSISTANT_DAILY_LIMIT=${{ vars.ASSISTANT_DAILY_LIMIT }}##FLIGHT_PRICES_ENABLED=${{ vars.FLIGHT_PRICES_ENABLED || 'false' }}##FLIGHT_PRICES_PROVIDER=${{ vars.FLIGHT_PRICES_PROVIDER || 'travelpayouts' }}##TELEGRAM_BOT_USERNAME=${{ vars.TELEGRAM_BOT_USERNAME }}##TELEGRAM_WEBHOOK_URL=${{ vars.TELEGRAM_WEBHOOK_URL }}##LIVE_BUS=${{ vars.LIVE_BUS || 'memory' }}##VERTEX_PROJECT_ID=${{ vars.VERTEX_PROJECT_ID }}##VERTEX_REGION=${{ vars.VERTEX_REGION || 'global' }}##PLANNER_PROVIDER=${{ vars.PLANNER_PROVIDER }}" \
+            --set-env-vars "^##^NODE_ENV=production##DB_DIALECT=${{ vars.DB_DIALECT || 'falkordb' }}##DB_AUTO_MIGRATE=true##DB_AUTO_SEED=true##PUBLIC_WEB_URL=${{ vars.PUBLIC_WEB_URL }}##WEB_ORIGIN=${{ vars.WEB_ORIGIN }}##DEMO_TRIP_ID=${{ vars.DEMO_TRIP_ID }}##AUTH_JWKS_URL=${{ vars.AUTH_JWKS_URL }}##AUTH_ISSUER=${{ vars.AUTH_ISSUER }}##INBOX_EMAIL_ADDRESS=${{ vars.INBOX_EMAIL_ADDRESS }}##SENTRY_DSN=${{ vars.SENTRY_DSN }}##SENTRY_RELEASE=${{ github.sha }}##ASSISTANT_ENABLED=${{ vars.ASSISTANT_ENABLED }}##ASSISTANT_DAILY_LIMIT=${{ vars.ASSISTANT_DAILY_LIMIT }}##FLIGHT_PRICES_ENABLED=${{ vars.FLIGHT_PRICES_ENABLED || 'false' }}##FLIGHT_PRICES_PROVIDER=${{ vars.FLIGHT_PRICES_PROVIDER || 'travelpayouts' }}##TELEGRAM_BOT_USERNAME=${{ vars.TELEGRAM_BOT_USERNAME }}##TELEGRAM_WEBHOOK_URL=${{ vars.TELEGRAM_WEBHOOK_URL }}##LIVE_BUS=${{ vars.LIVE_BUS || 'memory' }}##VERTEX_PROJECT_ID=${{ vars.VERTEX_PROJECT_ID }}##VERTEX_REGION=${{ vars.VERTEX_REGION || 'global' }}##PLANNER_PROVIDER=${{ vars.PLANNER_PROVIDER }}##PLANNER_MODEL=${{ vars.PLANNER_MODEL }}##ASSISTANT_MODEL=${{ vars.ASSISTANT_MODEL }}##INBOX_MODEL=${{ vars.INBOX_MODEL }}" \
             --set-secrets "$SECRETS"
       - name: Update the flight price job's image
         # The daily snapshot job runs the same image. Skipped until the job exists.

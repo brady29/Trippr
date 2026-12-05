@@ -7,11 +7,11 @@ const TRIP = "asia-2027";
 const MAIN = "route-main";
 const SECRET = "inbound-secret-0123456789";
 
-/** Stands in for Claude: returns whatever the test queues next, and remembers what it was given. */
+/** Stands in for Gemini: returns whatever the test queues next, and remembers what it was given. */
 let next: Extracted | Error = { items: [] };
 let lastRead: Parameters<InboxReader["read"]>[0] | null = null;
 const fakeReader: InboxReader = {
-  name: "claude",
+  name: "gemini",
   async read(message) {
     lastRead = message;
     if (next instanceof Error) throw next;
@@ -184,7 +184,7 @@ describe("trip inbox", () => {
 
   it("gives the trip an email address and reads mail sent to it", async () => {
     const list = (await owner.api.get<InboxResult>(`/trips/${TRIP}/inbox`)).body;
-    expect(list.reader).toBe("claude");
+    expect(list.reader).toBe("gemini");
     expect(list.address).toMatch(/^abc123\+[\w-]+@inbound\.postmarkapp\.com$/);
     const token = list.address!.split("+")[1]!.split("@")[0]!;
     await owner.api.patch("/me", { email: "owner@example.com" });
@@ -274,7 +274,7 @@ describe("receipts in the inbox", () => {
   });
 });
 
-describe("trip inbox without Claude", () => {
+describe("trip inbox without Gemini", () => {
   let plain: Harness;
   beforeAll(async () => {
     plain = await startHarness();
@@ -296,7 +296,7 @@ describe("trip inbox without Claude", () => {
 
     const note = await me.api.post<InboxItem[]>(`/trips/${TRIP}/inbox`, { text: "Flight AC1 confirmed, ref ABC123" });
     expect(note.body[0]).toMatchObject({ kind: "unknown", status: "pending" });
-    expect(note.body[0]!.note).toContain("Claude");
+    expect(note.body[0]!.note).toContain("Gemini");
     expect((await client(plain.app).post("/inbound/postmark", {})).status).toBe(404);
   });
 });

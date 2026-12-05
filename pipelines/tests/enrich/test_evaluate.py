@@ -17,9 +17,10 @@ from trippr_data.enrich.evaluate import (
     script_of,
 )
 from trippr_data.enrich.inputs import taxonomy
+from trippr_data.enrich.prompt import request_text
 
 from .conftest import make_place
-from .fakes import FakeAnthropic, default_responder, reference_responder
+from .fakes import FakeGemini, default_responder, reference_responder
 
 QUIET = {"report": lambda _: None, "sleep": lambda _: None}
 
@@ -206,12 +207,12 @@ def test_targets():
 
 
 def test_perfect_model_scores_perfectly_on_the_real_eval_set(eval_items, tmp_path):
-    client = FakeAnthropic(reference_responder(eval_items))
+    client = FakeGemini(reference_responder(eval_items))
     rep = run_eval(
         client,
         eval_items,
         tmp_path / "m",
-        model="claude-haiku-5-5",
+        model="gemini-3.1-flash-lite",
         effort="low",
         budget_usd=10,
         yes=True,
@@ -233,7 +234,7 @@ def test_perfect_model_scores_perfectly_on_the_real_eval_set(eval_items, tmp_pat
         client,
         eval_items,
         tmp_path / "m",
-        model="claude-haiku-5-5",
+        model="gemini-3.1-flash-lite",
         effort="low",
         budget_usd=10,
         yes=True,
@@ -246,12 +247,12 @@ def test_a_weak_model_misses_the_targets_and_the_report_says_where(eval_items, t
     def all_cafe(params):  # tags every place "cafe", 60 minutes, any time of day
         return json.dumps({**json.loads(default_responder(params)), "tags": ["cafe"]}, ensure_ascii=False)
 
-    client = FakeAnthropic(all_cafe)
+    client = FakeGemini(all_cafe)
     rep = run_eval(
         client,
         eval_items,
         tmp_path / "m",
-        model="claude-haiku-5-5",
+        model="gemini-3.1-flash-lite",
         effort="low",
         budget_usd=10,
         yes=True,
@@ -267,18 +268,18 @@ def test_judge_runs_through_the_batch_api_and_is_cached(eval_items, tmp_path):
     items = eval_items[:12]
 
     def responder(params):
-        if "<summary>" in params["messages"][0]["content"]:
-            bad = "Place 0" in params["messages"][0]["content"]
+        if "<summary>" in request_text(params):
+            bad = "Place 0" in request_text(params)
             return json.dumps({"supported": not bad, "unsupported_claims": ["x"] if bad else []})
         return reference_responder(items)(params)
 
-    client = FakeAnthropic(responder)
+    client = FakeGemini(responder)
     kw = {
-        "model": "claude-haiku-5-5",
+        "model": "gemini-3.1-flash-lite",
         "effort": "low",
         "budget_usd": 10,
         "yes": True,
-        "judge_model": "claude-haiku-5-5",
+        "judge_model": "gemini-3.1-flash-lite",
         **QUIET,
     }
     rep = run_eval(client, items, tmp_path / "m", **kw)
@@ -291,16 +292,16 @@ def test_judge_runs_through_the_batch_api_and_is_cached(eval_items, tmp_path):
 
 
 def test_eval_dry_run_estimates_enrich_and_judge_and_spends_nothing(eval_items, tmp_path):
-    client = FakeAnthropic()
+    client = FakeGemini()
     rep = run_eval(
         client,
         eval_items,
         tmp_path / "m",
-        model="claude-haiku-5-5",
+        model="gemini-3.1-flash-lite",
         effort="low",
         budget_usd=10,
         dry_run=True,
-        judge_model="claude-haiku-5-5",
+        judge_model="gemini-3.1-flash-lite",
         extrapolate_to=8000,
         **QUIET,
     )
@@ -311,10 +312,10 @@ def test_eval_dry_run_estimates_enrich_and_judge_and_spends_nothing(eval_items, 
 def test_compare_picks_the_cheapest_model_that_meets_the_targets(eval_items, tmp_path):
     reports = []
     for model, responder in (
-        ("claude-haiku-5-5", default_responder),  # misses
-        ("claude-sonnet-5-5", reference_responder(eval_items)),  # meets, but costs more
+        ("gemini-3.1-flash-lite", default_responder),  # misses
+        ("gemini-3.8-flash", reference_responder(eval_items)),  # meets, but costs more
     ):
-        client = FakeAnthropic(responder)
+        client = FakeGemini(responder)
         reports.append(
             run_eval(
                 client,
@@ -328,5 +329,5 @@ def test_compare_picks_the_cheapest_model_that_meets_the_targets(eval_items, tmp
             )
         )
     text = render_comparison(reports)
-    assert "Cheapest model that meets the targets: claude-sonnet-5-5" in text
+    assert "Cheapest model that meets the targets: gemini-3.8-flash" in text
     assert reports[1].cost["enrich_usd_per_1000_places"] > reports[0].cost["enrich_usd_per_1000_places"]

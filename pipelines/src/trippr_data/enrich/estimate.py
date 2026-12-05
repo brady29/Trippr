@@ -13,10 +13,10 @@ import unicodedata
 from dataclasses import asdict, dataclass
 from typing import Any
 
-from .pricing import BATCH_DISCOUNT, CACHE_WRITE_1H_MULTIPLIER, price_for
-from .prompt import count_params
+from .pricing import BATCH_DISCOUNT, CACHE_WRITE_MULTIPLIER, price_for
+from .prompt import count_params, request_text
 
-# Haiku 5.5 at low effort: about 120 tokens of JSON plus a short think. 350 leaves headroom.
+# A small Gemini model at a low thinking level: about 120 tokens of JSON plus a short think. 350 leaves headroom.
 DEFAULT_OUTPUT_TOKENS = 350
 DEFAULT_SAMPLE = 40
 
@@ -39,7 +39,7 @@ class Estimate:
     output_usd: float
     total_usd: float  # what the budget guard compares: no cache discount, so it is an upper-ish figure
     with_cache_usd: float  # same, if the shared prefix is served from the prompt cache
-    worst_case_usd: float  # every request uses its whole max_tokens
+    worst_case_usd: float  # every request uses its whole max_output_tokens
 
     def as_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -48,7 +48,7 @@ class Estimate:
         approx = "approximate (character heuristic, run without --offline for exact counts)"
         method = "token counting on a sample" if self.method == "count_tokens" else approx
         lines = [
-            f"Estimate for {self.n_requests:,} requests on {self.model} (Batch API, 50% off):",
+            f"Estimate for {self.n_requests:,} requests on {self.model} (batch mode, 50% off):",
             f"  input tokens   {self.avg_input_tokens:,.0f} per request "
             f"({self.prefix_tokens:,.0f} of them the shared, cacheable prompt) via {method}",
             f"  output tokens  {self.avg_output_tokens:,.0f} per request (assumed; cap {self.max_output_tokens:,})",
@@ -78,11 +78,10 @@ def heuristic_tokens(text: str) -> float:
 
 
 def _heuristic_input(params: dict[str, Any]) -> tuple[float, float]:
-    system = "".join(b["text"] for b in params["system"])
-    schema = json.dumps(params["output_config"]["format"]["schema"], ensure_ascii=False)
-    prefix = heuristic_tokens(system + schema)
-    message = "".join(m["content"] for m in params["messages"])
-    return prefix + heuristic_tokens(message), prefix
+    config = params["config"]
+    schema = json.dumps(config["response_json_schema"], ensure_ascii=False)
+    prefix = heuristic_tokens(config["system_instruction"] + schema)
+    return prefix + heuristic_tokens(request_text(params)), prefix
 
 
 def _sample(params_list: list[dict[str, Any]], size: int) -> list[dict[str, Any]]:
@@ -107,10 +106,11 @@ def estimate_requests(
     price = price_for(model)
     sample = _sample(params_list, sample_size)
     if client is not None:
-        counts = [client.messages.count_tokens(**count_params(p)).input_tokens for p in sample]
+        counts = [client.models.count_tokens(**count_params(p)).total_tokens for p in sample]
         avg_in = sum(counts) / len(counts)
-        base = dict(count_params(sample[0]), messages=[{"role": "user", "content": "x"}])
-        prefix = float(client.messages.count_tokens(**base).input_tokens)
+        base = count_params(sample[0])
+        base["contents"][0]["parts"] = base["contents"][0]["parts"][:1]
+        prefix = float(client.models.count_tokens(**base).total_tokens)
         method = "count_tokens"
     else:
         pairs = [_heuristic_input(p) for p in sample]
@@ -118,7 +118,7 @@ def estimate_requests(
         prefix = pairs[0][1]
         method = "heuristic"
     n = extrapolate_to or len(params_list)
-    max_out = int(params_list[0].get("max_tokens", output_tokens))
+    max_out = int(params_list[0]["config"].get("max_output_tokens", output_tokens))
     scale = BATCH_DISCOUNT / 1_000_000
     input_usd = n * avg_in * price.input * scale
     output_usd = n * output_tokens * price.output * scale
@@ -126,7 +126,7 @@ def estimate_requests(
     with_cache = (
         n * variable * price.input
         + n * prefix * price.cache_read
-        + prefix * price.input * CACHE_WRITE_1H_MULTIPLIER
+        + prefix * price.input * CACHE_WRITE_MULTIPLIER
     ) * scale + output_usd
     worst = (n * avg_in * price.input + n * max_out * price.output) * scale
     return Estimate(

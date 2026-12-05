@@ -142,8 +142,8 @@ export interface InboxResult {
   items: InboxItem[];
   /** The trip's email address, when inbound email is set up on this deployment. */
   address: string | null;
-  /** Whether Claude reads the items (otherwise only links are recognised). */
-  reader: "claude" | "basic";
+  /** Whether Gemini reads the items (otherwise only links are recognised). */
+  reader: "gemini" | "basic";
   /** Whether links are looked up to find the place behind them. */
   lookup?: boolean;
   canSeePrivate: boolean;

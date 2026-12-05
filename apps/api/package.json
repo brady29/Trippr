@@ -26,10 +26,9 @@
     "test:integration": "vitest run"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.15.0",
-    "@anthropic-ai/vertex-sdk": "1.1.5",
     "@fastify/cors": "10.1.0",
     "@google-cloud/storage": "7.22.0",
+    "@google/genai": "3.7.0",
     "@sentry/node": "10.78.0",
     "@trippr/contracts": "workspace:^",
     "@trippr/rules": "workspace:^",

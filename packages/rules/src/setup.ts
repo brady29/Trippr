@@ -5,7 +5,7 @@ import { distanceKm } from "./travel";
 
 /**
  * Trip setup: the answers to the new-trip quiz, and turning "these cities, at this pace, between these dates,
- * around these must-dos" into a first route. The planner (Claude on Vertex AI, or the rules planner) chooses the
+ * around these must-dos" into a first route. The planner (Gemini on Vertex AI, or the rules planner) chooses the
  * cities and how long each deserves; the date arithmetic is here, so every must-do lands on its day whoever chose.
  */
 

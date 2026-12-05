@@ -6,7 +6,7 @@ import { buildApp } from "../src/app";
 import type { Geocoder } from "../src/services/places/geocoder";
 import type { InboxReader } from "../src/services/inbox/reader";
 import type { AssistantModel } from "../src/services/assistant/model";
-import type { PlannerModel } from "../src/services/setup/claude-planner";
+import type { PlannerModel } from "../src/services/setup/gemini-planner";
 import type { PlaceLookup } from "../src/services/inbox/lookup";
 import { loadConfig, type Config } from "../src/config";
 import { applySchema, createGraphClient, type AdminGraphClient } from "../src/db";
@@ -73,7 +73,7 @@ export async function startHarness(
     LOG_LEVEL: "warn",
     INBOX_LINK_PREVIEWS: "false",
     GEOCODER: "none",
-    ANTHROPIC_API_KEY: "",
+    GEMINI_API_KEY: "",
     SEARCH_EMBEDDER: "off",
     CLOUDFLARE_ACCOUNT_ID: "",
     CLOUDFLARE_API_TOKEN: "",

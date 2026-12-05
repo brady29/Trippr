@@ -1,4 +1,4 @@
-import Anthropic from "@anthropic-ai/sdk";
+import { ApiError, type FunctionCall, type Part } from "@google/genai";
 import {
   hasRole,
   type AssistantCitation,
@@ -19,7 +19,8 @@ import { buildSnapshot, dedupeCitations, historyMessages, parseRefs, RefsSplitte
 import { createProposals, type ProposeContext } from "./changes";
 import type { AssistantModel, ModelRequest } from "./model";
 import { PROPOSE_TOOL_NAME, proposeToolDefinition } from "./proposals";
-import { prepareTool, toolDefinitions, ToolError, WEB_SEARCH, type CallAs, type ToolContext } from "./tools";
+import { blocked, modelTurn } from "../gemini/client";
+import { prepareTool, toolDefinitions, ToolError, type CallAs, type ToolContext } from "./tools";
 
 /** Editors and owners may get suggested changes; viewers and the demo account never do. */
 export const canPropose = (user: AuthUser, role: Role | null | undefined) => !user.isDemo && hasRole(role, "editor");
@@ -27,7 +28,7 @@ export const canPropose = (user: AuthUser, role: Role | null | undefined) => !us
 /** Tool calls the assistant may make for one question (web searches are capped separately). */
 export const MAX_TOOL_CALLS = 8;
 export const MAX_TOKENS = 4000;
-/** Model requests per question: tool rounds, a paused web search, and the final answer. */
+/** Model requests per question: tool rounds and the final answer. */
 const MAX_ROUNDS = 12;
 
 export const SYSTEM_PROMPT = `You are the trip assistant inside Trippr, a shared planner for one group trip. Members ask you about their trip in plain words, mostly on their phones.
@@ -72,10 +73,8 @@ export interface Prepared {
 
 /** What the browser shows when the model call fails. */
 function failure(error: unknown): string {
-  if (error instanceof Anthropic.RateLimitError) return "The assistant is busy right now. Try again in a minute.";
-  if (error instanceof Anthropic.APIError && (error.status === 529 || (error.status ?? 0) >= 500)) {
-    return "Claude is overloaded right now. Try again in a minute.";
-  }
+  if (error instanceof ApiError && error.status === 429) return "The assistant is busy right now. Try again in a minute.";
+  if (error instanceof ApiError && error.status >= 500) return "Gemini is overloaded right now. Try again in a minute.";
   return "Something went wrong while answering. Try again.";
 }
 
@@ -157,14 +156,16 @@ export function createAssistant(ctx: AppContext, model: AssistantModel | null) {
       const proposing = canPropose(user, role);
       const request: ModelRequest = {
         system: [
-          { type: "text", text: SYSTEM_PROMPT },
-          // The trip snapshot changes only when the trip does, so it is cached with the instructions.
-          { type: "text", text: `Trip snapshot:\n${snapshot}`, cache_control: { type: "ephemeral" } },
-          { type: "text", text: `Today is ${today()}. You are answering ${name}, who is a ${role} on this trip.` },
+          SYSTEM_PROMPT,
+          // The trip snapshot changes only when the trip does, so with the instructions it makes a stable prefix
+          // that Gemini's implicit caching can reuse.
+          `Trip snapshot:\n${snapshot}`,
+          `Today is ${today()}. You are answering ${name}, who is a ${role} on this trip.`,
         ],
         // propose_changes only for editors and owners: a viewer's model never sees it.
-        tools: [...toolDefinitions(), ...(proposing ? [proposeToolDefinition()] : []), WEB_SEARCH],
-        messages: [...historyMessages(turns), { role: "user", content: message }],
+        functions: [...toolDefinitions(), ...(proposing ? [proposeToolDefinition()] : [])],
+        webSearch: true,
+        contents: [...historyMessages(turns), { role: "user", parts: [{ text: message }] }],
         maxTokens: MAX_TOKENS,
         toolChoice: "auto",
       };
@@ -209,55 +210,52 @@ export function createAssistant(ctx: AppContext, model: AssistantModel | null) {
             signal,
           );
 
-          if (turn.stopReason === "refusal") {
+          const problem = blocked(turn.finishReason);
+          if (problem === "refused") {
             error = "The assistant couldn't help with that question.";
             break;
           }
-          if (turn.stopReason === "pause_turn") {
-            // A long web search paused; sending the turn back lets the server continue it.
-            request.messages.push({ role: "assistant", content: turn.content });
-            continue;
-          }
-          const uses = turn.content.filter((b): b is Anthropic.Beta.BetaToolUseBlock => b.type === "tool_use");
-          if (turn.stopReason === "max_tokens") {
-            // Never run tools whose input was cut off.
+          if (problem === "cut_off") {
+            // Never run tools whose arguments were cut off.
             error = "The answer was cut off. Try a narrower question.";
             break;
           }
+          if (problem === "malformed") {
+            error = "The assistant couldn't finish that answer. Try asking again.";
+            break;
+          }
+          const uses = turn.parts.map((p) => p.functionCall).filter((c): c is FunctionCall => Boolean(c));
           if (!uses.length) {
             finished = true;
             break;
           }
 
-          request.messages.push({ role: "assistant", content: turn.content });
-          const results: Anthropic.Beta.BetaToolResultBlockParam[] = [];
+          request.contents.push(modelTurn(turn.parts));
+          const results: Part[] = [];
+          const reply = (use: FunctionCall, response: Record<string, unknown>): Part => ({ functionResponse: { id: use.id, name: use.name, response } });
           for (const use of uses) {
             if (toolCalls >= MAX_TOOL_CALLS) {
-              results.push({
-                type: "tool_result",
-                tool_use_id: use.id,
-                is_error: true,
-                content: `That's the limit of ${MAX_TOOL_CALLS} lookups for one question. Answer with what you have.`,
-              });
+              results.push(reply(use, { error: `That's the limit of ${MAX_TOOL_CALLS} lookups for one question. Answer with what you have.` }));
               continue;
             }
             toolCalls++;
             try {
-              if (proposing && use.name === PROPOSE_TOOL_NAME) {
-                activity(use.name, "Preparing suggested changes…");
-                results.push({ type: "tool_result", tool_use_id: use.id, content: toolJson(await proposals.propose(use.input, proposeCtx)) });
+              const name = use.name ?? "";
+              if (proposing && name === PROPOSE_TOOL_NAME) {
+                activity(name, "Preparing suggested changes…");
+                results.push(reply(use, { output: toolJson(await proposals.propose(use.args, proposeCtx)) }));
                 continue;
               }
-              const prepared = prepareTool(use.name, use.input, toolCtx);
-              activity(use.name, prepared.label);
-              results.push({ type: "tool_result", tool_use_id: use.id, content: toolJson(await prepared.run()) });
+              const prepared = prepareTool(name, use.args, toolCtx);
+              activity(name, prepared.label);
+              results.push(reply(use, { output: toolJson(await prepared.run()) }));
             } catch (err) {
               if (!(err instanceof ToolError || err instanceof AppError)) ctx.log.warn({ err, tool: use.name }, "assistant tool failed");
               const text = err instanceof ToolError || err instanceof AppError ? err.message : "That lookup failed.";
-              results.push({ type: "tool_result", tool_use_id: use.id, is_error: true, content: text });
+              results.push(reply(use, { error: text }));
             }
           }
-          request.messages.push({ role: "user", content: results });
+          request.contents.push({ role: "user", parts: results });
           breakBeforeText = true;
         }
         if (!finished && !error) error = "The assistant couldn't finish that answer. Try a narrower question.";
