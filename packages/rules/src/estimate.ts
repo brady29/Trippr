@@ -1,3 +1,4 @@
+import { CITY_STAY_FACTORS } from "./city-stay-levels";
 import { PRICE_LEVELS, PRICE_LEVELS_YEAR } from "./price-levels";
 import { effectiveStopCosts, type StopCostSources } from "./stays";
 import { distanceKm } from "./travel";
@@ -93,12 +94,21 @@ export function priceLevel(countryIso: string): { level: number; assumed: boolea
   return { level: ASSUMED_LEVELS[iso] ?? FALLBACK_LEVEL, assumed: true };
 }
 
-/** One person's modelled spending for one day in a country, CAD. */
-export function dailyEstimateCad(countryIso: string, style?: Partial<BudgetStyle> | null): Record<Exclude<EstimateCategory, "travel">, number> {
+/**
+ * How a city's hotel prices compare with what its country's price level predicts: 1 where they match, or where
+ * nothing is known about the city. Only stays are adjusted: a resort island's rooms cost more than the country's
+ * average, its noodles not so much.
+ */
+export function cityStayFactor(cityCode?: string | null): number {
+  return (cityCode && CITY_STAY_FACTORS[cityCode.toUpperCase()]?.factor) || 1;
+}
+
+/** One person's modelled spending for one day in a country, CAD. With a city, its stay is adjusted for that city. */
+export function dailyEstimateCad(countryIso: string, style?: Partial<BudgetStyle> | null, cityCode?: string | null): Record<Exclude<EstimateCategory, "travel">, number> {
   const s = normalizeStyle(style);
   const { level } = priceLevel(countryIso);
   return {
-    stay: cents(atLevel(DAILY.stay, s.stay) * level),
+    stay: cents(atLevel(DAILY.stay, s.stay) * level * cityStayFactor(cityCode)),
     food: cents(atLevel(DAILY.food, s.food) * level),
     activities: cents(atLevel(DAILY.activities, s.activities) * level),
     local: cents(atLevel(DAILY.local, (s.stay + s.food) / 2) * level),
@@ -126,6 +136,8 @@ export interface EstimateStop extends EstimatePoint {
   id: string;
   nights: number;
   countryIso: string;
+  /** The stop's city, so its stay can be adjusted where hotels there cost more or less than the country's average. */
+  cityCode?: string | null;
   arriveMode: ArriveMode;
   /** A chosen or booked hotel, or a figure someone entered; null when there is none. */
   stayCadPerNight?: number | null;
@@ -176,6 +188,8 @@ export interface TripEstimate {
   notIncluded: ("from_home" | "to_home")[];
   /** Countries whose price level is an assumption, not a World Bank figure. */
   assumedCountries: string[];
+  /** Cities whose modelled stay was adjusted for the city (codes, in route order): hotels there cost more or less than the country's average. */
+  stayAdjustedCities: string[];
   priceLevelsYear: number;
 }
 
@@ -188,14 +202,16 @@ export function estimateTrip(stops: readonly EstimateStop[], options: EstimateOp
   const known = zero();
   const notIncluded: TripEstimate["notIncluded"] = [];
   const assumed = new Set<string>();
+  const adjusted: string[] = [];
   const results: EstimateStopResult[] = [];
 
   stops.forEach((stop, i) => {
     const nights = Math.max(0, stop.nights);
-    const daily = dailyEstimateCad(stop.countryIso, style);
+    const daily = dailyEstimateCad(stop.countryIso, style, stop.cityCode);
     if (priceLevel(stop.countryIso).assumed) assumed.add(stop.countryIso.toUpperCase());
 
     const stayKnown = stop.stayCadPerNight != null;
+    if (!stayKnown && nights > 0 && stop.cityCode && cityStayFactor(stop.cityCode) !== 1 && !adjusted.includes(stop.cityCode.toUpperCase())) adjusted.push(stop.cityCode.toUpperCase());
     const stay = (stayKnown ? (stop.stayCadPerNight as number) : daily.stay) * nights;
 
     // What is planned is the least the group will spend on activities there.
@@ -263,6 +279,7 @@ export function estimateTrip(stops: readonly EstimateStop[], options: EstimateOp
     homeTravelKnown,
     notIncluded,
     assumedCountries: [...assumed].sort(),
+    stayAdjustedCities: adjusted,
     priceLevelsYear: PRICE_LEVELS_YEAR,
   };
 }
@@ -315,6 +332,7 @@ export function estimateRoute(view: EstimateView, style?: Partial<BudgetStyle> |
         id: s.id,
         nights: s.nights,
         countryIso: s.city.countryIso,
+        cityCode: s.city.code,
         lat: s.city.lat,
         lon: s.city.lon,
         arriveMode: s.arriveMode,

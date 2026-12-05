@@ -1,7 +1,7 @@
 "use client";
 
 import type { RouteView } from "@trippr/contracts";
-import { ESTIMATE_CATEGORIES, ESTIMATE_LABEL, PRICE_LEVELS_SOURCE, STYLE_LABELS, STYLE_MAX, STYLE_MIN, type BudgetStyle, type StyleKey, type TripEstimate } from "@trippr/rules";
+import { ESTIMATE_CATEGORIES, ESTIMATE_LABEL, PRICE_LEVELS_SOURCE, STYLE_LABELS, STYLE_MAX, STYLE_MIN, listNames, type BudgetStyle, type StyleKey, type TripEstimate } from "@trippr/rules";
 import { Panel } from "./ui";
 
 export const cad = (n: number) =>
@@ -141,6 +141,12 @@ export function BudgetPanel({
           </p>
         ) : null}
         {estimate.assumedCountries.length ? <p>No published price level for {estimate.assumedCountries.join(", ")}; a nearby figure is used.</p> : null}
+        {estimate.stayAdjustedCities?.length ? (
+          <p data-testid="estimate-city-stays">
+            Stays in {listNames(estimate.stayAdjustedCities.map((code) => view.stops.find((s) => s.city.code === code)?.city.name ?? code))} are priced for the city: hotels there cost
+            more or less than the country&apos;s average.
+          </p>
+        ) : null}
         <p className="text-[11px] text-ink-faint">
           Price levels:{" "}
           <a href={PRICE_LEVELS_SOURCE.url} className="underline" target="_blank" rel="noreferrer">
