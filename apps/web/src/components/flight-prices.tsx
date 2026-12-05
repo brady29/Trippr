@@ -1,8 +1,8 @@
 "use client";
 
 import { SAMPLE_DATA_NOTE, type FlightPriceHistory, type TripFlightItem } from "@trippr/contracts";
-import { dayDate, shortDate, type SignalConfidence, type SignalVerdict } from "@trippr/rules";
-import { cad, useLegFlightPrices, useTripFlightPrices } from "@/lib/flights";
+import { dayDate, nearbyDayText, NEARBY_FARE_DAYS, shortDate, type SignalConfidence, type SignalVerdict } from "@trippr/rules";
+import { cad, nearbyFareDay as nearbyDay, nearbyFareNote, useLegFlightPrices, useTripFlightPrices } from "@/lib/flights";
 import { PriceChart } from "./price-chart";
 import { ErrorNote, Spinner } from "./ui";
 
@@ -36,7 +36,13 @@ function SampleBadge() {
 function Body({ data }: { data: FlightPriceHistory }) {
   const { latest, signal, drop } = data;
   const group = latest?.priceCad != null ? latest.priceCad * data.travellers : null;
-  const label = `Lowest price found for ${data.origin} to ${data.destination} on ${data.departDate ? shortDate(data.departDate) : "the planned date"}, by day`;
+  const planned = data.departDate;
+  const latestNearby = latest?.priceCad != null ? nearbyDay(latest.priceDate, planned) : null;
+  const dropNearby = drop ? nearbyDay(drop.priceDate, planned) : null;
+  const someNearby = data.points.some((p) => nearbyDay(p.priceDate, planned));
+  const label = `Lowest price found for ${data.origin} to ${data.destination} on ${planned ? shortDate(planned) : "the planned date"}${
+    someNearby ? `, or on the cheapest day within ${NEARBY_FARE_DAYS} days of it when that date had no fare` : ""
+  }, by day`;
   return (
     <div className="space-y-2.5">
       {data.sample ? <SampleBadge /> : null}
@@ -50,16 +56,25 @@ function Body({ data }: { data: FlightPriceHistory }) {
               <span className="block text-xs text-ink-faint">
                 {[latest.airline, stopsText(latest.stops), `as of ${shortDate(latest.snapshotDate)}`].filter(Boolean).join(" · ")}
               </span>
+              {latestNearby && planned ? (
+                <span className="mt-1 block rounded-md bg-warn/10 px-2 py-1 text-xs text-ink" data-testid="flight-price-nearby">
+                  {nearbyFareNote({ priceDate: latestNearby, departDate: planned })}
+                </span>
+              ) : null}
             </>
           ) : (
-            <span className="text-ink-soft">No price found for {data.departDate ? dayDate(data.departDate) : "this date"} on {shortDate(latest.snapshotDate)}.</span>
+            <span className="text-ink-soft">
+              No price found for {planned ? dayDate(planned) : "this date"} or the {NEARBY_FARE_DAYS} days either side of it on {shortDate(latest.snapshotDate)}.
+            </span>
           )}
         </p>
       ) : null}
 
       {drop ? (
         <p className="rounded-md bg-ok/10 px-2 py-1 text-xs font-medium text-ok" data-testid="flight-price-drop">
-          Price drop: {cad(drop.priceCad)} is {Math.round(drop.pct)}% below the previous low of {cad(drop.previousLowCad)} ({shortDate(drop.snapshotDate)}).
+          Price drop: {cad(drop.priceCad)}
+          {dropNearby && planned ? ` for ${nearbyDayText(dropNearby, planned)} (no fare was found for ${shortDate(planned)})` : ""} is {Math.round(drop.pct)}% below the
+          previous low of {cad(drop.previousLowCad)} ({shortDate(drop.snapshotDate)}).
         </p>
       ) : null}
 
@@ -70,12 +85,19 @@ function Body({ data }: { data: FlightPriceHistory }) {
             <span className="text-[11px] text-ink-faint">estimate · {CONFIDENCE[signal.confidence]}</span>
           </div>
           <p className="text-xs text-ink-soft">{signal.reason}</p>
+          {someNearby && planned ? (
+            <p className="text-xs text-ink-soft" data-testid="flight-signal-nearby">
+              {latestNearby
+                ? `This advice uses the fare for ${nearbyDayText(latestNearby, planned)}, because no fare was found for ${shortDate(planned)}.`
+                : `On some days no fare was found for ${shortDate(planned)}, so the advice uses the cheapest fare within ${NEARBY_FARE_DAYS} days of it for those days.`}
+            </p>
+          ) : null}
         </div>
       ) : data.status === "past" ? (
         <p className="text-xs text-ink-soft">This flight has left, so there is no advice. The history is kept.</p>
       ) : null}
 
-      <PriceChart points={data.points} label={label} />
+      <PriceChart points={data.points} label={label} plannedDate={planned} />
 
       {latest?.cheapest ? (
         <p className="text-xs text-ink-soft" data-testid="flight-cheapest-day">
@@ -151,7 +173,10 @@ export function FlightNotices({ tripId }: { tripId: string }) {
             <span className="font-mono font-semibold">
               {n.origin} → {n.destination}
             </span>{" "}
-            on {shortDate(n.departDate)} is now {cad(n.drop!.priceCad)}, {Math.round(n.drop!.pct)}% below its previous low of {cad(n.drop!.previousLowCad)}.
+            {nearbyDay(n.drop!.priceDate, n.departDate)
+              ? `is now ${cad(n.drop!.priceCad)} for ${nearbyDayText(n.drop!.priceDate!, n.departDate)} (no fare was found for ${shortDate(n.departDate)}), `
+              : `on ${shortDate(n.departDate)} is now ${cad(n.drop!.priceCad)}, `}
+            {Math.round(n.drop!.pct)}% below its previous low of {cad(n.drop!.previousLowCad)}.
           </li>
         ))}
       </ul>

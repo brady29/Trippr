@@ -14,10 +14,16 @@ export const SAMPLE_DATA_NOTE = "Sample data for the demo, not real prices.";
 export interface FlightPricePoint {
   /** The day the snapshot was taken, YYYY-MM-DD. */
   snapshotDate: string;
-  /** Lowest price for the planned departure date, per person, CAD. */
+  /**
+   * Lowest price for the planned departure date, per person, CAD. When the
+   * planned date had no fare that day, the cheapest within three days of it
+   * (and `priceDate` says which day).
+   */
   priceCad: number;
   airline: string | null;
   stops: number | null;
+  /** The departure day the price is for, when it is not the planned date. Null or absent: the planned date. */
+  priceDate?: string | null;
 }
 
 export interface FlightWindowDay {
@@ -29,10 +35,12 @@ export interface FlightWindowDay {
 
 export interface FlightLatest {
   snapshotDate: string;
-  /** Null when the provider had no price for the planned date that day (the window may still have some). */
+  /** Null when the provider had no price for the planned date or any day within three days of it. */
   priceCad: number | null;
   airline: string | null;
   stops: number | null;
+  /** The departure day the price is for, when it is not the planned date. Null or absent: the planned date. */
+  priceDate?: string | null;
   /** The planned date and the days around it, as of the latest snapshot. */
   window: FlightWindowDay[];
   cheapest: CheapestDay | null;
@@ -44,6 +52,8 @@ export interface FlightDrop {
   previousLowCad: number;
   priceCad: number;
   snapshotDate: string;
+  /** The departure day the price is for, when it is not the planned date. Null or absent: the planned date. */
+  priceDate?: string | null;
 }
 
 export type FlightPricesStatus =
@@ -84,6 +94,8 @@ export interface TripFlightItem {
   destination: string;
   departDate: string;
   latestCad: number | null;
+  /** The departure day `latestCad` is for, when it is not the planned date. Null or absent: the planned date. */
+  priceDate?: string | null;
   asOf: string | null;
   verdict: SignalVerdict | null;
   drop: FlightDrop | null;

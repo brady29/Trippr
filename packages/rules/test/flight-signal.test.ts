@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bookingSignal, cheapestDay, priceDrop, priceTrend, windowDates } from "../src";
+import { bookingSignal, cheapestDay, nearbyDayText, priceDrop, priceTrend, trackedFare, windowDates } from "../src";
 
 /** n prices that wander between 900 and 1100, then the current price. */
 const history = (n: number, current: number) => [...Array.from({ length: n }, (_, i) => 900 + ((i * 37) % 21) * 10), current];
@@ -226,5 +226,58 @@ describe("windowDates and cheapestDay", () => {
     expect(cheapestDay([{ date: "2027-05-11", priceCad: 900 }], "2027-05-12")).toMatchObject({ savingCad: null, isPlanned: false });
     expect(cheapestDay([{ date: "2027-05-11", priceCad: null }], "2027-05-12")).toBeNull();
     expect(cheapestDay([], "2027-05-12")).toBeNull();
+  });
+});
+
+describe("trackedFare: the planned date's fare, or the cheapest nearby day's", () => {
+  const day = (date: string, priceCad: number | null, airline: string | null = "XX") => ({ date, priceCad, airline, stops: 0 });
+  const planned = "2027-05-14";
+
+  it("uses the planned date's fare when it has one, even if a nearby day is cheaper", () => {
+    expect(trackedFare([day("2027-05-13", 300), day(planned, 392), day("2027-05-15", 350)], planned)).toEqual({
+      date: planned,
+      priceCad: 392,
+      airline: "XX",
+      stops: 0,
+      isPlanned: true,
+    });
+  });
+
+  it("falls back to the cheapest fare within three days when the planned date has none", () => {
+    const window = [day("2027-05-11", 420), day("2027-05-12", 401), day("2027-05-13", 392, "CA"), day(planned, null), day("2027-05-15", 386, "CA"), day("2027-05-16", 399), day("2027-05-17", 388)];
+    expect(trackedFare(window, planned)).toEqual({ date: "2027-05-15", priceCad: 386, airline: "CA", stops: 0, isPlanned: false });
+  });
+
+  it("gives a tie to the day nearest the planned date, then to the earlier one", () => {
+    expect(trackedFare([day("2027-05-11", 380), day("2027-05-13", 380), day(planned, null), day("2027-05-16", 380)], planned)).toMatchObject({ date: "2027-05-13" });
+    expect(trackedFare([day("2027-05-13", 380), day(planned, null), day("2027-05-15", 380)], planned)).toMatchObject({ date: "2027-05-13" });
+    expect(trackedFare([day("2027-05-15", 380), day("2027-05-13", 380)], planned)).toMatchObject({ date: "2027-05-13" });
+  });
+
+  it("ignores fares more than three days away, and takes a narrower limit", () => {
+    expect(trackedFare([day("2027-05-10", 200), day("2027-05-18", 210)], planned)).toBeNull();
+    expect(trackedFare([day("2027-05-10", 200), day("2027-05-17", 450)], planned)).toMatchObject({ date: "2027-05-17", priceCad: 450, isPlanned: false });
+    expect(trackedFare([day("2027-05-12", 200), day("2027-05-15", 450)], planned, 1)).toMatchObject({ date: "2027-05-15" });
+    expect(trackedFare([day("2027-05-13", 200)], planned, 0)).toBeNull();
+  });
+
+  it("is null with no fares at all, and skips empty and zero prices", () => {
+    expect(trackedFare([], planned)).toBeNull();
+    expect(trackedFare([day("2027-05-13", null), day(planned, null)], planned)).toBeNull();
+    expect(trackedFare([day(planned, 0), day("2027-05-15", 410)], planned)).toMatchObject({ date: "2027-05-15", isPlanned: false });
+  });
+
+  it("copes with a window that has no airline or stops", () => {
+    expect(trackedFare([{ date: "2027-05-13", priceCad: 300 }], planned)).toEqual({ date: "2027-05-13", priceCad: 300, airline: null, stops: null, isPlanned: false });
+  });
+});
+
+describe("nearbyDayText", () => {
+  it("says which day a fare is for, against the planned date", () => {
+    expect(nearbyDayText("2027-05-13", "2027-05-14")).toBe("May 13, the day before your planned date");
+    expect(nearbyDayText("2027-05-15", "2027-05-14")).toBe("May 15, the day after your planned date");
+    expect(nearbyDayText("2027-05-11", "2027-05-14")).toBe("May 11, 3 days before your planned date");
+    expect(nearbyDayText("2027-06-01", "2027-05-30")).toBe("Jun 1, 2 days after your planned date");
+    expect(nearbyDayText("2027-05-14", "2027-05-14")).toBe("May 14, your planned date");
   });
 });

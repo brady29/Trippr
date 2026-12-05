@@ -45,6 +45,18 @@ describe("buildReminders", () => {
     const drop = { legId: "l1", cityName: "Beijing", departDate: "2027-05-08", pct: 18.4, priceCad: 412, previousLowCad: 503, snapshotDate: "2027-02-01" };
     const [r] = buildReminders({ today: "2027-02-01", startDate: "2027-05-01", endDate: null, nextToBook: [], priceDrops: [drop, { ...drop, legId: "old", departDate: "2027-01-01" }] });
     expect(r).toMatchObject({ kind: "price", key: "price:l1:2027-02-01", title: "The fare to Beijing fell 18%" });
+    expect(r!.lines).toEqual(["About $412 for May 8, down from a low of $503. Cached fares are estimates; check before booking."]);
+  });
+
+  it("says which day a fare drop is for when the planned date had no fare", () => {
+    const drop = { legId: "l1", cityName: "Beijing", departDate: "2027-05-14", pct: 18.4, priceCad: 386, previousLowCad: 473, snapshotDate: "2027-02-01" };
+    const line = (priceDate: string | null) =>
+      buildReminders({ today: "2027-02-01", startDate: "2027-05-01", endDate: null, nextToBook: [], priceDrops: [{ ...drop, priceDate }] })[0]!.lines[0];
+    expect(line("2027-05-13")).toBe(
+      "About $386 for May 13, the day before your planned date, down from a low of $473. No fare was found for May 14. Cached fares are estimates; check before booking.",
+    );
+    expect(line(null)).toBe("About $386 for May 14, down from a low of $473. Cached fares are estimates; check before booking.");
+    expect(line("2027-05-14")).toBe("About $386 for May 14, down from a low of $473. Cached fares are estimates; check before booking.");
   });
 
   it("asks people to settle up after the trip, a few times, then stops", () => {
