@@ -2,28 +2,87 @@
 
 import type { MediaItem } from "@trippr/contracts";
 import { useEffect, useRef, useState } from "react";
+import { listenMessages, playMessages, playerSrc, readClipState, soundMessage, type ClipState } from "@/lib/clip-player";
 import { creditLine } from "@/lib/media";
+
+/** How long a loaded player gets to start by itself before the card lets a tap through to it. */
+const STUCK_AFTER_MS = 3000;
+/** When to ask the player again to play, after it loads. */
+const PLAY_RETRIES_MS = [0, 500, 1500];
 
 /**
  * The photo or clip filling a swipe card. Photos cover the card; a Commons
  * clip plays muted and looping; a clip the group shared plays in the
  * platform's own player, only while it's the card on top (so the cards
- * underneath don't load players). Pointer events go to the card, so swiping
- * works over a video too.
+ * underneath don't load players).
+ *
+ * A playing clip takes no pointer events, so swiping works over it. A clip
+ * starts by itself, muted: the address asks for it and the player is asked
+ * again once it loads. Where the phone still refuses (low power mode, a
+ * browser inside another app), the player says it isn't playing, and the
+ * middle of the card then lets a tap through to the player's own play button.
+ * Instagram's player never starts by itself, so it is like that from the start.
  */
 export function SwipeMedia({ items, index, active, onBroken }: { items: MediaItem[]; index: number; active: boolean; onBroken: (i: number) => void }) {
   const item = items[index];
   const [playing, setPlaying] = useState(false);
   const [sound, setSound] = useState(false);
+  /** loading: not known yet. playing: the player said so. stuck: loaded but not playing, so a tap goes to the player. */
+  const [clip, setClip] = useState<"loading" | "playing" | "stuck">("loading");
+  const [loaded, setLoaded] = useState(false);
   const frame = useRef<HTMLIFrameElement>(null);
+  const provider = item?.kind === "embed" ? item.provider : null;
   // A player only starts a moment after its card reaches the top, so a fast swiper doesn't load one per card.
   useEffect(() => {
     setPlaying(false);
     setSound(false);
+    setClip("loading");
+    setLoaded(false);
     if (!active || item?.kind !== "embed") return;
     const t = setTimeout(() => setPlaying(true), 600);
     return () => clearTimeout(t);
   }, [active, item]);
+
+  // Once the player has loaded: ask it to report its state and to play, and hear what it says.
+  useEffect(() => {
+    if (!loaded || !provider) return;
+    if (provider === "instagram") {
+      setClip("stuck");
+      return;
+    }
+    const send = (messages: unknown[]) => {
+      const win = frame.current?.contentWindow;
+      if (win) for (const m of messages) win.postMessage(m, "*");
+    };
+    let state: ClipState | null = null;
+    let late = false;
+    // Only a clip that never played can be stuck, and only once the player has answered and said it isn't playing:
+    // a player that says nothing is left as it was, and one that is buffering is on its way.
+    const check = () => {
+      if (state === "playing") setClip("playing");
+      else if (late && state === "waiting") setClip((c) => (c === "loading" ? "stuck" : c));
+    };
+    const onMessage = (e: MessageEvent) => {
+      if (!frame.current || e.source !== frame.current.contentWindow) return;
+      const next = readClipState(provider, e.data);
+      if (!next) return;
+      state = next;
+      check();
+    };
+    window.addEventListener("message", onMessage);
+    send(listenMessages(provider));
+    const timers = PLAY_RETRIES_MS.map((ms) => setTimeout(() => state !== "playing" && send(playMessages(provider)), ms));
+    timers.push(
+      setTimeout(() => {
+        late = true;
+        check();
+      }, STUCK_AFTER_MS),
+    );
+    return () => {
+      window.removeEventListener("message", onMessage);
+      for (const t of timers) clearTimeout(t);
+    };
+  }, [loaded, provider]);
   if (!item) return null;
 
   /** Clips start muted (browsers only autoplay muted video); this asks the platform's player to turn sound on or off. */
@@ -31,10 +90,11 @@ export function SwipeMedia({ items, index, active, onBroken }: { items: MediaIte
     const win = frame.current?.contentWindow;
     if (!win || item.kind !== "embed") return;
     const on = !sound;
-    if (item.provider === "youtube") win.postMessage(JSON.stringify({ event: "command", func: on ? "unMute" : "mute", args: [] }), "*");
-    if (item.provider === "tiktok") win.postMessage({ type: on ? "unMute" : "mute", "x-tiktok-player": true }, "*");
+    const message = soundMessage(item.provider, on);
+    if (message) win.postMessage(message, "*");
     setSound(on);
   };
+  const stuck = clip === "stuck";
 
   return (
     <div className="absolute inset-0 bg-board" data-testid="swipe-media" data-kind={item.kind}>
@@ -68,14 +128,25 @@ export function SwipeMedia({ items, index, active, onBroken }: { items: MediaIte
           {active && playing ? (
             <iframe
               ref={frame}
-              src={item.embedUrl}
+              src={playerSrc(item.provider, item.embedUrl, window.location.origin)}
               title={`Clip from ${item.credit.source}`}
-              className="pointer-events-none absolute inset-0 h-full w-full border-0"
+              className={`absolute inset-0 h-full w-full border-0 ${stuck ? "" : "pointer-events-none"}`}
               allow="autoplay; encrypted-media; picture-in-picture"
               referrerPolicy="strict-origin-when-cross-origin"
-              loading="lazy"
+              onLoad={() => setLoaded(true)}
               data-testid="swipe-embed"
+              data-clip={clip}
             />
+          ) : null}
+          {active && playing && stuck ? (
+            <>
+              {/* The sides of the card still step through the photos and start a swipe; the middle belongs to the player. */}
+              <div className="absolute inset-y-0 left-0 z-[5] w-1/4" aria-hidden />
+              <div className="absolute inset-y-0 right-0 z-[5] w-1/4" aria-hidden />
+              <span className="pointer-events-none absolute left-1/2 top-[62%] z-[5] -translate-x-1/2 whitespace-nowrap rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white" data-testid="clip-tap-hint">
+                Tap the video to play it
+              </span>
+            </>
           ) : null}
           {active && playing && item.provider !== "instagram" ? (
             <button
