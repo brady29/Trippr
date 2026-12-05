@@ -120,7 +120,7 @@ test("photos fill the card, and a swipe up or down moves through them without vo
   await page.keyboard.press("ArrowUp");
   await expect(img).toHaveAttribute("src", "/icons/icon-192.png");
   // None of that was a vote, and neither is a swipe up or down however long.
-  await dragCard(page, [0.5, 0.9], [0.5, 0.05]);
+  await dragCard(page, [0.5, 0.82], [0.5, 0.05]);
   expect(await page.getByTestId("swipe-status").innerText()).toBe(status);
   await expect.poll(() => title(page)).toBe("Photo place");
 
@@ -205,6 +205,52 @@ test("a tap on a clip that won't play when asked lets the next tap through to th
   await page.mouse.click(box.x + box.width / 2, box.y + box.height * 0.2);
   await expect(embed).toHaveAttribute("data-clip", "stuck", { timeout: 2000 });
   // While it waits, swiping from outside the window still works.
-  await dragCard(page, [0.5, 0.9], [0.5, 0.5]);
+  await dragCard(page, [0.5, 0.82], [0.5, 0.42]);
   await expect(card.getByTestId("swipe-media")).toHaveAttribute("data-kind", "image");
+});
+
+test("on a phone the card fills the screen, and a finger swiping up or down changes the photo instead of scrolling the page @phone", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "Touch only");
+  await page.goto(`/trips/${tripId}/swipe`);
+  await expect(page.getByTestId("swipe-card")).toBeVisible();
+  await skipTo(page, "Photo place");
+  const card = page.getByTestId("swipe-card");
+  const img = card.locator('[data-testid="media-slide"][data-current] img');
+  await expect(img).toHaveAttribute("src", "/icons/icon-512.png");
+
+  // Full screen: the card is the size of the screen, over the menu, and the page behind it cannot scroll.
+  const screen = await page.evaluate(() => ({ w: window.innerWidth, h: window.innerHeight }));
+  const box = (await card.boundingBox())!;
+  expect(Math.round(box.x)).toBe(0);
+  expect(Math.round(box.y)).toBe(0);
+  expect(Math.round(box.width)).toBe(screen.w);
+  expect(Math.round(box.height)).toBe(screen.h);
+  const page0 = () => page.evaluate(() => ({ y: window.scrollY, x: window.scrollX, lock: getComputedStyle(document.documentElement).overflowY, top: window.visualViewport?.offsetTop ?? 0 }));
+  expect(await page0()).toEqual({ y: 0, x: 0, lock: "hidden", top: 0 });
+
+  // A finger, not a mouse: this is what a phone sends. The browser must leave every move to the card.
+  const cdp = await page.context().newCDPSession(page);
+  const x = box.width / 2;
+  const touch = (type: "touchStart" | "touchMove" | "touchEnd", y = 0) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y, id: 1 }] });
+  const finger = async (from: number, to: number) => {
+    await touch("touchStart", box.height * from);
+    const step = (to - from) / 10;
+    for (let i = 1; i <= 10; i++) await touch("touchMove", box.height * (from + step * i));
+    await touch("touchEnd");
+  };
+  await finger(0.7, 0.3);
+  await expect(img).toHaveAttribute("src", "/icons/icon-192.png");
+  expect(await page0()).toEqual({ y: 0, x: 0, lock: "hidden", top: 0 });
+  await finger(0.3, 0.7);
+  await expect(img).toHaveAttribute("src", "/icons/icon-512.png");
+  // Pulling down on the first photo goes nowhere, and still moves nothing behind it.
+  await finger(0.3, 0.8);
+  await expect(img).toHaveAttribute("src", "/icons/icon-512.png");
+  expect(await page0()).toEqual({ y: 0, x: 0, lock: "hidden", top: 0 });
+  await expect.poll(() => title(page)).toBe("Photo place");
+
+  // Leaving puts the page back as it was: other pages scroll again.
+  await page.getByTestId("taste-close").click();
+  await expect(page).toHaveURL(new RegExp(`/trips/${tripId}$`));
+  await expect.poll(() => page.evaluate(() => document.documentElement.style.overflow)).toBe("");
 });

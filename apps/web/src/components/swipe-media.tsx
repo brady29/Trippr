@@ -13,6 +13,27 @@ const PLAY_RETRIES_MS = [0, 500, 1500];
 const TAP_WAIT_MS = 900;
 
 /**
+ * A photo filling the screen without losing most of it. A tall photo covers the card. A wide or square one would be
+ * cut down to a narrow strip on a phone, so it is shown whole, over a blurred copy of itself that fills the rest.
+ */
+function Photo({ src, width, height, onError }: { src: string; width?: number | null; height?: number | null; onError?: () => void }) {
+  const tall = Boolean(width && height && width / height < 0.8);
+  return (
+    <>
+      {tall ? null : <div className="absolute inset-0 scale-125 bg-cover bg-center blur-2xl brightness-[0.6]" style={{ backgroundImage: `url(${JSON.stringify(src)})` }} aria-hidden />}
+      <img
+        src={src}
+        alt=""
+        draggable={false}
+        className={`relative h-full w-full select-none ${tall ? "object-cover" : "object-contain"}`}
+        referrerPolicy="no-referrer"
+        onError={onError}
+      />
+    </>
+  );
+}
+
+/**
  * One photo or clip, filling the card. Photos cover it; a Commons clip plays
  * muted and looping; a clip the group shared plays in the platform's own
  * player, only while it is the one showing on the top card (so the others
@@ -23,8 +44,8 @@ const TAP_WAIT_MS = 900;
  * pause or play. A clip starts by itself, muted: the address asks for it and
  * the player is asked again once it loads. Where the phone still refuses (low
  * power mode, a browser inside another app), the player says it isn't
- * playing, and a window in the middle of the card then lets a tap through to
- * the player's own play button. Instagram's player never starts by itself and
+ * playing, and a small window in the middle of the card then lets a tap
+ * through to the player's own play button. Instagram's player never starts by itself and
  * can't be told to, so it is like that from the start.
  */
 function MediaSlide({ item, active, tap, onBroken }: { item: MediaItem; active: boolean; tap: number; onBroken: () => void }) {
@@ -140,7 +161,7 @@ function MediaSlide({ item, active, tap, onBroken }: { item: MediaItem; active: 
   const stuck = clip === "stuck";
 
   if (item.kind === "image") {
-    return <img src={item.url} alt="" draggable={false} className="h-full w-full select-none object-cover" referrerPolicy="no-referrer" onError={onBroken} />;
+    return <Photo src={item.url} width={item.width} height={item.height} onError={onBroken} />;
   }
   if (item.kind === "video") {
     return active ? (
@@ -149,7 +170,7 @@ function MediaSlide({ item, active, tap, onBroken }: { item: MediaItem; active: 
           ref={video}
           src={item.url}
           poster={item.poster ?? undefined}
-          className="h-full w-full object-cover"
+          className="h-full w-full object-contain"
           muted
           autoPlay
           loop
@@ -160,13 +181,13 @@ function MediaSlide({ item, active, tap, onBroken }: { item: MediaItem; active: 
         {wanted ? null : <PlayMark />}
       </>
     ) : item.poster ? (
-      <img src={item.poster} alt="" draggable={false} className="h-full w-full object-cover" referrerPolicy="no-referrer" />
+      <Photo src={item.poster} />
     ) : null;
   }
   return (
     <>
       {item.poster ? (
-        <img src={item.poster} alt="" draggable={false} className="h-full w-full object-cover" referrerPolicy="no-referrer" onError={() => undefined} />
+        <Photo src={item.poster} />
       ) : (
         <div className="grid h-full w-full place-items-center bg-board text-amber-soft/70">
           <span className="font-mono text-xs uppercase tracking-[0.2em]">{item.provider}</span>
@@ -188,13 +209,13 @@ function MediaSlide({ item, active, tap, onBroken }: { item: MediaItem; active: 
       ) : null}
       {active && playing && stuck ? (
         <>
-          {/* Only a window in the middle, over the player's play button, belongs to the player. Everything around it
-              is still the card: swipes start there, and a drag there can't scroll the page. */}
-          <div className="absolute inset-x-0 top-0 z-[5] h-[36%]" aria-hidden />
-          <div className="absolute inset-x-0 bottom-0 z-[5] h-[36%]" aria-hidden />
-          <div className="absolute left-0 top-[36%] z-[5] h-[28%] w-[30%]" aria-hidden />
-          <div className="absolute right-0 top-[36%] z-[5] h-[28%] w-[30%]" aria-hidden />
-          <span className="pointer-events-none absolute left-1/2 top-[66%] z-[5] -translate-x-1/2 whitespace-nowrap rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white" data-testid="clip-tap-hint">
+          {/* Only a small window in the middle, over the player's play button, belongs to the player. Everything
+              around it is still the card, so a swipe that starts almost anywhere on the clip still works. */}
+          <div className="absolute inset-x-0 top-0 z-[5] h-[calc(50%-3.5rem)]" aria-hidden />
+          <div className="absolute inset-x-0 bottom-0 z-[5] h-[calc(50%-3.5rem)]" aria-hidden />
+          <div className="absolute left-0 top-[calc(50%-3.5rem)] z-[5] h-28 w-[calc(50%-3.5rem)]" aria-hidden />
+          <div className="absolute right-0 top-[calc(50%-3.5rem)] z-[5] h-28 w-[calc(50%-3.5rem)]" aria-hidden />
+          <span className="pointer-events-none absolute left-1/2 top-[calc(50%+4.25rem)] z-[5] -translate-x-1/2 whitespace-nowrap rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white" data-testid="clip-tap-hint">
             Tap the video to play it
           </span>
         </>
@@ -209,7 +230,7 @@ function MediaSlide({ item, active, tap, onBroken }: { item: MediaItem; active: 
           }}
           aria-label={sound ? "Turn sound off" : "Turn sound on"}
           aria-pressed={sound}
-          className="absolute right-3 top-14 z-20 grid h-9 w-9 place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm hover:bg-black/70"
+          className="absolute right-3 top-24 z-20 grid h-9 w-9 place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm hover:bg-black/70"
           data-testid="clip-sound"
         >
           <span aria-hidden>{sound ? "🔊" : "🔇"}</span>
@@ -262,7 +283,7 @@ export function SwipeMedia({
         Math.abs(i - index) > 1 ? null : (
           <div
             key={item.kind === "embed" ? item.embedUrl : item.url}
-            className="absolute inset-0"
+            className="absolute inset-0 overflow-hidden"
             style={{ transform: `translateY(calc(${(i - index) * 100}% + ${dragY}px))`, transition: dragging ? "none" : "transform 260ms cubic-bezier(0.2, 0.7, 0.3, 1)" }}
             data-testid="media-slide"
             data-current={i === index ? "" : undefined}
