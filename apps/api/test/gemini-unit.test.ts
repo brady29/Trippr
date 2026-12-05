@@ -19,7 +19,8 @@ import {
 } from "../src/services/gemini/client";
 import { createGeminiLookup } from "../src/services/inbox/lookup";
 import { createGeminiReader, type ReaderContext } from "../src/services/inbox/reader";
-import { createGeminiPlannerModel } from "../src/services/setup/gemini-planner";
+import { cloudSeverity } from "../src/log-severity";
+import { createGeminiPlannerModel, type PlannerRound } from "../src/services/setup/gemini-planner";
 
 type Reply = Partial<GenerateContentResponse> | Error;
 
@@ -152,6 +153,31 @@ describe("trip setup model", () => {
       },
     });
     expect(turn.places).toEqual([{ title: "Kuromon Ichiba Market", uri: "https://maps.google.com/?cid=1", placeId: "places/x" }]);
+    // a plan takes several rounds, so each one thinks lightly unless the settings say otherwise
+    expect(sent[0]!.config).toMatchObject({ thinkingConfig: { thinkingLevel: "LOW" } });
+  });
+
+  it("reports each round for the logs, and thinks as hard as the settings ask", async () => {
+    const call = { functionCall: { id: "c1", name: "search_places", args: { query: "Kyoto" } }, thoughtSignature: "c2ln" };
+    const { gemini, sent } = stub([answer("", { content: { role: "model", parts: [call] }, finishReason: "STOP" })]);
+    const rounds: PlannerRound[] = [];
+    const model = createGeminiPlannerModel(gemini, { model: "gemini-test", thinking: "medium", onRound: (r) => rounds.push(r) });
+    await model.turn(
+      { system: "plan", functions: [{ name: "search_places" }], grounding: [], contents: [{ role: "user", parts: [{ text: "quiz" }] }], toolMode: "AUTO", outputSchema: { type: "object" } },
+      new AbortController().signal,
+    );
+    expect(sent[0]!.config).toMatchObject({ thinkingConfig: { thinkingLevel: "MEDIUM" } });
+    expect(rounds).toHaveLength(1);
+    expect(rounds[0]).toMatchObject({ model: "gemini-test", functionCalls: ["search_places"], finishReason: "STOP", mapsPlaces: 0 });
+    expect(rounds[0]!.ms).toBeGreaterThanOrEqual(0);
+  });
+});
+
+describe("log levels", () => {
+  it("gives every log line a severity Cloud Logging understands", () => {
+    expect(cloudSeverity("warn", 40)).toEqual({ level: 40, severity: "WARNING" });
+    expect(cloudSeverity("info", 30)).toEqual({ level: 30, severity: "INFO" });
+    expect(cloudSeverity("error", 50)).toEqual({ level: 50, severity: "ERROR" });
   });
 });
 

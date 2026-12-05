@@ -100,8 +100,13 @@ const envSchema = z.object({
    */
   PLANNER_PROVIDER: optional(z.enum(["gemini", "rules"])),
   PLANNER_MODEL: text("gemini-4-neon"),
+  /**
+   * How hard the planner thinks on each round. A plan takes several rounds of lookups, so the model's full default
+   * depth on every round can run past the time limit; low keeps a plan to about a minute.
+   */
+  PLANNER_THINKING: z.preprocess((v) => (v === "" ? undefined : v), z.enum(["minimal", "low", "medium", "high"]).default("low")),
   /** How long the planner may take before the rules take over, in milliseconds. */
-  PLANNER_TIMEOUT_MS: z.coerce.number().int().min(5_000).default(150_000),
+  PLANNER_TIMEOUT_MS: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(5_000).default(240_000)),
   /** Questions each member can ask per day (UTC), across trips. */
   ASSISTANT_DAILY_LIMIT: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(0).default(30)),
 

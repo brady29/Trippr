@@ -130,7 +130,7 @@ export function createTripSetup(deps: TripSetupDeps) {
       let plan: Plan;
       const onProgress = (detail: string) => step("route", "working", detail);
       try {
-        plan = await withTimeout(deps.plannerTimeoutMs ?? 150_000, (signal) => planner.plan(input, tools, onProgress, signal));
+        plan = await withTimeout(deps.plannerTimeoutMs ?? 240_000, (signal) => planner.plan(input, tools, onProgress, signal));
       } catch (error) {
         if (planner === deps.rules) throw error;
         fellBack = error instanceof Error ? error.message : String(error);

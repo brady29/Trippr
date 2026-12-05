@@ -1,6 +1,6 @@
-import { FunctionCallingConfigMode, type Content, type FunctionCall, type FunctionDeclaration, type GenerateContentConfig, type GroundingChunk, type Part, type Tool } from "@google/genai";
+import { FunctionCallingConfigMode, ThinkingLevel, type Content, type FunctionCall, type FunctionDeclaration, type GenerateContentConfig, type GroundingChunk, type Part, type Tool } from "@google/genai";
 import { INTEREST_LABEL, PACE_LABEL, STYLE_LABELS, safeWebUrl } from "@trippr/rules";
-import { BUILT_IN_WITH_FUNCTIONS, MAPS_GROUNDING, SCHEMA_WITH_TOOLS, blocked, createDowngrades, modelTurn, parseJsonText, textOf, type Gemini } from "../gemini/client";
+import { BUILT_IN_WITH_FUNCTIONS, MAPS_GROUNDING, SCHEMA_WITH_TOOLS, THINKING_LEVEL, blocked, createDowngrades, modelTurn, parseJsonText, textOf, type Gemini } from "../gemini/client";
 import { planSchema, type Plan, type Planner, type PlannerInput, type PlannerTools } from "./types";
 
 /**
@@ -55,9 +55,38 @@ export function mapsPlaces(chunks: readonly GroundingChunk[] | undefined): MapsP
   return out;
 }
 
+/** One model request, for the logs: how long it took and what it asked for. */
+export interface PlannerRound {
+  model: string;
+  ms: number;
+  functionCalls: string[];
+  finishReason: string | null;
+  promptTokens: number | null;
+  thoughtTokens: number | null;
+  outputTokens: number | null;
+  mapsPlaces: number;
+}
+
+export interface PlannerModelOptions {
+  model: string;
+  /** How hard the model thinks on each round (default low). */
+  thinking?: "minimal" | "low" | "medium" | "high";
+  /** A request feature the model turned down; the planner goes on without it. */
+  log?: (feature: string, error: unknown) => void;
+  /** Called after every model request. */
+  onRound?: (round: PlannerRound) => void;
+}
+
+const THINKING: Record<NonNullable<PlannerModelOptions["thinking"]>, ThinkingLevel> = {
+  minimal: ThinkingLevel.MINIMAL,
+  low: ThinkingLevel.LOW,
+  medium: ThinkingLevel.MEDIUM,
+  high: ThinkingLevel.HIGH,
+};
+
 /** Gemini on Vertex AI (or the Gemini Developer API in local development). */
-export function createGeminiPlannerModel(gemini: Gemini, options: { model: string; log?: (feature: string, error: unknown) => void }): PlannerModel {
-  const downgrades = createDowngrades([MAPS_GROUNDING, BUILT_IN_WITH_FUNCTIONS, SCHEMA_WITH_TOOLS], options.log);
+export function createGeminiPlannerModel(gemini: Gemini, options: PlannerModelOptions): PlannerModel {
+  const downgrades = createDowngrades([MAPS_GROUNDING, BUILT_IN_WITH_FUNCTIONS, SCHEMA_WITH_TOOLS, THINKING_LEVEL], options.log);
   return {
     name: options.model,
     async turn(request, signal) {
@@ -68,15 +97,26 @@ export function createGeminiPlannerModel(gemini: Gemini, options: { model: strin
         responseMimeType: "application/json",
         responseJsonSchema: request.outputSchema,
         maxOutputTokens: 16000,
+        thinkingConfig: { thinkingLevel: THINKING[options.thinking ?? "low"] },
         abortSignal: signal,
       };
+      const started = Date.now();
       const response = await downgrades.send(config, (c) => gemini.client.models.generateContent({ model: options.model, contents: request.contents, config: c }));
       const candidate = response.candidates?.[0];
-      return {
-        parts: candidate?.content?.parts ?? [],
-        finishReason: candidate?.finishReason,
-        places: mapsPlaces(candidate?.groundingMetadata?.groundingChunks),
-      };
+      const parts = candidate?.content?.parts ?? [];
+      const places = mapsPlaces(candidate?.groundingMetadata?.groundingChunks);
+      const usage = response.usageMetadata;
+      options.onRound?.({
+        model: options.model,
+        ms: Date.now() - started,
+        functionCalls: parts.flatMap((p) => (p.functionCall?.name ? [p.functionCall.name] : [])),
+        finishReason: candidate?.finishReason ?? null,
+        promptTokens: usage?.promptTokenCount ?? null,
+        thoughtTokens: usage?.thoughtsTokenCount ?? null,
+        outputTokens: usage?.candidatesTokenCount ?? null,
+        mapsPlaces: places.length,
+      });
+      return { parts, finishReason: candidate?.finishReason, places };
     },
   };
 }
