@@ -137,7 +137,7 @@ export function BoardStat({ label, value }: { label: string; value: ReactNode })
   );
 }
 
-function SignInPanel() {
+function SignInPanel({ compact = false }: { compact?: boolean }) {
   const { config, clerkEnabled, signInDev, signInDemo } = useAuth();
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
@@ -155,58 +155,58 @@ function SignInPanel() {
     }
   };
 
-  return (
-    <Welcome>
-      <div className="ticket overflow-hidden shadow-[0_24px_60px_-28px_rgb(0_0_0/0.6)]">
-        <div className="flex items-center justify-between border-b-2 border-dashed border-line px-6 py-3">
-          <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-ink-soft">Boarding pass</span>
-          <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-ink-faint">Gate · Sign in</span>
-        </div>
-        <div className="space-y-4 px-6 py-5">
-          {clerkEnabled ? (
-            <ClerkSignIn>
-              <Button variant="primary" className="w-full">
+  const card = (
+    <div className="ticket overflow-hidden shadow-[0_24px_60px_-28px_rgb(0_0_0/0.6)]">
+      <div className="flex items-center justify-between border-b-2 border-dashed border-line px-6 py-3">
+        <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-ink-soft">Boarding pass</span>
+        <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-ink-faint">Gate · Sign in</span>
+      </div>
+      <div className="space-y-4 px-6 py-5">
+        {clerkEnabled ? (
+          <ClerkSignIn>
+            <Button variant="primary" className="w-full">
+              Sign in
+            </Button>
+          </ClerkSignIn>
+        ) : null}
+        {config?.devLogin ? (
+          <form
+            className="space-y-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (name.trim()) void run(() => signInDev(name.trim()));
+            }}
+          >
+            <label htmlFor="dev-name" className="block text-xs font-medium uppercase tracking-wide text-ink-soft">
+              Your name (local sign-in)
+            </label>
+            <div className="flex gap-2">
+              <Input id="dev-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Brady" autoComplete="name" />
+              <Button type="submit" variant="primary" disabled={busy || !name.trim()}>
                 Sign in
               </Button>
-            </ClerkSignIn>
-          ) : null}
-          {config?.devLogin ? (
-            <form
-              className="space-y-2"
-              onSubmit={(e) => {
-                e.preventDefault();
-                if (name.trim()) void run(() => signInDev(name.trim()));
-              }}
-            >
-              <label htmlFor="dev-name" className="block text-xs font-medium uppercase tracking-wide text-ink-soft">
-                Your name (local sign-in)
-              </label>
-              <div className="flex gap-2">
-                <Input id="dev-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Brady" autoComplete="name" />
-                <Button type="submit" variant="primary" disabled={busy || !name.trim()}>
-                  Sign in
-                </Button>
-              </div>
-            </form>
-          ) : null}
-          {config?.demo ? (
-            <Button className="w-full" disabled={busy} onClick={() => void run(signInDemo)}>
-              Look around the demo (read-only)
-            </Button>
-          ) : null}
-          {config && !config.devLogin && !config.demo && !clerkEnabled ? (
-            <p className="text-sm text-ink-soft">Sign-in is not configured on this deployment.</p>
-          ) : null}
-          {!config ? <Spinner label="Connecting to the API" /> : null}
-          {error ? <p className="text-sm text-err">{error}</p> : null}
-        </div>
+            </div>
+          </form>
+        ) : null}
+        {config?.demo && !compact ? (
+          <Button className="w-full" disabled={busy} onClick={() => void run(signInDemo)}>
+            Look around the demo (read-only)
+          </Button>
+        ) : null}
+        {config && !config.devLogin && !config.demo && !clerkEnabled ? (
+          <p className="text-sm text-ink-soft">Sign-in is not configured on this deployment.</p>
+        ) : null}
+        {!config ? <Spinner label="Connecting to the API" /> : null}
+        {error ? <p className="text-sm text-err">{error}</p> : null}
       </div>
-    </Welcome>
+    </div>
   );
+  // On a page that already says what it is (an invite), just the sign-in card; elsewhere the full welcome.
+  return compact ? card : <Welcome>{card}</Welcome>;
 }
 
-/** Renders children only when signed in; otherwise the sign-in panel. */
-export function RequireAuth({ children }: { children: ReactNode }) {
+/** Renders children only when signed in; otherwise the sign-in panel (just the card with `compact`). */
+export function RequireAuth({ children, compact = false }: { children: ReactNode; compact?: boolean }) {
   const { status } = useAuth();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
@@ -217,6 +217,6 @@ export function RequireAuth({ children }: { children: ReactNode }) {
       </div>
     );
   }
-  if (status === "signedOut") return <SignInPanel />;
+  if (status === "signedOut") return <SignInPanel compact={compact} />;
   return <>{children}</>;
 }

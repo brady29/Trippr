@@ -73,6 +73,7 @@ export function HomeCard({
           legs={view.homeLegs}
           lastCityCode={last.city.code}
           homeCityCode={homeCode || null}
+          travellers={view.trip.travellers ?? 1}
           canEdit={canEdit}
           pricesOn={pricesOn}
           openNew={openNew}

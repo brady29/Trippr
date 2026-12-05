@@ -2,16 +2,19 @@
  * pnpm eval:inbox [--only <id>] [--no-lookup]
  *
  * Runs the inbox eval set (apps/api/test/fixtures/inbox-eval/*.json) against
- * the real Claude reader and place lookup, and prints field-level scores.
- * Run it by hand before changing the reader or the lookup. It calls the
- * Anthropic API (web search is billed per search), so it never runs in CI and
- * refuses to start without ANTHROPIC_API_KEY. No database, no geocoder.
+ * the real Gemini reader and place lookup, and prints field-level scores.
+ * Run it by hand before changing the reader or the lookup. It calls Gemini
+ * (Google Search grounding is billed per query), so it never runs in CI and
+ * refuses to start unless VERTEX_PROJECT_ID (Vertex AI, with your gcloud
+ * Application Default Credentials) or GEMINI_API_KEY is set. No database, no
+ * geocoder.
  */
 import {
   checkLookup,
   classifyLink,
-  createClaudeLookup,
-  createClaudeReader,
+  createGemini,
+  createGeminiLookup,
+  createGeminiReader,
   findLinks,
   MAX_LOOKUPS_PER_MESSAGE,
   previewLinks,
@@ -26,12 +29,18 @@ const ROOT = resolve(import.meta.dirname, "..");
 const FIXTURES = resolve(ROOT, "apps/api/test/fixtures/inbox-eval");
 
 if (process.env.CI) {
-  console.error("eval:inbox calls the Anthropic API and costs money; it never runs in CI.");
+  console.error("eval:inbox calls Gemini and costs money; it never runs in CI.");
   process.exit(1);
 }
-const apiKey = process.env.ANTHROPIC_API_KEY?.trim();
-if (!apiKey) {
-  console.error("eval:inbox needs ANTHROPIC_API_KEY (in the environment or .env). Nothing was run.");
+const env = (name: string) => process.env[name]?.trim() || undefined;
+const gemini = createGemini({
+  VERTEX_PROJECT_ID: env("VERTEX_PROJECT_ID"),
+  GOOGLE_CLOUD_PROJECT: env("GOOGLE_CLOUD_PROJECT"),
+  VERTEX_REGION: env("VERTEX_REGION") ?? "global",
+  GEMINI_API_KEY: env("GEMINI_API_KEY"),
+});
+if (!gemini) {
+  console.error("eval:inbox needs VERTEX_PROJECT_ID or GEMINI_API_KEY (in the environment or .env). Nothing was run.");
   process.exit(1);
 }
 
@@ -177,10 +186,10 @@ function matches(want: ExpectedItem, got: ExtractedItem): boolean {
 
 // --- run -----------------------------------------------------------------------
 
-const model = process.env.INBOX_MODEL?.trim() || "claude-opus-5-5";
-const reader = createClaudeReader({ apiKey, model });
-const lookup = createClaudeLookup({ apiKey, model });
-console.log(`Inbox eval: ${selected.length} message${selected.length === 1 ? "" : "s"}, model ${model}, lookup ${withLookup ? "on" : "off"}.\n`);
+const model = env("INBOX_MODEL") ?? "gemini-4-hydrogen";
+const reader = createGeminiReader(gemini, { model });
+const lookup = createGeminiLookup(gemini, { model });
+console.log(`Inbox eval: ${selected.length} message${selected.length === 1 ? "" : "s"}, model ${model} (${gemini.backend}), lookup ${withLookup ? "on" : "off"}.\n`);
 
 for (const f of selected) {
   const misses: string[] = [];

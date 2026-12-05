@@ -49,7 +49,7 @@ import { RouteSkeleton } from "@/components/offline";
 import { BetterOrder, MapOrLine } from "@/components/route-views";
 import { BookedPrompt, NextToBook, useBookedPrompt } from "@/components/next-to-book";
 import { BudgetFlow } from "@/components/budget-flow";
-import { BudgetPanel } from "@/components/budget-panel";
+import { BudgetPanel, roughCad } from "@/components/budget-panel";
 import { ChecksPanel } from "@/components/checks-panel";
 import { FlightNotices } from "@/components/flight-prices";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
@@ -59,8 +59,9 @@ import { TravelOptions } from "@/components/travel-options";
 import { StaySummary } from "@/components/stay-summary";
 import { TripStrip } from "@/components/trip-strip";
 import { useToast } from "@/components/toast";
-import { ActionMenu, Button, ErrorNote, Tag } from "@/components/ui";
+import { ActionMenu, ErrorNote, Tag } from "@/components/ui";
 import { api, download } from "@/lib/api";
+import { useAuth } from "@/lib/auth";
 import { useTripFlightPrices } from "@/lib/flights";
 import { likedIdeas } from "@/lib/liked";
 import { ruleHome, ruleStops, useCitySearch, useClimate, usePlanToggle, useRoute, useRouteEdit, useRouteLibrary, type RouteEdit } from "@/lib/queries";
@@ -70,7 +71,12 @@ import { changeBar, dragOrder, moveLabel as describeMove, nightsInverse, pushUnd
 const ActivityDrawer = dynamic(() => import("@/components/activity-drawer").then((m) => m.ActivityDrawer), { ssr: false });
 const HotelDrawer = dynamic(() => import("@/components/hotel-drawer").then((m) => m.HotelDrawer), { ssr: false });
 
+/** A link that looks like a small board button (a link holding a button would take two Tab stops). */
+const BOARD_LINK =
+  "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-board-3 bg-board-2 px-2.5 text-xs font-medium text-amber-soft transition-colors hover:border-amber-soft/40 hover:text-amber";
+
 function Editor({ view }: { view: RouteView }) {
+  const { me } = useAuth();
   const routeId = view.route.id;
   const canEdit = hasRole(view.role, "editor");
   const edit = useRouteEdit(routeId);
@@ -91,9 +97,9 @@ function Editor({ view }: { view: RouteView }) {
   const start = view.trip.startDate;
   const rules = useMemo(() => ruleStops(view.stops), [view.stops]);
   const home = useMemo(() => ruleHome(view), [view]);
-  // The cost estimate follows the three style sliders at once; the owner's choice is saved a moment later.
-  const { styleStay, styleFood, styleActivities } = view.trip;
-  const savedStyle = useMemo(() => tripStyle({ styleStay, styleFood, styleActivities }), [styleStay, styleFood, styleActivities]);
+  // The cost estimate follows the style sliders at once; the owner's choice is saved a moment later.
+  const { styleStay, styleFood, styleActivities, styleFlight } = view.trip;
+  const savedStyle = useMemo(() => tripStyle({ styleStay, styleFood, styleActivities, styleFlight }), [styleStay, styleFood, styleActivities, styleFlight]);
   const [style, setStyle] = useState<BudgetStyle>(savedStyle);
   const styleSave = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => {
@@ -106,7 +112,7 @@ function Editor({ view }: { view: RouteView }) {
     if (view.role !== "owner") return;
     if (styleSave.current) clearTimeout(styleSave.current);
     styleSave.current = setTimeout(() => {
-      void api(`/trips/${view.trip.id}`, { method: "PATCH", body: { styleStay: next.stay, styleFood: next.food, styleActivities: next.activities } })
+      void api(`/trips/${view.trip.id}`, { method: "PATCH", body: { styleStay: next.stay, styleFood: next.food, styleActivities: next.activities, styleFlight: next.flight } })
         .then(() => {
           styleSave.current = null;
           void qc.invalidateQueries({ queryKey: ["route", routeId] });
@@ -315,6 +321,22 @@ function Editor({ view }: { view: RouteView }) {
             <BoardStat label="Home" value={shortDate(view.checks.returnDate)} />
             <BoardStat label="Nights" value={view.checks.totalNights} />
             <BoardStat label="Stops" value={view.stops.length} />
+            {view.stops.length ? (
+              <BoardStat
+                label="Per person"
+                value={
+                  <button
+                    type="button"
+                    className="underline decoration-amber-soft/40 underline-offset-4 hover:decoration-amber"
+                    onClick={() => document.getElementById("trip-cost")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+                    title="What the trip will cost"
+                    data-testid="header-cost"
+                  >
+                    ≈{roughCad(estimate.perPerson.total)}
+                  </button>
+                }
+              />
+            ) : null}
             {china ? (
               <BoardStat
                 label="China"
@@ -325,11 +347,11 @@ function Editor({ view }: { view: RouteView }) {
         }
         actions={
           <>
-            <Link href={`/trips/${view.trip.id}/compare?a=${routeId}`}>
-              <Button size="sm" variant="board">Compare</Button>
+            <Link href={`/trips/${view.trip.id}/compare?a=${routeId}`} className={BOARD_LINK}>
+              Compare
             </Link>
-            <Link href={`/trips/${view.trip.id}/graph?scope=route&route=${routeId}`}>
-              <Button size="sm" variant="board">View as graph</Button>
+            <Link href={`/trips/${view.trip.id}/graph?scope=route&route=${routeId}`} className={BOARD_LINK}>
+              View as graph
             </Link>
             <ActionMenu
               label="Export"
@@ -354,7 +376,9 @@ function Editor({ view }: { view: RouteView }) {
           {view.route.isCurrent ? <FlightNotices tripId={view.trip.id} /> : null}
           {!canEdit ? (
             <p className="rounded-lg border border-line bg-card px-3 py-2 text-sm text-ink-soft">
-              You&apos;re a viewer on this trip: you can vote and comment on activities, but not change the route.
+              {me?.isDemo
+                ? "This is a sample trip in the read-only demo: look around as much as you like. Sign in with your name to plan your own."
+                : "You're a viewer on this trip: you can vote and comment on activities, but not change the route."}
             </p>
           ) : null}
           {prompt.asking ? <BookedPrompt item={prompt.asking} onYes={() => markBooked(prompt.asking!)} onNo={prompt.dismiss} /> : null}
@@ -493,6 +517,7 @@ function Editor({ view }: { view: RouteView }) {
           {canEdit ? (
             <AddStop
               stops={view.stops}
+              latestReturn={view.trip.latestReturn}
               pending={edit.isPending}
               plan={planAdd}
               onAdd={(input, tradeChanges) => edit.mutate({ kind: "addStop", body: { ...input, ...(tradeChanges?.length ? { alsoNights: tradeChanges } : {}) } })}
@@ -506,7 +531,9 @@ function Editor({ view }: { view: RouteView }) {
           <BetterOrder view={view} rules={rules} home={home} canEdit={canEdit} onApply={(ids, label) => reorderTo(ids, label)} />
           <NextToBook items={nextItems} view={view} homeCity={homeCity} canEdit={canEdit} onSearch={prompt.opened} onMark={markBooked} />
           <ChecksPanel view={view} estimate={estimate} />
-          <BudgetPanel view={view} estimate={estimate} style={style} onStyle={changeStyle} saves={view.role === "owner"} />
+          <div id="trip-cost" className="scroll-mt-4">
+            <BudgetPanel view={view} estimate={estimate} style={style} onStyle={changeStyle} saves={view.role === "owner"} />
+          </div>
           <BudgetFlow
             view={view}
             estimate={estimate}

@@ -1,9 +1,9 @@
 /**
  * The lookup's safety checks as pure functions: no database, no network.
  */
-import type Anthropic from "@anthropic-ai/sdk";
+import type { Candidate } from "@google/genai";
 import { describe, expect, it } from "vitest";
-import { checkLookup, collectToolUrls, findPlace, type FinderDeps, type LookupInput, type LookupResult } from "../src/services/inbox/lookup";
+import { checkLookup, collectGroundingUrls, findPlace, type FinderDeps, type LookupInput, type LookupResult } from "../src/services/inbox/lookup";
 
 const raw = (over: Partial<LookupResult> = {}): LookupResult => ({
   placeName: "teamLab Planets TOKYO",
@@ -21,50 +21,39 @@ const raw = (over: Partial<LookupResult> = {}): LookupResult => ({
 
 const known = new Set(["TYO", "OSA"]);
 
-describe("collectToolUrls", () => {
-  it("reads URLs from web search results, fetched pages and search citations, and nothing else", () => {
-    const content = [
-      { type: "text", text: "I'll look for it.", citations: null },
-      { type: "server_tool_use", id: "srv_1", name: "web_search", input: { query: "teamlab planets" } },
-      {
-        type: "web_search_tool_result",
-        tool_use_id: "srv_1",
-        content: [
-          { type: "web_search_result", url: "https://www.teamlab.art/e/planets/", title: "teamLab Planets", encrypted_content: "x", page_age: null },
-          { type: "web_search_result", url: "https://www.klook.com/activity/1/", title: "Klook", encrypted_content: "y", page_age: null },
+describe("collectGroundingUrls", () => {
+  it("reads URLs from search results, pages URL context read and Maps places, and nothing the model wrote", () => {
+    const candidate = {
+      content: { role: "model", parts: [{ text: '{"website":"https://made-up.example.com/"}' }] },
+      groundingMetadata: {
+        groundingChunks: [
+          { web: { uri: "https://www.klook.com/activity/1/", title: "Klook", domain: "klook.com" } },
+          // Vertex AI gives a redirect for search results: the result's home page is kept from its domain instead.
+          { web: { uri: "https://vertexaisearch.cloud.google.com/grounding-api-redirect/abc", title: "teamlab.art", domain: "teamlab.art" } },
+          { web: { uri: "https://vertexaisearch.cloud.google.com/grounding-api-redirect/def", title: "wikipedia.org" } },
+          { web: { uri: "http://plain.example.com/", title: "Not https" } },
+          { maps: { uri: "https://maps.google.com/?cid=42", title: "teamLab Planets TOKYO", placeId: "places/xyz" } },
         ],
       },
-      { type: "web_search_tool_result", tool_use_id: "srv_2", content: { type: "web_search_tool_result_error", error_code: "max_uses_exceeded" } },
-      {
-        type: "web_fetch_tool_result",
-        tool_use_id: "srv_3",
-        content: {
-          type: "web_fetch_result",
-          url: "https://www.teamlab.art/e/planets/",
-          retrieved_at: null,
-          content: {
-            type: "document",
-            title: null,
-            citations: null,
-            source: { type: "text", media_type: "text/plain", data: "Tickets: https://ticket.teamlab.art/planets/ — see you!" },
-          },
-        },
+      urlContextMetadata: {
+        urlMetadata: [
+          { retrievedUrl: "https://ticket.teamlab.art/planets/", urlRetrievalStatus: "URL_RETRIEVAL_STATUS_SUCCESS" },
+          { retrievedUrl: "https://paywalled.example.com/", urlRetrievalStatus: "URL_RETRIEVAL_STATUS_PAYWALL" },
+        ],
       },
-      {
-        type: "text",
-        text: "It is in Toyosu.",
-        citations: [{ type: "web_search_result_location", url: "https://en.wikipedia.org/wiki/TeamLab_Planets", title: "w", cited_text: "c", encrypted_index: "e" }],
-      },
-      { type: "tool_use", id: "tu_1", name: "report_place", input: { website: "https://made-up.example.com/" } },
-    ] as unknown as Anthropic.Beta.BetaContentBlock[];
-    expect(collectToolUrls(content).sort()).toEqual(
+    } as unknown as Candidate;
+    const { urls, maps } = collectGroundingUrls(candidate);
+    expect(urls.sort()).toEqual(
       [
-        "https://en.wikipedia.org/wiki/TeamLab_Planets",
+        "https://klook.com/",
+        "https://maps.google.com/?cid=42",
+        "https://teamlab.art/",
         "https://ticket.teamlab.art/planets/",
+        "https://wikipedia.org/",
         "https://www.klook.com/activity/1/",
-        "https://www.teamlab.art/e/planets/",
       ].sort(),
     );
+    expect(maps).toEqual([{ title: "teamLab Planets TOKYO", uri: "https://maps.google.com/?cid=42" }]);
   });
 });
 
@@ -158,6 +147,19 @@ describe("findPlace", () => {
 
     const far = deps(raw(), { lat: 34.69, lon: 135.5, address: "teamLab Planets, Osaka" });
     expect((await findPlace(far.d, input, { messageUrls: [], knownCities: known })).place?.placeStatus).toBe("not_found");
+  });
+
+  it("links the Google Maps place Gemini found under the same name, unless the message had its own Maps link", async () => {
+    const maps = [
+      { title: "Toyosu Market", uri: "https://maps.google.com/?cid=1" },
+      { title: "teamLab Planets TOKYO", uri: "https://maps.google.com/?cid=2" },
+    ];
+    const { d } = deps(raw({ mapsPlaces: maps }), null);
+    expect((await findPlace(d, input, { messageUrls: [], knownCities: known })).place?.mapsUrl).toBe("https://maps.google.com/?cid=2");
+    const own = await findPlace(d, { ...input, link: { url: "https://maps.app.goo.gl/abc", kind: "google-maps", title: null, author: null } }, { messageUrls: [], knownCities: known });
+    expect(own.place?.mapsUrl).toBe("https://maps.app.goo.gl/abc");
+    const none = deps(raw({ mapsPlaces: [{ title: "Somewhere else", uri: "https://maps.google.com/?cid=9" }] }), null);
+    expect((await findPlace(none.d, input, { messageUrls: [], knownCities: known })).place?.mapsUrl).toBeNull();
   });
 
   it("fails when the place isn't identified, keeping the message's own links", async () => {

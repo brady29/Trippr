@@ -19,6 +19,8 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { keys, useCitySearch, useRoute, useTrip } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
+import { CityField } from "@/components/city-field";
+import { PLANNER_NAME, useTripSetup } from "@/lib/setup";
 
 function RouteTags({ route }: { route: RouteSummary }) {
   const tags = route.tags.filter((t) => !(route.isCurrent && t === "current"));
@@ -312,12 +314,12 @@ function InviteFriends({ tripId }: { tripId: string }) {
     onSuccess: setInvite,
   });
   return (
-    <div>
+    <div id="invite" className="scroll-mt-20">
       <h3 className="text-xs font-semibold text-ink">Invite friends</h3>
       <div className="mt-1.5 flex gap-2">
         <Select aria-label="Role for the invite" value={role} onChange={(e) => setRole(e.target.value as "editor" | "viewer")} className="h-9 min-w-0 flex-1">
-          <option value="editor">Editor: can change routes</option>
-          <option value="viewer">Viewer: can vote and comment</option>
+          <option value="editor">Editor: can edit</option>
+          <option value="viewer">Viewer: votes only</option>
         </Select>
         <Button size="sm" variant="primary" className="h-9" onClick={() => create.mutate()} disabled={create.isPending}>
           Create link
@@ -385,7 +387,7 @@ function TravellersPanel({ trip }: { trip: TripDetail }) {
   });
 
   return (
-    <Panel title={`Travellers · ${trip.members.length}`}>
+    <Panel title={`Members · ${trip.members.length}`}>
       <ul className="space-y-2" data-testid="members">
         {trip.members.map((m) => {
           const self = m.id === me?.id;
@@ -438,9 +440,94 @@ function TravellersPanel({ trip }: { trip: TripDetail }) {
         <div className="mt-4 space-y-4 border-t border-line pt-4">
           <InviteFriends tripId={tripId} />
           <GroupSize key={trip.trip.travellers ?? 1} tripId={tripId} travellers={trip.trip.travellers ?? 1} />
+          <HomeCity trip={trip} />
         </div>
       ) : null}
     </Panel>
+  );
+}
+
+/** Pages that aren't in the menu: what to do before going, and the trip day by day. */
+function MorePages({ tripId }: { tripId: string }) {
+  const links: [string, string, string][] = [
+    ["todos", "To-dos", "Passports, passes and who still has to do what"],
+    ["itinerary", "Itinerary", "Day by day, with a calendar feed and a printable copy"],
+    ["today", "Today", "Tonight's hotel, today's tickets and plans"],
+  ];
+  return (
+    <Panel title="More for this trip">
+      <ul className="space-y-1" data-testid="more-pages">
+        {links.map(([seg, label, detail]) => (
+          <li key={seg}>
+            <Link href={`/trips/${tripId}/${seg}`} className="block rounded-lg px-2 py-1.5 hover:bg-paper">
+              <span className="block text-sm font-medium">{label}</span>
+              <span className="block text-xs text-ink-soft">{detail}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </Panel>
+  );
+}
+
+/** Where the group flies from: with a city picked, flights there and home are part of the estimate. */
+function HomeCity({ trip }: { trip: TripDetail }) {
+  const qc = useQueryClient();
+  const toast = useToast();
+  const tripId = trip.trip.id;
+  const save = useMutation({
+    mutationFn: (code: string | null) => api(`/trips/${tripId}`, { method: "PATCH", body: { homeCityCode: code } }),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: keys.trip(tripId) });
+      void qc.invalidateQueries({ queryKey: ["route"] });
+      toast("Home city saved", "ok");
+    },
+    onError: (e) => toast(e instanceof Error ? e.message : "That didn't save", "error"),
+  });
+  const known = trip.trip.homeCityCode;
+  return (
+    <div data-testid="home-city">
+      <CityField
+        id="trip-home-city"
+        label="Flying from"
+        value={null}
+        clearOnPick
+        onChange={(c) => (c ? save.mutate(c.code) : undefined)}
+        placeholder={trip.trip.homeCity ? `${trip.trip.homeCity}${known ? ` (${known})` : ""}` : "Toronto"}
+      />
+      <p className="mt-1.5 text-xs text-ink-faint">
+        {known ? "Flights there and home are in the cost estimate." : "Pick your city from the list and flights there and home are added to the cost estimate."}
+      </p>
+    </div>
+  );
+}
+
+/** What trip setup did, or is doing, with a link to the full plan. */
+function SetupCard({ tripId, isOwner }: { tripId: string; isOwner: boolean }) {
+  const setup = useTripSetup(tripId);
+  const s = setup.data;
+  if (!s || s.state === "none" || (s.state === "ready" && !isOwner)) return null;
+  const href = `/trips/${tripId}/setup`;
+  const text =
+    s.state === "done" && s.result
+      ? s.result.summary
+      : s.state === "running"
+        ? "Trippr is setting this trip up: choosing cities, stays and ideas."
+        : s.state === "ready"
+          ? "Your setup answers are saved. Let Trippr draft a first plan from them."
+          : "Trip setup didn't finish. Your answers are saved, so you can try again.";
+  return (
+    <section className="rounded-2xl border border-line bg-card p-4" data-testid="setup-card">
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
+          {s.state === "done" && s.result ? `Set up by ${PLANNER_NAME[s.result.planner]}` : "Trip setup"}
+        </h2>
+        <Link href={href} className="text-sm font-medium text-accent hover:underline">
+          {s.state === "done" ? "See the plan" : s.state === "running" ? "Watch" : isOwner ? "Set it up" : "Open"}
+        </Link>
+      </div>
+      <p className="mt-1.5 line-clamp-3 text-sm text-ink-soft">{text}</p>
+    </section>
   );
 }
 
@@ -487,6 +574,7 @@ function TripHome({ tripId }: { tripId: string }) {
       />
       <main className="mx-auto grid max-w-6xl grid-cols-1 gap-5 px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div className="min-w-0 space-y-5">
+          <SetupCard tripId={tripId} isOwner={t.role === "owner"} />
           {current ? <CurrentRoute trip={t} route={current} /> : null}
 
           <section aria-labelledby="routes-heading" className="overflow-visible rounded-2xl border border-line bg-card">
@@ -540,6 +628,7 @@ function TripHome({ tripId }: { tripId: string }) {
         </div>
         <aside className="space-y-4">
           <TravellersPanel trip={t} />
+          <MorePages tripId={tripId} />
           <SaveOffline tripId={tripId} currentRouteId={current?.id ?? null} />
         </aside>
       </main>

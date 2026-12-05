@@ -1,7 +1,7 @@
 """The LLM judge: a second, cheap model call that checks a summary against the place data with a rubric.
 
 Spec: "Summaries are checked for unsupported claims by a separate check (a second model call with a
-rubric), and a sample is also read by a person." Runs through the same Batch API machinery and cache as
+rubric), and a sample is also read by a person." Runs through the same batch machinery and cache as
 enrichment, so it also costs half price and is never paid for twice.
 """
 
@@ -13,7 +13,7 @@ from typing import Any
 from pydantic import BaseModel, ConfigDict
 
 from .inputs import EnrichInput
-from .prompt import user_message
+from .prompt import gemini_request, user_message
 
 JUDGE_PROMPT_VERSION = "2026-11-23.1"
 JUDGE_MAX_OUTPUT_TOKENS = 512
@@ -64,17 +64,11 @@ def judge_content_hash(place: EnrichInput, summary: str) -> str:
 
 
 def judge_params(place: EnrichInput, summary: str, model: str, effort: str = "low") -> dict[str, Any]:
-    return {
-        "model": model,
-        "max_tokens": JUDGE_MAX_OUTPUT_TOKENS,
-        "system": [
-            {"type": "text", "text": JUDGE_SYSTEM_PROMPT, "cache_control": {"type": "ephemeral", "ttl": "1h"}}
-        ],
-        "messages": [
-            {"role": "user", "content": f"{user_message(place)}\n\n<summary>\n{summary}\n</summary>"}
-        ],
-        "output_config": {
-            "effort": effort,
-            "format": {"type": "json_schema", "schema": JUDGE_SCHEMA},
-        },
-    }
+    return gemini_request(
+        model,
+        JUDGE_SYSTEM_PROMPT,
+        f"{user_message(place)}\n\n<summary>\n{summary}\n</summary>",
+        JUDGE_SCHEMA,
+        JUDGE_MAX_OUTPUT_TOKENS,
+        effort,
+    )

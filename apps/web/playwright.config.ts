@@ -30,8 +30,14 @@ const apiEnv = {
   INBOX_LINK_PREVIEWS: "false",
   INBOX_LOOKUP: "off",
   GEOCODER: "none",
-  // Never call Claude from end-to-end runs; the Ask panel shows its "off" state.
+  // Never call Gemini from end-to-end runs: no project and no key, so the inbox uses the basic reader and the
+  // Ask panel shows its "off" state.
   ASSISTANT_ENABLED: "false",
+  // Trip setup plans with the built-in rules: no model is called.
+  PLANNER_PROVIDER: "rules",
+  VERTEX_PROJECT_ID: "",
+  GOOGLE_CLOUD_PROJECT: "",
+  GEMINI_API_KEY: "",
   // Flight prices run on invented sample history (see flight-prices.spec.ts); no provider key is ever used.
   FLIGHT_PRICES_ENABLED: "true",
   FLIGHT_PRICES_PROVIDER: "demo",

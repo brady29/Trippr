@@ -126,11 +126,11 @@ export function createTelegramBot(ctx: AppContext, api: TelegramApi) {
     if (group && !hasLink(text) && !mentioned) return;
     if (!allow(chatId)) return say(chatId, "That's a lot at once. I'll take more in a minute.", msg.message_id);
 
-    // A photo (a receipt, a booking screenshot) is read by Claude; the basic reader only knows links.
+    // A photo (a receipt, a booking screenshot) is read by Gemini; the basic reader only knows links.
     let images: { name: string; mediaType: "image/jpeg"; base64: string }[] = [];
     if (photo) {
-      if (ctx.inboxReader.name !== "claude" || !api.downloadFile) {
-        if (!text) return say(chatId, "I can only read photos once Claude is set up for the trip inbox.", msg.message_id);
+      if (ctx.inboxReader.name !== "gemini" || !api.downloadFile) {
+        if (!text) return say(chatId, "I can only read photos once Gemini is set up for the trip inbox.", msg.message_id);
       } else {
         try {
           images = [{ name: "photo.jpg", mediaType: "image/jpeg", base64: (await api.downloadFile(photo.file_id)).toString("base64") }];

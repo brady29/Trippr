@@ -217,7 +217,7 @@ def enrich_places(
     sleep: Callable[[float], None] = time.sleep,
     report: Callable[[str], None] = print,
 ) -> EnrichResult:
-    """Enrich places through the Batch API. Raises BudgetExceededError or ConfirmationRequiredError
+    """Enrich places through Gemini batch mode. Raises BudgetExceededError or ConfirmationRequiredError
     before spending anything the cap or the missing --yes does not allow."""
     runner = make_runner(client, root, model, sleep)
     result = EnrichResult(n_places=len(places), dry_run=dry_run)

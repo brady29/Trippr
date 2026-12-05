@@ -26,15 +26,15 @@ def curated_out(tmp_path_factory: pytest.TempPathFactory, staged_out: Path, regi
 
 @pytest.fixture(autouse=True)
 def _never_spend(monkeypatch: pytest.MonkeyPatch) -> None:
-    """No key, no budget override, and constructing a real Anthropic client fails the test."""
-    for name in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ENRICH_BUDGET_USD", "ENRICH_MODEL"):
+    """No key, no budget override, and constructing a real Gemini client fails the test."""
+    for name in ("GEMINI_API_KEY", "GOOGLE_API_KEY", "ENRICH_BUDGET_USD", "ENRICH_MODEL"):
         monkeypatch.delenv(name, raising=False)
-    import anthropic
+    from google import genai
 
     def refuse(*args, **kwargs):
-        raise AssertionError("a test tried to construct the real Anthropic client")
+        raise AssertionError("a test tried to construct the real Gemini client")
 
-    monkeypatch.setattr(anthropic, "Anthropic", refuse)
+    monkeypatch.setattr(genai, "Client", refuse)
 
 
 def make_place(

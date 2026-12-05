@@ -9,7 +9,7 @@ from trippr_data.enrich import client as client_mod
 from trippr_data.enrich.evaluate import load_eval_set
 from trippr_data.enrich.settings import budget_usd
 
-from .fakes import FakeAnthropic, reference_responder
+from .fakes import FakeGemini, reference_responder
 
 DATE = "2026-11-23"
 
@@ -38,7 +38,7 @@ def places_file(tmp_path: Path) -> Path:
     return path
 
 
-def use_fake(monkeypatch: pytest.MonkeyPatch, fake: FakeAnthropic) -> FakeAnthropic:
+def use_fake(monkeypatch: pytest.MonkeyPatch, fake: FakeGemini) -> FakeGemini:
     monkeypatch.setattr(client_mod, "make_client", lambda: fake)
     return fake
 
@@ -55,7 +55,7 @@ def test_dry_run_offline_needs_no_key_and_no_client(tmp_path, places_file, capsy
 
 
 def test_dry_run_with_a_client_uses_token_counting(tmp_path, places_file, monkeypatch, capsys):
-    fake = use_fake(monkeypatch, FakeAnthropic())
+    fake = use_fake(monkeypatch, FakeGemini())
     assert main(enrich_args(tmp_path, places_file, "--dry-run", "--extrapolate-to", "8000")) == 0
     assert "8,000 requests" in capsys.readouterr().out
     assert fake.count_calls > 0 and fake.requests_sent == 0
@@ -63,28 +63,29 @@ def test_dry_run_with_a_client_uses_token_counting(tmp_path, places_file, monkey
 
 def test_missing_key_is_a_clear_error(tmp_path, places_file, caplog):
     assert main(enrich_args(tmp_path, places_file, "--dry-run")) == 4
-    assert "ANTHROPIC_API_KEY is not set" in caplog.text
+    assert "GEMINI_API_KEY is not set" in caplog.text
 
 
 def test_real_client_reads_the_key_from_the_environment_only(monkeypatch):
-    import anthropic
+    from google import genai
 
     seen = {}
-    monkeypatch.setattr(anthropic, "Anthropic", lambda **kw: seen.update(kw) or "client")
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key-not-real")
+    monkeypatch.setattr(genai, "Client", lambda **kw: seen.update(kw) or "client")
+    monkeypatch.setenv("GEMINI_API_KEY", "  test-key-not-real ")
     assert client_mod.make_client() == "client"
-    assert "api_key" not in seen  # the SDK picks the key up from the environment itself
+    # The Gemini Developer API (inline batches), with the key from the environment, trimmed.
+    assert seen == {"api_key": "test-key-not-real"}
 
 
 def test_spending_requires_yes_and_the_cap_is_enforced(tmp_path, places_file, monkeypatch):
-    fake = use_fake(monkeypatch, FakeAnthropic())
+    fake = use_fake(monkeypatch, FakeGemini())
     assert main(enrich_args(tmp_path, places_file)) == 3  # no --yes
     assert main(enrich_args(tmp_path, places_file, "--yes", "--budget-usd", "0.0000001")) == 3
     assert fake.requests_sent == 0 and fake.created == []
 
 
 def test_enrich_writes_the_parquet_and_reruns_for_free(tmp_path, places_file, monkeypatch, capsys):
-    fake = use_fake(monkeypatch, FakeAnthropic())
+    fake = use_fake(monkeypatch, FakeGemini())
     assert main(enrich_args(tmp_path, places_file, "--yes")) == 0
     target = tmp_path / "out" / "enriched" / DATE / "enrichment.parquet"
     assert target.is_file()
@@ -95,7 +96,7 @@ def test_enrich_writes_the_parquet_and_reruns_for_free(tmp_path, places_file, mo
 
 
 def test_budget_comes_from_the_environment(tmp_path, places_file, monkeypatch):
-    fake = use_fake(monkeypatch, FakeAnthropic())
+    fake = use_fake(monkeypatch, FakeGemini())
     monkeypatch.setenv("ENRICH_BUDGET_USD", "0.0000001")
     assert main(enrich_args(tmp_path, places_file, "--yes")) == 3
     monkeypatch.setenv("ENRICH_BUDGET_USD", "10")
@@ -104,7 +105,7 @@ def test_budget_comes_from_the_environment(tmp_path, places_file, monkeypatch):
 
 
 def test_no_wait_then_status_then_collect(tmp_path, places_file, monkeypatch, capsys):
-    fake = use_fake(monkeypatch, FakeAnthropic(polls_before_ended=1))
+    fake = use_fake(monkeypatch, FakeGemini(polls_before_ended=1))
     assert main(enrich_args(tmp_path, places_file, "--yes", "--no-wait")) == 0
     assert "still running" in capsys.readouterr().out
     out = ["--out", str(tmp_path / "out")]
@@ -126,12 +127,12 @@ def test_bad_inputs_exit_2(tmp_path, places_file, caplog):
 
 def test_eval_enrich_end_to_end(tmp_path, monkeypatch, capsys):
     items = load_eval_set()
-    use_fake(monkeypatch, FakeAnthropic(reference_responder(items)))
+    use_fake(monkeypatch, FakeGemini(reference_responder(items)))
     out = ["--out", str(tmp_path / "out")]
     assert main([*out, "eval-enrich", "--yes", "--limit", "40"]) == 0
     text = capsys.readouterr().out
-    assert "Enrichment eval: claude-haiku-5-5" in text and "meets the targets" in text
-    root = tmp_path / "out" / "enrich-eval" / "claude-haiku-5-5"
+    assert "Enrichment eval: gemini-3.1-flash-lite" in text and "meets the targets" in text
+    root = tmp_path / "out" / "enrich-eval" / "gemini-3.1-flash-lite"
     report = json.loads((root / "report.json").read_text(encoding="utf-8"))
     assert report["metrics"]["n"] == 40 and report["targets"]["tag_f1"] is True
     assert (root / "report.md").is_file()
@@ -154,17 +155,17 @@ def test_eval_enrich_dry_run_offline_and_compare(tmp_path, monkeypatch, capsys):
     )
     assert "8,000 requests" in capsys.readouterr().out
     items = load_eval_set()
-    use_fake(monkeypatch, FakeAnthropic(reference_responder(items)))
+    use_fake(monkeypatch, FakeGemini(reference_responder(items)))
     out = ["--out", str(tmp_path / "out")]
-    assert main([*out, "eval-enrich", "--yes", "--limit", "30", "--models", "haiku,sonnet"]) == 0
-    assert "Cheapest model that meets the targets: claude-haiku-5-5" in capsys.readouterr().out
+    assert main([*out, "eval-enrich", "--yes", "--limit", "30", "--models", "flash-lite,flash"]) == 0
+    assert "Cheapest model that meets the targets: gemini-3.1-flash-lite" in capsys.readouterr().out
 
 
 def test_enrich_reads_the_newest_curated_run_by_default(curated_out, monkeypatch, capsys):
     from trippr_data.enrich.inputs import default_input, read_places
 
     expected = read_places(default_input(curated_out))
-    fake = use_fake(monkeypatch, FakeAnthropic())
+    fake = use_fake(monkeypatch, FakeGemini())
     out = ["--out", str(curated_out)]
     assert main([*out, "enrich", "--dry-run", "--offline"]) == 0
     assert f"{len(expected)} places" in capsys.readouterr().out
@@ -182,5 +183,5 @@ def test_default_budget_is_25_dollars(monkeypatch):
 
 
 def test_eval_enrich_exits_1_when_no_model_meets_the_targets(tmp_path, monkeypatch):
-    use_fake(monkeypatch, FakeAnthropic())  # default responder: category only, "any"
+    use_fake(monkeypatch, FakeGemini())  # default responder: category only, "any"
     assert main(["--out", str(tmp_path / "out"), "eval-enrich", "--yes", "--limit", "40"]) == 1

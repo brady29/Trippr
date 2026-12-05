@@ -1,7 +1,7 @@
 "use client";
 
 import type { RouteView } from "@trippr/contracts";
-import { ESTIMATE_CATEGORIES, ESTIMATE_LABEL, PRICE_LEVELS_SOURCE, STYLE_LABELS, STYLE_MAX, STYLE_MIN, listNames, type BudgetStyle, type StyleKey, type TripEstimate } from "@trippr/rules";
+import { ESTIMATE_CATEGORIES, ESTIMATE_LABEL, PRICE_LEVELS_SOURCE, STYLE_LABELS, STYLE_MAX_FOR, STYLE_MIN, listNames, type BudgetStyle, type StyleKey, type TripEstimate } from "@trippr/rules";
 import { Panel } from "./ui";
 
 export const cad = (n: number) =>
@@ -11,6 +11,7 @@ export const cad = (n: number) =>
 export const roughCad = (n: number) => cad(n >= 1000 ? Math.round(n / 50) * 50 : Math.round(n / 10) * 10);
 
 const SLIDERS: { key: StyleKey; label: string }[] = [
+  { key: "flight", label: "Flights" },
   { key: "stay", label: "Where you sleep" },
   { key: "food", label: "What you eat" },
   { key: "activities", label: "What you do" },
@@ -18,7 +19,7 @@ const SLIDERS: { key: StyleKey; label: string }[] = [
 
 /**
  * What the whole trip will roughly cost, per person and for the group: what is booked or entered, plus a
- * modelled figure for the rest, at the comfort level the three sliders set. The owner's sliders are saved for
+ * modelled figure for the rest, at the comfort level the sliders set (flight cabin, stays, food, activities). The owner's sliders are saved for
  * everyone; anyone else can move them to see what a different style would cost.
  */
 export function BudgetPanel({
@@ -77,7 +78,7 @@ export function BudgetPanel({
                 id={`style-${key}`}
                 type="range"
                 min={STYLE_MIN}
-                max={STYLE_MAX}
+                max={STYLE_MAX_FOR[key]}
                 step={1}
                 value={level}
                 onChange={(e) => onStyle({ ...style, [key]: Number(e.target.value) })}
@@ -131,13 +132,15 @@ export function BudgetPanel({
       <div className="mt-3 space-y-1 text-xs text-ink-soft">
         <p>
           {estimate.known.total > 0 ? `${cad(estimate.known.total)} of this is booked or entered. ` : ""}
-          {modelled > 0
-            ? `The other ${cad(modelled)} is an estimate from each country's price level: a room shared by two, economy tickets, and the styles above. A hotel you choose or a ticket price you enter replaces it.`
-            : "Every part of this is booked or entered."}
+          {view.stops.length === 0
+            ? "Add stops to the route and the estimate fills in from each country's price level."
+            : modelled > 0
+              ? `The other ${cad(modelled)} is an estimate from each country's price level: a room shared by two, ${STYLE_LABELS.flight[Math.round(style.flight) - 1]?.toLowerCase() ?? "economy"} flights, and the styles above. A hotel you choose or a ticket price you enter replaces it. All amounts in Canadian dollars.`
+              : "Every part of this is booked or entered."}
         </p>
         {estimate.notIncluded.length ? (
           <p className="rounded-lg bg-warn/10 px-2 py-1.5 text-warn" data-testid="estimate-not-included">
-            Not included yet: {estimate.notIncluded.map((n) => (n === "from_home" ? "getting to the first stop from home" : "the way home")).join(" and ")}. Add those tickets (even without a price) and they are estimated too.
+            Not included yet: {estimate.notIncluded.map((n) => (n === "from_home" ? "getting to the first stop from home" : "the way home")).join(" and ")}. {view.trip.homeLat == null ? "Pick where you fly from on the trip home, or add" : "Add"} those tickets (even without a price) and they are estimated too.
           </p>
         ) : null}
         {estimate.assumedCountries.length ? <p>No published price level for {estimate.assumedCountries.join(", ")}; a nearby figure is used.</p> : null}

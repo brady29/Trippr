@@ -10,6 +10,7 @@ from trippr_data.enrich.prompt import (
     SYSTEM_PROMPT,
     build_params,
     count_params,
+    request_text,
     user_message,
 )
 from trippr_data.enrich.schema import Enrichment, response_schema, strip_urls
@@ -115,21 +116,31 @@ def test_response_schema_matches_the_model_and_is_strict():
 
 
 def test_request_params_follow_the_current_api(places):
-    p = build_params(places[0], "claude-haiku-5-5", "low")
-    assert p["model"] == "claude-haiku-5-5"
-    assert p["max_tokens"] == MAX_OUTPUT_TOKENS
-    # shared prompt first, cached; place data only in the user turn
-    assert p["system"][0]["text"] == SYSTEM_PROMPT
-    assert p["system"][0]["cache_control"] == {"type": "ephemeral", "ttl": "1h"}
+    p = build_params(places[0], "gemini-3.1-flash-lite", "low")
+    assert p["model"] == "gemini-3.1-flash-lite"
+    config = p["config"]
+    assert config["max_output_tokens"] == MAX_OUTPUT_TOKENS
+    # the shared prompt is the system instruction (the same for every request, so it caches); place data only
+    # in the user turn
+    assert config["system_instruction"] == SYSTEM_PROMPT
     assert "浅草寺" not in SYSTEM_PROMPT
-    assert "浅草寺" in p["messages"][0]["content"]
-    # structured output + effort; nothing the newest models reject
-    assert p["output_config"]["format"]["type"] == "json_schema"
-    assert p["output_config"]["effort"] == "low"
+    assert "浅草寺" in request_text(p)
+    # structured output and a thinking level; no sampling parameters or token budgets
+    assert config["response_mime_type"] == "application/json"
+    assert config["response_json_schema"] == response_schema()
+    assert config["thinking_config"] == {"thinking_level": "LOW"}
+    assert build_params(places[0], "gemini-3.1-flash-lite", "high")["config"]["thinking_config"] == {
+        "thinking_level": "HIGH"
+    }
     dumped = json.dumps(p)
-    for banned in ("budget_tokens", "temperature", "top_p", "top_k", "prefill", '"thinking"'):
+    for banned in ("budget_tokens", "thinking_budget", "temperature", "top_p", "top_k"):
         assert banned not in dumped
-    assert "max_tokens" not in count_params(p)
+    # token counting gets the system prompt and schema as text ahead of the message (the Developer API's
+    # count_tokens takes contents only)
+    counted = count_params(p)
+    assert set(counted) == {"model", "contents"}
+    assert counted["contents"][0]["parts"][0]["text"].startswith(SYSTEM_PROMPT)
+    assert counted["contents"][0]["parts"][1]["text"] == request_text(p)
 
 
 def test_system_prompt_lists_every_category_and_the_name_rules():

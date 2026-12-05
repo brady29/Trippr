@@ -214,7 +214,11 @@ export function BudgetFlow({
                   ))}
                 </div>
               ) : (
-                <p className="text-ink-soft">No change to nights gets there without moving a booking; try a cheaper style above instead.</p>
+                <p className="text-ink-soft">
+                  {view.stops.some((s) => s.stays.some((x) => x.status === "booked") || s.legs?.some((l) => l.status === "booked"))
+                    ? "No change to nights gets there without moving a booking; try a cheaper style above instead."
+                    : "Fewer nights won't get there on its own; try a cheaper style above, or a cheaper city."}
+                </p>
               )}
             </div>
           ) : (

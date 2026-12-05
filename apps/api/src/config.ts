@@ -8,6 +8,8 @@ const bool = z
 /** Empty strings (an unset CI variable) count as "not set". */
 const optional = <T extends z.ZodTypeAny>(schema: T) =>
   z.preprocess((v) => (v === "" ? undefined : v), schema.optional());
+/** A string with a default that an empty value (an unset repository variable in the deploy) also falls back to. */
+const text = (fallback: string) => z.preprocess((v) => (v === "" ? undefined : v), z.string().default(fallback));
 
 const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
@@ -48,12 +50,11 @@ const envSchema = z.object({
   /** Fixed token for the one-time owner invite; random when unset. */
   SEED_OWNER_INVITE: optional(z.string()),
 
-  /** Claude reads inbox emails when set; otherwise only links are recognised. */
-  ANTHROPIC_API_KEY: optional(z.string()),
-  INBOX_MODEL: z.string().default("claude-opus-5-5"),
+  /** The model that reads inbox messages and looks up the place behind each link. */
+  INBOX_MODEL: text("gemini-4-hydrogen"),
   /**
-   * Find the place behind each inbox link with Claude's web search and web fetch:
-   * website, tickets, reservations and a pin. Defaults to on when ANTHROPIC_API_KEY is set.
+   * Find the place behind each inbox link with Gemini's Google Search, Google Maps and URL context grounding:
+   * website, tickets, reservations, a Google Maps link and a pin. Defaults to on when Gemini is set up.
    */
   INBOX_LOOKUP: optional(z.enum(["on", "off"])),
   /**
@@ -76,9 +77,36 @@ const envSchema = z.object({
   /** Look up titles and captions of TikTok and YouTube links (off in tests). */
   INBOX_LINK_PREVIEWS: z.enum(["true", "false"]).default("true").transform((v) => v === "true"),
 
-  /** Trip assistant kill switch. Unset: on when ANTHROPIC_API_KEY is set. */
+  /**
+   * Gemini, which every AI feature uses: trip setup, the trip assistant, and the inbox reader and link lookup.
+   * On Google Cloud it runs on Vertex AI with the service account's credentials (Application Default Credentials,
+   * no key) when VERTEX_PROJECT_ID or GOOGLE_CLOUD_PROJECT is set. For local development without Google Cloud,
+   * GEMINI_API_KEY uses the Gemini Developer API instead. Neither: the AI features are off.
+   */
+  VERTEX_PROJECT_ID: optional(z.string()),
+  GOOGLE_CLOUD_PROJECT: optional(z.string()),
+  /** Vertex AI location for Gemini: "global" (recommended) or a region such as "us-central1". */
+  VERTEX_REGION: text("global"),
+  GEMINI_API_KEY: optional(z.string()),
+
+  /** Trip assistant kill switch. Unset: on when Gemini is set up. */
   ASSISTANT_ENABLED: optional(z.enum(["true", "false", "1", "0"]).transform((v) => v === "true" || v === "1")),
-  ASSISTANT_MODEL: z.string().default("claude-opus-5-5"),
+  ASSISTANT_MODEL: text("gemini-4-neon"),
+
+  /**
+   * Trip setup planner, which reads the new-trip quiz and drafts the route, stays, ideas and flight estimates.
+   * gemini: Gemini with Trippr's own lookups plus Google Maps and Search grounding. rules: no model.
+   * Unset: gemini when Gemini is set up, else rules.
+   */
+  PLANNER_PROVIDER: optional(z.enum(["gemini", "rules"])),
+  PLANNER_MODEL: text("gemini-4-neon"),
+  /**
+   * How hard the planner thinks on each round. A plan takes several rounds of lookups, so the model's full default
+   * depth on every round can run past the time limit; low keeps a plan to about a minute.
+   */
+  PLANNER_THINKING: z.preprocess((v) => (v === "" ? undefined : v), z.enum(["minimal", "low", "medium", "high"]).default("low")),
+  /** How long the planner may take before the rules take over, in milliseconds. */
+  PLANNER_TIMEOUT_MS: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(5_000).default(240_000)),
   /** Questions each member can ask per day (UTC), across trips. */
   ASSISTANT_DAILY_LIMIT: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(0).default(30)),
 

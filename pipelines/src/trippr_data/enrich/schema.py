@@ -109,7 +109,7 @@ def _nullable(schema: dict[str, Any]) -> dict[str, Any]:
 
 
 def response_schema() -> dict[str, Any]:
-    """The JSON schema sent as output_config.format. It sticks to features structured outputs support
+    """The JSON schema sent as Gemini's response_json_schema. It sticks to features structured outputs support
     (enums, anyOf, additionalProperties: false); lengths and ranges are checked by Enrichment."""
     return {
         "type": "object",

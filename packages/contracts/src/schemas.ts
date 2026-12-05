@@ -1,4 +1,4 @@
-import { ARRIVE_MODES, isIsoDate, type ArriveMode } from "@trippr/rules";
+import { ARRIVE_MODES, INTERESTS, PACES, isIsoDate, type ArriveMode, type Interest, type TripPace } from "@trippr/rules";
 import { z } from "zod";
 
 export const isoDate = z.string().refine(isIsoDate, { message: "Expected a real date as YYYY-MM-DD" });
@@ -64,20 +64,60 @@ export const mustDoBody = z
   })
   .refine((m) => m.from <= m.to, { message: "A must-do ends on or after the day it starts", path: ["to"] });
 
+const styleLevel = z.number().int().min(1).max(5);
+/** Cabin class for flights: 1 economy, 2 premium economy, 3 business, 4 first. */
+const flightLevel = z.number().int().min(1).max(4);
+const countryIso = z
+  .string()
+  .trim()
+  .toUpperCase()
+  .regex(/^[A-Z]{2}$/, "Countries are two-letter codes, like JP");
+
+/**
+ * The new-trip quiz beyond dates and names: where the group is thinking of, what they like, how fast they move and
+ * what they want to spend. The trip setup planner reads it to draft a route, stays, ideas and flight estimates.
+ */
+export const tripSetupBody = z.object({
+  /** Cities the group already has in mind, in the order they thought of them. */
+  cityCodes: z.array(cityCode).max(12).default([]),
+  /** Countries to see; the planner chooses cities in them. */
+  countries: z.array(countryIso).max(8).default([]),
+  /** Anything else, in their own words ("somewhere with beaches at the end"). */
+  notes: shortText(500).default(""),
+  interests: z.array(z.enum(INTERESTS as unknown as [Interest, ...Interest[]])).max(INTERESTS.length).default([]),
+  pace: z.enum(PACES as unknown as [TripPace, ...TripPace[]]).default("balanced"),
+  budget: z
+    .object({
+      mode: z.enum(["set", "flexible", "unknown"]),
+      amountCad: z.number().positive().max(10_000_000).nullish(),
+      per: z.enum(["person", "group"]).default("person"),
+    })
+    .default({ mode: "unknown" }),
+  /** Run the planner right after the trip is made (false: just save the answers). */
+  plan: z.boolean().default(true),
+});
+
 export const createTripBody = z
   .object({
     name: shortText(80).min(1),
     startDate: isoDate,
     homeCity: shortText(80).optional(),
+    /** The home city when it was picked from the list: flights from home are estimated from it. */
+    homeCityCode: cityCode.optional(),
     travellers: z.number().int().min(1).max(20).optional(),
     /** The latest the group can be home: the end of the date range. */
     latestReturn: isoDate.optional(),
     /** Fixed-date things to build the first route around. */
     mustDos: z.array(mustDoBody).max(12).optional(),
+    /** Comfort levels from the quiz, for the cost estimate and the planner. */
+    styleStay: styleLevel.optional(),
+    styleFood: styleLevel.optional(),
+    styleActivities: styleLevel.optional(),
+    styleFlight: flightLevel.optional(),
+    /** The rest of the quiz; with it, POST /trips/:id/setup can set the trip up. */
+    setup: tripSetupBody.optional(),
   })
   .refine((t) => !t.latestReturn || t.latestReturn > t.startDate, { message: "The latest return has to be after the start", path: ["latestReturn"] });
-
-const styleLevel = z.number().int().min(1).max(5);
 
 export const patchTripBody = z.object({
   name: shortText(80).min(1).optional(),
@@ -93,6 +133,9 @@ export const patchTripBody = z.object({
   styleStay: styleLevel.optional(),
   styleFood: styleLevel.optional(),
   styleActivities: styleLevel.optional(),
+  styleFlight: flightLevel.optional(),
+  /** Where the group flies from, picked from the city list; null clears it. */
+  homeCityCode: cityCode.nullable().optional(),
 });
 
 export const createInviteBody = z.object({

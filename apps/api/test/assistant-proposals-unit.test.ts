@@ -141,10 +141,11 @@ describe("propose_changes input", () => {
   it("is described to the model with each kind and a limit of 5", () => {
     const def = proposeToolDefinition();
     expect(def.name).toBe("propose_changes");
-    expect(def.input_schema).not.toHaveProperty("$schema");
-    const proposals = (def.input_schema.properties as Record<string, { maxItems?: number }>).proposals!;
+    const schema = def.parametersJsonSchema as Record<string, unknown>;
+    expect(schema).not.toHaveProperty("$schema");
+    const proposals = (schema.properties as Record<string, { maxItems?: number }>).proposals!;
     expect(proposals.maxItems).toBe(5);
-    const text = JSON.stringify(def.input_schema);
+    const text = JSON.stringify(schema);
     for (const kind of ["add_activity", "plan_activity", "set_nights", "add_stop", "add_leg"]) expect(text).toContain(kind);
   });
 });
@@ -345,6 +346,6 @@ describe("stored suggestions", () => {
     const turns = updateProposal(thread(), "prop-1", (p) => ({ ...p, status: "applied" }));
     expect(withSuggestions(turns[1]!)).toContain(`[Suggested changes: "Tokyo: 4 → 5 nights" (applied); "Add Kyoto for 2 nights after Tokyo" (open);`);
     expect(withSuggestions(turns[0]!)).toBe("More time in Tokyo?");
-    expect(historyMessages(turns)[1]!.content).toContain("(applied)");
+    expect(historyMessages(turns)[1]!.parts![0]!.text).toContain("(applied)");
   });
 });

@@ -386,7 +386,8 @@ function Library({ tripId }: { tripId: string }) {
           {pages.error ? <ErrorNote error={pages.error} /> : null}
           {!pages.isPending && !shown.length ? (
             <div className="rounded-2xl border border-dashed border-line bg-card px-4 py-8 text-center">
-              <p className="font-medium">Nothing matches those filters</p>
+              <p className="font-medium">{anyFilter ? "Nothing matches those filters" : "No ideas for this trip yet"}</p>
+              {!anyFilter ? <p className="mt-1 text-sm text-ink-soft">Share a TikTok or a link to the Inbox, or add stops: Trippr looks up the best-known sights for new cities.</p> : null}
               {anyFilter ? (
                 <button onClick={clearAll} className="mt-1 text-sm font-medium text-sky hover:underline">
                   Clear all filters

@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import cors from "@fastify/cors";
 import Fastify, { type FastifyBaseLogger, type FastifyInstance, type FastifyRequest, type InjectOptions } from "fastify";
 import { ZodError, type ZodTypeAny, type z } from "zod";
@@ -30,8 +31,10 @@ import type { QueryEmbedder } from "./services/search/embedder";
 import { createInbox, type Inbox } from "./services/inbox/service";
 import { createNominatim, noGeocoder, type Geocoder } from "./services/places/geocoder";
 import { createPlaces, type Places } from "./services/places/service";
-import { basicReader, createClaudeReader, type InboxReader } from "./services/inbox/reader";
-import { createClaudeLookup, type PlaceLookup } from "./services/inbox/lookup";
+import { basicReader, createGeminiReader, type InboxReader } from "./services/inbox/reader";
+import { createGeminiLookup, type PlaceLookup } from "./services/inbox/lookup";
+import { createGemini, type Gemini } from "./services/gemini/client";
+import { cloudSeverity } from "./log-severity";
 import { metaRoutes } from "./routes/meta";
 import { routeRoutes } from "./routes/routes";
 import { climateRoutes } from "./routes/climate";
@@ -45,6 +48,11 @@ import { createGuards, type Guards } from "./services/guards";
 import { createFlightPrices, type FlightPrices, type FlightPricesOptions } from "./services/flights/service";
 import { createFx, type Fx } from "./services/fx/service";
 import { createIdeas, type Ideas } from "./services/ideas/service";
+import { createGeminiPlanner, createGeminiPlannerModel, type PlannerModel, type PlannerModelOptions } from "./services/setup/gemini-planner";
+import { createRulesPlanner } from "./services/setup/rules-planner";
+import { createTripSetup, type TripSetup } from "./services/setup/service";
+import { loadKnownAreas } from "./services/setup/tools";
+import type { Planner } from "./services/setup/types";
 import { createClimate, type Climate } from "./services/climate/service";
 import { createOpenverse } from "./services/media/openverse";
 import { createMedia, type Media } from "./services/media/service";
@@ -62,6 +70,8 @@ declare module "fastify" {
 export interface AppContext {
   config: Config;
   db: GraphClient;
+  /** Gemini on Vertex AI (or the Gemini Developer API in development); null when it isn't set up. */
+  gemini: Gemini | null;
   repos: Repositories;
   auth: Auth;
   guards: Guards;
@@ -75,13 +85,15 @@ export interface AppContext {
   climate: Climate;
   /** Ideas looked up on Wikidata for cities the catalogue doesn't cover. */
   ideas: Ideas;
+  /** Trip setup: plans a new trip from its quiz answers (Gemini on Vertex AI, or rules). */
+  setup: TripSetup;
   live: LiveHub;
   /** Tell everyone viewing the trip that `by` just changed something. */
   notify(tripId: string, change: LiveChange, by: string): void;
-  /** Reads inbox messages (Claude when configured, otherwise links only). */
+  /** Reads inbox messages (Gemini when configured, otherwise links only). */
   inboxReader: InboxReader;
   inbox: Inbox;
-  /** Finds the place behind an inbox link (Claude with web search); null when INBOX_LOOKUP is off or there is no key. */
+  /** Finds the place behind an inbox link (Gemini with Search and Maps grounding); null when INBOX_LOOKUP is off or Gemini isn't set up. */
   placeLookup: PlaceLookup | null;
   /** Finds and sets activity pins. */
   places: Places;
@@ -126,6 +138,23 @@ export interface BuildOptions {
   climateFetch?: typeof fetch;
   /** Overrides how city ideas are fetched from Wikidata (tests); fetched only when IDEAS is on. */
   ideasFetch?: typeof fetch;
+  /** Overrides trip setup's model (tests use a scripted fake); null means the rules planner only. */
+  plannerModel?: PlannerModel | null;
+}
+
+/** The trip setup planner the settings ask for; null means the rules planner alone. */
+export function choosePlanner(
+  config: Config,
+  gemini: Gemini | null,
+  override?: PlannerModel | null,
+  logs: Pick<PlannerModelOptions, "log" | "onRound"> = {},
+): Planner | null {
+  if (override !== undefined) return override ? createGeminiPlanner(override) : null;
+  const provider = config.PLANNER_PROVIDER ?? (gemini ? "gemini" : "rules");
+  if (provider === "gemini" && gemini) {
+    return createGeminiPlanner(createGeminiPlannerModel(gemini, { model: config.PLANNER_MODEL, thinking: config.PLANNER_THINKING, ...logs }));
+  }
+  return null;
 }
 
 export async function buildApp({
@@ -147,10 +176,11 @@ export async function buildApp({
   mediaFetch,
   climateFetch,
   ideasFetch,
+  plannerModel,
 }: BuildOptions): Promise<FastifyInstance> {
   preloadQueries(db.dialect);
   const app = Fastify({
-    logger: logger === true ? { level: config.LOG_LEVEL } : logger,
+    logger: logger === true ? { level: config.LOG_LEVEL, formatters: { level: cloudSeverity } } : logger,
     // Only the proxies we know about: with `true`, the left-most X-Forwarded-For entry (which the client writes) would
     // become req.ip, and per-address rate limits could be dodged with a made-up header.
     trustProxy: config.TRUST_PROXY_HOPS > 0 ? (_address: string, hop: number) => hop < config.TRUST_PROXY_HOPS : false,
@@ -224,17 +254,17 @@ export async function buildApp({
     }
   });
 
-  const reader =
-    inboxReader ?? (config.ANTHROPIC_API_KEY ? createClaudeReader({ apiKey: config.ANTHROPIC_API_KEY, model: config.INBOX_MODEL }) : basicReader);
-  // On by default when Claude is set up; INBOX_LOOKUP=off turns it off.
-  const lookupOn = config.INBOX_LOOKUP ? config.INBOX_LOOKUP === "on" : Boolean(config.ANTHROPIC_API_KEY);
-  const lookup = !lookupOn
-    ? null
-    : (placeLookup ?? (config.ANTHROPIC_API_KEY ? createClaudeLookup({ apiKey: config.ANTHROPIC_API_KEY, model: config.INBOX_MODEL }) : null));
+  const gemini = createGemini(config);
+  const reader = inboxReader ?? (gemini ? createGeminiReader(gemini, { model: config.INBOX_MODEL }) : basicReader);
+  // On by default when Gemini is set up; INBOX_LOOKUP=off turns it off.
+  const lookupOn = config.INBOX_LOOKUP ? config.INBOX_LOOKUP === "on" : Boolean(gemini);
+  const lookup = !lookupOn ? null : (placeLookup ?? (gemini ? createGeminiLookup(gemini, { model: config.INBOX_MODEL }) : null));
   const ctx: AppContext = {
+    gemini,
     inboxReader: reader,
     placeLookup: lookup,
     inbox: undefined as unknown as Inbox,
+    setup: undefined as unknown as TripSetup,
     places: createPlaces({
       repos,
       geocoder: geocoder ?? (config.GEOCODER === "nominatim" ? createNominatim({ userAgent: config.GEOCODER_USER_AGENT }) : noGeocoder),
@@ -289,6 +319,21 @@ export async function buildApp({
   };
 
   ctx.inbox = createInbox(ctx);
+  const knownAreas = loadKnownAreas(config.SEED_DIR ?? fileURLToPath(new URL("../../../seed", import.meta.url)));
+  ctx.setup = createTripSetup({
+    db,
+    repos,
+    planner: choosePlanner(config, gemini, plannerModel, {
+      log: (feature, err) => app.log.warn({ err, feature }, "trip setup: Gemini turned down a feature; planning without it"),
+      onRound: (round) => app.log.info(round, "trip setup: Gemini round"),
+    }),
+    rules: createRulesPlanner(knownAreas),
+    knownAreas,
+    ensureIdeas: (tripId, codes) => ctx.ideas.ensure(tripId, codes),
+    notify: (tripId, kind, by) => live.publish(tripId, { kind }, by),
+    log: app.log,
+    plannerTimeoutMs: config.PLANNER_TIMEOUT_MS,
+  });
   const telegram =
     config.TELEGRAM_BOT_TOKEN && config.TELEGRAM_WEBHOOK_SECRET
       ? createTelegramBot(ctx, telegramApi ?? createTelegramApi(config.TELEGRAM_BOT_TOKEN, config.TELEGRAM_API_BASE))

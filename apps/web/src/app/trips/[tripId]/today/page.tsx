@@ -93,7 +93,11 @@ function Today({ tripId }: { tripId: string }) {
         {route.error ? <ErrorNote error={route.error} /> : null}
         {plan ? (
           <>
-            {plan.phase === "before" && !params.get("date") ? (
+            {plan.totalDays === 0 ? (
+              <p className="rounded-xl bg-paper-2 px-4 py-3 text-sm" data-testid="today-phase">
+                The current route has no stops yet, so there are no days to show. Add stops on the route and each day appears here.
+              </p>
+            ) : plan.phase === "before" && !params.get("date") ? (
               <p className="rounded-xl bg-paper-2 px-4 py-3 text-sm" data-testid="today-phase">
                 The trip starts in {plan.daysAway} day{plan.daysAway === 1 ? "" : "s"}. This is how day 1 looks.
               </p>

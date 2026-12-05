@@ -13,7 +13,7 @@ const MAIN = "route-main";
 let steps: ((request: ModelRequest) => ScriptStep)[] = [];
 const model = createScriptedModel((request) => (steps.shift() ?? (() => ({ text: "Done." })))(request));
 
-/** Stands in for the Feature 4 place lookup (Claude with web search): answers by title. */
+/** Stands in for the Feature 4 place lookup (Gemini with Search and Maps grounding): answers by title. */
 const answers = new Map<string, LookupResult>();
 const lookups: LookupInput[] = [];
 const fakeLookup: PlaceLookup = {
@@ -41,9 +41,14 @@ function parseEvents(text: string): Event[] {
 }
 
 function toolResults(request: ModelRequest): { content: string; is_error?: boolean }[] {
-  const last = request.messages.at(-1);
-  if (!last || last.role !== "user" || typeof last.content === "string") return [];
-  return last.content.filter((b) => b.type === "tool_result") as { content: string; is_error?: boolean }[];
+  const last = request.contents.at(-1);
+  if (!last || last.role !== "user") return [];
+  return (last.parts ?? [])
+    .filter((p) => p.functionResponse)
+    .map((p) => {
+      const r = p.functionResponse!.response ?? {};
+      return "error" in r ? { content: String(r.error), is_error: true } : { content: String(r.output) };
+    });
 }
 
 type Api = ReturnType<typeof client>;
@@ -107,12 +112,13 @@ describe("assistant suggested changes", () => {
   });
 
   it("offers propose_changes to editors and owners, never to viewers", async () => {
-    const names = () => model.requests.at(-1)!.tools.map((t) => ("name" in t ? t.name : ""));
+    const names = () => model.requests.at(-1)!.functions.map((t) => t.name);
     steps = [() => ({ text: "Hi." })];
     await editor.api.post(`/trips/${TRIP}/assistant`, { message: "Hello?" });
     expect(names()).toContain("propose_changes");
-    expect(names().at(-1)).toBe("web_search");
-    expect(model.requests.at(-1)!.system[0]!.text).toContain("propose_changes");
+    expect(names().at(-1)).toBe("propose_changes");
+    expect(model.requests.at(-1)!.webSearch).toBe(true);
+    expect(model.requests.at(-1)!.system[0]!).toContain("propose_changes");
 
     steps = [() => ({ text: "Hi." })];
     await viewer.api.post(`/trips/${TRIP}/assistant`, { message: "Hello?" });
@@ -160,7 +166,7 @@ describe("assistant suggested changes", () => {
     expect(thread.turns.at(-1)!.proposals![0]!.id).toBe(p!.id);
     steps = [() => ({ text: "Ok." })];
     await editor.api.post(`/trips/${TRIP}/assistant`, { message: "Thanks" });
-    const history = model.requests.at(-1)!.messages.map((m) => (typeof m.content === "string" ? m.content : "")).join("\n");
+    const history = model.requests.at(-1)!.contents.map((m) => (m.parts ?? []).map((p) => p.text ?? "").join("")).join("\n");
     expect(history).toContain(`[Suggested changes: "${p!.summary}" (open)]`);
 
     // Applying it goes through PATCH /stops/:id as the editor.

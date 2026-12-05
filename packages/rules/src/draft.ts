@@ -52,3 +52,12 @@ export function draftRoute(startDate: string, mustDos: readonly MustDo[], latest
   });
   return { stops, returnDate: cursor, missed };
 }
+
+/**
+ * The day of a stop (1 is the arrival day) that a dated must-do falls on, so the itinerary shows it on that
+ * day; null when it falls outside the stop.
+ */
+export function mustDoDay(arrive: string, nights: number, from: string): number | null {
+  const day = daysBetween(arrive, from) + 1;
+  return day >= 1 && day <= Math.max(nights, 1) ? day : null;
+}

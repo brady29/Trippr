@@ -1,6 +1,6 @@
-import Anthropic from "@anthropic-ai/sdk";
-import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
+import { ThinkingLevel, type Part } from "@google/genai";
 import { z } from "zod/v4";
+import { RESPONSE_SCHEMA, THINKING_LEVEL, blocked, createDowngrades, parseJsonText, textOf, type Gemini } from "../gemini/client";
 import type { LinkPreview } from "./links";
 
 /** What a reader finds in one message: zero or more things worth adding to the trip. */
@@ -94,7 +94,7 @@ export interface ReaderMessage {
 }
 
 export interface InboxReader {
-  name: "claude" | "basic";
+  name: "gemini" | "basic";
   read(message: ReaderMessage, ctx: ReaderContext): Promise<Extracted>;
 }
 
@@ -156,45 +156,51 @@ Subject: ${m.subject ?? "(none)"}
 ${m.text.slice(0, MAX_BODY_CHARS)}${links ? `\n\nLinks found in the message:\n${links}` : ""}`;
 }
 
-export function createClaudeReader(options: { apiKey: string; model: string }): InboxReader {
-  const client = new Anthropic({ apiKey: options.apiKey, timeout: 90_000, maxRetries: 1 });
+/** The answer's shape for Gemini's structured output (the zod check afterwards is the real check). */
+const EXTRACTED_JSON_SCHEMA = (() => {
+  const { $schema: _ignored, ...schema } = z.toJSONSchema(extractedSchema) as Record<string, unknown>;
+  return schema;
+})();
+
+export function createGeminiReader(gemini: Gemini, options: { model: string }): InboxReader {
+  const downgrades = createDowngrades([RESPONSE_SCHEMA, THINKING_LEVEL]);
   return {
-    name: "claude",
+    name: "gemini",
     async read(message, ctx) {
       const cityList = ctx.cities.map((c) => `${c.code} ${c.name} (${c.countryName})`).join("\n");
-      const content: Anthropic.Beta.BetaContentBlockParam[] = [
-        ...message.pdfs.map(
-          (pdf): Anthropic.Beta.BetaContentBlockParam => ({
-            type: "document",
-            title: pdf.name,
-            source: { type: "base64", media_type: "application/pdf", data: pdf.base64 },
-          }),
-        ),
-        ...(message.images ?? []).map(
-          (img): Anthropic.Beta.BetaContentBlockParam => ({
-            type: "image",
-            source: { type: "base64", media_type: img.mediaType, data: img.base64 },
-          }),
-        ),
-        { type: "text", text: `${contextBlock(ctx)}\n\nMessage:\n${messageBlock(message)}` },
+      const parts: Part[] = [
+        ...message.pdfs.flatMap((pdf): Part[] => [{ text: `Attached PDF: ${pdf.name}` }, { inlineData: { mimeType: "application/pdf", data: pdf.base64 } }]),
+        ...(message.images ?? []).map((img): Part => ({ inlineData: { mimeType: img.mediaType, data: img.base64 } })),
+        { text: `${contextBlock(ctx)}\n\nMessage:\n${messageBlock(message)}` },
       ];
-      const response = await client.beta.messages.parse({
-        model: options.model,
-        max_tokens: 16000,
-        betas: ["server-side-fallback-2026-07-01"],
-        fallbacks: "default",
-        system: [
-          { type: "text", text: SYSTEM },
-          // The city list changes rarely, so it is cached along with the instructions.
-          { type: "text", text: `City list (code, name, country):\n${cityList}`, cache_control: { type: "ephemeral" } },
-        ],
-        messages: [{ role: "user", content }],
-        output_config: { format: betaZodOutputFormat(extractedSchema) },
-      });
-      if (response.stop_reason === "refusal") throw new ReaderError("Claude declined to read this message.");
-      if (response.stop_reason === "max_tokens") throw new ReaderError("The message was too long to read in one go.");
-      if (!response.parsed_output) throw new ReaderError("Claude's answer couldn't be read.");
-      return response.parsed_output;
+      let response;
+      try {
+        response = await downgrades.send(
+          {
+            systemInstruction: `${SYSTEM}\n\nAnswer with JSON only.\n\nCity list (code, name, country):\n${cityList}`,
+            responseMimeType: "application/json",
+            responseJsonSchema: EXTRACTED_JSON_SCHEMA,
+            // Reading a confirmation is mostly copying: a short think is enough.
+            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+            maxOutputTokens: 16000,
+          },
+          (config) => gemini.client.models.generateContent({ model: options.model, contents: [{ role: "user", parts }], config }),
+        );
+      } catch (error) {
+        throw new ReaderError("Gemini couldn't be reached. Try again in a while.", { cause: error });
+      }
+      const candidate = response.candidates?.[0];
+      if (response.promptFeedback?.blockReason || blocked(candidate?.finishReason) === "refused") throw new ReaderError("Gemini declined to read this message.");
+      if (blocked(candidate?.finishReason) === "cut_off") throw new ReaderError("The message was too long to read in one go.");
+      let json: unknown;
+      try {
+        json = parseJsonText(textOf(candidate?.content?.parts));
+      } catch {
+        throw new ReaderError("Gemini's answer couldn't be read.");
+      }
+      const parsed = extractedSchema.safeParse(json);
+      if (!parsed.success) throw new ReaderError("Gemini's answer couldn't be read.");
+      return parsed.data;
     },
   };
 }

@@ -13,6 +13,7 @@ import { Flaps, RequireAuth } from "@/components/shell";
 import { MediaCredit, MediaProgress, SwipeMedia } from "@/components/swipe-media";
 import { Button, ErrorNote, Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
+import { useAuth } from "@/lib/auth";
 import { useDialogFocus } from "@/lib/focus";
 import { dragMedia, loadMedia, swipeMedia, useMedia } from "@/lib/media";
 import { usePlanToggle, useRoute, useTrip, useVote } from "@/lib/queries";
@@ -244,6 +245,8 @@ function Deck({ tripId, route }: { tripId: string; route: RouteView | undefined 
   const seen = useRef(new Set<string>());
   const vote = useVote();
   const plan = usePlanToggle(route?.route.id ?? "");
+  // The demo account is read-only: swiping works, but nothing is sent.
+  const demo = useAuth().me?.isDemo === true;
   const canPlan = Boolean(route && hasRole(route.role, "editor"));
 
   // Only the latest request may fill the deck: switching city mid-load must not mix decks.
@@ -315,8 +318,8 @@ function Deck({ tripId, route }: { tripId: string; route: RouteView | undefined 
     (dir: Dir) => {
       if (!top) return;
       const done: Done = { card: top, dir };
-      if (dir !== "skip") vote.mutate({ activityId: top.id, value: DIR_VALUE[dir] });
-      if (dir === "must" && canPlan) {
+      if (dir !== "skip" && !demo) vote.mutate({ activityId: top.id, value: DIR_VALUE[dir] });
+      if (dir === "must" && canPlan && !demo) {
         const stop = route?.stops.find((s) => s.city.code === top.cityCode);
         if (stop && !stop.planned.some((p) => p.id === top.id)) {
           plan.mutate({ stopId: stop.id, activityId: top.id, planned: true, title: top.title });
@@ -332,18 +335,18 @@ function Deck({ tripId, route }: { tripId: string; route: RouteView | undefined 
       setHistory((h) => [...h, done].slice(-30));
       setQueue((q) => q.slice(1));
     },
-    [top, vote, plan, canPlan, route],
+    [top, vote, plan, canPlan, route, demo],
   );
 
   const undo = useCallback(() => {
     const last = history.at(-1);
     if (!last) return;
-    if (last.dir !== "skip") vote.mutate({ activityId: last.card.id, value: last.card.myVote });
+    if (last.dir !== "skip" && !demo) vote.mutate({ activityId: last.card.id, value: last.card.myVote });
     if (last.plannedAt) plan.mutate({ stopId: last.plannedAt, activityId: last.card.id, planned: false, title: last.card.title });
     setHistory((h) => h.slice(0, -1));
     setQueue((q) => [last.card, ...q]);
     setSaid(`Undone: ${last.card.title} is back`);
-  }, [history, vote, plan]);
+  }, [history, vote, plan, demo]);
 
   // Keyboard: left and right to vote, up and down through the photos, M must do, S skip, Space to pause or play a clip, U or Backspace to undo.
   useEffect(() => {
@@ -474,8 +477,22 @@ function Deck({ tripId, route }: { tripId: string; route: RouteView | undefined 
           {!top && !loading && !error ? (
             <div className="grid h-full place-items-center p-6" data-testid="swipe-done">
               <div className="space-y-3 rounded-3xl bg-card p-6 text-center text-ink">
-                <p className="text-lg font-semibold">That&apos;s every idea in {cityName}</p>
-                <p className="text-sm text-ink-soft">See where the group agrees, or move on to the next city.</p>
+                {!cities.length ? (
+                  <>
+                    <p className="text-lg font-semibold">No stops yet</p>
+                    <p className="text-sm text-ink-soft">Add a city to the route and its ideas show up here to swipe on.</p>
+                  </>
+                ) : history.length === 0 ? (
+                  <>
+                    <p className="text-lg font-semibold">No ideas in {cityName} yet</p>
+                    <p className="text-sm text-ink-soft">Share a TikTok or a link to the trip&apos;s Inbox, or add an idea on Activities, and it lands here.</p>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-lg font-semibold">That&apos;s every idea in {cityName}</p>
+                    <p className="text-sm text-ink-soft">See where the group agrees, or move on to the next city.</p>
+                  </>
+                )}
                 <div className="flex flex-wrap justify-center gap-2">
                   {next ? (
                     <Button variant="primary" onClick={() => setCity(next.code)}>

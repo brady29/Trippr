@@ -15,24 +15,40 @@ import type { ArriveMode } from "./types";
  * level. It is an estimate, shown with a range; a booked or entered price always replaces the model.
  */
 
-export type StyleKey = "stay" | "food" | "activities";
+export type StyleKey = "stay" | "food" | "activities" | "flight";
 
-/** How comfortable the group wants each kind of spending, 1 (cheapest) to 5. */
+/**
+ * How comfortable the group wants each kind of spending: stay, food and activities from 1 (cheapest) to 5, and the
+ * cabin for flights from 1 (economy) to 4 (first).
+ */
 export interface BudgetStyle {
   stay: number;
   food: number;
   activities: number;
+  /** Cabin class for flights the group hasn't priced yet: 1 economy, 2 premium economy, 3 business, 4 first. */
+  flight: number;
 }
 
 export const STYLE_MIN = 1;
 export const STYLE_MAX = 5;
-export const DEFAULT_BUDGET_STYLE: BudgetStyle = { stay: 3, food: 3, activities: 3 };
+/** The highest level of each slider: flights have four cabins, the rest five steps. */
+export const STYLE_MAX_FOR: Record<StyleKey, number> = { stay: 5, food: 5, activities: 5, flight: 4 };
+export const DEFAULT_BUDGET_STYLE: BudgetStyle = { stay: 3, food: 3, activities: 3, flight: 1 };
 
-export const STYLE_LABELS: Record<StyleKey, readonly [string, string, string, string, string]> = {
+export const STYLE_LABELS: Record<StyleKey, readonly string[]> = {
   stay: ["Hostel dorms", "Simple private rooms", "Mid-range hotels", "Upscale hotels", "Luxury hotels"],
   food: ["Street food and markets", "Cheap local restaurants", "Sit-down meals", "Good restaurants daily", "Fine dining"],
   activities: ["Mostly free sights", "A few paid entries", "A paid activity most days", "Tours and shows", "Private guides"],
+  flight: ["Economy", "Premium economy", "Business", "First"],
 };
+
+/**
+ * What a cabin costs against economy on the same flight. Rough multiples from published fares on long-haul routes
+ * (premium economy about 1.7x, business about 3.8x, first about 6.5x economy); short flights narrow the gap, so
+ * this overstates them a little.
+ */
+export const FLIGHT_CLASS_FACTOR: readonly [number, number, number, number] = [1, 1.7, 3.8, 6.5];
+export const flightClassFactor = (level: number): number => FLIGHT_CLASS_FACTOR[Math.min(4, Math.max(1, Math.round(level))) - 1]!;
 
 export type EstimateCategory = "stay" | "food" | "activities" | "local" | "travel";
 export const ESTIMATE_CATEGORIES: readonly EstimateCategory[] = ["stay", "food", "activities", "local", "travel"];
@@ -68,9 +84,9 @@ const RANGE_LOW = 0.8;
 const RANGE_HIGH = 1.3;
 
 const cents = (n: number) => Math.round(n * 100) / 100;
-const clampLevel = (n: unknown): number => {
-  const v = typeof n === "number" && Number.isFinite(n) ? n : 3;
-  return Math.min(STYLE_MAX, Math.max(STYLE_MIN, v));
+const clampLevel = (n: unknown, max = STYLE_MAX, fallback = 3): number => {
+  const v = typeof n === "number" && Number.isFinite(n) ? n : fallback;
+  return Math.min(max, Math.max(STYLE_MIN, v));
 };
 
 export function normalizeStyle(style?: Partial<BudgetStyle> | null): BudgetStyle {
@@ -78,6 +94,7 @@ export function normalizeStyle(style?: Partial<BudgetStyle> | null): BudgetStyle
     stay: clampLevel(style?.stay ?? DEFAULT_BUDGET_STYLE.stay),
     food: clampLevel(style?.food ?? DEFAULT_BUDGET_STYLE.food),
     activities: clampLevel(style?.activities ?? DEFAULT_BUDGET_STYLE.activities),
+    flight: clampLevel(style?.flight ?? DEFAULT_BUDGET_STYLE.flight, STYLE_MAX_FOR.flight, 1),
   };
 }
 
@@ -222,7 +239,7 @@ export function estimateTrip(stops: readonly EstimateStop[], options: EstimateOp
     const travelKnown = stop.arriveCostCad != null;
     let travel = 0;
     if (travelKnown) travel = stop.arriveCostCad as number;
-    else if (from) travel = travelEstimateCad(stop.arriveMode, distanceKm(from, stop), stop.countryIso);
+    else if (from) travel = travelEstimateCad(stop.arriveMode, distanceKm(from, stop), stop.countryIso) * (stop.arriveMode === "flight" ? flightClassFactor(style.flight) : 1);
     else notIncluded.push("from_home");
 
     const r: EstimateStopResult = {
@@ -251,7 +268,7 @@ export function estimateTrip(stops: readonly EstimateStop[], options: EstimateOp
   const homeTravelKnown = options.homeCostCad != null;
   let homeTravel = 0;
   if (homeTravelKnown) homeTravel = options.homeCostCad as number;
-  else if (last && options.home) homeTravel = travelEstimateCad("flight", distanceKm(last, options.home), last.countryIso);
+  else if (last && options.home) homeTravel = travelEstimateCad("flight", distanceKm(last, options.home), last.countryIso) * flightClassFactor(style.flight);
   else if (last) notIncluded.push("to_home");
   sum.travel += homeTravel;
   if (homeTravelKnown) known.travel += homeTravel;
@@ -299,18 +316,27 @@ export interface EstimateViewStop extends StopCostSources {
 }
 
 export interface EstimateView {
-  trip: { travellers?: number | null; styleStay?: number | null; styleFood?: number | null; styleActivities?: number | null };
+  trip: {
+    travellers?: number | null;
+    styleStay?: number | null;
+    styleFood?: number | null;
+    styleActivities?: number | null;
+    styleFlight?: number | null;
+    /** Where the group flies from, when trip setup found the city. */
+    homeLat?: number | null;
+    homeLon?: number | null;
+  };
   stops: readonly EstimateViewStop[];
   homeLegs?: readonly { priceCad?: number | null; to?: ViewPlace | null }[];
 }
 
 /** The style saved on a trip, with the middle level for anything not set. */
 export const tripStyle = (trip: EstimateView["trip"]): BudgetStyle =>
-  normalizeStyle({ stay: trip.styleStay ?? undefined, food: trip.styleFood ?? undefined, activities: trip.styleActivities ?? undefined });
+  normalizeStyle({ stay: trip.styleStay ?? undefined, food: trip.styleFood ?? undefined, activities: trip.styleActivities ?? undefined, flight: trip.styleFlight ?? undefined });
 
 /**
  * Where home is, read off the tickets: where the first ticket into the first stop leaves from, or where the last
- * ticket home lands. Null when neither exists yet.
+ * ticket home lands; failing those, the home city chosen in trip setup. Null when none is known.
  */
 export function homePoint(view: EstimateView): EstimatePoint | null {
   const first = view.stops[0];
@@ -319,6 +345,8 @@ export function homePoint(view: EstimateView): EstimatePoint | null {
   const last = view.stops[view.stops.length - 1];
   const back = view.homeLegs?.[view.homeLegs.length - 1]?.to;
   if (last && back && back.cityCode !== last.city.code) return { lat: back.lat, lon: back.lon };
+  const { homeLat, homeLon } = view.trip;
+  if (homeLat != null && homeLon != null) return { lat: homeLat, lon: homeLon };
   return null;
 }
 
