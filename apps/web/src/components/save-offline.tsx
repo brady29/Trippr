@@ -36,7 +36,7 @@ export function SaveOffline({ tripId, currentRouteId }: { tripId: string; curren
     <Panel title="Offline">
       <div className="space-y-2 text-sm" data-testid="save-offline">
         <p className="text-ink-soft">
-          Keep today&apos;s plan, the itinerary, bookings and expenses on this device for when there&apos;s no signal. New expenses made offline are sent later.
+          Keep today&apos;s plan, the itinerary, bookings and expenses on this device for when there&apos;s no signal. I&apos;ll send any expenses you add offline once you&apos;re connected again.
         </p>
         {savedAt ? (
           <p className="text-xs text-ok" data-testid="saved-at">

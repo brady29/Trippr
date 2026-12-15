@@ -22,10 +22,10 @@ export const PLACE_STATUS_LABEL: Record<PlaceStatus, string> = {
 };
 
 const LOOKUP_TOAST = {
-  placed: "Found it and put it on the map",
-  check: "Found a match a fair way from the city. Check the pin",
-  not_found: "Couldn't find it. Paste a Google Maps link instead",
-  skipped: "It's pinned by hand, so it was left alone",
+  placed: "I found it and put it on the map",
+  check: "I found a match, but it's a fair way from the city. Check the pin",
+  not_found: "I couldn't find it. Paste a Google Maps link instead",
+  skipped: "It's pinned by hand, so I left it alone",
 } as const;
 
 /** Where an activity is: find it on OpenStreetMap, paste a map link, drag the pin, or remove it. */

@@ -203,7 +203,7 @@ export function BudgetFlow({
           over > 0 ? (
             <div className="space-y-2 rounded-xl bg-err/10 px-3 py-2.5 text-xs" data-testid="over-budget">
               <p>
-                <span className="font-semibold text-err">{cad(over)} per person over budget.</span> These keep every booking:
+                <span className="font-semibold text-err">{cad(over)} per person over budget.</span> Each of these keeps every booking:
               </p>
               {fixes.length ? (
                 <div className="flex flex-wrap gap-1.5">

@@ -45,7 +45,7 @@ function StepRow({ step }: { step: SetupStep }) {
 function Working({ steps }: { steps: SetupStep[] }) {
   return (
     <Panel title="Setting up your trip">
-      <p className="text-sm text-ink-soft">Trippr is reading your answers and building a first plan. This usually takes under a minute; you can leave this page and it keeps going.</p>
+      <p className="text-sm text-ink-soft">I&apos;m reading your answers and drafting a first route. It usually takes under a minute, and I&apos;ll keep going if you leave this page.</p>
       <ol className="mt-2 divide-y divide-line" aria-label="Progress" data-testid="setup-steps">
         {steps.map((s) => (
           <StepRow key={s.key} step={s} />
@@ -74,7 +74,7 @@ function Result({ tripId, result, travellers }: { tripId: string; result: TripSe
         <p className="mt-3 text-[15px] leading-relaxed" data-testid="setup-summary">
           {result.summary}
         </p>
-        {result.fellBack ? <p className="mt-2 text-xs text-ink-faint">The AI planner wasn&apos;t available this time, so Trippr used its built-in rules. You can plan again later.</p> : null}
+        {result.fellBack ? <p className="mt-2 text-xs text-ink-faint">The AI planner wasn&apos;t available this time, so I used my built-in rules. You can plan again later.</p> : null}
         <div className="mt-4 flex flex-wrap gap-2">
           <Link href={routeHref(tripId, result.routeId)} className="inline-flex h-10 items-center rounded-lg border border-accent bg-accent px-3.5 text-sm font-medium text-on-accent hover:bg-accent-hover">
             Open the route
@@ -128,7 +128,7 @@ function Result({ tripId, result, travellers }: { tripId: string; result: TripSe
               );
             })}
           </ol>
-          {result.dropped.length ? <p className="mt-3 text-xs text-ink-soft">No room in the dates for {result.dropped.map((d) => d.cityName).join(", ")}. Add nights or swap a city on the route if you want them.</p> : null}
+          {result.dropped.length ? <p className="mt-3 text-xs text-ink-soft">I couldn&apos;t fit {result.dropped.map((d) => d.cityName).join(", ")} into your dates. If you want them, add nights or swap a city on the route.</p> : null}
           {result.missed.length ? <p className="mt-2 text-xs text-warn">Outside your dates: {result.missed.join(", ")}.</p> : null}
         </Panel>
       ) : null}
@@ -149,7 +149,7 @@ function Result({ tripId, result, travellers }: { tripId: string; result: TripSe
             </ul>
             <p className="mt-2 border-t border-line pt-2 text-xs text-ink-soft">
               About {roughCad(flightsPerPerson)} per person in {result.flights[0]?.cabin.toLowerCase()}
-              {travellers > 1 ? `, ${roughCad(flightsPerPerson * travellers)} for the group` : ""}. Real fares move a lot; check before booking.
+              {travellers > 1 ? `, ${roughCad(flightsPerPerson * travellers)} for the group` : ""}. Real fares move a lot, so check the live price before you book.
             </p>
           </Panel>
         ) : null}
@@ -170,7 +170,7 @@ function Result({ tripId, result, travellers }: { tripId: string; result: TripSe
               <p className="mt-2 rounded-lg bg-ok/10 px-2.5 py-1.5 text-sm text-ok">Within the {cad(estimate.budgetPerPerson)} budget per person.</p>
             )
           ) : (
-            <p className="mt-2 text-xs text-ink-faint">No budget set. Add one on the route&apos;s cost panel whenever you like.</p>
+            <p className="mt-2 text-xs text-ink-faint">No budget set yet. Add one on the route&apos;s cost panel and I&apos;ll check the plan against it.</p>
           )}
         </Panel>
       </div>
@@ -229,7 +229,7 @@ function Setup({ tripId }: { tripId: string }) {
         {s?.state === "done" && s.result && !run.isPending ? <Result tripId={tripId} result={s.result} travellers={trip.data?.trip.travellers ?? 1} /> : null}
         {s?.state === "failed" && !run.isPending ? (
           <Panel title="That didn't work">
-            <p className="text-sm text-ink-soft">{s.error ?? "Trippr couldn't set this trip up."} Your trip and answers are saved.</p>
+            <p className="text-sm text-ink-soft">{s.error ?? "I couldn't set this trip up."} Your trip and answers are saved.</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {isOwner ? (
                 <Button variant="primary" onClick={() => run.mutate()}>
@@ -245,7 +245,7 @@ function Setup({ tripId }: { tripId: string }) {
         {s?.state === "ready" && !isOwner && trip.data ? <p className="text-sm text-ink-soft">The trip owner hasn&apos;t run the setup yet.</p> : null}
         {s?.state === "none" ? (
           <Panel title="Nothing to set up">
-            <p className="text-sm text-ink-soft">This trip was made without the setup quiz.</p>
+            <p className="text-sm text-ink-soft">This trip was made without the setup quiz, so I have no answers to plan from.</p>
             <Link href={`/trips/${tripId}`} className="mt-3 inline-flex text-sm font-medium underline">
               Back to the trip
             </Link>
@@ -259,12 +259,12 @@ function Setup({ tripId }: { tripId: string }) {
               type="button"
               className="underline hover:text-ink"
               onClick={async () => {
-                if (await confirm({ title: "Plan again?", body: "The new plan goes on a new route; this one stays.", confirmLabel: "Plan again" })) run.mutate();
+                if (await confirm({ title: "Plan again?", body: "I'll put the new plan on a new route. This one stays as it is.", confirmLabel: "Plan again" })) run.mutate();
               }}
             >
               Plan again
             </button>{" "}
-            (it goes on a new route, so nothing here is lost).
+            and I&apos;ll draft it on a new route, so nothing here is lost.
           </p>
         ) : null}
       </main>

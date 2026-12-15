@@ -180,7 +180,7 @@ function SignInPanel({ compact = false }: { compact?: boolean }) {
     try {
       await fn();
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Sign-in failed");
+      setError(e instanceof Error ? e.message : "I couldn't sign you in. Try again.");
     } finally {
       setBusy(false);
     }

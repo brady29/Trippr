@@ -38,7 +38,7 @@ const mono = localFont({
   display: "swap",
 });
 
-const DESCRIPTION = "Plan the big trip together: routes you can compare, ideas everyone swipes on, bookings, budgets, and checks for visa days and fixed dates.";
+const DESCRIPTION = "Plan the big trip together. Trippr drafts a route for your group, checks it for visa days and fixed dates, and keeps ideas, bookings and the budget in one place.";
 /** Where the site lives, so a link pasted into the group chat gets its preview. Vercel names its own production address. */
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
 

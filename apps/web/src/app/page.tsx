@@ -135,8 +135,8 @@ function Trips() {
           <div className="rounded-2xl border border-mark/60 bg-mark/10 px-4 py-3 text-sm" data-testid="demo-banner">
             <p className="font-semibold">You&apos;re looking around the demo</p>
             <p className="mt-0.5 text-ink-soft">
-              This is a sample trip, read-only: open it, swipe through ideas and explore. To plan your own, sign out from the menu at the bottom left
-              and sign in.{" "}
+              This sample trip is read-only, so open it, swipe through the ideas and look around. When you&apos;re ready to plan your own, sign out from
+              the menu at the bottom left and sign in.{" "}
               <Link href="/guide" className="font-medium text-accent-text underline-offset-2 hover:underline">
                 How Trippr works
               </Link>
@@ -146,7 +146,7 @@ function Trips() {
         {empty ? (
           <div className="rounded-2xl border border-dashed border-line bg-card px-5 py-8 text-center">
             <p className="font-semibold">No trips yet</p>
-            <p className="mt-1 text-sm text-ink-soft">Plan one below, or open an invite link a friend sent you.</p>
+            <p className="mt-1 text-sm text-ink-soft">Tell me about your first one below, or open an invite link a friend sent you.</p>
             <p className="mt-2 text-sm">
               New to Trippr?{" "}
               <Link href="/guide" className="font-medium text-accent-text underline-offset-2 hover:underline">
@@ -175,7 +175,7 @@ function Trips() {
         ) : null}
         {trips.data && !list.length && archived.length ? (
           <p className="rounded-2xl border border-dashed border-line bg-card px-5 py-6 text-center text-sm text-ink-soft">
-            No trips on the go. Plan one below, or bring one back from the archive.
+            Nothing on the go right now. Plan a new trip below, or bring one back from the archive.
           </p>
         ) : null}
         {archived.length ? (

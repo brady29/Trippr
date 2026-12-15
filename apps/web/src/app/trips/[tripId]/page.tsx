@@ -314,7 +314,7 @@ function GroupSize({ tripId, travellers }: { tripId: string; travellers: number 
           Save
         </Button>
       </form>
-      <p className="mt-1.5 text-xs text-ink-faint">Group budgets multiply the per-person estimate by this.</p>
+      <p className="mt-1.5 text-xs text-ink-faint">I multiply the per-person estimate by this for group budgets.</p>
     </div>
   );
 }
@@ -375,7 +375,7 @@ function CopyButton({ text }: { text: string }) {
             setDone(true);
             confirm.pulse();
           },
-          () => toast("Couldn't copy. Select the link and copy it by hand.", "error"),
+          () => toast("I couldn't copy that. Select the link and copy it by hand.", "error"),
         );
       }}
     >
@@ -541,7 +541,7 @@ function HomeCity({ trip }: { trip: TripDetail }) {
         placeholder={trip.trip.homeCity ? `${trip.trip.homeCity}${known ? ` (${known})` : ""}` : "Toronto"}
       />
       <p className="mt-1.5 text-xs text-ink-faint">
-        {known ? "Flights there and home are in the cost estimate." : "Pick your city from the list and flights there and home are added to the cost estimate."}
+        {known ? "I've added flights there and home to the cost estimate." : "Pick your city from the list and I'll add flights there and home to the cost estimate."}
       </p>
     </div>
   );
@@ -557,10 +557,10 @@ function SetupCard({ tripId, isOwner }: { tripId: string; isOwner: boolean }) {
     s.state === "done" && s.result
       ? s.result.summary
       : s.state === "running"
-        ? "Trippr is setting this trip up: choosing cities, stays and ideas."
+        ? "I'm setting this trip up: choosing cities, stays and ideas."
         : s.state === "ready"
-          ? "Your setup answers are saved. Let Trippr draft a first plan from them."
-          : "Trip setup didn't finish. Your answers are saved, so you can try again.";
+          ? "Your setup answers are saved. I can draft a first plan from them."
+          : "I couldn't finish setting up this trip. Your answers are saved, so you can try again.";
   return (
     <section className="rounded-2xl border border-line bg-card p-4" data-testid="setup-card">
       <div className="flex items-center justify-between gap-2">
@@ -660,7 +660,7 @@ function Welcome({ trip }: { trip: TripDetail }) {
       <h2 id="welcome-heading" className="font-semibold">
         You&apos;re in. Welcome to {trip.trip.name}
       </h2>
-      <p className="mt-1 text-sm text-ink-soft">{can} A good place to start is saying what you&apos;d like to do.</p>
+      <p className="mt-1 text-sm text-ink-soft">{can} A good place to start is the ideas: swipe to say what you&apos;d like to do.</p>
       <div className="mt-3 flex flex-wrap gap-2">
         <ButtonLink href={`${base}/swipe`} variant="primary" size="sm">
           Swipe through the ideas

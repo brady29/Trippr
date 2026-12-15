@@ -393,7 +393,7 @@ function Presence({ tripId, open }: { tripId: string; open: boolean }) {
     <div
       className={`flex items-center gap-2 text-xs text-amber-soft/80 ${open ? "px-2.5" : "justify-center"}`}
       data-testid="presence"
-      title={others.length ? `Also here: ${names}` : "Live: changes from others appear automatically"}
+      title={others.length ? `Also here: ${names}` : "Live: you'll see the group's changes as they happen"}
     >
       <span className="relative flex h-2 w-2 shrink-0">
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ok opacity-60" />

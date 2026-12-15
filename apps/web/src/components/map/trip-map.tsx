@@ -109,14 +109,14 @@ export default function TripMap({ items, segments, selected, fit, fly, onSelect,
   useEffect(() => {
     if (!container.current) return;
     if (!webglAvailable()) {
-      handlers.current.onUnavailable("This browser can't draw the map (no WebGL). The list has everything on it.");
+      handlers.current.onUnavailable("This browser can't draw the map (no WebGL). Everything is in the list instead.");
       return;
     }
     let m: maplibregl.Map;
     try {
       m = createMap(container.current, { night });
     } catch {
-      handlers.current.onUnavailable("The map couldn't start. The list has everything on it.");
+      handlers.current.onUnavailable("I couldn't load the map. Everything is in the list instead.");
       return;
     }
     const report = () => {
@@ -287,7 +287,7 @@ export default function TripMap({ items, segments, selected, fit, fly, onSelect,
       report();
       setLoaded(true);
     });
-    m.on("webglcontextlost", () => handlers.current.onUnavailable("The map lost its graphics context. The list has everything on it."));
+    m.on("webglcontextlost", () => handlers.current.onUnavailable("The map stopped drawing in this browser. Everything is in the list instead."));
     map.current = m;
     return () => {
       markers.current.forEach((mk) => mk.remove());
