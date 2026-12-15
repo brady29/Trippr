@@ -61,6 +61,8 @@ export interface TripRef {
 export interface TripListItem extends TripRef {
   role: Role;
   routeCount: number;
+  /** The live demo's trip: the demo sign-in opens it, so it can't be deleted. */
+  demo?: boolean;
 }
 
 export interface Member {

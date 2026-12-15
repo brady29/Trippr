@@ -34,7 +34,10 @@ export function tripRoutes(app: FastifyInstance, ctx: AppContext) {
     return buildRouteView(stored, role);
   }
 
-  app.get("/trips", async (req) => repos.trips.listForUser(ctx.user(req).id));
+  app.get("/trips", async (req) => {
+    const trips = await repos.trips.listForUser(ctx.user(req).id);
+    return trips.map((t) => (config.DEMO_TRIP_ID && t.id === config.DEMO_TRIP_ID ? { ...t, demo: true } : t));
+  });
 
   /**
    * A new trip. With must-dos (fixed-date things in cities), the first route is
@@ -176,7 +179,8 @@ export function tripRoutes(app: FastifyInstance, ctx: AppContext) {
     await guards.trip(user, id, "owner");
     if (config.DEMO_TRIP_ID && id === config.DEMO_TRIP_ID) throw badRequest("This is the demo's trip, so it can't be deleted. Archive it instead.");
     await repos.trips.remove(id);
-    ctx.notify(id, { kind: "trip" }, user.id);
+    // Anyone with it open is sent back to their trips.
+    ctx.notify(id, { kind: "deleted" }, user.id);
     reply.status(204);
   });
 

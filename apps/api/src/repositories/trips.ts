@@ -113,11 +113,9 @@ export function tripsRepository(db: GraphClient) {
 
     /**
      * Deletes the trip and everything in it: routes, stops and tickets, its library, expenses, to-dos, inbox,
-     * invites, chats and feeds. The trip itself goes last, so a delete that fails part way can simply be run again.
+     * invites, chats and feeds. One statement, so it is all or nothing even while trip setup or a friend is writing to it.
      */
     async remove(tripId: string) {
-      await db.query(q("trips/delete-routes"), { tripId });
-      await db.query(q("trips/delete-library"), { tripId });
       await db.query(q("trips/delete"), { tripId });
     },
 

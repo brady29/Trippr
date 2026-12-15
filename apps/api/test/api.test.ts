@@ -278,6 +278,16 @@ describe("invites and roles", () => {
     expect(vote.body.error.message).toMatch(/read-only/);
   });
 
+  it("marks the demo's trip in the list and won't delete it, even for its owner", async () => {
+    const list = (await owner.api.get<{ id: string; demo?: boolean }[]>("/trips")).body;
+    expect(list.find((t) => t.id === TRIP)?.demo).toBe(true);
+    expect(list.filter((t) => t.id !== TRIP).every((t) => !t.demo)).toBe(true);
+    const res = await owner.api.del(`/trips/${TRIP}`);
+    expect(res.status).toBe(400);
+    expect(res.body.error.message).toMatch(/demo/);
+    expect((await owner.api.get(`/trips/${TRIP}`)).status).toBe(200);
+  });
+
   it("keeps the demo visitor out of the group, and shows it the group by first name only", async () => {
     const demo = await client(h.app).post("/auth/demo");
     const api = client(h.app, demo.body.token);

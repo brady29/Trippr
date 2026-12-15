@@ -1,7 +1,10 @@
 "use client";
 
+import type { TripDetail } from "@trippr/contracts";
 import { useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { useToast } from "@/components/toast";
 import { API_URL, authHeaders } from "./api";
 import { useAuth } from "./auth";
 import { keys } from "./queries";
@@ -11,7 +14,7 @@ export interface Present {
   name: string;
 }
 
-type Change = ({ kind: "route"; routeId: string } | { kind: "trip" } | { kind: "activities" } | { kind: "members" } | { kind: "inbox" } | { kind: "expenses" } | { kind: "todos" }) & {
+type Change = ({ kind: "route"; routeId: string } | { kind: "trip" } | { kind: "activities" } | { kind: "members" } | { kind: "inbox" } | { kind: "expenses" } | { kind: "todos" } | { kind: "deleted" }) & {
   by: string;
 };
 
@@ -29,6 +32,11 @@ export function useTripLive(tripId: string | undefined): { present: Present[]; c
   const [present, setPresent] = useState<Present[]>([]);
   const [connected, setConnected] = useState(false);
   const myId = me?.id;
+  // Kept in refs so a new router or toast function never restarts the connection.
+  const router = useRouter();
+  const toast = useToast();
+  const leave = useRef({ router, toast });
+  leave.current = { router, toast };
 
   useEffect(() => {
     if (!tripId || status !== "signedIn") return;
@@ -39,6 +47,17 @@ export function useTripLive(tripId: string | undefined): { present: Present[]; c
     let stopped = false;
 
     const onChange = (change: Change) => {
+      // An owner deleted the trip (perhaps you, in another tab): there's nothing left here, so go back to My trips.
+      if (change.kind === "deleted") {
+        const name = qc.getQueryData<TripDetail>(keys.trip(tripId))?.trip.name;
+        stopped = true;
+        disconnect();
+        leave.current.router.replace("/");
+        qc.removeQueries({ queryKey: keys.trip(tripId) });
+        void qc.invalidateQueries({ queryKey: keys.trips });
+        if (change.by !== myId) leave.current.toast(`${name ?? "This trip"} was deleted by an owner.`, "ok");
+        return;
+      }
       if (change.by === myId) return;
       switch (change.kind) {
         case "route":

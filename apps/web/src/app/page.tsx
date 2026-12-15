@@ -4,6 +4,7 @@ import type { TripListItem } from "@trippr/contracts";
 import { daysBetween, shortDate } from "@trippr/rules";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
+import { useState } from "react";
 import { BoardHeader, Flaps, RequireAuth } from "@/components/shell";
 import { useConfirm } from "@/components/confirm";
 import { useToast } from "@/components/toast";
@@ -77,7 +78,18 @@ function Overlay({ trip, d, cities }: { trip: TripListItem; d: { big: string; sm
   );
 }
 
-function TripRow({ trip, index = 0, onDelete }: { trip: TripListItem; index?: number; onDelete?: (trip: TripListItem) => void }) {
+function TripRow({
+  trip,
+  index = 0,
+  onDelete,
+  deleting = false,
+}: {
+  trip: TripListItem;
+  index?: number;
+  onDelete?: (trip: TripListItem) => void;
+  /** Its delete is on the way: the menu can't send another. */
+  deleting?: boolean;
+}) {
   const d = departure(trip.startDate);
   const archived = Boolean(trip.archivedAt);
   return (
@@ -120,11 +132,15 @@ function TripRow({ trip, index = 0, onDelete }: { trip: TripListItem; index?: nu
         </div>
         {onDelete ? (
           <div className="relative z-10 grid place-items-center pr-1.5" data-testid="trip-row-menu">
-            <ActionMenu label={`${trip.name} options`} actions={[{ label: "Delete trip", danger: true, onSelect: () => onDelete(trip) }]} />
+            <ActionMenu
+              label={`${trip.name} options`}
+              actions={[{ label: deleting ? "Deleting…" : "Delete trip", danger: true, disabled: deleting, onSelect: () => onDelete(trip) }]}
+            />
           </div>
         ) : (
-          // The same width as the menu's stub, so every row's countdown lines up.
-          <div className="w-[2.625rem]" aria-hidden />
+          // The same width as the menu's stub, so every row's countdown lines up. Not on a phone, where the trip's
+          // name needs the room more than the countdowns need lining up.
+          <div className="hidden w-[2.625rem] sm:block" aria-hidden />
         )}
       </div>
     </li>
@@ -139,8 +155,19 @@ function useDeleteTrip() {
   const qc = useQueryClient();
   const toast = useToast();
   const confirm = useConfirm();
+  // Trips whose delete is on the way, so a second click doesn't send another (which would only fail: it's gone).
+  const [deleting, setDeleting] = useState<ReadonlySet<string>>(new Set());
+  const mark = (id: string, on: boolean) =>
+    setDeleting((was) => {
+      const next = new Set(was);
+      if (on) next.add(id);
+      else next.delete(id);
+      return next;
+    });
   const remove = useMutation({
     mutationFn: (trip: TripListItem) => api(`/trips/${trip.id}`, { method: "DELETE" }),
+    onMutate: (trip) => mark(trip.id, true),
+    onSettled: (_data, _error, trip) => mark(trip.id, false),
     onSuccess: (_data, trip) => {
       qc.setQueryData<TripListItem[]>(keys.trips, (list) => list?.filter((t) => t.id !== trip.id));
       qc.removeQueries({ queryKey: keys.trip(trip.id) });
@@ -149,7 +176,8 @@ function useDeleteTrip() {
     },
     onError: (e: unknown) => toast(e instanceof Error ? e.message : "That trip wasn't deleted", "error"),
   });
-  return async (trip: TripListItem) => {
+  const ask = async (trip: TripListItem) => {
+    if (deleting.has(trip.id)) return;
     const yes = await confirm({
       title: `Delete ${trip.name}?`,
       body: (
@@ -165,14 +193,15 @@ function useDeleteTrip() {
     });
     if (yes) remove.mutate(trip);
   };
+  return { ask, deleting };
 }
 
 function Trips() {
   const { me } = useAuth();
   const trips = useTrips();
   const deleteTrip = useDeleteTrip();
-  // Only an owner can delete a trip (the demo account can't change anything).
-  const canDelete = (t: TripListItem) => (t.role === "owner" && !me?.isDemo ? deleteTrip : undefined);
+  // Only an owner can delete a trip (the demo account can't change anything, and the demo's own trip has to stay).
+  const canDelete = (t: TripListItem) => (t.role === "owner" && !t.demo && !me?.isDemo ? deleteTrip.ask : undefined);
   const all = [...(trips.data ?? [])].sort((a, b) => a.startDate.localeCompare(b.startDate));
   // Trips an owner put away sit in their own folded list, out of the way and still there.
   const list = all.filter((t) => !t.archivedAt);
@@ -223,7 +252,7 @@ function Trips() {
             ) : null}
             <ul className="space-y-2.5">
               {list.map((t, i) => (
-                <TripRow key={t.id} trip={t} index={i} onDelete={canDelete(t)} />
+                <TripRow key={t.id} trip={t} index={i} onDelete={canDelete(t)} deleting={deleteTrip.deleting.has(t.id)} />
               ))}
             </ul>
           </section>
@@ -240,7 +269,7 @@ function Trips() {
             </summary>
             <ul className="mt-2.5 space-y-2.5">
               {archived.map((t) => (
-                <TripRow key={t.id} trip={t} onDelete={canDelete(t)} />
+                <TripRow key={t.id} trip={t} onDelete={canDelete(t)} deleting={deleteTrip.deleting.has(t.id)} />
               ))}
             </ul>
           </details>
