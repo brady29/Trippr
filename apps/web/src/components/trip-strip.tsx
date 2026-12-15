@@ -1,6 +1,7 @@
 "use client";
 
 import type { RouteView } from "@trippr/contracts";
+import { countryTone } from "@/lib/country-tone";
 import {
   addDays,
   bookingNames,
@@ -202,7 +203,7 @@ export function TripStrip({
                   <li
                     key={s.id}
                     className={`relative flex flex-col items-center justify-center overflow-hidden transition-[width] duration-75 ${changed ? "ring-2 ring-inset ring-amber" : ""}`}
-                    style={{ width: Math.max(x(n), 3), background: s.country.color ?? "#5b616b", color: inkOn(s.country.color ?? "#5b616b"), borderRight: "1px solid var(--color-board-2)" }}
+                    style={{ width: Math.max(x(n), 3), background: countryTone(s.country.color), color: inkOn(countryTone(s.country.color)), borderRight: "1px solid var(--color-board-2)" }}
                     title={`${s.city.name}: ${n} night${n === 1 ? "" : "s"}, ${shortDate(addDays(start, starts[k]!))} to ${shortDate(addDays(start, starts[k]! + n))}`}
                   >
                     {x(n) > 26 ? <span className="font-mono text-[10px] font-semibold leading-none">{s.city.code}</span> : null}

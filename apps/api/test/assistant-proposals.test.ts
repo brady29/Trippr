@@ -1,4 +1,5 @@
 import type { AssistantProposal, AssistantProposalResult, AssistantThread, AssistantTurn, LibraryActivity, RouteView } from "@trippr/contracts";
+import { shortDate } from "@trippr/rules";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { createScriptedModel, type ScriptStep } from "../src/services/assistant/fake";
 import type { ModelRequest } from "../src/services/assistant/model";
@@ -157,6 +158,13 @@ describe("assistant suggested changes", () => {
       change: { kind: "set_nights", stopId: tokyo.id, nights: tokyo.nights + 1 },
     });
     expect(JSON.parse(result.content)).toMatchObject({ suggested: [{ id: p!.id, summary: p!.summary }] });
+    // The card shows the stops before and after: Tokyo gains a night, and the day home moves.
+    const tokyoRow = p!.diff!.rows.find((r) => r.before?.startsWith("Tokyo"))!;
+    expect(tokyoRow.before).toContain(`${tokyo.nights} nights`);
+    expect(tokyoRow.after).toContain(`${tokyo.nights + 1} nights`);
+    const home = p!.diff!.rows.at(-1)!;
+    expect(home.before).toMatch(/^Home · /);
+    expect(home.after).not.toBe(home.before);
     // Nothing changed yet.
     expect((await route()).route.version).toBe(before.route.version);
     expect(stopIn(await route(), "TYO").nights).toBe(tokyo.nights);
@@ -208,6 +216,14 @@ describe("assistant suggested changes", () => {
     expect(view.stops).toHaveLength(stops + 1);
     expect(view.stops[tokyo.order + 1]!.city.code).toBe("OSA");
     expect(view.stops[tokyo.order + 1]!.nights).toBe(2);
+    // The Xi'an card's before/after now starts from the route with Osaka in it.
+    expect(nights!.diff!.rows.some((r) => r.before?.startsWith("Osaka"))).toBe(false);
+    const afterStop = (await owner.api.get<AssistantThread>(`/trips/${TRIP}/assistant`)).body.turns.at(-1)!.proposals!.find((p) => p.id === nights!.id)!;
+    const xianNow = stopIn(view, "SIA");
+    const xianRow = afterStop.diff!.rows.find((r) => r.before?.startsWith("Xi'an"))!;
+    expect(xianRow.before).toContain(`${xianNow.nights} nights`);
+    expect(xianRow.before).toContain(shortDate(xianNow.arrive));
+    expect(afterStop.diff).not.toEqual(nights!.diff);
 
     // The route moved on, but only by this member's own applied suggestion: the rest still apply.
     const leg = await apply(owner.api, addLeg!.id);
@@ -345,6 +361,21 @@ describe("assistant suggested changes", () => {
     const added = (await owner.api.get<LibraryActivity[]>(`/trips/${TRIP}/activities`)).body.find((a) => a.title === "Unknown little bar")!;
     expect(added).toMatchObject({ cityCode: "OSA", placeStatus: "unplaced" });
     expect(added.website ?? null).toBeNull();
+  });
+
+  it("shows another new idea for the same city against the ideas as they are after one is applied", async () => {
+    const { turn } = await propose(editor.api, [
+      { kind: "add_activity", cityCode: "OSA", title: "Night market walk" },
+      { kind: "add_activity", cityCode: "OSA", title: "Riverside izakaya" },
+    ]);
+    const [first, second] = turn.proposals!;
+    // How many of Osaka's ideas a card counts as already there: the lines shown plus "N ideas unchanged".
+    const existing = (p: AssistantProposal) => p.diff!.rows.filter((r) => r.before !== null).length + Number(/^(\d+)/.exec(p.diff!.more ?? "")?.[1] ?? 0);
+    expect((await apply(editor.api, first!.id)).status).toBe(200);
+    const thread = (await editor.api.get<AssistantThread>(`/trips/${TRIP}/assistant`)).body;
+    const refreshed = thread.turns.at(-1)!.proposals!.find((p) => p.id === second!.id)!;
+    expect(refreshed.status).toBe("open");
+    expect(existing(refreshed)).toBe(existing(second!) + 1);
   });
 
   it("refuses Apply and Dismiss for viewers, strangers, the demo account and other members", async () => {

@@ -3,8 +3,9 @@ import type { HubRef, LegMode } from "./explorer";
 import type { FoundPlace } from "./inbox";
 
 /**
- * The trip assistant: members ask questions about the trip in plain words and
- * get answers grounded in the trip graph (read-only in this version).
+ * The Trippr agent: members ask about the trip in plain words and get answers
+ * grounded in the trip graph and the web. Editors also get suggested changes,
+ * each shown before and after, that change the plan only when they apply them.
  */
 
 export const ASSISTANT_MAX_MESSAGE = 2000;
@@ -137,6 +138,24 @@ export type AssistantChange =
       status: "idea";
     };
 
+/**
+ * One line of a before/after view. before null: the line is new; after null:
+ * it goes; both equal: it stays as it is (shown for context).
+ */
+export interface AssistantDiffRow {
+  before: string | null;
+  after: string | null;
+}
+
+/** What a suggestion changes, as the part of the plan it touches looks now and after Apply. */
+export interface AssistantDiff {
+  /** The part of the plan shown: "Route stops", "Day 3 in Tokyo", "Kyoto ideas". */
+  title: string;
+  rows: AssistantDiffRow[];
+  /** Lines left out for length, such as "4 more ideas unchanged". */
+  more?: string | null;
+}
+
 /** Where to look at an applied change. */
 export type AssistantProposalTarget =
   | { kind: "route"; routeId: string }
@@ -153,6 +172,12 @@ export interface AssistantProposal {
   summary: string;
   /** A second line, such as the links the place lookup found. */
   detail?: string | null;
+  /**
+   * The plan before and after this change: as it was when suggested, and worked out again while it is
+   * open when another suggestion on the same route, or another new idea for the same city, is applied.
+   * Absent on older suggestions.
+   */
+  diff?: AssistantDiff | null;
   status: AssistantProposalStatus;
   /** Why it failed or went stale, or what applying did. */
   note?: string | null;

@@ -8,7 +8,7 @@ export function ShapeGlyph({ shape, color, className = "h-4 w-4", n }: { shape: 
     <svg viewBox="0 0 20 20" className={`shrink-0 ${className}`} aria-hidden>
       {shape === "stop" ? (
         <>
-          <circle cx="10" cy="10" r="8.5" fill="#070A14" />
+          <circle cx="10" cy="10" r="8.5" fill="#1F2B4D" />
           <text x="10" y="13.5" textAnchor="middle" fontSize={n && n > 9 ? 8 : 10} fontFamily="monospace" fontWeight={600} fill="#FFFFFF">
             {n ?? ""}
           </text>
