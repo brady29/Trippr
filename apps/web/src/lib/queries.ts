@@ -51,6 +51,23 @@ export const keys = {
   compare: (a: string, b: string) => ["compare", a, b] as const,
 };
 
+/**
+ * Forgets everything this device has cached about a trip that is gone (deleted, or you were taken off it): the trip,
+ * its routes and every answer keyed by either, so none of it lingers in the offline copy. Call it once nothing on
+ * screen is showing the trip, or the open page would only ask for it again.
+ */
+export function forgetTrip(qc: QueryClient, tripId: string) {
+  const routeIds = qc.getQueryData<TripDetail>(keys.trip(tripId))?.routes.map((r) => r.id) ?? [];
+  const ids = [tripId, ...routeIds].map((id) => JSON.stringify(id));
+  qc.setQueryData<TripListItem[]>(keys.trips, (list) => list?.filter((t) => t.id !== tripId));
+  qc.removeQueries({
+    predicate: (q) => {
+      const key = JSON.stringify(q.queryKey);
+      return ids.some((id) => key.includes(id));
+    },
+  });
+}
+
 export const useTrips = () => {
   const ready = useReady();
   return useQuery({ queryKey: keys.trips, queryFn: () => api<TripListItem[]>("/trips"), enabled: ready });

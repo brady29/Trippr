@@ -1,13 +1,13 @@
 "use client";
 
-import type { TripDetail } from "@trippr/contracts";
+import type { TripDetail, TripListItem } from "@trippr/contracts";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useToast } from "@/components/toast";
 import { API_URL, authHeaders } from "./api";
 import { useAuth } from "./auth";
-import { keys } from "./queries";
+import { forgetTrip, keys } from "./queries";
 
 export interface Present {
   id: string;
@@ -45,19 +45,32 @@ export function useTripLive(tripId: string | undefined): { present: Present[]; c
     let idle: ReturnType<typeof setTimeout> | undefined;
     let backoff = 2000;
     let stopped = false;
+    // The trip is gone: once this page has gone too, its cached answers are forgotten (see the cleanup below).
+    let gone = false;
+    // Back from idle or a hidden tab: refetch what may have changed, once the stream is open again.
+    let catchUp = false;
+
+    /**
+     * There's nothing left here: back to My trips, with a word on why. `deletedBy` is who deleted it, from the live
+     * change; null when the stream itself says the trip isn't there (deleted while this tab wasn't listening, or
+     * you were taken off it).
+     */
+    const leaveTrip = (deletedBy: string | null) => {
+      const name =
+        qc.getQueryData<TripDetail>(keys.trip(tripId))?.trip.name ?? qc.getQueryData<TripListItem[]>(keys.trips)?.find((t) => t.id === tripId)?.name ?? "This trip";
+      gone = true;
+      stopped = true;
+      disconnect();
+      // Off the list at once; the rest of its cache goes when the page does, so nothing here asks for it again.
+      qc.setQueryData<TripListItem[]>(keys.trips, (list) => list?.filter((t) => t.id !== tripId));
+      leave.current.router.replace("/");
+      if (deletedBy === null) leave.current.toast(`${name} isn't one of your trips any more: it was deleted, or you were taken off it.`, "ok");
+      else if (deletedBy !== myId) leave.current.toast(`${name} was deleted by an owner.`, "ok");
+    };
 
     const onChange = (change: Change) => {
-      // An owner deleted the trip (perhaps you, in another tab): there's nothing left here, so go back to My trips.
-      if (change.kind === "deleted") {
-        const name = qc.getQueryData<TripDetail>(keys.trip(tripId))?.trip.name;
-        stopped = true;
-        disconnect();
-        leave.current.router.replace("/");
-        qc.removeQueries({ queryKey: keys.trip(tripId) });
-        void qc.invalidateQueries({ queryKey: keys.trips });
-        if (change.by !== myId) leave.current.toast(`${name ?? "This trip"} was deleted by an owner.`, "ok");
-        return;
-      }
+      // An owner deleted the trip (perhaps you, in another tab).
+      if (change.kind === "deleted") return leaveTrip(change.by);
       if (change.by === myId) return;
       switch (change.kind) {
         case "route":
@@ -97,9 +110,19 @@ export function useTripLive(tripId: string | undefined): { present: Present[]; c
           headers: await authHeaders(),
           signal: controller.signal,
         });
+        // Not there for you any more. Only for a trip on your list: a link to someone else's trip just shows its error.
+        if (res.status === 404 && qc.getQueryData<TripListItem[]>(keys.trips)?.some((t) => t.id === tripId)) {
+          controller = null;
+          return leaveTrip(null);
+        }
         if (!res.ok || !res.body) throw new Error(`live ${res.status}`);
         setConnected(true);
         backoff = 2000;
+        if (catchUp) {
+          catchUp = false;
+          void qc.invalidateQueries({ queryKey: keys.trip(tripId) });
+          void qc.invalidateQueries({ queryKey: ["route"] });
+        }
         const reader = res.body.getReader();
         const decoder = new TextDecoder();
         let buffer = "";
@@ -139,9 +162,9 @@ export function useTripLive(tripId: string | undefined): { present: Present[]; c
       clearTimeout(idle);
       idle = setTimeout(disconnect, IDLE_MS);
       if (!controller) {
-        // Catch up on anything missed while idle or hidden, then listen again.
-        void qc.invalidateQueries({ queryKey: keys.trip(tripId) });
-        void qc.invalidateQueries({ queryKey: ["route"] });
+        // Listen again, then catch up on anything missed while idle or hidden. In that order: if the trip has gone
+        // meanwhile, the stream says so and this page leaves, instead of refetching it into a "not found".
+        catchUp = true;
         void connect();
       }
     };
@@ -157,6 +180,7 @@ export function useTripLive(tripId: string | undefined): { present: Present[]; c
     return () => {
       stopped = true;
       disconnect();
+      if (gone) forgetTrip(qc, tripId);
       clearTimeout(idle);
       document.removeEventListener("visibilitychange", onVisibility);
       for (const e of activityEvents) window.removeEventListener(e, onActivity);

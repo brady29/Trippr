@@ -697,7 +697,7 @@ function TripHome({ tripId }: { tripId: string }) {
   });
 
   if (trip.isPending) return <div className="mx-auto max-w-6xl px-4 py-8"><Spinner /></div>;
-  if (trip.error) return <ScreenError error={trip.error} what="trip" onRetry={() => void trip.refetch()} />;
+  if (trip.error) return <ScreenError error={trip.error} what="trip" tripId={tripId} onRetry={() => void trip.refetch()} />;
   const t = trip.data;
   const current = t.routes.find((r) => r.isCurrent);
   const canEdit = hasRole(t.role, "editor");

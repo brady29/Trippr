@@ -11,7 +11,7 @@ import { useToast } from "@/components/toast";
 import { ActionMenu, ErrorNote, Spinner, Tag } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
-import { keys, useRoute, useTrip, useTrips } from "@/lib/queries";
+import { forgetTrip, keys, useRoute, useTrip, useTrips } from "@/lib/queries";
 import { mapStops } from "@/lib/geo/stops";
 import { NightMap } from "@/components/night-map";
 import { NewTripWizard } from "@/components/new-trip";
@@ -110,7 +110,11 @@ function TripRow({
         </div>
         <div className="min-w-0 px-4 py-3.5">
           <div className="flex flex-wrap items-center gap-2">
-            <Link href={`/trips/${trip.id}`} className="static truncate text-lg font-semibold after:absolute after:inset-0 after:z-[1] after:rounded-[14px] group-hover:underline">
+            {/* Focused from the keyboard, the ring goes round the whole ticket (the stretched part), not just the name. */}
+            <Link
+              href={`/trips/${trip.id}`}
+              className="static truncate text-lg font-semibold after:absolute after:inset-0 after:z-[1] after:rounded-[14px] group-hover:underline focus-visible:outline-none! focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-sky"
+            >
               {trip.name}
             </Link>
             <Tag tone={trip.role === "owner" ? "dark" : "plain"}>{trip.role}</Tag>
@@ -169,8 +173,7 @@ function useDeleteTrip() {
     onMutate: (trip) => mark(trip.id, true),
     onSettled: (_data, _error, trip) => mark(trip.id, false),
     onSuccess: (_data, trip) => {
-      qc.setQueryData<TripListItem[]>(keys.trips, (list) => list?.filter((t) => t.id !== trip.id));
-      qc.removeQueries({ queryKey: keys.trip(trip.id) });
+      forgetTrip(qc, trip.id);
       void qc.invalidateQueries({ queryKey: keys.trips });
       toast(`${trip.name} is deleted.`, "ok");
     },
