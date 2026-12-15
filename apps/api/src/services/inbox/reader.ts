@@ -90,7 +90,7 @@ export interface ReaderMessage {
   /** PDF attachments (tickets, invoices) as base64. */
   pdfs: { name: string; base64: string }[];
   /** Photos (receipts, screenshots of bookings) as base64. */
-  images?: { name: string; mediaType: "image/jpeg" | "image/png" | "image/webp" | "image/gif"; base64: string }[];
+  images?: { name: string; mediaType: "image/jpeg" | "image/png" | "image/webp" | "image/gif" | "image/heic"; base64: string }[];
 }
 
 export interface InboxReader {

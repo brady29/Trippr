@@ -56,6 +56,9 @@ import type { Planner } from "./services/setup/types";
 import { createClimate, type Climate } from "./services/climate/service";
 import { createOpenverse } from "./services/media/openverse";
 import { createMedia, type Media } from "./services/media/service";
+import { AiLimitError, openAiBudget, type AiBudget } from "./services/ai-budget";
+import { openFileStore, type FileStore } from "./services/uploads";
+import { fileRoutes } from "./routes/files";
 
 declare module "fastify" {
   interface FastifyRequest {
@@ -87,6 +90,10 @@ export interface AppContext {
   ideas: Ideas;
   /** Trip setup: plans a new trip from its quiz answers (Gemini on Vertex AI, or rules). */
   setup: TripSetup;
+  /** The AI budget: per-person daily allowances, Gadaboo's daily spend, and a log line per Gemini call. */
+  ai: AiBudget;
+  /** Files kept for trips (the uploads bucket, or a local folder outside production); null when there's nowhere. */
+  files: FileStore | null;
   live: LiveHub;
   /** Tell everyone viewing the trip that `by` just changed something. */
   notify(tripId: string, change: LiveChange, by: string): void;
@@ -256,13 +263,19 @@ export async function buildApp({
     }
   });
 
-  const gemini = createGemini(config);
+  const ai = await openAiBudget(config, db, app.log);
+  app.addHook("onClose", () => ai.close());
+  // Every Gemini call below goes through the budget's meter, which counts its tokens and cost.
+  const unmetered = createGemini(config);
+  const gemini = unmetered ? ai.meter(unmetered) : null;
   const reader = inboxReader ?? (gemini ? createGeminiReader(gemini, { model: config.INBOX_MODEL }) : basicReader);
   // On by default when Gemini is set up; INBOX_LOOKUP=off turns it off.
   const lookupOn = config.INBOX_LOOKUP ? config.INBOX_LOOKUP === "on" : Boolean(gemini);
   const lookup = !lookupOn ? null : (placeLookup ?? (gemini ? createGeminiLookup(gemini, { model: config.INBOX_MODEL }) : null));
   const ctx: AppContext = {
     gemini,
+    ai,
+    files: await openFileStore(config, db),
     inboxReader: reader,
     placeLookup: lookup,
     inbox: undefined as unknown as Inbox,
@@ -343,6 +356,7 @@ export async function buildApp({
 
   app.setErrorHandler((error, req, reply) => {
     if (error instanceof AppError) {
+      if (error instanceof AiLimitError) reply.header("retry-after", String(error.retryAfter));
       return reply.status(error.status).send({
         error: { code: error.code, message: error.message, ...(error.details ? { details: error.details } : {}) },
       });
@@ -379,6 +393,7 @@ export async function buildApp({
     mediaRoutes(scope, ctx);
     climateRoutes(scope, ctx);
     inboxRoutes(scope, ctx);
+    fileRoutes(scope, ctx);
     telegramRoutes(scope, ctx, telegram);
     explorerRoutes(scope, ctx);
     stayRoutes(scope, ctx);

@@ -19,6 +19,7 @@ import {
 import { classifyLink, CURRENCIES, decimalsOf, formatMoney, urlsIn } from "@gadaboo/rules";
 import type { AppContext } from "../../app";
 import { AppError, badRequest } from "../../errors";
+import { AiLimitError } from "../ai-budget";
 import { nowIso } from "../../ids";
 import type { StoredRoute } from "../../repositories";
 import { buildRouteView } from "../route-view";
@@ -588,7 +589,12 @@ export function createInbox(ctx: AppContext) {
   }
 
   /** Reads one message and stores what it found; trusted editors' finds are added straight away. */
-  async function receive(msg: Incoming): Promise<InboxItem[]> {
+  /** Reads one message, with its Gemini calls (the reader and the lookups) counted as one read for the sender. */
+  function receive(msg: Incoming): Promise<InboxItem[]> {
+    return ctx.ai.run(msg.sender ? { id: msg.sender.id } : null, "read", () => receiveNow(msg));
+  }
+
+  async function receiveNow(msg: Incoming): Promise<InboxItem[]> {
     const text = (msg.text?.trim() || (msg.html ? htmlToText(msg.html) : "")).replace(/\r\n/g, "\n");
     const previews = await previewLinks(findLinks(text), { fetchPreviews: config.INBOX_LINK_PREVIEWS });
     const stored = await currentRoute(msg.tripId);
@@ -609,9 +615,13 @@ export function createInbox(ctx: AppContext) {
 
     let found: ExtractedItem[];
     try {
+      // Only Gemini costs anything. Over the allowance, a paste or upload gets the 429; an email or a Telegram
+      // message (which can't be answered that way) becomes an item that says why it wasn't read.
+      if (ctx.inboxReader.name === "gemini") await ctx.ai.charge(msg.sender ? { id: msg.sender.id } : null, "read");
       found = (await ctx.inboxReader.read({ from: msg.from, subject: msg.subject, text, links: previews, pdfs: msg.pdfs ?? [], images: msg.images ?? [] }, rctx)).items;
     } catch (e) {
-      ctx.log.warn({ err: e }, "inbox reader failed");
+      if (e instanceof AiLimitError && (msg.source === "paste" || msg.source === "upload")) throw e;
+      if (!(e instanceof AiLimitError)) ctx.log.warn({ err: e }, "inbox reader failed");
       const id = await repos.inbox.create({
         ...base,
         kind: "unknown",

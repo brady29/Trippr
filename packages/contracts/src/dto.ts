@@ -17,6 +17,12 @@ export type ErrorCode =
   | "invite_expired"
   | "unavailable"
   | "rate_limited"
+  /** Today's AI allowance for this person is used up (see AiLimitDetails). */
+  | "ai_limit"
+  /** Gadaboo's daily AI budget is spent: guests and non-members are paused. */
+  | "ai_busy"
+  /** An upload was refused: wrong type, too big, too many files or too many pages. */
+  | "file_rejected"
   | "internal";
 
 export interface Me {

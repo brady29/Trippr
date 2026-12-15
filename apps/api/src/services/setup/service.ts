@@ -334,7 +334,8 @@ export function createTripSetup(deps: TripSetupDeps) {
     }
   }
 
-  return { status, run };
+  // Whether plans come from a model (and so count against the AI budget) or from the rules alone.
+  return { status, run, usesModel: deps.planner != null };
 }
 
 export type TripSetup = ReturnType<typeof createTripSetup>;

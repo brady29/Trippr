@@ -125,7 +125,8 @@ export function tripRoutes(app: FastifyInstance, ctx: AppContext) {
       const previous = stored?.answers ? (JSON.parse(stored.answers) as { mustDos?: unknown[] }) : {};
       await repos.setup.save(id, { state: "ready", answers: JSON.stringify({ ...body.answers, mustDos: previous.mustDos ?? [] }) });
     }
-    return ctx.setup.run(id, user.id);
+    // A plan by Gemini is one setup from today's allowance; the rules planner is free.
+    return ctx.setup.usesModel ? ctx.ai.guard(user, "setup", () => ctx.setup.run(id, user.id)) : ctx.setup.run(id, user.id);
   });
 
   /** Countries by name, for the trip setup "where" box. */
