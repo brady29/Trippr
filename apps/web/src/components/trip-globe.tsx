@@ -4,7 +4,7 @@ import type { Leg, RouteView, StopStay } from "@gadaboo/contracts";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { angleBetween, clamp, easeInOutCubic, lerp, lonDelta, slerp, toLonLat, toVec, type Vec3 } from "@/lib/geo/globe";
-import { modeName, tripPath, type PathPoint } from "@/lib/geo/trip-path";
+import { modeName, tripPath, type PathPoint, type TripPath } from "@/lib/geo/trip-path";
 import { ModeIcon, MinusIcon, PlusIcon, XIcon } from "./icons";
 import { RouteGlobe, type GlobeStop } from "./route-globe";
 
@@ -55,19 +55,36 @@ const mixCam = (a: Cam, b: Cam, t: number): Cam => ({
   radius: lerp(a.radius, b.radius, t),
 });
 
+/** The path as the globe renderer takes it: the repeated home at the end gets no dot of its own. */
+const globeStops = (path: TripPath): GlobeStop[] =>
+  path.points.map((p, i) => ({
+    code: p.code,
+    name: p.name,
+    lon: p.lon,
+    lat: p.lat,
+    mode: path.modes[i],
+    booked: path.booked[i],
+    label: !(p.kind === "home" && p.at === "end"),
+  }));
+
+const dist = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, a.y - b.y);
+
 export default function TripGlobe({ view, onClose, onShowStop }: { view: RouteView; onClose: () => void; onShowStop: (stopId: string) => void }) {
   const path = useMemo(() => tripPath(view), [view]);
   const { points, legKm } = path;
   const last = points.length - 1;
+  const canPlay = last > 0;
   const totalKm = legKm.reduce((a, b) => a + b, 0);
   const nights = view.stops.reduce((a, s) => a + s.nights, 0);
 
+  const dialog = useRef<HTMLDivElement>(null);
   const back = useRef<HTMLCanvasElement>(null);
   const land = useRef<HTMLCanvasElement>(null);
   const front = useRef<HTMLCanvasElement>(null);
   const legText = useRef<HTMLSpanElement>(null);
   const kmText = useRef<HTMLSpanElement>(null);
   const rail = useRef<HTMLOListElement>(null);
+  const globeRef = useRef<RouteGlobe | null>(null);
   const [sel, setSel] = useState(0);
   const [playing, setPlaying] = useState(false);
   /** What the animation loop reads and the controls write. */
@@ -80,59 +97,88 @@ export default function TripGlobe({ view, onClose, onShowStop }: { view: RouteVi
     zoom: 1,
     free: null as null | { lon: number; lat: number },
   });
+  /** The trip as the animation loop sees it. A change to the route replaces it here; nothing restarts. */
+  const data = useRef({ path, vecs: [] as Vec3[], totalKm });
 
   const select = (i: number) => {
-    const k = clamp(i, 0, last);
+    const k = clamp(i, 0, Math.max(0, last));
     Object.assign(ctl.current, { playing: false, sel: k, free: null });
     setPlaying(false);
     setSel(k);
   };
   const play = () => {
+    if (!canPlay) return;
     const c = ctl.current;
     // From the stop picked, or from the start once the trip has been flown to the end.
     const from = c.sel >= last ? 0 : c.sel;
-    Object.assign(c, {
-      playing: true,
-      pos: from,
-      dwell: 0,
-      drawn: from,
-      free: null,
-    });
+    Object.assign(c, { playing: true, pos: from, dwell: 0, drawn: from, free: null });
     setPlaying(true);
   };
   const pause = () => {
     const c = ctl.current;
     c.playing = false;
-    c.sel = Math.min(last, Math.floor(c.pos + 1e-6));
+    c.sel = clamp(Math.floor(c.pos + 1e-6), 0, Math.max(0, last));
     setPlaying(false);
     setSel(c.sel);
   };
   const zoomBy = (f: number) => (ctl.current.zoom = clamp(ctl.current.zoom * f, 0.45, 3));
 
+  // The route changed (or this is the first render): hand the new stops to the globe and keep the camera, the stop
+  // picked and whether it's flying, trimmed to the new length.
+  useEffect(() => {
+    data.current = { path, vecs: path.points.map((p) => toVec(p.lon, p.lat)), totalKm: path.legKm.reduce((a, b) => a + b, 0) };
+    globeRef.current?.setStops(globeStops(path));
+    const c = ctl.current;
+    const end = Math.max(0, path.points.length - 1);
+    c.pos = Math.min(c.pos, end);
+    c.drawn = Math.min(c.drawn, end);
+    if (c.sel > end) {
+      c.sel = end;
+      setSel(end);
+    }
+    if (end === 0 && c.playing) {
+      c.playing = false;
+      setPlaying(false);
+    }
+  }, [path]);
+
   // Keep the picked stop's chip in view in the rail.
   useEffect(() => {
-    rail.current?.querySelector<HTMLElement>(`[data-index="${sel}"]`)?.scrollIntoView?.({
-      block: "nearest",
-      inline: "center",
-      behavior: "smooth",
-    });
+    rail.current?.querySelector<HTMLElement>(`[data-index="${sel}"]`)?.scrollIntoView?.({ block: "nearest", inline: "center", behavior: "smooth" });
   }, [sel]);
 
-  // The page behind stays put while the globe is open.
+  // The page behind stays put while the globe is open, and focus starts on the dialog itself, so space plays and
+  // pauses rather than pressing whichever button would otherwise have it.
   useEffect(() => {
     const before = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    dialog.current?.focus({ preventScroll: true });
     return () => {
       document.body.style.overflow = before;
     };
   }, []);
 
-  // Keys: Esc closes, the arrows step through the stops, space plays and pauses, + and - zoom.
+  // Keys: Esc closes, the arrows step through the stops, space plays and pauses, + and - zoom, and Tab stays inside.
   const keys = useRef({ onClose, select, play, pause, zoomBy });
   keys.current = { onClose, select, play, pause, zoomBy };
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const k = keys.current;
+      if (e.key === "Tab") {
+        const box = dialog.current;
+        if (!box) return;
+        const items = [...box.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')];
+        const first = items[0];
+        const end = items[items.length - 1];
+        if (!first || !end) return;
+        const active = document.activeElement;
+        if (!box.contains(active) || active === box) (e.shiftKey ? end : first).focus();
+        else if (e.shiftKey && active === first) end.focus();
+        else if (!e.shiftKey && active === end) first.focus();
+        else return;
+        e.preventDefault();
+        return;
+      }
       const onControl = e.target instanceof HTMLElement && /^(BUTTON|INPUT|SELECT|TEXTAREA|A)$/.test(e.target.tagName);
       if (e.key === "Escape") k.onClose();
       else if (e.key === "ArrowRight") k.select(ctl.current.sel + 1);
@@ -147,26 +193,19 @@ export default function TripGlobe({ view, onClose, onShowStop }: { view: RouteVi
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  // The globe and its one animation loop, made once for as long as the dialog is open.
   useEffect(() => {
     const stage = front.current?.parentElement;
     if (!stage || !back.current || !land.current || !front.current) return;
-    const stops: GlobeStop[] = points.map((p, i) => ({
-      code: p.code,
-      name: p.name,
-      lon: p.lon,
-      lat: p.lat,
-      mode: path.modes[i],
-      booked: path.booked[i],
-      label: !(p.kind === "home" && p.at === "end"),
-    }));
     let globe: RouteGlobe;
     try {
-      globe = new RouteGlobe(back.current, land.current, front.current, stops);
+      globe = new RouteGlobe(back.current, land.current, front.current, globeStops(data.current.path));
     } catch {
       return;
     }
+    globeRef.current = globe;
     globe.loadLand();
-    const vecs: Vec3[] = points.map((p) => toVec(p.lon, p.lat));
+    const end = () => Math.max(0, data.current.path.points.length - 1);
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     const wideQuery = window.matchMedia?.("(min-width: 1024px)");
     let size = { w: 1, h: 1 };
@@ -179,35 +218,40 @@ export default function TripGlobe({ view, onClose, onShowStop }: { view: RouteVi
     const sizes = new ResizeObserver(fit);
     sizes.observe(stage);
 
-    // The flight starts by itself, a beat after opening; with reduced motion the whole trip is simply there.
+    // The flight starts by itself, a beat after opening, when there's somewhere to fly; with reduced motion the whole
+    // trip is simply there.
     const c = ctl.current;
-    if (reduced) Object.assign(c, { drawn: last, pos: last });
+    if (reduced || end() === 0) Object.assign(c, { drawn: end(), pos: end() });
     else {
       Object.assign(c, { playing: true, pos: 0, dwell: -0.5, drawn: 0 });
       setPlaying(true);
     }
 
-    // Dragging turns the globe; a tap without a drag picks the stop under it.
-    let drag: {
-      x: number;
-      y: number;
-      lon: number;
-      lat: number;
-      moved: boolean;
-    } | null = null;
+    // One finger turns the globe, two pinch to zoom, and a tap without a drag picks the stop under it.
+    const pointers = new Map<number, { x: number; y: number }>();
+    let pinch: { d: number; zoom: number } | null = null;
+    let drag: { x: number; y: number; lon: number; lat: number; moved: boolean } | null = null;
     let cam: Cam | null = null;
     const onDown = (e: PointerEvent) => {
-      if (!cam) return;
-      drag = {
-        x: e.clientX,
-        y: e.clientY,
-        lon: cam.lon,
-        lat: cam.lat,
-        moved: false,
-      };
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       stage.setPointerCapture(e.pointerId);
+      if (pointers.size === 2) {
+        const [a, b] = [...pointers.values()];
+        pinch = { d: Math.max(1, dist(a!, b!)), zoom: c.zoom };
+        drag = null;
+        if (c.playing) keys.current.pause();
+        return;
+      }
+      if (!cam || pointers.size > 2) return;
+      drag = { x: e.clientX, y: e.clientY, lon: cam.lon, lat: cam.lat, moved: false };
     };
     const onMove = (e: PointerEvent) => {
+      if (pointers.has(e.pointerId)) pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pinch) {
+        const [a, b] = [...pointers.values()];
+        if (a && b) c.zoom = clamp((pinch.zoom * dist(a, b)) / pinch.d, 0.45, 3);
+        return;
+      }
       if (!drag || !cam) return;
       const dx = e.clientX - drag.x;
       const dy = e.clientY - drag.y;
@@ -218,17 +262,26 @@ export default function TripGlobe({ view, onClose, onShowStop }: { view: RouteVi
       }
       // About a degree per degree of arc under the finger.
       const perPx = 57.3 / Math.max(80, cam.radius * Math.min(size.w, size.h));
-      c.free = {
-        lon: drag.lon - dx * perPx,
-        lat: clamp(drag.lat + dy * perPx, -75, 75),
-      };
+      c.free = { lon: drag.lon - dx * perPx, lat: clamp(drag.lat + dy * perPx, -75, 75) };
     };
     const onUp = (e: PointerEvent) => {
+      pointers.delete(e.pointerId);
+      if (pinch) {
+        if (pointers.size < 2) pinch = null;
+        drag = null;
+        return;
+      }
       if (drag && !drag.moved) {
         const r = stage.getBoundingClientRect();
         const hit = globe.stopAt(e.clientX - r.left, e.clientY - r.top);
         if (hit >= 0) keys.current.select(hit);
       }
+      drag = null;
+    };
+    // A touch the browser took back is never a tap.
+    const onCancel = (e: PointerEvent) => {
+      pointers.delete(e.pointerId);
+      if (pointers.size < 2) pinch = null;
       drag = null;
     };
     const onWheel = (e: WheelEvent) => {
@@ -238,7 +291,7 @@ export default function TripGlobe({ view, onClose, onShowStop }: { view: RouteVi
     stage.addEventListener("pointerdown", onDown);
     stage.addEventListener("pointermove", onMove);
     stage.addEventListener("pointerup", onUp);
-    stage.addEventListener("pointercancel", onUp);
+    stage.addEventListener("pointercancel", onCancel);
     stage.addEventListener("wheel", onWheel, { passive: false });
 
     let lastT = performance.now();
@@ -250,13 +303,18 @@ export default function TripGlobe({ view, onClose, onShowStop }: { view: RouteVi
       const dt = Math.min(0.1, (now - lastT) / 1000);
       lastT = now;
       if (document.hidden) return;
+      const { path: route, vecs, totalKm: total } = data.current;
+      const { points: pts, legKm: kms } = route;
+      // A route with no stops and no home: nothing to draw until one is added.
+      if (!pts.length) return;
+      const lastIndex = pts.length - 1;
       const wide = wideQuery?.matches ?? true;
       const shot = FRAME[wide ? "wide" : "narrow"];
 
       let look: { lon: number; lat: number };
       let radius: number;
-      if (c.playing && last > 0) {
-        const k = Math.min(last - 1, Math.floor(c.pos + 1e-6));
+      if (c.playing && lastIndex > 0) {
+        const k = Math.min(lastIndex - 1, Math.floor(c.pos + 1e-6));
         const span = Math.min(1, angleBetween(vecs[k]!, vecs[k + 1]!) / 0.9);
         if (c.pos - k < 1e-6 && c.dwell < DWELL) c.dwell += dt;
         else {
@@ -269,15 +327,14 @@ export default function TripGlobe({ view, onClose, onShowStop }: { view: RouteVi
         look = { lon: rider.lon, lat: rider.lat - 5 };
         // Long hauls pull back mid-air, so both ends of an ocean crossing come into view.
         radius = RIDE * (1 - 0.55 * Math.sin(Math.PI * t) * span);
-        const at = Math.min(last, Math.floor(c.pos + 1e-6));
-        if (at !== c.sel) c.sel = at;
-        if (c.pos >= last) {
+        c.sel = Math.min(lastIndex, Math.floor(c.pos + 1e-6));
+        if (c.pos >= lastIndex) {
           c.playing = false;
           setPlaying(false);
         }
       } else {
-        c.drawn = reduced ? last : c.drawn + (last - c.drawn) * (1 - Math.exp(-dt * 3));
-        const p = points[c.sel] ?? points[0]!;
+        c.drawn = reduced ? lastIndex : c.drawn + (lastIndex - c.drawn) * (1 - Math.exp(-dt * 3));
+        const p = pts[c.sel] ?? pts[0]!;
         look = c.free ?? { lon: p.lon, lat: p.lat - 4 };
         radius = LOOK;
       }
@@ -288,29 +345,20 @@ export default function TripGlobe({ view, onClose, onShowStop }: { view: RouteVi
       const target: Cam = { ...shot, ...look, radius: radius * c.zoom };
       // Drags follow the finger; everything else glides.
       cam = !cam || reduced || (drag?.moved ?? false) ? target : mixCam(cam, target, 1 - Math.exp(-dt * 4.5));
-      const lit = points.map((_, i) => (i === 0 ? 1 : clamp((c.drawn - i + 0.25) * 4)));
-      globe.draw({
-        ...cam,
-        drawn: c.drawn,
-        lit,
-        ghost: 1,
-        time: reduced ? 0 : now / 1000,
-        focus: c.playing ? undefined : c.sel,
-      });
+      const lit = pts.map((_, i) => (i === 0 ? 1 : clamp((c.drawn - i + 0.25) * 4)));
+      globe.draw({ ...cam, drawn: c.drawn, lit, ghost: 1, time: reduced ? 0 : now / 1000, focus: c.playing ? undefined : c.sel });
 
       // The readouts: the leg being flown or the stop picked, and the distance covered.
-      const k = Math.min(Math.max(0, last - 1), Math.floor(c.drawn));
-      const from = points[k];
-      const to = points[k + 1];
+      const k = Math.min(Math.max(0, lastIndex - 1), Math.floor(c.drawn));
+      const from = pts[k];
+      const to = pts[k + 1];
       const legLine =
         c.playing && from && to
-          ? `Leg ${pad(k + 1)}/${pad(last)} · ${from.code} → ${to.code} · ${modeName(path.modes[k + 1])}`
-          : `${pad(c.sel + 1)}/${pad(points.length)} · ${points[c.sel]?.name ?? ""}`;
+          ? `Leg ${pad(k + 1)}/${pad(lastIndex)} · ${from.code} → ${to.code} · ${modeName(route.modes[k + 1])}`
+          : `${pad(c.sel + 1)}/${pad(pts.length)} · ${pts[c.sel]?.name ?? ""}`;
       // Flying, the distance so far; looking round, the distance to the stop picked.
-      const flown = c.playing
-        ? legKm.slice(0, k).reduce((a, b) => a + b, 0) + (legKm[k] ?? 0) * clamp(c.drawn - k)
-        : legKm.slice(0, c.sel).reduce((a, b) => a + b, 0);
-      const kmLine = km(Math.min(totalKm, flown));
+      const flown = c.playing ? kms.slice(0, k).reduce((a, b) => a + b, 0) + (kms[k] ?? 0) * clamp(c.drawn - k) : kms.slice(0, c.sel).reduce((a, b) => a + b, 0);
+      const kmLine = km(Math.min(total, flown));
       if (legText.current && written.leg !== legLine) legText.current.textContent = written.leg = legLine;
       if (kmText.current && written.km !== kmLine) kmText.current.textContent = written.km = kmLine;
     };
@@ -321,22 +369,27 @@ export default function TripGlobe({ view, onClose, onShowStop }: { view: RouteVi
       stage.removeEventListener("pointerdown", onDown);
       stage.removeEventListener("pointermove", onMove);
       stage.removeEventListener("pointerup", onUp);
-      stage.removeEventListener("pointercancel", onUp);
+      stage.removeEventListener("pointercancel", onCancel);
       stage.removeEventListener("wheel", onWheel);
+      globeRef.current = null;
       globe.dispose();
     };
-  }, [path, points, last, legKm, totalKm]);
+  }, []);
 
   const point = points[sel] ?? points[0];
   const ctrl =
-    "grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-[#27355c]/90 text-white transition hover:bg-[#34446f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#f7941d]";
+    "grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-[#27355c]/90 text-white transition hover:bg-[#34446f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#f7941d] disabled:cursor-not-allowed disabled:opacity-40";
+  const cardClass =
+    "absolute inset-x-3 bottom-[5.25rem] max-h-[42svh] overflow-y-auto rounded-2xl bg-white text-[#1f2b4d] shadow-[0_18px_40px_-18px_rgb(0_0_0/0.7)] lg:inset-x-auto lg:bottom-auto lg:left-6 lg:top-32 lg:max-h-[calc(100svh-15rem)] lg:w-[24rem]";
 
   return createPortal(
     <div
+      ref={dialog}
       role="dialog"
       aria-modal="true"
       aria-label={`3D globe of ${view.route.name}`}
-      className="fixed inset-0 z-[100] overflow-hidden bg-[#18223f] text-[#b4bdd4]"
+      tabIndex={-1}
+      className="fixed inset-0 z-[100] overflow-hidden bg-[#18223f] text-[#b4bdd4] outline-none"
       data-testid="trip-globe"
     >
       <div className="absolute inset-0 cursor-grab touch-none select-none active:cursor-grabbing">
@@ -357,27 +410,27 @@ export default function TripGlobe({ view, onClose, onShowStop }: { view: RouteVi
           </p>
         </div>
         <div className="pointer-events-auto flex shrink-0 gap-2">
-          <button type="button" className={`${ctrl} hidden sm:grid`} onClick={() => zoomBy(1 / 1.25)} aria-label="Zoom out">
+          <button type="button" className={ctrl} onClick={() => zoomBy(1 / 1.25)} aria-label="Zoom out">
             <MinusIcon />
           </button>
-          <button type="button" className={`${ctrl} hidden sm:grid`} onClick={() => zoomBy(1.25)} aria-label="Zoom in">
+          <button type="button" className={ctrl} onClick={() => zoomBy(1.25)} aria-label="Zoom in">
             <PlusIcon />
           </button>
-          <button type="button" className={ctrl} onClick={onClose} aria-label="Close the 3D globe" autoFocus data-testid="trip-globe-close">
+          <button type="button" className={ctrl} onClick={onClose} aria-label="Close the 3D globe" data-testid="trip-globe-close">
             <XIcon />
           </button>
         </div>
       </header>
 
       {point ? (
-        <aside
-          className="absolute inset-x-3 bottom-[5.25rem] max-h-[42svh] overflow-y-auto rounded-2xl bg-white text-[#1f2b4d] shadow-[0_18px_40px_-18px_rgb(0_0_0/0.7)] lg:inset-x-auto lg:bottom-auto lg:left-6 lg:top-32 lg:max-h-[calc(100svh-15rem)] lg:w-[24rem]"
-          aria-live="polite"
-          data-testid="trip-globe-card"
-        >
+        <aside className={cardClass} aria-live="polite" data-testid="trip-globe-card">
           <PointCard point={point} total={view.stops.length} next={points[sel + 1]} onShowStop={onShowStop} />
         </aside>
-      ) : null}
+      ) : (
+        <aside className={`${cardClass} px-5 py-4 text-sm`} data-testid="trip-globe-card">
+          This route has no stops yet. Add one and it shows on the globe.
+        </aside>
+      )}
 
       <div className="pointer-events-none absolute bottom-24 right-6 hidden text-right font-mono uppercase lg:block">
         <span ref={legText} className="block text-xs font-semibold tracking-[0.14em] text-white" />
@@ -391,6 +444,7 @@ export default function TripGlobe({ view, onClose, onShowStop }: { view: RouteVi
           type="button"
           className={`${ctrl} shrink-0 bg-[#f7941d] text-[#1f2b4d] hover:bg-[#ffa63d]`}
           onClick={playing ? pause : play}
+          disabled={!canPlay}
           aria-label={playing ? "Pause the flight" : "Fly the trip"}
           data-testid="trip-globe-play"
         >

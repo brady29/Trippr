@@ -218,9 +218,9 @@ export class RouteGlobe {
     this.gl?.gl.viewport(0, 0, this.glCanvas.width, this.glCanvas.height);
     this.changes++;
   };
-  private stops: GlobeStop[];
-  private stopVecs: Vec3[];
-  private legs: Vec3[][];
+  private stops: GlobeStop[] = [];
+  private stopVecs: Vec3[] = [];
+  private legs: Vec3[][] = [];
   /** Where each stop was drawn last frame, in CSS pixels, for `stopAt`. */
   private spots: { x: number; y: number; hid: boolean }[] = [];
   private w = 0;
@@ -239,9 +239,7 @@ export class RouteGlobe {
     this.glCanvas = glCanvas;
     glCanvas.addEventListener("webglcontextlost", this.onLost);
     glCanvas.addEventListener("webglcontextrestored", this.onRestored);
-    this.stops = stops;
-    this.stopVecs = stops.map((s) => toVec(s.lon, s.lat));
-    this.legs = stops.slice(1).map((s, i) => legArc(this.stopVecs[i]!, this.stopVecs[i + 1]!, s.mode));
+    this.setStops(stops);
     const family = getComputedStyle(document.documentElement).getPropertyValue("--font-plex-mono").trim();
     if (family) this.mono = `${family}, monospace`;
   }
@@ -294,6 +292,15 @@ export class RouteGlobe {
       this.gl.gl.deleteProgram(this.gl.prog);
     }
     this.gl = null;
+  }
+
+  /** Swaps in new stops (the route changed) and keeps everything else: the land, the size, the graphics card's copy. */
+  setStops(stops: GlobeStop[]) {
+    this.stops = stops;
+    this.stopVecs = stops.map((s) => toVec(s.lon, s.lat));
+    this.legs = stops.slice(1).map((s, i) => legArc(this.stopVecs[i]!, this.stopVecs[i + 1]!, s.mode));
+    this.spots = [];
+    this.changes++;
   }
 
   /** The stop drawn nearest a point on the canvas (CSS pixels), within reach of a finger, or -1. */

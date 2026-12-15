@@ -66,16 +66,13 @@ export function tripPath(view: Pick<RouteView, "trip" | "stops" | "homeLegs" | "
   const { trip, stops, homeLegs } = view;
   const firstLeg = stops[0]?.legs[0];
   const lastHome = homeLegs[homeLegs.length - 1];
-  const name = trip.homeCity ?? firstLeg?.from.cityName ?? lastHome?.to.cityName ?? "Home";
-  const start =
-    trip.homeLat != null && trip.homeLon != null
-      ? { lat: trip.homeLat, lon: trip.homeLon }
-      : firstLeg
-        ? { lat: firstLeg.from.lat, lon: firstLeg.from.lon }
-        : lastHome
-          ? { lat: lastHome.to.lat, lon: lastHome.to.lon }
-          : null;
-  const code = homeCode(trip.homeCityCode ?? firstLeg?.from.cityCode ?? lastHome?.to.cityCode, name);
+  // Where home is, and what it's called, from one place: the trip's saved home, or else the hub of the first ticket out
+  // (or the last one back). A saved city name never labels a ticket's airport in another city.
+  const saved = trip.homeLat != null && trip.homeLon != null;
+  const hub = saved ? null : (firstLeg?.from ?? lastHome?.to ?? null);
+  const start = saved ? { lat: trip.homeLat!, lon: trip.homeLon! } : hub ? { lat: hub.lat, lon: hub.lon } : null;
+  const name = (saved ? trip.homeCity : (hub?.cityName ?? hub?.name)) ?? trip.homeCity ?? "Home";
+  const code = homeCode(saved ? trip.homeCityCode : (hub?.cityCode ?? hub?.code), name);
 
   const points: PathPoint[] = [];
   if (start)

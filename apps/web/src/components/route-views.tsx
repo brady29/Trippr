@@ -81,8 +81,14 @@ export function MapOrLine({ view, pinned }: { view: RouteView; pinned: Set<strin
           onClose={closeGlobe}
           onShowStop={(id) => {
             setGlobe(false);
-            // Once the page can scroll again.
-            requestAnimationFrame(() => scrollToStop(id));
+            // Once the page can scroll again: scroll to the stop and take focus there, so Tab carries on from its card.
+            requestAnimationFrame(() => {
+              const card = document.getElementById(`stop-${id}`);
+              if (!card) return opener.current?.focus();
+              if (!card.hasAttribute("tabindex")) card.setAttribute("tabindex", "-1");
+              card.focus({ preventScroll: true });
+              scrollToStop(id);
+            });
           }}
         />
       ) : null}

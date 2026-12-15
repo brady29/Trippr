@@ -73,4 +73,56 @@ describe("3D trip globe", () => {
     act(() => fireEvent.keyDown(window, { key: "Escape" }));
     expect(onClose).toHaveBeenCalled();
   });
+
+  it("starts focus on the dialog, so space plays rather than pressing Close", () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const onClose = vi.fn();
+    render(<TripGlobe view={view} onClose={onClose} onShowStop={() => {}} />);
+    const dialog = screen.getByRole("dialog");
+    expect(document.activeElement).toBe(dialog);
+    act(() => fireEvent.keyDown(dialog, { key: " " }));
+    expect(onClose).not.toHaveBeenCalled();
+    expect(screen.getByTestId("trip-globe-play").getAttribute("aria-label")).toBe("Pause the flight");
+  });
+
+  it("keeps Tab inside the dialog", () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    render(<TripGlobe view={view} onClose={() => {}} onShowStop={() => {}} />);
+    const chips = screen.getAllByRole("listitem").map((li) => li.querySelector("button")!);
+    chips[chips.length - 1]!.focus();
+    act(() => fireEvent.keyDown(window, { key: "Tab" }));
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Zoom out" }));
+    act(() => fireEvent.keyDown(window, { key: "Tab", shiftKey: true }));
+    expect(document.activeElement).toBe(chips[chips.length - 1]);
+  });
+
+  it("keeps the stop picked when the route changes, trimmed to the stops left", () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const { rerender } = render(<TripGlobe view={view} onClose={() => {}} onShowStop={() => {}} />);
+    act(() => fireEvent.click(screen.getByRole("button", { name: /^KYO/ })));
+    rerender(<TripGlobe view={{ ...view }} onClose={() => {}} onShowStop={() => {}} />);
+    expect(screen.getByTestId("trip-globe-card").textContent).toContain("Kyoto");
+    // Picked "Home again", then a stop is taken out: still home again, the new last point.
+    act(() => fireEvent.click(screen.getByRole("button", { name: /Home again/ })));
+    rerender(<TripGlobe view={{ ...view, stops: view.stops.slice(0, 1) }} onClose={() => {}} onShowStop={() => {}} />);
+    expect(screen.getByTestId("trip-globe-card").textContent).toContain("Home again");
+  });
+
+  it("opens on a route with no stops and nowhere called home", () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const empty = { ...view, trip: { id: "t", name: "Asia 2027" }, stops: [] } as unknown as RouteView;
+    render(<TripGlobe view={empty} onClose={() => {}} onShowStop={() => {}} />);
+    expect(screen.getByTestId("trip-globe-card").textContent).toContain("no stops yet");
+    expect(screen.getByTestId("trip-globe-play")).toHaveProperty("disabled", true);
+  });
+
+  it("has nothing to fly with one stop and no home", () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const one = { ...view, trip: { id: "t", name: "Asia 2027" }, stops: [view.stops[1]] } as unknown as RouteView;
+    render(<TripGlobe view={one} onClose={() => {}} onShowStop={() => {}} />);
+    const play = screen.getByTestId("trip-globe-play");
+    expect(play).toHaveProperty("disabled", true);
+    act(() => fireEvent.keyDown(screen.getByRole("dialog"), { key: " " }));
+    expect(play.getAttribute("aria-label")).toBe("Fly the trip");
+  });
 });

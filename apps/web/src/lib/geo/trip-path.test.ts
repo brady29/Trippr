@@ -78,6 +78,12 @@ describe("tripPath", () => {
     });
   });
 
+  it("names home after the ticket it's placed from, not a saved city somewhere else", () => {
+    const out = leg("flight", "booked", hub("YUL", "YMQ", "Montreal", 45.47, -73.74));
+    const path = tripPath(view([stop("TYO", "Tokyo", 35.68, 139.69, [out])], { homeCity: "Toronto", homeCityCode: "YTO" }));
+    expect(path.points[0]).toMatchObject({ code: "YMQ", name: "Montreal", lat: 45.47, lon: -73.74 });
+  });
+
   it("leaves home out when the trip has no idea where it is", () => {
     const path = tripPath(view([stop("TYO", "Tokyo", 35.68, 139.69), stop("KYO", "Kyoto", 35.01, 135.77)]));
     expect(path.points.map((p) => p.code)).toEqual(["TYO", "KYO"]);
