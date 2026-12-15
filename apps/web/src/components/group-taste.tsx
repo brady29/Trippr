@@ -110,7 +110,7 @@ function ConsensusChart({ points }: { points: ConsensusPoint[] }) {
             <span className="font-semibold text-ink">{focus.title}</span> · {focus.cityName} · {focus.yes} yes, {focus.no} no
           </>
         ) : (
-          "Each bubble is an idea, and bigger ones have more votes. Point at one or tab through them to see what it is."
+          "Each bubble is an idea, and bigger ones have more votes. Point at a bubble, or tab through them, to see its idea."
         )}
       </figcaption>
     </figure>

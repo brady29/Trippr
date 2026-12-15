@@ -274,7 +274,8 @@ export function HotelDrawer({
             </button>
           </div>
           <p className="mt-2 text-xs text-amber-soft/70">
-            Every route through {stop.city.name} shares these areas and hotels. Choose a hotel to set this stop&apos;s stay cost, and mark it booked once you&apos;ve reserved it.
+            Every route through {stop.city.name} shares these areas and hotels.
+            {canEdit ? " Choose a hotel to set this stop's stay cost, and mark it booked once you've reserved it." : null}
           </p>
         </div>
         <div className="flex-1 space-y-5 overflow-y-auto p-4">
