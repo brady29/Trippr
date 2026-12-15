@@ -199,6 +199,15 @@ const envSchema = z.object({
   POSTMARK_API_BASE: z.string().default("https://api.postmarkapp.com"),
 
   /**
+   * Web push (spec P3): the VAPID key pair from `pnpm vapid-keys`. Both set: members can turn on notifications in
+   * their browser. Unset: web push is off and notices go by Telegram and email only. The private key is a secret.
+   */
+  VAPID_PUBLIC_KEY: optional(z.string().regex(/^[A-Za-z0-9_-]{80,100}$/, "A base64url P-256 public key (from pnpm vapid-keys)")),
+  VAPID_PRIVATE_KEY: optional(z.string().regex(/^[A-Za-z0-9_-]{40,50}$/, "A base64url P-256 private key (from pnpm vapid-keys)")),
+  /** Who push services can contact about this server's messages: an https: address or mailto:. Defaults to PUBLIC_WEB_URL when it is https. */
+  VAPID_SUBJECT: optional(z.string().regex(/^(https:|mailto:)/, "An https: address or a mailto: address")),
+
+  /**
    * Default exchange rates for expenses: "boc" fetches the Bank of Canada's daily averages (public, no key) at most
    * once a day; "off" uses the built-in rough table. Defaults to boc, or off when NODE_ENV=test.
    */
@@ -262,6 +271,9 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   }
   if (config.NODE_ENV === "production" && config.SEARCH_EMBEDDER === "fake") {
     throw new Error("SEARCH_EMBEDDER=fake must not be used in production");
+  }
+  if (Boolean(config.VAPID_PUBLIC_KEY) !== Boolean(config.VAPID_PRIVATE_KEY)) {
+    throw new Error("VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY go together: set both, or neither");
   }
   if (config.AUTH_JWKS_URL && !config.AUTH_ISSUER) {
     throw new Error("AUTH_ISSUER is required when AUTH_JWKS_URL is set");
