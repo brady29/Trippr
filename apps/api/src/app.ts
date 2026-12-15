@@ -23,9 +23,13 @@ import { bookingsRoutes } from "./routes/bookings";
 import { calendarRoutes } from "./routes/calendar";
 import { inboxRoutes } from "./routes/inbox";
 import { telegramRoutes } from "./routes/telegram";
+import { instagramRoutes } from "./routes/instagram";
 import { todoRoutes } from "./routes/todos";
 import { createTelegramApi, type TelegramApi } from "./services/telegram/api";
 import { createTelegramBot } from "./services/telegram/bot";
+import { createInstagramApi, type InstagramApi } from "./services/instagram/api";
+import { createInstagramBot } from "./services/instagram/bot";
+import { createTokenKeeper } from "./services/instagram/token";
 import type { AssistantModel } from "./services/assistant/model";
 import type { QueryEmbedder } from "./services/search/embedder";
 import { createInbox, type Inbox } from "./services/inbox/service";
@@ -126,6 +130,8 @@ export interface BuildOptions {
   queryEmbedder?: QueryEmbedder | null;
   /** Overrides the Telegram Bot API (tests); the bot is on only when TELEGRAM_BOT_TOKEN and TELEGRAM_WEBHOOK_SECRET are set. */
   telegramApi?: TelegramApi;
+  /** Overrides the Instagram Graph API (tests); the bot is on only when the INSTAGRAM_ACCESS_TOKEN, _APP_SECRET and _VERIFY_TOKEN are set. */
+  instagramApi?: InstagramApi;
   /** Overrides the bus between API instances (tests); otherwise LIVE_BUS decides. */
   liveBus?: LiveBus | null;
   /** Overrides the clock the rate limiter uses (tests). */
@@ -172,6 +178,7 @@ export async function buildApp({
   flightPrices,
   queryEmbedder,
   telegramApi,
+  instagramApi,
   liveBus,
   rateLimitClock,
   fxFetch,
@@ -340,6 +347,11 @@ export async function buildApp({
     config.TELEGRAM_BOT_TOKEN && config.TELEGRAM_WEBHOOK_SECRET
       ? createTelegramBot(ctx, telegramApi ?? createTelegramApi(config.TELEGRAM_BOT_TOKEN, config.TELEGRAM_API_BASE))
       : null;
+  const igApi = instagramApi ?? createInstagramApi(config.INSTAGRAM_API_BASE);
+  const instagram =
+    config.INSTAGRAM_ACCESS_TOKEN && config.INSTAGRAM_APP_SECRET && config.INSTAGRAM_VERIFY_TOKEN
+      ? createInstagramBot(ctx, igApi, createTokenKeeper(ctx.repos.instagram, config.INSTAGRAM_ACCESS_TOKEN, igApi, ctx.log))
+      : null;
 
   app.setErrorHandler((error, req, reply) => {
     if (error instanceof AppError) {
@@ -380,6 +392,7 @@ export async function buildApp({
     climateRoutes(scope, ctx);
     inboxRoutes(scope, ctx);
     telegramRoutes(scope, ctx, telegram);
+    instagramRoutes(scope, ctx, instagram);
     explorerRoutes(scope, ctx);
     stayRoutes(scope, ctx);
     calendarRoutes(scope, ctx);

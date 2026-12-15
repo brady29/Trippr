@@ -40,6 +40,9 @@ name: Deploy
 #   secrets holding the bot token and the webhook secret), TELEGRAM_BOT_USERNAME (without the @) and
 #   TELEGRAM_WEBHOOK_URL (the API's address plus /telegram/webhook; the API registers it on startup).
 #   Setup steps: docs/overnight-2026-11-26-spec.md, "Setting up the Telegram bot".
+#   Instagram bot (optional): INSTAGRAM_TOKEN_SECRET, INSTAGRAM_APP_SECRET_NAME and INSTAGRAM_VERIFY_SECRET_NAME (names
+#   of Secret Manager secrets holding the account's access token, the Instagram app secret and the webhook verify
+#   token) and INSTAGRAM_USERNAME (without the @). Setup steps: docs/instagram-bot.md.
 #   YouTube clips on swipe cards (optional): YOUTUBE_KEY_SECRET, the name of a Secret Manager secret holding a
 #   YouTube Data API v3 key (docs/operations.md, "Photos and clips on swipe cards").
 #   Scaling (optional): API_MIN_INSTANCES (default 0; 1 keeps one instance warm, so no cold starts),
@@ -85,6 +88,9 @@ jobs:
           CLOUDFLARE_API_TOKEN_SECRET: ${{ vars.CLOUDFLARE_API_TOKEN_SECRET || 'trippr-cloudflare-api-token' }}
           TELEGRAM_BOT_TOKEN_SECRET: ${{ vars.TELEGRAM_BOT_TOKEN_SECRET }}
           TELEGRAM_WEBHOOK_SECRET_NAME: ${{ vars.TELEGRAM_WEBHOOK_SECRET_NAME }}
+          INSTAGRAM_TOKEN_SECRET: ${{ vars.INSTAGRAM_TOKEN_SECRET }}
+          INSTAGRAM_APP_SECRET_NAME: ${{ vars.INSTAGRAM_APP_SECRET_NAME }}
+          INSTAGRAM_VERIFY_SECRET_NAME: ${{ vars.INSTAGRAM_VERIFY_SECRET_NAME }}
           YOUTUBE_KEY_SECRET: ${{ vars.YOUTUBE_KEY_SECRET }}
         run: |
           SECRETS="APP_JWT_SECRET=trippr-app-jwt-secret:latest,FALKORDB_URL=trippr-falkordb-url:latest"
@@ -93,6 +99,8 @@ jobs:
           if [ "$CLOUDFLARE_QUERY_EMBEDDING" = "true" ]; then SECRETS="$SECRETS,CLOUDFLARE_ACCOUNT_ID=$CLOUDFLARE_ACCOUNT_ID_SECRET:latest,CLOUDFLARE_API_TOKEN=$CLOUDFLARE_API_TOKEN_SECRET:latest"; fi
           # The Telegram bot: both secrets, only once both variables name them (a missing secret would fail the deploy).
           if [ -n "$TELEGRAM_BOT_TOKEN_SECRET" ] && [ -n "$TELEGRAM_WEBHOOK_SECRET_NAME" ]; then SECRETS="$SECRETS,TELEGRAM_BOT_TOKEN=$TELEGRAM_BOT_TOKEN_SECRET:latest,TELEGRAM_WEBHOOK_SECRET=$TELEGRAM_WEBHOOK_SECRET_NAME:latest"; fi
+          # The Instagram bot: all three secrets, only once all three variables name them.
+          if [ -n "$INSTAGRAM_TOKEN_SECRET" ] && [ -n "$INSTAGRAM_APP_SECRET_NAME" ] && [ -n "$INSTAGRAM_VERIFY_SECRET_NAME" ]; then SECRETS="$SECRETS,INSTAGRAM_ACCESS_TOKEN=$INSTAGRAM_TOKEN_SECRET:latest,INSTAGRAM_APP_SECRET=$INSTAGRAM_APP_SECRET_NAME:latest,INSTAGRAM_VERIFY_TOKEN=$INSTAGRAM_VERIFY_SECRET_NAME:latest"; fi
           gcloud run deploy trippr-api \
             --image "$IMAGE" \
             --region "$REGION" \
@@ -100,7 +108,7 @@ jobs:
             --min-instances "${{ vars.API_MIN_INSTANCES || 0 }}" --max-instances "${{ vars.API_MAX_INSTANCES || 1 }}" --timeout 3600 \
             --memory 1Gi \
             --network default --subnet default --vpc-egress private-ranges-only \
-            --set-env-vars "^##^NODE_ENV=production##DB_DIALECT=${{ vars.DB_DIALECT || 'falkordb' }}##DB_AUTO_MIGRATE=true##DB_AUTO_SEED=true##PUBLIC_WEB_URL=${{ vars.PUBLIC_WEB_URL }}##WEB_ORIGIN=${{ vars.WEB_ORIGIN }}##DEMO_TRIP_ID=${{ vars.DEMO_TRIP_ID }}##AUTH_JWKS_URL=${{ vars.AUTH_JWKS_URL }}##AUTH_ISSUER=${{ vars.AUTH_ISSUER }}##INBOX_EMAIL_ADDRESS=${{ vars.INBOX_EMAIL_ADDRESS }}##SENTRY_DSN=${{ vars.SENTRY_DSN }}##SENTRY_RELEASE=${{ github.sha }}##ASSISTANT_ENABLED=${{ vars.ASSISTANT_ENABLED }}##ASSISTANT_DAILY_LIMIT=${{ vars.ASSISTANT_DAILY_LIMIT }}##FLIGHT_PRICES_ENABLED=${{ vars.FLIGHT_PRICES_ENABLED || 'false' }}##FLIGHT_PRICES_PROVIDER=${{ vars.FLIGHT_PRICES_PROVIDER || 'travelpayouts' }}##TELEGRAM_BOT_USERNAME=${{ vars.TELEGRAM_BOT_USERNAME }}##TELEGRAM_WEBHOOK_URL=${{ vars.TELEGRAM_WEBHOOK_URL }}##LIVE_BUS=${{ vars.LIVE_BUS || 'memory' }}##VERTEX_PROJECT_ID=${{ vars.VERTEX_PROJECT_ID }}##VERTEX_REGION=${{ vars.VERTEX_REGION || 'global' }}##PLANNER_PROVIDER=${{ vars.PLANNER_PROVIDER }}##PLANNER_MODEL=${{ vars.PLANNER_MODEL }}##PLANNER_THINKING=${{ vars.PLANNER_THINKING }}##ASSISTANT_MODEL=${{ vars.ASSISTANT_MODEL }}##INBOX_MODEL=${{ vars.INBOX_MODEL }}" \
+            --set-env-vars "^##^NODE_ENV=production##DB_DIALECT=${{ vars.DB_DIALECT || 'falkordb' }}##DB_AUTO_MIGRATE=true##DB_AUTO_SEED=true##PUBLIC_WEB_URL=${{ vars.PUBLIC_WEB_URL }}##WEB_ORIGIN=${{ vars.WEB_ORIGIN }}##DEMO_TRIP_ID=${{ vars.DEMO_TRIP_ID }}##AUTH_JWKS_URL=${{ vars.AUTH_JWKS_URL }}##AUTH_ISSUER=${{ vars.AUTH_ISSUER }}##INBOX_EMAIL_ADDRESS=${{ vars.INBOX_EMAIL_ADDRESS }}##SENTRY_DSN=${{ vars.SENTRY_DSN }}##SENTRY_RELEASE=${{ github.sha }}##ASSISTANT_ENABLED=${{ vars.ASSISTANT_ENABLED }}##ASSISTANT_DAILY_LIMIT=${{ vars.ASSISTANT_DAILY_LIMIT }}##FLIGHT_PRICES_ENABLED=${{ vars.FLIGHT_PRICES_ENABLED || 'false' }}##FLIGHT_PRICES_PROVIDER=${{ vars.FLIGHT_PRICES_PROVIDER || 'travelpayouts' }}##TELEGRAM_BOT_USERNAME=${{ vars.TELEGRAM_BOT_USERNAME }}##TELEGRAM_WEBHOOK_URL=${{ vars.TELEGRAM_WEBHOOK_URL }}##INSTAGRAM_USERNAME=${{ vars.INSTAGRAM_USERNAME }}##LIVE_BUS=${{ vars.LIVE_BUS || 'memory' }}##VERTEX_PROJECT_ID=${{ vars.VERTEX_PROJECT_ID }}##VERTEX_REGION=${{ vars.VERTEX_REGION || 'global' }}##PLANNER_PROVIDER=${{ vars.PLANNER_PROVIDER }}##PLANNER_MODEL=${{ vars.PLANNER_MODEL }}##PLANNER_THINKING=${{ vars.PLANNER_THINKING }}##ASSISTANT_MODEL=${{ vars.ASSISTANT_MODEL }}##INBOX_MODEL=${{ vars.INBOX_MODEL }}" \
             --set-secrets "$SECRETS"
       - name: Update the flight price job's image
         # The daily snapshot job runs the same image. Skipped until the job exists.

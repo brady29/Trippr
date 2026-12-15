@@ -45,6 +45,11 @@ export interface Incoming {
   images?: NonNullable<import("./reader").ReaderMessage["images"]>;
   /** The trip member who sent it, when known. */
   sender: Sender | null;
+  /**
+   * What the sender's platform said about a link the message carries (a shared Reel's caption, from Instagram's
+   * webhook), used as its title where the link has no preview of its own.
+   */
+  linkTitles?: Record<string, string>;
   /** False when the sender stands in for someone else (a Telegram group): expenses then wait for whoever paid. */
   payerKnown?: boolean;
   /** Whether the sender is who they say they are (signed in, or SPF/DKIM passed). */
@@ -590,7 +595,9 @@ export function createInbox(ctx: AppContext) {
   /** Reads one message and stores what it found; trusted editors' finds are added straight away. */
   async function receive(msg: Incoming): Promise<InboxItem[]> {
     const text = (msg.text?.trim() || (msg.html ? htmlToText(msg.html) : "")).replace(/\r\n/g, "\n");
-    const previews = await previewLinks(findLinks(text), { fetchPreviews: config.INBOX_LINK_PREVIEWS });
+    const previews = (await previewLinks(findLinks(text), { fetchPreviews: config.INBOX_LINK_PREVIEWS })).map((p) =>
+      p.title || !msg.linkTitles?.[p.url] ? p : { ...p, title: msg.linkTitles[p.url]! },
+    );
     const stored = await currentRoute(msg.tripId);
     const view = stored ? buildRouteView(stored, "owner") : null;
     const rctx = await readerContext(msg.tripId, view);

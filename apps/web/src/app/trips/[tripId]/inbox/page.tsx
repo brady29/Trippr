@@ -1,6 +1,6 @@
 "use client";
 
-import { hasRole, type City, type InboxItem, type InboxResult, type InboxSuggestion, type StopView, type TelegramStatus } from "@trippr/contracts";
+import { hasRole, type City, type InboxItem, type InboxResult, type InboxSuggestion, type InstagramStatus, type StopView, type TelegramStatus } from "@trippr/contracts";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -10,7 +10,7 @@ import { MapsLink } from "@/components/maps-link";
 import { PlaceLinks } from "@/components/place-links";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
 import { useToast } from "@/components/toast";
-import { Button, ErrorNote, Select, Spinner } from "@/components/ui";
+import { Button, buttonClass, ErrorNote, Select, Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { inboxGroups, suggestionFacts } from "@/lib/inbox";
@@ -176,7 +176,9 @@ function ItemCard({ item, tripId, stops, canSeePrivate, routeId }: { item: Inbox
             ? `Emailed by ${item.fromName ?? item.from ?? "someone"}`
             : item.source === "telegram"
               ? `Sent by ${item.fromName ?? item.from ?? "someone"} on Telegram`
-              : `Pasted by ${item.fromName ?? "someone"}`}
+              : item.source === "instagram"
+                ? `Sent by ${item.fromName ?? item.from ?? "someone"} on Instagram`
+                : `Pasted by ${item.fromName ?? "someone"}`}
         </span>
         {item.subject ? <span className="truncate">“{item.subject}”</span> : null}
         <span>{when(item.receivedAt)}</span>
@@ -275,6 +277,95 @@ function PasteBox({ tripId, linksOnly }: { tripId: string; linksOnly: boolean })
         </span>
       </div>
     </form>
+  );
+}
+
+/**
+ * The Instagram bot: each member messages Trippr's Instagram account once
+ * with their code, then shares Reels and posts to it, captions and all.
+ */
+function InstagramPanel({ tripId }: { tripId: string }) {
+  const qc = useQueryClient();
+  const toast = useToast();
+  const ready = useAuth().status === "signedIn";
+  const q = useQuery({ queryKey: ["instagram", tripId], queryFn: () => api<InstagramStatus>(`/trips/${tripId}/instagram`), enabled: ready });
+  const set = (data: InstagramStatus) => qc.setQueryData(["instagram", tripId], data);
+  const newCode = useMutation({
+    mutationFn: () => api<InstagramStatus>(`/trips/${tripId}/instagram/code`, { method: "POST" }),
+    onSuccess: (d) => {
+      set(d);
+      toast("New code made. The old one no longer links accounts.", "ok");
+    },
+  });
+  const unlink = useMutation({
+    mutationFn: (igsid: string) => api<InstagramStatus>(`/trips/${tripId}/instagram/accounts/${encodeURIComponent(igsid)}`, { method: "DELETE" }),
+    onSuccess: (d) => {
+      set(d);
+      toast("That Instagram account no longer sends to the trip.", "ok");
+    },
+  });
+  const t = q.data;
+  const handle = t?.username ? `@${t.username}` : "Trippr on Instagram";
+  return (
+    <div className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-4 lg:col-span-2" data-testid="instagram-panel">
+      <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-faint">
+        <svg viewBox="0 0 24 24" className="h-4 w-4 text-accent" aria-hidden fill="none" stroke="currentColor" strokeWidth="2">
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+        </svg>
+        Share from Instagram
+      </div>
+      {q.isPending ? <Spinner /> : null}
+      {t && !t.enabled ? (
+        <p className="text-sm text-ink-soft" data-testid="instagram-off">
+          Not available yet: Trippr&apos;s Instagram account isn&apos;t connected. Once it is, you can send Reels to it straight from Instagram, and
+          they&apos;ll land here with their captions.
+        </p>
+      ) : null}
+      {t?.enabled ? (
+        <>
+          <p className="text-sm text-ink-soft">
+            Send Reels and posts to {handle} with Instagram&apos;s Share button, the same way you&apos;d send them to a friend. I read the caption to work out
+            the place and reply with what I added. Each of you links your own Instagram once.
+          </p>
+          {t.code ? (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs text-ink-soft">Message {handle} this code once:</span>
+              <code className="select-all rounded bg-paper px-1.5 py-0.5 font-mono text-sm text-ink" data-testid="instagram-code">
+                {t.code}
+              </code>
+              <Button size="sm" variant="primary" onClick={() => void navigator.clipboard?.writeText(t.code!).then(() => toast("Code copied", "ok"))}>
+                Copy
+              </Button>
+              {t.dmLink ? (
+                <a href={t.dmLink} target="_blank" rel="noreferrer" className={buttonClass({ size: "sm" })}>
+                  Open Instagram
+                </a>
+              ) : null}
+              <button className="text-xs text-ink-soft hover:underline" onClick={() => newCode.mutate()} disabled={newCode.isPending}>
+                New code
+              </button>
+            </div>
+          ) : null}
+          {t.accounts.length ? (
+            <ul className="space-y-1.5 border-t border-line pt-2" aria-label="Linked Instagram accounts">
+              {t.accounts.map((a) => (
+                <li key={a.igsid} className="flex flex-wrap items-center gap-2 text-sm" data-testid="instagram-account">
+                  <span className="font-medium">{a.username ? `@${a.username}` : (a.name ?? "An Instagram account")}</span>
+                  <span className="text-xs text-ink-faint">linked by {a.linkedBy ?? "someone"}</span>
+                  <button className="ml-auto text-xs text-err hover:underline" onClick={() => unlink.mutate(a.igsid)} disabled={unlink.isPending}>
+                    Unlink
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="border-t border-line pt-2 text-xs text-ink-faint">No Instagram accounts linked yet.</p>
+          )}
+        </>
+      ) : null}
+    </div>
   );
 }
 
@@ -474,6 +565,7 @@ function Inbox({ tripId }: { tripId: string }) {
       <section className="grid gap-4 lg:grid-cols-2" aria-label="Send things to the trip">
         {q.data ? <AddressPanel tripId={tripId} data={q.data} isOwner={trip.data?.role === "owner"} /> : null}
         <PasteBox tripId={tripId} linksOnly={q.data ? q.data.reader !== "gemini" : false} />
+        <InstagramPanel tripId={tripId} />
         <TelegramPanel tripId={tripId} />
       </section>
       {q.isPending ? <Spinner /> : null}
