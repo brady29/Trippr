@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { CompareResult, LibraryActivity, PathResult, RouteView, StopLibrary, TripDetail } from "@trippr/contracts";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, onTestFinished } from "vitest";
 import { loadConfig } from "../src/config";
 import { createGraphClient } from "../src/db";
 import { client, SEED_DIR, signIn, startHarness, type Harness } from "./harness";
@@ -136,6 +136,13 @@ describe("health and errors", () => {
     const hotel = await owner.api.post<{ id: string }>("/hotels", { tripId: id, areaId: area.body.id, name: "Doomed hotel", priceCadPerNight: 90 });
     expect(hotel.status).toBe(201);
     expect((await owner.api.post(`/trips/${id}/invites`, { role: "editor", expiresInDays: 7 })).status).toBe(201);
+    // A catalogue place loaded into this trip and the seeded one: it stays for the seeded trip. Removed however the
+    // test ends, so a failure here never leaves it on the seeded trip for the tests after.
+    onTestFinished(() => h.db.query("MATCH (p:Activity {id: 'act_shared_doomed'}) DETACH DELETE p", {}).then(() => undefined));
+    await h.db.query(
+      "MATCH (a:Trip {id: $id}), (b:Trip {id: $other}) CREATE (p:Activity {id: 'act_shared_doomed', title: 'Shared place', catalogue: true})-[:FOR]->(a) CREATE (p)-[:FOR]->(b)",
+      { id, other: TRIP },
+    );
 
     // Only an owner can, and a stranger can't even see it.
     expect((await stranger.api.del(`/trips/${id}`)).status).toBe(404);
@@ -152,6 +159,8 @@ describe("health and errors", () => {
     expect(await count("MATCH (c:Comment {text: $text}) RETURN count(c) AS n", { text: "Can't wait" })).toBe(0);
     expect(await count("MATCH (i:Invite {tripId: $id}) RETURN count(i) AS n", { id })).toBe(0);
     expect(await count("MATCH (s:Stop) OPTIONAL MATCH (r:Route)-[:HAS_STOP]->(s) WITH s, count(r) AS routes WHERE routes = 0 RETURN count(s) AS n", {})).toBe(0);
+    // The shared place stays for the seeded trip, unmarked.
+    expect(await count("MATCH (p:Activity {id: 'act_shared_doomed'})-[:FOR]->(:Trip {id: $id}) WHERE p.deletingAt IS NULL RETURN count(p) AS n", { id: TRIP })).toBe(1);
     // The seeded trip is untouched.
     expect(await count("MATCH (:Trip {id: $id})-[:HAS_ROUTE]->(r:Route) RETURN count(r) AS n", { id: TRIP })).toBe(seedRoutes);
   });

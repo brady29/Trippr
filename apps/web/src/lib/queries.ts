@@ -30,7 +30,7 @@ import type {
 } from "@trippr/contracts";
 import { ruleHome, ruleStops } from "@trippr/contracts";
 import { computeBudget, effectiveStopCosts, estimateRoute, runChecks } from "@trippr/rules";
-import { useInfiniteQuery, useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient, type Query, type QueryClient } from "@tanstack/react-query";
 import { api, isConflict } from "./api";
 import { useToast } from "@/components/toast";
 import { useAuth } from "./auth";
@@ -52,20 +52,41 @@ export const keys = {
 };
 
 /**
+ * The trip's routes this device knows of: from the trip's details, and from any cached route that says it belongs to
+ * the trip (its details may never have loaded here).
+ */
+export function tripRouteIds(qc: QueryClient, tripId: string): Set<string> {
+  const ids = new Set(qc.getQueryData<TripDetail>(keys.trip(tripId))?.routes.map((r) => r.id) ?? []);
+  for (const q of qc.getQueryCache().findAll({ queryKey: ["route"] })) {
+    const view = q.state.data as RouteView | undefined;
+    if (view?.route?.tripId === tripId) ids.add(view.route.id);
+  }
+  return ids;
+}
+
+/**
  * Forgets everything this device has cached about a trip that is gone (deleted, or you were taken off it): the trip,
- * its routes and every answer keyed by either, so none of it lingers in the offline copy. Call it once nothing on
- * screen is showing the trip, or the open page would only ask for it again.
+ * its routes, every answer keyed by either, and the comments on ideas only those answers show (comments are kept by
+ * idea alone; a place another trip also holds keeps its comments), so none of it lingers in the offline copy. Call it
+ * once nothing on screen is showing the trip, or the open page would only ask for it again.
  */
 export function forgetTrip(qc: QueryClient, tripId: string) {
-  const routeIds = qc.getQueryData<TripDetail>(keys.trip(tripId))?.routes.map((r) => r.id) ?? [];
-  const ids = [tripId, ...routeIds].map((id) => JSON.stringify(id));
-  qc.setQueryData<TripListItem[]>(keys.trips, (list) => list?.filter((t) => t.id !== tripId));
-  qc.removeQueries({
-    predicate: (q) => {
-      const key = JSON.stringify(q.queryKey);
-      return ids.some((id) => key.includes(id));
-    },
+  const cache = qc.getQueryCache();
+  // Answers keyed by the trip or one of its routes: an id is always a whole part of a key, never inside free text.
+  const ids = new Set<unknown>([tripId, ...tripRouteIds(qc, tripId)]);
+  const doomed = new Set(cache.findAll({ predicate: (q) => q.queryKey.some((part) => ids.has(part)) }));
+  // Comments on the ideas those answers show; a place the rest of the cache also shows (another trip holds it)
+  // keeps its comments. The rest of the cache is only read when there are such comments at all.
+  const text = (list: Iterable<Query>) => [...list].map((q) => JSON.stringify(q.state.data ?? null)).join("\n");
+  const shown = text(doomed);
+  const candidates = cache.findAll({
+    queryKey: ["comments"],
+    predicate: (q) => typeof q.queryKey[1] === "string" && shown.includes(JSON.stringify(q.queryKey[1])),
   });
+  const elsewhere = candidates.length ? text(cache.findAll({ predicate: (q) => !doomed.has(q) && q.queryKey[0] !== "comments" })) : "";
+  const comments = candidates.filter((q) => !elsewhere.includes(JSON.stringify(q.queryKey[1])));
+  qc.setQueryData<TripListItem[]>(keys.trips, (list) => list?.filter((t) => t.id !== tripId));
+  for (const q of [...doomed, ...comments]) cache.remove(q);
 }
 
 export const useTrips = () => {

@@ -1,8 +1,11 @@
 // Deleting a trip, all in one statement, so nothing is ever left half deleted.
-// Before it reads what hangs off them it locks the trip, its routes and stops and its own library (by writing to them): a write
+// Before it reads what hangs off them it locks the trip, its routes and stops and all it holds (by writing to them): a write
 // that would add to them (an idea, a stop, a ticket, a comment) then waits for the delete and fails, rather than
 // landing in between and being left behind. FalkorDB runs writes one at a time anyway; Neo4j reads committed data,
-// so there the locks are what keep it whole.
+// so there the locks are what keep it whole. Places other trips also hold are never locked: only those held by this
+// trip alone are, and then counted again, so one loaded into another trip in between is seen, kept and unmarked.
+// (On Neo4j a shared place can end up held by no trip, if its other trip lets go of it at the same moment. That is
+// harmless: catalogue places are MERGEd by id, so the next trip to load that city links it again.)
 //  1. its routes, with their stops, the tickets into them and the tickets home;
 //  2. its library (ideas and their comments, areas and the catalogue hotels in them, its own hotels, expenses,
 //     to-dos). Anything another trip also holds (a catalogue place loaded into both) stays for that trip;
@@ -21,8 +24,15 @@ OPTIONAL MATCH (t)<-[:FOR]-(x)
 OPTIONAL MATCH (x)-[:FOR]->(other:Trip)
 WHERE other.id <> $tripId
 WITH t, routes, x, count(other) AS others
-WITH t, routes, collect(DISTINCT CASE WHEN others = 0 THEN x ELSE null END) AS own
-FOREACH (n IN own | SET n.deletingAt = $now)
+WITH t, routes, collect(DISTINCT CASE WHEN others = 0 THEN x ELSE null END) AS alone
+FOREACH (n IN alone | SET n.deletingAt = $now)
+WITH t, routes, alone
+UNWIND CASE WHEN size(alone) = 0 THEN [null] ELSE alone END AS y
+OPTIONAL MATCH (y)-[:FOR]->(other:Trip)
+WHERE other.id <> $tripId
+WITH t, routes, y, count(other) AS others
+WITH t, routes, collect(CASE WHEN others = 0 THEN y ELSE null END) AS own, collect(CASE WHEN others > 0 THEN y ELSE null END) AS kept
+FOREACH (n IN kept | SET n.deletingAt = null)
 WITH t, routes, own
 OPTIONAL MATCH (t)-[:HAS_ROUTE]->(:Route)-[:HAS_STOP]->(s:Stop)
 WITH t, routes, own, collect(DISTINCT s) AS stops
