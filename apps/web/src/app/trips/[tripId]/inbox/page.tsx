@@ -1,19 +1,20 @@
 "use client";
 
-import { hasRole, type City, type InboxItem, type InboxResult, type InboxSuggestion, type StopView, type TelegramStatus } from "@gadaboo/contracts";
+import { acceptAttribute, hasRole, INBOX_UPLOAD, type City, type InboxItem, type InboxResult, type InboxSuggestion, type StopView, type TelegramStatus } from "@gadaboo/contracts";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useConfirm } from "@/components/confirm";
 import { MapsLink } from "@/components/maps-link";
 import { PlaceLinks } from "@/components/place-links";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
 import { useToast } from "@/components/toast";
 import { Button, ErrorNote, Select, Spinner } from "@/components/ui";
-import { api } from "@/lib/api";
+import { api, upload } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
-import { inboxGroups, suggestionFacts } from "@/lib/inbox";
+import { prepareUploads } from "@/lib/image-resize";
+import { inboxGroups, sentBy, suggestionFacts, uploadProblem } from "@/lib/inbox";
 import { keys, useRoute, useTrip } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
 
@@ -171,13 +172,7 @@ function ItemCard({ item, tripId, stops, canSeePrivate, routeId }: { item: Inbox
         </Link>
       ) : null}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-ink-faint">
-        <span>
-          {item.source === "email"
-            ? `Emailed by ${item.fromName ?? item.from ?? "someone"}`
-            : item.source === "telegram"
-              ? `Sent by ${item.fromName ?? item.from ?? "someone"} on Telegram`
-              : `Pasted by ${item.fromName ?? "someone"}`}
-        </span>
+        <span>{sentBy(item)}</span>
         {item.subject ? <span className="truncate">“{item.subject}”</span> : null}
         <span>{when(item.receivedAt)}</span>
         {item.stopLabel && item.status === "applied" ? <span>→ {item.stopLabel}</span> : null}
@@ -232,16 +227,40 @@ function PasteBox({ tripId, linksOnly }: { tripId: string; linksOnly: boolean })
   const [text, setText] = useState("");
   const refresh = useInboxRefresh(tripId);
   const toast = useToast();
+  const fileInput = useRef<HTMLInputElement>(null);
+  const done = (items: InboxItem[]) => {
+    setText("");
+    refresh();
+    const added = items.filter((i) => i.status === "applied").length;
+    toast(added ? `Added ${added} thing${added === 1 ? "" : "s"} to the trip` : "I've read it. Have a look in the inbox below.", "ok");
+  };
   const paste = useMutation({
     mutationFn: () => api<InboxItem[]>(`/trips/${tripId}/inbox`, { method: "POST", body: { text } }),
-    onSuccess: (items) => {
-      setText("");
-      refresh();
-      const added = items.filter((i) => i.status === "applied").length;
-      toast(added ? `Added ${added} thing${added === 1 ? "" : "s"} to the trip` : "I've read it. Have a look in the inbox below.", "ok");
-    },
+    onSuccess: done,
     onError: (e) => toast(e instanceof Error ? e.message : "I couldn't read that", "error"),
   });
+  // Photos and PDFs, read like an emailed message's attachments. Photos are made smaller first; any text in the box goes with them.
+  const send = useMutation({
+    mutationFn: async (files: File[]) => {
+      const ready = await prepareUploads(files);
+      const problem = uploadProblem(ready);
+      if (problem) throw new Error(problem);
+      const form = new FormData();
+      for (const f of ready) form.append("files", f, f.name);
+      if (text.trim()) form.append("text", text);
+      return upload<InboxItem[]>(`/trips/${tripId}/inbox/upload`, form);
+    },
+    onSuccess: done,
+    onError: (e) => toast(e instanceof Error ? e.message : "I couldn't read that", "error"),
+  });
+  const busy = paste.isPending || send.isPending;
+  const pick = (list: FileList | null) => {
+    const files = [...(list ?? [])];
+    if (fileInput.current) fileInput.current.value = "";
+    if (!files.length) return;
+    if (files.length > INBOX_UPLOAD.maxFiles) return toast(uploadProblem(files) ?? "", "error");
+    send.mutate(files);
+  };
   return (
     <form
       className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-4"
@@ -267,11 +286,30 @@ function PasteBox({ tripId, linksOnly }: { tripId: string; linksOnly: boolean })
         className="w-full flex-1 rounded-xl border border-line bg-paper px-3 py-2 text-sm outline-none focus:border-ink-faint"
       />
       <div className="flex flex-wrap items-center gap-3">
-        <Button type="submit" variant="primary" disabled={paste.isPending || !text.trim()}>
+        <Button type="submit" variant="primary" disabled={busy || !text.trim()}>
           {paste.isPending ? "Reading…" : "Read it"}
         </Button>
+        {linksOnly ? null : (
+          <>
+            <Button variant="secondary" disabled={busy} onClick={() => fileInput.current?.click()} data-testid="inbox-upload">
+              {send.isPending ? "Uploading…" : "Upload"}
+            </Button>
+            <input
+              ref={fileInput}
+              type="file"
+              multiple
+              accept={acceptAttribute(INBOX_UPLOAD.accept)}
+              className="sr-only"
+              tabIndex={-1}
+              aria-label="Upload photos or PDFs"
+              onChange={(e) => pick(e.target.files)}
+            />
+          </>
+        )}
         <span className="text-xs text-ink-faint">
-          {linksOnly ? "I'll turn each link into an idea in its city's activities." : "I'll put tickets and hotels on the matching stop, and ideas in that city's activities."}
+          {linksOnly
+            ? "I'll turn each link into an idea in its city's activities."
+            : "I'll put tickets and hotels on the matching stop, and ideas in that city's activities. Upload takes up to 3 photos or PDFs."}
         </span>
       </div>
     </form>
