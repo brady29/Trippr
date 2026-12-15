@@ -244,7 +244,8 @@ export function browserFlightSearcher(options: BrowserOptions): FlightSearcher {
   };
 }
 
-const BUSY_NOTE = "Another flight search is running.";
+/** Marks a search turned away because another was running; a symbol, so the model never sees it. */
+const TURNED_AWAY = Symbol("turned away");
 
 /**
  * One browser at a time: Chromium takes a few hundred MB, and the API runs in
@@ -255,7 +256,10 @@ export function oneAtATime(searcher: FlightSearcher): FlightSearcher {
   return {
     live: searcher.live,
     async search(query, signal) {
-      if (busy) return { url: googleFlightsUrl(query), mode: "link", flights: [], note: `${BUSY_NOTE} ${LINK_NOTE}` };
+      if (busy) {
+        const result: FlightSearchResult = { url: googleFlightsUrl(query), mode: "link", flights: [], note: `Another flight search is running. ${LINK_NOTE}` };
+        return Object.assign(result, { [TURNED_AWAY]: true });
+      }
       busy = true;
       try {
         return await searcher.search(query, signal);
@@ -286,7 +290,7 @@ export function limitSearches(searcher: FlightSearcher, max = MAX_BROWSER_SEARCH
         return { url: googleFlightsUrl(query), mode: "link", flights: [], note: `That's ${max} live fare searches for this question. ${LINK_NOTE}` };
       }
       const result = await searcher.search(query, signal);
-      if (!result.note.startsWith(BUSY_NOTE)) used++;
+      if (!(TURNED_AWAY in result)) used++;
       return result;
     },
   };

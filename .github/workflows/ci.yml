@@ -100,7 +100,7 @@ jobs:
           done
           sleep 5
       # Chromium for the Google Flights browser tests, from the API's own playwright-core (tests find it in its cache).
-      - run: pnpm --filter @trippr/api exec playwright-core install --with-deps chromium
+      - run: pnpm --filter @trippr/api exec playwright-core install --with-deps --no-shell chromium
       - run: pnpm test:integration
 
   e2e:
