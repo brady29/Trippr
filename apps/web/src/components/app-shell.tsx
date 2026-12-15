@@ -123,7 +123,7 @@ function Popover({
 }
 
 function MenuHeading({ children }: { children: ReactNode }) {
-  return <div className="px-2.5 pb-1 pt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-amber-soft/70">{children}</div>;
+  return <div className="hud-eyebrow px-2.5 pb-1 pt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-amber-soft/70">{children}</div>;
 }
 
 function MenuLink({ href, children, active, onPick }: { href: string; children: ReactNode; active?: boolean; onPick: () => void }) {
@@ -214,7 +214,9 @@ function selectedRoute(routes: RouteSummary[] | undefined, routeId?: string) {
 }
 
 const ROW = "flex items-center rounded-lg text-sm transition-colors";
-const ROW_ON = "bg-board-3 font-medium text-amber shadow-[inset_2px_0_0_var(--color-accent)]";
+// The page you are on: a rose bar at the edge, its row lit from the left, the words in LED cyan.
+const ROW_ON =
+  "bg-board-3 bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-accent)_24%,transparent),transparent_85%)] font-medium text-amber shadow-[inset_2px_0_0_var(--color-accent)]";
 const ROW_OFF = "text-amber-soft hover:bg-board-2 hover:text-amber";
 
 interface NavEntry {
@@ -435,7 +437,7 @@ function AskButton({ tripId, open }: { tripId: string; open: boolean }) {
         aria-label={open ? undefined : "Ask about this trip"}
         title={open ? undefined : "Ask about this trip"}
         data-testid="ask-button"
-        className={`flex h-9 items-center gap-2.5 rounded-lg bg-amber font-medium text-board hover:bg-amber-soft ${open ? "px-2.5" : "justify-center"}`}
+        className={`flex h-9 items-center gap-2.5 rounded-lg bg-amber font-display font-semibold text-board shadow-[0_0_20px_-6px_var(--color-amber)] transition-shadow hover:bg-amber-soft hover:shadow-[0_0_26px_-4px_var(--color-amber)] ${open ? "px-2.5" : "justify-center"}`}
       >
         <ChatIcon className="h-[18px] w-[18px] shrink-0" />
         {open ? <span className="truncate">Ask about this trip</span> : null}
@@ -548,14 +550,14 @@ function Sidebar({
       `sticky top-0 z-40 shrink-0 ${open ? "w-60" : "w-14"}`;
   return (
     <aside
-      className={`${size} flex h-dvh flex-col gap-3 overflow-y-auto overflow-x-hidden bg-board px-2 py-3 text-amber-soft transition-[width] duration-200 ease-out print:hidden`}
+      className={`${size} flex h-dvh flex-col gap-3 overflow-y-auto overflow-x-hidden bg-board px-2 py-3 shadow-[inset_-1px_0_0_rgb(122_247_255/0.14)] text-amber-soft transition-[width] duration-200 ease-out print:hidden`}
       aria-label="Main menu"
       data-testid="sidebar"
       data-fold={open ? "out" : "in"}
     >
       <div className={`flex items-center gap-2 ${open ? "justify-between" : "flex-col"}`}>
-        <Link href="/" className="flex items-center gap-2 px-1 font-mono text-sm font-semibold tracking-[0.2em] text-amber" aria-label="Trippr, all trips">
-          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-amber text-board">T</span>
+        <Link href="/" className="neon flex items-center gap-2 px-1 font-display text-[15px] font-bold tracking-[0.24em] text-amber" aria-label="Trippr, all trips">
+          <span className="grid h-7 w-7 shrink-0 place-items-center bg-amber font-display text-[15px] font-bold text-board [clip-path:polygon(0_0,100%_0,100%_68%,68%_100%,0_100%)]">T</span>
           {open ? "TRIPPR" : null}
         </Link>
         <button
@@ -599,10 +601,10 @@ function Sidebar({
 /** Logo only, for pages people can see before signing in. */
 function PublicBar() {
   return (
-    <header className="bg-board">
+    <header className="hud-board bg-board">
       <div className="mx-auto flex max-w-6xl items-center px-4 py-2.5">
-        <Link href="/" className="flex items-center gap-2 font-mono text-sm font-semibold tracking-[0.2em] text-amber">
-          <span className="grid h-7 w-7 place-items-center rounded-md bg-amber text-board">T</span>
+        <Link href="/" className="neon flex items-center gap-2 font-display text-[15px] font-bold tracking-[0.24em] text-amber">
+          <span className="grid h-7 w-7 shrink-0 place-items-center bg-amber font-display text-[15px] font-bold text-board [clip-path:polygon(0_0,100%_0,100%_68%,68%_100%,0_100%)]">T</span>
           TRIPPR
         </Link>
       </div>

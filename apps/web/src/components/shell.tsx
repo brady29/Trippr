@@ -125,11 +125,11 @@ export function BoardHeader({
 }) {
   usePageTitle(...(Array.isArray(doc) ? doc : [doc ?? title]));
   return (
-    <div className="bg-board text-amber-soft">
+    <div className="hud-board bg-board text-amber-soft">
       <div className={`mx-auto ${width} px-4 py-3 sm:px-6`}>
         <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
           <div className="min-w-0">
-            <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-amber-soft/70">{eyebrow}</div>
+            <div className="hud-eyebrow font-mono text-[10px] uppercase tracking-[0.25em] text-amber-soft/70">{eyebrow}</div>
             <div className="mt-1.5 flex flex-wrap items-center gap-2.5">
               {/* Written in from the left behind a soft mask, like a new line on a departure board. */}
               <h1 className="mask-reveal text-xl sm:text-2xl">
@@ -187,9 +187,9 @@ function SignInPanel({ compact = false }: { compact?: boolean }) {
   };
 
   const card = (
-    <div className="ticket overflow-hidden shadow-[0_24px_60px_-28px_rgb(0_0_0/0.6)]">
+    <div className="ticket overflow-hidden shadow-[0_24px_60px_-28px_rgb(0_0_0/0.6),0_0_0_1px_color-mix(in_srgb,var(--color-glow)_22%,transparent),0_0_40px_-18px_var(--color-glow)]">
       <div className="flex items-center justify-between border-b-2 border-dashed border-line px-6 py-3">
-        <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-ink-soft">Boarding pass</span>
+        <span className="hud-eyebrow font-mono text-[11px] uppercase tracking-[0.25em] text-ink-soft">Boarding pass</span>
         <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-ink-faint">Gate · Sign in</span>
       </div>
       <div className="space-y-4 px-6 py-5">

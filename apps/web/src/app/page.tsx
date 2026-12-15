@@ -51,7 +51,7 @@ function Overlay({ trip, d, cities }: { trip: TripListItem; d: { big: string; sm
   return (
     <>
       <div className="pointer-events-none absolute left-4 top-3 font-mono text-[10px] uppercase tracking-[0.25em] text-amber-soft/75">
-        <span className="blink mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#ff5a4d] align-middle" />
+        <span className="blink mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#ff2a6d] align-middle" />
         Next departure
       </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-black/80 via-black/50 to-transparent px-4 pb-3.5 pt-14">

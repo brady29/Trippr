@@ -40,7 +40,7 @@ const CLUSTER_MAX_ZOOM = 9;
 const AREA_MIN_ZOOM = 7.5;
 // The white edge round every marker: it holds on a pale map and a dark one alike.
 const PAPER = "#FFFFFF";
-const FOCUS = "#D52B1E";
+const FOCUS = "#FF2A6D";
 const ICON_SHAPES: MapShape[] = ["diamond", "square", "square-outline", "triangle", "plane"];
 const ICON_PX = 40;
 
@@ -142,7 +142,7 @@ export default function TripMap({ items, segments, selected, fit, fly, onSelect,
           source: "route",
           filter: ["==", ["get", "focus"], 1],
           layout: { "line-cap": "round" },
-          paint: { "line-color": "#F2B705", "line-width": 9, "line-opacity": 0.6 },
+          paint: { "line-color": "#F5EC3A", "line-width": 9, "line-opacity": 0.6 },
         },
         "route-rail",
       );
@@ -198,7 +198,7 @@ export default function TripMap({ items, segments, selected, fit, fly, onSelect,
         filter: ["has", "point_count"],
         paint: {
           "circle-radius": ["step", ["get", "point_count"], 13, 10, 17, 40, 22],
-          "circle-color": "#1B1C1F",
+          "circle-color": "#070A14",
           "circle-stroke-color": PAPER,
           "circle-stroke-width": 2,
         },
