@@ -165,7 +165,7 @@ export function BetterOrder({
           </p>
           {result.by === "time" ? (
             <p className="text-xs text-ink-soft" data-testid="order-basis">
-              Times use the trip&apos;s stored timetables for {result.storedLegs} of {result.ids.length - 1} legs and estimates for the rest, including getting to
+              I used your trip&apos;s stored timetables for {result.storedLegs} of {result.ids.length - 1} legs and estimated the rest, including getting to
               stations and airports.
             </p>
           ) : null}

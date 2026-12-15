@@ -215,7 +215,7 @@ function Todos({ tripId }: { tripId: string }) {
               ) : (
                 <p className="text-sm text-ink-soft">Nothing on the list yet.{view.canEdit ? " Add one, or start from the suggestions below." : ""}</p>
               )}
-              <p className="mt-3 text-xs text-ink-faint">Due dates show up in the daily reminders: three days before, the day before and on the day.</p>
+              <p className="mt-3 text-xs text-ink-faint">I&apos;ll put each due date in the daily reminders three days before, the day before and on the day.</p>
             </section>
             {view.suggestions.length ? (
               <section className="ticket p-4 sm:p-5" aria-label="Suggestions" data-testid="todo-suggestions">

@@ -88,8 +88,8 @@ export function SemanticSearch({
           Matching words only. {data.notice.message}
         </p>
       ) : null}
-      {data?.truncated ? <p className="text-xs text-ink-faint">Some places that fit your filters may be missing; try without a filter.</p> : null}
-      {data && !data.hits.length && !result.isFetching ? <p className="text-sm text-ink-soft" data-testid="search-empty">Nothing matched “{data.query}”.</p> : null}
+      {data?.truncated ? <p className="text-xs text-ink-faint">Some places that fit your filters may be missing. Try again without a filter.</p> : null}
+      {data && !data.hits.length && !result.isFetching ? <p className="text-sm text-ink-soft" data-testid="search-empty">I couldn&apos;t find anything for “{data.query}”. Try describing it another way.</p> : null}
       {data?.hits.length ? (
         <>
           <p className="text-xs text-ink-faint" data-testid="search-count">

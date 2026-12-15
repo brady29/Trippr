@@ -59,7 +59,7 @@ function FindPlaces({ activities }: { activities: LibraryActivity[] }) {
         </>
       ) : progress ? (
         <span>
-          Found {progress.found} of {progress.total}. {todo.length ? `${todo.length} still not on the map.` : "Everything has been looked up."}
+          Found {progress.found} of {progress.total}. {todo.length ? `${todo.length} still not on the map.` : "I've looked everything up."}
         </span>
       ) : (
         <>
@@ -123,7 +123,7 @@ function AddIdea({ canEdit, tripId, city, cityName }: { canEdit: boolean; tripId
   if (city) return <NewActivityForm tripId={tripId} cityCode={city} cityName={cityName} />;
   return (
     <p className="rounded-xl border border-dashed border-line p-3 text-sm text-ink-soft">
-      Pick a city to add your own idea there, or add one from a stop in the route editor.
+      Pick a city above to add your own idea there, or add one from a stop in the route editor.
     </p>
   );
 }
@@ -403,7 +403,7 @@ function Library({ tripId }: { tripId: string }) {
           {!pages.isPending && !shown.length ? (
             <div className="rounded-2xl border border-dashed border-line bg-card px-4 py-8 text-center">
               <p className="font-medium">{anyFilter ? "Nothing matches those filters" : "No ideas for this trip yet"}</p>
-              {!anyFilter ? <p className="mt-1 text-sm text-ink-soft">Share a TikTok or a link to the Inbox, or add stops: Trippr looks up the best-known sights for new cities.</p> : null}
+              {!anyFilter ? <p className="mt-1 text-sm text-ink-soft">Share a TikTok or any link to the Inbox, or add stops. I look up the best-known sights for each new city.</p> : null}
               {anyFilter ? (
                 <button onClick={clearAll} className="mt-1 text-sm font-medium text-sky hover:underline">
                   Clear all filters

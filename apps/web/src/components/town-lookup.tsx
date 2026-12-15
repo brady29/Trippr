@@ -56,7 +56,7 @@ export function TownRows({ q, lookup, onPick }: { q: string; lookup: Lookup; onP
       ) : lookup.status === "loading" ? (
         <p className="px-3 py-2 text-sm text-ink-soft">Looking up &ldquo;{q}&rdquo;…</p>
       ) : lookup.status === "error" ? (
-        <p className="px-3 py-2 text-sm text-err">The lookup didn&apos;t work. Try again in a moment.</p>
+        <p className="px-3 py-2 text-sm text-err">I couldn&apos;t look that up. Try again in a moment.</p>
       ) : lookup.towns.length === 0 ? (
         <p className="px-3 py-2 text-sm text-ink-soft">No town called &ldquo;{q}&rdquo; on OpenStreetMap. Check the spelling, or pick the nearest city.</p>
       ) : (

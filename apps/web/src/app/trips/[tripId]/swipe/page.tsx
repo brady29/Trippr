@@ -218,7 +218,7 @@ function TasteSheet({ tripId, onClose }: { tripId: string; onClose: () => void }
             <h3 className="text-sm font-semibold text-ink">How it works</h3>
             <p>
               Swipe right for yes, left for no. Swipe up or down for more photos and clips, and tap a clip to pause or play it. The star is a must do: a yes that also plans the
-              idea. The arrow skips an idea for now.
+              idea on your route. The arrow skips an idea for now.
             </p>
             <p>Keys: → yes, ← no, ↑ ↓ photos, M must do, S skip, Space pause or play, U undo.</p>
             <Link href={`/trips/${tripId}/library`} className="inline-block font-medium text-sky hover:underline">
@@ -484,17 +484,17 @@ function Deck({ tripId, route }: { tripId: string; route: RouteView | undefined 
                 {!cities.length ? (
                   <>
                     <p className="text-lg font-semibold">No stops yet</p>
-                    <p className="text-sm text-ink-soft">Add a city to the route and its ideas show up here to swipe on.</p>
+                    <p className="text-sm text-ink-soft">Add a city to your route and I&apos;ll bring its ideas here for you to swipe on.</p>
                   </>
                 ) : history.length === 0 ? (
                   <>
                     <p className="text-lg font-semibold">No ideas in {cityName} yet</p>
-                    <p className="text-sm text-ink-soft">Share a TikTok or a link to the trip&apos;s Inbox, or add an idea on Activities, and it lands here.</p>
+                    <p className="text-sm text-ink-soft">Share a TikTok or any link to the trip&apos;s Inbox, or add an idea on Activities, and I&apos;ll put it here for your group to vote on.</p>
                   </>
                 ) : (
                   <>
                     <p className="text-lg font-semibold">That&apos;s every idea in {cityName}</p>
-                    <p className="text-sm text-ink-soft">See where the group agrees, or move on to the next city.</p>
+                    <p className="text-sm text-ink-soft">See where your group agrees, or move on to the next city.</p>
                   </>
                 )}
                 <div className="flex flex-wrap justify-center gap-2">

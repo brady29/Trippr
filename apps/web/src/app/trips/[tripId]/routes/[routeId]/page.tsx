@@ -627,7 +627,7 @@ function Editor({ view }: { view: RouteView }) {
             </DndContext>
             {view.stops.length === 0 ? (
               <p className="rounded-2xl border border-line bg-card px-4 py-6 text-center text-sm text-ink-soft">
-                No stops yet. Add the first city below.
+                No stops yet. Add the first city below and I&apos;ll work out the dates as you go.
               </p>
             ) : null}
             <div id="home-card" className="scroll-mt-4">

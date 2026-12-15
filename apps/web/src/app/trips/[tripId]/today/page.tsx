@@ -101,13 +101,13 @@ function Today({ tripId }: { tripId: string }) {
           <>
             {plan.totalDays === 0 ? (
               <p className="rounded-xl bg-paper-2 px-4 py-3 text-sm" data-testid="today-phase">
-                The current route has no stops yet, so there are no days to show. Add stops on the route and each day appears here.
+                The current route has no stops yet, so there are no days to show. Add stops on the route and I&apos;ll lay out each day here.
               </p>
             ) : plan.phase === "before" && !params.get("date") ? (
               <p className="rounded-xl bg-paper-2 px-4 py-3 text-sm" data-testid="today-phase">
                 {/* Counted to the first night, like My trips; the way out can be the day before. */}
                 The trip starts in {startsIn} day{startsIn === 1 ? "" : "s"}.{" "}
-                {setsOffEarly ? `You set off the day before, ${dayDate(plan.date)}: this is how that day looks.` : "This is how day 1 looks."}
+                {setsOffEarly ? `You set off the day before, on ${dayDate(plan.date)}. Here's how that day looks.` : "Here's how day 1 looks."}
               </p>
             ) : null}
             {plan.phase === "after" && !params.get("date") ? (

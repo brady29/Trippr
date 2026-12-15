@@ -94,7 +94,7 @@ function Body({ data }: { data: FlightPriceHistory }) {
           ) : null}
         </div>
       ) : data.status === "past" ? (
-        <p className="text-xs text-ink-soft">This flight has left, so there is no advice. The history is kept.</p>
+        <p className="text-xs text-ink-soft">This flight has left, so I have no advice for it. Its price history stays here.</p>
       ) : null}
 
       <PriceChart points={data.points} label={label} plannedDate={planned} />
@@ -143,12 +143,12 @@ export function FlightPricePanel({ legId }: { legId: string }) {
       ) : q.data.status === "off" ? (
         <p className="text-xs text-ink-soft">Flight price tracking is switched off.</p>
       ) : q.data.status === "not_flight" ? (
-        <p className="text-xs text-ink-soft">Prices are tracked for flights between two airports.</p>
+        <p className="text-xs text-ink-soft">I only track prices for flights between two airports.</p>
       ) : q.data.status === "no_data" ? (
         <div className="space-y-1.5">
           {q.data.sample ? <SampleBadge /> : null}
           <p className="text-xs text-ink-soft" data-testid="flight-price-empty">
-            No prices yet for {q.data.origin} to {q.data.destination}. The first snapshot is taken by the next daily update.
+            No prices yet for {q.data.origin} to {q.data.destination}. I&apos;ll take the first snapshot at the next daily update.
           </p>
           <PriceDisclaimer text={q.data.disclaimer} />
         </div>

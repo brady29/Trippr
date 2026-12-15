@@ -40,7 +40,7 @@ export function CalendarFeedPanel({ tripId, onClose }: { tripId: string; onClose
           setIncludePrivate(null);
           if (again) toast("New link made. The old one no longer works.", "ok");
         },
-        onError: (e) => toast(e instanceof Error ? e.message : "Couldn't make the link", "error"),
+        onError: (e) => toast(e instanceof Error ? e.message : "I couldn't make the link", "error"),
       },
     );
   };
@@ -51,13 +51,13 @@ export function CalendarFeedPanel({ tripId, onClose }: { tripId: string; onClose
         setLink(null);
         toast("Calendar link turned off", "ok");
       },
-      onError: (e) => toast(e instanceof Error ? e.message : "Couldn't turn it off", "error"),
+      onError: (e) => toast(e instanceof Error ? e.message : "I couldn't turn it off", "error"),
     });
   };
   const copy = (text: string) =>
     void navigator.clipboard?.writeText(text).then(
       () => toast("Link copied", "ok"),
-      () => toast("Couldn't copy; select the link and copy it", "error"),
+      () => toast("I couldn't copy it. Select the link and copy it yourself.", "error"),
     );
 
   return (

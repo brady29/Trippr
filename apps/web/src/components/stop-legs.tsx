@@ -162,7 +162,7 @@ function DateTimeField({
         <input type="time" aria-label={`${label}: time`} value={time} onChange={(e) => change(date, e.target.value)} className={`${FIELD} w-[7rem] flex-none`} />
         <Select
           aria-label={`${label}: UTC offset`}
-          title="The time zone's offset from UTC. It follows the place and the date; change it only if it's wrong."
+          title="The time zone's offset from UTC. I set it from the place and the date, so change it only if it's wrong."
           value={offset}
           onChange={(e) => {
             setByHand(true);
@@ -629,10 +629,10 @@ function ReturnHomeButton({
         );
         return;
       }
-      toast("Couldn't find a ready-made way home. Add the ticket by hand.", "error");
+      toast("I couldn't find a ready-made way home. Add the ticket by hand.", "error");
       openForm();
     } catch (e) {
-      toast(e instanceof Error ? e.message : "Couldn't work out the way home", "error");
+      toast(e instanceof Error ? e.message : "I couldn't work out the way home", "error");
     } finally {
       setBusy(false);
     }
@@ -691,7 +691,7 @@ export function HomeLegs({
       canEdit={canEdit}
       pricesOn={pricesOn}
       lead={sectionLabel("Getting home")}
-      emptyText="No ticket home yet. Once it's booked, the home date stays fixed when you change the plan."
+      emptyText="No ticket home yet. Once you book it, I'll keep the home date fixed when you change the plan."
       testId="home-legs"
       openNew={openNew}
       onAdd={(body, done) => write.mutate({ kind: "addHomeLeg", body }, { onSuccess: done })}

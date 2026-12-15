@@ -50,7 +50,7 @@ function BookingDates({
         if (valid) onSave(from, to, cancel || null);
       }}
     >
-      <p className="text-ink-soft">Which dates is {hotelName} booked for? The route keeps them fixed when you change the plan.</p>
+      <p className="text-ink-soft">Which dates did you book {hotelName} for? I&apos;ll keep them fixed when you change the plan.</p>
       <div className="flex flex-wrap items-end gap-2">
         <label className="grid gap-0.5">
           <span className="text-ink-faint">Check in</span>
@@ -274,7 +274,8 @@ export function HotelDrawer({
             </button>
           </div>
           <p className="mt-2 text-xs text-amber-soft/70">
-            Areas and hotels belong to the city, so every route through {stop.city.name} shares this list. Choosing one sets this stop&apos;s stay cost.
+            Every route through {stop.city.name} shares these areas and hotels.
+            {canEdit ? " Choose a hotel to set this stop's stay cost, and mark it booked once you've reserved it." : null}
           </p>
         </div>
         <div className="flex-1 space-y-5 overflow-y-auto p-4">
@@ -288,7 +289,7 @@ export function HotelDrawer({
 
           <section className="space-y-2">
             <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">Areas</h3>
-            {areas.data?.length === 0 ? <p className="text-sm text-ink-soft">No areas suggested yet.</p> : null}
+            {areas.data?.length === 0 ? <p className="text-sm text-ink-soft">No areas suggested yet.{canEdit ? " Suggest a neighbourhood below." : ""}</p> : null}
             <ul className="space-y-2">
               {areas.data?.map((a, areaIndex) => (
                 <li key={a.id} className="flex items-start gap-3 rounded-xl border border-line bg-card p-3">
@@ -324,7 +325,7 @@ export function HotelDrawer({
 
           <section className="space-y-2">
             <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">Hotels</h3>
-            {hotels.data?.length === 0 ? <p className="text-sm text-ink-soft">No hotels yet.{canEdit ? " Add one below." : ""}</p> : null}
+            {hotels.data?.length === 0 ? <p className="text-sm text-ink-soft">No hotels yet. Search the sites above for these dates{canEdit ? ", then add the ones you like below." : "."}</p> : null}
             <ul className="space-y-2">
               {hotels.data?.map((h) => {
                 const stay = stayFor(h);
@@ -379,7 +380,7 @@ export function HotelDrawer({
                           onClick={async () => {
                             const yes = await confirm({
                               title: `Delete ${h.name}?`,
-                              body: `It leaves ${stop.city.name}'s hotel list on every route${stay ? ", and this stop loses it as its stay" : ""}. This can't be undone.`,
+                              body: `It comes off ${stop.city.name}'s hotel list on every route${stay ? ", and off this stop as its stay" : ""}. This can't be undone.`,
                               confirmLabel: "Delete hotel",
                               danger: true,
                             });
