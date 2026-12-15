@@ -1,4 +1,4 @@
-import { expect, test } from "../fixtures";
+import { expect, test, WAY_IN } from "../fixtures";
 
 /**
  * Someone hears about Trippr and opens it for the first time, signed out.
@@ -8,7 +8,7 @@ test("First visit, signed out", async ({ user, page }) => {
   await user.step("Open Trippr", () => page.goto("/").then(() => {}), { required: true });
 
   await user.step("See a way in on the first screen, without scrolling", async () => {
-    const ways = page.getByRole("button", { name: /sign in|demo/i });
+    const ways = page.getByRole("button", { name: new RegExp(`${WAY_IN.demo.source}|sign in|get started`, "i") });
     await expect(ways.first()).toBeVisible();
     const viewport = page.viewportSize()!;
     let onScreen = 0;

@@ -1,12 +1,12 @@
 import { expect, test } from "../fixtures";
 
 /**
- * A curious visitor chooses "Look around the demo" and wanders through the
+ * A curious visitor chooses "Look around a sample trip first" and wanders through the
  * real trip: the route, the map, what's booked and what's left, ideas, and
  * today. Read-only, so it runs against any deployment, production included.
  */
 test("Demo visitor looks around the trip", async ({ user, page, isMobile }) => {
-  await user.step("Choose 'Look around the demo'", () => user.signInDemo(), { required: true });
+  await user.step("Choose 'Look around a sample trip first'", () => user.signInDemo(), { required: true });
 
   let tripPath = "";
   await user.step(

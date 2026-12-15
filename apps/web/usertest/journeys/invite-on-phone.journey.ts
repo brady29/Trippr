@@ -1,4 +1,4 @@
-import { expect, test } from "../fixtures";
+import { expect, test, WAY_IN } from "../fixtures";
 import { target } from "../target";
 import { E2E_OWNER_INVITE } from "../../playwright.config";
 
@@ -14,7 +14,7 @@ test("Friend opens an invite link on a phone", async ({ user, page, isMobile }) 
   await user.step("Open the invite link, signed out", () => page.goto(`/invite/${E2E_OWNER_INVITE}`).then(() => {}), { required: true });
 
   await user.step("See how to join without scrolling", async () => {
-    const field = page.getByLabel(/your name/i);
+    const field = page.getByLabel(WAY_IN.name);
     await expect(field).toBeVisible();
     const box = await field.boundingBox();
     const height = page.viewportSize()!.height;
@@ -22,9 +22,9 @@ test("Friend opens an invite link on a phone", async ({ user, page, isMobile }) 
   });
 
   await user.step("Sign in and join the trip", async () => {
-    await page.getByLabel(/your name/i).fill("Sam on a phone");
-    await page.getByRole("button", { name: /^sign in$/i }).last().click();
-    await expect(page.getByLabel(/your name/i)).toHaveCount(0, { timeout: 20_000 });
+    await page.getByLabel(WAY_IN.name).fill("Sam on a phone");
+    await page.getByRole("button", { name: WAY_IN.signIn }).last().click();
+    await expect(page.getByLabel(WAY_IN.name)).toHaveCount(0, { timeout: 20_000 });
     const join = page.getByRole("button", { name: /join|accept/i }).filter({ visible: true }).first();
     if (await join.count()) await join.click();
     await page.waitForURL(/\/trips\/|\/routes\//, { timeout: 30_000 });

@@ -15,23 +15,23 @@ They differ from the end-to-end tests in `e2e/`. Those check that features work 
 ## Running them
 
 ```bash
-pnpm --filter @trippr/web exec playwright install chromium   # once (add webkit for mobile-safari)
+pnpm --filter @gadaboo/web exec playwright install chromium   # once (add webkit for mobile-safari)
 
 # Every journey, on the local throwaway stack (needs FalkorDB: pnpm db:up)
 pnpm usertest
 
 # The look-around journeys, against a deployed copy
-USERTEST_URL=https://trippr-chi.vercel.app pnpm usertest
+USERTEST_URL=https://gadaboo.ca pnpm usertest
 
 # A Vercel preview (behind Vercel Authentication)
-USERTEST_URL=https://trippr-<hash>-brady-e9fc.vercel.app \
+USERTEST_URL=https://<preview-address>.vercel.app \
 VERCEL_AUTOMATION_BYPASS_SECRET=<secret> pnpm usertest
 
 # One device, one journey
 USERTEST_DEVICES=mobile pnpm usertest -g "Demo visitor"
 ```
 
-Other settings: `USERTEST_FULLPAGE=1` takes whole-page screenshots instead of what fits on the screen, `USERTEST_VIDEO=1` records a video of each journey, `USERTEST_TRACE=1` keeps a Playwright trace of every journey (open it with `pnpm --filter @trippr/web exec playwright show-trace <file>`).
+Other settings: `USERTEST_FULLPAGE=1` takes whole-page screenshots instead of what fits on the screen, `USERTEST_VIDEO=1` records a video of each journey, `USERTEST_TRACE=1` keeps a Playwright trace of every journey (open it with `pnpm --filter @gadaboo/web exec playwright show-trace <file>`).
 
 In GitHub, **Actions → User test → Run workflow** runs it on any URL (or, with the URL left empty, on the local stack in CI) and keeps the report and screenshots as the `usertest-remote` or `usertest-local` artifact. The report is also on the run's summary page.
 
@@ -39,8 +39,8 @@ In GitHub, **Actions → User test → Run workflow** runs it on any URL (or, wi
 
 | Target | How you sign in | Journeys |
 | --- | --- | --- |
-| Local (no `USERTEST_URL`) | Local sign-in by name. The API runs with `AUTH_DEV_LOGIN` on, on the throwaway graph `trippr_e2e`, reset and seeded with the real trip every run, exactly as for the end-to-end tests | All of them, including ones that create trips and use up invites |
-| A deployment (`USERTEST_URL`) | "Look around the demo" (read-only) or signed out | Only the look-around ones. Production and previews talk to the real API and the real trip, so journeys that write (`target.canWrite`) skip themselves |
+| Local (no `USERTEST_URL`) | Local sign-in by name. The API runs with `AUTH_DEV_LOGIN` on, on the throwaway graph `gadaboo_e2e`, reset and seeded every run, exactly as for the end-to-end tests | All of them, including ones that create trips and use up invites |
+| A deployment (`USERTEST_URL`) | "Look around a sample trip first" (read-only, a made-up trip) or signed out | Only the look-around ones. Production and previews talk to the real API and the group's real data, so journeys that write (`target.canWrite`) skip themselves |
 
 **Signed-in journeys on a deployment** would need a test account in Clerk: a Clerk user made for testing, its email and password stored as secrets (for example `USERTEST_CLERK_EMAIL` and `USERTEST_CLERK_PASSWORD`), and ideally a test trip kept apart from the real one. Any change such a journey made would land in the real database. That isn't set up; until it is, write-journeys stay local.
 
@@ -79,7 +79,7 @@ In GitHub, **Actions → User test → Run workflow** runs it on any URL (or, wi
    import { expect, test } from "../fixtures";
 
    test("Organiser checks the budget on a phone", async ({ user, page }) => {
-     await user.step("Look around the demo", () => user.signInDemo(), { required: true });
+     await user.step("Look around the sample trip", () => user.signInDemo(), { required: true });
      await user.step("Open the trip", () => page.locator('a[href^="/trips/"]').first().click());
      await user.step("Find the cost of the trip", async () => {
        await expect(page.getByText(/per person/i).first()).toBeVisible();

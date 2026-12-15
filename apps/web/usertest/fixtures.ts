@@ -6,6 +6,19 @@ import { STEPS_ATTACHMENT, type Finding, type JourneyRecord, type Severity, type
 export type { Finding, JourneyRecord, Severity, StepRecord };
 
 /**
+ * The words people see on the way in. Kept in one place so a copy change on the
+ * welcome or invite page is one edit here, not one per journey.
+ */
+export const WAY_IN = {
+  /** The local sign-in's name field (local runs only). */
+  name: /what should your group call you|your name/i,
+  /** The button that sends the local sign-in. */
+  signIn: /^(get started|sign in)$/i,
+  /** The read-only demo: "Look around a sample trip first". */
+  demo: /sample trip|demo/i,
+};
+
+/**
  * The user-test fixture. A journey drives the app the way a person would and
  * calls `user.step()` for each thing they do. After every step the fixture
  * takes a screenshot of what the person sees and runs a few checks a person
@@ -176,7 +189,7 @@ export class User {
   /** Sign in as the read-only demo visitor, from the welcome page, as a person would. */
   async signInDemo() {
     await this.page.goto("/");
-    await this.page.getByRole("button", { name: /demo/i }).filter({ visible: true }).first().click();
+    await this.page.getByRole("button", { name: WAY_IN.demo }).filter({ visible: true }).first().click();
     // Signed in once the app has stored its token; some screens keep a demo button around afterwards.
     await expect
       .poll(() => this.page.evaluate(() => localStorage.getItem("trippr.token")), { timeout: 30_000, message: "the demo didn't sign in" })
@@ -188,9 +201,9 @@ export class User {
   async signInLocal(name: string) {
     if (!target.canWrite) throw new Error("Local sign-in only exists on a local run");
     await this.page.goto("/");
-    await this.page.getByLabel(/your name/i).fill(name);
-    await this.page.getByRole("button", { name: /^sign in$/i }).last().click();
-    await expect(this.page.getByLabel(/your name/i)).toHaveCount(0, { timeout: 20_000 });
+    await this.page.getByLabel(WAY_IN.name).fill(name);
+    await this.page.getByRole("button", { name: WAY_IN.signIn }).last().click();
+    await expect(this.page.getByLabel(WAY_IN.name)).toHaveCount(0, { timeout: 20_000 });
   }
 
   /** Local runs only: sign in as the seeded trip's owner without the UI (for journeys that start deep in the trip). */

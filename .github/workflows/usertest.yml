@@ -23,7 +23,7 @@ on:
       url:
         description: "Deployment to test (empty: the local throwaway stack)"
         required: false
-        default: "https://trippr-chi.vercel.app"
+        default: "https://gadaboo.ca"
       devices:
         description: "Devices (desktop, mobile, mobile-safari), comma-separated"
         required: false
@@ -37,7 +37,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  PRODUCTION_URL: https://trippr-chi.vercel.app
+  PRODUCTION_URL: https://gadaboo.ca
 
 jobs:
   remote:
@@ -81,7 +81,7 @@ jobs:
       - if: steps.target.outputs.run == 'true'
         run: pnpm install --frozen-lockfile
       - if: steps.target.outputs.run == 'true'
-        run: pnpm --filter @trippr/web exec playwright install --with-deps chromium ${{ contains(inputs.devices, 'mobile-safari') && 'webkit' || '' }}
+        run: pnpm --filter @gadaboo/web exec playwright install --with-deps chromium ${{ contains(inputs.devices, 'mobile-safari') && 'webkit' || '' }}
       - name: Run the journeys
         if: steps.target.outputs.run == 'true'
         env:
@@ -124,7 +124,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @trippr/web exec playwright install --with-deps chromium
+      - run: pnpm --filter @gadaboo/web exec playwright install --with-deps chromium
       - name: Run the journeys
         env:
           CI: "true"
