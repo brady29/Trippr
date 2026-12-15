@@ -1,4 +1,4 @@
-import type { Leg, RouteView, StopView } from "@trippr/contracts";
+import type { Leg, RouteView, StopView } from "@gadaboo/contracts";
 import { distanceKm, toVec } from "./globe";
 
 /** One point the 3D trip view flies through: home as the trip sets off, a stop, or home again at the end. */

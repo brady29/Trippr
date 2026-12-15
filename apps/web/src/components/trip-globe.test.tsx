@@ -1,4 +1,4 @@
-import type { Leg, RouteView, StopView } from "@trippr/contracts";
+import type { Leg, RouteView, StopView } from "@gadaboo/contracts";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import TripGlobe from "./trip-globe";

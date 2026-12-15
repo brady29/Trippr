@@ -1,4 +1,4 @@
-import type { Leg, RouteView, StopView } from "@trippr/contracts";
+import type { Leg, RouteView, StopView } from "@gadaboo/contracts";
 import { describe, expect, it } from "vitest";
 import { legMode, tripPath } from "./trip-path";
 

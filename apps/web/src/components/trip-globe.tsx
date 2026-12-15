@@ -1,6 +1,6 @@
 "use client";
 
-import type { Leg, RouteView, StopStay } from "@trippr/contracts";
+import type { Leg, RouteView, StopStay } from "@gadaboo/contracts";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { angleBetween, clamp, easeInOutCubic, lerp, lonDelta, slerp, toLonLat, toVec, type Vec3 } from "@/lib/geo/globe";
