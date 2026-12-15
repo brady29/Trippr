@@ -113,8 +113,9 @@ function Popover({
       ref={ref}
       role="menu"
       aria-label={label}
-      style={pos}
-      className="fixed z-50 max-h-[80dvh] w-64 overflow-y-auto rounded-xl border border-board-3 bg-board-2 p-1.5 text-sm text-amber-soft shadow-2xl"
+      // It opens to the right of its button, so it grows out of that side.
+      style={{ ...pos, ["--grow-from" as string]: align === "top" ? "top left" : "bottom left" }}
+      className="grow-in fixed z-50 max-h-[80dvh] w-64 overflow-y-auto rounded-xl border border-board-3 bg-board-2 p-1.5 text-sm text-amber-soft shadow-2xl"
     >
       {children}
     </div>
@@ -654,7 +655,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </a>
       <Sidebar open={fold.open} phone={phone} onFold={() => set(!fold.open)} path={path} />
       {phone && fold.open ? (
-        <button aria-label="Close menu" className="fixed inset-0 z-30 bg-board/50" onClick={() => set(false)} />
+        <button aria-label="Close menu" className="stage-backdrop fixed inset-0 z-30 bg-board/50" onClick={() => set(false)} />
       ) : null}
       <div className={`min-w-0 flex-1 ${phone ? "pl-14 print:pl-0" : ""}`}>
         <OfflineBanner />

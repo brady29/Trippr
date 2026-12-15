@@ -6,7 +6,7 @@ import { setOffDate, shortDate } from "@trippr/rules";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useMemo, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
 import { roughCad } from "@/components/budget-panel";
 import { useConfirm } from "@/components/confirm";
 import { SaveOffline } from "@/components/save-offline";
@@ -16,6 +16,8 @@ import { mapHome, mapStops } from "@/lib/geo/stops";
 import { NightMap, NightMapKey, type MapHome } from "@/components/night-map";
 import { Timeline } from "@/components/timeline";
 import { useToast } from "@/components/toast";
+import { CheckIcon, CopyIcon } from "@/components/icons";
+import { SwapIcon, usePulse } from "@/components/motion";
 import { ActionMenu, Button, ButtonLink, ChecksBadge, ErrorNote, Input, Panel, Select, Spinner, Tag, type MenuAction } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -320,7 +322,6 @@ function GroupSize({ tripId, travellers }: { tripId: string; travellers: number 
 function InviteFriends({ tripId }: { tripId: string }) {
   const [role, setRole] = useState<"editor" | "viewer">("editor");
   const [invite, setInvite] = useState<Invite | null>(null);
-  const toast = useToast();
   const create = useMutation({
     mutationFn: () => api<Invite>(`/trips/${tripId}/invites`, { method: "POST", body: { role } }),
     onSuccess: setInvite,
@@ -344,19 +345,43 @@ function InviteFriends({ tripId }: { tripId: string }) {
             <span>
               {invite.role} link, expires {shortDate(invite.expiresAt.slice(0, 10))}
             </span>
-            <button
-              className="font-medium text-sky hover:underline"
-              onClick={() => {
-                void navigator.clipboard?.writeText(invite.url).then(() => toast("Link copied", "ok"));
-              }}
-            >
-              Copy
-            </button>
+            <CopyButton text={invite.url} />
           </div>
         </div>
       ) : null}
       {create.error ? <ErrorNote error={create.error} /> : null}
     </div>
+  );
+}
+
+/** Copies the link; its icon turns into a tick for a moment (crossfading with a blur) and the button gives a beat. */
+function CopyButton({ text }: { text: string }) {
+  const toast = useToast();
+  const [done, setDone] = useState(false);
+  const confirm = usePulse();
+  useEffect(() => {
+    if (!done) return;
+    const t = window.setTimeout(() => setDone(false), 1600);
+    return () => window.clearTimeout(t);
+  }, [done]);
+  return (
+    <Button
+      size="sm"
+      className={confirm.className}
+      aria-label={done ? "Link copied" : "Copy the link"}
+      onClick={() => {
+        void navigator.clipboard?.writeText(text).then(
+          () => {
+            setDone(true);
+            confirm.pulse();
+          },
+          () => toast("Couldn't copy. Select the link and copy it by hand.", "error"),
+        );
+      }}
+    >
+      <SwapIcon on={done} onIcon={<CheckIcon className="h-3.5 w-3.5 text-ok" />} offIcon={<CopyIcon className="h-3.5 w-3.5" />} />
+      {done ? "Copied" : "Copy"}
+    </Button>
   );
 }
 
@@ -592,14 +617,13 @@ function ArchiveTrip({ trip }: { trip: TripDetail }) {
   const confirm = useConfirm();
   if (trip.role !== "owner" || trip.trip.archivedAt) return null;
   return (
-    <section className="rounded-2xl border border-line bg-card p-4 text-sm" aria-labelledby="archive-heading">
-      <h2 id="archive-heading" className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
-        Finished with this trip?
-      </h2>
-      <p className="mt-1.5 text-ink-soft">Archive it to take it off everyone's list of trips. Nothing is deleted, and you can bring it back.</p>
+    // A once-a-trip action: one quiet line at the foot of the column, not a card asking to be read on every visit.
+    // The question it opens says what archiving does.
+    <section className="px-1 text-sm" aria-label="Archive">
       <Button
         size="sm"
-        className="mt-3"
+        variant="ghost"
+        className="-ml-2.5 text-ink-faint"
         disabled={archive.isPending}
         data-testid="archive-trip"
         onClick={async () => {
@@ -694,7 +718,8 @@ function TripHome({ tripId }: { tripId: string }) {
         }
         actions={
           canEdit ? (
-            <Button size="sm" variant="primary" onClick={() => create.mutate()} disabled={create.isPending}>
+            // On the board, not red: "Open route" below is the one red button on this page, so it is the one seen first.
+            <Button size="sm" variant="board" onClick={() => create.mutate()} disabled={create.isPending}>
               New route
             </Button>
           ) : undefined

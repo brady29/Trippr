@@ -202,7 +202,9 @@ test("pin an activity by hand and see its map links", async ({ page }) => {
   await page.getByRole("combobox", { name: "Filter by city" }).selectOption("CKG");
   const item = page.getByTestId("activity-item").first();
   await expect(item.getByTestId("place-links").locator('[data-kind="google-maps"]')).toBeVisible();
-  await item.getByRole("button", { name: /on the map$/ }).click();
+  // Pinning sits in the activity's "More" menu with Edit and Delete.
+  await item.getByRole("button", { name: /^More for / }).click();
+  await item.getByRole("menuitem", { name: /on the map$/ }).click();
   const editor = item.getByTestId("place-editor");
   await editor.getByRole("textbox", { name: /Pin location/ }).fill("29.5536, 106.5418");
   await editor.getByRole("button", { name: "Set pin" }).click();

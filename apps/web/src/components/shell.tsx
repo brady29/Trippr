@@ -131,7 +131,8 @@ export function BoardHeader({
           <div className="min-w-0">
             <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-amber-soft/70">{eyebrow}</div>
             <div className="mt-1.5 flex flex-wrap items-center gap-2.5">
-              <h1 className="text-xl sm:text-2xl">
+              {/* Written in from the left behind a soft mask, like a new line on a departure board. */}
+              <h1 className="mask-reveal text-xl sm:text-2xl">
                 <Flaps text={title} />
               </h1>
               {badges}

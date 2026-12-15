@@ -33,7 +33,7 @@ function NextDeparture({ trip }: { trip: TripListItem }) {
   const stops = view.data ? mapStops(view.data.stops) : [];
   const d = departure(trip.startDate);
   return (
-    <Link href={`/trips/${trip.id}`} className="group block overflow-hidden rounded-2xl shadow-[0_24px_50px_-30px_rgb(0_0_0/0.7)]" data-testid="next-departure">
+    <Link href={`/trips/${trip.id}`} className="stagger group block overflow-hidden rounded-2xl shadow-[0_24px_50px_-30px_rgb(0_0_0/0.7)]" data-testid="next-departure">
       {stops.length ? (
         <NightMap stops={stops} className="h-72 sm:h-80" label={`Map of ${trip.name}`} insetTop={22} insetBottom={56}>
           <Overlay trip={trip} d={d} cities={current?.cities ?? []} />
@@ -73,11 +73,12 @@ function Overlay({ trip, d, cities }: { trip: TripListItem; d: { big: string; sm
   );
 }
 
-function TripRow({ trip }: { trip: TripListItem }) {
+function TripRow({ trip, index = 0 }: { trip: TripListItem; index?: number }) {
   const d = departure(trip.startDate);
   const archived = Boolean(trip.archivedAt);
   return (
-    <li>
+    // The rows come in one after another, after the next departure above them has landed.
+    <li className="stagger" style={{ ["--i" as string]: index + 2 }}>
       <Link
         href={`/trips/${trip.id}`}
         className={`ticket group grid grid-cols-[minmax(0,1fr)_auto] items-stretch hover:border-ink-faint sm:grid-cols-[auto_minmax(0,1fr)_auto] ${archived ? "opacity-75" : ""}`}
@@ -166,8 +167,8 @@ function Trips() {
               </div>
             ) : null}
             <ul className="space-y-2.5">
-              {list.map((t) => (
-                <TripRow key={t.id} trip={t} />
+              {list.map((t, i) => (
+                <TripRow key={t.id} trip={t} index={i} />
               ))}
             </ul>
           </section>

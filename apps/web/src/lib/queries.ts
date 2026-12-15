@@ -549,10 +549,32 @@ export function useDeleteActivity() {
   });
 }
 
+/**
+ * Post a comment. It shows in the list the moment it is sent (marked pending until the server has it), rather than
+ * after a round trip: under the 400ms people notice as waiting. If it fails, it comes back out and the error says so.
+ */
 export function useAddComment(activityId: string) {
   const qc = useQueryClient();
+  const toast = useToast();
+  const { me } = useAuth();
   return useMutation({
     mutationFn: (text: string) => api<Comment[]>(`/activities/${activityId}/comments`, { method: "POST", body: { text } }),
+    onMutate: async (text) => {
+      await qc.cancelQueries({ queryKey: keys.comments(activityId) });
+      const previous = qc.getQueryData<Comment[]>(keys.comments(activityId));
+      const pending: Comment = {
+        id: `pending-${Date.now()}`,
+        text,
+        at: new Date().toISOString(),
+        author: { id: me?.id ?? "", name: me?.name ?? "You" },
+      };
+      qc.setQueryData<Comment[]>(keys.comments(activityId), [...(previous ?? []), pending]);
+      return { previous };
+    },
+    onError: (error, _text, context) => {
+      qc.setQueryData(keys.comments(activityId), context?.previous);
+      toast(error instanceof Error ? error.message : "That comment didn't post", "error");
+    },
     onSuccess: (comments) => {
       qc.setQueryData(keys.comments(activityId), comments);
       void qc.invalidateQueries({ queryKey: ["library"] });

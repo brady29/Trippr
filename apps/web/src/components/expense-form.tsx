@@ -6,6 +6,7 @@ import { useRef, useState } from "react";
 import { checkDraft, draftFrom, newDraft, startingRate, useFxRates, type ExpenseDraft } from "@/lib/expenses";
 import { useDialogFocus } from "@/lib/focus";
 import { Button, Input, Label, Select } from "./ui";
+import { useSwipeToClose } from "./motion";
 
 const MODES: { id: ExpenseDraft["mode"]; label: string }[] = [
   { id: "equal", label: "Equally" },
@@ -44,6 +45,7 @@ export function ExpenseForm({
   const panel = useRef<HTMLFormElement>(null);
   const first = useRef<HTMLInputElement>(null);
   useDialogFocus(panel, onClose, first);
+  useSwipeToClose(panel, onClose);
   const [d, setD] = useState<ExpenseDraft>(() => (expense ? draftFrom(expense, view) : newDraft(view, me, new Date().toISOString().slice(0, 10), initial)));
   const [tried, setTried] = useState(false);
   const set = <K extends keyof ExpenseDraft>(key: K, value: ExpenseDraft[K]) => setD((x) => ({ ...x, [key]: value }));
@@ -62,8 +64,8 @@ export function ExpenseForm({
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label={expense ? "Change expense" : "Add an expense"}>
-      <button className="absolute inset-0 bg-board/40" aria-label="Close" onClick={onClose} type="button" />
-      <form ref={panel} tabIndex={-1} onSubmit={submit} className="relative flex h-full w-full max-w-md flex-col bg-paper shadow-2xl focus:outline-none" data-testid="expense-form">
+      <button className="stage-backdrop absolute inset-0 bg-board/40" aria-label="Close" onClick={onClose} type="button" />
+      <form ref={panel} tabIndex={-1} onSubmit={submit} className="stage-drawer relative flex h-full w-full max-w-md flex-col bg-paper shadow-2xl focus:outline-none" data-testid="expense-form">
         <div className="bg-board px-4 py-4">
           <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-amber-soft/70">{settlement ? "Payment" : "Expense"}</div>
           <div className="mt-1 text-xl font-semibold text-amber">{expense ? expense.title : "Add an expense"}</div>

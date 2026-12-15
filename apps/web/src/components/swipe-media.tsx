@@ -4,6 +4,8 @@ import type { MediaItem } from "@trippr/contracts";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { listenMessages, pauseMessages, playMessages, playerSrc, readClipState, soundMessage, type ClipState } from "@/lib/clip-player";
 import { creditLine } from "@/lib/media";
+import { SoundOffIcon, SoundOnIcon } from "./icons";
+import { SwapIcon } from "./motion";
 
 /** How long a loaded player gets to start by itself before the card lets a tap through to it. */
 const STUCK_AFTER_MS = 3000;
@@ -230,10 +232,10 @@ function MediaSlide({ item, active, tap, onBroken }: { item: MediaItem; active: 
           }}
           aria-label={sound ? "Turn sound off" : "Turn sound on"}
           aria-pressed={sound}
-          className="absolute right-3 top-24 z-20 grid h-9 w-9 place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm hover:bg-black/70"
+          className="absolute right-3 top-24 z-20 grid h-11 w-11 place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm hover:bg-black/70"
           data-testid="clip-sound"
         >
-          <span aria-hidden>{sound ? "🔊" : "🔇"}</span>
+          <SwapIcon on={sound} onIcon={<SoundOnIcon className="h-[18px] w-[18px]" />} offIcon={<SoundOffIcon className="h-[18px] w-[18px]" />} />
         </button>
       ) : null}
       {active && playing ? null : <PlayMark />}
