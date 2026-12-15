@@ -49,8 +49,8 @@ export default function OpengraphImage() {
           </div>
           <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 210, borderLeft: `4px dashed ${LINE}`, padding: "34px 30px" }}>
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <div style={label}>Gate</div>
-              <div style={{ display: "flex", fontSize: 40, fontWeight: 700, color: NAVY }}>Sign in</div>
+              <div style={label}>Fare</div>
+              <div style={{ display: "flex", fontSize: 40, fontWeight: 700, color: NAVY }}>Free</div>
               <div style={{ ...label, marginTop: 22 }}>Seat</div>
               <div style={{ display: "flex", fontSize: 40, fontWeight: 700, color: NAVY }}>Any</div>
             </div>

@@ -4,13 +4,13 @@
 
 Gadaboo is a group trip planner built on a graph database, with a data platform behind it: a Python pipeline that merges five open datasets into a catalogue of places, enriches them with an LLM, makes them searchable by meaning, scores where to stay, and loads the result into the live graph without touching anything the group has done.
 
-- **Live app:** https://trippr-chi.vercel.app (choose "Look around the demo" for a read-only tour)
+- **Live app:** https://trippr-chi.vercel.app (choose "Look around a sample trip first" for a read-only tour)
 - **Live Data page:** https://trippr-chi.vercel.app/data (sources, licences, counts, freshness, quality checks)
 - **Case study:** [docs/case-study.md](docs/case-study.md): architecture, metrics, costs, and what went wrong
 
 ## What it looks like
 
-Screenshots of the read-only public demo (https://trippr-chi.vercel.app, choose "Look around the demo").
+Screenshots of the read-only public demo (https://trippr-chi.vercel.app, choose "Look around a sample trip first").
 
 | | |
 |---|---|
@@ -41,7 +41,7 @@ Version one plans the Asia 2027 graduation trip: 11 stops, 40 nights, 5 to 6 tra
 
 > **The modelling decision in one line:** activities belong to places, not plans. A route is an ordered list of stops; each stop points at a shared city; activities hang off the city. Add "Liziba station" to Chongqing once and every route through Chongqing can plan it.
 
-**Live demo:** https://trippr-chi.vercel.app. Choose "Look around the demo" for a read-only tour of the real trip.
+**Live demo:** https://trippr-chi.vercel.app. Choose "Look around a sample trip first" for a read-only tour of the real trip.
 
 ## What it does
 

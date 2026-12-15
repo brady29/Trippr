@@ -15,9 +15,15 @@ import { forgetTrip, keys, useRoute, useTrip, useTrips } from "@/lib/queries";
 import { mapStops } from "@/lib/geo/stops";
 import { NightMap } from "@/components/night-map";
 import { NewTripWizard } from "@/components/new-trip";
+import { FirstTripWelcome } from "@/components/first-trip";
 import { tripTile } from "@/lib/routes";
 
 const today = () => new Date().toLocaleDateString("en-CA");
+/**
+ * When this page load began. A list saved for offline keeps the time it was fetched, so an answer older than this came
+ * from the device, not the API: an empty one may be out of date (saved before the first trip was made).
+ */
+const LOADED_AT = Date.now();
 
 /** "Departs in 166 days", "Departs tomorrow", "Underway". */
 function departure(startDate: string): { big: string; small: string } {
@@ -210,6 +216,9 @@ function Trips() {
   const list = all.filter((t) => !t.archivedAt);
   const archived = all.filter((t) => t.archivedAt);
   const empty = trips.data?.length === 0;
+  // The big first-trip welcome only once the API itself says there are no trips; an empty list from the device's
+  // offline copy gets the small note, so someone with trips doesn't see "let's plan your first trip" flash past.
+  const firstVisit = empty && !me?.isDemo && trips.dataUpdatedAt >= LOADED_AT;
   // The soonest trip not long past (a trip that started recently may still be under way).
   const next = list.find((t) => daysBetween(today(), t.startDate) > -60) ?? list.at(-1);
   return (
@@ -230,7 +239,8 @@ function Trips() {
             </p>
           </div>
         ) : null}
-        {empty ? (
+        {firstVisit ? <FirstTripWelcome name={me?.name} /> : null}
+        {empty && !firstVisit ? (
           <div className="rounded-2xl border border-dashed border-line bg-card px-5 py-8 text-center">
             <p className="font-semibold">No trips yet</p>
             <p className="mt-1 text-sm text-ink-soft">Tell me about your first one below, or open an invite link a friend sent you.</p>

@@ -1,0 +1,102 @@
+import { cleanup, render, screen } from "@testing-library/react";
+import type { ReactNode } from "react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+/** What the mocked auth provider says; each test sets it. */
+const auth = vi.hoisted(() => ({
+  value: {
+    status: "signedOut" as "loading" | "signedIn" | "signedOut",
+    config: { devLogin: true, demo: true, external: false } as { devLogin: boolean; demo: boolean; external: boolean } | undefined,
+    clerkEnabled: false,
+    signInDev: async () => {},
+    signInDemo: async () => {},
+  },
+}));
+const nav = vi.hoisted(() => ({ path: "/" }));
+
+vi.mock("@/lib/auth", () => ({ useAuth: () => auth.value }));
+vi.mock("next/navigation", () => ({ usePathname: () => nav.path }));
+vi.mock("@/lib/clerk", () => ({
+  ClerkSignIn: ({ children }: { children: ReactNode }) => children,
+  ClerkSignUp: ({ children }: { children: ReactNode }) => children,
+}));
+// The home page's globe needs a canvas; here it only matters that the welcome wraps the pass.
+vi.mock("./welcome", () => ({ Welcome: ({ children }: { children: ReactNode }) => <div data-testid="home-welcome">{children}</div> }));
+
+const { RequireAuth } = await import("./shell");
+
+beforeEach(() => {
+  auth.value = { ...auth.value, status: "signedOut", config: { devLogin: true, demo: true, external: false }, clerkEnabled: false };
+  nav.path = "/";
+});
+afterEach(cleanup);
+
+const page = (props: { compact?: boolean; lead?: ReactNode } = {}) =>
+  render(
+    <RequireAuth {...props}>
+      <p>The page</p>
+    </RequireAuth>,
+  );
+
+describe("RequireAuth, signed out", () => {
+  it("shows the home page's whole welcome, with the pass, on the home page", () => {
+    page();
+    expect(screen.getByTestId("home-welcome")).toBeTruthy();
+    expect(screen.getByTestId("boarding-pass")).toBeTruthy();
+    expect(screen.queryByTestId("join-gate")).toBeNull();
+    expect(screen.queryByText("The page")).toBeNull();
+  });
+
+  it("says where a link into a trip goes, instead of the home page's pitch", () => {
+    nav.path = "/trips/asia-2027/map";
+    page();
+    expect(screen.getByTestId("join-gate")).toBeTruthy();
+    expect(screen.queryByTestId("home-welcome")).toBeNull();
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("You're one step away from this trip's map.");
+    expect(screen.getByTestId("join-gate-invite-tip")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Look around a sample trip first" })).toBeTruthy();
+  });
+
+  it("shows just the pass, with its lead and no demo, on a page that says what it is", () => {
+    nav.path = "/invite/abc";
+    page({ compact: true, lead: "Join Asia 2027" });
+    expect(screen.getByTestId("boarding-pass")).toBeTruthy();
+    expect(screen.queryByTestId("join-gate")).toBeNull();
+    expect(screen.getByText("Join Asia 2027")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Look around a sample trip first" })).toBeNull();
+  });
+
+  it("leads with creating an account when Clerk is set up", () => {
+    auth.value = { ...auth.value, clerkEnabled: true, config: { devLogin: false, demo: false, external: true } };
+    page();
+    expect(screen.getByRole("button", { name: "Create a free account" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Sign in" })).toBeTruthy();
+  });
+
+  it("promises no account where only the demo is offered", () => {
+    auth.value = { ...auth.value, config: { devLogin: false, demo: true, external: false } };
+    nav.path = "/trips/asia-2027/swipe";
+    page();
+    expect(screen.getByTestId("join-gate-pitch").textContent).not.toMatch(/create a free account/i);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/^This link opens/);
+    expect(screen.queryByTestId("join-gate-invite-tip")).toBeNull();
+  });
+
+  it("drops the invite's sign-up lead, and says signing in isn't set up, where the pass has nothing to offer", () => {
+    auth.value = { ...auth.value, config: { devLogin: false, demo: true, external: false } };
+    nav.path = "/invite/abc";
+    page({ compact: true, lead: "Create a free account to join" });
+    expect(screen.queryByText("Create a free account to join")).toBeNull();
+    expect(screen.getByText("Signing in isn't set up here yet.")).toBeTruthy();
+  });
+});
+
+describe("RequireAuth, signed in", () => {
+  it("shows the page", () => {
+    auth.value = { ...auth.value, status: "signedIn" };
+    nav.path = "/trips/asia-2027/map";
+    page();
+    expect(screen.getByText("The page")).toBeTruthy();
+    expect(screen.queryByTestId("boarding-pass")).toBeNull();
+  });
+});
