@@ -17,6 +17,12 @@ const fakeGeocoder: Geocoder = {
   },
 };
 
+/** Stands in for Google's short-link server: one short link redirects to a full Google Maps link. */
+const shortLinks = (async (url: string | URL | Request) =>
+  String(url) === "https://maps.app.goo.gl/sky"
+    ? new Response(null, { status: 302, headers: { location: "https://www.google.com/maps/place/Shibuya+Sky/@35.65,139.70,17z/data=!3d35.65848!4d139.70224" } })
+    : new Response(null, { status: 404 })) as typeof fetch;
+
 let h: Harness;
 let owner: Awaited<ReturnType<typeof signIn>>;
 let viewer: Awaited<ReturnType<typeof signIn>>;
@@ -27,8 +33,7 @@ const create = async (title: string, cityCode = "TYO", extra: Record<string, unk
 beforeAll(async () => {
   h = await startHarness({
     geocoder: fakeGeocoder,
-    resolveShortLink: async (url) =>
-      url === "https://maps.app.goo.gl/sky" ? "https://www.google.com/maps/place/Shibuya+Sky/@35.65,139.70,17z/data=!3d35.65848!4d139.70224" : null,
+    fetches: { shortLinks },
   });
   owner = await signIn(h.app, "Places Owner");
   viewer = await signIn(h.app, "Places Viewer");

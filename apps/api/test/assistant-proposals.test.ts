@@ -1,28 +1,24 @@
 import type { AssistantProposal, AssistantProposalResult, AssistantThread, AssistantTurn, LibraryActivity, RouteView } from "@trippr/contracts";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { createScriptedModel, type ScriptStep } from "../src/services/assistant/fake";
-import type { ModelRequest } from "../src/services/assistant/model";
-import type { LookupInput, LookupResult, PlaceLookup } from "../src/services/inbox/lookup";
+import type { RoundRequest } from "../src/ai";
+import { createScriptedAdapter, type ScriptStep } from "../src/ai/scripted";
+import type { LookupResult } from "../src/services/inbox/lookup";
 import type { GeoResult, Geocoder } from "../src/services/places/geocoder";
 import { client, signIn, startHarness, type Harness } from "./harness";
+import { lookupResponder, memberText } from "./model-kit";
 
 const TRIP = "asia-2027";
 const MAIN = "route-main";
 
-/** The fake model answers from this queue; each entry sees the request it answers. */
-let steps: ((request: ModelRequest) => ScriptStep)[] = [];
-const model = createScriptedModel((request) => (steps.shift() ?? (() => ({ text: "Done." })))(request));
+/** The scripted model answers the assistant's rounds from this queue; each entry sees the request it answers. */
+let steps: ((request: RoundRequest) => ScriptStep)[] = [];
+const model = createScriptedAdapter();
+model.script("assistant", (request) => (steps.shift() ?? (() => ({ text: "Done." })))(request));
+const lastRequest = () => model.requests("assistant").at(-1)!;
 
-/** Stands in for the Feature 4 place lookup (Gemini with Search and Maps grounding): answers by title. */
+/** The same model stands in for the Feature 4 place lookup (Search and Maps grounding): it answers by title. */
 const answers = new Map<string, LookupResult>();
-const lookups: LookupInput[] = [];
-const fakeLookup: PlaceLookup = {
-  name: "fake",
-  async lookup(input) {
-    lookups.push(input);
-    return answers.get(input.title) ?? null;
-  },
-};
+model.script("lookup", lookupResponder(answers));
 
 /** Stands in for OpenStreetMap. */
 const points = new Map<string, GeoResult>();
@@ -40,16 +36,15 @@ function parseEvents(text: string): Event[] {
     .filter((e): e is Event => e !== null);
 }
 
-function toolResults(request: ModelRequest): { content: string; is_error?: boolean }[] {
-  const last = request.contents.at(-1);
-  if (!last || last.role !== "user") return [];
-  return (last.parts ?? [])
-    .filter((p) => p.functionResponse)
-    .map((p) => {
-      const r = p.functionResponse!.response ?? {};
-      return "error" in r ? { content: String(r.error), is_error: true } : { content: String(r.output) };
-    });
+function toolResults(request: RoundRequest): { content: string; is_error?: boolean }[] {
+  const last = request.transcript.at(-1);
+  if (!last || last.role !== "tool") return [];
+  return last.results.map((r) => (r.error !== undefined ? { content: r.error, is_error: true } : { content: String(r.output) }));
 }
+
+/** Everything said so far in a request: the history, then the question. */
+const memberAndModelText = (request: RoundRequest) =>
+  request.transcript.map((t) => (t.role === "member" ? t.parts.filter((p) => typeof p === "string").join("") : t.role === "model" ? t.text : "")).join("\n");
 
 type Api = ReturnType<typeof client>;
 
@@ -68,7 +63,7 @@ const stopIn = (view: RouteView, code: string) => view.stops.find((s) => s.city.
 async function propose(api: Api, proposals: unknown[], message = "Can you change the plan?") {
   let result: { content: string; is_error?: boolean } | undefined;
   steps = [
-    () => ({ toolCalls: [{ name: "propose_changes", input: { proposals } }] }),
+    () => ({ call: { name: "propose_changes", args: { proposals } } }),
     (request) => {
       result = toolResults(request)[0];
       return { text: "Here's what I'd suggest." };
@@ -88,8 +83,7 @@ const dismiss = (api: Api, id: string) => api.post<AssistantProposalResult>(`/tr
 describe("assistant suggested changes", () => {
   beforeAll(async () => {
     h = await startHarness({
-      assistantModel: model,
-      placeLookup: fakeLookup,
+      modelAdapter: model,
       geocoder: fakeGeocoder,
       env: { INBOX_LOOKUP: "on", ASSISTANT_DAILY_LIMIT: "100" },
     });
@@ -112,13 +106,15 @@ describe("assistant suggested changes", () => {
   });
 
   it("offers propose_changes to editors and owners, never to viewers", async () => {
-    const names = () => model.requests.at(-1)!.functions.map((t) => t.name);
+    const names = () => lastRequest().tools.map((t) => t.name);
     steps = [() => ({ text: "Hi." })];
     await editor.api.post(`/trips/${TRIP}/assistant`, { message: "Hello?" });
     expect(names()).toContain("propose_changes");
     expect(names().at(-1)).toBe("propose_changes");
-    expect(model.requests.at(-1)!.webSearch).toBe(true);
-    expect(model.requests.at(-1)!.system[0]!).toContain("propose_changes");
+    expect(lastRequest().ground).toEqual(["web"]);
+    expect(lastRequest().instructions[0]!).toContain("propose_changes");
+    // The model is shown every kind of suggestion it may make.
+    expect(JSON.stringify(lastRequest().tools.at(-1)!.jsonSchema)).toContain("add_leg");
 
     steps = [() => ({ text: "Hi." })];
     await viewer.api.post(`/trips/${TRIP}/assistant`, { message: "Hello?" });
@@ -127,7 +123,7 @@ describe("assistant suggested changes", () => {
     // A viewer's model that calls it anyway gets an error and no cards.
     let result: { content: string; is_error?: boolean } | undefined;
     steps = [
-      () => ({ toolCalls: [{ name: "propose_changes", input: { proposals: [{ kind: "set_nights", stopId: "x", nights: 9 }] } }] }),
+      () => ({ call: { name: "propose_changes", args: { proposals: [{ kind: "set_nights", stopId: "x", nights: 9 }] } } }),
       (request) => {
         result = toolResults(request)[0];
         return { text: "I can't change that." };
@@ -166,7 +162,7 @@ describe("assistant suggested changes", () => {
     expect(thread.turns.at(-1)!.proposals![0]!.id).toBe(p!.id);
     steps = [() => ({ text: "Ok." })];
     await editor.api.post(`/trips/${TRIP}/assistant`, { message: "Thanks" });
-    const history = model.requests.at(-1)!.contents.map((m) => (m.parts ?? []).map((p) => p.text ?? "").join("")).join("\n");
+    const history = memberAndModelText(lastRequest());
     expect(history).toContain(`[Suggested changes: "${p!.summary}" (open)]`);
 
     // Applying it goes through PATCH /stops/:id as the editor.
@@ -262,6 +258,32 @@ describe("assistant suggested changes", () => {
     expect((await dismiss(editor.api, "prop_unknown")).status).toBe(404);
   });
 
+  it("prepares suggestions after the round's lookups, and checks the input itself", async () => {
+    const tokyo = stopIn(await route(), "TYO");
+    let results: { content: string; is_error?: boolean }[] = [];
+    steps = [
+      () => ({
+        calls: [
+          { name: "propose_changes", args: { proposals: [{ kind: "set_nights", stopId: tokyo.id, nights: tokyo.nights + 3 }] } },
+          { name: "get_route" },
+          { name: "propose_changes", args: { proposals: [] } },
+        ],
+      }),
+      (request) => {
+        results = toolResults(request);
+        return { text: "Done." };
+      },
+    ];
+    const res = await editor.api.post(`/trips/${TRIP}/assistant`, { message: "More Tokyo?" });
+    const events = parseEvents(res.text);
+    // The lookup runs first; the suggestions one at a time after it.
+    expect(events.filter((e) => e.event === "tool").map((e) => e.data.name)).toEqual(["get_route", "propose_changes", "propose_changes"]);
+    // Each result still answers its own call, in call order.
+    expect(results.map((r) => Boolean(r.is_error))).toEqual([false, false, true]);
+    expect(results[2]!.content).toMatch(/^Invalid input for propose_changes: proposals/);
+    expect(events.at(-1)!.data.turn.proposals).toHaveLength(1);
+  });
+
   it("drops suggestions with unknown or mismatched ids, telling the model why", async () => {
     const view = await route();
     const tokyo = stopIn(view, "TYO");
@@ -282,6 +304,7 @@ describe("assistant suggested changes", () => {
     expect(body.dropped[3]!.reason).toMatch(/no city ZZZ/);
   });
 
+  // The pin rules themselves are member actions (members.test.ts); this is the assistant's one check that they apply.
   it("finds the place behind a new idea: links, and a pin when the lookup is confident", async () => {
     answers.set("Shibuya Sky", {
       placeName: "SHIBUYA SKY",
@@ -302,7 +325,9 @@ describe("assistant suggested changes", () => {
       osmId: "way/77",
     });
     const { turn } = await propose(editor.api, [{ kind: "add_activity", cityCode: "TYO", title: "Shibuya Sky", tags: ["view"], note: "Best at sunset." }], "Add Shibuya Sky as an idea");
-    expect(lookups.at(-1)).toMatchObject({ kind: "activity", title: "Shibuya Sky", city: { code: "TYO" } });
+    const asked = memberText(model.requests("lookup").at(-1)!);
+    expect(asked).toContain('What to find: the place "Shibuya Sky"');
+    expect(asked).toContain("(code TYO)");
     const p = turn.proposals![0]!;
     expect(p).toMatchObject({
       kind: "add_activity",
@@ -335,6 +360,16 @@ describe("assistant suggested changes", () => {
     const again = await propose(editor.api, [{ kind: "add_activity", cityCode: "TYO", title: "shibuya sky" }]);
     expect(again.turn.proposals).toBeUndefined();
     expect(again.result.content).toMatch(/already an idea in Tokyo/);
+  });
+
+  it("fills in an idea someone added meanwhile instead of failing", async () => {
+    const { turn } = await propose(editor.api, [{ kind: "add_activity", cityCode: "TYO", title: "Golden Gai", url: "https://www.goldengai.jp/" }]);
+    const p = turn.proposals![0]!;
+    const mine = (await owner.api.post<LibraryActivity>("/activities", { tripId: TRIP, cityCode: "TYO", title: "golden-gai" })).body;
+    const res = await apply(editor.api, p.id);
+    expect(res.body.proposal).toMatchObject({ status: "applied", note: `"golden-gai" is already one of Tokyo's ideas; filled in missing links.`, target: { focus: [`act:${mine.id}`] } });
+    const all = (await owner.api.get<LibraryActivity[]>(`/trips/${TRIP}/activities`)).body.filter((a) => a.cityCode === "TYO" && /golden.gai/i.test(a.title));
+    expect(all).toMatchObject([{ id: mine.id, url: "https://www.goldengai.jp/" }]);
   });
 
   it("adds a new idea with just the given fields when the lookup finds nothing", async () => {

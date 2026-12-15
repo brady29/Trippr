@@ -7,7 +7,7 @@ import type { Repositories } from "../src/repositories";
 import type { IndexState, SearchCandidate } from "../src/repositories/search";
 import { scoreToSimilarity } from "../src/repositories/search";
 import { Seen, trimSearch } from "../src/services/assistant/helpers";
-import { prepareTool, type ToolContext } from "../src/services/assistant/tools";
+import { assistantTools, type ToolContext } from "../src/services/assistant/tools";
 import { localStore } from "../src/services/catalogue/bundle";
 import { checkCoverage, conflictWith, defaultEmbeddingsLocation, readEmbeddingsRun } from "../src/services/catalogue/embeddings";
 import { createCloudflareEmbedder, createFakeEmbedder, EmbedError, embedderFromConfig, fakeVector } from "../src/services/search/embedder";
@@ -539,10 +539,11 @@ describe("the assistant's tool", () => {
 
   it("calls the search endpoint as the asking member with its filters and tells the model why each place matched", async () => {
     const call = vi.fn(async () => response());
-    const ctx = { tripId: "asia-2027", seen: new Seen(), currentRouteId: "route-main", routeIds: ["route-main"], call } as unknown as ToolContext;
-    const prepared = prepareTool("semantic_search", { query: "quiet gardens", cityCode: "kyo", near: { lat: 35.01, lon: 135.76 }, km: 3, limit: 5 }, ctx);
-    expect(prepared.label).toBe('Searching for "quiet gardens" in KYO…');
-    const result = (await prepared.run()) as ReturnType<typeof trimSearch>;
+    const ctx = { tripId: "asia-2027", seen: new Seen(), currentRouteId: "route-main", routeIds: ["route-main"], read: call } as unknown as ToolContext;
+    const search = assistantTools(ctx).find((t) => t.name === "semantic_search")!;
+    const args = search.input.parse({ query: "quiet gardens", cityCode: "kyo", near: { lat: 35.01, lon: 135.76 }, km: 3, limit: 5 });
+    expect(search.label!(args)).toBe('Searching for "quiet gardens" in KYO…');
+    const result = JSON.parse((await search.run(args, new AbortController().signal)) as string) as ReturnType<typeof trimSearch>;
     const url = new URL(`http://x${(call.mock.calls[0] as unknown as [string])[0]}`);
     expect(url.pathname).toBe("/trips/asia-2027/search");
     expect(Object.fromEntries(url.searchParams)).toEqual({ q: "quiet gardens", limit: "5", city: "KYO", near: "35.01,135.76", km: "3" });
@@ -556,9 +557,10 @@ describe("the assistant's tool", () => {
     expect(lexical).toMatchObject({ mode: "lexical", note: "words only" });
     const many = response({ hits: Array.from({ length: 30 }, (_, i) => ({ ...response().hits[0]!, activity: { ...response().hits[0]!.activity, id: `cat-${i}` } })) });
     expect(trimSearch(many, null, seen).results).toHaveLength(15);
-    const ctx = { tripId: "t", seen, currentRouteId: null, routeIds: [], call: async () => ({}) } as unknown as ToolContext;
-    expect(() => prepareTool("semantic_search", { query: "" }, ctx)).toThrow(/Invalid input/);
-    expect(() => prepareTool("semantic_search", { query: "x", limit: 99 }, ctx)).toThrow(/Invalid input/);
+    const ctx = { tripId: "t", seen, currentRouteId: null, routeIds: [], read: async () => ({}) } as unknown as ToolContext;
+    const search = assistantTools(ctx).find((t) => t.name === "semantic_search")!;
+    expect(search.input.safeParse({ query: "" }).success).toBe(false);
+    expect(search.input.safeParse({ query: "x", limit: 99 }).success).toBe(false);
   });
 });
 

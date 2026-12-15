@@ -1,6 +1,6 @@
 import type { PlannerKind, TripSetupAnswers } from "@trippr/contracts";
 import type { BudgetStyle, MustDo } from "@trippr/rules";
-import { z } from "zod";
+import { z } from "zod/v4";
 
 /** The quiz answers as saved on the trip: the quiz, plus the must-dos from the first step. */
 export type SavedAnswers = TripSetupAnswers & { mustDos?: MustDo[] };
@@ -31,50 +31,69 @@ export interface PlannerInput {
   budgetPerPerson: number | null;
 }
 
+const cityCode = z.string().regex(/^[A-Z]{3}$/);
+
+/** A city in the plan, with the nights it deserves. */
+const plannedCity = z.object({
+  cityCode,
+  nights: z.number().int().min(1).max(21).nullish(),
+  why: z.string().max(300).nullish(),
+});
+
+/** A neighbourhood to stay in. */
+const plannedStay = z.object({
+  cityCode,
+  name: z.string().min(1).max(80),
+  why: z.string().max(300),
+  vibes: z.array(z.string().max(24)).max(4).default([]),
+});
+
+/** A thing to do, for the group to swipe on. */
+const plannedIdea = z.object({
+  cityCode,
+  title: z.string().min(1).max(120),
+  tags: z.array(z.string().max(24)).max(4).default([]),
+  why: z.string().max(300).nullish(),
+});
+
+/** Two to four sentences to the group about the plan. */
+const summary = z.string().max(1200);
+/** Short practical tips (visas, passes, seasons). */
+const tips = z.array(z.string().max(300)).max(8).default([]);
+
 /** The planner's answer, before the dates are worked out and anything is written. */
 export const planSchema = z.object({
-  /** Two to four sentences to the group about the plan. */
-  summary: z.string().max(1200),
+  summary,
   /** Cities in the order to visit them, with the nights each deserves. Must-do cities may be included. */
-  cities: z
-    .array(
-      z.object({
-        cityCode: z.string().regex(/^[A-Z]{3}$/),
-        nights: z.number().int().min(1).max(21).nullish(),
-        why: z.string().max(300).nullish(),
-      }),
-    )
-    .max(14),
-  /** Neighbourhoods to stay in. */
+  cities: z.array(plannedCity).max(14),
   stays: z
     .array(
-      z.object({
-        cityCode: z.string().regex(/^[A-Z]{3}$/),
-        name: z.string().min(1).max(80),
-        why: z.string().max(300),
-        vibes: z.array(z.string().max(24)).max(4).default([]),
+      plannedStay.extend({
         lat: z.number().min(-90).max(90).nullish(),
         lon: z.number().min(-180).max(180).nullish(),
       }),
     )
     .max(30),
-  /** Things to do, for the group to swipe on. */
   ideas: z
     .array(
-      z.object({
-        cityCode: z.string().regex(/^[A-Z]{3}$/),
-        title: z.string().min(1).max(120),
-        tags: z.array(z.string().max(24)).max(4).default([]),
-        why: z.string().max(300).nullish(),
-        /** The place on Google Maps, from Maps grounding (filled in by Trippr, never by the model). */
+      plannedIdea.extend({
+        /** The place on Google Maps, from map grounding (filled in by Trippr, never by the model). */
         mapsUrl: z.string().nullish(),
       }),
     )
     .max(60),
-  /** Short practical tips (visas, passes, seasons). */
-  tips: z.array(z.string().max(300)).max(8).default([]),
+  tips,
 });
 export type Plan = z.infer<typeof planSchema>;
+
+/** The plan as the AI writes it: no pins and no Maps links (Trippr adds those from map grounding). */
+export const planDraftSchema = z.object({
+  summary,
+  cities: z.array(plannedCity).max(14),
+  stays: z.array(plannedStay).max(30),
+  ideas: z.array(plannedIdea).max(60),
+  tips,
+});
 
 export interface PlannerProgress {
   /** A short line about what the planner is doing now ("Comparing Kyoto and Osaka"). */
@@ -84,7 +103,8 @@ export interface PlannerProgress {
 export interface Planner {
   kind: PlannerKind;
   model: string | null;
-  plan(input: PlannerInput, tools: PlannerTools, progress: PlannerProgress, signal: AbortSignal): Promise<Plan>;
+  /** `deadline` (epoch ms) is when the run's planning must be done; `signal` stops it early. */
+  plan(input: PlannerInput, tools: PlannerTools, progress: PlannerProgress, limits: { deadline?: number; signal?: AbortSignal }): Promise<Plan>;
 }
 
 export interface PlaceSummary {
@@ -112,8 +132,11 @@ export interface TravelBetween {
   from: string;
   to: string;
   km: number;
-  /** Ways to go, best first: mode, door-to-door hours and one-way cost per person (flights in the group's cabin). */
-  options: { mode: string; hours: number; perPersonCad: number }[];
+  /**
+   * Ways to go, best first: mode, door-to-door hours and one-way cost per person (flights in the group's cabin), and
+   * what the price rests on: "fare" (a Live fare), "link" (researched), or "formula" and "distance" (a rough guess).
+   */
+  options: { mode: string; hours: number; perPersonCad: number; priced: string }[];
 }
 
 /** What a planner can look up. Both planners use the same tools, so the rules planner sees what Gemini sees. */

@@ -1,4 +1,5 @@
-import { distanceKm, travelOptions, type KnownLink, type PlaceFacts } from "./travel";
+import { quoteLeg } from "./leg";
+import { distanceKm, type KnownLink, type PlaceFacts } from "./travel";
 
 /**
  * Suggest a better order: the order of stops with the least travel, keeping
@@ -145,9 +146,10 @@ export interface TravelTime {
 
 /**
  * Door-to-door minutes between every pair of places, the way the group would
- * most likely go (travelOptions' recommended option, which balances time and
- * money): stored links where the trip has them (either direction) replace the
- * estimate for their mode.
+ * most likely go (the Leg estimate's best option, which balances time and
+ * money): stored links where the trip has them (either direction) are its
+ * Evidence. A place with no airport or station on record is reached by flying
+ * from a nearby airport ("distance").
  */
 export function travelTimes(places: readonly PlaceFacts[], links: readonly MatrixLink[]): (fromCode: string, toCode: string) => TravelTime | null {
   const byCode = new Map(places.map((p) => [p.code, p]));
@@ -168,12 +170,9 @@ export function travelTimes(places: readonly PlaceFacts[], links: readonly Matri
     const b = byCode.get(toCode);
     let result: TravelTime | null = null;
     if (a && b) {
-      const best = travelOptions(a, b, linksFor.get(key) ?? [])[0];
-      // No known way (a place whose airports and stations the trip doesn't list): price it as a flight from a
-      // nearby airport, with two extra hours to get there, rather than as free or impossibly slow.
-      result = best
-        ? { minutes: best.minutes, source: best.source }
-        : { minutes: Math.round(120 + 175 + (distanceKm(a, b) / 750) * 60), source: "distance" };
+      const { best } = quoteLeg(a, b, { travellers: 1, cabin: 1, evidence: { links: linksFor.get(key) ?? [] } });
+      const source = best.time.source === "distance" ? "distance" : best.time.source === "link" || best.cost.source === "link" ? "stored" : "estimate";
+      result = { minutes: best.minutes, source };
     }
     memo.set(key, result);
     return result;

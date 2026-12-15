@@ -1,9 +1,11 @@
 import type { InboxItem, InboxResult, LibraryActivity } from "@trippr/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import type { LookupInput, LookupResult, PlaceLookup } from "../src/services/inbox/lookup";
+import { createScriptedAdapter } from "../src/ai/scripted";
+import type { LookupResult } from "../src/services/inbox/lookup";
 import type { Extracted, InboxReader } from "../src/services/inbox/reader";
 import type { GeoQuery, GeoResult, Geocoder } from "../src/services/places/geocoder";
 import { client, signIn, startHarness, type Harness } from "./harness";
+import { lookupResponder, memberText } from "./model-kit";
 
 const TRIP = "asia-2027";
 const SECRET = "inbound-secret-lookup-0123456789";
@@ -12,18 +14,12 @@ const SECRET = "inbound-secret-lookup-0123456789";
 let nextRead: Extracted = { items: [] };
 const fakeReader: InboxReader = { name: "gemini", read: async () => nextRead };
 
-/** Stands in for Gemini with Search and Maps grounding: answers by title and records what it was asked. */
+/** Stands in for Gemini with Search and Maps grounding: the Model's lookup rounds answer by title. */
 const answers = new Map<string, LookupResult | null | Error>();
-const lookups: LookupInput[] = [];
-const fakeLookup: PlaceLookup = {
-  name: "fake",
-  async lookup(input) {
-    lookups.push(input);
-    const answer = answers.get(input.title);
-    if (answer instanceof Error) throw answer;
-    return answer ?? null;
-  },
-};
+const model = createScriptedAdapter();
+model.script("lookup", lookupResponder(answers));
+/** What each lookup asked the model. */
+const lookups = () => model.requests("lookup").map(memberText);
 
 /** Stands in for OpenStreetMap. */
 const points = new Map<string, GeoResult>();
@@ -73,7 +69,7 @@ const paste = async (text: string) => {
 beforeAll(async () => {
   h = await startHarness({
     inboxReader: fakeReader,
-    placeLookup: fakeLookup,
+    modelAdapter: model,
     geocoder: fakeGeocoder,
     env: { INBOX_LOOKUP: "on", INBOX_WEBHOOK_SECRET: SECRET, INBOX_EMAIL_ADDRESS: "abc123@inbound.postmarkapp.com" },
   });
@@ -86,6 +82,7 @@ afterAll(async () => {
 });
 
 describe("inbox link lookup", () => {
+  // The pin rules themselves (hand-placed pins, which finds replace a pin) are member actions: see members.test.ts.
   it("turns a pasted TikTok into an idea with its website, tickets and a pin when the lookup is confident", async () => {
     const tiktok = "https://www.tiktok.com/@traveller/video/7300000000000000001";
     nextRead = { items: [idea("teamLab Planets", tiktok)] };
@@ -116,7 +113,10 @@ describe("inbox link lookup", () => {
     expect(item!.suggestion).toMatchObject({
       place: { website: "https://www.teamlab.art/e/planets/", ticketUrl: "https://ticket.teamlab.art/planets/", placeStatus: "placed", confidence: "high" },
     });
-    expect(lookups.at(-1)).toMatchObject({ kind: "activity", title: "teamLab Planets", city: { code: "TYO", name: "Tokyo" }, link: { url: tiktok, kind: "social" } });
+    const asked = lookups().at(-1)!;
+    expect(asked).toContain('What to find: the place "teamLab Planets"');
+    expect(asked).toContain("City: Tokyo, Japan (code TYO)");
+    expect(asked).toContain(`Link: ${tiktok}\nlink type: social`);
     expect(geocoded.at(-1)).toMatchObject({ countryIso: "JP" });
     expect(geocoded.at(-1)!.near).toBeDefined();
 
@@ -137,42 +137,6 @@ describe("inbox link lookup", () => {
 
     const list = (await owner.api.get<InboxResult>(`/trips/${TRIP}/inbox`)).body;
     expect(list.lookup).toBe(true);
-  });
-
-  it("fills in an idea that already exists without moving a pin someone placed by hand", async () => {
-    const mine = (await owner.api.post<LibraryActivity>("/activities", { tripId: TRIP, cityCode: "TYO", title: "Hand placed gallery", website: "https://my-own-note.example.com/" }))
-      .body;
-    await owner.api.patch(`/activities/${mine.id}/place`, { lat: 35.7, lon: 139.75 });
-
-    nextRead = { items: [idea("Hand placed gallery", "https://www.tiktok.com/@a/video/8")] };
-    answers.set(
-      "Hand placed gallery",
-      answer({
-        placeName: "Hand Placed Gallery",
-        address: "Roppongi, Tokyo",
-        website: "https://hand-placed-gallery.jp/",
-        ticketUrl: "https://hand-placed-gallery.jp/tickets",
-        eventDate: "2027-05-12",
-        seenUrls: ["https://hand-placed-gallery.jp/", "https://hand-placed-gallery.jp/tickets"],
-      }),
-    );
-    points.set("Hand Placed Gallery, Roppongi, Tokyo", { lat: 35.6605, lon: 139.7292, address: "Hand Placed Gallery, Roppongi, Tokyo, Japan", osmId: null });
-
-    const [item] = await paste("https://www.tiktok.com/@a/video/8");
-    expect(item).toMatchObject({ status: "applied", lookup: "done", suggestion: { activityId: mine.id } });
-    expect(item!.note).toContain("already in");
-    expect(await activity(mine.id)).toMatchObject({
-      // What people entered stays; only empty fields are filled.
-      website: "https://my-own-note.example.com/",
-      ticketUrl: "https://hand-placed-gallery.jp/tickets",
-      url: "https://www.tiktok.com/@a/video/8",
-      when: { on: "2027-05-12" },
-      // The hand-placed pin doesn't move.
-      lat: 35.7,
-      lon: 139.75,
-      placeStatus: "manual",
-    });
-    expect((await owner.api.get<LibraryActivity[]>(`/trips/${TRIP}/activities`)).body.filter((a) => a.title === "Hand placed gallery")).toHaveLength(1);
   });
 
   it("adds the idea but leaves the pin for a person when the lookup is only fairly sure", async () => {
@@ -282,9 +246,9 @@ describe("inbox link lookup", () => {
         },
       ],
     };
-    const before = lookups.length;
+    const before = lookups().length;
     const items = await paste("Ten great spots https://www.timeout.com/tokyo/best-spots");
-    expect(lookups.length - before).toBe(5);
+    expect(lookups().length - before).toBe(5);
     expect(items.filter((i) => i.lookup === "skipped").map((i) => i.kind).sort()).toEqual(["activity", "leg"]);
   });
 
@@ -334,19 +298,10 @@ describe("inbox link lookup", () => {
 
 describe("inbox with the lookup turned off", () => {
   let off: Harness;
-  let calls = 0;
+  const unused = createScriptedAdapter();
+  unused.script("lookup", []);
   beforeAll(async () => {
-    off = await startHarness({
-      inboxReader: fakeReader,
-      placeLookup: {
-        name: "fake",
-        lookup: async () => {
-          calls++;
-          return null;
-        },
-      },
-      geocoder: fakeGeocoder,
-    });
+    off = await startHarness({ inboxReader: fakeReader, modelAdapter: unused, geocoder: fakeGeocoder });
   });
   afterAll(async () => {
     await off?.close();
@@ -358,7 +313,7 @@ describe("inbox with the lookup turned off", () => {
     nextRead = { items: [idea("Plain idea", "https://www.tiktok.com/@a/video/7")] };
     const res = await me.api.post<InboxItem[]>(`/trips/${TRIP}/inbox`, { text: "https://www.tiktok.com/@a/video/7" });
     expect(res.body[0]).toMatchObject({ status: "applied", lookup: "skipped" });
-    expect(calls).toBe(0);
+    expect(unused.requests("lookup")).toHaveLength(0);
     const added = (await me.api.get<LibraryActivity[]>(`/trips/${TRIP}/activities`)).body.find((a) => a.title === "Plain idea");
     expect(added).toMatchObject({ url: "https://www.tiktok.com/@a/video/7", website: null, placeStatus: "unplaced" });
     expect((await me.api.get<InboxResult>(`/trips/${TRIP}/inbox`)).body.lookup).toBe(false);

@@ -13,9 +13,11 @@ import {
   checkLookup,
   classifyLink,
   createGemini,
-  createGeminiLookup,
-  createGeminiReader,
+  createGeminiAdapter,
+  createModel,
+  createModelReader,
   findLinks,
+  lookupPlace,
   MAX_LOOKUPS_PER_MESSAGE,
   previewLinks,
   type ExtractedItem,
@@ -187,14 +189,14 @@ function matches(want: ExpectedItem, got: ExtractedItem): boolean {
 // --- run -----------------------------------------------------------------------
 
 const model = env("INBOX_MODEL") ?? "gemini-4-hydrogen";
-const reader = createGeminiReader(gemini, { model });
-const lookup = createGeminiLookup(gemini, { model });
+const ai = createModel(createGeminiAdapter(gemini, { models: { assistant: model, planner: model, inbox: model, lookup: model } }));
+const reader = createModelReader(ai);
 console.log(`Inbox eval: ${selected.length} message${selected.length === 1 ? "" : "s"}, model ${model} (${gemini.backend}), lookup ${withLookup ? "on" : "off"}.\n`);
 
 for (const f of selected) {
   const misses: string[] = [];
   const text = f.message.text;
-  const previews = (await previewLinks(findLinks(text), { fetchPreviews: false })).map((p) => {
+  const previews = (await previewLinks(findLinks(text), { fetch: null })).map((p) => {
     const given = f.links?.find((l) => l.url === p.url);
     return given ? { ...p, title: given.title ?? null, author: given.author ?? null } : p;
   });
@@ -247,7 +249,7 @@ for (const f of selected) {
     const cityCode = (a?.cityCode ?? s?.cityCode ?? want.cityCode ?? "").toUpperCase();
     const preview = previews.find((p) => p.url === url);
     try {
-      const raw = await lookup.lookup({
+      const raw = await lookupPlace(ai, {
         kind: got.kind,
         title: a?.title ?? s?.hotelName ?? "",
         city: byCode.get(cityCode) ?? null,

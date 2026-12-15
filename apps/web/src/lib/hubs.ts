@@ -1,4 +1,5 @@
-import type { Hub, HubKind, LegMode } from "@trippr/contracts";
+import type { CreateLegBody, Hub, HubKind, LegMode } from "@trippr/contracts";
+import { FLIGHT_TAXI_MINUTES, type LegOption, type TravelMode } from "@trippr/rules";
 
 /** Which kind of hub a leg's ends are searched among: airports for flights, stations for trains; none for road and boat. */
 export const hubKindFor = (mode: LegMode): HubKind | undefined => (mode === "flight" ? "airport" : mode === "boat" || mode === "road" ? undefined : "station");
@@ -22,3 +23,29 @@ export const hubCode = (h: Pick<Hub, "kind" | "id" | "code" | "name">) => (h.kin
 
 /** Whether `path` is the trip page `seg` or below it, for the left menu's highlight. */
 export const navActive = (path: string, base: string, seg: string) => path === `${base}/${seg}` || path.startsWith(`${base}/${seg}/`);
+
+/** How a "best way" option becomes a ticket: the leg mode and the station kinds that suit it, best first. */
+export const OPTION_LEG: Record<TravelMode, { mode: LegMode; stations: string[] }> = {
+  flight: { mode: "flight", stations: [] },
+  hsr: { mode: "hsr", stations: ["hsr", "rail"] },
+  train: { mode: "train", stations: ["rail", "hsr"] },
+  bus: { mode: "road", stations: [] },
+  car: { mode: "road", stations: [] },
+  boat: { mode: "boat", stations: ["ferry"] },
+};
+
+/**
+ * The idea ticket "+ Return home" adds for a "best way" option: its mode, hubs and ride time, and no price. The
+ * option's price is a Leg estimate (or at best a Live fare), and a Leg price without a priceSource counts as
+ * entered, Known money, so saving it would pass a guess off as a figure someone typed. The Estimate already models
+ * the way home from the ticket's mode; the price is added when someone enters or books it.
+ */
+export function returnHomeLegBody(option: Pick<LegOption, "mode" | "rideMinutes">, from: Pick<Hub, "kind" | "id">, to: Pick<Hub, "kind" | "id">): Omit<CreateLegBody, "version"> {
+  return {
+    mode: OPTION_LEG[option.mode].mode,
+    from: { kind: from.kind, id: from.id },
+    to: { kind: to.kind, id: to.id },
+    durationMin: Math.max(0, Math.round(option.rideMinutes - (option.mode === "flight" ? FLIGHT_TAXI_MINUTES : 0))),
+    status: "idea",
+  };
+}

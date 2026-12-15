@@ -119,6 +119,18 @@ export function tripsRepository(db: GraphClient) {
       return rows.map((r) => r.id);
     },
 
+    /** The Current route's id: the route marked current, else the trip's first route; null when it has none. */
+    async currentRouteId(tripId: string): Promise<string | null> {
+      const [row] = await db.query<{ id: string }>(q("trips/current-route"), { tripId }, read);
+      return row?.id ?? null;
+    },
+
+    /** The trip's routes by age, named, without loading their stops. */
+    async routeList(tripId: string): Promise<{ id: string; name: string; isCurrent: boolean }[]> {
+      const rows = await db.query<{ id: string; name: string; isCurrent: boolean | null }>(q("trips/route-list"), { tripId }, read);
+      return rows.map((r) => ({ id: r.id, name: r.name, isCurrent: Boolean(r.isCurrent) }));
+    },
+
     async setMemberRole(tripId: string, userId: string, role: Role) {
       await db.query(q("trips/set-member-role"), { tripId, userId, role, now: nowIso() });
     },
@@ -138,6 +150,11 @@ export function tripsRepository(db: GraphClient) {
         read,
       );
       return row ?? null;
+    },
+
+    /** Deletes a trip with its routes, stops, tickets, ideas and neighbourhoods: only for a new trip nobody has seen yet. */
+    async remove(tripId: string) {
+      await db.query(q("trips/delete"), { tripId });
     },
 
     async deleteInvite(token: string) {

@@ -1,7 +1,7 @@
 "use client";
 
 import type { StopView, TravelOptionsResult } from "@trippr/contracts";
-import { formatDuration, travelLinks, type TravelOption, type TravelPriority } from "@trippr/rules";
+import { TRAVEL_LABEL, formatDuration, travelLinks, type LegOption, type TravelPriority } from "@trippr/rules";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { api } from "@/lib/api";
@@ -18,7 +18,7 @@ const PRIORITIES: { id: TravelPriority; label: string }[] = [
   { id: "cheapest", label: "Cheapest" },
 ];
 
-function OptionIcon({ option }: { option: TravelOption }) {
+function OptionIcon({ option }: { option: LegOption }) {
   if (option.mode === "car") {
     return (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="text-ink-soft">
@@ -32,32 +32,47 @@ function OptionIcon({ option }: { option: TravelOption }) {
   return <ModeIcon mode={option.mode === "hsr" ? "train" : option.mode} className={option.mode === "flight" ? "text-sky" : "text-rail"} />;
 }
 
+/** What a price rests on, as a badge. */
+const PRICED: Record<LegOption["cost"]["source"], { label: string; tone: string }> = {
+  booked: { label: "booked", tone: "bg-ok/15 text-ok" },
+  entered: { label: "entered", tone: "bg-ok/15 text-ok" },
+  fare: { label: "live fare", tone: "bg-sky/15 text-sky" },
+  link: { label: "researched", tone: "bg-sky/15 text-sky" },
+  formula: { label: "estimate", tone: "bg-paper-2 text-ink-faint" },
+  distance: { label: "estimate", tone: "bg-paper-2 text-ink-faint" },
+};
+
 /**
  * "Best way here": compares flying, rail, bus and a rental car from the
- * previous stop, with door-to-door time and an estimated cost, and lets an
- * editor apply one to the stop.
+ * previous stop, with door-to-door time and an estimated cost (flights in the
+ * trip's cabin), and lets an editor apply one to the stop.
  */
 export function TravelOptions({
   stop,
   prev,
   travellers,
+  cabin,
   canEdit,
   onUse,
 }: {
   stop: StopView;
   prev?: StopView;
   travellers: number;
+  /** The trip's flight comfort level: 1 economy to 4 first. */
+  cabin: number;
   canEdit: boolean;
-  onUse: (option: TravelOption) => void;
+  onUse: (option: LegOption) => void;
 }) {
   const [open, setOpen] = useState(false);
   const [priority, setPriority] = useState<TravelPriority>("balanced");
   const ready = useAuth().status === "signedIn";
   const from = prev?.city.code;
   const query = useQuery({
-    queryKey: ["travel-options", from, stop.city.code, travellers, priority],
+    queryKey: ["travel-options", from, stop.city.code, travellers, priority, cabin, prev?.depart],
     queryFn: () =>
-      api<TravelOptionsResult>(`/travel-options?from=${from}&to=${stop.city.code}&travellers=${travellers}&priority=${priority}`),
+      api<TravelOptionsResult>(
+        `/travel-options?from=${from}&to=${stop.city.code}&travellers=${travellers}&priority=${priority}&cabin=${cabin}${prev?.depart ? `&date=${prev.depart}` : ""}`,
+      ),
     enabled: ready && open && Boolean(from) && from !== stop.city.code,
     staleTime: 10 * 60_000,
   });
@@ -89,9 +104,6 @@ export function TravelOptions({
           </div>
           {query.isPending ? <p className="text-ink-faint">Working out the options…</p> : null}
           {query.error ? <p className="text-err">{query.error instanceof Error ? query.error.message : "I couldn't load the options. Try again in a moment."}</p> : null}
-          {query.data && query.data.options.length === 0 ? (
-            <p className="text-ink-soft">I don&apos;t have a direct option between these two places. The Paths page can find connections through other cities.</p>
-          ) : null}
           <ul className="space-y-1.5">
             {query.data?.options.map((o) => (
               <li
@@ -99,16 +111,14 @@ export function TravelOptions({
                 className={`flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg px-2 py-1.5 ${o.recommended ? "border border-ok/40 bg-ok/10" : "bg-card"}`}
               >
                 <OptionIcon option={o} />
-                <span className="font-medium">{o.label}</span>
+                <span className="font-medium">{TRAVEL_LABEL[o.mode]}</span>
                 {o.recommended ? <span className="rounded-full bg-ok px-1.5 py-px text-[10px] font-semibold uppercase tracking-wide text-on-ok">Recommended</span> : null}
                 <span className="font-mono">{formatDuration(o.minutes)}</span>
-                <span className="font-mono">${o.costPerPersonCad} pp</span>
-                {o.mode === "car" ? <span className="text-ink-faint">(${o.groupCostCad} for the group)</span> : null}
-                <span className={`rounded px-1 text-[10px] uppercase tracking-wide ${o.source === "stored" ? "bg-sky/15 text-sky" : "bg-paper-2 text-ink-faint"}`}>
-                  {o.source === "stored" ? "researched" : "estimate"}
-                </span>
+                <span className="font-mono">${o.perPersonCad} pp</span>
+                {o.mode === "car" ? <span className="text-ink-faint">(${o.groupCad} for the group)</span> : null}
+                <span className={`rounded px-1 text-[10px] uppercase tracking-wide ${PRICED[o.cost.source].tone}`}>{PRICED[o.cost.source].label}</span>
                 {canEdit ? (
-                  <button onClick={() => onUse(o)} className="ml-auto font-medium text-sky hover:underline" aria-label={`Use ${o.label} to reach ${stop.city.name}`}>
+                  <button onClick={() => onUse(o)} className="ml-auto font-medium text-sky hover:underline" aria-label={`Use ${TRAVEL_LABEL[o.mode]} to reach ${stop.city.name}`}>
                     Use
                   </button>
                 ) : null}
@@ -122,7 +132,7 @@ export function TravelOptions({
             ))}
           </ul>
           <p className="text-[11px] text-ink-faint">
-            Door-to-door times and rough per-person costs in CAD. &ldquo;Researched&rdquo; options come from stored travel links; I estimate the others from distance.
+            Door-to-door times and rough per-person costs in CAD. &ldquo;Researched&rdquo; options come from stored travel links and &ldquo;live fare&rdquo; from a recent fare search; I estimate the others from distance.
           </p>
         </div>
       ) : null}

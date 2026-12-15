@@ -74,8 +74,8 @@ const envSchema = z.object({
   TELEGRAM_WEBHOOK_URL: optional(z.string().url()),
   /** Telegram's API base; tests point it elsewhere. */
   TELEGRAM_API_BASE: z.string().url().default("https://api.telegram.org"),
-  /** Look up titles and captions of TikTok and YouTube links (off in tests). */
-  INBOX_LINK_PREVIEWS: z.enum(["true", "false"]).default("true").transform((v) => v === "true"),
+  /** Look up titles and captions of TikTok and YouTube links. Defaults to true, or false when NODE_ENV=test. */
+  INBOX_LINK_PREVIEWS: optional(z.enum(["true", "false"]).transform((v) => v === "true")),
 
   /**
    * Gemini, which every AI feature uses: trip setup, the trip assistant, and the inbox reader and link lookup.

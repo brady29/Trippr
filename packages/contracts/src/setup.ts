@@ -53,12 +53,18 @@ export interface SetupFlight {
   from: string;
   to: string;
   km: number;
-  /** Hours in the air, roughly. */
+  /** Door to door, hours: getting to and through the airports as well as the flight itself. */
   hours: number;
   /** One way, per person, in the chosen cabin, CAD. An estimate. */
   perPersonCad: number;
   groupCad: number;
   cabin: string;
+}
+
+/** A must-do trip setup couldn't place: outside the trip's dates, or in a city Trippr doesn't know. */
+export interface MissedMustDo {
+  title: string;
+  why: "outside-dates" | "unknown-city";
 }
 
 export interface TripSetupResult {
@@ -73,8 +79,10 @@ export interface TripSetupResult {
   stops: SetupStop[];
   /** Cities there was no room for in the dates. */
   dropped: { cityCode: string; cityName: string }[];
-  /** Must-dos outside the dates. */
+  /** Titles of the must-dos that couldn't be placed. */
   missed: string[];
+  /** The same must-dos, each with why (results saved before it was added have only `missed`). */
+  missedMustDos?: MissedMustDo[];
   stays: SetupStay[];
   ideas: SetupIdea[];
   flights: SetupFlight[];

@@ -81,7 +81,7 @@ export function inboxRoutes(app: FastifyInstance, ctx: AppContext) {
       items: items.map((i) => redact(i, canSeePrivate)),
       address: config.INBOX_EMAIL_ADDRESS ? addressFor(await ensureToken(id)) : null,
       reader: ctx.inboxReader.name,
-      lookup: ctx.placeLookup != null,
+      lookup: ctx.lookupModel != null,
       canSeePrivate,
     };
   });

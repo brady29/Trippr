@@ -58,8 +58,10 @@ export async function lookUpClimate(deps: ClimateDeps, lat: number, lon: number)
 /** What a city's figures were worked out for: when this changes (the pin moved, other years), they are looked up again. */
 export const climateKey = (lat: number, lon: number) => `${lat.toFixed(2)},${lon.toFixed(2)}|${FROM.slice(0, 4)}-${TO.slice(0, 4)}`;
 
-export function createClimate(deps: { repos: Repositories; enabled: boolean; source: ClimateDeps; log?: Log; now?: () => number }) {
+/** Looks cities up with `fetch`; without one (off) it only answers from what's kept. */
+export function createClimate(deps: { repos: Repositories; fetch: typeof fetch | null; userAgent: string; log?: Log; now?: () => number }) {
   const now = deps.now ?? Date.now;
+  const source: ClimateDeps | null = deps.fetch ? { fetchImpl: deps.fetch, userAgent: deps.userAgent } : null;
 
   /**
    * Monthly averages for the cities asked for. Ones still to look up arrive on a later request if time runs out:
@@ -76,7 +78,7 @@ export function createClimate(deps: { repos: Repositories; enabled: boolean; sou
       else missing.push({ code, lat: city.lat, lon: city.lon });
     }
     // With lookups switched off nothing more will ever arrive, so nothing is pending.
-    if (!deps.enabled || !missing.length) return { items: out, pending: [] };
+    if (!source || !missing.length) return { items: out, pending: [] };
     const wanted = missing.map((m) => m.code);
 
     const deadline = now() + BUDGET_MS;
@@ -84,7 +86,7 @@ export function createClimate(deps: { repos: Repositories; enabled: boolean; sou
       for (let c = missing.shift(); c; c = missing.shift()) {
         if (now() > deadline) return;
         try {
-          const months = await lookUpClimate(deps.source, c.lat, c.lon);
+          const months = await lookUpClimate(source, c.lat, c.lon);
           out[c.code] = months;
           await deps.repos.climate.save(c.code, months, climateKey(c.lat, c.lon), new Date(now()).toISOString()).catch(() => {});
         } catch (error) {

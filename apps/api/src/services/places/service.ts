@@ -13,20 +13,20 @@ const normalise = (text: string) => text.normalize("NFKC").toLowerCase().replace
 export interface PlacesDeps {
   repos: Repositories;
   geocoder: Geocoder;
-  /** Follows a short Google Maps share link to the full link (tests replace it). */
-  resolveShortLink?: (url: string) => Promise<string | null>;
+  /** Follows short Google Maps share links with this; null (off) leaves them unresolved. */
+  fetch: typeof fetch | null;
 }
 
 /**
  * Follows maps.app.goo.gl / goo.gl/maps redirects, at most three hops, and
  * only while they stay on Google Maps. The API fetches no other user-supplied URL.
  */
-export async function followShortMapsLink(url: string): Promise<string | null> {
+export async function followShortMapsLink(url: string, fetchImpl: typeof fetch): Promise<string | null> {
   let current = url;
   for (let hop = 0; hop < 3; hop++) {
     if (!isShortMapsLink(current)) return isGoogleMapsLink(current) ? current : null;
     try {
-      const res = await fetch(current, { redirect: "manual", signal: AbortSignal.timeout(5000) });
+      const res = await fetchImpl(current, { redirect: "manual", signal: AbortSignal.timeout(5000) });
       const next = res.headers.get("location");
       if (!next) return null;
       current = new URL(next, current).toString();
@@ -37,7 +37,9 @@ export async function followShortMapsLink(url: string): Promise<string | null> {
   return isGoogleMapsLink(current) ? current : null;
 }
 
-export function createPlaces({ repos, geocoder, resolveShortLink = followShortMapsLink }: PlacesDeps) {
+export function createPlaces({ repos, geocoder, fetch: fetchImpl }: PlacesDeps) {
+  const resolveShortLink = async (url: string) => (fetchImpl ? followShortMapsLink(url, fetchImpl) : null);
+
   async function geocode(text: string, city: City): Promise<GeoResult | null> {
     const key = `${geocoder.name}|${city.countryIso ?? ""}|${normalise(text)}`;
     const cached = await repos.places.cached(key);

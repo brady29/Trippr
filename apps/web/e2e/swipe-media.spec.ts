@@ -82,8 +82,15 @@ async function dragCard(page: Page, from: [number, number], to: [number, number]
 const swipeUp = (page: Page) => dragCard(page, [0.5, 0.7], [0.5, 0.3]);
 const swipeDown = (page: Page) => dragCard(page, [0.5, 0.3], [0.5, 0.7]);
 
+/** Skips until `name` is on top. Each press waits for its card to finish leaving (a press during the 220 ms fling is
+ * ignored, and one landing just after it would skip a second card). */
 async function skipTo(page: Page, name: string) {
-  for (let i = 0; i < 10 && (await title(page)) !== name; i++) await page.keyboard.press("s");
+  for (let i = 0; i < 10; i++) {
+    const before = await title(page);
+    if (before === name) break;
+    await page.keyboard.press("s");
+    await expect.poll(() => title(page)).not.toBe(before);
+  }
   await expect.poll(() => title(page)).toBe(name);
 }
 

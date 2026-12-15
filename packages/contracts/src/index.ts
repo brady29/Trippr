@@ -12,7 +12,7 @@ export * from "./stay";
 export * from "./recommend";
 export * from "./telegram";
 export * from "./expenses";
-export * from "./rule-view";
+export * from "./route-view";
 export * from "./reminders";
 export * from "./todos";
 export * from "./climate";
