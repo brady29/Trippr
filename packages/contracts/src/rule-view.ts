@@ -1,4 +1,4 @@
-import type { RuleLeg, RuleStop } from "@trippr/rules";
+import type { RuleLeg, RuleStop } from "@gadaboo/rules";
 import type { RouteView, StopView } from "./dto";
 
 /**

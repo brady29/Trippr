@@ -6,8 +6,8 @@ import csv
 import json
 import shutil
 
-from trippr_data import cli
-from trippr_data.layout import eval_file, golden_file, links_file, match_stats_file
+from gadaboo_data import cli
+from gadaboo_data.layout import eval_file, golden_file, links_file, match_stats_file
 
 from .conftest import FIXTURE_DATE
 

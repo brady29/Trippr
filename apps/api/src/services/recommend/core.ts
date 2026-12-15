@@ -1,4 +1,4 @@
-import type { SuggestionBasis } from "@trippr/contracts";
+import type { SuggestionBasis } from "@gadaboo/contracts";
 import type { CityActivity, TagWeight } from "../../repositories/recommend";
 import { prior } from "../search/ranking";
 import { explain, type Reason } from "./explain";
@@ -333,7 +333,7 @@ export interface Suggested {
   members: number;
   /** Places that could have been suggested before the limit: catalogue, listed, nobody voted, planned or commented on, and the filters. */
   candidates: number;
-  /** Catalogue places Trippr lists for the city at all, touched or not: none means there was never anything to suggest. */
+  /** Catalogue places Gadaboo lists for the city at all, touched or not: none means there was never anything to suggest. */
   known: number;
   /** Fresh places before the time-of-day and indoor filters: more than `candidates` means the filters hid some. */
   unfiltered: number;

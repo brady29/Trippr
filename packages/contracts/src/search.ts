@@ -4,7 +4,7 @@ import { cityCode } from "./schemas";
 
 /**
  * Semantic search (docs/data-platform-spec.md, Feature 4): the embeddings run the pipeline writes
- * (pipelines/src/trippr_data/embed/run.py), the request and response of GET /trips/:id/search, and the
+ * (pipelines/src/gadaboo_data/embed/run.py), the request and response of GET /trips/:id/search, and the
  * summary the Data page shows. The run's files use snake_case, like the pipeline's Parquet.
  */
 

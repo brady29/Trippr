@@ -1,5 +1,5 @@
 import type { Part } from "@google/genai";
-import type { AssistantCitation } from "@trippr/contracts";
+import type { AssistantCitation } from "@gadaboo/contracts";
 import type { AssistantModel, ModelRequest } from "./model";
 
 /** One scripted model response. */

@@ -1,5 +1,5 @@
-import type { FlightDrop, FlightWindowDay } from "@trippr/contracts";
-import { addDays, daysBetween, windowDates } from "@trippr/rules";
+import type { FlightDrop, FlightWindowDay } from "@gadaboo/contracts";
+import { addDays, daysBetween, windowDates } from "@gadaboo/rules";
 import type { Config } from "../../config";
 import type { GraphClient } from "../../db/graph";
 import { createRepositories, type Repositories } from "../../repositories";

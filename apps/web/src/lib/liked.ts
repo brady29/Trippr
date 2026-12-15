@@ -1,4 +1,4 @@
-import type { StopActivity } from "@trippr/contracts";
+import type { StopActivity } from "@gadaboo/contracts";
 
 export interface LikedIdea {
   id: string;
@@ -10,7 +10,7 @@ export interface LikedIdea {
 }
 
 /**
- * The ideas the group said yes to in a stop's city that aren't planned there yet, best liked first: what Trippr
+ * The ideas the group said yes to in a stop's city that aren't planned there yet, best liked first: what Gadaboo
  * Taste suggests for the stop. An idea counts when more people said yes than no. One on a fixed date (a match, a
  * festival) is left out when the stop isn't there on that date.
  */

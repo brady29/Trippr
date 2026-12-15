@@ -1,4 +1,4 @@
-import type { Role, TelegramChatLink } from "@trippr/contracts";
+import type { Role, TelegramChatLink } from "@gadaboo/contracts";
 import type { GraphClient } from "../db/graph";
 import { nowIso } from "../ids";
 import { cypher } from "./queries";

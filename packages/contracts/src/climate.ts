@@ -1,4 +1,4 @@
-import type { ClimateMonth } from "@trippr/rules";
+import type { ClimateMonth } from "@gadaboo/rules";
 import { z } from "zod";
 
 /** What each month is usually like in the cities asked for. A city not looked up yet (or unknown) is left out. */

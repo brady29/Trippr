@@ -305,7 +305,7 @@
       {
         "name": "stay.units.cities_known",
         "status": "pass",
-        "detail": "every unit is in a Trippr city",
+        "detail": "every unit is in a Gadaboo city",
         "data": {}
       },
       {

@@ -1,4 +1,4 @@
-import type { Area, Hotel, RouteView } from "@trippr/contracts";
+import type { Area, Hotel, RouteView } from "@gadaboo/contracts";
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { E2E_API_URL, E2E_OWNER_INVITE } from "../playwright.config";
 

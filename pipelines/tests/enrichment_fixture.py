@@ -6,10 +6,10 @@ from __future__ import annotations
 from pathlib import Path
 from types import SimpleNamespace
 
-from trippr_data.enrich.inputs import read_places, taxonomy
-from trippr_data.enrich.run import write_enrichment
-from trippr_data.enrich.settings import enriched_file, eval_root
-from trippr_data.layout import curated_file, write_json
+from gadaboo_data.enrich.inputs import read_places, taxonomy
+from gadaboo_data.enrich.run import write_enrichment
+from gadaboo_data.enrich.settings import enriched_file, eval_root
+from gadaboo_data.layout import curated_file, write_json
 
 MODEL = "claude-haiku-5-5"
 ENRICHED_AT = "2026-11-18T09:30:00+00:00"

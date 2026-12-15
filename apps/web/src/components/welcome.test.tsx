@@ -33,7 +33,7 @@ describe("welcome page stamps", () => {
         <p>Sign in</p>
       </Welcome>,
     );
-    expect(screen.getByRole("region", { name: "What Trippr does" })).toBeTruthy();
+    expect(screen.getByRole("region", { name: "What Gadaboo does" })).toBeTruthy();
     const cards = container.querySelectorAll("[data-stamp-card]");
     expect(cards).toHaveLength(4);
     cards.forEach((card) => expect(card.hasAttribute("data-stamped")).toBe(true));

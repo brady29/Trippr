@@ -1,6 +1,6 @@
 "use client";
 
-import type { LibraryActivity, SearchHit, SearchMatch, SearchRequest } from "@trippr/contracts";
+import type { LibraryActivity, SearchHit, SearchMatch, SearchRequest } from "@gadaboo/contracts";
 import { useState, type ReactNode } from "react";
 import { useSearch } from "@/lib/queries";
 import { ActivityItem } from "./activity";

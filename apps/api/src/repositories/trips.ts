@@ -1,4 +1,4 @@
-import type { Member, Role, TripListItem, TripRef } from "@trippr/contracts";
+import type { Member, Role, TripListItem, TripRef } from "@gadaboo/contracts";
 import type { GraphClient } from "../db/graph";
 import { DEMO_USER_ID } from "../demo";
 import { newId, nowIso } from "../ids";

@@ -3,7 +3,7 @@ import type { HubRef, LegMode } from "./explorer";
 import type { FoundPlace } from "./inbox";
 
 /**
- * The Trippr agent: members ask about the trip in plain words and get answers
+ * The Gadaboo agent: members ask about the trip in plain words and get answers
  * grounded in the trip graph and the web. Editors also get suggested changes,
  * each shown before and after, that change the plan only when they apply them.
  */

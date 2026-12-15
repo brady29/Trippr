@@ -1,7 +1,7 @@
-import type { AssistantDiffRow, AssistantProposal, AssistantProposalTarget, AssistantRefLabel, AssistantThread } from "@trippr/contracts";
+import type { AssistantDiffRow, AssistantProposal, AssistantProposalTarget, AssistantRefLabel, AssistantThread } from "@gadaboo/contracts";
 import { routeHref } from "./routes";
 
-/** The Trippr agent's pure helpers, shared by the panel and its tests. */
+/** The Gadaboo agent's pure helpers, shared by the panel and its tests. */
 
 export const threadKey = (tripId: string) => ["assistant", tripId] as const;
 

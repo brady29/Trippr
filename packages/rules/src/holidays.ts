@@ -3,7 +3,7 @@ import { addDays } from "./dates";
 /**
  * Busy holiday periods: when domestic travel peaks and trains, flights and
  * rooms fill up and get dearer. A small curated table for the countries on
- * Trippr's routes, with typical dates. Lunar New Year moves each year, so its
+ * Gadaboo's routes, with typical dates. Lunar New Year moves each year, so its
  * dates are listed per year; the others repeat on the same days.
  */
 export interface BusyPeriod {

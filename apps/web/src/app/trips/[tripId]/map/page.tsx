@@ -1,7 +1,7 @@
 "use client";
 
-import { hasRole, type GraphNode, type StopView } from "@trippr/contracts";
-import { buildItinerary, dayDate, type Itinerary } from "@trippr/rules";
+import { hasRole, type GraphNode, type StopView } from "@gadaboo/contracts";
+import { buildItinerary, dayDate, type Itinerary } from "@gadaboo/rules";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useParams, usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -388,8 +388,8 @@ function MapTab({ tripId }: { tripId: string }) {
             <div className="flex flex-wrap items-center gap-2 rounded-xl border border-stamp/40 bg-stamp/5 px-3 py-2 text-sm" data-testid="map-focus-bar" role="status">
               <span>
                 {focus.found > 0
-                  ? `Showing ${focus.found} place${focus.found === 1 ? "" : "s"} from the Trippr agent`
-                  : "The places from the Trippr agent aren't on the map"}
+                  ? `Showing ${focus.found} place${focus.found === 1 ? "" : "s"} from the Gadaboo agent`
+                  : "The places from the Gadaboo agent aren't on the map"}
               </span>
               <span aria-hidden>·</span>
               <button type="button" className="font-medium text-sky hover:underline" onClick={() => setParams({ focus: null })}>

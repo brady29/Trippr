@@ -1,8 +1,8 @@
 "use client";
 
-import type { RouteView } from "@trippr/contracts";
+import type { RouteView } from "@gadaboo/contracts";
 import { countryTone } from "@/lib/country-tone";
-import { daysBetween, shortDate } from "@trippr/rules";
+import { daysBetween, shortDate } from "@gadaboo/rules";
 import { inkOn } from "@/lib/contrast";
 import { routeHref } from "@/lib/routes";
 

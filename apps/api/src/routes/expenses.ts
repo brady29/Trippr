@@ -11,8 +11,8 @@ import {
   type LedgerPerson,
   type LedgerView,
   type SplitBody,
-} from "@trippr/contracts";
-import { formatMoney } from "@trippr/rules";
+} from "@gadaboo/contracts";
+import { formatMoney } from "@gadaboo/rules";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";
@@ -83,7 +83,7 @@ export function expenseRoutes(app: FastifyInstance, ctx: AppContext) {
     const view = await ledger(id, false);
     reply
       .header("content-type", "text/csv; charset=utf-8")
-      .header("content-disposition", `attachment; filename="trippr-expenses-${id}.csv"`);
+      .header("content-disposition", `attachment; filename="gadaboo-expenses-${id}.csv"`);
     return ledgerCsv(view, (amount, currency) => formatMoney(amount, currency, { code: false }).replace(/,/g, ""));
   });
 
@@ -245,7 +245,7 @@ export function expenseRoutes(app: FastifyInstance, ctx: AppContext) {
     return ledger(id, true);
   });
 
-  /** Add a traveller who hasn't joined Trippr yet, so expenses can include them now. */
+  /** Add a traveller who hasn't joined Gadaboo yet, so expenses can include them now. */
   app.post("/trips/:id/ledger/guests", async (req, reply): Promise<LedgerPerson> => {
     const user = ctx.user(req);
     const { id } = ctx.parse(idParams, req.params);

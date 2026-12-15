@@ -1,4 +1,4 @@
-import type { StopView } from "@trippr/contracts";
+import type { StopView } from "@gadaboo/contracts";
 
 /**
  * The route editor's small decisions, kept out of the page so they can be

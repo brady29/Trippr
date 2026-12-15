@@ -1,5 +1,5 @@
-import type { City, LibraryActivity, PlaceBody, PlaceLookupResult } from "@trippr/contracts";
-import { isGoogleMapsLink, isShortMapsLink, judgeDistance, parseMapLink, type LatLon } from "@trippr/rules";
+import type { City, LibraryActivity, PlaceBody, PlaceLookupResult } from "@gadaboo/contracts";
+import { isGoogleMapsLink, isShortMapsLink, judgeDistance, parseMapLink, type LatLon } from "@gadaboo/rules";
 import { badRequest, notFound } from "../../errors";
 import type { Repositories } from "../../repositories";
 import type { Geocoder, GeoResult, TownHit } from "./geocoder";

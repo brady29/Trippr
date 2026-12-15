@@ -3,7 +3,7 @@ from collections import Counter
 
 import pytest
 
-from trippr_data.enrich.evaluate import (
+from gadaboo_data.enrich.evaluate import (
     EVAL_SET_PATH,
     TARGET_TAG_F1,
     EvalPlace,
@@ -16,8 +16,8 @@ from trippr_data.enrich.evaluate import (
     score,
     script_of,
 )
-from trippr_data.enrich.inputs import taxonomy
-from trippr_data.enrich.prompt import request_text
+from gadaboo_data.enrich.inputs import taxonomy
+from gadaboo_data.enrich.prompt import request_text
 
 from .conftest import make_place
 from .fakes import FakeGemini, default_responder, reference_responder

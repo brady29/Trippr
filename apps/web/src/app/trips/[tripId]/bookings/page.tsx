@@ -1,7 +1,7 @@
 "use client";
 
-import type { BookingItem, LegBooking, StayBooking } from "@trippr/contracts";
-import { dayDate } from "@trippr/rules";
+import type { BookingItem, LegBooking, StayBooking } from "@gadaboo/contracts";
+import { dayDate } from "@gadaboo/rules";
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { Suspense, type ReactNode } from "react";

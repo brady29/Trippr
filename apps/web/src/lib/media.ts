@@ -1,6 +1,6 @@
 "use client";
 
-import type { MediaItem, MediaResponse } from "@trippr/contracts";
+import type { MediaItem, MediaResponse } from "@gadaboo/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "./api";
 import { useAuth } from "./auth";

@@ -11,7 +11,7 @@ Parquet / JSON lines with the same names. If a later schema renames columns, cha
 | name | yes | Primary name |
 | name_local, name_en | no | Local-script and English names |
 | category | yes | A taxonomy category (config/taxonomy.csv) |
-| city_code | yes | A Trippr city code (seed/cities.json) |
+| city_code | yes | A Gadaboo city code (seed/cities.json) |
 | address, opening_hours | no | When the sources have them |
 | description | no | The golden record's description: Wikidata or Wikivoyage text. The only prose the model sees |
 | sources | no | The sources the golden record merges: a list of names, or of records with a `source` field |

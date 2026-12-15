@@ -25,7 +25,7 @@ from ..settings import utc_now
 from .estimate import BudgetExceededError
 from .pricing import usage_cost
 
-log = logging.getLogger("trippr_data.enrich")
+log = logging.getLogger("gadaboo_data.enrich")
 
 MAX_ATTEMPTS = 3  # a key that fails this many times is left out until its content, prompt or model changes
 DEFAULT_BATCH_SIZE = 2000
@@ -342,7 +342,7 @@ class BatchRunner:
                     for k in chunk
                 ],
                 config={
-                    "display_name": f"trippr-{self.kind}-{utc_now():%Y%m%d%H%M%S}-{len(self.state.batches) + 1}"
+                    "display_name": f"gadaboo-{self.kind}-{utc_now():%Y%m%d%H%M%S}-{len(self.state.batches) + 1}"
                 },
             )
             self.state.batches.append(

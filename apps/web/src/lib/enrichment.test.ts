@@ -1,4 +1,4 @@
-import type { ActivityEnrichment } from "@trippr/contracts";
+import type { ActivityEnrichment } from "@gadaboo/contracts";
 import { describe, expect, it } from "vitest";
 import { aiLabelFor, coverage, durationLabel, durationMaxLabel, enrichmentBadges, evalRows, genericSubtitle, provenanceNote } from "./enrichment";
 

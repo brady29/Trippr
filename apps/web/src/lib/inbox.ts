@@ -1,5 +1,5 @@
-import type { InboxItem, InboxSuggestion } from "@trippr/contracts";
-import { EXPENSE_CATEGORY_LABEL, formatMoney } from "@trippr/rules";
+import type { InboxItem, InboxSuggestion } from "@gadaboo/contracts";
+import { EXPENSE_CATEGORY_LABEL, formatMoney } from "@gadaboo/rules";
 import { formatLegTime } from "./leg-time";
 
 /** The trip inbox's text, kept apart from the page so it can be tested. */

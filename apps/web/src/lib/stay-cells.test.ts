@@ -1,4 +1,4 @@
-import type { StayCell, StayCellsResponse } from "@trippr/contracts";
+import type { StayCell, StayCellsResponse } from "@gadaboo/contracts";
 import { describe, expect, it } from "vitest";
 import { bboxParam, cellRing, cellsToFeatures, describeCell, legendRows, priceRatio, rampColor, snapBbox, STAY_RAMP } from "./stay-cells";
 

@@ -1,6 +1,6 @@
 "use client";
 
-import type { ActivityFacets, LibraryActivity } from "@trippr/contracts";
+import type { ActivityFacets, LibraryActivity } from "@gadaboo/contracts";
 import { Tag } from "./ui";
 
 export const humanize = (category: string) => category.replace(/_/g, " ");

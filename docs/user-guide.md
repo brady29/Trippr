@@ -1,22 +1,22 @@
-# Trippr quick guide
+# Gadaboo quick guide
 
-Trippr is a shared planner for group trips. You answer a few questions, Trippr drafts a route, and the group shapes it together: votes on ideas, moves nights around, books, and tracks the money. This guide takes about three minutes. The same guide is in the app at `/guide` (menu → **Quick guide**).
+Gadaboo is a shared planner for group trips. You answer a few questions, Gadaboo drafts a route, and the group shapes it together: votes on ideas, moves nights around, books, and tracks the money. This guide takes about three minutes. The same guide is in the app at `/guide` (menu → **Quick guide**).
 
 ## 1. Start a trip
 
 On **My trips**, press **Plan a new trip**. A five-step quiz asks:
 
 1. **The trip**: a name, the start date, the latest you can be home, and where you fly from (for flight estimates).
-2. **Where**: cities you have in mind, or just a country and let Trippr choose. Add what you're into, the pace, and any must-dos on fixed dates (a festival, a match, a wedding).
+2. **Where**: cities you have in mind, or just a country and let Gadaboo choose. Add what you're into, the pace, and any must-dos on fixed dates (a festival, a match, a wedding).
 3. **Group and budget**: slide to the group size; give a budget per person or for the group, or say it's flexible or you're not sure yet.
 4. **Comfort**: flight cabin, where you sleep, what you eat and what you do. The box underneath shows what a day costs at those levels.
 5. **Review**: check it, then **Create trip and set it up**.
 
 Only the first step is required: press **Skip to review** whenever you've said enough.
 
-## 2. Let Trippr set it up
+## 2. Let Gadaboo set it up
 
-With **Let Trippr set it up** ticked, the planner reads your answers and, in about a minute, makes:
+With **Let Gadaboo set it up** ticked, the planner reads your answers and, in about a minute, makes:
 
 - a route with nights in each city, fitted to your dates, with every must-do on its day;
 - neighbourhoods to stay in, chosen for what you're into;
@@ -40,13 +40,13 @@ Want to try another version? **New route** on the trip home, or duplicate one, t
 
 ## 5. Decide what to do together
 
-**Trippr Taste** is a feed of ideas from the whole trip (pick a city at the top to see only its ideas): scroll through them and vote each one up or down with the arrows on the left, or press the star for **Must do**. Votes and short comments work everywhere an idea appears. **Explore → Activities** lists every idea with filters; tick one to plan it on a stop.
+**Gadaboo Taste** is a feed of ideas from the whole trip (pick a city at the top to see only its ideas): scroll through them and vote each one up or down with the arrows on the left, or press the star for **Must do**. Votes and short comments work everywhere an idea appears. **Explore → Activities** lists every idea with filters; tick one to plan it on a stop.
 
 Seen something on TikTok or Instagram? Share it to the trip's **Inbox** (forward an email, upload a photo, or add the Telegram bot to the group chat) and it becomes an idea in the right city.
 
 ## 6. Know what it costs
 
-The **What the trip will cost** panel on the route estimates the whole trip per person and for the group. Move the sliders (flights, stays, food, activities) to see the difference; the owner's choice is saved for everyone. Set a budget per person and Trippr says when you're over and what would bring it back.
+The **What the trip will cost** panel on the route estimates the whole trip per person and for the group. Move the sliders (flights, stays, food, activities) to see the difference; the owner's choice is saved for everyone. Set a budget per person and Gadaboo says when you're over and what would bring it back.
 
 Once you're spending, **Bookings → Expenses** tracks who paid what in any currency and the fewest payments to settle up.
 
@@ -67,4 +67,4 @@ On the trip home, **More for this trip** has **To-dos** (passports, passes, who 
 | Must-do | Something on a fixed date that the route is built around. |
 | Home by | The latest the group can be home. Routes that end later get a check. |
 | Idea | A place or activity anyone can vote on. Planned ideas show on the itinerary. |
-| Check | A problem Trippr found (visa days, a missed event, a booking off its dates) with ways to fix it. |
+| Check | A problem Gadaboo found (visa days, a missed event, a booking off its dates) with ways to fix it. |

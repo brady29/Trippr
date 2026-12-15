@@ -1,4 +1,4 @@
-import type { LibraryActivity } from "@trippr/contracts";
+import type { LibraryActivity } from "@gadaboo/contracts";
 import { describe, expect, it } from "vitest";
 import { consensusHighlights, consensusPoints, tasteProfile } from "./taste";
 

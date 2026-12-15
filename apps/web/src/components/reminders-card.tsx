@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReminderSettingsBody, RemindersView } from "@trippr/contracts";
+import type { ReminderSettingsBody, RemindersView } from "@gadaboo/contracts";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { api } from "@/lib/api";

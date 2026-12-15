@@ -1,5 +1,5 @@
 // The best-known cities of some countries, for the trip setup planner: the ones trips have the most ideas in (a
-// rough measure of how much Trippr knows; only counts leave this query, never the ideas), then the biggest.
+// rough measure of how much Gadaboo knows; only counts leave this query, never the ideas), then the biggest.
 UNWIND $isos AS iso
 MATCH (c:City)-[:IN]->(k:Country {iso: iso})
 WHERE coalesce(c.kind, 'city') <> 'station'

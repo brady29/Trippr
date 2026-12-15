@@ -1,6 +1,6 @@
 "use client";
 
-import type { GraphJSON, LegStatus } from "@trippr/contracts";
+import type { GraphJSON, LegStatus } from "@gadaboo/contracts";
 import type { GraphUrlState } from "@/lib/graph";
 
 /** Routes, countries, leg status and "planned only" (types and tags live in the legend). */

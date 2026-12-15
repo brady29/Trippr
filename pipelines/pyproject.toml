@@ -1,7 +1,7 @@
 [project]
-name = "trippr-data"
+name = "gadaboo-data"
 version = "0.1.0"
-description = "Trippr data pipeline: extract open place datasets, stage them into one schema, check and report."
+description = "Gadaboo data pipeline: extract open place datasets, stage them into one schema, check and report."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12,<3.13"
@@ -16,7 +16,7 @@ dependencies = [
 ]
 
 [project.scripts]
-trippr-data = "trippr_data.cli:main"
+gadaboo-data = "gadaboo_data.cli:main"
 
 [project.optional-dependencies]
 # Local embedding models (ONNX Runtime on the CPU, no PyTorch). Kept out of the default install so CI and
@@ -49,7 +49,7 @@ ignore = ["E501"]
 
 [tool.ruff.lint.per-file-ignores]
 # Full-width and CJK characters are the point of the name normalisation code and its tests.
-"src/trippr_data/names.py" = ["RUF001"]
+"src/gadaboo_data/names.py" = ["RUF001"]
 "tests/test_names.py" = ["RUF001"]
 "tests/test_similarity.py" = ["RUF001"]
 "tests/test_embed.py" = ["RUF001"]

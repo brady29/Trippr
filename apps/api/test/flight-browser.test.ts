@@ -6,7 +6,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { browserFlightSearcher } from "../src/services/assistant/flights";
 
 /**
- * The Trippr agent's Google Flights search in a real headless Chromium,
+ * The Gadaboo agent's Google Flights search in a real headless Chromium,
  * against a local page that mimics Google's result labels (tests never call
  * Google). Needs a Chrome or Chromium: FLIGHT_SEARCH_TEST_BROWSER, the one
  * `playwright-core install chromium` puts in its cache (CI does that), or one

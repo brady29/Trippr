@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from trippr_data.registry import Registry, load_registry
-from trippr_data.stage import StageContext, stage
+from gadaboo_data.registry import Registry, load_registry
+from gadaboo_data.stage import StageContext, stage
 
 FIXTURES = Path(__file__).parent / "fixtures"
 FIXTURE_DATA = FIXTURES / "data"
@@ -16,7 +16,7 @@ FIXTURE_DATE = "2026-11-18"
 @pytest.fixture(autouse=True)
 def _isolated_env(monkeypatch: pytest.MonkeyPatch) -> None:
     """Tests never touch a bucket or the CI step summary."""
-    for name in ("DATA_BUCKET", "GITHUB_STEP_SUMMARY", "CITY_RADIUS_DEFAULT_KM", "TRIPPR_DATA_OUT"):
+    for name in ("DATA_BUCKET", "GITHUB_STEP_SUMMARY", "CITY_RADIUS_DEFAULT_KM", "GADABOO_DATA_OUT"):
         monkeypatch.delenv(name, raising=False)
 
 
@@ -49,9 +49,9 @@ STAY_FIXTURES = FIXTURES / "stay"
 @pytest.fixture(scope="session")
 def stay_out(tmp_path_factory: pytest.TempPathFactory, registry: Registry) -> Path:
     """The stay fixtures (hotels, Inside Airbnb for Tokyo and Singapore, FX) staged and analysed once."""
-    from trippr_data.stay.airbnb import stage_airbnb
-    from trippr_data.stay.analytics import analyse
-    from trippr_data.stay.hotels import stage_hotels
+    from gadaboo_data.stay.airbnb import stage_airbnb
+    from gadaboo_data.stay.analytics import analyse
+    from gadaboo_data.stay.hotels import stage_hotels
 
     out = tmp_path_factory.mktemp("stay_out")
     shutil.copytree(STAY_FIXTURES / "raw", out / "raw")

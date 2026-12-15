@@ -1,4 +1,4 @@
-import { daysBetween } from "@trippr/rules";
+import { daysBetween } from "@gadaboo/rules";
 import type { FlightPriceProvider, FlightQuery, FlightQuote } from "./provider";
 
 /** A small stable hash, so the same route and date always give the same sample price. */

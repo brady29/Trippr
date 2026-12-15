@@ -1,6 +1,6 @@
 import type { FunctionDeclaration } from "@google/genai";
-import type { BookingsResult, CompareResult, Hotel, LibraryActivity, PathResult, RouteView, SearchResponse } from "@trippr/contracts";
-import { buildItinerary } from "@trippr/rules";
+import type { BookingsResult, CompareResult, Hotel, LibraryActivity, PathResult, RouteView, SearchResponse } from "@gadaboo/contracts";
+import { buildItinerary } from "@gadaboo/rules";
 import { z } from "zod/v4";
 import { MAX_BROWSER_SEARCHES_PER_ANSWER, type FlightSearcher } from "./flights";
 import { nearby, trimActivities, trimBookings, trimCompare, trimItinerary, trimPaths, trimRoute, trimSearch, type Seen } from "./helpers";

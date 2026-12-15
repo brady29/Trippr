@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { CompareResult, LibraryActivity, PathResult, RouteView, StopLibrary, TripDetail } from "@trippr/contracts";
+import type { CompareResult, LibraryActivity, PathResult, RouteView, StopLibrary, TripDetail } from "@gadaboo/contracts";
 import { afterAll, beforeAll, describe, expect, it, onTestFinished } from "vitest";
 import { loadConfig } from "../src/config";
 import { createGraphClient } from "../src/db";
@@ -169,7 +169,7 @@ describe("health and errors", () => {
   it.skipIf(process.env.DB_DIALECT === "neo4j")("pings a brand-new, empty database (regression: read-only queries fail on a missing FalkorDB graph)", async () => {
     const config = loadConfig({
       ...process.env,
-      FALKORDB_GRAPH: `trippr_empty_${Date.now()}`,
+      FALKORDB_GRAPH: `gadaboo_empty_${Date.now()}`,
       APP_JWT_SECRET: "test-secret-test-secret-test-secret-123",
     });
     const fresh = await createGraphClient(config);

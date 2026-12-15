@@ -11,7 +11,7 @@ import {
   type LegMode,
   type LibraryActivity,
   type RouteView,
-} from "@trippr/contracts";
+} from "@gadaboo/contracts";
 import {
   addDays,
   bookingNames,
@@ -22,7 +22,7 @@ import {
   planInsert,
   planNights,
   safeWebUrl,
-} from "@trippr/rules";
+} from "@gadaboo/rules";
 import { ruleHomeOfView, ruleStopsOfView } from "../route-view";
 import { z } from "zod/v4";
 

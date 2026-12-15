@@ -20,7 +20,7 @@
  * Labels must use a font the basemap's glyph server has ("Noto Sans
  * Regular" on OpenFreeMap): a missing font fails the whole source's tiles.
  */
-import type { GraphJSON, GraphNode } from "@trippr/contracts";
+import type { GraphJSON, GraphNode } from "@gadaboo/contracts";
 import maplibregl, { type GeoJSONSource, type LngLatBoundsLike } from "maplibre-gl";
 import { useEffect, useRef, useState } from "react";
 import type { GraphIndex, JourneyStep } from "@/lib/graph";

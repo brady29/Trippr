@@ -1,5 +1,5 @@
-import type { GraphJSON, GraphNode } from "@trippr/contracts";
-import { buildItinerary, type ItineraryStopInput } from "@trippr/rules";
+import type { GraphJSON, GraphNode } from "@gadaboo/contracts";
+import { buildItinerary, type ItineraryStopInput } from "@gadaboo/rules";
 import { describe, expect, it } from "vitest";
 import { TAG_COLOR } from "./graph-palette";
 import {

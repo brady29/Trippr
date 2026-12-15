@@ -1,6 +1,6 @@
 "use client";
 
-import type { StayStatus, StopView } from "@trippr/contracts";
+import type { StayStatus, StopView } from "@gadaboo/contracts";
 
 export const STATUS_LABEL: Record<StayStatus, string> = { shortlist: "Shortlisted", chosen: "Chosen", booked: "Booked" };
 export const STATUS_STYLE: Record<StayStatus, string> = {

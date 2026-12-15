@@ -15,8 +15,8 @@ import {
   type RouteView,
   type StaySuggestion,
   type StopView,
-} from "@trippr/contracts";
-import { classifyLink, CURRENCIES, decimalsOf, formatMoney, urlsIn } from "@trippr/rules";
+} from "@gadaboo/contracts";
+import { classifyLink, CURRENCIES, decimalsOf, formatMoney, urlsIn } from "@gadaboo/rules";
 import type { AppContext } from "../../app";
 import { AppError, badRequest } from "../../errors";
 import { nowIso } from "../../ids";
@@ -205,7 +205,7 @@ export function createInbox(ctx: AppContext) {
 
   function waitingNote(s: InboxSuggestion, target: StopView | null, cityName: (code: string | null) => string | null): string | null {
     if (s.kind === "activity") return s.cityCode ? null : "Which city is this in? Pick one to add it.";
-    if (s.kind === "expense") return s.currency in CURRENCIES ? null : `Trippr doesn't know the currency ${s.currency}. Record it on the Expenses page.`;
+    if (s.kind === "expense") return s.currency in CURRENCIES ? null : `Gadaboo doesn't know the currency ${s.currency}. Record it on the Expenses page.`;
     if (target) return null;
     const city = cityName(s.kind === "leg" ? s.toCityCode : s.cityCode);
     return `${city ?? "This place"} isn't on the current route. Pick a stop to add it to.`;
@@ -448,7 +448,7 @@ export function createInbox(ctx: AppContext) {
   /** Adds an item's suggestion to the trip as `actor`. Failures are recorded on the item, not thrown. */
   /** A receipt becomes a shared expense: paid by whoever sent it (or accepts it), split equally between everyone on the ledger. */
   async function addExpense(call: Call, tripId: string, actor: { id: string; name: string | null }, s: ExpenseSuggestion): Promise<{ note: string; expenseId: string }> {
-    if (!(s.currency in CURRENCIES)) throw new ApplyError(`Trippr doesn't know the currency ${s.currency}. Record it on the Expenses page.`);
+    if (!(s.currency in CURRENCIES)) throw new ApplyError(`Gadaboo doesn't know the currency ${s.currency}. Record it on the Expenses page.`);
     const ledger = await call<LedgerView>("GET", `/trips/${tripId}/expenses`);
     if (!ledger.people.some((p) => p.id === actor.id)) throw new ApplyError("Only someone on the trip's ledger can add an expense.");
     const created = await call<{ id: string }>("POST", `/trips/${tripId}/expenses`, {
@@ -641,7 +641,7 @@ export function createInbox(ctx: AppContext) {
       const target = matchStop(view, suggestion);
       const waiting =
         suggestion.kind === "expense" && msg.payerKnown === false
-          ? "Sent in the group chat, so Trippr can't tell who paid. Whoever paid can accept it here, and it's recorded as theirs."
+          ? "Sent in the group chat, so Gadaboo can't tell who paid. Whoever paid can accept it here, and it's recorded as theirs."
           : waitingNote(suggestion, target, cityName);
       const lookup = ctx.placeLookup && needsLookup(suggestion) && lookups < MAX_LOOKUPS_PER_MESSAGE;
       if (lookup) lookups++;
@@ -706,7 +706,7 @@ export function createInbox(ctx: AppContext) {
           note:
             ctx.inboxReader.name === "gemini"
               ? `Nothing to add was found in this message.${truncated}`
-              : "Trippr can only read links for now, and this message has none. Add it yourself in Activities, or discard it.",
+              : "Gadaboo can only read links for now, and this message has none. Add it yourself in Activities, or discard it.",
         }),
       );
     }

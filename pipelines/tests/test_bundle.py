@@ -17,7 +17,7 @@ from pathlib import Path
 import duckdb
 import pytest
 
-from trippr_data.bundle import (
+from gadaboo_data.bundle import (
     MANIFEST_FILE,
     PLACES_FILE,
     SOURCES_FILE,
@@ -27,7 +27,7 @@ from trippr_data.bundle import (
     read_places,
     verify_bundle,
 )
-from trippr_data.bundle_checks import (
+from gadaboo_data.bundle_checks import (
     BundleCheckContext,
     check_budget,
     check_coordinates,
@@ -37,14 +37,14 @@ from trippr_data.bundle_checks import (
     check_provenance,
     run_bundle_checks,
 )
-from trippr_data.bundle_enrichment import (
+from gadaboo_data.bundle_enrichment import (
     ENRICHMENT_FILE,
     ENRICHMENT_PARQUET_FILE,
     BundleEnrichment,
     check_enrichment,
     read_enrichment,
 )
-from trippr_data.bundle_stay import (
+from gadaboo_data.bundle_stay import (
     HOTELS_FILE,
     STAY_UNIT_FILE,
     BundleHotel,
@@ -52,15 +52,15 @@ from trippr_data.bundle_stay import (
     check_stay_bundle,
     read_jsonl_gz,
 )
-from trippr_data.checks import check
-from trippr_data.cities import load_cities, load_countries
-from trippr_data.curation import curate, load_curation_config
-from trippr_data.layout import bundle_dir
-from trippr_data.match import match
-from trippr_data.stay import checks as stay_checks
-from trippr_data.stay.config import load_stay_config
-from trippr_data.stay.layout import curated_stay_dir, stay_staging_dir
-from trippr_data.taxonomy import load_taxonomy
+from gadaboo_data.checks import check
+from gadaboo_data.cities import load_cities, load_countries
+from gadaboo_data.curation import curate, load_curation_config
+from gadaboo_data.layout import bundle_dir
+from gadaboo_data.match import match
+from gadaboo_data.stay import checks as stay_checks
+from gadaboo_data.stay.config import load_stay_config
+from gadaboo_data.stay.layout import curated_stay_dir, stay_staging_dir
+from gadaboo_data.taxonomy import load_taxonomy
 
 from .conftest import FIXTURE_DATE, FIXTURES
 from .enrichment_fixture import MODEL, write_fixture_enrichment, write_fixture_eval
@@ -280,7 +280,7 @@ def test_hotels_are_capped_per_area(staged_out, stay_out, tmp_path, registry, mo
     out = matched_copy(staged_out, tmp_path, registry)
     curate(out, FIXTURE_DATE, config=golden_config())
     with_stay_tables(out, stay_out, registry)
-    from trippr_data.bundle_stay import load_hotels
+    from gadaboo_data.bundle_stay import load_hotels
 
     everything, in_areas = load_hotels(out, FIXTURE_DATE, 1000)
     capped, total = load_hotels(out, FIXTURE_DATE, 1)

@@ -1,6 +1,6 @@
 "use client";
 
-import type { AuthToken, Me } from "@trippr/contracts";
+import type { AuthToken, Me } from "@gadaboo/contracts";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { api, ApiError, setTokenGetter, storage } from "./api";

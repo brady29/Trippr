@@ -21,7 +21,7 @@ from pathlib import Path
 
 log = logging.getLogger(__name__)
 
-USER_AGENT = "TrippRData/0.1 (open-data pipeline; one request at a time; obeys robots.txt)"
+USER_AGENT = "GadabooData/0.1 (open-data pipeline; one request at a time; obeys robots.txt)"
 RETRY_STATUS = {429, 500, 502, 503, 504}
 CHUNK = 1 << 20
 

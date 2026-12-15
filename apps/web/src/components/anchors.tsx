@@ -4,7 +4,7 @@
  * The route builder's view of anchors: dates that bookings fix. The rules
  * module decides (packages/rules/src/anchors.ts); these pieces show it.
  */
-import type { StopView } from "@trippr/contracts";
+import type { StopView } from "@gadaboo/contracts";
 import {
   allRefundable,
   bookingNames,
@@ -18,7 +18,7 @@ import {
   type NightsOption,
   type NightsPlan,
   type StopLock,
-} from "@trippr/rules";
+} from "@gadaboo/rules";
 import { useEffect, useRef, type ReactNode } from "react";
 import { useDialogFocus } from "@/lib/focus";
 import { LockIcon, UndoIcon, XIcon } from "./icons";

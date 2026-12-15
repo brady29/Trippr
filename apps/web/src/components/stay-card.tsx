@@ -1,7 +1,7 @@
 "use client";
 
-import type { AreaStay, HotelSuggestion, StayPart } from "@trippr/contracts";
-import { stayLinks } from "@trippr/rules";
+import type { AreaStay, HotelSuggestion, StayPart } from "@gadaboo/contracts";
+import { stayLinks } from "@gadaboo/rules";
 import { useState } from "react";
 import { useCreateHotel } from "@/lib/explorer";
 import { useAreaStay, useHotelSuggestions } from "@/lib/stay";

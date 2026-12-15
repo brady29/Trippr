@@ -8,7 +8,7 @@ type Section = { id: string; title: string; minutes?: string; body: ReactNode };
 
 const K = ({ children }: { children: ReactNode }) => <span className="rounded bg-paper-2 px-1.5 py-0.5 text-[13px] font-medium text-ink">{children}</span>;
 
-/** The first ten minutes with Trippr, in the order a new group does them. */
+/** The first ten minutes with Gadaboo, in the order a new group does them. */
 const SECTIONS: Section[] = [
   {
     id: "start",
@@ -44,10 +44,10 @@ const SECTIONS: Section[] = [
   },
   {
     id: "setup",
-    title: "Let Trippr set it up",
+    title: "Let Gadaboo set it up",
     body: (
       <>
-        <p>With <K>Let Trippr set it up</K> ticked, I read your answers and, in about a minute, put together:</p>
+        <p>With <K>Let Gadaboo set it up</K> ticked, I read your answers and, in about a minute, put together:</p>
         <ul className="list-disc space-y-1 pl-5">
           <li>a route with nights in each city, fitted to your dates, with every must-do on its day;</li>
           <li>neighbourhoods to stay in, chosen for what you&apos;re into;</li>
@@ -100,7 +100,7 @@ const SECTIONS: Section[] = [
     body: (
       <>
         <p>
-          <K>Trippr Taste</K> is a feed of ideas from the whole trip (pick a city at the top to see only its ideas): scroll through them and vote each one up or down with the arrows on the left, or press the star for <K>Must do</K>. Votes and short comments work everywhere an idea
+          <K>Gadaboo Taste</K> is a feed of ideas from the whole trip (pick a city at the top to see only its ideas): scroll through them and vote each one up or down with the arrows on the left, or press the star for <K>Must do</K>. Votes and short comments work everywhere an idea
           appears. <K>Explore</K> → <K>Activities</K> lists every idea with filters (<K>On the route</K> keeps it to the cities you&apos;re going to); tick
           one to plan it on a stop.
         </p>
@@ -148,7 +148,7 @@ const SECTIONS: Section[] = [
         <p>
           On the trip home, <K>More for this trip</K> has <K>To-dos</K> (passports, passes, who still has to do what), the <K>Itinerary</K> (day by day,
           with a calendar feed and a printable copy) and <K>Today</K> (tonight&apos;s hotel, today&apos;s tickets and plans). <K>Save for offline</K>, also
-          on the trip home, keeps the itinerary, bookings and expenses on your phone. In <K>Trippr agent</K> you can ask me anything about it, and I
+          on the trip home, keeps the itinerary, bookings and expenses on your phone. In <K>Gadaboo agent</K> you can ask me anything about it, and I
           search the web and Google Flights and can suggest changes for you to approve. <K>Day by day</K> on the route opens the same itinerary.
         </p>
         <p>
@@ -176,7 +176,7 @@ export default function GuidePage() {
       <main className="mx-auto max-w-3xl space-y-6 px-4 py-6 sm:px-6">
         <section className="rounded-2xl border border-line bg-card p-4 sm:p-5">
           <p className="text-[15px] leading-relaxed">
-            I&apos;m Trippr, a planner for group trips. You answer a few questions, I draft a route, and your group shapes it together: voting on
+            I&apos;m Gadaboo, a planner for group trips. You answer a few questions, I draft a route, and your group shapes it together: voting on
             ideas, moving nights around, booking, and keeping track of the money. This page takes about three minutes to read.
           </p>
           <nav aria-label="On this page" className="mt-3 flex flex-wrap gap-1.5">

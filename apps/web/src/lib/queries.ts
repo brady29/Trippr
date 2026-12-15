@@ -27,9 +27,9 @@ import type {
   TripDetail,
   TripListItem,
   ClimateResponse,
-} from "@trippr/contracts";
-import { ruleHome, ruleStops } from "@trippr/contracts";
-import { computeBudget, effectiveStopCosts, estimateRoute, runChecks } from "@trippr/rules";
+} from "@gadaboo/contracts";
+import { ruleHome, ruleStops } from "@gadaboo/contracts";
+import { computeBudget, effectiveStopCosts, estimateRoute, runChecks } from "@gadaboo/rules";
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient, type Query, type QueryClient } from "@tanstack/react-query";
 import { api, isConflict } from "./api";
 import { useToast } from "@/components/toast";

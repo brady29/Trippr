@@ -169,7 +169,7 @@ export interface ExplorerMigrationResult {
 }
 
 /**
- * Brings an existing Trippr graph up to the Trip Graph Explorer model.
+ * Brings an existing Gadaboo graph up to the Trip Graph Explorer model.
  * Reference data (hubs and hub links) is refreshed on every run; the
  * one-time steps (suggested areas, idea legs for stops without any, retiring
  * the old Pudong/Longyang Road city nodes) run once, behind a Migration

@@ -4,7 +4,7 @@
  * Applies db/schema/<dialect>.cypher. With --reset, deletes the whole graph
  * first (local development only).
  */
-import { applySchema, createGraphClient, dbConfigFromEnv } from "@trippr/api/db";
+import { applySchema, createGraphClient, dbConfigFromEnv } from "@gadaboo/api/db";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 

@@ -1,4 +1,4 @@
-"""Commands: enrich, enrich-status and eval-enrich (registered on the main CLI by trippr_data.cli)."""
+"""Commands: enrich, enrich-status and eval-enrich (registered on the main CLI by gadaboo_data.cli)."""
 
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ from .settings import (
     resolve_model,
 )
 
-log = logging.getLogger("trippr_data.enrich")
+log = logging.getLogger("gadaboo_data.enrich")
 
 EXIT_REFUSED = 3  # over the cap, or spending without --yes
 EXIT_NO_KEY = 4

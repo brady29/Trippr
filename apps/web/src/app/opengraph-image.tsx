@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Trippr: plan the big trip together";
+export const alt = "Gadaboo: plan the big trip together";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -15,7 +15,7 @@ const code = { display: "flex", fontSize: 64, fontWeight: 700, color: NAVY, lett
 /** Fixed bars for the stub's barcode, drawn, never scanned. */
 const BARS = [6, 2, 2, 4, 2, 6, 4, 2, 2, 2, 6, 2, 4, 4, 2, 2, 6, 2, 2, 4, 2, 2, 4, 6, 2, 2, 2, 4, 2, 6];
 
-/** The picture a chat app shows beside a Trippr link: a boarding pass from home to anywhere, and what Trippr is for. */
+/** The picture a chat app shows beside a Gadaboo link: a boarding pass from home to anywhere, and what Gadaboo is for. */
 export default function OpengraphImage() {
   return new ImageResponse(
     (
@@ -25,7 +25,7 @@ export default function OpengraphImage() {
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: NAVY, color: "#ffffff", padding: "26px 48px" }}>
               <div style={{ display: "flex", alignItems: "center", fontSize: 36, fontWeight: 700 }}>
                 <div style={{ display: "flex", width: 44, height: 44, borderRadius: 12, background: ORANGE, marginRight: 16 }} />
-                Trippr
+                Gadaboo
               </div>
               <div style={{ display: "flex", fontSize: 22, letterSpacing: 6, color: "#b4bdd4" }}>BOARDING PASS</div>
             </div>

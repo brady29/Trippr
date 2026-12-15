@@ -1,4 +1,4 @@
-import { climateQuery, type ClimateResponse } from "@trippr/contracts";
+import { climateQuery, type ClimateResponse } from "@gadaboo/contracts";
 import type { FastifyInstance } from "fastify";
 import type { AppContext } from "../app";
 import { CLIMATE_SOURCE } from "../services/climate/service";

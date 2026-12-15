@@ -1,5 +1,5 @@
-import type { RouteView } from "@trippr/contracts";
-import { buildItinerary } from "@trippr/rules";
+import type { RouteView } from "@gadaboo/contracts";
+import { buildItinerary } from "@gadaboo/rules";
 import { describe, expect, it } from "vitest";
 import { icsEscape, icsFold, itineraryToIcs, routeToIcs, type ItineraryIcsOptions } from "../src/services/export";
 
@@ -78,7 +78,7 @@ const STAMP = new Date("2026-11-19T12:00:00Z");
 const refs = new Map([["lg_2", { bookingRef: "ABC123", seat: "12A" }]]);
 
 function render(options: Partial<ItineraryIcsOptions> = {}, view = sampleView()) {
-  return itineraryToIcs(view, buildItinerary(view.stops), { webUrl: "https://trippr.example/", stamp: STAMP, ...options });
+  return itineraryToIcs(view, buildItinerary(view.stops), { webUrl: "https://gadaboo.example/", stamp: STAMP, ...options });
 }
 
 /** Undo line folding so assertions don't depend on where a line was cut. */
@@ -140,17 +140,17 @@ describe("itineraryToIcs", () => {
     expect(event(render({}, view), "act-st_ty-ac_sky@trippr")).toContain("DTEND:20270519T103000Z");
   });
 
-  it("links every event back to Trippr and activities to Google Maps", () => {
+  it("links every event back to Gadaboo and activities to Google Maps", () => {
     const ics = render({ places: new Map([["ac_sky", { address: "2-24-12 Shibuya, Tokyo", website: "https://www.shibuya-scramble-square.com/sky/" }]]) });
     const sky = event(ics, "act-st_ty-ac_sky@trippr");
     const description = sky.find((l) => l.startsWith("DESCRIPTION:"))!;
     expect(description).toContain("Google Maps: https://www.google.com/maps/search/?api=1&query=");
     expect(description).toContain("Website: https://www.shibuya-scramble-square.com/sky/");
-    expect(description).toContain("Open in Trippr: https://trippr.example/trips/trip_1/itinerary");
-    expect(sky).toContain("URL:https://trippr.example/trips/trip_1/itinerary");
+    expect(description).toContain("Open in Gadaboo: https://gadaboo.example/trips/trip_1/itinerary");
+    expect(sky).toContain("URL:https://gadaboo.example/trips/trip_1/itinerary");
     expect(sky).toContain("LOCATION:2-24-12 Shibuya\\, Tokyo");
     for (const uid of ["leg-lg_1@trippr", "stay-st_bj@trippr", "act-st_ty-ac_market@trippr"]) {
-      expect(event(ics, uid)).toContain("URL:https://trippr.example/trips/trip_1/itinerary");
+      expect(event(ics, uid)).toContain("URL:https://gadaboo.example/trips/trip_1/itinerary");
     }
   });
 
@@ -207,7 +207,7 @@ describe("ICS helpers", () => {
 
   it("keeps the route download unchanged in shape", () => {
     const ics = routeToIcs(sampleView(), STAMP);
-    expect(ics).toContain("PRODID:-//Trippr//Trip Graph//EN\r\n");
+    expect(ics).toContain("PRODID:-//Gadaboo//Trip Graph//EN\r\n");
     expect(ics).toContain("UID:st_bj@trippr\r\nDTSTAMP:20261119T120000Z\r\nDTSTART;VALUE=DATE:20270515\r\n");
   });
 });

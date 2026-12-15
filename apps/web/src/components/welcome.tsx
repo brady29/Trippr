@@ -178,15 +178,15 @@ export function stampSpots(n: number): Spot[] {
   return Array.from({ length: n }, (_, k) => ({ x: n > 1 ? (k * (100 - w)) / (n - 1) : 0, y: k % 2 ? 14 : 2, w, tilt: k % 2 ? 4 : -5 }));
 }
 
-/** What Trippr does, told two legs at a time while the route draws behind it. */
+/** What Gadaboo does, told two legs at a time while the route draws behind it. */
 const FEATURES = [
   {
     title: "Vote on ideas",
-    body: "Trippr gathers photos and clips of every place. Everyone votes them up or down, and Trippr takes your taste into account, so the places the whole group loves rise to the top.",
+    body: "Gadaboo gathers photos and clips of every place. Everyone votes them up or down, and Gadaboo takes your taste into account, so the places the whole group loves rise to the top.",
   },
   {
     title: "Every route on one map",
-    body: "Draft a few routes and compare them side by side. Trippr checks each one for visa days and fixed dates before anyone books.",
+    body: "Draft a few routes and compare them side by side. Gadaboo checks each one for visa days and fixed dates before anyone books.",
   },
   {
     title: "Split the costs",
@@ -369,7 +369,7 @@ function Tab() {
 /**
  * The welcome page for someone signed out, set like a passport opened on a seat-back map: a navy globe pinned behind
  * the page. It turns by itself behind the pitch and the sign-in pass; scrolling dives onto Tokyo and flies a sample
- * trip west round the world to Mexico City, the camera riding the plane, while four cards say what Trippr does and
+ * trip west round the world to Mexico City, the camera riding the plane, while four cards say what Gadaboo does and
  * each card is stamped with the passport stamps of the countries its flights land in. At the end the camera pulls back
  * and the globe turns to show the whole loop.
  */
@@ -381,7 +381,7 @@ export function Welcome({ children }: { children: ReactNode }) {
     <main className="pb-16">
       {/* The stamps wait above the page from the first paint (see the stylesheet); without a script they are simply
           there. */}
-      <section ref={g.stage} className="relative bg-[#18223f] text-[#b4bdd4]" aria-label="Trippr" data-armed="">
+      <section ref={g.stage} className="relative bg-[#18223f] text-[#b4bdd4]" aria-label="Gadaboo" data-armed="">
         <noscript>
           <style>{"[data-armed] [data-stamp-card] .stamp-ink { opacity: 0.92 !important; transform: none !important; }"}</style>
         </noscript>
@@ -452,7 +452,7 @@ export function Welcome({ children }: { children: ReactNode }) {
                 .
               </h1>
               <p className="max-w-md text-[15px] leading-relaxed text-[#d3d8e6] [text-shadow:0_1px_12px_rgb(21_29_54)]">
-                Tell Trippr where the group wants to go and when, and it drafts a route for everyone. Trippr takes your taste into account: everyone votes on ideas, and it keeps an eye on visa days, fixed-date events, bookings and the budget.
+                Tell Gadaboo where the group wants to go and when, and it drafts a route for everyone. Gadaboo takes your taste into account: everyone votes on ideas, and it keeps an eye on visa days, fixed-date events, bookings and the budget.
               </p>
               {/* The sign-in card straight after the pitch, at every width, so signing in is on the first screen. */}
               <div id="sign-in" className="max-w-md scroll-mt-6" data-testid="welcome-sign-in">
@@ -469,7 +469,7 @@ export function Welcome({ children }: { children: ReactNode }) {
 
           <section aria-labelledby="welcome-features">
             <h2 id="welcome-features" className="sr-only">
-              What Trippr does
+              What Gadaboo does
             </h2>
             {FEATURES.map((f, i) => {
               // Two legs to a card; the last card has the last leg to itself.
@@ -548,7 +548,7 @@ export function Welcome({ children }: { children: ReactNode }) {
                   Start planning
                 </a>
                 <Link href="/guide" className="font-medium text-[#8cb8ff] underline-offset-4 hover:underline">
-                  How Trippr works
+                  How Gadaboo works
                 </Link>
               </div>
             </div>
@@ -558,7 +558,7 @@ export function Welcome({ children }: { children: ReactNode }) {
 
       <footer className="mx-auto mt-12 flex max-w-6xl flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-line px-4 pt-6 text-sm text-ink-soft sm:px-6">
         <Link href="/guide" className="font-medium text-sky underline-offset-4 hover:underline">
-          How Trippr works
+          How Gadaboo works
         </Link>
         <span aria-hidden className="text-ink-faint">
           ·

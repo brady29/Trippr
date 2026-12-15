@@ -3,17 +3,17 @@ import { listenMessages, pauseMessages, playMessages, playerSrc, readClipState, 
 
 describe("talking to a clip's player", () => {
   it("tells YouTube the page's origin, once, and leaves other players' addresses alone", () => {
-    expect(playerSrc("youtube", "https://www.youtube-nocookie.com/embed/abc?autoplay=1&mute=1", "https://trippr.example")).toBe(
-      "https://www.youtube-nocookie.com/embed/abc?autoplay=1&mute=1&origin=https%3A%2F%2Ftrippr.example",
+    expect(playerSrc("youtube", "https://www.youtube-nocookie.com/embed/abc?autoplay=1&mute=1", "https://gadaboo.example")).toBe(
+      "https://www.youtube-nocookie.com/embed/abc?autoplay=1&mute=1&origin=https%3A%2F%2Fgadaboo.example",
     );
-    expect(playerSrc("youtube", "https://www.youtube-nocookie.com/embed/abc", "https://trippr.example")).toBe("https://www.youtube-nocookie.com/embed/abc?origin=https%3A%2F%2Ftrippr.example");
+    expect(playerSrc("youtube", "https://www.youtube-nocookie.com/embed/abc", "https://gadaboo.example")).toBe("https://www.youtube-nocookie.com/embed/abc?origin=https%3A%2F%2Fgadaboo.example");
     const withOrigin = "https://www.youtube-nocookie.com/embed/abc?autoplay=1&origin=https%3A%2F%2Fa.example";
-    expect(playerSrc("youtube", withOrigin, "https://trippr.example")).toBe(withOrigin);
-    expect(playerSrc("tiktok", "https://www.tiktok.com/player/v1/1?autoplay=1", "https://trippr.example")).toBe("https://www.tiktok.com/player/v1/1?autoplay=1");
+    expect(playerSrc("youtube", withOrigin, "https://gadaboo.example")).toBe(withOrigin);
+    expect(playerSrc("tiktok", "https://www.tiktok.com/player/v1/1?autoplay=1", "https://gadaboo.example")).toBe("https://www.tiktok.com/player/v1/1?autoplay=1");
   });
 
   it("asks each player to play muted, in its own words", () => {
-    expect(listenMessages("youtube").map((m) => JSON.parse(m as string))).toEqual([{ event: "listening", id: "trippr", channel: "widget" }]);
+    expect(listenMessages("youtube").map((m) => JSON.parse(m as string))).toEqual([{ event: "listening", id: "gadaboo", channel: "widget" }]);
     expect(playMessages("youtube").map((m) => JSON.parse(m as string).func)).toEqual(["mute", "playVideo"]);
     expect(playMessages("tiktok")).toEqual([
       { type: "mute", "x-tiktok-player": true },

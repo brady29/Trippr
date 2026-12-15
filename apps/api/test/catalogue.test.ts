@@ -1,4 +1,4 @@
-import type { ActivityFacets, ActivityPage, DataSourcesResponse, LibraryActivity, RouteView, StopLibrary } from "@trippr/contracts";
+import type { ActivityFacets, ActivityPage, DataSourcesResponse, LibraryActivity, RouteView, StopLibrary } from "@gadaboo/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { localStore } from "../src/services/catalogue/bundle";
 import { runLoadJob } from "../src/services/catalogue/job";

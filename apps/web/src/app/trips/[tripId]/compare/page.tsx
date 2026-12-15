@@ -1,7 +1,7 @@
 "use client";
 
-import type { CompareResult } from "@trippr/contracts";
-import { ESTIMATE_CATEGORIES, ESTIMATE_LABEL, shortDate } from "@trippr/rules";
+import type { CompareResult } from "@gadaboo/contracts";
+import { ESTIMATE_CATEGORIES, ESTIMATE_LABEL, shortDate } from "@gadaboo/rules";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";

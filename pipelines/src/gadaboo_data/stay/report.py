@@ -46,7 +46,7 @@ def stay_section(out: Path, date: str, registry: Registry, *, level: str = "##")
     if summary:
         cov = summary["coverage"]
         lines += [
-            f"Inside Airbnb has data for {len(cov['inside_airbnb_cities'])} of Trippr's {cov['trippr_cities']} cities "
+            f"Inside Airbnb has data for {len(cov['inside_airbnb_cities'])} of Gadaboo's {cov['trippr_cities']} cities "
             f"({', '.join(cov['inside_airbnb_cities'])}); the other {cov['no_inside_airbnb']} cities have no market layer. "
             f"{summary['scored_units']:,} of {sum(summary['units'].values()):,} units have a stay score "
             f"(units: {', '.join(f'{k} {n:,}' for k, n in summary['units'].items())}). "
@@ -119,7 +119,7 @@ def stay_section(out: Path, date: str, registry: Registry, *, level: str = "##")
         lines += [
             "",
             f"{hotel['hotels']:,} hotels after merging {m['records']:,} source records ({hotel['multi_source']:,} found in more than one source; "
-            f"{m['accepted_pairs']:,} merged pairs). {hotel['with_area']:,} fall in a Trippr Area, {hotel['with_stars']:,} have a star rating, "
+            f"{m['accepted_pairs']:,} merged pairs). {hotel['with_area']:,} fall in a Gadaboo Area, {hotel['with_stars']:,} have a star rating, "
             f"{hotel['with_website']:,} have a website. Kinds: {', '.join(f'{k} {n:,}' for k, n in hotel['by_kind'].items())}.",
             "",
         ]

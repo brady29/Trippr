@@ -1,6 +1,6 @@
 "use client";
 
-import type { CheckLevel } from "@trippr/rules";
+import type { CheckLevel } from "@gadaboo/rules";
 import Link from "next/link";
 import {
   forwardRef,

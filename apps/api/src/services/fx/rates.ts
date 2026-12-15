@@ -1,4 +1,4 @@
-import { CURRENCIES } from "@trippr/rules";
+import { CURRENCIES } from "@gadaboo/rules";
 
 /**
  * Exchange rates for expenses: the Bank of Canada's latest daily averages

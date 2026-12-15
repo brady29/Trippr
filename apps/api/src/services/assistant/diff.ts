@@ -1,5 +1,5 @@
-import type { ActivityRef, AssistantChange, AssistantDiff, AssistantDiffRow, Hub, Leg, RouteView } from "@trippr/contracts";
-import { computeSchedule, shortDate } from "@trippr/rules";
+import type { ActivityRef, AssistantChange, AssistantDiff, AssistantDiffRow, Hub, Leg, RouteView } from "@gadaboo/contracts";
+import { computeSchedule, shortDate } from "@gadaboo/rules";
 import { MODE_LABEL } from "./proposals";
 
 /**

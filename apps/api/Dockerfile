@@ -8,14 +8,14 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
 COPY apps/api/package.json apps/api/
 COPY packages/rules/package.json packages/rules/
 COPY packages/contracts/package.json packages/contracts/
-RUN pnpm install --frozen-lockfile --filter "@trippr/api..."
+RUN pnpm install --frozen-lockfile --filter "@gadaboo/api..."
 COPY packages packages
 COPY apps/api apps/api
-RUN pnpm --filter @trippr/api build \
- && pnpm --filter @trippr/api deploy --prod /out
+RUN pnpm --filter @gadaboo/api build \
+ && pnpm --filter @gadaboo/api deploy --prod /out
 
 FROM node:22-slim
-# Chromium for the Trippr agent's Google Flights search (about 300 MB of image). --build-arg WITH_CHROMIUM=0
+# Chromium for the Gadaboo agent's Google Flights search (about 300 MB of image). --build-arg WITH_CHROMIUM=0
 # leaves it out; the agent then shares the Google Flights link without reading fares.
 # Cloud Run runs the API with 1 GiB (deploy.yml) so Node and one Chromium page fit together.
 ARG WITH_CHROMIUM=1

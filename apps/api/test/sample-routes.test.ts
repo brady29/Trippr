@@ -11,7 +11,7 @@ let dir: string;
 
 /** A copy of seed/ with one extra sample route, as if it were added after the trip went live. */
 function seedDirWithNewRoute() {
-  const d = mkdtempSync(join(tmpdir(), "trippr-seed-"));
+  const d = mkdtempSync(join(tmpdir(), "gadaboo-seed-"));
   cpSync(SEED_DIR, d, { recursive: true });
   const trip = JSON.parse(readFileSync(join(d, "trip.json"), "utf8"));
   trip.routes = [...trip.routes, "late-sample-route.json"];

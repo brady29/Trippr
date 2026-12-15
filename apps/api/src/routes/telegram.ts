@@ -1,5 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
-import type { TelegramStatus } from "@trippr/contracts";
+import type { TelegramStatus } from "@gadaboo/contracts";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";

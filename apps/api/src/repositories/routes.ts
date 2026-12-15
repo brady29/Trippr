@@ -10,8 +10,8 @@ import type {
   StopActivity,
   StopStay,
   TripRef,
-} from "@trippr/contracts";
-import type { ArriveMode as ArriveModeName, VisaRule, When } from "@trippr/rules";
+} from "@gadaboo/contracts";
+import type { ArriveMode as ArriveModeName, VisaRule, When } from "@gadaboo/rules";
 import { activityFields, type ActivityNode } from "./activities";
 import type { GraphClient } from "../db/graph";
 import { newId, nowIso } from "../ids";

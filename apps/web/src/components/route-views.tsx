@@ -1,7 +1,7 @@
 "use client";
 
-import type { RouteView, StopView, TravelMatrixResult } from "@trippr/contracts";
-import { bestOrder, bestOrderByTime, editImpact, formatDuration, travelTimes, type RuleLeg, type RuleStop } from "@trippr/rules";
+import type { RouteView, StopView, TravelMatrixResult } from "@gadaboo/contracts";
+import { bestOrder, bestOrderByTime, editImpact, formatDuration, travelTimes, type RuleLeg, type RuleStop } from "@gadaboo/rules";
 import { api } from "@/lib/api";
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";

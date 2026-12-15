@@ -1,7 +1,7 @@
 "use client";
 
-import type { FlightPriceHistory, TripFlightPrices } from "@trippr/contracts";
-import { nearbyDayText, shortDate } from "@trippr/rules";
+import type { FlightPriceHistory, TripFlightPrices } from "@gadaboo/contracts";
+import { nearbyDayText, shortDate } from "@gadaboo/rules";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "./api";
 import { useAuth } from "./auth";

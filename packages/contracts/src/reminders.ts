@@ -1,4 +1,4 @@
-import type { Reminder } from "@trippr/rules";
+import type { Reminder } from "@gadaboo/rules";
 import { z } from "zod";
 
 export const reminderSettingsBody = z

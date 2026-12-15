@@ -1,6 +1,6 @@
 "use client";
 
-import type { GraphJSON, GraphNodeType } from "@trippr/contracts";
+import type { GraphJSON, GraphNodeType } from "@gadaboo/contracts";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { XIcon } from "@/components/icons";

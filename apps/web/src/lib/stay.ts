@@ -1,6 +1,6 @@
 "use client";
 
-import type { AreaStay, HotelSuggestionsResponse, StayCellsResponse } from "@trippr/contracts";
+import type { AreaStay, HotelSuggestionsResponse, StayCellsResponse } from "@gadaboo/contracts";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { api } from "./api";
 import { useAuth } from "./auth";

@@ -15,7 +15,7 @@ const when = (at: number) => new Date(at).toLocaleString("en-CA", { dateStyle: "
 /**
  * Save the trip on this device: each important page is opened once in the
  * background, so the page and everything it shows open later without a
- * connection (on a plane, on a train, or where Trippr can't be reached).
+ * connection (on a plane, on a train, or where Gadaboo can't be reached).
  */
 export function SaveOffline({ tripId, currentRouteId }: { tripId: string; currentRouteId: string | null }) {
   const online = useOnline();
@@ -52,7 +52,7 @@ export function SaveOffline({ tripId, currentRouteId }: { tripId: string; curren
           {savedAt ? "Save again" : "Save for offline"}
         </Button>
         {!supported ? <p className="text-xs text-ink-faint">This browser can&apos;t keep pages offline.</p> : null}
-        <p className="text-xs text-ink-faint">On a phone, add Trippr to the home screen to open it like an app.</p>
+        <p className="text-xs text-ink-faint">On a phone, add Gadaboo to the home screen to open it like an app.</p>
       </div>
     </Panel>
   );

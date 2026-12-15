@@ -1,7 +1,7 @@
 "use client";
 
-import type { SetupStep, TripSetupResult } from "@trippr/contracts";
-import { shortDate } from "@trippr/rules";
+import type { SetupStep, TripSetupResult } from "@gadaboo/contracts";
+import { shortDate } from "@gadaboo/rules";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams } from "next/navigation";

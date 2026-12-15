@@ -28,7 +28,7 @@ const mono = localFont({
   display: "swap",
 });
 
-const DESCRIPTION = "Plan the big trip together. Trippr drafts a route for your group, checks it for visa days and fixed dates, and keeps ideas, bookings and the budget in one place.";
+const DESCRIPTION = "Plan the big trip together. Gadaboo drafts a route for your group, checks it for visa days and fixed dates, and keeps ideas, bookings and the budget in one place.";
 /** Where the site lives, so a link pasted into the group chat gets its preview. Vercel names its own production address. */
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
 
@@ -37,12 +37,12 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRO
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   description: DESCRIPTION,
-  applicationName: "Trippr",
+  applicationName: "Gadaboo",
   icons: { icon: "/icons/icon.svg", apple: "/icons/apple-touch-icon.png" },
-  appleWebApp: { capable: true, title: "Trippr", statusBarStyle: "black-translucent" },
+  appleWebApp: { capable: true, title: "Gadaboo", statusBarStyle: "black-translucent" },
   // Invite links get pasted into group chats: say what the link is.
-  openGraph: { type: "website", siteName: "Trippr", title: "Trippr: plan the big trip together", description: DESCRIPTION },
-  twitter: { card: "summary_large_image", title: "Trippr: plan the big trip together", description: DESCRIPTION },
+  openGraph: { type: "website", siteName: "Gadaboo", title: "Gadaboo: plan the big trip together", description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: "Gadaboo: plan the big trip together", description: DESCRIPTION },
 };
 
 export const viewport: Viewport = {
@@ -60,7 +60,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     // data-theme is set before paint by the boot script, so React must not warn about it.
     <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        <title>Trippr</title>
+        <title>Gadaboo</title>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
       </head>
       <body className="min-h-dvh antialiased">

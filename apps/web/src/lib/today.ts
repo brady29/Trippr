@@ -1,5 +1,5 @@
-import type { Leg, RouteView, StopStay, StopView } from "@trippr/contracts";
-import { addDays, daysBetween, type Itinerary, type ItineraryDay, type ItineraryItem } from "@trippr/rules";
+import type { Leg, RouteView, StopStay, StopView } from "@gadaboo/contracts";
+import { addDays, daysBetween, type Itinerary, type ItineraryDay, type ItineraryItem } from "@gadaboo/rules";
 
 /**
  * "Today" on the road: one day of the current route as the group lives it.

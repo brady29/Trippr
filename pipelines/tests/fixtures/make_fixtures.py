@@ -15,8 +15,8 @@ from pathlib import Path
 
 import duckdb
 
-from trippr_data.extract.common import sha256_file
-from trippr_data.layout import write_json
+from gadaboo_data.extract.common import sha256_file
+from gadaboo_data.layout import write_json
 
 HERE = Path(__file__).resolve().parent
 FIXTURE_DATE = "2026-11-18"

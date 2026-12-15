@@ -1,5 +1,5 @@
 /** A leg's local departure and arrival times, which carry their own UTC offset. */
-import { tzOffsetMinutes } from "@trippr/rules";
+import { tzOffsetMinutes } from "@gadaboo/rules";
 
 /** Minutes east of UTC as "+09:00" or "-03:30". */
 export function formatOffset(minutes: number): string {

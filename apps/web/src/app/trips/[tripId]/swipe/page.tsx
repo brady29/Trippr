@@ -1,7 +1,7 @@
 "use client";
 
-import { hasRole, type ActivityPage, type LibraryActivity, type MediaItem, type RouteView } from "@trippr/contracts";
-import { isFixedDate, shortDate, whenLabel } from "@trippr/rules";
+import { hasRole, type ActivityPage, type LibraryActivity, type MediaItem, type RouteView } from "@gadaboo/contracts";
+import { isFixedDate, shortDate, whenLabel } from "@gadaboo/rules";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MutableRefObject, type PointerEvent as ReactPointerEvent } from "react";
@@ -627,9 +627,9 @@ function Feed({ tripId, route }: { tripId: string; route: RouteView | undefined 
   // Over everything else on the page, the menu included: a full-screen view like a reels player.
   return createPortal(
     <div className="fixed inset-0 z-50 h-dvh select-none overflow-hidden overscroll-none bg-black text-white" data-testid="taste-screen">
-      <h1 className="sr-only">Trippr Taste</h1>
+      <h1 className="sr-only">Gadaboo Taste</h1>
       {/* The whole screen on a phone; a tall column in the middle of a wide one. */}
-      <main aria-label="Trippr Taste" className="relative mx-auto h-full w-full overflow-hidden sm:my-3 sm:h-[calc(100%-1.5rem)] sm:max-w-[30rem] sm:rounded-2xl">
+      <main aria-label="Gadaboo Taste" className="relative mx-auto h-full w-full overflow-hidden sm:my-3 sm:h-[calc(100%-1.5rem)] sm:max-w-[30rem] sm:rounded-2xl">
         <div
           ref={feedRef}
           onScroll={onScroll}
@@ -698,7 +698,7 @@ function Feed({ tripId, route }: { tripId: string; route: RouteView | undefined 
 
         {/* Laid over the top of the feed: the way out, the destination filter, and the group's taste. */}
         <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center gap-2 bg-gradient-to-b from-black/70 to-transparent px-2 pb-5 pt-[max(0.5rem,env(safe-area-inset-top))]">
-          <Link href={`/trips/${tripId}`} aria-label="Close Trippr Taste" className={`${ROUND_DARK} h-9 w-9`} data-testid="taste-close">
+          <Link href={`/trips/${tripId}`} aria-label="Close Gadaboo Taste" className={`${ROUND_DARK} h-9 w-9`} data-testid="taste-close">
             <XIcon className="h-5 w-5" />
           </Link>
           {cities.length > 1 ? (
@@ -738,7 +738,7 @@ function Feed({ tripId, route }: { tripId: string; route: RouteView | undefined 
 
 function TasteScreen({ tripId }: { tripId: string }) {
   const trip = useTrip(tripId);
-  usePageTitle("Trippr Taste", trip.data?.trip.name);
+  usePageTitle("Gadaboo Taste", trip.data?.trip.name);
   const routeId = trip.data?.routes.find((r) => r.isCurrent)?.id ?? trip.data?.routes[0]?.id ?? "";
   const route = useRoute(routeId);
   if (trip.error) {

@@ -3,8 +3,8 @@
 import type React from "react";
 import { countryTone } from "@/lib/country-tone";
 
-import type { StopView } from "@trippr/contracts";
-import { ARRIVE_MODES, dayDate, isFixedDate, stayClimateChip, stayClimateText, whenLabel, type AnchorState, type ArriveMode, type Pace, type StayClimate, type StopLock } from "@trippr/rules";
+import type { StopView } from "@gadaboo/contracts";
+import { ARRIVE_MODES, dayDate, isFixedDate, stayClimateChip, stayClimateText, whenLabel, type AnchorState, type ArriveMode, type Pace, type StayClimate, type StopLock } from "@gadaboo/rules";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { useEffect, useState } from "react";
@@ -195,7 +195,7 @@ export function StopCard({
   count: number;
   canEdit: boolean;
   libraryCount?: number;
-  /** Ideas in this city the group said yes to in Trippr Taste and hasn't planned here: suggested, one tap to plan. */
+  /** Ideas in this city the group said yes to in Gadaboo Taste and hasn't planned here: suggested, one tap to plan. */
   liked?: { top: LikedIdea[]; more: number };
   /** What the stop's dates are usually like there, from the city's monthly averages. */
   climate?: StayClimate | null;

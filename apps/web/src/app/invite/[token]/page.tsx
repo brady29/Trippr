@@ -1,7 +1,7 @@
 "use client";
 
-import { hasRole, type InvitePreview, type Role } from "@trippr/contracts";
-import { shortDate } from "@trippr/rules";
+import { hasRole, type InvitePreview, type Role } from "@gadaboo/contracts";
+import { shortDate } from "@gadaboo/rules";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -87,7 +87,7 @@ export default function InvitePage() {
               </p>
               {/* For a friend who has never seen the app: what they are being invited to. */}
               <p className="text-xs text-ink-faint">
-                I&apos;m Trippr. I help the group plan this trip together: the route, ideas to vote on, bookings and what it all costs.
+                I&apos;m Gadaboo. I help the group plan this trip together: the route, ideas to vote on, bookings and what it all costs.
               </p>
             </div>
             <div className="flex flex-col items-center justify-center border-l-2 border-dashed border-line px-4 text-center">

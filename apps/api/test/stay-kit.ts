@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
-import type { BundleHotel, BundleManifest, BundlePlace, BundleSourceInfo, BundleStay, BundleStayUnit } from "@trippr/contracts";
+import type { BundleHotel, BundleManifest, BundlePlace, BundleSourceInfo, BundleStay, BundleStayUnit } from "@gadaboo/contracts";
 import { place, SOURCES, writeBundle } from "./bundle-kit";
 
 /** Test bundles with stay tables, written the way the pipeline does (gzip JSON Lines, checksums in the manifest). */

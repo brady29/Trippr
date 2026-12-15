@@ -1,5 +1,5 @@
-import type { RemindersView, RouteView } from "@trippr/contracts";
-import { addDays } from "@trippr/rules";
+import type { RemindersView, RouteView } from "@gadaboo/contracts";
+import { addDays } from "@gadaboo/rules";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createRepositories } from "../src/repositories";
 import { createFlightPrices } from "../src/services/flights/service";
@@ -29,7 +29,7 @@ beforeAll(async () => {
     sendMessage: async (chatId: string, text: string) => void sentTelegram.push({ chatId, text }),
   } as unknown as TelegramApi;
   const mailer: Mailer = { send: async (m) => void sentEmail.push(m) };
-  deps = { repos, flights: createFlightPrices({ config: h.config, repos }), telegram, mailer, publicWebUrl: "https://trippr.example" };
+  deps = { repos, flights: createFlightPrices({ config: h.config, repos }), telegram, mailer, publicWebUrl: "https://gadaboo.example" };
 });
 
 afterAll(async () => {
@@ -54,7 +54,7 @@ describe("daily reminders", () => {
     expect(sentTelegram[0]!.chatId).toBe("-1001");
     expect(sentTelegram[0]!.text).toContain("30 days to go");
     expect(sentTelegram[0]!.text).toContain("Still to book");
-    expect(sentTelegram[0]!.text).toContain(`https://trippr.example/trips/${TRIP}`);
+    expect(sentTelegram[0]!.text).toContain(`https://gadaboo.example/trips/${TRIP}`);
     expect(sentEmail[0]).toMatchObject({ to: "rem@example.test" });
     expect(sentEmail[0]!.subject).toMatch(/30 days to go/);
 

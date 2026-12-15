@@ -1,5 +1,5 @@
-import type { FlightPriceHistory, RouteView, TripFlightPrices } from "@trippr/contracts";
-import { addDays, daysBetween } from "@trippr/rules";
+import type { FlightPriceHistory, RouteView, TripFlightPrices } from "@gadaboo/contracts";
+import { addDays, daysBetween } from "@gadaboo/rules";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createRepositories } from "../src/repositories";
 import { createDemoProvider } from "../src/services/flights/demo";

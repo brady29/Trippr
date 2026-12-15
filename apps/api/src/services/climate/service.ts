@@ -1,4 +1,4 @@
-import { monthlyNormals, type ClimateMonth, type DailyWeather } from "@trippr/rules";
+import { monthlyNormals, type ClimateMonth, type DailyWeather } from "@gadaboo/rules";
 import type { Repositories } from "../../repositories";
 
 /**

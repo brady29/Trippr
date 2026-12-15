@@ -1,4 +1,4 @@
-import type { MediaCoverage, MediaResponse } from "@trippr/contracts";
+import type { MediaCoverage, MediaResponse } from "@gadaboo/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { parseCommonsPages, parseWikidataFiles, toMediaItem } from "../src/services/media/commons";
 import { lookUpMedia, mediaKey, ttlDaysFor } from "../src/services/media/service";

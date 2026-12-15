@@ -1,5 +1,5 @@
-import type { Leg, Role, RouteSummary, RouteView, StopStay, StopView } from "@trippr/contracts";
-import { computeBudget, effectiveStopCosts, estimateRoute, perPersonNightly, runChecks, type RuleLeg, type RuleStop } from "@trippr/rules";
+import type { Leg, Role, RouteSummary, RouteView, StopStay, StopView } from "@gadaboo/contracts";
+import { computeBudget, effectiveStopCosts, estimateRoute, perPersonNightly, runChecks, type RuleLeg, type RuleStop } from "@gadaboo/rules";
 import type { StoredRoute, StoredStop } from "../repositories";
 import type { StoredLeg, StoredStay } from "../repositories/routes";
 
