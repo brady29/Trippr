@@ -111,6 +111,15 @@ export function tripsRepository(db: GraphClient) {
       });
     },
 
+    /**
+     * Deletes the trip and everything in it: routes, stops and tickets, its library, expenses, to-dos, inbox,
+     * invites, chats and feeds. One statement that locks what it deletes first, so it is all or nothing even while trip
+     * setup or a friend is writing to the trip.
+     */
+    async remove(tripId: string) {
+      await db.query(q("trips/delete"), { tripId, now: nowIso() });
+    },
+
     /** The people on the trip. The demo account can open the demo trip but is a visitor, never one of the group. */
     members: async (tripId: string) => (await db.query<Member>(q("trips/members"), { tripId }, read)).filter((m) => m.id !== DEMO_USER_ID),
 

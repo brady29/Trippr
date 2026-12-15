@@ -577,8 +577,8 @@ function SetupCard({ tripId, isOwner }: { tripId: string; isOwner: boolean }) {
 }
 
 /**
- * Putting a trip away, and bringing it back. There is no deleting a trip: tickets, hotels and what everyone owes
- * live in it. Archiving takes it off everyone's list of trips (and stops its reminders) with nothing lost.
+ * Putting a trip away, and bringing it back. Archiving takes it off everyone's list of trips (and stops its
+ * reminders) with nothing lost; deleting it for good is on My trips, behind a question.
  */
 function useArchive(trip: TripDetail) {
   const qc = useQueryClient();
@@ -697,7 +697,7 @@ function TripHome({ tripId }: { tripId: string }) {
   });
 
   if (trip.isPending) return <div className="mx-auto max-w-6xl px-4 py-8"><Spinner /></div>;
-  if (trip.error) return <ScreenError error={trip.error} what="trip" onRetry={() => void trip.refetch()} />;
+  if (trip.error) return <ScreenError error={trip.error} what="trip" tripId={tripId} onRetry={() => void trip.refetch()} />;
   const t = trip.data;
   const current = t.routes.find((r) => r.isCurrent);
   const canEdit = hasRole(t.role, "editor");
