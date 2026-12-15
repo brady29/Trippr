@@ -255,7 +255,8 @@ export function createAssistant(ctx: AppContext, model: AssistantModel | null) {
               activity(name, prepared.label);
               results.push(reply(use, { output: toolJson(await prepared.run()) }));
             } catch (err) {
-              if (!(err instanceof ToolError || err instanceof AppError)) ctx.log.warn({ err, tool: use.name }, "assistant tool failed");
+              // A lookup cut short because the member pressed Stop is not a failure.
+              if (!(err instanceof ToolError || err instanceof AppError) && !signal.aborted) ctx.log.warn({ err, tool: use.name }, "assistant tool failed");
               const text = err instanceof ToolError || err instanceof AppError ? err.message : "That lookup failed.";
               results.push(reply(use, { error: text }));
             }

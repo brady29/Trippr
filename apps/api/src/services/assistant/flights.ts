@@ -71,6 +71,20 @@ export function googleFlightsUrl(q: FlightQuery): string {
 const MAX_FLIGHTS = 8;
 
 /**
+ * A result label is a priced flight ("From 980 Canadian dollars … flight …"),
+ * not some other "From …" control such as the origin field. One definition,
+ * used both here and in the page while waiting for results.
+ */
+const FLIGHT_LABEL = { start: String.raw`^From\b`, flight: String.raw`\bflight\b` } as const;
+
+export function isFlightLabel(label: string | null | undefined): label is string {
+  return Boolean(label && new RegExp(FLIGHT_LABEL.start, "i").test(label) && new RegExp(FLIGHT_LABEL.flight, "i").test(label));
+}
+
+/** The same test as page code (a string: the API is not compiled with the browser's types). */
+const IS_FLIGHT_LABEL_IN_PAGE = `(label) => Boolean(label && new RegExp(${JSON.stringify(FLIGHT_LABEL.start)}, "i").test(label) && new RegExp(${JSON.stringify(FLIGHT_LABEL.flight)}, "i").test(label))`;
+
+/**
  * Reads one result's accessibility label, such as "From 1,234 Canadian dollars
  * round trip total. 1 stop flight with Air Canada. Leaves Toronto Pearson
  * International Airport at 7:00 PM on Tuesday, May 12 and arrives at Narita
@@ -79,13 +93,16 @@ const MAX_FLIGHTS = 8;
  */
 export function parseFlightLabel(label: string): FoundFlight | null {
   const text = label.replace(/\s+/g, " ").trim();
-  if (!/^From\b/i.test(text) || !/\bflight\b/i.test(text)) return null;
+  if (!isFlightLabel(text)) return null;
   const price = /From ([\d,.]+) (?:Canadian dollars|CAD|C\$)\s*(round trip|one way)?/i.exec(text) ?? /From C?\$([\d,.]+)\s*(round trip|one way)?/i.exec(text);
   const stopsMatch = /\b(Nonstop|(\d+) stops?) flight\b/i.exec(text);
   // Sentences end at a full stop before the label's next part, so names like "St. John's" stay whole.
   const airlines = /flight with (.+?)\.(?= Leaves\b| Operated\b| Total duration\b|\s*$)/i.exec(text);
   const leaves = /Leaves (.+?) and arrives/i.exec(text);
-  const arrives = /arrives (?:at )?(.+?)\.(?= Total duration\b| Layover\b| Select flight\b|\s*$)/i.exec(text);
+  // The arrival ends with its day ("… on Sunday, May 9"); without one, at the label's next known part.
+  const arrives =
+    /arrives (?:at )?(.+? on [A-Z][a-z]+day, [A-Z][a-z]+ \d{1,2})(?=[.,]|\s|$)/.exec(text) ??
+    /arrives (?:at )?(.+?)\.(?= Total duration\b| Layover\b| Select flight\b|\s*$)/i.exec(text);
   const duration = /Total duration ([^.]+)/i.exec(text);
   return {
     priceCad: price ? Math.round(Number(price[1]!.replace(/,/g, ""))) : null,
@@ -135,9 +152,7 @@ interface BrowserOptions {
 
 /** The labels Google Flights puts on its results, read in the page. */
 const RESULT_LABELS = '[aria-label^="From "]';
-/** A result label is a priced flight, not some other "From …" control such as the origin field. */
-const isFlightLabelSource = String.raw`(label) => Boolean(label && /^From\b/i.test(label) && /\bflight\b/i.test(label))`;
-const isFlightLabel = (label: string | null) => Boolean(label && /^From\b/i.test(label) && /\bflight\b/i.test(label));
+
 
 /**
  * Reads Google Flights in a headless Chromium, one page per search. The
@@ -185,9 +200,8 @@ export function browserFlightSearcher(options: BrowserOptions): FlightSearcher {
           }
         }
         // Results load after the page: wait for a priced flight label, as the skill waits for its snapshot.
-        // (A string, as it runs in the page: the API is not compiled with the browser's types.)
         await page.waitForFunction(
-          `[...document.querySelectorAll(${JSON.stringify(RESULT_LABELS)})].some((el) => (${isFlightLabelSource})(el.getAttribute("aria-label")))`,
+          `[...document.querySelectorAll(${JSON.stringify(RESULT_LABELS)})].some((el) => (${IS_FLIGHT_LABEL_IN_PAGE})(el.getAttribute("aria-label")))`,
         );
         const labels = await page.$$eval(RESULT_LABELS, (els) => els.map((el) => el.getAttribute("aria-label") ?? ""));
         const flights = flightsFromLabels(labels.filter(isFlightLabel));

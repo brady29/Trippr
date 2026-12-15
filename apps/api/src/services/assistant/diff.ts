@@ -71,7 +71,8 @@ function legLine(l: { mode: Leg["mode"]; number?: string | null; departAt?: stri
 }
 
 export interface DiffFacts {
-  view: RouteView;
+  /** The route the change is checked against; null when only city ideas are shown again (add_activity). */
+  view: RouteView | null;
   activities: { id: string; title: string; cityCode: string }[];
   cities: Map<string, { code: string; name: string }>;
   hubs: Map<string, Hub>;
@@ -83,20 +84,22 @@ export interface DiffFacts {
  */
 export function diffFor(change: AssistantChange, facts: DiffFacts): AssistantDiff | null {
   const { view } = facts;
+  // Every change but a new idea shows part of the route.
+  if (!view && change.kind !== "add_activity") return null;
   switch (change.kind) {
     case "set_nights": {
-      const after = view.stops.map((s) => ({ id: s.id, cityName: s.city.name, nights: s.id === change.stopId ? change.nights : s.nights }));
-      return stopsDiff(view, after);
+      const after = view!.stops.map((s) => ({ id: s.id, cityName: s.city.name, nights: s.id === change.stopId ? change.nights : s.nights }));
+      return stopsDiff(view!, after);
     }
     case "add_stop": {
-      const lines: StopLine[] = view.stops.map((s) => ({ id: s.id, cityName: s.city.name, nights: s.nights }));
+      const lines: StopLine[] = view!.stops.map((s) => ({ id: s.id, cityName: s.city.name, nights: s.nights }));
       const at = change.afterStopId ? lines.findIndex((s) => s.id === change.afterStopId) + 1 : lines.length;
       const cityName = facts.cities.get(change.cityCode)?.name ?? change.cityCode;
       lines.splice(at, 0, { id: "__new__", cityName, nights: change.nights });
-      return stopsDiff(view, lines);
+      return stopsDiff(view!, lines);
     }
     case "plan_activity": {
-      const stop = view.stops.find((s) => s.id === change.stopId);
+      const stop = view!.stops.find((s) => s.id === change.stopId);
       if (!stop) return null;
       const title = stop.planned.find((a) => a.id === change.activityId)?.title ?? facts.activities.find((a) => a.id === change.activityId)?.title ?? "Activity";
       const current = stop.planned.find((a) => a.id === change.activityId);
@@ -123,7 +126,7 @@ export function diffFor(change: AssistantChange, facts: DiffFacts): AssistantDif
       return { title: `${cityName} ideas`, rows, more: hidden ? `${plural(hidden, "idea")} unchanged` : null };
     }
     case "add_leg": {
-      const stop = view.stops.find((s) => s.id === change.stopId);
+      const stop = view!.stops.find((s) => s.id === change.stopId);
       if (!stop) return null;
       const hubById = new Map([...facts.hubs.values()].map((h) => [h.id, h]));
       const rows: AssistantDiffRow[] = stop.legs.map((l) => {

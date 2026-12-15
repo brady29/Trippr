@@ -363,6 +363,21 @@ describe("assistant suggested changes", () => {
     expect(added.website ?? null).toBeNull();
   });
 
+  it("shows another new idea for the same city against the ideas as they are after one is applied", async () => {
+    const { turn } = await propose(editor.api, [
+      { kind: "add_activity", cityCode: "OSA", title: "Night market walk" },
+      { kind: "add_activity", cityCode: "OSA", title: "Riverside izakaya" },
+    ]);
+    const [first, second] = turn.proposals!;
+    // How many of Osaka's ideas a card counts as already there: the lines shown plus "N ideas unchanged".
+    const existing = (p: AssistantProposal) => p.diff!.rows.filter((r) => r.before !== null).length + Number(/^(\d+)/.exec(p.diff!.more ?? "")?.[1] ?? 0);
+    expect((await apply(editor.api, first!.id)).status).toBe(200);
+    const thread = (await editor.api.get<AssistantThread>(`/trips/${TRIP}/assistant`)).body;
+    const refreshed = thread.turns.at(-1)!.proposals!.find((p) => p.id === second!.id)!;
+    expect(refreshed.status).toBe("open");
+    expect(existing(refreshed)).toBe(existing(second!) + 1);
+  });
+
   it("refuses Apply and Dismiss for viewers, strangers, the demo account and other members", async () => {
     const view = await route();
     const shenzhen = stopIn(view, "SZX");

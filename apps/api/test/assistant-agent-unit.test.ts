@@ -1,7 +1,7 @@
 import type { Hub, RouteView } from "@trippr/contracts";
 import { describe, expect, it } from "vitest";
 import { diffFor, trimRows, type DiffFacts } from "../src/services/assistant/diff";
-import { createFlightSearcher, flightQueryText, flightsFromLabels, googleFlightsUrl, linkOnlyFlightSearcher, oneAtATime, parseFlightLabel, type FlightSearchResult } from "../src/services/assistant/flights";
+import { createFlightSearcher, flightQueryText, isFlightLabel, flightsFromLabels, googleFlightsUrl, linkOnlyFlightSearcher, oneAtATime, parseFlightLabel, type FlightSearchResult } from "../src/services/assistant/flights";
 import { prepareTool, toolDefinitions, type ToolContext } from "../src/services/assistant/tools";
 
 // The Trippr agent's pure parts: before/after views and the Google Flights search.
@@ -182,6 +182,20 @@ describe("Google Flights search", () => {
       "From 610 Canadian dollars one way. Nonstop flight with Air Canada. Leaves Toronto Pearson International Airport at 8:00 AM on Friday, May 7 and arrives at St. John's International Airport at 11:30 AM on Friday, May 7. Total duration 2 hr 30 min. Select flight",
     );
     expect(flight).toMatchObject({ airlines: "Air Canada", arrives: "St. John's International Airport at 11:30 AM on Friday, May 7", duration: "2 hr 30 min" });
+  });
+
+  it("ends the arrival at its day, even when Google adds a sentence after it", () => {
+    const flight = parseFlightLabel(
+      "From 980 Canadian dollars round trip total. Nonstop flight with ANA. Leaves Toronto Pearson International Airport at 3:00 PM on Saturday, May 8 and arrives at Haneda Airport at 5:30 PM on Sunday, May 9. This price does not include overhead bin access. Total duration 13 hr 30 min.",
+    );
+    expect(flight!.arrives).toBe("Haneda Airport at 5:30 PM on Sunday, May 9");
+  });
+
+  it("tells flight labels from other \"From …\" labels", () => {
+    expect(isFlightLabel("From 980 Canadian dollars. Nonstop flight with ANA.")).toBe(true);
+    expect(isFlightLabel("From Toronto")).toBe(false);
+    expect(isFlightLabel("Flights from Toronto")).toBe(false);
+    expect(isFlightLabel(null)).toBe(false);
   });
 
   it("skips labels that aren't flights and repeats, and keeps at most 8", () => {
