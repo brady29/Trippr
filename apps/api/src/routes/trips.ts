@@ -166,6 +166,20 @@ export function tripRoutes(app: FastifyInstance, ctx: AppContext) {
     return repos.trips.get(id);
   });
 
+  /**
+   * An owner deletes the trip for everyone, with everything in it. It can't be undone (archiving is the gentle
+   * way to put a trip away). The demo's trip can't be deleted: the demo sign-in opens it.
+   */
+  app.delete("/trips/:id", async (req, reply) => {
+    const user = ctx.user(req);
+    const { id } = ctx.parse(idParams, req.params);
+    await guards.trip(user, id, "owner");
+    if (config.DEMO_TRIP_ID && id === config.DEMO_TRIP_ID) throw badRequest("This is the demo's trip, so it can't be deleted. Archive it instead.");
+    await repos.trips.remove(id);
+    ctx.notify(id, { kind: "trip" }, user.id);
+    reply.status(204);
+  });
+
   /** Owner changes a member's role. */
   app.put("/trips/:id/members/:userId", async (req) => {
     const user = ctx.user(req);

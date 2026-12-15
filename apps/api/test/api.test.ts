@@ -115,6 +115,47 @@ describe("health and errors", () => {
     expect((await listed())?.archivedAt ?? null).toBeNull();
   });
 
+  it("lets an owner delete a trip with everything in it, and leaves other trips alone", async () => {
+    const count = async (query: string, params: Record<string, unknown>) =>
+      Number((await h.db.query<{ n: number }>(query, params))[0]?.n ?? 0);
+    const seedRoutes = await count("MATCH (:Trip {id: $id})-[:HAS_ROUTE]->(r:Route) RETURN count(r) AS n", { id: TRIP });
+    const made = await owner.api.post<{ id: string; routeId: string }>("/trips", {
+      name: "Doomed trip",
+      startDate: "2027-10-01",
+      mustDos: [{ cityCode: "TYO", title: "Doomed fireworks", from: "2027-10-03", to: "2027-10-03" }],
+    });
+    expect(made.status).toBe(201);
+    const id = made.body.id;
+    // Something in every corner of it: a route with a stop and a planned idea, a comment, an area with a hotel, an invite.
+    const ideas = await count("MATCH (a:Activity)-[:FOR]->(:Trip {id: $id}) RETURN count(a) AS n", { id });
+    expect(ideas).toBe(1);
+    const [idea] = await h.db.query<{ id: string }>("MATCH (a:Activity)-[:FOR]->(:Trip {id: $id}) RETURN a.id AS id", { id });
+    expect((await owner.api.post(`/activities/${idea!.id}/comments`, { text: "Can't wait" })).status).toBe(201);
+    const area = await owner.api.post<{ id: string }>("/areas", { tripId: id, cityCode: "TYO", name: "Doomed area" });
+    expect(area.status).toBe(201);
+    const hotel = await owner.api.post<{ id: string }>("/hotels", { tripId: id, areaId: area.body.id, name: "Doomed hotel", priceCadPerNight: 90 });
+    expect(hotel.status).toBe(201);
+    expect((await owner.api.post(`/trips/${id}/invites`, { role: "editor", expiresInDays: 7 })).status).toBe(201);
+
+    // Only an owner can, and a stranger can't even see it.
+    expect((await stranger.api.del(`/trips/${id}`)).status).toBe(404);
+    expect((await owner.api.del(`/trips/${id}`)).status).toBe(204);
+
+    expect((await owner.api.get(`/trips/${id}`)).status).toBe(404);
+    expect((await owner.api.get<{ id: string }[]>("/trips")).body.some((t) => t.id === id)).toBe(false);
+    expect((await owner.api.get(`/routes/${made.body.routeId}`)).status).toBe(404);
+    expect((await owner.api.del(`/trips/${id}`)).status).toBe(404);
+    // Nothing of it is left in the graph.
+    expect(await count("MATCH (t:Trip {id: $id}) RETURN count(t) AS n", { id })).toBe(0);
+    expect(await count("MATCH (r:Route {id: $id}) RETURN count(r) AS n", { id: made.body.routeId })).toBe(0);
+    expect(await count("MATCH (n) WHERE n.id IN $ids RETURN count(n) AS n", { ids: [idea!.id, area.body.id, hotel.body.id] })).toBe(0);
+    expect(await count("MATCH (c:Comment {text: 'Can''t wait'}) RETURN count(c) AS n", {})).toBe(0);
+    expect(await count("MATCH (i:Invite {tripId: $id}) RETURN count(i) AS n", { id })).toBe(0);
+    expect(await count("MATCH (s:Stop) OPTIONAL MATCH (r:Route)-[:HAS_STOP]->(s) WITH s, count(r) AS routes WHERE routes = 0 RETURN count(s) AS n", {})).toBe(0);
+    // The seeded trip is untouched.
+    expect(await count("MATCH (:Trip {id: $id})-[:HAS_ROUTE]->(r:Route) RETURN count(r) AS n", { id: TRIP })).toBe(seedRoutes);
+  });
+
   // FalkorDB only: Neo4j has no per-graph keys, and dropAll() there would wipe the shared test database.
   it.skipIf(process.env.DB_DIALECT === "neo4j")("pings a brand-new, empty database (regression: read-only queries fail on a missing FalkorDB graph)", async () => {
     const config = loadConfig({

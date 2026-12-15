@@ -2,11 +2,15 @@
 
 import type { TripListItem } from "@trippr/contracts";
 import { daysBetween, shortDate } from "@trippr/rules";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { BoardHeader, Flaps, RequireAuth } from "@/components/shell";
-import { ErrorNote, Spinner, Tag } from "@/components/ui";
+import { useConfirm } from "@/components/confirm";
+import { useToast } from "@/components/toast";
+import { ActionMenu, ErrorNote, Spinner, Tag } from "@/components/ui";
+import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
-import { useRoute, useTrip, useTrips } from "@/lib/queries";
+import { keys, useRoute, useTrip, useTrips } from "@/lib/queries";
 import { mapStops } from "@/lib/geo/stops";
 import { NightMap } from "@/components/night-map";
 import { NewTripWizard } from "@/components/new-trip";
@@ -73,15 +77,15 @@ function Overlay({ trip, d, cities }: { trip: TripListItem; d: { big: string; sm
   );
 }
 
-function TripRow({ trip, index = 0 }: { trip: TripListItem; index?: number }) {
+function TripRow({ trip, index = 0, onDelete }: { trip: TripListItem; index?: number; onDelete?: (trip: TripListItem) => void }) {
   const d = departure(trip.startDate);
   const archived = Boolean(trip.archivedAt);
   return (
     // The rows come in one after another, after the next departure above them has landed.
     <li className="stagger" style={{ ["--i" as string]: index + 2 }}>
-      <Link
-        href={`/trips/${trip.id}`}
-        className={`ticket group grid grid-cols-[minmax(0,1fr)_auto] items-stretch hover:border-ink-faint sm:grid-cols-[auto_minmax(0,1fr)_auto] ${archived ? "opacity-75" : ""}`}
+      {/* The trip's name is the link, stretched over the whole ticket; the "⋯" menu sits above it in its own stub. */}
+      <div
+        className={`ticket group grid grid-cols-[minmax(0,1fr)_auto_auto] items-stretch hover:border-ink-faint sm:grid-cols-[auto_minmax(0,1fr)_auto_auto] ${archived ? "opacity-75" : ""}`}
         data-testid="trip-row"
         data-archived={archived || undefined}
       >
@@ -92,7 +96,9 @@ function TripRow({ trip, index = 0 }: { trip: TripListItem; index?: number }) {
         </div>
         <div className="min-w-0 px-4 py-3.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="truncate text-lg font-semibold group-hover:underline">{trip.name}</span>
+            <Link href={`/trips/${trip.id}`} className="static truncate text-lg font-semibold after:absolute after:inset-0 after:z-[1] after:rounded-[14px] group-hover:underline">
+              {trip.name}
+            </Link>
             <Tag tone={trip.role === "owner" ? "dark" : "plain"}>{trip.role}</Tag>
           </div>
           <div className="mt-0.5 font-mono text-xs text-ink-soft">
@@ -110,14 +116,61 @@ function TripRow({ trip, index = 0 }: { trip: TripListItem; index?: number }) {
             </>
           )}
         </div>
-      </Link>
+        {onDelete ? (
+          <div className="relative z-10 grid place-items-center pr-1.5" data-testid="trip-row-menu">
+            <ActionMenu label={`${trip.name} options`} actions={[{ label: "Delete trip", danger: true, onSelect: () => onDelete(trip) }]} />
+          </div>
+        ) : (
+          // The same width as the menu's stub, so every row's countdown lines up.
+          <div className="w-[2.625rem]" aria-hidden />
+        )}
+      </div>
     </li>
   );
+}
+
+/**
+ * Deleting a trip from My trips, for its owners. It asks first, by name, because it can't be undone: the routes,
+ * tickets, ideas and what everyone owes all go, for everyone on the trip.
+ */
+function useDeleteTrip() {
+  const qc = useQueryClient();
+  const toast = useToast();
+  const confirm = useConfirm();
+  const remove = useMutation({
+    mutationFn: (trip: TripListItem) => api(`/trips/${trip.id}`, { method: "DELETE" }),
+    onSuccess: (_data, trip) => {
+      qc.setQueryData<TripListItem[]>(keys.trips, (list) => list?.filter((t) => t.id !== trip.id));
+      qc.removeQueries({ queryKey: keys.trip(trip.id) });
+      void qc.invalidateQueries({ queryKey: keys.trips });
+      toast(`${trip.name} is deleted.`, "ok");
+    },
+    onError: (e: unknown) => toast(e instanceof Error ? e.message : "That trip wasn't deleted", "error"),
+  });
+  return async (trip: TripListItem) => {
+    const yes = await confirm({
+      title: `Delete ${trip.name}?`,
+      body: (
+        <>
+          <p>
+            Its routes, tickets, hotels, ideas, expenses and to-dos are deleted for everyone on the trip. This can&apos;t be undone.
+          </p>
+          {trip.archivedAt ? null : <p>To put it away and keep everything, archive it from the trip&apos;s page instead.</p>}
+        </>
+      ),
+      confirmLabel: "Delete trip",
+      danger: true,
+    });
+    if (yes) remove.mutate(trip);
+  };
 }
 
 function Trips() {
   const { me } = useAuth();
   const trips = useTrips();
+  const deleteTrip = useDeleteTrip();
+  // Only an owner can delete a trip (the demo account can't change anything).
+  const canDelete = (t: TripListItem) => (t.role === "owner" && !me?.isDemo ? deleteTrip : undefined);
   const all = [...(trips.data ?? [])].sort((a, b) => a.startDate.localeCompare(b.startDate));
   // Trips an owner put away sit in their own folded list, out of the way and still there.
   const list = all.filter((t) => !t.archivedAt);
@@ -168,7 +221,7 @@ function Trips() {
             ) : null}
             <ul className="space-y-2.5">
               {list.map((t, i) => (
-                <TripRow key={t.id} trip={t} index={i} />
+                <TripRow key={t.id} trip={t} index={i} onDelete={canDelete(t)} />
               ))}
             </ul>
           </section>
@@ -185,7 +238,7 @@ function Trips() {
             </summary>
             <ul className="mt-2.5 space-y-2.5">
               {archived.map((t) => (
-                <TripRow key={t.id} trip={t} />
+                <TripRow key={t.id} trip={t} onDelete={canDelete(t)} />
               ))}
             </ul>
           </details>

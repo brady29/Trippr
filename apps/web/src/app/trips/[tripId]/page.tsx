@@ -577,8 +577,8 @@ function SetupCard({ tripId, isOwner }: { tripId: string; isOwner: boolean }) {
 }
 
 /**
- * Putting a trip away, and bringing it back. There is no deleting a trip: tickets, hotels and what everyone owes
- * live in it. Archiving takes it off everyone's list of trips (and stops its reminders) with nothing lost.
+ * Putting a trip away, and bringing it back. Archiving takes it off everyone's list of trips (and stops its
+ * reminders) with nothing lost; deleting it for good is on My trips, behind a question.
  */
 function useArchive(trip: TripDetail) {
   const qc = useQueryClient();
