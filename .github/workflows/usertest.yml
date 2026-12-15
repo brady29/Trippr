@@ -1,0 +1,146 @@
+name: User test
+
+# Runs the user-test journeys (apps/web/usertest) on a laptop-sized and a
+# phone-sized browser and keeps the report and screenshots as an artifact.
+#
+# - Pull requests that change the user tests: against production (look-around
+#   journeys only, read-only) and on the local throwaway stack (every journey).
+# - Vercel previews: when Vercel reports a preview deployment ready, against
+#   that preview. Previews sit behind Vercel Authentication, so this needs the
+#   repository secret VERCEL_AUTOMATION_BYPASS_SECRET (Vercel project →
+#   Settings → Deployment Protection → Protection Bypass for Automation);
+#   without it the job is skipped.
+# - By hand (Actions → User test → Run workflow): any URL, or the local stack.
+
+on:
+  pull_request:
+    paths:
+      - "apps/web/usertest/**"
+      - ".github/workflows/usertest.yml"
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Deployment to test (empty: the local throwaway stack)"
+        required: false
+        default: "https://trippr-chi.vercel.app"
+      devices:
+        description: "Devices (desktop, mobile, mobile-safari), comma-separated"
+        required: false
+        default: "desktop,mobile"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: usertest-${{ github.event.deployment.id || github.ref }}
+  cancel-in-progress: true
+
+env:
+  PRODUCTION_URL: https://trippr-chi.vercel.app
+
+jobs:
+  remote:
+    name: Deployed copy (${{ github.event_name == 'deployment_status' && 'preview' || 'look-around journeys' }})
+    if: >-
+      (github.event_name == 'pull_request') ||
+      (github.event_name == 'workflow_dispatch' && inputs.url != '') ||
+      (github.event_name == 'deployment_status' && github.event.deployment_status.state == 'success' && startsWith(github.event.deployment.environment, 'Preview'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Pick the target
+        id: target
+        env:
+          EVENT: ${{ github.event_name }}
+          PREVIEW_URL: ${{ github.event.deployment_status.environment_url }}
+          INPUT_URL: ${{ inputs.url }}
+          HAS_BYPASS: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET != '' }}
+        run: |
+          case "$EVENT" in
+            deployment_status) url="$PREVIEW_URL" ;;
+            workflow_dispatch) url="$INPUT_URL" ;;
+            *) url="$PRODUCTION_URL" ;;
+          esac
+          run=true
+          if [ "$EVENT" = deployment_status ] && [ "$HAS_BYPASS" != true ]; then
+            echo "::notice::Skipping the preview: add the VERCEL_AUTOMATION_BYPASS_SECRET repository secret to test previews behind Vercel Authentication."
+            run=false
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        if: steps.target.outputs.run == 'true'
+      - uses: pnpm/action-setup@v6
+        if: steps.target.outputs.run == 'true'
+      - uses: actions/setup-node@v7
+        if: steps.target.outputs.run == 'true'
+        with:
+          node-version: 22
+          cache: pnpm
+      - if: steps.target.outputs.run == 'true'
+        run: pnpm install --frozen-lockfile
+      - if: steps.target.outputs.run == 'true'
+        run: pnpm --filter @trippr/web exec playwright install --with-deps chromium ${{ contains(inputs.devices, 'mobile-safari') && 'webkit' || '' }}
+      - name: Run the journeys
+        if: steps.target.outputs.run == 'true'
+        env:
+          USERTEST_URL: ${{ steps.target.outputs.url }}
+          USERTEST_DEVICES: ${{ inputs.devices || 'desktop,mobile' }}
+          USERTEST_WEBKIT: ${{ contains(inputs.devices, 'mobile-safari') && '1' || '0' }}
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+        run: pnpm usertest
+      - name: Report
+        if: always() && steps.target.outputs.run == 'true'
+        run: |
+          f=apps/web/usertest-results/report.md
+          if [ -f "$f" ]; then cat "$f" >> "$GITHUB_STEP_SUMMARY"; echo "----- report.md -----"; cat "$f"; fi
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.target.outputs.run == 'true'
+        with:
+          name: usertest-remote
+          path: |
+            apps/web/usertest-results/report.md
+            apps/web/usertest-results/report.json
+            apps/web/usertest-results/screenshots
+          retention-days: 14
+
+  local:
+    name: Local throwaway stack (every journey)
+    if: (github.event_name == 'pull_request') || (github.event_name == 'workflow_dispatch' && inputs.url == '')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      falkordb:
+        image: falkordb/falkordb:v4.22.1
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @trippr/web exec playwright install --with-deps chromium
+      - name: Run the journeys
+        env:
+          CI: "true"
+          USERTEST_DEVICES: ${{ inputs.devices || 'desktop,mobile' }}
+        run: pnpm usertest
+      - name: Report
+        if: always()
+        run: |
+          f=apps/web/usertest-results/report.md
+          if [ -f "$f" ]; then cat "$f" >> "$GITHUB_STEP_SUMMARY"; echo "----- report.md -----"; cat "$f"; fi
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: usertest-local
+          path: |
+            apps/web/usertest-results/report.md
+            apps/web/usertest-results/report.json
+            apps/web/usertest-results/screenshots
+          retention-days: 14

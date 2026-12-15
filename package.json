@@ -16,6 +16,7 @@
     "test": "pnpm -r --filter @gadaboo/rules --filter @gadaboo/contracts --filter @gadaboo/web test",
     "test:integration": "pnpm --filter @gadaboo/api test:integration",
     "test:e2e": "pnpm --filter @gadaboo/web test:e2e",
+    "usertest": "pnpm --filter @gadaboo/web usertest",
     "db:up": "docker compose up -d falkordb",
     "db:migrate": "tsx scripts/migrate.ts",
     "db:seed": "tsx scripts/seed.ts",
