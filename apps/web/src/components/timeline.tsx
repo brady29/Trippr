@@ -1,6 +1,7 @@
 "use client";
 
 import type { RouteView } from "@trippr/contracts";
+import { countryTone } from "@/lib/country-tone";
 import { daysBetween, shortDate } from "@trippr/rules";
 import { inkOn } from "@/lib/contrast";
 import { routeHref } from "@/lib/routes";
@@ -40,7 +41,7 @@ export function Timeline({ view, variant = "card" }: { view: RouteView; variant?
                 card.scrollIntoView({ behavior: "smooth", block: "start" });
               }}
               className="flex w-full flex-col items-center justify-center hover:brightness-110 focus-visible:outline-offset-[-2px]"
-              style={{ background: s.country.color ?? "#5b616b", color: inkOn(s.country.color ?? "#5b616b") }}
+              style={{ background: countryTone(s.country.color), color: inkOn(countryTone(s.country.color)) }}
             >
               <span className="font-mono text-[10px] font-semibold leading-none">{s.city.code}</span>
               <span className="text-[10px] leading-none">{s.nights}</span>

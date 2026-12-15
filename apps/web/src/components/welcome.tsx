@@ -39,8 +39,8 @@ function DeparturesBoard() {
   }, []);
   const rows = [0, 1, 2].map((i) => DEPARTURES[(start + i) % DEPARTURES.length]!);
   return (
-    <div className="rounded-md border border-[rgb(122_247_255/0.18)] bg-black/55 p-3 shadow-[0_0_30px_-14px_rgb(46_230_255/0.6)] backdrop-blur-sm" data-testid="departures-board">
-      <div className="mb-2 grid grid-cols-[4.6rem_minmax(0,1fr)_auto] gap-2 font-mono text-[9px] uppercase tracking-[0.2em] text-amber-soft/70">
+    <div className="rounded-2xl bg-board p-4 text-amber-soft shadow-[var(--lift)]" data-testid="departures-board">
+      <div className="mb-2.5 grid grid-cols-[4.6rem_minmax(0,1fr)_auto] gap-2 border-b border-board-3 pb-2 font-mono text-[10px] uppercase tracking-[0.18em] text-amber-soft">
         <span>Time</span>
         <span>Destination</span>
         <span>Status</span>
@@ -55,10 +55,10 @@ function DeparturesBoard() {
               <span className="block truncate text-[13px]">
                 <Flaps text={r.dest.padEnd(9, " ")} size="sm" />
               </span>
-              <span className="block truncate font-mono text-[9px] uppercase tracking-[0.16em] text-amber-soft/70">{r.via}</span>
+              <span className="block truncate font-mono text-[10px] uppercase tracking-[0.14em] text-amber-soft">{r.via}</span>
             </span>
-            <span className={`flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] ${i === 0 ? "neon text-[#ff4f86]" : "text-[#35f5a1]"}`}>
-              <span className={`inline-block h-1.5 w-1.5 rounded-full ${i === 0 ? "blink bg-[#ff2a6d]" : "bg-[#35f5a1]"}`} />
+            <span className={`flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] ${i === 0 ? "text-accent" : "text-[#5cc28e]"}`}>
+              <span className={`inline-block h-1.5 w-1.5 rounded-full ${i === 0 ? "blink bg-accent" : "bg-[#5cc28e]"}`} />
               {i === 0 ? "Boarding" : "On time"}
             </span>
           </li>
@@ -124,99 +124,69 @@ const FEATURES = [
   { title: "Works with no signal", body: "Today's plan, your tickets and your hotels stay on your phone for when the train loses signal.", art: <OfflineArt /> },
 ];
 
-/** Four neon corner brackets round a frame, drawn over it. */
-function HudCorners({ className = "" }: { className?: string }) {
-  const corner = "absolute h-4 w-4 border-[rgb(122_247_255/0.7)]";
-  return (
-    <span className={`pointer-events-none absolute inset-0 ${className}`} aria-hidden>
-      <span className={`${corner} left-0 top-0 border-l border-t`} />
-      <span className={`${corner} right-0 top-0 border-r border-t`} />
-      <span className={`${corner} bottom-0 left-0 border-b border-l`} />
-      <span className={`${corner} bottom-0 right-0 border-b border-r`} />
-    </span>
-  );
-}
-
 /**
- * The welcome page for someone signed out: a night-city terminal. The route lights up on a neon map, the
- * departures board turns, the sign-in pass sits under the pitch, and four panels say what Trippr does.
+ * The welcome page for someone signed out, set like a boarding pass: the pitch and the sign-in pass on white card
+ * stock, the sample route on a navy seat-back map beside it, the departures screen under that, and four cards that
+ * say what Trippr does.
  */
 export function Welcome({ children }: { children: ReactNode }) {
   usePageTitle("Plan the big trip together");
   return (
     <main className="pb-16">
-      <section className="hud-board relative overflow-hidden bg-board text-amber-soft" aria-label="Trippr">
-        {/* The city far below: a perspective grid running to a rose horizon. */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] opacity-60 [mask-image:linear-gradient(to_top,#000,transparent)]" aria-hidden>
-          <div className="absolute inset-0 origin-bottom [transform:perspective(420px)_rotateX(62deg)] bg-[linear-gradient(rgb(255_42_109/0.35)_1px,transparent_1px),linear-gradient(90deg,rgb(46_230_255/0.28)_1px,transparent_1px)] bg-[size:56px_56px]" />
-        </div>
-        <div className="pointer-events-none absolute inset-0 opacity-70" aria-hidden>
-          {Array.from({ length: 28 }, (_, i) => (
-            <span
-              key={i}
-              className="twinkle absolute h-px w-px rounded-full bg-[#7af7ff]"
-              style={{ left: `${(i * 37) % 100}%`, top: `${(i * 53) % 45}%`, animationDelay: `${(i % 7) * 0.45}s`, opacity: 0.5 + (i % 3) * 0.2 }}
-            />
-          ))}
-        </div>
-        <div className="relative mx-auto grid max-w-6xl gap-8 px-4 pt-10 sm:px-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center lg:pb-14 lg:pt-8">
+      <section className="relative overflow-hidden" aria-label="Trippr">
+        <div className="relative mx-auto grid max-w-6xl gap-8 px-4 pb-10 pt-8 sm:px-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center lg:pb-16 lg:pt-12">
           <div className="rise space-y-5">
-            <div className="hud-eyebrow flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.28em] text-amber-soft">
-              Group trip planner
-              <span className="blink ml-1 inline-block h-1.5 w-1.5 rounded-full bg-[#ff2a6d]" aria-hidden />
-            </div>
-            <div className="text-2xl sm:text-3xl">
-              <Flaps text="Trippr" />
-            </div>
-            <h1 className="glitch-in max-w-xl font-display text-4xl font-bold leading-[1.02] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Plan the big trip with your <span className="neon text-[#7af7ff]">whole group</span>.
+            <div className="hud-eyebrow font-mono text-[11px] uppercase tracking-[0.22em] text-ink-soft">Group trip planner</div>
+            <h1 className="max-w-xl text-4xl font-bold leading-[1.04] tracking-tight sm:text-5xl lg:text-[3.5rem]">
+              Plan the big trip with your{" "}
+              <span className="relative whitespace-nowrap">
+                whole group
+                <svg viewBox="0 0 200 12" preserveAspectRatio="none" className="absolute -bottom-1.5 left-0 h-2.5 w-full text-accent" aria-hidden>
+                  <path d="M2 9C50 3 140 2 198 7" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+                </svg>
+              </span>
+              .
             </h1>
-            <p className="max-w-md text-sm leading-relaxed text-[#c3d0e6]">
+            <p className="max-w-md text-[15px] leading-relaxed text-ink-soft">
               Tell me where you want to go and when, and I&apos;ll draft a route for the whole group. Everyone swipes on ideas and compares routes while I keep an eye on visa days, fixed-date events, bookings and the budget.
             </p>
-            {/* The sign-in card straight after the pitch, at every width, so signing in is on the first screen. */}
+            {/* The sign-in pass straight after the pitch, at every width, so signing in is on the first screen. */}
             <div className="max-w-md" data-testid="welcome-sign-in">
               {children}
             </div>
           </div>
-          <div className="relative -mx-4 sm:-mx-6 lg:mx-0">
-            <div className="relative lg:p-3">
-              <HudCorners className="hidden lg:block" />
-              <div aria-hidden className="pointer-events-none absolute left-4 top-4 z-10 hidden font-mono text-[10px] uppercase tracking-[0.22em] text-[#7af7ff]/80 lg:block">
-                Route // Tokyo → Bali · 9 stops
+          <div className="rise space-y-4" style={{ animationDelay: "120ms" }}>
+            <div className="relative overflow-hidden rounded-3xl bg-board shadow-[var(--lift)]">
+              <div aria-hidden className="pointer-events-none absolute inset-x-4 top-3.5 z-10 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-amber-soft">
+                <span>Sample route</span>
+                <span>Tokyo → Bali · 9 stops</span>
               </div>
-              <NightMap stops={SAMPLE} className="nm-fade h-[19rem] sm:h-[24rem] lg:h-[28rem]" label="A sample trip">
-                <div className="pointer-events-none absolute bottom-3 left-4">
+              <NightMap stops={SAMPLE} className="h-[19rem] sm:h-[24rem] lg:h-[26rem]" label="A sample trip" insetTop={28} insetBottom={24}>
+                <div className="pointer-events-none absolute bottom-3 right-4">
                   <NightMapKey modes={SAMPLE.slice(1).map((s) => s.mode ?? "flight")} />
                 </div>
               </NightMap>
             </div>
-            <div className="mt-4 hidden lg:block">
-              <DeparturesBoard />
-            </div>
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-board to-transparent lg:hidden" />
+            <DeparturesBoard />
           </div>
-        </div>
-        <div className="relative mx-auto max-w-6xl px-4 pb-8 sm:px-6 lg:hidden">
-          <DeparturesBoard />
         </div>
       </section>
 
-      <section className="mx-auto mt-16 max-w-6xl px-4 sm:px-6" aria-labelledby="welcome-features">
-        <div className="hud-eyebrow font-mono text-[11px] uppercase tracking-[0.28em] text-ink-soft">What Trippr does</div>
-        <h2 id="welcome-features" className="mt-2 max-w-2xl font-display text-2xl font-bold tracking-tight sm:text-3xl">
+      <section className="mx-auto mt-6 max-w-6xl px-4 sm:px-6" aria-labelledby="welcome-features">
+        <div className="hud-eyebrow font-mono text-[11px] uppercase tracking-[0.22em] text-ink-soft">What Trippr does</div>
+        <h2 id="welcome-features" className="mt-2 max-w-2xl text-2xl font-bold tracking-tight sm:text-3xl">
           Every decision the group makes, in one plan.
         </h2>
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURES.map((f, i) => (
             <div
               key={f.title}
-              className="rise group rounded-2xl border border-line bg-card p-5 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-glow/60 hover:shadow-[0_18px_40px_-24px_var(--color-glow)]"
+              className="rise group rounded-2xl border border-line bg-card p-5 shadow-[var(--lift)] transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-ink-faint"
               style={{ animationDelay: `${200 + i * 90}ms` }}
             >
               <div className="flex items-start justify-between">
                 {f.art}
-                <span className="font-display text-sm font-bold text-sky">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-mono text-xs font-semibold text-accent-text">{String(i + 1).padStart(2, "0")}</span>
               </div>
               <h3 className="mt-3 text-lg font-semibold">{f.title}</h3>
               <p className="mt-1.5 text-[15px] leading-relaxed text-ink-soft">{f.body}</p>
@@ -229,7 +199,7 @@ export function Welcome({ children }: { children: ReactNode }) {
         <Link href="/guide" className="font-medium text-sky underline-offset-4 hover:underline">
           How Trippr works
         </Link>
-        <span aria-hidden className="text-glow-2">//</span>
+        <span aria-hidden className="text-ink-faint">·</span>
         <Link href="/data" className="font-medium text-sky underline-offset-4 hover:underline">
           Where the places come from
         </Link>

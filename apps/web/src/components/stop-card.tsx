@@ -1,6 +1,7 @@
 "use client";
 
 import type React from "react";
+import { countryTone } from "@/lib/country-tone";
 
 import type { StopView } from "@trippr/contracts";
 import { ARRIVE_MODES, dayDate, isFixedDate, stayClimateChip, stayClimateText, whenLabel, type AnchorState, type ArriveMode, type Pace, type StayClimate, type StopLock } from "@trippr/rules";
@@ -380,7 +381,7 @@ export function StopCard({
             <MapsLink name={stop.city.name} near={stop.country.name} lat={stop.city.lat} lon={stop.city.lon} label="" />
           </div>
           <div className="flex items-center gap-1.5 text-xs text-ink-soft">
-            <span className="inline-block h-2 w-2 shrink-0 rounded-full" style={{ background: stop.country.color ?? "#5b616b" }} />
+            <span className="inline-block h-2 w-2 shrink-0 rounded-full" style={{ background: countryTone(stop.country.color) }} />
             <span className="truncate">{stop.country.name}</span>
           </div>
         </div>

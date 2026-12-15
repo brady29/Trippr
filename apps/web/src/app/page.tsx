@@ -38,7 +38,7 @@ function NextDeparture({ trip }: { trip: TripListItem }) {
   const stops = view.data ? mapStops(view.data.stops) : [];
   const d = departure(trip.startDate);
   return (
-    <Link href={`/trips/${trip.id}`} className="stagger group block overflow-hidden rounded-2xl shadow-[0_24px_50px_-30px_rgb(0_0_0/0.7)]" data-testid="next-departure">
+    <Link href={`/trips/${trip.id}`} className="stagger group block overflow-hidden rounded-3xl shadow-[var(--lift)] transition-transform duration-200 hover:-translate-y-0.5" data-testid="next-departure">
       {stops.length ? (
         <NightMap stops={stops} className="h-72 sm:h-80" label={`Map of ${trip.name}`} insetTop={22} insetBottom={56}>
           <Overlay trip={trip} d={d} cities={current?.cities ?? []} />
@@ -56,10 +56,10 @@ function Overlay({ trip, d, cities }: { trip: TripListItem; d: { big: string; sm
   return (
     <>
       <div className="pointer-events-none absolute left-4 top-3 font-mono text-[10px] uppercase tracking-[0.25em] text-amber-soft/75">
-        <span className="blink mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#ff2a6d] align-middle" />
+        <span className="blink mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-accent align-middle" />
         Next departure
       </div>
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-black/80 via-black/50 to-transparent px-4 pb-3.5 pt-14">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-board via-board/80 to-transparent px-4 pb-3.5 pt-14">
         <div className="min-w-0">
           <div className="truncate text-xl font-semibold text-white group-hover:underline sm:text-2xl">{trip.name}</div>
           <div className="mt-0.5 truncate font-mono text-[11px] text-amber-soft/80">

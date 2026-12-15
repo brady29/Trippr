@@ -5,6 +5,7 @@ import { useAuth } from "@/lib/auth";
 import { alignBoard, flapSequence } from "@/lib/flaps";
 import { usePageTitle } from "@/lib/title";
 import { ClerkSignIn } from "@/lib/clerk";
+import { BrandMark } from "./brand";
 import { Button, Input, Spinner } from "./ui";
 import { Welcome } from "./welcome";
 
@@ -168,6 +169,31 @@ export function BoardStat({
   );
 }
 
+/** The dashed flight path between From and To on the pass, with a plane at its middle. */
+function PassArc({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 120 24" preserveAspectRatio="none" className={className} aria-hidden>
+      <path d="M4 20Q60 -4 116 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 4" vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
+}
+
+/** A barcode for the pass's stub: fixed bars, drawn, never scanned. */
+const BARS = [3, 1, 1, 2, 1, 3, 2, 1, 1, 1, 3, 1, 2, 2, 1, 1, 3, 1, 1, 2, 1, 1, 2, 3, 1, 1, 1, 2, 1, 3, 1, 2, 1, 1, 2, 1, 3, 1, 1, 2];
+export function Barcode({ className = "" }: { className?: string }) {
+  let x = 0;
+  const rects = BARS.map((w, i) => {
+    const r = i % 2 === 0 ? <rect key={i} x={x} y={0} width={w} height={32} /> : null;
+    x += w;
+    return r;
+  });
+  return (
+    <svg viewBox={`0 0 ${x} 32`} preserveAspectRatio="none" className={className} fill="currentColor" aria-hidden>
+      {rects}
+    </svg>
+  );
+}
+
 function SignInPanel({ compact = false }: { compact?: boolean }) {
   const { config, clerkEnabled, signInDev, signInDemo } = useAuth();
   const [name, setName] = useState("");
@@ -187,12 +213,40 @@ function SignInPanel({ compact = false }: { compact?: boolean }) {
   };
 
   const card = (
-    <div className="ticket overflow-hidden shadow-[0_24px_60px_-28px_rgb(0_0_0/0.6),0_0_0_1px_color-mix(in_srgb,var(--color-glow)_22%,transparent),0_0_40px_-18px_var(--color-glow)]">
-      <div className="flex items-center justify-between border-b-2 border-dashed border-line px-6 py-3">
-        <span className="hud-eyebrow font-mono text-[11px] uppercase tracking-[0.25em] text-ink-soft">Boarding pass</span>
-        <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-ink-faint">Gate · Sign in</span>
+    <div className="ticket overflow-hidden" data-testid="boarding-pass">
+      <div className="flex items-center justify-between bg-board px-5 py-3 text-amber">
+        <span className="flex items-center gap-2 text-[15px] font-bold tracking-tight">
+          <BrandMark className="h-6 w-6" />
+          Trippr
+        </span>
+        <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-soft">Boarding pass</span>
       </div>
-      <div className="space-y-4 px-6 py-5">
+      <div className="px-5 pb-1 pt-4">
+        <div className="flex items-end justify-between gap-3">
+          <div>
+            <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-faint">From</div>
+            <div className="font-mono text-2xl font-semibold leading-tight">HOME</div>
+          </div>
+          <PassArc className="mb-1.5 h-6 min-w-0 flex-1 text-ink-faint" />
+          <div className="text-right">
+            <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-faint">To</div>
+            <div className="font-mono text-2xl font-semibold leading-tight">ANYWHERE</div>
+          </div>
+        </div>
+        <dl className="mt-3 grid grid-cols-3 gap-2 border-t border-line pt-3 text-sm">
+          {[
+            ["Passengers", "Your group"],
+            ["Gate", "Sign in"],
+            ["Boarding", "Now"],
+          ].map(([k, v]) => (
+            <div key={k} className="min-w-0">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-faint">{k}</dt>
+              <dd className="truncate font-semibold">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div className="space-y-4 px-5 pb-5 pt-4">
         {clerkEnabled ? (
           <ClerkSignIn>
             <Button variant="primary" className="w-full">
@@ -229,6 +283,10 @@ function SignInPanel({ compact = false }: { compact?: boolean }) {
         ) : null}
         {!config ? <Spinner label="Connecting" /> : null}
         {error ? <p className="text-sm text-err">{error}</p> : null}
+      </div>
+      <div className="perf-x flex items-center justify-between gap-4 px-5 py-3">
+        <Barcode className="h-8 w-40 text-ink" />
+        <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-faint">Seat · any</span>
       </div>
     </div>
   );
