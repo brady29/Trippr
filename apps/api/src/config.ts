@@ -148,7 +148,7 @@ const envSchema = z.object({
   /** Finds pins for activities: OpenStreetMap's Nominatim, or none (tests, offline). */
   GEOCODER: z.enum(["nominatim", "none"]).default("nominatim"),
   /** Nominatim's usage policy asks for a User-Agent that names the app. */
-  GEOCODER_USER_AGENT: z.string().default("Gadaboo (https://github.com/brady29/Trippr)"),
+  GEOCODER_USER_AGENT: z.string().default("Gadaboo (https://github.com/brady29/gadaboo)"),
 
   /**
    * Flight price history (docs/flight-prices-provider-spike.md). Off by default; when on, the history
