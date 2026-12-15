@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+
 /**
  * Google Flights search for the Trippr agent, ported from the google-flights
  * agent skill (github.com/skillhq/flight-search, MIT). Like the skill, it
@@ -175,8 +177,36 @@ export function browserFlightSearcher(options: BrowserOptions): FlightSearcher {
   };
 }
 
-export function createFlightSearcher(config: { FLIGHT_SEARCH_BROWSER?: string; FLIGHT_SEARCH_TIMEOUT_MS: number }, log?: (err: unknown) => void): FlightSearcher {
-  return config.FLIGHT_SEARCH_BROWSER
-    ? browserFlightSearcher({ executablePath: config.FLIGHT_SEARCH_BROWSER, timeoutMs: config.FLIGHT_SEARCH_TIMEOUT_MS, log })
-    : linkOnlyFlightSearcher();
+/**
+ * One browser at a time: Chromium takes a few hundred MB, and the API runs in
+ * a small container. A search that arrives while another runs gets the link.
+ */
+export function oneAtATime(searcher: FlightSearcher): FlightSearcher {
+  let busy = false;
+  return {
+    async search(query, signal) {
+      if (busy) return { url: googleFlightsUrl(query), mode: "link", flights: [], note: `Another flight search is running. ${LINK_NOTE}` };
+      busy = true;
+      try {
+        return await searcher.search(query, signal);
+      } finally {
+        busy = false;
+      }
+    },
+  };
+}
+
+export function createFlightSearcher(
+  config: { FLIGHT_SEARCH_BROWSER?: string; FLIGHT_SEARCH_TIMEOUT_MS: number },
+  log?: (err: unknown) => void,
+  exists: (path: string) => boolean = existsSync,
+): FlightSearcher {
+  const path = config.FLIGHT_SEARCH_BROWSER;
+  if (!path) return linkOnlyFlightSearcher();
+  // The image sets the path; an image built without Chromium shares the link instead of failing every search.
+  if (!exists(path)) {
+    log?.(new Error(`FLIGHT_SEARCH_BROWSER is ${path}, but there is no browser there; Google Flights search shares links only.`));
+    return linkOnlyFlightSearcher();
+  }
+  return oneAtATime(browserFlightSearcher({ executablePath: path, timeoutMs: config.FLIGHT_SEARCH_TIMEOUT_MS, log }));
 }

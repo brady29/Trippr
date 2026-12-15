@@ -1,7 +1,7 @@
 import type { Hub, RouteView } from "@trippr/contracts";
 import { describe, expect, it } from "vitest";
 import { diffFor, trimRows, type DiffFacts } from "../src/services/assistant/diff";
-import { flightQueryText, flightsFromLabels, googleFlightsUrl, linkOnlyFlightSearcher, parseFlightLabel } from "../src/services/assistant/flights";
+import { createFlightSearcher, flightQueryText, flightsFromLabels, googleFlightsUrl, linkOnlyFlightSearcher, oneAtATime, parseFlightLabel, type FlightSearchResult } from "../src/services/assistant/flights";
 import { toolDefinitions } from "../src/services/assistant/tools";
 
 // The Trippr agent's pure parts: before/after views and the Google Flights search.
@@ -189,6 +189,33 @@ describe("Google Flights search", () => {
     const result = await linkOnlyFlightSearcher().search(query);
     expect(result).toMatchObject({ mode: "link", flights: [], url: googleFlightsUrl(query) });
     expect(result.note).toMatch(/link/);
+  });
+
+  it("shares links only when the configured browser isn't there", async () => {
+    const logged: unknown[] = [];
+    const searcher = createFlightSearcher({ FLIGHT_SEARCH_BROWSER: "/nope/chromium", FLIGHT_SEARCH_TIMEOUT_MS: 5000 }, (e) => logged.push(e), () => false);
+    expect((await searcher.search(query)).mode).toBe("link");
+    expect(String(logged[0])).toMatch(/no browser there/);
+  });
+
+  it("runs one browser search at a time and gives the link to the rest", async () => {
+    let release!: () => void;
+    const slow = oneAtATime({
+      search: (q) =>
+        new Promise<FlightSearchResult>((resolve) => {
+          release = () => resolve({ url: googleFlightsUrl(q), mode: "browser", flights: [], note: "" });
+        }),
+    });
+    const first = slow.search(query);
+    const second = await slow.search(query);
+    expect(second.mode).toBe("link");
+    expect(second.note).toMatch(/Another flight search/);
+    release();
+    expect((await first).mode).toBe("browser");
+    // Free again once the first is done.
+    const third = slow.search(query);
+    release();
+    expect((await third).mode).toBe("browser");
   });
 
   it("is one of the agent's tools", () => {
