@@ -7,16 +7,22 @@ export type MapStop = { code: string; name: string; lat: number; lon: number; mo
 /** Where the trip starts from, and how the first stop is reached from there. */
 export type MapHome = { code?: string; name: string; lat: number; lon: number; mode?: string };
 
-/** Line colours on the night map, which is always dark. */
+/** Line colours on the night map, which is always dark. The same as the trip map's at night (map/base.ts): rail green,
+ *  flights cyan, roads and boats yellow, so one colour means one way of travelling on every map. */
 export const MODE_COLOR: Record<string, string> = {
-  flight: "#7aa2f7",
-  hsr: "#f2c94c",
-  maglev: "#f2c94c",
-  train: "#f2c94c",
-  road: "#c9ccd2",
-  boat: "#56b4e9",
+  flight: "#2ee6ff",
+  hsr: "#35f5a1",
+  maglev: "#35f5a1",
+  train: "#35f5a1",
+  road: "#f5ec3a",
+  boat: "#f5ec3a",
 };
 const colorOf = (mode?: string) => MODE_COLOR[mode ?? "flight"] ?? MODE_COLOR.flight!;
+/** How thick each kind of leg is drawn: flights thin, everything on the ground or the water heavier. */
+const widthOf = (mode?: string) => (mode === "flight" ? 1.75 : 2.5);
+/** Boats share the roads' yellow (as on the trip map) and run dotted: dark gaps cut across the drawn line, 3px of
+ *  yellow every 7px. The gaps are a separate path, so the leg itself can still draw in. */
+const BOAT_GAP = { dash: "4 3", offset: 4, color: "#03040a" } as const;
 
 const PLANE = "M10 0c0-.9-.7-1.4-1.5-1.4H4L-1.4-8h-2.4l2.7 6.6h-4.6l-1.8-2.4h-1.8L-8.4 0l-1.1 3.8h1.8l1.8-2.4h4.6L-3.8 8h2.4L4 1.4h4.5C9.3 1.4 10 .9 10 0z";
 const KIND_COLOR: Record<VehicleKind, string> = { plane: MODE_COLOR.flight!, train: MODE_COLOR.train!, bus: MODE_COLOR.road!, ferry: MODE_COLOR.boat! };
@@ -34,7 +40,7 @@ const LAPS = 2;
 function Badge({ kind }: { kind: VehicleKind }) {
   return (
     <>
-      <circle r={10.5} fill="#0b0c0e" fillOpacity={0.88} stroke={KIND_COLOR[kind]} strokeWidth={1.5} />
+      <circle r={10.5} fill="#03040a" fillOpacity={0.88} stroke={KIND_COLOR[kind]} strokeWidth={1.5} />
       <g transform="translate(-7.2 -7.2) scale(0.6)" fill="none" stroke="#ffffff" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
         {kind === "train" ? (
           <>
@@ -70,7 +76,8 @@ function Land({ proj, size, lights }: { proj: Projection; size: { w: number; h: 
     const spacing = size.w < 420 ? 5.5 : 6.5;
     for (const d of landDots(proj, size.w, size.h, spacing, lights)) {
       const a = 0.13 + d.glow * 0.6;
-      ctx.fillStyle = d.glow > 0.05 ? `rgba(255, ${Math.round(205 + 30 * (1 - d.glow))}, ${Math.round(150 + 60 * (1 - d.glow))}, ${a})` : `rgba(201, 204, 210, ${a})`;
+      // Neon city light: rose at the heart of a stop, fading through to cyan; dark land is a cold blue grid of dots.
+      ctx.fillStyle = d.glow > 0.05 ? `rgba(${Math.round(46 + 209 * d.glow)}, ${Math.round(230 - 188 * d.glow)}, ${Math.round(255 - 146 * d.glow)}, ${a})` : `rgba(110, 140, 200, ${a})`;
       ctx.beginPath();
       ctx.arc(d.x, d.y, spacing * 0.17 + d.glow * 0.7, 0, Math.PI * 2);
       ctx.fill();
@@ -94,7 +101,7 @@ const Glow = ({ id }: { id: string }) => (
 /**
  * The route seen from a night flight: the land as a field of dots, each stop
  * a city's lights, and the legs drawing in one after another (flights arc,
- * rail runs yellow). Then the route is travelled on a loop by whatever each
+ * rail runs green). Then the route is travelled on a loop by whatever each
  * leg is travelled by: a plane on flights, a train on rail, a bus on roads, a
  * ferry on boats.
  *
@@ -233,7 +240,7 @@ export function NightMap({
       aria-label={`${label}: ${home && intro ? `from ${home.name}, ` : ""}${stops.map((s) => s.name).join(", ")}`}
       data-testid="night-map"
     >
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_115%,rgb(213_43_30/0.22),transparent_60%),radial-gradient(ellipse_at_80%_-20%,rgb(122_162_247/0.18),transparent_55%)]" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_115%,rgb(255_42_109/0.24),transparent_60%),radial-gradient(ellipse_at_80%_-20%,rgb(46_230_255/0.18),transparent_55%)]" />
       {intro && size && home ? (
         <div key={`home-${stopsKey}-${cycle}`} className="nm-intro pointer-events-none absolute inset-0" style={slide} data-testid="night-map-intro" data-from={home.name}>
           <Land proj={intro.proj} size={size} lights={intro.lights} />
@@ -252,15 +259,15 @@ export function NightMap({
               style={{ animationDelay: `${INTRO_IN_MS}ms`, animationDuration: `${INTRO_FLY_MS}ms` }}
             />
             <g className="nm-pop">
-              <circle cx={intro.a.x} cy={intro.a.y} r={9} fill="none" stroke="#ff5a4d" strokeWidth={1} className="nm-pulse" />
-              <circle cx={intro.a.x} cy={intro.a.y} r={4} fill="#ff5a4d" filter="url(#nm-glow-home)" />
+              <circle cx={intro.a.x} cy={intro.a.y} r={9} fill="none" stroke="#ff2a6d" strokeWidth={1} className="nm-pulse" />
+              <circle cx={intro.a.x} cy={intro.a.y} r={4} fill="#ff2a6d" filter="url(#nm-glow-home)" />
               <text x={intro.a.x} y={intro.a.y > 34 ? intro.a.y - 11 : intro.a.y + 19} textAnchor="middle" className="nm-label">
                 {homeLabel}
               </text>
             </g>
             <g className="nm-pop" style={{ animationDelay: `${INTRO_IN_MS + INTRO_FLY_MS - 250}ms` }}>
-              <circle cx={intro.b.x} cy={intro.b.y} r={9} fill="none" stroke="rgb(255 236 200 / 0.7)" strokeWidth={1} className="nm-pulse" />
-              <circle cx={intro.b.x} cy={intro.b.y} r={3.2} fill="#fff6e5" filter="url(#nm-glow-home)" />
+              <circle cx={intro.b.x} cy={intro.b.y} r={9} fill="none" stroke="rgb(122 247 255 / 0.7)" strokeWidth={1} className="nm-pulse" />
+              <circle cx={intro.b.x} cy={intro.b.y} r={3.2} fill="#d8fdff" filter="url(#nm-glow-home)" />
               <text x={intro.b.x} y={intro.b.y > 34 ? intro.b.y - 11 : intro.b.y + 19} textAnchor="middle" className="nm-label">
                 {stops[0]!.code}
               </text>
@@ -300,7 +307,7 @@ export function NightMap({
                   d={l.d}
                   fill="none"
                   stroke={colorOf(l.mode)}
-                  strokeWidth={l.mode === "flight" ? 1.75 : 2.5}
+                  strokeWidth={widthOf(l.mode)}
                   strokeLinecap="round"
                   pathLength={1}
                   className="nm-draw"
@@ -308,10 +315,15 @@ export function NightMap({
                 />
               ))}
             </g>
+            {geo.legs.map((l, i) =>
+              l.mode === "boat" ? (
+                <path key={`b${i}`} d={l.d} fill="none" stroke={BOAT_GAP.color} strokeWidth={4} strokeDasharray={BOAT_GAP.dash} strokeDashoffset={BOAT_GAP.offset} />
+              ) : null,
+            )}
             {geo.points.map((p, i) => (
               <g key={`s${i}`} className="nm-pop" style={{ animationDelay: `${offsetMs + Math.max(0, i * legMs - 120)}ms` }}>
-                <circle cx={p.x} cy={p.y} r={9} fill="none" stroke={i === 0 ? "#ff5a4d" : "rgb(255 236 200 / 0.7)"} strokeWidth={1} className="nm-pulse" style={{ animationDelay: `${(i % 5) * 0.45}s` }} />
-                <circle cx={p.x} cy={p.y} r={i === 0 ? 4 : 3.2} fill={i === 0 ? "#ff5a4d" : "#fff6e5"} filter="url(#nm-glow)" />
+                <circle cx={p.x} cy={p.y} r={9} fill="none" stroke={i === 0 ? "#ff2a6d" : "rgb(122 247 255 / 0.7)"} strokeWidth={1} className="nm-pulse" style={{ animationDelay: `${(i % 5) * 0.45}s` }} />
+                <circle cx={p.x} cy={p.y} r={i === 0 ? 4 : 3.2} fill={i === 0 ? "#ff2a6d" : "#d8fdff"} filter="url(#nm-glow)" />
                 {labels && geo.plan[i]!.show ? (
                   <text x={p.x} y={geo.plan[i]!.above ? p.y - 11 : p.y + 19} textAnchor="middle" className="nm-label">
                     {stops[i]!.code}
@@ -365,7 +377,10 @@ export function NightMapKey({ modes }: { modes: string[] }) {
     <div className="flex flex-wrap justify-end gap-x-2.5 gap-y-1 font-mono text-[10px] uppercase tracking-[0.12em] text-amber-soft/70">
       {shown.map((m) => (
         <span key={m} className="flex items-center gap-1 whitespace-nowrap">
-          <span className="inline-block h-0.5 w-4 rounded-full" style={{ background: colorOf(m) }} />
+          {/* The key draws each line as the map does: its colour, its thickness, and the boats' dots. */}
+          <svg width="16" height="4" viewBox="0 0 16 4" aria-hidden className="shrink-0">
+            <line x1="0" y1="2" x2="16" y2="2" stroke={colorOf(m)} strokeWidth={widthOf(m)} strokeDasharray={m === "boat" ? "3 4" : undefined} />
+          </svg>
           {name[m] ?? m}
         </span>
       ))}
