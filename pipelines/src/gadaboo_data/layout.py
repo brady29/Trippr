@@ -110,6 +110,11 @@ def curate_stats_file(out: Path, date: str) -> Path:
     return curated_dir(out, date) / "curate.stats.json"
 
 
+def covers_file(out: Path, date: str) -> Path:
+    """The covers step's answers (covers.py)."""
+    return out / "covers" / date / "covers.json"
+
+
 def bundle_dir(out: Path, date: str) -> Path:
     return out / "bundles" / date
 

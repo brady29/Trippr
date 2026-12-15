@@ -1,0 +1,33 @@
+{
+ "head": {
+  "vars": [
+   "item",
+   "links",
+   "image",
+   "banner"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q35765"
+    },
+    "links": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "247"
+    },
+    "image": {
+     "type": "uri",
+     "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Osaka%20Castle%2002bs3200.jpg"
+    },
+    "banner": {
+     "type": "uri",
+     "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Osaka%20banner%20Dotonbori.jpg"
+    }
+   }
+  ]
+ }
+}

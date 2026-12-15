@@ -1,4 +1,4 @@
-"""Command line: python -m gadaboo_data <extract|stage|match|sample-er|eval-er|check|report|curate|bundle|enrich|eval-enrich|upload|run> [options]."""
+"""Command line: python -m gadaboo_data <extract|stage|match|sample-er|eval-er|check|report|curate|covers|bundle|enrich|eval-enrich|upload|run> [options]."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ from pathlib import Path
 from . import checks as checks_mod
 from .bundle import append_bundle_report, build_bundle
 from .cities import load_cities, select_cities
+from .covers import build_covers
 from .curation import curate, default_date
 from .embed.cli import register as register_embed
 from .enrich.cli import register as register_enrich
@@ -129,6 +130,15 @@ def cmd_curate(args: argparse.Namespace, registry: Registry, out: Path) -> int:
     return 0
 
 
+def cmd_covers(args: argparse.Namespace, registry: Registry, out: Path) -> int:
+    date = args.date or latest_curated_date(out)
+    if not date:
+        raise SystemExit(f"No curated data under {out}; run curate first or pass --date")
+    path, _ = build_covers(out, date, cities=select_cities(load_cities(), args.cities), refresh=args.refresh)
+    print(path)
+    return 0
+
+
 def cmd_bundle(args: argparse.Namespace, registry: Registry, out: Path) -> int:
     date = args.date or latest_curated_date(out)
     if not date:
@@ -166,6 +176,8 @@ def cmd_run(args: argparse.Namespace, registry: Registry, out: Path) -> int:
     print(write_report(out, date, registry=registry))
     if passed and not args.no_bundle:
         curate(out, date)
+        if args.covers:
+            build_covers(out, date, cities=select_cities(load_cities(), args.cities))
         _, manifest = build_bundle(out, date, registry=registry)
         append_bundle_report(out, date, manifest)
         passed = manifest.checks.passed
@@ -222,6 +234,13 @@ def build_parser() -> argparse.ArgumentParser:
     add("check", cmd_check, "run the data quality checks; exits 1 on failure")
     add("report", cmd_report, "write the Markdown run report (and to $GITHUB_STEP_SUMMARY)")
     add("curate", cmd_curate, "rank golden records and choose the places for the graph (curated/)")
+    p = add("covers", cmd_covers, "cover photos for curated places and cities (Wikidata and Commons)")
+    p.add_argument(
+        "--cities", default="all", help="'all', city codes (e.g. TYO,OSA), 'trip' or 'trip:current'"
+    )
+    p.add_argument(
+        "--refresh", action="store_true", help="look everything up again, ignoring earlier answers"
+    )
     p = add("bundle", cmd_bundle, "write bundles/<date>/ from the curated places; exits 1 if a check fails")
     p.add_argument("--no-parquet", action="store_true", help="leave the Parquet copies out of the bundle")
     p.add_argument(
@@ -237,6 +256,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--no-bundle", action="store_true", help="stop after the checks and report (no curate or bundle)"
     )
+    p.add_argument("--covers", action="store_true", help="run the covers step before the bundle")
 
     register_enrich(sub)  # enrich, enrich-status, eval-enrich
     register_embed(sub)
