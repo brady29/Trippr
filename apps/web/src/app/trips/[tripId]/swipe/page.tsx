@@ -154,7 +154,7 @@ function Card({ a, stamp }: { a: LibraryActivity; stamp?: string }) {
       </div>
       <h2 className="text-2xl font-semibold leading-tight text-balance">{a.title}</h2>
       {isFixedDate(a.when) ? (
-        <p className="inline-flex items-center gap-1.5 text-sm text-mark">
+        <p className="inline-flex items-center gap-1.5 text-sm text-mark-glow">
           <StarIcon className="h-4 w-4" /> {whenLabel(a.when)}
         </p>
       ) : null}
@@ -178,7 +178,7 @@ function Card({ a, stamp }: { a: LibraryActivity; stamp?: string }) {
       </div>
       {stamp ? (
         <div className="pointer-events-none mt-auto flex justify-end" aria-hidden>
-          <svg viewBox="0 0 120 120" className="h-24 w-24 -rotate-12 text-mark/80">
+          <svg viewBox="0 0 120 120" className="h-24 w-24 -rotate-12 text-mark-glow/80">
             <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" strokeWidth="3" strokeDasharray="5 3" />
             <circle cx="60" cy="60" r="42" fill="none" stroke="currentColor" strokeWidth="1.5" />
             <text x="60" y="56" textAnchor="middle" className="fill-current font-mono text-[15px] font-semibold uppercase tracking-[0.12em]">
@@ -553,7 +553,7 @@ function Deck({ tripId, route }: { tripId: string; route: RouteView | undefined 
               <span className="pointer-events-none absolute right-5 top-28 z-20 rotate-12 rounded-lg border-4 border-err bg-black/30 px-3 py-1 text-2xl font-black tracking-widest text-err" style={{ opacity: noFade }} aria-hidden>
                 NOPE
               </span>
-              <span className="pointer-events-none absolute inset-x-0 top-1/2 z-20 mx-auto w-max rounded-lg border-4 border-mark bg-black/60 px-3 py-1 text-xl font-black tracking-widest text-white" style={{ opacity: mustFade }} aria-hidden>
+              <span className="pointer-events-none absolute inset-x-0 top-1/2 z-20 mx-auto w-max rounded-lg border-4 border-mark-glow bg-black/60 px-3 py-1 text-xl font-black tracking-widest text-white" style={{ opacity: mustFade }} aria-hidden>
                 MUST DO
               </span>
             </div>
@@ -624,7 +624,7 @@ function Deck({ tripId, route }: { tripId: string; route: RouteView | undefined 
                 title={canPlan ? "Must do: a yes that also plans it (M)" : "Must do (M)"}
                 className={`${ROUND_DARK} h-12 w-12`}
               >
-                <StarIcon className="h-6 w-6 text-mark" />
+                <StarIcon className="h-6 w-6 text-mark-glow" />
               </button>
               <span className={CAPTION} aria-hidden>
                 Must do

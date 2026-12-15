@@ -18,6 +18,16 @@ const sans = localFont({
   variable: "--font-plex-sans",
   display: "swap",
 });
+// Chakra Petch (SIL Open Font License, see fonts/OFL.txt): the machined display face for titles, flaps and buttons.
+const display = localFont({
+  src: [
+    { path: "./fonts/chakra-petch-latin-500-normal.woff2", weight: "500" },
+    { path: "./fonts/chakra-petch-latin-600-normal.woff2", weight: "600" },
+    { path: "./fonts/chakra-petch-latin-700-normal.woff2", weight: "700" },
+  ],
+  variable: "--font-chakra",
+  display: "swap",
+});
 const mono = localFont({
   src: [
     { path: "./fonts/ibm-plex-mono-latin-400-normal.woff2", weight: "400" },
@@ -48,17 +58,17 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  // The top of every screen is the departure board, which is darker at night.
+  // The top of every screen is the terminal board, which is darker at night.
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#1b1c1f" },
-    { media: "(prefers-color-scheme: dark)", color: "#050506" },
+    { media: "(prefers-color-scheme: light)", color: "#070a14" },
+    { media: "(prefers-color-scheme: dark)", color: "#03040a" },
   ],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     // data-theme is set before paint by the boot script, so React must not warn about it.
-    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${display.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <title>Trippr</title>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
