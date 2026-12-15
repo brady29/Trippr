@@ -136,6 +136,17 @@ export function tripsRepository(db: GraphClient) {
       await db.query(q("trips/remove-member"), { tripId, userId });
     },
 
+    /** Only the made-up sample trip (seed/demo-trip.json) may be opened by the public demo account. */
+    async isSample(tripId: string): Promise<boolean> {
+      const [row] = await db.query<{ sample: boolean }>(q("trips/is-sample"), { tripId }, read);
+      return row?.sample === true;
+    },
+
+    /** Take the demo account off every trip but the sample trip it is meant to see. */
+    async scopeDemoAccount(tripId: string) {
+      await db.query(q("trips/demo-scope"), { userId: DEMO_USER_ID, tripId });
+    },
+
     async createInvite(tripId: string, userId: string, role: Role, token: string, expiresAt: string) {
       await db.query(q("invites/create"), { tripId, userId, role, token, expiresAt, now: nowIso() });
     },

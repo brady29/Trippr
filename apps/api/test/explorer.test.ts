@@ -32,7 +32,7 @@ const stopIn = (view: RouteView, city: string) => view.stops.find((s) => s.city.
 
 beforeAll(async () => {
   h = await startHarness();
-  owner = await signIn(h.app, "Brady");
+  owner = await signIn(h.app, "Trip Owner");
   editor = await signIn(h.app, "Editor Friend");
   viewer = await signIn(h.app, "Viewer Friend");
   await owner.api.post(`/invites/${h.ownerInvite}/accept`);
@@ -125,7 +125,7 @@ describe("legs", () => {
     expect(asViewer.text).not.toContain(SECRET_REF);
     expect(asViewer.text).not.toContain("12A");
     expect((await viewer.api.get(`/legs/${legId}/private`)).status).toBe(403);
-    expect((await demo.get(`/legs/${legId}/private`)).status).toBe(403);
+    expect((await demo.get(`/legs/${legId}/private`)).status).toBe(404); // the demo only opens its made-up sample trip
     const graph = await viewer.api.get(`/trips/${TRIP}/graph`);
     expect(graph.text).not.toContain(SECRET_REF);
     expect((await demo.get(`/trips/${TRIP}/graph`)).text).not.toContain(SECRET_REF);

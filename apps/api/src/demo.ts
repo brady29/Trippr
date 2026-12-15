@@ -1,7 +1,8 @@
 /**
- * The read-only account behind "Look around a sample trip first". It can open the demo trip, but it is a visitor, not one of
- * the group: it is left out of the member list, the expense ledger, to-do assignees and "who is here", and it is
- * shown the real members by first name and initial only ("Ada L."), since anyone on the internet can be it.
+ * The read-only account behind "Look around a sample trip first". Anyone on the internet can be it, so it only ever
+ * opens the made-up sample trip (seed/demo-trip.json, invented people and plans) and is taken off any other trip.
+ * There it is a visitor, not one of the group: it is left out of the member list, the expense ledger, to-do assignees
+ * and "who is here", and it is shown members by first name and initial only ("Ada L.").
  */
 export const DEMO_USER_ID = "demo_viewer";
 

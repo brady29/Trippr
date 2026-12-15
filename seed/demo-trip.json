@@ -1,0 +1,63 @@
+{
+  "_comment": "The made-up trip behind the public 'Look around the demo' sign-in (DEMO_TRIP_ID=demo-trip). Every person, date and plan here is invented. Never copy a real group's trip, names or bookings into this file: anyone on the internet can open it. Its routes, stops and activities have their own ids so it never shares a node with another trip.",
+  "id": "demo-trip",
+  "name": "Sample trip: Japan and Korea",
+  "startDate": "2027-10-04",
+  "homeCity": "Vancouver",
+  "travellers": 4,
+  "members": [
+    { "id": "sample_ava", "name": "Ava Lindqvist", "role": "owner" },
+    { "id": "sample_jonah", "name": "Jonah Mensah", "role": "editor" },
+    { "id": "sample_priya", "name": "Priya Raman", "role": "editor" },
+    { "id": "sample_theo", "name": "Theo Marchetti", "role": "viewer" }
+  ],
+  "activities": [
+    { "id": "demo-act-dotonbori", "city": "OSA", "title": "Dotonbori street food", "tags": ["food"], "mapsQuery": "Dotonbori, Osaka" },
+    { "id": "demo-act-osaka-castle", "city": "OSA", "title": "Osaka Castle", "tags": ["culture"], "costCad": 6, "mapsQuery": "Osaka Castle" },
+    { "id": "demo-act-fushimi-inari", "city": "UKY", "title": "Fushimi Inari Taisha torii trail", "tags": ["culture", "nature"], "mapsQuery": "Fushimi Inari Taisha, Kyoto" },
+    { "id": "demo-act-arashiyama", "city": "UKY", "title": "Arashiyama Bamboo Grove", "tags": ["nature"], "mapsQuery": "Arashiyama Bamboo Grove, Kyoto" },
+    { "id": "demo-act-miyajima", "city": "HIJ", "title": "Miyajima and Itsukushima Shrine", "tags": ["culture", "nature"], "costCad": 10, "mapsQuery": "Itsukushima Shrine, Miyajima" },
+    { "id": "demo-act-okonomiyaki", "city": "HIJ", "title": "Hiroshima okonomiyaki at Okonomimura", "tags": ["food"], "costCad": 15, "mapsQuery": "Okonomimura, Hiroshima" },
+    { "id": "demo-act-yatai", "city": "FUK", "title": "Nakasu yatai food stalls", "tags": ["food"], "costCad": 25, "mapsQuery": "Nakasu yatai, Fukuoka" },
+    { "id": "demo-act-gamcheon", "city": "PUS", "title": "Gamcheon Culture Village", "tags": ["culture"], "mapsQuery": "Gamcheon Culture Village, Busan" },
+    { "id": "demo-act-jagalchi", "city": "PUS", "title": "Jagalchi Fish Market", "tags": ["food"], "costCad": 30, "mapsQuery": "Jagalchi Fish Market, Busan" },
+    { "id": "demo-act-gyeongbokgung", "city": "SEL", "title": "Gyeongbokgung Palace", "tags": ["culture"], "costCad": 4, "mapsQuery": "Gyeongbokgung Palace, Seoul" },
+    { "id": "demo-act-gwangjang", "city": "SEL", "title": "Gwangjang Market", "tags": ["food"], "costCad": 15, "mapsQuery": "Gwangjang Market, Seoul" },
+    { "id": "demo-act-shilin", "city": "TPE", "title": "Shilin Night Market", "tags": ["food"], "costCad": 15, "mapsQuery": "Shilin Night Market, Taipei" },
+    { "id": "demo-act-usj", "city": "OSA", "title": "Universal Studios Japan", "tags": ["tech", "culture"], "costCad": 110, "mapsQuery": "Universal Studios Japan" },
+    { "id": "demo-act-kinkakuji", "city": "UKY", "title": "Kinkaku-ji (Golden Pavilion)", "tags": ["culture"], "costCad": 6, "mapsQuery": "Kinkaku-ji, Kyoto" },
+    { "id": "demo-act-peace-park", "city": "HIJ", "title": "Peace Memorial Park and Museum", "tags": ["culture"], "costCad": 2, "mapsQuery": "Hiroshima Peace Memorial Museum" },
+    { "id": "demo-act-dazaifu", "city": "FUK", "title": "Dazaifu Tenmangu shrine", "tags": ["culture"], "mapsQuery": "Dazaifu Tenmangu" },
+    { "id": "demo-act-haeundae", "city": "PUS", "title": "Haeundae Beach", "tags": ["nature"], "mapsQuery": "Haeundae Beach, Busan" },
+    { "id": "demo-act-bukhansan", "city": "SEL", "title": "Bukhansan hike", "tags": ["nature", "sport"], "mapsQuery": "Bukhansan National Park" }
+  ],
+  "routes": [
+    {
+      "id": "demo-route-main",
+      "name": "Main",
+      "tags": ["current"],
+      "isCurrent": true,
+      "stops": [
+        { "city": "OSA", "nights": 3, "arriveMode": "flight", "arriveNote": "Vancouver to Osaka Kansai", "plans": ["demo-act-dotonbori", "demo-act-osaka-castle"] },
+        { "city": "UKY", "nights": 3, "arriveMode": "train", "arriveNote": "About 30 min", "plans": ["demo-act-fushimi-inari", "demo-act-arashiyama"] },
+        { "city": "HIJ", "nights": 2, "arriveMode": "hsr", "arriveNote": "About 1 h 40 min by shinkansen", "plans": ["demo-act-miyajima", "demo-act-okonomiyaki"] },
+        { "city": "FUK", "nights": 2, "arriveMode": "hsr", "arriveNote": "About 1 h 5 min by shinkansen", "plans": ["demo-act-yatai"] },
+        { "city": "PUS", "nights": 3, "arriveMode": "flight", "arriveNote": "Short hop over the strait", "plans": ["demo-act-gamcheon", "demo-act-jagalchi"] },
+        { "city": "SEL", "nights": 4, "arriveMode": "hsr", "arriveNote": "About 2 h 40 min by KTX", "plans": ["demo-act-gyeongbokgung", "demo-act-gwangjang"] }
+      ]
+    },
+    {
+      "id": "demo-route-taiwan",
+      "name": "Add Taiwan",
+      "tags": ["longer"],
+      "stops": [
+        { "city": "OSA", "nights": 3, "arriveMode": "flight", "arriveNote": "Vancouver to Osaka Kansai", "plans": ["demo-act-dotonbori"] },
+        { "city": "UKY", "nights": 2, "arriveMode": "train", "arriveNote": "About 30 min", "plans": ["demo-act-fushimi-inari"] },
+        { "city": "HIJ", "nights": 2, "arriveMode": "hsr", "arriveNote": "About 1 h 40 min by shinkansen", "plans": ["demo-act-miyajima"] },
+        { "city": "PUS", "nights": 3, "arriveMode": "flight", "arriveNote": "Fly from Hiroshima or go via Fukuoka", "plans": ["demo-act-jagalchi"] },
+        { "city": "SEL", "nights": 4, "arriveMode": "hsr", "arriveNote": "About 2 h 40 min by KTX", "plans": ["demo-act-gyeongbokgung"] },
+        { "city": "TPE", "nights": 4, "arriveMode": "flight", "arriveNote": "Seoul to Taipei", "plans": ["demo-act-shilin"] }
+      ]
+    }
+  ]
+}

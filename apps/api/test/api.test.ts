@@ -15,10 +15,12 @@ let stranger: Awaited<ReturnType<typeof signIn>>;
 const MAIN = "route-main";
 const SHANGHAI = "route-with-shanghai";
 const TRIP = "asia-2027";
+const DEMO_TRIP = "demo-trip";
+const DEMO_MAIN = "demo-route-main";
 
 beforeAll(async () => {
   h = await startHarness();
-  owner = await signIn(h.app, "Brady");
+  owner = await signIn(h.app, "Trip Owner");
   editor = await signIn(h.app, "Editor Friend");
   viewer = await signIn(h.app, "Viewer Friend");
   stranger = await signIn(h.app, "Stranger");
@@ -278,45 +280,62 @@ describe("invites and roles", () => {
     expect(res.body.error.code).toBe("forbidden");
   });
 
-  it("gives the demo account read-only access", async () => {
+  it("gives the demo account read-only access to the made-up sample trip, and nothing else", async () => {
+    expect(h.seed.demo).toEqual({ tripId: DEMO_TRIP, tripCreated: true });
     const demo = await client(h.app).post("/auth/demo");
     const api = client(h.app, demo.body.token);
-    expect((await api.get(`/routes/${MAIN}`)).status).toBe(200);
-    const vote = await api.put("/activities/act-liziba/vote", { value: 1 });
+    const route = await api.get<RouteView>(`/routes/${DEMO_MAIN}`);
+    expect(route.status).toBe(200);
+    expect(route.body.stops.map((s) => s.city.code)).toEqual(["OSA", "UKY", "HIJ", "FUK", "PUS", "SEL"]);
+    const vote = await api.put("/activities/demo-act-dotonbori/vote", { value: 1 });
     expect(vote.status).toBe(403);
     expect(vote.body.error.message).toMatch(/read-only/);
+    // The group's own trip is out of reach.
+    expect((await api.get(`/trips/${TRIP}`)).status).toBe(404);
+    expect((await api.get(`/routes/${MAIN}`)).status).toBe(404);
   });
 
-  it("marks the demo's trip in the list and won't delete it, even for its owner", async () => {
-    const list = (await owner.api.get<{ id: string; demo?: boolean }[]>("/trips")).body;
-    expect(list.find((t) => t.id === TRIP)?.demo).toBe(true);
-    expect(list.filter((t) => t.id !== TRIP).every((t) => !t.demo)).toBe(true);
-    const res = await owner.api.del(`/trips/${TRIP}`);
-    expect(res.status).toBe(400);
-    expect(res.body.error.message).toMatch(/demo/);
-    expect((await owner.api.get(`/trips/${TRIP}`)).status).toBe(200);
+  it("lists only the sample trip for the demo, and keeps it out of everyone else's list", async () => {
+    const demo = client(h.app, (await client(h.app).post("/auth/demo")).body.token);
+    const mine = (await demo.get<{ id: string; demo?: boolean }[]>("/trips")).body;
+    expect(mine.map((t) => [t.id, t.demo])).toEqual([[DEMO_TRIP, true]]);
+    const forOwner = (await owner.api.get<{ id: string; demo?: boolean }[]>("/trips")).body;
+    expect(forOwner.map((t) => t.id)).not.toContain(DEMO_TRIP);
+    expect(forOwner.every((t) => !t.demo)).toBe(true);
+    expect((await owner.api.get(`/trips/${DEMO_TRIP}`)).status).toBe(404);
   });
 
-  it("keeps the demo visitor out of the group, and shows it the group by first name only", async () => {
+  it("takes the demo account off any other trip it was once on", async () => {
+    // Before the sample trip, the demo opened the group's real trip; a database from then still says so.
+    await h.db.query("MATCH (u:User {id: 'demo_viewer'}), (t:Trip {id: $trip}) MERGE (u)-[m:MEMBER_OF]->(t) SET m.role = 'viewer'", { trip: TRIP });
+    const demo = client(h.app, (await client(h.app).post("/auth/demo")).body.token);
+    expect((await demo.get(`/trips/${TRIP}`)).status).toBe(404);
+    expect((await demo.get(`/trips/${DEMO_TRIP}`)).status).toBe(200);
+  });
+
+  it("shows the demo visitor invented people, by first name only, and keeps it out of the group", async () => {
     const demo = await client(h.app).post("/auth/demo");
     const api = client(h.app, demo.body.token);
-    // The group never sees the visitor: not as a member, not on the expense ledger, not as a to-do assignee.
-    const forOwner = (await owner.api.get<TripDetail>("/trips/asia-2027")).body;
-    expect(forOwner.members.map((m) => m.id)).not.toContain("demo_viewer");
-    expect(forOwner.members.map((m) => m.name)).toContain("Editor Friend");
-    const ledger = (await owner.api.get<{ people: { id: string }[] }>("/trips/asia-2027/expenses")).body;
-    expect(ledger.people.map((p) => p.id)).not.toContain("demo_viewer");
-    const todos = (await owner.api.get<{ members: { id: string }[] }>("/trips/asia-2027/todos")).body;
-    expect(todos.members.map((m) => m.id)).not.toContain("demo_viewer");
-    // The visitor can still open the trip, and sees "Editor F.", not full names.
-    const forDemo = await api.get<TripDetail>("/trips/asia-2027");
+    const forDemo = await api.get<TripDetail>(`/trips/${DEMO_TRIP}`);
     expect(forDemo.status).toBe(200);
     expect(forDemo.body.role).toBe("viewer");
-    expect(forDemo.body.members.map((m) => m.name)).toEqual(expect.arrayContaining(["Brady", "Editor F.", "Viewer F."]));
-    expect(forDemo.body.members.map((m) => m.name)).not.toContain("Editor Friend");
-    expect(forDemo.body.members.every((m) => /^\S+( \S\.)?$/.test(m.name))).toBe(true);
-    const demoLedger = (await api.get<{ people: { name: string }[] }>("/trips/asia-2027/expenses")).body;
-    expect(demoLedger.people.map((p) => p.name)).toContain("Editor F.");
+    expect(forDemo.body.trip.name).toBe("Sample trip: Japan and Korea");
+    expect(forDemo.body.members.map((m) => m.name).sort()).toEqual(["Ava L.", "Jonah M.", "Priya R.", "Theo M."]);
+    expect(forDemo.body.members.map((m) => m.id)).not.toContain("demo_viewer");
+    const ledger = (await api.get<{ people: { id: string; name: string }[] }>(`/trips/${DEMO_TRIP}/expenses`)).body;
+    expect(ledger.people.map((p) => p.id)).not.toContain("demo_viewer");
+    expect(ledger.people.map((p) => p.name)).toContain("Ava L.");
+    const todos = (await api.get<{ members: { id: string }[] }>(`/trips/${DEMO_TRIP}/todos`)).body;
+    expect(todos.members.map((m) => m.id)).not.toContain("demo_viewer");
+    // The real group never sees the visitor either.
+    const forOwner = (await owner.api.get<TripDetail>(`/trips/${TRIP}`)).body;
+    expect(forOwner.members.map((m) => m.id)).not.toContain("demo_viewer");
+  });
+
+  it("is off when DEMO_TRIP_ID names a real trip instead of the sample", async () => {
+    const other = await startHarness({ env: { DEMO_TRIP_ID: TRIP } });
+    onTestFinished(() => other.close());
+    expect((await client(other.app).post("/auth/demo")).status).toBe(404);
   });
 });
 
@@ -806,7 +825,7 @@ describe("live updates", () => {
       const presence = await ownerStream.waitFor(
         (e) => e.event === "presence" && e.data.some((p: { id: string }) => p.id === editor.id),
       );
-      expect(presence.data.map((p: { name: string }) => p.name)).toEqual(expect.arrayContaining(["Brady", "Editor Friend"]));
+      expect(presence.data.map((p: { name: string }) => p.name)).toEqual(expect.arrayContaining(["Trip Owner", "Editor Friend"]));
 
       const view = (await editor.api.get<RouteView>(`/routes/${SHANGHAI}`)).body;
       await editor.api.patch(`/stops/${view.stops[0]!.id}`, { notes: "Live!", version: view.route.version });

@@ -195,8 +195,9 @@ describe("calendar feed links", () => {
 
   it("keeps the demo account read-only and out of other trips", async () => {
     const demo = client(h.app, (await client(h.app).post("/auth/demo")).body.token);
-    expect((await demo.get<CalendarFeedStatus>(`/trips/${TRIP}/calendar`)).body).toMatchObject({ enabled: false, canIncludePrivate: false });
-    expect((await demo.post(`/trips/${TRIP}/calendar`, {})).status).toBe(403);
+    expect((await demo.get<CalendarFeedStatus>(`/trips/demo-trip/calendar`)).body).toMatchObject({ enabled: false, canIncludePrivate: false });
+    expect((await demo.post(`/trips/demo-trip/calendar`, {})).status).toBe(403);
+    expect((await demo.get(`/trips/${TRIP}/calendar`)).status).toBe(404);
     const stranger = await signIn(h.app, "Calendar Stranger");
     expect((await stranger.api.post(`/trips/${TRIP}/calendar`, {})).status).toBe(404);
   });
