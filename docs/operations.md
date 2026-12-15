@@ -160,6 +160,12 @@ and by email to members who switch it on there, through Postmark when
 `POSTMARK_SERVER_TOKEN` (a secret) and `REMINDERS_FROM_EMAIL` (a sender
 signature in Postmark) are set.
 
+Each member's copy goes through notifications (section 7) as the daily
+digest: by email as above, and by push to members who turn the digest on for
+their devices. For push from the job, add
+`VAPID_PUBLIC_KEY=trippr-vapid-public:latest,VAPID_PRIVATE_KEY=trippr-vapid-private:latest`
+to its `--set-secrets` once the keys exist.
+
 ```bash
 gcloud run jobs create trippr-reminders \
   --image IMAGE \
@@ -264,3 +270,60 @@ places a day. Each place is searched once a month at most, so a trip's cards fit
    variables → Actions → Variables) and deploy again. The deploy maps it to `YOUTUBE_API_KEY`.
 
 Locally, put `YOUTUBE_API_KEY=...` in `.env`.
+
+## 7. Notifications (web push, Telegram and email)
+
+One place in the API sends a member a notice (`services/notify/`): mentions in
+a trip's chat, chat messages, price drops, plan changes the agent made for
+someone else, and the daily digest. Each member picks the channels for each
+kind under **Notifications** in the account menu (`/me`). The defaults are
+mentions and price drops by push, the digest by email, and the rest off. The
+same notice goes to a member at most once a day (`NoticeSent` nodes, pruned by
+the reminders job after a week).
+
+- **Telegram** goes to the member's own chat with the bot (needs
+  `TELEGRAM_BOT_TOKEN`). The digest still goes to each trip's linked chats as
+  in section 5.
+- **Email** uses Postmark, as the reminders do.
+- **Web push** needs a VAPID key pair. Without it, push is off and the
+  settings page says so. Browsers ask for permission only after the member
+  presses "Turn on notifications". On iPhone and iPad, push works only in the
+  app added to the Home Screen (iOS 16.4 and later), so the button shows only
+  there. When a push service answers that a subscription is gone (404 or
+  410), the API forgets it.
+
+### Turning on web push
+
+1. Make a key pair (once; a new pair means every browser has to turn
+   notifications on again):
+
+   ```bash
+   pnpm vapid-keys
+   ```
+
+2. Store both halves in Secret Manager:
+
+   ```bash
+   printf %s 'THE_PUBLIC_KEY' | gcloud secrets create trippr-vapid-public --data-file=-
+   printf %s 'THE_PRIVATE_KEY' | gcloud secrets create trippr-vapid-private --data-file=-
+   ```
+
+   ```bash
+   gcloud secrets add-iam-policy-binding trippr-vapid-public --member serviceAccount:RUNTIME_SA --role roles/secretmanager.secretAccessor
+   gcloud secrets add-iam-policy-binding trippr-vapid-private --member serviceAccount:RUNTIME_SA --role roles/secretmanager.secretAccessor
+   ```
+
+3. Set the repository variables `VAPID_PUBLIC_KEY_SECRET=trippr-vapid-public`
+   and `VAPID_PRIVATE_KEY_SECRET=trippr-vapid-private` and deploy again. The
+   deploy maps them to `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` only when
+   both are set.
+4. Add the same two secrets to the reminders job (section 5) so the digest can
+   go by push.
+
+`VAPID_SUBJECT` (an `https:` address or `mailto:`) tells push services who
+runs the server; it defaults to `PUBLIC_WEB_URL` when that is https. Locally,
+put the two keys in `.env`; push works on `http://localhost`, but not on other
+plain http addresses.
+
+To check it end to end, turn notifications on at `/me` and press "Send a
+test".
