@@ -20,6 +20,8 @@ export const BUNDLE_FILES = {
   /** LLM enrichment, one line per enriched place, keyed by the place id. Optional. */
   enrichment: "enrichment.jsonl.gz",
   enrichmentParquet: "enrichment.parquet",
+  /** Cover photos of the bundle's cities (pipelines covers step). Optional. */
+  cityCovers: "city_covers.json",
 } as const;
 
 /** What the enrichment stage may say about a place (pipelines/src/gadaboo_data/enrich/schema.py). */
@@ -43,6 +45,48 @@ export const bundlePlaceSourceSchema = z
     raw_ref: z.string(),
   })
   .strict();
+
+/**
+ * A cover photo from Wikimedia Commons (pipelines/src/gadaboo_data/covers.py): the file a place's Wikidata P18
+ * names, or a city's P18 or Wikivoyage banner (P948), with the author and licence Commons records for it.
+ */
+export const bundleCoverSchema = z
+  .object({
+    /** The Commons file name without "File:". */
+    file: z.string().min(1).max(255),
+    width: nullable(z.number().int().min(1)),
+    height: nullable(z.number().int().min(1)),
+    author: nullable(z.string()),
+    /** Short licence name, e.g. "CC BY-SA 4.0". A file without one is never a cover. */
+    licence: z.string().min(1),
+    licence_url: nullable(z.string()),
+  })
+  .strict();
+export type BundleCover = z.infer<typeof bundleCoverSchema>;
+
+/** One line of city_covers.json. */
+export const bundleCityCoverSchema = z
+  .object({
+    city_code: cityCode,
+    /** The city's Wikidata item. */
+    qid: z.string().regex(/^Q[1-9]\d*$/),
+    /** P18 is the item's image; P948 its Wikivoyage page banner, used when it has no image. */
+    property: z.enum(["P18", "P948"]),
+    cover: bundleCoverSchema,
+  })
+  .strict();
+export type BundleCityCover = z.infer<typeof bundleCityCoverSchema>;
+
+/** The manifest's `covers` section. */
+export const bundleCoversSummarySchema = z
+  .object({
+    places: z.number().int().min(0),
+    cities: z.number().int().min(0),
+    /** The covers/<date> folder the covers came from. */
+    source_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  })
+  .strict();
+export type BundleCoversSummary = z.infer<typeof bundleCoversSummarySchema>;
 
 export const bundlePlaceSchema = z
   .object({
@@ -72,6 +116,8 @@ export const bundlePlaceSchema = z
     wikidata_sitelinks: nullable(z.number().int().min(0)),
     wikivoyage_listed: nullable(z.boolean()),
     sources: z.array(bundlePlaceSourceSchema).min(1),
+    /** Its Wikidata P18 photo, when the covers step found one; absent otherwise. */
+    cover: bundleCoverSchema.optional(),
   })
   .strict();
 export type BundlePlace = z.infer<typeof bundlePlaceSchema>;
@@ -185,6 +231,8 @@ export const bundleManifestSchema = z
     enrichment: nullable(bundleEnrichmentSummarySchema).optional(),
     /** Stay analytics (stay_unit.jsonl.gz and hotels.jsonl.gz); absent from bundles written without them. */
     stay: bundleStaySchema.optional(),
+    /** Present when the covers step ran: how many places and cities have a cover photo. */
+    covers: bundleCoversSummarySchema.optional(),
   })
   .strict();
 export type BundleManifest = z.infer<typeof bundleManifestSchema>;

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { gunzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { BUNDLE_FILES, activityPageQuery, bundleEnrichmentSchema, bundleManifestSchema, bundlePlaceSchema, bundleSourceInfoSchema } from "../src";
+import { BUNDLE_FILES, activityPageQuery, bundleCityCoverSchema, bundleCoverSchema, bundleEnrichmentSchema, bundleManifestSchema, bundlePlaceSchema, bundleSourceInfoSchema } from "../src";
 
 /** The bundle the pipeline's golden test writes (pipelines/tests/test_bundle.py): the Python and TypeScript sides must agree on it. */
 const BUNDLE = resolve(import.meta.dirname, "../../../pipelines/tests/fixtures/expected/bundle/2026-11-18");
@@ -91,6 +91,29 @@ describe("the enrichment part of the bundle", () => {
     const { enrichment: _drop, ...older } = manifest;
     expect(bundleManifestSchema.safeParse(older).success).toBe(true);
     expect(bundleManifestSchema.safeParse({ ...older, enrichment: null }).success).toBe(true);
+  });
+});
+
+describe("covers in the bundle", () => {
+  const manifest = bundleManifestSchema.parse(JSON.parse(read("manifest.json").toString("utf8")));
+  const first = bundlePlaceSchema.parse(JSON.parse(gunzipSync(read("places.jsonl.gz")).toString("utf8").split("\n")[0]!));
+  const cover = { file: "Tokyo Tower 2023.jpg", width: 4000, height: 3000, author: "Kakidai", licence: "CC BY-SA 4.0", licence_url: "https://creativecommons.org/licenses/by-sa/4.0" };
+
+  it("lets a place carry a cover, and a place without one still parses", () => {
+    expect(first.cover).toBeUndefined();
+    expect(bundlePlaceSchema.parse({ ...first, cover }).cover).toEqual(cover);
+  });
+
+  it("never takes a cover without a licence, or with fields it doesn't know", () => {
+    expect(bundleCoverSchema.safeParse({ ...cover, licence: "" }).success).toBe(false);
+    expect(bundleCoverSchema.safeParse({ ...cover, url: "https://example.com/x.jpg" }).success).toBe(false);
+  });
+
+  it("reads city covers and the manifest's covers section", () => {
+    expect(BUNDLE_FILES.cityCovers).toBe("city_covers.json");
+    expect(bundleCityCoverSchema.parse({ city_code: "TYO", qid: "Q1490", property: "P18", cover }).property).toBe("P18");
+    expect(bundleCityCoverSchema.safeParse({ city_code: "TYO", qid: "Q1490", property: "P31", cover }).success).toBe(false);
+    expect(bundleManifestSchema.safeParse({ ...manifest, covers: { places: 3, cities: 1, source_date: "2026-11-18" } }).success).toBe(true);
   });
 });
 

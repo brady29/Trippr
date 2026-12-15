@@ -1,6 +1,7 @@
 import type { ArriveMode, Budget, TripEstimate, Check, CheckLevel, EventCheck, PlaceStatus, VisaRule, VisaSummary, When } from "@gadaboo/rules";
 import type { BestTime, GoodFor, PriceLevel } from "./catalogue";
 import type { Leg, StopStay } from "./explorer";
+import type { Cover } from "./media";
 import type { Role } from "./schemas";
 
 /** Every error response uses this one shape. */
@@ -144,6 +145,8 @@ export interface City {
   countryName: string;
   /** IANA time zone, e.g. "Asia/Tokyo". */
   tz?: string | null;
+  /** The city's cover photo (Wikidata P18 or its Wikivoyage banner); absent until one is known. */
+  cover?: Cover | null;
 }
 
 export interface ActivityRef {
@@ -156,6 +159,8 @@ export interface ActivityRef {
   /** Local start time at the stop, "HH:MM". */
   startTime?: string | null;
   durationMin?: number | null;
+  /** The place's cover photo (the catalogue's Wikidata P18); absent when there is none yet. */
+  cover?: Cover | null;
 }
 
 export interface Activity extends ActivityRef {
