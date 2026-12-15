@@ -74,6 +74,23 @@ const envSchema = z.object({
   TELEGRAM_WEBHOOK_URL: optional(z.string().url()),
   /** Telegram's API base; tests point it elsewhere. */
   TELEGRAM_API_BASE: z.string().url().default("https://api.telegram.org"),
+  /**
+   * The Instagram bot (Instagram API with Instagram Login). On only when the token, app secret and verify token are
+   * all set. The token is the Gadaboo professional account's Instagram User access token (instagram_business_basic and
+   * instagram_business_manage_messages). Long-lived tokens last 60 days: the API swaps it for a fresh one once a week,
+   * checking when it starts and when a message arrives, and keeps the fresh one encrypted in the graph.
+   */
+  INSTAGRAM_ACCESS_TOKEN: optional(z.string().min(20)),
+  /** The Meta app's Instagram app secret: every webhook call is signed with it (X-Hub-Signature-256). */
+  INSTAGRAM_APP_SECRET: optional(z.string().min(16)),
+  /** Any string, also typed into the App Dashboard; Meta sends it back when it checks the webhook address. */
+  INSTAGRAM_VERIFY_TOKEN: optional(z.string().min(16)),
+  /** Gadaboo's Instagram account, without the @, for the "Message us on Instagram" link. */
+  INSTAGRAM_USERNAME: optional(z.string().regex(/^[A-Za-z0-9._]{1,30}$/)),
+  /** How long the webhook waits for a message to be handled before answering Meta; the rest finishes after the answer. */
+  INSTAGRAM_WEBHOOK_WAIT_MS: z.coerce.number().int().min(0).max(15_000).default(10_000),
+  /** The Instagram Graph API with its version; tests point it elsewhere. */
+  INSTAGRAM_API_BASE: z.string().url().default("https://graph.instagram.com/v27.0"),
   /** Look up titles and captions of TikTok and YouTube links (off in tests). */
   INBOX_LINK_PREVIEWS: z.enum(["true", "false"]).default("true").transform((v) => v === "true"),
 

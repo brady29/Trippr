@@ -1,3 +1,4 @@
+import { PLACEHOLDER_NAME } from "@gadaboo/contracts";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";
@@ -20,7 +21,7 @@ export function liveRoutes(app: FastifyInstance, ctx: AppContext) {
     const { id } = ctx.parse(z.object({ id: z.string().min(1) }), req.params);
     await guards.trip(user, id, "viewer");
     const members = await repos.trips.members(id);
-    const name = members.find((m) => m.id === user.id)?.name ?? user.name ?? "Traveller";
+    const name = members.find((m) => m.id === user.id)?.name ?? user.name ?? PLACEHOLDER_NAME;
 
     const origin = req.headers.origin;
     reply.hijack();

@@ -1,12 +1,12 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useAuth } from "@/lib/auth";
 import { alignBoard, flapSequence } from "@/lib/flaps";
 import { usePageTitle } from "@/lib/title";
-import { ClerkSignIn } from "@/lib/clerk";
-import { BrandMark } from "./brand";
-import { Button, Input, Spinner } from "./ui";
+import { JoinGate, JoinPass } from "./join";
+import { Spinner } from "./ui";
 import { Welcome } from "./welcome";
 
 /** Names the browser tab from a page that isn't drawn in the browser itself (the 404 page). */
@@ -169,134 +169,14 @@ export function BoardStat({
   );
 }
 
-/** The dashed flight path between From and To on the pass, with a plane at its middle. */
-function PassArc({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 120 24" preserveAspectRatio="none" className={className} aria-hidden>
-      <path d="M4 20Q60 -4 116 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 4" vectorEffect="non-scaling-stroke" />
-    </svg>
-  );
-}
-
-/** A barcode for the pass's stub: fixed bars, drawn, never scanned. */
-const BARS = [3, 1, 1, 2, 1, 3, 2, 1, 1, 1, 3, 1, 2, 2, 1, 1, 3, 1, 1, 2, 1, 1, 2, 3, 1, 1, 1, 2, 1, 3, 1, 2, 1, 1, 2, 1, 3, 1, 1, 2];
-export function Barcode({ className = "" }: { className?: string }) {
-  let x = 0;
-  const rects = BARS.map((w, i) => {
-    const r = i % 2 === 0 ? <rect key={i} x={x} y={0} width={w} height={32} /> : null;
-    x += w;
-    return r;
-  });
-  return (
-    <svg viewBox={`0 0 ${x} 32`} preserveAspectRatio="none" className={className} fill="currentColor" aria-hidden>
-      {rects}
-    </svg>
-  );
-}
-
-function SignInPanel({ compact = false }: { compact?: boolean }) {
-  const { config, clerkEnabled, signInDev, signInDemo } = useAuth();
-  const [name, setName] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const run = async (fn: () => Promise<void>) => {
-    setBusy(true);
-    setError(null);
-    try {
-      await fn();
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "I couldn't sign you in. Try again.");
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const card = (
-    <div className="ticket overflow-hidden" data-testid="boarding-pass">
-      <div className="flex items-center justify-between bg-board px-5 py-3 text-amber">
-        <span className="flex items-center gap-2 text-[15px] font-bold tracking-tight">
-          <BrandMark className="h-6 w-6" />
-          Gadaboo
-        </span>
-        <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-soft">Boarding pass</span>
-      </div>
-      <div className="px-5 pb-1 pt-4">
-        <div className="flex items-end justify-between gap-3">
-          <div>
-            <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-faint">From</div>
-            <div className="font-mono text-2xl font-semibold leading-tight">HOME</div>
-          </div>
-          <PassArc className="mb-1.5 h-6 min-w-0 flex-1 text-ink-faint" />
-          <div className="text-right">
-            <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-faint">To</div>
-            <div className="font-mono text-2xl font-semibold leading-tight">ANYWHERE</div>
-          </div>
-        </div>
-        <dl className="mt-3 grid grid-cols-3 gap-2 border-t border-line pt-3 text-sm">
-          {[
-            ["Passengers", "Your group"],
-            ["Gate", "Sign in"],
-            ["Boarding", "Now"],
-          ].map(([k, v]) => (
-            <div key={k} className="min-w-0">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-faint">{k}</dt>
-              <dd className="truncate font-semibold">{v}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-      <div className="space-y-4 px-5 pb-5 pt-4">
-        {clerkEnabled ? (
-          <ClerkSignIn>
-            <Button variant="primary" className="w-full">
-              Sign in
-            </Button>
-          </ClerkSignIn>
-        ) : null}
-        {config?.devLogin ? (
-          <form
-            className="space-y-2"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (name.trim()) void run(() => signInDev(name.trim()));
-            }}
-          >
-            <label htmlFor="dev-name" className="block text-xs font-medium uppercase tracking-wide text-ink-soft">
-              Your name (local sign-in)
-            </label>
-            <div className="flex gap-2">
-              <Input id="dev-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your first name" autoComplete="name" />
-              <Button type="submit" variant="primary" disabled={busy || !name.trim()}>
-                Sign in
-              </Button>
-            </div>
-          </form>
-        ) : null}
-        {config?.demo && !compact ? (
-          <Button className="w-full" disabled={busy} onClick={() => void run(signInDemo)}>
-            Look around the demo (read-only)
-          </Button>
-        ) : null}
-        {config && !config.devLogin && !config.demo && !clerkEnabled ? (
-          <p className="text-sm text-ink-soft">Signing in isn&apos;t set up here yet.</p>
-        ) : null}
-        {!config ? <Spinner label="Connecting" /> : null}
-        {error ? <p className="text-sm text-err">{error}</p> : null}
-      </div>
-      <div className="perf-x flex items-center justify-between gap-4 px-5 py-3">
-        <Barcode className="h-8 w-40 text-ink" />
-        <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-faint">Seat · any</span>
-      </div>
-    </div>
-  );
-  // On a page that already says what it is (an invite), just the sign-in card; elsewhere the full welcome.
-  return compact ? card : <Welcome>{card}</Welcome>;
-}
-
-/** Renders children only when signed in; otherwise the sign-in panel (just the card with `compact`). */
-export function RequireAuth({ children, compact = false }: { children: ReactNode; compact?: boolean }) {
+/**
+ * Renders children only when signed in. Signed out, the home page shows the whole welcome with the boarding pass on
+ * it; any other page says where its link goes and lets the person in right there (`compact`: just the pass, for a page
+ * that already says what it is, like an invite).
+ */
+export function RequireAuth({ children, compact = false, lead }: { children: ReactNode; compact?: boolean; lead?: ReactNode }) {
   const { status } = useAuth();
+  const path = usePathname();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   if (!mounted || status === "loading") {
@@ -306,6 +186,15 @@ export function RequireAuth({ children, compact = false }: { children: ReactNode
       </div>
     );
   }
-  if (status === "signedOut") return <SignInPanel compact={compact} />;
+  if (status === "signedOut") {
+    if (compact) return <JoinPass lead={lead} demo={false} />;
+    return path === "/" ? (
+      <Welcome>
+        <JoinPass />
+      </Welcome>
+    ) : (
+      <JoinGate />
+    );
+  }
   return <>{children}</>;
 }

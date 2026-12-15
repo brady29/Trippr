@@ -15,6 +15,7 @@ import { seedDatabase, type SeedResult } from "../src/db/seed";
 import type { FlightPricesOptions } from "../src/services/flights/service";
 import type { QueryEmbedder } from "../src/services/search/embedder";
 import type { TelegramApi } from "../src/services/telegram/api";
+import type { InstagramApi } from "../src/services/instagram/api";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 export const SEED_DIR = resolve(ROOT, "seed");
@@ -50,6 +51,8 @@ export async function startHarness(
     queryEmbedder?: QueryEmbedder | null;
     /** A fake Telegram Bot API; the bot is on only when the test also sets TELEGRAM_BOT_TOKEN and TELEGRAM_WEBHOOK_SECRET. */
     telegramApi?: TelegramApi;
+    /** A fake Instagram Graph API; the bot is on only when the test also sets the INSTAGRAM_* token, secret and verify token. */
+    instagramApi?: InstagramApi;
     /** A fake fetch for exchange rates; used only when the test also sets FX_RATES=boc. */
     fxFetch?: typeof fetch;
     /** A fake fetch for card photos; used only when the test also sets MEDIA=on. */
@@ -83,6 +86,7 @@ export async function startHarness(
     VERTEX_PROJECT_ID: "",
     GOOGLE_CLOUD_PROJECT: "",
     PLANNER_PROVIDER: "rules",
+    INSTAGRAM_ACCESS_TOKEN: "",
     ...options.env,
   });
   const db = await createGraphClient(config);
@@ -103,6 +107,7 @@ export async function startHarness(
     ...(options.flightPrices ? { flightPrices: options.flightPrices } : {}),
     ...(options.queryEmbedder !== undefined ? { queryEmbedder: options.queryEmbedder } : {}),
     ...(options.telegramApi ? { telegramApi: options.telegramApi } : {}),
+    ...(options.instagramApi ? { instagramApi: options.instagramApi } : {}),
     ...(options.fxFetch ? { fxFetch: options.fxFetch } : {}),
     ...(options.mediaFetch ? { mediaFetch: options.mediaFetch } : {}),
     ...(options.climateFetch ? { climateFetch: options.climateFetch } : {}),

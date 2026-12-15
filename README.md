@@ -4,13 +4,13 @@
 
 Gadaboo is a group trip planner built on a graph database, with a data platform behind it: a Python pipeline that merges five open datasets into a catalogue of places, enriches them with an LLM, makes them searchable by meaning, scores where to stay, and loads the result into the live graph without touching anything the group has done.
 
-- **Live app:** https://gadaboo.ca (choose "Look around the demo" for a read-only tour)
+- **Live app:** https://gadaboo.ca (choose "Look around a sample trip first" for a read-only tour)
 - **Live Data page:** https://gadaboo.ca/data (sources, licences, counts, freshness, quality checks)
 - **Case study:** [docs/case-study.md](docs/case-study.md): architecture, metrics, costs, and what went wrong
 
 ## What it looks like
 
-Screenshots of the read-only public demo (https://gadaboo.ca, choose "Look around the demo").
+Screenshots of the read-only public demo (https://gadaboo.ca, choose "Look around a sample trip first").
 
 | | |
 |---|---|
@@ -41,7 +41,7 @@ Version one plans the Asia 2027 graduation trip: 11 stops, 40 nights, 5 to 6 tra
 
 > **The modelling decision in one line:** activities belong to places, not plans. A route is an ordered list of stops; each stop points at a shared city; activities hang off the city. Add "Liziba station" to Chongqing once and every route through Chongqing can plan it.
 
-**Live demo:** https://gadaboo.ca. Choose "Look around the demo" for a read-only tour of a made-up sample trip (`seed/demo-trip.json`): invented people and plans, never a real group's trip.
+**Live demo:** https://gadaboo.ca. Choose "Look around a sample trip first" for a read-only tour of a made-up sample trip (`seed/demo-trip.json`): invented people and plans, never a real group's trip.
 
 ## What it does
 
@@ -82,6 +82,7 @@ Version one plans the Asia 2027 graduation trip: 11 stops, 40 nights, 5 to 6 tra
 | 35 | The trip on paper: every day of the current route with its tickets (references and seats for editors), hotels and plans in plain black on white, printed or saved as a PDF without the app around it | Itinerary (`/trips/:id/itinerary`, not in the menu) → Print, `/trips/:id/print` |
 | 36 | Plan a trip anywhere: about 10,700 more cities in 218 more countries (every city of 50,000 people or more, every capital, and towns with their own airport, from GeoNames) and 2,600 airports with scheduled flights (OurAirports), found by name, code or country without worrying about accents, and any smaller town looked up on OpenStreetMap from the same box; the first time a route goes to a city with hardly any ideas, its best-known sights (museums, temples, parks, landmarks) are looked up on Wikidata and land in Gadaboo Taste with their photos; expenses in any of 155 currencies ([world data](docs/world-data.md)) | Add stop, Swipe, Expenses |
 | 37 | A quick guide for new users, in the app and in [docs/user-guide.md](docs/user-guide.md); findings from the [mock user test](docs/user-test-2026-12-05.md) | Menu → Quick guide, `/guide` |
+| 38 | Instagram bot: each member links their Instagram once with a code, then sends Reels and posts to Gadaboo's Instagram account with Instagram's own Share button. The caption comes with each one, so the reader knows the place; receipt photos become expenses paid by the sender, and it replies with what it added. Off until the account's token is set ([setup](docs/instagram-bot.md)) | Inbox → Share from Instagram |
 
 Not built yet: splitting expenses by item on one receipt, and push notifications on the phone itself (reminders go to Telegram and email). The run that added rows 28 to 35 is written up in [docs/overnight-2026-11-28-report.md](docs/overnight-2026-11-28-report.md).
 
@@ -238,7 +239,7 @@ To use Neo4j instead: `docker compose --profile neo4j up -d neo4j`, set `DB_DIAL
 
 | Area | Command | What it covers |
 |---|---|---|
-| Rules and web | `pnpm test` | 365 tests. The rules (235): dates across month ends, China entries split by Hong Kong, an event on the arrival day, a 31-day entry flagged, reorders, policy end date, splits and settling up, reminders, ordering by travel time. Contracts (31). The web app (99): its pure modules, the offline store and outbox, and components in jsdom (the expense form, the reminders card, Suggest a better order) |
+| Rules and web | `pnpm test` | 542 tests. The rules (320): dates across month ends, China entries split by Hong Kong, an event on the arrival day, a 31-day entry flagged, reorders, policy end date, splits and settling up, reminders, ordering by travel time. Contracts (31). The web app (191): its pure modules, the offline store and outbox, and components in jsdom (the expense form, the reminders card, Suggest a better order, the sign-in gate) |
 | API | `pnpm test:integration` | 480 tests, most against a throwaway graph seeded with the real trip: roles and invites, reorder and 409s, add/edit/remove stops, duplicate, shared library, votes and comments, compare, pathfinding, export, the graph explorer, bookings, the inbox (with a fake reader), expenses, reminders (with a fake Telegram and mailer), rate limits, live updates over Redis, backup and restore, search and recommendations. Set `DB_DIALECT=neo4j` to run them on Neo4j |
 | UI | `pnpm test:e2e` | Playwright (about 110 tests): add a stop, reorder, duplicate a route, compare, plan an activity from the library, the graph explorer, booking links, the inbox, expenses and settling up, reminders, offline (a saved trip opening with no network needs the production build, as in CI), a nights change under 100 ms on 11 and 20 stops, phone-width layout |
 

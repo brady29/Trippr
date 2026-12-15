@@ -19,6 +19,12 @@ export type ErrorCode =
   | "rate_limited"
   | "internal";
 
+/**
+ * The name an account has until someone gives it one (a Clerk account with no name on it, say). The API writes the
+ * same word in users/upsert.cypher; the app greets nobody by it.
+ */
+export const PLACEHOLDER_NAME = "Traveller";
+
 export interface Me {
   id: string;
   name: string;

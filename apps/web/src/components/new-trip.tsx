@@ -24,7 +24,7 @@ import {
 } from "@gadaboo/rules";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { api } from "@/lib/api";
 import { keys } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
@@ -230,6 +230,9 @@ function PlaceSearch({ onPick, taken }: { onPick: (p: Place) => void; taken: (p:
   );
 }
 
+/** Sent on `window` from outside the form (the first-trip welcome): open the form on its first step, cursor in the name. */
+export const START_TRIP_EVENT = "gadaboo:start-trip";
+
 /**
  * Starting a trip: a short quiz in five steps. The answers set the trip up (dates, home, group, comfort levels,
  * budget) and, unless the group turns it off, Gadaboo's planner drafts the first route from them: cities and
@@ -243,6 +246,23 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
   const [choice, setOpen] = useState<boolean | null>(null);
   const open = choice ?? startOpen;
   const [step, setStep] = useState(0);
+  // Bumped by START_TRIP_EVENT; the effect below runs once the first step is drawn, so the name field is there.
+  const [startAsked, setStartAsked] = useState(0);
+  const nameField = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const onStart = () => {
+      setOpen(true);
+      setStep(0);
+      setStartAsked((n) => n + 1);
+    };
+    window.addEventListener(START_TRIP_EVENT, onStart);
+    return () => window.removeEventListener(START_TRIP_EVENT, onStart);
+  }, []);
+  useEffect(() => {
+    if (!startAsked) return;
+    nameField.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    nameField.current?.focus({ preventScroll: true });
+  }, [startAsked]);
   // The trip
   const [name, setName] = useState("");
   const [startDate, setStartDate] = useState("");
@@ -390,7 +410,7 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
           <>
             <div>
               <Label htmlFor="trip-name">Trip name</Label>
-              <Input id="trip-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Asia 2027" required autoFocus={!startOpen} />
+              <Input ref={nameField} id="trip-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Asia 2027" required autoFocus={!startOpen} />
             </div>
             <fieldset className="space-y-2">
               <legend className={SECTION}>When</legend>
