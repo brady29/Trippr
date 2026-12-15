@@ -4,13 +4,14 @@ import type { TripListItem } from "@gadaboo/contracts";
 import { daysBetween, shortDate } from "@gadaboo/rules";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BoardHeader, Flaps, RequireAuth } from "@/components/shell";
 import { useConfirm } from "@/components/confirm";
 import { useToast } from "@/components/toast";
-import { ActionMenu, ErrorNote, Spinner, Tag } from "@/components/ui";
-import { api } from "@/lib/api";
+import { ActionMenu, Button, ErrorNote, Spinner, Tag } from "@/components/ui";
+import { api, storage } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
+import { fetchedThisVisit } from "@/lib/persist";
 import { forgetTrip, keys, useRoute, useTrip, useTrips } from "@/lib/queries";
 import { mapStops } from "@/lib/geo/stops";
 import { NightMap } from "@/components/night-map";
@@ -19,11 +20,8 @@ import { FirstTripWelcome } from "@/components/first-trip";
 import { tripTile } from "@/lib/routes";
 
 const today = () => new Date().toLocaleDateString("en-CA");
-/**
- * When this page load began. A list saved for offline keeps the time it was fetched, so an answer older than this came
- * from the device, not the API: an empty one may be out of date (saved before the first trip was made).
- */
-const LOADED_AT = Date.now();
+/** Set on this device once an account has had a trip, so an empty list later says "welcome back", not "first trip". */
+const hadTripsKey = (userId: string) => `trippr.had-trips:${userId}`;
 
 /** "Departs in 166 days", "Departs tomorrow", "Underway". */
 function departure(startDate: string): { big: string; small: string } {
@@ -206,7 +204,7 @@ function useDeleteTrip() {
 }
 
 function Trips() {
-  const { me } = useAuth();
+  const { me, canCreateAccount, signOut } = useAuth();
   const trips = useTrips();
   const deleteTrip = useDeleteTrip();
   // Only an owner can delete a trip (the demo account can't change anything, and the demo's own trip has to stay).
@@ -218,7 +216,13 @@ function Trips() {
   const empty = trips.data?.length === 0;
   // The big first-trip welcome only once the API itself says there are no trips; an empty list from the device's
   // offline copy gets the small note, so someone with trips doesn't see "let's plan your first trip" flash past.
-  const firstVisit = empty && !me?.isDemo && trips.dataUpdatedAt >= LOADED_AT;
+  const firstVisit = empty && !me?.isDemo && fetchedThisVisit(trips.dataUpdatedAt);
+  const userId = me?.id;
+  const hasTrips = Boolean(trips.data?.length);
+  useEffect(() => {
+    if (userId && hasTrips) storage.set(hadTripsKey(userId), "1");
+  }, [userId, hasTrips]);
+  const returning = userId ? storage.get(hadTripsKey(userId)) === "1" : false;
   // The soonest trip not long past (a trip that started recently may still be under way).
   const next = list.find((t) => daysBetween(today(), t.startDate) > -60) ?? list.at(-1);
   return (
@@ -231,15 +235,21 @@ function Trips() {
           <div className="rounded-2xl border border-mark/60 bg-mark/10 px-4 py-3 text-sm" data-testid="demo-banner">
             <p className="font-semibold">You&apos;re looking around the demo</p>
             <p className="mt-0.5 text-ink-soft">
-              This sample trip is read-only, so open it, vote on the ideas and look around. When you&apos;re ready to plan your own, sign out from
-              the menu at the bottom left and sign in.{" "}
+              This sample trip is read-only, so open it, vote on the ideas and look around.
+              {canCreateAccount ? " When you're ready to plan your own, make a free account." : " This copy of Gadaboo doesn't take new accounts."}{" "}
               <Link href="/guide" className="font-medium text-accent-text underline-offset-2 hover:underline">
                 How Gadaboo works
               </Link>
             </p>
+            {/* Leaving the demo signs it out, which brings back the welcome with the boarding pass on its first screen. */}
+            {canCreateAccount ? (
+              <Button variant="primary" size="sm" className="mt-2.5" onClick={() => void signOut()} data-testid="demo-make-account">
+                Make my own account
+              </Button>
+            ) : null}
           </div>
         ) : null}
-        {firstVisit ? <FirstTripWelcome name={me?.name} /> : null}
+        {firstVisit ? <FirstTripWelcome name={me?.name} returning={returning} /> : null}
         {empty && !firstVisit ? (
           <div className="rounded-2xl border border-dashed border-line bg-card px-5 py-8 text-center">
             <p className="font-semibold">No trips yet</p>

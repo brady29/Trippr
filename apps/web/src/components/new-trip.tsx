@@ -230,14 +230,14 @@ function PlaceSearch({ onPick, taken }: { onPick: (p: Place) => void; taken: (p:
   );
 }
 
+/** Sent on `window` from outside the form (the first-trip welcome): open the form on its first step, cursor in the name. */
+export const START_TRIP_EVENT = "gadaboo:start-trip";
+
 /**
  * Starting a trip: a short quiz in five steps. The answers set the trip up (dates, home, group, comfort levels,
  * budget) and, unless the group turns it off, Gadaboo's planner drafts the first route from them: cities and
  * nights, neighbourhoods to stay in, ideas to vote on, flight estimates and a budget check.
  */
-/** Sent on `window` from outside the form (the first-trip welcome): open the form on its first step, cursor in the name. */
-export const START_TRIP_EVENT = "gadaboo:start-trip";
-
 export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
   const router = useRouter();
   const qc = useQueryClient();
@@ -248,6 +248,7 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
   const [step, setStep] = useState(0);
   // Bumped by START_TRIP_EVENT; the effect below runs once the first step is drawn, so the name field is there.
   const [startAsked, setStartAsked] = useState(0);
+  const nameField = useRef<HTMLInputElement>(null);
   useEffect(() => {
     const onStart = () => {
       setOpen(true);
@@ -259,9 +260,8 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
   }, []);
   useEffect(() => {
     if (!startAsked) return;
-    const field = document.getElementById("trip-name");
-    field?.scrollIntoView({ behavior: "smooth", block: "center" });
-    field?.focus({ preventScroll: true });
+    nameField.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    nameField.current?.focus({ preventScroll: true });
   }, [startAsked]);
   // The trip
   const [name, setName] = useState("");
@@ -410,7 +410,7 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
           <>
             <div>
               <Label htmlFor="trip-name">Trip name</Label>
-              <Input id="trip-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Asia 2027" required autoFocus={!startOpen} />
+              <Input ref={nameField} id="trip-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Asia 2027" required autoFocus={!startOpen} />
             </div>
             <fieldset className="space-y-2">
               <legend className={SECTION}>When</legend>

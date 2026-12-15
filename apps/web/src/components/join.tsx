@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { useAuth } from "@/lib/auth";
 import { ClerkSignIn, ClerkSignUp } from "@/lib/clerk";
+import { tripContext } from "@/lib/routes";
 import { usePageTitle } from "@/lib/title";
 import { BrandMark } from "./brand";
 import { CardsIcon, InfoIcon, MapIcon, WalletIcon } from "./icons";
@@ -21,7 +22,7 @@ function PassArc({ className = "" }: { className?: string }) {
 
 /** A barcode for the pass's stub: fixed bars, drawn, never scanned. */
 const BARS = [3, 1, 1, 2, 1, 3, 2, 1, 1, 1, 3, 1, 2, 2, 1, 1, 3, 1, 1, 2, 1, 1, 2, 3, 1, 1, 1, 2, 1, 3, 1, 2, 1, 1, 2, 1, 3, 1, 1, 2];
-export function Barcode({ className = "" }: { className?: string }) {
+function Barcode({ className = "" }: { className?: string }) {
   let x = 0;
   const rects = BARS.map((w, i) => {
     const r = i % 2 === 0 ? <rect key={i} x={x} y={0} width={w} height={32} /> : null;
@@ -36,21 +37,22 @@ export function Barcode({ className = "" }: { className?: string }) {
 }
 
 /**
- * Whether this deployment lets someone make an account or sign in (Clerk, or the local name-only sign-in), as against
- * only the read-only demo, or nothing. Copy that promises an account is shown only when this is true.
- */
-export function canCreateAccount(clerkEnabled: boolean, config: { devLogin: boolean } | undefined): boolean {
-  return clerkEnabled || Boolean(config?.devLogin);
-}
-
-/**
  * The boarding pass that lets someone in. It speaks to someone new first (create an account, or look around the
  * sample trip) and to someone coming back second, since a page that only says "Sign in" reads as if you needed an
  * account already.
  */
-export function JoinPass({ lead, demo = true }: { lead?: ReactNode; demo?: boolean }) {
-  const { config, clerkEnabled, signInDev, signInDemo } = useAuth();
-  const canJoin = canCreateAccount(clerkEnabled, config);
+export function JoinPass({
+  lead,
+  demo = true,
+  onDemo,
+}: {
+  /** A line above the buttons; shown only where an account can be made, since it asks for one. */
+  lead?: ReactNode;
+  demo?: boolean;
+  /** Where to go once the demo account is in, when the page this pass is on isn't one the demo can open. */
+  onDemo?: () => void;
+}) {
+  const { config, clerkEnabled, canCreateAccount: canJoin, signInDev, signInDemo } = useAuth();
   const showDemo = Boolean(config?.demo && demo);
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
@@ -143,7 +145,12 @@ export function JoinPass({ lead, demo = true }: { lead?: ReactNode; demo?: boole
         ) : null}
         {showDemo ? (
           <div className={canJoin ? "border-t border-line pt-4" : ""}>
-            <Button className="w-full" disabled={busy} onClick={() => void run(signInDemo)}>
+            <Button className="w-full" disabled={busy} onClick={() =>
+                void run(async () => {
+                  await signInDemo();
+                  onDemo?.();
+                })
+              }>
               Look around a sample trip first
             </Button>
             <p className="mt-1.5 text-center text-xs text-ink-faint">Read-only, and no account needed.</p>
@@ -161,32 +168,43 @@ export function JoinPass({ lead, demo = true }: { lead?: ReactNode; demo?: boole
   );
 }
 
-/** What a signed-out link points at, in words, most specific first. */
-const DESTINATIONS: [RegExp, string][] = [
-  [/^\/trips\/[^/]+\/swipe/, "the ideas this trip's group is voting on"],
-  [/^\/trips\/[^/]+\/map/, "this trip's map"],
-  [/^\/trips\/[^/]+\/itinerary/, "this trip's day-by-day plan"],
-  [/^\/trips\/[^/]+\/today/, "today's plan for this trip"],
-  [/^\/trips\/[^/]+\/(bookings|to-book)/, "this trip's bookings"],
-  [/^\/trips\/[^/]+\/expenses/, "this trip's shared costs"],
-  [/^\/trips\/[^/]+\/todos/, "this trip's to-do list"],
-  [/^\/trips\/[^/]+\/compare/, "this trip's routes, side by side"],
-  [/^\/trips\/[^/]+\/inbox/, "this trip's inbox"],
-  [/^\/trips\/[^/]+\/library/, "this trip's saved places"],
-  [/^\/trips\/[^/]+\/setup/, "this trip's plan"],
-  [/^\/trips\/[^/]+\/print/, "this trip's printable plan"],
-  [/^\/trips\/[^/]+\/(graph|paths)/, "this trip's connections"],
-  [/^(\/trips\/[^/]+)?\/routes\//, "this route"],
-  [/^\/trips\/[^/]+\/?$/, "this trip"],
-];
+/** The pages inside a trip, in words, by the path segment after the trip's id. */
+const TRIP_PAGES: Record<string, string> = {
+  swipe: "the ideas this trip's group is voting on",
+  map: "this trip's map",
+  itinerary: "this trip's itinerary",
+  today: "today on this trip",
+  bookings: "this trip's bookings",
+  "to-book": "this trip's bookings",
+  expenses: "this trip's shared costs",
+  todos: "this trip's to-do list",
+  compare: "this trip's routes, side by side",
+  inbox: "this trip's inbox",
+  library: "this trip's ideas",
+  setup: "this trip's setup",
+  print: "this trip's printable itinerary",
+  graph: "this trip's graph",
+  paths: "the ways between this trip's cities",
+};
+
+/** Whether a path is a page of a trip or one of its routes (old /routes/:id links included). */
+export function pointsIntoTrip(path: string | null | undefined): boolean {
+  const p = path ?? "";
+  return Boolean(tripContext(p).tripId) || p.startsWith("/routes/");
+}
+
+/** What a signed-out link points at, in words. */
 export function destinationFor(path: string | null | undefined): string {
   const p = path ?? "";
-  return DESTINATIONS.find(([re]) => re.test(p))?.[1] ?? "this page";
+  if (!pointsIntoTrip(p)) return "this page";
+  if (tripContext(p).routeId || p.startsWith("/routes/")) return "this route";
+  const page = p.split("/")[3];
+  return (page && TRIP_PAGES[page]) || "this trip";
 }
 
 const POINTS = [
-  { icon: CardsIcon, title: "Vote on ideas", body: "Everyone swipes through places in each city, and the ones the whole group loves rise to the top." },
-  { icon: MapIcon, title: "One plan for everyone", body: "The route, the nights in each city and every booking on one map, updated live for the group." },
+  { icon: CardsIcon, title: "Vote on ideas", body: "Everyone swipes through the ideas for each city, and the ones the whole group loves rise to the top." },
+  { icon: MapIcon, title: "One route for everyone", body: "The route, the nights in each city and every booking on one map, updated live for the group." },
   { icon: WalletIcon, title: "Costs, sorted", body: "The budget and who owes whom, in any currency, so nobody keeps a spreadsheet." },
 ];
 
@@ -197,10 +215,12 @@ const POINTS = [
  */
 export function JoinGate() {
   const path = usePathname();
+  const router = useRouter();
   const what = destinationFor(path);
-  const { config, clerkEnabled } = useAuth();
+  const intoTrip = pointsIntoTrip(path);
+  const { config, canCreateAccount } = useAuth();
   // Until the API says what it offers, assume accounts (the usual case); a demo-only copy then says so.
-  const demoOnly = Boolean(config) && !canCreateAccount(clerkEnabled, config);
+  const demoOnly = Boolean(config) && !canCreateAccount;
   usePageTitle("Welcome");
   return (
     <main className="mx-auto grid max-w-6xl gap-x-12 gap-y-8 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_26rem] lg:py-14" data-testid="join-gate">
@@ -210,13 +230,18 @@ export function JoinGate() {
           Welcome to Gadaboo
         </div>
         <h1 className="max-w-xl text-3xl font-bold leading-[1.08] tracking-tight sm:text-[2.6rem]">
-          {demoOnly ? `This link opens ${what} on Gadaboo.` : `You're one step away from ${what}.`}
+          {demoOnly ? `This link opens ${what} on Gadaboo.` : `Sign in to see ${what}.`}
         </h1>
         <p className="max-w-lg text-[15px] leading-relaxed text-ink-soft" data-testid="join-gate-pitch">
           {demoOnly ? (
             <>
               Gadaboo is where a group plans a trip together. This copy of Gadaboo doesn&apos;t take new accounts, but you can look around a sample trip to
               see how it works.
+            </>
+          ) : intoTrip ? (
+            <>
+              Gadaboo is where a group plans a trip together. Create a free account, or sign in if you&apos;ve been here before, and this page opens right
+              here once you&apos;re on the trip.
             </>
           ) : (
             <>
@@ -225,10 +250,22 @@ export function JoinGate() {
             </>
           )}
         </p>
+        {/* Up with the pitch, before the pass: someone new to the trip needs its invite as well as an account, and
+            would otherwise make one only to be told the trip isn't theirs. */}
+        {!demoOnly && intoTrip ? (
+          <p className="flex max-w-lg gap-2.5 rounded-2xl border border-mark/40 bg-mark/10 px-4 py-3 text-sm" data-testid="join-gate-invite-tip">
+            <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-mark" aria-hidden />
+            <span>
+              <b>New to this trip?</b> Ask whoever sent the link for the trip&apos;s invite link (they make it on the trip&apos;s Home page). Opening it adds
+              you to the trip.
+            </span>
+          </p>
+        ) : null}
       </div>
 
       <div id="sign-in" className="scroll-mt-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-        <JoinPass />
+        {/* The demo account isn't on the trip this link opens: send it to My trips, where the sample trip is. */}
+        <JoinPass onDemo={intoTrip ? () => router.push("/") : undefined} />
       </div>
 
       <div className="space-y-6">
@@ -241,14 +278,6 @@ export function JoinGate() {
             </li>
           ))}
         </ul>
-        {!demoOnly && (path?.startsWith("/trips/") || path?.startsWith("/routes/")) ? (
-          <p className="flex max-w-xl gap-2.5 rounded-2xl border border-mark/40 bg-mark/10 px-4 py-3 text-sm" data-testid="join-gate-invite-tip">
-            <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-mark" aria-hidden />
-            <span>
-              <b>Joining a friend&apos;s trip?</b> You&apos;ll also need the invite link they made from the trip&apos;s Home page. Opening it adds you to the trip.
-            </span>
-          </p>
-        ) : null}
         <p className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
           <Link href="/" className="font-medium text-sky underline-offset-4 hover:underline">
             Take the tour

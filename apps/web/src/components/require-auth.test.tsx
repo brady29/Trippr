@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -8,14 +8,15 @@ const auth = vi.hoisted(() => ({
     status: "signedOut" as "loading" | "signedIn" | "signedOut",
     config: { devLogin: true, demo: true, external: false } as { devLogin: boolean; demo: boolean; external: boolean } | undefined,
     clerkEnabled: false,
+    canCreateAccount: true,
     signInDev: async () => {},
     signInDemo: async () => {},
   },
 }));
-const nav = vi.hoisted(() => ({ path: "/" }));
+const nav = vi.hoisted(() => ({ path: "/", push: vi.fn() }));
 
 vi.mock("@/lib/auth", () => ({ useAuth: () => auth.value }));
-vi.mock("next/navigation", () => ({ usePathname: () => nav.path }));
+vi.mock("next/navigation", () => ({ usePathname: () => nav.path, useRouter: () => ({ push: nav.push }) }));
 vi.mock("@/lib/clerk", () => ({
   ClerkSignIn: ({ children }: { children: ReactNode }) => children,
   ClerkSignUp: ({ children }: { children: ReactNode }) => children,
@@ -26,8 +27,9 @@ vi.mock("./welcome", () => ({ Welcome: ({ children }: { children: ReactNode }) =
 const { RequireAuth } = await import("./shell");
 
 beforeEach(() => {
-  auth.value = { ...auth.value, status: "signedOut", config: { devLogin: true, demo: true, external: false }, clerkEnabled: false };
+  auth.value = { ...auth.value, status: "signedOut", config: { devLogin: true, demo: true, external: false }, clerkEnabled: false, canCreateAccount: true };
   nav.path = "/";
+  nav.push.mockReset();
 });
 afterEach(cleanup);
 
@@ -52,9 +54,29 @@ describe("RequireAuth, signed out", () => {
     page();
     expect(screen.getByTestId("join-gate")).toBeTruthy();
     expect(screen.queryByTestId("home-welcome")).toBeNull();
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("You're one step away from this trip's map.");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Sign in to see this trip's map.");
+    // Someone new to the trip is told, before they make an account, that they'll need its invite too.
+    expect(screen.getByTestId("join-gate-pitch").textContent).toMatch(/once you're on the trip/);
     expect(screen.getByTestId("join-gate-invite-tip")).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Look around a sample trip first" })).toBeTruthy();
+  });
+
+  it("takes the demo account from a trip link to My trips, where its sample trip is", async () => {
+    nav.path = "/trips/someone-elses-trip/map";
+    const signInDemo = vi.fn(async () => {});
+    auth.value = { ...auth.value, signInDemo };
+    page();
+    fireEvent.click(screen.getByRole("button", { name: "Look around a sample trip first" }));
+    await waitFor(() => expect(nav.push).toHaveBeenCalledWith("/"));
+    expect(signInDemo).toHaveBeenCalledOnce();
+  });
+
+  it("leaves the demo account where it is on the home page", async () => {
+    const signInDemo = vi.fn(async () => {});
+    auth.value = { ...auth.value, signInDemo };
+    page();
+    fireEvent.click(screen.getByRole("button", { name: "Look around a sample trip first" }));
+    await waitFor(() => expect(signInDemo).toHaveBeenCalledOnce());
+    expect(nav.push).not.toHaveBeenCalled();
   });
 
   it("shows just the pass, with its lead and no demo, on a page that says what it is", () => {
@@ -67,14 +89,14 @@ describe("RequireAuth, signed out", () => {
   });
 
   it("leads with creating an account when Clerk is set up", () => {
-    auth.value = { ...auth.value, clerkEnabled: true, config: { devLogin: false, demo: false, external: true } };
+    auth.value = { ...auth.value, clerkEnabled: true, canCreateAccount: true, config: { devLogin: false, demo: false, external: true } };
     page();
     expect(screen.getByRole("button", { name: "Create a free account" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Sign in" })).toBeTruthy();
   });
 
   it("promises no account where only the demo is offered", () => {
-    auth.value = { ...auth.value, config: { devLogin: false, demo: true, external: false } };
+    auth.value = { ...auth.value, canCreateAccount: false, config: { devLogin: false, demo: true, external: false } };
     nav.path = "/trips/asia-2027/swipe";
     page();
     expect(screen.getByTestId("join-gate-pitch").textContent).not.toMatch(/create a free account/i);
@@ -83,7 +105,7 @@ describe("RequireAuth, signed out", () => {
   });
 
   it("drops the invite's sign-up lead, and says signing in isn't set up, where the pass has nothing to offer", () => {
-    auth.value = { ...auth.value, config: { devLogin: false, demo: true, external: false } };
+    auth.value = { ...auth.value, canCreateAccount: false, config: { devLogin: false, demo: true, external: false } };
     nav.path = "/invite/abc";
     page({ compact: true, lead: "Create a free account to join" });
     expect(screen.queryByText("Create a free account to join")).toBeNull();

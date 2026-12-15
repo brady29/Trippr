@@ -2,7 +2,15 @@
 
 Gadaboo is a shared planner for group trips. You answer a few questions, Gadaboo drafts a route, and the group shapes it together: votes on ideas, moves nights around, books, and tracks the money. This guide takes about three minutes. The same guide is in the app at `/guide` (menu → **Quick guide**).
 
-## 1. Start a trip
+## 1. Get in
+
+- **New here**: on the welcome page, press **Create a free account**. Been here before? **Sign in** is just under it.
+- **Just looking**: **Look around a sample trip first** opens a real trip, read-only, with no account. When you're ready, press **Make my own account** on **My trips**.
+- **Joining a friend's trip**: open the invite link they sent you, make an account or sign in on the same page, then press **Join as…**. You land on their trip. A link to one of the trip's pages isn't enough on its own: ask for the invite link.
+
+Every trip you're on, yours or a friend's, is then on **My trips**.
+
+## 2. Start a trip
 
 On **My trips**, press **Plan a new trip**. A five-step quiz asks:
 
@@ -14,7 +22,7 @@ On **My trips**, press **Plan a new trip**. A five-step quiz asks:
 
 Only the first step is required: press **Skip to review** whenever you've said enough.
 
-## 2. Let Gadaboo set it up
+## 3. Let Gadaboo set it up
 
 With **Let Gadaboo set it up** ticked, the planner reads your answers and, in about a minute, makes:
 
@@ -26,11 +34,11 @@ With **Let Gadaboo set it up** ticked, the planner reads your answers and, in ab
 
 Everything is a first draft you can change. **Plan again** on the setup page makes a fresh plan on a new route, so nothing is lost. The plan is always on the trip's home page under **Set up by**.
 
-## 3. Invite the group
+## 4. Invite the group
 
 On the trip's **Home**, **Invite friends** makes a link. **Editors** can change routes and add things; **viewers** can vote and comment. Send the link in your group chat. Everyone sees changes live, and the dot at the bottom of the menu shows who else is looking.
 
-## 4. Shape the route
+## 5. Shape the route
 
 Open **Route**. Each stop is a card: drag to reorder, change nights and how you travel. The strip at the top shows the whole trip; drag the line between two stops to move a night from one to the other.
 
@@ -38,23 +46,23 @@ Open **Route**. Each stop is a card: drag to reorder, change nights and how you 
 
 Want to try another version? **New route** on the trip home, or duplicate one, then **Compare routes** side by side.
 
-## 5. Decide what to do together
+## 6. Decide what to do together
 
 **Gadaboo Taste** is a feed of ideas from the whole trip (pick a city at the top to see only its ideas): scroll through them and vote each one up or down with the arrows on the left, or press the star for **Must do**. Votes and short comments work everywhere an idea appears. **Explore → Activities** lists every idea with filters; tick one to plan it on a stop.
 
 Seen something on TikTok or Instagram? Share it to the trip's **Inbox** (forward an email, upload a photo, or add the Telegram bot to the group chat) and it becomes an idea in the right city.
 
-## 6. Know what it costs
+## 7. Know what it costs
 
 The **What the trip will cost** panel on the route estimates the whole trip per person and for the group. Move the sliders (flights, stays, food, activities) to see the difference; the owner's choice is saved for everyone. Set a budget per person and Gadaboo says when you're over and what would bring it back.
 
 Once you're spending, **Bookings → Expenses** tracks who paid what in any currency and the fewest payments to settle up.
 
-## 7. Book it
+## 8. Book it
 
 **Bookings → To book** lists what's left, riskiest first, with search links filled in with your cities, dates and group size. After booking, forward the confirmation to the Inbox, or press **Did you book it?**. Booked tickets and hotels hold their dates: changing nights around them suggests a trade that keeps every booking.
 
-## 8. On the trip
+## 9. On the trip
 
 On the trip home, **More for this trip** has **To-dos** (passports, passes, who still has to do what), the **Itinerary** (day by day, with a calendar feed and a printable copy) and **Today** (tonight's hotel, today's tickets and plans). **Save for offline**, also on the trip home, keeps the itinerary, bookings and expenses on your phone. **Ask about this trip** answers questions from the trip and can suggest changes for you to apply.
 
