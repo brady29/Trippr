@@ -153,7 +153,6 @@ interface BrowserOptions {
 /** The labels Google Flights puts on its results, read in the page. */
 const RESULT_LABELS = '[aria-label^="From "]';
 
-
 /**
  * Reads Google Flights in a headless Chromium, one page per search. The
  * whole search, browser start included, has `timeoutMs`; stopping the answer

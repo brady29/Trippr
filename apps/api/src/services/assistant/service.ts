@@ -73,6 +73,14 @@ export interface Prepared {
   turns: AssistantTurn[];
 }
 
+/**
+ * Whether a tool error is worth a warning: not bad input the model is told
+ * about, and not a lookup cut short because the member pressed Stop.
+ */
+export function isUnexpectedToolFailure(err: unknown, signal: AbortSignal): boolean {
+  return !(err instanceof ToolError || err instanceof AppError) && !signal.aborted;
+}
+
 /** What the browser shows when the model call fails. */
 function failure(error: unknown): string {
   if (error instanceof ApiError && error.status === 429) return "The assistant is busy right now. Try again in a minute.";
@@ -255,8 +263,7 @@ export function createAssistant(ctx: AppContext, model: AssistantModel | null) {
               activity(name, prepared.label);
               results.push(reply(use, { output: toolJson(await prepared.run()) }));
             } catch (err) {
-              // A lookup cut short because the member pressed Stop is not a failure.
-              if (!(err instanceof ToolError || err instanceof AppError) && !signal.aborted) ctx.log.warn({ err, tool: use.name }, "assistant tool failed");
+              if (isUnexpectedToolFailure(err, signal)) ctx.log.warn({ err, tool: use.name }, "assistant tool failed");
               const text = err instanceof ToolError || err instanceof AppError ? err.message : "That lookup failed.";
               results.push(reply(use, { error: text }));
             }
