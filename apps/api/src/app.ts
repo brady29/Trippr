@@ -348,10 +348,15 @@ export async function buildApp({
       ? createTelegramBot(ctx, telegramApi ?? createTelegramApi(config.TELEGRAM_BOT_TOKEN, config.TELEGRAM_API_BASE))
       : null;
   const igApi = instagramApi ?? createInstagramApi(config.INSTAGRAM_API_BASE);
-  const instagram =
+  const igTokens =
     config.INSTAGRAM_ACCESS_TOKEN && config.INSTAGRAM_APP_SECRET && config.INSTAGRAM_VERIFY_TOKEN
-      ? createInstagramBot(ctx, igApi, createTokenKeeper(ctx.repos.instagram, config.INSTAGRAM_ACCESS_TOKEN, igApi, ctx.log))
+      ? createTokenKeeper(ctx.repos.instagram, config.INSTAGRAM_ACCESS_TOKEN, config.INSTAGRAM_APP_SECRET, igApi, ctx.log)
       : null;
+  const instagram = igTokens ? createInstagramBot(ctx, igApi, igTokens) : null;
+  // Check the token when the API starts too, so it stays fresh while the group uses Trippr but sends no Reels.
+  void igTokens?.maybeRefresh();
+  // Finish any message an earlier instance stopped part way through.
+  void instagram?.sweep();
 
   app.setErrorHandler((error, req, reply) => {
     if (error instanceof AppError) {

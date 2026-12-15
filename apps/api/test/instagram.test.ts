@@ -1,11 +1,11 @@
 import { createHmac } from "node:crypto";
 import type { InboxResult, InstagramStatus, LedgerView } from "@trippr/contracts";
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { instagramRepository } from "../src/repositories/instagram";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { instagramRepository, newLinkCode } from "../src/repositories/instagram";
 import { validSignature } from "../src/routes/instagram";
-import { fitMessage, isMetaMediaUrl, type InstagramApi } from "../src/services/instagram/api";
+import { createInstagramApi, fitMessage, isMetaMediaUrl, type InstagramApi } from "../src/services/instagram/api";
 import { inboxMessage, parseInstagramCommand } from "../src/services/instagram/bot";
-import { createTokenKeeper } from "../src/services/instagram/token";
+import { createTokenKeeper, openToken, sealToken } from "../src/services/instagram/token";
 import type { Extracted, InboxReader } from "../src/services/inbox/reader";
 import { client, signIn, startHarness, type Harness } from "./harness";
 
@@ -20,9 +20,12 @@ let reads = 0;
 let lastText = "";
 let lastLinks: { url: string; title: string | null }[] = [];
 let lastImages: unknown[] = [];
+/** When set, the reader waits for it: a slow read, as with a long place lookup. */
+let gate: Promise<void> | null = null;
 const fakeReader: InboxReader = {
   name: "gemini",
   async read(message) {
+    if (gate) await gate;
     reads++;
     lastText = message.text;
     lastLinks = message.links.map((l) => ({ url: l.url, title: l.title }));
@@ -41,7 +44,7 @@ const fakeInstagram: InstagramApi = {
     return { username: `traveller_${igsid}`, name: "Riley Park" };
   },
   async refreshToken() {
-    return "refreshed-token-0123456789-abcdef";
+    return { token: "refreshed-token-0123456789-abcdef", expiresIn: 60 * 24 * 3600 };
   },
   async downloadImage(url) {
     return Buffer.from(`photo ${url}`);
@@ -115,6 +118,8 @@ beforeAll(async () => {
       INSTAGRAM_APP_SECRET: APP_SECRET,
       INSTAGRAM_VERIFY_TOKEN: VERIFY,
       INSTAGRAM_USERNAME: "trippr.trips",
+      // Long enough that each message is handled before the webhook answers, on Neo4j too; the slow-message test shortens it.
+      INSTAGRAM_WEBHOOK_WAIT_MS: "15000",
       PUBLIC_WEB_URL: "https://trippr.test",
     },
   });
@@ -137,6 +142,7 @@ afterAll(async () => {
 
 beforeEach(() => {
   next = { items: [] };
+  gate = null;
 });
 
 describe("the Instagram webhook", () => {
@@ -167,12 +173,25 @@ describe("the Instagram bot", () => {
     expect((await viewer.api.get(`/trips/${TRIP}/instagram`)).status).toBe(403);
   });
 
-  it("tells someone who isn't linked how to link, and rejects a bad code", async () => {
+  it("tells someone who isn't linked how to link once a day, and rejects a bad code", async () => {
     await hook(dm("600", { attachments: [reel("https://www.instagram.com/reel/abc/", "Sunset")] }));
     expect(lastReply("600")).toContain("isn't linked to a trip yet");
+    await hook(dm("600", { text: "hello?" }));
+    expect(sent.filter((s) => s.igsid === "600")).toHaveLength(1);
     await hook(dm("600", { text: "start not-a-real-code" }));
     expect(lastReply("600")).toContain("That code didn't work");
     expect(reads).toBe(0);
+  });
+
+  it("stays quiet to a stranger who floods the account", async () => {
+    for (let i = 0; i < 35; i++) await hook(dm("640", { text: `hello ${i}` }));
+    expect(sent.filter((s) => s.igsid === "640")).toHaveLength(1);
+  });
+
+  it("ignores story mentions and replies to the account's stories", async () => {
+    await hook(dm("610", { attachments: [{ type: "story_mention", payload: { url: "https://lookaside.fbsbx.com/s/1" } }] }));
+    await hook({ ...dm("610", { text: "love this" }), entry: [{ id: ACCOUNT, messaging: [{ sender: { id: "610" }, recipient: { id: ACCOUNT }, message: { mid: "m_story_reply", text: "love this", reply_to: { story: { url: "https://lookaside.fbsbx.com/s/2", id: "9" } } } }] }] });
+    expect(sent.filter((s) => s.igsid === "610")).toEqual([]);
   });
 
   it("links with the code, then reads a shared Reel's caption and adds the idea", async () => {
@@ -189,7 +208,166 @@ describe("the Instagram bot", () => {
     expect(lastReply("700")).toContain("https://trippr.test/trips/asia-2027/inbox");
     expect(sent.at(-1)?.replyTo).toBe(call.entry[0]!.messaging[0]!.message.mid);
     const inbox = (await owner.api.get<InboxResult>(`/trips/${TRIP}/inbox`)).body;
-    expect(inbox.items[0]).toMatchObject({ source: "instagram", status: "applied", from: "@traveller_700", fromName: "Riley Park" });
+    expect(inbox.items[0]).toMatchObject({
+      source: "instagram",
+      status: "applied",
+      from: "@traveller_700",
+      fromName: "Riley Park",
+      // The caption stays with the item for whoever checks the Inbox.
+      subject: "Best sunset in Tokyo 🌇 Shibuya Sky, book ahead!",
+    });
+  });
+
+  it("uses each link code once, and a code a week old has run out", async () => {
+    const code = (await editor.api.get<InstagramStatus>(`/trips/${TRIP}/instagram`)).body.code!;
+    await hook(dm("720", { text: code }));
+    expect(lastReply("720")).toContain("Linked to Asia 2027");
+    // Someone else who saw the same code can't link theirs.
+    await hook(dm("721", { text: code }));
+    expect(lastReply("721")).toContain("That code didn't work");
+    const fresh = (await editor.api.get<InstagramStatus>(`/trips/${TRIP}/instagram`)).body.code!;
+    expect(fresh).not.toBe(code);
+    // Eight days on, the new code is no good either, and the panel makes another.
+    await h.db.query("MATCH (:User {id: $id})-[c:INSTAGRAM_CODE]->(:Trip {id: $trip}) SET c.at = $old", {
+      id: editor.id,
+      trip: TRIP,
+      old: new Date(Date.now() - 8 * 24 * 3600_000).toISOString(),
+    });
+    await hook(dm("722", { text: fresh }));
+    expect(lastReply("722")).toContain("That code didn't work");
+    expect((await editor.api.get<InstagramStatus>(`/trips/${TRIP}/instagram`)).body.code).not.toBe(fresh);
+    expect((await editor.api.del(`/trips/${TRIP}/instagram/accounts/720`)).status).toBe(200);
+  });
+
+  it("links one account when two race with the same code, and finds a code inside a sentence", async () => {
+    const code = (await editor.api.get<InstagramStatus>(`/trips/${TRIP}/instagram`)).body.code!;
+    await Promise.all([hook(dm("730", { text: code })), hook(dm("731", { text: code }))]);
+    const linked = ["730", "731"].filter((id) => lastReply(id).includes("Linked to Asia 2027"));
+    expect(linked).toHaveLength(1);
+    expect((await editor.api.del(`/trips/${TRIP}/instagram/accounts/${linked[0]}`)).status).toBe(200);
+
+    // Eight claims of one code at the same moment: exactly one gets it.
+    const repo = instagramRepository(h.db);
+    for (let round = 0; round < 3; round++) {
+      const raced = newLinkCode();
+      await repo.setCode(TRIP, editor.id, raced);
+      const claims = await Promise.all(Array.from({ length: 8 }, () => repo.claimCode(raced)));
+      expect(claims.filter(Boolean)).toHaveLength(1);
+    }
+
+    const next = (await editor.api.get<InstagramStatus>(`/trips/${TRIP}/instagram`)).body.code!;
+    await hook(dm("732", { text: `hi! my code is ${next}, thanks` }));
+    expect(lastReply("732")).toContain("Linked to Asia 2027");
+    expect((await editor.api.del(`/trips/${TRIP}/instagram/accounts/732`)).status).toBe(200);
+  });
+
+  it("keeps a message's claim while it runs, and gives up a cut-off one only when done", async () => {
+    const repo = instagramRepository(h.db);
+    const kept = { event: "{}", accountId: ACCOUNT };
+    const t = Date.now();
+    expect(await repo.claim("m_cut", kept, t)).toBe(true);
+    // Still being handled: a resend changes nothing.
+    expect(await repo.claim("m_cut", kept, t + 1000)).toBe(false);
+    // Still running at 2 minutes (it refreshes its claim), so not cut off at 4.
+    await repo.touch("m_cut", t + 2 * 60_000);
+    expect(await repo.claim("m_cut", kept, t + 4 * 60_000)).toBe(false);
+    expect((await repo.unfinished(t + 4 * 60_000)).map((m) => m.mid)).not.toContain("m_cut");
+    // Nothing for 3 minutes after that: it was cut off, and can be handled again.
+    expect((await repo.unfinished(t + 6 * 60_000)).map((m) => m.mid)).toContain("m_cut");
+    expect(await repo.claim("m_cut", kept, t + 6 * 60_000)).toBe(true);
+    await repo.done("m_cut");
+    expect(await repo.claim("m_cut", kept, t + 20 * 60_000)).toBe(false);
+    expect((await repo.unfinished(t + 20 * 60_000)).map((m) => m.mid)).not.toContain("m_cut");
+  });
+
+  it("finishes a Reel an earlier instance stopped part way through, without Meta resending it", async () => {
+    const repo = instagramRepository(h.db);
+    // Claimed five minutes ago and never done: the instance handling it stopped after answering Meta.
+    const event = dm("700", { mid: "m_lost", attachments: [reel("https://www.instagram.com/reel/lost/", "Lost and found")] }).entry[0]!.messaging[0]!;
+    await repo.claim("m_lost", { event: JSON.stringify(event), accountId: ACCOUNT }, Date.now() - 5 * 60_000);
+    next = { items: [idea("Lost and found")] };
+    const before = reads;
+    // The sweep runs after the next webhook call (at most once a minute: the one at startup was under a minute ago).
+    vi.useFakeTimers({ toFake: ["Date"], now: Date.now() + 2 * 60_000 });
+    try {
+      await hook(dm("700", { text: "trip" }));
+    } finally {
+      vi.useRealTimers();
+    }
+    await expect.poll(() => reads, { timeout: 10_000 }).toBe(before + 1);
+    expect(lastLinks).toEqual([{ url: "https://www.instagram.com/reel/lost/", title: "Lost and found" }]);
+    await expect.poll(() => lastReply("700"), { timeout: 10_000 }).toMatch(/^Added: /);
+    expect((await repo.unfinished(Date.now() + 10 * 60_000)).map((m) => m.mid)).not.toContain("m_lost");
+  });
+
+  it("tells a linked member once a minute that it skipped what was over the limit", async () => {
+    await linkAs(editor, "760");
+    for (let i = 0; i < 34; i++) await hook(dm("760", { text: "help" }));
+    expect(sent.filter((s) => s.igsid === "760" && s.text.includes("so I skipped some"))).toHaveLength(1);
+    expect((await editor.api.del(`/trips/${TRIP}/instagram/accounts/760`)).status).toBe(200);
+  });
+
+  it("doesn't take an ordinary long word for a code", async () => {
+    expect(parseInstagramCommand("responsibilities", true)).toBeNull();
+    expect(parseInstagramCommand("responsibilities")).toEqual({ name: "link", arg: "responsibilities" });
+    expect(parseInstagramCommand("Ab3_x-9QrT2pLm0Z", true)).toEqual({ name: "link", arg: "Ab3_x-9QrT2pLm0Z" });
+    // A stranger's long word isn't a code either, so it gets no "didn't work" reply.
+    await hook(dm("650", { text: "hello" }));
+    await hook(dm("650", { text: "I love the responsibilities of planning" }));
+    expect(sent.filter((s) => s.igsid === "650")).toHaveLength(1);
+  });
+
+  it("answers Meta quickly when a message is slow, and finishes it afterwards", async () => {
+    let open!: () => void;
+    gate = new Promise((done) => (open = done));
+    next = { items: [idea("Slow ramen")] };
+    const before = reads;
+    const started = Date.now();
+    // The app reads the wait from this same config object on each call.
+    const config = h.config as { INSTAGRAM_WEBHOOK_WAIT_MS: number };
+    config.INSTAGRAM_WEBHOOK_WAIT_MS = 1000;
+    try {
+      expect((await hook(dm("700", { attachments: [reel("https://www.instagram.com/reel/slow/", "Slow ramen")] }))).statusCode).toBe(200);
+    } finally {
+      config.INSTAGRAM_WEBHOOK_WAIT_MS = 15_000;
+    }
+    expect(Date.now() - started).toBeLessThan(5000);
+    expect(reads).toBe(before);
+    const replies = sent.length;
+    open();
+    // Read after the answer, and the bot still replies.
+    await expect.poll(() => sent.length, { timeout: 10_000 }).toBe(replies + 1);
+    expect(reads).toBe(before + 1);
+    expect(lastLinks).toEqual([{ url: "https://www.instagram.com/reel/slow/", title: "Slow ramen" }]);
+    expect(lastReply("700")).toMatch(/^Added: /);
+  });
+
+  it("says so when linking fails after the code was used, and the member's code is new", async () => {
+    const code = (await editor.api.get<InstagramStatus>(`/trips/${TRIP}/instagram`)).body.code!;
+    // Fail the link query itself, as if the graph were briefly unavailable.
+    const original = h.db.query.bind(h.db);
+    const spy = vi.spyOn(h.db, "query").mockImplementation(async (text: string, ...rest: unknown[]) => {
+      if (text.includes("MERGE (a:InstagramUser")) throw new Error("graph unavailable");
+      return (original as (t: string, ...r: unknown[]) => Promise<unknown[]>)(text, ...rest) as never;
+    });
+    try {
+      await hook(dm("740", { text: code }));
+    } finally {
+      spy.mockRestore();
+    }
+    expect(lastReply("740")).toContain("Something went wrong linking your account");
+    expect((await editor.api.get<InstagramStatus>(`/trips/${TRIP}/instagram`)).body.code).not.toBe(code);
+  });
+
+  it("handles the good messages of a batch when one of them can't be read", async () => {
+    next = { items: [idea("Batch survivor")] };
+    const good = dm("700", { attachments: [reel("https://www.instagram.com/reel/batch/", "Batch survivor")] });
+    const body = { ...good, entry: [{ ...good.entry[0]!, messaging: [{ sender: { id: 700 }, message: "not a message" }, ...good.entry[0]!.messaging] }] };
+    const before = reads;
+    expect((await hook(body)).statusCode).toBe(200);
+    expect(reads).toBe(before + 1);
+    expect(lastLinks).toEqual([{ url: "https://www.instagram.com/reel/batch/", title: "Batch survivor" }]);
+    expect(lastReply("700")).toMatch(/^Added: /);
   });
 
   it("handles each message once, and ignores its own replies", async () => {
@@ -268,13 +446,19 @@ describe("the Instagram bot", () => {
     expect(lastReply("950")).toContain("isn't linked to a trip yet");
   });
 
-  it("swaps in a refreshed token once a week, and a new server token wins", async () => {
-    // The first message refreshed the server's token (it had no age on record); replies now use the refreshed one.
+  it("swaps in a refreshed token once a week, keeps it encrypted, and a new server token wins", async () => {
+    // The API refreshed the server's token when it started (it had no age on record); replies use the refreshed one.
     expect(sent.at(-1)?.token).toBe("refreshed-token-0123456789-abcdef");
+    // The graph holds only ciphertext, which opens with the app secret and nothing else.
+    const [row] = await h.db.query<{ token: string }>("MATCH (b:InstagramBot {id: 'bot'}) RETURN b.token AS token", {});
+    expect(row!.token).not.toContain("refreshed-token");
+    expect(openToken(row!.token, APP_SECRET)).toBe("refreshed-token-0123456789-abcdef");
+    expect(openToken(row!.token, "another-secret-0123456789")).toBeNull();
+
     const log = { warn() {}, info() {} };
     let refreshed = 0;
-    const api = { ...fakeInstagram, refreshToken: async () => `refreshed-${++refreshed}-0123456789-abcdef` };
-    const keeper = createTokenKeeper(instagramRepository(h.db), "server-token-0123456789-abcdef", api, log);
+    const api = { ...fakeInstagram, refreshToken: async () => ({ token: `refreshed-${++refreshed}-0123456789-abcdef`, expiresIn: 60 * 24 * 3600 }) };
+    const keeper = createTokenKeeper(instagramRepository(h.db), "server-token-0123456789-abcdef", APP_SECRET, api, log);
     // Stored a moment ago: not due.
     await keeper.maybeRefresh();
     expect(refreshed).toBe(0);
@@ -284,9 +468,24 @@ describe("the Instagram bot", () => {
     await keeper.maybeRefresh(week + 1000);
     expect(refreshed).toBe(1);
     expect(await keeper.current()).toBe("refreshed-1-0123456789-abcdef");
+    // With another app secret the stored token can't be opened: the server's is used, and the logs say why, once.
+    const warnings: string[] = [];
+    const rekeyed = createTokenKeeper(instagramRepository(h.db), "server-token-0123456789-abcdef", "another-secret-0123456789", api, {
+      warn: (_obj, msg) => warnings.push(msg),
+      info() {},
+    });
+    expect(await rekeyed.current()).toBe("server-token-0123456789-abcdef");
+    await rekeyed.current();
+    expect(warnings).toHaveLength(1);
+    expect(warnings[0]).toContain("app secret");
+    // A stored token that has run out (brought back by an old backup, say) is ignored.
+    await h.db.query("MATCH (b:InstagramBot {id: 'bot'}) SET b.expiresAt = $past", { past: new Date(Date.now() - 1000).toISOString() });
+    expect(await keeper.current()).toBe("server-token-0123456789-abcdef");
     // A different token set on the server is used as it is.
-    const other = createTokenKeeper(instagramRepository(h.db), "a-new-server-token-0123456789", api, log);
+    const other = createTokenKeeper(instagramRepository(h.db), "a-new-server-token-0123456789", APP_SECRET, api, log);
     expect(await other.current()).toBe("a-new-server-token-0123456789");
+    // Put the bot's own token back for any test after this one.
+    await h.db.query("MATCH (b:InstagramBot {id: 'bot'}) SET b.expiresAt = $later", { later: new Date(Date.now() + 30 * 24 * 3600_000).toISOString() });
   });
 });
 
@@ -327,6 +526,35 @@ describe("Instagram helpers", () => {
     expect(validSignature(raw, sign(raw.toString()), APP_SECRET)).toBe(true);
     expect(validSignature(Buffer.from('{"object": "instagram"}'), sign(raw.toString()), APP_SECRET)).toBe(false);
     expect(validSignature(raw, undefined, APP_SECRET)).toBe(false);
+  });
+
+  it("seals tokens so only the same app secret opens them", () => {
+    const sealed = sealToken("a-token-0123456789-abcdef", APP_SECRET);
+    expect(sealed.startsWith("v1.")).toBe(true);
+    expect(openToken(sealed, APP_SECRET)).toBe("a-token-0123456789-abcdef");
+    expect(openToken(`${sealed.slice(0, -2)}xx`, APP_SECRET)).toBeNull();
+    expect(openToken("plain-token", APP_SECRET)).toBeNull();
+  });
+
+  it("follows a photo's redirects only while they stay on Meta's hosts", async () => {
+    const hops: string[] = [];
+    let released = 0;
+    const fetchImpl = (async (url: string | URL) => {
+      const at = String(url);
+      hops.push(at);
+      if (at.includes("lookaside.fbsbx.com")) {
+        const body = new ReadableStream({ cancel: () => void released++ });
+        return new Response(body, { status: 302, headers: { location: "https://scontent-sea1-1.xx.fbcdn.net/v/receipt.jpg" } });
+      }
+      if (at.includes("fbcdn.net")) return new Response(Buffer.from("jpeg bytes"), { status: 200 });
+      return new Response(null, { status: 302, headers: { location: "https://evil.example/steal" } });
+    }) as typeof fetch;
+    const api = createInstagramApi("https://graph.test/v27.0", fetchImpl);
+    expect((await api.downloadImage!("https://lookaside.fbsbx.com/ig_messaging_cdn/?asset_id=1")).toString()).toBe("jpeg bytes");
+    expect(hops).toEqual(["https://lookaside.fbsbx.com/ig_messaging_cdn/?asset_id=1", "https://scontent-sea1-1.xx.fbcdn.net/v/receipt.jpg"]);
+    // The redirect's body was let go of, so its connection is free again.
+    expect(released).toBe(1);
+    await expect(api.downloadImage!("https://cdninstagram.com/bounce")).rejects.toThrow("Not a Meta media address");
   });
 
   it("fits replies to Meta's 1000 bytes, and fetches photos only from Meta's hosts", () => {

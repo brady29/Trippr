@@ -4,7 +4,7 @@ import type { FastifyInstance, FastifyRequest } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";
 import { badRequest, forbidden, notFound } from "../errors";
-import { newToken } from "../ids";
+import { newLinkCode } from "../repositories/instagram";
 import type { InstagramBot, InstagramMessaging } from "../services/instagram/bot";
 
 const idParams = z.object({ id: z.string().min(1) });
@@ -14,7 +14,7 @@ const attachment = z
   .object({
     type: z.string().max(40),
     payload: z
-      .object({ url: z.string().max(4000).optional(), title: z.string().max(4000).optional() })
+      .object({ url: z.string().max(8000).optional(), title: z.string().max(8000).optional() })
       .passthrough()
       .nullish(),
   })
@@ -25,16 +25,17 @@ const messaging = z
     sender: z.object({ id: z.string().max(40) }).passthrough(),
     recipient: z.object({ id: z.string().max(40) }).passthrough(),
     message: z
-      .object({ mid: z.string().max(400), text: z.string().max(8000).optional(), attachments: z.array(attachment).max(20).optional() })
+      .object({ mid: z.string().max(1000), text: z.string().max(50_000).optional(), attachments: z.array(attachment).max(100).optional() })
       .passthrough()
       .optional(),
   })
   .passthrough();
 
+/** The envelope only: each messaging event is checked on its own, so one odd event can't drop the rest of a batch. */
 const notification = z
   .object({
     object: z.string(),
-    entry: z.array(z.object({ id: z.string().max(40), messaging: z.array(messaging).max(1000).optional() }).passthrough()).max(1000),
+    entry: z.array(z.object({ id: z.string().max(40), messaging: z.array(z.unknown()).max(1000).optional() }).passthrough()).max(1000),
   })
   .passthrough();
 
@@ -57,7 +58,7 @@ export function instagramRoutes(app: FastifyInstance, ctx: AppContext, bot: Inst
   const username = config.INSTAGRAM_USERNAME ?? null;
 
   const status = async (tripId: string, userId: string, canLink: boolean): Promise<InstagramStatus> => {
-    const code = canLink && bot ? ((await repos.instagram.code(tripId, userId)) ?? (await repos.instagram.setCode(tripId, userId, newToken().slice(0, 16)))) : null;
+    const code = canLink && bot ? ((await repos.instagram.code(tripId, userId)) ?? (await repos.instagram.setCode(tripId, userId, newLinkCode()))) : null;
     return {
       enabled: bot !== null,
       username,
@@ -81,7 +82,7 @@ export function instagramRoutes(app: FastifyInstance, ctx: AppContext, bot: Inst
     const { id } = ctx.parse(idParams, req.params);
     await guards.trip(user, id, "editor");
     if (!bot) throw notFound("Instagram bot");
-    await repos.instagram.setCode(id, user.id, newToken().slice(0, 16));
+    await repos.instagram.setCode(id, user.id, newLinkCode());
     return status(id, user.id, true);
   });
 
@@ -122,7 +123,9 @@ export function instagramRoutes(app: FastifyInstance, ctx: AppContext, bot: Inst
     /**
      * Messages sent to Trippr's Instagram account. Only signed calls are read;
      * each message is handled once, and the answer is always 200 so Meta
-     * doesn't retry something that failed on our side.
+     * doesn't retry something that failed on our side. Meta never resends a
+     * message it got a 200 for, so one cut off after the answer is picked up
+     * by the bot's own sweep instead (see InstagramBot.sweep).
      */
     hook.post("/instagram/webhook", async (req, reply) => {
       const secret = config.INSTAGRAM_APP_SECRET;
@@ -132,16 +135,32 @@ export function instagramRoutes(app: FastifyInstance, ctx: AppContext, bot: Inst
         throw forbidden("Bad webhook signature");
       }
       const parsed = notification.safeParse(req.body ?? {});
-      if (!parsed.success || parsed.data.object !== "instagram") return reply.status(200).send({ ok: true });
+      if (!parsed.success || parsed.data.object !== "instagram") {
+        if (!parsed.success) req.log.warn({ issues: parsed.error.issues.slice(0, 3) }, "instagram notification not understood");
+        return reply.status(200).send({ ok: true });
+      }
+      const events: { event: InstagramMessaging; accountId: string }[] = [];
       for (const entry of parsed.data.entry) {
-        for (const event of entry.messaging ?? []) {
+        for (const raw of entry.messaging ?? []) {
+          const event = messaging.safeParse(raw);
+          if (event.success) events.push({ event: event.data as InstagramMessaging, accountId: entry.id });
+          else req.log.warn({ issues: event.error.issues.slice(0, 3) }, "instagram message skipped: not understood");
+        }
+      }
+      // Reading a message and finding its place can take most of a minute. Meta wants a quick answer, so wait a little
+      // (a plain message is usually done by then) and answer anyway; the rest finishes after. Each message is kept
+      // until it is done, and the sweep afterwards handles any that an earlier instance stopped part way through.
+      const work = (async () => {
+        for (const { event, accountId } of events) {
           try {
-            await bot.handle(event as InstagramMessaging, entry.id);
+            await bot.handle(event, accountId);
           } catch (e) {
             req.log.error({ err: e }, "instagram message failed");
           }
         }
-      }
+        await bot.sweep();
+      })();
+      await Promise.race([work, new Promise((done) => setTimeout(done, config.INSTAGRAM_WEBHOOK_WAIT_MS).unref())]);
       return reply.status(200).send({ ok: true });
     });
   });

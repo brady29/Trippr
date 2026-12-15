@@ -331,7 +331,7 @@ function InstagramPanel({ tripId }: { tripId: string }) {
           </p>
           {t.code ? (
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs text-ink-soft">Message {handle} this code once:</span>
+              <span className="text-xs text-ink-soft">Message {handle} this code (it works once, for a week):</span>
               <code className="select-all rounded bg-paper px-1.5 py-0.5 font-mono text-sm text-ink" data-testid="instagram-code">
                 {t.code}
               </code>

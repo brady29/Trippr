@@ -7,14 +7,17 @@ export interface InstagramApi {
   sendMessage(token: string, igsid: string, text: string, options?: { replyTo?: string }): Promise<void>;
   /** The person's username and name; Meta allows it once they've messaged the account. */
   profile(token: string, igsid: string): Promise<{ username: string | null; name: string | null }>;
-  /** A new long-lived token for an old one (it must be at least a day old); lasts 60 days. */
-  refreshToken(token: string): Promise<string>;
+  /** A new long-lived token for an old one (it must be at least a day old), and how many seconds it lasts (60 days). */
+  refreshToken(token: string): Promise<{ token: string; expiresIn: number | null }>;
   /** A photo someone sent (a receipt), as bytes. Only Meta's own media hosts are fetched. Optional so test fakes can leave it out. */
   downloadImage?(url: string): Promise<Buffer>;
 }
 
 /** Largest photo Trippr downloads to read. */
 export const MAX_PHOTO_BYTES = 5_000_000;
+
+/** Redirects followed when downloading a photo. */
+const MAX_REDIRECTS = 3;
 
 /** Meta caps a message at 1000 bytes of UTF-8. */
 export const MAX_MESSAGE_BYTES = 1000;
@@ -75,11 +78,25 @@ export function createInstagramApi(base = "https://graph.instagram.com/v27.0", f
       // Meta documents this one with the token as a query parameter; the error message drops the query, so it isn't logged.
       const json = await call(`${unversioned}/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(token)}`, token);
       if (typeof json.access_token !== "string" || json.access_token.length < 20) throw new Error("Instagram returned no token");
-      return json.access_token;
+      const expiresIn = typeof json.expires_in === "number" && json.expires_in > 0 ? json.expires_in : null;
+      return { token: json.access_token, expiresIn };
     },
     async downloadImage(url) {
-      if (!isMetaMediaUrl(url)) throw new Error("Not a Meta media address");
-      const res = await fetchImpl(url, { signal: AbortSignal.timeout(20_000), redirect: "error" });
+      // Meta's attachment links usually redirect to its media servers: follow a few hops, each one checked, so a
+      // payload can never send the API anywhere else.
+      let at = url;
+      let res: Response | null = null;
+      for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+        if (!isMetaMediaUrl(at)) throw new Error("Not a Meta media address");
+        res = await fetchImpl(at, { signal: AbortSignal.timeout(20_000), redirect: "manual" });
+        const next = res.status >= 300 && res.status < 400 ? res.headers.get("location") : null;
+        if (!next) break;
+        // Let go of the redirect's own body so its connection goes back to the pool.
+        await res.body?.cancel().catch(() => {});
+        at = new URL(next, at).toString();
+        res = null;
+      }
+      if (!res) throw new Error("Too many redirects");
       if (!res.ok) throw new Error(`Instagram media download failed: ${res.status}`);
       if (Number(res.headers.get("content-length") ?? 0) > MAX_PHOTO_BYTES) throw new Error("The photo is too large");
       const bytes = Buffer.from(await res.arrayBuffer());
