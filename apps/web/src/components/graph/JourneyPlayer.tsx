@@ -82,7 +82,7 @@ export function JourneyPlayer({
         {step.arrive ? ` · ${dayDate(step.arrive)}` : ""}
         {step.leg ? ` · by ${MODE[String(step.leg.style.mode)] ?? step.leg.style.mode}` : ""}
       </span>
-      {!hasLegs ? <span className="basis-full text-xs text-amber-soft/70">Add how you get to each stop to see the journey.</span> : null}
+      {!hasLegs ? <span className="basis-full text-xs text-amber-soft/70">Add how you&apos;ll get to each stop and I&apos;ll show each leg as it plays.</span> : null}
     </div>
   );
 }

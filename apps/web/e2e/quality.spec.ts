@@ -90,7 +90,7 @@ test("a change made while offline waits, then saves when the connection is back"
   await context.setOffline(true);
   await bali.getByRole("button", { name: "One more night in Bali" }).click();
   await expect(page.getByTestId("offline-banner")).toContainText("You're offline");
-  await expect(page.getByTestId("change-bar")).toContainText("Saving when you're back online");
+  await expect(page.getByTestId("change-bar")).toContainText("I'll save your changes, in order, when you're back online");
   await context.setOffline(false);
   await expect(page.getByTestId("offline-banner")).toHaveCount(0, { timeout: 20_000 });
   await page.reload();

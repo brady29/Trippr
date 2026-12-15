@@ -73,14 +73,14 @@ function GraphIntro({ list, onClose }: { list: boolean; onClose: () => void }) {
       data-testid="graph-intro"
     >
       <div className="flex items-start justify-between gap-3">
-        <h2 className="font-semibold">The trip as a web of connections</h2>
+        <h2 className="font-semibold">Your trip as a web of connections</h2>
         <button type="button" onClick={onClose} className="-m-1 rounded p-1.5 text-ink-soft hover:bg-paper-2 hover:text-ink" aria-label="Close this explanation">
           <XIcon className="h-4 w-4" />
         </button>
       </div>
       <p className="mt-1 text-ink-soft">
-        Every dot is a country, a city, a stop, an idea, a hotel or a ticket. A line joins two that belong together: a stop to its city, an idea to
-        the stop that planned it.
+        Each dot is a country, city, stop, idea, hotel or ticket on your trip. A line joins two that belong together, like a stop and its city, or
+        an idea and the stop it&apos;s planned for.
       </p>
       <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-ink-soft">
         <li>
@@ -93,10 +93,10 @@ function GraphIntro({ list, onClose }: { list: boolean; onClose: () => void }) {
           <span className="font-medium text-ink">Play</span>, in the bar at the bottom, walks a route stop by stop.
         </li>
         <li>
-          <span className="font-medium text-ink">Filters and key</span> says what the colours mean and hides kinds of dots.
+          <span className="font-medium text-ink">Filters and key</span> explains the colours and lets you hide kinds of dots.
         </li>
       </ul>
-      <p className="mt-2 text-xs text-ink-faint">Rather read it? LIST at the top shows the same things as a table.</p>
+      <p className="mt-2 text-xs text-ink-faint">Prefer a table? LIST at the top shows the same things in rows.</p>
     </section>
   );
 }
@@ -386,17 +386,17 @@ export function GraphExplorer({ tripId }: { tripId: string }) {
               />
             </div>
             {full.meta.truncated ? (
-              <p className="mx-auto mt-2 max-w-[1400px] text-xs text-warn">This graph was trimmed to stay fast. Pick a route or a city to see everything.</p>
+              <p className="mx-auto mt-2 max-w-[1400px] text-xs text-warn">I trimmed this graph to keep it fast. Pick a route or a city to see everything.</p>
             ) : null}
             {(counts.hotel ?? 0) === 0 ? (
-              <p className="mx-auto mt-2 max-w-[1400px] text-xs text-ink-faint">No hotels yet. Shortlist a hotel in an area you like.</p>
+              <p className="mx-auto mt-2 max-w-[1400px] text-xs text-ink-faint">No hotels yet. Shortlist one in an area you like and it will show up here.</p>
             ) : null}
           </div>
 
             <div className="relative h-[70dvh] min-w-0 flex-1 lg:h-auto lg:min-h-[360px]">
               {filtered.nodes.length === 0 ? (
                 <div className="grid h-full place-items-center p-6 text-center text-sm text-ink-soft">
-                  {full.nodes.length === 0 ? "Nothing in this graph yet. Add stops and activities in the route editor." : "No nodes match these filters."}
+                  {full.nodes.length === 0 ? "There's nothing to connect yet. Add stops and activities in the route editor and I'll draw them here." : "Nothing matches these filters."}
                 </div>
               ) : view === "list" ? (
                 <ListFallback ref={listRef} graph={filtered} index={index} selected={selected} onSelect={select} notice={webglNotice} />
@@ -409,7 +409,7 @@ export function GraphExplorer({ tripId }: { tripId: string }) {
                     step={journeyIds.length ? step : null}
                     camera={camera}
                     onSelect={select}
-                    onUnavailable={(reason) => setWebglNotice(`${reason} Showing the list instead.`)}
+                    onUnavailable={(reason) => setWebglNotice(`${reason} I'm showing the list instead.`)}
                   />
                 </div>
               ) : (

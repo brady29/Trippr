@@ -110,7 +110,7 @@ function ConsensusChart({ points }: { points: ConsensusPoint[] }) {
             <span className="font-semibold text-ink">{focus.title}</span> · {focus.cityName} · {focus.yes} yes, {focus.no} no
           </>
         ) : (
-          "Each bubble is an idea; bigger means more votes. Point at one, or tab through them."
+          "Each bubble is an idea, and bigger ones have more votes. Point at one or tab through them to see what it is."
         )}
       </figcaption>
     </figure>
@@ -190,13 +190,13 @@ export function GroupTaste({ tripId }: { tripId: string }) {
     <div className="space-y-5 rounded-2xl border border-line bg-card p-4 sm:p-5" data-testid="group-taste">
       <div>
         <h2 className="text-sm font-semibold">Where the group agrees</h2>
-        <p className="text-xs text-ink-soft">From everyone&apos;s yes and no counts. Nobody&apos;s individual votes are shown.</p>
+        <p className="text-xs text-ink-soft">Built from everyone&apos;s yes and no counts. I never show who voted which way.</p>
       </div>
       {q.isPending ? <Spinner label="Counting votes" /> : null}
       {points.length ? (
         <ConsensusChart points={points} />
       ) : !q.isPending ? (
-        <p className="rounded-xl bg-paper px-3 py-6 text-center text-sm text-ink-soft">No votes yet. Swipe a few ideas and the chart fills in.</p>
+        <p className="rounded-xl bg-paper px-3 py-6 text-center text-sm text-ink-soft">No votes yet. Swipe through a few ideas and I&apos;ll fill in the chart.</p>
       ) : null}
       <div className="grid gap-4 sm:grid-cols-2">
         <div>

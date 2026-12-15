@@ -343,7 +343,7 @@ export function useRouteEdit(routeId: string) {
     scope: { id: `route-${routeId}` },
     mutationFn: async (edit: RouteEdit) => {
       const current = qc.getQueryData<RouteView>(keys.route(routeId));
-      if (!current) throw new Error("Route not loaded");
+      if (!current) throw new Error("This route hasn't loaded yet. Try again in a moment.");
       return send(routeId, current.route.version, edit);
     },
     onMutate: async (edit) => {
@@ -357,10 +357,10 @@ export function useRouteEdit(routeId: string) {
       void qc.invalidateQueries({ queryKey: keys.route(routeId) });
       toast(
         isConflict(error)
-          ? "Someone else just changed this route. Showing the latest version; try again."
+          ? "Someone in your group just changed this route. I've loaded the latest version, so try that again."
           : error instanceof Error
             ? error.message
-            : "That didn't save",
+            : "I couldn't save that. Try again.",
         "error",
       );
     },
@@ -419,7 +419,7 @@ export function usePlanToggle(routeId: string) {
     onError: (error, _v, context) => {
       if (context?.previousLib) qc.setQueryData(keys.library(routeId), context.previousLib);
       if (context?.previousRoute) qc.setQueryData(keys.route(routeId), context.previousRoute);
-      toast(error instanceof Error ? error.message : "That didn't save", "error");
+      toast(error instanceof Error ? error.message : "I couldn't save that. Try again.", "error");
     },
     onSuccess: (view) => {
       qc.setQueryData(keys.route(routeId), view);
@@ -454,7 +454,7 @@ export function usePlanDay(routeId: string) {
     },
     onError: (error, _v, context) => {
       if (context?.previous) qc.setQueryData(keys.route(routeId), context.previous);
-      toast(error instanceof Error ? error.message : "That didn't save", "error");
+      toast(error instanceof Error ? error.message : "I couldn't save that. Try again.", "error");
     },
     onSuccess: (view) => qc.setQueryData(keys.route(routeId), view),
   });
@@ -484,7 +484,7 @@ export function useVote() {
     onError: (error) => {
       void qc.invalidateQueries({ queryKey: ["library"] });
       void qc.invalidateQueries({ queryKey: ["trip-activities"] });
-      toast(error instanceof Error ? error.message : "Vote failed", "error");
+      toast(error instanceof Error ? error.message : "I couldn't record your vote. Try again.", "error");
     },
     onSettled: () => {
       void qc.invalidateQueries({ queryKey: ["library"] });
@@ -545,7 +545,7 @@ export function useDeleteActivity() {
   return useMutation({
     mutationFn: (id: string) => api<void>(`/activities/${id}`, { method: "DELETE" }),
     onSuccess: () => invalidateActivityViews(qc),
-    onError: (error) => toast(error instanceof Error ? error.message : "Couldn't delete that activity", "error"),
+    onError: (error) => toast(error instanceof Error ? error.message : "I couldn't delete that activity", "error"),
   });
 }
 
@@ -573,7 +573,7 @@ export function useAddComment(activityId: string) {
     },
     onError: (error, _text, context) => {
       qc.setQueryData(keys.comments(activityId), context?.previous);
-      toast(error instanceof Error ? error.message : "That comment didn't post", "error");
+      toast(error instanceof Error ? error.message : "I couldn't post that comment", "error");
     },
     onSuccess: (comments) => {
       qc.setQueryData(keys.comments(activityId), comments);

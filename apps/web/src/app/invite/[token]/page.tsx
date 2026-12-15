@@ -36,8 +36,8 @@ function Accept({ token, preview }: { token: string; preview: InvitePreview }) {
     return (
       <div className="space-y-3" data-testid="invite-already">
         <p className="text-sm text-ink-soft">
-          You&apos;re already on this trip as {a(mine.role)} <strong className="text-ink">{mine.role}</strong>, so there is nothing to join. This link is
-          for the people you send it to.
+          You&apos;re already on this trip as {a(mine.role)} <strong className="text-ink">{mine.role}</strong>, so there&apos;s nothing to join. Send this link
+          to the people you want to bring along.
         </p>
         <ButtonLink href={`/trips/${preview.trip.id}`} variant="primary">
           Open the trip
@@ -87,7 +87,7 @@ export default function InvitePage() {
               </p>
               {/* For a friend who has never seen the app: what they are being invited to. */}
               <p className="text-xs text-ink-faint">
-                Trippr is where the group plans the trip together: the route, ideas to vote on, bookings and what it all costs.
+                I&apos;m Trippr. I help the group plan this trip together: the route, ideas to vote on, bookings and what it all costs.
               </p>
             </div>
             <div className="flex flex-col items-center justify-center border-l-2 border-dashed border-line px-4 text-center">

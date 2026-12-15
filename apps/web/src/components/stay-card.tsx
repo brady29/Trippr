@@ -86,7 +86,7 @@ function Suggestions({ areaId, tripId, canEdit }: { areaId: string; tripId: stri
         <div className="mt-1.5 space-y-1.5">
           {suggestions.isPending ? <Spinner label="Loading hotels" /> : null}
           {suggestions.error ? <ErrorNote error={suggestions.error} /> : null}
-          {suggestions.data && suggestions.data.hotels.length === 0 ? <p className="text-xs text-ink-soft">No open-data hotels recorded inside this area.</p> : null}
+          {suggestions.data && suggestions.data.hotels.length === 0 ? <p className="text-xs text-ink-soft">Open data lists no hotels inside this area. Try the booking sites above.</p> : null}
           <ul className="space-y-1">
             {suggestions.data?.hotels.map((h) => (
               <li key={h.id} className="rounded-md border border-line bg-card px-2 py-1.5 text-xs" data-testid="stay-suggestion">
@@ -125,7 +125,7 @@ function Suggestions({ areaId, tripId, canEdit }: { areaId: string; tripId: stri
               {suggestions.data.attributions.join(" · ")}
             </p>
           ) : null}
-          <p className="text-[11px] text-ink-faint">No prices here: open data has none. Adding one copies its name, link and pin into the group&apos;s hotel list.</p>
+          <p className="text-[11px] text-ink-faint">No prices here: open data has none, so check them on the booking sites. Adding a hotel copies its name, link and pin into your group&apos;s hotel list.</p>
         </div>
       ) : null}
     </div>

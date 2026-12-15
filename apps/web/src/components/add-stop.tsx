@@ -243,7 +243,7 @@ export function AddStop({
           </p>
           {fit.nearest && fit.nearest.km < 80 ? (
             <p className="text-ink-soft">
-              {city.name} is about {km(fit.nearest.km)} from {name(fit.nearest.index)}, so 1 night is suggested; a day trip from there could work too.
+              {city.name} is about {km(fit.nearest.km)} from {name(fit.nearest.index)}, so I&apos;d suggest 1 night. A day trip from there could work too.
             </p>
           ) : null}
           {preview.impact.breaks.length ? (

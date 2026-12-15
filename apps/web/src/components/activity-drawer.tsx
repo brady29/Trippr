@@ -59,7 +59,7 @@ export function ActivityDrawer({
             </button>
           </div>
           <p className="mt-2 text-xs text-amber-soft/70">
-            Activities belong to the city, so every route through {stop.city.name} sees this list. Ticking one plans it for this route.
+            Every route through {stop.city.name} shares this list. Tick an activity to plan it on this route.
           </p>
         </div>
         <div className="stage-after flex-1 space-y-3 overflow-y-auto p-4">
@@ -70,7 +70,7 @@ export function ActivityDrawer({
           {library.isPending ? <Spinner /> : null}
           {library.error ? <ErrorNote error={library.error} /> : null}
           {library.data && activities.length === 0 ? (
-            <p className="text-sm text-ink-soft">Nothing in {stop.city.name} yet. Add the first idea below.</p>
+            <p className="text-sm text-ink-soft">No ideas in {stop.city.name} yet.{canEdit ? " Add the first one below." : ""}</p>
           ) : null}
           <ul className="space-y-2">
             {activities.map((a) => (

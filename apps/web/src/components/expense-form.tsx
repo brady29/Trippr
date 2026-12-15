@@ -102,9 +102,9 @@ export function ExpenseForm({
                   ? "Your rate."
                   : fallbackRate
                     ? fromBank
-                      ? `The Bank of Canada's rate for ${shortDate(fx!.date!)} is filled in; type the one on your card statement for an exact split.`
-                      : "A rough rate is filled in; type the one on your card statement for an exact split."
-                    : "Type the rate."}
+                      ? `I've filled in the Bank of Canada's rate for ${shortDate(fx!.date!)}. For an exact split, type the rate from your card statement.`
+                      : "I've filled in a rough rate. For an exact split, type the rate from your card statement."
+                    : "Type the exchange rate."}
                 {check.ledgerAmount ? ` That's ${formatMoney(check.ledgerAmount, view.currency)}.` : ""}
               </p>
             </div>

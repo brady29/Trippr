@@ -443,7 +443,7 @@ function MapTab({ tripId }: { tripId: string }) {
               )}
               {noRoutes ? (
                 <div className="absolute inset-x-3 bottom-3 rounded-xl border border-line bg-card/95 px-3 py-2 text-sm @[64rem]:inset-x-auto @[64rem]:right-14 @[64rem]:top-3 @[64rem]:bottom-auto" data-testid="map-no-route">
-                  This trip has no route yet, so there is nothing to put on the map.{" "}
+                  Once your trip has a route, I&apos;ll put its stops and places here.{" "}
                   <Link href={`/trips/${tripId}`} className="font-medium text-sky hover:underline">
                     Start one on the trip home
                   </Link>
@@ -488,7 +488,7 @@ function MapTab({ tripId }: { tripId: string }) {
                     </button>
                   ) : null}
                 </div>
-                {truncated ? <p className="px-3 pt-2 text-xs text-ink-faint">Showing the first 500. Search or pick a day to narrow it down.</p> : null}
+                {truncated ? <p className="px-3 pt-2 text-xs text-ink-faint">I&apos;m showing the first 500. Search or pick a day to narrow the list.</p> : null}
                 {visible.length ? (
                   <ul className="divide-y divide-line" aria-label="Places on the map" data-testid="map-list">
                     {visible.map((i) => (
@@ -525,7 +525,7 @@ function MapTab({ tripId }: { tripId: string }) {
                   </ul>
                 ) : (
                   <p className="px-3 py-3 text-sm text-ink-faint" data-testid="map-list-empty">
-                    {noRoutes ? "No route yet." : !ready ? "Loading…" : items.length ? "Nothing in view. Zoom out or list everything." : "Nothing matches."}
+                    {noRoutes ? "No route yet." : !ready ? "Loading…" : items.length ? "Nothing in view. Zoom out or list everything." : "Nothing matches. Try a different search, day or layers."}
                   </p>
                 )}
               </section>

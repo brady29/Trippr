@@ -39,7 +39,7 @@ async function request(path: string, init: RequestInit = {}): Promise<Response> 
   try {
     res = await fetch(`${API_URL}${path}`, { ...init, headers });
   } catch {
-    throw new ApiError(0, "network", "Can't reach the Trippr API. Check your connection.");
+    throw new ApiError(0, "network", "I can't reach the server. Check your connection and try again.");
   }
   if (!res.ok) {
     let body: ApiErrorBody | undefined;

@@ -113,7 +113,7 @@ function CompareView({ data }: { data: CompareResult }) {
           </tbody>
         </table>
         <p className="border-t border-line px-4 py-2 text-xs text-ink-faint">
-          Costs in CAD per person: what is booked or entered, plus an estimate for the rest at the trip&apos;s saved style. Change the style on a route&apos;s page.
+          Costs are in CAD per person: what you&apos;ve booked or entered, plus my estimate for the rest at the trip&apos;s saved style. You can change the style on a route&apos;s page.
         </p>
       </section>
 

@@ -165,7 +165,7 @@ function Bookings({ tripId }: { tripId: string }) {
         {b ? (
           <>
             <p className="text-sm text-ink-soft" data-testid="to-book-link">
-              {left ? `${left} thing${left === 1 ? "" : "s"} still to book on ${b.route.name}: ` : `Nothing left to book on ${b.route.name}. `}
+              {left ? `You still have ${left} thing${left === 1 ? "" : "s"} to book on ${b.route.name}: ` : `Nothing left to book on ${b.route.name}. `}
               <Link href={`/trips/${tripId}/to-book${routeId ? `?route=${encodeURIComponent(routeId)}` : ""}`} className="font-medium text-sky hover:underline">
                 {left ? "see To book" : "See To book"}
               </Link>
@@ -179,7 +179,7 @@ function Bookings({ tripId }: { tripId: string }) {
                 <ItemList items={b.booked} travellers={b.trip.travellers} expense={expense} />
               ) : (
                 <p className="rounded-2xl border border-dashed border-line px-4 py-6 text-center text-sm text-ink-soft">
-                  Nothing booked on {b.route.name} yet. Mark a ticket or hotel as booked in the route editor and it shows up here.
+                  Nothing booked on {b.route.name} yet. Once you book a ticket or hotel, mark it as booked in the route editor and I&apos;ll list it here.
                 </p>
               )}
             </section>
@@ -193,7 +193,7 @@ function Bookings({ tripId }: { tripId: string }) {
               </section>
             ) : null}
             <RemindersCard tripId={tripId} />
-            {!b.canSeePrivate ? <p className="text-xs text-ink-faint">Booking references and seats are visible to editors and the owner.</p> : null}
+            {!b.canSeePrivate ? <p className="text-xs text-ink-faint">Only editors and the owner can see booking references and seats.</p> : null}
           </>
         ) : null}
       </main>
