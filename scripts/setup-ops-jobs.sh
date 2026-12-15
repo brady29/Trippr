@@ -4,7 +4,7 @@
 # creates what is missing and updates what exists.
 #
 # It reuses what the live API already has: the image `trippr-api` runs, its service account (which can already
-# read the gadaboo-* secrets) and its PUBLIC_WEB_URL. Nothing here prints or stores a secret's value.
+# read the trippr-* secrets) and its PUBLIC_WEB_URL. Nothing here prints or stores a secret's value.
 set -euo pipefail
 export CLOUDSDK_CORE_DISABLE_PROMPTS=1
 
