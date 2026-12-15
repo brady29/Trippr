@@ -12,6 +12,7 @@ import { useTripLive } from "@/lib/live";
 import { useTrip, useTrips } from "@/lib/queries";
 import { routeHref, tripContext, tripTile } from "@/lib/routes";
 import { applyTheme, readTheme, type ThemeChoice } from "@/lib/theme";
+import { BrandMark } from "./brand";
 import { CardsIcon, ChatIcon, CheckIcon, CompassIcon, DatabaseIcon, DownIcon, HomeIcon, InfoIcon, LogOutIcon, MonitorIcon, MoonIcon, PanelIcon, SuitcaseIcon, SunIcon, TicketIcon } from "./icons";
 
 // The Trippr agent panel (and its streaming code) loads only when someone opens it.
@@ -214,9 +215,8 @@ function selectedRoute(routes: RouteSummary[] | undefined, routeId?: string) {
 }
 
 const ROW = "flex items-center rounded-lg text-sm transition-colors";
-// The page you are on: a rose bar at the edge, its row lit from the left, the words in LED cyan.
-const ROW_ON =
-  "bg-board-3 bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-accent)_24%,transparent),transparent_85%)] font-medium text-amber shadow-[inset_2px_0_0_var(--color-accent)]";
+// The page you are on: a raised navy tile with an orange tab at its edge, the words in white.
+const ROW_ON = "bg-board-3 font-medium text-amber shadow-[inset_3px_0_0_var(--color-accent)]";
 const ROW_OFF = "text-amber-soft hover:bg-board-2 hover:text-amber";
 
 interface NavEntry {
@@ -437,7 +437,7 @@ function AskButton({ tripId, open }: { tripId: string; open: boolean }) {
         aria-label={open ? undefined : "Trippr agent"}
         title={open ? undefined : "Trippr agent"}
         data-testid="ask-button"
-        className={`flex h-9 items-center gap-2.5 rounded-lg bg-amber font-display font-semibold text-board shadow-[0_0_20px_-6px_var(--color-amber)] transition-shadow hover:bg-amber-soft hover:shadow-[0_0_26px_-4px_var(--color-amber)] ${open ? "px-2.5" : "justify-center"}`}
+        className={`flex h-9 items-center gap-2.5 rounded-lg bg-amber font-semibold text-board transition-[background-color,translate] hover:-translate-y-px hover:bg-amber-soft active:translate-y-px ${open ? "px-2.5" : "justify-center"}`}
       >
         <ChatIcon className="h-[18px] w-[18px] shrink-0" />
         {open ? <span className="truncate">Trippr agent</span> : null}
@@ -550,15 +550,15 @@ function Sidebar({
       `sticky top-0 z-40 shrink-0 ${open ? "w-60" : "w-14"}`;
   return (
     <aside
-      className={`${size} flex h-dvh flex-col gap-3 overflow-y-auto overflow-x-hidden border-r border-[rgb(122_247_255/0.14)] bg-board px-2 py-3 text-amber-soft transition-[width] duration-200 ease-out print:hidden`}
+      className={`${size} flex h-dvh flex-col gap-3 overflow-y-auto overflow-x-hidden border-r border-board-3 bg-board px-2 py-3 text-amber-soft transition-[width] duration-200 ease-out print:hidden`}
       aria-label="Main menu"
       data-testid="sidebar"
       data-fold={open ? "out" : "in"}
     >
       <div className={`flex items-center gap-2 ${open ? "justify-between" : "flex-col"}`}>
-        <Link href="/" className="neon flex items-center gap-2 px-1 font-display text-[15px] font-bold tracking-[0.24em] text-amber" aria-label="Trippr, all trips">
-          <span className="grid h-7 w-7 shrink-0 place-items-center bg-amber font-display text-[15px] font-bold text-board [clip-path:polygon(0_0,100%_0,100%_68%,68%_100%,0_100%)]">T</span>
-          {open ? "TRIPPR" : null}
+        <Link href="/" className="flex items-center gap-2 px-1 text-[17px] font-bold tracking-tight text-amber" aria-label="Trippr, all trips">
+          <BrandMark />
+          {open ? "Trippr" : null}
         </Link>
         <button
           onClick={onFold}
@@ -603,9 +603,9 @@ function PublicBar() {
   return (
     <header className="hud-board bg-board">
       <div className="mx-auto flex max-w-6xl items-center px-4 py-2.5">
-        <Link href="/" className="neon flex items-center gap-2 font-display text-[15px] font-bold tracking-[0.24em] text-amber">
-          <span className="grid h-7 w-7 shrink-0 place-items-center bg-amber font-display text-[15px] font-bold text-board [clip-path:polygon(0_0,100%_0,100%_68%,68%_100%,0_100%)]">T</span>
-          TRIPPR
+        <Link href="/" className="flex items-center gap-2 text-[17px] font-bold tracking-tight text-amber">
+          <BrandMark />
+          Trippr
         </Link>
       </div>
     </header>

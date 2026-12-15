@@ -16,7 +16,7 @@ import { routeHref } from "@/lib/routes";
  * One colour per route on the whole page, the same as on the line map: A is ink (dark by day, light at night),
  * B is signal yellow (deeper by day). Both read on the card in either theme, at 3:1 or more.
  */
-const SIDE_FILL = { a: "bg-ink text-paper", b: "bg-mark text-board" } as const;
+const SIDE_FILL = { a: "bg-ink text-paper", b: "bg-mark text-on-mark" } as const;
 const SIDE_BAR = { a: "bg-ink", b: "bg-mark" } as const;
 
 function SideBadge({ side }: { side: "A" | "B" }) {
