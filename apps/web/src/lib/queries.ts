@@ -10,6 +10,7 @@ import type {
   Comment,
   CompareResult,
   CreateActivityBody,
+  CreateRouteBody,
   LibraryActivity,
   PatchActivityBody,
   PatchStopBody,
@@ -31,9 +32,11 @@ import type {
 import { ruleHome, ruleStops } from "@gadaboo/contracts";
 import { computeBudget, effectiveStopCosts, estimateRoute, runChecks } from "@gadaboo/rules";
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient, type Query, type QueryClient } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 import { api, isConflict } from "./api";
 import { useToast } from "@/components/toast";
 import { useAuth } from "./auth";
+import { routeHref } from "./routes";
 
 /** Queries wait for sign-in so they never fire without a token. */
 const useReady = () => useAuth().status === "signedIn";
@@ -527,6 +530,20 @@ export function useVote() {
     onSettled: () => {
       void qc.invalidateQueries({ queryKey: ["library"] });
       void qc.invalidateQueries({ queryKey: ["trip-activities"] });
+    },
+  });
+}
+
+/** Makes a route, empty or a copy of another (`fromRouteId`), and opens it. Callers add their own error message. */
+export function useCreateRoute(tripId: string) {
+  const qc = useQueryClient();
+  const router = useRouter();
+  return useMutation({
+    mutationFn: (body: CreateRouteBody) => api<RouteView>(`/trips/${tripId}/routes`, { method: "POST", body }),
+    onSuccess: (view) => {
+      qc.setQueryData(keys.route(view.route.id), view);
+      void qc.invalidateQueries({ queryKey: keys.trip(tripId) });
+      router.push(routeHref(tripId, view.route.id));
     },
   });
 }

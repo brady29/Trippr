@@ -21,7 +21,7 @@ import { SwapIcon, usePulse } from "@/components/motion";
 import { ActionMenu, Button, ButtonLink, ChecksBadge, ErrorNote, Input, Panel, Select, Spinner, Tag, type MenuAction } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
-import { keys, useCitySearch, useRoute, useTrip } from "@/lib/queries";
+import { keys, useCitySearch, useCreateRoute, useRoute, useTrip } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
 import { CityField } from "@/components/city-field";
 import { PLANNER_NAME, useTripSetup } from "@/lib/setup";
@@ -64,7 +64,6 @@ function RouteRow({
   onSelect: (checked: boolean) => void;
 }) {
   const qc = useQueryClient();
-  const router = useRouter();
   const toast = useToast();
   const confirm = useConfirm();
   const tripId = trip.trip.id;
@@ -89,16 +88,7 @@ function RouteRow({
       void refresh();
     },
   });
-  const duplicate = useMutation({
-    mutationFn: () => api<RouteView>(`/trips/${tripId}/routes`, { method: "POST", body: { fromRouteId: route.id } }),
-    onSuccess: (view) => {
-      qc.setQueryData(keys.route(view.route.id), view);
-      void refresh();
-      toast(`Created "${view.route.name}"`, "ok");
-      router.push(routeHref(tripId, view.route.id));
-    },
-    onError,
-  });
+  const duplicate = useCreateRoute(tripId);
   const remove = useMutation({
     mutationFn: () => api(`/routes/${route.id}`, { method: "DELETE" }),
     onSuccess: () => void refresh(),
@@ -107,7 +97,12 @@ function RouteRow({
 
   const actions: MenuAction[] = canEdit
     ? [
-        { label: "Duplicate", onSelect: () => duplicate.mutate(), disabled: duplicate.isPending },
+        {
+          label: "Duplicate",
+          onSelect: () =>
+            duplicate.mutate({ fromRouteId: route.id }, { onSuccess: (view) => toast(`Created "${view.route.name}"`, "ok"), onError }),
+          disabled: duplicate.isPending,
+        },
         ...(!route.isCurrent ? [{ label: "Set as current", onSelect: () => patch.mutate({ isCurrent: true }), disabled: patch.isPending }] : []),
         { label: "Rename or tag", onSelect: () => setEditing(true) },
         ...(trip.role === "owner"
@@ -211,25 +206,17 @@ function RouteRow({
   );
 }
 
-/**
- * Starts an empty route and opens it. Blue, not the orange primary: it sits beside "Open route", which stays the one
- * primary button on the page.
- */
+/** Starts an empty route and opens it. */
 function NewRouteButton({ tripId }: { tripId: string }) {
-  const qc = useQueryClient();
-  const router = useRouter();
   const toast = useToast();
-  const create = useMutation({
-    mutationFn: () => api<RouteView>(`/trips/${tripId}/routes`, { method: "POST", body: { name: "New route" } }),
-    onSuccess: (view) => {
-      qc.setQueryData(keys.route(view.route.id), view);
-      void qc.invalidateQueries({ queryKey: keys.trip(tripId) });
-      router.push(routeHref(tripId, view.route.id));
-    },
-    onError: (e) => toast(e instanceof Error ? e.message : "Couldn't make the route", "error"),
-  });
+  const create = useCreateRoute(tripId);
+  const make = () =>
+    create.mutate(
+      { name: "New route" },
+      { onError: (e) => toast(e instanceof Error ? e.message : "I couldn't make the route. Try again.", "error") },
+    );
   return (
-    <Button variant="sky" onClick={() => create.mutate()} disabled={create.isPending}>
+    <Button onClick={make} disabled={create.isPending}>
       <span aria-hidden>+</span> New route
     </Button>
   );
@@ -239,6 +226,7 @@ function NewRouteButton({ tripId }: { tripId: string }) {
 function CurrentRoute({ trip, route }: { trip: TripDetail; route: RouteSummary }) {
   const view = useRoute(route.id);
   const href = routeHref(trip.trip.id, route.id);
+  const canEdit = hasRole(trip.role, "editor");
   // Where the map's opening scene starts: where the tickets say home is, else the trip's home city by name.
   const ticketHome = useMemo(() => (view.data ? mapHome(view.data) : null), [view.data]);
   const homeName = trip.trip.homeCity?.trim().toLowerCase() ?? "";
@@ -276,7 +264,7 @@ function CurrentRoute({ trip, route }: { trip: TripDetail; route: RouteSummary }
           <ButtonLink href={href} variant="primary">
             Open route
           </ButtonLink>
-          {hasRole(trip.role, "editor") ? <NewRouteButton tripId={trip.trip.id} /> : null}
+          {canEdit ? <NewRouteButton tripId={trip.trip.id} /> : null}
         </div>
       </div>
       <div className="border-t-2 border-dashed border-line px-4 py-4 sm:px-5">
@@ -715,12 +703,13 @@ function TripHome({ tripId }: { tripId: string }) {
   const router = useRouter();
   const [selected, setSelected] = useState<string[]>([]);
   // The current route is on this page anyway (same request as the card below): its ticket out says when the trip really leaves.
-  const currentView = useRoute(trip.data?.routes.find((r) => r.isCurrent)?.id ?? "");
+  const currentView = useRoute((trip.data?.routes.find((r) => r.isCurrent) ?? trip.data?.routes[0])?.id ?? "");
 
   if (trip.isPending) return <div className="mx-auto max-w-6xl px-4 py-8"><Spinner /></div>;
   if (trip.error) return <ScreenError error={trip.error} what="trip" tripId={tripId} onRetry={() => void trip.refetch()} />;
   const t = trip.data;
-  const current = t.routes.find((r) => r.isCurrent);
+  // As everywhere: the route marked current, else the first.
+  const current = t.routes.find((r) => r.isCurrent) ?? t.routes[0];
   const canEdit = hasRole(t.role, "editor");
   const compareReady = selected.length === 2;
 
@@ -796,10 +785,6 @@ function TripHome({ tripId }: { tripId: string }) {
                 <div className="flex flex-col items-center gap-3 px-4 py-6 text-center text-sm text-ink-soft">
                   <p>No routes yet.</p>
                   {canEdit ? <NewRouteButton tripId={tripId} /> : null}
-                </div>
-              ) : !current && canEdit ? (
-                <div className="flex justify-center px-4 py-4">
-                  <NewRouteButton tripId={tripId} />
                 </div>
               ) : null}
             </section>
