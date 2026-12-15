@@ -1,4 +1,4 @@
-import type { ActivityEnrichment, BestTime, DataEnrichmentView, EnrichEvalView, PriceLevel } from "@trippr/contracts";
+import type { ActivityEnrichment, BestTime, DataEnrichmentView, EnrichEvalView, PriceLevel } from "@gadaboo/contracts";
 
 /** Labels and small helpers for the AI-written fields on activities (the enrichment stage). */
 

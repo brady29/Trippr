@@ -1,7 +1,7 @@
 "use client";
 
-import type { Activity, CreateActivityBody } from "@trippr/contracts";
-import { isFixedDate, whenLabel, type When } from "@trippr/rules";
+import type { Activity, CreateActivityBody } from "@gadaboo/contracts";
+import { isFixedDate, whenLabel, type When } from "@gadaboo/rules";
 import { useState, type ReactNode } from "react";
 import {
   useAddComment,

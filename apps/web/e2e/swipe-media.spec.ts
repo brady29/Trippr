@@ -1,9 +1,9 @@
-import type { MediaResponse } from "@trippr/contracts";
+import type { MediaResponse } from "@gadaboo/contracts";
 import { expect, test, type Page } from "@playwright/test";
 import { E2E_API_URL } from "../playwright.config";
 
 /**
- * Photo cards in the Trippr Taste feed: photos fill the card with their credit, a swipe left or right moves through
+ * Photo cards in the Gadaboo Taste feed: photos fill the card with their credit, a swipe left or right moves through
  * them without voting, and a clip the group shared plays in the platform's player, where a tap pauses and plays it. The media endpoint is stubbed for the photos (the real one
  * reads Wikimedia Commons), and answers for real for the shared clip. YouTube's player is replaced by a small page
  * that speaks its messages, so no test loads YouTube and a test can make it refuse to start by itself.

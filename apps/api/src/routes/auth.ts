@@ -1,4 +1,4 @@
-import { devLoginBody, updateMeBody, type AuthToken } from "@trippr/contracts";
+import { devLoginBody, updateMeBody, type AuthToken } from "@gadaboo/contracts";
 import type { FastifyInstance } from "fastify";
 import type { AppContext } from "../app";
 import { DEMO_USER_ID } from "../demo";

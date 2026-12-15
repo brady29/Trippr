@@ -1,7 +1,7 @@
 "use client";
 
-import type { CheckStatus, DataCheckView, DataLoadView, DataSourceView } from "@trippr/contracts";
-import { longDate } from "@trippr/rules";
+import type { CheckStatus, DataCheckView, DataLoadView, DataSourceView } from "@gadaboo/contracts";
+import { longDate } from "@gadaboo/rules";
 import Link from "next/link";
 import { DataMedia } from "@/components/data-media";
 import { DataRecommendations } from "@/components/data-recommendations";

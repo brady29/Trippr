@@ -1,11 +1,11 @@
 /**
- * The numbers Agoda and Trip.com use for a city in their hotel searches, by Trippr city code. Neither site's search
+ * The numbers Agoda and Trip.com use for a city in their hotel searches, by Gadaboo city code. Neither site's search
  * takes a city's name (Agoda sends such a link to its home page; Trip.com finds no hotels), so a link there needs
  * the site's own number. A city without one simply gets no link to that site.
  *
  * Read on 2026-12-05 from pages the sites publish for the purpose:
  * - Agoda: its sitemap lists a page per city (/city/tokyo-jp.html); each page's own search link carries the number.
- *   Matched to Trippr's cities by name and country, one page each.
+ *   Matched to Gadaboo's cities by name and country, one page each.
  * - Trip.com: its city pages (/hotels/tokyo-hotels-list-228/) carry the number in their address, and each links to
  *   about twenty major cities. Only those are here; its other cities' numbers are not published anywhere readable.
  */

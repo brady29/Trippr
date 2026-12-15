@@ -1,7 +1,7 @@
 "use client";
 
-import type { FlightPricePoint } from "@trippr/contracts";
-import { nearbyDayText, NEARBY_FARE_DAYS, shortDate } from "@trippr/rules";
+import type { FlightPricePoint } from "@gadaboo/contracts";
+import { nearbyDayText, NEARBY_FARE_DAYS, shortDate } from "@gadaboo/rules";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { cad } from "@/lib/flights";
 import { chartGeometry, nearestPoint, type ChartBox } from "@/lib/price-chart";

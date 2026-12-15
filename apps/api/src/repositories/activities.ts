@@ -13,8 +13,8 @@ import {
   type GoodFor,
   type LibraryActivity,
   type PriceLevel,
-} from "@trippr/contracts";
-import { PLACE_STATUSES, type PlaceStatus, type When } from "@trippr/rules";
+} from "@gadaboo/contracts";
+import { PLACE_STATUSES, type PlaceStatus, type When } from "@gadaboo/rules";
 import type { GraphClient } from "../db/graph";
 import { newId, nowIso } from "../ids";
 import { cypher } from "./queries";

@@ -1,4 +1,4 @@
-/** Trippr's mark: an orange tab with a flight arc from one stop to the next, as on the app icon. */
+/** Gadaboo's mark: an orange tab with a flight arc from one stop to the next, as on the app icon. */
 export function BrandMark({ className = "h-7 w-7" }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={`shrink-0 ${className}`} aria-hidden>

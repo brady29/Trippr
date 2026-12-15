@@ -53,7 +53,7 @@ export interface Downgrade {
   grounding?: boolean;
 }
 
-/** Google Search, Maps or URL context next to Trippr's own functions in one request. */
+/** Google Search, Maps or URL context next to Gadaboo's own functions in one request. */
 export const BUILT_IN_WITH_FUNCTIONS: Downgrade = {
   name: "built-in tools with functions",
   grounding: true,

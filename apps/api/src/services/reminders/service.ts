@@ -1,5 +1,5 @@
-import { ruleHome, ruleStops } from "@trippr/contracts";
-import { addDays, buildItinerary, buildReminders, digestText, formatMoney, nextToBook, unsent, type PriceDropNotice, type Reminder } from "@trippr/rules";
+import { ruleHome, ruleStops } from "@gadaboo/contracts";
+import { addDays, buildItinerary, buildReminders, digestText, formatMoney, nextToBook, unsent, type PriceDropNotice, type Reminder } from "@gadaboo/rules";
 import type { Repositories } from "../../repositories";
 import type { ReminderSettings } from "../../repositories/reminders";
 import type { FlightPrices } from "../flights/service";

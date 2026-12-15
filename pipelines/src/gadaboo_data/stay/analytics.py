@@ -1,8 +1,8 @@
 """Stay analytics: aggregate Inside Airbnb listings, hotels and staged places by unit and score each unit.
 
 Units (one table, curated/<date>/stay/stay_unit.parquet):
-  city           the Trippr city (listings within its radius): the reference for every comparison
-  area           a Trippr Area from seed/areas.json: listings and hotels within its radius of the centre
+  city           the Gadaboo city (listings within its radius): the reference for every comparison
+  area           a Gadaboo Area from seed/areas.json: listings and hotels within its radius of the centre
   neighbourhood  an Inside Airbnb neighbourhood
   h3             an H3 cell (resolution 8) with at least `privacy.min_listings` listings: the map heat layer
 
@@ -47,7 +47,7 @@ def _hubs_stations(seed_dir: Path) -> list[dict[str, Any]]:
 
 def _grid_deg(max_radius_km: float) -> float:
     """Grid cell size (degrees) big enough that a 3x3 block of cells covers the largest search radius
-    at the highest latitude Trippr has (about 60 degrees, where a degree of longitude is 55 km)."""
+    at the highest latitude Gadaboo has (about 60 degrees, where a degree of longitude is 55 km)."""
     return max(0.005, round(max_radius_km / 50.0, 4))
 
 

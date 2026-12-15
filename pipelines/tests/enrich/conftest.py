@@ -5,9 +5,9 @@ from pathlib import Path
 
 import pytest
 
-from trippr_data.curation import curate
-from trippr_data.enrich.inputs import EnrichInput
-from trippr_data.match import match
+from gadaboo_data.curation import curate
+from gadaboo_data.enrich.inputs import EnrichInput
+from gadaboo_data.match import match
 
 from ..conftest import FIXTURE_DATE
 

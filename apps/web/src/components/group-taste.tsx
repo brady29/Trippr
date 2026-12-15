@@ -1,6 +1,6 @@
 "use client";
 
-import type { ActivityPage } from "@trippr/contracts";
+import type { ActivityPage } from "@gadaboo/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { api } from "@/lib/api";

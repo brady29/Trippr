@@ -19,8 +19,8 @@ from pathlib import Path
 import duckdb
 import pytest
 
-from trippr_data.checks import check
-from trippr_data.layout import (
+from gadaboo_data.checks import check
+from gadaboo_data.layout import (
     golden_file,
     links_file,
     match_stats_file,
@@ -29,9 +29,9 @@ from trippr_data.layout import (
     stage_stats_file,
     staged_file,
 )
-from trippr_data.match import match
-from trippr_data.report import write_report
-from trippr_data.stage import stage
+from gadaboo_data.match import match
+from gadaboo_data.report import write_report
+from gadaboo_data.stage import stage
 
 from .conftest import FIXTURE_DATA, FIXTURE_DATE, FIXTURES
 
@@ -175,5 +175,5 @@ def test_report_goes_to_the_github_step_summary(tmp_path, registry, ctx, monkeyp
     monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary_file))
     write_report(out, FIXTURE_DATE, registry=registry)
     text = summary_file.read_text(encoding="utf-8")
-    assert text.startswith("earlier step\n# Trippr data pipeline run 2026-11-18")
+    assert text.startswith("earlier step\n# Gadaboo data pipeline run 2026-11-18")
     assert (out / "reports" / "latest.json").is_file()  # passed runs become the next baseline

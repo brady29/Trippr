@@ -1,11 +1,11 @@
 "use client";
 
-import type { GraphEdge, GraphJSON, GraphNode, GraphNodeType, GraphScope, LegStatus } from "@trippr/contracts";
-import { GRAPH_NODE_TYPES } from "@trippr/contracts";
+import type { GraphEdge, GraphJSON, GraphNode, GraphNodeType, GraphScope, LegStatus } from "@gadaboo/contracts";
+import { GRAPH_NODE_TYPES } from "@gadaboo/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useMemo } from "react";
-import { addDays } from "@trippr/rules";
+import { addDays } from "@gadaboo/rules";
 import { api } from "./api";
 import { useAuth } from "./auth";
 import { ACTIVITY_TAGS, type ActivityTag } from "./graph-palette";

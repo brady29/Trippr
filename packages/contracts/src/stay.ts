@@ -3,7 +3,7 @@ import { cityCode } from "./schemas";
 
 /**
  * Stay analytics (docs/data-platform-spec.md, Feature 5): the optional stay tables of the seed bundle
- * (pipelines/src/trippr_data/bundle_stay.py), the Area stay card, the H3 cells of the "Stay prices" map layer,
+ * (pipelines/src/gadaboo_data/bundle_stay.py), the Area stay card, the H3 cells of the "Stay prices" map layer,
  * hotel suggestions for an Area and the Data page's stay section.
  *
  * Inside Airbnb data is CC BY 4.0 and only aggregates are published: nothing here can carry a listing id, a host id,
@@ -176,7 +176,7 @@ export type StayAvailability = "market" | "places" | "none";
 export interface StayCoverage {
   /** Cities with Inside Airbnb data. */
   coveredCities: number;
-  /** Cities in Trippr. */
+  /** Cities in Gadaboo. */
   trippCities: number;
   /** "Inside Airbnb covers 5 of 108 cities." */
   note: string;

@@ -1,6 +1,6 @@
 "use client";
 
-import type { CalendarFeedBody, CalendarFeedLink, CalendarFeedStatus } from "@trippr/contracts";
+import type { CalendarFeedBody, CalendarFeedLink, CalendarFeedStatus } from "@gadaboo/contracts";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./api";
 import { useAuth } from "./auth";

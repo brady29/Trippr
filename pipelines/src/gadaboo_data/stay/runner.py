@@ -20,7 +20,7 @@ from ..layout import latest_raw_date, raw_dir, read_json
 from ..registry import Registry
 from ..settings import today
 
-log = logging.getLogger("trippr_data")
+log = logging.getLogger("gadaboo_data")
 
 EXTRACT_SOURCES = ("insideairbnb", "osm_lodging")
 

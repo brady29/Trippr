@@ -1,6 +1,6 @@
 "use client";
 
-import type { TripSetupResult, TripSetupStatus } from "@trippr/contracts";
+import type { TripSetupResult, TripSetupStatus } from "@gadaboo/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "./api";
 import { useAuth } from "./auth";
@@ -9,7 +9,7 @@ export const setupKey = (tripId: string) => ["trip-setup", tripId] as const;
 
 export const PLANNER_NAME: Record<TripSetupResult["planner"], string> = {
   gemini: "Gemini",
-  rules: "Trippr's built-in rules",
+  rules: "Gadaboo's built-in rules",
 };
 
 /** The trip's setup status; polled while a run is going. */

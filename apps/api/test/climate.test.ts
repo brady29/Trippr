@@ -1,4 +1,4 @@
-import type { ClimateResponse } from "@trippr/contracts";
+import type { ClimateResponse } from "@gadaboo/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { climateKey, lookUpClimate, parseArchive } from "../src/services/climate/service";
 import { client, signIn, startHarness, type Harness } from "./harness";

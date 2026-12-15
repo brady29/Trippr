@@ -276,7 +276,7 @@ def build_summary(
     cfg: StayConfig,
     cities_with_places: set[str],
 ) -> dict[str, Any]:
-    """Headline numbers per Inside Airbnb city, coverage of Trippr's cities and each city's best neighbourhoods."""
+    """Headline numbers per Inside Airbnb city, coverage of Gadaboo's cities and each city's best neighbourhoods."""
     city_units = {u["city_code"]: u for u in units if u["unit_kind"] == "city"}
     covered = sorted(city_units)
     stats: dict[str, Any] = {}

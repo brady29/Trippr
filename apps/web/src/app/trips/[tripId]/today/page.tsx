@@ -1,7 +1,7 @@
 "use client";
 
-import type { BookingsResult } from "@trippr/contracts";
-import { buildItinerary, dayDate, dayPlaceName, daysBetween } from "@trippr/rules";
+import type { BookingsResult } from "@gadaboo/contracts";
+import { buildItinerary, dayDate, dayPlaceName, daysBetween } from "@gadaboo/rules";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";

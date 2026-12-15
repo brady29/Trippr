@@ -1,4 +1,4 @@
-import type { Hub, Leg, RouteView, StopView } from "@trippr/contracts";
+import type { Hub, Leg, RouteView, StopView } from "@gadaboo/contracts";
 import { describe, expect, it } from "vitest";
 import { mapHome } from "./stops";
 

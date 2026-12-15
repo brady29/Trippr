@@ -16,8 +16,8 @@
  * - the API itself fetches nothing new: page reads happen on Google's servers.
  */
 import type { Candidate, Tool } from "@google/genai";
-import type { City, FoundPlace } from "@trippr/contracts";
-import { isIsoDate, judgeDistance, namesMatch, safeWebUrl, urlBackedBy, type LinkKind } from "@trippr/rules";
+import type { City, FoundPlace } from "@gadaboo/contracts";
+import { isIsoDate, judgeDistance, namesMatch, safeWebUrl, urlBackedBy, type LinkKind } from "@gadaboo/rules";
 import { z } from "zod";
 import { MAPS_GROUNDING, SCHEMA_WITH_TOOLS, SEARCH_GROUNDING, blocked, createDowngrades, parseJsonText, textOf, type Gemini } from "../gemini/client";
 import type { Repositories } from "../../repositories";

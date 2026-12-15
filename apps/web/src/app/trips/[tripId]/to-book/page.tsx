@@ -1,6 +1,6 @@
 "use client";
 
-import { homeFlightLinks, hotelLinks, shortDate, travelLinks, type LinkMode } from "@trippr/rules";
+import { homeFlightLinks, hotelLinks, shortDate, travelLinks, type LinkMode } from "@gadaboo/rules";
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { Suspense } from "react";

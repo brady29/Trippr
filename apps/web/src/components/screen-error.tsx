@@ -1,6 +1,6 @@
 "use client";
 
-import type { TripDetail, TripListItem } from "@trippr/contracts";
+import type { TripDetail, TripListItem } from "@gadaboo/contracts";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
@@ -13,7 +13,7 @@ const statusOf = (error: unknown) => (error instanceof Error && "status" in erro
 
 /**
  * A whole screen that couldn't be shown: the trip or route isn't there (or isn't one you're on), or the request
- * failed. It used to be one red line at the top of an empty page, under a tab still titled "Trippr", with only
+ * failed. It used to be one red line at the top of an empty page, under a tab still titled "Gadaboo", with only
  * "Back to my trips" to go on. This says which it is, and offers the nearest way back first.
  */
 export function ScreenError({

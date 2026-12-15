@@ -1,6 +1,6 @@
 "use client";
 
-import type { MediaItem } from "@trippr/contracts";
+import type { MediaItem } from "@gadaboo/contracts";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { listenMessages, pauseMessages, playMessages, playerSrc, readClipState, soundMessage, type ClipState } from "@/lib/clip-player";
 import { creditLine } from "@/lib/media";

@@ -1,11 +1,11 @@
 import { FunctionCallingConfigMode, ThinkingLevel, type Content, type FunctionCall, type FunctionDeclaration, type GenerateContentConfig, type GroundingChunk, type Part, type Tool } from "@google/genai";
-import { INTEREST_LABEL, PACE_LABEL, STYLE_LABELS, safeWebUrl } from "@trippr/rules";
+import { INTEREST_LABEL, PACE_LABEL, STYLE_LABELS, safeWebUrl } from "@gadaboo/rules";
 import { BUILT_IN_WITH_FUNCTIONS, MAPS_GROUNDING, SCHEMA_WITH_TOOLS, THINKING_LEVEL, blocked, createDowngrades, modelTurn, parseJsonText, textOf, type Gemini } from "../gemini/client";
 import { planSchema, type Plan, type Planner, type PlannerInput, type PlannerTools } from "./types";
 
 /**
- * Trip setup with Gemini: a small agent that reads the group's quiz, looks things up with Trippr's own data (city
- * search, the best-known cities of a country, what a day costs there, neighbourhoods Trippr already knows, how long
+ * Trip setup with Gemini: a small agent that reads the group's quiz, looks things up with Gadaboo's own data (city
+ * search, the best-known cities of a country, what a day costs there, neighbourhoods Gadaboo already knows, how long
  * and how much it is between two places), checks real places with Google Maps and Google Search grounding, and
  * answers with a plan: cities with nights, where to stay, ideas and tips. It runs on Vertex AI with the service
  * account's credentials. The dates are worked out afterwards by rules (fitRoute), so a must-do can't land on the
@@ -29,7 +29,7 @@ export interface PlannerTurn {
 
 export interface PlannerRequest {
   system: string;
-  /** Trippr's own lookups. */
+  /** Gadaboo's own lookups. */
   functions: FunctionDeclaration[];
   /** Google Maps and Google Search grounding. */
   grounding: Tool[];
@@ -133,7 +133,7 @@ const FUNCTIONS: FunctionDeclaration[] = [
   {
     name: "search_places",
     description:
-      "Find cities and towns Trippr knows by name, airport code or country name. Returns each place's three-letter city code, which every other tool and the final plan use. Search before using a city you haven't seen a code for.",
+      "Find cities and towns Gadaboo knows by name, airport code or country name. Returns each place's three-letter city code, which every other tool and the final plan use. Search before using a city you haven't seen a code for.",
     parametersJsonSchema: {
       type: "object",
       properties: { query: { type: "string", description: "A place name, code or country, e.g. 'Kyoto' or 'Vietnam'." } },
@@ -144,7 +144,7 @@ const FUNCTIONS: FunctionDeclaration[] = [
   {
     name: "cities_in_country",
     description:
-      "The best-known cities of one country, biggest and best-covered first, with how many ideas Trippr has there. Use it when the group named a country rather than cities.",
+      "The best-known cities of one country, biggest and best-covered first, with how many ideas Gadaboo has there. Use it when the group named a country rather than cities.",
     parametersJsonSchema: {
       type: "object",
       properties: {
@@ -158,7 +158,7 @@ const FUNCTIONS: FunctionDeclaration[] = [
   {
     name: "city_details",
     description:
-      "For up to 12 city codes: country, what one person's day costs there at the group's comfort level (CAD, stay + food + activities + getting around), whether it has an airport and trains, how many ideas Trippr has, and neighbourhoods Trippr already suggests staying in. Use it to check budget fit and to choose stays.",
+      "For up to 12 city codes: country, what one person's day costs there at the group's comfort level (CAD, stay + food + activities + getting around), whether it has an airport and trains, how many ideas Gadaboo has, and neighbourhoods Gadaboo already suggests staying in. Use it to check budget fit and to choose stays.",
     parametersJsonSchema: {
       type: "object",
       properties: { city_codes: { type: "array", items: { type: "string" } } },
@@ -227,12 +227,12 @@ const OUTPUT_SCHEMA: Record<string, unknown> = {
   additionalProperties: false,
 };
 
-const SYSTEM = `You set up a new group trip in Trippr, a trip planner for friends travelling together. The group has just answered a short quiz. Your plan becomes their first route, the neighbourhoods they'll vote on for where to stay, and the ideas they'll swipe on, so it should feel like a thoughtful friend who knows these places drafted it.
+const SYSTEM = `You set up a new group trip in Gadaboo, a trip planner for friends travelling together. The group has just answered a short quiz. Your plan becomes their first route, the neighbourhoods they'll vote on for where to stay, and the ideas they'll swipe on, so it should feel like a thoughtful friend who knows these places drafted it.
 
 How to work:
-- Use Trippr's tools to look things up. Every city in your plan must use a three-letter city code that a tool returned; never guess a code.
+- Use Gadaboo's tools to look things up. Every city in your plan must use a three-letter city code that a tool returned; never guess a code.
 - Use Google Maps to check that the neighbourhoods and places you suggest are real and well thought of, and Google Search for things like entry rules or events on their dates. Name places exactly as Google Maps does.
-- Choose cities that fit the dates, the pace and the interests. The nights you give each city are a preference; Trippr's date rules fit them to the exact dates afterwards and place every must-do on its day, so include must-do cities in the order that makes geographic sense but don't do date arithmetic.
+- Choose cities that fit the dates, the pace and the interests. The nights you give each city are a preference; Gadaboo's date rules fit them to the exact dates afterwards and place every must-do on its day, so include must-do cities in the order that makes geographic sense but don't do date arithmetic.
 - Order cities so the trip flows from the home city without backtracking. Prefer trains where travel_between shows they're sensible.
 - If the group set a budget, check it: roughly, nights × dailyPerPersonCad plus flights. If it's tight, choose cheaper places, fewer flights or fewer cities, and say so plainly in the summary. If the budget is flexible or unknown, plan for the comfort level they chose.
 - Stays: one or two real, well-known neighbourhoods per city that suit the group (prefer the ones city_details lists when they fit), each with a one-sentence reason tied to their interests, comfort level or the route (near the station they arrive at, quiet, nightlife).
@@ -380,7 +380,7 @@ async function runTool(call: FunctionCall, tools: PlannerTools, progress: (detai
       }
       case "travel_between":
         progress(`Working out ${str("from") === "HOME" ? "the flight from home" : str("from")} to ${str("to")}`);
-        result = (await tools.travel(str("from"), str("to"))) ?? { error: "One of those codes isn't a place Trippr knows. Search for it first." };
+        result = (await tools.travel(str("from"), str("to"))) ?? { error: "One of those codes isn't a place Gadaboo knows. Search for it first." };
         break;
       default:
         return reply({ error: `There is no tool called ${call.name}.` });

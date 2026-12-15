@@ -1,6 +1,6 @@
 "use client";
 
-import type { MediaCoverage } from "@trippr/contracts";
+import type { MediaCoverage } from "@gadaboo/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { Panel } from "./ui";
@@ -9,7 +9,7 @@ const pct = (part: number, whole: number) => (whole ? `${Math.round((part / whol
 
 /**
  * Photos and clips on idea cards: of the ideas looked up so far (an idea is looked up the first time somebody sees
- * it in Trippr Taste), how many have something to show, and where the photos come from. Counts only.
+ * it in Gadaboo Taste), how many have something to show, and where the photos come from. Counts only.
  */
 export function DataMedia() {
   const q = useQuery({ queryKey: ["data-media"], queryFn: () => api<MediaCoverage>("/data/media"), staleTime: 60_000 });
@@ -20,7 +20,7 @@ export function DataMedia() {
     <Panel title="Photos on idea cards">
       <div className="space-y-3 text-sm" data-testid="data-media">
         {m.lookedUp === 0 ? (
-          <p className="text-ink-soft">No idea has been looked up yet. Photos are found the first time somebody sees an idea in Trippr Taste.</p>
+          <p className="text-ink-soft">No idea has been looked up yet. Photos are found the first time somebody sees an idea in Gadaboo Taste.</p>
         ) : (
           <>
             <p>

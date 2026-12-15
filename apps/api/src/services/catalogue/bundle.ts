@@ -18,7 +18,7 @@ import {
   type BundleSourceInfo,
   type BundleStay,
   type BundleStayUnit,
-} from "@trippr/contracts";
+} from "@gadaboo/contracts";
 
 /** Where bundles live: a folder of bundles/<date>/ directories, on disk or in a Cloud Storage bucket. */
 export interface BundleStore {

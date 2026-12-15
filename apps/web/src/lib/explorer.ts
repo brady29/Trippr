@@ -13,7 +13,7 @@ import type {
   PatchLegBody,
   RouteView,
   StayStatus,
-} from "@trippr/contracts";
+} from "@gadaboo/contracts";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/components/toast";
 import { api, isConflict } from "./api";

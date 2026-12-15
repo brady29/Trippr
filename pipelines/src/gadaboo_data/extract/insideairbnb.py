@@ -4,7 +4,7 @@ Docs checked 2026-11-23:
 - https://insideairbnb.com/get-the-data/ (the index; one data folder per city and snapshot date)
 - https://insideairbnb.com/data-policies/ (take only what you need, no scraping, download once, no republishing)
 
-Inside Airbnb covers some cities only. The five that fall in Trippr's 19 countries are listed in
+Inside Airbnb covers some cities only. The five that fall in Gadaboo's 19 countries are listed in
 config/insideairbnb_cities.csv. For each, the newest snapshot on the index is fetched:
 
     data/listings.csv.gz            detailed listings (price, room type, reviews, availability, host counts)
@@ -50,7 +50,7 @@ SNAPSHOT_FILES: dict[str, str] = {
 # Files that are CSV and worth a row count in the manifest.
 COUNTED = ("listings.csv.gz", "calendar.csv.gz", "reviews.csv")
 
-# Trippr's countries (ISO) -> the country segments Inside Airbnb uses (Hong Kong is listed under china).
+# Gadaboo's countries (ISO) -> the country segments Inside Airbnb uses (Hong Kong is listed under china).
 COUNTRY_SLUGS: dict[str, tuple[str, ...]] = {
     "JP": ("japan",),
     "KR": ("south-korea",),
@@ -122,7 +122,7 @@ def parse_index(html: str, data_host: str = DATA_HOST) -> dict[tuple[str, str, s
 def unmapped_datasets(
     index: dict[tuple[str, str, str], list[str]], mapped: dict[str, AirbnbCity], cities: list[City]
 ) -> list[tuple[str, str, str]]:
-    """Index entries in a Trippr country that config/insideairbnb_cities.csv doesn't know yet."""
+    """Index entries in a Gadaboo country that config/insideairbnb_cities.csv doesn't know yet."""
     slugs = {slug for c in cities for slug in COUNTRY_SLUGS.get(c.country, ())}
     known = {m.key for m in mapped.values()}
     return sorted(k for k in index if k[0] in slugs and k not in known)

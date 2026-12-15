@@ -18,7 +18,7 @@ SMALL_PLACE_RADIUS_KM = 10.0
 
 def out_dir() -> Path:
     """Local output root, laid out like the bucket (raw/, staging/, reports/)."""
-    return Path(os.environ.get("TRIPPR_DATA_OUT") or PIPELINE_ROOT / "out")
+    return Path(os.environ.get("GADABOO_DATA_OUT") or PIPELINE_ROOT / "out")
 
 
 def city_radius_default_km() -> float:

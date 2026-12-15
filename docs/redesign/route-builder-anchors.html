@@ -1,10 +1,10 @@
-<title>Trippr Anchored Route Builder</title>
+<title>Gadaboo Anchored Route Builder</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: Trippr's own Swiss Rail system. A departure-board band on top, then a single reading column
+/* Layout: Gadaboo's own Swiss Rail system. A departure-board band on top, then a single reading column
    that widens for the journey line and the live demo. Bookings are green stamps, fixed dates are pins. */
 :root {
   --paper: #f1f2f4; --paper-2: #e6e8eb; --card: #ffffff; --ink: #15171a; --ink-soft: #5b616b; --ink-faint: #8d929a; --line: #dadde2;
@@ -249,7 +249,7 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); font-size:
 
 <header class="board">
   <div class="wrap">
-    <span class="eyebrow">Trippr · route builder proposal · Nov 2026</span>
+    <span class="eyebrow">Gadaboo · route builder proposal · Nov 2026</span>
     <div class="title-flaps flaps" aria-label="Anchors">
       <span class="flap">A</span><span class="flap">N</span><span class="flap">C</span><span class="flap">H</span><span class="flap">O</span><span class="flap">R</span><span class="flap">S</span>
     </div>
@@ -267,7 +267,7 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); font-size:
     <div class="prose">
       <span class="eyebrow">The problem today</span>
       <h2>The plan moves, but the bookings stay put</h2>
-      <p>Trippr works out every date from the trip start plus the nights at each stop. That's great early on, when you can reorder cities and nothing breaks. Once you start booking, it causes trouble. A ticket or a hotel keeps its real date, while the plan around it keeps moving.</p>
+      <p>Gadaboo works out every date from the trip start plus the nights at each stop. That's great early on, when you can reorder cities and nothing breaks. Once you start booking, it causes trouble. A ticket or a hotel keeps its real date, while the plan around it keeps moving.</p>
       <p>The rules package already spots the mismatch (<code>leg-day</code> and <code>stay-dates</code> in <code>checks.ts</code>). But it only tells you afterwards, in the side panel, with no way to fix it.</p>
     </div>
     <div class="scenario">
@@ -285,7 +285,7 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); font-size:
         <span class="eyebrow">What should happen</span>
         <h3>The same tap, with the trade-off shown</h3>
         <ol>
-          <li>Trippr knows May 15 is <b>fixed</b> because two bookings depend on it.</li>
+          <li>Gadaboo knows May 15 is <b>fixed</b> because two bookings depend on it.</li>
           <li>It explains that Tokyo and Hakone share 5 nights before that date, and suggests <b>taking the night from Hakone</b>.</li>
           <li>Moving the bookings is still possible, but you have to choose it. The bookings affected are then marked <b>needs changing</b>.</li>
           <li>A bar sums up what changed, with <b>Undo</b>.</li>
@@ -300,7 +300,7 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); font-size:
     <div class="prose">
       <span class="eyebrow">The user journey</span>
       <h2>Six stages, from "let's go to Asia" to the trip itself</h2>
-      <p>Group trips go through stages, and each stage needs something different from the builder. Early on you need flexibility. Once bookings exist, you need protection. Trippr currently treats every stage the same. The red station is where it hurts most.</p>
+      <p>Group trips go through stages, and each stage needs something different from the builder. Early on you need flexibility. Once bookings exist, you need protection. Gadaboo currently treats every stage the same. The red station is where it hurts most.</p>
     </div>
     <div class="journey-scroll" tabindex="0" aria-label="Journey map, scrolls sideways on small screens">
       <div class="journey">
@@ -337,7 +337,7 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); font-size:
           <blockquote>"Flights are going up. Let's lock in the big stuff."</blockquote>
           <div class="rows">
             <div class="row today"><span class="label">Today</span>You book on another site, then come back and mark it booked. A booked hotel records the stop's dates, not the dates you actually booked.</div>
-            <div class="row next"><span class="label">Proposed</span>"Next to book" ranks what's most at risk. When you come back from a booking link, Trippr asks "Did you book it?" and saves the real dates.</div>
+            <div class="row next"><span class="label">Proposed</span>"Next to book" ranks what's most at risk. When you come back from a booking link, Gadaboo asks "Did you book it?" and saves the real dates.</div>
           </div>
         </div>
         <div class="station focus">
@@ -346,7 +346,7 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); font-size:
           <blockquote>"Can we squeeze in a night in Hakone?"</blockquote>
           <div class="rows">
             <div class="row today"><span class="label">Today</span>Every later date moves. Bookings stop matching. A warning appears only afterwards.</div>
-            <div class="row next"><span class="label">Proposed</span>Booked dates become anchors. Trippr suggests trades that keep them, and moving one has to be deliberate.</div>
+            <div class="row next"><span class="label">Proposed</span>Booked dates become anchors. Gadaboo suggests trades that keep them, and moving one has to be deliberate.</div>
           </div>
         </div>
         <div class="station">
@@ -369,7 +369,7 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); font-size:
       <span class="eyebrow">The core idea</span>
       <h2>Bookings turn dates into anchors</h2>
       <p>An anchor is a date the plan has to keep, because something real depends on it. Anchors split the trip into stretches. Within a stretch the number of nights is fixed, so the stops in it can only trade nights with each other. After the last anchor, nights can grow freely, and only the home date moves.</p>
-      <p>"Somewhat a constraint" means <b>protected, not frozen</b>. Trippr always looks for a way to keep the booking first. If you really want to move it, you can, but you choose that option on purpose, and the booking is then marked as needing a change.</p>
+      <p>"Somewhat a constraint" means <b>protected, not frozen</b>. Gadaboo always looks for a way to keep the booking first. If you really want to move it, you can, but you choose that option on purpose, and the booking is then marked as needing a change.</p>
     </div>
     <div class="ticket table-scroll">
       <table class="rules">
@@ -390,7 +390,7 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); font-size:
   <div class="wrap">
     <div class="prose">
       <span class="eyebrow">Try it · working prototype</span>
-      <h2>Change some nights and see what Trippr suggests</h2>
+      <h2>Change some nights and see what Gadaboo suggests</h2>
       <p>This is a real route from the Asia 2027 sample trip, with three bookings: a Shinkansen and a ryokan for Kyoto, and a flight to Hong Kong. Press <b>+</b> or <b>−</b> on any stop. The yellow pins are the anchors.</p>
     </div>
     <div class="demo">
@@ -416,7 +416,7 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); font-size:
           <ul>
             <li><b>+ on Tokyo</b> suggests taking the night from Hakone.</li>
             <li><b>+ on Osaka</b>: it sits between two anchors, so the only option is moving a booking.</li>
-            <li><b>+ on Kyoto</b>: the ryokan is booked, so Trippr explains that first.</li>
+            <li><b>+ on Kyoto</b>: the ryokan is booked, so Gadaboo explains that first.</li>
             <li><b>+ on Hong Kong</b> is after the last anchor. It just saves, and the home date moves.</li>
             <li>Pick <b>Shift the dates</b> to see how flagged bookings look.</li>
           </ul>
@@ -449,7 +449,7 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); font-size:
           </div>
           <div class="mini-row"><button class="btn primary" type="button">Fit the plan to this booking</button><button class="btn" type="button">Keep the plan, flag it</button></div>
         </div>
-        <p class="caption"><b>A booking moves the plan.</b> When a confirmation comes in by email, or someone marks a hotel booked with different dates, Trippr offers the smallest change that makes the plan match. This is the same logic as the demo, working in the other direction.</p>
+        <p class="caption"><b>A booking moves the plan.</b> When a confirmation comes in by email, or someone marks a hotel booked with different dates, Gadaboo offers the smallest change that makes the plan match. This is the same logic as the demo, working in the other direction.</p>
       </div>
       <div class="mock">
         <div class="ticket frame">
@@ -469,7 +469,7 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); font-size:
           </div>
           <div class="mini-row"><button class="btn primary" type="button">Add Nara here</button><button class="btn" type="button">Add at the end</button></div>
         </div>
-        <p class="caption"><b>New stops go where they fit.</b> Today, Add stop puts the city at the end. Instead, Trippr suggests the position with the least backtracking (using the travel graph it already has), suggests a number of nights, and shows the effect on the dates before you add it.</p>
+        <p class="caption"><b>New stops go where they fit.</b> Today, Add stop puts the city at the end. Instead, Gadaboo suggests the position with the least backtracking (using the travel graph it already has), suggests a number of nights, and shows the effect on the dates before you add it.</p>
       </div>
       <div class="mock">
         <div class="ticket frame">
@@ -592,7 +592,7 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); font-size:
         <p class="rec"><b>Recommend</b>Soft pins: shown, mentioned in the change bar, never blocking.</p>
       </div>
       <div class="ticket q">
-        <h3>3. Should Trippr know about the flight home?</h3>
+        <h3>3. Should Gadaboo know about the flight home?</h3>
         <p>Today a route ends at its last stop, and the home date is just the result of the nights. A booked return flight is the biggest anchor there is, but it has nowhere to go yet.</p>
         <p class="rec"><b>Recommend</b>Add an optional "getting home" ticket to the route, so a booked flight fixes the last stretch.</p>
       </div>
@@ -601,7 +601,7 @@ footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); font-size:
 </section>
 
 <footer>
-  <div class="wrap">Trippr design proposal · based on the code in <span class="mono">packages/rules</span>, the route editor and the Bookings page as of commit 50a81fb. The demo runs in this page only and changes no data.</div>
+  <div class="wrap">Gadaboo design proposal · based on the code in <span class="mono">packages/rules</span>, the route editor and the Bookings page as of commit 50a81fb. The demo runs in this page only and changes no data.</div>
 </footer>
 
 <script>

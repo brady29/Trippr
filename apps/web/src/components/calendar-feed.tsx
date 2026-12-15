@@ -1,6 +1,6 @@
 "use client";
 
-import type { CalendarFeedLink } from "@trippr/contracts";
+import type { CalendarFeedLink } from "@gadaboo/contracts";
 import { useState } from "react";
 import { useAuth } from "@/lib/auth";
 import { useCalendarFeed, useCreateCalendarFeed, useDeleteCalendarFeed } from "@/lib/calendar";

@@ -4,8 +4,8 @@
  * Loads the real Asia 2027 trip from seed/*.json. Safe to re-run: reference
  * data is refreshed, the trip and its routes are only created once.
  */
-import { createGraphClient, dbConfigFromEnv } from "@trippr/api/db";
-import { migrateGraphExplorer, seedDatabase } from "@trippr/api/seed";
+import { createGraphClient, dbConfigFromEnv } from "@gadaboo/api/db";
+import { migrateGraphExplorer, seedDatabase } from "@gadaboo/api/seed";
 import { resolve } from "node:path";
 
 const db = await createGraphClient(dbConfigFromEnv());

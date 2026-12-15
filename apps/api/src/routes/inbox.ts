@@ -1,5 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
-import { acceptBody, pasteBody, type InboxItem, type InboxResult } from "@trippr/contracts";
+import { acceptBody, pasteBody, type InboxItem, type InboxResult } from "@gadaboo/contracts";
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";
@@ -8,7 +8,7 @@ import { newToken } from "../ids";
 
 const idParams = z.object({ id: z.string().min(1) });
 
-/** The fields of Postmark's inbound webhook that Trippr uses; everything else is ignored. */
+/** The fields of Postmark's inbound webhook that Gadaboo uses; everything else is ignored. */
 const postmarkInbound = z
   .object({
     From: z.string().optional(),

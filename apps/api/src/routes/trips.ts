@@ -12,13 +12,13 @@ import {
   type InvitePreview,
   type RouteView,
   type TripDetail,
-} from "@trippr/contracts";
+} from "@gadaboo/contracts";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";
 import { namesFor } from "../demo";
 import { badRequest, inviteExpired, notFound } from "../errors";
-import { addDays, budgetPerPerson, draftRoute, mustDoDay, travelOptions } from "@trippr/rules";
+import { addDays, budgetPerPerson, draftRoute, mustDoDay, travelOptions } from "@gadaboo/rules";
 import { placeFacts } from "../services/setup/tools";
 import { newId, newToken } from "../ids";
 import { buildRouteView, summarize } from "../services/route-view";

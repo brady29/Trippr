@@ -103,7 +103,7 @@ def build_report(
     city_names = {c.code: c.name for c in load_cities(config_dir=config_dir)}
     passed = bool(checks and checks["passed"])
 
-    lines = [f"# Trippr data pipeline run {date}", ""]
+    lines = [f"# Gadaboo data pipeline run {date}", ""]
     if checks is None:
         lines += ["Checks: **not run**", ""]
     else:
@@ -125,7 +125,7 @@ def build_report(
         )
     lines += [
         "",
-        "Shares are of rows inside a Trippr city (after dropping duplicates and closed places). "
+        "Shares are of rows inside a Gadaboo city (after dropping duplicates and closed places). "
         "Excluded categories are dropped on purpose (offices, clinics, shops that are not trip activities); "
         "places with no category at all are dropped and counted under No category; "
         "unmapped ones have a category with no rule in the source's mapping CSV yet.",
@@ -178,7 +178,7 @@ def build_report(
     lines += [f"| {tag} | {n:,} | {_pct(n / total)} |" for tag, n in by_tag.most_common()]
     lines += [
         "",
-        "<details><summary>By Trippr category</summary>",
+        "<details><summary>By Gadaboo category</summary>",
         "",
         "| Category | Tag | Places |",
         "|---|---|---:|",

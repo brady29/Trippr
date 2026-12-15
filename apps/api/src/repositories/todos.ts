@@ -1,4 +1,4 @@
-import type { Role, TodoView } from "@trippr/contracts";
+import type { Role, TodoView } from "@gadaboo/contracts";
 import type { GraphClient } from "../db/graph";
 import { cypher } from "./queries";
 

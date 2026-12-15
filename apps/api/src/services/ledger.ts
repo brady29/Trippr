@@ -1,4 +1,4 @@
-import type { ExpenseBody, ExpenseView, LedgerPerson, LedgerView, SplitBody } from "@trippr/contracts";
+import type { ExpenseBody, ExpenseView, LedgerPerson, LedgerView, SplitBody } from "@gadaboo/contracts";
 import {
   balances,
   convertMinor,
@@ -10,7 +10,7 @@ import {
   splitExact,
   type ExpenseCategory,
   type Share,
-} from "@trippr/rules";
+} from "@gadaboo/rules";
 import { badRequest } from "../errors";
 import { rateBetween, type FxRates } from "./fx/rates";
 

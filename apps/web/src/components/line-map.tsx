@@ -1,7 +1,7 @@
 "use client";
 
-import type { StopView } from "@trippr/contracts";
-import { octilinearPath, roundedPath, schematicLayout, type Station } from "@trippr/rules";
+import type { StopView } from "@gadaboo/contracts";
+import { octilinearPath, roundedPath, schematicLayout, type Station } from "@gadaboo/rules";
 import { useMemo, useState } from "react";
 
 type Line = { stops: StopView[]; color: string; name?: string };

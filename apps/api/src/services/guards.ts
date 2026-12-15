@@ -1,4 +1,4 @@
-import { hasRole, type Role } from "@trippr/contracts";
+import { hasRole, type Role } from "@gadaboo/contracts";
 import type { AuthUser } from "../auth";
 import { forbidden, notFound } from "../errors";
 import type { Repositories } from "../repositories";

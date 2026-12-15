@@ -13,8 +13,8 @@ import type {
   RouteView,
   SearchResponse,
   TripDetail,
-} from "@trippr/contracts";
-import { distanceKm, type Itinerary } from "@trippr/rules";
+} from "@gadaboo/contracts";
+import { distanceKm, type Itinerary } from "@gadaboo/rules";
 
 /**
  * Pure helpers for the trip assistant: the cached trip snapshot, compact tool

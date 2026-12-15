@@ -1,4 +1,4 @@
-import type { MediaCoverage, MediaItem } from "@trippr/contracts";
+import type { MediaCoverage, MediaItem } from "@gadaboo/contracts";
 import type { GraphClient } from "../db/graph";
 import { cypher } from "./queries";
 import { optNum } from "./util";

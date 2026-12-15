@@ -1,4 +1,4 @@
-import type { LibraryActivity } from "@trippr/contracts";
+import type { LibraryActivity } from "@gadaboo/contracts";
 
 export type Vote = -1 | 0 | 1;
 

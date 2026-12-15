@@ -1,4 +1,4 @@
-import type { EmbeddingIndexInfo } from "@trippr/contracts";
+import type { EmbeddingIndexInfo } from "@gadaboo/contracts";
 import type { GraphClient } from "../db/graph";
 import { cypher } from "./queries";
 import { num, optNum } from "./util";

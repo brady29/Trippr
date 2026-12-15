@@ -3,7 +3,7 @@
  * each flight leg, a history endpoint and a booking signal. Prices are
  * estimates taken from a provider's cache, per person, in CAD.
  */
-import type { BookingSignal, CheapestDay, SignalVerdict } from "@trippr/rules";
+import type { BookingSignal, CheapestDay, SignalVerdict } from "@gadaboo/rules";
 
 /** Shown wherever a flight price is. */
 export const FLIGHT_PRICE_DISCLAIMER = "Prices are estimates from recent searches, not live fares. Check the airline before you book.";

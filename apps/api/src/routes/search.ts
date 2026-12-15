@@ -1,4 +1,4 @@
-import { searchQuery, type SearchResponse } from "@trippr/contracts";
+import { searchQuery, type SearchResponse } from "@gadaboo/contracts";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";

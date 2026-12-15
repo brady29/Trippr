@@ -1,11 +1,11 @@
 "use client";
 
-import type { City, TownResult } from "@trippr/contracts";
+import type { City, TownResult } from "@gadaboo/contracts";
 import { useCallback, useState } from "react";
 import { api } from "@/lib/api";
 
 /**
- * "Not in the list? Look it up": towns and villages too small for Trippr's
+ * "Not in the list? Look it up": towns and villages too small for Gadaboo's
  * city list, found by name on OpenStreetMap when someone asks (never as they
  * type), and added as a city when picked.
  */

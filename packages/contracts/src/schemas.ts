@@ -1,4 +1,4 @@
-import { ARRIVE_MODES, INTERESTS, PACES, isIsoDate, type ArriveMode, type Interest, type TripPace } from "@trippr/rules";
+import { ARRIVE_MODES, INTERESTS, PACES, isIsoDate, type ArriveMode, type Interest, type TripPace } from "@gadaboo/rules";
 import { z } from "zod";
 
 export const isoDate = z.string().refine(isIsoDate, { message: "Expected a real date as YYYY-MM-DD" });

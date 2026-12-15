@@ -1,4 +1,4 @@
-import type { ClimateMonth } from "@trippr/rules";
+import type { ClimateMonth } from "@gadaboo/rules";
 import type { GraphClient } from "../db/graph";
 import { cypher } from "./queries";
 

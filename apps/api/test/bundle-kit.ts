@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { gzipSync } from "node:zlib";
-import type { BundleEnrichment, BundleManifest, BundlePlace, BundleSourceInfo } from "@trippr/contracts";
+import type { BundleEnrichment, BundleManifest, BundlePlace, BundleSourceInfo } from "@gadaboo/contracts";
 
 /** The bundles folder the pipeline golden test commits: real Overture and Foursquare fixture rows for Tokyo and Osaka. */
 export const GOLDEN_BUNDLE_DIR = resolve(import.meta.dirname, "../../../pipelines/tests/fixtures/expected/bundle");
@@ -182,5 +182,5 @@ export function writeBundle(root: string, options: BundleOptions): string {
 }
 
 export function tempBundleRoot(): string {
-  return mkdtempSync(join(tmpdir(), "trippr-bundles-"));
+  return mkdtempSync(join(tmpdir(), "gadaboo-bundles-"));
 }

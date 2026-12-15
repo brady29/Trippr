@@ -11,7 +11,7 @@ import {
   type ActivityPage,
   type LibraryActivity,
   type PlaceLookupResult,
-} from "@trippr/contracts";
+} from "@gadaboo/contracts";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";

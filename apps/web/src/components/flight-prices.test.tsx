@@ -1,4 +1,4 @@
-import { FLIGHT_PRICE_DISCLAIMER, type FlightPriceHistory, type TripFlightPrices } from "@trippr/contracts";
+import { FLIGHT_PRICE_DISCLAIMER, type FlightPriceHistory, type TripFlightPrices } from "@gadaboo/contracts";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import type { ReactNode } from "react";

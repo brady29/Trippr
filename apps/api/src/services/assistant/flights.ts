@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 
 /**
- * Google Flights search for the Trippr agent, ported from the google-flights
+ * Google Flights search for the Gadaboo agent, ported from the google-flights
  * agent skill (github.com/skillhq/flight-search, MIT). Like the skill, it
  * asks Google Flights in plain words through the `q` URL parameter and reads
  * the results from the page's accessibility labels; here a headless Chromium

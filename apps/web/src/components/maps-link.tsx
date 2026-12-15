@@ -1,6 +1,6 @@
 "use client";
 
-import { googleMapsUrl } from "@trippr/contracts";
+import { googleMapsUrl } from "@gadaboo/contracts";
 import { PinIcon } from "./icons";
 
 /** "Open in Google Maps" for any place: an activity, city, station, airport, area or hotel. */

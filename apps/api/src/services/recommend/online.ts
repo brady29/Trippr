@@ -1,4 +1,4 @@
-import type { OnlineRecommendationMetrics } from "@trippr/contracts";
+import type { OnlineRecommendationMetrics } from "@gadaboo/contracts";
 import type { ShownOutcome } from "../../repositories/recommend";
 
 /**

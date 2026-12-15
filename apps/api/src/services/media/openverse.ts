@@ -1,5 +1,5 @@
-import type { MediaItem } from "@trippr/contracts";
-import { mentionsPlace } from "@trippr/rules";
+import type { MediaItem } from "@gadaboo/contracts";
+import { mentionsPlace } from "@gadaboo/rules";
 
 /**
  * Openverse (openverse.org, run by WordPress): one search over openly licensed photos from Flickr and other

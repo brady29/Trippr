@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
 
-/** Lets phones install Trippr like an app; with the service worker, saved trips open without a connection. */
+/** Lets phones install Gadaboo like an app; with the service worker, saved trips open without a connection. */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Trippr",
-    short_name: "Trippr",
+    name: "Gadaboo",
+    short_name: "Gadaboo",
     description: "Plan a group trip together: routes, bookings, expenses and checks, and the trip on your phone offline.",
     start_url: "/",
     display: "standalone",

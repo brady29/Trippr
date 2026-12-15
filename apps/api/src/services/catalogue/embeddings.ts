@@ -7,7 +7,7 @@ import {
   modelFamily,
   type BundlePlace,
   type EmbeddingsManifest,
-} from "@trippr/contracts";
+} from "@gadaboo/contracts";
 import { nowIso } from "../../ids";
 import type { Repositories } from "../../repositories";
 import type { IndexState } from "../../repositories/search";

@@ -1,4 +1,4 @@
-import { mediaQuery, type MediaResponse } from "@trippr/contracts";
+import { mediaQuery, type MediaResponse } from "@gadaboo/contracts";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";

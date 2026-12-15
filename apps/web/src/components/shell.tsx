@@ -217,7 +217,7 @@ function SignInPanel({ compact = false }: { compact?: boolean }) {
       <div className="flex items-center justify-between bg-board px-5 py-3 text-amber">
         <span className="flex items-center gap-2 text-[15px] font-bold tracking-tight">
           <BrandMark className="h-6 w-6" />
-          Trippr
+          Gadaboo
         </span>
         <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-soft">Boarding pass</span>
       </div>

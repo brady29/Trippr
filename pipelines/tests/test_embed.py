@@ -10,9 +10,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from trippr_data.cli import main
-from trippr_data.embed.embedders import FakeEmbedder, fingerprint, make_embedder
-from trippr_data.embed.evaluate import (
+from gadaboo_data.cli import main
+from gadaboo_data.embed.embedders import FakeEmbedder, fingerprint, make_embedder
+from gadaboo_data.embed.evaluate import (
     Query,
     evaluate,
     load_queries,
@@ -21,8 +21,8 @@ from trippr_data.embed.evaluate import (
     run_eval_search,
     score_query,
 )
-from trippr_data.embed.inputs import PlaceRow, read_places
-from trippr_data.embed.run import (
+from gadaboo_data.embed.inputs import PlaceRow, read_places
+from gadaboo_data.embed.run import (
     cache_file,
     content_hash,
     embed_places,
@@ -30,9 +30,9 @@ from trippr_data.embed.run import (
     load_run,
     run_embed,
 )
-from trippr_data.embed.text import SEPARATOR, build_text, build_texts
-from trippr_data.embed.vectors import read_sidecar, read_vectors, write_vectors
-from trippr_data.layout import read_json, staging_dir
+from gadaboo_data.embed.text import SEPARATOR, build_text, build_texts
+from gadaboo_data.embed.vectors import read_sidecar, read_vectors, write_vectors
+from gadaboo_data.layout import read_json, staging_dir
 
 from .conftest import FIXTURE_DATE
 

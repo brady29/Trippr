@@ -1,5 +1,5 @@
-import type { ExpenseView, LedgerPerson, SplitBody } from "@trippr/contracts";
-import type { ExpenseCategory, Share, SplitMode } from "@trippr/rules";
+import type { ExpenseView, LedgerPerson, SplitBody } from "@gadaboo/contracts";
+import type { ExpenseCategory, Share, SplitMode } from "@gadaboo/rules";
 import type { GraphClient } from "../db/graph";
 import { nowIso } from "../ids";
 import { cypher } from "./queries";

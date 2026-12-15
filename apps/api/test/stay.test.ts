@@ -1,4 +1,4 @@
-import type { Area, AreaStay, DataSourcesResponse, Hotel, HotelSuggestionsResponse, StayCellsResponse } from "@trippr/contracts";
+import type { Area, AreaStay, DataSourcesResponse, Hotel, HotelSuggestionsResponse, StayCellsResponse } from "@gadaboo/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { localStore } from "../src/services/catalogue/bundle";
 import { runLoadJob } from "../src/services/catalogue/job";

@@ -1,4 +1,4 @@
-"""Trippr's Areas (seed/areas.json): where to stay, per city, each a circle around its centre point."""
+"""Gadaboo's Areas (seed/areas.json): where to stay, per city, each a circle around its centre point."""
 
 from __future__ import annotations
 

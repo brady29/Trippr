@@ -1,4 +1,4 @@
-import type { AssistantProposal, AssistantTurn, Hub, RouteView } from "@trippr/contracts";
+import type { AssistantProposal, AssistantTurn, Hub, RouteView } from "@gadaboo/contracts";
 import { describe, expect, it } from "vitest";
 import { historyMessages, withSuggestions } from "../src/services/assistant/helpers";
 import {
@@ -20,7 +20,7 @@ import {
 } from "../src/services/assistant/proposals";
 
 // Pure helpers only: no database, so this file also runs without Docker
-// (pnpm --filter @trippr/api exec vitest run test/assistant-proposals-unit.test.ts).
+// (pnpm --filter @gadaboo/api exec vitest run test/assistant-proposals-unit.test.ts).
 
 const tokyo = { code: "TYO", name: "Tokyo", lat: 35.68, lon: 139.76, countryIso: "JP", countryName: "Japan", tz: "Asia/Tokyo" };
 const osaka = { code: "OSA", name: "Osaka", lat: 34.69, lon: 135.5, countryIso: "JP", countryName: "Japan", tz: "Asia/Tokyo" };

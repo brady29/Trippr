@@ -1,7 +1,7 @@
 "use client";
 
-import type { City, RouteView } from "@trippr/contracts";
-import { homeFlightLinks, hotelLinks, shortDate, travelLinks, type BookingLink, type LinkMode, type NextToBookItem } from "@trippr/rules";
+import type { City, RouteView } from "@gadaboo/contracts";
+import { homeFlightLinks, hotelLinks, shortDate, travelLinks, type BookingLink, type LinkMode, type NextToBookItem } from "@gadaboo/rules";
 import { useEffect, useRef, useState } from "react";
 import { BookingLinks } from "./booking-links";
 import { Button, Panel } from "./ui";

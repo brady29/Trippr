@@ -8,7 +8,7 @@ import {
   type HotelSuggestion,
   type StayCell,
   type StayCoverage,
-} from "@trippr/contracts";
+} from "@gadaboo/contracts";
 import type { StayLoadView, StoredHotel, StoredMarket } from "../repositories/stay";
 import type { StoredAreaStay } from "./catalogue/stay";
 

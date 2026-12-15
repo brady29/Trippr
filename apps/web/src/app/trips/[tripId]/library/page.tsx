@@ -1,6 +1,6 @@
 "use client";
 
-import { hasRole, type ActivityPageQuery, type BestTime, type LibraryActivity, type PriceLevel } from "@trippr/contracts";
+import { hasRole, type ActivityPageQuery, type BestTime, type LibraryActivity, type PriceLevel } from "@gadaboo/contracts";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -223,7 +223,7 @@ function Library({ tripId }: { tripId: string }) {
               {showTaste ? "Hide group taste" : "Group taste"}
             </Button>
             <ButtonLink href={`/trips/${tripId}/swipe`} size="sm" variant="board">
-              Trippr Taste
+              Gadaboo Taste
             </ButtonLink>
           </>
         }

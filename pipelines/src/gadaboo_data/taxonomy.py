@@ -1,4 +1,4 @@
-"""Trippr's place taxonomy and each source's category mapping (checked-in CSVs)."""
+"""Gadaboo's place taxonomy and each source's category mapping (checked-in CSVs)."""
 
 from __future__ import annotations
 
@@ -42,7 +42,7 @@ def load_taxonomy(config_dir: Path = CONFIG_DIR) -> dict[str, Category]:
 
 @dataclass(frozen=True)
 class CategoryMap:
-    """Maps a source's categories onto Trippr categories.
+    """Maps a source's categories onto Gadaboo categories.
 
     style="label": Overture. Rules are keyed by single taxonomy labels; a place takes the rule for
     its primary label, else the nearest ancestor in its hierarchy.

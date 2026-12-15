@@ -1,7 +1,7 @@
-# Trippr data pipeline
+# Gadaboo data pipeline
 
 Python package that turns open place datasets into one clean, checked, deduplicated table of places
-for Trippr's 108 cities. PRs 1 and 2 of the [Trip Data Platform Spec](../docs/data-platform-spec.md):
+for Gadaboo's 108 cities. PRs 1 and 2 of the [Trip Data Platform Spec](../docs/data-platform-spec.md):
 extract and stage **Overture Maps Places**, **Foursquare Open Source Places**, **OpenStreetMap**,
 **Wikidata** and **Wikivoyage**, match the same place across sources into golden records, run quality
 checks and write a run report. PR 3 adds curation and the bundle (below, and in [docs/data-platform.md](../docs/data-platform.md)); enrichment comes in a later PR.
@@ -27,17 +27,17 @@ Needs Python 3.12 and [uv](https://docs.astral.sh/uv/) (`pip install uv` works t
 ```sh
 cd pipelines
 uv sync                                   # creates .venv from uv.lock
-uv run python -m trippr_data extract --source overture --cities TYO,OSA,CKG
-uv run python -m trippr_data extract --source osm,wikivoyage,wikidata --cities TYO,OSA   # in this order
-uv run python -m trippr_data stage        # defaults to the newest raw date
-uv run python -m trippr_data match        # entity resolution: matched/<date>/{links,golden}.parquet
-uv run python -m trippr_data eval-er      # precision / recall on the labelled pairs (eval/)
-uv run python -m trippr_data check
-uv run python -m trippr_data report       # prints the report path
-uv run python -m trippr_data curate       # ranks places and picks ~8,000 for the graph (CURATE_BUDGET)
-uv run python -m trippr_data bundle       # writes bundles/<date>/ with its checks
+uv run python -m gadaboo_data extract --source overture --cities TYO,OSA,CKG
+uv run python -m gadaboo_data extract --source osm,wikivoyage,wikidata --cities TYO,OSA   # in this order
+uv run python -m gadaboo_data stage        # defaults to the newest raw date
+uv run python -m gadaboo_data match        # entity resolution: matched/<date>/{links,golden}.parquet
+uv run python -m gadaboo_data eval-er      # precision / recall on the labelled pairs (eval/)
+uv run python -m gadaboo_data check
+uv run python -m gadaboo_data report       # prints the report path
+uv run python -m gadaboo_data curate       # ranks places and picks ~8,000 for the graph (CURATE_BUDGET)
+uv run python -m gadaboo_data bundle       # writes bundles/<date>/ with its checks
 
-uv run python -m trippr_data run --cities all   # all of the above, plus upload when DATA_BUCKET is set
+uv run python -m gadaboo_data run --cities all   # all of the above, plus upload when DATA_BUCKET is set
 
 uv run ruff check . && uv run ruff format --check . && uv run pytest   # what CI runs (offline)
 ```
@@ -58,7 +58,7 @@ took about 37 minutes on a home connection for 6.8 million rows (560 MB of raw P
 | `OVERTURE_RELEASE` | extract | Pin an Overture release instead of the latest from the STAC catalog |
 | `HF_TOKEN`, `FSQ_PLACES_PATH`, `FSQ_S3_REGION` | extract | Foursquare token and an optional other location (see below) |
 | `OSM_GROUPS` | extract | Comma list of Overpass query groups to fetch (`sights,amenity,shop,food`; default all). The `food` group (restaurants, cafes, bars) is by far the heaviest query |
-| `TRIPPR_DATA_OUT` | all | Output root instead of `pipelines/out/` |
+| `GADABOO_DATA_OUT` | all | Output root instead of `pipelines/out/` |
 | `CURATE_BUDGET` | curate | Total curated places for the graph (default 8000; floor and cap per city in `config/curation.yaml`) |
 
 ## Layout
@@ -66,17 +66,17 @@ took about 37 minutes on a home connection for 6.8 million rows (560 MB of raw P
 | Path | What |
 |---|---|
 | `sources.yaml` | Source registry: name, URL, licence, attribution, terms checked on, allowed uses, enabled. A source without an entry (or disabled) is refused |
-| `config/taxonomy.csv` | Trippr's 33 place categories, each with one of the app's colour tags (sport, tech, nature, culture, food) or `other` |
-| `config/category_map_overture.csv` | Overture taxonomy label → Trippr category (or `exclude`) |
-| `config/category_map_foursquare.csv` | Foursquare label path → Trippr category (or `exclude`) |
-| `config/category_map_osm.csv` | OSM tags (`tourism=museum`, or `amenity=place_of_worship+religion=shinto`) → Trippr category; the first matching rule in file order wins, and the Overpass query is generated from it |
-| `config/category_map_wikidata.csv` | Wikidata instance-of class QIDs → Trippr category; the SPARQL query is generated from it |
-| `config/category_map_wikivoyage.csv` | Wikivoyage listing type (see, do, eat, drink, buy, sleep) → Trippr category |
+| `config/taxonomy.csv` | Gadaboo's 33 place categories, each with one of the app's colour tags (sport, tech, nature, culture, food) or `other` |
+| `config/category_map_overture.csv` | Overture taxonomy label → Gadaboo category (or `exclude`) |
+| `config/category_map_foursquare.csv` | Foursquare label path → Gadaboo category (or `exclude`) |
+| `config/category_map_osm.csv` | OSM tags (`tourism=museum`, or `amenity=place_of_worship+religion=shinto`) → Gadaboo category; the first matching rule in file order wins, and the Overpass query is generated from it |
+| `config/category_map_wikidata.csv` | Wikidata instance-of class QIDs → Gadaboo category; the SPARQL query is generated from it |
+| `config/category_map_wikivoyage.csv` | Wikivoyage listing type (see, do, eat, drink, buy, sleep) → Gadaboo category |
 | `config/category_family.csv` | Category families: two places are only compared when their categories share one |
 | `config/city_radius.csv` | Per-city radius overrides (small towns and islands at 10 km, Macau at 10 km) |
 | `config/curation.yaml`, `config/category_weight.csv` | Curation settings: graph budget, per-city floor and cap, score weights, category weights and shares, colour-tag mix |
 | `config/countries.csv` | Country bounding boxes (for the coordinate check) and local languages (for `name_local`) |
-| `src/trippr_data/` | `extract/` (one module per source), `stage.py`, `match.py`, `similarity.py`, `eval_er.py`, `checks.py`, `report.py`, `storage.py`, `cli.py` |
+| `src/gadaboo_data/` | `extract/` (one module per source), `stage.py`, `match.py`, `similarity.py`, `eval_er.py`, `checks.py`, `report.py`, `storage.py`, `cli.py` |
 | `eval/` | The hand-labelled pairs for entity resolution and how they were labelled (`eval/README.md`) |
 | `tests/` | pytest; `tests/fixtures/` holds the two-city fixtures and the golden output |
 
@@ -91,8 +91,8 @@ Shenzhen shop does not land in Hong Kong and a Zhuhai shop is not counted as Mac
 |---|---|
 | `source`, `source_id` | `overture` + GERS id, `foursquare` + `fsq_place_id`, `osm` + `node/123`, `wikidata` + QID, `wikivoyage` + `<page id>:<hash of type, name, coordinates>` |
 | `name`, `name_local`, `name_en` | `name` is the source's primary name after NFKC normalisation (full-width Latin → ASCII, half-width katakana → full-width, whitespace collapsed, separator punctuation trimmed). Scripts are kept: `name_local` is the name in one of the country's languages (Overture name rules) or the primary name when it is not Latin script; `name_en` is the English name rule or the primary name when it is Latin script |
-| `category_source`, `category` | The source's own category and Trippr's |
-| `lat`, `lon`, `city_code` | WGS84; the nearest Trippr city within its radius |
+| `category_source`, `category` | The source's own category and Gadaboo's |
+| `lat`, `lon`, `city_code` | WGS84; the nearest Gadaboo city within its radius |
 | `address`, `website`, `phone`, `opening_hours` | When the source has them (opening hours come from OSM and Wikivoyage) |
 | `wikidata_qid` | OSM's `wikidata` tag, a Wikivoyage listing's `wikidata`, or the Wikidata item itself. Overture and Foursquare places have none (Overture only has a brand QID, kept in `signals.brand_wikidata`) |
 | `signals` | `confidence` (Overture), `providers` (Overture's upstream datasets), `brand_wikidata`; `wikidata_sitelinks` (Wikidata items), `wikivoyage_listed` (true for Wikivoyage listings); `description` with `description_licence` (Wikivoyage's `content`, flagged `CC-BY-SA-4.0`, or a Wikidata description, `CC0-1.0`) and `wikipedia_url` |
@@ -204,7 +204,7 @@ unmapped categories in the report after the first real run.
   `{{sleep}}`, `{{buy}}` and `{{listing|type=...}}` are read, with name, alt, url, address, lat, long, phone,
   hours, wikidata, wikipedia, lastedit and content; links, refs and templates are stripped from the text.
 - A listing goes to every city whose bounding box holds its coordinates (staging keeps the nearest city inside
-  its radius). Listings without coordinates inside an article named for a Trippr city (`Tokyo`, `Tokyo/Shibuya`)
+  its radius). Listings without coordinates inside an article named for a Gadaboo city (`Tokyo`, `Tokyo/Shibuya`)
   are kept in that city's raw file with empty coordinates and counted, but cannot be staged: nothing places
   them. `sleep` listings are excluded (hotels come in a later PR).
 - `content` is CC BY-SA 4.0 text: it stays in `signals.description` with `description_licence =
@@ -275,11 +275,11 @@ It is not part of `run`: it reads the curated bundle and is run on a laptop (see
 
 ```sh
 uv sync --extra embed                       # onnxruntime + tokenizers + huggingface-hub (no PyTorch)
-uv run python -m trippr_data embed [--input path/to/places.parquet] [--model bge-m3-q8]
-uv run python -m trippr_data eval-search    # recall@k, MRR, NDCG@10 on the labelled queries
+uv run python -m gadaboo_data embed [--input path/to/places.parquet] [--model bge-m3-q8]
+uv run python -m gadaboo_data eval-search    # recall@k, MRR, NDCG@10 on the labelled queries
 ```
 
-- Input columns are mapped in one file, `src/trippr_data/embed/inputs.py` (`FIELD_COLUMNS`, `ID_COLUMNS`),
+- Input columns are mapped in one file, `src/gadaboo_data/embed/inputs.py` (`FIELD_COLUMNS`, `ID_COLUMNS`),
   and default to `out/bundles/<date>/places.parquet` (the newest bundle). Staged Parquet, other Parquet and CSV work as they are.
 - The text per place is "names (every script) · category · city · summary · description"
   (`embed/text.py`; bump `TEXT_VERSION` when the template changes).
@@ -313,8 +313,8 @@ step writes these tables into `bundles/<date>/` (below); the load job, the Area 
 layer and the Data page are described in [docs/data-platform.md](../docs/data-platform.md).
 
 ```sh
-uv run python -m trippr_data stay-extract --cities all         # Inside Airbnb + Bank of Canada rates (covered cities only)
-uv run python -m trippr_data stay --places <places.parquet>    # stage hotels + listings, analyse, check, report
+uv run python -m gadaboo_data stay-extract --cities all         # Inside Airbnb + Bank of Canada rates (covered cities only)
+uv run python -m gadaboo_data stay --places <places.parquet>    # stage hotels + listings, analyse, check, report
 # or step by step: stay-stage, stay-analyse, stay-check, stay-report
 ```
 
@@ -326,8 +326,8 @@ uv run python -m trippr_data stay --places <places.parquet>    # stage hotels + 
 | `stay-check` | `stay.*` checks (below); exits 1 on a failure | `reports/<date>.stay.checks.json` |
 | `stay-report` | The stay section, also appended to the main report when it exists | `reports/<date>.stay.md` |
 
-**Inside Airbnb coverage of Trippr's 108 cities** (checked 2026-11-23 against insideairbnb.com/get-the-data):
-Tokyo, Hong Kong, Singapore, Taipei and Bangkok. No other dataset exists in Trippr's 19 countries (not Osaka,
+**Inside Airbnb coverage of Gadaboo's 108 cities** (checked 2026-11-23 against insideairbnb.com/get-the-data):
+Tokyo, Hong Kong, Singapore, Taipei and Bangkok. No other dataset exists in Gadaboo's 19 countries (not Osaka,
 Kyoto, Seoul, Bali or Hanoi, for example); `stay-extract` warns when the index adds one. Every other city has
 no market layer, only open-data hotels and place-based scores. The city to dataset map and currencies are in
 `config/insideairbnb_cities.csv`.
@@ -341,7 +341,7 @@ publishes aggregates only (units under 3 listings are emptied; no listing ids, h
 Valet API (attribution required). OSM lodging is ODbL: derived tables stay private like the other OSM-derived
 fields.
 
-**Units.** One `stay_unit` table: `city` (the reference for comparisons), `area` (a Trippr Area from
+**Units.** One `stay_unit` table: `city` (the reference for comparisons), `area` (a Gadaboo Area from
 `seed/areas.json`; listings and hotels within its radius, `radiusKm` or 1.5 km), `neighbourhood` (Inside
 Airbnb's) and `h3` (resolution 8 cells with at least 3 listings, for the heat layer).
 
@@ -358,7 +358,7 @@ availability, Inside Airbnb's estimated occupancy, listing density per km2, lice
 host share (hosts with 3 or more listings) and the share held by the top 5 hosts, hotels from open data and
 places nearby.
 
-**The stay score** (`config/stay_score.yaml`, `src/trippr_data/stay/scoring.py`, pinned by
+**The stay score** (`config/stay_score.yaml`, `src/gadaboo_data/stay/scoring.py`, pinned by
 `tests/test_stay_scoring.py`). Five parts, each 0 to 100, higher is better, weighted 25/30/20/15/10:
 
 | Part | Formula |
@@ -451,10 +451,10 @@ scheduled workflow yet: it reads the curate stage's `curated_place.parquet` (or 
 export GEMINI_API_KEY=...           # from Google AI Studio; read from the environment only, never stored in a file
 
 # 1. Cost first. Counts tokens on a sample of the real requests (free) and prints the estimate.
-uv run python -m trippr_data enrich --dry-run                       # newest out/curated/<date>/curated_place.parquet
+uv run python -m gadaboo_data enrich --dry-run                       # newest out/curated/<date>/curated_place.parquet
 # no key yet? --dry-run --offline estimates from character counts, no API call
 # 2. Spend, only with --yes and only under the cap
-uv run python -m trippr_data enrich --yes
+uv run python -m gadaboo_data enrich --yes
 ```
 
 | | |
@@ -523,8 +523,8 @@ the spec: tag F1 0.85, at most 2% unsupported summaries. It prints per-script an
 places worth reading and the cost per 1,000 places, and exits 1 if no model meets the targets.
 
 ```sh
-uv run python -m trippr_data eval-enrich --dry-run --offline --extrapolate-to 8000   # estimate only
-uv run python -m trippr_data eval-enrich --models flash-lite,flash --judge --yes          # cents to about a dollar
+uv run python -m gadaboo_data eval-enrich --dry-run --offline --extrapolate-to 8000   # estimate only
+uv run python -m gadaboo_data eval-enrich --models flash-lite,flash --judge --yes          # cents to about a dollar
 ```
 
 Tests (`tests/enrich/`) use a fake client that implements the slice of the Gemini SDK the pipeline uses

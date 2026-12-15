@@ -75,10 +75,10 @@ add-stop search has typed three letters or more, its last row offers "Not listed
   policy rules out autocomplete. `GET /cities/towns?q=` makes one Nominatim search for settlements
   (`featureType=settlement`, with address details and population). Answers are kept for an hour, and requests go
   through the same one-per-second queue as the other place lookups.
-- **What comes back.** Up to six towns with their region and country. A town Trippr already has (the same name
+- **What comes back.** Up to six towns with their region and country. A town Gadaboo already has (the same name
   within 10 km) shows its code.
 - **Adding one.** Picking one calls `POST /cities`:
-  - if Trippr already has a city with that name within 10 km, or any city within 2 km, it returns that city;
+  - if Gadaboo already has a city with that name within 10 km, or any city within 2 km, it returns that city;
   - otherwise it adds a City of kind `town` with the first free code made from its name (the same order the world
     script uses), the country's time zone and who added it.
 

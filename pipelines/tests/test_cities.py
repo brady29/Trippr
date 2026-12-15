@@ -1,6 +1,6 @@
 import pytest
 
-from trippr_data.cities import (
+from gadaboo_data.cities import (
     bbox_around,
     haversine_km,
     load_cities,
@@ -8,8 +8,8 @@ from trippr_data.cities import (
     select_cities,
     trip_city_codes,
 )
-from trippr_data.duck import connect, rows, run
-from trippr_data.stage import assign_cities_sql, load_cities_table
+from gadaboo_data.duck import connect, rows, run
+from gadaboo_data.stage import assign_cities_sql, load_cities_table
 
 
 @pytest.fixture(scope="module")
