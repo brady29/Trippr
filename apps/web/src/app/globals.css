@@ -517,6 +517,57 @@ html {
   }
 }
 
+/* The welcome globe comes into view: it fades up and settles from a touch larger. */
+.globe-in {
+  animation: globe-in 1400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes globe-in {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+    filter: blur(4px);
+  }
+}
+
+/* The welcome page's departures board, in the pass's colours: white lettering on navy tiles, no glow. */
+.flaps-pass .flap {
+  font-family: var(--font-mono);
+  color: #ffffff;
+  text-shadow: none;
+  border-radius: 3px;
+  background: linear-gradient(to bottom, #34446f 0 49%, #1f2b4d 49% 51%, #27355c 51% 100%);
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.35);
+}
+
+/* Passport stamps on the welcome cards: tilted, and inked into the card. With a script on the page each waits
+   above the paper, then lands with a small bounce as its card comes up the screen, a beat after the one before. */
+.stamp {
+  transform: rotate(var(--tilt, 0deg));
+}
+.stamp-ink {
+  mix-blend-mode: multiply;
+  opacity: 0.92;
+  transition:
+    opacity 140ms ease,
+    transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+[data-stamped] .stamp-ink {
+  transition-delay: var(--press, 0ms);
+}
+[data-armed] [data-stamp-card]:not([data-stamped]) .stamp-ink {
+  opacity: 0;
+  transform: scale(1.45);
+}
+/* With less motion asked for, the stamps fade in where they lie instead of dropping onto the page. */
+@media (prefers-reduced-motion: reduce) {
+  .stamp-ink {
+    transition: opacity 200ms ease;
+  }
+  [data-armed] [data-stamp-card]:not([data-stamped]) .stamp-ink {
+    transform: none;
+  }
+}
+
 /* Signal lamp on the departures board. */
 .blink {
   animation: blink 1.1s steps(2, jump-none) infinite;
@@ -548,6 +599,7 @@ html {
     display: none;
   }
   .glitch-in,
+  .globe-in,
   .taste-bubble,
   .taste-shape,
   .flow-band,
