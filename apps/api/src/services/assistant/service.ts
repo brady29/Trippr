@@ -20,7 +20,7 @@ import { createProposals, type ProposeContext } from "./changes";
 import type { AssistantModel, ModelRequest } from "./model";
 import { PROPOSE_TOOL_NAME, proposeToolDefinition } from "./proposals";
 import { blocked, modelTurn } from "../gemini/client";
-import { createFlightSearcher } from "./flights";
+import { createFlightSearcher, limitSearches } from "./flights";
 import { prepareTool, toolDefinitions, ToolError, type CallAs, type ToolContext } from "./tools";
 
 /** Editors and owners may get suggested changes; viewers and the demo account never do. */
@@ -186,7 +186,7 @@ export function createAssistant(ctx: AppContext, model: AssistantModel | null) {
         seen,
         currentRouteId: current?.route.id ?? null,
         routeIds: detail.routes.map((r) => r.id),
-        flights,
+        flights: limitSearches(flights),
         signal,
       };
       const made: AssistantProposal[] = [];

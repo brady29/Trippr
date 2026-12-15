@@ -154,6 +154,18 @@ interface BrowserOptions {
 const RESULT_LABELS = '[aria-label^="From "]';
 
 /**
+ * Google's "unusual traffic" page (google.com/sorry/…) or a captcha, which
+ * cloud servers are often sent to. It never shows fares, so it ends the wait.
+ */
+export const BLOCKED_PAGE = { path: "/sorry/", selector: '#captcha-form, form[action*="/sorry/"], iframe[src*="recaptcha"]' } as const;
+
+/** Page code: "results" once a priced flight shows, "blocked" on Google's block page, else false (keep waiting). */
+const RESULTS_OR_BLOCKED = `(() => {
+  if (location.pathname.includes(${JSON.stringify(BLOCKED_PAGE.path)}) || document.querySelector(${JSON.stringify(BLOCKED_PAGE.selector)})) return "blocked";
+  return [...document.querySelectorAll(${JSON.stringify(RESULT_LABELS)})].some((el) => (${IS_FLIGHT_LABEL_IN_PAGE})(el.getAttribute("aria-label"))) ? "results" : false;
+})()`;
+
+/**
  * Reads Google Flights in a headless Chromium, one page per search. The
  * whole search, browser start included, has `timeoutMs`; stopping the answer
  * stops it at any point.
@@ -195,13 +207,17 @@ export function browserFlightSearcher(options: BrowserOptions): FlightSearcher {
           const button = page.getByRole("button", { name: /reject all|accept all/i }).first();
           if (await button.count()) {
             await button.click();
-            await page.waitForURL(/travel\/flights/);
+            // The consent URL carries the flights URL in its query, so wait for the host to change, not for the path.
+            await page.waitForURL((u) => !u.hostname.startsWith("consent."));
           }
         }
-        // Results load after the page: wait for a priced flight label, as the skill waits for its snapshot.
-        await page.waitForFunction(
-          `[...document.querySelectorAll(${JSON.stringify(RESULT_LABELS)})].some((el) => (${IS_FLIGHT_LABEL_IN_PAGE})(el.getAttribute("aria-label")))`,
-        );
+        // Results load after the page: wait for a priced flight label, as the skill waits for its snapshot,
+        // or for Google's block page, which would otherwise hold the answer up until the deadline.
+        const outcome = await (await page.waitForFunction(RESULTS_OR_BLOCKED)).jsonValue();
+        if (outcome === "blocked") {
+          options.log?.(new Error(`Google Flights showed its unusual-traffic page (${page.url().split("?")[0]})`));
+          return fallback(`Google Flights asked for a captcha, so fares weren't read. ${LINK_NOTE}`);
+        }
         const labels = await page.$$eval(RESULT_LABELS, (els) => els.map((el) => el.getAttribute("aria-label") ?? ""));
         const flights = flightsFromLabels(labels.filter(isFlightLabel));
         if (!flights.length) return fallback(`Google Flights showed no fares that could be read. ${LINK_NOTE}`);
@@ -240,6 +256,27 @@ export function oneAtATime(searcher: FlightSearcher): FlightSearcher {
       } finally {
         busy = false;
       }
+    },
+  };
+}
+
+/** Browser searches one answer may run; past this, a search shares the link at once. */
+export const MAX_BROWSER_SEARCHES_PER_ANSWER = 3;
+
+/**
+ * Caps the slow searches in one answer: each can take the whole timeout, and a
+ * model comparing many dates would otherwise hold the answer up for minutes.
+ * Make one per answer.
+ */
+export function limitSearches(searcher: FlightSearcher, max = MAX_BROWSER_SEARCHES_PER_ANSWER): FlightSearcher {
+  let used = 0;
+  return {
+    async search(query, signal) {
+      if (used >= max) {
+        return { url: googleFlightsUrl(query), mode: "link", flights: [], note: `That's ${max} live fare searches for this question. ${LINK_NOTE}` };
+      }
+      used++;
+      return searcher.search(query, signal);
     },
   };
 }

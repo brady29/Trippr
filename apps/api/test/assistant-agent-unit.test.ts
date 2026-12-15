@@ -1,7 +1,7 @@
 import type { Hub, RouteView } from "@trippr/contracts";
 import { describe, expect, it } from "vitest";
 import { diffFor, trimRows, type DiffFacts } from "../src/services/assistant/diff";
-import { createFlightSearcher, flightQueryText, isFlightLabel, flightsFromLabels, googleFlightsUrl, linkOnlyFlightSearcher, oneAtATime, parseFlightLabel, type FlightSearchResult } from "../src/services/assistant/flights";
+import { createFlightSearcher, flightQueryText, isFlightLabel, flightsFromLabels, googleFlightsUrl, limitSearches, linkOnlyFlightSearcher, oneAtATime, parseFlightLabel, type FlightSearchResult } from "../src/services/assistant/flights";
 import { AppError } from "../src/errors";
 import { isUnexpectedToolFailure } from "../src/services/assistant/service";
 import { prepareTool, toolDefinitions, ToolError, type ToolContext } from "../src/services/assistant/tools";
@@ -257,5 +257,20 @@ describe("tool failure warnings", () => {
     expect(isUnexpectedToolFailure(new Error("browser has been closed"), stopped)).toBe(false);
     expect(isUnexpectedToolFailure(new ToolError("bad dates"), running)).toBe(false);
     expect(isUnexpectedToolFailure(new AppError(404, "not_found", "No such stop"), running)).toBe(false);
+  });
+});
+
+describe("live fare searches per answer", () => {
+  it("runs the first few and shares only the link after that", async () => {
+    let ran = 0;
+    const live = { search: async () => (ran++, { url: "u", mode: "browser" as const, flights: [], note: "live" }) };
+    const perAnswer = limitSearches(live, 2);
+    const query = { from: "YYZ", to: "NRT", departDate: "2027-05-08" };
+    const modes = [];
+    for (let i = 0; i < 4; i++) modes.push((await perAnswer.search(query)).mode);
+    expect(modes).toEqual(["browser", "browser", "link", "link"]);
+    expect(ran).toBe(2);
+    // A new answer gets its own allowance.
+    expect((await limitSearches(live, 2).search(query)).mode).toBe("browser");
   });
 });

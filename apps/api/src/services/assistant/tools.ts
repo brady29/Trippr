@@ -188,7 +188,7 @@ export const TOOLS = [
   tool({
     name: "search_flights",
     description:
-      "Search Google Flights for fares between two airports or cities on given dates (three-letter airport or city codes like YYZ or TYO, or city names). Returns up to 8 flights with price in CAD, airlines, stops, times and duration when the page could be read, and always a Google Flights link to share. For planned flight legs, compare with the snapshot prices the trip already has. Fares are a snapshot, not a booking.",
+      "Search Google Flights for fares between two airports or cities on given dates (three-letter airport or city codes like YYZ or TYO, or city names). Returns up to 8 flights with price in CAD, airlines, stops, times and duration when the page could be read, and always a Google Flights link to share. For planned flight legs, compare with the snapshot prices the trip already has. Fares are a snapshot, not a booking. Live fares are read for at most 3 searches per question, so pick the dates that matter.",
     schema: z.object({
       from: z.string().trim().min(2).max(60),
       to: z.string().trim().min(2).max(60),

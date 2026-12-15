@@ -213,8 +213,9 @@ function ProposalCard({ proposal, tripId, onNavigate, split }: { proposal: Assis
   const qc = useQueryClient();
   const [busy, setBusy] = useState<"apply" | "dismiss" | null>(null);
   const [error, setError] = useState<unknown>(null);
-  // Open suggestions show the change straight away, so it is seen before it is approved; done ones on request.
-  const [showDiff, setShowDiff] = useState(proposal.status === "open");
+  // Open suggestions always show the change, so it is seen before it is approved; done ones only on request,
+  // also when a card on screen goes stale, as its view no longer matches the plan.
+  const [showDiff, setShowDiff] = useState(false);
 
   const store = (next: AssistantProposal) => qc.setQueryData<AssistantThread>(threadKey(tripId), (old) => withProposal(old, next));
 
@@ -241,6 +242,8 @@ function ProposalCard({ proposal, tripId, onNavigate, split }: { proposal: Assis
 
   const link = proposal.status === "applied" && proposal.target ? targetLink(tripId, proposal.target) : null;
   const done = proposal.status !== "open";
+  // The plan changed since (stale) or the change couldn't be made (failed): the view is only what was suggested.
+  const outdated = proposal.status === "stale" || proposal.status === "failed";
   return (
     <li
       className={`rounded-xl border px-3 py-2.5 ${done ? "border-line bg-paper" : "border-mark/60 bg-mark/5"}`}
@@ -259,6 +262,11 @@ function ProposalCard({ proposal, tripId, onNavigate, split }: { proposal: Assis
       {proposal.diff ? (
         proposal.status === "open" || showDiff ? (
           <>
+            {outdated ? (
+              <p className="mt-1.5 text-xs text-ink-faint">
+                {proposal.status === "stale" ? "As suggested. The plan has changed since, so this may not match it." : "As suggested. It wasn't applied."}
+              </p>
+            ) : null}
             <DiffView diff={proposal.diff} split={split} />
             {proposal.status !== "open" ? (
               <button onClick={() => setShowDiff(false)} className="mt-1 text-xs text-ink-faint underline-offset-2 hover:underline">
@@ -268,7 +276,7 @@ function ProposalCard({ proposal, tripId, onNavigate, split }: { proposal: Assis
           </>
         ) : (
           <button onClick={() => setShowDiff(true)} className="mt-1 text-xs text-ink-faint underline-offset-2 hover:underline">
-            Show before and after
+            {outdated ? "Show before and after as suggested" : "Show before and after"}
           </button>
         )
       ) : null}
