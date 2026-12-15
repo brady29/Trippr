@@ -184,8 +184,17 @@ html {
 body {
   color: var(--color-ink);
   font-family: var(--font-sans);
-  /* Two soft halos (cyan high on the left, rose low on the right) over a 48px survey grid, fixed to the window. */
   background-color: var(--color-paper);
+}
+/* Two soft halos (cyan high on the left, rose low on the right) over a 48px survey grid, fixed to the window. Drawn
+   on a fixed layer behind the page rather than with background-attachment: fixed, which repaints the whole window on
+   every scroll (and which iOS Safari ignores). */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background-image:
     radial-gradient(60rem 40rem at 0% -10%, var(--halo-1), transparent 70%),
     radial-gradient(50rem 36rem at 100% 110%, var(--halo-2), transparent 70%),
@@ -196,7 +205,6 @@ body {
     100% 100%,
     48px 48px,
     48px 48px;
-  background-attachment: fixed;
 }
 
 /* Headings speak in the display face: machined, a little condensed. Utilities on the element still win. */
@@ -209,9 +217,10 @@ body {
   }
 }
 
+/* Rose highlight with the lettering made for it (dark at night, white by day), so selected text stays AA. */
 ::selection {
-  background: var(--color-glow-2);
-  color: #fff;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 html {
@@ -220,40 +229,50 @@ html {
 
 /* The board (the header, the menu, the map frames): scanlines over the dark, and a neon rule along its foot when
    it is a page header (.hud-board). */
-.bg-board {
-  background-image: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.022) 0 1px, transparent 1px 3px);
+@layer components {
+  .bg-board {
+    background-image: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.022) 0 1px, transparent 1px 3px);
+  }
 }
-.hud-board {
-  position: relative;
-  box-shadow: inset 0 -1px 0 rgb(122 247 255 / 0.12);
-}
-.hud-board::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--color-glow) 18%, var(--color-glow-2) 82%, transparent);
-  box-shadow: 0 0 12px 1px rgb(46 230 255 / 0.35);
-  pointer-events: none;
+/* In the components layer, so a position utility on the same element (sticky, absolute) still wins. */
+@layer components {
+  .hud-board {
+    position: relative;
+    box-shadow: inset 0 -1px 0 rgb(122 247 255 / 0.12);
+  }
+  .hud-board::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-glow) 18%, var(--color-glow-2) 82%, transparent);
+    box-shadow: 0 0 12px 1px rgb(46 230 255 / 0.35);
+    pointer-events: none;
+  }
 }
 /* A "// LABEL" eyebrow: the slashes in neon, the words in the board's quiet lettering. */
 .hud-eyebrow::before {
   content: "//";
+  /* Decoration only: an empty alternative keeps the slashes out of the heading's spoken name. */
+  content: "//" / "";
   margin-right: 0.5em;
   color: var(--color-glow-2);
   letter-spacing: 0;
 }
 
 /* Cards and panels: machined corner brackets in neon, drawn in the background so no layout changes. Any
-   rounded-2xl card with a border picks them up, on every page. */
-:where(.rounded-2xl.bg-card.border, .rounded-xl.bg-card.border, .hud-card) {
-  --hud: color-mix(in srgb, var(--color-glow) 70%, transparent);
-  background-image:
-    linear-gradient(var(--hud) 0 0), linear-gradient(var(--hud) 0 0),
-    linear-gradient(var(--hud) 0 0), linear-gradient(var(--hud) 0 0);
-  background-size: 14px 1px, 1px 14px, 14px 1px, 1px 14px;
-  background-position: 0 0, 0 0, 100% 100%, 100% 100%;
-  background-repeat: no-repeat;
+   rounded-2xl card with a border picks them up, on every page. In the components layer, so a background-image
+   utility on the element itself (a photo, a gradient) still wins. */
+@layer components {
+  :where(.rounded-2xl.bg-card.border, .rounded-xl.bg-card.border, .hud-card) {
+    --hud: color-mix(in srgb, var(--color-glow) 70%, transparent);
+    background-image:
+      linear-gradient(var(--hud) 0 0), linear-gradient(var(--hud) 0 0),
+      linear-gradient(var(--hud) 0 0), linear-gradient(var(--hud) 0 0);
+    background-size: 14px 1px, 1px 14px, 14px 1px, 1px 14px;
+    background-position: 0 0, 0 0, 100% 100%, 100% 100%;
+    background-repeat: no-repeat;
+  }
 }
 
 /* Text set in neon: a soft halo of its own colour, for figures and titles on the board. */
@@ -263,15 +282,14 @@ html {
     0 0 18px color-mix(in srgb, currentColor 25%, transparent);
 }
 
-/* Primary buttons glow in their own colour. */
-.btn-neon {
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-accent) 60%, transparent), 0 0 18px -6px var(--color-accent);
-}
-.btn-neon:hover {
-  box-shadow: 0 0 0 1px var(--color-accent), 0 0 26px -4px var(--color-accent);
-}
-.btn-neon:active {
-  transform: translateY(1px);
+/* Primary buttons glow in their own colour; a disabled one doesn't, so it never looks ready to press. */
+@layer components {
+  .btn-neon:not(:disabled) {
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-accent) 60%, transparent), 0 0 18px -6px var(--color-accent);
+  }
+  .btn-neon:not(:disabled):hover {
+    box-shadow: 0 0 0 1px var(--color-accent), 0 0 26px -4px var(--color-accent);
+  }
 }
 
 /* The welcome title: a short chromatic split when it lands, once. */
@@ -761,7 +779,13 @@ a.ticket:hover {
 :focus-visible {
   outline: 2px solid var(--color-sky);
   outline-offset: 2px;
-  box-shadow: 0 0 14px -2px color-mix(in srgb, var(--color-sky) 70%, transparent);
+}
+/* A soft glow round the ring, in the base layer: an element's own ring or shadow utility (a selected row's bar, the
+   graph's ring) wins over it. */
+@layer base {
+  :focus-visible {
+    box-shadow: 0 0 14px -2px color-mix(in srgb, var(--color-sky) 70%, transparent);
+  }
 }
 /* The page itself takes focus when "Skip to the page" is used: no ring round the whole screen for that. */
 main[tabindex="-1"]:focus {
@@ -825,6 +849,9 @@ main[tabindex="-1"]:focus {
     background: white !important;
     background-image: none !important;
     color: black !important;
+  }
+  body::before {
+    display: none;
   }
   .print-avoid-break {
     break-inside: avoid;

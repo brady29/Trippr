@@ -550,7 +550,7 @@ function Sidebar({
       `sticky top-0 z-40 shrink-0 ${open ? "w-60" : "w-14"}`;
   return (
     <aside
-      className={`${size} flex h-dvh flex-col gap-3 overflow-y-auto overflow-x-hidden bg-board px-2 py-3 shadow-[inset_-1px_0_0_rgb(122_247_255/0.14)] text-amber-soft transition-[width] duration-200 ease-out print:hidden`}
+      className={`${size} flex h-dvh flex-col gap-3 overflow-y-auto overflow-x-hidden border-r border-[rgb(122_247_255/0.14)] bg-board px-2 py-3 text-amber-soft transition-[width] duration-200 ease-out print:hidden`}
       aria-label="Main menu"
       data-testid="sidebar"
       data-fold={open ? "out" : "in"}

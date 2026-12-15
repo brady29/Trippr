@@ -6,21 +6,6 @@ import { usePageTitle } from "@/lib/title";
 import { NightMap, NightMapKey, type MapStop } from "./night-map";
 import { Flaps } from "./shell";
 
-/** Below this width the page is one column, and the sign-in card moves up under the pitch. */
-const ONE_COLUMN = "(max-width: 1023px)";
-
-function useOneColumn() {
-  const [narrow, setNarrow] = useState(() => typeof window !== "undefined" && window.matchMedia(ONE_COLUMN).matches);
-  useEffect(() => {
-    const mq = window.matchMedia(ONE_COLUMN);
-    const sync = () => setNarrow(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
-  return narrow;
-}
-
 /** A sample trip for the welcome scene: Japan, Korea, China, then south to Bali. */
 const SAMPLE: MapStop[] = [
   { code: "TYO", name: "Tokyo", lat: 35.68, lon: 139.69 },
@@ -158,9 +143,6 @@ function HudCorners({ className = "" }: { className?: string }) {
  */
 export function Welcome({ children }: { children: ReactNode }) {
   usePageTitle("Plan the big trip together");
-  // One sign-in card, in one of two places: on a phone it comes straight after the pitch, so signing in is on the
-  // first screen instead of under the map and the board; on a laptop it sits over the bottom edge of the scene.
-  const narrow = useOneColumn();
   return (
     <main className="pb-16">
       <section className="hud-board relative overflow-hidden bg-board text-amber-soft" aria-label="Trippr">
@@ -177,8 +159,8 @@ export function Welcome({ children }: { children: ReactNode }) {
             />
           ))}
         </div>
-        <div className="relative mx-auto grid max-w-6xl gap-8 px-4 pt-10 sm:px-6 lg:min-h-[calc(100dvh-3.25rem)] lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center lg:pb-20 lg:pt-12">
-          <div className="rise space-y-6">
+        <div className="relative mx-auto grid max-w-6xl gap-8 px-4 pt-10 sm:px-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center lg:pb-14 lg:pt-8">
+          <div className="rise space-y-5">
             <div className="hud-eyebrow flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.28em] text-amber-soft">
               Group trip planner
               <span className="blink ml-1 inline-block h-1.5 w-1.5 rounded-full bg-[#ff2a6d]" aria-hidden />
@@ -195,26 +177,25 @@ export function Welcome({ children }: { children: ReactNode }) {
             <p className="flex max-w-md flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs uppercase tracking-[0.14em] text-[#35f5a1]">
               <span>Visa days and fixed dates checked on every route</span>
             </p>
-            {narrow ? (
-              <div className="max-w-md" data-testid="welcome-sign-in">
-                {children}
-              </div>
-            ) : null}
-            <div className="hidden lg:block">
-              <DeparturesBoard />
+            {/* The sign-in card straight after the pitch, at every width, so signing in is on the first screen. */}
+            <div className="max-w-md" data-testid="welcome-sign-in">
+              {children}
             </div>
           </div>
           <div className="relative -mx-4 sm:-mx-6 lg:mx-0">
             <div className="relative lg:p-3">
               <HudCorners className="hidden lg:block" />
-              <div className="pointer-events-none absolute left-4 top-4 z-10 hidden font-mono text-[10px] uppercase tracking-[0.22em] text-[#7af7ff]/80 lg:block">
+              <div aria-hidden className="pointer-events-none absolute left-4 top-4 z-10 hidden font-mono text-[10px] uppercase tracking-[0.22em] text-[#7af7ff]/80 lg:block">
                 Route // Tokyo → Bali · 9 stops
               </div>
-              <NightMap stops={SAMPLE} className="nm-fade h-[19rem] sm:h-[24rem] lg:h-[34rem]" label="A sample trip">
+              <NightMap stops={SAMPLE} className="nm-fade h-[19rem] sm:h-[24rem] lg:h-[28rem]" label="A sample trip">
                 <div className="pointer-events-none absolute bottom-3 left-4">
                   <NightMapKey modes={SAMPLE.slice(1).map((s) => s.mode ?? "flight")} />
                 </div>
               </NightMap>
+            </div>
+            <div className="mt-4 hidden lg:block">
+              <DeparturesBoard />
             </div>
             <div className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-board to-transparent lg:hidden" />
           </div>
@@ -223,12 +204,6 @@ export function Welcome({ children }: { children: ReactNode }) {
           <DeparturesBoard />
         </div>
       </section>
-
-      {narrow ? null : (
-        <div className="relative z-10 mx-auto -mt-14 max-w-md px-4" data-testid="welcome-sign-in">
-          {children}
-        </div>
-      )}
 
       <section className="mx-auto mt-16 max-w-6xl px-4 sm:px-6" aria-labelledby="welcome-features">
         <div className="hud-eyebrow font-mono text-[11px] uppercase tracking-[0.28em] text-ink-soft">What Trippr does</div>

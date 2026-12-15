@@ -39,7 +39,8 @@ export function mapInk(night: boolean): MapInk {
     other: night ? "#f5ec3a" : "#8a5200",
     label: night ? "#e8f1ff" : "#0b0f1e",
     halo: night ? "#06070d" : "#ffffff",
-    selected: night ? "#7af7ff" : "#070a14",
+    // White at night: no route line is white, so the ring round the chosen stop stands out on a cyan flight arc.
+    selected: night ? "#ffffff" : "#070a14",
   };
 }
 

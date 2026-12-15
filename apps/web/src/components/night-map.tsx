@@ -7,16 +7,22 @@ export type MapStop = { code: string; name: string; lat: number; lon: number; mo
 /** Where the trip starts from, and how the first stop is reached from there. */
 export type MapHome = { code?: string; name: string; lat: number; lon: number; mode?: string };
 
-/** Line colours on the night map, which is always dark. */
+/** Line colours on the night map, which is always dark. The same as the trip map's at night (map/base.ts): rail green,
+ *  flights cyan, roads and boats yellow, so one colour means one way of travelling on every map. */
 export const MODE_COLOR: Record<string, string> = {
   flight: "#2ee6ff",
-  hsr: "#f5ec3a",
-  maglev: "#f5ec3a",
-  train: "#f5ec3a",
-  road: "#a3b2cc",
-  boat: "#35f5a1",
+  hsr: "#35f5a1",
+  maglev: "#35f5a1",
+  train: "#35f5a1",
+  road: "#f5ec3a",
+  boat: "#f5ec3a",
 };
 const colorOf = (mode?: string) => MODE_COLOR[mode ?? "flight"] ?? MODE_COLOR.flight!;
+/** How thick each kind of leg is drawn: flights thin, everything on the ground or the water heavier. */
+const widthOf = (mode?: string) => (mode === "flight" ? 1.75 : 2.5);
+/** Boats share the roads' yellow (as on the trip map) and run dotted: dark gaps cut across the drawn line, 3px of
+ *  yellow every 7px. The gaps are a separate path, so the leg itself can still draw in. */
+const BOAT_GAP = { dash: "4 3", offset: 4, color: "#03040a" } as const;
 
 const PLANE = "M10 0c0-.9-.7-1.4-1.5-1.4H4L-1.4-8h-2.4l2.7 6.6h-4.6l-1.8-2.4h-1.8L-8.4 0l-1.1 3.8h1.8l1.8-2.4h4.6L-3.8 8h2.4L4 1.4h4.5C9.3 1.4 10 .9 10 0z";
 const KIND_COLOR: Record<VehicleKind, string> = { plane: MODE_COLOR.flight!, train: MODE_COLOR.train!, bus: MODE_COLOR.road!, ferry: MODE_COLOR.boat! };
@@ -95,7 +101,7 @@ const Glow = ({ id }: { id: string }) => (
 /**
  * The route seen from a night flight: the land as a field of dots, each stop
  * a city's lights, and the legs drawing in one after another (flights arc,
- * rail runs yellow). Then the route is travelled on a loop by whatever each
+ * rail runs green). Then the route is travelled on a loop by whatever each
  * leg is travelled by: a plane on flights, a train on rail, a bus on roads, a
  * ferry on boats.
  *
@@ -301,7 +307,7 @@ export function NightMap({
                   d={l.d}
                   fill="none"
                   stroke={colorOf(l.mode)}
-                  strokeWidth={l.mode === "flight" ? 1.75 : 2.5}
+                  strokeWidth={widthOf(l.mode)}
                   strokeLinecap="round"
                   pathLength={1}
                   className="nm-draw"
@@ -309,6 +315,11 @@ export function NightMap({
                 />
               ))}
             </g>
+            {geo.legs.map((l, i) =>
+              l.mode === "boat" ? (
+                <path key={`b${i}`} d={l.d} fill="none" stroke={BOAT_GAP.color} strokeWidth={4} strokeDasharray={BOAT_GAP.dash} strokeDashoffset={BOAT_GAP.offset} />
+              ) : null,
+            )}
             {geo.points.map((p, i) => (
               <g key={`s${i}`} className="nm-pop" style={{ animationDelay: `${offsetMs + Math.max(0, i * legMs - 120)}ms` }}>
                 <circle cx={p.x} cy={p.y} r={9} fill="none" stroke={i === 0 ? "#ff2a6d" : "rgb(122 247 255 / 0.7)"} strokeWidth={1} className="nm-pulse" style={{ animationDelay: `${(i % 5) * 0.45}s` }} />
@@ -366,7 +377,10 @@ export function NightMapKey({ modes }: { modes: string[] }) {
     <div className="flex flex-wrap justify-end gap-x-2.5 gap-y-1 font-mono text-[10px] uppercase tracking-[0.12em] text-amber-soft/70">
       {shown.map((m) => (
         <span key={m} className="flex items-center gap-1 whitespace-nowrap">
-          <span className="inline-block h-0.5 w-4 rounded-full" style={{ background: colorOf(m) }} />
+          {/* The key draws each line as the map does: its colour, its thickness, and the boats' dots. */}
+          <svg width="16" height="4" viewBox="0 0 16 4" aria-hidden className="shrink-0">
+            <line x1="0" y1="2" x2="16" y2="2" stroke={colorOf(m)} strokeWidth={widthOf(m)} strokeDasharray={m === "boat" ? "3 4" : undefined} />
+          </svg>
           {name[m] ?? m}
         </span>
       ))}

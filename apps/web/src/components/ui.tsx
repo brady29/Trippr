@@ -35,7 +35,7 @@ const BUTTON_SIZES = { sm: "h-8 px-2.5 text-xs gap-1.5", md: "h-10 px-3.5 text-s
 
 /** The look of a button, for anything that should match one (a link that goes somewhere, say). */
 export const buttonClass = ({ variant = "secondary", size = "md" }: ButtonLook = {}, className = "") =>
-  `inline-flex shrink-0 items-center justify-center rounded-md font-display font-semibold tracking-[0.02em] transition-[color,background-color,border-color,box-shadow,transform] duration-150 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none ${BUTTON_VARIANTS[variant]} ${BUTTON_SIZES[size]} ${className}`;
+  `inline-flex shrink-0 items-center justify-center rounded-md font-display font-semibold tracking-[0.02em] transition-[color,background-color,border-color,box-shadow,transform,translate] duration-150 not-disabled:active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none ${BUTTON_VARIANTS[variant]} ${BUTTON_SIZES[size]} ${className}`;
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   { variant = "secondary", size = "md", className = "", type = "button", ...props },
