@@ -129,8 +129,14 @@ export const horizonZ = (dist: number) => 1 / dist;
  */
 export function landPoints(n: number): Float32Array {
   const out: number[] = [];
+  landPointsRange(n, 0, n, out);
+  return new Float32Array(out);
+}
+
+/** Lattice points `from` to `to` (of `n`) that fall on land, appended to `out` as x, y, z: a slice of `landPoints`. */
+export function landPointsRange(n: number, from: number, to: number, out: number[]): void {
   const golden = Math.PI * (3 - Math.sqrt(5));
-  for (let i = 0; i < n; i++) {
+  for (let i = from; i < Math.min(n, to); i++) {
     const y = 1 - ((i + 0.5) / n) * 2;
     const r = Math.sqrt(1 - y * y);
     const th = golden * i;
@@ -139,7 +145,6 @@ export function landPoints(n: number): Float32Array {
     const { lon, lat } = toLonLat([x, y, z]);
     if (isLand(lon, lat)) out.push(x, y, z);
   }
-  return new Float32Array(out);
 }
 
 /**

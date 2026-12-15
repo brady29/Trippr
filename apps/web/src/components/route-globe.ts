@@ -4,7 +4,7 @@ import {
   faceMatrix,
   hidden,
   horizonZ,
-  landPoints,
+  landPointsRange,
   legArc,
   outlineRatio,
   project,
@@ -116,6 +116,8 @@ void main() {
 
 type Gl = {
   gl: WebGL2RenderingContext;
+  prog: WebGLProgram;
+  buf: WebGLBuffer | null;
   count: number;
   u: Record<string, WebGLUniformLocation | null>;
 };
@@ -138,6 +140,9 @@ function setupGl(canvas: HTMLCanvasElement, points: Float32Array): Gl | null {
   gl.attachShader(prog, vs);
   gl.attachShader(prog, fs);
   gl.linkProgram(prog);
+  // The program keeps what it needs; the shaders themselves can go.
+  gl.deleteShader(vs);
+  gl.deleteShader(fs);
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
   gl.useProgram(prog);
   const buf = gl.createBuffer();
@@ -150,7 +155,22 @@ function setupGl(canvas: HTMLCanvasElement, points: Float32Array): Gl | null {
   gl.blendFunc(gl.ONE, gl.ONE);
   const names = ["uRot", "uCenter", "uScale", "uDist", "uView", "uSize", "uTime", "uScan", "uStops", "uLit", "uCount"];
   const u = Object.fromEntries(names.map((n) => [n, gl.getUniformLocation(prog, n)]));
-  return { gl, count: points.length / 3, u };
+  return { gl, prog, buf, count: points.length / 3, u };
+}
+
+/** The land lattice, built once per page load and kept for a remount (signing out and back, say). */
+const landCache = new Map<number, Float32Array>();
+/** Lattice points worked through per idle slice: a few milliseconds of work. */
+const LAND_SLICE = 12_000;
+
+/** Runs `fn` when the browser is idle, or soon, where it has no idle callback; returns a cancel. */
+function whenIdle(fn: () => void): () => void {
+  if (typeof window.requestIdleCallback === "function") {
+    const id = window.requestIdleCallback(fn, { timeout: 200 });
+    return () => window.cancelIdleCallback(id);
+  }
+  const id = window.setTimeout(fn, 16);
+  return () => window.clearTimeout(id);
 }
 
 /** A few hundred stars, placed once. */
@@ -166,8 +186,22 @@ export class RouteGlobe {
   private back: CanvasRenderingContext2D;
   private front: CanvasRenderingContext2D;
   private glCanvas: HTMLCanvasElement;
-  private gl: Gl | null;
-  private points: Float32Array;
+  private gl: Gl | null = null;
+  /** The land, empty until `loadLand` has built it. */
+  private points: Float32Array = new Float32Array(0);
+  private cancelLand: (() => void) | null = null;
+  private changes = 0;
+  private onLost = (e: Event) => {
+    // Keep the right to restore it, and draw the land in 2D until then.
+    e.preventDefault();
+    this.gl = null;
+    this.changes++;
+  };
+  private onRestored = () => {
+    if (this.points.length) this.gl = setupGl(this.glCanvas, this.points);
+    this.gl?.gl.viewport(0, 0, this.glCanvas.width, this.glCanvas.height);
+    this.changes++;
+  };
   private stops: GlobeStop[];
   private stopVecs: Vec3[];
   private legs: Vec3[][];
@@ -178,17 +212,70 @@ export class RouteGlobe {
   private plane = new Path2D("M10 0c0-.9-.7-1.4-1.5-1.4H4L-1.4-8h-2.4l2.7 6.6h-4.6l-1.8-2.4h-1.8L-8.4 0l-1.1 3.8h1.8l1.8-2.4h4.6L-3.8 8h2.4L4 1.4h4.5C9.3 1.4 10 .9 10 0z");
 
   constructor(back: HTMLCanvasElement, glCanvas: HTMLCanvasElement, front: HTMLCanvasElement, stops: GlobeStop[]) {
-    this.back = back.getContext("2d")!;
-    this.front = front.getContext("2d")!;
+    const backCtx = back.getContext("2d");
+    const frontCtx = front.getContext("2d");
+    // Without a 2D canvas there is no globe to draw: say so here, where the page can fall back.
+    if (!backCtx || !frontCtx) throw new Error("No 2D canvas");
+    this.back = backCtx;
+    this.front = frontCtx;
     this.glCanvas = glCanvas;
-    // Denser land on a big screen, where the globe is drawn larger.
-    this.points = landPoints(window.innerWidth < 700 ? 90_000 : 150_000);
-    this.gl = setupGl(glCanvas, this.points);
+    glCanvas.addEventListener("webglcontextlost", this.onLost);
+    glCanvas.addEventListener("webglcontextrestored", this.onRestored);
     this.stops = stops;
     this.stopVecs = stops.map((s) => toVec(s.lon, s.lat));
     this.legs = stops.slice(1).map((s, i) => legArc(this.stopVecs[i]!, this.stopVecs[i + 1]!, s.mode));
     const family = getComputedStyle(document.documentElement).getPropertyValue("--font-plex-mono").trim();
     if (family) this.mono = `${family}, monospace`;
+  }
+
+  /**
+   * Builds the land in idle slices, so the page answers taps while it works, then hands it to the graphics card. A
+   * denser lattice on a big screen, where the globe is drawn larger. Until it is done the globe has no land.
+   */
+  loadLand() {
+    const n = window.innerWidth < 700 ? 90_000 : 150_000;
+    const cached = landCache.get(n);
+    if (cached) return this.setLand(cached);
+    const out: number[] = [];
+    let i = 0;
+    const slice = () => {
+      landPointsRange(n, i, i + LAND_SLICE, out);
+      i += LAND_SLICE;
+      if (i < n) {
+        this.cancelLand = whenIdle(slice);
+        return;
+      }
+      this.cancelLand = null;
+      const points = new Float32Array(out);
+      landCache.set(n, points);
+      this.setLand(points);
+    };
+    this.cancelLand = whenIdle(slice);
+  }
+
+  private setLand(points: Float32Array) {
+    this.points = points;
+    this.gl = setupGl(this.glCanvas, points);
+    this.gl?.gl.viewport(0, 0, this.glCanvas.width, this.glCanvas.height);
+    this.changes++;
+  }
+
+  /** Goes up whenever the picture would change for a reason other than the frame: land loaded, a resize, a lost context. */
+  get revision() {
+    return this.changes;
+  }
+
+  /** Stops any land still being built and gives back what the graphics card holds. */
+  dispose() {
+    this.cancelLand?.();
+    this.cancelLand = null;
+    this.glCanvas.removeEventListener("webglcontextlost", this.onLost);
+    this.glCanvas.removeEventListener("webglcontextrestored", this.onRestored);
+    if (this.gl && !this.gl.gl.isContextLost()) {
+      this.gl.gl.deleteBuffer(this.gl.buf);
+      this.gl.gl.deleteProgram(this.gl.prog);
+    }
+    this.gl = null;
   }
 
   /** Whether the land is drawn by the graphics card (false: the lighter 2D fallback). */
@@ -205,6 +292,7 @@ export class RouteGlobe {
       c.height = Math.round(h * this.dpr);
     }
     this.gl?.gl.viewport(0, 0, this.glCanvas.width, this.glCanvas.height);
+    this.changes++;
   }
 
   draw(f: GlobeFrame) {

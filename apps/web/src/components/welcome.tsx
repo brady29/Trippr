@@ -22,7 +22,7 @@ import { RouteGlobe, type GlobeStop } from "./route-globe";
 import { Flaps } from "./shell";
 
 /** A sample trip for the welcome scene: westward round the world, from Tokyo to Mexico City. */
-const SAMPLE: GlobeStop[] = [
+export const SAMPLE: GlobeStop[] = [
   { code: "TYO", name: "Tokyo", lat: 35.68, lon: 139.69 },
   { code: "BJS", name: "Beijing", lat: 39.9, lon: 116.4, mode: "flight" },
   { code: "SIN", name: "Singapore", lat: 1.35, lon: 103.82, mode: "flight" },
@@ -157,7 +157,8 @@ function DeparturesBoard({ leg }: { leg: number }) {
  * Where each card's stamps sit on its strip of passport page, by how many it has: left and top in percent of the
  * strip, width in percent of the strip, and a tilt in degrees. They overlap a little, as stamps on a full page do.
  */
-const STAMP_LAYOUT: Record<number, { x: number; y: number; w: number; tilt: number }[]> = {
+type Spot = { x: number; y: number; w: number; tilt: number };
+const STAMP_LAYOUT: Record<number, Spot[]> = {
   1: [{ x: 36, y: 0, w: 26, tilt: -8 }],
   2: [
     { x: 6, y: 2, w: 37, tilt: -5 },
@@ -169,6 +170,13 @@ const STAMP_LAYOUT: Record<number, { x: number; y: number; w: number; tilt: numb
     { x: 65, y: 0, w: 34, tilt: -3 },
   ],
 };
+/** The spots for n stamps: the drawn layouts up to three, then an even, overlapping row of smaller stamps. */
+export function stampSpots(n: number): Spot[] {
+  const drawn = STAMP_LAYOUT[n];
+  if (drawn) return drawn;
+  const w = Math.max(18, Math.min(34, 130 / n));
+  return Array.from({ length: n }, (_, k) => ({ x: n > 1 ? (k * (100 - w)) / (n - 1) : 0, y: k % 2 ? 14 : 2, w, tilt: k % 2 ? 4 : -5 }));
+}
 
 /** What Trippr does, told two legs at a time while the route draws behind it. */
 const FEATURES = [
@@ -204,6 +212,7 @@ const coord = (v: Vec3) => {
 function useGlobeStage() {
   const stage = useRef<HTMLElement>(null);
   const pin = useRef<HTMLDivElement>(null);
+  const hero = useRef<HTMLDivElement>(null);
   const back = useRef<HTMLCanvasElement>(null);
   const land = useRef<HTMLCanvasElement>(null);
   const front = useRef<HTMLCanvasElement>(null);
@@ -219,34 +228,48 @@ function useGlobeStage() {
     const section = stage.current;
     const box = pin.current;
     if (!section || !box || !back.current || !land.current || !front.current) return;
+    const cards = [...section.querySelectorAll<HTMLElement>("[data-stamp-card]")];
     let globe: RouteGlobe;
     try {
       globe = new RouteGlobe(back.current, land.current, front.current, SAMPLE);
     } catch {
+      // No globe and no loop to press the stamps: show them where they lie.
+      cards.forEach((el) => el.setAttribute("data-stamped", ""));
       return;
     }
+    globe.loadLand();
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-    let wide = true;
+    // The same test as the stylesheet's lg breakpoint, so the camera and the layout always agree.
+    const wideQuery = window.matchMedia?.("(min-width: 1024px)");
+    let wide = wideQuery?.matches ?? true;
+    const onWide = (e: MediaQueryListEvent) => (wide = e.matches);
+    wideQuery?.addEventListener("change", onWide);
+    // One svh in pixels (the pinned box is 100svh tall), and the opening block's real height, which grows past
+    // 100svh when the pitch and the sign-in card don't fit on a short screen.
+    let svh = 1;
+    let heroH = 1;
     const fit = () => {
       const r = box.getBoundingClientRect();
       globe.resize(r.width, r.height);
-      wide = r.width >= 1024;
+      svh = Math.max(1, r.height / 100);
+      heroH = Math.max(1, hero.current?.offsetHeight ?? r.height);
     };
     fit();
     const sizes = new ResizeObserver(fit);
     sizes.observe(box);
+    if (hero.current) sizes.observe(hero.current);
     let onScreen = true;
     const seen = new IntersectionObserver(([e]) => (onScreen = e?.isIntersecting ?? true));
     seen.observe(section);
-    // Stamps wait to be pressed only when there is a script here to press them.
-    const cards = [...section.querySelectorAll<HTMLElement>("[data-stamp-card]")];
-    section.setAttribute("data-armed", "");
 
     let cam: Scene | null = null;
     let last = performance.now();
     // Degrees the finished globe has turned by itself; it turns only once the camera has pulled back.
     let spin = 0;
     let shownLeg = -2;
+    // What the last drawn frame was drawn from, to skip frames that would come out the same.
+    let drawnFrom = { p: Number.NaN, revision: -1, wide };
+    let tick = 0;
     const written = { leg: "", coord: "", km: "", stops: "", bars: -1, hud: -1, dim: -1, stamped: -1 };
     let raf = 0;
     const frame = (now: number) => {
@@ -254,8 +277,14 @@ function useGlobeStage() {
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
       if (!onScreen || document.hidden) return;
-      const rect = section.getBoundingClientRect();
-      const p = clamp(-rect.top / Math.max(1, rect.height - window.innerHeight));
+      // Every measurement first, before anything is written, so the browser lays the page out once a frame.
+      const scrolled = -section.getBoundingClientRect().top;
+      const line = window.innerHeight * 0.66;
+      const cardTops = cards.map((el) => el.getBoundingClientRect().top);
+
+      // Progress in the beats' own unit: the opening block counts as 100svh however tall it really is.
+      const inSvh = scrolled < heroH ? (Math.max(0, scrolled) / heroH) * SVH.hero : SVH.hero + (scrolled - heroH) / svh;
+      const p = clamp(inSvh / (TOTAL_SVH - 100));
       const time = reduced ? 0 : now / 1000;
       if (!reduced) spin = (spin + dt * 7 * easeInOutCubic(range(p, ...BEATS.pull))) % 360;
       const target = scene(p, time, wide, spin);
@@ -272,6 +301,13 @@ function useGlobeStage() {
           hud: lerp(prev.hud, target.hud, k),
         };
       }
+      // Nothing moved: with reduced motion the frame would be the same as the last, so skip it; otherwise only the
+      // slow ambient motion is left, which needs half the frames.
+      const same = p === drawnFrom.p && globe.revision === drawnFrom.revision && wide === drawnFrom.wide;
+      const settled =
+        Math.abs(lonDelta(cam.lon, target.lon)) < 0.05 && Math.abs(cam.lat - target.lat) < 0.05 && Math.abs(cam.radius - target.radius) < 0.001 && Math.abs(cam.drawn - target.drawn) < 0.001;
+      if (same && (reduced || (settled && tick++ % 2))) return;
+      drawnFrom = { p, revision: globe.revision, wide };
       globe.draw({ ...cam, ghost: 1, time });
 
       // The readouts, written only when they change.
@@ -301,8 +337,7 @@ function useGlobeStage() {
       if (written.dim !== dimA) box.style.setProperty("--globe-dim", String((written.dim = dimA)));
       // A card's stamps land, one after another, once its top is two thirds of the way up the screen, and lift
       // again when it goes back down.
-      const line = window.innerHeight * 0.66;
-      const stamped = cards.filter((el) => el.getBoundingClientRect().top < line).length;
+      const stamped = cardTops.filter((top) => top < line).length;
       if (written.stamped !== stamped) {
         written.stamped = stamped;
         cards.forEach((el, k) => el.toggleAttribute("data-stamped", k < stamped));
@@ -316,15 +351,15 @@ function useGlobeStage() {
     raf = requestAnimationFrame(frame);
     return () => {
       cancelAnimationFrame(raf);
-      section.removeAttribute("data-armed");
+      wideQuery?.removeEventListener("change", onWide);
       sizes.disconnect();
       seen.disconnect();
+      globe.dispose();
     };
   }, []);
 
-  return { stage, pin, back, land, front, hud, legText, coordText, kmText, stopsText, bars, leg };
+  return { stage, pin, hero, back, land, front, hud, legText, coordText, kmText, stopsText, bars, leg };
 }
-
 
 /** The pass's tab: a short orange bar before a label. */
 function Tab() {
@@ -344,7 +379,12 @@ export function Welcome({ children }: { children: ReactNode }) {
   const left = "mx-auto w-full max-w-6xl px-4 sm:px-6";
   return (
     <main className="pb-16">
-      <section ref={g.stage} className="relative bg-[#18223f] text-[#b4bdd4]" aria-label="Trippr">
+      {/* The stamps wait above the page from the first paint (see the stylesheet); without a script they are simply
+          there. */}
+      <section ref={g.stage} className="relative bg-[#18223f] text-[#b4bdd4]" aria-label="Trippr" data-armed="">
+        <noscript>
+          <style>{"[data-armed] [data-stamp-card] .stamp-ink { opacity: 0.92 !important; transform: none !important; }"}</style>
+        </noscript>
         <p className="sr-only">A globe turns as you scroll and draws a sample trip round the world from Tokyo to Mexico City, one flight at a time.</p>
         {/* The pinned stage: everything the scroll moves. Decorative; what it says is in the copy that scrolls over it. */}
         <div
@@ -395,7 +435,7 @@ export function Welcome({ children }: { children: ReactNode }) {
 
         {/* The copy, scrolling over the pinned globe. */}
         <div className="relative" style={{ marginTop: "-100svh" }}>
-          <div className={`${left} flex flex-col justify-center pb-10 pt-8 lg:pt-4`} style={{ minHeight: `${SVH.hero}svh` }}>
+          <div ref={g.hero} className={`${left} flex flex-col justify-center pb-10 pt-8 lg:pt-4`} style={{ minHeight: `${SVH.hero}svh` }}>
             <div className="rise max-w-xl space-y-5">
               <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#b4bdd4]">
                 <Tab />
@@ -427,7 +467,7 @@ export function Welcome({ children }: { children: ReactNode }) {
 
           <div style={{ height: `${SVH.dive}svh` }} />
 
-          <div aria-labelledby="welcome-features">
+          <section aria-labelledby="welcome-features">
             <h2 id="welcome-features" className="sr-only">
               What Trippr does
             </h2>
@@ -439,7 +479,7 @@ export function Welcome({ children }: { children: ReactNode }) {
               const b = SAMPLE[lastLeg]!;
               // The countries this card's legs land in; the first card also has Japan's exit stamp.
               const codes = SAMPLE.slice(i === 0 ? 0 : first, lastLeg + 1).map((s) => s.code);
-              const layout = STAMP_LAYOUT[codes.length] ?? [];
+              const layout = stampSpots(codes.length);
               return (
                 <div key={f.title} className={`${left} flex items-end pb-[8svh] lg:items-center lg:pb-0`} style={{ height: `${SVH.chapter}svh` }}>
                   <article
@@ -491,7 +531,7 @@ export function Welcome({ children }: { children: ReactNode }) {
                 </div>
               );
             })}
-          </div>
+          </section>
 
           <div className={`${left} flex flex-col justify-end pb-[16svh] lg:pb-[26svh]`} style={{ height: `${SVH.final}svh` }}>
             <div className="max-w-lg">
