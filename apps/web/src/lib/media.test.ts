@@ -23,9 +23,13 @@ describe("swiping up and down through a card's photos and clips", () => {
   it("follows the finger between items and resists past the ends", () => {
     expect(dragMedia(1, 3, -100)).toBe(-100);
     expect(dragMedia(1, 3, 100)).toBe(100);
-    expect(dragMedia(0, 3, 100)).toBe(25);
-    expect(dragMedia(2, 3, -100)).toBe(-25);
+    // Past the first or last photo it gives, but less than the finger, and less again the further it goes.
+    expect(dragMedia(0, 3, 100)).toBeGreaterThan(0);
+    expect(dragMedia(0, 3, 100)).toBeLessThan(100);
+    expect(dragMedia(0, 3, 300) - dragMedia(0, 3, 200)).toBeLessThan(dragMedia(0, 3, 100));
+    expect(dragMedia(2, 3, -100)).toBe(-dragMedia(0, 3, 100));
     expect(dragMedia(0, 3, -100)).toBe(-100);
-    expect(dragMedia(0, 1, -100)).toBe(-25);
+    expect(dragMedia(0, 1, -100)).toBeLessThan(0);
+    expect(dragMedia(0, 1, -100)).toBeGreaterThan(-100);
   });
 });

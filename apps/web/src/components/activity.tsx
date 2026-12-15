@@ -14,9 +14,10 @@ import {
 import { useConfirm } from "./confirm";
 import { EnrichmentBlock, GenericNameSubtitle } from "./enrichment";
 import { ChatIcon, StarIcon, ThumbDownIcon, ThumbUpIcon } from "./icons";
-import { PLACE_STATUS_LABEL, PlaceEditor } from "./place-editor";
+import { PlaceEditor } from "./place-editor";
 import { PlaceLinks } from "./place-links";
-import { Button, ErrorNote, Input, Label, Select, Spinner, Tag } from "./ui";
+import { SwapIcon, usePulse } from "./motion";
+import { ActionMenu, Button, ErrorNote, Input, Label, Select, Spinner, Tag } from "./ui";
 
 function Comments({ activityId, canComment }: { activityId: string; canComment: boolean }) {
   const comments = useComments(activityId, true);
@@ -27,11 +28,14 @@ function Comments({ activityId, canComment }: { activityId: string; canComment: 
       {comments.isPending ? <Spinner label="Loading comments" /> : null}
       {comments.data?.length === 0 ? <p className="text-xs text-ink-faint">No comments yet.</p> : null}
       <ul className="space-y-1.5">
-        {comments.data?.map((c) => (
-          <li key={c.id} className="text-sm">
-            <span className="font-medium">{c.author.name}</span> <span className="text-ink-soft">{c.text}</span>
-          </li>
-        ))}
+        {comments.data?.map((c) => {
+          const pending = c.id.startsWith("pending-");
+          return (
+            <li key={c.id} className={`text-sm transition-opacity ${pending ? "pending-soft" : ""}`} aria-busy={pending || undefined}>
+              <span className="font-medium">{c.author.name}</span> <span className="text-ink-soft">{c.text}</span>
+            </li>
+          );
+        })}
       </ul>
       {canComment ? (
         <form
@@ -39,7 +43,9 @@ function Comments({ activityId, canComment }: { activityId: string; canComment: 
           onSubmit={(e) => {
             e.preventDefault();
             if (!text.trim()) return;
-            add.mutate(text.trim(), { onSuccess: () => setText("") });
+            // The comment is in the list already (see useAddComment); the box is free for the next one straight away.
+            add.mutate(text.trim());
+            setText("");
           }}
         >
           <Input
@@ -48,9 +54,9 @@ function Comments({ activityId, canComment }: { activityId: string; canComment: 
             onChange={(e) => setText(e.target.value)}
             placeholder="Short comment"
             aria-label="Add a comment"
-            className="h-9"
+            className="h-10"
           />
-          <Button size="sm" type="submit" disabled={add.isPending || !text.trim()} className="h-9">
+          <Button size="sm" type="submit" disabled={!text.trim()} className="h-10 px-3.5">
             Post
           </Button>
         </form>
@@ -78,6 +84,9 @@ export function ActivityItem({
   const remove = useDeleteActivity();
   const confirm = useConfirm();
   const [showComments, setShowComments] = useState(false);
+  const [commentsMounted, setCommentsMounted] = useState(false);
+  const upPulse = usePulse();
+  const downPulse = usePulse();
   const [editing, setEditing] = useState(false);
   const [placing, setPlacing] = useState(false);
   const status = activity.placeStatus ?? "unplaced";
@@ -132,74 +141,87 @@ export function ActivityItem({
           <PlaceLinks activity={activity} className="mt-1.5 text-xs" />
           {footer}
         </div>
-        <div className="flex shrink-0 flex-col items-center gap-0.5">
+        {/* Each vote is a full 36px square (it was the 16px icon), lit and filled when it's yours. */}
+        <div className="-mr-1 -mt-1 flex shrink-0 flex-col items-center">
           <button
             aria-label={`Vote up ${activity.title}`}
             aria-pressed={activity.myVote === 1}
             disabled={!canVote}
-            onClick={() => cast(1)}
-            className={`tap rounded p-1 ${activity.myVote === 1 ? "bg-ok/15 text-ok" : "text-ink-faint hover:text-ink"} disabled:opacity-40`}
+            onClick={() => {
+              cast(1);
+              if (activity.myVote !== 1) upPulse.pulse();
+            }}
+            className={`grid h-9 w-9 place-items-center rounded-lg transition-colors ${activity.myVote === 1 ? "bg-ok/15 text-ok" : "text-ink-faint hover:bg-paper-2 hover:text-ink"} disabled:opacity-40 ${upPulse.className}`}
           >
-            <ThumbUpIcon />
+            <SwapIcon on={activity.myVote === 1} onIcon={<ThumbUpIcon fill="currentColor" fillOpacity={0.25} />} offIcon={<ThumbUpIcon />} />
           </button>
-          <span className="font-mono text-xs font-semibold" data-testid="votes">
+          <span className="font-mono text-xs font-semibold tabular-nums" data-testid="votes">
             {activity.votes}
           </span>
           <button
             aria-label={`Vote down ${activity.title}`}
             aria-pressed={activity.myVote === -1}
             disabled={!canVote}
-            onClick={() => cast(-1)}
-            className={`tap rounded p-1 ${activity.myVote === -1 ? "bg-err/15 text-err" : "text-ink-faint hover:text-ink"} disabled:opacity-40`}
+            onClick={() => {
+              cast(-1);
+              if (activity.myVote !== -1) downPulse.pulse();
+            }}
+            className={`grid h-9 w-9 place-items-center rounded-lg transition-colors ${activity.myVote === -1 ? "bg-err/15 text-err" : "text-ink-faint hover:bg-paper-2 hover:text-ink"} disabled:opacity-40 ${downPulse.className}`}
           >
-            <ThumbDownIcon />
+            <SwapIcon on={activity.myVote === -1} onIcon={<ThumbDownIcon fill="currentColor" fillOpacity={0.25} />} offIcon={<ThumbDownIcon />} />
           </button>
         </div>
       </div>
-      <div className="mt-2 flex items-center gap-3 text-xs">
+      {/* Comments are the one thing everyone does here, so they stay in view; pinning, editing and deleting are rarer
+          and an editor's alone, so they sit together under one "More" button instead of three links in a row. */}
+      <div className="mt-1 flex items-center gap-3 text-xs">
         <button
-          onClick={() => setShowComments((s) => !s)}
-          className="tap inline-flex items-center gap-1 text-ink-soft hover:text-ink"
+          onClick={() => {
+            setShowComments((s) => !s);
+            setCommentsMounted(true);
+          }}
+          className="-ml-1.5 inline-flex h-8 items-center gap-1.5 rounded-lg px-1.5 text-ink-soft hover:bg-paper-2 hover:text-ink"
           aria-expanded={showComments}
         >
           <ChatIcon className="h-3.5 w-3.5" />
           {activity.commentCount} comment{activity.commentCount === 1 ? "" : "s"}
         </button>
         {canEdit ? (
-          <>
-            <button
-              onClick={() => setPlacing((p) => !p)}
-              className="ml-auto text-sky hover:underline"
-              aria-expanded={placing}
-              aria-label={`Pin ${activity.title} on the map`}
-              title={PLACE_STATUS_LABEL[status]}
-            >
-              {activity.lat != null ? "Pin" : "Find on map"}
-            </button>
-            <button onClick={() => setEditing(true)} className="text-sky hover:underline" aria-label={`Edit ${activity.title}`}>
-              Edit
-            </button>
-            <button
-              onClick={async () => {
-                const yes = await confirm({
-                  title: `Delete "${activity.title}"?`,
-                  body: "It leaves the library and every route that planned it, with its votes and comments. This can't be undone.",
-                  confirmLabel: "Delete",
+          <div className="ml-auto">
+            <ActionMenu
+              label={`More for ${activity.title}`}
+              actions={[
+                { label: activity.lat != null ? "Move the pin on the map" : "Find it on the map", onSelect: () => setPlacing((p) => !p) },
+                { label: "Edit", onSelect: () => setEditing(true) },
+                {
+                  label: "Delete",
                   danger: true,
-                });
-                if (yes) remove.mutate(activity.id);
-              }}
-              disabled={remove.isPending}
-              className="text-err hover:underline disabled:opacity-50"
-              aria-label={`Delete ${activity.title}`}
-            >
-              Delete
-            </button>
-          </>
+                  disabled: remove.isPending,
+                  onSelect: async () => {
+                    const yes = await confirm({
+                      title: `Delete "${activity.title}"?`,
+                      body: "It leaves the library and every route that planned it, with its votes and comments. This can't be undone.",
+                      confirmLabel: "Delete",
+                      danger: true,
+                    });
+                    if (yes) remove.mutate(activity.id);
+                  },
+                },
+              ]}
+            />
+          </div>
         ) : null}
       </div>
       {placing && canEdit ? <PlaceEditor activity={activity} onClose={() => setPlacing(false)} /> : null}
-      {showComments ? <Comments activityId={activity.id} canComment={canVote} /> : null}
+      {/* The comments open out of this card (and fold back into it) rather than appearing under it. Loaded on the
+          first open, then kept, so closing can animate too. */}
+      {commentsMounted ? (
+        <div className="expand" data-open={showComments || undefined} inert={!showComments}>
+          <div>
+            <Comments activityId={activity.id} canComment={canVote} />
+          </div>
+        </div>
+      ) : null}
     </li>
   );
 }

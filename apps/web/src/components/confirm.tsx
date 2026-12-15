@@ -76,8 +76,8 @@ function ConfirmDialog({ ask, onAnswer }: { ask: Ask; onAnswer: (yes: boolean) =
       aria-describedby={ask.body ? "confirm-body" : undefined}
       data-testid="confirm"
     >
-      <div className="absolute inset-0 bg-board/50" aria-hidden onClick={() => onAnswer(false)} />
-      <div className="relative w-full max-w-md space-y-3 rounded-2xl border border-line bg-card p-5 shadow-2xl">
+      <div className="stage-backdrop absolute inset-0 bg-board/50" aria-hidden onClick={() => onAnswer(false)} />
+      <div className="stage-dialog relative w-full max-w-md space-y-3 rounded-2xl border border-line bg-card p-5 shadow-2xl">
         <h2 id="confirm-title" className="text-base font-semibold">
           {ask.title}
         </h2>
@@ -86,11 +86,12 @@ function ConfirmDialog({ ask, onAnswer }: { ask: Ask; onAnswer: (yes: boolean) =
             {ask.body}
           </div>
         ) : null}
-        <div className="flex flex-wrap justify-end gap-2 pt-1">
-          <Button ref={cancel} variant="ghost" onClick={() => onAnswer(false)}>
+        {/* On a phone the two answers split the bottom row edge to edge: big targets where the thumb already is. */}
+        <div className="grid grid-cols-2 gap-2 pt-1 sm:flex sm:justify-end">
+          <Button ref={cancel} variant="ghost" className="h-11 sm:h-10" onClick={() => onAnswer(false)}>
             Cancel
           </Button>
-          <Button ref={go} variant={ask.danger ? "danger" : "primary"} onClick={() => onAnswer(true)} data-testid="confirm-yes">
+          <Button ref={go} variant={ask.danger ? "danger" : "primary"} className="h-11 sm:h-10" onClick={() => onAnswer(true)} data-testid="confirm-yes">
             {ask.confirmLabel}
           </Button>
         </div>

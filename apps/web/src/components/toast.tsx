@@ -37,13 +37,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             key={t.id}
             role={t.tone === "error" ? "alert" : "status"}
             data-testid="toast"
-            className={`pointer-events-auto flex max-w-md items-start gap-2 rounded-lg py-2.5 pl-4 pr-2 text-sm shadow-lg ${
+            className={`stage-dialog pointer-events-auto flex max-w-md items-start gap-2 rounded-lg py-2.5 pl-4 pr-2 text-sm shadow-lg ${
               t.tone === "error" ? "bg-err text-on-err" : t.tone === "ok" ? "bg-ok text-on-ok" : "bg-board text-amber-soft"
             }`}
           >
             <span className="min-w-0 flex-1">{t.text}</span>
             {/* It can be put away at once, by mouse or keyboard, instead of sitting over the page until its time is up. */}
-            <button type="button" onClick={() => remove(t.id)} aria-label="Dismiss this message" className="-my-1 shrink-0 rounded p-1.5 opacity-80 hover:opacity-100">
+            <button type="button" onClick={() => remove(t.id)} aria-label="Dismiss this message" className="tap -my-1.5 grid h-8 w-8 shrink-0 place-items-center rounded-md opacity-80 hover:opacity-100">
               <XIcon className="h-3.5 w-3.5" />
             </button>
           </div>

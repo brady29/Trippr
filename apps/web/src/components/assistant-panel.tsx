@@ -391,11 +391,11 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label="Ask about this trip">
-      <button className="absolute inset-0 hidden bg-board/40 sm:block" aria-label="Close the assistant" onClick={onClose} />
+      <button className="stage-backdrop absolute inset-0 hidden bg-board/40 sm:block" aria-label="Close the assistant" onClick={onClose} />
       <div
         ref={panel}
         tabIndex={-1}
-        className="relative flex h-[100dvh] w-full flex-col bg-paper shadow-2xl focus:outline-none sm:max-w-md"
+        className="stage-drawer relative flex h-[100dvh] w-full flex-col bg-paper shadow-2xl focus:outline-none sm:max-w-md"
         data-testid="assistant-panel"
       >
         <div className="bg-board px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] text-amber-soft">
@@ -414,7 +414,7 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
                   Clear
                 </button>
               ) : null}
-              <button onClick={onClose} className="rounded p-1.5 hover:bg-board-3" aria-label="Close">
+              <button onClick={onClose} className="-m-1.5 grid h-11 w-11 shrink-0 place-items-center rounded-lg hover:bg-board-3" aria-label="Close">
                 <XIcon />
               </button>
             </div>

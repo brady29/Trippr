@@ -224,7 +224,7 @@ export function ActionMenu({
           aria-haspopup="menu"
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
-          className="grid h-8 w-8 place-items-center rounded-lg text-ink-soft hover:bg-paper-2 hover:text-ink"
+          className="tap grid h-9 w-9 place-items-center rounded-lg text-ink-soft hover:bg-paper-2 hover:text-ink"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
             <circle cx="5" cy="12" r="1.8" />
@@ -234,7 +234,7 @@ export function ActionMenu({
         </button>
       )}
       {open ? (
-        <div role="menu" aria-label={label} className="absolute right-0 top-full z-30 mt-1 w-48 rounded-xl border border-line bg-card p-1 shadow-xl">
+        <div role="menu" aria-label={label} className="grow-in absolute right-0 top-full z-30 mt-1 w-48 rounded-xl border border-line bg-card p-1 shadow-xl">
           {actions.map((a) => (
             <button
               key={a.label}
@@ -244,7 +244,7 @@ export function ActionMenu({
                 setOpen(false);
                 a.onSelect();
               }}
-              className={`block w-full rounded-lg px-3 py-2 text-left text-sm disabled:opacity-50 ${a.danger ? "text-err hover:bg-err/10 focus-visible:bg-err/10" : "hover:bg-paper-2 focus-visible:bg-paper-2"}`}
+              className={`block w-full rounded-lg px-3 py-2.5 text-left text-sm disabled:opacity-50 sm:py-2 ${a.danger ? "text-err hover:bg-err/10 focus-visible:bg-err/10" : "hover:bg-paper-2 focus-visible:bg-paper-2"}`}
             >
               {a.label}
             </button>

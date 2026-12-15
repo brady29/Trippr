@@ -14,6 +14,7 @@ import { MapsLink } from "./maps-link";
 import { StayCard } from "./stay-card";
 import { STATUS_LABEL, STATUS_STYLE } from "./stay-summary";
 import { Button, ErrorNote, Input, Label, Select, Spinner, Tag } from "./ui";
+import { useSwipeToClose } from "./motion";
 
 /**
  * The dates a hotel was booked for. They become fixed dates the route builder
@@ -247,6 +248,7 @@ export function HotelDrawer({
   const travellers = useQueryClient().getQueryData<RouteView>(keys.route(routeId))?.trip.travellers ?? 1;
 
   useDialogFocus(panel, onClose);
+  useSwipeToClose(panel, onClose);
 
   const setStay = (h: Hotel, status: StayStatus) => write.mutate({ kind: "setStay", stopId: stop.id, hotelId: h.id, status });
   const [booking, setBooking] = useState<string | null>(null);
@@ -254,8 +256,8 @@ export function HotelDrawer({
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label={`Where to stay in ${stop.city.name}`}>
-      <button className="absolute inset-0 bg-board/40" aria-label="Close where to stay" onClick={onClose} />
-      <div ref={panel} tabIndex={-1} className="relative flex h-full w-full max-w-md flex-col bg-paper shadow-2xl focus:outline-none">
+      <button className="stage-backdrop absolute inset-0 bg-board/40" aria-label="Close where to stay" onClick={onClose} />
+      <div ref={panel} tabIndex={-1} className="stage-drawer relative flex h-full w-full max-w-md flex-col bg-paper shadow-2xl focus:outline-none">
         <div className="bg-board px-4 py-4 text-amber-soft">
           <div className="flex items-start justify-between gap-3">
             <div>
@@ -267,7 +269,7 @@ export function HotelDrawer({
                 {dayDate(stop.arrive)} → {dayDate(stop.depart)} · {stop.nights} night{stop.nights === 1 ? "" : "s"}
               </div>
             </div>
-            <button onClick={onClose} className="rounded p-1.5 hover:bg-board-3" aria-label="Close">
+            <button onClick={onClose} className="-m-1.5 grid h-11 w-11 shrink-0 place-items-center rounded-lg hover:bg-board-3" aria-label="Close">
               <XIcon />
             </button>
           </div>

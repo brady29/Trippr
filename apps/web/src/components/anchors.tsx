@@ -263,8 +263,8 @@ export function GuardDialog({ guard, onCancel }: { guard: Guard; onCancel: () =>
   return (
     <div ref={box} className="fixed inset-0 z-50 grid place-items-center p-4" role="alertdialog" aria-modal="true" aria-labelledby="guard-title" aria-describedby="guard-body">
       {/* Clicking outside cancels; keyboard and screen reader users have the Cancel button and Escape. */}
-      <div className="absolute inset-0 bg-board/50" aria-hidden onClick={onCancel} />
-      <div className="relative w-full max-w-md space-y-3 rounded-2xl border border-line bg-card p-5 shadow-2xl">
+      <div className="stage-backdrop absolute inset-0 bg-board/50" aria-hidden onClick={onCancel} />
+      <div className="stage-dialog relative w-full max-w-md space-y-3 rounded-2xl border border-line bg-card p-5 shadow-2xl">
         <h2 id="guard-title" className="text-base font-semibold">
           {guard.title}
         </h2>
