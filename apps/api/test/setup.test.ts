@@ -1,6 +1,6 @@
 import type { Part } from "@google/genai";
-import type { RouteView, TripDetail, TripSetupResult, TripSetupStatus } from "@trippr/contracts";
-import { addDays } from "@trippr/rules";
+import type { RouteView, TripDetail, TripSetupResult, TripSetupStatus } from "@gadaboo/contracts";
+import { addDays } from "@gadaboo/rules";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { matchPlace, type PlannerModel, type PlannerRequest, type PlannerTurn } from "../src/services/setup/gemini-planner";
 import { signIn, startHarness, type Harness } from "./harness";
@@ -92,7 +92,7 @@ describe("trip setup with the Gemini planner", () => {
     expect(status.answers).toMatchObject({ pace: "balanced", interests: ["food", "culture"], mustDos: [{ cityCode: "UKY" }] });
   });
 
-  it("runs the agent: its tool calls are answered from Trippr's data, then the plan is written to the trip", async () => {
+  it("runs the agent: its tool calls are answered from Gadaboo's data, then the plan is written to the trip", async () => {
     fake.play([
       () => ({
         finishReason: "STOP",

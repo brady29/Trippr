@@ -13,7 +13,7 @@ Small, checked-in inputs for the offline tests. Nothing here is downloaded at te
 ## How the rows were chosen
 
 `make_fixtures.py` takes, for each city, up to 7 places per Overture top-level category, up to 2 places
-for each of about 30 categories that matter to Trippr (temples, shrines, museums, parks, onsen, viewpoints
+for each of about 30 categories that matter to Gadaboo (temples, shrines, museums, parks, onsen, viewpoints
 and so on), a few places with English name rules, permanently closed places, and the 3 places nearest the
 south-west corner of the bounding box (outside the 25 km circle). The choice is deterministic (ordered by a
 hash of the id).

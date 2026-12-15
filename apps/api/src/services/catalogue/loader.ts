@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import type { ActivitySource, BundleEnrichment, BundlePlace } from "@trippr/contracts";
-import { isCatalogueId, planAdoptions } from "@trippr/rules";
+import type { ActivitySource, BundleEnrichment, BundlePlace } from "@gadaboo/contracts";
+import { isCatalogueId, planAdoptions } from "@gadaboo/rules";
 import { nowIso } from "../../ids";
 import type { Repositories } from "../../repositories";
 import type { ExistingActivity, PlaceRow, SourceLink } from "../../repositories/catalogue";

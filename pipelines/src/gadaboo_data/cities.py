@@ -1,4 +1,4 @@
-"""Trippr cities from the seed, each with a radius and a bounding box."""
+"""Gadaboo cities from the seed, each with a radius and a bounding box."""
 
 from __future__ import annotations
 

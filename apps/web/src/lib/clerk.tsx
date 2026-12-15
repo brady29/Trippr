@@ -11,7 +11,7 @@ export function MaybeClerkProvider({ children }: { children: ReactNode }) {
   return <ClerkProvider publishableKey={CLERK_KEY}>{children}</ClerkProvider>;
 }
 
-/** Reports Clerk's session to the Trippr auth provider. Rendered only when Clerk is configured. */
+/** Reports Clerk's session to the Gadaboo auth provider. Rendered only when Clerk is configured. */
 export function ClerkBridge() {
   const { setClerkState } = useAuth();
   const { isLoaded, isSignedIn, getToken } = useClerkAuth();

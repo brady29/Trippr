@@ -1,4 +1,4 @@
-import type { LibraryActivity } from "@trippr/contracts";
+import type { LibraryActivity } from "@gadaboo/contracts";
 import { ACTIVITY_TAGS, primaryTag, type ActivityTag } from "./graph-palette";
 
 /**

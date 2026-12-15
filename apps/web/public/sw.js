@@ -1,5 +1,5 @@
 /*
- * Trippr's service worker: keeps the app itself working without a connection.
+ * Gadaboo's service worker: keeps the app itself working without a connection.
  *
  *  - Built files (/_next/static, fonts, icons) never change once published:
  *    served from the cache first.
@@ -15,7 +15,7 @@ const STATIC = "trippr-static-v3";
 const PAGES = "trippr-pages-v1";
 const PAGE_TIMEOUT_MS = 4000;
 
-const OFFLINE_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline · Trippr</title>
+const OFFLINE_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline · Gadaboo</title>
 <style>body{font-family:system-ui,sans-serif;background:#f4f4f2;color:#1f2b4d;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;text-align:center}h1{color:#1f2b4d}a{color:#1f5fbf}</style></head>
 <body><main><h1>You're offline</h1><p>This page isn't saved on this device yet. Pages you've opened before, and trips you saved for offline, still work.</p><p><a href="/">Back to my trips</a></p></main></body></html>`;
 

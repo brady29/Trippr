@@ -75,7 +75,7 @@ Nothing is broken without these, but the new jobs only run once they exist. Comm
    Secret Manager and a verified sender (`REMINDERS_FROM_EMAIL`); without them only Telegram is used.
 3. **Optional:** `LIVE_BUS=redis` and `API_MAX_INSTANCES` if you want more than one API instance;
    `API_MIN_INSTANCES=1` for no cold starts (costs a little).
-4. **Before the trip:** on each phone, add Trippr to the home screen and press "Save for offline" on the trip.
+4. **Before the trip:** on each phone, add Gadaboo to the home screen and press "Save for offline" on the trip.
 
 `deploy.yml` updates both jobs' images on every deploy once they exist. The web app deploys through Vercel as before.
 
@@ -125,7 +125,7 @@ a photo to the Telegram bot, and Claude reads it into a shared expense in its ow
 split equally between everyone, with a note saying where to change it. Photos are passed to Claude as images (up to
 three per email, 4 MB each; the largest Telegram size under 5 MB). In a Telegram group the bot can't tell which
 member sent a photo, so the expense waits in the Inbox for whoever paid to accept it; in a direct chat it's recorded
-straight away. A currency Trippr doesn't list waits for a person too. Tested with the fake reader and a fake
+straight away. A currency Gadaboo doesn't list waits for a person too. Tested with the fake reader and a fake
 Telegram (the real Claude call is the existing reader with a new section in its instructions; `pnpm eval:inbox`
 hasn't been rerun with receipts).
 

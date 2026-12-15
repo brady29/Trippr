@@ -1,4 +1,4 @@
-import type { SearchHit, SearchNotice, SearchParams, SearchResponse } from "@trippr/contracts";
+import type { SearchHit, SearchNotice, SearchParams, SearchResponse } from "@gadaboo/contracts";
 import type { FastifyBaseLogger } from "fastify";
 import type { Config } from "../../config";
 import type { Repositories } from "../../repositories";

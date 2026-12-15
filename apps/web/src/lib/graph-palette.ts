@@ -5,7 +5,7 @@
  * for light paper (#F1F2F4) and for the dark globe (#1B1C1F). The same
  * values exist as CSS tokens (--node-*, --tag-*) in globals.css.
  */
-import type { GraphNodeType } from "@trippr/contracts";
+import type { GraphNodeType } from "@gadaboo/contracts";
 
 export type Surface = "paper" | "globe";
 

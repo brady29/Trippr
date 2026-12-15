@@ -58,10 +58,10 @@ def rss_mb() -> tuple[float, float]:
 def run_one(args: argparse.Namespace) -> dict:
     import numpy as np
 
-    from trippr_data.embed.embedders import make_embedder
-    from trippr_data.embed.evaluate import evaluate, load_queries
-    from trippr_data.embed.inputs import read_places
-    from trippr_data.embed.text import build_texts
+    from gadaboo_data.embed.embedders import make_embedder
+    from gadaboo_data.embed.evaluate import evaluate, load_queries
+    from gadaboo_data.embed.inputs import read_places
+    from gadaboo_data.embed.text import build_texts
 
     corpus = args.corpus or str(HERE / "places.csv")
     places = read_places(corpus)

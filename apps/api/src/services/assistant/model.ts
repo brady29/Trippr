@@ -1,5 +1,5 @@
 import { ApiError, FunctionCallingConfigMode, ThinkingLevel, type Content, type FunctionDeclaration, type GenerateContentConfig, type GroundingMetadata, type Part } from "@google/genai";
-import type { AssistantCitation } from "@trippr/contracts";
+import type { AssistantCitation } from "@gadaboo/contracts";
 import { BUILT_IN_WITH_FUNCTIONS, THINKING_LEVEL, createDowngrades, joinParts, type Gemini } from "../gemini/client";
 
 /** What the model streams while it answers one request. */

@@ -1,6 +1,6 @@
 "use client";
 
-import type { BookingLink } from "@trippr/rules";
+import type { BookingLink } from "@gadaboo/rules";
 
 function ExternalIcon() {
   return (

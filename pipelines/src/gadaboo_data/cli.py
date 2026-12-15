@@ -1,4 +1,4 @@
-"""Command line: python -m trippr_data <extract|stage|match|sample-er|eval-er|check|report|curate|bundle|enrich|eval-enrich|upload|run> [options]."""
+"""Command line: python -m gadaboo_data <extract|stage|match|sample-er|eval-er|check|report|curate|bundle|enrich|eval-enrich|upload|run> [options]."""
 
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ from .stage import stage
 from .stay.runner import add_commands as stay_commands
 from .storage import upload
 
-log = logging.getLogger("trippr_data")
+log = logging.getLogger("gadaboo_data")
 
 ER_LABELS = PIPELINE_ROOT / "eval" / "er_pairs.csv"
 
@@ -178,8 +178,8 @@ def cmd_run(args: argparse.Namespace, registry: Registry, out: Path) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="trippr_data", description=__doc__)
-    parser.add_argument("--out", type=Path, help="output root (default pipelines/out or $TRIPPR_DATA_OUT)")
+    parser = argparse.ArgumentParser(prog="gadaboo_data", description=__doc__)
+    parser.add_argument("--out", type=Path, help="output root (default pipelines/out or $GADABOO_DATA_OUT)")
     parser.add_argument("-v", "--verbose", action="store_true")
     sub = parser.add_subparsers(dest="command", required=True)
 

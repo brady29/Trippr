@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from trippr_data.checks import (
+from gadaboo_data.checks import (
     CheckContext,
     check,
     check_coordinates,
@@ -13,10 +13,10 @@ from trippr_data.checks import (
     check_schema,
     open_staged,
 )
-from trippr_data.cities import load_cities, load_countries
-from trippr_data.duck import run
-from trippr_data.layout import staged_file
-from trippr_data.taxonomy import load_taxonomy
+from gadaboo_data.cities import load_cities, load_countries
+from gadaboo_data.duck import run
+from gadaboo_data.layout import staged_file
+from gadaboo_data.taxonomy import load_taxonomy
 
 from .conftest import FIXTURE_DATE
 
@@ -112,7 +112,7 @@ def test_row_counts_large_drop_fails(con, cctx):
 
 
 def test_row_counts_small_swings_only_warn(con, cctx, monkeypatch):
-    monkeypatch.setattr("trippr_data.checks.ROW_COUNT_MIN_ROWS", 10_000)  # every fixture count is "small"
+    monkeypatch.setattr("gadaboo_data.checks.ROW_COUNT_MIN_ROWS", 10_000)  # every fixture count is "small"
     cctx.baseline = baseline_from(con, 2.0)
     result = statuses(check_row_counts(con, cctx))
     assert result["row_counts.vs_previous"] == "pass"

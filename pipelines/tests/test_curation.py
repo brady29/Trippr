@@ -9,7 +9,7 @@ from pathlib import Path
 import duckdb
 import pytest
 
-from trippr_data.curation import (
+from gadaboo_data.curation import (
     Candidate,
     allocate_budgets,
     city_weight,
@@ -18,11 +18,11 @@ from trippr_data.curation import (
     nights_by_city,
     select_city,
 )
-from trippr_data.duck import connect, run
-from trippr_data.layout import curated_file, golden_file
-from trippr_data.match import match
-from trippr_data.settings import SEED_DIR
-from trippr_data.taxonomy import load_taxonomy
+from gadaboo_data.duck import connect, run
+from gadaboo_data.layout import curated_file, golden_file
+from gadaboo_data.match import match
+from gadaboo_data.settings import SEED_DIR
+from gadaboo_data.taxonomy import load_taxonomy
 
 from .conftest import FIXTURE_DATE
 
@@ -354,8 +354,8 @@ def test_golden_input_must_match_the_schema(tmp_path):
 
 def test_a_chain_is_found_through_the_records_behind_a_golden_place(tmp_path):
     """The match output has no brand; a member's staged record carries Overture's brand Wikidata id."""
-    from trippr_data.golden import from_matched
-    from trippr_data.layout import staged_file
+    from gadaboo_data.golden import from_matched
+    from gadaboo_data.layout import staged_file
 
     out = tmp_path / "out"
     base = {"city_code": "TYO", "lat": 35.68, "lon": 139.76}

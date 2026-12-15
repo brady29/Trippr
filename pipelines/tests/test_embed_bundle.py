@@ -7,9 +7,9 @@ from pathlib import Path
 import duckdb
 import pytest
 
-from trippr_data.cli import main
-from trippr_data.embed.run import embeddings_dir
-from trippr_data.layout import read_json
+from gadaboo_data.cli import main
+from gadaboo_data.embed.run import embeddings_dir
+from gadaboo_data.layout import read_json
 
 
 def write_bundle(root: Path, date: str, rows: int) -> None:

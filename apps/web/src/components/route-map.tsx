@@ -1,6 +1,6 @@
 "use client";
 
-import type { StopView } from "@trippr/contracts";
+import type { StopView } from "@gadaboo/contracts";
 import type maplibregl from "maplibre-gl";
 import type { GeoJSONSource } from "maplibre-gl";
 import { useEffect, useRef, useState } from "react";

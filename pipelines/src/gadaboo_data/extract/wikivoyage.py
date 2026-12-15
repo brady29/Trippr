@@ -6,9 +6,9 @@ Steps:
 2. Stream the XML and pull the listing templates out of each article: {{see}}, {{do}}, {{eat}},
    {{drink}}, {{sleep}}, {{buy}} and {{listing|type=...}} with name, alt, url, address, lat, long,
    phone, hours, wikidata, wikipedia, lastedit and content.
-3. Assign each listing to a Trippr city by its coordinates (inside the city's bounding box here; staging
+3. Assign each listing to a Gadaboo city by its coordinates (inside the city's bounding box here; staging
    keeps it only inside the circle). Listings with no coordinates inside an article whose title is a
-   Trippr city (or one of its districts, "Tokyo/Shibuya") are kept in that city's file with NULL
+   Gadaboo city (or one of its districts, "Tokyo/Shibuya") are kept in that city's file with NULL
    coordinates and counted; staging cannot place them, so it drops and reports them.
 
 The `content` text is CC BY-SA 4.0 (the licence of Wikivoyage); it stays in its own column and is

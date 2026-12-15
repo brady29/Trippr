@@ -6,7 +6,7 @@ from pathlib import Path
 import duckdb
 import pytest
 
-from trippr_data.enrich.inputs import (
+from gadaboo_data.enrich.inputs import (
     EnrichInput,
     clean_description,
     default_input,

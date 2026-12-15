@@ -1,9 +1,9 @@
-import type { RouteView } from "@trippr/contracts";
+import type { RouteView } from "@gadaboo/contracts";
 import { expect, test } from "@playwright/test";
 import { E2E_API_URL } from "../playwright.config";
 
 /**
- * What the group said yes to in Trippr Taste is suggested on the stop: one tap plans it. Nothing is planned by
+ * What the group said yes to in Gadaboo Taste is suggested on the stop: one tap plans it. Nothing is planned by
  * itself. Runs on its own trip, so no other test's plans change.
  */
 test.describe.configure({ mode: "serial" });

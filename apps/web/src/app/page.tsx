@@ -1,7 +1,7 @@
 "use client";
 
-import type { TripListItem } from "@trippr/contracts";
-import { daysBetween, shortDate } from "@trippr/rules";
+import type { TripListItem } from "@gadaboo/contracts";
+import { daysBetween, shortDate } from "@gadaboo/rules";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useState } from "react";
@@ -225,7 +225,7 @@ function Trips() {
               This sample trip is read-only, so open it, swipe through the ideas and look around. When you&apos;re ready to plan your own, sign out from
               the menu at the bottom left and sign in.{" "}
               <Link href="/guide" className="font-medium text-accent-text underline-offset-2 hover:underline">
-                How Trippr works
+                How Gadaboo works
               </Link>
             </p>
           </div>
@@ -235,7 +235,7 @@ function Trips() {
             <p className="font-semibold">No trips yet</p>
             <p className="mt-1 text-sm text-ink-soft">Tell me about your first one below, or open an invite link a friend sent you.</p>
             <p className="mt-2 text-sm">
-              New to Trippr?{" "}
+              New to Gadaboo?{" "}
               <Link href="/guide" className="font-medium text-accent-text underline-offset-2 hover:underline">
                 Read the three-minute guide
               </Link>

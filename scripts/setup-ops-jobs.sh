@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # One-time production setup for the daily graph backup, the daily reminders and the VM's disk snapshots
-# (docs/operations.md). Run it in Cloud Shell with the Trippr project selected. Safe to run again: each step
+# (docs/operations.md). Run it in Cloud Shell with the Gadaboo project selected. Safe to run again: each step
 # creates what is missing and updates what exists.
 #
 # It reuses what the live API already has: the image `trippr-api` runs, its service account (which can already
-# read the trippr-* secrets) and its PUBLIC_WEB_URL. Nothing here prints or stores a secret's value.
+# read the gadaboo-* secrets) and its PUBLIC_WEB_URL. Nothing here prints or stores a secret's value.
 set -euo pipefail
 export CLOUDSDK_CORE_DISABLE_PROMPTS=1
 

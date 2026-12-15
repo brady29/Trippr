@@ -1,5 +1,5 @@
-import type { MediaItem } from "@trippr/contracts";
-import { plainCredit, rankNearbyFiles, usableCommonsFile, type CommonsFile } from "@trippr/rules";
+import type { MediaItem } from "@gadaboo/contracts";
+import { plainCredit, rankNearbyFiles, usableCommonsFile, type CommonsFile } from "@gadaboo/rules";
 
 /**
  * Wikidata and Wikimedia Commons, read through their public APIs (no key;

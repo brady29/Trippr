@@ -111,7 +111,7 @@ export function OfflineManager() {
 }
 
 /** When the trip was last saved on this device for offline use, per trip. */
-const SAVED_KEY = (tripId: string) => `trippr.offline.${tripId}`;
+const SAVED_KEY = (tripId: string) => `gadaboo.offline.${tripId}`;
 
 export function useSavedForOffline(tripId: string) {
   const [savedAt, setSavedAt] = useState<number | null>(null);

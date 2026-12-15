@@ -2,5 +2,5 @@
 export { createGeminiReader, type ExtractedItem, type ReaderContext, type ReaderMessage } from "./reader";
 export { checkLookup, createGeminiLookup, MAX_LOOKUPS_PER_MESSAGE, type LookupCity, type LookupInput } from "./lookup";
 export { findLinks, previewLinks } from "./links";
-export { classifyLink } from "@trippr/rules";
+export { classifyLink } from "@gadaboo/rules";
 export { createGemini } from "../gemini/client";

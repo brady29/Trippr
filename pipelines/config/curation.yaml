@@ -1,4 +1,4 @@
-# Curation settings (docs/data-platform-spec.md, "Ranking and curation"). Read by `trippr_data curate`.
+# Curation settings (docs/data-platform-spec.md, "Ranking and curation"). Read by `gadaboo_data curate`.
 # Changes show up in review like the taxonomy and category CSVs; per-category weights are in
 # category_weight.csv.
 

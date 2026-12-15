@@ -349,8 +349,8 @@ export const travelMatrixQuery = z.object({
 export type TravelMatrixQuery = z.input<typeof travelMatrixQuery>;
 
 export interface TravelMatrixResult {
-  places: import("@trippr/rules").PlaceFacts[];
-  links: import("@trippr/rules").MatrixLink[];
+  places: import("@gadaboo/rules").PlaceFacts[];
+  links: import("@gadaboo/rules").MatrixLink[];
 }
 
 export interface TravelOptionsResult {
@@ -359,7 +359,7 @@ export interface TravelOptionsResult {
   distanceKm: number;
   priority: "balanced" | "fastest" | "cheapest";
   travellers: number;
-  options: import("@trippr/rules").TravelOption[];
+  options: import("@gadaboo/rules").TravelOption[];
 }
 
 // --- bookings -------------------------------------------------------------

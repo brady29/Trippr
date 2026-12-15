@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from trippr_data.settings import CONFIG_DIR
-from trippr_data.taxonomy import TAGS, CategoryMap, load_category_map, load_taxonomy
+from gadaboo_data.settings import CONFIG_DIR
+from gadaboo_data.taxonomy import TAGS, CategoryMap, load_category_map, load_taxonomy
 
 
 @pytest.fixture(scope="module")

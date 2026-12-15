@@ -1,6 +1,6 @@
 "use client";
 
-import type { StayCellsResponse } from "@trippr/contracts";
+import type { StayCellsResponse } from "@gadaboo/contracts";
 import { useMemo } from "react";
 import { cadNight, cellsToFeatures, describeCell, legendRows, snapBbox, STAY_RAMP, type Bbox, type StayFeatureProps } from "@/lib/stay-cells";
 import { useStayCells } from "@/lib/stay";

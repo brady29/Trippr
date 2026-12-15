@@ -1,4 +1,4 @@
-import type { Hub, HubKind, LegMode } from "@trippr/contracts";
+import type { Hub, HubKind, LegMode } from "@gadaboo/contracts";
 
 /** Which kind of hub a leg's ends are searched among: airports for flights, stations for trains; none for road and boat. */
 export const hubKindFor = (mode: LegMode): HubKind | undefined => (mode === "flight" ? "airport" : mode === "boat" || mode === "road" ? undefined : "station");

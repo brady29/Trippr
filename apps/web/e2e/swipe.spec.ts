@@ -1,4 +1,4 @@
-import type { RouteView } from "@trippr/contracts";
+import type { RouteView } from "@gadaboo/contracts";
 import { expect, test, type Page } from "@playwright/test";
 import { E2E_API_URL, E2E_OWNER_INVITE } from "../playwright.config";
 

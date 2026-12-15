@@ -1,7 +1,7 @@
 """Stage: map each source's raw rows onto the common staged_place schema.
 
 Steps per source: read the raw city files, keep one row per source id, drop closed places, assign the
-nearest Trippr city within its radius (preferring a city in the record's own country), normalise names,
+nearest Gadaboo city within its radius (preferring a city in the record's own country), normalise names,
 map categories through the source's CSV, and write staging/<date>/<source>.parquet plus a stats file.
 """
 
@@ -269,7 +269,7 @@ def load_cities_table(
 
 
 def assign_cities_sql(source_table: str) -> str:
-    """Nearest Trippr city within its radius, preferring cities in the record's own country.
+    """Nearest Gadaboo city within its radius, preferring cities in the record's own country.
 
     Adds city_code (NULL when no city is in range) and country_ok (false when the record names a
     different country than every city in range, e.g. a Zhuhai shop inside Macau's circle).

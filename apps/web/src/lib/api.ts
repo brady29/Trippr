@@ -1,4 +1,4 @@
-import type { ApiError as ApiErrorBody, ErrorCode } from "@trippr/contracts";
+import type { ApiError as ApiErrorBody, ErrorCode } from "@gadaboo/contracts";
 
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080").replace(/\/$/, "");
 

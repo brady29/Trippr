@@ -1,4 +1,4 @@
-import type { DataLoadView, DataSourcesResponse, DataSourceView, DataStayView } from "@trippr/contracts";
+import type { DataLoadView, DataSourcesResponse, DataSourceView, DataStayView } from "@gadaboo/contracts";
 import type { GraphClient } from "../db/graph";
 import { cypher } from "./queries";
 import { num, optNum, parseJson } from "./util";

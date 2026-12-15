@@ -1,5 +1,5 @@
 source_category,category
-# Foursquare category labels (fsq_category_labels, "Level 1 > Level 2 > ...") to Trippr categories.
+# Foursquare category labels (fsq_category_labels, "Level 1 > Level 2 > ...") to Gadaboo categories.
 # A place takes the rule for the longest matching label prefix of its first category; "exclude"
 # drops it on purpose and a place with no matching rule is "unmapped" (also dropped, and reported).
 # Written from Foursquare's published taxonomy; review against a live sample once the source is

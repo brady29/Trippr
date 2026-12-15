@@ -1,7 +1,7 @@
 """The stay score formulas. Pure functions, no I/O: every number the app shows can be recomputed from the
 facts in stay_unit.parquet with these, and tests/test_stay_scoring.py pins them.
 
-A unit is a Trippr Area (a circle around its centre), an Inside Airbnb neighbourhood or an H3 cell. Each
+A unit is a Gadaboo Area (a circle around its centre), an Inside Airbnb neighbourhood or an H3 cell. Each
 part is 0..100, higher is better for a traveller:
 
 value        how cheap the unit is for what you get. The share of the city's bookable listings whose price

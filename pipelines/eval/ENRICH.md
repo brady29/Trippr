@@ -5,7 +5,7 @@
 | Key | Meaning |
 |---|---|
 | `id`, `name`, `local`, `en` | The place id, its primary name and its local-script and English names |
-| `cat`, `city`, `country` | A taxonomy category, a Trippr city code and the ISO country |
+| `cat`, `city`, `country` | A taxonomy category, a Gadaboo city code and the ISO country |
 | `desc` | One short factual note written for this eval (the only prose the model sees). Missing on purpose for a few places, to test "no description" |
 | `tags` | Reference tags: one to four taxonomy categories, most specific first |
 | `dur` | Typical first-visit time in minutes |

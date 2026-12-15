@@ -3,13 +3,13 @@
 import { useEffect } from "react";
 
 /**
- * The words in the browser tab: "Main route · Asia 2027 · Trippr". Every screen is drawn in the browser, so the
- * server can only ever say "Trippr"; without this, each tab, bookmark and history entry reads the same, and a
+ * The words in the browser tab: "Main route · Asia 2027 · Gadaboo". Every screen is drawn in the browser, so the
+ * server can only ever say "Gadaboo"; without this, each tab, bookmark and history entry reads the same, and a
  * screen reader announces nothing new when the page changes.
  */
 export function pageTitle(...parts: (string | null | undefined | false)[]): string {
   const said = parts.filter((p): p is string => Boolean(p && p.trim()));
-  return [...said, "Trippr"].join(" · ");
+  return [...said, "Gadaboo"].join(" · ");
 }
 
 export function usePageTitle(...parts: (string | null | undefined | false)[]) {

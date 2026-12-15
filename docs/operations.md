@@ -103,14 +103,14 @@ backup into live data. To bring production back from a backup:
    new graph name:
 
    ```bash
-   FALKORDB_URL=redis://VM_IP:6379 pnpm db:restore gs://BUCKET/graph --date 2026-11-27 --graph trippr_restored
+   FALKORDB_URL=redis://VM_IP:6379 pnpm db:restore gs://BUCKET/graph --date 2026-11-27 --graph gadaboo_restored
    ```
 
    It applies the schema, rebuilds every node and relationship and checks the
    counts against the file.
-3. Point the API at it: set `FALKORDB_GRAPH=trippr_restored` on the
+3. Point the API at it: set `FALKORDB_GRAPH=gadaboo_restored` on the
    `trippr-api` service (and the jobs) and deploy. The old graph stays as it was
-   until you delete it with `GRAPH.DELETE trippr`.
+   until you delete it with `GRAPH.DELETE gadaboo`.
 4. Run the load job for place vectors.
 
 To restore a disk snapshot instead (the VM itself is gone), create a disk from

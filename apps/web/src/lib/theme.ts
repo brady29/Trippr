@@ -4,7 +4,7 @@
  */
 export type ThemeChoice = "system" | "light" | "dark";
 
-const KEY = "trippr.theme";
+const KEY = "gadaboo.theme";
 
 /** Runs before first paint (inlined in the root layout) so a pinned theme never flashes. */
 export const THEME_BOOT_SCRIPT = `try{var t=localStorage.getItem(${JSON.stringify(KEY)});if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;

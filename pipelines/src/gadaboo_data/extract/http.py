@@ -20,7 +20,7 @@ from collections.abc import Callable
 
 log = logging.getLogger(__name__)
 
-USER_AGENT = "TripprDataPipeline/0.2 (https://github.com/brady29/Trippr; open-data place catalogue)"
+USER_AGENT = "GadabooDataPipeline/0.2 (https://github.com/brady29/Trippr; open-data place catalogue)"
 RETRY_STATUS = {429, 500, 502, 503, 504}
 
 

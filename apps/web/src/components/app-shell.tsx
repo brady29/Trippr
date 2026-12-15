@@ -1,7 +1,7 @@
 "use client";
 
 import { OfflineBanner, OfflineManager } from "./offline";
-import type { RouteSummary } from "@trippr/contracts";
+import type { RouteSummary } from "@gadaboo/contracts";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -15,13 +15,13 @@ import { applyTheme, readTheme, type ThemeChoice } from "@/lib/theme";
 import { BrandMark } from "./brand";
 import { CardsIcon, ChatIcon, CheckIcon, CompassIcon, DatabaseIcon, DownIcon, HomeIcon, InfoIcon, LogOutIcon, MonitorIcon, MoonIcon, PanelIcon, SuitcaseIcon, SunIcon, TicketIcon } from "./icons";
 
-// The Trippr agent panel (and its streaming code) loads only when someone opens it.
+// The Gadaboo agent panel (and its streaming code) loads only when someone opens it.
 const AssistantPanel = dynamic(() => import("./assistant-panel"), { ssr: false });
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
 
-const FOLD_KEY = "trippr.nav";
-const SECTIONS_KEY = "trippr.nav.sections";
+const FOLD_KEY = "gadaboo.nav";
+const SECTIONS_KEY = "gadaboo.nav.sections";
 const PHONE = "(max-width: 767px)";
 
 const initials = (name: string) =>
@@ -375,7 +375,7 @@ function TripLinks({ tripId, routeId, path, open }: { tripId: string; routeId?: 
   return (
     <nav aria-label="Trip" className="grid gap-1">
       {group(overview)}
-      <NavItem {...page("swipe", "Trippr Taste")} icon={CardsIcon} open={open} />
+      <NavItem {...page("swipe", "Gadaboo Taste")} icon={CardsIcon} open={open} />
       {group(bookings)}
       {group(explore)}
     </nav>
@@ -434,13 +434,13 @@ function AskButton({ tripId, open }: { tripId: string; open: boolean }) {
         ref={button}
         onClick={() => setShow(true)}
         aria-haspopup="dialog"
-        aria-label={open ? undefined : "Trippr agent"}
-        title={open ? undefined : "Trippr agent"}
+        aria-label={open ? undefined : "Gadaboo agent"}
+        title={open ? undefined : "Gadaboo agent"}
         data-testid="ask-button"
         className={`flex h-9 items-center gap-2.5 rounded-lg bg-amber font-semibold text-board transition-[background-color,translate] hover:-translate-y-px hover:bg-amber-soft active:translate-y-px ${open ? "px-2.5" : "justify-center"}`}
       >
         <ChatIcon className="h-[18px] w-[18px] shrink-0" />
-        {open ? <span className="truncate">Trippr agent</span> : null}
+        {open ? <span className="truncate">Gadaboo agent</span> : null}
       </button>
       {show ? <AssistantPanel tripId={tripId} onClose={close} /> : null}
     </>
@@ -556,9 +556,9 @@ function Sidebar({
       data-fold={open ? "out" : "in"}
     >
       <div className={`flex items-center gap-2 ${open ? "justify-between" : "flex-col"}`}>
-        <Link href="/" className="flex items-center gap-2 px-1 text-[17px] font-bold tracking-tight text-amber" aria-label="Trippr, all trips">
+        <Link href="/" className="flex items-center gap-2 px-1 text-[17px] font-bold tracking-tight text-amber" aria-label="Gadaboo, all trips">
           <BrandMark />
-          {open ? "Trippr" : null}
+          {open ? "Gadaboo" : null}
         </Link>
         <button
           onClick={onFold}
@@ -578,7 +578,7 @@ function Sidebar({
           <TripLinks tripId={tripId} routeId={routeId} path={path} open={open} />
         </>
       ) : (
-        <nav aria-label="Trippr" className="grid gap-0.5">
+        <nav aria-label="Gadaboo" className="grid gap-0.5">
           <NavItem href="/" icon={SuitcaseIcon} label="My trips" active={path === "/"} open={open} />
           <NavItem href="/guide" icon={InfoIcon} label="Quick guide" active={path.startsWith("/guide")} open={open} />
           <NavItem href="/data" icon={DatabaseIcon} label="Data sources" active={path.startsWith("/data")} open={open} />
@@ -605,7 +605,7 @@ function PublicBar() {
       <div className="mx-auto flex max-w-6xl items-center px-4 py-2.5">
         <Link href="/" className="flex items-center gap-2 text-[17px] font-bold tracking-tight text-amber">
           <BrandMark />
-          Trippr
+          Gadaboo
         </Link>
       </div>
     </header>

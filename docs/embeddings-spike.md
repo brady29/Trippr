@@ -21,7 +21,7 @@ small hosted call or tiny service, so the 512 MiB Cloud Run API never loads a mo
 ### The labelled sets
 
 Written for this spike, in `pipelines/eval/search/`. Every query is judged against a corpus by exact
-rules, and `trippr-data eval-search` reproduces the numbers (recall@k, success@k, MRR, NDCG@10, by query
+rules, and `gadaboo-data eval-search` reproduces the numbers (recall@k, success@k, MRR, NDCG@10, by query
 kind and language, brute-force cosine as the reference).
 
 | Set | Corpus | Queries | Notes |
@@ -89,7 +89,7 @@ Place vectors from one build of a model, queries from another (bundle set, E5-sm
 So the queries must come from the same model; a quantised build of it costs about 6% MRR for E5-small in
 one direction and nothing in the other, and **nothing for BGE-M3** (0.682 with fp32 places and 8-bit
 queries against 0.673 all fp32). That tolerance is what makes a hosted copy of the weights, whose numerics
-may differ a little, safe to use. A different model gives noise. `trippr-data embed` records the
+may differ a little, safe to use. A different model gives noise. `gadaboo-data embed` records the
 model, the exact weights version (`intfloat/multilingual-e5-small/onnx/model.onnx@614241f622f5`) and the
 dimensions in `manifest.json`, so a mismatch can be detected rather than guessed.
 
@@ -118,7 +118,7 @@ price pages read on Nov 24, 2026; confirm before turning anything on.
 | Option | Place vectors | Query path | Quality (bundle MRR) | Cost | Cons |
 |---|---|---|---|---|---|
 | **A. BGE-M3 local, Cloudflare Workers AI for queries** (recommended) | BGE-M3 on the laptop, 1024 dims, 33 MB | `@cf/baai/bge-m3` over HTTPS from the API | 0.67 | Free tier covers it: 10,000 neurons a day is about 9 million tokens at 1,075 neurons per million, and the whole group makes a few hundred queries a day (about 10,000 tokens). Above the allowance $0.012 per million tokens | Needs a Cloudflare account and an API token in Secret Manager (a new vendor); the hosted weights must match (parity check); one more network hop and a third party seeing the query text. Place vectors cannot be recomputed in CI |
-| **B. BGE-M3 local, tiny Cloud Run service for queries** | same | A separate container (`trippr-embed`) with BGE-M3 8-bit ONNX (570 MB), 2 GiB, 1 vCPU, called by the API | 0.68 measured (8-bit, no loss) | Scale to zero: free within Cloud Run's free tier, but a **cold start of 10 to 30 s** on the first search of a session. `--min-instances 1` removes it for roughly **$19 a month** (1 vCPU and 2 GiB at idle rates of about $0.0000075 a second; the Cloud Run price page could not be read in full, so this uses remembered rates) | The cost and the cold start; another image to build and deploy; the API must reach it (Direct VPC or public with auth) |
+| **B. BGE-M3 local, tiny Cloud Run service for queries** | same | A separate container (`gadaboo-embed`) with BGE-M3 8-bit ONNX (570 MB), 2 GiB, 1 vCPU, called by the API | 0.68 measured (8-bit, no loss) | Scale to zero: free within Cloud Run's free tier, but a **cold start of 10 to 30 s** on the first search of a session. `--min-instances 1` removes it for roughly **$19 a month** (1 vCPU and 2 GiB at idle rates of about $0.0000075 a second; the Cloud Run price page could not be read in full, so this uses remembered rates) | The cost and the cold start; another image to build and deploy; the API must reach it (Direct VPC or public with auth) |
 | **C. E5-small local, 8-bit in a tiny service** | E5-small, 384 dims, 12 MB, 5 minutes to compute | A small service (or Cloudflare Workers/transformers.js) with the 118 MB model | 0.52 | 1 GiB service: about half of B's idle price | Weak on Chinese and Japanese queries |
 | **D. Hosted for both sides** (Voyage `voyage-4-lite`, Vertex `text-multilingual-embedding-002`, Cloudflare BGE-M3) | the provider embeds the 8,000 places | the same provider | **not measured** (no spend) | One-off: the bundle is 398,000 E5 tokens (1.46 million characters), so about $0.008 at Voyage's $0.02 per million (200 million free tokens), $0.005 at Cloudflare, about $0.04 at Vertex's $0.000025 per 1,000 characters | Needs a key in the pipeline workflow; changing provider or model means re-embedding; place vectors depend on a vendor. Cheap enough that measuring it on the same 89 queries costs under 5 cents, if the owner approves |
 
@@ -135,7 +135,7 @@ hosted by the providers checked and takes 16 minutes to embed with no change in 
 
 ## Recommendation
 
-1. **Model: BGE-M3, 1024 dimensions.** Place vectors computed with `trippr-data embed` (default model
+1. **Model: BGE-M3, 1024 dimensions.** Place vectors computed with `gadaboo-data embed` (default model
    `bge-m3-q8`, the 8-bit ONNX build; `bge-m3` is the fp32 ONNX reference) on the laptop, monthly. The place text already
    carries both scripts and the Wikivoyage description, which is where BGE-M3's lead is largest.
 2. **Query path: option A**, with **B as the fallback** if the parity check fails or the owner would rather
@@ -152,12 +152,12 @@ queries only if wanted (under 5 cents, needs approval).
 
 ## The embed stage and the eval (what was built)
 
-- `trippr-data embed [--input FILE] [--model NAME]`: reads the bundle's `places.parquet` (any Parquet,
+- `gadaboo-data embed [--input FILE] [--model NAME]`: reads the bundle's `places.parquet` (any Parquet,
   glob or CSV with the columns in `embed/inputs.py`), builds "names (every script) · category label ·
   city · summary · description", embeds in batches, caches by content hash
   (`sha256(model, weights version, text version, text)`), and writes `embeddings/<date>/embeddings.parquet`
   (`place_id`, `content_hash`, `vector`) with a `manifest.json`.
-- `trippr-data eval-search`: the labelled queries against an embeddings run, with `--min-mrr` and
+- `gadaboo-data eval-search`: the labelled queries against an embeddings run, with `--min-mrr` and
   `--min-recall10` gates and a JSON report.
 - `eval/search/model_spike.py` (this document's numbers), `parity_check.py` (the hosted gate),
   `build_corpus.py` (how the staged corpus was drawn).
@@ -214,7 +214,7 @@ How it fits the repo, without writing it:
 2. Cloudflare account, token, and `parity_check.py` (or build the tiny service, option B).
 3. `GET /trips/:id/search` (hybrid ranking, filters), the `semantic_search` assistant tool, the web search
    box, the long-tail Parquet index and its memory spike.
-4. A `trippr-data embed` run on the laptop against the real bundle, uploaded with the bundle, and the
+4. A `gadaboo-data embed` run on the laptop against the real bundle, uploaded with the bundle, and the
    load job step that reads it.
 5. The enrich stage's `summary` is added to the embed text automatically (`embed` joins the newest
    `enriched/<date>/enrichment.parquet` by `place_id`; `--no-enriched` turns it off). Re-run `eval-search`

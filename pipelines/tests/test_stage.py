@@ -3,12 +3,12 @@ from pathlib import Path
 import duckdb
 import pytest
 
-from trippr_data.cities import load_countries
-from trippr_data.layout import read_json, stage_stats_file, staged_file
-from trippr_data.names import pick_names
-from trippr_data.registry import SourceDisabledError, load_registry
-from trippr_data.schema import STAGED_COLUMNS, StagedPlace
-from trippr_data.stage import stage
+from gadaboo_data.cities import load_countries
+from gadaboo_data.layout import read_json, stage_stats_file, staged_file
+from gadaboo_data.names import pick_names
+from gadaboo_data.registry import SourceDisabledError, load_registry
+from gadaboo_data.schema import STAGED_COLUMNS, StagedPlace
+from gadaboo_data.stage import stage
 
 from .conftest import FIXTURE_DATE
 

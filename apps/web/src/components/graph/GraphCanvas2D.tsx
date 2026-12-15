@@ -10,7 +10,7 @@
  * means a headless instance there; left for later if 500+ node graphs
  * prove slow on phones.)
  */
-import type { GraphJSON, GraphNode } from "@trippr/contracts";
+import type { GraphJSON, GraphNode } from "@gadaboo/contracts";
 import type { Core, ElementDefinition, StylesheetJson } from "cytoscape";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { readingOrder, type GraphIndex, type GraphLayout } from "@/lib/graph";
@@ -294,7 +294,7 @@ export default function GraphCanvas2D(props: Canvas2DProps) {
       cy.elements().remove();
       cy.add(elements);
     });
-    const posKey = `trippr.graph.pos:${scopeKey}:${layout}`;
+    const posKey = `gadaboo.graph.pos:${scopeKey}:${layout}`;
     if (layout === "geo") {
       const ring = new Map<string, number>();
       const ringSize = new Map<string, number>();

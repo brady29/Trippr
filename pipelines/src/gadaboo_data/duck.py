@@ -11,7 +11,7 @@ from .names import is_latin, normalize_name
 
 
 def connect(*, remote: bool = False, s3_region: str | None = None) -> duckdb.DuckDBPyConnection:
-    """An in-memory DuckDB with Trippr's macros and name UDFs.
+    """An in-memory DuckDB with Gadaboo's macros and name UDFs.
 
     remote=True loads httpfs for reading Parquet over S3/HTTPS (extraction only; tests stay offline).
     """

@@ -8,11 +8,11 @@ from pathlib import Path
 import duckdb
 import pytest
 
-from trippr_data.checks import CheckContext, check_match, open_staged
-from trippr_data.cities import load_cities, load_countries
-from trippr_data.duck import rows
-from trippr_data.layout import golden_file, links_file, staged_file
-from trippr_data.match import (
+from gadaboo_data.checks import CheckContext, check_match, open_staged
+from gadaboo_data.cities import load_cities, load_countries
+from gadaboo_data.duck import rows
+from gadaboo_data.layout import golden_file, links_file, staged_file
+from gadaboo_data.match import (
     MatchConfig,
     SpreadGuardedClusters,
     accepted_edges,
@@ -25,9 +25,9 @@ from trippr_data.match import (
     score_candidates,
     strong_links,
 )
-from trippr_data.registry import load_registry
-from trippr_data.schema import STAGED_COLUMNS
-from trippr_data.taxonomy import load_taxonomy
+from gadaboo_data.registry import load_registry
+from gadaboo_data.schema import STAGED_COLUMNS
+from gadaboo_data.taxonomy import load_taxonomy
 
 DATE = "2026-11-22"
 TOKYO = (35.6586, 139.7454)  # Tokyo Tower, inside the TYO radius
@@ -520,7 +520,7 @@ def test_match_checks_pass_and_catch_broken_links(tmp_path):
     con = open_staged(
         [staged_file(tmp_path, DATE, s) for s in ("foursquare", "osm", "overture", "wikidata", "wikivoyage")]
     )
-    from trippr_data.duck import connect  # noqa: F401  (hav_km is defined by connect)
+    from gadaboo_data.duck import connect  # noqa: F401  (hav_km is defined by connect)
 
     statuses = {r.name: r.status for r in check_match(con, ctx, tmp_path, DATE)}
     assert statuses == {

@@ -1,7 +1,7 @@
 "use client";
 
-import type { RouteView } from "@trippr/contracts";
-import { ESTIMATE_CATEGORIES, ESTIMATE_LABEL, PRICE_LEVELS_SOURCE, STYLE_LABELS, STYLE_MAX_FOR, STYLE_MIN, listNames, type BudgetStyle, type StyleKey, type TripEstimate } from "@trippr/rules";
+import type { RouteView } from "@gadaboo/contracts";
+import { ESTIMATE_CATEGORIES, ESTIMATE_LABEL, PRICE_LEVELS_SOURCE, STYLE_LABELS, STYLE_MAX_FOR, STYLE_MIN, listNames, type BudgetStyle, type StyleKey, type TripEstimate } from "@gadaboo/rules";
 import { Panel } from "./ui";
 
 export const cad = (n: number) =>

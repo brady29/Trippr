@@ -1,4 +1,4 @@
-import type { SetupFlight, SetupStep, SetupStepKey, TripSetupResult, TripSetupStatus } from "@trippr/contracts";
+import type { SetupFlight, SetupStep, SetupStepKey, TripSetupResult, TripSetupStatus } from "@gadaboo/contracts";
 import {
   STYLE_LABELS,
   addDays,
@@ -12,7 +12,7 @@ import {
   travelOptions,
   tripStyle,
   type PlaceFacts,
-} from "@trippr/rules";
+} from "@gadaboo/rules";
 import type { GraphClient } from "../../db/graph";
 import { badRequest, notFound } from "../../errors";
 import { newId, nowIso } from "../../ids";
@@ -140,7 +140,7 @@ export function createTripSetup(deps: TripSetupDeps) {
         plan = await deps.rules.plan(input, tools, onProgress, new AbortController().signal);
       }
 
-      // Only places Trippr knows; the must-dos' cities come in through the fit.
+      // Only places Gadaboo knows; the must-dos' cities come in through the fit.
       const planned = await repos.cities.getMany([...new Set([...plan.cities.map((c) => c.cityCode), ...plan.stays.map((s) => s.cityCode), ...plan.ideas.map((i) => i.cityCode)])]);
       const cities = plan.cities.filter((c) => planned.has(c.cityCode));
       if (!cities.length && (answers.cityCodes.length || answers.countries.length) && planner !== deps.rules) {
@@ -167,7 +167,7 @@ export function createTripSetup(deps: TripSetupDeps) {
       const routeIds = await repos.trips.routeIds(tripId);
       const routes = (await Promise.all(routeIds.map((id) => repos.routes.load(id)))).filter((r) => r !== null);
       const current = routes.find((r) => r.route.isCurrent) ?? routes[0];
-      const routeId = current && current.stops.length === 0 ? current.route.id : await repos.routes.create(tripId, "Trippr's plan", ["setup"]);
+      const routeId = current && current.stops.length === 0 ? current.route.id : await repos.routes.create(tripId, "Gadaboo's plan", ["setup"]);
       const facts = await placeFacts(deps.db, [...new Set(fit.stops.map((s) => s.cityCode))]);
       let version = (await repos.routes.load(routeId))?.route.version ?? 0;
       const stopIds: string[] = [];
@@ -237,7 +237,7 @@ export function createTripSetup(deps: TripSetupDeps) {
       }
       // Cities with hardly any ideas get their best-known sights (with photos) in the background.
       void Promise.resolve(deps.ensureIdeas(tripId, [...stopCities])).catch(() => undefined);
-      step("ideas", "done", ideas.length ? `${ideas.length} ideas to swipe on` : "Ideas are on their way to Trippr Taste");
+      step("ideas", "done", ideas.length ? `${ideas.length} ideas to swipe on` : "Ideas are on their way to Gadaboo Taste");
 
       // --- flights ------------------------------------------------------------------------------------------
       step("flights", "working");

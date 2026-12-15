@@ -1,5 +1,5 @@
-import type { TodosView, TodoView } from "@trippr/contracts";
-import { addDays } from "@trippr/rules";
+import type { TodosView, TodoView } from "@gadaboo/contracts";
+import { addDays } from "@gadaboo/rules";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createRepositories } from "../src/repositories";
 import { createFlightPrices } from "../src/services/flights/service";
@@ -94,7 +94,7 @@ describe("trip to-dos", () => {
     await repos.telegram.link("-2002", TRIP, owner.id, "Todo chat", "group");
     const telegram = { sendMessage: async (_chat: string, text: string) => void sent.push(text) } as unknown as TelegramApi;
     await runReminders(
-      { repos, flights: createFlightPrices({ config: h.config, repos }), telegram, mailer: null, publicWebUrl: "https://trippr.example" },
+      { repos, flights: createFlightPrices({ config: h.config, repos }), telegram, mailer: null, publicWebUrl: "https://gadaboo.example" },
       { today: addDays("2027-04-10", -1), log: { info: () => {}, warn: () => {} } },
     );
     const text = sent.at(-1)!;

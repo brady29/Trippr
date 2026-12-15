@@ -235,7 +235,7 @@ def check_airbnb(con: duckdb.DuckDBPyConnection, ctx: StayCheckContext) -> list[
         CheckResult(
             "stay.airbnb.in_city_radius",
             "warn" if far else "pass",
-            f"share outside the Trippr city radius: {far}"
+            f"share outside the Gadaboo city radius: {far}"
             if far
             else f"at least {MIN_IN_RADIUS_SHARE_WARN:.0%} of listings are inside the city radius",
         )

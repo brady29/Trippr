@@ -1,4 +1,4 @@
-import type { TripDetail, TripListItem } from "@trippr/contracts";
+import type { TripDetail, TripListItem } from "@gadaboo/contracts";
 import { QueryClient } from "@tanstack/react-query";
 import { describe, expect, it } from "vitest";
 import { forgetTrip, keys } from "./queries";

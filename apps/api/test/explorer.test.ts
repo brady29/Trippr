@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Area, BookingsResult, GraphJSON, Hotel, Hub, LegPrivate, RouteView } from "@trippr/contracts";
-import { addDays } from "@trippr/rules";
+import type { Area, BookingsResult, GraphJSON, Hotel, Hub, LegPrivate, RouteView } from "@gadaboo/contracts";
+import { addDays } from "@gadaboo/rules";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { migrateGraphExplorer } from "../src/db/explorer-migration";
 import { createRepositories } from "../src/repositories";

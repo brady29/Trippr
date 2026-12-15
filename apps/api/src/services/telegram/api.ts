@@ -1,5 +1,5 @@
 /**
- * The Telegram Bot API calls Trippr makes. The token is only ever in the
+ * The Telegram Bot API calls Gadaboo makes. The token is only ever in the
  * request URL to Telegram; it is never logged.
  */
 export interface TelegramApi {
@@ -9,7 +9,7 @@ export interface TelegramApi {
   downloadFile?(fileId: string): Promise<Buffer>;
 }
 
-/** Largest photo Trippr downloads to read (Telegram's own limit for bots is 20 MB). */
+/** Largest photo Gadaboo downloads to read (Telegram's own limit for bots is 20 MB). */
 export const MAX_PHOTO_BYTES = 5_000_000;
 
 export function createTelegramApi(token: string, base = "https://api.telegram.org", fetchImpl: typeof fetch = fetch): TelegramApi {

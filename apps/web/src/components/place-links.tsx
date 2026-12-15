@@ -1,7 +1,7 @@
 "use client";
 
-import type { Activity } from "@trippr/contracts";
-import { placeLinks, type PlaceLinkKind } from "@trippr/rules";
+import type { Activity } from "@gadaboo/contracts";
+import { placeLinks, type PlaceLinkKind } from "@gadaboo/rules";
 import { PinIcon } from "./icons";
 
 const MAP_KINDS: PlaceLinkKind[] = ["google-maps", "apple-maps", "amap"];

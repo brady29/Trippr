@@ -8,8 +8,8 @@ import {
   type RouteView,
   type TripFlightItem,
   type TripFlightPrices,
-} from "@trippr/contracts";
-import { bookingSignal, cheapestDay, daysBetween, priceDrop, trackedFare } from "@trippr/rules";
+} from "@gadaboo/contracts";
+import { bookingSignal, cheapestDay, daysBetween, priceDrop, trackedFare } from "@gadaboo/rules";
 import type { Config } from "../../config";
 import type { Repositories } from "../../repositories";
 import { flightRouteKey, type FlightSnapshotRow } from "../../repositories/flights";

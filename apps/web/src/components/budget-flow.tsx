@@ -1,7 +1,7 @@
 "use client";
 
-import type { RouteView } from "@trippr/contracts";
-import { estimateFlows, estimateNightly, overBudgetFixes, sankeyLayout, type BudgetFix, type NightsChange, type RuleLeg, type RuleStop, type TripEstimate } from "@trippr/rules";
+import type { RouteView } from "@gadaboo/contracts";
+import { estimateFlows, estimateNightly, overBudgetFixes, sankeyLayout, type BudgetFix, type NightsChange, type RuleLeg, type RuleStop, type TripEstimate } from "@gadaboo/rules";
 import { useEffect, useMemo, useState } from "react";
 import { cad } from "./budget-panel";
 import { Button, Input } from "./ui";

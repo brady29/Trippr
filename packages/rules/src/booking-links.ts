@@ -185,7 +185,7 @@ export function hotelLinks(
 /**
  * "Search Airbnb" and "Search hotels" for an Area (or a whole city), with the stop's dates and group size.
  * Plain keyword searches on the sites' own search pages: no scraping, no affiliate or tracking parameters, and nothing
- * about individual listings is read or shown by Trippr.
+ * about individual listings is read or shown by Gadaboo.
  */
 export function stayLinks(
   place: { area?: string | null; city: LinkCity },

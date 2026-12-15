@@ -1,6 +1,6 @@
 "use client";
 
-import type { OnlineRecommendationMetrics } from "@trippr/contracts";
+import type { OnlineRecommendationMetrics } from "@gadaboo/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { Panel } from "./ui";

@@ -1,4 +1,4 @@
-import { INTEREST_LABEL, PACE_NIGHTS, distanceKm, orderByNearest, type Interest } from "@trippr/rules";
+import { INTEREST_LABEL, PACE_NIGHTS, distanceKm, orderByNearest, type Interest } from "@gadaboo/rules";
 import type { KnownArea } from "./tools";
 import type { Plan, Planner, PlannerInput, PlannerTools } from "./types";
 
@@ -21,7 +21,7 @@ const TOO_CLOSE_KM = 40;
 
 /**
  * Trip setup without a language model: the cities the group named, plus the best-known cities of the countries
- * they named, as many as the dates and pace allow, ordered from home; neighbourhoods from the ones Trippr already
+ * they named, as many as the dates and pace allow, ordered from home; neighbourhoods from the ones Gadaboo already
  * suggests, matched to the group's interests. It never invents places, so it can't read the free-text notes.
  */
 export function createRulesPlanner(knownAreas: (cityCode: string) => KnownArea[]): Planner {
@@ -89,7 +89,7 @@ export function createRulesPlanner(knownAreas: (cityCode: string) => KnownArea[]
       const liked = interests.slice(0, 3).map((i) => INTEREST_LABEL[i].toLowerCase());
       const summary = names.length
         ? `A first draft through ${listOf(names)}${liked.length ? `, with stays chosen for ${listOf(liked)}` : ""}. Move the nights around, swap cities, and swipe on ideas as they come in.`
-        : "There weren't any cities or countries to start from, so the route is empty. Add your first stop and Trippr fills in ideas, costs and checks as you go.";
+        : "There weren't any cities or countries to start from, so the route is empty. Add your first stop and Gadaboo fills in ideas, costs and checks as you go.";
       const tips: string[] = [];
       if (answers.notes.trim()) tips.push(`Your note ("${answers.notes.trim().slice(0, 120)}") needs the AI planner to read it; add those places by hand for now.`);
       return {

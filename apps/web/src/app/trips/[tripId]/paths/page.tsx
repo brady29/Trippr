@@ -1,7 +1,7 @@
 "use client";
 
-import type { City, PathLeg } from "@trippr/contracts";
-import { shortDate } from "@trippr/rules";
+import type { City, PathLeg } from "@gadaboo/contracts";
+import { shortDate } from "@gadaboo/rules";
 import { useParams } from "next/navigation";
 import { Fragment, useEffect, useState } from "react";
 import { CityField } from "@/components/city-field";
@@ -28,7 +28,7 @@ type Query = { from: City; to: City; by: string; railOnly: boolean };
 
 /**
  * "Is there a train at all?": the fastest, cheapest or simplest way between two cities over the train and flight
- * links Trippr has on file. The cities are searched by name; nobody has to know that Xi'an is SIA.
+ * links Gadaboo has on file. The cities are searched by name; nobody has to know that Xi'an is SIA.
  */
 function Paths({ tripId }: { tripId: string }) {
   const trip = useTrip(tripId);

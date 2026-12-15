@@ -1,4 +1,4 @@
-// Trippr schema for Neo4j 5 / AuraDB. Idempotent: safe to re-run.
+// Gadaboo schema for Neo4j 5 / AuraDB. Idempotent: safe to re-run.
 // Applied by `pnpm db:migrate` with DB_DIALECT=neo4j.
 
 CREATE CONSTRAINT user_id IF NOT EXISTS FOR (n:User) REQUIRE n.id IS UNIQUE;

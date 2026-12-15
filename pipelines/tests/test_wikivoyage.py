@@ -4,9 +4,9 @@ from xml.sax.saxutils import escape
 
 import duckdb
 
-from trippr_data.cities import load_cities, select_cities
-from trippr_data.extract import wikivoyage as wv
-from trippr_data.registry import load_registry
+from gadaboo_data.cities import load_cities, select_cities
+from gadaboo_data.extract import wikivoyage as wv
+from gadaboo_data.registry import load_registry
 
 ARTICLE = """== See ==
 * {{see | name=[[Senso-ji]] | alt=浅草寺 | url=http://www.senso-ji.jp/ | address=2-3-1 Asakusa

@@ -1,6 +1,6 @@
 "use client";
 
-import type { AuthToken, Me } from "@trippr/contracts";
+import type { AuthToken, Me } from "@gadaboo/contracts";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { api, ApiError, setTokenGetter, storage } from "./api";
@@ -8,7 +8,7 @@ import { forgetDevice } from "./persist";
 
 const TOKEN_KEY = "trippr.token";
 /** The last account that signed in on this device, so the app can open offline. */
-const ME_KEY = "trippr.me";
+const ME_KEY = "gadaboo.me";
 /** How long to wait for Clerk before opening this device's saved copy (Clerk may be unreachable). */
 const CLERK_GRACE_MS = 6000;
 

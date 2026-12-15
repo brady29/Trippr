@@ -1,7 +1,7 @@
 import { mkdtempSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { searchQuery, type LibraryActivity, type SearchResponse } from "@trippr/contracts";
+import { searchQuery, type LibraryActivity, type SearchResponse } from "@gadaboo/contracts";
 import { describe, expect, it, vi } from "vitest";
 import type { Repositories } from "../src/repositories";
 import type { IndexState, SearchCandidate } from "../src/repositories/search";
@@ -350,7 +350,7 @@ describe("the Cloudflare embedder", () => {
 describe("an embeddings run", () => {
   const places = [place({ name: "Alpha Temple" }), place({ name: "Beta Garden" }), place({ name: "Gamma Cafe" })];
   const make = (options = {}) => {
-    const root = mkdtempSync(join(tmpdir(), "trippr-emb-"));
+    const root = mkdtempSync(join(tmpdir(), "gadaboo-emb-"));
     const manifest = writeFakeRun(root, "2026-11-24", places, { dims: 16, ...options });
     return { root, manifest, store: localStore(root) };
   };
@@ -364,7 +364,7 @@ describe("an embeddings run", () => {
     expect(run.manifest).toMatchObject({ model: "fake-16", dims: 16, count: 3 });
   });
 
-  it("reads a run the real pipeline wrote (fixture made by `trippr-data embed --model fake-16 --limit 5`)", async () => {
+  it("reads a run the real pipeline wrote (fixture made by `gadaboo-data embed --model fake-16 --limit 5`)", async () => {
     const run = await readEmbeddingsRun(localStore(join(import.meta.dirname, "fixtures/embeddings")), "2026-11-18");
     expect(run.manifest).toMatchObject({ stage: "embed", model: "fake-16", dims: 16, count: 5, text_version: "v1" });
     expect(run.placeIds[0]).toBe("foursquare:20fd0a7fb3924e5eb889ffe2");

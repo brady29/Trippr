@@ -1,10 +1,10 @@
 # Trip Data Platform Spec
 
-Nov 22, 2026 · Trippr (Asia 2027) · feature spec, ready to build
+Nov 22, 2026 · Gadaboo (Asia 2027) · feature spec, ready to build
 
 ## Overview
 
-Trippr's places are hand-written today: 11 stops, 108 cities, a few hundred activities. This spec turns Trippr into a data and AI engineering project:
+Gadaboo's places are hand-written today: 11 stops, 108 cities, a few hundred activities. This spec turns Gadaboo into a data and AI engineering project:
 
 - **Thousands of real activities**, merged from four open datasets, matched across sources, enriched by an LLM, and searchable by meaning.
 - **Where to stay, backed by data**: open hotel listings plus Inside Airbnb market data, summarised into scores for each area.
@@ -33,7 +33,7 @@ Users are the same group: Brady (owner) and 4 to 5 friends (editors and viewers)
 - Help the group decide when to book flights from real price history.
 - Keep it cheap: no new always-on servers, and every paid step costed before it runs.
 
-**Not in this version:** booking anything inside Trippr; showing or storing individual Airbnb listings beyond what Inside Airbnb publishes; scraping any website; live rail prices (China Rail, SmartEX and Korail have no public APIs; their links stay).
+**Not in this version:** booking anything inside Gadaboo; showing or storing individual Airbnb listings beyond what Inside Airbnb publishes; scraping any website; live rail prices (China Rail, SmartEX and Korail have no public APIs; their links stay).
 
 ## Data sources
 
@@ -79,7 +79,7 @@ The pipeline is a new Python package in the repo. Python, DuckDB and Parquet are
 ### Stages
 
 1. **Extract**: one module per source. Writes raw files exactly as received, plus a `_meta.json` (source, licence, query, row count, fetch time, checksum). Extraction is limited to each city's bounding box: a radius around the city's coordinates, 25 km for big cities and 10 km for small ones, set in the city seed.
-2. **Stage**: maps each source to one common `staged_place` schema (below), normalises names (Unicode NFKC, trimmed punctuation, romanised and local-script names kept separately) and maps each source's categories onto Trippr's taxonomy.
+2. **Stage**: maps each source to one common `staged_place` schema (below), normalises names (Unicode NFKC, trimmed punctuation, romanised and local-script names kept separately) and maps each source's categories onto Gadaboo's taxonomy.
 3. **Match**: entity resolution across sources (see "Entity resolution").
 4. **Curate**: picks golden records, ranks them, and selects the top places for each city into the graph.
 5. **Enrich**: LLM batch enrichment, cached by a hash of each record's content, so re-runs only pay for changed places.
@@ -92,9 +92,9 @@ The pipeline is a new Python package in the repo. Python, DuckDB and Parquet are
 |---|---|
 | `source`, `source_id` | e.g. `overture` and its GERS id, `osm` and `node/123` |
 | `name`, `name_local`, `name_en` | Local script kept for matching CJK names |
-| `category_source`, `category` | Source category and Trippr's taxonomy |
+| `category_source`, `category` | Source category and Gadaboo's taxonomy |
 | `lat`, `lon` | WGS84 |
-| `city_code` | The nearest Trippr city within that city's radius; otherwise dropped |
+| `city_code` | The nearest Gadaboo city within that city's radius; otherwise dropped |
 | `address`, `website`, `phone`, `opening_hours` | When the source has them |
 | `wikidata_qid` | From OSM tags, Overture source references or Wikivoyage |
 | `signals` | Source confidence, Wikidata sitelink count, whether Wikivoyage lists it, plus `description` with its `description_licence` (Wikivoyage text is CC BY-SA 4.0) and `wikipedia_url` |
@@ -211,7 +211,7 @@ The same place appears in several sources under different names, scripts and coo
   - parse prices
   - convert to CAD at the snapshot date's Bank of Canada rate
   - drop outliers above the 99th percentile and below a floor
-- **Aggregation**, per Trippr Area (listings within the Area's `radiusKm` of its centre) and per H3 cell (resolution 8) for the map:
+- **Aggregation**, per Gadaboo Area (listings within the Area's `radiusKm` of its centre) and per H3 cell (resolution 8) for the map:
   - median price per night for an entire home and for a private room
   - review score (median and number of listings with 10 or more reviews)
   - listing density
@@ -260,7 +260,7 @@ The same place appears in several sources under different names, scripts and coo
 ## Provenance and licences
 
 - **A source registry** (`pipelines/sources.yaml`) lists each source's name, URL, licence, attribution text, terms checked on (date) and allowed uses. The pipeline refuses to run a source without an entry.
-- **OpenStreetMap (ODbL):** a database derived from OSM and made public must be offered under ODbL. Trippr keeps OSM-derived fields traceable (`sources` and `FROM_SOURCE`) and states this on the Data page; the curated bundle with OSM fields isn't published as a dataset.
+- **OpenStreetMap (ODbL):** a database derived from OSM and made public must be offered under ODbL. Gadaboo keeps OSM-derived fields traceable (`sources` and `FROM_SOURCE`) and states this on the Data page; the curated bundle with OSM fields isn't published as a dataset.
 - **Wikivoyage text** is CC BY-SA. Quoted descriptions keep attribution, and AI summaries are only written from it alongside other sources and marked as AI-written.
 - **Inside Airbnb:** aggregates and attribution only; no individual listing pages are reproduced.
 

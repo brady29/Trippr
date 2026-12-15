@@ -1,6 +1,6 @@
 "use client";
 
-import type { RouteView } from "@trippr/contracts";
+import type { RouteView } from "@gadaboo/contracts";
 import { countryTone } from "@/lib/country-tone";
 import {
   addDays,
@@ -19,7 +19,7 @@ import {
   type RouteAnchors,
   type RuleLeg,
   type RuleStop,
-} from "@trippr/rules";
+} from "@gadaboo/rules";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { inkOn } from "@/lib/contrast";
 

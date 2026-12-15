@@ -1,6 +1,6 @@
 import pytest
 
-from trippr_data.similarity import (
+from gadaboo_data.similarity import (
     address_key,
     key_similarity,
     name_key,

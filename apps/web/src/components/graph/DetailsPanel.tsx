@@ -1,7 +1,7 @@
 "use client";
 
-import type { GraphNode } from "@trippr/contracts";
-import { isFixedDate, shortDate, whenLabel, type When } from "@trippr/rules";
+import type { GraphNode } from "@gadaboo/contracts";
+import { isFixedDate, shortDate, whenLabel, type When } from "@gadaboo/rules";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { ThumbDownIcon, ThumbUpIcon, XIcon } from "@/components/icons";

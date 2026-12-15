@@ -1,6 +1,6 @@
 "use client";
 
-import type { GraphJSON, GraphNode } from "@trippr/contracts";
+import type { GraphJSON, GraphNode } from "@gadaboo/contracts";
 import { forwardRef } from "react";
 import { readingOrder, type GraphIndex } from "@/lib/graph";
 import { NODE_LABEL } from "@/lib/graph-palette";

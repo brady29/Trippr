@@ -1,4 +1,4 @@
-import { suggestionsQuery } from "@trippr/contracts";
+import { suggestionsQuery } from "@gadaboo/contracts";
 import { describe, expect, it } from "vitest";
 import type { CityActivity } from "../src/repositories/recommend";
 import {

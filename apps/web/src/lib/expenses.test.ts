@@ -1,4 +1,4 @@
-import type { ExpenseView } from "@trippr/contracts";
+import type { ExpenseView } from "@gadaboo/contracts";
 import { describe, expect, it } from "vitest";
 import { bookingExpenseHref, bookingSource, checkDraft, draftFrom, initialFromParams, newDraft } from "./expenses";
 

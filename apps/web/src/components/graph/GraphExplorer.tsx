@@ -1,6 +1,6 @@
 "use client";
 
-import type { GraphJSON, GraphNodeType } from "@trippr/contracts";
+import type { GraphJSON, GraphNodeType } from "@gadaboo/contracts";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { XIcon } from "@/components/icons";
@@ -59,7 +59,7 @@ function boundsOf(points: [number, number][]): CameraRequest["bounds"] | null {
   ];
 }
 
-const INTRO_SEEN = "trippr.graphIntro";
+const INTRO_SEEN = "gadaboo.graphIntro";
 
 /**
  * What this screen is, for a first visit. Without it the canvas is a tangle of dots with no way in: nothing said

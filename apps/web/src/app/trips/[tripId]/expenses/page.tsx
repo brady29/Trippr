@@ -1,7 +1,7 @@
 "use client";
 
-import type { ExpenseView, LedgerView } from "@trippr/contracts";
-import { CURRENCIES, EXPENSE_CATEGORY_LABEL, dayDate, formatMoney } from "@trippr/rules";
+import type { ExpenseView, LedgerView } from "@gadaboo/contracts";
+import { CURRENCIES, EXPENSE_CATEGORY_LABEL, dayDate, formatMoney } from "@gadaboo/rules";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
 import { ExpenseForm } from "@/components/expense-form";
@@ -247,7 +247,7 @@ function Expenses({ tripId }: { tripId: string }) {
         actions={
           view ? (
             <>
-              <Button size="sm" variant="board" onClick={() => void download(`/trips/${tripId}/expenses.csv`, "trippr-expenses.csv").catch((e) => toast(errorText(e), "error"))}>
+              <Button size="sm" variant="board" onClick={() => void download(`/trips/${tripId}/expenses.csv`, "gadaboo-expenses.csv").catch((e) => toast(errorText(e), "error"))}>
                 Spreadsheet
               </Button>
               {view.canEdit ? (

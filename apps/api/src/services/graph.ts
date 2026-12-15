@@ -8,8 +8,8 @@ import {
   type GraphNodeType,
   type GraphScope,
   type Hub,
-} from "@trippr/contracts";
-import { isFixedDate } from "@trippr/rules";
+} from "@gadaboo/contracts";
+import { isFixedDate } from "@gadaboo/rules";
 import type { Repositories } from "../repositories";
 
 /** Activity colour tag: the first tag in this order, else "other". */

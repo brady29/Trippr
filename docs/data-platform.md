@@ -8,18 +8,18 @@ staged ─► (match) ─► curate ─► bundle ──► bundles/<date>/ ─�
 
 ## Curate
 
-`python -m trippr_data curate` ranks golden records and chooses what goes into the graph. Settings are in `pipelines/config/curation.yaml` and `category_weight.csv`.
+`python -m gadaboo_data curate` ranks golden records and chooses what goes into the graph. Settings are in `pipelines/config/curation.yaml` and `category_weight.csv`.
 
 - **Score** = sources agreeing + log of Wikidata sitelinks + listed in Wikivoyage + best source confidence + category weight (sights outrank chain cafes) + a small bonus for a website, minus a penalty for a branded chain in a chain-sensitive category. Candidates under a minimum confidence are dropped.
 - **Budget**: about 8,000 places in total (`CURATE_BUDGET` overrides). A city's share is proportional to `log(1 + eligible places) × (1 + nights / 5)`, where nights is what the seeded routes spend there, clamped to a floor of 20 and a cap of 300 and re-shared so the total holds.
 - **Mix**: inside a city each colour tag gets a target share (culture 30%, nature 25%, food 20%, sport 5%, tech 5%, other 15%), best places first, no category over its own share; what a tag cannot fill goes to the best of the rest. The first full run on the real data gave culture 32%, nature 25%, food 19%, other 14%, sport 4%, tech 4%, not 76% food.
-- **Input**: `matched/<date>/golden.parquet`, the match stage's output; `pipelines/src/trippr_data/golden.py` lists the columns curate reads from it (names, coordinates, Wikidata sitelinks, Wikivoyage listing, confidence, `sources[]`). Curate stops with a clear error when there is no match output.
+- **Input**: `matched/<date>/golden.parquet`, the match stage's output; `pipelines/src/gadaboo_data/golden.py` lists the columns curate reads from it (names, coordinates, Wikidata sitelinks, Wikivoyage listing, confidence, `sources[]`). Curate stops with a clear error when there is no match output.
 - **Ids** are stable: `cat-` plus a hash of the place's Wikidata QID, else of its best source record. The load job also matches by source record, so an id that changes when clusters change does not lose votes.
 - Every place keeps the list of source records it was built from, each with its licence. A pair the match stage missed (same name, same city, within 50 m) is folded into the better-scored place, which takes over its source records.
 
 ## Bundle
 
-`python -m trippr_data bundle` writes `bundles/<date>/`:
+`python -m gadaboo_data bundle` writes `bundles/<date>/`:
 
 | File | What |
 |---|---|
@@ -30,7 +30,7 @@ staged ─► (match) ─► curate ─► bundle ──► bundles/<date>/ ─�
 | `enrichment.jsonl.gz`, `enrichment.parquet` | Optional. The LLM enrichment (see below), one line per enriched place, joined to the places by id |
 | `stay_unit.jsonl.gz`, `hotels.jsonl.gz` | Optional: stay analytics units and open-data hotels (see [Stay analytics](#stay-analytics-pr-7)). Parquet copies sit beside them |
 
-The JSON shapes are defined twice, in `pipelines/src/trippr_data/bundle.py` (pydantic) and `packages/contracts/src/catalogue.ts` (zod). The pipeline's golden test writes a bundle from the fixtures and commits it (`pipelines/tests/fixtures/expected/bundle/`); the contract tests, the API integration tests and the e2e tests all read that same bundle, so the two sides cannot drift.
+The JSON shapes are defined twice, in `pipelines/src/gadaboo_data/bundle.py` (pydantic) and `packages/contracts/src/catalogue.ts` (zod). The pipeline's golden test writes a bundle from the fixtures and commits it (`pipelines/tests/fixtures/expected/bundle/`); the contract tests, the API integration tests and the e2e tests all read that same bundle, so the two sides cannot drift.
 
 Bundle checks (any failure sets `checks.passed: false`, so the bundle is never loaded): non-empty; unique ids; every place has sources and a licence for each, all listed in `sources.yaml`; categories in the taxonomy; coordinates inside the city radius and the country box; no two places with the same name within 50 m; within the budget, floor and cap; no colour tag far above its share; plus the staging checks of the same run.
 
@@ -42,7 +42,7 @@ After `enrich` has run (a laptop job, see [pipelines/README.md](../pipelines/REA
 
 **App.** Activities show the summary with the label from the data ("Summary written by AI from ..."), and badges for duration, best time of day, indoor or outdoor and price level; they are estimates and say so on hover. The Activities page filters on `bestTime`, `indoor`, `durationMax` and `priceLevel` (below). The Data page has an "AI enrichment" panel: places enriched out of the bundle, how many have a summary, the model and prompt, the date, and the `eval-enrich` scores from the manifest when the pipeline recorded them.
 
-`python -m trippr_data run` now ends with curate and bundle after a passing check, adds a bundle section to the run report and uploads `bundles/` with the rest.
+`python -m gadaboo_data run` now ends with curate and bundle after a passing check, adds a bundle section to the run report and uploads `bundles/` with the rest.
 
 ## Load job
 
@@ -100,7 +100,7 @@ API:      GET /trips/:id/search?q=… ─► embed q (hosted, cached, 2.5 s time
 ```sh
 cd pipelines
 uv sync --extra embed                       # once: onnxruntime + tokenizers + huggingface-hub (no PyTorch)
-uv run python -m trippr_data embed          # newest bundle; default model bge-m3-q8; ~24 min for 8,000 places, first run downloads 570 MB
+uv run python -m gadaboo_data embed          # newest bundle; default model bge-m3-q8; ~24 min for 8,000 places, first run downloads 570 MB
 ```
 
 It writes `out/embeddings/<date>/`: `manifest.json` (model, exact weights, dimensions, text version, counts and sha256 of every file), `embeddings.f32` (the matrix: raw little-endian float32, one row per place), `ids.json` (place ids and content hashes in row order) and `embeddings.parquet` (the same, for the pipeline's own tools). The Node load job reads the first three, so it needs no Parquet library; their checksums are in the manifest and are checked before anything is written. A place whose text did not change is not embedded again (content-hash cache), so later runs take seconds. The enrich stage's summaries are added to the text automatically when `out/enriched/` has them.
@@ -195,11 +195,11 @@ Two runs of the same labelled queries (89 on the bundle, 68 on the checked-in st
 
 ```sh
 # 1. The model on the bundle, brute-force cosine (laptop; no database):
-cd pipelines && uv run python -m trippr_data eval-search \
+cd pipelines && uv run python -m gadaboo_data eval-search \
     --corpus out/bundles/<date>/places.parquet --queries eval/search/queries_bundle.yaml
 
 # 2. The loaded graph through the real search service (index or exact path, hosted query vectors, words, ranking):
-uv run python -m trippr_data eval-search --corpus out/bundles/<date>/places.parquet \
+uv run python -m gadaboo_data eval-search --corpus out/bundles/<date>/places.parquet \
     --queries eval/search/queries_bundle.yaml --export-queries out/search-queries.json
 cd .. && pnpm eval:search --queries pipelines/out/search-queries.json [--path index|exact|auto] [--min-mrr 0.5]
 ```
@@ -354,7 +354,7 @@ pipeline for every city in the seeded trip's routes, the current route's first, 
 current route only, so a run that has to stop early still covers the cities the group is going to:
 
 ```bash
-uv run python -m trippr_data run --cities trip:current
+uv run python -m gadaboo_data run --cities trip:current
 ```
 
 Inside Airbnb only publishes some cities, so its coverage can't grow beyond its list; the hotel and OSM lodging
@@ -394,7 +394,7 @@ Feature 5 of the [spec](data-platform-spec.md): where to stay, backed by data. T
 stay stages ─► bundle (stay_unit, hotels) ─► load job ─► Area stay cards, StayMarket cells, catalogue Hotels ─► API ─► Where to stay drawer, Map tab, Data page
 ```
 
-**Bundle.** `bundle` writes `stay_unit.jsonl.gz` (one row per city, Area, neighbourhood and H3 cell: aggregates, score parts, `explanation`, `snapshot_date`) and `hotels.jsonl.gz` (hotels inside an Area's radius, at most 150 per Area, with each source record's licence), checksummed in the manifest, whose `stay` section holds the unit counts, covered cities with snapshot dates, coverage ("Inside Airbnb covers 5 of 108 cities"), the score weights and the pipeline's stay check results. Bundle checks add `stay.units.*` and `stay.hotels.*` (unique ids, Areas known to `seed/areas.json`, valid H3 cells, the privacy minimum of 3 listings, licences and registered sources); a failed stay check fails the bundle. Without the stay stages the bundle is what it was and loads as before. Schemas: `pipelines/src/trippr_data/bundle_stay.py` (pydantic), `packages/contracts/src/stay.ts` (zod); the golden bundle carries stay tables from the stay fixtures, and both sides parse it.
+**Bundle.** `bundle` writes `stay_unit.jsonl.gz` (one row per city, Area, neighbourhood and H3 cell: aggregates, score parts, `explanation`, `snapshot_date`) and `hotels.jsonl.gz` (hotels inside an Area's radius, at most 150 per Area, with each source record's licence), checksummed in the manifest, whose `stay` section holds the unit counts, covered cities with snapshot dates, coverage ("Inside Airbnb covers 5 of 108 cities"), the score weights and the pipeline's stay check results. Bundle checks add `stay.units.*` and `stay.hotels.*` (unique ids, Areas known to `seed/areas.json`, valid H3 cells, the privacy minimum of 3 listings, licences and registered sources); a failed stay check fails the bundle. Without the stay stages the bundle is what it was and loads as before. Schemas: `pipelines/src/gadaboo_data/bundle_stay.py` (pydantic), `packages/contracts/src/stay.ts` (zod); the golden bundle carries stay tables from the stay fixtures, and both sides parse it.
 
 **Load job.** After the places, the job puts the stay tables in the graph (`services/catalogue/stay.ts`), all Cypher in `repositories/cypher/stay-data/`, schema statements for both databases in `db/schema/`:
 

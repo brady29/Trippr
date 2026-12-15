@@ -16,7 +16,7 @@ export interface BackupStore {
   remove(date: string): Promise<void>;
 }
 
-const FILE = /^trippr-(\d{4}-\d{2}-\d{2})\.json(\.gz)?$/;
+const FILE = /^gadaboo-(\d{4}-\d{2}-\d{2})\.json(\.gz)?$/;
 export const backupFileName = (date: string) => `trippr-${date}.json.gz`;
 
 export function encodeBackup(backup: GraphBackup): Buffer {

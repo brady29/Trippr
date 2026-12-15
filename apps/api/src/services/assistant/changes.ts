@@ -9,8 +9,8 @@ import {
   type Hub,
   type LibraryActivity,
   type RouteView,
-} from "@trippr/contracts";
-import { classifyLink, urlsIn } from "@trippr/rules";
+} from "@gadaboo/contracts";
+import { classifyLink, urlsIn } from "@gadaboo/rules";
 import type { AppContext } from "../../app";
 import type { AuthUser } from "../../auth";
 import { AppError, badRequest, notFound } from "../../errors";

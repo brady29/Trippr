@@ -1,4 +1,4 @@
-import type { OnlineRecommendationMetrics, RouteView, SuggestionsResponse } from "@trippr/contracts";
+import type { OnlineRecommendationMetrics, RouteView, SuggestionsResponse } from "@gadaboo/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { localStore } from "../src/services/catalogue/bundle";
 import { runLoadJob, type JobArgs } from "../src/services/catalogue/job";

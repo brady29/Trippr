@@ -1,6 +1,6 @@
 "use client";
 
-import { dayDate } from "@trippr/rules";
+import { dayDate } from "@gadaboo/rules";
 import { useEffect } from "react";
 import type { JourneyStep } from "@/lib/graph";
 

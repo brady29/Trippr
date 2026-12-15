@@ -1,7 +1,7 @@
 "use client";
 
-import type { ExpenseView, LedgerView } from "@trippr/contracts";
-import { CURRENCIES, EXPENSE_CATEGORIES, EXPENSE_CATEGORY_LABEL, formatMoney, shortDate, type ExpenseCategory } from "@trippr/rules";
+import type { ExpenseView, LedgerView } from "@gadaboo/contracts";
+import { CURRENCIES, EXPENSE_CATEGORIES, EXPENSE_CATEGORY_LABEL, formatMoney, shortDate, type ExpenseCategory } from "@gadaboo/rules";
 import { useRef, useState } from "react";
 import { checkDraft, draftFrom, newDraft, startingRate, useFxRates, type ExpenseDraft } from "@/lib/expenses";
 import { useDialogFocus } from "@/lib/focus";

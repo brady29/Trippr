@@ -1,4 +1,4 @@
-# Labelled search queries for `trippr-data eval-search` (see eval/search/README.md for how they were made).
+# Labelled search queries for `gadaboo-data eval-search` (see eval/search/README.md for how they were made).
 #
 # kind: name      a landmark by one of its names, often in a script other than the one in its records.
 #                 Relevant = every corpus record for that landmark (`anchor` column of places.csv).

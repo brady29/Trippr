@@ -2,8 +2,8 @@
  * The Map tab's pure logic: graph nodes and route stops in, filtered map
  * items and GeoJSON out. No browser or MapLibre here, so it runs in unit tests.
  */
-import type { Activity, GraphJSON, GraphNode, GraphNodeType } from "@trippr/contracts";
-import { dayPlaceName, type Itinerary, type PlaceStatus, type When } from "@trippr/rules";
+import type { Activity, GraphJSON, GraphNode, GraphNodeType } from "@gadaboo/contracts";
+import { dayPlaceName, type Itinerary, type PlaceStatus, type When } from "@gadaboo/rules";
 import { activityRadius, NODE_FILL, nodeColor, NODE_LABEL } from "./graph-palette";
 
 export const MAP_LAYERS = ["route", "planned", "ideas", "events", "hotels", "hubs", "areas"] as const;

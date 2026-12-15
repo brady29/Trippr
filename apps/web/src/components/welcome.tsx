@@ -127,13 +127,13 @@ const FEATURES = [
 /**
  * The welcome page for someone signed out, set like a boarding pass: the pitch and the sign-in pass on white card
  * stock, the sample route on a navy seat-back map beside it, the departures screen under that, and four cards that
- * say what Trippr does.
+ * say what Gadaboo does.
  */
 export function Welcome({ children }: { children: ReactNode }) {
   usePageTitle("Plan the big trip together");
   return (
     <main className="pb-16">
-      <section className="relative overflow-hidden" aria-label="Trippr">
+      <section className="relative overflow-hidden" aria-label="Gadaboo">
         <div className="relative mx-auto grid max-w-6xl gap-8 px-4 pb-10 pt-8 sm:px-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center lg:pb-16 lg:pt-12">
           <div className="rise space-y-5">
             <div className="hud-eyebrow font-mono text-[11px] uppercase tracking-[0.22em] text-ink-soft">Group trip planner</div>
@@ -173,7 +173,7 @@ export function Welcome({ children }: { children: ReactNode }) {
       </section>
 
       <section className="mx-auto mt-6 max-w-6xl px-4 sm:px-6" aria-labelledby="welcome-features">
-        <div className="hud-eyebrow font-mono text-[11px] uppercase tracking-[0.22em] text-ink-soft">What Trippr does</div>
+        <div className="hud-eyebrow font-mono text-[11px] uppercase tracking-[0.22em] text-ink-soft">What Gadaboo does</div>
         <h2 id="welcome-features" className="mt-2 max-w-2xl text-2xl font-bold tracking-tight sm:text-3xl">
           Every decision the group makes, in one plan.
         </h2>
@@ -197,7 +197,7 @@ export function Welcome({ children }: { children: ReactNode }) {
 
       <footer className="mx-auto mt-12 flex max-w-6xl flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-line px-4 pt-6 text-sm text-ink-soft sm:px-6">
         <Link href="/guide" className="font-medium text-sky underline-offset-4 hover:underline">
-          How Trippr works
+          How Gadaboo works
         </Link>
         <span aria-hidden className="text-ink-faint">·</span>
         <Link href="/data" className="font-medium text-sky underline-offset-4 hover:underline">

@@ -14,7 +14,7 @@ import {
   type AssistantRefLabel,
   type AssistantThread,
   type AssistantTurn,
-} from "@trippr/contracts";
+} from "@gadaboo/contracts";
 import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -25,11 +25,11 @@ import { CollapseIcon, ExpandIcon, XIcon } from "./icons";
 import { Button, ErrorNote, Spinner } from "./ui";
 
 /**
- * The Trippr agent: a sidebar (or, expanded, the whole screen) where members
+ * The Gadaboo agent: a sidebar (or, expanded, the whole screen) where members
  * ask about the trip. Gemini reads the plan with read-only tools, searches the
  * web and Google Flights, and suggests changes that show the plan before and
  * after and change nothing until an editor applies them. Loaded on demand from
- * the Trippr agent button, so none of this is in the main bundle.
+ * the Gadaboo agent button, so none of this is in the main bundle.
  */
 
 
@@ -537,8 +537,8 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
   const left = data ? Math.max(data.dailyLimit - data.usedToday, 0) : null;
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label="Trippr agent">
-      <button className="stage-backdrop absolute inset-0 hidden bg-board/40 sm:block" aria-label="Close the Trippr agent" onClick={onClose} />
+    <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label="Gadaboo agent">
+      <button className="stage-backdrop absolute inset-0 hidden bg-board/40 sm:block" aria-label="Close the Gadaboo agent" onClick={onClose} />
       <div
         ref={panel}
         tabIndex={-1}
@@ -550,7 +550,7 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-amber-soft/70">Ask, plan, change</div>
-              <h2 className="mt-1 text-xl font-semibold text-amber">Trippr agent</h2>
+              <h2 className="mt-1 text-xl font-semibold text-amber">Gadaboo agent</h2>
             </div>
             <div className="flex shrink-0 items-center gap-1">
               {canAsk && turns.length ? (
@@ -602,7 +602,7 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
 
           {data?.reason === "off" ? (
             <div className="rounded-xl border border-line bg-card px-3.5 py-3 text-sm" data-testid="assistant-off">
-              I&apos;m not switched on here, but everything else in Trippr works as usual.
+              I&apos;m not switched on here, but everything else in Gadaboo works as usual.
             </div>
           ) : null}
 

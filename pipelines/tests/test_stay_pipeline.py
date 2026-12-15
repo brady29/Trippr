@@ -10,16 +10,16 @@ from pathlib import Path
 import duckdb
 import pytest
 
-from trippr_data.cities import haversine_km
-from trippr_data.layout import read_json
-from trippr_data.stay import checks as stay_checks
-from trippr_data.stay.airbnb import parse_price
-from trippr_data.stay.config import load_stay_config
-from trippr_data.stay.geo import geometry_area_km2, neighbourhood_areas
-from trippr_data.stay.hotels import cluster_pairs, osm_pre_rows, osm_stars
-from trippr_data.stay.layout import stay_stats_file, stay_table
-from trippr_data.stay.report import stay_section
-from trippr_data.stay.scoring import centrality_score
+from gadaboo_data.cities import haversine_km
+from gadaboo_data.layout import read_json
+from gadaboo_data.stay import checks as stay_checks
+from gadaboo_data.stay.airbnb import parse_price
+from gadaboo_data.stay.config import load_stay_config
+from gadaboo_data.stay.geo import geometry_area_km2, neighbourhood_areas
+from gadaboo_data.stay.hotels import cluster_pairs, osm_pre_rows, osm_stars
+from gadaboo_data.stay.layout import stay_stats_file, stay_table
+from gadaboo_data.stay.report import stay_section
+from gadaboo_data.stay.scoring import centrality_score
 
 from .conftest import FIXTURE_DATE, STAY_FIXTURES
 
@@ -329,7 +329,7 @@ def test_areas_without_data_are_listed_unscored(stay_out):
 
 
 def test_summary_headlines(stay_out):
-    from trippr_data.stay.layout import stay_summary_file
+    from gadaboo_data.stay.layout import stay_summary_file
 
     summary = read_json(stay_summary_file(stay_out, FIXTURE_DATE))
     assert summary["coverage"]["inside_airbnb_cities"] == ["SIN", "TYO"]
@@ -420,7 +420,7 @@ def test_report_section(stay_out, registry):
     text = "\n".join(stay_section(stay_out, FIXTURE_DATE, registry))
     assert (
         "## Stay analytics" in text
-        and "Inside Airbnb has data for 2 of Trippr's 108 cities (SIN, TYO)" in text
+        and "Inside Airbnb has data for 2 of Gadaboo's 108 cities (SIN, TYO)" in text
     )
     assert "| TYO | 2026-09-25 | JPY |" in text
     assert "21 hotels after merging 28 source records" in text

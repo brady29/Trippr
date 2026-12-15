@@ -1,4 +1,4 @@
-import type { InboxItem, InboxResult, LibraryActivity } from "@trippr/contracts";
+import type { InboxItem, InboxResult, LibraryActivity } from "@gadaboo/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { LookupInput, LookupResult, PlaceLookup } from "../src/services/inbox/lookup";
 import type { Extracted, InboxReader } from "../src/services/inbox/reader";

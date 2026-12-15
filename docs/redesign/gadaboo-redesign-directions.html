@@ -1,4 +1,4 @@
-<title>Trippr Redesign Directions</title>
+<title>Gadaboo Redesign Directions</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
@@ -305,7 +305,7 @@ p { margin: 0; }
 
 <div class="wrap">
   <section class="intro">
-    <div class="eyebrow">Trippr · redesign · for review</div>
+    <div class="eyebrow">Gadaboo · redesign · for review</div>
     <h1>Swiss Rail, with a folding icon menu</h1>
     <p>You picked Swiss Rail. The phone's bottom tab bar is gone: navigation now lives in one menu on the left at every screen size, with an icon for each page. Use the fold button at the top of the menu to switch between icons only and icons with labels. On a phone the folded rail stays beside the content and slides out over it. The other directions are still here for comparison.</p>
   </section>
@@ -423,7 +423,7 @@ p { margin: 0; }
   <div class="m-app">
     <aside class="m-side">
       <div class="m-side-top">
-        <div class="m-logo"><i>T</i><span class="lbl">TRIPPR</span></div>
+        <div class="m-logo"><i>T</i><span class="lbl">GADABOO</span></div>
         <button class="m-fold" type="button" aria-label="Fold menu" aria-expanded="true"><span data-icon="fold"></span></button>
       </div>
       <div class="m-switch" title="Trip: Asia 2027"><span class="m-tile">A27</span><span class="lbl"><small>Trip</small><b>Asia 2027 ▾</b></span></div>
@@ -587,7 +587,7 @@ p { margin: 0; }
 
   var state = { opt: "b", mode: "paper" };
   try {
-    var saved = JSON.parse(localStorage.getItem("trippr-redesign-v2") || "null");
+    var saved = JSON.parse(localStorage.getItem("gadaboo-redesign-v2") || "null");
     if (saved && saved.opt) state = saved;
   } catch (e) {}
 
@@ -599,7 +599,7 @@ p { margin: 0; }
     note.textContent = state.opt === "cur"
       ? "Today's app has no night mode, so the reference always shows day colours."
       : "Night mode is new in every direction.";
-    try { localStorage.setItem("trippr-redesign-v2", JSON.stringify(state)); } catch (e) {}
+    try { localStorage.setItem("gadaboo-redesign-v2", JSON.stringify(state)); } catch (e) {}
   }
   document.getElementById("opts").addEventListener("click", function (e) {
     var b = e.target.closest(".opt"); if (!b) return;

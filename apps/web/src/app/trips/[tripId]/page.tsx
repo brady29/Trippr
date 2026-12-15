@@ -1,8 +1,8 @@
 "use client";
 
-import type { Invite, Member, Role, RouteSummary, RouteView, TripDetail } from "@trippr/contracts";
-import { hasRole } from "@trippr/contracts";
-import { setOffDate, shortDate } from "@trippr/rules";
+import type { Invite, Member, Role, RouteSummary, RouteView, TripDetail } from "@gadaboo/contracts";
+import { hasRole } from "@gadaboo/contracts";
+import { setOffDate, shortDate } from "@gadaboo/rules";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
@@ -671,7 +671,7 @@ function Welcome({ trip }: { trip: TripDetail }) {
           </ButtonLink>
         ) : null}
         <ButtonLink href="/guide" size="sm" variant="ghost">
-          How Trippr works
+          How Gadaboo works
         </ButtonLink>
         <Button size="sm" variant="ghost" className="ml-auto" onClick={() => router.replace(base)}>
           Got it

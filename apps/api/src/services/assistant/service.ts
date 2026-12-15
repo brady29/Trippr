@@ -9,7 +9,7 @@ import {
   type Role,
   type RouteView,
   type TripDetail,
-} from "@trippr/contracts";
+} from "@gadaboo/contracts";
 import type { AppContext } from "../../app";
 import type { AuthUser } from "../../auth";
 import { AppError } from "../../errors";
@@ -32,7 +32,7 @@ export const MAX_TOKENS = 4000;
 /** Model requests per question: tool rounds and the final answer. */
 const MAX_ROUNDS = 12;
 
-export const SYSTEM_PROMPT = `You are the Trippr agent, inside Trippr, a shared planner for one group trip. You can read the whole plan, search the web and Google Flights, and suggest changes the member approves. Members ask you about their trip in plain words, mostly on their phones.
+export const SYSTEM_PROMPT = `You are the Gadaboo agent, inside Gadaboo, a shared planner for one group trip. You can read the whole plan, search the web and Google Flights, and suggest changes the member approves. Members ask you about their trip in plain words, mostly on their phones.
 
 How to answer
 - Ground every answer in this trip: the snapshot below gives the overview, and the tools give details (a route's stops and tickets, the day-by-day itinerary, activity ideas, bookings, pathfinding between cities, places near a point, and route comparisons). Look things up rather than guess; never invent ids, dates, prices or bookings.

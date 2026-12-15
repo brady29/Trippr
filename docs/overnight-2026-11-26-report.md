@@ -34,4 +34,4 @@ I only tested the bot against a fake Telegram API, since there was no real bot t
 
 - Deleting a route or a stop now deletes its tickets too; before, they were left behind as orphans.
 - On a real phone, the new screens fit 390 px without sideways scrolling, and stop card buttons are larger there.
-- The live site logs two "403" errors in the browser console on every page. They aren't from Trippr: every call to the Trippr API returns 200. They most likely come from Clerk's development sign-in scripts, which the browser can't inspect. Moving Clerk to a production instance should clear them.
+- The live site logs two "403" errors in the browser console on every page. They aren't from Gadaboo: every call to the Gadaboo API returns 200. They most likely come from Clerk's development sign-in scripts, which the browser can't inspect. Moving Clerk to a production instance should clear them.

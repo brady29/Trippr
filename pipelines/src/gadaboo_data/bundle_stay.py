@@ -1,10 +1,10 @@
 """The stay tables of the bundle (docs/data-platform-spec.md, Feature 5): `stay_unit` rows and open-data hotels.
 
-    stay_unit.jsonl.gz   one row per unit (city, Trippr Area, Inside Airbnb neighbourhood, H3 cell): the
+    stay_unit.jsonl.gz   one row per unit (city, Gadaboo Area, Inside Airbnb neighbourhood, H3 cell): the
                          aggregates, the score parts and the sentence that explains them. Aggregates only: no
                          listing ids, host ids, names or links to individual listings exist in the pipeline's
                          published tables, and the schema below forbids extra fields.
-    hotels.jsonl.gz      open-data hotels (Overture, Foursquare, OpenStreetMap lodging) inside a Trippr Area's
+    hotels.jsonl.gz      open-data hotels (Overture, Foursquare, OpenStreetMap lodging) inside a Gadaboo Area's
                          radius, at most `hotels.bundle_per_area` per Area, each with its source records and
                          licences
     stay_unit.parquet, hotels.parquet   the same rows for DuckDB (only when the bundle writes Parquet)
@@ -378,7 +378,7 @@ def check_stay_bundle(
     add(
         "stay.units.cities_known",
         sorted({u.city_code for u in units} - cities),
-        "every unit is in a Trippr city",
+        "every unit is in a Gadaboo city",
         "units in unknown cities",
     )
     bad_cells = [

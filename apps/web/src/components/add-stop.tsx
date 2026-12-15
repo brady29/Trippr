@@ -1,6 +1,6 @@
 "use client";
 
-import type { City, StopView } from "@trippr/contracts";
+import type { City, StopView } from "@gadaboo/contracts";
 import {
   ARRIVE_MODES,
   bestInsertion,
@@ -12,7 +12,7 @@ import {
   type ArriveMode,
   type InsertPlan,
   type NightsChange,
-} from "@trippr/rules";
+} from "@gadaboo/rules";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useCitySearch } from "@/lib/queries";
 import { TownRows, useTownLookup } from "./town-lookup";
@@ -31,7 +31,7 @@ function useDebounced<T>(value: T, ms = 200) {
 const km = (n: number) => `${n.toLocaleString("en-CA")} km`;
 
 /**
- * Add-stop search: pick a city, and Trippr suggests where it fits on the map
+ * Add-stop search: pick a city, and Gadaboo suggests where it fits on the map
  * (the least backtracking) and how many nights, then shows what adding it
  * does to the dates and bookings before anything is saved.
  */
