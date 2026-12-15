@@ -28,15 +28,15 @@
   "dependencies": {
     "@fastify/cors": "10.1.0",
     "@google-cloud/storage": "7.22.0",
-    "@google/genai": "3.7.0",
+    "@google/genai": "3.9.0",
     "@sentry/node": "10.78.0",
     "@gadaboo/contracts": "workspace:^",
     "@gadaboo/rules": "workspace:^",
     "falkordb": "6.9.3",
-    "fastify": "5.12.8",
+    "fastify": "5.12.9",
     "jose": "5.10.0",
     "neo4j-driver": "5.28.3",
-    "playwright-core": "1.65.1",
+    "playwright-core": "1.66.0",
     "redis": "6.4.0",
     "zod": "3.25.76"
   },
