@@ -16,6 +16,8 @@ import { client, signIn, startHarness, type Harness } from "./harness";
  */
 
 const TRIP = "asia-2027";
+/** The first stop (Osaka) of the made-up sample trip the public demo opens. */
+const DEMO_OSAKA_STOP = "stop-demo-route-main-01";
 const MAIN = "route-main";
 const DIMS = 32;
 const DATE = "2026-11-24";
@@ -229,9 +231,12 @@ describe("GET /stops/:id/suggestions", () => {
     expect((await suggest(tokyoStop, "", client(h.app))).status).toBe(401);
     expect((await suggest("no-such-stop")).status).toBe(404);
     const demo = await client(h.app).post("/auth/demo");
-    const asDemo = await suggest(tokyoStop, "", client(h.app, demo.body.token));
+    // The demo opens only its made-up sample trip: Osaka is that trip's first stop.
+    expect((await suggest(tokyoStop, "", client(h.app, demo.body.token))).status).toBe(404);
+    const asDemo = await suggest(DEMO_OSAKA_STOP, "", client(h.app, demo.body.token));
     expect(asDemo.status).toBe(200);
-    expect(asDemo.body.suggestions.length).toBeGreaterThan(0);
+    // The catalogue is loaded into the group's trip only (its places carry the group's votes), so the sample has none.
+    expect(asDemo.body.suggestions).toEqual([]);
     expect(embedder.calls.length, "suggestions must never embed anything").toBe(before);
   });
 
@@ -275,7 +280,7 @@ describe("recommendations in use (GET /data/recommendations)", () => {
     const before = (await metrics()).body.shown;
     await suggest(saigonStop, "?limit=6");
     const demo = await client(h.app).post("/auth/demo");
-    await suggest(tokyoStop, "?limit=20", client(h.app, demo.body.token));
+    expect((await suggest(DEMO_OSAKA_STOP, "?limit=20", client(h.app, demo.body.token))).status).toBe(200);
     await new Promise((r) => setTimeout(r, 150));
     expect((await metrics()).body.shown).toBe(before);
   });

@@ -73,7 +73,7 @@ const detail = {
   trip: view.trip,
   role: "viewer",
   members: [
-    { id: "u1", name: "Brady", role: "owner" },
+    { id: "u1", name: "Ada", role: "owner" },
     { id: "u2", name: "Sam", role: "viewer" },
   ],
   routes: [

@@ -244,11 +244,11 @@ describe("trip assistant", () => {
 
   it("is off for the demo account, which gets a friendly 403", async () => {
     const demo = client(h.app, (await client(h.app).post("/auth/demo")).body.token);
-    const res = await demo.post(`/trips/${TRIP}/assistant`, { message: "Hi" });
+    const res = await demo.post(`/trips/demo-trip/assistant`, { message: "Hi" });
     expect(res.status).toBe(403);
     expect(res.body.error.message).toMatch(/off for the demo account/);
-    expect((await demo.del(`/trips/${TRIP}/assistant`)).status).toBe(403);
-    const thread = (await demo.get<AssistantThread>(`/trips/${TRIP}/assistant`)).body;
+    expect((await demo.del(`/trips/demo-trip/assistant`)).status).toBe(403);
+    const thread = (await demo.get<AssistantThread>(`/trips/demo-trip/assistant`)).body;
     expect(thread).toMatchObject({ enabled: false, reason: "demo", turns: [] });
   });
 

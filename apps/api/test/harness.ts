@@ -71,7 +71,7 @@ export async function startHarness(
     FALKORDB_GRAPH: graph,
     APP_JWT_SECRET: "test-secret-test-secret-test-secret-123",
     AUTH_DEV_LOGIN: "true",
-    DEMO_TRIP_ID: "asia-2027",
+    DEMO_TRIP_ID: "demo-trip",
     LOG_LEVEL: "warn",
     INBOX_LINK_PREVIEWS: "false",
     GEOCODER: "none",

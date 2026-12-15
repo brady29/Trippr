@@ -246,12 +246,12 @@ describe("who can read it", () => {
     expect((await owner.api.get(`/areas/area-nope/stay`)).status).toBe(404);
   });
 
-  it("lets viewers and editors read, and the read-only demo visitor too", async () => {
+  it("lets viewers and editors read, and keeps the public demo (which only opens its sample trip) out", async () => {
     expect((await viewer.api.get<AreaStay>(`/areas/${SHIBUYA}/stay`)).body.score).toBe(59.9);
     expect((await editor.api.get(`/areas/${SHIBUYA}/hotel-suggestions`)).status).toBe(200);
     expect((await cells("city=TYO", viewer)).status).toBe(200);
     const demo = client(h.app, (await client(h.app).post("/auth/demo")).body.token);
-    expect((await demo.get(`/areas/${SHIBUYA}/stay`)).status).toBe(200);
+    expect((await demo.get(`/areas/${SHIBUYA}/stay`)).status).toBe(404);
   });
 });
 
