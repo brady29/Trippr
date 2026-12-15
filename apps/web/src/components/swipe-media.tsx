@@ -1,6 +1,6 @@
 "use client";
 
-import type { MediaItem } from "@trippr/contracts";
+import type { MediaItem } from "@gadaboo/contracts";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { listenMessages, pauseMessages, playMessages, playerSrc, readClipState, soundMessage, type ClipState } from "@/lib/clip-player";
 import { creditLine } from "@/lib/media";
@@ -232,7 +232,7 @@ function MediaSlide({ item, active, tap, onBroken }: { item: MediaItem; active: 
           }}
           aria-label={sound ? "Turn sound off" : "Turn sound on"}
           aria-pressed={sound}
-          className="absolute right-3 top-24 z-20 grid h-11 w-11 place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm hover:bg-black/70"
+          className="absolute right-3 top-[calc(6rem+env(safe-area-inset-top))] z-20 grid h-11 w-11 place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm hover:bg-black/70"
           data-testid="clip-sound"
         >
           <SwapIcon on={sound} onIcon={<SoundOnIcon className="h-[18px] w-[18px]" />} offIcon={<SoundOffIcon className="h-[18px] w-[18px]" />} />
@@ -253,10 +253,11 @@ function PlayMark() {
 }
 
 /**
- * The photos and clips of a swipe card, one above the other: the one showing
- * fills the card, and a swipe up or down slides to the next or the one before
- * (`dragY` is how far the finger has pulled them). Only the one showing and
- * its neighbours are on the page.
+ * The photos and clips of a card, in a row: the one showing fills the card,
+ * and a swipe slides to the next or the one before (`dragY` is how far the
+ * finger has pulled them). They run one above the other by default, or side
+ * by side with `axis="x"`, where the card itself sits in a feed that scrolls
+ * up and down. Only the one showing and its neighbours are on the page.
  */
 export function SwipeMedia({
   items,
@@ -266,6 +267,7 @@ export function SwipeMedia({
   dragY = 0,
   dragging = false,
   tap = 0,
+  axis = "y",
 }: {
   items: MediaItem[];
   index: number;
@@ -276,6 +278,8 @@ export function SwipeMedia({
   dragging?: boolean;
   /** Counts taps on the card; each new one pauses or plays the clip that is showing. */
   tap?: number;
+  /** y: one above the other, moved by a swipe up or down. x: side by side, moved by a swipe left or right. */
+  axis?: "x" | "y";
 }) {
   const current = items[index];
   if (!current) return null;
@@ -286,7 +290,7 @@ export function SwipeMedia({
           <div
             key={item.kind === "embed" ? item.embedUrl : item.url}
             className="absolute inset-0 overflow-hidden"
-            style={{ transform: `translateY(calc(${(i - index) * 100}% + ${dragY}px))`, transition: dragging ? "none" : "transform 260ms cubic-bezier(0.2, 0.7, 0.3, 1)" }}
+            style={{ transform: `translate${axis === "x" ? "X" : "Y"}(calc(${(i - index) * 100}% + ${dragY}px))`, transition: dragging ? "none" : "transform 260ms cubic-bezier(0.2, 0.7, 0.3, 1)" }}
             data-testid="media-slide"
             data-current={i === index ? "" : undefined}
             aria-hidden={i === index ? undefined : true}
@@ -299,13 +303,18 @@ export function SwipeMedia({
   );
 }
 
-/** The marks down the side of the card, one per photo or clip, the current one lit: they run the way the swipe does. */
-export function MediaProgress({ count, index }: { count: number; index: number }) {
+/** The marks along the card, one per photo or clip, the current one lit: they run the way the swipe does. */
+export function MediaProgress({ count, index, axis = "y" }: { count: number; index: number; axis?: "x" | "y" }) {
   if (count < 2) return null;
+  const row = axis === "x";
   return (
-    <div className="pointer-events-none absolute right-1.5 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-1" aria-hidden data-testid="media-progress">
+    <div
+      className={`pointer-events-none absolute z-10 flex gap-1 ${row ? "inset-x-3 top-[calc(3.75rem+env(safe-area-inset-top))]" : "right-1.5 top-1/2 -translate-y-1/2 flex-col"}`}
+      aria-hidden
+      data-testid="media-progress"
+    >
       {Array.from({ length: count }, (_, i) => (
-        <span key={i} className={`h-5 w-1 rounded-full ${i === index ? "bg-white" : "bg-white/40"}`} />
+        <span key={i} className={`rounded-full ${row ? "h-1 flex-1" : "h-5 w-1"} ${i === index ? "bg-white" : "bg-white/40"}`} />
       ))}
     </div>
   );

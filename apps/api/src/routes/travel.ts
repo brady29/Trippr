@@ -1,5 +1,5 @@
-import { travelMatrixQuery, travelOptionsQuery, type TravelMatrixResult, type TravelOptionsResult } from "@trippr/contracts";
-import { distanceKm, travelOptions, type KnownLink, type MatrixLink, type PlaceFacts } from "@trippr/rules";
+import { travelMatrixQuery, travelOptionsQuery, type TravelMatrixResult, type TravelOptionsResult } from "@gadaboo/contracts";
+import { distanceKm, travelOptions, type KnownLink, type MatrixLink, type PlaceFacts } from "@gadaboo/rules";
 import type { FastifyInstance } from "fastify";
 import type { AppContext } from "../app";
 import { badRequest, notFound } from "../errors";

@@ -1,5 +1,5 @@
 /**
- * The seam between Trippr and wherever flight prices come from. Everything
+ * The seam between Gadaboo and wherever flight prices come from. Everything
  * else (the daily job, the history endpoint, every test) talks to this
  * interface, so a provider can be swapped without touching them.
  */

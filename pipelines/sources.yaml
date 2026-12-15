@@ -144,7 +144,7 @@ sources:
       The English Wikivoyage monthly dump (https://dumps.wikimedia.org/enwikivoyage/latest/
       enwikivoyage-latest-pages-articles.xml.bz2, about 130 MB), downloaded once per run date with a
       User-Agent that names the app, checked against the published sha1, and parsed locally. Listings
-      (see, do, eat, drink, sleep, buy and listing templates) are assigned to Trippr cities by their
+      (see, do, eat, drink, sleep, buy and listing templates) are assigned to Gadaboo cities by their
       coordinates. Nothing is scraped from the live site.
     licence: CC-BY-SA-4.0
     licence_detail: >-
@@ -200,7 +200,7 @@ sources:
       once rather than on every run, and not to republish the data. So: raw and staged listing files stay
       private (the bucket blocks public access), only aggregates leave the pipeline (no listing ids, host
       ids, names, photos or links), and a snapshot already in raw/ is never fetched again. Coverage of
-      Trippr's cities is Tokyo, Hong Kong, Singapore, Taipei and Bangkok only. Prices are quoted in each
+      Gadaboo's cities is Tokyo, Hong Kong, Singapore, Taipei and Bangkok only. Prices are quoted in each
       city's local currency with a "$" sign; they are converted to CAD at the Bank of Canada rate for the
       snapshot date.
 

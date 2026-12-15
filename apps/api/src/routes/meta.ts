@@ -1,5 +1,5 @@
-import { citySearchQuery, createTownBody, pathQuery, townSearchQuery, type City, type Health, type PathResult, type TownResult } from "@trippr/contracts";
-import { firstCityCodes } from "@trippr/rules";
+import { citySearchQuery, createTownBody, pathQuery, townSearchQuery, type City, type Health, type PathResult, type TownResult } from "@gadaboo/contracts";
+import { firstCityCodes } from "@gadaboo/rules";
 import { nowIso } from "../ids";
 import { foldName } from "../repositories/cities";
 import type { FastifyInstance } from "fastify";
@@ -26,7 +26,7 @@ export function metaRoutes(app: FastifyInstance, ctx: AppContext) {
   /**
    * "Not in the list? Look it up": towns and villages by name from OpenStreetMap, for places too small for
    * the world list. One request per search someone asks for, never as they type. Each says which city
-   * Trippr already has for it (the same name within 10 km), so it isn't added twice.
+   * Gadaboo already has for it (the same name within 10 km), so it isn't added twice.
    */
   app.get("/cities/towns", async (req): Promise<TownResult[]> => {
     ctx.user(req);
@@ -42,7 +42,7 @@ export function metaRoutes(app: FastifyInstance, ctx: AppContext) {
     );
   });
 
-  /** Add a looked-up town as a city (or return the city Trippr already has there) so it can be a stop. */
+  /** Add a looked-up town as a city (or return the city Gadaboo already has there) so it can be a stop. */
   app.post("/cities", async (req, reply): Promise<City> => {
     const user = ctx.user(req);
     const body = ctx.parse(createTownBody, req.body);
@@ -50,7 +50,7 @@ export function metaRoutes(app: FastifyInstance, ctx: AppContext) {
     const same = near.find((n) => n.searchName === foldName(body.name) && n.city.countryIso === body.countryIso) ?? near.find((n) => n.km < 2);
     if (same) return same.city;
     const names = await repos.cities.countryNames([body.countryIso]);
-    if (!names.size) throw badRequest(`Trippr doesn't have the country ${body.countryIso} yet`);
+    if (!names.size) throw badRequest(`Gadaboo doesn't have the country ${body.countryIso} yet`);
     // The first free code of the kind its neighbours have; checked in batches, since most short ones are taken.
     let code: string | undefined;
     for (let n = 60; !code && n <= 20_000; n *= 4) {

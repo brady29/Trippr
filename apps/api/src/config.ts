@@ -76,7 +76,7 @@ const envSchema = z.object({
   TELEGRAM_API_BASE: z.string().url().default("https://api.telegram.org"),
   /**
    * The Instagram bot (Instagram API with Instagram Login). On only when the token, app secret and verify token are
-   * all set. The token is the Trippr professional account's Instagram User access token (instagram_business_basic and
+   * all set. The token is the Gadaboo professional account's Instagram User access token (instagram_business_basic and
    * instagram_business_manage_messages). Long-lived tokens last 60 days: the API swaps it for a fresh one once a week,
    * checking when it starts and when a message arrives, and keeps the fresh one encrypted in the graph.
    */
@@ -85,7 +85,7 @@ const envSchema = z.object({
   INSTAGRAM_APP_SECRET: optional(z.string().min(16)),
   /** Any string, also typed into the App Dashboard; Meta sends it back when it checks the webhook address. */
   INSTAGRAM_VERIFY_TOKEN: optional(z.string().min(16)),
-  /** Trippr's Instagram account, without the @, for the "Message us on Instagram" link. */
+  /** Gadaboo's Instagram account, without the @, for the "Message us on Instagram" link. */
   INSTAGRAM_USERNAME: optional(z.string().regex(/^[A-Za-z0-9._]{1,30}$/)),
   /** How long the webhook waits for a message to be handled before answering Meta; the rest finishes after the answer. */
   INSTAGRAM_WEBHOOK_WAIT_MS: z.coerce.number().int().min(0).max(15_000).default(10_000),
@@ -110,7 +110,7 @@ const envSchema = z.object({
   ASSISTANT_ENABLED: optional(z.enum(["true", "false", "1", "0"]).transform((v) => v === "true" || v === "1")),
   ASSISTANT_MODEL: text("gemini-4-neon"),
   /**
-   * Chromium (or Chrome) for the Trippr agent's Google Flights search, such as /usr/bin/chromium. Unset: the
+   * Chromium (or Chrome) for the Gadaboo agent's Google Flights search, such as /usr/bin/chromium. Unset: the
    * search_flights tool returns the Google Flights link without reading fares.
    */
   FLIGHT_SEARCH_BROWSER: optional(z.string()),
@@ -119,7 +119,7 @@ const envSchema = z.object({
 
   /**
    * Trip setup planner, which reads the new-trip quiz and drafts the route, stays, ideas and flight estimates.
-   * gemini: Gemini with Trippr's own lookups plus Google Maps and Search grounding. rules: no model.
+   * gemini: Gemini with Gadaboo's own lookups plus Google Maps and Search grounding. rules: no model.
    * Unset: gemini when Gemini is set up, else rules.
    */
   PLANNER_PROVIDER: optional(z.enum(["gemini", "rules"])),
@@ -165,7 +165,7 @@ const envSchema = z.object({
   /** Finds pins for activities: OpenStreetMap's Nominatim, or none (tests, offline). */
   GEOCODER: z.enum(["nominatim", "none"]).default("nominatim"),
   /** Nominatim's usage policy asks for a User-Agent that names the app. */
-  GEOCODER_USER_AGENT: z.string().default("Trippr (https://github.com/brady29/Trippr)"),
+  GEOCODER_USER_AGENT: z.string().default("Gadaboo (https://github.com/brady29/gadaboo)"),
 
   /**
    * Flight price history (docs/flight-prices-provider-spike.md). Off by default; when on, the history

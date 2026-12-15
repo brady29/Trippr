@@ -65,7 +65,7 @@ describe("place links", () => {
     expect(links.map((l) => l.kind)).toEqual(["google-maps", "apple-maps", "amap"]);
     expect(links[1]!.url).toBe("https://maps.apple.com/?q=Liziba+station&ll=29.5536%2C106.5418");
     expect(links[2]!.url).toBe(
-      "https://uri.amap.com/marker?position=106.5418%2C29.5536&name=Liziba+station&src=trippr&coordinate=wgs84&callnative=1",
+      "https://uri.amap.com/marker?position=106.5418%2C29.5536&name=Liziba+station&src=gadaboo&coordinate=wgs84&callnative=1",
     );
     const unpinned = placeLinks({ title: "Hotpot", cityName: "Chongqing", countryIso: "CN" });
     expect(unpinned.map((l) => l.kind)).toEqual(["google-maps", "apple-maps"]);

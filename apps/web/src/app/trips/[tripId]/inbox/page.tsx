@@ -1,6 +1,6 @@
 "use client";
 
-import { hasRole, type City, type InboxItem, type InboxResult, type InboxSuggestion, type InstagramStatus, type StopView, type TelegramStatus } from "@trippr/contracts";
+import { hasRole, type City, type InboxItem, type InboxResult, type InboxSuggestion, type InstagramStatus, type StopView, type TelegramStatus } from "@gadaboo/contracts";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -252,7 +252,7 @@ function PasteBox({ tripId, linksOnly }: { tripId: string; linksOnly: boolean })
         if (text.trim()) paste.mutate();
       }}
     >
-      {/* The box promises only what this Trippr can read: where bookings can't be read yet, it asks for links. */}
+      {/* The box promises only what this Gadaboo can read: where bookings can't be read yet, it asks for links. */}
       <label htmlFor="inbox-paste" className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-faint">
         {linksOnly ? "Paste a link" : "Paste a confirmation or a link"}
       </label>
@@ -281,7 +281,7 @@ function PasteBox({ tripId, linksOnly }: { tripId: string; linksOnly: boolean })
 }
 
 /**
- * The Instagram bot: each member messages Trippr's Instagram account once
+ * The Instagram bot: each member messages Gadaboo's Instagram account once
  * with their code, then shares Reels and posts to it, captions and all.
  */
 function InstagramPanel({ tripId }: { tripId: string }) {
@@ -305,7 +305,7 @@ function InstagramPanel({ tripId }: { tripId: string }) {
     },
   });
   const t = q.data;
-  const handle = t?.username ? `@${t.username}` : "Trippr on Instagram";
+  const handle = t?.username ? `@${t.username}` : "Gadaboo on Instagram";
   return (
     <div className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-4 lg:col-span-2" data-testid="instagram-panel">
       <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-faint">
@@ -319,7 +319,7 @@ function InstagramPanel({ tripId }: { tripId: string }) {
       {q.isPending ? <Spinner /> : null}
       {t && !t.enabled ? (
         <p className="text-sm text-ink-soft" data-testid="instagram-off">
-          Not available yet: Trippr&apos;s Instagram account isn&apos;t connected. Once it is, you can send Reels to it straight from Instagram, and
+          Not available yet: Gadaboo&apos;s Instagram account isn&apos;t connected. Once it is, you can send Reels to it straight from Instagram, and
           they&apos;ll land here with their captions.
         </p>
       ) : null}
@@ -405,7 +405,7 @@ function TelegramPanel({ tripId }: { tripId: string }) {
       {q.isPending ? <Spinner /> : null}
       {t && !t.enabled ? (
         <p className="text-sm text-ink-soft" data-testid="telegram-off">
-          Not available yet: Trippr&apos;s Telegram bot isn&apos;t connected. Once it is, you can add it to your group chat and share reels and links there,
+          Not available yet: Gadaboo&apos;s Telegram bot isn&apos;t connected. Once it is, you can add it to your group chat and share reels and links there,
           and they&apos;ll land here.
         </p>
       ) : null}
@@ -484,7 +484,7 @@ function AddressPanel({ tripId, data, isOwner }: { tripId: string; data: InboxRe
             </Button>
           </div>
           <p className="text-sm text-ink-soft">
-            Forward your booking confirmations here, or send links to TikToks, Reels and YouTube videos. I add mail from the email address on your Trippr
+            Forward your booking confirmations here, or send links to TikToks, Reels and YouTube videos. I add mail from the email address on your Gadaboo
             account straight away; anything else waits below for an editor to check.
           </p>
           {isOwner ? (

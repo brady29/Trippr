@@ -1,6 +1,6 @@
 "use client";
 
-import type { City } from "@trippr/contracts";
+import type { City } from "@gadaboo/contracts";
 import { useId, useState } from "react";
 import { useCitySearch } from "@/lib/queries";
 import { Input, Label } from "./ui";

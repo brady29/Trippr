@@ -1,5 +1,5 @@
-import type { MediaItem } from "@trippr/contracts";
-import { mentionsPlace, socialVideo } from "@trippr/rules";
+import type { MediaItem } from "@gadaboo/contracts";
+import { mentionsPlace, socialVideo } from "@gadaboo/rules";
 
 /**
  * Short videos of a place from YouTube's Data API (search.list, which needs

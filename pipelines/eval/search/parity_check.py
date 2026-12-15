@@ -51,9 +51,9 @@ def hosted_vectors(endpoint: str, texts: list[str]):
 def main() -> int:
     import numpy as np
 
-    from trippr_data.embed.embedders import make_embedder
-    from trippr_data.embed.evaluate import load_queries, rank_all
-    from trippr_data.embed.inputs import read_places
+    from gadaboo_data.embed.embedders import make_embedder
+    from gadaboo_data.embed.evaluate import load_queries, rank_all
+    from gadaboo_data.embed.inputs import read_places
 
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     parser.add_argument("model", help="the local model that made the place vectors")

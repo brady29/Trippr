@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import type { ActivityPage, City, Hub, LibraryActivity, RouteView, TownResult } from "@trippr/contracts";
+import type { ActivityPage, City, Hub, LibraryActivity, RouteView, TownResult } from "@gadaboo/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { loadWorld } from "../src/db/world";
 import { CATEGORY_TAG, WIKIDATA_CLASSES } from "../src/services/ideas/classes";
@@ -123,7 +123,7 @@ describe("reading sights from Wikidata", () => {
   });
 });
 
-/** A geocoder that knows two towns: Hallstatt (new to Trippr) and a second Lima (already a city). */
+/** A geocoder that knows two towns: Hallstatt (new to Gadaboo) and a second Lima (already a city). */
 const fakeTowns: Geocoder = {
   name: "fake",
   search: async () => null,

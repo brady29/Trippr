@@ -1,4 +1,4 @@
-import type { ActivityPage, LibraryActivity, SearchResponse } from "@trippr/contracts";
+import type { ActivityPage, LibraryActivity, SearchResponse } from "@gadaboo/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createRepositories } from "../src/repositories";
 import { scoreToSimilarity } from "../src/repositories/search";

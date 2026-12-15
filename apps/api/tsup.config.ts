@@ -14,7 +14,7 @@ export default defineConfig({
   outDir: "dist",
   clean: true,
   sourcemap: true,
-  noExternal: [/^@trippr\//],
+  noExternal: [/^@gadaboo\//],
   onSuccess: async () => {
     cpSync("src/repositories/cypher", "dist/cypher", { recursive: true });
   },

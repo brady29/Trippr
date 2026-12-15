@@ -22,7 +22,7 @@ export interface OutboxItem {
   at: string;
 }
 
-const EVENT = "trippr:outbox";
+const EVENT = "gadaboo:outbox";
 const keyFor = (userId: string) => `outbox:${userId}`;
 
 export async function listOutbox(userId: string): Promise<OutboxItem[]> {

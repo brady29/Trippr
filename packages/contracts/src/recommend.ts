@@ -67,7 +67,7 @@ export type SuggestionNoticeCode =
   | "no_taste"
   /** Everything in the city's catalogue is already planned, voted on or filtered out. */
   | "none_left"
-  /** Trippr has no list of places for this city at all, so there was never anything to suggest. */
+  /** Gadaboo has no list of places for this city at all, so there was never anything to suggest. */
   | "no_places";
 
 export interface SuggestionNotice {

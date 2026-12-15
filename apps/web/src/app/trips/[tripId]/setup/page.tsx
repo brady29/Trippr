@@ -1,7 +1,7 @@
 "use client";
 
-import type { SetupStep, TripSetupResult } from "@trippr/contracts";
-import { shortDate } from "@trippr/rules";
+import type { SetupStep, TripSetupResult } from "@gadaboo/contracts";
+import { shortDate } from "@gadaboo/rules";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -81,7 +81,7 @@ function Result({ tripId, result, travellers }: { tripId: string; result: TripSe
           </Link>
           {result.ideas.length ? (
             <Link href={`/trips/${tripId}/swipe`} className="inline-flex h-10 items-center rounded-lg border border-line bg-card px-3.5 text-sm font-medium hover:border-ink-faint">
-              Swipe on {result.ideas.length} ideas
+              Vote on {result.ideas.length} ideas
             </Link>
           ) : null}
           <Link href={`/trips/${tripId}#invite`} className="inline-flex h-10 items-center rounded-lg border border-line bg-card px-3.5 text-sm font-medium hover:border-ink-faint">

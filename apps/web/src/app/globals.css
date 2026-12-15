@@ -1,69 +1,73 @@
 @import "tailwindcss";
 
 /*
- * Neon Transit: a night-city departure terminal. Blue-black ground on a faint survey grid, LED lettering that
- * glows cyan on the board, neon rose for actions, acid yellow for highlights. Corners are cut close (small radii)
- * and the board carries scanlines. Night is the full look; Day keeps the same board and neon on a chrome-grey
- * paper. Night mode redefines the same tokens below, so components never name a colour directly.
+ * Boarding Pass: airline navy on white card stock, sunrise orange for the one thing to press, sky blue for links
+ * and highlights. The board (the menu, page headers, the route map) is the navy cover of the pass in both themes;
+ * Night lowers the paper to a deep navy and keeps the same hues. Night mode redefines the same tokens below, so
+ * components never name a colour directly.
  *
- * board / board-2 / board-3   the dark terminal board and its raised tiles (dark in both themes)
- * amber                       lettering on the board: LED cyan (the name the components already use)
+ * board / board-2 / board-3   the navy board and its raised tiles (navy in both themes)
+ * amber                       lettering on the board: white (the name the components already use)
  * amber-soft                  quieter text on the board
- * accent                      neon rose: primary actions, the current item
- * accent-text                 the same rose as lettering, tuned to read on paper and on the night card
- * mark                        acid yellow highlight for notices and chips
- * glow / glow-2               the two neon light colours (cyan, rose) for edges, rules and halos
+ * accent                      sunrise orange: primary actions, the current item. A fill, with navy lettering on it
+ * accent-text                 the same orange as lettering, deepened by day so it reads on white
+ * mark                        sky highlight for notices, chips and the second route
+ * mark-glow                   the same highlight at full strength, for surfaces that are always dark
+ * on-mark                     lettering on a solid mark fill
+ * sky                         links, flights and focus
  * on-ok / on-warn / on-err / on-sky   lettering on a solid fill of that colour
  *
  * Every text colour here reaches WCAG AA (4.5:1) on card, paper and paper-2 in both themes; the three greys
- * (ink, ink-soft, ink-faint) are spaced so the faintest still passes. Check a new value before changing one.
+ * (ink, ink-soft, ink-faint) are spaced so the faintest still passes. Orange is never text by day: use accent-text.
+ * Check a new value before changing one.
  */
 @theme {
-  --color-paper: #e9edf4;
-  --color-paper-2: #dde3ee;
-  --color-card: #f7f9fc;
-  --color-ink: #0b0f1e;
-  --color-ink-soft: #3b4560;
-  --color-ink-faint: #56607a;
-  --color-line: #c9d1e0;
-  --color-board: #070a14;
-  --color-board-2: #0e1324;
-  --color-board-3: #1c2542;
-  --color-amber: #7af7ff;
-  --color-amber-soft: #a3b4d2;
-  --color-accent: #e0145a;
-  --color-accent-hover: #c20f4c;
-  --color-on-accent: #ffffff;
-  --color-accent-text: #c4104f;
-  /* Signal yellow, deepened by day so lines and bars drawn in it hold 3:1 on the pale card and paper. */
-  --color-mark: #8f7a00;
-  /* Signal yellow at full strength in both themes, for surfaces that are always dark (swipe cards, the board). */
-  --color-mark-glow: #f5ec3a;
-  --color-stamp: #c4104f;
-  --color-rail: #066b40;
-  --color-sky: #005f99;
-  --color-ok: #066b40;
-  --color-info: #005f99;
-  --color-warn: #8a5200;
+  --color-paper: #f4f4f2;
+  --color-paper-2: #e9e9e5;
+  --color-card: #ffffff;
+  --color-ink: #1f2b4d;
+  --color-ink-soft: #4f5872;
+  --color-ink-faint: #5f6880;
+  --color-line: #dfe1e6;
+  --color-board: #1f2b4d;
+  --color-board-2: #27355c;
+  --color-board-3: #34446f;
+  --color-amber: #ffffff;
+  --color-amber-soft: #b4bdd4;
+  --color-accent: #f7941d;
+  --color-accent-hover: #e8820a;
+  --color-on-accent: #1f2b4d;
+  --color-accent-text: #a34f00;
+  --color-mark: #0a6f9c;
+  --color-mark-glow: #7dd3fc;
+  --color-on-mark: #ffffff;
+  --color-stamp: #a34f00;
+  --color-rail: #1a7052;
+  --color-sky: #1f5fbf;
+  --color-ok: #1a7052;
+  --color-info: #1f5fbf;
+  --color-warn: #8f5200;
   --color-err: #b3261e;
   --color-on-ok: #ffffff;
   --color-on-warn: #ffffff;
   --color-on-err: #ffffff;
   --color-on-sky: #ffffff;
-  --color-glow: #00b8d4;
-  --color-glow-2: #e0145a;
+  /* Kept for any edge or rule that still names them: sky and orange, never a glow. */
+  --color-glow: #1f5fbf;
+  --color-glow-2: #f7941d;
 
   --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
-  --font-display: var(--font-chakra), var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  /* One family: titles are IBM Plex Sans set tighter, codes and times are Plex Mono. */
+  --font-display: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
 
-  /* Cut close: cards and panels get small, machined corners instead of soft pillows. Pills stay round. */
-  --radius-sm: 2px;
-  --radius-md: 3px;
-  --radius-lg: 4px;
-  --radius-xl: 5px;
-  --radius-2xl: 6px;
-  --radius-3xl: 8px;
+  /* Card stock: soft corners on cards and buttons, round pills. */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 14px;
+  --radius-3xl: 20px;
 
   /* Trip Graph Explorer: activity tags (Okabe–Ito), same on paper and globe. */
   --color-tag-sport: #d55e00;
@@ -98,85 +102,81 @@
   --tag-culture: #cc79a7;
   --tag-food: #e69f00;
   --tag-other: #8c939c;
-  /* The survey grid and the two halos behind every page. */
-  --grid-line: rgb(11 15 30 / 0.05);
-  --halo-1: rgb(0 184 212 / 0.1);
-  --halo-2: rgb(224 20 90 / 0.07);
+  /* A soft lift for cards and tickets. */
+  --lift: 0 1px 2px rgb(31 43 77 / 0.06), 0 12px 28px -18px rgb(31 43 77 / 0.35);
 }
 
-/* Night: the full neon terminal. The system setting, unless the person chose Day or Night in the menu. */
+/* Night: the same pass under cabin lights. The system setting, unless the person chose Day or Night in the menu. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --color-paper: #06070d;
-    --color-paper-2: #0d1120;
-    --color-card: #0a0d18;
-    --color-ink: #e8f1ff;
-    --color-ink-soft: #a3b2cc;
-    --color-ink-faint: #8492ad;
-    --color-line: #1d2540;
-    --color-board: #03040a;
-    --color-board-2: #0a0e1c;
-    --color-board-3: #18203a;
-    --color-amber: #7af7ff;
-    --color-amber-soft: #9fb1cf;
-    --color-accent: #ff2a6d;
-    --color-accent-hover: #ff4f86;
-    --color-on-accent: #14020a;
-    --color-accent-text: #ff6b9a;
-    --color-mark: #f5ec3a;
-    --color-stamp: #ff2a6d;
-    --color-rail: #35f5a1;
-    --color-sky: #2ee6ff;
-    --color-ok: #35f5a1;
-    --color-info: #2ee6ff;
-    --color-warn: #ffb43d;
-    --color-err: #ff5b5b;
-    --color-on-ok: #03140c;
+    --color-paper: #0d1220;
+    --color-paper-2: #151c2e;
+    --color-card: #131a2b;
+    --color-ink: #eef0f5;
+    --color-ink-soft: #aab2c5;
+    --color-ink-faint: #8f98ae;
+    --color-line: #263049;
+    --color-board: #070b15;
+    --color-board-2: #111827;
+    --color-board-3: #1e2840;
+    --color-amber: #ffffff;
+    --color-amber-soft: #a3acc2;
+    --color-accent: #f7941d;
+    --color-accent-hover: #ffa940;
+    --color-on-accent: #1a1104;
+    --color-accent-text: #f7a94a;
+    --color-mark: #7dd3fc;
+    --color-on-mark: #0b1a33;
+    --color-stamp: #f7a94a;
+    --color-rail: #5cc28e;
+    --color-sky: #8cb8ff;
+    --color-ok: #5cc28e;
+    --color-info: #8cb8ff;
+    --color-warn: #f0b34a;
+    --color-err: #ff7a7a;
+    --color-on-ok: #04140c;
     --color-on-warn: #1a1202;
     --color-on-err: #1d0404;
-    --color-on-sky: #021318;
-    --color-glow: #2ee6ff;
-    --color-glow-2: #ff2a6d;
-    --grid-line: rgb(46 230 255 / 0.045);
-    --halo-1: rgb(46 230 255 / 0.12);
-    --halo-2: rgb(255 42 109 / 0.1);
+    --color-on-sky: #0b1a33;
+    --color-glow: #8cb8ff;
+    --color-glow-2: #f7941d;
+    --lift: 0 1px 2px rgb(0 0 0 / 0.3), 0 14px 30px -18px rgb(0 0 0 / 0.8);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --color-paper: #06070d;
-  --color-paper-2: #0d1120;
-  --color-card: #0a0d18;
-  --color-ink: #e8f1ff;
-  --color-ink-soft: #a3b2cc;
-  --color-ink-faint: #8492ad;
-  --color-line: #1d2540;
-  --color-board: #03040a;
-  --color-board-2: #0a0e1c;
-  --color-board-3: #18203a;
-  --color-amber: #7af7ff;
-  --color-amber-soft: #9fb1cf;
-  --color-accent: #ff2a6d;
-  --color-accent-hover: #ff4f86;
-  --color-on-accent: #14020a;
-  --color-accent-text: #ff6b9a;
-  --color-mark: #f5ec3a;
-  --color-stamp: #ff2a6d;
-  --color-rail: #35f5a1;
-  --color-sky: #2ee6ff;
-  --color-ok: #35f5a1;
-  --color-info: #2ee6ff;
-  --color-warn: #ffb43d;
-  --color-err: #ff5b5b;
-  --color-on-ok: #03140c;
+  --color-paper: #0d1220;
+  --color-paper-2: #151c2e;
+  --color-card: #131a2b;
+  --color-ink: #eef0f5;
+  --color-ink-soft: #aab2c5;
+  --color-ink-faint: #8f98ae;
+  --color-line: #263049;
+  --color-board: #070b15;
+  --color-board-2: #111827;
+  --color-board-3: #1e2840;
+  --color-amber: #ffffff;
+  --color-amber-soft: #a3acc2;
+  --color-accent: #f7941d;
+  --color-accent-hover: #ffa940;
+  --color-on-accent: #1a1104;
+  --color-accent-text: #f7a94a;
+  --color-mark: #7dd3fc;
+  --color-on-mark: #0b1a33;
+  --color-stamp: #f7a94a;
+  --color-rail: #5cc28e;
+  --color-sky: #8cb8ff;
+  --color-ok: #5cc28e;
+  --color-info: #8cb8ff;
+  --color-warn: #f0b34a;
+  --color-err: #ff7a7a;
+  --color-on-ok: #04140c;
   --color-on-warn: #1a1202;
   --color-on-err: #1d0404;
-  --color-on-sky: #021318;
-  --color-glow: #2ee6ff;
-  --color-glow-2: #ff2a6d;
-  --grid-line: rgb(46 230 255 / 0.045);
-  --halo-1: rgb(46 230 255 / 0.12);
-  --halo-2: rgb(255 42 109 / 0.1);
+  --color-on-sky: #0b1a33;
+  --color-glow: #8cb8ff;
+  --color-glow-2: #f7941d;
+  --lift: 0 1px 2px rgb(0 0 0 / 0.3), 0 14px 30px -18px rgb(0 0 0 / 0.8);
   color-scheme: dark;
 }
 
@@ -189,143 +189,57 @@ body {
   font-family: var(--font-sans);
   background-color: var(--color-paper);
 }
-/* Two soft halos (cyan high on the left, rose low on the right) over a 48px survey grid, fixed to the window. Drawn
-   on a fixed layer behind the page rather than with background-attachment: fixed, which repaints the whole window on
-   every scroll (and which iOS Safari ignores). */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    radial-gradient(60rem 40rem at 0% -10%, var(--halo-1), transparent 70%),
-    radial-gradient(50rem 36rem at 100% 110%, var(--halo-2), transparent 70%),
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size:
-    100% 100%,
-    100% 100%,
-    48px 48px,
-    48px 48px;
-}
 
-/* Headings speak in the display face: machined, a little condensed. Utilities on the element still win. */
+/* Titles: Plex Sans, a little tighter than the text. Utilities on the element still win. */
 @layer base {
   h1,
   h2,
   h3 {
     font-family: var(--font-display);
-    letter-spacing: 0.01em;
+    letter-spacing: -0.01em;
   }
 }
 
-/* Rose highlight with the lettering made for it (dark at night, white by day), so selected text stays AA. */
+/* Sky highlight with navy lettering, so selected text stays AA. */
 ::selection {
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+  background: color-mix(in srgb, var(--color-mark-glow) 55%, transparent);
+  color: var(--color-ink);
 }
 
 html {
-  scrollbar-color: var(--color-board-3) transparent;
+  scrollbar-color: var(--color-line) transparent;
 }
 
-/* The board (the header, the menu, the map frames): scanlines over the dark, and a neon rule along its foot when
-   it is a page header (.hud-board). */
-@layer components {
-  .bg-board {
-    background-image: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.022) 0 1px, transparent 1px 3px);
-  }
-}
-/* In the components layer, so a position utility on the same element (sticky, absolute) still wins. */
+/* A page header on the board ends in the pass's orange tab: a short bar at its foot, left. In the components
+   layer, so a position utility on the same element (sticky, absolute) still wins. */
 @layer components {
   .hud-board {
     position: relative;
-    box-shadow: inset 0 -1px 0 rgb(122 247 255 / 0.12);
   }
   .hud-board::after {
     content: "";
     position: absolute;
-    inset: auto 0 0 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--color-glow) 18%, var(--color-glow-2) 82%, transparent);
-    box-shadow: 0 0 12px 1px rgb(46 230 255 / 0.35);
+    left: 0;
+    bottom: 0;
+    width: min(9rem, 30%);
+    height: 3px;
+    background: var(--color-accent);
     pointer-events: none;
   }
 }
-/* A "// LABEL" eyebrow: the slashes in neon, the words in the board's quiet lettering. */
+/* An eyebrow label: a short orange bar before the words, like the tab on a pass. */
 .hud-eyebrow::before {
-  /* Decoration only: an empty alternative keeps the slashes out of the heading's spoken name. No plain fallback:
-     a browser that can't read this form shows no slashes rather than reading them out. */
-  content: "//" / "";
-  margin-right: 0.5em;
-  color: var(--color-glow-2);
-  letter-spacing: 0;
+  content: "";
+  display: inline-block;
+  width: 0.9em;
+  height: 2px;
+  margin-right: 0.55em;
+  vertical-align: 0.3em;
+  border-radius: 2px;
+  background: var(--color-accent);
 }
 
-/* Cards and panels: machined corner brackets in neon, drawn in the background so no layout changes. Any
-   rounded-2xl card with a border picks them up, on every page. In the components layer, so a background-image
-   utility on the element itself (a photo, a gradient) still wins. */
-@layer components {
-  :where(.rounded-2xl.bg-card.border, .rounded-xl.bg-card.border, .hud-card) {
-    --hud: color-mix(in srgb, var(--color-glow) 70%, transparent);
-    background-image:
-      linear-gradient(var(--hud) 0 0), linear-gradient(var(--hud) 0 0),
-      linear-gradient(var(--hud) 0 0), linear-gradient(var(--hud) 0 0);
-    background-size: 14px 1px, 1px 14px, 14px 1px, 1px 14px;
-    background-position: 0 0, 0 0, 100% 100%, 100% 100%;
-    background-repeat: no-repeat;
-  }
-}
-
-/* Text set in neon: a soft halo of its own colour, for figures and titles on the board. */
-.neon {
-  text-shadow:
-    0 0 6px color-mix(in srgb, currentColor 55%, transparent),
-    0 0 18px color-mix(in srgb, currentColor 25%, transparent);
-}
-
-/* Primary buttons glow in their own colour; a disabled one doesn't, so it never looks ready to press. */
-@layer components {
-  .btn-neon:not(:disabled) {
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-accent) 60%, transparent), 0 0 18px -6px var(--color-accent);
-  }
-  .btn-neon:not(:disabled):hover {
-    box-shadow: 0 0 0 1px var(--color-accent), 0 0 26px -4px var(--color-accent);
-  }
-}
-
-/* The welcome title: a short chromatic split when it lands, once. */
-.glitch-in {
-  animation: glitch-in 900ms steps(1, end) both;
-}
-@keyframes glitch-in {
-  0% {
-    opacity: 0;
-  }
-  8% {
-    opacity: 1;
-    text-shadow: -3px 0 var(--color-glow-2), 3px 0 var(--color-glow);
-    transform: translateX(2px);
-  }
-  16% {
-    text-shadow: 2px 0 var(--color-glow-2), -2px 0 var(--color-glow);
-    transform: translateX(-2px);
-    clip-path: inset(10% 0 45% 0);
-  }
-  24% {
-    clip-path: none;
-    text-shadow: -1px 0 var(--color-glow-2), 1px 0 var(--color-glow);
-    transform: none;
-  }
-  40%,
-  100% {
-    text-shadow: none;
-    transform: none;
-  }
-}
-
-/* Split-flap tile used in the departure-board header. */
+/* Split-flap tile used in the departure-board header: white lettering on navy tiles, a hairline at the fold. */
 .flap {
   display: inline-flex;
   align-items: center;
@@ -333,19 +247,13 @@ html {
   min-width: 1.15em;
   padding: 0.08em 0.12em;
   margin-right: 0.08em;
-  border-radius: 3px;
+  border-radius: 4px;
   background: linear-gradient(to bottom, var(--color-board-3) 0 49%, var(--color-board) 49% 51%, var(--color-board-2) 51% 100%);
   color: var(--color-amber);
-  font-family: var(--font-display);
+  font-family: var(--font-mono);
   font-weight: 600;
   line-height: 1.1;
-  /* LED lettering: the character glows in its own cyan; the tile has a hairline of the same light. */
-  text-shadow:
-    0 0 6px rgb(122 247 255 / 0.55),
-    0 0 14px rgb(122 247 255 / 0.25);
-  box-shadow:
-    inset 0 -1px 0 rgb(0 0 0 / 0.5),
-    inset 0 0 0 1px rgb(122 247 255 / 0.1);
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.35);
   position: relative;
   overflow: hidden;
   perspective: 12em;
@@ -356,7 +264,7 @@ html {
   min-width: 0.95em;
   padding: 0.02em 0.08em;
   margin-right: 0.05em;
-  border-radius: 2px;
+  border-radius: 3px;
   font-weight: 500;
 }
 
@@ -468,8 +376,8 @@ html {
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.14em;
-  fill: rgb(255 255 255 / 0.9);
-  stroke: #0b0c0e;
+  fill: rgb(255 255 255 / 0.92);
+  stroke: var(--color-board);
   stroke-width: 3px;
   stroke-linejoin: round;
   paint-order: stroke;
@@ -507,13 +415,54 @@ html {
   animation-play-state: paused !important;
 }
 
-/* A slow drift for the sign-in scene's stars. */
-.twinkle {
-  animation: twinkle 3.2s ease-in-out infinite;
+/* The welcome globe comes into view: it fades up and settles from a touch larger. */
+.globe-in {
+  animation: globe-in 1400ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-@keyframes twinkle {
-  50% {
-    opacity: 0.25;
+@keyframes globe-in {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+    filter: blur(4px);
+  }
+}
+
+/* The welcome page's departures board, in the pass's colours: white lettering on navy tiles, no glow. */
+.flaps-pass .flap {
+  font-family: var(--font-mono);
+  color: #ffffff;
+  text-shadow: none;
+  border-radius: 3px;
+  background: linear-gradient(to bottom, #34446f 0 49%, #1f2b4d 49% 51%, #27355c 51% 100%);
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.35);
+}
+
+/* Passport stamps on the welcome cards: tilted, and inked into the card. With a script on the page each waits
+   above the paper, then lands with a small bounce as its card comes up the screen, a beat after the one before. */
+.stamp {
+  transform: rotate(var(--tilt, 0deg));
+}
+.stamp-ink {
+  mix-blend-mode: multiply;
+  opacity: 0.92;
+  transition:
+    opacity 140ms ease,
+    transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+[data-stamped] .stamp-ink {
+  transition-delay: var(--press, 0ms);
+}
+[data-armed] [data-stamp-card]:not([data-stamped]) .stamp-ink {
+  opacity: 0;
+  transform: scale(1.45);
+}
+/* With less motion asked for, the stamps fade in where they lie instead of dropping onto the page. */
+@media (prefers-reduced-motion: reduce) {
+  .stamp-ink {
+    transition: opacity 200ms ease;
+  }
+  [data-armed] [data-stamp-card]:not([data-stamped]) .stamp-ink {
+    transform: none;
   }
 }
 
@@ -540,14 +489,13 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
   .nm-pulse,
-  .twinkle,
   .blink {
     animation: none;
   }
   .flap-leaf {
     display: none;
   }
-  .glitch-in,
+  .globe-in,
   .taste-bubble,
   .taste-shape,
   .flow-band,
@@ -712,10 +660,10 @@ html {
   }
 }
 
-/* Flaps on a card (not on the board) get an outline so they still read on the dark night-mode card. */
+/* Flaps on a card (not on the board) get an outline so they still read on the night card. */
 .ticket .flap,
 .flaps-outlined .flap {
-  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.5), 0 0 0 1px var(--color-line), 0 0 12px -4px rgb(46 230 255 / 0.4);
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.35), 0 0 0 1px var(--color-line);
 }
 
 /* Ticket cards: a stub separated by a perforated edge with punched notches. */
@@ -724,20 +672,20 @@ html {
   position: relative;
   background: var(--color-card);
   border: 1px solid var(--color-line);
-  border-radius: 6px;
-  box-shadow: 0 1px 0 rgb(0 0 0 / 0.04), 0 10px 28px -18px rgb(0 0 0 / 0.6);
+  border-radius: 14px;
+  box-shadow: var(--lift);
   transition:
     border-color 160ms ease,
     box-shadow 200ms ease,
     transform 160ms ease;
 }
-/* A ticket that is a link lifts 2px and lights its edge in neon. */
+/* A ticket that is a link lifts 2px and its edge darkens a step. */
 a.ticket:hover {
   transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--color-glow) 60%, var(--color-line));
+  border-color: color-mix(in srgb, var(--color-ink) 28%, var(--color-line));
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--color-glow) 25%, transparent),
-    0 14px 34px -18px color-mix(in srgb, var(--color-glow) 55%, transparent);
+    0 1px 2px rgb(31 43 77 / 0.08),
+    0 18px 36px -20px rgb(31 43 77 / 0.45);
 }
 
 .ticket-perf {
@@ -764,6 +712,31 @@ a.ticket:hover {
   clip-path: inset(0 0 50% 0);
 }
 
+/* A tear line across a pass: a dashed rule with a notch punched out of each side. */
+.perf-x {
+  position: relative;
+  border-top: 2px dashed var(--color-line);
+}
+.perf-x::before,
+.perf-x::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+}
+.perf-x::before {
+  left: -11px;
+  clip-path: inset(0 0 0 50%);
+}
+.perf-x::after {
+  right: -11px;
+  clip-path: inset(0 50% 0 0);
+}
+
 @media (max-width: 639px) {
   .ticket-perf {
     border-left: none;
@@ -783,13 +756,6 @@ a.ticket:hover {
   outline: 2px solid var(--color-sky);
   outline-offset: 2px;
 }
-/* A soft glow round the ring, in the base layer: an element's own ring or shadow utility (a selected row's bar, the
-   graph's ring) wins over it. */
-@layer base {
-  :focus-visible {
-    box-shadow: 0 0 14px -2px color-mix(in srgb, var(--color-sky) 70%, transparent);
-  }
-}
 /* The page itself takes focus when "Skip to the page" is used: no ring round the whole screen for that. */
 main[tabindex="-1"]:focus {
   outline: none;
@@ -802,7 +768,7 @@ main[tabindex="-1"]:focus {
   scrollbar-color: var(--color-board-3) transparent;
 }
 
-/* On the dark board (the menu, a page's header) the blue ring all but disappears; signal yellow shows. */
+/* On the navy board (the menu, a page's header) the blue ring all but disappears; the light sky shows. */
 .bg-board :focus-visible,
 .bg-board-2 :focus-visible,
 .bg-black :focus-visible {

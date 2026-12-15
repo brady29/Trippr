@@ -1,4 +1,4 @@
-import { INBOX_LOOKUP_STATES, type InboxItem, type InboxKind, type InboxLookupState, type InboxSource, type InboxStatus, type InboxSuggestion, type Role } from "@trippr/contracts";
+import { INBOX_LOOKUP_STATES, type InboxItem, type InboxKind, type InboxLookupState, type InboxSource, type InboxStatus, type InboxSuggestion, type Role } from "@gadaboo/contracts";
 import type { GraphClient } from "../db/graph";
 import { newId, nowIso } from "../ids";
 import { cypher } from "./queries";

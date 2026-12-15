@@ -1,4 +1,4 @@
-// Trippr schema for FalkorDB. Idempotent: safe to re-run.
+// Gadaboo schema for FalkorDB. Idempotent: safe to re-run.
 // Applied by `pnpm db:migrate` (the default dialect).
 //
 // FalkorDB has no CREATE CONSTRAINT in Cypher. Uniqueness is the

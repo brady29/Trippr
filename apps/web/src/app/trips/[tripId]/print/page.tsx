@@ -1,7 +1,7 @@
 "use client";
 
-import type { BookingsResult } from "@trippr/contracts";
-import { buildItinerary, dayDate, dayPlaceName, shortDate } from "@trippr/rules";
+import type { BookingsResult } from "@gadaboo/contracts";
+import { buildItinerary, dayDate, dayPlaceName, shortDate } from "@gadaboo/rules";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -137,7 +137,7 @@ function Pack({ tripId }: { tripId: string }) {
         <p className="mt-4 text-xs text-neutral-600">Booking references and seats are printed for editors and the owner only.</p>
       ) : null}
       <p className="mt-4 text-xs text-neutral-600">
-        Home on {shortDate(view.checks.returnDate)}. Made with Trippr from the route “{view.route.name}”.
+        Home on {shortDate(view.checks.returnDate)}. Made with Gadaboo from the route “{view.route.name}”.
       </p>
       </main>
     </div>

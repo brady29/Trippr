@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { BundlePlace, EmbeddingsManifest } from "@trippr/contracts";
+import type { BundlePlace, EmbeddingsManifest } from "@gadaboo/contracts";
 import { fakeVector } from "./embedder";
 
 /**

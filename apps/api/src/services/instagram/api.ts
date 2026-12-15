@@ -1,9 +1,9 @@
 /**
- * The Instagram Graph API calls Trippr makes (Instagram API with Instagram
+ * The Instagram Graph API calls Gadaboo makes (Instagram API with Instagram
  * Login). The access token goes in the Authorization header and is never logged.
  */
 export interface InstagramApi {
-  /** A text reply to someone who messaged Trippr's account (within Meta's 24-hour window). */
+  /** A text reply to someone who messaged Gadaboo's account (within Meta's 24-hour window). */
   sendMessage(token: string, igsid: string, text: string, options?: { replyTo?: string }): Promise<void>;
   /** The person's username and name; Meta allows it once they've messaged the account. */
   profile(token: string, igsid: string): Promise<{ username: string | null; name: string | null }>;
@@ -13,7 +13,7 @@ export interface InstagramApi {
   downloadImage?(url: string): Promise<Buffer>;
 }
 
-/** Largest photo Trippr downloads to read. */
+/** Largest photo Gadaboo downloads to read. */
 export const MAX_PHOTO_BYTES = 5_000_000;
 
 /** Redirects followed when downloading a photo. */

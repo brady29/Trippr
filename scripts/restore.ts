@@ -13,9 +13,9 @@
  * Place vectors are not in backups; run the catalogue load job afterwards
  * (pnpm db:load-bundle) to put them back.
  */
-import { applySchema, createGraphClient, dbConfigFromEnv } from "@trippr/api/db";
-import { restoreGraph } from "@trippr/api/backup";
-import { decodeBackup, openBackupStore } from "@trippr/api/backup-store";
+import { applySchema, createGraphClient, dbConfigFromEnv } from "@gadaboo/api/db";
+import { restoreGraph } from "@gadaboo/api/backup";
+import { decodeBackup, openBackupStore } from "@gadaboo/api/backup-store";
 import { readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 

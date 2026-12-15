@@ -28,7 +28,7 @@ The matcher's scores are deliberately not in the file, so labelling is not ancho
 
 ## How the pairs were chosen
 
-`python -m trippr_data sample-er` takes the pairs the blocking step produces (different sources, same or
+`python -m gadaboo_data sample-er` takes the pairs the blocking step produces (different sources, same or
 neighbouring geohash-7 cells, within 500 m, compatible category families) and samples them in strata of
 the matcher's confidence (strong links, scores of 0.9 and above, 0.78 to 0.9, 0.6 to 0.78, 0.4 to 0.6,
 and low scores with similar names), so both easy and borderline pairs are labelled. The sample is
@@ -57,9 +57,9 @@ deterministic (ordered by a hash of the two record ids).
 ## Running
 
 ```sh
-uv run python -m trippr_data eval-er          # precision and recall at the chosen threshold, plus a sweep
-uv run python -m trippr_data eval-er --threshold 0.85
-uv run python -m trippr_data sample-er        # rewrite the file with a fresh sample, keeping labels of pairs still in it
+uv run python -m gadaboo_data eval-er          # precision and recall at the chosen threshold, plus a sweep
+uv run python -m gadaboo_data eval-er --threshold 0.85
+uv run python -m gadaboo_data sample-er        # rewrite the file with a fresh sample, keeping labels of pairs still in it
 ```
 
 The sampling bands were set when the default threshold was 0.78 and are kept so the sample can be reproduced. `eval-er` re-runs the matcher for the labelled cities and counts a pair as predicted-same when both

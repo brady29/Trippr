@@ -1,4 +1,4 @@
-import type { Hub, RouteView } from "@trippr/contracts";
+import type { Hub, RouteView } from "@gadaboo/contracts";
 import { describe, expect, it } from "vitest";
 import { diffFor, trimRows, type DiffFacts } from "../src/services/assistant/diff";
 import { createFlightSearcher, flightQueryText, isFlightLabel, flightsFromLabels, googleFlightsUrl, limitSearches, linkOnlyFlightSearcher, oneAtATime, parseFlightLabel, type FlightSearchResult } from "../src/services/assistant/flights";
@@ -6,9 +6,9 @@ import { AppError } from "../src/errors";
 import { isUnexpectedToolFailure } from "../src/services/assistant/service";
 import { prepareTool, toolDefinitions, ToolError, type ToolContext } from "../src/services/assistant/tools";
 
-// The Trippr agent's pure parts: before/after views and the Google Flights search.
+// The Gadaboo agent's pure parts: before/after views and the Google Flights search.
 // No database, so this file also runs without Docker
-// (pnpm --filter @trippr/api exec vitest run test/assistant-agent-unit.test.ts).
+// (pnpm --filter @gadaboo/api exec vitest run test/assistant-agent-unit.test.ts).
 
 const tokyo = { code: "TYO", name: "Tokyo", lat: 35.68, lon: 139.76, countryIso: "JP", countryName: "Japan", tz: "Asia/Tokyo" };
 const osaka = { code: "OSA", name: "Osaka", lat: 34.69, lon: 135.5, countryIso: "JP", countryName: "Japan", tz: "Asia/Tokyo" };

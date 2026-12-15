@@ -1,4 +1,4 @@
-import { buildItinerary } from "@trippr/rules";
+import { buildItinerary } from "@gadaboo/rules";
 import { describe, expect, it } from "vitest";
 import { clock, legDuration, shownDate, todayPlan } from "./today";
 

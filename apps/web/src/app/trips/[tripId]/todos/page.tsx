@@ -1,7 +1,7 @@
 "use client";
 
-import type { TodoBody, TodoPatchBody, TodosView, TodoView } from "@trippr/contracts";
-import { dueState, isComplete, shortDate, sortTodos } from "@trippr/rules";
+import type { TodoBody, TodoPatchBody, TodosView, TodoView } from "@gadaboo/contracts";
+import { dueState, isComplete, shortDate, sortTodos } from "@gadaboo/rules";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 import { useState } from "react";

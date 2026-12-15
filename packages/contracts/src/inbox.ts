@@ -104,7 +104,7 @@ export interface ExpenseSuggestion {
   /** ISO 4217, as on the receipt. */
   currency: string;
   date: string | null;
-  category: import("@trippr/rules").ExpenseCategory;
+  category: import("@gadaboo/rules").ExpenseCategory;
   note: string | null;
   /** The expense it became, once added. */
   expenseId?: string | null;

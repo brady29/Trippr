@@ -1,4 +1,4 @@
-"""The stay score formulas, pinned with hand-computed values (src/trippr_data/stay/scoring.py)."""
+"""The stay score formulas, pinned with hand-computed values (src/gadaboo_data/stay/scoring.py)."""
 
 from __future__ import annotations
 
@@ -7,8 +7,8 @@ import math
 import pytest
 from pydantic import ValidationError
 
-from trippr_data.stay.config import Weights, load_stay_config
-from trippr_data.stay.scoring import (
+from gadaboo_data.stay.config import Weights, load_stay_config
+from gadaboo_data.stay.scoring import (
     UnitFacts,
     blend,
     centrality_score,

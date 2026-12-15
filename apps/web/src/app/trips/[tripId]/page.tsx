@@ -1,8 +1,8 @@
 "use client";
 
-import type { Invite, Member, Role, RouteSummary, RouteView, TripDetail } from "@trippr/contracts";
-import { hasRole } from "@trippr/contracts";
-import { setOffDate, shortDate } from "@trippr/rules";
+import type { Invite, Member, Role, RouteSummary, RouteView, TripDetail } from "@gadaboo/contracts";
+import { hasRole } from "@gadaboo/contracts";
+import { setOffDate, shortDate } from "@gadaboo/rules";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
@@ -660,10 +660,10 @@ function Welcome({ trip }: { trip: TripDetail }) {
       <h2 id="welcome-heading" className="font-semibold">
         You&apos;re in. Welcome to {trip.trip.name}
       </h2>
-      <p className="mt-1 text-sm text-ink-soft">{can} A good place to start is the ideas: swipe to say what you&apos;d like to do.</p>
+      <p className="mt-1 text-sm text-ink-soft">{can} A good place to start is the ideas: vote them up or down to say what you&apos;d like to do.</p>
       <div className="mt-3 flex flex-wrap gap-2">
         <ButtonLink href={`${base}/swipe`} variant="primary" size="sm">
-          Swipe through the ideas
+          Vote on the ideas
         </ButtonLink>
         {current ? (
           <ButtonLink href={routeHref(trip.trip.id, current.id)} size="sm">
@@ -671,7 +671,7 @@ function Welcome({ trip }: { trip: TripDetail }) {
           </ButtonLink>
         ) : null}
         <ButtonLink href="/guide" size="sm" variant="ghost">
-          How Trippr works
+          How Gadaboo works
         </ButtonLink>
         <Button size="sm" variant="ghost" className="ml-auto" onClick={() => router.replace(base)}>
           Got it

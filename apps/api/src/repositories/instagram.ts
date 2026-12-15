@@ -1,4 +1,4 @@
-import type { InstagramAccountLink } from "@trippr/contracts";
+import type { InstagramAccountLink } from "@gadaboo/contracts";
 import type { GraphClient } from "../db/graph";
 import { newToken, nowIso } from "../ids";
 import { cypher } from "./queries";

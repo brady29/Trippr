@@ -1,5 +1,5 @@
 /**
- * Search relevance metrics, the same definitions as pipelines/src/trippr_data/embed/evaluate.py (binary relevance):
+ * Search relevance metrics, the same definitions as pipelines/src/gadaboo_data/embed/evaluate.py (binary relevance):
  * recall@k = relevant found in the top k / all relevant; success@k = 1 if any is; MRR = 1 / rank of the first;
  * NDCG@10 with gains of 1. Numbers from the Python eval (brute-force cosine on the bundle) and from this one
  * (the loaded graph through the real search service) are therefore comparable.

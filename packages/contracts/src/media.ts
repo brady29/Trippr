@@ -39,7 +39,7 @@ export interface MediaCredit {
   source: string;
 }
 
-/** How many of the ideas looked up so far (ones somebody has seen in Trippr Taste) have photos or clips. Counts only. */
+/** How many of the ideas looked up so far (ones somebody has seen in Gadaboo Taste) have photos or clips. Counts only. */
 export interface MediaCoverage {
   lookedUp: number;
   /** With at least one photo or clip. */

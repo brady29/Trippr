@@ -1,6 +1,6 @@
 "use client";
 
-import type { BookingsResult } from "@trippr/contracts";
+import type { BookingsResult } from "@gadaboo/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";

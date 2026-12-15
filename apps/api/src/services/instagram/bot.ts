@@ -1,4 +1,4 @@
-import { activityPageQuery, hasRole } from "@trippr/contracts";
+import { activityPageQuery, hasRole } from "@gadaboo/contracts";
 import type { AppContext } from "../../app";
 import { rateLimiter, replyFor } from "../telegram/bot";
 import { isMetaMediaUrl, type InstagramApi } from "./api";
@@ -12,7 +12,7 @@ interface AttachmentPayload {
   id?: string | number;
 }
 
-/** One messaging event from the webhook; the parts Trippr reads. */
+/** One messaging event from the webhook; the parts Gadaboo reads. */
 export interface InstagramMessaging {
   sender: { id: string };
   recipient: { id: string };
@@ -25,12 +25,12 @@ export interface InstagramMessaging {
     is_self?: boolean;
     is_unsupported?: boolean;
     attachments?: { type: string; payload?: AttachmentPayload | null }[];
-    /** Set when the message answers one of Trippr's own messages or stories. */
+    /** Set when the message answers one of Gadaboo's own messages or stories. */
     reply_to?: { mid?: string; story?: { url?: string; id?: string } } | null;
   };
 }
 
-/** A mention of Trippr's account in someone's story, or a story shared with it: never a trip idea. */
+/** A mention of Gadaboo's account in someone's story, or a story shared with it: never a trip idea. */
 const STORY = new Set(["story_mention", "story", "ig_story"]);
 
 /** Someone who isn't linked hears how to link at most once a day (per API instance). */
@@ -40,13 +40,13 @@ const STRANGER_REPLY_EVERY_MS = 24 * 3600_000;
 const SHARED = new Set(["ig_reel", "reel", "ig_post", "share"]);
 
 const HELP = [
-  "Send me Reels, posts, links or notes and they go straight into your Trippr trip's Inbox. Tap Share on a Reel, then send it to me.",
+  "Send me Reels, posts, links or notes and they go straight into your Gadaboo trip's Inbox. Tap Share on a Reel, then send it to me.",
   "A photo of a receipt becomes a shared expense, paid by you.",
   "Say \"trip\" to see which trip you're sending to, \"top\" for the group's favourite ideas, or \"unlink\" to stop.",
 ].join("\n");
 
 const NOT_LINKED =
-  "Your Instagram isn't linked to a trip yet. In Trippr, open your trip's Inbox, find Instagram, and send me the code it shows.";
+  "Your Instagram isn't linked to a trip yet. In Gadaboo, open your trip's Inbox, find Instagram, and send me the code it shows.";
 
 /** Longest message text passed on; Instagram's own limit is far below this. */
 const MAX_TEXT_CHARS = 8000;
@@ -150,7 +150,7 @@ export function createInstagramBot(ctx: AppContext, api: InstagramApi, tokens: T
     ].join("\n");
   }
 
-  /** One messaging event. `accountId` is Trippr's own Instagram account (the webhook entry's id). */
+  /** One messaging event. `accountId` is Gadaboo's own Instagram account (the webhook entry's id). */
   async function handle(event: InstagramMessaging, accountId: string): Promise<void> {
     void tokens.maybeRefresh();
     const msg = event.message;
@@ -218,7 +218,7 @@ export function createInstagramBot(ctx: AppContext, api: InstagramApi, tokens: T
     // The code is used up in the same step that reads it, so two accounts can't link with one code.
     const owner = await repos.instagram.claimCode(code);
     if (!owner?.userId || !owner.role || !hasRole(owner.role, "editor")) {
-      return say(igsid, "That code didn't work. Each code works once, for a week: get your current one in Trippr, in your trip's Inbox → Share from Instagram.", mid);
+      return say(igsid, "That code didn't work. Each code works once, for a week: get your current one in Gadaboo, in your trip's Inbox → Share from Instagram.", mid);
     }
     const who = await api.profile(await tokens.current(), igsid).catch(() => ({ username: null, name: null }));
     try {

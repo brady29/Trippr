@@ -51,7 +51,7 @@ export function openToken(sealed: string, appSecret: string): string | null {
  * Setting a new token on the server wins over a stored one, and a stored one
  * that has run out (say, brought back by restoring an old backup) is ignored.
  * It is checked when the API starts and when a message arrives, so a token
- * only lapses if nobody uses Trippr at all for the token's 60 days.
+ * only lapses if nobody uses Gadaboo at all for the token's 60 days.
  */
 export function createTokenKeeper(
   store: TokenStore,

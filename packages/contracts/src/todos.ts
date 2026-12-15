@@ -1,4 +1,4 @@
-import type { TodoScope } from "@trippr/rules";
+import type { TodoScope } from "@gadaboo/rules";
 import { z } from "zod";
 import { isoDate } from "./schemas";
 

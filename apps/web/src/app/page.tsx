@@ -1,7 +1,7 @@
 "use client";
 
-import type { TripListItem } from "@trippr/contracts";
-import { daysBetween, shortDate } from "@trippr/rules";
+import type { TripListItem } from "@gadaboo/contracts";
+import { daysBetween, shortDate } from "@gadaboo/rules";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useState } from "react";
@@ -38,7 +38,7 @@ function NextDeparture({ trip }: { trip: TripListItem }) {
   const stops = view.data ? mapStops(view.data.stops) : [];
   const d = departure(trip.startDate);
   return (
-    <Link href={`/trips/${trip.id}`} className="stagger group block overflow-hidden rounded-2xl shadow-[0_24px_50px_-30px_rgb(0_0_0/0.7)]" data-testid="next-departure">
+    <Link href={`/trips/${trip.id}`} className="stagger group block overflow-hidden rounded-3xl shadow-[var(--lift)] transition-transform duration-200 hover:-translate-y-0.5" data-testid="next-departure">
       {stops.length ? (
         <NightMap stops={stops} className="h-72 sm:h-80" label={`Map of ${trip.name}`} insetTop={22} insetBottom={56}>
           <Overlay trip={trip} d={d} cities={current?.cities ?? []} />
@@ -56,10 +56,10 @@ function Overlay({ trip, d, cities }: { trip: TripListItem; d: { big: string; sm
   return (
     <>
       <div className="pointer-events-none absolute left-4 top-3 font-mono text-[10px] uppercase tracking-[0.25em] text-amber-soft/75">
-        <span className="blink mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#ff2a6d] align-middle" />
+        <span className="blink mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-accent align-middle" />
         Next departure
       </div>
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-black/80 via-black/50 to-transparent px-4 pb-3.5 pt-14">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-board via-board/80 to-transparent px-4 pb-3.5 pt-14">
         <div className="min-w-0">
           <div className="truncate text-xl font-semibold text-white group-hover:underline sm:text-2xl">{trip.name}</div>
           <div className="mt-0.5 truncate font-mono text-[11px] text-amber-soft/80">
@@ -222,10 +222,10 @@ function Trips() {
           <div className="rounded-2xl border border-mark/60 bg-mark/10 px-4 py-3 text-sm" data-testid="demo-banner">
             <p className="font-semibold">You&apos;re looking around the demo</p>
             <p className="mt-0.5 text-ink-soft">
-              This sample trip is read-only, so open it, swipe through the ideas and look around. When you&apos;re ready to plan your own, sign out from
+              This sample trip is read-only, so open it, vote on the ideas and look around. When you&apos;re ready to plan your own, sign out from
               the menu at the bottom left and sign in.{" "}
               <Link href="/guide" className="font-medium text-accent-text underline-offset-2 hover:underline">
-                How Trippr works
+                How Gadaboo works
               </Link>
             </p>
           </div>
@@ -235,7 +235,7 @@ function Trips() {
             <p className="font-semibold">No trips yet</p>
             <p className="mt-1 text-sm text-ink-soft">Tell me about your first one below, or open an invite link a friend sent you.</p>
             <p className="mt-2 text-sm">
-              New to Trippr?{" "}
+              New to Gadaboo?{" "}
               <Link href="/guide" className="font-medium text-accent-text underline-offset-2 hover:underline">
                 Read the three-minute guide
               </Link>

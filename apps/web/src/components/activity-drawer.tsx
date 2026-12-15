@@ -1,8 +1,8 @@
 "use client";
 
 import { useDialogFocus } from "@/lib/focus";
-import type { StopView } from "@trippr/contracts";
-import { activityLinks, dayDate } from "@trippr/rules";
+import type { StopView } from "@gadaboo/contracts";
+import { activityLinks, dayDate } from "@gadaboo/rules";
 import { useRef } from "react";
 import { usePlanToggle, useRouteLibrary } from "@/lib/queries";
 import { ActivityItem, NewActivityForm } from "./activity";

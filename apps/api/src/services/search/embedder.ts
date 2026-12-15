@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { modelFamily } from "@trippr/contracts";
+import { modelFamily } from "@gadaboo/contracts";
 
 /**
  * Turns a short question into a vector, with the same model that embedded the places (docs/embeddings-spike.md:

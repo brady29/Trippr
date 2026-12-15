@@ -1,13 +1,13 @@
 import pytest
 
-from trippr_data.enrich.estimate import (
+from gadaboo_data.enrich.estimate import (
     BudgetExceededError,
     check_budget,
     estimate_requests,
     heuristic_tokens,
 )
-from trippr_data.enrich.pricing import BATCH_DISCOUNT, price_for, usage_cost
-from trippr_data.enrich.prompt import build_params
+from gadaboo_data.enrich.pricing import BATCH_DISCOUNT, price_for, usage_cost
+from gadaboo_data.enrich.prompt import build_params
 
 from .fakes import FakeGemini
 

@@ -1,5 +1,5 @@
 import { createHmac } from "node:crypto";
-import type { InboxResult, InstagramStatus, LedgerView } from "@trippr/contracts";
+import type { InboxResult, InstagramStatus, LedgerView } from "@gadaboo/contracts";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { instagramRepository, newLinkCode } from "../src/repositories/instagram";
 import { validSignature } from "../src/routes/instagram";
@@ -68,7 +68,7 @@ const idea = (title: string) => ({
 
 type Attachment = { type: string; payload?: Record<string, unknown> };
 
-/** One webhook call carrying one DM from a person to Trippr's account. */
+/** One webhook call carrying one DM from a person to Gadaboo's account. */
 function dm(igsid: string, message: { text?: string; attachments?: Attachment[]; is_echo?: boolean; mid?: string }) {
   return {
     object: "instagram",
@@ -117,7 +117,7 @@ beforeAll(async () => {
       INSTAGRAM_ACCESS_TOKEN: "server-token-0123456789-abcdef",
       INSTAGRAM_APP_SECRET: APP_SECRET,
       INSTAGRAM_VERIFY_TOKEN: VERIFY,
-      INSTAGRAM_USERNAME: "trippr.trips",
+      INSTAGRAM_USERNAME: "gadaboo.trips",
       // Long enough that each message is handled before the webhook answers, on Neo4j too; the slow-message test shortens it.
       INSTAGRAM_WEBHOOK_WAIT_MS: "15000",
       PUBLIC_WEB_URL: "https://trippr.test",
@@ -165,7 +165,7 @@ describe("the Instagram webhook", () => {
 describe("the Instagram bot", () => {
   it("gives each editor a link code and a DM link, and keeps viewers out", async () => {
     const status = (await owner.api.get<InstagramStatus>(`/trips/${TRIP}/instagram`)).body;
-    expect(status).toMatchObject({ enabled: true, username: "trippr.trips", dmLink: "https://ig.me/m/trippr.trips", accounts: [] });
+    expect(status).toMatchObject({ enabled: true, username: "gadaboo.trips", dmLink: "https://ig.me/m/gadaboo.trips", accounts: [] });
     expect(status.code).toMatch(/^[A-Za-z0-9_-]{16}$/);
     expect((await owner.api.get<InstagramStatus>(`/trips/${TRIP}/instagram`)).body.code).toBe(status.code);
     const fresh = (await owner.api.post<InstagramStatus>(`/trips/${TRIP}/instagram/code`)).body;

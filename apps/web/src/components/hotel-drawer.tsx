@@ -1,7 +1,7 @@
 "use client";
 
-import { AREA_VIBES, type Area, type AreaVibe, type Hotel, type PriceBasis, type RouteView, type StayStatus, type StopView } from "@trippr/contracts";
-import { dayDate, hotelLinks } from "@trippr/rules";
+import { AREA_VIBES, type Area, type AreaVibe, type Hotel, type PriceBasis, type RouteView, type StayStatus, type StopView } from "@gadaboo/contracts";
+import { dayDate, hotelLinks } from "@gadaboo/rules";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { useAreas, useCreateArea, useCreateHotel, useDeleteHotel, useHotels, useRouteWrite, useVoteOn } from "@/lib/explorer";

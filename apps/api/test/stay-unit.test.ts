@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { coverageNote } from "@trippr/contracts";
+import { coverageNote } from "@gadaboo/contracts";
 import { localStore, readBundle } from "../src/services/catalogue/bundle";
 import { dataStayView, hotelRow, marketRow, storedAreaStay } from "../src/services/catalogue/stay";
 import { buildAreaStay, cellsResponse, coverageOf, quantile, rankHotels, stayNote, toSuggestion } from "../src/services/stay";

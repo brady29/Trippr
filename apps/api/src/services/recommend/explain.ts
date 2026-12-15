@@ -1,4 +1,4 @@
-import type { Closeness, SuggestionBasis } from "@trippr/contracts";
+import type { Closeness, SuggestionBasis } from "@gadaboo/contracts";
 import type { CityActivity } from "../../repositories/recommend";
 import type { Signal, Tuning } from "./core";
 

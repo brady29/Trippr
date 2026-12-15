@@ -67,7 +67,7 @@ export async function startHarness(
     plannerModel?: PlannerModel;
   } = {},
 ): Promise<Harness> {
-  const graph = `trippr_test_${randomBytes(4).toString("hex")}`;
+  const graph = `gadaboo_test_${randomBytes(4).toString("hex")}`;
   const config = loadConfig({
     ...process.env,
     NODE_ENV: "test",

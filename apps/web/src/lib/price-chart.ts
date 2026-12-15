@@ -1,5 +1,5 @@
-import type { FlightPricePoint } from "@trippr/contracts";
-import { daysBetween } from "@trippr/rules";
+import type { FlightPricePoint } from "@gadaboo/contracts";
+import { daysBetween } from "@gadaboo/rules";
 
 export interface ChartBox {
   width: number;

@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from trippr_data.registry import SourceDisabledError, SourceNotRegisteredError, load_registry
+from gadaboo_data.registry import SourceDisabledError, SourceNotRegisteredError, load_registry
 
 
 def test_registry_has_both_pr1_sources_with_terms_dates():
@@ -53,8 +53,8 @@ def test_both_sources_are_enabled_and_disabled_ones_are_refused():
 
 
 def test_extract_refuses_a_disabled_source(tmp_path):
-    from trippr_data.cities import load_cities
-    from trippr_data.extract import foursquare
+    from gadaboo_data.cities import load_cities
+    from gadaboo_data.extract import foursquare
 
     with pytest.raises(SourceDisabledError):
         foursquare.extract(
@@ -64,8 +64,8 @@ def test_extract_refuses_a_disabled_source(tmp_path):
 
 def test_foursquare_needs_a_hugging_face_token(tmp_path, monkeypatch):
     """Without HF_TOKEN or a cached `hf auth login`, extraction stops before any network call."""
-    from trippr_data.cities import load_cities
-    from trippr_data.extract import foursquare
+    from gadaboo_data.cities import load_cities
+    from gadaboo_data.extract import foursquare
 
     monkeypatch.delenv("HF_TOKEN", raising=False)
     monkeypatch.setenv("HF_HOME", str(tmp_path / "no-hf"))
@@ -76,8 +76,8 @@ def test_foursquare_needs_a_hugging_face_token(tmp_path, monkeypatch):
 
 def test_run_skips_an_unconfigured_foursquare(tmp_path, monkeypatch):
     """A scheduled run without a token keeps going with the other sources."""
-    from trippr_data import cli
-    from trippr_data.extract import foursquare
+    from gadaboo_data import cli
+    from gadaboo_data.extract import foursquare
 
     calls = []
 

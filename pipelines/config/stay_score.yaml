@@ -1,5 +1,5 @@
 # Stay analytics settings (docs/data-platform-spec.md, Feature 5). The formulas are documented in
-# pipelines/README.md ("Stay analytics") and implemented in src/trippr_data/stay/scoring.py.
+# pipelines/README.md ("Stay analytics") and implemented in src/gadaboo_data/stay/scoring.py.
 version: 1
 
 # Weights of the stay score parts. A part a unit has no data for is left out and the rest are rescaled.
@@ -49,7 +49,7 @@ hosts:
   multi_listing_min: 3      # a host with at least this many listings counts as a multi-listing host
   top_hosts: 5
 
-# Trippr Areas (seed/areas.json) take their own radius when they have `radiusKm`, else this.
+# Gadaboo Areas (seed/areas.json) take their own radius when they have `radiusKm`, else this.
 areas:
   default_radius_km: 1.5
 

@@ -20,7 +20,7 @@ import {
   type LegPrivate,
   type Role,
   type RouteView,
-} from "@trippr/contracts";
+} from "@gadaboo/contracts";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";

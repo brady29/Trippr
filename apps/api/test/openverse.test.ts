@@ -1,4 +1,4 @@
-import { placeKeywords } from "@trippr/rules";
+import { placeKeywords } from "@gadaboo/rules";
 import { describe, expect, it } from "vitest";
 import { createOpenverse, licenceName, OpenverseBusyError, openverseItem, parseOpenverse, pickOpenverse } from "../src/services/media/openverse";
 import { lookUpMediaResult, mediaKey, topUpMedia } from "../src/services/media/service";
@@ -80,11 +80,11 @@ describe("searching Openverse", () => {
     const urls: string[] = [];
     const fetchImpl = (async (input: string | URL, init?: RequestInit) => {
       urls.push(String(input));
-      expect((init?.headers as Record<string, string>)["user-agent"]).toBe("Trippr test");
+      expect((init?.headers as Record<string, string>)["user-agent"]).toBe("Gadaboo test");
       expect((init?.headers as Record<string, string>).authorization).toBeUndefined();
       return json({ results: [result()] });
     }) as unknown as typeof fetch;
-    const hits = await createOpenverse({ fetchImpl, userAgent: "Trippr test" }).search("Senso-ji Tokyo");
+    const hits = await createOpenverse({ fetchImpl, userAgent: "Gadaboo test" }).search("Senso-ji Tokyo");
     expect(hits).toHaveLength(1);
     const url = new URL(urls[0]!);
     expect(url.origin + url.pathname).toBe("https://api.openverse.org/v1/images/");

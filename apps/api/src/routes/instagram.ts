@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import type { InstagramStatus } from "@trippr/contracts";
+import type { InstagramStatus } from "@gadaboo/contracts";
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";
@@ -121,7 +121,7 @@ export function instagramRoutes(app: FastifyInstance, ctx: AppContext, bot: Inst
     });
 
     /**
-     * Messages sent to Trippr's Instagram account. Only signed calls are read;
+     * Messages sent to Gadaboo's Instagram account. Only signed calls are read;
      * each message is handled once, and the answer is always 200 so Meta
      * doesn't retry something that failed on our side. Meta never resends a
      * message it got a 200 for, so one cut off after the answer is picked up

@@ -1,8 +1,8 @@
 "use client";
 
-import type { RouteView } from "@trippr/contracts";
-import type { TripEstimate } from "@trippr/rules";
-import { entryKindLabel, shortDate } from "@trippr/rules";
+import type { RouteView } from "@gadaboo/contracts";
+import type { TripEstimate } from "@gadaboo/rules";
+import { entryKindLabel, shortDate } from "@gadaboo/rules";
 import { roughCad } from "./budget-panel";
 import { ChecksBadge, LevelIcon, Panel } from "./ui";
 

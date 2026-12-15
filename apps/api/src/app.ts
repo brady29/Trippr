@@ -353,7 +353,7 @@ export async function buildApp({
       ? createTokenKeeper(ctx.repos.instagram, config.INSTAGRAM_ACCESS_TOKEN, config.INSTAGRAM_APP_SECRET, igApi, ctx.log)
       : null;
   const instagram = igTokens ? createInstagramBot(ctx, igApi, igTokens) : null;
-  // Check the token when the API starts too, so it stays fresh while the group uses Trippr but sends no Reels.
+  // Check the token when the API starts too, so it stays fresh while the group uses Gadaboo but sends no Reels.
   void igTokens?.maybeRefresh();
   // Finish any message an earlier instance stopped part way through.
   void instagram?.sweep();

@@ -21,7 +21,7 @@ export function digestHtml(text: string): string {
     } else if (/^https?:\/\//.test(line)) {
       if (open) out.push("</li>");
       open = false;
-      out.push(`</ul><p style="font-family:system-ui,sans-serif"><a href="${escape(line)}">Open the trip in Trippr</a></p><ul>`);
+      out.push(`</ul><p style="font-family:system-ui,sans-serif"><a href="${escape(line)}">Open the trip in Gadaboo</a></p><ul>`);
     }
   }
   if (open) out.push("</li>");

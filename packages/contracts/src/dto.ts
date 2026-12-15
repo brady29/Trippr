@@ -1,4 +1,4 @@
-import type { ArriveMode, Budget, TripEstimate, Check, CheckLevel, EventCheck, PlaceStatus, VisaRule, VisaSummary, When } from "@trippr/rules";
+import type { ArriveMode, Budget, TripEstimate, Check, CheckLevel, EventCheck, PlaceStatus, VisaRule, VisaSummary, When } from "@gadaboo/rules";
 import type { BestTime, GoodFor, PriceLevel } from "./catalogue";
 import type { Leg, StopStay } from "./explorer";
 import type { Role } from "./schemas";
@@ -122,7 +122,7 @@ export interface Country {
   color?: string | null;
 }
 
-/** A town found by name on OpenStreetMap; `cityCode` is set when Trippr already has it as a city. */
+/** A town found by name on OpenStreetMap; `cityCode` is set when Gadaboo already has it as a city. */
 export interface TownResult {
   name: string;
   lat: number;

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from trippr_data.embed.embedders import MODELS, available_models
-from trippr_data.embed.evaluate import resolve_match
+from gadaboo_data.embed.embedders import MODELS, available_models
+from gadaboo_data.embed.evaluate import resolve_match
 
 ROWS = [
     {

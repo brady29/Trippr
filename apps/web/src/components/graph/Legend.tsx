@@ -1,6 +1,6 @@
 "use client";
 
-import type { GraphNodeType } from "@trippr/contracts";
+import type { GraphNodeType } from "@gadaboo/contracts";
 import { ACTIVITY_TAGS, FIXED_DATE, NODE_LABEL, TAG_COLOR, TAG_LABEL, type ActivityTag } from "@/lib/graph-palette";
 import { TagIcon, TypeGlyph } from "./glyphs";
 

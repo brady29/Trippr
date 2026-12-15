@@ -1,4 +1,4 @@
-import { hasRole, reminderSettingsBody, type RemindersView } from "@trippr/contracts";
+import { hasRole, reminderSettingsBody, type RemindersView } from "@gadaboo/contracts";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";

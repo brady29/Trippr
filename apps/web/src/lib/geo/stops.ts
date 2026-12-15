@@ -1,4 +1,4 @@
-import type { Hub, RouteView, StopView } from "@trippr/contracts";
+import type { Hub, RouteView, StopView } from "@gadaboo/contracts";
 import type { MapHome, MapStop } from "@/components/night-map";
 
 /** A route's stops as night-map points: each stop reached by its last ticket's mode, else the planned one. */

@@ -1,4 +1,4 @@
-import { dayDate, shortDate, type Itinerary, type When } from "@trippr/rules";
+import { dayDate, shortDate, type Itinerary, type When } from "@gadaboo/rules";
 
 /** An activity's fixed dates in words: "On May 3", "May 1 to May 5", "Usually Sat, Sun". */
 export function whenText(when: When | null | undefined): string | null {

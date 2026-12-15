@@ -3,8 +3,8 @@ import json
 import pytest
 from pydantic import ValidationError
 
-from trippr_data.enrich.inputs import taxonomy
-from trippr_data.enrich.prompt import (
+from gadaboo_data.enrich.inputs import taxonomy
+from gadaboo_data.enrich.prompt import (
     MAX_OUTPUT_TOKENS,
     PROMPT_VERSION,
     SYSTEM_PROMPT,
@@ -13,7 +13,7 @@ from trippr_data.enrich.prompt import (
     request_text,
     user_message,
 )
-from trippr_data.enrich.schema import Enrichment, response_schema, strip_urls
+from gadaboo_data.enrich.schema import Enrichment, response_schema, strip_urls
 
 from .conftest import make_place
 

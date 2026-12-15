@@ -1,7 +1,7 @@
 # Labelled search queries over the curated bundle's places.parquet (about 8,000 places in 108 cities, each
 # with English and local names and, for about 60%, a Wikivoyage/Wikidata description).
 #
-#   uv run python -m trippr_data eval-search --corpus out/bundles/<date>/places.parquet \
+#   uv run python -m gadaboo_data eval-search --corpus out/bundles/<date>/places.parquet \
 #       --queries eval/search/queries_bundle.yaml
 #
 # Labels are rules over the bundle's columns, not place ids, so they survive a re-curation.

@@ -29,5 +29,5 @@ What changed:
 
 The map (MapLibre), the trip assistant panel and the graph explorer were already loaded on demand.
 
-To look again: `NEXT_DIST_DIR=.next-perf pnpm --filter @trippr/web exec next build` prints First Load JS per route;
+To look again: `NEXT_DIST_DIR=.next-perf pnpm --filter @gadaboo/web exec next build` prints First Load JS per route;
 `.next-perf/app-build-manifest.json` lists each route's chunks.

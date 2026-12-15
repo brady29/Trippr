@@ -1,6 +1,6 @@
 "use client";
 
-import type { TripDetail, TripListItem } from "@trippr/contracts";
+import type { TripDetail, TripListItem } from "@gadaboo/contracts";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";

@@ -1,6 +1,6 @@
 "use client";
 
-import type { GraphNode } from "@trippr/contracts";
+import type { GraphNode } from "@gadaboo/contracts";
 import { useId, useMemo, useState } from "react";
 import { NODE_LABEL } from "@/lib/graph-palette";
 import { NodeGlyph } from "./glyphs";

@@ -1,4 +1,4 @@
-import type { ErrorCode } from "@trippr/contracts";
+import type { ErrorCode } from "@gadaboo/contracts";
 
 /** Every error leaves the API as { error: { code, message } }. */
 export class AppError extends Error {

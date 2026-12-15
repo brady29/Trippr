@@ -1,4 +1,4 @@
-import type { AssistantThread, AssistantTurn, RouteView } from "@trippr/contracts";
+import type { AssistantThread, AssistantTurn, RouteView } from "@gadaboo/contracts";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { createScriptedModel, type ScriptStep } from "../src/services/assistant/fake";
 import type { ModelRequest } from "../src/services/assistant/model";

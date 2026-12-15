@@ -1,5 +1,5 @@
-import type { RouteView } from "@trippr/contracts";
-import { buildItinerary } from "@trippr/rules";
+import type { RouteView } from "@gadaboo/contracts";
+import { buildItinerary } from "@gadaboo/rules";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { signIn, startHarness, type Harness } from "./harness";
 

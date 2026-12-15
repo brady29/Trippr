@@ -1,4 +1,4 @@
-import type { DataLoadView } from "@trippr/contracts";
+import type { DataLoadView } from "@gadaboo/contracts";
 import { coverage, evalRows } from "@/lib/enrichment";
 import { Panel } from "./ui";
 

@@ -1,7 +1,7 @@
 "use client";
 
-import { SAMPLE_DATA_NOTE, type FlightPriceHistory, type TripFlightItem } from "@trippr/contracts";
-import { dayDate, nearbyDayText, NEARBY_FARE_DAYS, shortDate, type SignalConfidence, type SignalVerdict } from "@trippr/rules";
+import { SAMPLE_DATA_NOTE, type FlightPriceHistory, type TripFlightItem } from "@gadaboo/contracts";
+import { dayDate, nearbyDayText, NEARBY_FARE_DAYS, shortDate, type SignalConfidence, type SignalVerdict } from "@gadaboo/rules";
 import { cad, nearbyFareDay as nearbyDay, nearbyFareNote, useLegFlightPrices, useTripFlightPrices } from "@/lib/flights";
 import { PriceChart } from "./price-chart";
 import { ErrorNote, Spinner } from "./ui";

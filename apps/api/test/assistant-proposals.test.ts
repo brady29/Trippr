@@ -1,5 +1,5 @@
-import type { AssistantProposal, AssistantProposalResult, AssistantThread, AssistantTurn, LibraryActivity, RouteView } from "@trippr/contracts";
-import { shortDate } from "@trippr/rules";
+import type { AssistantProposal, AssistantProposalResult, AssistantThread, AssistantTurn, LibraryActivity, RouteView } from "@gadaboo/contracts";
+import { shortDate } from "@gadaboo/rules";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { createScriptedModel, type ScriptStep } from "../src/services/assistant/fake";
 import type { ModelRequest } from "../src/services/assistant/model";

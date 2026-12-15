@@ -1,6 +1,6 @@
 import pytest
 
-from trippr_data.names import is_latin, normalize_name, pick_names
+from gadaboo_data.names import is_latin, normalize_name, pick_names
 
 
 @pytest.mark.parametrize(
