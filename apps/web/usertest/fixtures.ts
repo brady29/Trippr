@@ -356,9 +356,11 @@ async function visible(locator: Locator): Promise<Locator | null> {
   return null;
 }
 
+const ANSI = new RegExp(`${String.fromCharCode(27)}\\[[0-9;]*m`, "g");
+
 function firstLine(s: string) {
   // Playwright colours its messages for a terminal; the report is plain text.
-  return s.replace(/\u001b\[[0-9;]*m/g, "").split("\n")[0]!.slice(0, 200);
+  return s.replace(ANSI, "").split("\n")[0]!.slice(0, 200);
 }
 
 function shortUrl(url: string) {
