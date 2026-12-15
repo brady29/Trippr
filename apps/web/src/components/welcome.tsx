@@ -171,7 +171,7 @@ export function Welcome({ children }: { children: ReactNode }) {
             <h1 className="glitch-in max-w-xl font-display text-4xl font-bold leading-[1.02] tracking-tight text-white sm:text-5xl lg:text-6xl">
               Plan the big trip with your <span className="neon text-[#7af7ff]">whole group</span>.
             </h1>
-            <p className="max-w-md text-base leading-relaxed text-[#c3d0e6]">
+            <p className="max-w-md text-sm leading-relaxed text-[#c3d0e6]">
               Tell me where you want to go and when, and I&apos;ll draft a route for the whole group. Everyone swipes on ideas and compares routes while I keep an eye on visa days, fixed-date events, bookings and the budget.
             </p>
             {/* The sign-in card straight after the pitch, at every width, so signing in is on the first screen. */}

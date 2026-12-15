@@ -30,6 +30,8 @@ export interface MapInk {
   halo: string;
   /** The ring round whatever is selected. */
   selected: string;
+  /** The wide glow under the leg in focus: rose, which no leg is drawn in, and deep enough to show on the pale map. */
+  focus: string;
 }
 
 export function mapInk(night: boolean): MapInk {
@@ -41,6 +43,7 @@ export function mapInk(night: boolean): MapInk {
     halo: night ? "#06070d" : "#ffffff",
     // White at night: no route line is white, so the ring round the chosen stop stands out on a cyan flight arc.
     selected: night ? "#ffffff" : "#070a14",
+    focus: night ? "#ff2a6d" : "#c4104f",
   };
 }
 

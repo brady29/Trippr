@@ -35,7 +35,8 @@
   --color-accent-hover: #c20f4c;
   --color-on-accent: #ffffff;
   --color-accent-text: #c4104f;
-  --color-mark: #f5ec3a;
+  /* Signal yellow, deepened by day so lines and bars drawn in it hold 3:1 on the pale card and paper. */
+  --color-mark: #8f7a00;
   --color-stamp: #c4104f;
   --color-rail: #066b40;
   --color-sky: #005f99;
@@ -252,8 +253,8 @@ html {
 }
 /* A "// LABEL" eyebrow: the slashes in neon, the words in the board's quiet lettering. */
 .hud-eyebrow::before {
-  content: "//";
-  /* Decoration only: an empty alternative keeps the slashes out of the heading's spoken name. */
+  /* Decoration only: an empty alternative keeps the slashes out of the heading's spoken name. No plain fallback:
+     a browser that can't read this form shows no slashes rather than reading them out. */
   content: "//" / "";
   margin-right: 0.5em;
   color: var(--color-glow-2);

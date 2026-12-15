@@ -142,7 +142,7 @@ export default function TripMap({ items, segments, selected, fit, fly, onSelect,
           source: "route",
           filter: ["==", ["get", "focus"], 1],
           layout: { "line-cap": "round" },
-          paint: { "line-color": "#F5EC3A", "line-width": 9, "line-opacity": 0.6 },
+          paint: { "line-color": ink.focus, "line-width": 9, "line-opacity": 0.6 },
         },
         "route-rail",
       );
