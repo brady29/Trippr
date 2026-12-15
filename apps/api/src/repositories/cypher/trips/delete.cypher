@@ -8,6 +8,8 @@
 //     to-dos). Anything another trip also holds (a catalogue place loaded into both) stays for that trip;
 //  3. what points at it (inbox items, invites, linked chats, members' calendar feeds, assistant threads, suggestion
 //     and reminder records), then the trip itself with its memberships.
+// Each WITH keeps the lists so far and collects one new one under its own name (Neo4j won't mix a collect with the
+// variables it groups by), and the lists are only joined once nothing more is collected.
 MATCH (t:Trip {id: $tripId})
 SET t.deletingAt = $now
 WITH t
@@ -26,30 +28,31 @@ OPTIONAL MATCH (t)-[:HAS_ROUTE]->(:Route)-[:HAS_STOP]->(s:Stop)
 WITH t, routes, own, collect(DISTINCT s) AS stops
 FOREACH (n IN stops | SET n.deletingAt = $now)
 WITH t, routes, own, stops
-UNWIND CASE WHEN size(stops) = 0 THEN [null] ELSE stops END AS s
-OPTIONAL MATCH (s)-[:ARRIVES_VIA]->(l:Leg)
-WITH t, routes, own, stops, collect(DISTINCT l) AS legs
+OPTIONAL MATCH (t)-[:HAS_ROUTE]->(:Route)-[:HAS_STOP]->(:Stop)-[:ARRIVES_VIA]->(l:Leg)
+WITH t, routes, own, stops, collect(DISTINCT l) AS legsIn
 OPTIONAL MATCH (t)-[:HAS_ROUTE]->(:Route)-[:RETURNS_VIA]->(h:Leg)
-WITH t, routes, own, stops, legs + collect(DISTINCT h) AS legs
-UNWIND CASE WHEN size(own) = 0 THEN [null] ELSE own END AS y
-OPTIONAL MATCH (cm:Comment)-[:ON]->(y)
-OPTIONAL MATCH (ch:Hotel)-[:IN]->(y)
-WHERE ch.catalogue = true
-WITH t, routes, own, stops, legs, collect(DISTINCT cm) AS comments, collect(DISTINCT ch) AS hotels
+WITH t, routes, own, stops, legsIn, collect(DISTINCT h) AS legsHome
+OPTIONAL MATCH (t)<-[:FOR]-(y)<-[:ON]-(cm:Comment)
+WHERE y IN own
+WITH t, routes, own, stops, legsIn, legsHome, collect(DISTINCT cm) AS comments
+OPTIONAL MATCH (t)<-[:FOR]-(z)<-[:IN]-(ch:Hotel)
+WHERE z IN own AND ch.catalogue = true
+WITH t, routes, own, stops, legsIn, legsHome, comments, collect(DISTINCT ch) AS hotels
 OPTIONAL MATCH (t)-[:HAS_INBOX_ITEM]->(i:InboxItem)
-WITH t, routes, own, stops, legs, comments, hotels, collect(i) AS gone
+WITH t, routes, own, stops, legsIn, legsHome, comments, hotels, collect(DISTINCT i) AS inbox
 OPTIONAL MATCH (inv:Invite)-[:TO]->(t)
-WITH t, routes, own, stops, legs, comments, hotels, gone + collect(inv) AS gone
+WITH t, routes, own, stops, legsIn, legsHome, comments, hotels, inbox, collect(DISTINCT inv) AS invites
 OPTIONAL MATCH (c:TelegramChat)-[:FEEDS]->(t)
-WITH t, routes, own, stops, legs, comments, hotels, gone + collect(c) AS gone
+WITH t, routes, own, stops, legsIn, legsHome, comments, hotels, inbox, invites, collect(DISTINCT c) AS chats
 OPTIONAL MATCH (f:CalendarFeed {tripId: $tripId})
-WITH t, routes, own, stops, legs, comments, hotels, gone + collect(f) AS gone
+WITH t, routes, own, stops, legsIn, legsHome, comments, hotels, inbox, invites, chats, collect(DISTINCT f) AS feeds
 OPTIONAL MATCH (th:AssistantThread {tripId: $tripId})
-WITH t, routes, own, stops, legs, comments, hotels, gone + collect(th) AS gone
+WITH t, routes, own, stops, legsIn, legsHome, comments, hotels, inbox, invites, chats, feeds, collect(DISTINCT th) AS threads
 OPTIONAL MATCH (ss:SuggestionShown {tripId: $tripId})
-WITH t, routes, own, stops, legs, comments, hotels, gone + collect(ss) AS gone
+WITH t, routes, own, stops, legsIn, legsHome, comments, hotels, inbox, invites, chats, feeds, threads, collect(DISTINCT ss) AS shown
 OPTIONAL MATCH (rs:ReminderSent {tripId: $tripId})
-WITH t, routes, own, stops, legs, comments, hotels, gone + collect(rs) AS gone
+WITH t, routes, own, stops, legsIn, legsHome, comments, hotels, inbox, invites, chats, feeds, threads, shown, collect(DISTINCT rs) AS sent
+WITH t, routes, own, stops, legsIn + legsHome AS legs, comments, hotels, inbox + invites + chats + feeds + threads + shown + sent AS gone
 FOREACH (n IN legs | DETACH DELETE n)
 FOREACH (n IN stops | DETACH DELETE n)
 FOREACH (n IN routes | DETACH DELETE n)
