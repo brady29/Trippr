@@ -196,7 +196,7 @@ export function GroupTaste({ tripId }: { tripId: string }) {
       {points.length ? (
         <ConsensusChart points={points} />
       ) : !q.isPending ? (
-        <p className="rounded-xl bg-paper px-3 py-6 text-center text-sm text-ink-soft">No votes yet. Swipe through a few ideas and I&apos;ll fill in the chart.</p>
+        <p className="rounded-xl bg-paper px-3 py-6 text-center text-sm text-ink-soft">No votes yet. Vote on a few ideas and I&apos;ll fill in the chart.</p>
       ) : null}
       <div className="grid gap-4 sm:grid-cols-2">
         <div>

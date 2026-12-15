@@ -233,7 +233,7 @@ function PlaceSearch({ onPick, taken }: { onPick: (p: Place) => void; taken: (p:
 /**
  * Starting a trip: a short quiz in five steps. The answers set the trip up (dates, home, group, comfort levels,
  * budget) and, unless the group turns it off, Trippr's planner drafts the first route from them: cities and
- * nights, neighbourhoods to stay in, ideas to swipe on, flight estimates and a budget check.
+ * nights, neighbourhoods to stay in, ideas to vote on, flight estimates and a budget check.
  */
 export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
   const router = useRouter();
@@ -668,7 +668,7 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
               <span>
                 <span className="block text-sm font-semibold">Let Trippr set it up</span>
                 <span className="block text-xs text-ink-soft">
-                  I&apos;ll draft a route with nights in each city, pick neighbourhoods to stay in, add ideas to swipe on, and estimate flights and the budget. It takes about a minute, and you can change all of it afterwards.
+                  I&apos;ll draft a route with nights in each city, pick neighbourhoods to stay in, add ideas to vote on, and estimate flights and the budget. It takes about a minute, and you can change all of it afterwards.
                 </span>
               </span>
             </label>

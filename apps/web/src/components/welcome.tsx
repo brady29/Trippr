@@ -69,14 +69,17 @@ function DeparturesBoard() {
 }
 
 /** Small drawings for the feature cards. */
-function SwipeArt() {
+/** A photo of an idea with up and down votes down its left side. */
+function VoteArt() {
   return (
     <svg viewBox="0 0 64 48" className="h-12 w-16" aria-hidden>
-      <rect x="14" y="6" width="26" height="36" rx="4" fill="var(--color-paper-2)" transform="rotate(-10 27 24)" />
-      <rect x="22" y="5" width="26" height="36" rx="4" fill="var(--color-board)" transform="rotate(8 35 23)" />
-      <circle cx="36" cy="17" r="5" fill="var(--color-mark)" transform="rotate(8 35 23)" />
-      <path d="M26 33l7-8 5 5 4-4 6 7" fill="none" stroke="var(--color-ok)" strokeWidth="2" strokeLinejoin="round" transform="rotate(8 35 23)" />
-      <path d="M52 22h8m-3-3 3 3-3 3" fill="none" stroke="var(--color-ok)" strokeWidth="2" strokeLinecap="round" />
+      <rect x="14" y="5" width="40" height="38" rx="4" fill="var(--color-board)" />
+      <circle cx="42" cy="16" r="5" fill="var(--color-mark)" />
+      <path d="M24 37l8-9 6 6 5-5 8 8" fill="none" stroke="var(--color-ok)" strokeWidth="2" strokeLinejoin="round" />
+      <rect x="6" y="11" width="13" height="26" rx="6.5" fill="var(--color-paper-2)" />
+      <path d="M12.5 14 9 18.5h7z" fill="var(--color-accent)" />
+      <rect x="10.5" y="22.5" width="4" height="3" rx="1" fill="var(--color-ink-faint)" />
+      <path d="M12.5 34 9 29.5h7z" fill="none" stroke="var(--color-ink-faint)" strokeWidth="1.2" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -118,7 +121,7 @@ function OfflineArt() {
 }
 
 const FEATURES = [
-  { title: "Swipe on ideas", body: "I gather photos and clips of each place. Everyone swipes, and the group's favourites rise to the top.", art: <SwipeArt /> },
+  { title: "Vote on ideas", body: "I gather photos and clips of each place. Everyone votes them up or down, and the group's favourites rise to the top.", art: <VoteArt /> },
   { title: "Every route on one map", body: "Draft a few routes and compare them side by side. I check each one for visa days and fixed dates.", art: <RouteArt /> },
   { title: "Split the costs", body: "Keep track of bookings, the budget and who owes whom, in any currency.", art: <MoneyArt /> },
   { title: "Works with no signal", body: "Today's plan, your tickets and your hotels stay on your phone for when the train loses signal.", art: <OfflineArt /> },
@@ -148,7 +151,7 @@ export function Welcome({ children }: { children: ReactNode }) {
               .
             </h1>
             <p className="max-w-md text-[15px] leading-relaxed text-ink-soft">
-              Tell me where you want to go and when, and I&apos;ll draft a route for the whole group. Everyone swipes on ideas and compares routes while I keep an eye on visa days, fixed-date events, bookings and the budget.
+              Tell me where you want to go and when, and I&apos;ll draft a route for the whole group. Everyone votes on ideas and compares routes while I keep an eye on visa days, fixed-date events, bookings and the budget.
             </p>
             {/* The sign-in pass straight after the pitch, at every width, so signing in is on the first screen. */}
             <div className="max-w-md" data-testid="welcome-sign-in">
