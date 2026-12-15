@@ -148,7 +148,7 @@ const SECTIONS: Section[] = [
         <p>
           On the trip home, <K>More for this trip</K> has <K>To-dos</K> (passports, passes, who still has to do what), the <K>Itinerary</K> (day by day,
           with a calendar feed and a printable copy) and <K>Today</K> (tonight&apos;s hotel, today&apos;s tickets and plans). <K>Save for offline</K>, also
-          on the trip home, keeps the itinerary, bookings and expenses on your phone. <K>Ask about this trip</K> answers questions from the trip and can suggest
+          on the trip home, keeps the itinerary, bookings and expenses on your phone. <K>Trippr agent</K> answers questions from the trip and the web, searches Google Flights, and can suggest
           changes for you to apply. <K>Day by day</K> on the route opens the same itinerary.
         </p>
         <p>

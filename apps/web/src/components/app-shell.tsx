@@ -14,7 +14,7 @@ import { routeHref, tripContext, tripTile } from "@/lib/routes";
 import { applyTheme, readTheme, type ThemeChoice } from "@/lib/theme";
 import { CardsIcon, ChatIcon, CheckIcon, CompassIcon, DatabaseIcon, DownIcon, HomeIcon, InfoIcon, LogOutIcon, MonitorIcon, MoonIcon, PanelIcon, SuitcaseIcon, SunIcon, TicketIcon } from "./icons";
 
-// The Ask panel (and its streaming code) loads only when someone opens it.
+// The Trippr agent panel (and its streaming code) loads only when someone opens it.
 const AssistantPanel = dynamic(() => import("./assistant-panel"), { ssr: false });
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
@@ -432,13 +432,13 @@ function AskButton({ tripId, open }: { tripId: string; open: boolean }) {
         ref={button}
         onClick={() => setShow(true)}
         aria-haspopup="dialog"
-        aria-label={open ? undefined : "Ask about this trip"}
-        title={open ? undefined : "Ask about this trip"}
+        aria-label={open ? undefined : "Trippr agent"}
+        title={open ? undefined : "Trippr agent"}
         data-testid="ask-button"
         className={`flex h-9 items-center gap-2.5 rounded-lg bg-amber font-medium text-board hover:bg-amber-soft ${open ? "px-2.5" : "justify-center"}`}
       >
         <ChatIcon className="h-[18px] w-[18px] shrink-0" />
-        {open ? <span className="truncate">Ask about this trip</span> : null}
+        {open ? <span className="truncate">Trippr agent</span> : null}
       </button>
       {show ? <AssistantPanel tripId={tripId} onClose={close} /> : null}
     </>

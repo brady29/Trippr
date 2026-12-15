@@ -245,7 +245,7 @@ test("Map tab lists pinned places and shows the assistant's focus", async ({ pag
   const nodeId = await pinned.getAttribute("data-node-id");
   expect(nodeId).toMatch(/^act:/);
   await page.goto(`/trips/asia-2027/map?route=route-main&focus=${encodeURIComponent(`${nodeId},act:not-a-real-id`)}`);
-  await expect(page.getByTestId("map-focus-bar")).toContainText("Showing 1 place from the assistant");
+  await expect(page.getByTestId("map-focus-bar")).toContainText("Showing 1 place from the Trippr agent");
   await expect(page.locator(`[data-testid="map-list-item"][data-node-id="${nodeId}"]`)).toHaveAttribute("data-focused", "true");
   await page.getByTestId("map-focus-bar").getByRole("button", { name: "Show everything" }).click();
   await expect(page.getByTestId("map-focus-bar")).toHaveCount(0);
@@ -267,7 +267,7 @@ test("itinerary makes a private calendar link to subscribe to", async ({ page, r
   expect(await feed.text()).toContain("BEGIN:VEVENT");
 });
 
-test("Ask opens the trip assistant panel, which says when asking is off @phone", async ({ page }) => {
+test("The Trippr agent button opens its panel, which says when asking is off @phone", async ({ page }) => {
   await page.goto("/trips/asia-2027/bookings");
   await page.getByTestId("ask-button").click();
   const panel = page.getByTestId("assistant-panel");

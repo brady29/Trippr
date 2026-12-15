@@ -1,7 +1,7 @@
-import type { AssistantProposal, AssistantProposalTarget, AssistantRefLabel, AssistantThread } from "@trippr/contracts";
+import type { AssistantDiffRow, AssistantProposal, AssistantProposalTarget, AssistantRefLabel, AssistantThread } from "@trippr/contracts";
 import { routeHref } from "./routes";
 
-/** The trip assistant's pure helpers, shared by the panel and its tests. */
+/** The Trippr agent's pure helpers, shared by the panel and its tests. */
 
 export const threadKey = (tripId: string) => ["assistant", tripId] as const;
 
@@ -38,3 +38,15 @@ export function keysAfter(tripId: string, proposal: Pick<AssistantProposal, "kin
   const always = [["trip", tripId], ["route"], ["library"], ["graph"]];
   return proposal.kind === "add_activity" ? [...always, ["trip-activities"]] : [...always, ["compare"], ["bookings"]];
 }
+
+/** How a before/after line changed: it stays, it is new, it goes, or it is different after. */
+export type DiffKind = "same" | "added" | "removed" | "changed";
+
+export function diffKind(row: AssistantDiffRow): DiffKind {
+  if (row.before === null) return "added";
+  if (row.after === null) return "removed";
+  return row.before === row.after ? "same" : "changed";
+}
+
+/** Where the panel remembers whether it was opened full screen. */
+export const EXPANDED_KEY = "trippr-agent-expanded";

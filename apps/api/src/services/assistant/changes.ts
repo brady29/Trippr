@@ -32,6 +32,7 @@ import {
   type ProposalFacts,
   type ProposalInput,
 } from "./proposals";
+import { diffFor } from "./diff";
 import { ToolError, type CallAs } from "./tools";
 
 /** What propose_changes needs while one question is answered. */
@@ -180,6 +181,7 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
         version: checked.version,
         summary: checked.summary,
         detail: describePlace(place),
+        diff: diffFor(change, facts),
         status: "open",
         note: null,
         change,

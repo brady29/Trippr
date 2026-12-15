@@ -1,0 +1,182 @@
+/**
+ * Google Flights search for the Trippr agent, ported from the google-flights
+ * agent skill (github.com/skillhq/flight-search, MIT). Like the skill, it
+ * asks Google Flights in plain words through the `q` URL parameter and reads
+ * the results from the page's accessibility labels; here a headless Chromium
+ * driven by playwright-core stands in for the skill's agent-browser CLI.
+ *
+ * The browser is optional: without FLIGHT_SEARCH_BROWSER the tool still
+ * returns the Google Flights link for the search, and the agent says so.
+ * Results come from Google's page, not an API: the labels can change and
+ * Google can show a consent page or block automated visits, so every failure
+ * degrades to the link.
+ */
+
+export interface FlightQuery {
+  /** Airport or city codes, or city names, as Google Flights reads them. */
+  from: string;
+  to: string;
+  /** YYYY-MM-DD */
+  departDate: string;
+  returnDate?: string;
+  adults?: number;
+  cabin?: "economy" | "premium economy" | "business" | "first";
+  nonstop?: boolean;
+}
+
+export interface FoundFlight {
+  priceCad: number | null;
+  /** "round trip" or "one way", as Google labels the price. */
+  priceFor: string | null;
+  airlines: string | null;
+  stops: number | null;
+  departs: string | null;
+  arrives: string | null;
+  duration: string | null;
+  /** The whole label, for anything the fields miss. */
+  summary: string;
+}
+
+export interface FlightSearchResult {
+  /** Opens the same search on Google Flights. */
+  url: string;
+  /** "browser": results read from the page; "link": only the link (no browser here, or the page couldn't be read). */
+  mode: "browser" | "link";
+  flights: FoundFlight[];
+  note: string;
+}
+
+export interface FlightSearcher {
+  search(query: FlightQuery, signal?: AbortSignal): Promise<FlightSearchResult>;
+}
+
+/** "Flights from YYZ to NRT on 2027-05-12 returning 2027-05-26 for 2 adults in business class nonstop". */
+export function flightQueryText(q: FlightQuery): string {
+  const parts = [`Flights from ${q.from} to ${q.to} on ${q.departDate}`];
+  if (q.returnDate) parts.push(`returning ${q.returnDate}`);
+  else parts.push("one way");
+  if (q.adults && q.adults > 1) parts.push(`for ${q.adults} adults`);
+  if (q.cabin && q.cabin !== "economy") parts.push(`in ${q.cabin} class`);
+  if (q.nonstop) parts.push("nonstop");
+  return parts.join(" ");
+}
+
+export function googleFlightsUrl(q: FlightQuery): string {
+  const params = new URLSearchParams({ q: flightQueryText(q), curr: "CAD", hl: "en", gl: "CA" });
+  return `https://www.google.com/travel/flights?${params}`;
+}
+
+const MAX_FLIGHTS = 8;
+
+/**
+ * Reads one result's accessibility label, such as "From 1,234 Canadian dollars
+ * round trip total. 1 stop flight with Air Canada. Leaves Toronto Pearson
+ * International Airport at 7:00 PM on Tuesday, May 12 and arrives at Narita
+ * International Airport at 4:15 PM on Wednesday, May 13. Total duration 15 hr 15 min."
+ * Returns null for labels that aren't a flight.
+ */
+export function parseFlightLabel(label: string): FoundFlight | null {
+  const text = label.replace(/\s+/g, " ").trim();
+  if (!/^From\b/i.test(text) || !/\bflight\b/i.test(text)) return null;
+  const price = /From ([\d,.]+) (?:Canadian dollars|CAD|C\$)\s*(round trip|one way)?/i.exec(text) ?? /From C?\$([\d,.]+)\s*(round trip|one way)?/i.exec(text);
+  const stopsMatch = /\b(Nonstop|(\d+) stops?) flight\b/i.exec(text);
+  const airlines = /flight with ([^.]+?)\./i.exec(text);
+  const leaves = /Leaves (.+?) and arrives/i.exec(text);
+  const arrives = /arrives (?:at )?(.+?)\./i.exec(text);
+  const duration = /Total duration ([^.]+)\./i.exec(text);
+  return {
+    priceCad: price ? Math.round(Number(price[1]!.replace(/,/g, ""))) : null,
+    priceFor: price?.[2]?.toLowerCase() ?? null,
+    airlines: airlines?.[1]?.trim() ?? null,
+    stops: stopsMatch ? (stopsMatch[1]!.toLowerCase() === "nonstop" ? 0 : Number(stopsMatch[2])) : null,
+    departs: leaves?.[1]?.trim() ?? null,
+    arrives: arrives?.[1]?.trim() ?? null,
+    duration: duration?.[1]?.trim() ?? null,
+    summary: text.replace(/\s*Select flight\.?$/i, "").slice(0, 400),
+  };
+}
+
+/** Distinct flights from the page's labels, in page order (Google lists its best picks first). */
+export function flightsFromLabels(labels: string[]): FoundFlight[] {
+  const seen = new Set<string>();
+  const out: FoundFlight[] = [];
+  for (const label of labels) {
+    const flight = parseFlightLabel(label);
+    if (!flight || seen.has(flight.summary)) continue;
+    seen.add(flight.summary);
+    out.push(flight);
+    if (out.length >= MAX_FLIGHTS) break;
+  }
+  return out;
+}
+
+const LINK_NOTE = "Live fares weren't read here. Share the Google Flights link so the member can see fares, or use web search for typical prices.";
+
+/** The link only: when no browser is set up. */
+export function linkOnlyFlightSearcher(): FlightSearcher {
+  return {
+    async search(query) {
+      return { url: googleFlightsUrl(query), mode: "link", flights: [], note: LINK_NOTE };
+    },
+  };
+}
+
+interface BrowserOptions {
+  /** Chromium or Chrome to run. */
+  executablePath: string;
+  timeoutMs: number;
+  log?: (err: unknown) => void;
+  /** Tests point the search at a local page instead of Google Flights. */
+  pageUrl?: (query: FlightQuery) => string;
+}
+
+/** Reads Google Flights in a headless Chromium, one page per search. */
+export function browserFlightSearcher(options: BrowserOptions): FlightSearcher {
+  return {
+    async search(query, signal) {
+      const url = googleFlightsUrl(query);
+      const fallback = (note: string): FlightSearchResult => ({ url, mode: "link", flights: [], note });
+      let browser: { close(): Promise<void> } | null = null;
+      try {
+        const { chromium } = await import("playwright-core");
+        const launched = await chromium.launch({ executablePath: options.executablePath, headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+        browser = launched;
+        signal?.addEventListener("abort", () => void launched.close().catch(() => {}), { once: true });
+        const page = await launched.newPage({ locale: "en-CA" });
+        page.setDefaultTimeout(options.timeoutMs);
+        await page.goto(options.pageUrl?.(query) ?? url, { waitUntil: "domcontentloaded" });
+        // Google's cookie consent page, in regions that show one.
+        if (page.url().includes("consent.")) {
+          const button = page.getByRole("button", { name: /reject all|accept all/i }).first();
+          if (await button.count()) {
+            await button.click();
+            await page.waitForURL(/travel\/flights/, { timeout: options.timeoutMs });
+          }
+        }
+        // Results load after the page: wait for a priced result label, as the skill waits for its snapshot.
+        await page.waitForSelector('[aria-label^="From "]', { state: "attached", timeout: options.timeoutMs });
+        const labels = await page.$$eval('[aria-label^="From "]', (els) => els.map((el) => el.getAttribute("aria-label") ?? ""));
+        const flights = flightsFromLabels(labels);
+        if (!flights.length) return fallback(`Google Flights showed no fares that could be read. ${LINK_NOTE}`);
+        return {
+          url,
+          mode: "browser",
+          flights,
+          note: "Fares read from Google Flights just now, per the search, in CAD. They change often: say they're a snapshot and share the link to book.",
+        };
+      } catch (err) {
+        if (signal?.aborted) throw err;
+        options.log?.(err);
+        return fallback(`Google Flights couldn't be read just now. ${LINK_NOTE}`);
+      } finally {
+        await browser?.close().catch(() => {});
+      }
+    },
+  };
+}
+
+export function createFlightSearcher(config: { FLIGHT_SEARCH_BROWSER?: string; FLIGHT_SEARCH_TIMEOUT_MS: number }, log?: (err: unknown) => void): FlightSearcher {
+  return config.FLIGHT_SEARCH_BROWSER
+    ? browserFlightSearcher({ executablePath: config.FLIGHT_SEARCH_BROWSER, timeoutMs: config.FLIGHT_SEARCH_TIMEOUT_MS, log })
+    : linkOnlyFlightSearcher();
+}

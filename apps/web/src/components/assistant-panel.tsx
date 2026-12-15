@@ -7,6 +7,7 @@ import {
   hasRefs,
   type ApiError as ApiErrorBody,
   type AssistantEvent,
+  type AssistantDiff,
   type AssistantProposal,
   type AssistantProposalResult,
   type AssistantProposalStatus,
@@ -17,16 +18,18 @@ import {
 import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { keysAfter, mapHref, nodeId, targetLink, threadKey, withProposal } from "@/lib/assistant";
+import { diffKind, EXPANDED_KEY, keysAfter, mapHref, nodeId, targetLink, threadKey, withProposal } from "@/lib/assistant";
 import { api, API_URL, ApiError, authHeaders } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
-import { XIcon } from "./icons";
+import { CollapseIcon, ExpandIcon, XIcon } from "./icons";
 import { Button, ErrorNote, Spinner } from "./ui";
 
 /**
- * The Ask panel: questions about the trip, answered by the trip assistant
- * (Gemini with read-only tools over the trip). Loaded on demand from the
- * Ask button, so none of this is in the main bundle.
+ * The Trippr agent: a sidebar (or, expanded, the whole screen) where members
+ * ask about the trip. Gemini reads the plan with read-only tools, searches the
+ * web and Google Flights, and suggests changes that show the plan before and
+ * after and change nothing until an editor applies them. Loaded on demand from
+ * the Trippr agent button, so none of this is in the main bundle.
  */
 
 
@@ -110,7 +113,7 @@ async function streamAnswer(tripId: string, message: string, signal: AbortSignal
 function ToolLines({ tools }: { tools: string[] }) {
   if (!tools.length) return null;
   return (
-    <ul className="mb-1.5 space-y-0.5" aria-label="What the assistant looked at">
+    <ul className="mb-1.5 space-y-0.5" aria-label="What the agent looked at">
       {tools.map((t, i) => (
         <li key={i} className="font-mono text-[11px] text-ink-faint">
           {t}
@@ -135,16 +138,83 @@ const STATUS_STYLE: Record<AssistantProposalStatus, string> = {
   failed: "bg-err/10 text-err",
 };
 
+const DIFF_ROW: Record<ReturnType<typeof diffKind>, { mark: string; style: string; label: string }> = {
+  same: { mark: " ", style: "text-ink-faint", label: "unchanged" },
+  added: { mark: "+", style: "bg-ok/10 text-ok", label: "added" },
+  removed: { mark: "−", style: "bg-err/10 text-err line-through", label: "removed" },
+  changed: { mark: "~", style: "bg-mark/15 text-ink", label: "changed" },
+};
+
+/**
+ * What a suggestion changes, as the part of the plan it touches looks now and
+ * after Apply. Stacked in the sidebar (each changed line shows its old text
+ * struck through above the new); side by side when the panel is full screen.
+ */
+function DiffView({ diff, split }: { diff: AssistantDiff; split: boolean }) {
+  if (split) {
+    return (
+      <div className="mt-2 overflow-hidden rounded-lg border border-line text-xs" data-testid="assistant-diff" data-layout="split">
+        <div className="border-b border-line bg-paper-2 px-2.5 py-1 font-medium text-ink-soft">{diff.title}</div>
+        <div className="grid grid-cols-2 divide-x divide-line">
+          <div className="px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide text-ink-faint">Before</div>
+          <div className="px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide text-ink-faint">After</div>
+          {diff.rows.map((row, i) => {
+            const kind = diffKind(row);
+            return (
+              <div key={i} className="contents">
+                <div className={`border-t border-line px-2.5 py-1 ${kind === "same" ? "text-ink-faint" : kind === "added" ? "" : "bg-err/10 text-err"}`}>
+                  {row.before ?? <span className="sr-only">nothing</span>}
+                </div>
+                <div className={`border-t border-line px-2.5 py-1 ${kind === "same" ? "text-ink-faint" : kind === "removed" ? "" : "bg-ok/10 text-ok"}`}>
+                  {row.after ?? <span className="sr-only">removed</span>}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        {diff.more ? <div className="border-t border-line px-2.5 py-1 text-ink-faint">{diff.more}</div> : null}
+      </div>
+    );
+  }
+  return (
+    <div className="mt-2 overflow-hidden rounded-lg border border-line text-xs" data-testid="assistant-diff" data-layout="stacked">
+      <div className="flex items-center justify-between border-b border-line bg-paper-2 px-2.5 py-1">
+        <span className="font-medium text-ink-soft">{diff.title}</span>
+        <span className="font-mono text-[10px] uppercase tracking-wide text-ink-faint">Before → after</span>
+      </div>
+      <ul>
+        {diff.rows.flatMap((row, i) => {
+          const kind = diffKind(row);
+          const line = (key: string, k: typeof kind, text: string) => (
+            <li key={key} className={`flex gap-2 px-2.5 py-0.5 ${DIFF_ROW[k].style}`}>
+              <span aria-hidden className="w-2 shrink-0 font-mono">
+                {DIFF_ROW[k].mark}
+              </span>
+              <span className="sr-only">{DIFF_ROW[k].label}: </span>
+              <span className="min-w-0">{text}</span>
+            </li>
+          );
+          if (kind === "changed") return [line(`${i}-b`, "removed", row.before!), line(`${i}-a`, "added", row.after!)];
+          return [line(String(i), kind, (row.after ?? row.before)!)];
+        })}
+      </ul>
+      {diff.more ? <div className="border-t border-line px-2.5 py-1 text-ink-faint">{diff.more}</div> : null}
+    </div>
+  );
+}
+
 /** Refreshes what a suggestion changed; live updates skip your own changes, so the panel does it. */
 function invalidateAfter(qc: QueryClient, tripId: string, proposal: AssistantProposal) {
   for (const queryKey of keysAfter(tripId, proposal)) void qc.invalidateQueries({ queryKey });
 }
 
 /** One suggested change: what it does, Apply and Dismiss, and what happened. Editors and owners only. */
-function ProposalCard({ proposal, tripId, onNavigate }: { proposal: AssistantProposal; tripId: string; onNavigate: () => void }) {
+function ProposalCard({ proposal, tripId, onNavigate, split }: { proposal: AssistantProposal; tripId: string; onNavigate: () => void; split: boolean }) {
   const qc = useQueryClient();
   const [busy, setBusy] = useState<"apply" | "dismiss" | null>(null);
   const [error, setError] = useState<unknown>(null);
+  // Open suggestions show the change straight away, so it is seen before it is approved; done ones on request.
+  const [showDiff, setShowDiff] = useState(proposal.status === "open");
 
   const store = (next: AssistantProposal) => qc.setQueryData<AssistantThread>(threadKey(tripId), (old) => withProposal(old, next));
 
@@ -182,13 +252,29 @@ function ProposalCard({ proposal, tripId, onNavigate }: { proposal: AssistantPro
           {STATUS_LABEL[proposal.status]}
         </span>
       </div>
+      {proposal.diff ? (
+        proposal.status === "open" || showDiff ? (
+          <>
+            <DiffView diff={proposal.diff} split={split} />
+            {proposal.status !== "open" ? (
+              <button onClick={() => setShowDiff(false)} className="mt-1 text-xs text-ink-faint underline-offset-2 hover:underline">
+                Hide before and after
+              </button>
+            ) : null}
+          </>
+        ) : (
+          <button onClick={() => setShowDiff(true)} className="mt-1 text-xs text-ink-faint underline-offset-2 hover:underline">
+            Show before and after
+          </button>
+        )
+      ) : null}
       {proposal.note && proposal.status !== "open" ? (
         <p className={`mt-1 text-xs ${proposal.status === "applied" ? "text-ink-soft" : proposal.status === "dismissed" ? "text-ink-faint" : "text-err"}`}>{proposal.note}</p>
       ) : null}
       {proposal.status === "open" ? (
         <div className="mt-2 flex gap-2">
           <Button size="sm" variant="primary" onClick={() => void act("apply")} disabled={busy !== null}>
-            {busy === "apply" ? "Applying…" : "Apply"}
+            {busy === "apply" ? "Applying…" : "Approve and apply"}
           </Button>
           <Button size="sm" variant="ghost" onClick={() => void act("dismiss")} disabled={busy !== null}>
             Dismiss
@@ -209,7 +295,19 @@ function ProposalCard({ proposal, tripId, onNavigate }: { proposal: AssistantPro
   );
 }
 
-function Answer({ turn, tripId, onNavigate, canPropose = false }: { turn: AssistantTurn; tripId: string; onNavigate: () => void; canPropose?: boolean }) {
+function Answer({
+  turn,
+  tripId,
+  onNavigate,
+  canPropose = false,
+  split = false,
+}: {
+  turn: AssistantTurn;
+  tripId: string;
+  onNavigate: () => void;
+  canPropose?: boolean;
+  split?: boolean;
+}) {
   const labels = turn.labels ?? [];
   const proposals = canPropose ? (turn.proposals ?? []) : [];
   return (
@@ -220,7 +318,7 @@ function Answer({ turn, tripId, onNavigate, canPropose = false }: { turn: Assist
       {proposals.length ? (
         <ul className="mt-2.5 space-y-2" aria-label="Suggested changes">
           {proposals.map((p) => (
-            <ProposalCard key={p.id} proposal={p} tripId={tripId} onNavigate={onNavigate} />
+            <ProposalCard key={p.id} proposal={p} tripId={tripId} onNavigate={onNavigate} split={split} />
           ))}
         </ul>
       ) : null}
@@ -276,11 +374,13 @@ function Conversation({
   tripId,
   onNavigate,
   canPropose = false,
+  split = false,
 }: {
   turns: AssistantTurn[];
   tripId: string;
   onNavigate: () => void;
   canPropose?: boolean;
+  split?: boolean;
 }) {
   return (
     <>
@@ -288,7 +388,7 @@ function Conversation({
         t.role === "user" ? (
           <Question key={i} text={t.text} />
         ) : (
-          <Answer key={i} turn={t} tripId={tripId} onNavigate={onNavigate} canPropose={canPropose} />
+          <Answer key={i} turn={t} tripId={tripId} onNavigate={onNavigate} canPropose={canPropose} split={split} />
         ),
       )}
     </>
@@ -313,6 +413,23 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
   const [pending, setPending] = useState<Pending | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [clearing, setClearing] = useState(false);
+  // Sidebar by default; full screen when asked, remembered for next time.
+  const [expanded, setExpanded] = useState(() => {
+    try {
+      return window.localStorage.getItem(EXPANDED_KEY) === "1";
+    } catch {
+      return false;
+    }
+  });
+  const toggleExpanded = () =>
+    setExpanded((was) => {
+      try {
+        window.localStorage.setItem(EXPANDED_KEY, was ? "0" : "1");
+      } catch {
+        // Private mode: just don't remember.
+      }
+      return !was;
+    });
   const abort = useRef<AbortController | null>(null);
   const panel = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
@@ -390,19 +507,20 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
   const left = data ? Math.max(data.dailyLimit - data.usedToday, 0) : null;
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label="Ask about this trip">
-      <button className="stage-backdrop absolute inset-0 hidden bg-board/40 sm:block" aria-label="Close the assistant" onClick={onClose} />
+    <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label="Trippr agent">
+      <button className="stage-backdrop absolute inset-0 hidden bg-board/40 sm:block" aria-label="Close the Trippr agent" onClick={onClose} />
       <div
         ref={panel}
         tabIndex={-1}
-        className="stage-drawer relative flex h-[100dvh] w-full flex-col bg-paper shadow-2xl focus:outline-none sm:max-w-md"
+        className={`stage-drawer relative flex h-[100dvh] w-full flex-col bg-paper shadow-2xl transition-[max-width] duration-200 focus:outline-none ${expanded ? "sm:max-w-none" : "sm:max-w-md"}`}
         data-testid="assistant-panel"
+        data-expanded={expanded}
       >
         <div className="bg-board px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] text-amber-soft">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-amber-soft/70">Trip assistant</div>
-              <h2 className="mt-1 text-xl font-semibold text-amber">Ask the trip</h2>
+              <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-amber-soft/70">Ask, plan, change</div>
+              <h2 className="mt-1 text-xl font-semibold text-amber">Trippr agent</h2>
             </div>
             <div className="flex shrink-0 items-center gap-1">
               {canAsk && turns.length ? (
@@ -414,20 +532,31 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
                   Clear
                 </button>
               ) : null}
+              <button
+                onClick={toggleExpanded}
+                className="hidden h-11 w-11 shrink-0 place-items-center rounded-lg hover:bg-board-3 sm:grid"
+                aria-label={expanded ? "Back to the sidebar" : "Expand to full screen"}
+                aria-pressed={expanded}
+                title={expanded ? "Back to the sidebar" : "Expand to full screen"}
+                data-testid="assistant-expand"
+              >
+                {expanded ? <CollapseIcon /> : <ExpandIcon />}
+              </button>
               <button onClick={onClose} className="-m-1.5 grid h-11 w-11 shrink-0 place-items-center rounded-lg hover:bg-board-3" aria-label="Close">
                 <XIcon />
               </button>
             </div>
           </div>
           <p className="mt-1.5 text-xs text-amber-soft/70">
-            Answers come from the trip plan, with a web search when the plan doesn&apos;t know.{" "}
+            Reads the trip plan, searches the web and Google Flights.{" "}
             {data?.canPropose
-              ? "It can suggest changes for you to apply, but never changes the plan itself."
+              ? "It suggests changes with a before and after view, and changes nothing until you approve."
               : "It can read the plan but not change it."}
           </p>
         </div>
 
-        <div className="flex-1 space-y-3 overflow-y-auto overscroll-contain p-4" aria-live="polite">
+        <div className="flex-1 overflow-y-auto overscroll-contain p-4" aria-live="polite">
+          <div className={`space-y-3 ${expanded ? "mx-auto max-w-4xl" : ""}`}>
           {thread.isPending ? <Spinner /> : null}
           {thread.error ? <ErrorNote error={thread.error} /> : null}
 
@@ -443,7 +572,7 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
 
           {data?.reason === "off" ? (
             <div className="rounded-xl border border-line bg-card px-3.5 py-3 text-sm" data-testid="assistant-off">
-              The trip assistant isn&apos;t switched on here. Everything else works as usual.
+              The Trippr agent isn&apos;t switched on here. Everything else works as usual.
             </div>
           ) : null}
 
@@ -466,7 +595,7 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
                   </div>
                 </div>
               ) : null}
-              <Conversation turns={turns} tripId={tripId} onNavigate={onClose} canPropose={Boolean(data?.canPropose)} />
+              <Conversation turns={turns} tripId={tripId} onNavigate={onClose} canPropose={Boolean(data?.canPropose)} split={expanded} />
               {pending ? (
                 <>
                   <Question text={pending.question} />
@@ -484,6 +613,7 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
           ) : null}
           {error ? <ErrorNote error={error} /> : null}
           <div ref={bottom} />
+          </div>
         </div>
 
         {canAsk ? (
@@ -494,7 +624,7 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
               void ask(draft);
             }}
           >
-            <div className="flex items-end gap-2">
+            <div className={`flex items-end gap-2 ${expanded ? "mx-auto max-w-4xl" : ""}`}>
               <label htmlFor="assistant-question" className="sr-only">
                 Your question
               </label>
@@ -511,7 +641,7 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
                 }}
                 rows={2}
                 maxLength={ASSISTANT_MAX_MESSAGE}
-                placeholder="Ask about the trip…"
+                placeholder={data?.canPropose ? "Ask, or tell it what to change…" : "Ask about the trip…"}
                 disabled={Boolean(pending) || left === 0}
                 className="min-h-[2.75rem] flex-1 resize-none rounded-lg border border-line bg-paper px-3 py-2 text-base sm:text-sm"
               />
@@ -524,7 +654,7 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
               )}
             </div>
             {data ? (
-              <p className="mt-1.5 text-[11px] text-ink-faint">
+              <p className={`mt-1.5 text-[11px] text-ink-faint ${expanded ? "mx-auto max-w-4xl" : ""}`}>
                 {left === 0 ? "That's today's limit of questions. Ask again tomorrow." : `${left} of ${data.dailyLimit} questions left today.`}
               </p>
             ) : null}

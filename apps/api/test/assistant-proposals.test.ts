@@ -157,6 +157,13 @@ describe("assistant suggested changes", () => {
       change: { kind: "set_nights", stopId: tokyo.id, nights: tokyo.nights + 1 },
     });
     expect(JSON.parse(result.content)).toMatchObject({ suggested: [{ id: p!.id, summary: p!.summary }] });
+    // The card shows the stops before and after: Tokyo gains a night, and the day home moves.
+    const tokyoRow = p!.diff!.rows.find((r) => r.before?.startsWith("Tokyo"))!;
+    expect(tokyoRow.before).toContain(`${tokyo.nights} nights`);
+    expect(tokyoRow.after).toContain(`${tokyo.nights + 1} nights`);
+    const home = p!.diff!.rows.at(-1)!;
+    expect(home.before).toMatch(/^Home · /);
+    expect(home.after).not.toBe(home.before);
     // Nothing changed yet.
     expect((await route()).route.version).toBe(before.route.version);
     expect(stopIn(await route(), "TYO").nights).toBe(tokyo.nights);

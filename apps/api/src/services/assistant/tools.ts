@@ -2,6 +2,7 @@ import type { FunctionDeclaration } from "@google/genai";
 import type { BookingsResult, CompareResult, Hotel, LibraryActivity, PathResult, RouteView, SearchResponse } from "@trippr/contracts";
 import { buildItinerary } from "@trippr/rules";
 import { z } from "zod/v4";
+import type { FlightSearcher } from "./flights";
 import { nearby, trimActivities, trimBookings, trimCompare, trimItinerary, trimPaths, trimRoute, trimSearch, type Seen } from "./helpers";
 
 /** A read-only GET against this API as the asking member. */
@@ -13,6 +14,9 @@ export interface ToolContext {
   seen: Seen;
   currentRouteId: string | null;
   routeIds: string[];
+  /** Google Flights, for live fares (a link only when no browser is set up). */
+  flights: FlightSearcher;
+  signal?: AbortSignal;
 }
 
 /** A tool failure the model should read and explain (bad input, unknown id). */
@@ -176,6 +180,25 @@ export const TOOLS = [
         if (input.km) params.set("km", String(input.km));
       }
       return trimSearch(await ctx.call<SearchResponse>(`/trips/${encodeURIComponent(ctx.tripId)}/search?${params}`), ctx.currentRouteId, ctx.seen);
+    },
+  }),
+  tool({
+    name: "search_flights",
+    description:
+      "Search Google Flights for fares between two airports or cities on given dates (three-letter airport or city codes like YYZ or TYO, or city names). Returns up to 8 flights with price in CAD, airlines, stops, times and duration when the page could be read, and always a Google Flights link to share. For planned flight legs, compare with the snapshot prices the trip already has. Fares are a snapshot, not a booking.",
+    schema: z.object({
+      from: z.string().trim().min(2).max(60),
+      to: z.string().trim().min(2).max(60),
+      departDate: date.describe("Departure day, YYYY-MM-DD"),
+      returnDate: date.optional().describe("Return day for a round trip; leave out for one way"),
+      adults: z.number().int().min(1).max(9).optional().describe("Travellers, default 1"),
+      cabin: z.enum(["economy", "premium economy", "business", "first"]).optional(),
+      nonstop: z.boolean().optional(),
+    }),
+    label: (input) => `Searching Google Flights ${input.from.toUpperCase()} → ${input.to.toUpperCase()}…`,
+    async run(input, ctx) {
+      if (input.returnDate && input.returnDate < input.departDate) throw new ToolError("returnDate is before departDate.");
+      return ctx.flights.search(input, ctx.signal);
     },
   }),
 ];
