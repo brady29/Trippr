@@ -127,8 +127,8 @@ const SECTIONS: Section[] = [
           one to plan it on a stop.
         </p>
         <p>
-          Seen something on TikTok or Instagram? Share it to the trip&apos;s <K>Inbox</K> (forward an email, upload a photo, or add the Telegram bot to the
-          group chat) and it becomes an idea in the right city.
+          Seen something on TikTok or Instagram? Share it to the trip&apos;s <K>Inbox</K> (send a Reel to Gadaboo&apos;s Instagram account, forward an email,
+          upload a photo, or add the Telegram bot to the group chat) and it becomes an idea in the right city.
         </p>
       </>
     ),

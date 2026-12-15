@@ -38,7 +38,7 @@ export function parseCommand(text: string, botUsername: string | null): { name: 
 const hasLink = (text: string) => /\bhttps?:\/\/\S+/i.test(text) || /\b(?:www\.|maps\.app\.goo\.gl|vm\.tiktok\.com|instagram\.com|youtu\.be)\S*/i.test(text);
 
 /** Up to 30 messages a minute per chat, so a busy group can't run up the reader's bill. */
-function rateLimiter(perMinute = 30) {
+export function rateLimiter(perMinute = 30) {
   const hits = new Map<string, number[]>();
   return (chatId: string, now = Date.now()) => {
     const recent = (hits.get(chatId) ?? []).filter((t) => now - t < 60_000);

@@ -50,7 +50,7 @@ Want to try another version? **New route** on the trip home, or duplicate one, t
 
 **Gadaboo Taste** is a feed of ideas from the whole trip (pick a city at the top to see only its ideas): scroll through them and vote each one up or down with the arrows on the left, or press the star for **Must do**. Votes and short comments work everywhere an idea appears. **Explore → Activities** lists every idea with filters; tick one to plan it on a stop.
 
-Seen something on TikTok or Instagram? Share it to the trip's **Inbox** (forward an email, upload a photo, or add the Telegram bot to the group chat) and it becomes an idea in the right city.
+Seen something on TikTok or Instagram? Share it to the trip's **Inbox** (send a Reel to Gadaboo's Instagram account, forward an email, upload a photo, or add the Telegram bot to the group chat) and it becomes an idea in the right city. To link your Instagram, open **Inbox → Share from Instagram** and message Gadaboo's account the code it shows, once.
 
 ## 7. Know what it costs
 
