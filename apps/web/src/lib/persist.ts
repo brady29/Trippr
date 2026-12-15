@@ -17,6 +17,17 @@ const MAX_BYTES = 8 * 1024 * 1024;
 
 export const cacheKey = (userId: string) => `queries:${userId}`;
 
+/**
+ * When this visit to the app began. This module loads with the app (the sign-in code needs it), before any request
+ * goes out; an answer restored from the device keeps the time it was first fetched, which is earlier.
+ */
+const VISIT_STARTED_AT = Date.now();
+
+/** Whether an answer came from the API during this visit, as against the copy saved on the device last time. */
+export function fetchedThisVisit(updatedAt: number): boolean {
+  return updatedAt >= VISIT_STARTED_AT;
+}
+
 export function shouldPersist(query: Pick<Query, "queryKey" | "state">, now = Date.now()): boolean {
   const head = query.queryKey[0];
   if (typeof head !== "string" || SKIP.has(head)) return false;

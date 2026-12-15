@@ -602,10 +602,13 @@ function Sidebar({
 function PublicBar() {
   return (
     <header className="hud-board bg-board">
-      <div className="mx-auto flex max-w-6xl items-center px-4 py-2.5">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5">
         <Link href="/" className="flex items-center gap-2 text-[17px] font-bold tracking-tight text-amber">
           <BrandMark />
           Gadaboo
+        </Link>
+        <Link href="/guide" className="text-sm font-medium text-amber-soft underline-offset-4 hover:text-amber hover:underline">
+          How it works
         </Link>
       </div>
     </header>

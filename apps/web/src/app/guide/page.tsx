@@ -11,6 +11,28 @@ const K = ({ children }: { children: ReactNode }) => <span className="rounded bg
 /** The first ten minutes with Gadaboo, in the order a new group does them. */
 const SECTIONS: Section[] = [
   {
+    id: "get-in",
+    title: "Get in",
+    body: (
+      <>
+        <ul className="list-disc space-y-1 pl-5">
+          <li>
+            <b>New here</b>: on the welcome page, press <K>Create a free account</K>. Been here before? <K>Sign in</K> is just under it.
+          </li>
+          <li>
+            <b>Just looking</b>: <K>Look around a sample trip first</K> opens a real trip, read-only, with no account. When you&apos;re ready, press{" "}
+            <K>Make my own account</K> on <K>My trips</K>.
+          </li>
+          <li>
+            <b>Joining a friend&apos;s trip</b>: open the invite link they sent you, make an account or sign in on the same page, then press{" "}
+            <K>Join as…</K>. You land on their trip. A link to one of the trip&apos;s pages isn&apos;t enough on its own: ask for the invite link.
+          </li>
+        </ul>
+        <p>Every trip you&apos;re on, yours or a friend&apos;s, is then on <K>My trips</K>.</p>
+      </>
+    ),
+  },
+  {
     id: "start",
     title: "Start a trip",
     body: (

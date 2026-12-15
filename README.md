@@ -4,13 +4,13 @@
 
 Gadaboo is a group trip planner built on a graph database, with a data platform behind it: a Python pipeline that merges five open datasets into a catalogue of places, enriches them with an LLM, makes them searchable by meaning, scores where to stay, and loads the result into the live graph without touching anything the group has done.
 
-- **Live app:** https://gadaboo.ca (choose "Look around the demo" for a read-only tour)
+- **Live app:** https://gadaboo.ca (choose "Look around a sample trip first" for a read-only tour)
 - **Live Data page:** https://gadaboo.ca/data (sources, licences, counts, freshness, quality checks)
 - **Case study:** [docs/case-study.md](docs/case-study.md): architecture, metrics, costs, and what went wrong
 
 ## What it looks like
 
-Screenshots of the read-only public demo (https://gadaboo.ca, choose "Look around the demo").
+Screenshots of the read-only public demo (https://gadaboo.ca, choose "Look around a sample trip first").
 
 | | |
 |---|---|
@@ -41,7 +41,7 @@ Version one plans the Asia 2027 graduation trip: 11 stops, 40 nights, 5 to 6 tra
 
 > **The modelling decision in one line:** activities belong to places, not plans. A route is an ordered list of stops; each stop points at a shared city; activities hang off the city. Add "Liziba station" to Chongqing once and every route through Chongqing can plan it.
 
-**Live demo:** https://gadaboo.ca. Choose "Look around the demo" for a read-only tour of the real trip.
+**Live demo:** https://gadaboo.ca. Choose "Look around a sample trip first" for a read-only tour of the real trip.
 
 ## What it does
 
@@ -238,7 +238,7 @@ To use Neo4j instead: `docker compose --profile neo4j up -d neo4j`, set `DB_DIAL
 
 | Area | Command | What it covers |
 |---|---|---|
-| Rules and web | `pnpm test` | 365 tests. The rules (235): dates across month ends, China entries split by Hong Kong, an event on the arrival day, a 31-day entry flagged, reorders, policy end date, splits and settling up, reminders, ordering by travel time. Contracts (31). The web app (99): its pure modules, the offline store and outbox, and components in jsdom (the expense form, the reminders card, Suggest a better order) |
+| Rules and web | `pnpm test` | 542 tests. The rules (320): dates across month ends, China entries split by Hong Kong, an event on the arrival day, a 31-day entry flagged, reorders, policy end date, splits and settling up, reminders, ordering by travel time. Contracts (31). The web app (191): its pure modules, the offline store and outbox, and components in jsdom (the expense form, the reminders card, Suggest a better order, the sign-in gate) |
 | API | `pnpm test:integration` | 480 tests, most against a throwaway graph seeded with the real trip: roles and invites, reorder and 409s, add/edit/remove stops, duplicate, shared library, votes and comments, compare, pathfinding, export, the graph explorer, bookings, the inbox (with a fake reader), expenses, reminders (with a fake Telegram and mailer), rate limits, live updates over Redis, backup and restore, search and recommendations. Set `DB_DIALECT=neo4j` to run them on Neo4j |
 | UI | `pnpm test:e2e` | Playwright (about 110 tests): add a stop, reorder, duplicate a route, compare, plan an activity from the library, the graph explorer, booking links, the inbox, expenses and settling up, reminders, offline (a saved trip opening with no network needs the production build, as in CI), a nights change under 100 ms on 11 and 20 stops, phone-width layout |
 
