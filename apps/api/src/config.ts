@@ -1,3 +1,4 @@
+import { BOOKING_SITES } from "@gadaboo/rules";
 import { z } from "zod";
 
 const bool = z
@@ -239,6 +240,30 @@ const envSchema = z.object({
    * looked up on Wikidata (public, no key) and added to the trip's library. Defaults to on, or off when NODE_ENV=test.
    */
   IDEAS: optional(z.enum(["on", "off"])),
+
+  /**
+   * Affiliate parameters for booking links (Feature 3, step 1; docs/operations.md, "Affiliate links"): JSON mapping a
+   * site to the query parameters its programme gives, e.g. {"booking":{"aid":"123"},"tripcom":{"Allianceid":"1","SID":"2"}}.
+   * Sites: those in BOOKING_SITE (packages/rules/src/booking-links.ts). When set, booking links go through
+   * GET /go/:linkId, which counts the click and adds the parameters; unset, links go straight to the sites as before.
+   */
+  AFFILIATES_JSON: z.preprocess(
+    (v) => {
+      if (v === undefined || v === "") return undefined;
+      if (typeof v !== "string") return v;
+      try {
+        return JSON.parse(v);
+      } catch {
+        return v;
+      }
+    },
+    z
+      .record(
+        z.string().refine((site) => BOOKING_SITES.includes(site), { message: `Unknown site; one of ${BOOKING_SITES.join(", ")}` }),
+        z.record(z.string().min(1).max(64), z.string().min(1).max(200)),
+      )
+      .optional(),
+  ),
 
   /** Comma-separated origins allowed by CORS. */
   WEB_ORIGIN: z.string().default("http://localhost:3000"),

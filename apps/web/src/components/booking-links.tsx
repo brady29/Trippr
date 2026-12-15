@@ -1,6 +1,9 @@
 "use client";
 
-import type { BookingLink } from "@gadaboo/rules";
+import { goLinkId, type BookingLink } from "@gadaboo/rules";
+import { useParams } from "next/navigation";
+import { API_URL } from "@/lib/api";
+import { useAuth } from "@/lib/auth";
 
 function ExternalIcon() {
   return (
@@ -10,8 +13,18 @@ function ExternalIcon() {
   );
 }
 
+/**
+ * Where a link opens: the site itself, or, when affiliates are set up, the API's /go/ redirect, which counts the
+ * click (site, kind and trip only) and adds the site's affiliate parameters.
+ */
+export function bookingHref(link: BookingLink, affiliates: boolean, tripId?: string | null): string {
+  return affiliates ? `${API_URL}/go/${goLinkId({ provider: link.provider, url: link.url, tripId })}` : link.url;
+}
+
 /** "Book on Trip.com · Google Flights": search links filled in with the stop's cities, dates and group size. */
 export function BookingLinks({ links, label = "Book on", className = "" }: { links: BookingLink[]; label?: string; className?: string }) {
+  const affiliates = Boolean(useAuth().config?.affiliates);
+  const params = useParams<{ tripId?: string }>();
   if (!links.length) return null;
   const hints = links.map((l) => l.hint).filter(Boolean);
   return (
@@ -21,7 +34,7 @@ export function BookingLinks({ links, label = "Book on", className = "" }: { lin
         <span key={l.provider}>
           {i > 0 ? <span className="text-ink-faint"> · </span> : null}
           <a
-            href={l.url}
+            href={bookingHref(l, affiliates, params?.tripId)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-0.5 font-medium text-sky hover:underline"
@@ -33,6 +46,11 @@ export function BookingLinks({ links, label = "Book on", className = "" }: { lin
         </span>
       ))}
       {hints.length ? <span className="block text-ink-faint">{hints.join(" ")}</span> : null}
+      {affiliates ? (
+        <span className="block text-ink-faint" data-testid="commission-note">
+          We may earn a commission.
+        </span>
+      ) : null}
     </div>
   );
 }

@@ -75,3 +75,6 @@ GRAPH.CONSTRAINT CREATE UNIQUE NODE Todo PROPERTIES 1 id;
 
 // Swipe card media: photos and clips found for an activity, cached (JSON) so the lookups run rarely.
 GRAPH.CONSTRAINT CREATE UNIQUE NODE MediaCache PROPERTIES 1 id;
+
+// Booking link clicks (Feature 3): one counter per UTC day, site, kind and trip, nothing about who clicked.
+GRAPH.CONSTRAINT CREATE UNIQUE NODE BookingClick PROPERTIES 1 id;

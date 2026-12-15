@@ -70,3 +70,6 @@ CREATE CONSTRAINT todo_id IF NOT EXISTS FOR (n:Todo) REQUIRE n.id IS UNIQUE;
 
 // Swipe card media: photos and clips found for an activity, cached (JSON) so the lookups run rarely.
 CREATE CONSTRAINT media_cache_id IF NOT EXISTS FOR (n:MediaCache) REQUIRE n.id IS UNIQUE;
+
+// Booking link clicks (Feature 3): one counter per UTC day, site, kind and trip, nothing about who clicked.
+CREATE CONSTRAINT booking_click_id IF NOT EXISTS FOR (n:BookingClick) REQUIRE n.id IS UNIQUE;

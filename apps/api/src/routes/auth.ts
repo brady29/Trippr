@@ -19,6 +19,8 @@ export function authRoutes(app: FastifyInstance, ctx: AppContext) {
     devLogin: config.AUTH_DEV_LOGIN,
     demo: Boolean(config.DEMO_TRIP_ID),
     external: auth.externalEnabled,
+    /** Booking links go through /go/ and show "We may earn a commission". */
+    affiliates: Boolean(config.AFFILIATES_JSON && Object.keys(config.AFFILIATES_JSON).length),
   }));
 
   /** Local development and CI only: sign in with just a name. */
