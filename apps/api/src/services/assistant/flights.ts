@@ -82,10 +82,11 @@ export function parseFlightLabel(label: string): FoundFlight | null {
   if (!/^From\b/i.test(text) || !/\bflight\b/i.test(text)) return null;
   const price = /From ([\d,.]+) (?:Canadian dollars|CAD|C\$)\s*(round trip|one way)?/i.exec(text) ?? /From C?\$([\d,.]+)\s*(round trip|one way)?/i.exec(text);
   const stopsMatch = /\b(Nonstop|(\d+) stops?) flight\b/i.exec(text);
-  const airlines = /flight with ([^.]+?)\./i.exec(text);
+  // Sentences end at a full stop before the label's next part, so names like "St. John's" stay whole.
+  const airlines = /flight with (.+?)\.(?= Leaves\b| Operated\b| Total duration\b|\s*$)/i.exec(text);
   const leaves = /Leaves (.+?) and arrives/i.exec(text);
-  const arrives = /arrives (?:at )?(.+?)\./i.exec(text);
-  const duration = /Total duration ([^.]+)\./i.exec(text);
+  const arrives = /arrives (?:at )?(.+?)\.(?= Total duration\b| Layover\b| Select flight\b|\s*$)/i.exec(text);
+  const duration = /Total duration ([^.]+)/i.exec(text);
   return {
     priceCad: price ? Math.round(Number(price[1]!.replace(/,/g, ""))) : null,
     priceFor: price?.[2]?.toLowerCase() ?? null,
@@ -132,33 +133,64 @@ interface BrowserOptions {
   pageUrl?: (query: FlightQuery) => string;
 }
 
-/** Reads Google Flights in a headless Chromium, one page per search. */
+/** The labels Google Flights puts on its results, read in the page. */
+const RESULT_LABELS = '[aria-label^="From "]';
+/** A result label is a priced flight, not some other "From …" control such as the origin field. */
+const isFlightLabelSource = String.raw`(label) => Boolean(label && /^From\b/i.test(label) && /\bflight\b/i.test(label))`;
+const isFlightLabel = (label: string | null) => Boolean(label && /^From\b/i.test(label) && /\bflight\b/i.test(label));
+
+/**
+ * Reads Google Flights in a headless Chromium, one page per search. The
+ * whole search, browser start included, has `timeoutMs`; stopping the answer
+ * stops it at any point.
+ */
 export function browserFlightSearcher(options: BrowserOptions): FlightSearcher {
   return {
     async search(query, signal) {
       const url = googleFlightsUrl(query);
       const fallback = (note: string): FlightSearchResult => ({ url, mode: "link", flights: [], note });
+      // One deadline for the whole search, also tripped when the member stops the answer.
+      const stop = new AbortController();
+      const timer = setTimeout(() => stop.abort(new Error(`Google Flights took longer than ${options.timeoutMs} ms`)), options.timeoutMs);
+      const onStop = () => stop.abort(signal?.reason);
+      if (signal?.aborted) onStop();
+      else signal?.addEventListener("abort", onStop, { once: true });
       let browser: { close(): Promise<void> } | null = null;
+      stop.signal.addEventListener("abort", () => void browser?.close().catch(() => {}), { once: true });
+      const check = () => {
+        if (stop.signal.aborted) throw stop.signal.reason instanceof Error ? stop.signal.reason : new Error("Stopped");
+      };
       try {
+        check();
         const { chromium } = await import("playwright-core");
-        const launched = await chromium.launch({ executablePath: options.executablePath, headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+        const launched = await chromium.launch({
+          executablePath: options.executablePath,
+          headless: true,
+          timeout: options.timeoutMs,
+          args: ["--no-sandbox", "--disable-dev-shm-usage"],
+        });
         browser = launched;
-        signal?.addEventListener("abort", () => void launched.close().catch(() => {}), { once: true });
+        // Stopped or out of time while the browser started: its close was a no-op then, so stop here.
+        check();
         const page = await launched.newPage({ locale: "en-CA" });
         page.setDefaultTimeout(options.timeoutMs);
         await page.goto(options.pageUrl?.(query) ?? url, { waitUntil: "domcontentloaded" });
+        check();
         // Google's cookie consent page, in regions that show one.
         if (page.url().includes("consent.")) {
           const button = page.getByRole("button", { name: /reject all|accept all/i }).first();
           if (await button.count()) {
             await button.click();
-            await page.waitForURL(/travel\/flights/, { timeout: options.timeoutMs });
+            await page.waitForURL(/travel\/flights/);
           }
         }
-        // Results load after the page: wait for a priced result label, as the skill waits for its snapshot.
-        await page.waitForSelector('[aria-label^="From "]', { state: "attached", timeout: options.timeoutMs });
-        const labels = await page.$$eval('[aria-label^="From "]', (els) => els.map((el) => el.getAttribute("aria-label") ?? ""));
-        const flights = flightsFromLabels(labels);
+        // Results load after the page: wait for a priced flight label, as the skill waits for its snapshot.
+        // (A string, as it runs in the page: the API is not compiled with the browser's types.)
+        await page.waitForFunction(
+          `[...document.querySelectorAll(${JSON.stringify(RESULT_LABELS)})].some((el) => (${isFlightLabelSource})(el.getAttribute("aria-label")))`,
+        );
+        const labels = await page.$$eval(RESULT_LABELS, (els) => els.map((el) => el.getAttribute("aria-label") ?? ""));
+        const flights = flightsFromLabels(labels.filter(isFlightLabel));
         if (!flights.length) return fallback(`Google Flights showed no fares that could be read. ${LINK_NOTE}`);
         return {
           url,
@@ -168,9 +200,12 @@ export function browserFlightSearcher(options: BrowserOptions): FlightSearcher {
         };
       } catch (err) {
         if (signal?.aborted) throw err;
-        options.log?.(err);
+        // Past the deadline, the step that failed only saw the browser close: log why it closed.
+        options.log?.(stop.signal.aborted ? stop.signal.reason : err);
         return fallback(`Google Flights couldn't be read just now. ${LINK_NOTE}`);
       } finally {
+        clearTimeout(timer);
+        signal?.removeEventListener("abort", onStop);
         await browser?.close().catch(() => {});
       }
     },

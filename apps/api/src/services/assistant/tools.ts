@@ -43,6 +43,9 @@ function pickRoute(ctx: ToolContext, wanted: string | undefined): string {
   return id;
 }
 
+/** Codes in capitals ("YYZ"); city names as the model wrote them ("Toronto"). */
+const placeLabel = (place: string) => (/^[A-Za-z]{3}$/.test(place) ? place.toUpperCase() : place);
+
 const round5 = (n: number | null | undefined) => (n == null ? null : Math.round(n * 1e5) / 1e5);
 
 export const TOOLS = [
@@ -195,7 +198,7 @@ export const TOOLS = [
       cabin: z.enum(["economy", "premium economy", "business", "first"]).optional(),
       nonstop: z.boolean().optional(),
     }),
-    label: (input) => `Searching Google Flights ${input.from.toUpperCase()} → ${input.to.toUpperCase()}…`,
+    label: (input) => `Searching Google Flights ${placeLabel(input.from)} → ${placeLabel(input.to)}…`,
     async run(input, ctx) {
       if (input.returnDate && input.returnDate < input.departDate) throw new ToolError("returnDate is before departDate.");
       return ctx.flights.search(input, ctx.signal);

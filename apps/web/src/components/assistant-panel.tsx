@@ -224,7 +224,11 @@ function ProposalCard({ proposal, tripId, onNavigate, split }: { proposal: Assis
     try {
       const res = await api<AssistantProposalResult>(`/trips/${tripId}/assistant/proposals/${encodeURIComponent(proposal.id)}/${action}`, { method: "POST" });
       store(res.proposal);
-      if (action === "apply" && res.proposal.status === "applied") invalidateAfter(qc, tripId, res.proposal);
+      if (action === "apply" && res.proposal.status === "applied") {
+        invalidateAfter(qc, tripId, res.proposal);
+        // Other suggestions from the same answer now show the plan as it is after this one.
+        void qc.invalidateQueries({ queryKey: threadKey(tripId) });
+      }
     } catch (e) {
       const stale = (e instanceof ApiError && e.code === "version_conflict" ? (e.details as { proposal?: AssistantProposal } | undefined)?.proposal : undefined) ?? null;
       if (stale) store(stale);
@@ -401,6 +405,21 @@ interface Pending {
   tools: string[];
 }
 
+/** Wide enough for the expand button (Tailwind's sm) and for Before and After side by side. */
+const WIDE = "(min-width: 640px)";
+
+function useWide() {
+  const [wide, setWide] = useState(() => window.matchMedia(WIDE).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(WIDE);
+    const sync = () => setWide(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+  return wide;
+}
+
 export default function AssistantPanel({ tripId, onClose }: { tripId: string; onClose: () => void }) {
   const ready = useAuth().status === "signedIn";
   const qc = useQueryClient();
@@ -421,6 +440,9 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
       return false;
     }
   });
+  // On a narrow window the panel is the whole screen anyway and has no expand button: keep the stacked view there.
+  const wide = useWide();
+  const split = expanded && wide;
   const toggleExpanded = () =>
     setExpanded((was) => {
       try {
@@ -595,7 +617,7 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
                   </div>
                 </div>
               ) : null}
-              <Conversation turns={turns} tripId={tripId} onNavigate={onClose} canPropose={Boolean(data?.canPropose)} split={expanded} />
+              <Conversation turns={turns} tripId={tripId} onNavigate={onClose} canPropose={Boolean(data?.canPropose)} split={split} />
               {pending ? (
                 <>
                   <Question text={pending.question} />

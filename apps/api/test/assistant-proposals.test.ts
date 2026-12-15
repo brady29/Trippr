@@ -1,4 +1,5 @@
 import type { AssistantProposal, AssistantProposalResult, AssistantThread, AssistantTurn, LibraryActivity, RouteView } from "@trippr/contracts";
+import { shortDate } from "@trippr/rules";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { createScriptedModel, type ScriptStep } from "../src/services/assistant/fake";
 import type { ModelRequest } from "../src/services/assistant/model";
@@ -215,6 +216,14 @@ describe("assistant suggested changes", () => {
     expect(view.stops).toHaveLength(stops + 1);
     expect(view.stops[tokyo.order + 1]!.city.code).toBe("OSA");
     expect(view.stops[tokyo.order + 1]!.nights).toBe(2);
+    // The Xi'an card's before/after now starts from the route with Osaka in it.
+    expect(nights!.diff!.rows.some((r) => r.before?.startsWith("Osaka"))).toBe(false);
+    const afterStop = (await owner.api.get<AssistantThread>(`/trips/${TRIP}/assistant`)).body.turns.at(-1)!.proposals!.find((p) => p.id === nights!.id)!;
+    const xianNow = stopIn(view, "SIA");
+    const xianRow = afterStop.diff!.rows.find((r) => r.before?.startsWith("Xi'an"))!;
+    expect(xianRow.before).toContain(`${xianNow.nights} nights`);
+    expect(xianRow.before).toContain(shortDate(xianNow.arrive));
+    expect(afterStop.diff).not.toEqual(nights!.diff);
 
     // The route moved on, but only by this member's own applied suggestion: the rest still apply.
     const leg = await apply(owner.api, addLeg!.id);

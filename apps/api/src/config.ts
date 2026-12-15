@@ -97,8 +97,8 @@ const envSchema = z.object({
    * search_flights tool returns the Google Flights link without reading fares.
    */
   FLIGHT_SEARCH_BROWSER: optional(z.string()),
-  /** How long one Google Flights page may take to show fares, in milliseconds. */
-  FLIGHT_SEARCH_TIMEOUT_MS: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(2_000).default(20_000)),
+  /** How long one Google Flights search may take in all, browser start included, in milliseconds. */
+  FLIGHT_SEARCH_TIMEOUT_MS: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(2_000).default(30_000)),
 
   /**
    * Trip setup planner, which reads the new-trip quiz and drafts the route, stays, ideas and flight estimates.

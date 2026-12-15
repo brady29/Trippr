@@ -2,7 +2,7 @@ import type { Hub, RouteView } from "@trippr/contracts";
 import { describe, expect, it } from "vitest";
 import { diffFor, trimRows, type DiffFacts } from "../src/services/assistant/diff";
 import { createFlightSearcher, flightQueryText, flightsFromLabels, googleFlightsUrl, linkOnlyFlightSearcher, oneAtATime, parseFlightLabel, type FlightSearchResult } from "../src/services/assistant/flights";
-import { toolDefinitions } from "../src/services/assistant/tools";
+import { prepareTool, toolDefinitions, type ToolContext } from "../src/services/assistant/tools";
 
 // The Trippr agent's pure parts: before/after views and the Google Flights search.
 // No database, so this file also runs without Docker
@@ -177,6 +177,13 @@ describe("Google Flights search", () => {
     expect(parseFlightLabel("From 410 Canadian dollars one way. Nonstop flight with WestJet.")).toMatchObject({ priceCad: 410, priceFor: "one way", stops: 0, airlines: "WestJet" });
   });
 
+  it("keeps names with a full stop in them whole", () => {
+    const flight = parseFlightLabel(
+      "From 610 Canadian dollars one way. Nonstop flight with Air Canada. Leaves Toronto Pearson International Airport at 8:00 AM on Friday, May 7 and arrives at St. John's International Airport at 11:30 AM on Friday, May 7. Total duration 2 hr 30 min. Select flight",
+    );
+    expect(flight).toMatchObject({ airlines: "Air Canada", arrives: "St. John's International Airport at 11:30 AM on Friday, May 7", duration: "2 hr 30 min" });
+  });
+
   it("skips labels that aren't flights and repeats, and keeps at most 8", () => {
     const labels = ["From Toronto", label, label, ...Array.from({ length: 12 }, (_x, i) => `From ${500 + i} Canadian dollars one way. Nonstop flight with WestJet.`)];
     const flights = flightsFromLabels(labels);
@@ -218,7 +225,10 @@ describe("Google Flights search", () => {
     expect((await third).mode).toBe("browser");
   });
 
-  it("is one of the agent's tools", () => {
+  it("is one of the agent's tools, labelled with codes in capitals and city names as written", () => {
     expect(toolDefinitions().map((t) => t.name)).toContain("search_flights");
+    const ctx = {} as ToolContext;
+    expect(prepareTool("search_flights", { from: "yyz", to: "nrt", departDate: "2027-05-08" }, ctx).label).toBe("Searching Google Flights YYZ → NRT…");
+    expect(prepareTool("search_flights", { from: "Toronto", to: "Tokyo", departDate: "2027-05-08" }, ctx).label).toBe("Searching Google Flights Toronto → Tokyo…");
   });
 });
