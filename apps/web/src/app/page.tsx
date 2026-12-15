@@ -222,7 +222,7 @@ function Trips() {
           <div className="rounded-2xl border border-mark/60 bg-mark/10 px-4 py-3 text-sm" data-testid="demo-banner">
             <p className="font-semibold">You&apos;re looking around the demo</p>
             <p className="mt-0.5 text-ink-soft">
-              This sample trip is read-only, so open it, swipe through the ideas and look around. When you&apos;re ready to plan your own, sign out from
+              This sample trip is read-only, so open it, vote on the ideas and look around. When you&apos;re ready to plan your own, sign out from
               the menu at the bottom left and sign in.{" "}
               <Link href="/guide" className="font-medium text-accent-text underline-offset-2 hover:underline">
                 How Gadaboo works

@@ -51,7 +51,7 @@ const SECTIONS: Section[] = [
         <ul className="list-disc space-y-1 pl-5">
           <li>a route with nights in each city, fitted to your dates, with every must-do on its day;</li>
           <li>neighbourhoods to stay in, chosen for what you&apos;re into;</li>
-          <li>ideas in each city for the group to swipe on;</li>
+          <li>ideas in each city for the group to vote on;</li>
           <li>flight estimates there, between cities and home, in your cabin;</li>
           <li>a budget check, and tips when something doesn&apos;t fit.</li>
         </ul>
@@ -100,7 +100,7 @@ const SECTIONS: Section[] = [
     body: (
       <>
         <p>
-          <K>Gadaboo Taste</K> is a deck of ideas: swipe right for yes, left for no, or press <K>Must do</K>. Votes and short comments work everywhere an idea
+          <K>Gadaboo Taste</K> is a feed of ideas from the whole trip (pick a city at the top to see only its ideas): scroll through them and vote each one up or down with the arrows on the left, or press the star for <K>Must do</K>. Votes and short comments work everywhere an idea
           appears. <K>Explore</K> → <K>Activities</K> lists every idea with filters (<K>On the route</K> keeps it to the cities you&apos;re going to); tick
           one to plan it on a stop.
         </p>

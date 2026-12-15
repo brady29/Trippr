@@ -20,7 +20,7 @@ With **Let Gadaboo set it up** ticked, the planner reads your answers and, in ab
 
 - a route with nights in each city, fitted to your dates, with every must-do on its day;
 - neighbourhoods to stay in, chosen for what you're into;
-- ideas in each city for the group to swipe on;
+- ideas in each city for the group to vote on;
 - flight estimates there, between cities and home, in your cabin;
 - a budget check, and tips when something doesn't fit.
 
@@ -40,7 +40,7 @@ Want to try another version? **New route** on the trip home, or duplicate one, t
 
 ## 5. Decide what to do together
 
-**Gadaboo Taste** is a deck of ideas: swipe right for yes, left for no, or press **Must do**. Votes and short comments work everywhere an idea appears. **Explore → Activities** lists every idea with filters; tick one to plan it on a stop.
+**Gadaboo Taste** is a feed of ideas from the whole trip (pick a city at the top to see only its ideas): scroll through them and vote each one up or down with the arrows on the left, or press the star for **Must do**. Votes and short comments work everywhere an idea appears. **Explore → Activities** lists every idea with filters; tick one to plan it on a stop.
 
 Seen something on TikTok or Instagram? Share it to the trip's **Inbox** (forward an email, upload a photo, or add the Telegram bot to the group chat) and it becomes an idea in the right city.
 

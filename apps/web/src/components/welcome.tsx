@@ -181,8 +181,8 @@ export function stampSpots(n: number): Spot[] {
 /** What Gadaboo does, told two legs at a time while the route draws behind it. */
 const FEATURES = [
   {
-    title: "Swipe on ideas",
-    body: "Gadaboo gathers photos and clips of every place. Everyone swipes, and Gadaboo takes your taste into account, so the places the whole group loves rise to the top.",
+    title: "Vote on ideas",
+    body: "Gadaboo gathers photos and clips of every place. Everyone votes them up or down, and Gadaboo takes your taste into account, so the places the whole group loves rise to the top.",
   },
   {
     title: "Every route on one map",
@@ -452,7 +452,7 @@ export function Welcome({ children }: { children: ReactNode }) {
                 .
               </h1>
               <p className="max-w-md text-[15px] leading-relaxed text-[#d3d8e6] [text-shadow:0_1px_12px_rgb(21_29_54)]">
-                Tell Gadaboo where the group wants to go and when, and it drafts a route for everyone. Gadaboo takes your taste into account: everyone swipes on ideas, and it keeps an eye on visa days, fixed-date events, bookings and the budget.
+                Tell Gadaboo where the group wants to go and when, and it drafts a route for everyone. Gadaboo takes your taste into account: everyone votes on ideas, and it keeps an eye on visa days, fixed-date events, bookings and the budget.
               </p>
               {/* The sign-in card straight after the pitch, at every width, so signing in is on the first screen. */}
               <div id="sign-in" className="max-w-md scroll-mt-6" data-testid="welcome-sign-in">
