@@ -37,6 +37,8 @@
   --color-accent-text: #c4104f;
   /* Signal yellow, deepened by day so lines and bars drawn in it hold 3:1 on the pale card and paper. */
   --color-mark: #8f7a00;
+  /* Signal yellow at full strength in both themes, for surfaces that are always dark (swipe cards, the board). */
+  --color-mark-glow: #f5ec3a;
   --color-stamp: #c4104f;
   --color-rail: #066b40;
   --color-sky: #005f99;
@@ -804,7 +806,7 @@ main[tabindex="-1"]:focus {
 .bg-board :focus-visible,
 .bg-board-2 :focus-visible,
 .bg-black :focus-visible {
-  outline-color: var(--color-mark);
+  outline-color: var(--color-mark-glow);
 }
 
 @media (prefers-reduced-motion: reduce) {
