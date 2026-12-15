@@ -56,7 +56,7 @@ export function StayLegend({ heat, enabled }: { heat: ReturnType<typeof useStayH
         </ul>
       ) : data ? (
         <p className="mt-1 text-ink-soft" data-testid="stay-legend-empty">
-          No stay prices in this view. Inside Airbnb publishes data for only a few cities, so most of the map has none. Zoom to a covered city.
+          No stay prices in this view. Inside Airbnb publishes data for only a few cities, so most of the map has none. Zoom in on a city it covers.
         </p>
       ) : null}
       {data?.truncated ? (
@@ -65,7 +65,7 @@ export function StayLegend({ heat, enabled }: { heat: ReturnType<typeof useStayH
         </p>
       ) : null}
       <p className="mt-1 text-ink-faint">
-        Hexagons are about 1 km across and need 3 or more listings. Asking prices in CAD, not quotes; colours compare areas within a city, not between cities.
+        Hexagons are about 1 km across and need 3 or more listings. Asking prices in CAD, not quotes: check the real price when you book. Colours compare areas within a city, not between cities.
       </p>
       {data?.attribution ? (
         <p className="mt-0.5 text-ink-faint" data-testid="stay-legend-attribution">
@@ -85,7 +85,7 @@ export function StayCellCard({ cell, cityName, onClose }: { cell: StayFeaturePro
         <div className="min-w-0 flex-1">
           <h2 className="font-semibold leading-snug">Stay prices{cityName ? ` · ${cityName}` : ""}</h2>
           <p className="text-ink-soft">{describeCell({ price: cell.price, pp: cell.pp, listings: cell.listings })}.</p>
-          <p className="mt-1 text-xs text-ink-faint">One hexagon of about 1 km across. Individual listings are never shown.</p>
+          <p className="mt-1 text-xs text-ink-faint">One hexagon about 1 km across. I never show individual listings.</p>
         </div>
         <Button size="sm" variant="ghost" onClick={onClose} aria-label="Close stay prices details">
           Close

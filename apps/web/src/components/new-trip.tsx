@@ -52,9 +52,9 @@ const COMFORT: { key: StyleKey; label: string }[] = [
 ];
 
 const BUDGET_MODES: { mode: BudgetMode; title: string; detail: string }[] = [
-  { mode: "set", title: "We have a number", detail: "Trippr checks the plan against it" },
-  { mode: "flexible", title: "Flexible", detail: "Plan to the comfort levels; we'll see what it costs" },
-  { mode: "unknown", title: "Not sure yet", detail: "Trippr shows what a trip like this usually costs" },
+  { mode: "set", title: "We have a number", detail: "I'll check the plan against it" },
+  { mode: "flexible", title: "Flexible", detail: "I'll plan to your comfort levels and show you what it costs" },
+  { mode: "unknown", title: "Not sure yet", detail: "I'll show you what a trip like this usually costs" },
 ];
 
 /** Budget slider steps: per person, or for the whole group. */
@@ -218,7 +218,7 @@ function PlaceSearch({ onPick, taken }: { onPick: (p: Place) => void; taken: (p:
                   <>
                     <span className="w-10 font-mono text-xs font-semibold">{p.country.iso}</span>
                     <span className="flex-1">{p.country.name}</span>
-                    <span className="text-xs text-ink-faint">Country · Trippr picks the cities</span>
+                    <span className="text-xs text-ink-faint">Country · I&apos;ll pick the cities</span>
                   </>
                 )}
               </button>
@@ -413,13 +413,13 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
                   </span>
                 ) : null}
                 {nights
-                  ? `Up to ${nights} nights. Trippr plans to fit, and routes that run past ${shortDate(latestReturn)} get a check with ways to fix it.`
+                  ? `Up to ${nights} nights. I'll plan to fit, and if a route runs past ${shortDate(latestReturn)}, I'll flag it with ways to fix it.`
                   : latestReturn && startDate && latestReturn <= startDate
                     ? "Home by has to be after the start."
-                    : "Set a home-by date if the trip has to end by a certain day; otherwise Trippr suggests a length."}
+                    : "If you need to be home by a certain day, set it here. Otherwise I'll suggest a length."}
               </p>
             </fieldset>
-            <CityField id="trip-home" label="Flying from (optional)" value={home} onChange={setHome} placeholder="Toronto" hint="Used for flight estimates there and back." />
+            <CityField id="trip-home" label="Flying from (optional)" value={home} onChange={setHome} placeholder="Toronto" hint="I'll use this to estimate flights there and back." />
           </>
         ) : null}
 
@@ -442,7 +442,7 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
                   })}
                 </ul>
               ) : (
-                <p className="text-xs text-ink-faint">Name a few cities, or just a country and let Trippr choose. You can leave this empty and add stops yourself later.</p>
+                <p className="text-xs text-ink-faint">Name a few cities, or just a country and I&apos;ll choose the cities. You can also leave this empty and add stops yourself later.</p>
               )}
             </div>
 
@@ -503,7 +503,7 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
                 </Button>
               ) : (
                 <>
-                  <p className="text-xs text-ink-faint">Things on a fixed date you&apos;re building the trip around: a festival, a match, a wedding. The route puts you in each city for them.</p>
+                  <p className="text-xs text-ink-faint">Anything on a fixed date you&apos;re building the trip around, like a festival, a match or a wedding. I&apos;ll plan the route so you&apos;re in the right city for each one.</p>
                   <ul className="space-y-2" data-testid="must-dos">
                     {mustDos.map((m, i) => (
                       <li key={m.key} className="grid gap-2 rounded-xl bg-paper p-2.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_8.5rem_8.5rem_auto] sm:items-end">
@@ -613,7 +613,7 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
 
         {step === 3 ? (
           <>
-            <p className="text-sm text-ink-soft">How comfortable should it be? These set the cost estimate and what Trippr suggests; anyone can change them later on the route.</p>
+            <p className="text-sm text-ink-soft">How comfortable do you want the trip to be? I use these for the cost estimate and for what I suggest. Anyone can change them later on the route.</p>
             <div className="space-y-4">{COMFORT.map(({ key, label }) => sliderFor(key, label))}</div>
             <div className="rounded-xl bg-paper px-3 py-2.5 text-sm" data-testid="quiz-daily">
               {dayTotal ? (
@@ -660,7 +660,7 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
             {groundPerPerson ? (
               <p className="text-xs text-ink-soft">
                 Rough guide: about {cad(Math.round(groundPerPerson / 50) * 50)} per person for {guessNights} nights on the ground, before flights.
-                {perPersonBudget && perPersonBudget < groundPerPerson ? " That's more than the budget, so Trippr will look for cheaper choices." : ""}
+                {perPersonBudget && perPersonBudget < groundPerPerson ? " That's over your budget, so I'll look for cheaper options." : ""}
               </p>
             ) : null}
             <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-line p-3">
@@ -668,7 +668,7 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
               <span>
                 <span className="block text-sm font-semibold">Let Trippr set it up</span>
                 <span className="block text-xs text-ink-soft">
-                  Trippr&apos;s planner drafts a route with nights in each city, picks neighbourhoods to stay in, adds ideas to swipe on, and estimates flights and the budget. It takes about a minute, and everything stays editable.
+                  I&apos;ll draft a route with nights in each city, pick neighbourhoods to stay in, add ideas to swipe on, and estimate flights and the budget. It takes about a minute, and you can change all of it afterwards.
                 </span>
               </span>
             </label>

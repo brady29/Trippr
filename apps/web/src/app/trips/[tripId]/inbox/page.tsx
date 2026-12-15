@@ -82,7 +82,7 @@ function LookupState({ item, tripId }: { item: InboxItem; tripId: string }) {
     mutationFn: () => api<InboxItem>(`/inbox/${item.id}/lookup`, { method: "POST" }),
     onSuccess: (updated) => {
       refresh();
-      toast(updated.lookup === "done" ? "Found it" : "Still couldn't find the place", updated.lookup === "done" ? "ok" : "error");
+      toast(updated.lookup === "done" ? "Found it" : "I still couldn't find the place", updated.lookup === "done" ? "ok" : "error");
     },
     onError: (e) => toast(e instanceof Error ? e.message : "That didn't work", "error"),
   });
@@ -90,7 +90,7 @@ function LookupState({ item, tripId }: { item: InboxItem; tripId: string }) {
   if (item.lookup !== "failed" || item.status === "dismissed") return null;
   return (
     <p className="flex flex-wrap items-center gap-2 text-xs text-ink-soft" data-testid="inbox-lookup-failed">
-      <span>Couldn&apos;t find the place.</span>
+      <span>I couldn&apos;t find the place.</span>
       <button onClick={() => retry.mutate()} className="font-medium text-sky hover:underline">
         Try again
       </button>
@@ -238,9 +238,9 @@ function PasteBox({ tripId, linksOnly }: { tripId: string; linksOnly: boolean })
       setText("");
       refresh();
       const added = items.filter((i) => i.status === "applied").length;
-      toast(added ? `Added ${added} thing${added === 1 ? "" : "s"} to the trip` : "Read it. Check the inbox below.", "ok");
+      toast(added ? `Added ${added} thing${added === 1 ? "" : "s"} to the trip` : "I've read it. Have a look in the inbox below.", "ok");
     },
-    onError: (e) => toast(e instanceof Error ? e.message : "Couldn't read that", "error"),
+    onError: (e) => toast(e instanceof Error ? e.message : "I couldn't read that", "error"),
   });
   return (
     <form
@@ -271,7 +271,7 @@ function PasteBox({ tripId, linksOnly }: { tripId: string; linksOnly: boolean })
           {paste.isPending ? "Reading…" : "Read it"}
         </Button>
         <span className="text-xs text-ink-faint">
-          {linksOnly ? "Each link becomes an idea in its city's activities." : "Tickets and hotels go on the matching stop; ideas go into that city's activities."}
+          {linksOnly ? "I'll turn each link into an idea in its city's activities." : "I'll put tickets and hotels on the matching stop, and ideas in that city's activities."}
         </span>
       </div>
     </form>
@@ -314,8 +314,8 @@ function TelegramPanel({ tripId }: { tripId: string }) {
       {q.isPending ? <Spinner /> : null}
       {t && !t.enabled ? (
         <p className="text-sm text-ink-soft" data-testid="telegram-off">
-          Not available yet: Trippr&apos;s Telegram bot isn&apos;t connected. Once it is, you add it to your group chat and share reels and links there; they
-          land here.
+          Not available yet: Trippr&apos;s Telegram bot isn&apos;t connected. Once it is, you can add it to your group chat and share reels and links there,
+          and they&apos;ll land here.
         </p>
       ) : null}
       {t?.enabled ? (
@@ -393,8 +393,8 @@ function AddressPanel({ tripId, data, isOwner }: { tripId: string; data: InboxRe
             </Button>
           </div>
           <p className="text-sm text-ink-soft">
-            Forward booking confirmations, or send links to TikToks, Reels and YouTube videos. Mail from the email address on your Trippr account is added
-            straight away; anything else waits below for an editor.
+            Forward your booking confirmations here, or send links to TikToks, Reels and YouTube videos. I add mail from the email address on your Trippr
+            account straight away; anything else waits below for an editor to check.
           </p>
           {isOwner ? (
             <button
@@ -420,7 +420,7 @@ function AddressPanel({ tripId, data, isOwner }: { tripId: string; data: InboxRe
           ? data.lookup
             ? "Gemini reads each message for tickets, hotels and places to go, then looks up each place's website, tickets, Google Maps page and pin."
             : "Gemini reads each message for tickets, hotels and places to go."
-          : "Links are turned into activity ideas. Reading tickets and hotels out of confirmation emails isn't available yet."}
+          : "I turn links into activity ideas. I can't read tickets and hotels out of confirmation emails yet."}
       </p>
     </div>
   );
@@ -522,7 +522,7 @@ function Inbox({ tripId }: { tripId: string }) {
               <BoardStat label="Added" value={added} />
               <BoardStat
                 label="Reads"
-                hint="What Trippr can pick out of a forwarded or pasted message"
+                hint="What I can pick out of a forwarded or pasted message"
                 value={q.data.reader === "gemini" ? "Tickets, hotels, links" : "Links only"}
               />
             </>

@@ -133,10 +133,10 @@ function OfflineArt() {
 }
 
 const FEATURES = [
-  { title: "Swipe on ideas", body: "Photos and clips of every place. Everyone swipes, and the favourites rise to the top.", art: <SwipeArt /> },
-  { title: "Every route on one map", body: "Draft a few routes, compare them side by side, and see visa days and fixed dates checked.", art: <RouteArt /> },
-  { title: "Split the costs", body: "Bookings, budgets and who owes whom, in any currency.", art: <MoneyArt /> },
-  { title: "Works with no signal", body: "Today's plan, tickets and hotels stay on the phone for the train.", art: <OfflineArt /> },
+  { title: "Swipe on ideas", body: "I gather photos and clips of each place. Everyone swipes, and the group's favourites rise to the top.", art: <SwipeArt /> },
+  { title: "Every route on one map", body: "Draft a few routes and compare them side by side. I check each one for visa days and fixed dates.", art: <RouteArt /> },
+  { title: "Split the costs", body: "Keep track of bookings, the budget and who owes whom, in any currency.", art: <MoneyArt /> },
+  { title: "Works with no signal", body: "Today's plan, your tickets and your hotels stay on your phone for when the train loses signal.", art: <OfflineArt /> },
 ];
 
 /**
@@ -173,7 +173,7 @@ export function Welcome({ children }: { children: ReactNode }) {
               Plan the big trip <span className="text-[#f2c94c]">together</span>.
             </p>
             <p className="max-w-md text-sm leading-relaxed text-amber-soft/80">
-              One shared plan for the whole group: routes you can compare, ideas everyone swipes on, bookings, budgets, and checks for visa days and fixed-date events.
+              Tell me where you want to go and when, and I&apos;ll draft a route for the whole group. Everyone swipes on ideas and compares routes while I keep an eye on visa days, fixed-date events, bookings and the budget.
             </p>
             {narrow ? (
               <div className="max-w-md" data-testid="welcome-sign-in">

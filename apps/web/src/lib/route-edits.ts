@@ -48,7 +48,7 @@ export interface ChangeBarState {
 
 /** What the change bar says: waiting for the connection wins over the last change's message. */
 export function changeBar(input: { paused: boolean; notice: string | null; undoable: number }): ChangeBarState | null {
-  if (input.paused) return { message: "Saving when you're back online. Keep planning; changes wait their turn.", canUndo: false };
+  if (input.paused) return { message: "You're offline. I'll save your changes, in order, when you're back online. Keep planning.", canUndo: false };
   if (input.notice) return { message: input.notice, canUndo: input.undoable > 0 };
   return null;
 }

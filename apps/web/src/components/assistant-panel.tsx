@@ -82,7 +82,7 @@ async function streamAnswer(tripId: string, message: string, signal: AbortSignal
     });
   } catch (e) {
     if (signal.aborted) throw e;
-    throw new ApiError(0, "network", "Can't reach the Trippr API. Check your connection.");
+    throw new ApiError(0, "network", "I can't reach the server. Check your connection and try again.");
   }
   if (!res.ok || !res.body) {
     let body: ApiErrorBody | undefined;
@@ -570,10 +570,10 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
             </div>
           </div>
           <p className="mt-1.5 text-xs text-amber-soft/70">
-            Reads the trip plan, searches the web and Google Flights.{" "}
+            I answer from your trip plan, and search the web and Google Flights when the plan doesn&apos;t say.{" "}
             {data?.canPropose
-              ? "It suggests changes with a before and after view, and changes nothing until you approve."
-              : "It can read the plan but not change it."}
+              ? "I can suggest changes with a before and after view, but I change nothing until you approve."
+              : "I can read the plan but not change it."}
           </p>
         </div>
 
@@ -585,7 +585,7 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
           {data?.reason === "demo" ? (
             <>
               <div className="rounded-xl border border-line bg-card px-3.5 py-3 text-sm" data-testid="assistant-off">
-                Asking is off for the demo account, so public visitors don&apos;t run up a bill. Here&apos;s a recorded example of what it does.
+                I&apos;m switched off for the demo account, so public visitors don&apos;t run up a bill. Here&apos;s a recorded example of how I help.
               </div>
               <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-faint">Example conversation</div>
               <Conversation turns={DEMO_TURNS} tripId={tripId} onNavigate={onClose} />
@@ -594,7 +594,7 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
 
           {data?.reason === "off" ? (
             <div className="rounded-xl border border-line bg-card px-3.5 py-3 text-sm" data-testid="assistant-off">
-              The Trippr agent isn&apos;t switched on here. Everything else works as usual.
+              I&apos;m not switched on here, but everything else in Trippr works as usual.
             </div>
           ) : null}
 
@@ -602,7 +602,7 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
             <>
               {turns.length === 0 && !pending ? (
                 <div className="space-y-2">
-                  <p className="text-sm text-ink-soft">Try one of these, or ask your own question.</p>
+                  <p className="text-sm text-ink-soft">Ask me anything about this trip, or start with one of these.</p>
                   <div className="flex flex-col items-start gap-1.5">
                     {ASSISTANT_SUGGESTIONS.map((s) => (
                       <button
@@ -626,7 +626,7 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
                     {pending.text ? (
                       <div className="whitespace-pre-wrap leading-relaxed">{pending.text}</div>
                     ) : (
-                      <Spinner label={pending.tools.length ? "Thinking it through" : "Reading the trip"} />
+                      <Spinner label={pending.tools.length ? "Thinking it through" : "Reading your trip"} />
                     )}
                   </div>
                 </>
@@ -663,7 +663,7 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
                 }}
                 rows={2}
                 maxLength={ASSISTANT_MAX_MESSAGE}
-                placeholder={data?.canPropose ? "Ask, or tell it what to change…" : "Ask about the trip…"}
+                placeholder={data?.canPropose ? "Ask me, or tell me what to change…" : "Ask me about your trip…"}
                 disabled={Boolean(pending) || left === 0}
                 className="min-h-[2.75rem] flex-1 resize-none rounded-lg border border-line bg-paper px-3 py-2 text-base sm:text-sm"
               />
@@ -677,7 +677,7 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
             </div>
             {data ? (
               <p className={`mt-1.5 text-[11px] text-ink-faint ${expanded ? "mx-auto max-w-4xl" : ""}`}>
-                {left === 0 ? "That's today's limit of questions. Ask again tomorrow." : `${left} of ${data.dailyLimit} questions left today.`}
+                {left === 0 ? "That's all the questions I can answer today. Ask me again tomorrow." : `${left} of ${data.dailyLimit} questions left today.`}
               </p>
             ) : null}
           </form>

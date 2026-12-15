@@ -88,9 +88,9 @@ export function TravelOptions({
             {query.data ? <span className="ml-auto text-ink-faint">{query.data.distanceKm.toLocaleString()} km · {travellers} traveller{travellers === 1 ? "" : "s"}</span> : null}
           </div>
           {query.isPending ? <p className="text-ink-faint">Working out the options…</p> : null}
-          {query.error ? <p className="text-err">{query.error instanceof Error ? query.error.message : "Couldn't load options"}</p> : null}
+          {query.error ? <p className="text-err">{query.error instanceof Error ? query.error.message : "I couldn't load the options. Try again in a moment."}</p> : null}
           {query.data && query.data.options.length === 0 ? (
-            <p className="text-ink-soft">No direct option between these two places. Try the Paths page for connections through other cities.</p>
+            <p className="text-ink-soft">I don&apos;t have a direct option between these two places. The Paths page can find connections through other cities.</p>
           ) : null}
           <ul className="space-y-1.5">
             {query.data?.options.map((o) => (
@@ -122,7 +122,7 @@ export function TravelOptions({
             ))}
           </ul>
           <p className="text-[11px] text-ink-faint">
-            Door-to-door times and rough per-person costs in CAD. &ldquo;Researched&rdquo; options come from stored travel links; others are estimates from distance.
+            Door-to-door times and rough per-person costs in CAD. &ldquo;Researched&rdquo; options come from stored travel links; I estimate the others from distance.
           </p>
         </div>
       ) : null}

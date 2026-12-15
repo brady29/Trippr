@@ -116,7 +116,7 @@ export function useRouteWrite(routeId: string) {
     scope: { id: `route-${routeId}` },
     mutationFn: async (w: RouteWrite) => {
       const current = qc.getQueryData<RouteView>(keys.route(routeId));
-      if (!current) throw new Error("Route not loaded");
+      if (!current) throw new Error("This route hasn't loaded yet. Try again in a moment.");
       return sendWrite(routeId, current.route.version, w);
     },
     onSuccess: (view, w) => {
@@ -130,10 +130,10 @@ export function useRouteWrite(routeId: string) {
       void qc.invalidateQueries({ queryKey: keys.route(routeId) });
       toast(
         isConflict(error)
-          ? "Someone else just changed this route. Showing the latest version; try again."
+          ? "Someone else just changed this route. I've loaded the latest version. Try your change again."
           : error instanceof Error
             ? error.message
-            : "That didn't save",
+            : "I couldn't save that. Try again.",
         "error",
       );
     },
@@ -185,7 +185,7 @@ export function useDeleteHotel() {
       void qc.invalidateQueries({ queryKey: ["route"] });
       void qc.invalidateQueries({ queryKey: ["graph"] });
     },
-    onError: (e) => toast(e instanceof Error ? e.message : "Couldn't delete that hotel", "error"),
+    onError: (e) => toast(e instanceof Error ? e.message : "I couldn't delete that hotel. Try again.", "error"),
   });
 }
 

@@ -16,14 +16,14 @@ const SECTIONS: Section[] = [
     body: (
       <>
         <p>
-          On <K>My trips</K>, press <K>Plan a new trip</K>. A five-step quiz asks:
+          On <K>My trips</K>, press <K>Plan a new trip</K> and I&apos;ll ask about the trip in five steps:
         </p>
         <ol className="list-decimal space-y-1 pl-5">
           <li>
             <b>The trip</b>: a name, the start date, the latest you can be home, and where you fly from (for flight estimates).
           </li>
           <li>
-            <b>Where</b>: cities you have in mind, or just a country and let Trippr choose. Add what you&apos;re into, the pace, and any
+            <b>Where</b>: cities you have in mind, or just a country and I&apos;ll choose the cities. Add what you&apos;re into, the pace, and any
             must-dos on fixed dates (a festival, a match, a wedding).
           </li>
           <li>
@@ -47,7 +47,7 @@ const SECTIONS: Section[] = [
     title: "Let Trippr set it up",
     body: (
       <>
-        <p>With <K>Let Trippr set it up</K> ticked, the planner reads your answers and, in about a minute, makes:</p>
+        <p>With <K>Let Trippr set it up</K> ticked, I read your answers and, in about a minute, put together:</p>
         <ul className="list-disc space-y-1 pl-5">
           <li>a route with nights in each city, fitted to your dates, with every must-do on its day;</li>
           <li>neighbourhoods to stay in, chosen for what you&apos;re into;</li>
@@ -56,8 +56,8 @@ const SECTIONS: Section[] = [
           <li>a budget check, and tips when something doesn&apos;t fit.</li>
         </ul>
         <p>
-          Everything is a first draft you can change. <K>Plan again</K> on the setup page makes a fresh plan on a new route, so nothing is lost. The
-          plan is always on the trip&apos;s home page under <K>Set up by</K>.
+          It&apos;s all a first draft for you to change. <K>Plan again</K> on the setup page drafts a fresh plan on a new route and keeps the old one.
+          You&apos;ll always find the plan on the trip&apos;s home page under <K>Set up by</K>.
         </p>
       </>
     ),
@@ -118,8 +118,8 @@ const SECTIONS: Section[] = [
       <>
         <p>
           The <K>What the trip will cost</K> panel on the route estimates the whole trip per person and for the group. Move the sliders (flights, stays,
-          food, activities) to see the difference; the owner&apos;s choice is saved for everyone. Set a budget per person and Trippr says when you&apos;re over
-          and what would bring it back.
+          food, activities) to see the difference; the owner&apos;s choice is saved for everyone. Set a budget per person and I&apos;ll tell you when you&apos;re
+          over and what would bring it back down.
         </p>
         <p>
           Once you&apos;re spending, <K>Bookings</K> → <K>Expenses</K> tracks who paid what in any currency and the fewest payments to settle up.
@@ -133,9 +133,9 @@ const SECTIONS: Section[] = [
     body: (
       <>
         <p>
-          <K>Bookings</K> → <K>To book</K> lists what&apos;s left, riskiest first, with search links filled in with your cities, dates and group size. After
-          booking, forward the confirmation to the Inbox, or press <K>Did you book it?</K>. Booked tickets and hotels hold their dates: changing nights
-          around them suggests a trade that keeps every booking.
+          <K>Bookings</K> → <K>To book</K> lists what&apos;s still to book, riskiest first, with search links already filled in with your cities, dates and group
+          size. Once you&apos;ve booked, forward the confirmation to the Inbox, or press <K>Did you book it?</K>. Booked tickets and hotels hold their
+          dates: if you change nights around them, I&apos;ll suggest a trade that keeps every booking.
         </p>
       </>
     ),
@@ -148,8 +148,8 @@ const SECTIONS: Section[] = [
         <p>
           On the trip home, <K>More for this trip</K> has <K>To-dos</K> (passports, passes, who still has to do what), the <K>Itinerary</K> (day by day,
           with a calendar feed and a printable copy) and <K>Today</K> (tonight&apos;s hotel, today&apos;s tickets and plans). <K>Save for offline</K>, also
-          on the trip home, keeps the itinerary, bookings and expenses on your phone. <K>Trippr agent</K> answers questions from the trip and the web, searches Google Flights, and can suggest
-          changes for you to apply. <K>Day by day</K> on the route opens the same itinerary.
+          on the trip home, keeps the itinerary, bookings and expenses on your phone. In <K>Trippr agent</K> you can ask me anything about it, and I
+          search the web and Google Flights and can suggest changes for you to approve. <K>Day by day</K> on the route opens the same itinerary.
         </p>
         <p>
           When it&apos;s over, an owner can <K>Archive this trip</K> on the trip home. It moves to <K>Archived</K> on My trips with everything kept, and
@@ -166,7 +166,7 @@ const WORDS: [string, string][] = [
   ["Must-do", "Something on a fixed date that the route is built around."],
   ["Home by", "The latest the group can be home. Routes that end later get a check."],
   ["Idea", "A place or activity anyone can vote on. Planned ideas show on the itinerary."],
-  ["Check", "A problem Trippr found (visa days, a missed event, a booking off its dates) with ways to fix it."],
+  ["Check", "A problem I've spotted (visa days, a missed event, a booking off its dates), with ways to fix it."],
 ];
 
 export default function GuidePage() {
@@ -176,8 +176,8 @@ export default function GuidePage() {
       <main className="mx-auto max-w-3xl space-y-6 px-4 py-6 sm:px-6">
         <section className="rounded-2xl border border-line bg-card p-4 sm:p-5">
           <p className="text-[15px] leading-relaxed">
-            Trippr is a shared planner for group trips. You answer a few questions, Trippr drafts a route, and the group shapes it together: votes on
-            ideas, moves nights around, books, and tracks the money. This page takes about three minutes.
+            I&apos;m Trippr, a planner for group trips. You answer a few questions, I draft a route, and your group shapes it together: voting on
+            ideas, moving nights around, booking, and keeping track of the money. This page takes about three minutes to read.
           </p>
           <nav aria-label="On this page" className="mt-3 flex flex-wrap gap-1.5">
             {SECTIONS.map((s, i) => (

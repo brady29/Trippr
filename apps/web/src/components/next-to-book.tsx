@@ -58,7 +58,7 @@ export function NextToBook({
     return (
       <Panel title="Next to book">
         <p className={`text-sm ${view.stops.length ? "text-ok" : "text-ink-soft"}`} data-testid="next-to-book-done">
-          {view.stops.length ? "Everything on this route is booked." : "Nothing to book yet. Add your first stop and Trippr lists what to book, riskiest first."}
+          {view.stops.length ? "Everything on this route is booked." : "Nothing to book yet. Add your first stop and I'll list what to book, riskiest first."}
         </p>
       </Panel>
     );

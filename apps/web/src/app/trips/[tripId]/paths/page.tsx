@@ -125,7 +125,7 @@ function Paths({ tripId }: { tripId: string }) {
           </div>
           {same ? <p className="text-xs text-warn">Pick two different cities.</p> : null}
           <p className="text-xs text-ink-faint">
-            This searches the train and flight links Trippr has on file (mostly East and South-East Asia so far), not every timetable. For any pair of
+            I search the train and flight links I have on file (mostly East and South-East Asia so far), not every timetable. For any pair of
             cities, &ldquo;Best way here&rdquo; on a stop compares the ways to travel.
           </p>
         </form>
@@ -139,7 +139,7 @@ function Paths({ tripId }: { tripId: string }) {
             </p>
             <p className="mt-1 text-sm text-ink-soft">
               {path.data.railOnly ? "Try again without “By train only”. " : ""}
-              That means Trippr has no stored link for it, not that you can&apos;t get there.
+              That means I have no stored link for it, not that you can&apos;t get there.
             </p>
           </div>
         ) : null}
