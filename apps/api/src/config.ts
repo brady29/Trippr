@@ -92,6 +92,13 @@ const envSchema = z.object({
   /** Trip assistant kill switch. Unset: on when Gemini is set up. */
   ASSISTANT_ENABLED: optional(z.enum(["true", "false", "1", "0"]).transform((v) => v === "true" || v === "1")),
   ASSISTANT_MODEL: text("gemini-4-neon"),
+  /**
+   * Chromium (or Chrome) for the Trippr agent's Google Flights search, such as /usr/bin/chromium. Unset: the
+   * search_flights tool returns the Google Flights link without reading fares.
+   */
+  FLIGHT_SEARCH_BROWSER: optional(z.string()),
+  /** How long one Google Flights search may take in all, browser start included, in milliseconds. */
+  FLIGHT_SEARCH_TIMEOUT_MS: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(2_000).default(30_000)),
 
   /**
    * Trip setup planner, which reads the new-trip quiz and drafts the route, stays, ideas and flight estimates.

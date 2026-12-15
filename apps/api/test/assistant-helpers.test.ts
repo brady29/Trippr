@@ -271,7 +271,7 @@ describe("tools", () => {
 
   it("describes every tool to Gemini as a JSON schema with no $schema key", () => {
     const defs = toolDefinitions();
-    expect(defs.map((d) => d.name)).toEqual(["get_route", "get_itinerary", "search_activities", "get_bookings", "find_paths", "near", "compare_routes", "semantic_search"]);
+    expect(defs.map((d) => d.name)).toEqual(["get_route", "get_itinerary", "search_activities", "get_bookings", "find_paths", "near", "compare_routes", "semantic_search", "search_flights"]);
     for (const d of defs) {
       const schema = d.parametersJsonSchema as Record<string, unknown>;
       expect(schema.type).toBe("object");

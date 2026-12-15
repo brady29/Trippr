@@ -1,6 +1,7 @@
 import {
   ASSISTANT_MAX_PROPOSALS,
   PROPOSAL_STALE_MESSAGE,
+  type AssistantDiff,
   type AssistantProposal,
   type AssistantProposalTarget,
   type AssistantTurn,
@@ -32,6 +33,7 @@ import {
   type ProposalFacts,
   type ProposalInput,
 } from "./proposals";
+import { diffFor, type DiffFacts } from "./diff";
 import { ToolError, type CallAs } from "./tools";
 
 /** What propose_changes needs while one question is answered. */
@@ -180,6 +182,7 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
         version: checked.version,
         summary: checked.summary,
         detail: describePlace(place),
+        diff: diffFor(change, facts),
         status: "open",
         note: null,
         change,
@@ -309,6 +312,39 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
     }
   }
 
+  /**
+   * Before/after views for suggestions still open, worked out again from the
+   * plan as it is now (after another suggestion was applied), so each card
+   * shows what Apply would do from here. `view` is the route as it is now;
+   * null when only new ideas are shown again.
+   */
+  async function rediff(
+    call: Awaited<ReturnType<typeof asUser>>,
+    tripId: string,
+    view: RouteView | null,
+    proposals: AssistantProposal[],
+  ): Promise<Map<string, AssistantDiff | null>> {
+    const out = new Map<string, AssistantDiff | null>();
+    if (!proposals.length) return out;
+    const changes = proposals.map((p) => p.change);
+    const needsLibrary = changes.some((c) => c.kind === "plan_activity" || c.kind === "add_activity");
+    const cityCodes = [...new Set(changes.flatMap((c) => (c.kind === "add_stop" || c.kind === "add_activity" ? [c.cityCode] : [])))];
+    const hubIds = [...new Set(changes.flatMap((c) => (c.kind === "add_leg" ? [c.from.id, c.to.id] : [])))];
+    const [activities, cities, hubs] = await Promise.all([
+      needsLibrary ? call<LibraryActivity[]>("GET", `/trips/${enc(tripId)}/activities`) : Promise.resolve([] as LibraryActivity[]),
+      Promise.all(cityCodes.map(async (code) => [code, await repos.cities.get(code)] as const)),
+      hubIds.length ? repos.explorer.getHubs(hubIds) : Promise.resolve(new Map<string, Hub>()),
+    ]);
+    const facts: DiffFacts = {
+      view,
+      activities,
+      cities: new Map(cities.flatMap(([code, city]) => (city ? [[code, { code: city.code, name: city.name }] as const] : []))),
+      hubs,
+    };
+    for (const p of proposals) out.set(p.id, diffFor(p.change, facts));
+    return out;
+  }
+
   return {
     propose,
 
@@ -346,9 +382,28 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
       }
 
       const newVersion = outcome?.view?.route.version;
+      // Open suggestions on the same route stay open on the new version: show them against the route as it is now.
+      // A new idea changes the city's list of ideas: other open new-idea cards for that city show it too.
+      let diffs = new Map<string, AssistantDiff | null>();
+      const applied = proposal.change;
+      const sameCityIdea = (p: AssistantProposal) =>
+        applied.kind === "add_activity" && p.change.kind === "add_activity" && p.change.cityCode === applied.cityCode;
+      const onSameRoute = (p: AssistantProposal) => Boolean(outcome?.view && proposal.routeId) && p.routeId === proposal.routeId && p.version === proposal.version;
+      if (result.status === "applied" && outcome) {
+        const siblings = (await repo.turns(user.id, tripId))
+          .flatMap((t) => t.proposals ?? [])
+          .filter((p) => p.id !== proposalId && p.status === "open" && (onSameRoute(p) || sameCityIdea(p)));
+        try {
+          diffs = await rediff(await asUser(user), tripId, outcome.view ?? null, siblings);
+        } catch (err) {
+          // The change is applied either way; the other cards keep their earlier view.
+          ctx.log.warn({ err }, "assistant before/after refresh failed");
+        }
+      }
       const saved = await save(user, tripId, (turns) => {
         // A second click that lost the race keeps the first one's result.
-        const next = updateProposal(turns, proposalId, (stored) => (stored.status === "open" ? result : stored));
+        let next = updateProposal(turns, proposalId, (stored) => (stored.status === "open" ? result : stored));
+        for (const [id, diff] of diffs) next = updateProposal(next, id, (stored) => (stored.status === "open" ? { ...stored, diff } : stored));
         return proposal.routeId && proposal.version != null && newVersion != null
           ? advanceVersions(next, proposal.routeId, proposal.version, newVersion)
           : next;
