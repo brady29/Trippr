@@ -5,6 +5,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { api, ApiError, setTokenGetter, storage } from "./api";
 import { forgetDevice } from "./persist";
+import { unsubscribe as unsubscribePush } from "./push";
 
 const TOKEN_KEY = "trippr.token";
 /** The last account that signed in on this device, so the app can open offline. */
@@ -200,6 +201,8 @@ export function AuthProvider({ children, clerkEnabled }: { children: ReactNode; 
       async signOut() {
         queryClient.clear();
         storage.set(ME_KEY, null);
+        // The next person to sign in here shouldn't get this account's notifications.
+        await unsubscribePush().catch(() => undefined);
         await forgetDevice();
         storage.set(TOKEN_KEY, null);
         setLocalToken(null);

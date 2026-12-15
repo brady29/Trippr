@@ -1,0 +1,31 @@
+"use client";
+
+import Link from "next/link";
+import { NotificationSettings } from "@/components/notification-settings";
+import { BoardHeader } from "@/components/shell";
+import { Spinner } from "@/components/ui";
+import { useAuth } from "@/lib/auth";
+
+/** Your account: settings that follow you across trips. */
+export default function MePage() {
+  const { status, me } = useAuth();
+  return (
+    <>
+      <BoardHeader eyebrow="Account" title={me?.name ?? "Your account"} doc="Your account" width="max-w-3xl" />
+      <main className="mx-auto max-w-3xl space-y-6 px-4 py-6 sm:px-6">
+        {status === "loading" ? (
+          <Spinner />
+        ) : status === "signedIn" ? (
+          <NotificationSettings />
+        ) : (
+          <p className="text-sm text-ink-soft">
+            <Link href="/" className="text-sky hover:underline">
+              Sign in
+            </Link>{" "}
+            to change your settings.
+          </p>
+        )}
+      </main>
+    </>
+  );
+}

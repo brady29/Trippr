@@ -111,3 +111,47 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(networkFirst(request, { navigate: false }));
   }
 });
+
+// Web push (services/notify in the API): show the notice, and open its page when it is tapped.
+self.addEventListener("push", (event) => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch {
+    data = { body: event.data ? event.data.text() : "" };
+  }
+  event.waitUntil(
+    self.registration.showNotification(data.title || "Gadaboo", {
+      body: data.body || "",
+      icon: "/icons/icon-192.png",
+      badge: "/icons/icon-192.png",
+      // The same tag replaces the earlier notice instead of stacking up.
+      ...(data.tag ? { tag: data.tag } : {}),
+      data: { url: data.url || "/" },
+    }),
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const url = new URL((event.notification.data && event.notification.data.url) || "/", self.location.origin);
+  event.waitUntil(
+    (async () => {
+      if (url.origin !== self.location.origin) return self.clients.openWindow(url.href);
+      // Focus a window already on that page, else bring one of Gadaboo's windows there, else open a new one.
+      const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      const same = windows.find((w) => w.url === url.href);
+      if (same) return same.focus();
+      const ours = windows.find((w) => new URL(w.url).origin === self.location.origin);
+      if (ours) {
+        try {
+          const moved = await ours.navigate(url.href);
+          if (moved) return moved.focus();
+        } catch {
+          // A window this worker doesn't control can't be moved: open a new one instead.
+        }
+      }
+      return self.clients.openWindow(url.href);
+    })(),
+  );
+});

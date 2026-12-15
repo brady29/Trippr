@@ -56,6 +56,10 @@ import type { Planner } from "./services/setup/types";
 import { createClimate, type Climate } from "./services/climate/service";
 import { createOpenverse } from "./services/media/openverse";
 import { createMedia, type Media } from "./services/media/service";
+import { notifyRoutes } from "./routes/notify";
+import { notifierFromConfig, type Notifier } from "./services/notify/service";
+import type { PushSender } from "./services/notify/push";
+import type { Mailer } from "./services/reminders/mailer";
 
 declare module "fastify" {
   interface FastifyRequest {
@@ -90,6 +94,8 @@ export interface AppContext {
   live: LiveHub;
   /** Tell everyone viewing the trip that `by` just changed something. */
   notify(tripId: string, change: LiveChange, by: string): void;
+  /** Send one member a notice by web push, Telegram or email, as their notification settings say (services/notify). */
+  notices: Notifier;
   /** Reads inbox messages (Gemini when configured, otherwise links only). */
   inboxReader: InboxReader;
   inbox: Inbox;
@@ -140,6 +146,10 @@ export interface BuildOptions {
   ideasFetch?: typeof fetch;
   /** Overrides trip setup's model (tests use a scripted fake); null means the rules planner only. */
   plannerModel?: PlannerModel | null;
+  /** Overrides how web push messages are sent (tests); push is on only when VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY are set. */
+  pushSender?: PushSender;
+  /** Overrides how notices are emailed (tests); otherwise Postmark when POSTMARK_SERVER_TOKEN and REMINDERS_FROM_EMAIL are set. */
+  mailer?: Mailer | null;
 }
 
 /** The trip setup planner the settings ask for; null means the rules planner alone. */
@@ -179,6 +189,8 @@ export async function buildApp({
   climateFetch,
   ideasFetch,
   plannerModel,
+  pushSender,
+  mailer,
 }: BuildOptions): Promise<FastifyInstance> {
   preloadQueries(db.dialect);
   const app = Fastify({
@@ -309,6 +321,12 @@ export async function buildApp({
     notify(tripId, change, by) {
       live.publish(tripId, change, by);
     },
+    notices: notifierFromConfig(config, repos.notify, {
+      ...(pushSender ? { pushSender } : {}),
+      ...(mailer !== undefined ? { mailer } : {}),
+      telegram: config.TELEGRAM_BOT_TOKEN ? (telegramApi ?? createTelegramApi(config.TELEGRAM_BOT_TOKEN, config.TELEGRAM_API_BASE)) : null,
+      log: app.log,
+    }),
     user(req) {
       if (!req.authUser) throw unauthorized();
       return req.authUser;
@@ -375,6 +393,7 @@ export async function buildApp({
     bookingsRoutes(scope, ctx);
     expenseRoutes(scope, ctx);
     reminderRoutes(scope, ctx);
+    notifyRoutes(scope, ctx);
     todoRoutes(scope, ctx);
     mediaRoutes(scope, ctx);
     climateRoutes(scope, ctx);

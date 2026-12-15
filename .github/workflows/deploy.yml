@@ -86,6 +86,8 @@ jobs:
           TELEGRAM_BOT_TOKEN_SECRET: ${{ vars.TELEGRAM_BOT_TOKEN_SECRET }}
           TELEGRAM_WEBHOOK_SECRET_NAME: ${{ vars.TELEGRAM_WEBHOOK_SECRET_NAME }}
           YOUTUBE_KEY_SECRET: ${{ vars.YOUTUBE_KEY_SECRET }}
+          VAPID_PUBLIC_KEY_SECRET: ${{ vars.VAPID_PUBLIC_KEY_SECRET }}
+          VAPID_PRIVATE_KEY_SECRET: ${{ vars.VAPID_PRIVATE_KEY_SECRET }}
         run: |
           SECRETS="APP_JWT_SECRET=trippr-app-jwt-secret:latest,FALKORDB_URL=trippr-falkordb-url:latest"
           if [ -n "$YOUTUBE_KEY_SECRET" ]; then SECRETS="$SECRETS,YOUTUBE_API_KEY=$YOUTUBE_KEY_SECRET:latest"; fi
@@ -93,6 +95,8 @@ jobs:
           if [ "$CLOUDFLARE_QUERY_EMBEDDING" = "true" ]; then SECRETS="$SECRETS,CLOUDFLARE_ACCOUNT_ID=$CLOUDFLARE_ACCOUNT_ID_SECRET:latest,CLOUDFLARE_API_TOKEN=$CLOUDFLARE_API_TOKEN_SECRET:latest"; fi
           # The Telegram bot: both secrets, only once both variables name them (a missing secret would fail the deploy).
           if [ -n "$TELEGRAM_BOT_TOKEN_SECRET" ] && [ -n "$TELEGRAM_WEBHOOK_SECRET_NAME" ]; then SECRETS="$SECRETS,TELEGRAM_BOT_TOKEN=$TELEGRAM_BOT_TOKEN_SECRET:latest,TELEGRAM_WEBHOOK_SECRET=$TELEGRAM_WEBHOOK_SECRET_NAME:latest"; fi
+          # Web push (docs/operations.md, "Notifications"): both keys, only once both variables name their secrets.
+          if [ -n "$VAPID_PUBLIC_KEY_SECRET" ] && [ -n "$VAPID_PRIVATE_KEY_SECRET" ]; then SECRETS="$SECRETS,VAPID_PUBLIC_KEY=$VAPID_PUBLIC_KEY_SECRET:latest,VAPID_PRIVATE_KEY=$VAPID_PRIVATE_KEY_SECRET:latest"; fi
           gcloud run deploy trippr-api \
             --image "$IMAGE" \
             --region "$REGION" \

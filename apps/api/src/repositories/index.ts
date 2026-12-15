@@ -13,6 +13,7 @@ import { inboxRepository } from "./inbox";
 import { ideasRepository } from "./ideas";
 import { climateRepository } from "./climate";
 import { mediaRepository } from "./media";
+import { notifyRepository } from "./notify";
 import { placesRepository } from "./places";
 import { recommendRepository } from "./recommend";
 import { remindersRepository } from "./reminders";
@@ -41,6 +42,7 @@ export function createRepositories(db: GraphClient) {
     places: placesRepository(db),
     climate: climateRepository(db),
     media: mediaRepository(db),
+    notify: notifyRepository(db),
     ideas: ideasRepository(db),
     calendar: calendarRepository(db),
     flights: flightsRepository(db),

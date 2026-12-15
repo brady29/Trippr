@@ -75,3 +75,9 @@ GRAPH.CONSTRAINT CREATE UNIQUE NODE Todo PROPERTIES 1 id;
 
 // Swipe card media: photos and clips found for an activity, cached (JSON) so the lookups run rarely.
 GRAPH.CONSTRAINT CREATE UNIQUE NODE MediaCache PROPERTIES 1 id;
+
+// Notifications (spec P3): (:User)-[:PUSH_TO]->(:PushSubscription {endpoint, p256dh, auth, createdAt}) per browser,
+// settings as User.notifyJson, and one NoticeSent per member, day and dedupe key so a notice goes out once a day.
+GRAPH.CONSTRAINT CREATE UNIQUE NODE PushSubscription PROPERTIES 1 endpoint;
+GRAPH.CONSTRAINT CREATE UNIQUE NODE NoticeSent PROPERTIES 1 id;
+CREATE INDEX FOR (n:NoticeSent) ON (n.day);

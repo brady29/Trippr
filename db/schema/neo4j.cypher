@@ -70,3 +70,9 @@ CREATE CONSTRAINT todo_id IF NOT EXISTS FOR (n:Todo) REQUIRE n.id IS UNIQUE;
 
 // Swipe card media: photos and clips found for an activity, cached (JSON) so the lookups run rarely.
 CREATE CONSTRAINT media_cache_id IF NOT EXISTS FOR (n:MediaCache) REQUIRE n.id IS UNIQUE;
+
+// Notifications (spec P3): (:User)-[:PUSH_TO]->(:PushSubscription {endpoint, p256dh, auth, createdAt}) per browser,
+// settings as User.notifyJson, and one NoticeSent per member, day and dedupe key so a notice goes out once a day.
+CREATE CONSTRAINT push_subscription_endpoint IF NOT EXISTS FOR (n:PushSubscription) REQUIRE n.endpoint IS UNIQUE;
+CREATE CONSTRAINT notice_sent_id IF NOT EXISTS FOR (n:NoticeSent) REQUIRE n.id IS UNIQUE;
+CREATE INDEX notice_sent_day IF NOT EXISTS FOR (n:NoticeSent) ON (n.day);

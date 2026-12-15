@@ -15,6 +15,8 @@ import { seedDatabase, type SeedResult } from "../src/db/seed";
 import type { FlightPricesOptions } from "../src/services/flights/service";
 import type { QueryEmbedder } from "../src/services/search/embedder";
 import type { TelegramApi } from "../src/services/telegram/api";
+import type { PushSender } from "../src/services/notify/push";
+import type { Mailer } from "../src/services/reminders/mailer";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 export const SEED_DIR = resolve(ROOT, "seed");
@@ -62,6 +64,10 @@ export async function startHarness(
     world?: boolean;
     /** Trip setup's model (a scripted fake); without one, trip setup uses the rules planner. */
     plannerModel?: PlannerModel;
+    /** A fake web push sender; push is on only when the test also sets VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY. */
+    pushSender?: PushSender;
+    /** A fake mailer for notices; email is on only with one (or POSTMARK_SERVER_TOKEN and REMINDERS_FROM_EMAIL). */
+    mailer?: Mailer;
   } = {},
 ): Promise<Harness> {
   const graph = `gadaboo_test_${randomBytes(4).toString("hex")}`;
@@ -108,6 +114,8 @@ export async function startHarness(
     ...(options.climateFetch ? { climateFetch: options.climateFetch } : {}),
     ...(options.ideasFetch ? { ideasFetch: options.ideasFetch } : {}),
     plannerModel: options.plannerModel ?? null,
+    ...(options.pushSender ? { pushSender: options.pushSender } : {}),
+    ...(options.mailer ? { mailer: options.mailer } : {}),
   });
   return {
     app,

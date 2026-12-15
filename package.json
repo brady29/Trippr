@@ -28,7 +28,8 @@
     "db:load-bundle": "pnpm --filter @gadaboo/api load-bundle",
     "eval:search": "pnpm --filter @gadaboo/api eval-search",
     "eval:recommend": "pnpm --filter @gadaboo/api eval-recommend",
-    "eval:inbox": "tsx --env-file-if-exists=.env scripts/eval-inbox.ts"
+    "eval:inbox": "tsx --env-file-if-exists=.env scripts/eval-inbox.ts",
+    "vapid-keys": "tsx scripts/vapid-keys.ts"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",
