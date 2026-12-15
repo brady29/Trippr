@@ -25,12 +25,15 @@ test("First-time planner makes a trip", async ({ user, page }, info) => {
   });
 
   await user.step("Say where the trip goes", async () => {
+    // The places are on the form's second step.
     const where = page.getByRole("combobox", { name: /places you want to go/i });
+    if (!(await where.isVisible().catch(() => false))) await page.getByRole("button", { name: /^Next/ }).click();
     for (const city of ["Tokyo", "Osaka"]) {
       await where.fill(city);
       await page.getByRole("option", { name: new RegExp(city) }).first().click();
     }
-  });
+    await expect(page.getByRole("list", { name: "Places picked" })).toContainText("Osaka");
+  }, { required: true });
 
   await user.step("Go through the rest of the form", async () => {
     for (let i = 0; i < 8; i++) {

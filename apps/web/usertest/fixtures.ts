@@ -176,8 +176,12 @@ export class User {
   /** Sign in as the read-only demo visitor, from the welcome page, as a person would. */
   async signInDemo() {
     await this.page.goto("/");
-    await this.page.getByRole("button", { name: /demo/i }).first().click();
-    await expect(this.page.getByRole("button", { name: /demo/i })).toHaveCount(0, { timeout: 20_000 });
+    await this.page.getByRole("button", { name: /demo/i }).filter({ visible: true }).first().click();
+    // Signed in once the app has stored its token; some screens keep a demo button around afterwards.
+    await expect
+      .poll(() => this.page.evaluate(() => localStorage.getItem("trippr.token")), { timeout: 30_000, message: "the demo didn't sign in" })
+      .toBeTruthy();
+    await this.settle();
   }
 
   /** Local runs only: sign in with a name through the local sign-in form. */
@@ -353,7 +357,8 @@ async function visible(locator: Locator): Promise<Locator | null> {
 }
 
 function firstLine(s: string) {
-  return s.split("\n")[0]!.slice(0, 200);
+  // Playwright colours its messages for a terminal; the report is plain text.
+  return s.replace(/\u001b\[[0-9;]*m/g, "").split("\n")[0]!.slice(0, 200);
 }
 
 function shortUrl(url: string) {
