@@ -382,7 +382,7 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
       }
 
       const newVersion = outcome?.view?.route.version;
-      // Suggestions from the same answer stay open on the new version: show them against the route as it is now.
+      // Open suggestions on the same route stay open on the new version: show them against the route as it is now.
       // A new idea changes the city's list of ideas: other open new-idea cards for that city show it too.
       let diffs = new Map<string, AssistantDiff | null>();
       const applied = proposal.change;

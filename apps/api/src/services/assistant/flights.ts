@@ -50,6 +50,8 @@ export interface FlightSearchResult {
 
 export interface FlightSearcher {
   search(query: FlightQuery, signal?: AbortSignal): Promise<FlightSearchResult>;
+  /** False when it only ever shares the link (no browser here). */
+  live?: boolean;
 }
 
 /** "Flights from YYZ to NRT on 2027-05-12 returning 2027-05-26 for 2 adults in business class nonstop". */
@@ -135,6 +137,7 @@ const LINK_NOTE = "Live fares weren't read here. Share the Google Flights link s
 /** The link only: when no browser is set up. */
 export function linkOnlyFlightSearcher(): FlightSearcher {
   return {
+    live: false,
     async search(query) {
       return { url: googleFlightsUrl(query), mode: "link", flights: [], note: LINK_NOTE };
     },
@@ -157,7 +160,7 @@ const RESULT_LABELS = '[aria-label^="From "]';
  * Google's "unusual traffic" page (google.com/sorry/…) or a captcha, which
  * cloud servers are often sent to. It never shows fares, so it ends the wait.
  */
-export const BLOCKED_PAGE = { path: "/sorry/", selector: '#captcha-form, form[action*="/sorry/"], iframe[src*="recaptcha"]' } as const;
+export const BLOCKED_PAGE = { path: "/sorry/", selector: '#captcha-form, form[action*="/sorry/"]' } as const;
 
 /** Page code: "results" once a priced flight shows, "blocked" on Google's block page, else false (keep waiting). */
 const RESULTS_OR_BLOCKED = `(() => {
@@ -241,6 +244,8 @@ export function browserFlightSearcher(options: BrowserOptions): FlightSearcher {
   };
 }
 
+const BUSY_NOTE = "Another flight search is running.";
+
 /**
  * One browser at a time: Chromium takes a few hundred MB, and the API runs in
  * a small container. A search that arrives while another runs gets the link.
@@ -248,8 +253,9 @@ export function browserFlightSearcher(options: BrowserOptions): FlightSearcher {
 export function oneAtATime(searcher: FlightSearcher): FlightSearcher {
   let busy = false;
   return {
+    live: searcher.live,
     async search(query, signal) {
-      if (busy) return { url: googleFlightsUrl(query), mode: "link", flights: [], note: `Another flight search is running. ${LINK_NOTE}` };
+      if (busy) return { url: googleFlightsUrl(query), mode: "link", flights: [], note: `${BUSY_NOTE} ${LINK_NOTE}` };
       busy = true;
       try {
         return await searcher.search(query, signal);
@@ -266,17 +272,22 @@ export const MAX_BROWSER_SEARCHES_PER_ANSWER = 3;
 /**
  * Caps the slow searches in one answer: each can take the whole timeout, and a
  * model comparing many dates would otherwise hold the answer up for minutes.
- * Make one per answer.
+ * Only searches that ran a browser count; one turned away because another was
+ * running does not. Make one per answer.
  */
 export function limitSearches(searcher: FlightSearcher, max = MAX_BROWSER_SEARCHES_PER_ANSWER): FlightSearcher {
+  // Link-only searches are instant: nothing to cap.
+  if (searcher.live === false) return searcher;
   let used = 0;
   return {
+    live: searcher.live,
     async search(query, signal) {
       if (used >= max) {
         return { url: googleFlightsUrl(query), mode: "link", flights: [], note: `That's ${max} live fare searches for this question. ${LINK_NOTE}` };
       }
-      used++;
-      return searcher.search(query, signal);
+      const result = await searcher.search(query, signal);
+      if (!result.note.startsWith(BUSY_NOTE)) used++;
+      return result;
     },
   };
 }

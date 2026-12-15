@@ -2,7 +2,7 @@ import type { FunctionDeclaration } from "@google/genai";
 import type { BookingsResult, CompareResult, Hotel, LibraryActivity, PathResult, RouteView, SearchResponse } from "@trippr/contracts";
 import { buildItinerary } from "@trippr/rules";
 import { z } from "zod/v4";
-import type { FlightSearcher } from "./flights";
+import { MAX_BROWSER_SEARCHES_PER_ANSWER, type FlightSearcher } from "./flights";
 import { nearby, trimActivities, trimBookings, trimCompare, trimItinerary, trimPaths, trimRoute, trimSearch, type Seen } from "./helpers";
 
 /** A read-only GET against this API as the asking member. */
@@ -188,7 +188,8 @@ export const TOOLS = [
   tool({
     name: "search_flights",
     description:
-      "Search Google Flights for fares between two airports or cities on given dates (three-letter airport or city codes like YYZ or TYO, or city names). Returns up to 8 flights with price in CAD, airlines, stops, times and duration when the page could be read, and always a Google Flights link to share. For planned flight legs, compare with the snapshot prices the trip already has. Fares are a snapshot, not a booking. Live fares are read for at most 3 searches per question, so pick the dates that matter.",
+      "Search Google Flights for fares between two airports or cities on given dates (three-letter airport or city codes like YYZ or TYO, or city names). Returns up to 8 flights with price in CAD, airlines, stops, times and duration when the page could be read, and always a Google Flights link to share. For planned flight legs, compare with the snapshot prices the trip already has. Fares are a snapshot, not a booking. Live fares are read for at most " +
+      `${MAX_BROWSER_SEARCHES_PER_ANSWER} searches per question, so pick the dates that matter.`,
     schema: z.object({
       from: z.string().trim().min(2).max(60),
       to: z.string().trim().min(2).max(60),

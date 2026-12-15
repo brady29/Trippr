@@ -174,7 +174,8 @@ export interface AssistantProposal {
   detail?: string | null;
   /**
    * The plan before and after this change: as it was when suggested, and worked out again while it is
-   * open when another suggestion from the same answer is applied. Absent on older suggestions.
+   * open when another suggestion on the same route, or another new idea for the same city, is applied.
+   * Absent on older suggestions.
    */
   diff?: AssistantDiff | null;
   status: AssistantProposalStatus;

@@ -273,4 +273,23 @@ describe("live fare searches per answer", () => {
     // A new answer gets its own allowance.
     expect((await limitSearches(live, 2).search(query)).mode).toBe("browser");
   });
+
+  it("doesn't count searches turned away because another was running, nor cap a link-only searcher", async () => {
+    const query = { from: "YYZ", to: "NRT", departDate: "2027-05-08" };
+    let release = () => {};
+    const slow = { search: () => new Promise<FlightSearchResult>((done) => (release = () => done({ url: "u", mode: "browser", flights: [], note: "live" }))) };
+    const shared = oneAtATime(slow);
+    const first = shared.search(query);
+    const perAnswer = limitSearches(shared, 1);
+    expect((await perAnswer.search(query)).note).toMatch(/^Another flight search is running/);
+    release();
+    await first;
+    // The turned-away search didn't use the one allowed: this one runs.
+    const second = perAnswer.search(query);
+    release();
+    expect((await second).mode).toBe("browser");
+
+    const linkOnly = linkOnlyFlightSearcher();
+    expect(limitSearches(linkOnly, 1)).toBe(linkOnly);
+  });
 });

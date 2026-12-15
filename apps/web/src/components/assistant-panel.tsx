@@ -227,7 +227,7 @@ function ProposalCard({ proposal, tripId, onNavigate, split }: { proposal: Assis
       store(res.proposal);
       if (action === "apply" && res.proposal.status === "applied") {
         invalidateAfter(qc, tripId, res.proposal);
-        // Other suggestions from the same answer now show the plan as it is after this one.
+        // Other open suggestions on that route, or ideas for that city, now show the plan as it is after this one.
         void qc.invalidateQueries({ queryKey: threadKey(tripId) });
       }
     } catch (e) {
