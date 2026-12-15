@@ -85,7 +85,9 @@ function TripRow({ trip, index = 0, onDelete }: { trip: TripListItem; index?: nu
     <li className="stagger" style={{ ["--i" as string]: index + 2 }}>
       {/* The trip's name is the link, stretched over the whole ticket; the "⋯" menu sits above it in its own stub. */}
       <div
-        className={`ticket group grid grid-cols-[minmax(0,1fr)_auto_auto] items-stretch hover:border-ink-faint sm:grid-cols-[auto_minmax(0,1fr)_auto_auto] ${archived ? "opacity-75" : ""}`}
+        // An archived trip is dimmed, except while its "⋯" menu has the focus: a dimmed ticket is a stacking context, and
+        // the menu would open faded and underneath the next row.
+        className={`ticket group grid grid-cols-[minmax(0,1fr)_auto_auto] items-stretch hover:border-ink-faint sm:grid-cols-[auto_minmax(0,1fr)_auto_auto] ${archived ? "opacity-75 focus-within:opacity-100" : ""}`}
         data-testid="trip-row"
         data-archived={archived || undefined}
       >

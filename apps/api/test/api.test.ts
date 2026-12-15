@@ -149,7 +149,7 @@ describe("health and errors", () => {
     expect(await count("MATCH (t:Trip {id: $id}) RETURN count(t) AS n", { id })).toBe(0);
     expect(await count("MATCH (r:Route {id: $id}) RETURN count(r) AS n", { id: made.body.routeId })).toBe(0);
     expect(await count("MATCH (n) WHERE n.id IN $ids RETURN count(n) AS n", { ids: [idea!.id, area.body.id, hotel.body.id] })).toBe(0);
-    expect(await count("MATCH (c:Comment {text: 'Can''t wait'}) RETURN count(c) AS n", {})).toBe(0);
+    expect(await count("MATCH (c:Comment {text: $text}) RETURN count(c) AS n", { text: "Can't wait" })).toBe(0);
     expect(await count("MATCH (i:Invite {tripId: $id}) RETURN count(i) AS n", { id })).toBe(0);
     expect(await count("MATCH (s:Stop) OPTIONAL MATCH (r:Route)-[:HAS_STOP]->(s) WITH s, count(r) AS routes WHERE routes = 0 RETURN count(s) AS n", {})).toBe(0);
     // The seeded trip is untouched.
