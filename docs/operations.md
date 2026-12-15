@@ -166,7 +166,7 @@ gcloud run jobs create trippr-reminders \
   --region us-central1 \
   --command node --args dist/reminders.js \
   --network default --subnet default --vpc-egress private-ranges-only \
-  --set-env-vars NODE_ENV=production,PUBLIC_WEB_URL=https://trippr-chi.vercel.app,REMINDERS_FROM_EMAIL=trips@YOUR_DOMAIN \
+  --set-env-vars NODE_ENV=production,PUBLIC_WEB_URL=https://gadaboo.ca,REMINDERS_FROM_EMAIL=trips@YOUR_DOMAIN \
   --set-secrets FALKORDB_URL=trippr-falkordb-url:latest,APP_JWT_SECRET=trippr-app-jwt-secret:latest,TELEGRAM_BOT_TOKEN=TELEGRAM_SECRET:latest,POSTMARK_SERVER_TOKEN=POSTMARK_SECRET:latest \
   --task-timeout 600 --max-retries 0
 ```

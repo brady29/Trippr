@@ -1,6 +1,6 @@
 # Gadaboo case study: a group trip planner on a graph, and the data platform behind it
 
-Nov 25, 2026 · live at https://trippr-chi.vercel.app · data page at https://trippr-chi.vercel.app/data · code in this repository
+Nov 25, 2026 · live at https://gadaboo.ca · data page at https://gadaboo.ca/data · code in this repository
 
 This is the write-up of how Gadaboo's data platform was built, what it measured, what it cost and where it falls short. If you have five minutes, read "The short version" and "What went wrong". Everything else is there to check the claims.
 
