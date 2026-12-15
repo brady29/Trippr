@@ -294,7 +294,7 @@ export default function GraphCanvas2D(props: Canvas2DProps) {
       cy.elements().remove();
       cy.add(elements);
     });
-    const posKey = `gadaboo.graph.pos:${scopeKey}:${layout}`;
+    const posKey = `trippr.graph.pos:${scopeKey}:${layout}`;
     if (layout === "geo") {
       const ring = new Map<string, number>();
       const ringSize = new Map<string, number>();

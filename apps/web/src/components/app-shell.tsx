@@ -20,8 +20,8 @@ const AssistantPanel = dynamic(() => import("./assistant-panel"), { ssr: false }
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
 
-const FOLD_KEY = "gadaboo.nav";
-const SECTIONS_KEY = "gadaboo.nav.sections";
+const FOLD_KEY = "trippr.nav";
+const SECTIONS_KEY = "trippr.nav.sections";
 const PHONE = "(max-width: 767px)";
 
 const initials = (name: string) =>

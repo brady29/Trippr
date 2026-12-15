@@ -8,7 +8,7 @@ import { forgetDevice } from "./persist";
 
 const TOKEN_KEY = "trippr.token";
 /** The last account that signed in on this device, so the app can open offline. */
-const ME_KEY = "gadaboo.me";
+const ME_KEY = "trippr.me";
 /** How long to wait for Clerk before opening this device's saved copy (Clerk may be unreachable). */
 const CLERK_GRACE_MS = 6000;
 

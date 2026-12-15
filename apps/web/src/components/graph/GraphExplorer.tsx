@@ -59,7 +59,7 @@ function boundsOf(points: [number, number][]): CameraRequest["bounds"] | null {
   ];
 }
 
-const INTRO_SEEN = "gadaboo.graphIntro";
+const INTRO_SEEN = "trippr.graphIntro";
 
 /**
  * What this screen is, for a first visit. Without it the canvas is a tangle of dots with no way in: nothing said
