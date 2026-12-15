@@ -17,7 +17,7 @@ import { AlertIcon, CheckIcon, InfoIcon } from "./icons";
 
 type ButtonLook = {
   /** `board` is for buttons that sit on the dark departure board. */
-  variant?: "primary" | "secondary" | "ghost" | "danger" | "board";
+  variant?: "primary" | "secondary" | "ghost" | "danger" | "board" | "sky";
   size?: "sm" | "md";
 };
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & ButtonLook;
@@ -30,6 +30,8 @@ const BUTTON_VARIANTS = {
   ghost: "text-ink-soft hover:text-ink hover:bg-paper-2 border border-transparent",
   danger: "bg-card text-err border border-line hover:border-err",
   board: "bg-board-2 text-amber-soft border border-board-3 hover:text-amber hover:border-amber-soft/60",
+  // The second colour beside a primary; text-card keeps it readable in dark mode, where sky is light.
+  sky: "bg-sky text-card border border-sky hover:bg-sky/85 hover:border-sky/85 shadow-[0_1px_0_rgb(31_43_77/0.15)]",
 };
 const BUTTON_SIZES = { sm: "h-8 px-2.5 text-xs gap-1.5", md: "h-10 px-3.5 text-sm gap-2" };
 

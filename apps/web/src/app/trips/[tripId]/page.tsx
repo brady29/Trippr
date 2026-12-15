@@ -64,6 +64,7 @@ function RouteRow({
   onSelect: (checked: boolean) => void;
 }) {
   const qc = useQueryClient();
+  const router = useRouter();
   const toast = useToast();
   const confirm = useConfirm();
   const tripId = trip.trip.id;
@@ -94,6 +95,7 @@ function RouteRow({
       qc.setQueryData(keys.route(view.route.id), view);
       void refresh();
       toast(`Created "${view.route.name}"`, "ok");
+      router.push(routeHref(tripId, view.route.id));
     },
     onError,
   });
@@ -209,6 +211,30 @@ function RouteRow({
   );
 }
 
+/**
+ * Starts an empty route and opens it. Blue, not the orange primary: it sits beside "Open route", which stays the one
+ * primary button on the page.
+ */
+function NewRouteButton({ tripId }: { tripId: string }) {
+  const qc = useQueryClient();
+  const router = useRouter();
+  const toast = useToast();
+  const create = useMutation({
+    mutationFn: () => api<RouteView>(`/trips/${tripId}/routes`, { method: "POST", body: { name: "New route" } }),
+    onSuccess: (view) => {
+      qc.setQueryData(keys.route(view.route.id), view);
+      void qc.invalidateQueries({ queryKey: keys.trip(tripId) });
+      router.push(routeHref(tripId, view.route.id));
+    },
+    onError: (e) => toast(e instanceof Error ? e.message : "Couldn't make the route", "error"),
+  });
+  return (
+    <Button variant="sky" onClick={() => create.mutate()} disabled={create.isPending}>
+      <span aria-hidden>+</span> New route
+    </Button>
+  );
+}
+
 /** The route the group is going with, up top: its timeline and the numbers that matter. */
 function CurrentRoute({ trip, route }: { trip: TripDetail; route: RouteSummary }) {
   const view = useRoute(route.id);
@@ -246,9 +272,12 @@ function CurrentRoute({ trip, route }: { trip: TripDetail; route: RouteSummary }
           </h2>
           <p className="mt-1 text-sm text-ink-soft">{route.cities.join(" → ") || "No stops yet"}</p>
         </div>
-        <ButtonLink href={href} variant="primary">
-          Open route
-        </ButtonLink>
+        <div className="flex flex-wrap gap-2">
+          <ButtonLink href={href} variant="primary">
+            Open route
+          </ButtonLink>
+          {hasRole(trip.role, "editor") ? <NewRouteButton tripId={trip.trip.id} /> : null}
+        </div>
       </div>
       <div className="border-t-2 border-dashed border-line px-4 py-4 sm:px-5">
         {view.data ? <Timeline view={view.data} variant="inline" /> : <div className="h-9 animate-pulse rounded-md bg-paper-2" />}
@@ -683,18 +712,10 @@ function Welcome({ trip }: { trip: TripDetail }) {
 
 function TripHome({ tripId }: { tripId: string }) {
   const trip = useTrip(tripId);
-  const qc = useQueryClient();
   const router = useRouter();
   const [selected, setSelected] = useState<string[]>([]);
   // The current route is on this page anyway (same request as the card below): its ticket out says when the trip really leaves.
   const currentView = useRoute(trip.data?.routes.find((r) => r.isCurrent)?.id ?? "");
-  const create = useMutation({
-    mutationFn: () => api<RouteView>(`/trips/${tripId}/routes`, { method: "POST", body: { name: "New route" } }),
-    onSuccess: (view) => {
-      qc.setQueryData(keys.route(view.route.id), view);
-      router.push(routeHref(tripId, view.route.id));
-    },
-  });
 
   if (trip.isPending) return <div className="mx-auto max-w-6xl px-4 py-8"><Spinner /></div>;
   if (trip.error) return <ScreenError error={trip.error} what="trip" tripId={tripId} onRetry={() => void trip.refetch()} />;
@@ -715,14 +736,6 @@ function TripHome({ tripId }: { tripId: string }) {
             <BoardStat label="Routes" value={t.routes.length} />
             <BoardStat label="Group size" value={t.trip.travellers ?? 1} />
           </>
-        }
-        actions={
-          canEdit ? (
-            // On the board, not red: "Open route" below is the one red button on this page, so it is the one seen first.
-            <Button size="sm" variant="board" onClick={() => create.mutate()} disabled={create.isPending}>
-              New route
-            </Button>
-          ) : undefined
         }
       />
       {/* Two columns when the page itself is wide enough (the menu takes 255px of a laptop screen). */}
@@ -780,9 +793,14 @@ function TripHome({ tripId }: { tripId: string }) {
                 ))}
               </ul>
               {t.routes.length === 0 ? (
-                <p className="px-4 py-6 text-center text-sm text-ink-soft">
-                  No routes yet.{canEdit ? " Start one with New route." : ""}
-                </p>
+                <div className="flex flex-col items-center gap-3 px-4 py-6 text-center text-sm text-ink-soft">
+                  <p>No routes yet.</p>
+                  {canEdit ? <NewRouteButton tripId={tripId} /> : null}
+                </div>
+              ) : !current && canEdit ? (
+                <div className="flex justify-center px-4 py-4">
+                  <NewRouteButton tripId={tripId} />
+                </div>
               ) : null}
             </section>
           </div>
