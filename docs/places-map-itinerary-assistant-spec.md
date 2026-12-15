@@ -121,7 +121,7 @@ The reader already pulls activities out of a message (title, city, source URL, t
 - An interface `Geocoder.search({ text, near: {lat, lon}, countryIso }) → { lat, lon, address, osmId } | null`.
 - First implementation: **Nominatim** (public OSM service). It needs no key. Its usage policy:
   - at most one request a second, enforced with a queue in the API
-  - a `User-Agent` naming the app (`Gadaboo (github.com/brady29/Trippr)`)
+  - a `User-Agent` naming the app (`Gadaboo (github.com/brady29/gadaboo)`)
   - results cached
   - no bulk jobs.
 

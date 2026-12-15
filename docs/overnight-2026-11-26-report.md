@@ -6,12 +6,12 @@ Everything in [the spec](overnight-2026-11-26-spec.md) was built. Each batch pas
 
 | Batch | PR | What | Live |
 |---|---|---|---|
-| 1 | brady29/Trippr#51 | Animated split-flap boards, swipe to vote, group taste charts | Deployed, checked |
-| 2 | brady29/Trippr#52 | Telegram bot (switched off until set up), boards in background tabs land at once | Deployed, checked |
-| 3 | brady29/Trippr#53 | Trip strip you can drag, busy holidays, free cancellation deadlines | Deployed, checked |
-| 4 | brady29/Trippr#54 | Line map, two-route map on Compare, Suggest a better order | Deployed |
-| 5 | brady29/Trippr#55 | Where the money goes: budget flow and budget per person | See below |
-| 6 | brady29/Trippr#56 | Accessibility, slow-network saving, phone layout, quality tests | See below |
+| 1 | brady29/gadaboo#51 | Animated split-flap boards, swipe to vote, group taste charts | Deployed, checked |
+| 2 | brady29/gadaboo#52 | Telegram bot (switched off until set up), boards in background tabs land at once | Deployed, checked |
+| 3 | brady29/gadaboo#53 | Trip strip you can drag, busy holidays, free cancellation deadlines | Deployed, checked |
+| 4 | brady29/gadaboo#54 | Line map, two-route map on Compare, Suggest a better order | Deployed |
+| 5 | brady29/gadaboo#55 | Where the money goes: budget flow and budget per person | See below |
+| 6 | brady29/gadaboo#56 | Accessibility, slow-network saving, phone layout, quality tests | See below |
 
 Test counts grew from 198 to 215 rules tests, 431 to 442 API tests (plus 10 Telegram tests), 60 to 67 web unit tests, and 72 to 105 browser tests.
 
