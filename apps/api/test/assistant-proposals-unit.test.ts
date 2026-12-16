@@ -1,5 +1,6 @@
 import type { AssistantProposal, AssistantTurn, Hub, RouteView } from "@gadaboo/contracts";
 import { describe, expect, it } from "vitest";
+import { jsonSchemaOf } from "../src/ai/json";
 import { historyMessages, withSuggestions } from "../src/services/assistant/helpers";
 import {
   advanceVersions,
@@ -14,7 +15,7 @@ import {
   markStale,
   openRouteIds,
   parseProposeInput,
-  proposeToolDefinition,
+  proposeInput,
   updateProposal,
   type ProposalFacts,
 } from "../src/services/assistant/proposals";
@@ -27,7 +28,7 @@ const osaka = { code: "OSA", name: "Osaka", lat: 34.69, lon: 135.5, countryIso: 
 
 const view = {
   route: { id: "route-main", tripId: "asia-2027", name: "Main", tags: [], isCurrent: true, version: 7, createdAt: "2026-01-01" },
-  trip: { id: "asia-2027", name: "Asia 2027", startDate: "2027-05-09", travellers: 2 },
+  trip: { id: "asia-2027", name: "Sample trip", startDate: "2027-05-09", travellers: 2 },
   role: "editor",
   stops: [
     {
@@ -139,9 +140,9 @@ describe("propose_changes input", () => {
   });
 
   it("is described to the model with each kind and a limit of 5", () => {
-    const def = proposeToolDefinition();
-    expect(def.name).toBe("propose_changes");
-    const schema = def.parametersJsonSchema as Record<string, unknown>;
+    // The model is shown the full schema; any input gets through to parseProposeInput, which checks each one.
+    expect(proposeInput.safeParse({ proposals: [{ kind: "nonsense" }] }).success).toBe(true);
+    const schema = jsonSchemaOf(proposeInput);
     expect(schema).not.toHaveProperty("$schema");
     const proposals = (schema.properties as Record<string, { maxItems?: number }>).proposals!;
     expect(proposals.maxItems).toBe(5);
@@ -346,6 +347,6 @@ describe("stored suggestions", () => {
     const turns = updateProposal(thread(), "prop-1", (p) => ({ ...p, status: "applied" }));
     expect(withSuggestions(turns[1]!)).toContain(`[Suggested changes: "Tokyo: 4 → 5 nights" (applied); "Add Kyoto for 2 nights after Tokyo" (open);`);
     expect(withSuggestions(turns[0]!)).toBe("More time in Tokyo?");
-    expect(historyMessages(turns)[1]!.parts![0]!.text).toContain("(applied)");
+    expect(historyMessages(turns)[1]!.text).toContain("(applied)");
   });
 });

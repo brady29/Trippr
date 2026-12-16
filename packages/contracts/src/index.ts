@@ -13,7 +13,7 @@ export * from "./recommend";
 export * from "./telegram";
 export * from "./instagram";
 export * from "./expenses";
-export * from "./rule-view";
+export * from "./route-view";
 export * from "./reminders";
 export * from "./todos";
 export * from "./climate";

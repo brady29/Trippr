@@ -9,8 +9,6 @@ import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";
 import { AppError } from "../errors";
-import { createGeminiAssistantModel, type AssistantModel } from "../services/assistant/model";
-import { createAssistant } from "../services/assistant/service";
 
 const idParams = z.object({ id: z.string().min(1) });
 const proposalParams = z.object({ id: z.string().min(1), proposalId: z.string().min(1).max(80) });
@@ -19,17 +17,8 @@ const HEARTBEAT_MS = 15_000;
 const DEMO_MESSAGE = "Asking the assistant is off for the demo account, so public visitors don't run up a bill. Here's an example conversation instead.";
 const DEMO_PROPOSAL_MESSAGE = "The demo account is read-only, so it can't apply suggested changes.";
 
-export function assistantRoutes(app: FastifyInstance, ctx: AppContext, options: { model?: AssistantModel } = {}) {
-  const { config, guards } = ctx;
-  const model =
-    options.model ??
-    (ctx.gemini
-      ? createGeminiAssistantModel(ctx.gemini, {
-          model: config.ASSISTANT_MODEL,
-          log: (feature, err) => ctx.log.warn({ err, feature }, "assistant: Gemini turned down a feature; answering without it"),
-        })
-      : null);
-  const assistant = createAssistant(ctx, model);
+export function assistantRoutes(app: FastifyInstance, ctx: AppContext) {
+  const { config, guards, assistant } = ctx;
   const allowed = new Set(config.WEB_ORIGIN.split(",").map((o) => o.trim()));
 
   /** My thread on this trip, and whether I can ask. */

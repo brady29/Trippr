@@ -9,7 +9,7 @@ import { ModeIcon, MinusIcon, PlusIcon, XIcon } from "./icons";
 import { RouteGlobe, type GlobeStop } from "./route-globe";
 
 /**
- * The route page's map, opened out into the welcome page's globe: the real trip flies itself leg by leg from home,
+ * The route page's map, opened out into the welcome page's globe: the trip flies itself leg by leg from home,
  * lighting each stop as it lands, then stays open to look round. Pick a stop (on the globe, in the rail, or with the
  * arrow keys) and the camera flies there and the card shows its dates, tickets, hotel and plans.
  */

@@ -117,7 +117,7 @@ test("smart add stop suggests where a city fits, and a trade so the flight home 
   await expect(preview).toContainText("Fits best between Hong Kong and Hanoi");
   await expect(preview).toContainText("I'd suggest 1 night");
   await expect(page.getByRole("spinbutton", { name: "Nights" })).toHaveValue("1");
-  await expect(preview).toContainText("would move QR 961 off its booked dates");
+  await expect(preview).toContainText("would move Flight QR 961 off its booked dates");
   await expect(preview.getByTestId("add-trade").first()).toBeVisible();
   const home = await page.getByTestId("home-date").innerText();
   await page.getByRole("button", { name: "Add stop" }).click();

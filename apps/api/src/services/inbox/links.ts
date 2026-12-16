@@ -51,9 +51,9 @@ function oembedFor(url: string, host: string): string | null {
   return null;
 }
 
-async function fetchJson(url: string, timeoutMs: number): Promise<Record<string, unknown> | null> {
+async function fetchJson(fetchImpl: typeof fetch, url: string, timeoutMs: number): Promise<Record<string, unknown> | null> {
   try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs), headers: { accept: "application/json" } });
+    const res = await fetchImpl(url, { signal: AbortSignal.timeout(timeoutMs), headers: { accept: "application/json" } });
     if (!res.ok) return null;
     return (await res.json()) as Record<string, unknown>;
   } catch {
@@ -63,14 +63,16 @@ async function fetchJson(url: string, timeoutMs: number): Promise<Record<string,
 
 const s = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : null);
 
-export async function previewLinks(urls: string[], options: { fetchPreviews: boolean; timeoutMs?: number }): Promise<LinkPreview[]> {
+/** Each link, with what its platform says about it when there is a `fetch` to ask with (null: links only). */
+export async function previewLinks(urls: string[], options: { fetch: typeof fetch | null; timeoutMs?: number }): Promise<LinkPreview[]> {
+  const fetchImpl = options.fetch;
   return Promise.all(
     urls.map(async (url) => {
       const host = hostOf(url);
       const base: LinkPreview = { url, host, social: isSocial(host), title: null, author: null, thumbnailUrl: null };
-      const endpoint = options.fetchPreviews ? oembedFor(url, host) : null;
-      if (!endpoint) return base;
-      const data = await fetchJson(endpoint, options.timeoutMs ?? 4000);
+      const endpoint = fetchImpl ? oembedFor(url, host) : null;
+      if (!fetchImpl || !endpoint) return base;
+      const data = await fetchJson(fetchImpl, endpoint, options.timeoutMs ?? 4000);
       if (!data) return base;
       return { ...base, title: s(data.title), author: s(data.author_name), thumbnailUrl: s(data.thumbnail_url) };
     }),

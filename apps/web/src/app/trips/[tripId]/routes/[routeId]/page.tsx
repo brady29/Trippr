@@ -1,11 +1,10 @@
 "use client";
 
-import { hasRole, type City, type RouteView, type StopView } from "@gadaboo/contracts";
+import { deriveRoute, hasRole, type City, type RouteView, type StopView } from "@gadaboo/contracts";
 import {
   bookingNames,
   describeAnchors,
   editImpact,
-  estimateRoute,
   tripStyle,
   type BudgetStyle,
   fixesFor,
@@ -15,9 +14,11 @@ import {
   nextToBook,
   planInsert,
   planNights,
+  type RuleStop,
   setOffDate,
   shortDate,
   stopPace,
+  TRAVEL_LABEL,
   type Check,
   type EditImpact,
   type Fix,
@@ -66,7 +67,7 @@ import { api, download } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useTripFlightPrices } from "@/lib/flights";
 import { likedIdeas } from "@/lib/liked";
-import { ruleHome, ruleStops, useCitySearch, useClimate, usePlanToggle, useRoute, useRouteEdit, useRouteLibrary, type RouteEdit } from "@/lib/queries";
+import { useCitySearch, useClimate, usePlanToggle, useRoute, useRouteEdit, useRouteLibrary, type SavedEdit } from "@/lib/queries";
 import { changeBar, dragOrder, moveLabel as describeMove, nightsInverse, pushUndo, stepOrder } from "@/lib/route-edits";
 
 // The drawers open on demand, so their code loads then rather than with the page.
@@ -153,8 +154,6 @@ function Editor({ view }: { view: RouteView }) {
   );
   const ids = view.stops.map((s) => s.id);
   const start = view.trip.startDate;
-  const rules = useMemo(() => ruleStops(view.stops), [view.stops]);
-  const home = useMemo(() => ruleHome(view), [view]);
   // The cost estimate follows the style sliders at once; the owner's choice is saved a moment later.
   const { styleStay, styleFood, styleActivities, styleFlight } = view.trip;
   const savedStyle = useMemo(() => tripStyle({ styleStay, styleFood, styleActivities, styleFlight }), [styleStay, styleFood, styleActivities, styleFlight]);
@@ -164,7 +163,12 @@ function Editor({ view }: { view: RouteView }) {
     if (!styleSave.current) setStyle(savedStyle);
   }, [savedStyle]);
   useEffect(() => () => void (styleSave.current && clearTimeout(styleSave.current)), []);
-  const estimate = useMemo(() => estimateRoute(view, style), [view, style]);
+  // The route as the rules see it, and the estimate at the sliders' style: one derivation, as the server's.
+  const {
+    view: shown,
+    rules: { stops: rules, home },
+  } = useMemo(() => deriveRoute(view, { style }), [view, style]);
+  const { estimate } = shown;
   const changeStyle = (next: BudgetStyle) => {
     setStyle(next);
     if (view.role !== "owner") return;
@@ -200,7 +204,7 @@ function Editor({ view }: { view: RouteView }) {
     () =>
       nextToBook({
         startDate: start,
-        stops: rules.map((r) => ({ ...r, arriveMode: r.view.arriveMode })),
+        stops: rules,
         home,
         today: today(),
         fareVerdicts:
@@ -245,20 +249,20 @@ function Editor({ view }: { view: RouteView }) {
   };
   const planAdd = useCallback(
     (city: City, nights: number, position: number) =>
-      planInsert(start, rules, { id: "new", nights, cityName: city.name, countryIso: city.countryIso, countryName: city.countryName, visaRule: null, view: rules[0]?.view as StopView }, position, home),
+      planInsert<RuleStop>(start, rules, { id: "new", nights, cityName: city.name, countryIso: city.countryIso, countryName: city.countryName, visaRule: null }, position, home),
     [start, rules, home],
   );
   const [trade, setTrade] = useState<{ stopId: string; delta: number; plan: NightsPlan } | null>(null);
   const [guard, setGuard] = useState<Guard | null>(null);
   const [dragHint, setDragHint] = useState<string | null>(null);
   // Undo stack of this session's own edits: each entry knows how to put the route back.
-  const [stack, setStack] = useState<{ message: string; inverse: RouteEdit }[]>([]);
+  const [stack, setStack] = useState<{ message: string; inverse: SavedEdit }[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
   // A stop added or removed (by anyone) makes old reorders meaningless, so the stack starts again.
   const stopCount = ids.length;
   useEffect(() => setStack([]), [stopCount]);
 
-  const record = (message: string, inverse?: RouteEdit) => {
+  const record = (message: string, inverse?: SavedEdit) => {
     if (inverse) setStack((s) => pushUndo(s, { message, inverse }));
     setNotice(message);
   };
@@ -273,7 +277,7 @@ function Editor({ view }: { view: RouteView }) {
 
   const setNights = (next: NightsChange[], impact: EditImpact) => {
     const message = nightsMessage(view.stops, next, impact, hasBookings);
-    const inverse: RouteEdit = { kind: "setNights", nights: nightsInverse(view.stops, next) };
+    const inverse: SavedEdit = { kind: "setNights", nights: nightsInverse(view.stops, next) };
     edit.mutate({ kind: "setNights", nights: next }, { onSuccess: () => record(message, inverse) });
     setTrade(null);
   };
@@ -292,7 +296,7 @@ function Editor({ view }: { view: RouteView }) {
     const byId = new Map(rules.map((r) => [r.id, r]));
     const impact = editImpact(start, rules, stopIds.map((id) => byId.get(id)!), home);
     const run = () => {
-      const inverse: RouteEdit = { kind: "reorder", stopIds: ids };
+      const inverse: SavedEdit = { kind: "reorder", stopIds: ids };
       const message = [what, ...impactParts(impact, hasBookings)].join(" · ");
       edit.mutate({ kind: "reorder", stopIds }, { onSuccess: () => record(message, inverse) });
     };
@@ -604,6 +608,7 @@ function Editor({ view }: { view: RouteView }) {
                             stop={stop}
                             prev={view.stops[i - 1]}
                             travellers={view.trip.travellers ?? 1}
+                            cabin={view.trip.styleFlight ?? 1}
                             canEdit={canEdit}
                             onUse={(o) =>
                               edit.mutate({
@@ -611,8 +616,9 @@ function Editor({ view }: { view: RouteView }) {
                                 stopId: stop.id,
                                 body: {
                                   arriveMode: o.arriveMode,
-                                  arriveCostCad: o.costPerPersonCad,
-                                  ...(stop.arriveNote ? {} : { arriveNote: o.mode === "car" ? "Rental car" : o.mode === "bus" ? "Bus" : o.label }),
+                                  // A modelled price is not a ticket: clear any entered cost so the Estimate models this mode instead of counting it as known money.
+                                  arriveCostCad: null,
+                                  ...(stop.arriveNote ? {} : { arriveNote: TRAVEL_LABEL[o.mode] }),
                                 },
                               })
                             }

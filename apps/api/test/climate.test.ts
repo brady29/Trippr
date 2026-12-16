@@ -74,7 +74,7 @@ describe("GET /climate", () => {
   const archive = fakeArchive();
 
   beforeAll(async () => {
-    h = await startHarness({ env: { CLIMATE: "on" }, climateFetch: archive.fetchImpl });
+    h = await startHarness({ fetches: { climate: archive.fetchImpl } });
     api = (await signIn(h.app, "Climate Reader")).api;
   });
   afterAll(async () => h?.close());
@@ -116,7 +116,7 @@ describe("GET /climate while a city is still being looked up", () => {
       if (failing && url.searchParams.get("latitude")?.startsWith("39.9")) return new Response("slow down", { status: 429 });
       return ok.fetchImpl(input);
     }) as unknown as typeof fetch;
-    h = await startHarness({ env: { CLIMATE: "on" }, climateFetch: fetchImpl });
+    h = await startHarness({ fetches: { climate: fetchImpl } });
     api = (await signIn(h.app, "Climate Waiter")).api;
   });
   afterAll(async () => h?.close());

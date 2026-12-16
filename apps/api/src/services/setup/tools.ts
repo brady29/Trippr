@@ -1,9 +1,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { dailyEstimateCad, distanceKm, flightClassFactor, travelOptions, type BudgetStyle, type PlaceFacts } from "@gadaboo/rules";
-import type { GraphClient } from "../../db/graph";
+import { dailyEstimateCad, quoteLeg, type BudgetStyle, type LegEvidence, type LegQuote, type PlaceFacts } from "@gadaboo/rules";
 import type { Repositories } from "../../repositories";
-import { cypher } from "../../repositories/queries";
+import { loadLegEvidence, placeFacts } from "../leg-evidence";
 import type { CityDetails, HomePlace, PlaceSummary, PlannerTools, TravelBetween } from "./types";
 
 export interface KnownArea {
@@ -36,54 +35,30 @@ export function loadKnownAreas(seedDir: string | null): (cityCode: string) => Kn
   };
 }
 
-type FactsRow = {
-  code: string;
-  name: string;
-  lat: number;
-  lon: number;
-  countryIso: string;
-  hubs: { kind: string | null; stationKind: string | null }[];
-};
+/** Door-to-door hours, to a tenth. */
+export const hours = (min: number) => Math.round((min / 60) * 10) / 10;
 
-function toFacts(r: FactsRow): PlaceFacts {
-  const hubs = (r.hubs ?? []).filter((h) => h && h.kind);
-  return {
-    code: r.code,
-    name: r.name,
-    countryIso: r.countryIso,
-    lat: Number(r.lat),
-    lon: Number(r.lon),
-    airport: hubs.some((h) => h.kind === "airport"),
-    hsr: hubs.some((h) => h.kind === "station" && h.stationKind === "hsr"),
-    rail: hubs.some((h) => h.kind === "station" && h.stationKind !== "maglev" && h.stationKind !== "metro"),
-  };
+/** Home as a place to fly from: trip setup assumes it has an airport. */
+export const homeFacts = (home: HomePlace): PlaceFacts => ({ code: home.code, name: home.name, countryIso: home.countryIso, lat: home.lat, lon: home.lon, airport: true, hsr: false, rail: false });
+
+/**
+ * The Leg estimate as trip setup asks for it: the group's travellers and Cabin, with the Evidence loaded for the
+ * pair. The planner's travel tool and the Flights step both price through here, so they show the same fare.
+ */
+export function setupLeg(a: PlaceFacts, b: PlaceFacts, trip: { travellers: number; style: BudgetStyle }, evidence: LegEvidence): LegQuote {
+  return quoteLeg(a, b, { travellers: trip.travellers, cabin: trip.style.flight, evidence });
 }
-
-/** Where a place is and what serves it; a city with no hubs on record is assumed to have an airport. */
-export async function placeFacts(db: GraphClient, codes: string[]): Promise<Map<string, PlaceFacts>> {
-  if (!codes.length) return new Map();
-  const rows = await db.query<FactsRow>(cypher("travel/facts", db.dialect), { codes }, { readOnly: true });
-  return new Map(
-    rows.map((r) => {
-      const f = toFacts(r);
-      if (!r.hubs?.some((h) => h && h.kind)) f.airport = true;
-      return [f.code, f];
-    }),
-  );
-}
-
-const round5 = (n: number) => Math.round(n / 5) * 5;
-const hours = (min: number) => Math.round((min / 60) * 10) / 10;
 
 export function createPlannerTools(deps: {
-  db: GraphClient;
   repos: Repositories;
   style: BudgetStyle;
   travellers: number;
   home: HomePlace | null;
+  /** The day Live fares are looked up for: the trip's start date. */
+  date: string | null;
   knownAreas: (cityCode: string) => KnownArea[];
 }): PlannerTools {
-  const { db, repos, style } = deps;
+  const { repos, style } = deps;
   const summary = (c: { code: string; name: string; countryIso: string; countryName: string; lat: number; lon: number; population?: number | null }): PlaceSummary => ({
     code: c.code,
     name: c.name,
@@ -109,7 +84,7 @@ export function createPlannerTools(deps: {
       const unique = [...new Set(codes.map((c) => c.toUpperCase()))].slice(0, 12);
       const [cities, facts, ideas] = await Promise.all([
         repos.cities.getMany(unique),
-        placeFacts(db, unique),
+        placeFacts(repos.travel, unique),
         repos.setup.cityIdeas(unique),
       ]);
       const out: CityDetails[] = [];
@@ -132,24 +107,15 @@ export function createPlannerTools(deps: {
 
     async travel(from, to): Promise<TravelBetween | null> {
       const codes = [from, to].filter((c) => c !== "HOME").map((c) => c.toUpperCase());
-      const facts = await placeFacts(db, codes);
+      const facts = await placeFacts(repos.travel, codes);
       const home = deps.home;
-      const a: PlaceFacts | undefined =
-        from === "HOME"
-          ? home
-            ? { code: home.code, name: home.name, countryIso: home.countryIso, lat: home.lat, lon: home.lon, airport: true, hsr: false, rail: false }
-            : undefined
-          : facts.get(from.toUpperCase());
+      const a: PlaceFacts | undefined = from === "HOME" ? (home ? homeFacts(home) : undefined) : facts.get(from.toUpperCase());
       const b = facts.get(to.toUpperCase());
       if (!a || !b) return null;
-      const km = Math.round(distanceKm(a, b));
-      const options = travelOptions(a, b, [], { travellers: deps.travellers }).map((o) => ({
-        mode: o.mode,
-        hours: hours(o.minutes),
-        perPersonCad: round5(o.mode === "flight" ? o.costPerPersonCad * flightClassFactor(style.flight) : o.costPerPersonCad),
-      }));
-      if (!options.length) options.push({ mode: "flight", hours: hours(175 + (km / 750) * 60), perPersonCad: round5((50 + km * 0.11) * flightClassFactor(style.flight)) });
-      return { from: a.name, to: b.name, km, options: options.slice(0, 3) };
+      const evidence = await loadLegEvidence(repos.travel, [{ from: a.code, to: b.code }], { date: deps.date });
+      const quote = setupLeg(a, b, deps, evidence(a.code, b.code));
+      const options = quote.options.slice(0, 3).map((o) => ({ mode: o.mode, hours: hours(o.minutes), perPersonCad: o.perPersonCad, priced: o.cost.source }));
+      return { from: a.name, to: b.name, km: quote.km, options };
     },
   };
 }

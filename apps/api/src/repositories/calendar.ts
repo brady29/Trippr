@@ -41,10 +41,6 @@ export function calendarRepository(db: GraphClient) {
       const [row] = await db.query<FeedOwner>(q("calendar/feed-by-hash"), { tokenHash }, read);
       return row ? { userId: String(row.userId), tripId: String(row.tripId), includePrivate: row.includePrivate === true, role: row.role ?? null } : null;
     },
-    async currentRouteId(tripId: string): Promise<string | null> {
-      const [row] = await db.query<{ id: string }>(q("calendar/current-route"), { tripId }, read);
-      return row?.id ?? null;
-    },
     /** Booking references and seats for a route's legs (editors and the owner only). */
     async legRefs(routeId: string): Promise<LegPrivate[]> {
       return db.query<LegPrivate>(q("bookings/leg-refs"), { routeId }, read);

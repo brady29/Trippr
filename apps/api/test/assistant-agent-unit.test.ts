@@ -2,9 +2,7 @@ import type { Hub, RouteView } from "@gadaboo/contracts";
 import { describe, expect, it } from "vitest";
 import { diffFor, trimRows, type DiffFacts } from "../src/services/assistant/diff";
 import { createFlightSearcher, flightQueryText, isFlightLabel, flightsFromLabels, googleFlightsUrl, limitSearches, linkOnlyFlightSearcher, oneAtATime, parseFlightLabel, type FlightSearchResult } from "../src/services/assistant/flights";
-import { AppError } from "../src/errors";
-import { isUnexpectedToolFailure } from "../src/services/assistant/service";
-import { prepareTool, toolDefinitions, ToolError, type ToolContext } from "../src/services/assistant/tools";
+import { assistantTools, type ToolContext } from "../src/services/assistant/tools";
 
 // The Gadaboo agent's pure parts: before/after views and the Google Flights search.
 // No database, so this file also runs without Docker
@@ -15,7 +13,7 @@ const osaka = { code: "OSA", name: "Osaka", lat: 34.69, lon: 135.5, countryIso: 
 
 const view = {
   route: { id: "route-main", tripId: "asia-2027", name: "Main", tags: [], isCurrent: true, version: 7, createdAt: "2026-01-01" },
-  trip: { id: "asia-2027", name: "Asia 2027", startDate: "2027-05-09", travellers: 2 },
+  trip: { id: "asia-2027", name: "Sample trip", startDate: "2027-05-09", travellers: 2 },
   role: "editor",
   stops: [
     {
@@ -242,23 +240,15 @@ describe("Google Flights search", () => {
   });
 
   it("is one of the agent's tools, labelled with codes in capitals and city names as written", () => {
-    expect(toolDefinitions().map((t) => t.name)).toContain("search_flights");
-    const ctx = {} as ToolContext;
-    expect(prepareTool("search_flights", { from: "yyz", to: "nrt", departDate: "2027-05-08" }, ctx).label).toBe("Searching Google Flights YYZ → NRT…");
-    expect(prepareTool("search_flights", { from: "Toronto", to: "Tokyo", departDate: "2027-05-08" }, ctx).label).toBe("Searching Google Flights Toronto → Tokyo…");
+    const flights = assistantTools({} as ToolContext).find((t) => t.name === "search_flights")!;
+    expect(flights).toBeDefined();
+    const label = (args: object) => flights.label?.(flights.input.parse(args));
+    expect(label({ from: "yyz", to: "nrt", departDate: "2027-05-08" })).toBe("Searching Google Flights YYZ → NRT…");
+    expect(label({ from: "Toronto", to: "Tokyo", departDate: "2027-05-08" })).toBe("Searching Google Flights Toronto → Tokyo…");
   });
 });
 
-describe("tool failure warnings", () => {
-  it("warns about an unexpected error, but not about bad input or a lookup the member stopped", () => {
-    const running = new AbortController().signal;
-    const stopped = AbortSignal.abort();
-    expect(isUnexpectedToolFailure(new Error("browser crashed"), running)).toBe(true);
-    expect(isUnexpectedToolFailure(new Error("browser has been closed"), stopped)).toBe(false);
-    expect(isUnexpectedToolFailure(new ToolError("bad dates"), running)).toBe(false);
-    expect(isUnexpectedToolFailure(new AppError(404, "not_found", "No such stop"), running)).toBe(false);
-  });
-});
+// A lookup the member stopped isn't logged as a tool failure: see ai-model-unit.test.ts.
 
 describe("live fare searches per answer", () => {
   it("runs the first few and shares only the link after that", async () => {

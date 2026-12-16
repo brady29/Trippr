@@ -4,7 +4,7 @@ import type { CompareResult, LibraryActivity, PathResult, RouteView, StopLibrary
 import { afterAll, beforeAll, describe, expect, it, onTestFinished } from "vitest";
 import { loadConfig } from "../src/config";
 import { createGraphClient } from "../src/db";
-import { client, SEED_DIR, signIn, startHarness, type Harness } from "./harness";
+import { client, SEED_DIR, signIn, startHarness, startInstance, type Harness } from "./harness";
 
 let h: Harness;
 let owner: Awaited<ReturnType<typeof signIn>>;
@@ -333,9 +333,15 @@ describe("invites and roles", () => {
   });
 
   it("is off when DEMO_TRIP_ID names a real trip instead of the sample", async () => {
-    const other = await startHarness({ env: { DEMO_TRIP_ID: TRIP } });
-    onTestFinished(() => other.close());
-    expect((await client(other.app).post("/auth/demo")).status).toBe(404);
+    // Another app on this harness's database, not a second harness: on Neo4j that would drop the one shared database.
+    const other = await startInstance(h, { config: { DEMO_TRIP_ID: TRIP } });
+    try {
+      expect((await client(other.app).post("/auth/demo")).status).toBe(404);
+    } finally {
+      await other.close();
+    }
+    // The rest of this file still has the seeded trip (regression: a nested harness wiped it on Neo4j).
+    expect((await owner.api.get(`/routes/${MAIN}`)).status).toBe(200);
   });
 });
 

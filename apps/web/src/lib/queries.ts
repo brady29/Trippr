@@ -4,7 +4,6 @@ import type {
   ActivityFacets,
   ActivityPage,
   ActivityPageQuery,
-  AddStopBody,
   City,
   DataSourcesResponse,
   Comment,
@@ -13,7 +12,6 @@ import type {
   CreateRouteBody,
   LibraryActivity,
   PatchActivityBody,
-  PatchStopBody,
   PathResult,
   PlaceBody,
   PlaceLookupResult,
@@ -24,13 +22,11 @@ import type {
   SuggestionsResponse,
   RouteView,
   StopLibrary,
-  StopView,
   TripDetail,
   TripListItem,
   ClimateResponse,
 } from "@gadaboo/contracts";
-import { ruleHome, ruleStops } from "@gadaboo/contracts";
-import { computeBudget, effectiveStopCosts, estimateRoute, runChecks } from "@gadaboo/rules";
+import { applyEdit, type RouteEdit } from "@gadaboo/contracts";
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient, type Query, type QueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { api, isConflict } from "./api";
@@ -273,84 +269,12 @@ export const usePath = (params: { from: string; to: string; by: string; railOnly
 };
 
 /**
- * Recompute dates and checks in the browser with the same rules module the
- * API uses, so optimistic edits show the right dates immediately.
+ * A structural Route edit, sent with the route's version. Plans have their own hooks (usePlanToggle, usePlanDay,
+ * no version); the comfort sliders are only previewed here and saved with the trip.
  */
-export { ruleHome, ruleStops };
+export type SavedEdit = Exclude<RouteEdit, { kind: "plan" | "unplan" | "planDay" | "setStyle" }>;
 
-export function recompute(view: RouteView, stops: StopView[]): RouteView {
-  const result = runChecks(view.trip.startDate, ruleStops(stops), ruleHome(view), view.trip.latestReturn);
-  // Chosen hotels and priced legs override the rough estimates, as on the server.
-  const budget = computeBudget(
-    stops.map((s) => ({ id: s.id, nights: s.nights, planned: s.planned, ...effectiveStopCosts(s) })),
-    view.trip.travellers ?? 1,
-  );
-  const checks = result.checks;
-  return {
-    ...view,
-    stops: result.schedule.stops.map(({ stop, arrive, depart }, i) => ({ ...stop.view, order: i, arrive, depart })),
-    budget,
-    estimate: estimateRoute({ trip: view.trip, stops, homeLegs: view.homeLegs }),
-    plannedCostCad: budget.perPerson.activities,
-    checks: {
-      level: result.level,
-      totalNights: result.schedule.totalNights,
-      returnDate: result.schedule.returnDate,
-      checks,
-      visa: result.visa,
-      events: result.events,
-    },
-  };
-}
-
-export type RouteEdit =
-  | { kind: "reorder"; stopIds: string[] }
-  | { kind: "addStop"; body: Omit<AddStopBody, "version"> }
-  | { kind: "patchStop"; stopId: string; body: Omit<PatchStopBody, "version"> }
-  | { kind: "setNights"; nights: { stopId: string; nights: number }[] }
-  | { kind: "deleteStop"; stopId: string }
-  | { kind: "patchRoute"; body: { name?: string; tags?: string[]; isCurrent?: true } };
-
-function optimistic(view: RouteView, edit: RouteEdit): RouteView {
-  switch (edit.kind) {
-    case "reorder": {
-      const byId = new Map(view.stops.map((s) => [s.id, s]));
-      return recompute(view, edit.stopIds.map((id) => byId.get(id)!).filter(Boolean));
-    }
-    case "patchStop":
-      return recompute(
-        view,
-        view.stops.map((s) => (s.id === edit.stopId ? { ...s, ...edit.body } : s)),
-      );
-    case "setNights":
-      return recompute(
-        view,
-        view.stops.map((s) => {
-          const n = edit.nights.find((x) => x.stopId === s.id);
-          return n ? { ...s, nights: n.nights } : s;
-        }),
-      );
-    case "deleteStop":
-      return recompute(
-        view,
-        view.stops.filter((s) => s.id !== edit.stopId),
-      );
-    case "patchRoute":
-      return {
-        ...view,
-        route: {
-          ...view.route,
-          ...(edit.body.name ? { name: edit.body.name } : {}),
-          ...(edit.body.tags ? { tags: edit.body.tags } : {}),
-          ...(edit.body.isCurrent ? { isCurrent: true } : {}),
-        },
-      };
-    case "addStop":
-      return view; // The new stop needs its city and id from the server.
-  }
-}
-
-function send(routeId: string, version: number, edit: RouteEdit): Promise<RouteView> {
+function send(routeId: string, version: number, edit: SavedEdit): Promise<RouteView> {
   switch (edit.kind) {
     case "reorder":
       return api(`/routes/${routeId}/order`, { method: "PUT", body: { stopIds: edit.stopIds, version } });
@@ -382,7 +306,7 @@ export function useRouteEdit(routeId: string) {
   const toast = useToast();
   return useMutation({
     scope: { id: `route-${routeId}` },
-    mutationFn: async (edit: RouteEdit) => {
+    mutationFn: async (edit: SavedEdit) => {
       const current = qc.getQueryData<RouteView>(keys.route(routeId));
       if (!current) throw new Error("This route hasn't loaded yet. Try again in a moment.");
       return send(routeId, current.route.version, edit);
@@ -390,7 +314,7 @@ export function useRouteEdit(routeId: string) {
     onMutate: async (edit) => {
       await qc.cancelQueries({ queryKey: keys.route(routeId) });
       const previous = qc.getQueryData<RouteView>(keys.route(routeId));
-      if (previous) qc.setQueryData(keys.route(routeId), optimistic(previous, edit));
+      if (previous) qc.setQueryData(keys.route(routeId), applyEdit(previous, edit));
       return { previous };
     },
     onError: (error, _edit, context) => {
@@ -440,18 +364,11 @@ export function usePlanToggle(routeId: string) {
         const activity = previousLib?.flatMap((l) => l.activities).find((a) => a.id === activityId);
         qc.setQueryData(
           keys.route(routeId),
-          recompute(
+          applyEdit(
             previousRoute,
-            previousRoute.stops.map((s) =>
-              s.id !== stopId
-                ? s
-                : {
-                    ...s,
-                    planned: planned
-                      ? [...s.planned, { id: activityId, title, when: activity?.when ?? null, costCad: activity?.costCad ?? null }]
-                      : s.planned.filter((p) => p.id !== activityId),
-                  },
-            ),
+            planned
+              ? { kind: "plan", stopId, activity: { id: activityId, title, when: activity?.when ?? null, costCad: activity?.costCad ?? null } }
+              : { kind: "unplan", stopId, activityId },
           ),
         );
       }
@@ -483,14 +400,7 @@ export function usePlanDay(routeId: string) {
     onMutate: async ({ stopId, activityId, body }) => {
       await qc.cancelQueries({ queryKey: keys.route(routeId) });
       const previous = qc.getQueryData<RouteView>(keys.route(routeId));
-      if (previous) {
-        qc.setQueryData<RouteView>(keys.route(routeId), {
-          ...previous,
-          stops: previous.stops.map((s) =>
-            s.id !== stopId ? s : { ...s, planned: s.planned.map((p) => (p.id === activityId ? { ...p, ...body } : p)) },
-          ),
-        });
-      }
+      if (previous) qc.setQueryData(keys.route(routeId), applyEdit(previous, { kind: "planDay", stopId, activityId, body }));
       return { previous };
     },
     onError: (error, _v, context) => {

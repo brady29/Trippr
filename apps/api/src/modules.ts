@@ -1,0 +1,176 @@
+import { fileURLToPath } from "node:url";
+import type { AppContext } from "./app";
+import type { Config } from "./config";
+import { createModel, type Model, type ModelAdapter } from "./ai";
+import { createGemini, createGeminiAdapter } from "./ai/gemini";
+import { createAssistant } from "./services/assistant/service";
+import { createClimate } from "./services/climate/service";
+import { createFlightPrices, type FlightPricesOptions } from "./services/flights/service";
+import { createFx } from "./services/fx/service";
+import { createIdeas } from "./services/ideas/service";
+import { basicReader, createModelReader, type InboxReader } from "./services/inbox/reader";
+import { createInbox } from "./services/inbox/service";
+import { createMedia } from "./services/media/service";
+import { createMemberActions } from "./services/members";
+import { createNominatim, noGeocoder, type Geocoder } from "./services/places/geocoder";
+import { createPlaces } from "./services/places/service";
+import { createRecommend } from "./services/recommend/service";
+import type { QueryEmbedder } from "./services/search/embedder";
+import { createSearch } from "./services/search/service";
+import { createModelPlanner } from "./services/setup/model-planner";
+import { createRulesPlanner } from "./services/setup/rules-planner";
+import { createTripSetup } from "./services/setup/service";
+import { loadKnownAreas } from "./services/setup/tools";
+import type { Planner } from "./services/setup/types";
+import { createTelegramApi, type TelegramApi } from "./services/telegram/api";
+import { createTelegramBot } from "./services/telegram/bot";
+import { createInstagramApi, type InstagramApi } from "./services/instagram/api";
+import { createInstagramBot } from "./services/instagram/bot";
+import { createTokenKeeper } from "./services/instagram/token";
+
+/**
+ * The outside services the API fetches from on its own: exchange rates, card photos, the weather archive, Wikidata
+ * city ideas, TikTok and YouTube link previews in the inbox, and short Google Maps links.
+ */
+export type FetchName = "fx" | "media" | "climate" | "ideas" | "linkPreviews" | "shortLinks";
+
+/** What every module is built on: the request-independent parts of AppContext. */
+export type AppBase = Pick<AppContext, "config" | "db" | "repos" | "auth" | "guards" | "live" | "notify" | "log" | "inject" | "user" | "parse">;
+
+/** The modules createModules builds. */
+export type AppModules = Omit<AppContext, keyof AppBase>;
+
+/** Fakes and overrides for the modules (tests); production passes none and the settings decide. */
+export interface ModuleOptions {
+  /** Overrides the inbox reader. */
+  inboxReader?: InboxReader;
+  /**
+   * Overrides the provider behind the Model that the trip assistant, trip setup, the inbox reader and the link lookup
+   * ask (tests pass a scripted one); null means no Model. Otherwise it is Gemini when Gemini is set up.
+   */
+  modelAdapter?: ModelAdapter | null;
+  /** Overrides the geocoder. */
+  geocoder?: Geocoder;
+  /** Overrides the flight price provider and the clock. */
+  flightPrices?: Pick<FlightPricesOptions, "provider" | "today">;
+  /** Overrides the search query embedder; null means none. Otherwise it comes from the SEARCH_* / CLOUDFLARE_* settings. */
+  queryEmbedder?: QueryEmbedder | null;
+  /** Overrides the Telegram Bot API; the bot is on only when TELEGRAM_BOT_TOKEN and TELEGRAM_WEBHOOK_SECRET are set. */
+  telegramApi?: TelegramApi;
+  /** Overrides the Instagram Graph API; the bot is on only when the INSTAGRAM_ACCESS_TOKEN, _APP_SECRET and _VERIFY_TOKEN are set. */
+  instagramApi?: InstagramApi;
+  /** Fake fetches for outside services. A fake turns its service on whatever the settings say. */
+  fetches?: Partial<Record<FetchName, typeof fetch>>;
+}
+
+/**
+ * The fetch each outside service uses: its fake when one is given, the real fetch when the settings turn it on, and
+ * null (off: no request leaves) otherwise. Each is on by default, and off when NODE_ENV=test.
+ */
+export function chooseFetches(config: Config, fakes: Partial<Record<FetchName, typeof fetch>> = {}): Record<FetchName, typeof fetch | null> {
+  const test = config.NODE_ENV === "test";
+  const on: Record<FetchName, boolean> = {
+    fx: (config.FX_RATES ?? (test ? "off" : "boc")) === "boc",
+    media: (config.MEDIA ?? (test ? "off" : "on")) === "on",
+    climate: (config.CLIMATE ?? (test ? "off" : "on")) === "on",
+    ideas: (config.IDEAS ?? (test ? "off" : "on")) === "on",
+    linkPreviews: config.INBOX_LINK_PREVIEWS ?? !test,
+    shortLinks: !test,
+  };
+  const pick = (name: FetchName) => fakes[name] ?? (on[name] ? fetch : null);
+  return {
+    fx: pick("fx"),
+    media: pick("media"),
+    climate: pick("climate"),
+    ideas: pick("ideas"),
+    linkPreviews: pick("linkPreviews"),
+    shortLinks: pick("shortLinks"),
+  };
+}
+
+/** The trip setup planner the settings ask for; null means the rules planner alone. */
+export function choosePlanner(config: Config, model: Model | null): Planner | null {
+  const provider = config.PLANNER_PROVIDER ?? (model ? "gemini" : "rules");
+  if (provider === "gemini" && model) return createModelPlanner(model, { name: config.PLANNER_MODEL, thinking: config.PLANNER_THINKING });
+  return null;
+}
+
+/** Builds every module, each after the ones it uses. */
+export function createModules(base: AppBase, options: ModuleOptions = {}): AppModules {
+  const { config, repos, log, live } = base;
+  const fetches = chooseFetches(config, options.fetches);
+  const userAgent = config.GEOCODER_USER_AGENT;
+
+  // One Model for every AI feature: the trip assistant, trip setup, the inbox reader and the link lookup.
+  const gemini = createGemini(config);
+  const adapter =
+    options.modelAdapter !== undefined
+      ? options.modelAdapter
+      : gemini
+        ? createGeminiAdapter(gemini, {
+            models: { assistant: config.ASSISTANT_MODEL, planner: config.PLANNER_MODEL, inbox: config.INBOX_MODEL, lookup: config.INBOX_MODEL },
+            log,
+          })
+        : null;
+  const model = adapter ? createModel(adapter, { log }) : null;
+
+  const places = createPlaces({
+    repos,
+    geocoder: options.geocoder ?? (config.GEOCODER === "nominatim" ? createNominatim({ userAgent }) : noGeocoder),
+    fetch: fetches.shortLinks,
+  });
+  // Changes made as a Member through this API's own routes: the inbox, the assistant and trip setup write only through these.
+  const members = createMemberActions({ ...base, places });
+  const fx = createFx({ repos, fetch: fetches.fx, log });
+  const media = createMedia({
+    repos,
+    fetch: fetches.media,
+    userAgent,
+    youtubeApiKey: config.YOUTUBE_API_KEY ?? null,
+    openverse: (config.OPENVERSE ?? "on") === "on" ? { clientId: config.OPENVERSE_CLIENT_ID, clientSecret: config.OPENVERSE_CLIENT_SECRET } : null,
+    log,
+  });
+  const climate = createClimate({ repos, fetch: fetches.climate, userAgent, log });
+  const ideas = createIdeas({ repos, fetch: fetches.ideas, userAgent, log, notify: (tripId) => live.publish(tripId, { kind: "activities" }, "system") });
+  const flights = createFlightPrices({ config, repos, ...options.flightPrices });
+
+  const inboxReader = options.inboxReader ?? (model ? createModelReader(model) : basicReader);
+  // On by default when there is a Model; INBOX_LOOKUP=off turns it off.
+  const lookupModel = (config.INBOX_LOOKUP ? config.INBOX_LOOKUP === "on" : Boolean(model)) ? model : null;
+  const inbox = createInbox({ ...base, places, members, inboxReader, lookupModel }, { linkPreviews: fetches.linkPreviews });
+
+  const knownAreas = loadKnownAreas(config.SEED_DIR ?? fileURLToPath(new URL("../../../seed", import.meta.url)));
+  const setup = createTripSetup({
+    repos,
+    members,
+    live,
+    planner: choosePlanner(config, model),
+    rules: createRulesPlanner(knownAreas),
+    knownAreas,
+    ensureIdeas: (tripId, codes) => ideas.ensure(tripId, codes),
+    notify: (tripId, kind, by) => live.publish(tripId, { kind }, by),
+    log,
+    plannerTimeoutMs: config.PLANNER_TIMEOUT_MS,
+  });
+
+  const search = createSearch({ repos, config, log, embedder: options.queryEmbedder });
+  const recommend = createRecommend({ repos, search, log });
+  // The trip assistant asks the same Model; it is off without one.
+  const assistant = createAssistant({ ...base, places, members, lookupModel }, model);
+  const telegram =
+    config.TELEGRAM_BOT_TOKEN && config.TELEGRAM_WEBHOOK_SECRET
+      ? createTelegramBot({ ...base, inbox, inboxReader }, options.telegramApi ?? createTelegramApi(config.TELEGRAM_BOT_TOKEN, config.TELEGRAM_API_BASE))
+      : null;
+  const igApi = options.instagramApi ?? createInstagramApi(config.INSTAGRAM_API_BASE);
+  const igTokens =
+    config.INSTAGRAM_ACCESS_TOKEN && config.INSTAGRAM_APP_SECRET && config.INSTAGRAM_VERIFY_TOKEN
+      ? createTokenKeeper(repos.instagram, config.INSTAGRAM_ACCESS_TOKEN, config.INSTAGRAM_APP_SECRET, igApi, log)
+      : null;
+  const instagram = igTokens ? createInstagramBot({ ...base, inbox, inboxReader }, igApi, igTokens) : null;
+  // Check the token when the API starts too, so it stays fresh while the group uses Gadaboo but sends no Reels.
+  void igTokens?.maybeRefresh();
+  // Finish any message an earlier instance stopped part way through.
+  void instagram?.sweep();
+
+  return { places, members, fx, media, climate, ideas, flights, inboxReader, lookupModel, inbox, setup, search, recommend, assistant, telegram, instagram };
+}

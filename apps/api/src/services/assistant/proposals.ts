@@ -1,4 +1,3 @@
-import type { FunctionDeclaration } from "@google/genai";
 import {
   ASSISTANT_MAX_PROPOSALS,
   LEG_MODES,
@@ -11,6 +10,7 @@ import {
   type LegMode,
   type LibraryActivity,
   type RouteView,
+  deriveRoute,
 } from "@gadaboo/contracts";
 import {
   addDays,
@@ -22,9 +22,11 @@ import {
   planInsert,
   planNights,
   safeWebUrl,
+  type RuleStop,
 } from "@gadaboo/rules";
-import { ruleHomeOfView, ruleStopsOfView } from "../route-view";
 import { z } from "zod/v4";
+import { jsonSchemaOf } from "../../ai/json";
+import { isSameIdea } from "../members";
 
 /**
  * Suggested changes (editors only), the pure part: the propose_changes tool's
@@ -115,10 +117,11 @@ export const proposeSchema = z.object({
 
 export const PROPOSE_DESCRIPTION = `Suggest up to ${ASSISTANT_MAX_PROPOSALS} changes to the trip. This changes nothing: each suggestion becomes a card with Apply and Dismiss buttons for the member, and Apply makes the change as them. Kinds: add_activity (a new idea in a city's library), plan_activity (plan an existing idea at a stop, optionally on a day and time), set_nights, add_stop, and add_leg (a travel idea, never booked). Use ids from the snapshot or tool results. Invalid suggestions come back with the reason. Booked tickets and hotels fix their dates: a nights change or new stop that would move one comes back with a trade that keeps it, so suggest the trade unless the member asked to move the booking.`;
 
-export function proposeToolDefinition(): FunctionDeclaration {
-  const { $schema: _ignored, ...schema } = z.toJSONSchema(proposeSchema) as Record<string, unknown>;
-  return { name: PROPOSE_TOOL_NAME, description: PROPOSE_DESCRIPTION, parametersJsonSchema: schema };
-}
+/**
+ * propose_changes' input as the Model takes it: the model is shown proposeSchema, but any arguments get through to
+ * parseProposeInput, which checks each suggestion on its own so one bad one doesn't sink the rest.
+ */
+export const proposeInput = z.unknown().meta(jsonSchemaOf(proposeSchema));
 
 export interface Dropped {
   /** 1-based position in the model's list. */
@@ -181,7 +184,6 @@ export interface CheckedProposal {
   version: number | null;
 }
 
-const norm = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const TAG = /^[a-z0-9][a-z0-9 -]*$/;
 
@@ -260,13 +262,13 @@ export function checkProposal(p: ProposalInput, facts: ProposalFacts): CheckedPr
       const c = city(p.cityCode);
       if (!c) return { reason: `There is no city ${p.cityCode.toUpperCase()}.` };
       const title = p.title.trim();
-      const dup = facts.activities.find((a) => a.cityCode === c.code && norm(a.title) === norm(title));
-      if (dup) return { reason: `"${dup.title}" is already an idea in ${c.name} (activity id ${dup.id}). Suggest plan_activity to plan it instead.` };
       let url: string | null = null;
       if (p.url) {
         url = safeWebUrl(p.url);
         if (!url) return { reason: "url must be a public https link." };
       }
+      const dup = facts.activities.find((a) => a.cityCode === c.code && isSameIdea(a, { title, url }));
+      if (dup) return { reason: `"${dup.title}" is already an idea in ${c.name} (activity id ${dup.id}). Suggest plan_activity to plan it instead.` };
       const tags = [...new Set((p.tags ?? []).map((t) => t.trim().toLowerCase()).filter((t) => t.length <= 24 && TAG.test(t)))];
       return {
         kind: p.kind,
@@ -326,8 +328,7 @@ export function checkProposal(p: ProposalInput, facts: ProposalFacts): CheckedPr
       if (!stop) return noStop(p.stopId);
       if (stop.nights === p.nights) return { reason: `${stop.city.name} already has ${plural(p.nights, "night")}.` };
       // Booked tickets and hotels fix their dates: protect them unless the member asked to move them.
-      const rules = ruleStopsOfView(view);
-      const home = ruleHomeOfView(view);
+      const { stops: rules, home } = deriveRoute(view).rules;
       const plan = planNights(view.trip.startDate, rules, stop.id, p.nights - stop.nights, home);
       const moved = bookingNames(plan.shift.impact.breaks);
       if (moved.length && !p.moveBookings) {
@@ -355,15 +356,15 @@ export function checkProposal(p: ProposalInput, facts: ProposalFacts): CheckedPr
       if (!c) return { reason: `There is no city ${p.cityCode.toUpperCase()}.` };
       const after = p.afterStopId ? stopOf(p.afterStopId) : null;
       if (p.afterStopId && !after) return noStop(p.afterStopId);
-      const rules = ruleStopsOfView(view);
+      const { stops: rules, home } = deriveRoute(view).rules;
       const position = after ? view.stops.indexOf(after) + 1 : view.stops.length;
-      const plan = planInsert(
+      const plan = planInsert<RuleStop>(
         view.trip.startDate,
         rules,
         // Anchors only need the dates; the country matters for visa checks, which this doesn't run.
         { id: "new", nights: p.nights, cityName: c.name, countryIso: "", countryName: "", visaRule: null },
         position,
-        ruleHomeOfView(view),
+        home,
       );
       const moved = bookingNames(plan.impact.breaks);
       if (moved.length && !p.moveBookings) {

@@ -2,12 +2,11 @@ import { randomBytes } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { FastifyInstance, InjectOptions } from "fastify";
-import { buildApp } from "../src/app";
+import { buildApp, type AppContext } from "../src/app";
 import type { Geocoder } from "../src/services/places/geocoder";
 import type { InboxReader } from "../src/services/inbox/reader";
-import type { AssistantModel } from "../src/services/assistant/model";
-import type { PlannerModel } from "../src/services/setup/gemini-planner";
-import type { PlaceLookup } from "../src/services/inbox/lookup";
+import type { ModelAdapter } from "../src/ai";
+import type { FetchName } from "../src/modules";
 import { loadConfig, type Config } from "../src/config";
 import { applySchema, createGraphClient, type AdminGraphClient } from "../src/db";
 import { migrateGraphExplorer, type ExplorerMigrationResult } from "../src/db/explorer-migration";
@@ -22,6 +21,10 @@ export const SEED_DIR = resolve(ROOT, "seed");
 
 export interface Harness {
   app: FastifyInstance;
+  /** Member actions, called directly (as the inbox and the assistant do). */
+  members: AppContext["members"];
+  /** The live hub, to listen for the changes a write publishes. */
+  live: AppContext["live"];
   db: AdminGraphClient;
   config: Config;
   seed: SeedResult;
@@ -33,18 +36,21 @@ export interface Harness {
 /**
  * A throwaway database for each test run: a uniquely named FalkorDB graph
  * (or the Neo4j database when DB_DIALECT=neo4j), migrated and seeded with
- * the real trip, then deleted afterwards.
+ * the made-up sample trip, then deleted afterwards.
  */
 export async function startHarness(
   options: {
     env?: Record<string, string>;
+    /** A fake inbox reader; without one the inbox asks the Model when `modelAdapter` is given, and reads links only otherwise. */
     inboxReader?: InboxReader;
-    /** Used only when the test also sets INBOX_LOOKUP=on. */
-    placeLookup?: PlaceLookup;
+    /**
+     * The provider behind the Model (a scripted adapter, see src/ai/scripted.ts): the trip assistant answers with it,
+     * trip setup plans with it, the inbox reads with it (unless `inboxReader` is given), and the link lookup asks it
+     * when the test sets INBOX_LOOKUP=on. Without one there is no Model: no assistant, the rules planner, the basic
+     * reader and no lookup.
+     */
+    modelAdapter?: ModelAdapter;
     geocoder?: Geocoder;
-    resolveShortLink?: (url: string) => Promise<string | null>;
-    /** The trip assistant is off unless a (scripted) model is passed. */
-    assistantModel?: AssistantModel;
     /** Flight price provider and clock; the feature itself is on only with FLIGHT_PRICES_ENABLED in env. */
     flightPrices?: Pick<FlightPricesOptions, "provider" | "today">;
     /** The search query embedder; none unless a test passes one (a test run never reads CLOUDFLARE_* from the environment). */
@@ -53,18 +59,13 @@ export async function startHarness(
     telegramApi?: TelegramApi;
     /** A fake Instagram Graph API; the bot is on only when the test also sets the INSTAGRAM_* token, secret and verify token. */
     instagramApi?: InstagramApi;
-    /** A fake fetch for exchange rates; used only when the test also sets FX_RATES=boc. */
-    fxFetch?: typeof fetch;
-    /** A fake fetch for card photos; used only when the test also sets MEDIA=on. */
-    mediaFetch?: typeof fetch;
-    /** A fake fetch for the weather archive; used only when the test also sets CLIMATE=on. */
-    climateFetch?: typeof fetch;
-    /** A fake fetch for Wikidata city ideas; used only when the test also sets IDEAS=on. */
-    ideasFetch?: typeof fetch;
+    /**
+     * Fake fetches for outside services (exchange rates, card photos, the weather archive, Wikidata ideas, inbox link
+     * previews, short Google Maps links). A fake turns its service on; without one it is off and nothing is fetched.
+     */
+    fetches?: Partial<Record<FetchName, typeof fetch>>;
     /** Load seed/world/ too (about 11,000 cities); off by default to keep test graphs small. */
     world?: boolean;
-    /** Trip setup's model (a scripted fake); without one, trip setup uses the rules planner. */
-    plannerModel?: PlannerModel;
   } = {},
 ): Promise<Harness> {
   const graph = `gadaboo_test_${randomBytes(4).toString("hex")}`;
@@ -76,7 +77,6 @@ export async function startHarness(
     AUTH_DEV_LOGIN: "true",
     DEMO_TRIP_ID: "demo-trip",
     LOG_LEVEL: "warn",
-    INBOX_LINK_PREVIEWS: "false",
     GEOCODER: "none",
     GEMINI_API_KEY: "",
     SEARCH_EMBEDDER: "off",
@@ -85,7 +85,7 @@ export async function startHarness(
     INBOX_LOOKUP: "off",
     VERTEX_PROJECT_ID: "",
     GOOGLE_CLOUD_PROJECT: "",
-    PLANNER_PROVIDER: "rules",
+    PLANNER_PROVIDER: options.modelAdapter ? "gemini" : "rules",
     INSTAGRAM_ACCESS_TOKEN: "",
     ...options.env,
   });
@@ -95,27 +95,27 @@ export async function startHarness(
   const ownerInvite = `owner-${randomBytes(8).toString("hex")}`;
   const seed = await seedDatabase(db, { seedDir: resolve(ROOT, "seed"), ownerInviteToken: ownerInvite, world: options.world ?? false });
   const explorer = await migrateGraphExplorer(db, { seedDir: SEED_DIR });
+  let ctx: AppContext | undefined;
   const app = await buildApp({
     config,
     db,
     logger: false,
+    expose: (built) => {
+      ctx = built;
+    },
     ...(options.inboxReader ? { inboxReader: options.inboxReader } : {}),
-    ...(options.placeLookup ? { placeLookup: options.placeLookup } : {}),
     ...(options.geocoder ? { geocoder: options.geocoder } : {}),
-    ...(options.resolveShortLink ? { resolveShortLink: options.resolveShortLink } : {}),
-    ...(options.assistantModel ? { assistantModel: options.assistantModel } : {}),
     ...(options.flightPrices ? { flightPrices: options.flightPrices } : {}),
     ...(options.queryEmbedder !== undefined ? { queryEmbedder: options.queryEmbedder } : {}),
     ...(options.telegramApi ? { telegramApi: options.telegramApi } : {}),
     ...(options.instagramApi ? { instagramApi: options.instagramApi } : {}),
-    ...(options.fxFetch ? { fxFetch: options.fxFetch } : {}),
-    ...(options.mediaFetch ? { mediaFetch: options.mediaFetch } : {}),
-    ...(options.climateFetch ? { climateFetch: options.climateFetch } : {}),
-    ...(options.ideasFetch ? { ideasFetch: options.ideasFetch } : {}),
-    plannerModel: options.plannerModel ?? null,
+    ...(options.fetches ? { fetches: options.fetches } : {}),
+    modelAdapter: options.modelAdapter ?? null,
   });
   return {
     app,
+    members: ctx!.members,
+    live: ctx!.live,
     db,
     config,
     seed,
@@ -124,6 +124,28 @@ export async function startHarness(
     async close() {
       await app.close();
       await db.dropAll();
+      await db.close();
+    },
+  };
+}
+
+/**
+ * Another API instance on the harness's graph (as with API_MAX_INSTANCES > 1): its own app and database client, the
+ * same data, and the same settings unless `config` changes some. Closing it leaves the graph for the harness to drop.
+ * Use this, not a second startHarness, for other settings mid-file: on Neo4j every harness shares the one database and
+ * drops it when it starts and when it closes.
+ */
+export async function startInstance(
+  h: Harness,
+  options: { modelAdapter?: ModelAdapter; config?: Partial<Config> } = {},
+): Promise<{ app: FastifyInstance; close(): Promise<void> }> {
+  const config = { ...h.config, ...options.config };
+  const db = await createGraphClient(config);
+  const app = await buildApp({ config, db, logger: false, modelAdapter: options.modelAdapter ?? null });
+  return {
+    app,
+    async close() {
+      await app.close();
       await db.close();
     },
   };

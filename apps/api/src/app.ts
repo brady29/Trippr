@@ -1,4 +1,4 @@
-import { fileURLToPath } from "node:url";
+import { randomBytes, timingSafeEqual } from "node:crypto";
 import cors from "@fastify/cors";
 import Fastify, { type FastifyBaseLogger, type FastifyInstance, type FastifyRequest, type InjectOptions } from "fastify";
 import { ZodError, type ZodTypeAny, type z } from "zod";
@@ -6,60 +6,53 @@ import { createAuth, type Auth, type AuthUser } from "./auth";
 import type { Config } from "./config";
 import type { GraphClient } from "./db/graph";
 import { AppError, badRequest, forbidden, unauthorized } from "./errors";
-import { createRedisBus, LiveHub, type LiveBus, type LiveChange } from "./live";
+import { createRedisBus, LiveHub, type LiveChange } from "./live";
+import { createModules, type AppBase, type ModuleOptions } from "./modules";
 import { publicRules, RateLimiter } from "./services/rate-limit";
 import { createRepositories, type Repositories } from "./repositories";
 import { preloadQueries } from "./repositories/queries";
+import type { Model } from "./ai";
 import { activityRoutes } from "./routes/activities";
 import { assistantRoutes } from "./routes/assistant";
 import { authRoutes } from "./routes/auth";
+import { bookingsRoutes } from "./routes/bookings";
+import { calendarRoutes } from "./routes/calendar";
+import { climateRoutes } from "./routes/climate";
 import { dataRoutes } from "./routes/data";
 import { expenseRoutes } from "./routes/expenses";
 import { explorerRoutes } from "./routes/explorer";
 import { flightRoutes } from "./routes/flights";
-import { liveRoutes } from "./routes/live";
-import { travelRoutes } from "./routes/travel";
-import { bookingsRoutes } from "./routes/bookings";
-import { calendarRoutes } from "./routes/calendar";
 import { inboxRoutes } from "./routes/inbox";
-import { telegramRoutes } from "./routes/telegram";
 import { instagramRoutes } from "./routes/instagram";
-import { todoRoutes } from "./routes/todos";
-import { createTelegramApi, type TelegramApi } from "./services/telegram/api";
-import { createTelegramBot } from "./services/telegram/bot";
-import { createInstagramApi, type InstagramApi } from "./services/instagram/api";
-import { createInstagramBot } from "./services/instagram/bot";
-import { createTokenKeeper } from "./services/instagram/token";
-import type { AssistantModel } from "./services/assistant/model";
-import type { QueryEmbedder } from "./services/search/embedder";
-import { createInbox, type Inbox } from "./services/inbox/service";
-import { createNominatim, noGeocoder, type Geocoder } from "./services/places/geocoder";
-import { createPlaces, type Places } from "./services/places/service";
-import { basicReader, createGeminiReader, type InboxReader } from "./services/inbox/reader";
-import { createGeminiLookup, type PlaceLookup } from "./services/inbox/lookup";
-import { createGemini, type Gemini } from "./services/gemini/client";
-import { cloudSeverity } from "./log-severity";
-import { metaRoutes } from "./routes/meta";
-import { routeRoutes } from "./routes/routes";
-import { climateRoutes } from "./routes/climate";
+import { liveRoutes } from "./routes/live";
 import { mediaRoutes } from "./routes/media";
+import { metaRoutes } from "./routes/meta";
 import { recommendRoutes } from "./routes/recommend";
 import { reminderRoutes } from "./routes/reminders";
+import { routeRoutes } from "./routes/routes";
 import { searchRoutes } from "./routes/search";
 import { stayRoutes } from "./routes/stay";
+import { telegramRoutes } from "./routes/telegram";
+import { todoRoutes } from "./routes/todos";
+import { travelRoutes } from "./routes/travel";
 import { tripRoutes } from "./routes/trips";
+import { cloudSeverity } from "./log-severity";
+import type { Assistant } from "./services/assistant/service";
+import type { Climate } from "./services/climate/service";
+import type { FlightPrices } from "./services/flights/service";
+import type { Fx } from "./services/fx/service";
 import { createGuards, type Guards } from "./services/guards";
-import { createFlightPrices, type FlightPrices, type FlightPricesOptions } from "./services/flights/service";
-import { createFx, type Fx } from "./services/fx/service";
-import { createIdeas, type Ideas } from "./services/ideas/service";
-import { createGeminiPlanner, createGeminiPlannerModel, type PlannerModel, type PlannerModelOptions } from "./services/setup/gemini-planner";
-import { createRulesPlanner } from "./services/setup/rules-planner";
-import { createTripSetup, type TripSetup } from "./services/setup/service";
-import { loadKnownAreas } from "./services/setup/tools";
-import type { Planner } from "./services/setup/types";
-import { createClimate, type Climate } from "./services/climate/service";
-import { createOpenverse } from "./services/media/openverse";
-import { createMedia, type Media } from "./services/media/service";
+import type { Ideas } from "./services/ideas/service";
+import type { InboxReader } from "./services/inbox/reader";
+import type { Inbox } from "./services/inbox/service";
+import type { Media } from "./services/media/service";
+import type { MemberActions } from "./services/members";
+import type { Places } from "./services/places/service";
+import type { Recommend } from "./services/recommend/service";
+import type { Search } from "./services/search/service";
+import type { TripSetup } from "./services/setup/service";
+import type { TelegramBot } from "./services/telegram/bot";
+import type { InstagramBot } from "./services/instagram/bot";
 
 declare module "fastify" {
   interface FastifyRequest {
@@ -74,8 +67,6 @@ declare module "fastify" {
 export interface AppContext {
   config: Config;
   db: GraphClient;
-  /** Gemini on Vertex AI (or the Gemini Developer API in development); null when it isn't set up. */
-  gemini: Gemini | null;
   repos: Repositories;
   auth: Auth;
   guards: Guards;
@@ -97,96 +88,44 @@ export interface AppContext {
   /** Reads inbox messages (Gemini when configured, otherwise links only). */
   inboxReader: InboxReader;
   inbox: Inbox;
-  /** Finds the place behind an inbox link (Gemini with Search and Maps grounding); null when INBOX_LOOKUP is off or Gemini isn't set up. */
-  placeLookup: PlaceLookup | null;
+  /** The Model the link lookup asks (Gemini with Search and Maps grounding); null when INBOX_LOOKUP is off or there is no Model. */
+  lookupModel: Model | null;
   /** Finds and sets activity pins. */
   places: Places;
+  /** Member actions: changes made as a Member through this API's own routes (the inbox and the assistant use it). */
+  members: MemberActions;
+  /** Semantic search over a trip's activities. */
+  search: Search;
+  /** "Suggested for this stop". */
+  recommend: Recommend;
+  /** The trip assistant; off without a Model. */
+  assistant: Assistant;
+  /** The Telegram bot; null unless TELEGRAM_BOT_TOKEN and TELEGRAM_WEBHOOK_SECRET are set. */
+  telegram: TelegramBot | null;
+  /** The Instagram bot; null unless INSTAGRAM_ACCESS_TOKEN, INSTAGRAM_APP_SECRET and INSTAGRAM_VERIFY_TOKEN are set. */
+  instagram: InstagramBot | null;
   log: FastifyBaseLogger;
-  /** Calls this API in-process, e.g. to apply an inbox item as the person who sent it. */
+  /** Calls this API in-process (for member actions). In-process calls don't count against any rate limit. */
   inject(opts: InjectOptions): Promise<{ statusCode: number; json(): unknown; body: string }>;
   /** The signed-in caller; throws 401 when there is none. */
   user(req: FastifyRequest): AuthUser;
   parse<S extends ZodTypeAny>(schema: S, data: unknown): z.output<S>;
 }
 
-export interface BuildOptions {
+export interface BuildOptions extends ModuleOptions {
   config: Config;
   db: GraphClient;
   logger?: boolean | object;
-  /** Overrides the inbox reader (tests). */
-  inboxReader?: InboxReader;
-  /** Overrides the inbox place lookup (tests); still only used when INBOX_LOOKUP is on. */
-  placeLookup?: PlaceLookup;
   /** Receives unexpected (500) errors, e.g. to report them to Sentry. */
   onError?: (error: unknown, context: { method: string; route: string }) => void;
-  /** Overrides the geocoder and short-link resolver (tests). */
-  geocoder?: Geocoder;
-  resolveShortLink?: (url: string) => Promise<string | null>;
-  /** Overrides the trip assistant's model (tests use a scripted fake). */
-  assistantModel?: AssistantModel;
-  /** Overrides the flight price provider and the clock (tests). */
-  flightPrices?: Pick<FlightPricesOptions, "provider" | "today">;
-  /** Overrides the search query embedder (tests); null means none. Otherwise it comes from the SEARCH_* / CLOUDFLARE_* settings. */
-  queryEmbedder?: QueryEmbedder | null;
-  /** Overrides the Telegram Bot API (tests); the bot is on only when TELEGRAM_BOT_TOKEN and TELEGRAM_WEBHOOK_SECRET are set. */
-  telegramApi?: TelegramApi;
-  /** Overrides the Instagram Graph API (tests); the bot is on only when the INSTAGRAM_ACCESS_TOKEN, _APP_SECRET and _VERIFY_TOKEN are set. */
-  instagramApi?: InstagramApi;
-  /** Overrides the bus between API instances (tests); otherwise LIVE_BUS decides. */
-  liveBus?: LiveBus | null;
-  /** Overrides the clock the rate limiter uses (tests). */
-  rateLimitClock?: () => number;
-  /** Overrides how exchange rates are fetched (tests); they're fetched only when FX_RATES is on. */
-  fxFetch?: typeof fetch;
-  /** Overrides how card photos are fetched (tests); they're fetched only when MEDIA is on. */
-  mediaFetch?: typeof fetch;
-  /** A fake fetch for the weather archive; used only with CLIMATE=on. */
-  climateFetch?: typeof fetch;
-  /** Overrides how city ideas are fetched from Wikidata (tests); fetched only when IDEAS is on. */
-  ideasFetch?: typeof fetch;
-  /** Overrides trip setup's model (tests use a scripted fake); null means the rules planner only. */
-  plannerModel?: PlannerModel | null;
+  /** Hands the built context to tests, which call modules (member actions, the live hub) directly. */
+  expose?: (ctx: AppContext) => void;
 }
 
-/** The trip setup planner the settings ask for; null means the rules planner alone. */
-export function choosePlanner(
-  config: Config,
-  gemini: Gemini | null,
-  override?: PlannerModel | null,
-  logs: Pick<PlannerModelOptions, "log" | "onRound"> = {},
-): Planner | null {
-  if (override !== undefined) return override ? createGeminiPlanner(override) : null;
-  const provider = config.PLANNER_PROVIDER ?? (gemini ? "gemini" : "rules");
-  if (provider === "gemini" && gemini) {
-    return createGeminiPlanner(
-      createGeminiPlannerModel(gemini, { model: config.PLANNER_MODEL, thinking: config.PLANNER_THINKING, timeoutMs: config.PLANNER_TIMEOUT_MS, ...logs }),
-    );
-  }
-  return null;
-}
+/** The header that marks a request this process made to itself (ctx.inject). */
+const IN_PROCESS_HEADER = "x-gadaboo-in-process";
 
-export async function buildApp({
-  config,
-  db,
-  logger = true,
-  inboxReader,
-  placeLookup,
-  onError,
-  geocoder,
-  resolveShortLink,
-  assistantModel,
-  flightPrices,
-  queryEmbedder,
-  telegramApi,
-  instagramApi,
-  liveBus,
-  rateLimitClock,
-  fxFetch,
-  mediaFetch,
-  climateFetch,
-  ideasFetch,
-  plannerModel,
-}: BuildOptions): Promise<FastifyInstance> {
+export async function buildApp({ config, db, logger = true, onError, expose, ...moduleOptions }: BuildOptions): Promise<FastifyInstance> {
   preloadQueries(db.dialect);
   const app = Fastify({
     logger: logger === true ? { level: config.LOG_LEVEL, formatters: { level: cloudSeverity } } : logger,
@@ -210,14 +149,24 @@ export async function buildApp({
     if (config.NODE_ENV === "production") reply.header("strict-transport-security", "max-age=31536000; includeSubDomains");
   });
 
+  // In-process calls carry this key, made fresh for each process and never configured, so no outside request can
+  // know it. The rate limits trust it: every in-process call arrives from 127.0.0.1 and would otherwise share one bucket.
+  const inProcessKey = Buffer.from(randomBytes(32).toString("base64url"));
+  const fromThisProcess = (req: FastifyRequest) => {
+    const given = req.headers[IN_PROCESS_HEADER];
+    if (typeof given !== "string") return false;
+    const bytes = Buffer.from(given);
+    return bytes.length === inProcessKey.length && timingSafeEqual(bytes, inProcessKey);
+  };
+
   // Rate limits per address: a general one for everything, and stricter ones for what anyone can call unsigned.
   const perMinute = config.RATE_LIMIT_PER_MINUTE ?? (config.NODE_ENV === "test" ? 0 : 600);
   if (perMinute > 0) {
-    const limiter = new RateLimiter(rateLimitClock);
+    const limiter = new RateLimiter();
     const rules = publicRules(config.RATE_LIMIT_PUBLIC_PER_MINUTE);
     app.addHook("onRequest", async (req, reply) => {
       const route = req.routeOptions.url ?? "";
-      if (route === "/health" || req.method === "OPTIONS") return;
+      if (route === "/health" || req.method === "OPTIONS" || fromThisProcess(req)) return;
       const rule = rules.find((r) => r.matches(req.method, route));
       // Calendar feeds are fetched by calendar services from a few shared addresses for all their users, so they
       // are limited per feed (its token) rather than per address, and don't count against the address.
@@ -233,12 +182,7 @@ export async function buildApp({
   const repos = createRepositories(db);
   const auth = createAuth(config);
   const knownUsers = new Map<string, number>();
-  const bus =
-    liveBus !== undefined
-      ? liveBus
-      : config.LIVE_BUS === "redis"
-        ? await createRedisBus(config.LIVE_REDIS_URL ?? config.FALKORDB_URL, app.log)
-        : null;
+  const bus = config.LIVE_BUS === "redis" ? await createRedisBus(config.LIVE_REDIS_URL ?? config.FALKORDB_URL, app.log) : null;
   const live = new LiveHub({ bus });
   app.addHook("onClose", async () => {
     live.closeAll();
@@ -263,59 +207,18 @@ export async function buildApp({
     }
   });
 
-  const gemini = createGemini(config);
-  const reader = inboxReader ?? (gemini ? createGeminiReader(gemini, { model: config.INBOX_MODEL }) : basicReader);
-  // On by default when Gemini is set up; INBOX_LOOKUP=off turns it off.
-  const lookupOn = config.INBOX_LOOKUP ? config.INBOX_LOOKUP === "on" : Boolean(gemini);
-  const lookup = !lookupOn ? null : (placeLookup ?? (gemini ? createGeminiLookup(gemini, { model: config.INBOX_MODEL }) : null));
-  const ctx: AppContext = {
-    gemini,
-    inboxReader: reader,
-    placeLookup: lookup,
-    inbox: undefined as unknown as Inbox,
-    setup: undefined as unknown as TripSetup,
-    places: createPlaces({
-      repos,
-      geocoder: geocoder ?? (config.GEOCODER === "nominatim" ? createNominatim({ userAgent: config.GEOCODER_USER_AGENT }) : noGeocoder),
-      resolveShortLink,
-    }),
-    log: app.log,
-    inject: (opts) => app.inject(opts),
+  const base: AppBase = {
     config,
     db,
     repos,
     auth,
     guards: createGuards(repos),
-    flights: createFlightPrices({ config, repos, ...flightPrices }),
-    media: createMedia({
-      repos,
-      enabled: (config.MEDIA ?? (config.NODE_ENV === "test" ? "off" : "on")) === "on",
-      commons: { fetchImpl: mediaFetch ?? fetch, userAgent: config.GEOCODER_USER_AGENT },
-      youtube: config.YOUTUBE_API_KEY ? { fetchImpl: mediaFetch ?? fetch, apiKey: config.YOUTUBE_API_KEY } : null,
-      openverse:
-        (config.OPENVERSE ?? "on") === "on"
-          ? createOpenverse({ fetchImpl: mediaFetch ?? fetch, userAgent: config.GEOCODER_USER_AGENT, clientId: config.OPENVERSE_CLIENT_ID, clientSecret: config.OPENVERSE_CLIENT_SECRET })
-          : null,
-      log: app.log,
-    }),
-    climate: createClimate({
-      repos,
-      enabled: (config.CLIMATE ?? (config.NODE_ENV === "test" ? "off" : "on")) === "on",
-      source: { fetchImpl: climateFetch ?? fetch, userAgent: config.GEOCODER_USER_AGENT },
-      log: app.log,
-    }),
-    ideas: createIdeas({
-      repos,
-      enabled: (config.IDEAS ?? (config.NODE_ENV === "test" ? "off" : "on")) === "on",
-      wikidata: { fetchImpl: ideasFetch ?? fetch, userAgent: config.GEOCODER_USER_AGENT },
-      log: app.log,
-      notify: (tripId) => live.publish(tripId, { kind: "activities" }, "system"),
-    }),
-    fx: createFx({ repos, enabled: (config.FX_RATES ?? (config.NODE_ENV === "test" ? "off" : "boc")) === "boc", ...(fxFetch ? { fetchImpl: fxFetch } : {}), log: app.log }),
     live,
     notify(tripId, change, by) {
       live.publish(tripId, change, by);
     },
+    log: app.log,
+    inject: (opts) => app.inject({ ...opts, headers: { ...opts.headers, [IN_PROCESS_HEADER]: inProcessKey.toString() } }),
     user(req) {
       if (!req.authUser) throw unauthorized();
       return req.authUser;
@@ -326,37 +229,8 @@ export async function buildApp({
       return result.data;
     },
   };
-
-  ctx.inbox = createInbox(ctx);
-  const knownAreas = loadKnownAreas(config.SEED_DIR ?? fileURLToPath(new URL("../../../seed", import.meta.url)));
-  ctx.setup = createTripSetup({
-    db,
-    repos,
-    planner: choosePlanner(config, gemini, plannerModel, {
-      log: (feature, err) => app.log.warn({ err, feature }, "trip setup: Gemini turned down a feature; planning without it"),
-      onRound: (round) => app.log.info(round, "trip setup: Gemini round"),
-    }),
-    rules: createRulesPlanner(knownAreas),
-    knownAreas,
-    ensureIdeas: (tripId, codes) => ctx.ideas.ensure(tripId, codes),
-    notify: (tripId, kind, by) => live.publish(tripId, { kind }, by),
-    log: app.log,
-    plannerTimeoutMs: config.PLANNER_TIMEOUT_MS,
-  });
-  const telegram =
-    config.TELEGRAM_BOT_TOKEN && config.TELEGRAM_WEBHOOK_SECRET
-      ? createTelegramBot(ctx, telegramApi ?? createTelegramApi(config.TELEGRAM_BOT_TOKEN, config.TELEGRAM_API_BASE))
-      : null;
-  const igApi = instagramApi ?? createInstagramApi(config.INSTAGRAM_API_BASE);
-  const igTokens =
-    config.INSTAGRAM_ACCESS_TOKEN && config.INSTAGRAM_APP_SECRET && config.INSTAGRAM_VERIFY_TOKEN
-      ? createTokenKeeper(ctx.repos.instagram, config.INSTAGRAM_ACCESS_TOKEN, config.INSTAGRAM_APP_SECRET, igApi, ctx.log)
-      : null;
-  const instagram = igTokens ? createInstagramBot(ctx, igApi, igTokens) : null;
-  // Check the token when the API starts too, so it stays fresh while the group uses Gadaboo but sends no Reels.
-  void igTokens?.maybeRefresh();
-  // Finish any message an earlier instance stopped part way through.
-  void instagram?.sweep();
+  const ctx: AppContext = { ...base, ...createModules(base, moduleOptions) };
+  expose?.(ctx);
 
   app.setErrorHandler((error, req, reply) => {
     if (error instanceof AppError) {
@@ -396,15 +270,15 @@ export async function buildApp({
     mediaRoutes(scope, ctx);
     climateRoutes(scope, ctx);
     inboxRoutes(scope, ctx);
-    telegramRoutes(scope, ctx, telegram);
-    instagramRoutes(scope, ctx, instagram);
+    telegramRoutes(scope, ctx);
+    instagramRoutes(scope, ctx);
     explorerRoutes(scope, ctx);
     stayRoutes(scope, ctx);
     calendarRoutes(scope, ctx);
     flightRoutes(scope, ctx);
-    assistantRoutes(scope, ctx, { model: assistantModel });
-    const search = searchRoutes(scope, ctx, { embedder: queryEmbedder });
-    recommendRoutes(scope, ctx, { search });
+    assistantRoutes(scope, ctx);
+    searchRoutes(scope, ctx);
+    recommendRoutes(scope, ctx);
   });
 
   return app;

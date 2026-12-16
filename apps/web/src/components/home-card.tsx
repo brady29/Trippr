@@ -39,6 +39,9 @@ export function HomeCard({
   const known = cities.data?.find((c) => c.code === homeName.toUpperCase() || c.name.toLowerCase() === homeName.toLowerCase());
   const homeCode = known?.code ?? "";
   const booked = view.homeLegs.some((l) => l.status === "booked");
+  // The modelled way home, for a ticket with no price yet; never shown once the cost is known money.
+  const { estimate } = view;
+  const homeEstimate = !estimate.homeTravelKnown && !estimate.notIncluded.includes("to_home") && estimate.homeTravel > 0 ? estimate.homeTravel : null;
   if (!last) return null;
   return (
     <section className="ticket grid grid-cols-1 sm:grid-cols-[104px_minmax(0,1fr)]" aria-label="Getting home" data-testid="home-card" data-fixed={Boolean(pin?.strength === "booked")}>
@@ -79,6 +82,7 @@ export function HomeCard({
           canEdit={canEdit}
           pricesOn={pricesOn}
           openNew={openNew}
+          estimateCad={homeEstimate}
         />
         {!booked && homeName ? (
           <div onClickCapture={(e) => (e.target as HTMLElement).closest("a") && onSearch?.()}>

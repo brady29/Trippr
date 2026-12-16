@@ -1,4 +1,3 @@
-import { ApiError, type FunctionCall, type Part } from "@google/genai";
 import {
   hasRole,
   type AssistantCitation,
@@ -10,18 +9,18 @@ import {
   type RouteView,
   type TripDetail,
 } from "@gadaboo/contracts";
+import { ModelError, tool, type Model, type ModelErrorReason } from "../../ai";
 import type { AppContext } from "../../app";
 import type { AuthUser } from "../../auth";
 import { AppError } from "../../errors";
 import { nowIso } from "../../ids";
 import { assistantRepository } from "../../repositories/assistant";
-import { buildSnapshot, dedupeCitations, historyMessages, parseRefs, RefsSplitter, Seen, STORED_TURNS, toolJson } from "./helpers";
-import { createProposals, type ProposeContext } from "./changes";
-import type { AssistantModel, ModelRequest } from "./model";
-import { PROPOSE_TOOL_NAME, proposeToolDefinition } from "./proposals";
-import { blocked, modelTurn } from "../gemini/client";
+import type { MemberSession } from "../members";
+import { buildSnapshot, dedupeCitations, historyMessages, parseRefs, RefsSplitter, Seen, STORED_TURNS } from "./helpers";
+import { createProposals, type ProposalsContext, type ProposeContext } from "./changes";
+import { PROPOSE_DESCRIPTION, PROPOSE_TOOL_NAME, proposeInput } from "./proposals";
 import { createFlightSearcher, limitSearches } from "./flights";
-import { prepareTool, toolDefinitions, ToolError, type CallAs, type ToolContext } from "./tools";
+import { assistantTools, toolResult, type ToolContext } from "./tools";
 
 /** Editors and owners may get suggested changes; viewers and the demo account never do. */
 export const canPropose = (user: AuthUser, role: Role | null | undefined) => !user.isDemo && hasRole(role, "editor");
@@ -29,8 +28,10 @@ export const canPropose = (user: AuthUser, role: Role | null | undefined) => !us
 /** Tool calls the assistant may make for one question (web searches are capped separately). */
 export const MAX_TOOL_CALLS = 8;
 export const MAX_TOKENS = 4000;
-/** Model requests per question: tool rounds and the final answer. */
+/** Model requests per question: tool rounds and the final answer (which has tools off). */
 const MAX_ROUNDS = 12;
+/** How long one answer may take, all rounds together (what each Gemini request had before: the client's timeout). */
+export const ANSWER_TIMEOUT_MS = 120_000;
 
 export const SYSTEM_PROMPT = `You are the Gadaboo agent, inside Gadaboo, a shared planner for one group trip. You can read the whole plan, search the web and Google Flights, and suggest changes the member approves. Members ask you about their trip in plain words, mostly on their phones.
 
@@ -67,30 +68,33 @@ export interface AskInput {
 
 /** What every question needs, loaded as the asking member before the stream opens. */
 export interface Prepared {
-  call: CallAs;
+  /** GETs as the asking member. */
+  read: MemberSession["read"];
   detail: TripDetail;
   current: RouteView | null;
   turns: AssistantTurn[];
 }
 
-/**
- * Whether a tool error is worth a warning: not bad input the model is told
- * about, and not a lookup cut short because the member pressed Stop.
- */
-export function isUnexpectedToolFailure(err: unknown, signal: AbortSignal): boolean {
-  return !(err instanceof ToolError || err instanceof AppError) && !signal.aborted;
-}
+/** What the browser shows when the answer stops early, by why it stopped. */
+const FAILURE: Record<ModelErrorReason, string> = {
+  refused: "The assistant couldn't help with that question.",
+  // A cut-off round's tool calls never run.
+  cut_off: "The answer was cut off. Try a narrower question.",
+  malformed: "The assistant couldn't finish that answer. Try asking again.",
+  empty: "No answer came back. Try asking again.",
+  aborted: "Stopped.",
+  busy: "The assistant is busy right now. Try again in a minute.",
+  unavailable: "Gemini is overloaded right now. Try again in a minute.",
+  unreadable: "Something went wrong while answering. Try again.",
+  timeout: "Something went wrong while answering. Try again.",
+  denied: "Something went wrong while answering. Try again.",
+};
+/** How the answer ended up, as the model gave it: not worth an error log. */
+const ANSWERED: ReadonlySet<ModelErrorReason> = new Set(["refused", "cut_off", "malformed", "empty", "aborted"]);
 
-/** What the browser shows when the model call fails. */
-function failure(error: unknown): string {
-  if (error instanceof ApiError && error.status === 429) return "The assistant is busy right now. Try again in a minute.";
-  if (error instanceof ApiError && error.status >= 500) return "Gemini is overloaded right now. Try again in a minute.";
-  return "Something went wrong while answering. Try again.";
-}
-
 /**
- * The trip assistant, read-only. Each question runs a small tool loop: the
- * model asks for tools, each tool calls this API in-process as the asking
+ * The trip assistant, read-only. Each question is one Model answer with the
+ * trip's lookups as tools: each tool calls this API in-process as the asking
  * member (so role checks and private-field stripping apply), and results go
  * back compacted. Text streams to the browser; the answer ends with
  * references to stops, activities, legs, hotels and cities it used.
@@ -99,29 +103,13 @@ function failure(error: unknown): string {
  * suggestions are stored on the finished turn as proposals the member
  * applies or dismisses (see changes.ts).
  */
-export function createAssistant(ctx: AppContext, model: AssistantModel | null) {
+export function createAssistant(ctx: ProposalsContext & Pick<AppContext, "config" | "db">, model: Model | null) {
   const { config } = ctx;
   const repo = assistantRepository(ctx.db);
   const proposals = createProposals(ctx, repo);
   const flights = createFlightSearcher(config, (err) => ctx.log.warn({ err }, "google flights search failed"));
   const enabled = model !== null && (config.ASSISTANT_ENABLED ?? true);
   const limit = config.ASSISTANT_DAILY_LIMIT;
-
-  /** Read-only GETs against this API as `user`, with a short-lived token. */
-  async function callAs(user: AuthUser): Promise<CallAs> {
-    const token = await ctx.auth.issue({ id: user.id, name: user.name ?? null }, "10m");
-    return async <T>(url: string): Promise<T> => {
-      const res = await ctx.inject({ method: "GET", url, headers: { authorization: `Bearer ${token}` } });
-      let body: { error?: { message?: string } } | undefined;
-      try {
-        body = res.json() as typeof body;
-      } catch {
-        body = undefined;
-      }
-      if (res.statusCode >= 400) throw new AppError(res.statusCode, "bad_request", body?.error?.message ?? `Request failed (${res.statusCode})`);
-      return body as T;
-    };
-  }
 
   return {
     enabled,
@@ -147,12 +135,11 @@ export function createAssistant(ctx: AppContext, model: AssistantModel | null) {
 
     /** Loads what every question needs, before the stream opens (so failures are normal JSON errors). */
     async prepare(user: AuthUser, tripId: string): Promise<Prepared> {
-      const call = await callAs(user);
-      const detail = await call<TripDetail>(`/trips/${encodeURIComponent(tripId)}`);
-      const currentId = (detail.routes.find((r) => r.isCurrent) ?? detail.routes[0])?.id ?? null;
-      const current = currentId ? await call<RouteView>(`/routes/${encodeURIComponent(currentId)}`) : null;
+      const session = await ctx.members.as({ id: user.id, name: user.name ?? null, isDemo: user.isDemo });
+      const detail = await session.trip(tripId);
+      const current = await session.currentRoute(tripId);
       const turns = await repo.turns(user.id, tripId);
-      return { call, detail, current, turns };
+      return { read: session.read, detail, current, turns };
     },
 
     count: (user: AuthUser, tripId: string) => repo.count(user.id, tripId, today()),
@@ -160,34 +147,19 @@ export function createAssistant(ctx: AppContext, model: AssistantModel | null) {
     async ask(input: AskInput, prepared: Prepared) {
       if (!model) throw new AppError(503, "unavailable", "The trip assistant is turned off here.");
       const { user, tripId, role, message, send, signal } = input;
-      const { call, detail, current, turns } = prepared;
+      const { read, detail, current, turns } = prepared;
       const seen = new Seen();
       const snapshot = buildSnapshot(detail, current, seen);
       const name = detail.members.find((m) => m.id === user.id)?.name ?? user.name ?? "a member";
       const proposing = canPropose(user, role);
-      const request: ModelRequest = {
-        system: [
-          SYSTEM_PROMPT,
-          // The trip snapshot changes only when the trip does, so with the instructions it makes a stable prefix
-          // that Gemini's implicit caching can reuse.
-          `Trip snapshot:\n${snapshot}`,
-          `Today is ${today()}. You are answering ${name}, who is a ${role} on this trip.`,
-        ],
-        // propose_changes only for editors and owners: a viewer's model never sees it.
-        functions: [...toolDefinitions(), ...(proposing ? [proposeToolDefinition()] : [])],
-        webSearch: true,
-        contents: [...historyMessages(turns), { role: "user", parts: [{ text: message }] }],
-        maxTokens: MAX_TOKENS,
-        toolChoice: "auto",
-      };
       const toolCtx: ToolContext = {
         tripId,
-        call,
+        read,
         seen,
         currentRouteId: current?.route.id ?? null,
         routeIds: detail.routes.map((r) => r.id),
+        // Live Google Flights fares, a few searches per question.
         flights: limitSearches(flights),
-        signal,
       };
       const made: AssistantProposal[] = [];
       const proposeCtx: ProposeContext = { ...toolCtx, question: message, made };
@@ -195,88 +167,74 @@ export function createAssistant(ctx: AppContext, model: AssistantModel | null) {
       const splitter = new RefsSplitter();
       const citations: AssistantCitation[] = [];
       const tools: string[] = [];
-      let toolCalls = 0;
       let error: string | null = null;
-      let breakBeforeText = false;
+      let textRound = -1;
       const activity = (name: string, label: string) => {
         tools.push(label);
         send({ type: "tool", name, label });
       };
 
       try {
-        let finished = false;
-        for (let round = 0; round < MAX_ROUNDS && !finished; round++) {
-          request.toolChoice = toolCalls >= MAX_TOOL_CALLS ? "none" : "auto";
-          const turn = await model.turn(
-            request,
-            (event) => {
-              if (event.type === "text") {
-                const part = splitter.push(breakBeforeText && splitter.text.trim() ? `\n\n${event.text}` : event.text);
-                breakBeforeText = false;
-                if (part) send({ type: "text", text: part });
-              } else if (event.type === "server_tool") {
-                activity(event.name, event.name === "web_search" ? "Searching the web…" : "Working…");
-              } else {
-                citations.push(event.citation);
-              }
-            },
-            signal,
-          );
-
-          const problem = blocked(turn.finishReason);
-          if (problem === "refused") {
-            error = "The assistant couldn't help with that question.";
-            break;
-          }
-          if (problem === "cut_off") {
-            // Never run tools whose arguments were cut off.
-            error = "The answer was cut off. Try a narrower question.";
-            break;
-          }
-          if (problem === "malformed") {
-            error = "The assistant couldn't finish that answer. Try asking again.";
-            break;
-          }
-          const uses = turn.parts.map((p) => p.functionCall).filter((c): c is FunctionCall => Boolean(c));
-          if (!uses.length) {
-            finished = true;
-            break;
-          }
-
-          request.contents.push(modelTurn(turn.parts));
-          const results: Part[] = [];
-          const reply = (use: FunctionCall, response: Record<string, unknown>): Part => ({ functionResponse: { id: use.id, name: use.name, response } });
-          for (const use of uses) {
-            if (toolCalls >= MAX_TOOL_CALLS) {
-              results.push(reply(use, { error: `That's the limit of ${MAX_TOOL_CALLS} lookups for one question. Answer with what you have.` }));
-              continue;
+        await model.answer({
+          purpose: "assistant",
+          output: "text",
+          // Members wait on a phone: a short think, then the answer.
+          effort: "low",
+          instructions: [
+            SYSTEM_PROMPT,
+            // The trip snapshot changes only when the trip does, so with the instructions it makes a stable prefix
+            // that Gemini's implicit caching can reuse.
+            `Trip snapshot:\n${snapshot}`,
+            `Today is ${today()}. You are answering ${name}, who is a ${role} on this trip.`,
+          ],
+          history: historyMessages(turns),
+          input: message,
+          tools: [
+            ...assistantTools(toolCtx),
+            // propose_changes only for editors and owners: a viewer's model never sees it. It runs after the round's
+            // lookups, one call at a time, since each call adds to this answer's suggestions.
+            ...(proposing
+              ? [
+                  tool({
+                    name: PROPOSE_TOOL_NAME,
+                    description: PROPOSE_DESCRIPTION,
+                    input: proposeInput,
+                    label: () => "Preparing suggested changes…",
+                    exclusive: true,
+                    run: (input) => toolResult(() => proposals.propose(input, proposeCtx)),
+                  }),
+                ]
+              : []),
+          ],
+          // Google Search, for facts the trip doesn't hold.
+          ground: ["web"],
+          limits: { rounds: MAX_ROUNDS, toolCalls: MAX_TOOL_CALLS, outputTokens: MAX_TOKENS },
+          deadline: Date.now() + ANSWER_TIMEOUT_MS,
+          signal,
+          on(event) {
+            if (event.type === "text") {
+              // Text from a later round (after tool calls) starts a new paragraph.
+              const gap = event.round !== textRound && splitter.text.trim();
+              textRound = event.round;
+              const part = splitter.push(gap ? `\n\n${event.text}` : event.text);
+              if (part) send({ type: "text", text: part });
+            } else if (event.type === "searching") {
+              activity("web_search", "Searching the web…");
+            } else if (event.type === "source") {
+              const { kind, url, title, citedText } = event.source;
+              if (kind === "web") citations.push({ url, title, citedText });
+            } else if (event.type === "tool") {
+              activity(event.name, event.label);
             }
-            toolCalls++;
-            try {
-              const name = use.name ?? "";
-              if (proposing && name === PROPOSE_TOOL_NAME) {
-                activity(name, "Preparing suggested changes…");
-                results.push(reply(use, { output: toolJson(await proposals.propose(use.args, proposeCtx)) }));
-                continue;
-              }
-              const prepared = prepareTool(name, use.args, toolCtx);
-              activity(name, prepared.label);
-              results.push(reply(use, { output: toolJson(await prepared.run()) }));
-            } catch (err) {
-              if (isUnexpectedToolFailure(err, signal)) ctx.log.warn({ err, tool: use.name }, "assistant tool failed");
-              const text = err instanceof ToolError || err instanceof AppError ? err.message : "That lookup failed.";
-              results.push(reply(use, { error: text }));
-            }
-          }
-          request.contents.push({ role: "user", parts: results });
-          breakBeforeText = true;
-        }
-        if (!finished && !error) error = "The assistant couldn't finish that answer. Try a narrower question.";
+          },
+        });
       } catch (err) {
-        if (signal.aborted) error = "Stopped.";
+        // Whatever streamed before it stopped is kept, with the reason.
+        if (signal.aborted) error = FAILURE.aborted;
         else {
-          ctx.log.error({ err }, "assistant model call failed");
-          error = failure(err);
+          const reason = err instanceof ModelError ? err.reason : null;
+          if (!reason || !ANSWERED.has(reason)) ctx.log.error({ err }, "assistant model call failed");
+          error = reason ? FAILURE[reason] : "Something went wrong while answering. Try again.";
         }
       }
 
@@ -284,7 +242,7 @@ export function createAssistant(ctx: AppContext, model: AssistantModel | null) {
       if (tail && !signal.aborted) send({ type: "text", text: tail });
       const refs = seen.filter(parseRefs(rawRefs));
       const text = splitter.text.trim();
-      if (!text && !error) error = "No answer came back. Try asking again.";
+      if (!text && !error) error = FAILURE.empty;
 
       const now = nowIso();
       const answer: AssistantTurn = {
