@@ -17,7 +17,14 @@ import {
   resolveFocus,
   routeSegments,
   shapeOf,
+  aroundCentre,
+  exploreItems,
+  planDays,
+  planStopFor,
+  sheetSnap,
+  tasteTags,
   toFeatureCollections,
+  viewCircle,
   type MapLayer,
   type RouteStopLike,
 } from "./map-features";
@@ -85,11 +92,18 @@ describe("map layers and shapes", () => {
 });
 
 describe("buildMapItems", () => {
-  it("draws placed things, counts unplaced activities and adds route stops", () => {
-    const { items, unplaced, truncated } = buildMapItems(graph, stops, { layers: all });
-    expect(unplaced).toBe(1);
+  it("draws placed things, shows an unpinned activity at its city's centre, and adds route stops", () => {
+    const { items, unplaced, approximate, truncated } = buildMapItems(graph, stops, { layers: all });
+    expect(unplaced).toBe(0);
+    expect(approximate).toBe(1);
     expect(truncated).toBe(false);
-    expect(items.find((i) => i.id === "act:act-unplaced")).toBeUndefined();
+    const somewhere = items.find((i) => i.id === "act:act-unplaced")!;
+    expect(somewhere.approximate).toBe(true);
+    // Near Chongqing's centre, but not on top of the stop marker.
+    expect(Math.abs(somewhere.lat - 29.56)).toBeLessThan(0.02);
+    expect(Math.abs(somewhere.lon - 106.55)).toBeLessThan(0.02);
+    expect([somewhere.lat, somewhere.lon]).not.toEqual([29.56, 106.55]);
+    expect(items.find((i) => i.id === "act:act-liziba")!.approximate).toBeUndefined();
     expect(items.filter((i) => i.type === "stop").map((i) => i.label)).toEqual(["1. Tokyo", "2. Chongqing", "3. Chengdu"]);
     // Graph stop nodes aren't duplicated: stops come from the route.
     expect(items.filter((i) => i.id === "stop:s_2")).toHaveLength(1);
@@ -240,7 +254,9 @@ describe("geometry", () => {
     const { items } = buildMapItems(graph, stops, { layers: all });
     const { activities, places } = toFeatureCollections(items);
     expect(activities.features.every((f) => f.properties?.type === "activity")).toBe(true);
-    expect(activities.features).toHaveLength(3);
+    expect(activities.features).toHaveLength(4);
+    expect(activities.features.find((f) => f.properties?.id === "act:act-unplaced")?.properties?.approx).toBe(1);
+    expect(activities.features.find((f) => f.properties?.id === "act:act-liziba")?.properties?.approx).toBe(0);
     expect(places.features.map((f) => f.properties?.type)).not.toContain("stop");
   });
 
@@ -275,5 +291,114 @@ describe("activityFromNode", () => {
     const { items } = buildMapItems(graph, stops, { layers: all });
     expect(describeItem(items.find((i) => i.id === "act:act-hotpot")!)).toBe("Chongqing hotpot, Activity idea, Chongqing, food, 4 more yes than no");
     expect(describeItem(items.find((i) => i.id === "stop:s_2")!)).toBe("2. Chongqing, route stop");
+  });
+});
+
+describe("nothing drops off the map", () => {
+  const noCity = node({ id: "act:act-nowhere", type: "activity", label: "Nowhere", style: {} });
+  const lostCity = node({ id: "act:act-lost", type: "activity", label: "Lost", cityCode: "ZZZ", style: {} });
+
+  it("counts as not on the map only activities with no city that has coordinates", () => {
+    const g = { ...graph, nodes: [...graph.nodes, noCity, lostCity] };
+    const { items, unplaced } = buildMapItems(g, stops, { layers: all });
+    expect(unplaced).toBe(2);
+    expect(items.some((i) => i.id === "act:act-nowhere" || i.id === "act:act-lost")).toBe(false);
+  });
+
+  it("uses a city node's coordinates for a city that is not a stop", () => {
+    const g = {
+      ...graph,
+      nodes: [...graph.nodes, node({ id: "city:XIY", type: "city", label: "Xi'an", lat: 34.34, lon: 108.94, cityCode: "XIY" }), { ...lostCity, cityCode: "XIY" }],
+    };
+    const lost = buildMapItems(g, stops, { layers: all }).items.find((i) => i.id === "act:act-lost")!;
+    expect(lost).toMatchObject({ approximate: true, cityName: "Xi'an" });
+  });
+
+  it("keeps a stop whose city has no coordinates, between its neighbours, and draws its route lines", () => {
+    const broken = stops.map((s) => (s.id === "s_2" ? { ...s, city: { ...s.city, lat: 0, lon: 0 } } : s));
+    const g = { ...graph, nodes: graph.nodes.filter((n) => n.cityCode !== "CKG") };
+    const stop = buildMapItems(g, broken, { layers: all }).items.find((i) => i.id === "stop:s_2")!;
+    expect(stop.approximate).toBe(true);
+    expect(stop.lat).toBeCloseTo((35.68 + 30.66) / 2);
+    expect(routeSegments(broken).features).toHaveLength(2);
+  });
+
+  it("spreads unpinned places round the centre without stacking them", () => {
+    const c = { lat: 30, lon: 104 };
+    const spots = Array.from({ length: 8 }, (_, i) => aroundCentre(c, i));
+    const keys = new Set(spots.map((p) => `${p.lat.toFixed(5)},${p.lon.toFixed(5)}`));
+    expect(keys.size).toBe(8);
+    for (const p of spots) expect(Math.hypot(p.lat - c.lat, p.lon - c.lon)).toBeLessThan(0.02);
+  });
+
+  it("says an approximate place is approximate", () => {
+    const { items } = buildMapItems(graph, stops, { layers: all });
+    expect(describeItem(items.find((i) => i.id === "act:act-unplaced")!)).toContain("approximate location");
+  });
+});
+
+describe("explore", () => {
+  const place = (id: string, over: Record<string, unknown> = {}) =>
+    ({ id, title: id, cityCode: "CTU", cityName: "Chengdu", tags: ["food"], votes: 0, myVote: 0, commentCount: 0, plannedIn: [], lat: 30.6, lon: 104.1, ...over }) as never;
+
+  it("makes small grey pins in their own layer and collection, skipping places already on the map", () => {
+    const items = exploreItems([place("a"), place("b"), place("c", { lat: null, lon: null })], new Set(["act:b"]));
+    expect(items.map((i) => i.id)).toEqual(["act:a"]);
+    expect(items[0]).toMatchObject({ layer: "explore", type: "activity", radius: 5, cityName: "Chengdu" });
+    const fc = toFeatureCollections(items);
+    expect(fc.explore.features).toHaveLength(1);
+    expect(fc.activities.features).toHaveLength(0);
+    expect(describeItem(items[0]!)).toBe("a, Not in the trip yet, Chengdu, food");
+  });
+
+  it("turns the view into a centre and radius, at most 50 km", () => {
+    const c = viewCircle([[104.0, 30.6], [104.2, 30.7]]);
+    expect(c.lat).toBeCloseTo(30.65);
+    expect(c.lon).toBeCloseTo(104.1);
+    expect(c.km).toBeGreaterThan(5);
+    expect(c.km).toBeLessThan(15);
+    expect(viewCircle([[90, 10], [130, 40]]).km).toBe(50);
+    // Across the date line, the centre is on it.
+    expect(Math.abs(viewCircle([[179, 0], [-179, 1]]).lon)).toBeGreaterThan(179);
+  });
+
+  it("reads taste tags from /me only when a taste profile is there", () => {
+    expect(tasteTags({ id: "u", name: "A" })).toBeNull();
+    expect(tasteTags({ taste: { tags: [] } })).toBeNull();
+    expect(tasteTags({ taste: { tags: ["Food", "nature", "food", 3] } })).toEqual(["food", "nature"]);
+    expect(tasteTags(null)).toBeNull();
+  });
+});
+
+describe("planning from a pin", () => {
+  it("plans at the route's stop in the place's city", () => {
+    expect(planStopFor("CTU", stops)?.id).toBe("s_3");
+    expect(planStopFor("XIY", stops)).toBeNull();
+    expect(planStopFor(undefined, stops)).toBeNull();
+  });
+
+  it("offers each day of that stop", () => {
+    const input: ItineraryStopInput[] = [
+      { id: "s_1", nights: 2, arrive: "2027-05-01", depart: "2027-05-03", arriveMode: "flight", city: { code: "TYO", name: "Tokyo" }, legs: [], planned: [], stays: [] },
+      { id: "s_2", nights: 2, arrive: "2027-05-03", depart: "2027-05-05", arriveMode: "flight", city: { code: "CKG", name: "Chongqing" }, legs: [], planned: [], stays: [] },
+    ];
+    const days = planDays(buildItinerary(input), new Set(["s_2"]));
+    expect(days.map((d) => [d.stopId, d.day, d.date])).toEqual([
+      ["s_2", 1, "2027-05-03"],
+      ["s_2", 2, "2027-05-04"],
+    ]);
+    expect(days[0]!.label).toMatch(/^Day \d+$/);
+    expect(planDays(null, new Set(["s_2"]))).toEqual([]);
+  });
+});
+
+describe("the phone's pin sheet", () => {
+  it("opens full on a swipe or flick up, and closes on a swipe down from the peek", () => {
+    expect(sheetSnap("peek", -100)).toBe("full");
+    expect(sheetSnap("peek", -10, -1)).toBe("full");
+    expect(sheetSnap("peek", 20)).toBe("peek");
+    expect(sheetSnap("peek", 120)).toBe("closed");
+    expect(sheetSnap("full", 120)).toBe("peek");
+    expect(sheetSnap("full", -50)).toBe("full");
   });
 });
