@@ -20,3 +20,4 @@ export * from "./media";
 export * from "./setup";
 export * from "./notify";
 export * from "./uploads";
+export * from "./share";

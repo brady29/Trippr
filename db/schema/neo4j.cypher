@@ -83,3 +83,8 @@ CREATE CONSTRAINT usage_id IF NOT EXISTS FOR (n:Usage) REQUIRE n.id IS UNIQUE;
 // Files Gadaboo keeps for a trip (chat photos): the bytes are in the uploads bucket, the node says whose they are.
 CREATE CONSTRAINT upload_id IF NOT EXISTS FOR (n:Upload) REQUIRE n.id IS UNIQUE;
 CREATE INDEX upload_trip IF NOT EXISTS FOR (n:Upload) ON (n.tripId);
+
+// Shareable trips (feature 13): (:Share {slug, routeId, showNames, listed, views, copies, revokedAt})-[:OF]->(:Route).
+CREATE CONSTRAINT share_id IF NOT EXISTS FOR (n:Share) REQUIRE n.id IS UNIQUE;
+CREATE CONSTRAINT share_slug IF NOT EXISTS FOR (n:Share) REQUIRE n.slug IS UNIQUE;
+CREATE INDEX share_route IF NOT EXISTS FOR (n:Share) ON (n.routeId);

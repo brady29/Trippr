@@ -88,3 +88,8 @@ GRAPH.CONSTRAINT CREATE UNIQUE NODE Usage PROPERTIES 1 id;
 // Files Gadaboo keeps for a trip (chat photos): the bytes are in the uploads bucket, the node says whose they are.
 GRAPH.CONSTRAINT CREATE UNIQUE NODE Upload PROPERTIES 1 id;
 CREATE INDEX FOR (n:Upload) ON (n.tripId);
+
+// Shareable trips (feature 13): (:Share {slug, routeId, showNames, listed, views, copies, revokedAt})-[:OF]->(:Route).
+GRAPH.CONSTRAINT CREATE UNIQUE NODE Share PROPERTIES 1 id;
+GRAPH.CONSTRAINT CREATE UNIQUE NODE Share PROPERTIES 1 slug;
+CREATE INDEX FOR (n:Share) ON (n.routeId);
