@@ -403,6 +403,30 @@ describe("the gallery", () => {
   });
 });
 
+describe("copying as a guest", () => {
+  it("lets someone signed out start a guest and copy straight away, up to the guest trip limit", async () => {
+    // The share page's "Copy to my trips" starts a guest (POST /auth/guest) for a visitor who isn't signed in.
+    const started = await h.app.inject({ method: "POST", url: "/auth/guest", payload: {}, remoteAddress: "10.20.30.40" });
+    expect(started.statusCode).toBe(200);
+    const guest = client(h.app, (started.json() as { token: string }).token);
+    const before = (await anon.get<PublicShare>(`/shares/${slug}`)).body.copies;
+
+    const made = await guest.post<CopyShareResult>(`/shares/${slug}/copy`, { startDate: "2028-06-01" });
+    expect(made.status).toBe(201);
+    const detail = (await guest.get<TripDetail>(`/trips/${made.body.tripId}`)).body;
+    expect(detail.role).toBe("owner");
+    expect(detail.trip).toMatchObject({ name: "Asia 2027", startDate: "2028-06-01" });
+    expect((await guest.get<RouteView>(`/routes/${made.body.routeId}`)).body.stops.length).toBeGreaterThan(0);
+    expect((await anon.get<PublicShare>(`/shares/${slug}`)).body.copies).toBe(before + 1);
+
+    // A guest owns at most two trips; the third copy asks them to sign up.
+    expect((await guest.post(`/shares/${slug}/copy`, { startDate: "2028-07-01" })).status).toBe(201);
+    const third = await guest.post(`/shares/${slug}/copy`, { startDate: "2028-08-01" });
+    expect(third.status).toBe(403);
+    expect(third.body.error.code).toBe("sign_up_needed");
+  });
+});
+
 describe("revoking", () => {
   it("turns the page into 'not shared any more', stops copies, and a new link gets a new slug", async () => {
     expect((await owner.api.del(`/routes/${MAIN}/share`)).status).toBe(204);

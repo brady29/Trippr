@@ -56,7 +56,22 @@ export interface Incoming {
    * leaves nothing in the Inbox.
    */
   offer?: boolean;
+  /**
+   * Items already read somewhere else (the places from a trip started from a link, feature 5): the reader is skipped
+   * and nothing is charged here; they go through the same lookup and apply steps as a message's items.
+   */
+  found?: ExtractedItem[];
+  /** How many items get a place lookup (default MAX_LOOKUPS_PER_MESSAGE). */
+  maxLookups?: number;
+  /**
+   * How many items a trusted editor's message adds straight away (default all). The rest wait in the inbox for a
+   * person, without a lookup until someone asks for one.
+   */
+  autoLimit?: number;
 }
+
+/** The note on items past `autoLimit`. */
+export const LONG_LIST_NOTE = "Part of a long list. Add it if you want it.";
 
 class ApplyError extends Error {}
 
@@ -102,6 +117,8 @@ interface Found {
   suggestion: InboxSuggestion;
   waiting: string | null;
   lookup: boolean;
+  /** Past the message's autoLimit: waits for a person whatever the lookup finds. */
+  held?: boolean;
 }
 
 export function createInbox(ctx: AppContext) {
@@ -609,6 +626,12 @@ export function createInbox(ctx: AppContext) {
     const stored = await currentRoute(msg.tripId);
     const view = stored ? buildRouteView(stored, "owner") : null;
     const rctx = await readerContext(msg.tripId, view);
+    if (msg.found) {
+      // Items read elsewhere can name any city Gadaboo knows, not only the reader's list.
+      const listed = new Set(rctx.cities.map((c) => c.code));
+      const codes = [...new Set(msg.found.flatMap((f) => (f.activity?.cityCode ? [f.activity.cityCode] : [])))].filter((c) => !listed.has(c));
+      for (const c of (await repos.cities.getMany(codes)).values()) rctx.cities.push({ code: c.code, name: c.name, countryName: c.countryName });
+    }
     const known = new Set(rctx.cities.map((c) => c.code));
     const cityName = (code: string | null) => rctx.cities.find((c) => c.code === code)?.name ?? null;
     const messageId = `msg_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
@@ -623,7 +646,8 @@ export function createInbox(ctx: AppContext) {
     const firstLine = cut(text.split("\n").find((l) => l.trim()), 120);
 
     let found: ExtractedItem[];
-    try {
+    if (msg.found) found = msg.found;
+    else try {
       // Only Gemini costs anything. Over the allowance, a paste or upload gets the 429; an email or a Telegram
       // message (which can't be answered that way) becomes an item that says why it wasn't read.
       if (ctx.inboxReader.name === "gemini") await ctx.ai.charge(msg.sender ? { id: msg.sender.id } : null, "read");
@@ -663,11 +687,13 @@ export function createInbox(ctx: AppContext) {
       if (!suggestion) continue;
       if (msg.offer && suggestion.kind !== "leg" && suggestion.kind !== "stay") continue;
       const target = matchStop(view, suggestion);
-      const waiting =
-        suggestion.kind === "expense" && msg.payerKnown === false
+      const held = msg.autoLimit !== undefined && created.length >= msg.autoLimit;
+      const waiting = held
+        ? LONG_LIST_NOTE
+        : suggestion.kind === "expense" && msg.payerKnown === false
           ? "Sent in the group chat, so Gadaboo can't tell who paid. Whoever paid can accept it here, and it's recorded as theirs."
           : waitingNote(suggestion, target, cityName);
-      const lookup = ctx.placeLookup && needsLookup(suggestion) && lookups < MAX_LOOKUPS_PER_MESSAGE;
+      const lookup = !held && ctx.placeLookup && needsLookup(suggestion) && lookups < (msg.maxLookups ?? MAX_LOOKUPS_PER_MESSAGE);
       if (lookup) lookups++;
       const id = await repos.inbox.create({
         ...base,
@@ -681,7 +707,7 @@ export function createInbox(ctx: AppContext) {
         lookup: lookup ? "pending" : "skipped",
       });
       ids.push(id);
-      created.push({ id, suggestion, waiting, lookup: Boolean(lookup) });
+      created.push({ id, suggestion, waiting, lookup: Boolean(lookup), held });
     }
 
     // Find the places behind the links before anything is added, so the activity
@@ -703,7 +729,7 @@ export function createInbox(ctx: AppContext) {
         if (!outcome) continue;
         c.suggestion = withPlace(c.suggestion, outcome.result);
         const target = matchStop(view, c.suggestion);
-        c.waiting = waitingNote(c.suggestion, target, cityName);
+        c.waiting = c.held ? LONG_LIST_NOTE : waitingNote(c.suggestion, target, cityName);
         await repos.inbox.update(c.id, {
           status: "pending",
           note: noteFor(c.waiting),

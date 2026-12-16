@@ -21,6 +21,7 @@ import type { GalleryRow, StoredShare } from "../repositories/shares";
 import { copyRouteToNewTrip } from "../services/shares/copy";
 import { publicGuidesForRoute } from "../services/guides/service";
 import { buildPublicShare } from "../services/shares/view";
+import { checkGuestTripLimit } from "../services/guests/access";
 
 const idParams = z.object({ id: z.string().min(1) });
 const slugParams = z.object({ slug: z.string() });
@@ -182,6 +183,8 @@ export function shareRoutes(app: FastifyInstance, ctx: AppContext) {
       const { slug } = ctx.parse(slugParams, req.params);
       const body = ctx.parse(copyShareBody, req.body);
       const { share, stored } = await live(slug);
+      // A guest (who starts from "Copy to my trips" signed out) still owns at most GUEST_TRIP_LIMIT trips.
+      await checkGuestTripLimit(repos, user);
       const made = await copyRouteToNewTrip(repos, stored, { userId: user.id, startDate: body.startDate, name: body.name ?? stored.trip.name });
       await repos.shares.countCopy(share.id, made.tripId);
       reply.status(201);

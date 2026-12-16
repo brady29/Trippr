@@ -80,6 +80,8 @@ import { guestMayCall, signUpNeeded } from "./services/guests/access";
 import { createGeminiPersonaWriter, type PersonaWriter } from "./services/taste/persona";
 import { createTasteService, type TasteService } from "./services/taste/service";
 import { groupTasteSection } from "./services/taste/prompt";
+import { seedRoutes } from "./routes/seed";
+import { basicSeedReader, createGeminiSeedReader, type SeedReader } from "./services/seed/reader";
 
 declare module "fastify" {
   interface FastifyRequest {
@@ -125,6 +127,8 @@ export interface AppContext {
   /** Reads inbox messages (Gemini when configured, otherwise links only). */
   inboxReader: InboxReader;
   inbox: Inbox;
+  /** Reads a link, text or file a new trip starts from (feature 5): Gemini when configured, otherwise cities named in text. */
+  seedReader: SeedReader;
   /** Trip chat (feature 7); its routes answer 404 unless CHAT=on. */
   chat: Chat;
   /** Finds the place behind an inbox link (Gemini with Search and Maps grounding); null when INBOX_LOOKUP is off or Gemini isn't set up. */
@@ -186,6 +190,8 @@ export interface BuildOptions {
   turnstileFetch?: typeof fetch;
   /** Overrides the taste quiz's persona writer (tests); null means the plain line only. */
   personaWriter?: PersonaWriter | null;
+  /** Overrides the seed reader that starts a trip from a link or a screenshot (tests). */
+  seedReader?: SeedReader;
 }
 
 /** The trip setup planner the settings ask for; null means the rules planner alone. */
@@ -231,6 +237,7 @@ export async function buildApp({
   weatherFetch,
   turnstileFetch,
   personaWriter,
+  seedReader,
 }: BuildOptions): Promise<FastifyInstance> {
   preloadQueries(db.dialect);
   const app = Fastify({
@@ -332,6 +339,7 @@ export async function buildApp({
     ai,
     files: await openFileStore(config, db),
     inboxReader: reader,
+    seedReader: seedReader ?? (gemini ? createGeminiSeedReader(gemini, { model: config.SEED_MODEL ?? config.INBOX_MODEL }) : basicSeedReader),
     placeLookup: lookup,
     inbox: undefined as unknown as Inbox,
     chat: undefined as unknown as Chat,
@@ -471,6 +479,7 @@ export async function buildApp({
     mediaRoutes(scope, ctx);
     climateRoutes(scope, ctx);
     inboxRoutes(scope, ctx);
+    seedRoutes(scope, ctx);
     fileRoutes(scope, ctx);
     shareRoutes(scope, ctx);
     telegramRoutes(scope, ctx, telegram);

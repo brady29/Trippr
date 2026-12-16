@@ -26,7 +26,7 @@ export const UPLOAD_RULES = {
   /** POST /trips/:id/inbox/upload. Gemini takes about 20 MB per request once encoded, hence the total. */
   inbox: { accept: ["jpeg", "png", "webp", "heic", "pdf"], maxFiles: 3, maxBytes: 10 * MB, maxTotalBytes: 15 * MB, fields: ["text"], maxFieldChars: 20_000 },
   /** POST /seed: start a trip from a file (guests allowed). */
-  seed: { accept: ["jpeg", "png", "webp", "heic", "pdf"], maxFiles: 1, maxBytes: 10 * MB, fields: ["text"], maxFieldChars: 4_000 },
+  seed: { accept: ["jpeg", "png", "webp", "heic", "pdf"], maxFiles: 1, maxBytes: 10 * MB, fields: ["text", "url"], maxFieldChars: 4_000 },
   /** POST /trips/:id/assistant, multipart: one photo or one voice clip with the message. */
   assistant: {
     accept: ["jpeg", "png", "webp", "heic", "webm", "mp4"],
