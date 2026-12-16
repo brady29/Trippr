@@ -16,5 +16,13 @@ export default function manifest(): MetadataRoute.Manifest {
       { src: "/icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
       { src: "/icons/icon.svg", sizes: "any", type: "image/svg+xml" },
     ],
+    // Share a TikTok, an Instagram post, a photo or a PDF to Gadaboo (Android; spec feature 5). The service worker
+    // takes the POST, keeps the files for /share and opens it.
+    share_target: {
+      action: "/share",
+      method: "POST",
+      enctype: "multipart/form-data",
+      params: { title: "title", text: "text", url: "url", files: [{ name: "files", accept: ["image/*", "application/pdf", ".heic", ".heif", ".pdf"] }] },
+    },
   };
 }

@@ -11,13 +11,19 @@
  *  - Cover photos from Wikimedia that "Save for offline" kept (lib/cover-cache.ts):
  *    the network first, the saved copy when it fails. A page asking for another
  *    width of a saved photo gets the saved 640 px copy.
+ *  - Sharing to Gadaboo from another app (the manifest's share_target, spec feature 5):
+ *    the POST to /share is kept in its own cache and /share opens to ask which trip
+ *    it's for (lib/share-target.ts reads it back). Only the latest share is kept.
  */
 // Each cache has its own version. Bump STATIC when an icon or the manifest changes (their URLs stay the same and are
 // served from the cache first); bump PAGES only to drop every page people saved for offline.
-const STATIC = "trippr-static-v3";
+const STATIC = "trippr-static-v4";
 const PAGES = "trippr-pages-v1";
 const COVERS = "trippr-covers-v1";
 const COVER_HOST = "upload.wikimedia.org";
+// Must match SHARE_CACHE in src/lib/share-target.ts.
+const SHARE = "gadaboo-share-v1";
+const SHARE_MAX_FILES = 3;
 const PAGE_TIMEOUT_MS = 4000;
 
 const OFFLINE_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline · Gadaboo</title>
@@ -44,7 +50,7 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("message", (event) => {
   // Signing out forgets every saved page, so the next person on this device starts clean.
-  if (event.data && event.data.type === "trippr:clear") event.waitUntil(caches.delete(PAGES));
+  if (event.data && event.data.type === "trippr:clear") event.waitUntil(Promise.all([caches.delete(PAGES), caches.delete(SHARE)]));
 });
 
 const isStatic = (url) =>
@@ -112,8 +118,41 @@ async function savedCover(request) {
   }
 }
 
+/** Keeps a share from another app (title, text, link and up to 3 files) and opens /share to send it on. */
+async function receiveShare(request) {
+  const open = (query) => Response.redirect(new URL(`/share?${query}`, self.location.origin).href, 303);
+  try {
+    const form = await request.formData();
+    await caches.delete(SHARE);
+    const cache = await caches.open(SHARE);
+    const field = (name) => {
+      const v = form.get(name);
+      return typeof v === "string" ? v.slice(0, 20000) : "";
+    };
+    const files = form
+      .getAll("files")
+      .filter((f) => typeof f !== "string" && f.size > 0)
+      .slice(0, SHARE_MAX_FILES);
+    const meta = { title: field("title"), text: field("text"), url: field("url"), files: [] };
+    for (let i = 0; i < files.length; i++) {
+      const key = new URL(`/share/file/${i}`, self.location.origin).href;
+      await cache.put(key, new Response(files[i], { headers: { "content-type": files[i].type || "application/octet-stream" } }));
+      meta.files.push({ key, name: files[i].name || `file-${i + 1}`, type: files[i].type || "" });
+    }
+    await cache.put(new URL("/share/meta", self.location.origin).href, new Response(JSON.stringify(meta), { headers: { "content-type": "application/json" } }));
+    return open("received=1");
+  } catch {
+    return open("failed=1");
+  }
+}
+
 self.addEventListener("fetch", (event) => {
   const { request } = event;
+  if (request.method === "POST") {
+    const target = new URL(request.url);
+    if (target.origin === self.location.origin && target.pathname === "/share") event.respondWith(receiveShare(request));
+    return;
+  }
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.hostname === COVER_HOST && request.destination === "image") {
