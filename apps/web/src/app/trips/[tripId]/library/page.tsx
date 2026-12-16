@@ -9,6 +9,7 @@ import { CatalogueFooter, humanize } from "@/components/catalogue-footer";
 import { DownIcon } from "@/components/icons";
 import { SemanticSearch } from "@/components/semantic-search";
 import { GroupTaste } from "@/components/group-taste";
+import { IdeaCard, useLibraryView, ViewToggle } from "@/components/idea-grid";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
 import { Button, ButtonLink, ErrorNote, Input, Select, Spinner, Tag } from "@/components/ui";
 import { BEST_TIME_LABEL, PRICE_LABEL, durationMaxLabel } from "@/lib/enrichment";
@@ -182,6 +183,7 @@ function Library({ tripId }: { tripId: string }) {
   const hasCatalogue = (f?.totals.catalogue ?? 0) > 0;
   const hasEnrichment = (f?.enrichment.enriched ?? 0) > 0;
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [view, setView] = useLibraryView();
   // Everything beyond search and city, so phones can show how many are on behind the Filters button.
   const extraFilters = [tag, category, source, maxRank, bestTime, indoor, durationMax, priceLevel, fixedOnly ? "1" : ""].filter(Boolean).length;
   const anyFilter = extraFilters > 0 || Boolean(city) || Boolean(text) || scope !== "all";
@@ -388,8 +390,11 @@ function Library({ tripId }: { tripId: string }) {
             <h2 className="text-sm font-semibold">
               {onRoute && currentRoute ? `In the cities on the ${currentRoute.name} route` : oneCity ? `In ${cityName}` : "Everywhere on the trip"}
             </h2>
-            <span className="text-xs text-ink-faint" data-testid="result-count">
-              {pages.isPending ? "" : `${shown.length} of ${total} shown`}
+            <span className="flex items-center gap-2">
+              <span className="text-xs text-ink-faint" data-testid="result-count">
+                {pages.isPending ? "" : `${shown.length} of ${total} shown`}
+              </span>
+              <ViewToggle view={view} onChange={setView} />
             </span>
           </div>
           <SemanticSearch
@@ -411,34 +416,42 @@ function Library({ tripId }: { tripId: string }) {
               ) : null}
             </div>
           ) : null}
-          <ul className="space-y-2" data-testid="activity-list">
-            {shown.map((a) => (
-              <ActivityItem
-                key={a.id}
-                activity={a}
-                canVote={true}
-                canEdit={canEdit}
-                leading={
-                  <span className="mt-0.5 w-11 shrink-0 rounded bg-board px-1 py-0.5 text-center font-mono text-[11px] font-semibold text-amber">
-                    {a.cityCode}
-                  </span>
-                }
-                footer={
-                  <>
-                    <CatalogueFooter activity={a} facets={f} />
-                    <div className="mt-1.5 flex flex-wrap items-center gap-1 text-xs text-ink-soft">
-                      {a.plannedIn.length ? "Planned in" : "Not planned in any route"}
-                      {a.plannedIn.map((p) => (
-                        <Link key={`${p.routeId}-${p.stopId}`} href={routeHref(tripId, p.routeId)}>
-                          <Tag tone="dark">{p.routeName}</Tag>
-                        </Link>
-                      ))}
-                    </div>
-                  </>
-                }
-              />
-            ))}
-          </ul>
+          {view === "grid" ? (
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4" data-testid="idea-grid">
+              {shown.map((a) => (
+                <IdeaCard key={a.id} tripId={tripId} activity={a} />
+              ))}
+            </ul>
+          ) : (
+            <ul className="space-y-2" data-testid="activity-list">
+              {shown.map((a) => (
+                <ActivityItem
+                  key={a.id}
+                  activity={a}
+                  canVote={true}
+                  canEdit={canEdit}
+                  leading={
+                    <span className="mt-0.5 w-11 shrink-0 rounded bg-board px-1 py-0.5 text-center font-mono text-[11px] font-semibold text-amber">
+                      {a.cityCode}
+                    </span>
+                  }
+                  footer={
+                    <>
+                      <CatalogueFooter activity={a} facets={f} />
+                      <div className="mt-1.5 flex flex-wrap items-center gap-1 text-xs text-ink-soft">
+                        {a.plannedIn.length ? "Planned in" : "Not planned in any route"}
+                        {a.plannedIn.map((p) => (
+                          <Link key={`${p.routeId}-${p.stopId}`} href={routeHref(tripId, p.routeId)}>
+                            <Tag tone="dark">{p.routeName}</Tag>
+                          </Link>
+                        ))}
+                      </div>
+                    </>
+                  }
+                />
+              ))}
+            </ul>
+          )}
           {pages.hasNextPage ? (
             <div className="flex justify-center">
               <Button data-testid="show-more" onClick={() => void pages.fetchNextPage()} disabled={pages.isFetchingNextPage}>

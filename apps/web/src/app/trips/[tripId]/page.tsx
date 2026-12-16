@@ -9,6 +9,7 @@ import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
 import { roughCad } from "@/components/budget-panel";
 import { useConfirm } from "@/components/confirm";
+import { Photo } from "@/components/photo";
 import { SaveOffline } from "@/components/save-offline";
 import { ScreenError } from "@/components/screen-error";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
@@ -21,6 +22,7 @@ import { SwapIcon, usePulse } from "@/components/motion";
 import { ActionMenu, Button, ButtonLink, ChecksBadge, ErrorNote, Input, Panel, Select, Spinner, Tag, type MenuAction } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
+import { routeCityCovers } from "@/lib/photo";
 import { keys, useCitySearch, useRoute, useTrip } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
 import { CityField } from "@/components/city-field";
@@ -681,6 +683,20 @@ function Welcome({ trip }: { trip: TripDetail }) {
   );
 }
 
+/** The current route's cities, one photo after another, behind the trip's name. Credits are on the stop cards. */
+function CoverStrip({ covers }: { covers: ReturnType<typeof routeCityCovers> }) {
+  const shown = covers.slice(0, 6);
+  return (
+    <div className="flex h-full" data-testid="cover-strip">
+      {shown.map((c, i) => (
+        <div key={c.code} className="h-full min-w-0 flex-1">
+          <Photo cover={c.cover} aspect="fill" alt="" credit={false} eager={i < 3} sizes={`${Math.ceil(100 / shown.length)}vw`} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function TripHome({ tripId }: { tripId: string }) {
   const trip = useTrip(tripId);
   const qc = useQueryClient();
@@ -702,12 +718,14 @@ function TripHome({ tripId }: { tripId: string }) {
   const current = t.routes.find((r) => r.isCurrent);
   const canEdit = hasRole(t.role, "editor");
   const compareReady = selected.length === 2;
+  const covers = routeCityCovers(currentView.data);
 
   return (
     <>
       <BoardHeader
         eyebrow={`Home · ${t.role}`}
         title={t.trip.name}
+        backdrop={covers.length ? <CoverStrip covers={covers} /> : undefined}
         meta={
           <>
             <BoardStat label="Departs" value={shortDate(setOffDate(t.trip.startDate, currentView.data?.stops[0]?.legs))} />

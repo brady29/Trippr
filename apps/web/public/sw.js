@@ -6,13 +6,18 @@
  *  - Pages: the network first (so a deploy shows up), the copy saved last time
  *    when the network fails or is too slow, and a small offline page when a page
  *    was never opened online.
- *  - Nothing from other origins is touched: the API's answers are kept by the
+ *  - Nothing else from other origins is touched: the API's answers are kept by the
  *    app itself (per account, in IndexedDB), and map tiles stay online-only.
+ *  - Cover photos from Wikimedia that "Save for offline" kept (lib/cover-cache.ts):
+ *    the network first, the saved copy when it fails. A page asking for another
+ *    width of a saved photo gets the saved 640 px copy.
  */
 // Each cache has its own version. Bump STATIC when an icon or the manifest changes (their URLs stay the same and are
 // served from the cache first); bump PAGES only to drop every page people saved for offline.
 const STATIC = "trippr-static-v3";
 const PAGES = "trippr-pages-v1";
+const COVERS = "trippr-covers-v1";
+const COVER_HOST = "upload.wikimedia.org";
 const PAGE_TIMEOUT_MS = 4000;
 
 const OFFLINE_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline · Gadaboo</title>
@@ -32,7 +37,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("trippr-") && ![STATIC, PAGES].includes(k)).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("trippr-") && ![STATIC, PAGES, COVERS].includes(k)).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
@@ -93,10 +98,28 @@ async function networkFirst(request, { navigate }) {
   }
 }
 
+async function savedCover(request) {
+  try {
+    return await fetch(request);
+  } catch (error) {
+    const cache = await caches.open(COVERS);
+    const exact = await cache.match(request.url);
+    if (exact) return exact;
+    const at640 = request.url.replace(/\/\d+px-([^/]+)$/, "/640px-$1");
+    const fallback = at640 !== request.url ? await cache.match(at640) : undefined;
+    if (fallback) return fallback;
+    throw error;
+  }
+}
+
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
+  if (url.hostname === COVER_HOST && request.destination === "image") {
+    event.respondWith(savedCover(request));
+    return;
+  }
   if (url.origin !== self.location.origin) return;
   if (isStatic(url)) {
     event.respondWith(cacheFirst(request));

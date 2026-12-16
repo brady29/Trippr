@@ -7,6 +7,7 @@ import { useRef } from "react";
 import { usePlanToggle, useRouteLibrary } from "@/lib/queries";
 import { ActivityItem, NewActivityForm } from "./activity";
 import { BookingLinks } from "./booking-links";
+import { Photo } from "./photo";
 import { SuggestedForStop } from "./suggested-for-stop";
 import { XIcon } from "./icons";
 import { ErrorNote, Spinner } from "./ui";
@@ -43,6 +44,11 @@ export function ActivityDrawer({
     <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label={`Activities in ${stop.city.name}`}>
       <button className="stage-backdrop absolute inset-0 bg-board/40" aria-label="Close activities" onClick={onClose} />
       <div ref={panel} tabIndex={-1} className="stage-drawer relative flex h-full w-full max-w-md flex-col bg-paper shadow-2xl focus:outline-none">
+        {stop.city.cover ? (
+          <div className="shrink-0" data-testid="drawer-cover">
+            <Photo cover={stop.city.cover} aspect="16/9" className="max-h-44" sizes="448px" eager />
+          </div>
+        ) : null}
         <div className="bg-board px-4 py-4 text-amber-soft">
           <div className="flex items-start justify-between gap-3">
             <div>
