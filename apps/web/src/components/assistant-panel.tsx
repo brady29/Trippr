@@ -554,7 +554,8 @@ function useWide() {
   return wide;
 }
 
-export default function AssistantPanel({ tripId, onClose }: { tripId: string; onClose: () => void }) {
+/** `initialDraft` fills the question box when the panel opens (Today's "Ask Gadaboo"); nothing is sent until the member sends it. */
+export default function AssistantPanel({ tripId, onClose, initialDraft }: { tripId: string; onClose: () => void; initialDraft?: string }) {
   const auth = useAuth();
   const ready = auth.status === "signedIn";
   const myName = auth.me?.name ?? "you";
@@ -564,7 +565,7 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
     queryFn: () => api<AssistantThread>(`/trips/${tripId}/assistant`),
     enabled: ready,
   });
-  const [draft, setDraft] = useState("");
+  const [draft, setDraft] = useState(initialDraft ?? "");
   const [pending, setPending] = useState<Pending | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [clearing, setClearing] = useState(false);

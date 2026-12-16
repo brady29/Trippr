@@ -8,6 +8,7 @@ import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useMemo, type ReactNode } from "react";
 import { ModeIcon } from "@/components/icons";
 import { MapsLink } from "@/components/maps-link";
+import { NearYouNow } from "@/components/near-you-now";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
 import { Button, ButtonLink, ErrorNote, Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
@@ -229,6 +230,11 @@ function Today({ tripId }: { tripId: string }) {
                 </p>
               )}
             </Section>
+
+            {/* Near you now: only for the real today, where you are now. */}
+            {current && plan.date === localToday() ? (
+              <NearYouNow tripId={tripId} routeId={current.id} plan={plan} today={localToday()} canEdit={route.data?.role !== "viewer"} />
+            ) : null}
 
             {plan.tomorrow ? (
               <Section title={`Tomorrow, ${dayDate(plan.tomorrow.date)}`} testId="today-tomorrow">

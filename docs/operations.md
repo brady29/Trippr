@@ -247,6 +247,21 @@ flagged.
   little high in cities (Tokyo in May: 12 against the station's 10 or 11). It says nothing about typhoons.
 - **Turning it off.** `CLIMATE=off` (the default when `NODE_ENV=test`); stops then show nothing new.
 
+### Near you now (location and the rain forecast)
+
+The Today page's "Near you now" asks `GET /trips/:id/nearby?lat=&lon=&at=` for up to 6 of the trip's pinned places
+within 1.5 km (5 km when fewer than 3 are that close), ranked in `packages/rules/src/nearby.ts`.
+
+- **The location.** The browser asks for it only when someone presses "Show what's near me", and rounds it to 3
+  decimals (about 100 m) before sending it. The API uses it for that answer only: it is not stored, and the request
+  log drops this route's query string (`apps/api/src/log-redact.ts`). It reaches Gemini only if the member presses
+  "Ask Gadaboo" and sends the question with the location in it. Cloud Run's own request log (outside the app) still
+  records full URLs: keep its retention short, or exclude `/nearby` there, if that matters.
+- **The rain forecast.** When rain is likely in the next 2 hours, indoor places come first. The forecast is
+  Open-Meteo's (`api.open-meteo.com`, no key), asked about the area only (the point rounded to 1 decimal, about
+  10 km) and kept in memory for 30 minutes per area. `NEARBY_WEATHER=off` (the default when `NODE_ENV=test`) ranks
+  without it.
+
 ### Turning on YouTube clips
 
 YouTube's search needs a key. The free quota is 10,000 units a day and each search costs 100, so about 100 new
