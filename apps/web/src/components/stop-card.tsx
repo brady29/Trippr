@@ -190,6 +190,7 @@ export function StopCard({
   issueCount = 0,
   pace,
   compact = false,
+  guides,
 }: {
   stop: StopView;
   index: number;
@@ -220,6 +221,8 @@ export function StopCard({
   pace?: Pace;
   /** One line per stop until opened. */
   compact?: boolean;
+  /** The "2 guides" chip, when people wrote guides to this city. */
+  guides?: React.ReactNode;
 }) {
   const broken = pins.some((p) => p.strength === "booked" && !p.holds);
   const [expanded, setExpanded] = useState(false);
@@ -499,6 +502,7 @@ export function StopCard({
               {stop.planned.length ? "Activities" : "Pick activities"}
               {libraryCount !== undefined ? <span className="font-mono text-ink-soft">· {libraryCount}</span> : null}
             </button>
+            {guides}
           </div>
           {liked?.top.length ? (
             <div className="flex flex-wrap items-center gap-1.5" data-testid="liked-ideas">

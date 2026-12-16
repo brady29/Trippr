@@ -1,4 +1,4 @@
-# Operations: backups, restore, the restore drill, daily reminders, uploads and the AI budget
+# Operations: backups, restore, the restore drill, daily reminders, uploads, the AI budget and guides
 
 Production keeps everything the group has done (routes, votes, comments,
 bookings, expenses, inbox items) in one FalkorDB graph on a small VM. This page
@@ -389,3 +389,42 @@ model request is counted for spend.
 - **Counters.** In Redis when `AI_USAGE_STORE=redis` (the default with `LIVE_BUS=redis`), as hashes that expire
   after three days. Otherwise in the graph as `(:Usage {key, day, calls, inputTokens, outputTokens, costMicros})`,
   pruned after a week. If the counters can't be reached, AI keeps working and a warning is logged.
+
+## 10. Guides
+
+Members write guides to the cities on their route (spec feature 10). A guide is a `Guide` node written by a
+member, `FOR` a trip and `ABOUT` a city, with `MENTIONS` edges to the trip's ideas. Guides are Markdown, drawn by
+the web app as plain React elements, so HTML anyone types only ever shows as text, and links must be `http(s)`.
+
+- **Who sees what.** A draft is the author's alone. A published guide is for the trip's members. A public guide
+  shows to everyone else (other trips' city pages, share pages, signed-out readers of its link) only once an admin
+  approves it. Changing a public guide's text asks for review again.
+- **Admins.** `ADMIN_USER_IDS` is a comma list of user ids (for example `user_2abc,user_2def`; a dev sign-in's
+  id is `dev_` and its email with `@` and `.` replaced by `-`). Admins see `/admin/guides`: public guides waiting
+  for review and reported ones, with Approve and Turn down (a note goes to the author). Reviewing a guide clears
+  its reports. Unset, nobody can review and no public guide goes out.
+- **Reports.** Readers can report a public guide. Each report is a `GuideReport` node and sends admins a
+  "Reported guides" notice (push and email, once per guide until reviewed). Admins can switch those off in
+  their notification settings like any other notice.
+- **Write it up.** From the day after the trip's return date, the trip home offers to draft a guide per city from
+  what was planned, voted up or commented on, with the member's own comments under each place. Gemini
+  (`GUIDE_MODEL`, default `gemini-4-hydrogen`) only puts the places in order and counts as one agent turn; with no
+  Gemini or no allowance left, they're listed in planned order. Cities the member has written up are skipped.
+- **Share pages.** `publicGuidesForRoute(deps, routeId)` in `apps/api/src/services/guides/service.ts` returns the
+  approved public guides of a route's trip for its cities, in route order, with authors as first name and initial.
+
+### Wikivoyage's See, Eat and Get around
+
+City pages and a stop's activities drawer show the See, Eat and Get around sections of the city's Wikivoyage
+article as written, under "From Wikivoyage travellers", with a link to the article and its licence (CC BY-SA 4.0).
+The API reads them from `seed/wikivoyage-sections.json` (or `WIKIVOYAGE_SECTIONS_FILE`) at start; with no file,
+nothing shows. Make the file from the dump that `extract --source wikivoyage` downloads:
+
+```sh
+cd pipelines
+uv run gadaboo-data extract --source wikivoyage      # downloads the English Wikivoyage dump once (~130 MB)
+uv run gadaboo-data wikivoyage-sections               # reads it and writes ../seed/wikivoyage-sections.json
+```
+
+`--dump` points at another dump, `--cities` at another city registry, `--out-file` somewhere else. Long sections
+are cut at a whole block and end with a link to the rest. Redeploy the API, or restart it, to pick the file up.

@@ -3,7 +3,7 @@ import { changeNotificationSettings, DEFAULT_NOTIFICATION_SETTINGS, notification
 
 describe("notification settings", () => {
   it("defaults to mentions and price drops by push, the digest by email, the rest off", () => {
-    expect(notificationSettings(undefined)).toEqual({ chat_mention: ["push"], chat_message: [], price_drop: ["push"], agent_change: [], digest: ["email"] });
+    expect(notificationSettings(undefined)).toEqual({ chat_mention: ["push"], chat_message: [], price_drop: ["push"], agent_change: [], digest: ["email"], guide_report: ["push", "email"] });
     expect(notificationSettings("not an object")).toEqual(DEFAULT_NOTIFICATION_SETTINGS);
   });
 

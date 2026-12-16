@@ -57,6 +57,7 @@ import { FlightNotices } from "@/components/flight-prices";
 import { ScreenError } from "@/components/screen-error";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
 import { StopCard } from "@/components/stop-card";
+import { GuidesChip } from "@/components/guides";
 import { StopLegs } from "@/components/stop-legs";
 import { TravelOptions } from "@/components/travel-options";
 import { StaySummary } from "@/components/stay-summary";
@@ -567,6 +568,7 @@ function Editor({ view }: { view: RouteView }) {
                       lock={anchors.locks[stop.id]}
                       pins={anchors.anchors.filter((a) => a.stopId === stop.id)}
                       compact={compact}
+                      guides={<GuidesChip tripId={view.trip.id} cityCode={stop.city.code} cityName={stop.city.name} />}
                       pace={stopPace({ nights: stop.nights, arriveAt: stop.legs.at(-1)?.arriveAt, planned: stop.planned })}
                       issueCount={issues.get(stop.id)?.length ?? 0}
                       issues={issues.get(stop.id)?.map(({ check, fixes }) => (

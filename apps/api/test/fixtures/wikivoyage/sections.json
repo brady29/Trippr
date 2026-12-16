@@ -1,0 +1,29 @@
+{
+  "source": "wikivoyage",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "dump_date": "fixture",
+  "generated_at": "2026-12-15T00:00:00+00:00",
+  "cities": {
+    "TYO": {
+      "article": "Tokyo",
+      "url": "https://en.wikivoyage.org/wiki/Tokyo",
+      "revision": "2026-10-01T00:00:00Z",
+      "sections": [
+        {
+          "key": "see",
+          "title": "See",
+          "blocks": [
+            { "kind": "text", "text": "Fixture text for the See section." },
+            { "kind": "heading", "text": "Temples" },
+            { "kind": "item", "name": "Senso-ji", "text": "A fixture listing." }
+          ],
+          "truncated": false
+        },
+        { "key": "eat", "title": "Eat", "blocks": [{ "kind": "text", "text": "Fixture text for the Eat section." }], "truncated": true },
+        { "key": "get_around", "title": "Get around", "blocks": [], "truncated": false }
+      ]
+    },
+    "OSA": { "article": "Osaka", "url": "https://en.wikivoyage.org/wiki/Osaka", "revision": null, "sections": [] }
+  }
+}

@@ -8,6 +8,7 @@ import { usePlanToggle, useRouteLibrary } from "@/lib/queries";
 import { ActivityItem, NewActivityForm } from "./activity";
 import { BookingLinks } from "./booking-links";
 import { Photo } from "./photo";
+import { CityGuides } from "./guides";
 import { SuggestedForStop } from "./suggested-for-stop";
 import { XIcon } from "./icons";
 import { ErrorNote, Spinner } from "./ui";
@@ -105,6 +106,7 @@ export function ActivityDrawer({
             canVote={canVote}
           />
           {canEdit ? <NewActivityForm tripId={tripId} cityCode={stop.city.code} cityName={stop.city.name} /> : null}
+          <CityGuides tripId={tripId} cityCode={stop.city.code} cityName={stop.city.name} compact />
         </div>
       </div>
     </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { NOTICE_KINDS, type NoticeChannel, type NoticeKind, type NotificationSettingsBody, type NotificationsView, type PushPublicKey } from "@gadaboo/contracts";
+import { ADMIN_NOTICE_KINDS, NOTICE_KINDS, type NoticeChannel, type NoticeKind, type NotificationSettingsBody, type NotificationsView, type PushPublicKey } from "@gadaboo/contracts";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
@@ -16,6 +16,7 @@ const KINDS: Record<NoticeKind, { label: string; note: string }> = {
   price_drop: { label: "Price drops", note: "When a flight or hotel you watch gets cheaper" },
   agent_change: { label: "Plan changes", note: "When the agent changes a trip for someone else" },
   digest: { label: "Daily reminders", note: "The digest of what's coming up on your trips" },
+  guide_report: { label: "Reported guides", note: "When someone reports a public guide (admins only)" },
 };
 
 const CHANNELS: Record<NoticeChannel, string> = { push: "Push", telegram: "Telegram", email: "Email" };
@@ -141,7 +142,7 @@ export function NotificationSettings() {
             </tr>
           </thead>
           <tbody>
-            {NOTICE_KINDS.map((kind) => (
+            {NOTICE_KINDS.filter((kind) => !ADMIN_NOTICE_KINDS.includes(kind)).map((kind) => (
               <tr key={kind} className="border-t border-line">
                 <td className="py-2 pr-2">
                   <div className="font-medium">{KINDS[kind].label}</div>

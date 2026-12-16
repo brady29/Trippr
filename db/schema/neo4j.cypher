@@ -89,3 +89,9 @@ CREATE INDEX upload_trip IF NOT EXISTS FOR (n:Upload) ON (n.tripId);
 CREATE CONSTRAINT change_set_id IF NOT EXISTS FOR (n:ChangeSet) REQUIRE n.id IS UNIQUE;
 CREATE INDEX change_set_trip IF NOT EXISTS FOR (n:ChangeSet) ON (n.tripId);
 CREATE INDEX change_set_created IF NOT EXISTS FOR (n:ChangeSet) ON (n.createdAt);
+
+// Guides (spec feature 10): (:User)-[:WROTE]->(:Guide)-[:FOR]->(:Trip), (:Guide)-[:MENTIONS]->(:Activity), and one
+// report per press of Report: (:User)-[:REPORTED]->(:GuideReport)-[:ON]->(:Guide).
+CREATE CONSTRAINT guide_id IF NOT EXISTS FOR (n:Guide) REQUIRE n.id IS UNIQUE;
+CREATE INDEX guide_city IF NOT EXISTS FOR (n:Guide) ON (n.cityCode);
+CREATE CONSTRAINT guide_report_id IF NOT EXISTS FOR (n:GuideReport) REQUIRE n.id IS UNIQUE;

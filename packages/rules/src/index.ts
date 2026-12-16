@@ -34,3 +34,4 @@ export * from "./estimate";
 export * from "./setup";
 export * from "./covers";
 export * from "./price-watch";
+export * from "./guide-markdown";
