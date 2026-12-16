@@ -144,7 +144,14 @@ export interface City {
   countryName: string;
   /** IANA time zone, e.g. "Asia/Tokyo". */
   tz?: string | null;
+  /**
+   * How much Gadaboo knows about the city: "full" when the data pipeline has curated places, stays and areas there,
+   * "basic" for the rest of the world (ideas looked up on Wikidata only). Shown as "Full guide" or "Basic".
+   */
+  guide?: CityGuide;
 }
+
+export type CityGuide = "full" | "basic";
 
 export interface ActivityRef {
   id: string;

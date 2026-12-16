@@ -59,13 +59,24 @@ describe("the world data files", () => {
     expect(cities.every((c) => isos.has(c.country) && Math.abs(c.lat) <= 90 && Math.abs(c.lon) <= 180)).toBe(true);
   });
 
-  it("finds the big cities under the codes people know", () => {
-    const byName = new Map(read("cities.json").cities.map((c: { name: string; country: string; code: string }) => [`${c.country}:${c.name}`, c.code]));
+  it("finds the big cities under the codes people know, in the world list or promoted to full cities", () => {
+    const all: { name: string; country: string; code: string }[] = [...read("cities.json").cities, ...(seedCities as { name: string; country: string; code: string }[])];
+    const byName = new Map(all.map((c) => [`${c.country}:${c.name}`, c.code]));
     expect(byName.get("GB:London")).toBe("LON");
     expect(byName.get("FR:Paris")).toBe("PAR");
     expect(byName.get("US:New York City")).toBe("NYC");
     expect(byName.get("CA:Toronto")).toBe("YTO");
     expect(byName.get("PE:Cusco")).toBe("CUZ");
+  });
+
+  it("keeps each promoted city out of the world list and its population for search", () => {
+    const world = read("cities.json");
+    const worldCountries = new Set(read("countries.json").countries.map((c: { iso: string }) => c.iso));
+    for (const code of ["PAR", "LON", "ROM", "BCN", "NYC", "YTO", "MEX", "CUN"]) {
+      expect(seedCities.some((s) => s.code === code), code).toBe(true);
+      expect(world.seedPopulation[code], code).toBeGreaterThan(10_000);
+    }
+    expect(seedCountries.some((k) => worldCountries.has(k.iso))).toBe(false);
   });
 
   it("serves every airport to a city that exists", () => {

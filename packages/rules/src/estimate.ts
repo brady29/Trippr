@@ -75,6 +75,9 @@ const DAILY: Record<Exclude<EstimateCategory, "travel">, readonly [number, numbe
 const ASSUMED_LEVELS: Readonly<Record<string, number>> = {
   // Taiwan: between South Korea (0.57) and China (0.47).
   TW: 0.52,
+  // Cuba: no World Bank figure. Visitors pay in hard currency at state and private rates, about what Jamaica (0.60)
+  // costs, well above the Dominican Republic (0.39). An assumption, not a source.
+  CU: 0.6,
 };
 /** A country with no figure at all: about the middle of the world's countries. */
 const FALLBACK_LEVEL = 0.45;

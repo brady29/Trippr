@@ -4,6 +4,7 @@ import type { City } from "@gadaboo/contracts";
 import { useId, useState } from "react";
 import { useCitySearch } from "@/lib/queries";
 import { Input, Label } from "./ui";
+import { CityGuideBadge } from "./city-guide";
 
 /**
  * A city search that fills in a code. Enter picks the first match. With `clearOnPick` the box empties after a
@@ -92,6 +93,7 @@ export function CityField({
               >
                 <span className="w-10 font-mono text-xs font-semibold">{c.code}</span>
                 <span className="flex-1">{c.name}</span>
+                <CityGuideBadge guide={c.guide} />
                 <span className="text-xs text-ink-faint">{c.countryName}</span>
               </button>
             </li>

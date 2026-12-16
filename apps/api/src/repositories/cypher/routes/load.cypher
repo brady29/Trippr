@@ -5,7 +5,7 @@ WITH s, c, k, collect(a {.id, .title, .when, .costCad, day: p.day, startTime: p.
 ORDER BY s.order
 RETURN collect({
   stop: s {.*},
-  city: c {.code, .name, .lat, .lon, tz: coalesce(c.tz, k.tz)},
+  city: c {.code, .name, .lat, .lon, tz: coalesce(c.tz, k.tz), guide: CASE WHEN size([(c)<-[:IN]-(g:Activity) WHERE g.catalogue = true AND g.listed = true AND g.liveSource IS NULL | 1]) > 0 THEN 'full' ELSE 'basic' END},
   country: k {.iso, .name, .visaRule, .color},
   planned: planned
 }) AS stops
