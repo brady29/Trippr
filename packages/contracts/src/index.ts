@@ -5,6 +5,7 @@ export * from "./maps";
 export * from "./inbox";
 export * from "./calendar";
 export * from "./assistant";
+export * from "./changes";
 export * from "./flights";
 export * from "./catalogue";
 export * from "./search";

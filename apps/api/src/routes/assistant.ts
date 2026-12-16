@@ -1,8 +1,10 @@
 import {
   assistantAskBody,
+  assistantSettingsBody,
   PROPOSAL_STALE_MESSAGE,
   type AssistantEvent,
   type AssistantProposalResult,
+  type AssistantSettings,
   type AssistantThread,
 } from "@gadaboo/contracts";
 import type { FastifyInstance } from "fastify";
@@ -69,6 +71,15 @@ export function assistantRoutes(app: FastifyInstance, ctx: AppContext, options: 
       return { proposal: await assistant.dismissProposal(user, id, proposalId) };
     },
   );
+
+  /** My own agent settings: "Ask me first" turns every change into a card to approve. */
+  app.put("/trips/:id/assistant/settings", { config: { demoMessage: DEMO_PROPOSAL_MESSAGE } }, async (req): Promise<AssistantSettings> => {
+    const user = ctx.user(req);
+    const { id } = ctx.parse(idParams, req.params);
+    const { askFirst } = ctx.parse(assistantSettingsBody, req.body);
+    const { role } = await guards.trip(user, id, "viewer");
+    return assistant.settings(user, role, askFirst);
+  });
 
   /** Clears my thread (today's question count stays). */
   app.delete("/trips/:id/assistant", { config: { demoMessage: DEMO_MESSAGE } }, async (req, reply) => {

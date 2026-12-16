@@ -83,3 +83,9 @@ CREATE CONSTRAINT usage_id IF NOT EXISTS FOR (n:Usage) REQUIRE n.id IS UNIQUE;
 // Files Gadaboo keeps for a trip (chat photos): the bytes are in the uploads bucket, the node says whose they are.
 CREATE CONSTRAINT upload_id IF NOT EXISTS FOR (n:Upload) REQUIRE n.id IS UNIQUE;
 CREATE INDEX upload_trip IF NOT EXISTS FOR (n:Upload) ON (n.tripId);
+
+// Change sets: every change the agent makes to a route, with its inverse for undo
+// ((:User)-[:MADE]->(:ChangeSet)-[:ON]->(:Route)). The reminders job forgets them after 30 days.
+CREATE CONSTRAINT change_set_id IF NOT EXISTS FOR (n:ChangeSet) REQUIRE n.id IS UNIQUE;
+CREATE INDEX change_set_trip IF NOT EXISTS FOR (n:ChangeSet) ON (n.tripId);
+CREATE INDEX change_set_created IF NOT EXISTS FOR (n:ChangeSet) ON (n.createdAt);

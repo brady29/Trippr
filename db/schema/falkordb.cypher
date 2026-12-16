@@ -88,3 +88,9 @@ GRAPH.CONSTRAINT CREATE UNIQUE NODE Usage PROPERTIES 1 id;
 // Files Gadaboo keeps for a trip (chat photos): the bytes are in the uploads bucket, the node says whose they are.
 GRAPH.CONSTRAINT CREATE UNIQUE NODE Upload PROPERTIES 1 id;
 CREATE INDEX FOR (n:Upload) ON (n.tripId);
+
+// Change sets: every change the agent makes to a route, with its inverse for undo
+// ((:User)-[:MADE]->(:ChangeSet)-[:ON]->(:Route)). The reminders job forgets them after 30 days.
+GRAPH.CONSTRAINT CREATE UNIQUE NODE ChangeSet PROPERTIES 1 id;
+CREATE INDEX FOR (n:ChangeSet) ON (n.tripId);
+CREATE INDEX FOR (n:ChangeSet) ON (n.createdAt);
