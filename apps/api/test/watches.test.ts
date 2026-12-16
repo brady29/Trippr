@@ -153,7 +153,8 @@ describe("watching a flight", () => {
     expect((await stranger.api.get(`/legs/${leg}/watch`)).status).toBe(404);
     expect((await client(h.app).put(`/legs/${leg}/watch`, {})).status).toBe(401);
     const demo = client(h.app, (await client(h.app).post("/auth/demo")).body.token);
-    expect((await demo.get(`/legs/${leg}/watch`)).status).toBe(200);
+    // The demo opens only its own trip, so this trip's legs are hidden from it.
+    expect((await demo.get(`/legs/${leg}/watch`)).status).toBe(404);
     expect((await demo.put(`/legs/${leg}/watch`, {})).status).toBe(403);
   });
 

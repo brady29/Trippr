@@ -46,8 +46,6 @@ export function chatRoutes(app: FastifyInstance, ctx: AppContext, options: ChatR
   const { guards, assistant } = ctx;
   const { chat } = options;
   const agent = createChatAgent(ctx, { assistant, chat, groupTaste: options.groupTaste ?? defaultGroupTaste });
-  // Tests wait for @gadaboo to finish writing.
-  app.decorate("chatAgentIdle", agent.idle);
   app.addHook("onClose", agent.idle);
 
   const need = () => {
@@ -222,6 +220,8 @@ export function chatRoutes(app: FastifyInstance, ctx: AppContext, options: ChatR
     ctx.notify(id, { kind: "inbox" }, user.id);
     return { chatId, mirror: on };
   });
+  // Tests (through app.chatAgentIdle) wait for @gadaboo to finish writing.
+  return { idle: agent.idle };
 }
 
 declare module "fastify" {

@@ -200,8 +200,9 @@ describe("making a share link", () => {
   it("is read-only for the demo account", async () => {
     const demo = await client(h.app).post<{ token: string }>("/auth/demo");
     const api = client(h.app, demo.body.token);
-    expect((await api.get<ShareState>(`/routes/${MAIN}/share`)).body.canManage).toBe(false);
-    expect((await api.post(`/routes/${MAIN}/share`, {})).status).toBe(403);
+    // The demo opens only its own trip, and can't share it.
+    expect((await api.get<ShareState>(`/routes/demo-route-main/share`)).body.canManage).toBe(false);
+    expect((await api.post(`/routes/demo-route-main/share`, {})).status).toBe(403);
     expect((await api.post(`/shares/${slug}/copy`, { startDate: "2028-01-01" })).status).toBe(403);
   });
 });
@@ -468,11 +469,11 @@ describe("the demo share", () => {
     expect(res.body).toMatchObject({ title: "Asia 2027", listed: true, people: null });
     for (const secret of Object.values(SECRETS)) expect(res.text).not.toContain(secret);
     expect((await anon.get<GalleryPage>("/shares/popular")).body.items.map((i) => i.slug)).toContain(first!.slug);
-    // It is a copy: the demo trip itself is unchanged, and the demo sign-in still opens it read-only.
+    // It is a copy: the trip itself is unchanged, and the demo sign-in still opens only the demo's own trip.
     const demo = await client(h.app).post<{ token: string }>("/auth/demo");
     expect(demo.status).toBe(200);
     const trips = (await client(h.app, demo.body.token).get<{ id: string }[]>("/trips")).body;
-    expect(trips.map((t) => t.id)).toEqual([TRIP]);
+    expect(trips.map((t) => t.id)).toEqual(["demo-trip"]);
     expect(tripStart).toBe((await owner.api.get<TripDetail>(`/trips/${TRIP}`)).body.trip.startDate);
   });
 });

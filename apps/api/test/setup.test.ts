@@ -45,7 +45,8 @@ describe("trip setup with the Gemini planner", () => {
   const fake = createScriptedAdapter();
 
   beforeAll(async () => {
-    h = await startHarness({ modelAdapter: fake, env: { PLANNER_MODEL: "gemini-test" } });
+    // These tests run far more setups than a member's daily allowance (AI_MEMBER_SETUPS), which has its own tests.
+    h = await startHarness({ modelAdapter: fake, env: { PLANNER_MODEL: "gemini-test", AI_MEMBER_SETUPS: "1000" } });
     owner = await signIn(h.app, "Setup Owner");
   });
   afterAll(async () => {
@@ -501,7 +502,7 @@ describe("trip setup across API instances", () => {
     )[0]!;
 
   beforeAll(async () => {
-    h = await startHarness({ modelAdapter: held.model });
+    h = await startHarness({ modelAdapter: held.model, env: { AI_MEMBER_SETUPS: "1000" } });
     // A second instance on the same graph, as with API_MAX_INSTANCES > 1: nothing is shared but the database.
     b = await startInstance(h, { modelAdapter: held.model });
     owner = await signIn(h.app, "Instances Owner");

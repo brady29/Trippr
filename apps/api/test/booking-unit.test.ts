@@ -127,6 +127,8 @@ describe("demo checkout", () => {
     const forged = Buffer.from(Buffer.from(body!, "base64url").toString().replace('"a":1', '"a":0')).toString("base64url");
     expect(readDemoSession(SECRET, `${forged}.${mac}`, 1_900_000_000)).toBeNull();
     expect(readDemoSession(SECRET, "nonsense", 1_900_000_000)).toBeNull();
+    // A stray character after the signature isn't the same id.
+    expect(readDemoSession(SECRET, `${id}x`, 1_900_000_000)).toBeNull();
   });
 
   it("draws a page with no card fields, and a done page that tells only Gadaboo's origins", () => {

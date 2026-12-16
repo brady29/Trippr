@@ -13,7 +13,7 @@ import {
 import { daysBetween, listNames, shortDate } from "@gadaboo/rules";
 import type { AppContext } from "../../app";
 import type { AuthUser } from "../../auth";
-import { AppError, badRequest, notFound } from "../../errors";
+import { AppError, notFound } from "../../errors";
 import { newId, nowIso } from "../../ids";
 import type { StoredChangeSet } from "../../repositories/changesets";
 import { bookedLosses, httpFor, inverseOf, legsLosingPrivate, opsFor, StaleChange, type HttpMethod, type Op } from "./ops";
@@ -38,6 +38,8 @@ export interface RunResult {
   notes: string[];
   /** Ideas a create_activity made. */
   createdActivityIds: string[];
+  /** Ideas a create_activity made or, finding the same idea already there, filled in: what the map shows. */
+  focusActivityIds: string[];
 }
 
 /**
@@ -125,7 +127,12 @@ export function createChangeSets(ctx: ChangeSetsContext) {
   }
 
   /** One operation; returns the route after it (null when it doesn't return one) and anything worth saying. */
-  async function runOp(call: Call, op: Op, view: RouteView | null, by: string): Promise<{ view: RouteView | null; note?: string; createdActivityId?: string }> {
+  async function runOp(
+    call: Call,
+    op: Op,
+    view: RouteView | null,
+    by: string,
+  ): Promise<{ view: RouteView | null; note?: string; createdActivityId?: string; filledActivityId?: string }> {
     const version = view?.route.version ?? 0;
     const simple = httpFor(op, version);
     if (simple) return { view: await call<RouteView>(simple.method, simple.url, simple.body) };
@@ -133,9 +140,21 @@ export function createChangeSets(ctx: ChangeSetsContext) {
     switch (op.op) {
       case "create_activity": {
         const existing = await call<LibraryActivity[]>("GET", `/cities/${enc(op.cityCode)}/activities?tripId=${enc(op.tripId)}`);
-        const dup = existing.find((a) => norm(a.title) === norm(op.title));
-        if (dup) throw badRequest(`"${dup.title}" is already one of ${dup.cityName}'s ideas.`);
         const place = op.place ?? null;
+        // The same idea is already there (someone added it meanwhile): fill in its empty links instead of failing.
+        // Nothing is created, so Undo leaves that idea alone.
+        const dup = existing.find((a) => norm(a.title) === norm(op.title) || Boolean(op.url && a.url && a.url.trim() === op.url.trim()));
+        if (dup) {
+          const patch: Record<string, unknown> = {};
+          if (!dup.url && op.url) patch.url = op.url;
+          if (!dup.website && place?.website) patch.website = place.website;
+          if (!dup.ticketUrl && place?.ticketUrl) patch.ticketUrl = place.ticketUrl;
+          if (!dup.reserveUrl && place?.reserveUrl) patch.reserveUrl = place.reserveUrl;
+          if (!dup.when && place?.eventDate) patch.when = { on: place.eventDate };
+          if (Object.keys(patch).length) await call("PATCH", `/activities/${enc(dup.id)}`, patch);
+          const filled = Object.keys(patch).length ? "; filled in missing links" : "";
+          return { view, note: `"${dup.title}" is already one of ${dup.cityName}'s ideas${filled}.`, filledActivityId: dup.id };
+        }
         const created = await call<LibraryActivity>("POST", "/activities", {
           tripId: op.tripId,
           cityCode: op.cityCode,
@@ -274,6 +293,7 @@ export function createChangeSets(ctx: ChangeSetsContext) {
     const inverses: Op[][] = [];
     const notes: string[] = [];
     const createdActivityIds: string[] = [];
+    const focusActivityIds: string[] = [];
     try {
       for (const step of input.steps) {
         let ops: Op[];
@@ -291,6 +311,8 @@ export function createChangeSets(ctx: ChangeSetsContext) {
           ran.push(op);
           if (result.note) notes.push(result.note);
           if (result.createdActivityId) createdActivityIds.push(result.createdActivityId);
+          const focus = result.createdActivityId ?? result.filledActivityId;
+          if (focus) focusActivityIds.push(focus);
           view = after;
         }
       }
@@ -309,7 +331,7 @@ export function createChangeSets(ctx: ChangeSetsContext) {
       }
       throw new RunFailed(cause, ran.length, rolledBack);
     }
-    return { ran, inverse: [...inverses].reverse().flat(), before, after: view, notes, createdActivityIds };
+    return { ran, inverse: [...inverses].reverse().flat(), before, after: view, notes, createdActivityIds, focusActivityIds };
   }
 
   function toView(cs: StoredChangeSet, user: AuthUser, role: Role | null, all: StoredChangeSet[]): ChangeSetView {

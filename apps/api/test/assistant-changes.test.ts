@@ -258,9 +258,11 @@ describe("the agent changes the plan", () => {
     expect((demoUndo.body as any).error.message).toBe("The demo account is read-only, so it can't undo changes.");
     expect((await demo.post(`/trips/${TRIP}/assistant`, { message: "Add Chengdu" })).status).toBe(403);
     expect((await demo.put(`/trips/${TRIP}/assistant/settings`, { askFirst: true })).status).toBe(403);
-    expect((await demo.get<AssistantThread>(`/trips/${TRIP}/assistant`)).body).toMatchObject({ reason: "demo", directChanges: false });
-    // The demo can look at History, and undo nothing.
-    expect((await history(demo)).every((c) => !c.canUndo)).toBe(true);
+    // The demo only opens its own trip: there the agent is off for it, and History offers no undo.
+    expect((await demo.get<AssistantThread>(`/trips/demo-trip/assistant`)).body).toMatchObject({ reason: "demo", directChanges: false });
+    const demoHistory = await demo.get<ChangeSetList>(`/trips/demo-trip/changesets?limit=50`);
+    expect(demoHistory.status).toBe(200);
+    expect(demoHistory.body.changeSets.every((c) => !c.canUndo)).toBe(true);
     expect((await route()).route.version).toBe(version);
 
     expect((await undo(editor.api, result.changeSetId)).status).toBe(200);

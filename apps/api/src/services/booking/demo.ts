@@ -123,7 +123,8 @@ export function demoSessionId(secret: string, session: DemoSession): string {
 export function readDemoSession(secret: string, sessionId: string, now = Math.floor(Date.now() / 1000)): DemoSession | null {
   const [body, mac, extra] = sessionId.split(".");
   if (!body || !mac || extra !== undefined) return null;
-  if (!safeEqual(Buffer.from(mac, "base64url"), sign(secret, `session.${body}`).subarray(0, 18))) return null;
+  // Compared as text: base64url decoding ignores stray trailing characters, so the bytes alone would let "id" + "x" through.
+  if (!safeEqual(Buffer.from(mac), Buffer.from(sign(secret, `session.${body}`).subarray(0, 18).toString("base64url")))) return null;
   try {
     const p = JSON.parse(Buffer.from(body, "base64url").toString("utf8")) as Record<string, unknown>;
     if (typeof p.b !== "string" || typeof p.e !== "number" || p.e < now) return null;

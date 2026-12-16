@@ -122,12 +122,12 @@ describe("member guides", () => {
 
   it("keeps the demo account read-only", async () => {
     const demo = client(h.app, (await client(h.app).post<{ token: string }>("/auth/demo")).body.token);
-    const list = await demo.get<TripGuidesView>(`/trips/${TRIP}/guides`);
+    // The demo opens only its own trip: it reads that trip's guides and writes none.
+    const list = await demo.get<TripGuidesView>(`/trips/demo-trip/guides`);
     expect(list.status).toBe(200);
     expect(list.body.canWrite).toBe(false);
-    // First name and initial for the demo, like everywhere else.
-    expect(list.body.guides[0]?.author.name).toBe("Guide O.");
-    expect((await demo.post(`/trips/${TRIP}/guides`, { title: "x", cityCode: "CKG" })).status).toBe(403);
+    expect((await demo.post(`/trips/demo-trip/guides`, { title: "x", cityCode: "OSA" })).status).toBe(403);
+    expect((await demo.get(`/trips/${TRIP}/guides`)).status).toBe(404);
   });
 
   describe("public guides", () => {

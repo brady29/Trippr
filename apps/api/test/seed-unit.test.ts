@@ -231,9 +231,12 @@ describe("seedItems", () => {
         leg: null,
         stay: null,
         expense: null,
-        activity: { title: "Hotpot", cityCode: "CTU", url: "https://www.tiktok.com/@a/video/1", tags: ["food"], costCad: null, note: "Numbing." },
+        activity: { title: "Hotpot", cityCode: "CTU", url: null, tags: ["food"], costCad: null, note: "Numbing. From https://www.tiktok.com/@a/video/1" },
       },
     ]);
+    // A place's own link stays its link, and the note says nothing more.
+    const own = seedItems([{ name: "Jinli", cityCode: "CTU", cityName: "Chengdu", url: "https://jinli.example/", note: null, tags: [] }], "https://www.tiktok.com/@a/video/1");
+    expect(own[0]!.activity).toMatchObject({ url: "https://jinli.example/", note: null });
   });
 });
 

@@ -176,14 +176,22 @@ export async function buildSeedResult(found: SeedFound, input: Pick<SeedInput, "
   };
 }
 
-/** A seed's places as the inbox reader's items, so they go through the inbox's lookup and apply path. */
+/**
+ * A seed's places as the inbox reader's items, so they go through the inbox's lookup and apply path. A place keeps
+ * its own link; the link the trip started from (one post naming many places) goes in its note instead, since two
+ * ideas in a city with the same link are the same idea.
+ */
 export function seedItems(places: readonly SeedPlace[], fallbackUrl: string | null): ExtractedItem[] {
-  return places.map((p) => ({
-    kind: "activity" as const,
-    summary: `${p.name}${p.cityName ? `, ${p.cityName}` : ""} (from the link the trip started with)`,
-    leg: null,
-    stay: null,
-    expense: null,
-    activity: { title: p.name, cityCode: p.cityCode, url: p.url ?? fallbackUrl, tags: p.tags, costCad: null, note: p.note },
-  }));
+  return places.map((p) => {
+    const from = !p.url && fallbackUrl ? `From ${fallbackUrl}` : null;
+    const note = [p.note, from].filter(Boolean).join(" ").slice(0, 240) || null;
+    return {
+      kind: "activity" as const,
+      summary: `${p.name}${p.cityName ? `, ${p.cityName}` : ""} (from the link the trip started with)`,
+      leg: null,
+      stay: null,
+      expense: null,
+      activity: { title: p.name, cityCode: p.cityCode, url: p.url ?? null, tags: p.tags, costCad: null, note },
+    };
+  });
 }

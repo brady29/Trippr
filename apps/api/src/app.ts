@@ -349,6 +349,9 @@ export async function buildApp({
     reply.status(404).send({ error: { code: "not_found", message: `No route for ${req.method} ${req.url}` } }),
   );
 
+  // Waits for @gadaboo in trip chat to finish writing (tests); the chat routes, in the scope below, supply it.
+  let chatIdle: () => Promise<void> = async () => undefined;
+  app.decorate("chatAgentIdle", () => chatIdle());
   await app.register(async (scope) => {
     metaRoutes(scope, ctx);
     dataRoutes(scope, ctx);
@@ -381,7 +384,7 @@ export async function buildApp({
     goRoutes(scope, ctx);
     bookingCheckoutRoutes(scope, ctx);
     assistantRoutes(scope, ctx);
-    chatRoutes(scope, ctx, { chat: ctx.chat, groupTaste: (tripId) => groupTasteSection(repos, tripId) });
+    chatIdle = chatRoutes(scope, ctx, { chat: ctx.chat, groupTaste: (tripId) => groupTasteSection(repos, tripId) }).idle;
     changeSetRoutes(scope, ctx);
     searchRoutes(scope, ctx);
     recommendRoutes(scope, ctx);

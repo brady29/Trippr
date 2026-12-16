@@ -169,7 +169,12 @@ describe("POST /trips/:id/seed", () => {
     const titles = ideas.map((a) => a.title);
     expect(titles).toEqual(expect.arrayContaining(["Shu Jiu Xiang Hotpot", "Jinli Street"]));
     expect(titles).not.toContain("Kuanzhai Alley");
-    expect(ideas.find((a) => a.title === "Jinli Street")!.url).toBe("https://www.tiktok.com/@eats/video/123");
+    // The post's link names both places, so it goes in each idea's note rather than being its link (two ideas in a
+    // city with the same link would be the same idea).
+    const jinli = ideas.find((a) => a.title === "Jinli Street")!;
+    expect(jinli.url ?? null).toBe(null);
+    const comments = (await g.api.get<{ text: string }[]>(`/activities/${jinli.id}/comments`)).body;
+    expect(comments.map((c) => c.text).join(" ")).toContain("https://www.tiktok.com/@eats/video/123");
 
     const inbox = (await g.api.get<InboxResult>(`/trips/${trip.body.id}/inbox`)).body;
     expect(inbox.items.every((i) => i.source === "seed")).toBe(true);

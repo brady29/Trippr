@@ -386,7 +386,7 @@ export function createProposals(ctx: ProposalsContext, repo: AssistantRepository
     const kind = p.change.kind;
     const target: AssistantProposalTarget =
       kind === "add_activity"
-        ? { kind: "map", focus: result.createdActivityIds.map((id) => `act:${id}`) }
+        ? { kind: "map", focus: result.focusActivityIds.map((id) => `act:${id}`) }
         : kind === "plan_activity" || kind === "schedule_activity" || kind === "unplan_activity"
           ? { kind: "itinerary", routeId: p.routeId! }
           : { kind: "route", routeId: p.routeId! };
