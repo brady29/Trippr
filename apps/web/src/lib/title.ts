@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 /**
- * The words in the browser tab: "Main route · Asia 2027 · Gadaboo". Every screen is drawn in the browser, so the
+ * The words in the browser tab: "Main route · Sample trip · Gadaboo". Every screen is drawn in the browser, so the
  * server can only ever say "Gadaboo"; without this, each tab, bookmark and history entry reads the same, and a
  * screen reader announces nothing new when the page changes.
  */

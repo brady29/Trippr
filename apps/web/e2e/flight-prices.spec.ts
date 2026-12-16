@@ -26,21 +26,21 @@ test.beforeEach(async ({ page }) => {
 
 test("a flight shows its price history, the booking signal and the disclaimer", async ({ page }) => {
   await page.goto("/routes/route-main");
-  const tokyo = page.locator('[data-testid="stop-card"][data-city="TYO"]');
-  await tokyo.getByRole("button", { name: "Prices for YYZ to HND" }).click();
+  const seoul = page.locator('[data-testid="stop-card"][data-city="SEL"]');
+  await seoul.getByRole("button", { name: "Prices for YYZ to ICN" }).click();
 
-  const panel = tokyo.getByTestId("flight-price-panel");
+  const panel = seoul.getByTestId("flight-price-panel");
   await expect(panel).toBeVisible();
   // Sample data is labelled as such, and the prices are labelled as estimates.
   await expect(panel.getByTestId("flight-price-sample")).toContainText("Sample data");
   await expect(panel.getByTestId("flight-price-disclaimer")).toContainText("estimates");
   await expect(panel.getByTestId("flight-price-disclaimer")).toContainText("Check the airline");
   await expect(panel.getByTestId("flight-price-latest")).toContainText("per person");
-  await expect(panel.getByTestId("flight-price-latest")).toContainText("for 6");
+  await expect(panel.getByTestId("flight-price-latest")).toContainText("for 4");
 
   // The chart: hovering shows a tooltip with a price and a date.
   const chart = panel.getByTestId("price-chart");
-  await expect(chart.getByRole("img")).toHaveAttribute("aria-label", /YYZ to HND/);
+  await expect(chart.getByRole("img")).toHaveAttribute("aria-label", /YYZ to ICN/);
   // hover() scrolls the chart into view first, so the pointer lands on it even below the fold.
   await chart.getByRole("img").hover({ position: { x: 150, y: 60 } });
   await expect(chart.getByTestId("price-chart-tooltip")).toContainText("$");

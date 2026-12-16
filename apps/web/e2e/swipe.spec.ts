@@ -36,13 +36,13 @@ test("the feed covers the whole trip, and a city is a filter", async ({ page }) 
   await expect.poll(async () => new Set(await page.getByTestId("taste-card").evaluateAll((els) => els.map((e) => e.getAttribute("data-city")))).size).toBeGreaterThan(1);
 
   // Space presses a focused filter, as it would any button.
-  await filter(page, "Xi'an").focus();
+  await filter(page, "Busan").focus();
   await page.keyboard.press(" ");
-  await expect(filter(page, "Xi'an")).toHaveAttribute("aria-pressed", "true");
+  await expect(filter(page, "Busan")).toHaveAttribute("aria-pressed", "true");
   await expect(filter(page, "Whole trip")).toHaveAttribute("aria-pressed", "false");
   // The feed starts at the city's first idea, not at the end of it.
-  await expect(active(page)).toHaveAttribute("data-city", "SIA");
-  await expect.poll(async () => [...new Set(await page.getByTestId("taste-card").evaluateAll((els) => els.map((e) => e.getAttribute("data-city"))))]).toEqual(["SIA"]);
+  await expect(active(page)).toHaveAttribute("data-city", "PUS");
+  await expect.poll(async () => [...new Set(await page.getByTestId("taste-card").evaluateAll((els) => els.map((e) => e.getAttribute("data-city"))))]).toEqual(["PUS"]);
 
   await filter(page, "Whole trip").click();
   await expect(filter(page, "Whole trip")).toHaveAttribute("aria-pressed", "true");
@@ -51,8 +51,8 @@ test("the feed covers the whole trip, and a city is a filter", async ({ page }) 
 
 test("votes go up and down on the left of the card, and pressing your vote again takes it back", async ({ page, request }) => {
   await page.goto("/trips/asia-2027/swipe");
-  await filter(page, "Xi'an").click();
-  await expect(active(page)).toHaveAttribute("data-city", "SIA");
+  await filter(page, "Busan").click();
+  await expect(active(page)).toHaveAttribute("data-city", "PUS");
   const first = await activeTitle(page);
   const id = (await active(page).getAttribute("data-id"))!;
   const score = active(page).getByTestId("vote-score");
@@ -69,14 +69,14 @@ test("votes go up and down on the left of the card, and pressing your vote again
   await expect(up).toHaveAttribute("aria-pressed", "true");
   await expect(score).toHaveText(String(before + 1));
   await expect(page.getByTestId("swipe-status")).toContainText(`Voted up ${first}`);
-  await expect.poll(() => myVote(request, "SIA", id)).toBe(1);
+  await expect.poll(() => myVote(request, "PUS", id)).toBe(1);
 
   // The same arrow again takes the vote back; the other one switches it.
   await up.click();
   await expect(up).toHaveAttribute("aria-pressed", "false");
   await expect(score).toHaveText(String(before));
   await expect(page.getByTestId("swipe-status")).toContainText(`Took back your vote on ${first}`);
-  await expect.poll(() => myVote(request, "SIA", id)).toBe(0);
+  await expect.poll(() => myVote(request, "PUS", id)).toBe(0);
   await page.keyboard.press("z");
   await expect(down).toHaveAttribute("aria-pressed", "true");
   await expect(score).toHaveText(String(before - 1));
@@ -84,7 +84,7 @@ test("votes go up and down on the left of the card, and pressing your vote again
   await expect(up).toHaveAttribute("aria-pressed", "true");
   await expect(down).toHaveAttribute("aria-pressed", "false");
   await expect(score).toHaveText(String(before + 1));
-  await expect.poll(() => myVote(request, "SIA", id)).toBe(1);
+  await expect.poll(() => myVote(request, "PUS", id)).toBe(1);
   // Two quick presses on the same arrow: the vote is taken back on screen, and the server ends the same way.
   await up.dblclick();
   await expect(up).toHaveAttribute("aria-pressed", "true");
@@ -94,11 +94,11 @@ test("votes go up and down on the left of the card, and pressing your vote again
   await page.keyboard.press("a");
   await expect(up).toHaveAttribute("aria-pressed", "false");
   await expect(score).toHaveText(String(before));
-  await expect.poll(() => myVote(request, "SIA", id)).toBe(0);
+  await expect.poll(() => myVote(request, "PUS", id)).toBe(0);
   await page.waitForTimeout(500);
-  expect(await myVote(request, "SIA", id)).toBe(0);
+  expect(await myVote(request, "PUS", id)).toBe(0);
   await page.keyboard.press("a");
-  await expect.poll(() => myVote(request, "SIA", id)).toBe(1);
+  await expect.poll(() => myVote(request, "PUS", id)).toBe(1);
   // Voting doesn't move the feed on: the idea stays until you scroll.
   expect(await activeTitle(page)).toBe(first);
 
@@ -107,11 +107,11 @@ test("votes go up and down on the left of the card, and pressing your vote again
   await expect.poll(() => activeTitle(page)).not.toBe(first);
   const second = await activeTitle(page);
   await active(page).getByTestId("vote-must").click();
-  await expect(page.getByTestId("swipe-status")).toContainText(`Must do: ${second}, planned in Xi'an`);
+  await expect(page.getByTestId("swipe-status")).toContainText(`Must do: ${second}, planned in Busan`);
   await expect(active(page).getByTestId("vote-up")).toHaveAttribute("aria-pressed", "true");
   await expect(active(page).getByTestId("vote-must")).toHaveAttribute("aria-pressed", "true");
   const view = (await (await request.get(`${E2E_API_URL}/routes/route-main`, { headers: { authorization: `Bearer ${token}` } })).json()) as RouteView;
-  expect(view.stops.find((s) => s.city.code === "SIA")!.planned.map((p) => p.title)).toContain(second);
+  expect(view.stops.find((s) => s.city.code === "PUS")!.planned.map((p) => p.title)).toContain(second);
   // And back up to the first, still voted up.
   await page.keyboard.press("k");
   await expect.poll(() => activeTitle(page)).toBe(first);
@@ -123,9 +123,9 @@ test("votes go up and down on the left of the card, and pressing your vote again
     await feed.evaluate((el) => el.scrollTo({ top: el.scrollHeight }));
     await page.waitForTimeout(150);
   }
-  await expect(page.getByTestId("swipe-done")).toContainText("That's every idea in Xi'an");
+  await expect(page.getByTestId("swipe-done")).toContainText("That's every idea in Busan");
   await page.getByRole("button", { name: /^Next: / }).click();
-  await expect(filter(page, "Chongqing")).toHaveAttribute("aria-pressed", "true");
+  await expect(filter(page, "Taipei")).toHaveAttribute("aria-pressed", "true");
 });
 
 test("the group taste charts show counts, never who voted", async ({ page, request }) => {
@@ -175,8 +175,8 @@ test("with reduced motion the board shows the text at once", async ({ page }) =>
 test("on a phone, a finger up moves to the next idea and a sideways drag never makes the page wider than the screen @phone", async ({ page, isMobile }) => {
   test.skip(!isMobile, "Touch only: on a phone a wider page can be panned and zooms out, so the whole view moved with the swipe");
   await page.goto("/trips/asia-2027/swipe");
-  await filter(page, "Hanoi").click();
-  await expect(active(page)).toHaveAttribute("data-city", "HAN");
+  await filter(page, "Bangkok").click();
+  await expect(active(page)).toHaveAttribute("data-city", "BKK");
   const widths = () => page.evaluate(() => ({ page: document.documentElement.scrollWidth, screen: document.documentElement.clientWidth, viewport: window.innerWidth, panned: window.visualViewport?.offsetLeft ?? 0 }));
   const atRest = await widths();
   expect(atRest.page).toBe(atRest.screen);

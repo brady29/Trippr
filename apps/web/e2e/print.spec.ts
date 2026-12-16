@@ -20,7 +20,7 @@ test("lists every day of the trip, and prints without the menu", async ({ page }
   await page.getByRole("link", { name: "Print" }).click();
   await expect(page).toHaveURL(/\/print$/);
   const pack = page.getByTestId("trip-pack");
-  await expect(pack).toContainText("Asia 2027");
+  await expect(pack).toContainText("Sample trip: East Asia");
   expect(await page.getByTestId("pack-day").count()).toBeGreaterThan(30);
   await expect(pack).toContainText("Sleep:");
   await page.emulateMedia({ media: "print" });

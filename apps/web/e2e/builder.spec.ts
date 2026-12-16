@@ -27,11 +27,11 @@ test.beforeAll(async ({ request }) => {
 
   let view = await api<RouteView>(request, "post", "/trips/asia-2027/routes", { fromRouteId: "route-main", name: "Builder e2e" });
   routeId = view.route.id;
-  // A hotel in Xi'an booked a day later than the plan has it (May 20 to 23, plan May 19 to 22).
-  const sia = view.stops.find((s) => s.city.code === "SIA")!;
-  const [area] = await api<Area[]>(request, "get", "/cities/SIA/areas?tripId=asia-2027");
-  const hotel = await api<Hotel>(request, "post", "/hotels", { tripId: "asia-2027", areaId: area!.id, name: "Drum Tower Inn", priceCadPerNight: 80 });
-  view = await api<RouteView>(request, "put", `/stops/${sia.id}/stays/${hotel.id}`, { status: "booked", arrive: "2027-05-20", depart: "2027-05-23", version: view.route.version });
+  // A hotel in Hong Kong booked a day later than the plan has it (Sep 25 to 28, plan Sep 24 to 27).
+  const hkg = view.stops.find((s) => s.city.code === "HKG")!;
+  const [area] = await api<Area[]>(request, "get", "/cities/HKG/areas?tripId=asia-2027");
+  const hotel = await api<Hotel>(request, "post", "/hotels", { tripId: "asia-2027", areaId: area!.id, name: "Harbour Lane Inn", priceCadPerNight: 80 });
+  view = await api<RouteView>(request, "put", `/stops/${hkg.id}/stays/${hotel.id}`, { status: "booked", arrive: "2027-09-25", depart: "2027-09-28", version: view.route.version });
 });
 
 test.beforeEach(async ({ page }) => {
@@ -43,18 +43,18 @@ const card = (page: Page, city: string) => page.locator(`[data-testid="stop-card
 
 test("a hotel booked for other dates shows on its stop with a fix that keeps the other bookings", async ({ page }) => {
   await open(page);
-  const sia = card(page, "SIA");
-  await expect(sia.getByTestId("pin")).toHaveAttribute("data-holds", "false");
-  const issue = sia.locator('[data-testid="issue"][data-kind="stay-dates"]');
-  await expect(issue).toContainText("Drum Tower Inn is booked for other dates");
+  const hkg = card(page, "HKG");
+  await expect(hkg.getByTestId("pin")).toHaveAttribute("data-holds", "false");
+  const issue = hkg.locator('[data-testid="issue"][data-kind="stay-dates"]');
+  await expect(issue).toContainText("Harbour Lane Inn is booked for other dates");
   const fix = issue.getByTestId("fix").first();
   await expect(fix).toHaveText(/^Move a night from .+ to .+$/);
   const home = await page.getByTestId("home-date").innerText();
   await fix.click();
-  await expect(sia.getByTestId("pin")).toHaveAttribute("data-holds", "true");
-  await expect(sia.getByTestId("stop-dates")).toContainText("Thu May 20");
+  await expect(hkg.getByTestId("pin")).toHaveAttribute("data-holds", "true");
+  await expect(hkg.getByTestId("stop-dates")).toContainText("Sat Sep 25");
   await expect(page.getByTestId("home-date")).toHaveText(home);
-  await expect(page.getByTestId("change-bar")).toContainText("Drum Tower Inn back on its booked dates");
+  await expect(page.getByTestId("change-bar")).toContainText("Harbour Lane Inn back on its booked dates");
 });
 
 test("Next to book puts the flight home first, and 'Did you book it?' opens the form when you come back", async ({ page, context }) => {
@@ -63,7 +63,7 @@ test("Next to book puts the flight home first, and 'Did you book it?' opens the 
   await expect(first).toHaveAttribute("data-kind", "home");
   await expect(first).toContainText("Flight home");
   // A stop whose hotel is booked never asks for one.
-  await expect(page.locator('[data-testid="next-item"]').filter({ hasText: "Hotel in Xi'an" })).toHaveCount(0);
+  await expect(page.locator('[data-testid="next-item"]').filter({ hasText: "Hotel in Hong Kong" })).toHaveCount(0);
 
   // Open a search from a hotel item, come back, and say yes.
   await page.getByRole("button", { name: /^Show all/ }).click();
@@ -91,20 +91,20 @@ test("a booked flight home fixes the home date: the last stop has to trade", asy
   const view = await api<RouteView>(request, "get", `/routes/${routeId}`);
   await api<RouteView>(request, "post", `/routes/${routeId}/home-legs`, {
     mode: "flight",
-    from: { kind: "airport", id: "DPS" },
+    from: { kind: "airport", id: "CNX" },
     to: { kind: "airport", id: "YYZ" },
-    number: "QR 961",
-    departAt: `${view.checks.returnDate}T18:40+08:00`,
+    number: "TG 961",
+    departAt: `${view.checks.returnDate}T18:40+07:00`,
     status: "booked",
     version: view.route.version,
   });
   await open(page);
   await expect(page.getByTestId("home-card")).toHaveAttribute("data-fixed", "true");
   await expect(page.getByTestId("home-pin")).toHaveAttribute("data-holds", "true");
-  await card(page, "DPS").getByRole("button", { name: "One more night in Bali" }).click();
-  const panel = card(page, "DPS").getByTestId("trade-panel");
-  await expect(panel).toContainText("QR 961");
-  await expect(panel.getByTestId("trade-option").first()).toContainText("Take a night from Komodo");
+  await card(page, "CNX").getByRole("button", { name: "One more night in Chiang Mai" }).click();
+  const panel = card(page, "CNX").getByTestId("trade-panel");
+  await expect(panel).toContainText("TG 961");
+  await expect(panel.getByTestId("trade-option").first()).toContainText("Take a night from Bangkok");
   await panel.getByRole("button", { name: /^Cancel/ }).click();
   await expect(page.locator('[data-testid="next-item"][data-kind="home"]')).toHaveCount(0);
 });
@@ -114,27 +114,27 @@ test("smart add stop suggests where a city fits, and a trade so the flight home 
   await page.getByRole("combobox", { name: "Search for a city to add" }).fill("Macau");
   await page.getByRole("option", { name: /Macau/ }).click();
   const preview = page.getByTestId("add-preview");
-  await expect(preview).toContainText("Fits best between Hong Kong and Hanoi");
+  await expect(preview).toContainText("Fits best between Shenzhen and Guangzhou");
   await expect(preview).toContainText("I'd suggest 1 night");
   await expect(page.getByRole("spinbutton", { name: "Nights" })).toHaveValue("1");
-  await expect(preview).toContainText("would move Flight QR 961 off its booked dates");
+  await expect(preview).toContainText("would move Flight TG 961 off its booked dates");
   await expect(preview.getByTestId("add-trade").first()).toBeVisible();
   const home = await page.getByTestId("home-date").innerText();
   await page.getByRole("button", { name: "Add stop" }).click();
   const cities = () => page.getByTestId("stop-card").evaluateAll((cards) => cards.map((c) => (c as HTMLElement).dataset.city));
-  await expect.poll(async () => (await cities()).join(" ")).toContain("HKG MFM HAN");
+  await expect.poll(async () => (await cities()).join(" ")).toContain("SZX MFM CAN");
   await expect(page.getByTestId("home-date")).toHaveText(home);
   await expect(page.getByTestId("home-pin")).toHaveAttribute("data-holds", "true");
 });
 
 test("pace and the compact view", async ({ page }) => {
   await open(page);
-  await expect(card(page, "TYO").getByTestId("pace")).toBeVisible();
+  await expect(card(page, "SEL").getByTestId("pace")).toBeVisible();
   await page.getByTestId("compact-toggle").click();
-  await expect(card(page, "TYO")).toHaveAttribute("data-compact", "true");
-  await expect(card(page, "SIA")).toContainText("booked");
-  await card(page, "TYO").getByRole("button", { name: "Open Tokyo" }).click();
-  await expect(card(page, "TYO")).not.toHaveAttribute("data-compact", "true");
+  await expect(card(page, "SEL")).toHaveAttribute("data-compact", "true");
+  await expect(card(page, "HKG")).toContainText("booked");
+  await card(page, "SEL").getByRole("button", { name: "Open Seoul" }).click();
+  await expect(card(page, "SEL")).not.toHaveAttribute("data-compact", "true");
   // Remembered for next time.
   await page.reload();
   await expect(card(page, "BJS")).toHaveAttribute("data-compact", "true");

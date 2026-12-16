@@ -32,20 +32,20 @@
   "files": [
     {
       "name": "places.jsonl.gz",
-      "sha256": "2fdfb393ce66831eaca46c62b4e00c9f6359d389eef2b0cb670995b5b09effcf",
-      "bytes": 13461,
+      "sha256": "779664140ee84efc601d39b8df348e11062067d2e9c2c7f36816c1a870032353",
+      "bytes": 13556,
       "rows": 80
     },
     {
       "name": "enrichment.jsonl.gz",
-      "sha256": "b49a6bb61e8af5efac64f4be94b42da5e65747edda8b46c948995598135c44f4",
-      "bytes": 2608,
+      "sha256": "94497d29279c4b0936b08f7f8169e6b544678739a92b82978dd62ab45c9ecde4",
+      "bytes": 2583,
       "rows": 40
     },
     {
       "name": "sources.json",
-      "sha256": "228506d1dbceb735c046868581cc9e000125c328c05b5af179c37cf4f4067031",
-      "bytes": 8041,
+      "sha256": "330c64aea920275f9e2f4f1c50adeef6bd66bc6247c10e8e066c64ad213164c0",
+      "bytes": 8042,
       "rows": 8
     },
     {
@@ -65,27 +65,26 @@
     "places": 80,
     "cities": 2,
     "by_city": {
-      "OSA": 26,
-      "TYO": 54
+      "OSA": 37,
+      "TYO": 43
     },
     "by_category": {
-      "aquarium_zoo": 5,
+      "aquarium_zoo": 8,
       "arcade_gaming": 2,
       "bar": 2,
       "cafe": 3,
-      "castle_palace": 1,
       "electronics": 1,
-      "hike": 5,
-      "landmark": 9,
+      "hike": 3,
+      "landmark": 10,
       "market": 4,
-      "museum": 6,
+      "museum": 8,
       "nature_spot": 1,
-      "nightlife": 2,
-      "onsen_spa": 4,
-      "park_garden": 8,
+      "nightlife": 1,
+      "onsen_spa": 5,
+      "park_garden": 7,
       "restaurant": 6,
       "sports_venue": 3,
-      "temple_shrine": 13,
+      "temple_shrine": 11,
       "theme_park": 2,
       "tour": 3
     },
@@ -98,7 +97,7 @@
       "tech": 3
     },
     "by_source": {
-      "foursquare": 9,
+      "foursquare": 10,
       "osm": 6,
       "overture": 59,
       "wikidata": 21,
@@ -137,7 +136,7 @@
       {
         "name": "categories.in_taxonomy",
         "status": "pass",
-        "detail": "19 taxonomy categories in use",
+        "detail": "18 taxonomy categories in use",
         "data": {}
       },
       {

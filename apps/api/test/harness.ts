@@ -36,7 +36,7 @@ export interface Harness {
 /**
  * A throwaway database for each test run: a uniquely named FalkorDB graph
  * (or the Neo4j database when DB_DIALECT=neo4j), migrated and seeded with
- * the real trip, then deleted afterwards.
+ * the made-up sample trip, then deleted afterwards.
  */
 export async function startHarness(
   options: {

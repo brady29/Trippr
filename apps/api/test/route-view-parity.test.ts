@@ -78,11 +78,11 @@ describe("Preview and server agree", () => {
     const prevDay = new Date(Date.parse(`${bjs.arrive}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
     let res = await editor.api.post<RouteView>(`/stops/${bjs.id}/legs`, {
       mode: "flight",
-      from: { kind: "airport", id: "HND" },
+      from: { kind: "airport", id: "WUH" },
       to: { kind: "airport", id: "PEK" },
       operator: "AC",
       number: "123",
-      departAt: `${prevDay}T22:00+09:00`,
+      departAt: `${prevDay}T22:00+08:00`,
       priceCad: 410,
       status: "booked",
       version: view.route.version,
@@ -111,7 +111,9 @@ describe("Preview and server agree", () => {
   it("reorders", async () => {
     const saved = await expectParity((v) => {
       const ids = v.stops.map((s) => s.id);
-      return { kind: "reorder", stopIds: [ids[0]!, ids[2]!, ids[3]!, ids[1]!, ...ids.slice(4)] };
+      // Beijing moves up to the start of the China stretch, right after Hong Kong.
+      const bjs = v.stops.find((s) => s.city.code === "BJS")!.id;
+      return { kind: "reorder", stopIds: [...ids.slice(0, 4), bjs, ...ids.slice(4).filter((id) => id !== bjs)] };
     });
     // Beijing moved: its booked flight is now on the wrong day, under one Leg label.
     expect(saved.checks.checks.map((c) => c.title)).toContainEqual(expect.stringMatching(/^Flight AC 123 into Beijing departs /));
