@@ -19,3 +19,4 @@ export * from "./climate";
 export * from "./media";
 export * from "./setup";
 export * from "./notify";
+export * from "./watch";

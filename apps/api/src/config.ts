@@ -169,6 +169,13 @@ const envSchema = z.object({
   FLIGHT_PRICES_DROP_PCT: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().min(1).max(90).default(15)),
 
   /**
+   * Live hotel rates (docs/hotel-prices-provider-spike.md). "none" (the default): no provider, so a stay watch follows
+   * the area's typical price from Inside Airbnb, checked when the stay data loads. A real provider slots in behind
+   * services/hotels/provider.ts and adds its name here.
+   */
+  HOTEL_PRICES_PROVIDER: z.preprocess((v) => (v === "" ? undefined : v), z.enum(["none"]).default("none")),
+
+  /**
    * Requests per minute from one address to the API as a whole (429 above it); 0 turns the limits off.
    * Defaults to 600, or off when NODE_ENV=test.
    */

@@ -6,6 +6,8 @@ import { createRepositories, type Repositories } from "../../repositories";
 import { buildRouteView } from "../route-view";
 import { flightHops, hopRouteKey, type FlightHop, type FlightPrices } from "./service";
 import { ProviderAuthError, RateLimitedError } from "./provider";
+import type { Notifier } from "../notify/service";
+import { alertFlightWatchers, type LegPlace } from "../watches";
 
 /** Providers cache fares only so far ahead; a flight further out than this is looked at later. */
 export const MAX_DAYS_AHEAD = 330;
@@ -23,6 +25,8 @@ export interface SnapshotJobOptions {
   dryRun?: boolean;
   /** Take a snapshot even when one already exists for today (it uses the request budget again). */
   force?: boolean;
+  /** Sends price-drop notices to members watching a flight; without it, watches are not checked. */
+  notices?: Notifier;
 }
 
 export type SnapshotJobStatus = "disabled" | "not_configured" | "done" | "budget_exhausted" | "rate_limited" | "auth_failed";
@@ -44,26 +48,43 @@ export interface SnapshotJobResult {
   planned: number;
   drops: (FlightDrop & { origin: string; destination: string; departDate: string })[];
   legsUpdated: number;
+  /** Price watches looked at, and the notices that went out. */
+  watches: { checked: number; sent: number };
 }
 
-/** The distinct flights on every trip's current route, nearest departure first. */
-export async function collectHops(repos: Repositories, today: string): Promise<{ hop: FlightHop; legIds: string[] }[]> {
+/** One distinct flight and the legs on trips' current routes that take it. */
+export interface CollectedHop {
+  hop: FlightHop;
+  legIds: string[];
+  /** Where each of those legs is, for price watch notices. */
+  legs: { legId: string; place: LegPlace }[];
+}
+
+/**
+ * The distinct flights on every trip's current route, nearest departure
+ * first: the flight out from home, the flights between stops and the ticket
+ * home.
+ */
+export async function collectHops(repos: Repositories, today: string): Promise<CollectedHop[]> {
   const routes = await repos.flights.listRoutes();
   const current = new Map<string, string>();
   // The current route of each trip; a trip with none marked uses its first.
   for (const r of routes) {
     if (r.isCurrent || !current.has(r.tripId)) current.set(r.tripId, r.routeId);
   }
-  const byKey = new Map<string, { hop: FlightHop; legIds: string[] }>();
-  for (const routeId of current.values()) {
+  const byKey = new Map<string, CollectedHop>();
+  for (const [tripId, routeId] of current) {
     const stored = await repos.routes.load(routeId);
     if (!stored) continue;
     for (const hop of flightHops(buildRouteView(stored, "viewer"))) {
       if (hop.departDate < today || daysBetween(today, hop.departDate) > MAX_DAYS_AHEAD) continue;
       const key = `${hop.origin}-${hop.destination}-${hop.departDate}`;
+      const leg = { legId: hop.legId, place: { tripId, routeId, stopId: hop.stopId } };
       const found = byKey.get(key);
-      if (found) found.legIds.push(hop.legId);
-      else byKey.set(key, { hop, legIds: [hop.legId] });
+      if (found) {
+        found.legIds.push(hop.legId);
+        found.legs.push(leg);
+      } else byKey.set(key, { hop, legIds: [hop.legId], legs: [leg] });
     }
   }
   return [...byKey.values()].sort((a, b) => a.hop.departDate.localeCompare(b.hop.departDate) || a.hop.origin.localeCompare(b.hop.origin));
@@ -78,8 +99,8 @@ export async function collectHops(repos: Repositories, today: string): Promise<{
  * no fare on its planned date is tracked by the cheapest fare within three
  * days of it; the snapshot records which day that was.
  */
-export async function runSnapshotJob({ config, db, flights, today, log, dryRun = false, force = false }: SnapshotJobOptions): Promise<SnapshotJobResult> {
-  const result: SnapshotJobResult = { status: "done", flights: 0, written: 0, skipped: 0, noPrice: 0, nearby: 0, requests: 0, planned: 0, drops: [], legsUpdated: 0 };
+export async function runSnapshotJob({ config, db, flights, today, log, dryRun = false, force = false, notices }: SnapshotJobOptions): Promise<SnapshotJobResult> {
+  const result: SnapshotJobResult = { status: "done", flights: 0, written: 0, skipped: 0, noPrice: 0, nearby: 0, requests: 0, planned: 0, drops: [], legsUpdated: 0, watches: { checked: 0, sent: 0 } };
   if (!config.FLIGHT_PRICES_ENABLED) return { ...result, status: "disabled" };
   const provider = flights.provider;
   if (!provider) return { ...result, status: "not_configured" };
@@ -91,7 +112,7 @@ export async function runSnapshotJob({ config, db, flights, today, log, dryRun =
   const used = await repos.flights.requestsToday(runId);
   let remaining = Math.max(0, config.FLIGHT_PRICES_DAILY_BUDGET - used);
 
-  for (const { hop, legIds } of hops) {
+  for (const { hop, legIds, legs } of hops) {
     if (!force && (await repos.flights.hasSnapshot(hopRouteKey(provider.id, hop), today))) {
       result.skipped++;
       continue;
@@ -148,6 +169,20 @@ export async function runSnapshotJob({ config, db, flights, today, log, dryRun =
       for (const legId of legIds) {
         if (await repos.flights.setLegPrice(legId, priceCad, today, provider.id)) result.legsUpdated++;
       }
+    }
+    if (notices) {
+      const watched = await alertFlightWatchers({
+        repos,
+        notices,
+        legs,
+        route: { fromName: hop.fromName, toName: hop.toName },
+        priceCad,
+        sample: provider.sample,
+        today,
+        ...(log ? { log } : {}),
+      });
+      result.watches.checked += watched.checked;
+      result.watches.sent += watched.sent;
     }
   }
   log?.info({ ...result, drops: result.drops.length }, "flight price job finished");

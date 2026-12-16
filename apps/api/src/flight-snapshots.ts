@@ -7,6 +7,10 @@
  *   --demo-seed   write sample history for the demo (needs FLIGHT_PRICES_PROVIDER=demo)
  *   --days N      how many days of sample history (default 45)
  *
+ * After each new snapshot, members watching the flight get a price-drop notice
+ * (web push, Telegram or email, as they chose) when it fell past their
+ * threshold or under their target.
+ *
  * Does nothing, and exits 0, until FLIGHT_PRICES_ENABLED is on and a provider is
  * set up (TRAVELPAYOUTS_TOKEN, or demo mode). The token is read from the
  * environment only. Exit code 1 means the run failed or stopped early on an
@@ -19,6 +23,7 @@ import { createRepositories } from "./repositories";
 import { createDemoProvider } from "./services/flights/demo";
 import { runSnapshotJob, seedDemoHistory } from "./services/flights/job";
 import { createFlightPrices, resolveProvider } from "./services/flights/service";
+import { notifierFromConfig } from "./services/notify/service";
 
 const log = {
   info: (obj: unknown, msg?: string) => console.log(JSON.stringify({ level: 30, msg, ...(obj as object) })),
@@ -54,7 +59,9 @@ try {
     log.info(await seedDemoHistory({ config, db, flights, today, days: Number.isFinite(days) ? days : 45 }), "sample flight history written");
   } else {
     const flights = createFlightPrices({ config, repos, today: () => today });
-    const result = await runSnapshotJob({ config, db, flights, today, log, dryRun: flag("--dry-run"), force: flag("--force") });
+    // Members watching a flight hear about a drop by the channels they chose for price drops (web push by default).
+    const notices = notifierFromConfig(config, repos.notify, { log, today: () => today });
+    const result = await runSnapshotJob({ config, db, flights, today, log, dryRun: flag("--dry-run"), force: flag("--force"), notices });
     log.info(result, `flight price job: ${result.status}`);
     if (result.status === "auth_failed") exitCode = 1;
   }

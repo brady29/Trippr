@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { connectWithRetry } from "../../bootstrap";
 import { applySchema, dbConfigFromEnv, type AdminGraphClient } from "../../db";
-import { createRepositories } from "../../repositories";
+import { createRepositories, type Repositories } from "../../repositories";
 import { openStore, selectBundle, type BundleStore } from "./bundle";
 import {
   defaultEmbeddingsLocation,
@@ -14,6 +14,9 @@ import {
   type EmbeddingsSummary,
 } from "./embeddings";
 import { loadBundle, resolveTrip, type LoadSummary } from "./loader";
+import { createTypicalPriceSource, type StayPriceSource } from "../hotels/provider";
+import type { Notifier } from "../notify/service";
+import { checkStayWatches } from "../watches";
 
 export const USAGE = `Load the newest passing data bundle into the graph.
 
@@ -93,6 +96,8 @@ export interface JobDeps {
   /** Where the embeddings runs are (tests); otherwise from --embeddings or next to the bundles folder. */
   embeddingsStore?: BundleStore;
   log?: (line: string) => void;
+  /** Check stay price watches once new stay data is in (spec feature 12). Without it, they are not checked. */
+  stayWatches?: { notifier: (repos: Repositories) => Notifier; source?: (repos: Repositories) => StayPriceSource; today?: string };
 }
 
 /** The Cloud Run Job's work: pick a bundle, load it, print what happened. Exit code 0 when it loaded (or had nothing new). */
@@ -141,6 +146,17 @@ export async function runLoadJob(args: JobArgs, deps: JobDeps = {}, env: NodeJS.
       );
     }
     for (const a of summary.adopted) log(`  matched "${a.title}" (${a.activityId}) to ${a.placeId}`);
+    // The typical stay prices changed with the load: tell members watching an area when theirs dropped.
+    if (!summary.dryRun && summary.stay && deps.stayWatches) {
+      const { notifier, source, today } = deps.stayWatches;
+      const watched = await checkStayWatches({
+        repos,
+        notices: notifier(repos),
+        source: source ? source(repos) : createTypicalPriceSource(repos),
+        today: today ?? new Date().toISOString().slice(0, 10),
+      });
+      log(`stay price watches: checked ${watched.checked}, notices sent ${watched.sent}`);
+    }
     let embeddings: EmbeddingsSummary | undefined;
     if (run) {
       embeddings = args.dryRun

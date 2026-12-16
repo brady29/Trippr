@@ -25,6 +25,7 @@ import { telegramRepository } from "./telegram";
 import { todosRepository } from "./todos";
 import { tripsRepository } from "./trips";
 import { accessRepository, usersRepository } from "./users";
+import { watchesRepository } from "./watches";
 
 /** One repository per aggregate; nothing outside this folder writes Cypher. */
 export function createRepositories(db: GraphClient) {
@@ -56,6 +57,7 @@ export function createRepositories(db: GraphClient) {
     setup: setupRepository(db),
     telegram: telegramRepository(db),
     todos: todosRepository(db),
+    watches: watchesRepository(db),
   };
 }
 
