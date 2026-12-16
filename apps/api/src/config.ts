@@ -114,8 +114,40 @@ const envSchema = z.object({
   PLANNER_THINKING: z.preprocess((v) => (v === "" ? undefined : v), z.enum(["minimal", "low", "medium", "high"]).default("low")),
   /** How long the planner may take before the rules take over, in milliseconds. */
   PLANNER_TIMEOUT_MS: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(5_000).default(240_000)),
-  /** Questions each member can ask per day (UTC), across trips. */
-  ASSISTANT_DAILY_LIMIT: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(0).default(30)),
+  /** Old name for AI_MEMBER_AGENT_TURNS, still read when that isn't set. */
+  ASSISTANT_DAILY_LIMIT: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(0).optional()),
+
+  /**
+   * The AI budget (services/ai-budget.ts): every Gemini call counts against the caller's daily allowance (UTC days)
+   * and Gadaboo's daily spend. Past 80% of AI_DAILY_BUDGET_USD guests are paused; past 100% only members can use AI.
+   */
+  AI_DAILY_BUDGET_USD: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().min(0).default(15)),
+  /** Per signed-in member per day: agent turns (default 60, or ASSISTANT_DAILY_LIMIT), setups, inbox or seed reads, camera reads. */
+  AI_MEMBER_AGENT_TURNS: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(0).optional()),
+  AI_MEMBER_SETUPS: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(0).default(6)),
+  AI_MEMBER_READS: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(0).default(40)),
+  AI_MEMBER_CAMERA: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(0).default(40)),
+  /** The same for guests (people trying Gadaboo without an account). */
+  AI_GUEST_AGENT_TURNS: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(0).default(15)),
+  AI_GUEST_SETUPS: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(0).default(2)),
+  AI_GUEST_READS: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(0).default(5)),
+  AI_GUEST_CAMERA: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(0).default(10)),
+  /** New guest accounts per address per day. */
+  AI_GUESTS_PER_IP: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(0).default(3)),
+  /**
+   * Gemini prices in US dollars per million tokens, as JSON: {"<model>": {"input": 0.3, "output": 2.5}}. "*" is the
+   * price for models not listed. Thinking tokens count as output. Only used to estimate spend.
+   */
+  AI_PRICES_JSON: optional(z.string()),
+  /** Where the counters live: redis (LIVE_REDIS_URL, else FALKORDB_URL) or graph (:Usage nodes). Defaults to redis when LIVE_BUS=redis. */
+  AI_USAGE_STORE: optional(z.enum(["redis", "graph"])),
+
+  /**
+   * Private Cloud Storage bucket for files Gadaboo keeps (chat photos), served through GET /files/:id with signed
+   * URLs. Unset: files go to UPLOADS_DIR (a local folder, for development and tests; off in production unless set).
+   */
+  UPLOADS_BUCKET: optional(z.string().regex(/^[a-z0-9][a-z0-9._-]{1,220}$/, "A bucket name, without gs://")),
+  UPLOADS_DIR: optional(z.string()),
 
   /**
    * Semantic search (docs/data-platform.md, "Semantic search"). The query embedder turns a question into a vector with

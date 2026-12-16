@@ -105,7 +105,8 @@ export function createAssistant(ctx: AppContext, model: AssistantModel | null) {
   const proposals = createProposals(ctx, repo);
   const flights = createFlightSearcher(config, (err) => ctx.log.warn({ err }, "google flights search failed"));
   const enabled = model !== null && (config.ASSISTANT_ENABLED ?? true);
-  const limit = config.ASSISTANT_DAILY_LIMIT;
+  // Questions are agent turns in the AI budget (services/ai-budget.ts), which counts them and sets the limit.
+  const limit = (user: AuthUser) => ctx.ai.limit(user, "agent");
 
   /** Read-only GETs against this API as `user`, with a short-lived token. */
   async function callAs(user: AuthUser): Promise<CallAs> {
@@ -125,15 +126,14 @@ export function createAssistant(ctx: AppContext, model: AssistantModel | null) {
 
   return {
     enabled,
-    limit,
 
     async thread(user: AuthUser, tripId: string, role?: Role): Promise<AssistantThread> {
-      if (user.isDemo) return { enabled: false, reason: "demo", dailyLimit: limit, usedToday: 0, turns: [], canPropose: false };
-      const [stored, usedToday] = await Promise.all([repo.turns(user.id, tripId), repo.usedToday(user.id, today())]);
+      if (user.isDemo) return { enabled: false, reason: "demo", dailyLimit: limit(user), usedToday: 0, turns: [], canPropose: false };
+      const [stored, usedToday] = await Promise.all([repo.turns(user.id, tripId), ctx.ai.used(user, "agent")]);
       const propose = canPropose(user, role);
       // Suggestions whose route changed since are shown as stale; a member who is no longer an editor sees none.
       const turns = propose ? await proposals.refresh(user, tripId, stored) : stored.map(({ proposals: _hidden, ...t }) => t);
-      return { enabled, reason: enabled ? null : "off", dailyLimit: limit, usedToday, turns, canPropose: propose };
+      return { enabled, reason: enabled ? null : "off", dailyLimit: limit(user), usedToday, turns, canPropose: propose };
     },
 
     applyProposal: (user: AuthUser, tripId: string, proposalId: string) => proposals.apply(user, tripId, proposalId),
@@ -143,7 +143,7 @@ export function createAssistant(ctx: AppContext, model: AssistantModel | null) {
       if ((await repo.turns(user.id, tripId)).length) await repo.save(user.id, tripId, []);
     },
 
-    usedToday: (user: AuthUser) => repo.usedToday(user.id, today()),
+    usedToday: (user: AuthUser) => ctx.ai.used(user, "agent"),
 
     /** Loads what every question needs, before the stream opens (so failures are normal JSON errors). */
     async prepare(user: AuthUser, tripId: string): Promise<Prepared> {
@@ -301,7 +301,7 @@ export function createAssistant(ctx: AppContext, model: AssistantModel | null) {
       // Re-read the thread: a suggestion may have been applied or dismissed while this answer streamed.
       const latest = await repo.turns(user.id, tripId);
       await repo.save(user.id, tripId, [...latest, { role: "user" as const, text: message, at: now }, answer].slice(-STORED_TURNS));
-      const usedToday = await repo.usedToday(user.id, today());
+      const usedToday = await ctx.ai.used(user, "agent");
       if (error && !text) send({ type: "error", message: error });
       send({ type: "done", turn: answer, usedToday });
     },

@@ -90,14 +90,9 @@ export function assistantRoutes(app: FastifyInstance, ctx: AppContext, options: 
     const { message } = ctx.parse(assistantAskBody, req.body);
     if (!assistant.enabled) throw new AppError(503, "unavailable", "The trip assistant is turned off here.");
     const { role } = await guards.trip(user, id, "viewer");
-    if ((await assistant.usedToday(user)) >= assistant.limit) {
-      throw new AppError(
-        429,
-        "rate_limited",
-        `You've asked ${assistant.limit} questions today, which is the daily limit. Ask again tomorrow.`,
-      );
-    }
     const prepared = await assistant.prepare(user, id);
+    // One agent turn from today's allowance (429 "ai_limit" when it's used up).
+    await ctx.ai.charge(user, "agent");
     await assistant.count(user, id);
 
     const origin = req.headers.origin;
@@ -122,7 +117,7 @@ export function assistantRoutes(app: FastifyInstance, ctx: AppContext, options: 
       if (!res.writableEnded) res.write(`: ping\n\n`);
     }, HEARTBEAT_MS);
     try {
-      await assistant.ask({ user, tripId: id, role, message, send, signal: controller.signal }, prepared);
+      await ctx.ai.run(user, "agent", () => assistant.ask({ user, tripId: id, role, message, send, signal: controller.signal }, prepared));
     } catch (err) {
       req.log.error({ err }, "assistant failed");
       send({ type: "error", message: "Something went wrong while answering. Try again." });

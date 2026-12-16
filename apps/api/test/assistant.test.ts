@@ -238,8 +238,10 @@ describe("trip assistant", () => {
     for (let i = 0; i < LIMIT; i++) expect((await ask(asker.api, `Question ${i}`)).status).toBe(200);
     const res = await asker.api.post(`/trips/${TRIP}/assistant`, { message: "One more?" });
     expect(res.status).toBe(429);
-    expect(res.body.error).toMatchObject({ code: "rate_limited" });
+    // The AI budget's 429: ASSISTANT_DAILY_LIMIT still sets the agent turns, and the web can tell when it resets.
+    expect(res.body.error).toMatchObject({ code: "ai_limit", details: { kind: "agent", limit: LIMIT } });
     expect(res.body.error.message).toContain("daily limit");
+    expect(Number(res.headers["retry-after"])).toBeGreaterThan(0);
   });
 
   it("is off for the demo account, which gets a friendly 403", async () => {

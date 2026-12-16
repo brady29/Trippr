@@ -76,3 +76,10 @@ CREATE CONSTRAINT media_cache_id IF NOT EXISTS FOR (n:MediaCache) REQUIRE n.id I
 CREATE CONSTRAINT push_subscription_endpoint IF NOT EXISTS FOR (n:PushSubscription) REQUIRE n.endpoint IS UNIQUE;
 CREATE CONSTRAINT notice_sent_id IF NOT EXISTS FOR (n:NoticeSent) REQUIRE n.id IS UNIQUE;
 CREATE INDEX notice_sent_day IF NOT EXISTS FOR (n:NoticeSent) ON (n.day);
+
+// AI budget: one Usage per counter key and UTC day (calls, tokens, estimated cost), when Redis isn't used for them.
+CREATE CONSTRAINT usage_id IF NOT EXISTS FOR (n:Usage) REQUIRE n.id IS UNIQUE;
+
+// Files Gadaboo keeps for a trip (chat photos): the bytes are in the uploads bucket, the node says whose they are.
+CREATE CONSTRAINT upload_id IF NOT EXISTS FOR (n:Upload) REQUIRE n.id IS UNIQUE;
+CREATE INDEX upload_trip IF NOT EXISTS FOR (n:Upload) ON (n.tripId);

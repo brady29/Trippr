@@ -1,4 +1,4 @@
-import type { InboxItem, InboxSuggestion } from "@gadaboo/contracts";
+import { INBOX_UPLOAD, MB, type InboxItem, type InboxSuggestion } from "@gadaboo/contracts";
 import { EXPENSE_CATEGORY_LABEL, formatMoney } from "@gadaboo/rules";
 import { formatLegTime } from "./leg-time";
 
@@ -43,4 +43,22 @@ export function inboxGroups(items: readonly InboxItem[]) {
     done: items.filter((i) => i.status === "applied" || i.status === "dismissed"),
     added: items.filter((i) => i.status === "applied").length,
   };
+}
+
+/** Why these files can't be uploaded to the inbox, or null when they can. Photos are checked after resizing. */
+export function uploadProblem(files: readonly Pick<File, "name" | "size">[]): string | null {
+  if (!files.length) return "Choose a photo or a PDF to upload.";
+  if (files.length > INBOX_UPLOAD.maxFiles) return `Choose up to ${INBOX_UPLOAD.maxFiles} files at a time.`;
+  const big = files.find((f) => f.size > INBOX_UPLOAD.maxBytes);
+  if (big) return `${big.name} is too big. Files can be up to ${INBOX_UPLOAD.maxBytes / MB} MB.`;
+  return null;
+}
+
+/** Who sent an item, and how. */
+export function sentBy(item: Pick<InboxItem, "source" | "from" | "fromName">): string {
+  const who = item.fromName ?? item.from ?? "someone";
+  if (item.source === "email") return `Emailed by ${who}`;
+  if (item.source === "telegram") return `Sent by ${who} on Telegram`;
+  if (item.source === "upload") return `Uploaded by ${item.fromName ?? "someone"}`;
+  return `Pasted by ${item.fromName ?? "someone"}`;
 }

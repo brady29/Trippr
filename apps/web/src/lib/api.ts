@@ -34,7 +34,7 @@ async function request(path: string, init: RequestInit = {}): Promise<Response> 
   const token = await tokenGetter();
   const headers = new Headers(init.headers);
   if (token) headers.set("authorization", `Bearer ${token}`);
-  if (init.body !== undefined) headers.set("content-type", "application/json");
+  if (init.body !== undefined && !(typeof FormData !== "undefined" && init.body instanceof FormData)) headers.set("content-type", "application/json");
   let res: Response;
   try {
     res = await fetch(`${API_URL}${path}`, { ...init, headers });
@@ -65,6 +65,12 @@ export async function api<T>(path: string, options: { method?: string; body?: un
     ...(options.signal ? { signal: options.signal } : {}),
   });
   if (res.status === 204) return undefined as T;
+  return (await res.json()) as T;
+}
+
+/** POSTs files (and text fields) as multipart/form-data; the browser sets the boundary. */
+export async function upload<T>(path: string, form: FormData, options: { signal?: AbortSignal } = {}): Promise<T> {
+  const res = await request(path, { method: "POST", body: form, ...(options.signal ? { signal: options.signal } : {}) });
   return (await res.json()) as T;
 }
 

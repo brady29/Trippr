@@ -81,3 +81,10 @@ GRAPH.CONSTRAINT CREATE UNIQUE NODE MediaCache PROPERTIES 1 id;
 GRAPH.CONSTRAINT CREATE UNIQUE NODE PushSubscription PROPERTIES 1 endpoint;
 GRAPH.CONSTRAINT CREATE UNIQUE NODE NoticeSent PROPERTIES 1 id;
 CREATE INDEX FOR (n:NoticeSent) ON (n.day);
+
+// AI budget: one Usage per counter key and UTC day (calls, tokens, estimated cost), when Redis isn't used for them.
+GRAPH.CONSTRAINT CREATE UNIQUE NODE Usage PROPERTIES 1 id;
+
+// Files Gadaboo keeps for a trip (chat photos): the bytes are in the uploads bucket, the node says whose they are.
+GRAPH.CONSTRAINT CREATE UNIQUE NODE Upload PROPERTIES 1 id;
+CREATE INDEX FOR (n:Upload) ON (n.tripId);

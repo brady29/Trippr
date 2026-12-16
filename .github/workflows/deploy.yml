@@ -24,7 +24,7 @@ name: Deploy
 #   Calendar feeds (optional): PUBLIC_API_URL, only when the API sits behind a custom domain;
 #   otherwise feed links use the Cloud Run address requests arrive on. Add it to --set-env-vars to use it.
 #   Trip assistant (optional; uses Gemini): ASSISTANT_ENABLED (true/false kill switch; on by default when
-#   Gemini is set up), ASSISTANT_DAILY_LIMIT (questions per member per day, default 30).
+#   Gemini is set up), ASSISTANT_DAILY_LIMIT (agent turns per member per day, default 60; the AI_* budget settings are in docs/operations.md).
 #   Trip setup planner (optional): PLANNER_PROVIDER (gemini or rules; by default gemini when Gemini is set up).
 #   Data load job (optional): CATALOGUE_LOAD_JOB, the name of an existing Cloud Run Job made from this image;
 #   its image is updated on each deploy (see docs/data-platform.md and load-catalogue.yml)
