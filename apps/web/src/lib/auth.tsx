@@ -40,6 +40,8 @@ interface AuthConfig {
   guests?: boolean;
   /** Cloudflare Turnstile's site key, when the API checks guests with it. */
   turnstileSiteKey?: string | null;
+  /** "Start from a link or a screenshot" (spec feature 5). */
+  seed?: boolean;
 }
 
 interface AuthContextValue {
@@ -196,6 +198,8 @@ export function AuthProvider({ children, clerkEnabled }: { children: ReactNode; 
     (auth: AuthToken) => {
       queryClient.clear();
       storage.set(TOKEN_KEY, auth.token);
+      // Calls made straight after (a guest starting from a link, then reading it) carry the new token at once.
+      localRef.current = auth.token;
       setLocalToken(auth.token);
     },
     [queryClient],

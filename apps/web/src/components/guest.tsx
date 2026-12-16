@@ -16,6 +16,21 @@ import { Button, Input } from "./ui";
  * everything they did.
  */
 
+/**
+ * Starts a guest session on this device, with Turnstile's token when the API checks one. `ready` is false when this
+ * deployment doesn't take guests. Used by "Plan a trip", "Start from a link or a screenshot" and "Copy to my trips".
+ */
+export function useStartGuest(): { ready: boolean; start(): Promise<void> } {
+  const { config, startAsGuest } = useAuth();
+  return {
+    ready: Boolean(config?.guests),
+    async start() {
+      const token = config?.turnstileSiteKey ? await turnstileToken(config.turnstileSiteKey) : undefined;
+      await startAsGuest(token);
+    },
+  };
+}
+
 /** "Plan a trip": starts a guest session on this device, checked by Turnstile when the API asks for it. */
 export function PlanATripButton({ className = "" }: { className?: string }) {
   const { config, startAsGuest } = useAuth();
