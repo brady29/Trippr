@@ -15,7 +15,7 @@ const idParams = z.object({ id: z.string().min(1) });
  */
 export function recommendRoutes(app: FastifyInstance, ctx: AppContext, options: { search: Pick<Search, "vectorMatrix"> }) {
   const { guards, repos, log } = ctx;
-  const recommend = createRecommend({ repos, search: options.search, log });
+  const recommend = createRecommend({ repos, search: options.search, log, quiz: (tripId) => ctx.taste.forRecommender(tripId) });
 
   /** ?limit=&bestTime=&indoor= : the places the group is likely to like next in this stop's city, each with its reason. */
   app.get("/stops/:id/suggestions", async (req): Promise<SuggestionsResponse> => {

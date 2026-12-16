@@ -23,6 +23,8 @@ export type ErrorCode =
   | "ai_busy"
   /** An upload was refused: wrong type, too big, too many files or too many pages. */
   | "file_rejected"
+  /** A guest tried something that needs an account (inviting, calendar feeds, the inbox address, Telegram, sharing). */
+  | "sign_up_needed"
   | "internal";
 
 export interface Me {
@@ -30,6 +32,10 @@ export interface Me {
   name: string;
   email?: string | null;
   isDemo?: boolean;
+  /** A guest account on this device (spec feature 2): nothing is kept unless they sign up. */
+  guest?: boolean;
+  /** When the guest account was made, for the banner's "deleted after 30 days" note. */
+  guestSince?: string | null;
 }
 
 export interface AuthToken {

@@ -3,20 +3,28 @@ import type { GraphClient } from "../db/graph";
 import { nowIso } from "../ids";
 import { cypher } from "./queries";
 
-type UserRow = { id: string; name: string; email: string | null };
+type UserRow = { id: string; name: string; email: string | null; guest?: boolean | null; createdAt?: string | null };
+
+const toMe = (row: UserRow): Me => ({
+  id: row.id,
+  name: row.name,
+  email: row.email,
+  ...(row.guest === true ? { guest: true, guestSince: row.createdAt ?? null } : {}),
+});
 type RoleRow = { tripId: string; routeId?: string; role: Role | null };
 
 export function usersRepository(db: GraphClient) {
   const q = (name: string) => cypher(name, db.dialect);
   return {
-    async upsert(user: { id: string; name?: string | null; email?: string | null }): Promise<Me> {
+    async upsert(user: { id: string; name?: string | null; email?: string | null; guest?: boolean }): Promise<Me> {
       const [row] = await db.query<UserRow>(q("users/upsert"), {
         id: user.id,
         name: user.name ?? null,
         email: user.email ?? null,
+        guest: user.guest === true,
         now: nowIso(),
       });
-      return row!;
+      return toMe(row!);
     },
     async update(id: string, patch: { name?: string; email?: string }): Promise<Me | null> {
       const [row] = await db.query<UserRow>(q("users/update"), {
@@ -24,7 +32,7 @@ export function usersRepository(db: GraphClient) {
         name: patch.name ?? null,
         email: patch.email ?? null,
       });
-      return row ?? null;
+      return row ? toMe(row) : null;
     },
   };
 }

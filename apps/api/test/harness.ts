@@ -17,6 +17,7 @@ import type { QueryEmbedder } from "../src/services/search/embedder";
 import type { TelegramApi } from "../src/services/telegram/api";
 import type { PushSender } from "../src/services/notify/push";
 import type { Mailer } from "../src/services/reminders/mailer";
+import type { PersonaWriter } from "../src/services/taste/persona";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 export const SEED_DIR = resolve(ROOT, "seed");
@@ -68,6 +69,10 @@ export async function startHarness(
     pushSender?: PushSender;
     /** A fake mailer for notices; email is on only with one (or POSTMARK_SERVER_TOKEN and REMINDERS_FROM_EMAIL). */
     mailer?: Mailer;
+    /** A fake fetch for Cloudflare Turnstile; checked only when the test also sets TURNSTILE_SECRET. */
+    turnstileFetch?: typeof fetch;
+    /** A fake persona writer for the taste quiz; without one, the plain line is used. */
+    personaWriter?: PersonaWriter;
   } = {},
 ): Promise<Harness> {
   const graph = `gadaboo_test_${randomBytes(4).toString("hex")}`;
@@ -116,6 +121,8 @@ export async function startHarness(
     plannerModel: options.plannerModel ?? null,
     ...(options.pushSender ? { pushSender: options.pushSender } : {}),
     ...(options.mailer ? { mailer: options.mailer } : {}),
+    ...(options.turnstileFetch ? { turnstileFetch: options.turnstileFetch } : {}),
+    personaWriter: options.personaWriter ?? null,
   });
   return {
     app,

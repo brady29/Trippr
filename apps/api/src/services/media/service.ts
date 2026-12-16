@@ -187,7 +187,11 @@ export function createMedia(deps: { repos: Repositories; enabled: boolean; commo
   const now = deps.now ?? Date.now;
 
   async function forActivities(tripId: string, ids: string[]): Promise<Record<string, MediaItem[]>> {
-    const places = await deps.repos.media.places(tripId, ids);
+    return forPlaces(await deps.repos.media.places(tripId, ids));
+  }
+
+  /** The same for places already read (the taste quiz's catalogue places, which belong to no trip). */
+  async function forPlaces(places: MediaPlace[]): Promise<Record<string, MediaItem[]>> {
     const out: Record<string, MediaItem[]> = Object.fromEntries(places.map((p) => [p.id, []]));
     const cached = await deps.repos.media.cached(places.map((p) => p.id));
     const stale: MediaPlace[] = [];
@@ -233,7 +237,7 @@ export function createMedia(deps: { repos: Repositories; enabled: boolean; commo
     return out;
   }
 
-  return { forActivities };
+  return { forActivities, forPlaces };
 }
 
 /** A fetch that never reaches the network, for when lookups are off. */

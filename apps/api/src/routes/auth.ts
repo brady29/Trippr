@@ -1,8 +1,12 @@
-import { devLoginBody, updateMeBody, type AuthToken } from "@gadaboo/contracts";
+import { claimBody, devLoginBody, guestSignInBody, updateMeBody, type AuthToken, type ClaimResult } from "@gadaboo/contracts";
 import type { FastifyInstance } from "fastify";
 import type { AppContext } from "../app";
 import { DEMO_USER_ID } from "../demo";
-import { notFound } from "../errors";
+import { AppError, badRequest, forbidden, notFound } from "../errors";
+import { newId, nowIso } from "../ids";
+import { guestsOpen } from "../services/guests/access";
+import { claimGuest } from "../services/guests/service";
+import { verifyTurnstile } from "../services/guests/turnstile";
 
 const slug = (s: string) =>
   s
@@ -11,7 +15,7 @@ const slug = (s: string) =>
     .replace(/^-|-$/g, "")
     .slice(0, 40) || "user";
 
-export function authRoutes(app: FastifyInstance, ctx: AppContext) {
+export function authRoutes(app: FastifyInstance, ctx: AppContext, options: { turnstileFetch?: typeof fetch } = {}) {
   const { config, repos, auth } = ctx;
 
   /** Tells the web app which sign-in options this deployment offers. */
@@ -19,6 +23,8 @@ export function authRoutes(app: FastifyInstance, ctx: AppContext) {
     devLogin: config.AUTH_DEV_LOGIN,
     demo: Boolean(config.DEMO_TRIP_ID),
     external: auth.externalEnabled,
+    guests: guestsOpen(config),
+    turnstileSiteKey: config.TURNSTILE_SITE_KEY ?? null,
   }));
 
   /** Local development and CI only: sign in with just a name. */
@@ -42,9 +48,50 @@ export function authRoutes(app: FastifyInstance, ctx: AppContext) {
     return { token, user: { ...user, isDemo: true } };
   });
 
+  /**
+   * Start without signing in (spec feature 2): a guest account for this device, with an API-signed token that has the
+   * `guest` claim and lasts 30 days. Checked with Cloudflare Turnstile when it's set up, and limited per address.
+   */
+  app.post("/auth/guest", async (req): Promise<AuthToken> => {
+    if (!guestsOpen(config)) throw notFound("Guest sign-in");
+    const body = ctx.parse(guestSignInBody, req.body);
+    const check = await verifyTurnstile(config, body.turnstileToken, req.ip, options.turnstileFetch);
+    if (!check.ok) {
+      req.log.warn({ errors: check.errors }, "guest: Turnstile check failed");
+      throw forbidden("We couldn't check that you're a person. Reload the page and try again.");
+    }
+    // At most AI_GUESTS_PER_IP new guests per address per day (429 after that).
+    await ctx.ai.chargeGuestCreation(req.ip);
+    const user = await repos.guests.create(newId("guest"), "Guest", nowIso());
+    const token = await auth.issue({ id: user.id, name: user.name, guest: true }, "30d");
+    return { token, user };
+  });
+
+  /**
+   * Signing up after starting as a guest: sent with the new account's token and the guest token in the body. The
+   * guest's trips, votes, comments, agent threads, change sets, taste quiz and expenses move to the account, and the
+   * guest is deleted.
+   */
+  app.post("/auth/claim", async (req): Promise<ClaimResult> => {
+    const user = ctx.user(req);
+    if (user.isDemo) throw forbidden("The demo account can't keep a guest's trips");
+    const { guestToken } = ctx.parse(claimBody, req.body);
+    let guest;
+    try {
+      guest = await auth.verify(guestToken);
+    } catch {
+      throw new AppError(400, "bad_request", "That guest session has expired, so there is nothing to move.");
+    }
+    if (!guest.guest) throw badRequest("That isn't a guest session");
+    if (guest.id === user.id) throw badRequest("Sign up with an account to keep a guest's trips");
+    const result = await claimGuest(repos, guest.id, user.id, req.log);
+    for (const tripId of result.trips) ctx.notify(tripId, { kind: "members" }, user.id);
+    return result;
+  });
+
   app.get("/me", async (req) => {
     const user = ctx.user(req);
-    const me = await repos.users.upsert({ id: user.id });
+    const me = await repos.users.upsert({ id: user.id, guest: user.guest });
     return { ...me, isDemo: user.isDemo };
   });
 

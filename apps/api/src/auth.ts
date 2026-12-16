@@ -7,13 +7,15 @@ export interface AuthUser {
   name?: string | null;
   email?: string | null;
   isDemo: boolean;
+  /** A guest account (spec feature 2): an API-signed token with the `guest` claim. */
+  guest?: boolean;
 }
 
 const APP_ISSUER = "trippr";
 
 /**
  * Two kinds of token are accepted:
- * - tokens this API signs itself (dev sign-in and the read-only demo account);
+ * - tokens this API signs itself (dev sign-in, the read-only demo account, and guests, whose token has `guest`);
  * - session tokens from the external identity provider (Clerk), verified
  *   against its JWKS when AUTH_JWKS_URL and AUTH_ISSUER are configured.
  * Either way the subject becomes the User node's id.
@@ -28,8 +30,8 @@ export function createAuth(config: Config) {
   return {
     externalEnabled: Boolean(jwks),
 
-    async issue(user: { id: string; name?: string | null; email?: string | null; isDemo?: boolean }, expiresIn = "30d") {
-      return new SignJWT({ name: user.name ?? undefined, email: user.email ?? undefined, demo: user.isDemo || undefined })
+    async issue(user: { id: string; name?: string | null; email?: string | null; isDemo?: boolean; guest?: boolean }, expiresIn = "30d") {
+      return new SignJWT({ name: user.name ?? undefined, email: user.email ?? undefined, demo: user.isDemo || undefined, guest: user.guest || undefined })
         .setProtectedHeader({ alg: "HS256" })
         .setIssuer(APP_ISSUER)
         .setSubject(user.id)
@@ -53,6 +55,7 @@ export function createAuth(config: Config) {
             name: claim(payload, "name"),
             email: claim(payload, "email"),
             isDemo: payload.demo === true,
+            ...(payload.guest === true ? { guest: true } : {}),
           };
         }
         if (jwks && issuer === config.AUTH_ISSUER) {

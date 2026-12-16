@@ -20,6 +20,7 @@ import { createProposals, type ProposeContext } from "./changes";
 import type { AssistantModel, ModelRequest } from "./model";
 import { PROPOSE_TOOL_NAME, proposeToolDefinition } from "./proposals";
 import { blocked, modelTurn } from "../gemini/client";
+import { assistantTasteSection } from "../taste/prompt";
 import { createFlightSearcher, limitSearches } from "./flights";
 import { prepareTool, toolDefinitions, ToolError, type CallAs, type ToolContext } from "./tools";
 
@@ -164,6 +165,7 @@ export function createAssistant(ctx: AppContext, model: AssistantModel | null) {
       const seen = new Seen();
       const snapshot = buildSnapshot(detail, current, seen);
       const name = detail.members.find((m) => m.id === user.id)?.name ?? user.name ?? "a member";
+      const taste = await assistantTasteSection(ctx.repos, tripId, user.id);
       const proposing = canPropose(user, role);
       const request: ModelRequest = {
         system: [
@@ -172,6 +174,7 @@ export function createAssistant(ctx: AppContext, model: AssistantModel | null) {
           // that Gemini's implicit caching can reuse.
           `Trip snapshot:\n${snapshot}`,
           `Today is ${today()}. You are answering ${name}, who is a ${role} on this trip.`,
+          ...(taste ? [taste] : []),
         ],
         // propose_changes only for editors and owners: a viewer's model never sees it.
         functions: [...toolDefinitions(), ...(proposing ? [proposeToolDefinition()] : [])],

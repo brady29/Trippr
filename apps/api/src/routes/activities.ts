@@ -39,7 +39,10 @@ export function activityRoutes(app: FastifyInstance, ctx: AppContext) {
     const user = ctx.user(req);
     const { id } = ctx.parse(idParams, req.params);
     await guards.trip(user, id, "viewer");
-    return repos.activities.page(id, user.id, ctx.parse(activityPageQuery, req.query));
+    const query = ctx.parse(activityPageQuery, req.query);
+    // With relevance, ideas that fit the viewer's taste quiz come before others the group hasn't voted on.
+    const taste = query.sort === "relevance" ? (await ctx.taste.view(user.id).catch(() => null))?.taste : null;
+    return repos.activities.page(id, user.id, query, taste && !taste.skipped ? taste.tags : []);
   });
 
   /** What the filter menus offer and the library's headline numbers. */
