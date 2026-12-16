@@ -19,6 +19,7 @@ import { createFlightPrices } from "./services/flights/service";
 import { notifierFromConfig } from "./services/notify/service";
 import { createPostmarkMailer } from "./services/reminders/mailer";
 import { runReminders } from "./services/reminders/service";
+import { openFileStore } from "./services/uploads";
 import { createTelegramApi } from "./services/telegram/api";
 
 const log = {
@@ -51,6 +52,7 @@ try {
       mailer,
       publicWebUrl: config.PUBLIC_WEB_URL,
       notify: notifierFromConfig(config, repos.notify, { telegram, mailer, log, today: () => today }),
+      files: await openFileStore(config, db),
     },
     { today, dryRun: args.includes("--dry-run"), ...(option("--trip") ? { tripId: option("--trip")! } : {}), log },
   );

@@ -63,6 +63,23 @@ export function confirmedNotice(b: StoredBooking, reference: string | null, prov
   };
 }
 
+/**
+ * The notice to the member who booked when the provider cancels a booking that was confirmed. Same kind as the
+ * confirmation ("Bookings" in the notice settings). The plan isn't changed for them, so it says what to look at.
+ */
+export function cancelledNotice(b: StoredBooking, providerName: string) {
+  const when = b.date ? (b.endDate ? ` for ${dayDate(b.date)} to ${dayDate(b.endDate)}` : ` for ${dayDate(b.date)}`) : "";
+  const plan = b.kind === "stay" ? " The stop still shows it as booked: pick another hotel or change it by hand." : " Check the plan for that day.";
+  return {
+    kind: "booking_confirmed" as const,
+    tripId: b.tripId,
+    title: `Cancelled: ${b.title}`,
+    body: `${providerName} cancelled ${b.offerTitle}${when}.${plan}`,
+    url: bookingUrl(b),
+    dedupeKey: `booking_cancelled:${b.id}`,
+  };
+}
+
 export type ApplyOutcome = "applied" | "duplicate" | "unknown";
 
 export function createBookingSettler(ctx: Pick<AppContext, "repos" | "notify" | "notices" | "log">, provider: BookingProvider) {
@@ -120,11 +137,16 @@ export function createBookingSettler(ctx: Pick<AppContext, "repos" | "notify" | 
       }
 
       // Cancelled or failed. A confirmed booking only changes on a cancellation; a stay marked booked stays as it is,
-      // for the group to change (the provider tells the traveller directly).
+      // for the group to change, and the member who booked gets a notice saying so.
       if (b.status === event.type) return "duplicate";
       if (b.status === "confirmed" && event.type !== "cancelled") return "duplicate";
       await repos.bookingRecords.update(b.id, { status: event.type, updatedAt: at });
       ctx.notify(b.tripId, { kind: "activities" }, "system");
+      // A booking the member was told is confirmed was cancelled: tell them, since the plan still shows it booked.
+      if (b.status === "confirmed") {
+        const sent = await ctx.notices.send(b.userId, cancelledNotice(b, provider.name));
+        if (sent.status === "failed") ctx.log.warn({ bookingId: b.id }, "booking: the cancellation notice didn't go out");
+      }
       return "applied";
     },
   };

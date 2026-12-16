@@ -67,6 +67,7 @@ describe("starting as a guest", () => {
       await g.api.post(`/trips/${trip}/calendar`, {}),
       await g.api.post(`/trips/${trip}/inbox/address`),
       await g.api.post(`/trips/${trip}/telegram/code`),
+      await g.api.post(`/routes/${(await g.api.get<{ routes: { id: string }[] }>(`/trips/${trip}`)).body.routes?.[0]?.id ?? "none"}/share`, {}),
     ];
     for (const res of blocked) {
       expect(res.status).toBe(403);

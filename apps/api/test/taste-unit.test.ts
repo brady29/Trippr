@@ -197,6 +197,9 @@ describe("guest checks", () => {
     expect(guestMayCall("POST", "/trips/:id/invites")).toBe(false);
     expect(guestMayCall("get", "/trips/:id/calendar")).toBe(false);
     expect(guestMayCall("POST", "/trips/:id/telegram/code")).toBe(false);
+    expect(guestMayCall("POST", "/routes/:id/share")).toBe(false);
+    expect(guestMayCall("DELETE", "/routes/:id/share")).toBe(false);
+    expect(guestMayCall("GET", "/routes/:id/share")).toBe(true);
     expect(guestMayCall("POST", "/trips")).toBe(true);
     expect(guestMayCall("PUT", "/me/taste")).toBe(true);
   });

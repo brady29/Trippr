@@ -10,6 +10,7 @@ import { telegramChunks } from "../notify/text";
 import type { TelegramApi } from "../telegram/api";
 import { digestHtml, type Mailer } from "./mailer";
 import { deleteStaleGuests } from "../guests/service";
+import type { FileStore } from "../uploads";
 
 export interface ReminderDeps {
   repos: Repositories;
@@ -24,6 +25,8 @@ export interface ReminderDeps {
    * Built from repos, mailer and publicWebUrl (no push) when not given.
    */
   notify?: Notifier;
+  /** Where trips' files are kept, so a deleted guest's trips lose their photos too. */
+  files?: Pick<FileStore, "removeTrip"> | null;
 }
 
 export interface TripReminders {
@@ -183,7 +186,7 @@ export async function runReminders(deps: ReminderDeps, options: { today: string;
   }
   // Guests who never signed up are deleted 30 days after their last visit, with the trips only they were on.
   if (!options.tripId) {
-    result.guestsDeleted = await deleteStaleGuests(repos, new Date(`${options.today}T00:00:00Z`), options.log, { dryRun: options.dryRun }).catch((error) => {
+    result.guestsDeleted = await deleteStaleGuests(repos, new Date(`${options.today}T00:00:00Z`), options.log, { dryRun: options.dryRun, files: deps.files ?? null }).catch((error) => {
       options.log.warn({ err: String(error) }, "reminder: guest cleanup failed");
       return 0;
     });

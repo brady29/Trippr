@@ -365,6 +365,16 @@ export function isBookingUrl(provider: BookingProvider, url: string): boolean {
 /** Site -> query parameters, as AFFILIATES_JSON holds them. */
 export type Affiliates = Readonly<Record<string, Readonly<Record<string, string>>>>;
 
+/** A query part's name, decoded; a malformed escape (like "%E0") is compared as written. */
+function paramName(part: string): string {
+  const raw = part.split("=")[0]!;
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return raw;
+  }
+}
+
 /**
  * The one place affiliate parameters are added: the provider's site's parameters from `affiliates`, set on the
  * link's query (replacing a parameter of the same name). With no entry for the site the URL comes back unchanged.
@@ -375,9 +385,11 @@ export function withAffiliate(provider: BookingProvider, url: string, affiliates
   const hashAt = url.indexOf("#");
   const hash = hashAt >= 0 ? url.slice(hashAt) : "";
   const base = hashAt >= 0 ? url.slice(0, hashAt) : url;
-  const [path, query = ""] = base.split("?", 2) as [string, string?];
+  const queryAt = base.indexOf("?");
+  const path = queryAt >= 0 ? base.slice(0, queryAt) : base;
+  const query = queryAt >= 0 ? base.slice(queryAt + 1) : "";
   const names = new Set(Object.keys(params));
-  const kept = query.split("&").filter((p) => p && !names.has(decodeURIComponent(p.split("=")[0]!)));
+  const kept = query.split("&").filter((p) => p && !names.has(paramName(p)));
   const added = Object.entries(params).map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`);
   return `${path}?${[...kept, ...added].join("&")}${hash}`;
 }

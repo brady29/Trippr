@@ -182,6 +182,8 @@ export function tripRoutes(app: FastifyInstance, ctx: AppContext) {
     await guards.trip(user, id, "owner");
     if (config.DEMO_TRIP_ID && id === config.DEMO_TRIP_ID) throw badRequest("This is the demo's trip, so it can't be deleted. Archive it instead.");
     await repos.trips.remove(id);
+    // The bytes of its chat photos go too. The trip is already gone, so a failure here only leaves bytes behind.
+    await ctx.files?.removeTrip(id).catch((err: unknown) => req.log.warn({ err: String(err), tripId: id }, "trip delete: removing its files failed"));
     // Anyone with it open is sent back to their trips.
     ctx.notify(id, { kind: "deleted" }, user.id);
     reply.status(204);

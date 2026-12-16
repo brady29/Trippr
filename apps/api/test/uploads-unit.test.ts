@@ -2,7 +2,7 @@
  * The upload checks on their own: what a file is by its bytes, whether the declared type agrees, sizes, a PDF's
  * pages, cleaning a photo before it's kept, and the local file store's signed URLs. No database except the stub.
  */
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { MB } from "@gadaboo/contracts";
@@ -168,12 +168,20 @@ describe("the file store", () => {
     expect(await store.readSigned(file.id, exp, sig)).toBeNull();
     await store.remove(file.id);
     expect(await store.find(file.id)).toBeNull();
+    // Deleting the trip takes the rest of its files with it.
+    const other = await store.save({ tripId: "trip/1", by: "u1", bytes: Buffer.from("photo 2"), contentType: "image/jpeg", ext: "jpg" });
+    const kept = await store.save({ tripId: "trip/2", by: "u1", bytes: Buffer.from("other trip"), contentType: "image/jpeg", ext: "jpg" });
+    await store.removeTrip("trip/1");
+    await expect(stat(join(dir, other.path))).rejects.toThrow();
+    expect((await stat(join(dir, kept.path))).isFile()).toBe(true);
   });
 
   it("uses the bucket's own signed URLs when there is one", async () => {
     const saved: { path: string; contentType: string }[] = [];
+    const prefixes: string[] = [];
     const client: GcsUploadsClient = {
       bucket: (name) => ({
+        deleteFiles: async (options) => void prefixes.push(`${name}/${options.prefix}`),
         file: (path) => ({
           save: async (_data, options) => void saved.push({ path: `${name}/${path}`, contentType: options.contentType }),
           getSignedUrl: async (options) => [`https://storage.example/${name}/${path}?v=${options.version}&expires=${options.expires}`],
@@ -187,6 +195,8 @@ describe("the file store", () => {
     expect((await store.signedUrl(file, { apiBase: "https://api.example" })).url).toBe(`https://storage.example/proj-trippr-uploads/trips/t1/${file.id}.jpg?v=v4&expires=300000`);
     // The API never serves a bucket's files itself.
     expect(await store.readSigned(file.id, "999999999", "x")).toBeNull();
+    await store.removeTrip("t1");
+    expect(prefixes).toEqual(["proj-trippr-uploads/trips/t1/"]);
   });
 
   it("is off with neither a bucket nor a folder", () => {

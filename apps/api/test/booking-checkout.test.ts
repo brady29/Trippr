@@ -186,6 +186,13 @@ describe("stay offers and checkout", () => {
     const records = (await owner.api.get<TripBookingRecords>(`/trips/${TRIP}/booking-records`)).body.records;
     expect(records.find((r) => r.hotelId === hotelId)).toMatchObject({ status: "confirmed", reference: "DEMO-STAY01" });
     expect(emails.at(-1)!.subject).toBe("Booked: Checkout Hotel Xi'an");
+
+    // Later the provider cancels it: the record turns cancelled and the member who booked hears about it.
+    const cancel = demoWebhookBody({ type: "cancelled", bookingId: res.body.booking.id, sessionId, reference: null });
+    expect((await sendWebhook(cancel, signDemoWebhook(SECRET, cancel))).json()).toEqual({ received: true, outcome: "applied" });
+    const cancelled = (await owner.api.get<TripBookingRecords>(`/trips/${TRIP}/booking-records`)).body.records;
+    expect(cancelled.find((r) => r.hotelId === hotelId)).toMatchObject({ status: "cancelled" });
+    expect(emails.at(-1)!.subject).toBe("Cancelled: Checkout Hotel Xi'an");
   });
 
   it("refuses a hotel from another city", async () => {
