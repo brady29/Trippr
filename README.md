@@ -37,9 +37,9 @@ Not everything is finished or proven: OpenStreetMap covers 2 of 108 cities, Insi
 
 A shared trip planner backed by a graph database. A group builds several tagged routes for one trip, and every activity they add belongs to a **place**, not a plan, so it shows up in every route that visits that place.
 
-Version one plans the Asia 2027 graduation trip: 11 stops, 40 nights, 5 to 6 travellers.
+Version one was built for one group's month-long trip. The repository seeds a made-up trip of the same size instead (`seed/`, this repository is public): 11 stops, 39 nights, 4 travellers.
 
-> **The modelling decision in one line:** activities belong to places, not plans. A route is an ordered list of stops; each stop points at a shared city; activities hang off the city. Add "Liziba station" to Chongqing once and every route through Chongqing can plan it.
+> **The modelling decision in one line:** activities belong to places, not plans. A route is an ordered list of stops; each stop points at a shared city; activities hang off the city. Add "Canton Tower" to Guangzhou once and every route through Guangzhou can plan it.
 
 **Live demo:** https://gadaboo.ca. Choose "Look around a sample trip first" for a read-only tour of a made-up sample trip (`seed/demo-trip.json`): invented people and plans, never a real group's trip.
 
@@ -140,7 +140,7 @@ apps/web            Next.js app: screens, components, Playwright smoke tests
 packages/rules      dates, China entries, fixed-date checks (+ Vitest)
 packages/contracts  zod schemas and DTOs
 db/schema           one migration file per database
-seed                the real trip as JSON; scripts/seed.ts loads it with idempotent MERGE
+seed                a made-up sample trip as JSON; scripts/seed.ts loads it with idempotent MERGE
 ```
 
 ## Graph model
@@ -240,7 +240,7 @@ To use Neo4j instead: `docker compose --profile neo4j up -d neo4j`, set `DB_DIAL
 | Area | Command | What it covers |
 |---|---|---|
 | Rules and web | `pnpm test` | 542 tests. The rules (320): dates across month ends, China entries split by Hong Kong, an event on the arrival day, a 31-day entry flagged, reorders, policy end date, splits and settling up, reminders, ordering by travel time. Contracts (31). The web app (191): its pure modules, the offline store and outbox, and components in jsdom (the expense form, the reminders card, Suggest a better order, the sign-in gate) |
-| API | `pnpm test:integration` | 480 tests, most against a throwaway graph seeded with the real trip: roles and invites, reorder and 409s, add/edit/remove stops, duplicate, shared library, votes and comments, compare, pathfinding, export, the graph explorer, bookings, the inbox (with a fake reader), expenses, reminders (with a fake Telegram and mailer), rate limits, live updates over Redis, backup and restore, search and recommendations. Set `DB_DIALECT=neo4j` to run them on Neo4j |
+| API | `pnpm test:integration` | 480 tests, most against a throwaway graph seeded with the sample trip: roles and invites, reorder and 409s, add/edit/remove stops, duplicate, shared library, votes and comments, compare, pathfinding, export, the graph explorer, bookings, the inbox (with a fake reader), expenses, reminders (with a fake Telegram and mailer), rate limits, live updates over Redis, backup and restore, search and recommendations. Set `DB_DIALECT=neo4j` to run them on Neo4j |
 | UI | `pnpm test:e2e` | Playwright (about 110 tests): add a stop, reorder, duplicate a route, compare, plan an activity from the library, the graph explorer, booking links, the inbox, expenses and settling up, reminders, offline (a saved trip opening with no network needs the production build, as in CI), a nights change under 100 ms on 11 and 20 stops, phone-width layout |
 
 CI runs all of these on every pull request, plus lint, typecheck and a Docker build of the API.
@@ -318,11 +318,11 @@ Production settings:
 
 ## 90-second demo script
 
-1. Open Asia 2027 and show the two routes, "Main" and "With Shanghai".
+1. Open "Sample trip: East Asia" and show the two routes, "Main" and "With Shanghai".
 2. Compare them: shared stops, unique stops, nights per country.
-3. Add an activity in Chongqing and show it appearing in every route through Chongqing.
-4. Move Chongqing earlier: the dates shift and the China entry counter updates.
-5. Ask "is there a train from Xi'an to Hong Kong?" on the Paths page.
+3. Add an activity in Beijing and show it appearing in every route through Beijing.
+4. Move Wuhan earlier: the dates shift and the China entry counter updates.
+5. Ask "is there a train from Wuhan to Hong Kong?" on the Paths page.
 
 ## Security
 

@@ -44,29 +44,29 @@ const CHIP_KIND: Record<AssistantRefLabel["kind"], string> = { stop: "Stop", cit
 
 /** A recorded conversation shown to the demo account, which can't ask (it would spend real money). */
 const DEMO_TURNS: AssistantTurn[] = [
-  { role: "user", text: "Is there a train from Chengdu to Chongqing?", at: "" },
+  { role: "user", text: "Is there a train from Fukuoka to Nagasaki?", at: "" },
   {
     role: "assistant",
-    text: "Yes. High-speed trains link Chengdu and Chongqing many times a day and take about 1 to 1.5 hours. Chongqing is already on the current route, so a couple of nights in Chengdu would fit just before it.",
+    text: "Yes. Trains from Hakata to Nagasaki run a few times an hour and take about 1.5 hours, with a quick change to the shinkansen at Takeo-Onsen. Fukuoka is already on the current route, so a night in Nagasaki would fit just after it.",
     at: "",
-    tools: ["Looking for a way from CTU to CKG…", "Looking at the route…"],
+    tools: ["Looking for a way from FUK to NGS…", "Looking at the route…"],
     labels: [
-      { kind: "city", id: "CTU", label: "Chengdu" },
-      { kind: "city", id: "CKG", label: "Chongqing" },
+      { kind: "city", id: "FUK", label: "Fukuoka" },
+      { kind: "city", id: "NGS", label: "Nagasaki" },
     ],
-    refs: { stopIds: [], activityIds: [], legIds: [], hotelIds: [], cityCodes: ["CTU", "CKG"] },
+    refs: { stopIds: [], activityIds: [], legIds: [], hotelIds: [], cityCodes: ["FUK", "NGS"] },
   },
   { role: "user", text: "Which days are free?", at: "" },
   {
     role: "assistant",
-    text: "Most days after Tokyo have nothing planned yet. Arrival days are taken up by travel, so the best open days for a day trip are the middle days of the longer stops, like Beijing and Chongqing.",
+    text: "Most days after Osaka have nothing planned yet. Arrival days are taken up by travel, so the best open days for a day trip are the middle days of the longer stops, like Kyoto and Seoul.",
     at: "",
     tools: ["Checking the day-by-day plan…"],
     labels: [
-      { kind: "city", id: "BJS", label: "Beijing" },
-      { kind: "city", id: "CKG", label: "Chongqing" },
+      { kind: "city", id: "UKY", label: "Kyoto" },
+      { kind: "city", id: "SEL", label: "Seoul" },
     ],
-    refs: { stopIds: [], activityIds: [], legIds: [], hotelIds: [], cityCodes: ["BJS", "CKG"] },
+    refs: { stopIds: [], activityIds: [], legIds: [], hotelIds: [], cityCodes: ["UKY", "SEL"] },
   },
 ];
 

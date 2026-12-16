@@ -1,12 +1,12 @@
 /**
- * Builds src/dev/graph-fixture.json: a GraphJSON for the seeded Asia 2027
- * trip, used only for local development (?fixture=1 or
+ * Builds src/dev/graph-fixture.json: a GraphJSON for the seeded sample
+ * trip (made up, like everything in seed/), used only for local development (?fixture=1 or
  * NEXT_PUBLIC_GRAPH_FIXTURE=1 with `next dev`) before the backend's
  * /trips/:id/graph endpoint exists. Never used in production.
  *
- * Hubs and legs for the Main route follow the spec's hub table (approximate
- * coordinates, marked "verify" there). Areas are the spec's suggestions;
- * the two hotels are obvious examples.
+ * Hubs and legs for the Main route use approximate coordinates (marked
+ * "verify"). Areas are a few well-known districts; the two hotels are
+ * obvious examples.
  *
  *   node apps/web/scripts/build-graph-fixture.mjs
  */
@@ -64,26 +64,28 @@ const addCity = (code) => {
   return node;
 };
 
-// Hubs from the spec's table (Main route only, plus Shanghai).
+// Approximate hubs for the sample trip's Main route, plus Shanghai.
 const HUBS = {
   airports: {
-    HND: ["Tokyo Haneda", 35.55, 139.78, "TYO"],
-    PEK: ["Beijing Capital", 40.08, 116.58, "BJS"],
+    ICN: ["Seoul Incheon", 37.46, 126.44, "SEL"],
+    PUS: ["Busan Gimhae", 35.18, 128.94, "PUS"],
+    TPE: ["Taipei Taoyuan", 25.08, 121.23, "TPE"],
     HKG: ["Hong Kong International", 22.31, 113.91, "HKG"],
-    HAN: ["Hanoi Noi Bai", 21.22, 105.81, "HAN"],
-    SGN: ["Ho Chi Minh City Tan Son Nhat", 10.82, 106.66, "SGN"],
-    LBJ: ["Komodo Airport, Labuan Bajo", -8.49, 119.89, "KOM"],
-    DPS: ["Bali Ngurah Rai", -8.75, 115.17, "DPS"],
+    PEK: ["Beijing Capital", 40.08, 116.58, "BJS"],
+    BKK: ["Bangkok Suvarnabhumi", 13.69, 100.75, "BKK"],
     PVG: ["Shanghai Pudong", 31.14, 121.81, "SHA"],
   },
   stations: {
-    "stn-beijing-west": ["Beijing West", 39.89, 116.32, "BJS"],
-    "stn-xian-north": ["Xi'an North", 34.38, 108.94, "SIA"],
-    "stn-chongqing-west": ["Chongqing West", 29.5, 106.43, "CKG"],
-    "stn-guangzhou-south": ["Guangzhou South", 22.99, 113.27, "CAN"],
-    "stn-shenzhen-north": ["Shenzhen North", 22.61, 114.03, "SZX"],
-    "stn-futian": ["Futian", 22.54, 114.06, "SZX"],
+    "stn-seoul": ["Seoul Station", 37.555, 126.97, "SEL"],
+    "stn-busan": ["Busan Station", 35.115, 129.04, "PUS"],
     "stn-west-kowloon": ["Hong Kong West Kowloon", 22.3, 114.17, "HKG"],
+    "stn-futian": ["Futian", 22.54, 114.06, "SZX"],
+    "stn-guangzhou-south": ["Guangzhou South", 22.99, 113.27, "CAN"],
+    "stn-changsha-south": ["Changsha South", 28.15, 113.06, "CSX"],
+    "stn-wuhan": ["Wuhan", 30.61, 114.42, "WUH"],
+    "stn-beijing-west": ["Beijing West", 39.89, 116.32, "BJS"],
+    "stn-krung-thep-aphiwat": ["Krung Thep Aphiwat", 13.8, 100.54, "BKK"],
+    "stn-chiang-mai": ["Chiang Mai", 18.785, 99.017, "CNX"],
     "stn-shanghai-hongqiao": ["Shanghai Hongqiao", 31.19, 121.32, "SHA"],
   },
 };
@@ -99,17 +101,17 @@ const hubNode = (kind, id) => {
 };
 // Default hub per city and mode (spec: "a default hub per city and mode").
 const DEFAULT_HUB = {
-  TYO: { flight: ["airport", "HND"] },
-  BJS: { flight: ["airport", "PEK"], rail: ["station", "stn-beijing-west"] },
-  SIA: { rail: ["station", "stn-xian-north"] },
-  CKG: { rail: ["station", "stn-chongqing-west"] },
-  CAN: { rail: ["station", "stn-guangzhou-south"] },
-  SZX: { rail: ["station", "stn-futian"] },
+  SEL: { flight: ["airport", "ICN"], rail: ["station", "stn-seoul"] },
+  PUS: { flight: ["airport", "PUS"], rail: ["station", "stn-busan"] },
+  TPE: { flight: ["airport", "TPE"] },
   HKG: { rail: ["station", "stn-west-kowloon"], flight: ["airport", "HKG"] },
-  HAN: { flight: ["airport", "HAN"] },
-  SGN: { flight: ["airport", "SGN"] },
-  KOM: { flight: ["airport", "LBJ"] },
-  DPS: { flight: ["airport", "DPS"] },
+  SZX: { rail: ["station", "stn-futian"] },
+  CAN: { rail: ["station", "stn-guangzhou-south"] },
+  CSX: { rail: ["station", "stn-changsha-south"] },
+  WUH: { rail: ["station", "stn-wuhan"] },
+  BJS: { flight: ["airport", "PEK"], rail: ["station", "stn-beijing-west"] },
+  BKK: { flight: ["airport", "BKK"], rail: ["station", "stn-krung-thep-aphiwat"] },
+  CNX: { rail: ["station", "stn-chiang-mai"] },
 };
 const railish = (m) => m === "hsr" || m === "train" || m === "maglev";
 
@@ -188,7 +190,7 @@ for (const a of activities) {
       tags: a.tags ?? [],
       planned: plans.length > 0,
       fixedDate: Boolean(a.when),
-      votes: a.id === "act-liziba" ? 3 : a.id === "act-npb" ? 2 : 0,
+      votes: a.id === "act-dim-sum" ? 3 : a.id === "act-sel-bukhansan" ? 2 : 0,
       routes: [...new Set(plans.map((p) => p.route))],
     },
   });
@@ -196,17 +198,17 @@ for (const a of activities) {
   for (const p of plans) link("PLANS", p.stop, id);
 }
 
-// Areas from the spec's suggestions (approximate centres), and two example hotels.
+// A few well-known districts (approximate centres), and two example hotels.
 const AREAS = [
-  ["TYO", "Shibuya", 35.659, 139.7, ["nightlife", "transit"]],
-  ["TYO", "Asakusa", 35.714, 139.796, ["culture", "quiet"]],
-  ["BJS", "Dongcheng hutongs (Gulou)", 39.94, 116.394, ["culture"]],
-  ["SIA", "Bell Tower / Muslim Quarter", 34.261, 108.943, ["central", "food"]],
-  ["CKG", "Jiefangbei / Yuzhong", 29.557, 106.577, ["central", "nightlife"]],
+  ["SEL", "Myeongdong", 37.564, 126.985, ["central", "food"]],
+  ["SEL", "Bukchon", 37.582, 126.983, ["culture", "quiet"]],
+  ["PUS", "Haeundae", 35.16, 129.16, ["beach"]],
+  ["TPE", "Ximending", 25.042, 121.507, ["nightlife", "food"]],
   ["HKG", "Sheung Wan", 22.286, 114.15, ["food", "culture"]],
-  ["HAN", "Old Quarter / Hoan Kiem", 21.029, 105.852, ["food", "central"]],
-  ["DPS", "Canggu", -8.65, 115.13, ["beach", "food"]],
-  ["DPS", "Ubud", -8.507, 115.263, ["culture", "quiet"]],
+  ["CAN", "Tianhe", 23.13, 113.32, ["central", "transit"]],
+  ["BJS", "Dongcheng hutongs (Gulou)", 39.94, 116.394, ["culture"]],
+  ["BKK", "Rattanakosin (Old Town)", 13.752, 100.494, ["culture"]],
+  ["CNX", "Old City", 18.788, 98.986, ["culture", "food"]],
 ];
 for (const [city, name, lat, lon, vibes] of AREAS) {
   const id = `area:${city.toLowerCase()}-${name.toLowerCase().replace(/[^a-z]+/g, "-").replace(/-$/, "")}`;
@@ -214,8 +216,8 @@ for (const [city, name, lat, lon, vibes] of AREAS) {
   link("IN", id, `city:${city}`);
 }
 const HOTELS = [
-  ["hotel:example-shibuya", "Example hotel (Shibuya)", "area:tyo-shibuya", "TYO", 35.6585, 139.701, 180, "stop:stop-main-01", "chosen"],
-  ["hotel:example-sheung-wan", "Example hotel (Sheung Wan)", "area:hkg-sheung-wan", "HKG", 22.2865, 114.151, 150, "stop:stop-main-07", "shortlist"],
+  ["hotel:example-myeongdong", "Example hotel (Myeongdong)", "area:sel-myeongdong", "SEL", 37.5635, 126.986, 160, "stop:stop-main-01", "chosen"],
+  ["hotel:example-sheung-wan", "Example hotel (Sheung Wan)", "area:hkg-sheung-wan", "HKG", 22.2865, 114.151, 150, "stop:stop-main-04", "shortlist"],
 ];
 for (const [id, label, area, city, lat, lon, price, stop, status] of HOTELS) {
   add({ id, type: "hotel", label, lat, lon, cityCode: city, attrs: { priceCadPerNight: price, priceBasis: "room", sleeps: 2, example: true }, style: { status, routes: ["route-main"] } });
