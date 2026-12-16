@@ -94,3 +94,8 @@ CREATE INDEX FOR (n:Upload) ON (n.tripId);
 GRAPH.CONSTRAINT CREATE UNIQUE NODE ChangeSet PROPERTIES 1 id;
 CREATE INDEX FOR (n:ChangeSet) ON (n.tripId);
 CREATE INDEX FOR (n:ChangeSet) ON (n.createdAt);
+
+// Trip chat (feature 7): (:User)-[:WROTE]->(:Message)-[:IN]->(:Trip), and (:User)-[:READ_UP_TO {at}]->(:Trip) for unread counts.
+GRAPH.CONSTRAINT CREATE UNIQUE NODE Message PROPERTIES 1 id;
+CREATE INDEX FOR (n:Message) ON (n.tripId);
+CREATE INDEX FOR (n:Message) ON (n.createdAt);

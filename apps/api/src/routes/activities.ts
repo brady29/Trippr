@@ -155,6 +155,8 @@ export function activityRoutes(app: FastifyInstance, ctx: AppContext) {
     const { text } = ctx.parse(commentBody, req.body);
     await repos.activities.addComment(user.id, id, text);
     ctx.notify(tripId, { kind: "activities" }, user.id);
+    // Each comment also shows in trip chat as a small line (feature 7), so the trip's talk is in one feed.
+    await ctx.chat.commentLine(user, tripId, id, text);
     reply.status(201);
     return repos.activities.comments(id);
   });

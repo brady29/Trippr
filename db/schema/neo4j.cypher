@@ -89,3 +89,8 @@ CREATE INDEX upload_trip IF NOT EXISTS FOR (n:Upload) ON (n.tripId);
 CREATE CONSTRAINT change_set_id IF NOT EXISTS FOR (n:ChangeSet) REQUIRE n.id IS UNIQUE;
 CREATE INDEX change_set_trip IF NOT EXISTS FOR (n:ChangeSet) ON (n.tripId);
 CREATE INDEX change_set_created IF NOT EXISTS FOR (n:ChangeSet) ON (n.createdAt);
+
+// Trip chat (feature 7): (:User)-[:WROTE]->(:Message)-[:IN]->(:Trip), and (:User)-[:READ_UP_TO {at}]->(:Trip) for unread counts.
+CREATE CONSTRAINT message_id IF NOT EXISTS FOR (n:Message) REQUIRE n.id IS UNIQUE;
+CREATE INDEX message_trip IF NOT EXISTS FOR (n:Message) ON (n.tripId);
+CREATE INDEX message_created IF NOT EXISTS FOR (n:Message) ON (n.createdAt);

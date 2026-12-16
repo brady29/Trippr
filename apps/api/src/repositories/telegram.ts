@@ -10,6 +10,8 @@ export interface TelegramLink {
   userId: string | null;
   userName: string | null;
   role: Role | null;
+  /** "Mirror chat" is on for this (group) chat. */
+  mirror?: boolean | null;
 }
 
 export function telegramRepository(db: GraphClient) {
@@ -36,17 +38,34 @@ export function telegramRepository(db: GraphClient) {
       return row ?? null;
     },
     async list(tripId: string): Promise<TelegramChatLink[]> {
-      const rows = await db.query<{ chatId: string; title: string | null; kind: string | null; linkedAt: string; linkedBy: string | null }>(
+      const rows = await db.query<{ chatId: string; title: string | null; kind: string | null; linkedAt: string; linkedBy: string | null; mirror: boolean | null }>(
         q("telegram/list"),
         { tripId },
         read,
       );
-      return rows.map((r) => ({ chatId: String(r.chatId), title: r.title, kind: r.kind === "private" ? "private" : "group", linkedAt: r.linkedAt, linkedBy: r.linkedBy }));
+      return rows.map((r) => ({
+        chatId: String(r.chatId),
+        title: r.title,
+        kind: r.kind === "private" ? "private" : "group",
+        linkedAt: r.linkedAt,
+        linkedBy: r.linkedBy,
+        mirror: r.kind !== "private" && r.mirror === true,
+      }));
     },
     /** Returns false when the chat wasn't linked (to that trip). */
     async unlink(chatId: string, tripId: string | null): Promise<boolean> {
       const rows = await db.query<{ ok: number }>(q("telegram/unlink"), { chatId, tripId });
       return rows.length > 0;
+    },
+    /** Turns "Mirror chat" on or off for a group linked to the trip; false when there's no such group. */
+    async setMirror(tripId: string, chatId: string, on: boolean): Promise<boolean> {
+      const rows = await db.query<{ chatId: string }>(q("telegram/mirror-set"), { tripId, chatId, on });
+      return rows.length > 0;
+    },
+    /** The groups trip chat is copied to. */
+    async mirrored(tripId: string): Promise<string[]> {
+      const rows = await db.query<{ chatId: string }>(q("telegram/mirrored"), { tripId }, read);
+      return rows.map((r) => String(r.chatId));
     },
     /** True the first time an update id is seen. */
     async fresh(updateId: number): Promise<boolean> {

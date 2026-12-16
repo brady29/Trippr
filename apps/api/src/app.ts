@@ -12,6 +12,7 @@ import { createRepositories, type Repositories } from "./repositories";
 import { preloadQueries } from "./repositories/queries";
 import { activityRoutes } from "./routes/activities";
 import { assistantRoutes } from "./routes/assistant";
+import { chatRoutes } from "./routes/chat";
 import { authRoutes } from "./routes/auth";
 import { dataRoutes } from "./routes/data";
 import { expenseRoutes } from "./routes/expenses";
@@ -31,6 +32,7 @@ import { createTelegramBot } from "./services/telegram/bot";
 import type { AssistantModel } from "./services/assistant/model";
 import type { QueryEmbedder } from "./services/search/embedder";
 import { createInbox, type Inbox } from "./services/inbox/service";
+import { createChat, type Chat } from "./services/chat/service";
 import { createNominatim, noGeocoder, type Geocoder } from "./services/places/geocoder";
 import { createPlaces, type Places } from "./services/places/service";
 import { basicReader, createGeminiReader, type InboxReader } from "./services/inbox/reader";
@@ -108,6 +110,8 @@ export interface AppContext {
   /** Reads inbox messages (Gemini when configured, otherwise links only). */
   inboxReader: InboxReader;
   inbox: Inbox;
+  /** Trip chat (feature 7); its routes answer 404 unless CHAT=on. */
+  chat: Chat;
   /** Finds the place behind an inbox link (Gemini with Search and Maps grounding); null when INBOX_LOOKUP is off or Gemini isn't set up. */
   placeLookup: PlaceLookup | null;
   /** Finds and sets activity pins. */
@@ -293,6 +297,7 @@ export async function buildApp({
     inboxReader: reader,
     placeLookup: lookup,
     inbox: undefined as unknown as Inbox,
+    chat: undefined as unknown as Chat,
     setup: undefined as unknown as TripSetup,
     places: createPlaces({
       repos,
@@ -336,6 +341,8 @@ export async function buildApp({
     live,
     notify(tripId, change, by) {
       live.publish(tripId, change, by);
+      // The agent's changes also show in trip chat as a small line.
+      if (change.kind === "changeset") void ctx.chat.changeLine(tripId, change, by);
     },
     notices: notifierFromConfig(config, repos.notify, {
       ...(pushSender ? { pushSender } : {}),
@@ -355,6 +362,9 @@ export async function buildApp({
   };
 
   ctx.inbox = createInbox(ctx);
+  ctx.chat = createChat(ctx, {
+    telegram: config.TELEGRAM_BOT_TOKEN ? (telegramApi ?? createTelegramApi(config.TELEGRAM_BOT_TOKEN, config.TELEGRAM_API_BASE)) : null,
+  });
   const knownAreas = loadKnownAreas(config.SEED_DIR ?? fileURLToPath(new URL("../../../seed", import.meta.url)));
   ctx.setup = createTripSetup({
     db,
@@ -423,6 +433,7 @@ export async function buildApp({
     flightRoutes(scope, ctx);
     watchRoutes(scope, ctx);
     assistantRoutes(scope, ctx, { model: assistantModel });
+    chatRoutes(scope, ctx, { chat: ctx.chat, model: assistantModel });
     changeSetRoutes(scope, ctx);
     const search = searchRoutes(scope, ctx, { embedder: queryEmbedder });
     recommendRoutes(scope, ctx, { search });

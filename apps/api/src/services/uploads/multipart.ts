@@ -37,7 +37,9 @@ export const UPLOAD_RULES = {
     maxFieldChars: 4_000,
   },
   /** POST /trips/:id/chat, multipart: up to 4 photos. */
-  chat: { accept: ["jpeg", "png", "webp", "heic"], maxFiles: 4, maxBytes: 10 * MB, fields: ["text"], maxFieldChars: 4_000 },
+  chat: { accept: ["jpeg", "png", "webp", "heic"], maxFiles: 4, maxBytes: 10 * MB, fields: ["text", "refs"], maxFieldChars: 4_000 },
+  /** POST /trips/:id/chat/transcribe: one voice clip (30 seconds), written out to check before sending. */
+  chatVoice: { accept: ["webm", "mp4"], maxFiles: 1, maxBytes: 1 * MB },
   /** POST /camera: one photo of a menu or sign. */
   camera: { accept: ["jpeg", "png", "webp", "heic"], maxFiles: 1, maxBytes: 10 * MB, fields: ["question"], maxFieldChars: 1_000 },
 } as const satisfies Record<string, UploadRule>;
