@@ -25,7 +25,7 @@ export interface ClerkState {
   loaded: boolean;
   signedIn: boolean;
   getToken?: () => Promise<string | null>;
-  profile?: { name?: string; email?: string };
+  profile?: { name?: string; email?: string; username?: string };
   signOut?: () => Promise<void>;
 }
 
@@ -33,6 +33,8 @@ interface AuthConfig {
   devLogin: boolean;
   demo: boolean;
   external: boolean;
+  /** Where people's own email addresses live (username@this); null or missing when this deployment gives none. */
+  inboxDomain?: string | null;
 }
 
 interface AuthContextValue {
@@ -50,6 +52,8 @@ interface AuthContextValue {
   signInDev(name: string, email?: string): Promise<void>;
   signInDemo(): Promise<void>;
   signOut(): Promise<void>;
+  /** Takes the account as the API just returned it (after choosing a username, say). */
+  updateMe(user: Me): void;
   /** Used by the Clerk bridge to report its state. */
   setClerkState(state: ClerkState): void;
 }
@@ -149,6 +153,14 @@ export function AuthProvider({ children, clerkEnabled }: { children: ReactNode; 
             ...(profile.email && !user.email ? { email: profile.email } : {}),
           };
           if (Object.keys(patch).length) user = (await api<Me>("/me", { method: "PATCH", body: patch })) ?? user;
+          // A username chosen when signing up with Clerk becomes the Gadaboo one, when it's free and fits an email address.
+          if (profile.username && !user.username) {
+            try {
+              user = (await api<Me>("/me", { method: "PATCH", body: { username: profile.username } })) ?? user;
+            } catch {
+              // Taken or not allowed: they pick another on the inbox page.
+            }
+          }
         }
         if (!cancelled) {
           storage.set(ME_KEY, JSON.stringify(user));
@@ -210,6 +222,11 @@ export function AuthProvider({ children, clerkEnabled }: { children: ReactNode; 
         storage.set(TOKEN_KEY, null);
         setLocalToken(null);
         if (!localToken && clerk.signOut) await clerk.signOut();
+      },
+      updateMe(user) {
+        const next = { ...user, isDemo: me?.isDemo };
+        storage.set(ME_KEY, JSON.stringify(next));
+        setMe(next);
       },
       setClerkState: setClerk,
     }),

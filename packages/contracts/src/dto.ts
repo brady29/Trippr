@@ -31,6 +31,10 @@ export interface Me {
   id: string;
   name: string;
   email?: string | null;
+  /** Chosen once after signing up; null until then. */
+  username?: string | null;
+  /** username@the inbox domain, where they email bookings; null without a username or on a deployment without one. */
+  inboxAddress?: string | null;
   isDemo?: boolean;
 }
 

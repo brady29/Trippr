@@ -19,3 +19,4 @@ export * from "./todos";
 export * from "./climate";
 export * from "./media";
 export * from "./setup";
+export * from "./username";

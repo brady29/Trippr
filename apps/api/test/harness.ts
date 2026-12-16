@@ -15,6 +15,7 @@ import type { FlightPricesOptions } from "../src/services/flights/service";
 import type { QueryEmbedder } from "../src/services/search/embedder";
 import type { TelegramApi } from "../src/services/telegram/api";
 import type { InstagramApi } from "../src/services/instagram/api";
+import type { Mailer } from "../src/services/reminders/mailer";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 export const SEED_DIR = resolve(ROOT, "seed");
@@ -66,6 +67,8 @@ export async function startHarness(
     fetches?: Partial<Record<FetchName, typeof fetch>>;
     /** Load seed/world/ too (about 11,000 cities); off by default to keep test graphs small. */
     world?: boolean;
+    /** A fake mailer for the inbox's replies; without one none are sent. */
+    mailer?: Mailer;
   } = {},
 ): Promise<Harness> {
   const graph = `gadaboo_test_${randomBytes(4).toString("hex")}`;
@@ -110,6 +113,7 @@ export async function startHarness(
     ...(options.telegramApi ? { telegramApi: options.telegramApi } : {}),
     ...(options.instagramApi ? { instagramApi: options.instagramApi } : {}),
     ...(options.fetches ? { fetches: options.fetches } : {}),
+    mailer: options.mailer ?? null,
     modelAdapter: options.modelAdapter ?? null,
   });
   return {
