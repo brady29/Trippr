@@ -131,11 +131,17 @@ export async function startHarness(
 
 /**
  * Another API instance on the harness's graph (as with API_MAX_INSTANCES > 1): its own app and database client, the
- * same settings and data. Closing it leaves the graph for the harness to drop.
+ * same data, and the same settings unless `config` changes some. Closing it leaves the graph for the harness to drop.
+ * Use this, not a second startHarness, for other settings mid-file: on Neo4j every harness shares the one database and
+ * drops it when it starts and when it closes.
  */
-export async function startInstance(h: Harness, options: { modelAdapter?: ModelAdapter } = {}): Promise<{ app: FastifyInstance; close(): Promise<void> }> {
-  const db = await createGraphClient(h.config);
-  const app = await buildApp({ config: h.config, db, logger: false, modelAdapter: options.modelAdapter ?? null });
+export async function startInstance(
+  h: Harness,
+  options: { modelAdapter?: ModelAdapter; config?: Partial<Config> } = {},
+): Promise<{ app: FastifyInstance; close(): Promise<void> }> {
+  const config = { ...h.config, ...options.config };
+  const db = await createGraphClient(config);
+  const app = await buildApp({ config, db, logger: false, modelAdapter: options.modelAdapter ?? null });
   return {
     app,
     async close() {
