@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { changeNotificationSettings, DEFAULT_NOTIFICATION_SETTINGS, notificationSettings, notificationSettingsBody, pushSubscriptionBody } from "../src";
 
 describe("notification settings", () => {
-  it("defaults to mentions and price drops by push, the digest by email, the rest off", () => {
-    expect(notificationSettings(undefined)).toEqual({ chat_mention: ["push"], chat_message: [], price_drop: ["push"], agent_change: [], digest: ["email"], guide_report: ["push", "email"] });
+  it("defaults to mentions and price drops by push, the digest by email, bookings by push and email, the rest off", () => {
+    expect(notificationSettings(undefined)).toEqual({ chat_mention: ["push"], chat_message: [], price_drop: ["push"], agent_change: [], digest: ["email"], guide_report: ["push", "email"], booking_confirmed: ["push", "email"] });
     expect(notificationSettings("not an object")).toEqual(DEFAULT_NOTIFICATION_SETTINGS);
   });
 

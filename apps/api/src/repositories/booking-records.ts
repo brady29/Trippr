@@ -38,6 +38,9 @@ export interface StoredBooking {
 
 export type NewBooking = Omit<StoredBooking, "userName" | "sessionId" | "reference" | "confirmedAt" | "updatedAt">;
 
+/** Properties to write: unset ones are left out rather than written as null. */
+const defined = (props: Record<string, unknown>) => Object.fromEntries(Object.entries(props).filter(([, v]) => v !== null && v !== undefined));
+
 const STATUSES: readonly BookingRecordStatus[] = ["pending", "confirmed", "cancelled", "failed"];
 
 function toBooking(row: { b: Record<string, unknown>; userId: unknown; userName: unknown }): StoredBooking {
@@ -80,7 +83,7 @@ export function bookingRecordsRepository(db: GraphClient) {
   return {
     async create(booking: NewBooking): Promise<string | null> {
       const { userId, tripId, ...rest } = booking;
-      const [row] = await db.query<{ id: string }>(q("create"), { userId, tripId, props: { ...rest, tripId, updatedAt: rest.createdAt } });
+      const [row] = await db.query<{ id: string }>(q("create"), { userId, tripId, props: defined({ ...rest, tripId, updatedAt: rest.createdAt }) });
       return row?.id ?? null;
     },
 
@@ -99,7 +102,7 @@ export function bookingRecordsRepository(db: GraphClient) {
       id: string,
       props: Partial<Pick<StoredBooking, "sessionId" | "status" | "reference" | "confirmedAt">> & { updatedAt: string },
     ): Promise<void> {
-      await db.query(q("update"), { id, props });
+      await db.query(q("update"), { id, props: defined(props) });
     },
   };
 }

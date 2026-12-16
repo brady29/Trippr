@@ -614,3 +614,57 @@ read from `AI_MEMBER_READS`) and offered with "Save as booking"; it waits in the
 - **Mirror chat.** In the Inbox's Telegram panel an editor can turn on "Mirror chat" for a linked group
   (`PUT /trips/:id/telegram/chats/:chatId/mirror`). Trip chat then goes to the group as "Sam: ...", and group
   messages that mention the bot come back into the chat. Links and photos in them still go to the inbox.
+
+## 16. Booking inside Gadaboo
+
+Spec feature 3, step 2. The partner choice is in [booking-partners-spike.md](booking-partners-spike.md). Until a
+partner agreement exists, `BOOKING_PROVIDER` is `none` (the default): there is no Book button, every route below
+answers 404, and the booking links from section 11 stay as they are.
+
+| Setting | What it does |
+|---|---|
+| `BOOKING_PROVIDER` | `none` (default) or `demo`. `demo` is made-up offers and a checkout page with no card fields and no payment, for local demos and tests. The API refuses to start with `demo` in production. A real provider adds its name here. |
+| `BOOKING_WEBHOOK_SECRET` | A secret (16 characters or more) that signs the provider's webhook. Secret Manager, never a variable. For `demo` it can be left unset: one is derived from `APP_JWT_SECRET`. |
+
+### How it works
+
+- **Never a card.** The person pays on the provider's own page: in a frame in Gadaboo's Book sheet when the provider
+  allows it, else in a new tab. Gadaboo keeps what was booked, its state, who booked it and the provider's
+  reference. No traveller names, emails or card details; the provider holds those.
+- `GET /activities/:id/offers?date=&people=` and `GET /stops/:id/stays/:hotelId/offers?people=` (any member) ask the
+  provider what it sells for those dates and that group. The web shows Book on planned activities and on a stop's
+  hotels when there are offers.
+- `POST /bookings/checkout` (editors, signed-up accounts, not the demo) asks for the offers again, so the price is the
+  provider's, makes a pending `(:User)-[:BOOKED]->(:Booking)-[:FOR]->(:Trip)` record and returns the provider's
+  checkout address. Deleting the trip deletes its bookings.
+- `POST /webhooks/booking/:provider` takes the provider's signed webhook. The provider's `verifyWebhook` checks the
+  signature over the exact bytes; anything unsigned, wrongly signed or older than five minutes is a 403 and changes
+  nothing. A confirmation marks the booking confirmed with its reference, makes a stay the stop's booked hotel for
+  the booking's dates (a route write at the current version), sends the member a `booking_confirmed` notice (push and
+  email by default; changeable on the Notifications page) and publishes a live change. The same event twice is
+  ignored. A webhook for a booking Gadaboo doesn't know gets a 200, so the provider stops sending it. It shares the
+  webhook rate limit (6x `RATE_LIMIT_PUBLIC_PER_MINUTE` per address).
+- `GET /trips/:id/booking-records` lists the trip's bookings. The reference is shown to editors and to whoever booked;
+  viewers and the demo see "Booked" only. A pending booking shows only to whoever started it.
+- **The demo provider's page** is served by the API at `/booking-demo/checkout/:sessionId` (3x
+  `RATE_LIMIT_PUBLIC_PER_MINUTE` per address). The session id is signed and expires after 30 minutes. Only
+  `WEB_ORIGIN` may frame it. Confirm or Cancel sends the signed webhook to the API itself, as a real provider would.
+
+Bookings so far:
+
+```
+GRAPH.RO_QUERY trippr "MATCH (b:Booking) RETURN b.provider, b.kind, b.status, count(*) ORDER BY count(*) DESC"
+```
+
+### Adding a real provider
+
+1. Sign the partner agreement (the owner, not the app) and get sandbox keys. Put the API key and webhook secret in
+   Secret Manager.
+2. Write `apps/api/src/services/booking/<name>.ts` implementing `BookingProvider` (`offers`, `createCheckout`,
+   `verifyWebhook` with the provider's own signature scheme), add it to `resolveBookingProvider` and the
+   `BOOKING_PROVIDER` enum, and `<name>` to `BOOKING_PROVIDERS` in `packages/contracts/src/checkout.ts`.
+3. Set `embeddable` from what the provider allows. If its checkout can only be framed from a page Gadaboo serves
+   (LiteAPI's payment SDK renders into an element on our page), the adapter serves that page from the API, as the
+   demo does.
+4. Register `https://<api>/webhooks/booking/<name>` in the provider's dashboard and test with its sandbox.
+5. Add a sentence to the privacy page: what the provider receives and that it is the merchant of record.
