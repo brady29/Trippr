@@ -4,8 +4,10 @@ import { describe, expect, it } from "vitest";
 import type { ExistingActivity } from "../src/repositories/catalogue";
 import { localStore, readBundle, selectBundle } from "../src/services/catalogue/bundle";
 import { parseArgs } from "../src/services/catalogue/job";
-import { planLoad } from "../src/services/catalogue/loader";
-import { GOLDEN_BUNDLE_DIR, enrichment, place, tempBundleRoot, writeBundle } from "./bundle-kit";
+import { coverFromBundle, planLoad } from "../src/services/catalogue/loader";
+import { parseCover } from "../src/repositories/media";
+import { coverField } from "../src/repositories/activities";
+import { GOLDEN_BUNDLE_DIR, cover, enrichment, place, tempBundleRoot, writeBundle } from "./bundle-kit";
 
 // No database: the bundle reader and the load plan. Runs without Docker
 // (pnpm --filter @gadaboo/api exec vitest run test/catalogue-unit.test.ts).
@@ -112,6 +114,40 @@ describe("reading enrichment", () => {
     const quiet = enrichment(sky, { summary: "", duration_min: null, best_time: null, indoor: null, price_level: null, good_for: [] });
     expect(quiet.ai_label).toBeNull();
     expect((await readBundle(bundleWith([quiet]), "2026-11-26")).enrichment.get(sky.id)?.summary).toBe("");
+  });
+});
+
+describe("covers", () => {
+  it("maps a bundle cover to the app's Cover, with a Commons page to credit", () => {
+    expect(coverFromBundle(cover("Sensō-ji 2012.jpg", { licence_url: "javascript:x" }))).toEqual({
+      file: "Sensō-ji 2012.jpg",
+      url: null,
+      width: 4000,
+      height: 3000,
+      credit: { author: "Kakidai", licence: "CC BY-SA 4.0", licenceUrl: null, sourceUrl: "https://commons.wikimedia.org/wiki/File:Sens%C5%8D-ji_2012.jpg", source: "Wikimedia Commons" },
+    });
+  });
+
+  it("reads a stored cover back, and leaves out broken ones", () => {
+    const stored = JSON.stringify(coverFromBundle(cover("A.jpg")));
+    expect(parseCover(stored)?.file).toBe("A.jpg");
+    expect(coverField(stored)).toEqual({ cover: parseCover(stored) });
+    expect(coverField(null)).toEqual({});
+    expect(parseCover("{not json")).toBeNull();
+    expect(parseCover(JSON.stringify({ file: "A.jpg" }))).toBeNull(); // no credit, no cover
+  });
+
+  it("refreshes a place whose cover changed, and leaves an unchanged one alone", async () => {
+    const root = tempBundleRoot();
+    const p = place({ name: "Hashed", cover: cover("A.jpg") });
+    writeBundle(root, { date: "2026-12-01", places: [p] });
+    writeBundle(root, { date: "2026-12-02", places: [{ ...p, cover: cover("B.jpg") }] });
+    const [a, b] = await Promise.all(["2026-12-01", "2026-12-02"].map((d) => readBundle(localStore(root), d)));
+    const first = planLoad([], a!, "2026-12-01T00:00:00Z").create[0]!;
+    expect(JSON.parse(first.cover!).file).toBe("A.jpg");
+    const had = existing({ id: p.id, catalogue: true, catalogueId: p.id, contentHash: first.contentHash });
+    expect(planLoad([had], a!, "now").unchanged).toBe(1);
+    expect(planLoad([had], b!, "now").refresh).toHaveLength(1);
   });
 });
 

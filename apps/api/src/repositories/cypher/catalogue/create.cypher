@@ -14,7 +14,8 @@ SET a.title = row.title, a.catalogue = true, a.listed = true, a.unlistedAt = nul
     a.summary = row.summary, a.summaryAi = row.summaryAi, a.aiLabel = row.aiLabel, a.enrichTags = row.enrichTags,
     a.durationMin = row.durationMin, a.bestTime = row.bestTime, a.indoor = row.indoor, a.priceLevel = row.priceLevel,
     a.goodFor = row.goodFor, a.displayName = row.displayName, a.genericName = row.genericName,
-    a.enrichModel = row.enrichModel, a.enrichPromptVersion = row.enrichPromptVersion, a.enrichedAt = row.enrichedAt
+    a.enrichModel = row.enrichModel, a.enrichPromptVersion = row.enrichPromptVersion, a.enrichedAt = row.enrichedAt,
+    a.cover = coalesce(row.cover, a.cover)
 MERGE (a)-[:IN]->(c)
 MERGE (a)-[:FOR]->(t)
 WITH a, row

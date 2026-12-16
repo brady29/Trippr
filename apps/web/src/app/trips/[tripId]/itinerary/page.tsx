@@ -1,13 +1,14 @@
 "use client";
 
 import { DndContext, PointerSensor, TouchSensor, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
-import { hasRole } from "@gadaboo/contracts";
+import { hasRole, type ActivityRef } from "@gadaboo/contracts";
 import { buildItinerary, dayDate, dayPlaceName, type DayKind, type Itinerary as TripItinerary, type ItineraryDay, type ItineraryItem, type ItineraryLeg, type ItineraryStop } from "@gadaboo/rules";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useMemo, useState } from "react";
+import { createContext, Suspense, useContext, useMemo, useState } from "react";
 import { CalendarFeedPanel } from "@/components/calendar-feed";
 import { CalendarIcon, ModeIcon } from "@/components/icons";
+import { IdeaPhoto } from "@/components/photo";
 import { BoardHeader, BoardStat, Flaps, RequireAuth } from "@/components/shell";
 import { useToast } from "@/components/toast";
 import { Button, ButtonLink, ErrorNote, Select, Spinner } from "@/components/ui";
@@ -26,6 +27,20 @@ const hours = (m: number) => (m < 60 ? `${m} min` : `${m / 60} h`.replace(".5 h"
 const clock = (t: string | null | undefined) => (t && /T(\d{2}:\d{2})/.test(t) ? t.match(/T(\d{2}:\d{2})/)![1] : null);
 
 type Plan = ReturnType<typeof usePlanDay>;
+
+/** The route's planned places by id, for the small photos beside them (a cover, or one looked up as it scrolls in). */
+const Planned = createContext<{ tripId: string; byId: Map<string, ActivityRef> }>({ tripId: "", byId: new Map() });
+
+function Thumb({ activityId }: { activityId: string }) {
+  const { tripId, byId } = useContext(Planned);
+  const activity = byId.get(activityId);
+  if (!activity || !tripId) return null;
+  return (
+    <span className="block h-10 w-10 shrink-0 overflow-hidden rounded-md" data-testid="itinerary-thumb">
+      <IdeaPhoto tripId={tripId} activity={activity} aspect="1/1" sizes="40px" credit={false} />
+    </span>
+  );
+}
 
 function ItemRow({
   item,
@@ -61,6 +76,7 @@ function ItemRow({
           </button>
         ) : null}
         <span className="w-12 shrink-0 font-mono text-xs text-ink-soft">{item.startTime ?? "Any time"}</span>
+        <Thumb activityId={item.activityId} />
         <div className="min-w-0 flex-1">
           <div className="font-medium leading-snug">{item.title}</div>
           {item.durationMin ? <div className="text-xs text-ink-faint">{hours(item.durationMin)}</div> : null}
@@ -298,6 +314,7 @@ function Itinerary({ tripId }: { tripId: string }) {
   const clashes = days.reduce((n, d) => n + d.items.filter((i) => i.conflicts.length).length, 0);
   const codes = useMemo(() => new Map((route.data?.stops ?? []).map((s) => [s.id, s.city.code])), [route.data]);
   const groups = useMemo(() => groupByStop(itinerary, codes), [itinerary, codes]);
+  const planned = useMemo(() => ({ tripId, byId: new Map((route.data?.stops ?? []).flatMap((s) => s.planned.map((a) => [a.id, a] as const))) }), [tripId, route.data]);
   // A travel day whose journey has no ticket at all: the day you arrive somewhere, or the day home. (A day whose
   // ticket left the evening before has one; it just sits on the day before.)
   const missingTicket = (d: ItineraryDay): { text: string; href: string } | null => {
@@ -310,7 +327,7 @@ function Itinerary({ tripId }: { tripId: string }) {
     return d.date === route.data.checks.returnDate && !(route.data.homeLegs ?? []).length ? { text: "No ticket home yet.", href: `${href}#home-card` } : null;
   };
   return (
-    <>
+    <Planned.Provider value={planned}>
       <BoardHeader
         eyebrow={`${trip.data?.trip.name ?? "Trip"}${route.data ? ` · ${route.data.route.name}` : ""}`}
         title="Itinerary"
@@ -408,7 +425,7 @@ function Itinerary({ tripId }: { tripId: string }) {
           </DndContext>
         </div>
       </main>
-    </>
+    </Planned.Provider>
   );
 }
 

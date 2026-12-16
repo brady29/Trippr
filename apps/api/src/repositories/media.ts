@@ -1,4 +1,4 @@
-import type { MediaCoverage, MediaItem } from "@gadaboo/contracts";
+import type { Cover, MediaCoverage, MediaItem } from "@gadaboo/contracts";
 import type { GraphClient } from "../db/graph";
 import { cypher } from "./queries";
 import { optNum } from "./util";
@@ -12,6 +12,38 @@ export interface MediaPlace {
   wikidataQid: string | null;
   category: string | null;
   cityName?: string | null;
+}
+
+/** A city that needs a cover photo looked up. */
+export interface CoverCity {
+  code: string;
+  name: string;
+  lat: number | null;
+  lon: number | null;
+}
+
+/** A stored cover (JSON on Activity.cover and City.cover); null when it is missing or broken. */
+export function parseCover(value: unknown): Cover | null {
+  if (value == null || value === "") return null;
+  try {
+    const c = (typeof value === "string" ? JSON.parse(value) : value) as Partial<Cover> | null;
+    if (!c || typeof c !== "object" || !(c.file || c.url) || !c.credit || typeof c.credit.sourceUrl !== "string") return null;
+    return {
+      file: typeof c.file === "string" && c.file ? c.file : null,
+      url: typeof c.url === "string" && c.url ? c.url : null,
+      width: typeof c.width === "number" ? c.width : null,
+      height: typeof c.height === "number" ? c.height : null,
+      credit: {
+        author: c.credit.author ?? null,
+        licence: c.credit.licence ?? null,
+        licenceUrl: c.credit.licenceUrl ?? null,
+        sourceUrl: c.credit.sourceUrl,
+        source: c.credit.source ?? "Wikimedia Commons",
+      },
+    };
+  } catch {
+    return null;
+  }
 }
 
 export interface CachedMedia {
@@ -58,6 +90,15 @@ export function mediaRepository(db: GraphClient) {
     },
     async save(id: string, items: MediaItem[], key: string, ttlDays: number, now: string): Promise<void> {
       await db.query(q("media/cache-set"), { id, items: JSON.stringify(items), key, ttlDays, now });
+    },
+    /** Of these cities, the ones with no cover that weren't looked up since `staleBefore`. */
+    async citiesToCover(codes: string[], staleBefore: string): Promise<CoverCity[]> {
+      if (!codes.length) return [];
+      const rows = await db.query<Record<string, unknown>>(q("media/cities-to-cover"), { codes, staleBefore }, read);
+      return rows.map((r) => ({ code: String(r.code), name: String(r.name ?? r.code), lat: optNum(r.lat), lon: optNum(r.lon) }));
+    },
+    async setCityCover(code: string, cover: Cover | null, now: string): Promise<void> {
+      await db.query(q("media/city-cover-set"), { code, cover: cover ? JSON.stringify(cover) : null, now });
     },
   };
 }

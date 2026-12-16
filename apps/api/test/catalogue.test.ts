@@ -1,9 +1,11 @@
 import type { ActivityFacets, ActivityPage, DataSourcesResponse, LibraryActivity, RouteView, StopLibrary } from "@gadaboo/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { localStore } from "../src/services/catalogue/bundle";
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { localStore, readBundle } from "../src/services/catalogue/bundle";
 import { runLoadJob } from "../src/services/catalogue/job";
 import { client, signIn, startHarness, type Harness } from "./harness";
-import { GOLDEN_BUNDLE_DIR, enrichment, place, tempBundleRoot, writeBundle } from "./bundle-kit";
+import { GOLDEN_BUNDLE_DIR, cover, enrichment, place, tempBundleRoot, writeBundle } from "./bundle-kit";
 
 // Run on both databases in CI (DB_DIALECT=falkordb | neo4j).
 
@@ -391,6 +393,60 @@ describe("LLM enrichment", () => {
     expect(data.latestLoad?.evals).toMatchObject({ enrich: { model: "claude-haiku-5-5", metrics: { tag_f1: 0.8 } } });
     expect(data.totals.enriched).toBe(5);
     expect(data.latestLoad?.counts).not.toHaveProperty("enrichment");
+  });
+});
+
+describe("cover photos", () => {
+  const root = tempBundleRoot();
+  const run = (date: string) => runLoadJob({ dryRun: false, json: false, help: false, date }, { db: h.db, store: localStore(root), log: () => {} });
+  const pagoda = place({ name: "Covered Pagoda", city_code: "TYO", category: "temple_shrine", tag: "culture", score: 8, rank: 30, wikidata_qid: "Q1", cover: cover("Five-storied pagoda.jpg") });
+  const bare = place({ name: "Coverless Hall", city_code: "TYO", category: "museum", tag: "culture", score: 7, rank: 31 });
+  const covered = { ...teamlab, cover: cover("TeamLab Planets 2023.jpg", { author: null }) };
+  const tokyoCover = { city_code: "TYO", qid: "Q1490", property: "P18" as const, cover: cover("Tokyo montage.jpg") };
+
+  it("carries covers from the bundle onto activities and cities, wherever they are read", async () => {
+    writeBundle(root, { date: "2026-12-10", places: [pagoda, bare, covered], cityCovers: [tokyoCover] });
+    const result = await run("2026-12-10");
+    expect(result.exitCode).toBe(0);
+
+    const items = (await page("?scope=all&q=cover&limit=100")).items;
+    const p = items.find((i) => i.title === "Covered Pagoda")!;
+    expect(p.cover).toEqual({
+      file: "Five-storied pagoda.jpg",
+      url: null,
+      width: 4000,
+      height: 3000,
+      credit: { author: "Kakidai", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Five-storied_pagoda.jpg", source: "Wikimedia Commons" },
+    });
+    expect(items.find((i) => i.title === "Coverless Hall")!.cover).toBeUndefined();
+
+    // The hand-written activity matched to a catalogue place gets its cover too; planned, the route shows it.
+    await owner.api.put(`/stops/${tokyoStop}/plans/act-teamlab`, { day: 1 });
+    const route = (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body;
+    const tokyo = route.stops.find((s) => s.city.code === "TYO")!;
+    expect(tokyo.city.cover).toMatchObject({ file: "Tokyo montage.jpg", credit: { licence: "CC BY-SA 4.0" } });
+    expect(tokyo.planned.find((a) => a.id === "act-teamlab")?.cover).toMatchObject({ file: "TeamLab Planets 2023.jpg", credit: { author: null } });
+    expect(route.stops.find((s) => s.city.code !== "TYO")?.city.cover).toBeUndefined();
+    const library = (await owner.api.get<StopLibrary[]>(`/routes/${MAIN}/library`)).body;
+    expect(library.flatMap((s) => s.activities).find((a) => a.id === "act-teamlab")?.cover?.file).toBe("TeamLab Planets 2023.jpg");
+  });
+
+  it("is idempotent, and a bundle without covers keeps the ones the graph has", async () => {
+    expect((await run("2026-12-10")).summary).toMatchObject({ created: 0, refreshed: 0 });
+    writeBundle(root, { date: "2026-12-11", places: [{ ...pagoda, cover: undefined }, bare, teamlab] });
+    expect((await run("2026-12-11")).exitCode).toBe(0);
+    const p = (await page("?scope=all&q=covered&limit=100")).items.find((i) => i.title === "Covered Pagoda")!;
+    expect(p.cover?.file).toBe("Five-storied pagoda.jpg");
+    const route = (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body;
+    expect(route.stops.find((s) => s.city.code === "TYO")!.city.cover?.file).toBe("Tokyo montage.jpg");
+  });
+
+  it("refuses a bundle whose covers disagree with its manifest", async () => {
+    const dir = writeBundle(root, { date: "2026-12-12", places: [pagoda, bare, teamlab] });
+    const manifest = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8"));
+    delete manifest.covers;
+    writeFileSync(join(dir, "manifest.json"), JSON.stringify(manifest));
+    await expect(readBundle(localStore(root), "2026-12-12")).rejects.toThrow(/covers/);
   });
 });
 
