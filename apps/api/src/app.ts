@@ -63,6 +63,7 @@ import type { Mailer } from "./services/reminders/mailer";
 import { AiLimitError, openAiBudget, type AiBudget } from "./services/ai-budget";
 import { openFileStore, type FileStore } from "./services/uploads";
 import { fileRoutes } from "./routes/files";
+import { mapRoutes } from "./routes/map";
 
 declare module "fastify" {
   interface FastifyRequest {
@@ -417,6 +418,7 @@ export async function buildApp({
     telegramRoutes(scope, ctx, telegram);
     explorerRoutes(scope, ctx);
     stayRoutes(scope, ctx);
+    mapRoutes(scope, ctx);
     calendarRoutes(scope, ctx);
     flightRoutes(scope, ctx);
     assistantRoutes(scope, ctx, { model: assistantModel });

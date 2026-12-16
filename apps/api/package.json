@@ -7,6 +7,8 @@
     "./db": "./src/db/index.ts",
     "./config": "./src/config.ts",
     "./seed": "./src/db/seed.ts",
+    "./map-gaps": "./src/db/map-gaps.ts",
+    "./city-coords": "./src/db/city-coords.ts",
     "./inbox-eval": "./src/services/inbox/eval-kit.ts",
     "./backup": "./src/db/backup.ts",
     "./backup-store": "./src/db/backup-store.ts"
