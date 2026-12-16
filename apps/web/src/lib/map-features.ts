@@ -2,12 +2,14 @@
  * The Map tab's pure logic: graph nodes and route stops in, filtered map
  * items and GeoJSON out. No browser or MapLibre here, so it runs in unit tests.
  */
-import type { Activity, GraphJSON, GraphNode, GraphNodeType } from "@gadaboo/contracts";
+import type { Activity, GraphJSON, GraphNode, GraphNodeType, LibraryActivity } from "@gadaboo/contracts";
 import { dayPlaceName, type Itinerary, type PlaceStatus, type When } from "@gadaboo/rules";
+import { hasPoint, stopPoints } from "./geo/stops";
 import { activityRadius, NODE_FILL, nodeColor, NODE_LABEL } from "./graph-palette";
 
 export const MAP_LAYERS = ["route", "planned", "ideas", "events", "hotels", "hubs", "areas"] as const;
-export type MapLayer = (typeof MAP_LAYERS)[number];
+/** The toggles, plus Explore: catalogue places not in the trip yet, shown only when asked for ("Explore this area"). */
+export type MapLayer = (typeof MAP_LAYERS)[number] | "explore";
 
 export const MAP_LAYER_LABEL: Record<MapLayer, string> = {
   route: "Route",
@@ -17,7 +19,11 @@ export const MAP_LAYER_LABEL: Record<MapLayer, string> = {
   hotels: "Hotels",
   hubs: "Stations and airports",
   areas: "Areas",
+  explore: "Places to explore",
 };
+
+/** Explore pins: small and grey, so they read as "not in the trip yet" beside the trip's own colours. */
+export const EXPLORE_COLOR = "#8A8F98";
 
 /** Shape is the second channel: never colour alone. */
 export type MapShape = "stop" | "circle" | "ring" | "diamond" | "square" | "square-outline" | "triangle" | "plane" | "area";
@@ -46,6 +52,11 @@ export interface MapItem {
   /** Route stops: 1-based position. */
   n?: number;
   focused: boolean;
+  /**
+   * No exact pin: an activity shown at its city's centre (never looked up, or the lookup turned it down) or a stop
+   * whose city has no coordinates. Drawn with an "Approximate" ring.
+   */
+  approximate?: boolean;
 }
 
 /** The parts of a route stop the map needs (a StopView fits). */
@@ -55,8 +66,7 @@ export interface RouteStopLike {
   city: { code: string; name: string; lat: number; lon: number };
 }
 
-const hasCoords = (n: { lat?: number; lon?: number }): n is { lat: number; lon: number } =>
-  typeof n.lat === "number" && typeof n.lon === "number" && Number.isFinite(n.lat) && Number.isFinite(n.lon);
+const hasCoords = (n: { lat?: number; lon?: number }): n is { lat: number; lon: number } => hasPoint(n);
 
 /** Which toggle a graph node sits under; null for nodes the map never draws as points. */
 export function layerOf(n: GraphNode): MapLayer | null {
@@ -233,8 +243,10 @@ export interface MapFilters {
 export interface MapItems {
   /** In reading order: route order by city, then layer, then label. */
   items: MapItem[];
-  /** Activities in the graph with no pin yet. */
+  /** Activities with nowhere to show at all: not even a city with coordinates. */
   unplaced: number;
+  /** Activities shown at their city's centre because they have no pin of their own. */
+  approximate: number;
   /** True when items were dropped to stay under MAX_FEATURES. */
   truncated: boolean;
 }
@@ -263,18 +275,30 @@ export function buildMapItems(graph: GraphJSON | undefined, stops: RouteStopLike
   const q = (f.search ?? "").trim().toLowerCase();
   const matches = (i: MapItem) => !q || i.label.toLowerCase().includes(q) || (i.cityName ?? "").toLowerCase().includes(q);
 
+  // Where each city is: its stop, else its graph node. A city with no coordinates has no entry.
+  const points = stopPoints(stops.map((s) => s.city));
+  const cityAt = new Map<string, { lat: number; lon: number }>();
+  stops.forEach((s, i) => {
+    const at = points[i];
+    if (at && !at.approximate && !cityAt.has(s.city.code)) cityAt.set(s.city.code, at);
+  });
+  for (const n of graph?.nodes ?? []) if (n.type === "city" && n.cityCode && hasCoords(n) && !cityAt.has(n.cityCode)) cityAt.set(n.cityCode, { lat: n.lat, lon: n.lon });
+
   const all: MapItem[] = [];
   if (f.layers.has("route")) {
     stops.forEach((s, i) => {
       if (f.day && !f.day.stopIds.has(s.id)) return;
       if (focus && !focus.stopIds.has(s.id)) return;
+      const at = points[i];
+      // Never dropped: a stop without coordinates sits between its neighbours (only a route with none at all has nowhere).
+      if (!at) return;
       all.push({
         id: `stop:${s.id}`,
         type: "stop",
         layer: "route",
         label: `${i + 1}. ${s.city.name}`,
-        lon: s.city.lon,
-        lat: s.city.lat,
+        lon: at.lon,
+        lat: at.lat,
         color: NODE_FILL.trip.paper,
         shape: "stop",
         radius: 10,
@@ -284,18 +308,35 @@ export function buildMapItems(graph: GraphJSON | undefined, stops: RouteStopLike
         votes: 0,
         n: i + 1,
         focused: Boolean(focus?.stopIds.has(s.id)),
+        ...(at.approximate ? { approximate: true } : {}),
       });
     });
   }
 
   let unplaced = 0;
+  let approximate = 0;
+  // Activities without a pin of their own, per city, in a fixed order so each keeps its spot around the centre.
+  const unpinned = new Map<string, string[]>();
+  for (const n of graph?.nodes ?? []) {
+    if (n.type === "activity" && !hasCoords(n) && n.cityCode && cityAt.has(n.cityCode)) unpinned.set(n.cityCode, [...(unpinned.get(n.cityCode) ?? []), n.id]);
+  }
+  for (const list of unpinned.values()) list.sort();
   for (const n of graph?.nodes ?? []) {
     const layer = layerOf(n);
     if (!layer) continue;
-    if (!hasCoords(n)) {
-      if (n.type === "activity") unplaced++;
-      continue;
+    let at: { lat: number; lon: number } | null = hasCoords(n) ? { lat: n.lat, lon: n.lon } : null;
+    let approx = false;
+    if (!at && n.type === "activity") {
+      const centre = n.cityCode ? cityAt.get(n.cityCode) : undefined;
+      if (!centre) {
+        unplaced++;
+        continue;
+      }
+      at = aroundCentre(centre, unpinned.get(n.cityCode!)!.indexOf(n.id));
+      approx = true;
+      approximate++;
     }
+    if (!at) continue;
     if (!f.layers.has(layer)) continue;
     if (f.day && !f.day.nodeIds.has(n.id)) continue;
     if (focus && !focus.nodeIds.has(n.id)) continue;
@@ -304,8 +345,8 @@ export function buildMapItems(graph: GraphJSON | undefined, stops: RouteStopLike
       type: n.type,
       layer,
       label: n.label,
-      lon: n.lon,
-      lat: n.lat,
+      lon: at.lon,
+      lat: at.lat,
       color: nodeColor(n.type, "paper", n.style),
       shape: shapeOf(n),
       radius: radiusOf(n),
@@ -315,6 +356,7 @@ export function buildMapItems(graph: GraphJSON | undefined, stops: RouteStopLike
       votes: n.style.votes ?? 0,
       status: n.style.status,
       focused: Boolean(focus?.nodeIds.has(n.id)),
+      ...(approx ? { approximate: true } : {}),
     });
   }
 
@@ -335,13 +377,25 @@ export function buildMapItems(graph: GraphJSON | undefined, stops: RouteStopLike
       LAYER_ORDER.indexOf(a.layer) - LAYER_ORDER.indexOf(b.layer) ||
       a.label.localeCompare(b.label),
   );
-  return { items, unplaced, truncated };
+  return { items, unplaced, approximate, truncated };
+}
+
+/**
+ * Where the i-th unpinned activity of a city sits: on a small spiral round the city's centre (about 300 m to 1.5 km
+ * out), so each can be tapped on its own once zoomed in, and none hides the stop marker at the centre.
+ */
+export function aroundCentre(centre: { lat: number; lon: number }, i: number): { lat: number; lon: number } {
+  const angle = Math.max(0, i) * 2.39996; // the golden angle, in radians
+  const r = 0.003 * Math.sqrt(Math.max(0, i) + 1);
+  const k = Math.max(0.2, Math.cos((centre.lat * Math.PI) / 180));
+  return { lat: centre.lat + r * Math.sin(angle), lon: centre.lon + (r * Math.cos(angle)) / k };
 }
 
 /** One line for screen readers and the list: what it is, where, and its key facts. */
 export function describeItem(i: MapItem): string {
   const parts = [i.label, i.layer === "route" ? "route stop" : itemKind(i)];
   if (i.cityName && i.layer !== "route") parts.push(i.cityName);
+  if (i.approximate) parts.push("approximate location");
   if (i.tags.length) parts.push(i.tags.join(", "));
   // Votes are yes minus no, so a negative count is not "-1 vote": say which way the group leans.
   if (i.votes) parts.push(i.votes > 0 ? `${i.votes} more yes than no` : `${-i.votes} more no than yes`);
@@ -350,6 +404,7 @@ export function describeItem(i: MapItem): string {
 
 /** "Activity idea", "Hotel, booked", "Station". */
 export function itemKind(i: MapItem): string {
+  if (i.layer === "explore") return "Not in the trip yet";
   if (i.type === "activity") return i.layer === "events" ? "Fixed-date event" : i.layer === "planned" ? "Activity, planned" : "Activity idea";
   if (i.type === "hotel") return i.status ? `Hotel, ${i.status === "shortlist" ? "shortlisted" : i.status}` : "Hotel";
   return NODE_LABEL[i.type];
@@ -357,20 +412,39 @@ export function itemKind(i: MapItem): string {
 
 // --- GeoJSON -----------------------------------------------------------------------
 
-/** Activities go to a clustered source; hotels, hubs and areas to a plain one. Stops are HTML markers. */
-export function toFeatureCollections(items: MapItem[]): { activities: GeoJSON.FeatureCollection; places: GeoJSON.FeatureCollection } {
+/**
+ * Activities go to a clustered source; hotels, hubs and areas to a plain one; Explore pins to their own. Stops are
+ * HTML markers. `approx` marks what gets the "Approximate" ring.
+ */
+export function toFeatureCollections(items: MapItem[]): {
+  activities: GeoJSON.FeatureCollection;
+  places: GeoJSON.FeatureCollection;
+  explore: GeoJSON.FeatureCollection;
+} {
   const activities: GeoJSON.Feature[] = [];
   const places: GeoJSON.Feature[] = [];
+  const explore: GeoJSON.Feature[] = [];
   for (const i of items) {
     if (i.type === "stop") continue;
     const feature: GeoJSON.Feature = {
       type: "Feature",
       geometry: { type: "Point", coordinates: [i.lon, i.lat] },
-      properties: { id: i.id, type: i.type, layer: i.layer, label: i.label, color: i.color, shape: i.shape, radius: i.radius, focused: i.focused ? 1 : 0 },
+      properties: {
+        id: i.id,
+        type: i.type,
+        layer: i.layer,
+        label: i.label,
+        color: i.color,
+        shape: i.shape,
+        radius: i.radius,
+        focused: i.focused ? 1 : 0,
+        approx: i.approximate ? 1 : 0,
+      },
     };
-    (i.type === "activity" ? activities : places).push(feature);
+    (i.layer === "explore" ? explore : i.type === "activity" ? activities : places).push(feature);
   }
-  return { activities: { type: "FeatureCollection", features: activities }, places: { type: "FeatureCollection", features: places } };
+  const fc = (features: GeoJSON.Feature[]): GeoJSON.FeatureCollection => ({ type: "FeatureCollection", features });
+  return { activities: fc(activities), places: fc(places), explore: fc(explore) };
 }
 
 type Kind = "rail" | "flight" | "other";
@@ -400,12 +474,15 @@ export function routeSegments(
   opts: { only?: ReadonlySet<string> | null; highlight?: ReadonlySet<string> | null } = {},
 ): GeoJSON.FeatureCollection {
   const features: GeoJSON.Feature[] = [];
+  const points = stopPoints(stops.map((s) => s.city));
   for (let i = 1; i < stops.length; i++) {
-    const from = stops[i - 1]!;
     const to = stops[i]!;
     if (opts.only && !opts.only.has(to.id)) continue;
-    const a: [number, number] = [from.city.lon, from.city.lat];
-    const b: [number, number] = [to.city.lon, to.city.lat];
+    const pa = points[i - 1];
+    const pb = points[i];
+    if (!pa || !pb) continue;
+    const a: [number, number] = [pa.lon, pa.lat];
+    const b: [number, number] = [pb.lon, pb.lat];
     const kind = routeKind(to.arriveMode);
     features.push({
       type: "Feature",
@@ -470,4 +547,95 @@ export function activityFromNode(n: GraphNode, cityName = ""): Activity {
     myVote: 0,
     commentCount: typeof a.commentCount === "number" ? a.commentCount : 0,
   };
+}
+
+// --- Explore, planning and the phone's sheet ------------------------------------------------------------------------
+
+/** Explore places as small grey pins (never clustered with the trip's own, never in the trip's counts). */
+export function exploreItems(places: LibraryActivity[], hide: ReadonlySet<string> = new Set()): MapItem[] {
+  return places
+    .filter((p) => hasPoint(p) && !hide.has(`act:${p.id}`))
+    .map((p) => ({
+      id: `act:${p.id}`,
+      type: "activity" as const,
+      layer: "explore" as const,
+      label: p.title,
+      lon: p.lon!,
+      lat: p.lat!,
+      color: EXPLORE_COLOR,
+      shape: "circle" as const,
+      radius: 5,
+      cityCode: p.cityCode,
+      cityName: p.cityName,
+      tags: p.tags,
+      votes: p.votes,
+      focused: false,
+    }));
+}
+
+/** The circle the map's view covers: its centre and the distance to a corner, as Explore asks for it (50 km at most). */
+export function viewCircle([[w, s], [e, n]]: [[number, number], [number, number]], maxKm = 50): { lat: number; lon: number; km: number } {
+  const lat = (s + n) / 2;
+  const lon = w <= e ? (w + e) / 2 : (((w + e + 360) / 2 + 180) % 360) - 180;
+  const dLat = ((n - s) / 2) * 111;
+  const dLon = ((((e - w + 360) % 360) || 360) / 2) * 111 * Math.cos((lat * Math.PI) / 180);
+  const km = Math.min(maxKm, Math.max(0.5, Math.hypot(dLat, dLon)));
+  const round = (x: number, d: number) => Math.round(x * 10 ** d) / 10 ** d;
+  return { lat: round(lat, 4), lon: round(lon, 4), km: round(km, 1) };
+}
+
+/**
+ * The stop to plan a place at: the route's stop in the place's city (the first, when the route comes back), or null
+ * when the route doesn't stop there. Planning only works in the stop's own city.
+ */
+export function planStopFor<S extends { id: string; city: { code: string } }>(cityCode: string | undefined, stops: S[]): S | null {
+  if (!cityCode) return null;
+  return stops.find((s) => s.city.code === cityCode) ?? null;
+}
+
+/** The days to offer for "Plan for a day…": each day of each stop in the place's city, as the stop's own day number. */
+export function planDays(itinerary: Itinerary | null, stopIds: ReadonlySet<string>): { stopId: string; day: number; date: string; label: string }[] {
+  if (!itinerary) return [];
+  const out: { stopId: string; day: number; date: string; label: string }[] = [];
+  for (const s of itinerary.stops) {
+    if (!stopIds.has(s.stopId)) continue;
+    for (const d of s.days) {
+      const index = itinerary.days.find((x) => x.date === d.date)?.index;
+      out.push({ stopId: s.stopId, day: d.stopDay, date: d.date, label: index ? `Day ${index}` : `Day ${d.stopDay} in ${s.cityName}` });
+    }
+  }
+  return out;
+}
+
+/**
+ * The tags of the member's taste profile, when /me has one (the taste quiz adds it; until then there is none, and
+ * the "Matches my taste" chip stays hidden). Read loosely, so nothing here depends on that profile's exact shape.
+ */
+export function tasteTags(me: unknown): string[] | null {
+  if (!me || typeof me !== "object") return null;
+  const m = me as Record<string, unknown>;
+  const profile = (m.taste ?? m.tasteProfile) as Record<string, unknown> | null | undefined;
+  const tags = profile && typeof profile === "object" ? profile.tags : undefined;
+  if (!Array.isArray(tags)) return null;
+  const clean = [...new Set(tags.filter((t): t is string => typeof t === "string" && t.trim() !== "").map((t) => t.trim().toLowerCase()))];
+  return clean.length ? clean.slice(0, 10) : null;
+}
+
+export type SheetState = "peek" | "full";
+
+/**
+ * Where the phone's pin sheet settles after a drag: dy is how far the finger moved (negative is up) and v its speed
+ * in px/ms. Up past 60 px, or a flick up, opens it full; down from full goes back to the peek; down from the peek
+ * past 80 px, or a flick down, closes it.
+ */
+export function sheetSnap(state: SheetState, dy: number, v = 0): SheetState | "closed" {
+  const flickUp = v < -0.5;
+  const flickDown = v > 0.5;
+  if (state === "peek") {
+    if (dy < -60 || flickUp) return "full";
+    if (dy > 80 || flickDown) return "closed";
+    return "peek";
+  }
+  if (dy > 80 || flickDown) return "peek";
+  return "full";
 }

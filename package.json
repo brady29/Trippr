@@ -21,6 +21,7 @@
     "db:seed": "tsx scripts/seed.ts",
     "db:reset": "tsx scripts/migrate.ts --reset && tsx scripts/seed.ts",
     "db:export": "tsx scripts/export.ts",
+    "map:gaps": "tsx --env-file-if-exists=.env scripts/map-gaps.ts",
     "db:backup": "pnpm --filter @gadaboo/api backup",
     "reminders": "pnpm --filter @gadaboo/api reminders",
     "db:restore": "tsx --env-file-if-exists=.env scripts/restore.ts",

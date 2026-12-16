@@ -69,6 +69,7 @@ import { openFileStore, type FileStore } from "./services/uploads";
 import { fileRoutes } from "./routes/files";
 import { guideRoutes } from "./routes/guides";
 import { createGeminiOrderer, type GuideOrderer } from "./services/guides/write-up";
+import { mapRoutes } from "./routes/map";
 
 declare module "fastify" {
   interface FastifyRequest {
@@ -428,6 +429,7 @@ export async function buildApp({
     telegramRoutes(scope, ctx, telegram);
     explorerRoutes(scope, ctx);
     stayRoutes(scope, ctx);
+    mapRoutes(scope, ctx);
     calendarRoutes(scope, ctx);
     flightRoutes(scope, ctx);
     watchRoutes(scope, ctx);

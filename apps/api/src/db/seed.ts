@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { foldName } from "../repositories/cities";
 import { loadWorld, type WorldResult } from "./world";
+import { fillCityCoords } from "./city-coords";
 import { cypher } from "../repositories/queries";
 import type { GraphClient } from "./graph";
 
@@ -118,6 +119,8 @@ export async function seedDatabase(db: GraphClient, options: SeedOptions): Promi
     cities: cities.map((c) => ({ ...c, kind: c.kind ?? "city", tz: c.tz ?? null, population: null, searchName: foldName(c.name) })),
   });
   const world = options.world === false ? null : await loadWorld(db, { seedDir: dir, now });
+  // A city with no coordinates would have no place on the map: take them from GeoNames by name and country.
+  await fillCityCoords(db, { seedDir: dir });
   const edges = links.flatMap((l) => {
     const edge = {
       from: l.from,
