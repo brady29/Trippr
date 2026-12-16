@@ -1,6 +1,6 @@
 "use client";
 
-import type { AuthToken, ClaimResult, Me } from "@gadaboo/contracts";
+import type { AuthToken, BookingProviderInfo, ClaimResult, Me } from "@gadaboo/contracts";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { api, ApiError, setTokenGetter, storage } from "./api";
@@ -42,6 +42,8 @@ interface AuthConfig {
   turnstileSiteKey?: string | null;
   /** "Start from a link or a screenshot" (spec feature 5). */
   seed?: boolean;
+  /** The booking provider (feature 3, step 2): Book buttons show only when there is one. */
+  booking?: BookingProviderInfo | null;
 }
 
 interface AuthContextValue {

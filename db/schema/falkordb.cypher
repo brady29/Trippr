@@ -113,3 +113,7 @@ CREATE INDEX FOR (n:Share) ON (n.routeId);
 GRAPH.CONSTRAINT CREATE UNIQUE NODE Message PROPERTIES 1 id;
 CREATE INDEX FOR (n:Message) ON (n.tripId);
 CREATE INDEX FOR (n:Message) ON (n.createdAt);
+
+// Bookings through the booking provider (spec feature 3, step 2): (:User)-[:BOOKED]->(:Booking)-[:FOR]->(:Trip).
+GRAPH.CONSTRAINT CREATE UNIQUE NODE Booking PROPERTIES 1 id;
+CREATE INDEX FOR (n:Booking) ON (n.tripId);

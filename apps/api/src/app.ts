@@ -21,6 +21,7 @@ import { explorerRoutes } from "./routes/explorer";
 import { flightRoutes } from "./routes/flights";
 import { watchRoutes } from "./routes/watches";
 import { goRoutes } from "./routes/go";
+import { bookingCheckoutRoutes } from "./routes/booking-checkout";
 import { liveRoutes } from "./routes/live";
 import { travelRoutes } from "./routes/travel";
 import { bookingsRoutes } from "./routes/bookings";
@@ -500,6 +501,7 @@ export async function buildApp({
     flightRoutes(scope, ctx);
     watchRoutes(scope, ctx);
     goRoutes(scope, ctx);
+    bookingCheckoutRoutes(scope, ctx);
     assistantRoutes(scope, ctx, { model: assistantModel });
     chatRoutes(scope, ctx, { chat: ctx.chat, model: assistantModel, groupTaste: (tripId) => groupTasteSection(repos, tripId) });
     changeSetRoutes(scope, ctx);

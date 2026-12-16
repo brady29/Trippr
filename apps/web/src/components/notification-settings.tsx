@@ -18,6 +18,7 @@ const KINDS: Record<NoticeKind, { label: string; note: string }> = {
   agent_change: { label: "Plan changes", note: "When the agent changes a trip for someone else" },
   digest: { label: "Daily reminders", note: "The digest of what's coming up on your trips" },
   guide_report: { label: "Reported guides", note: "When someone reports a public guide (admins only)" },
+  booking_confirmed: { label: "Bookings", note: "When something you booked in Gadaboo is confirmed" },
 };
 
 const CHANNELS: Record<NoticeChannel, string> = { push: "Push", telegram: "Telegram", email: "Email" };
