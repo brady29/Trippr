@@ -1,4 +1,15 @@
-import { claimBody, devLoginBody, guestSignInBody, updateMeBody, type AuthToken, type ClaimResult } from "@gadaboo/contracts";
+import {
+  claimBody,
+  devLoginBody,
+  guestSignInBody,
+  normalUsername,
+  updateMeBody,
+  usernameProblem,
+  type AuthToken,
+  type ClaimResult,
+  type Me,
+  type UsernameCheck,
+} from "@gadaboo/contracts";
 import type { FastifyInstance } from "fastify";
 import type { AppContext } from "../app";
 import { DEMO_USER_ID } from "../demo";
@@ -16,9 +27,15 @@ const slug = (s: string) =>
     .replace(/^-|-$/g, "")
     .slice(0, 40) || "user";
 
+/** The person's own address, username@INBOX_USER_DOMAIN; null without a username or a domain. */
+export function inboxAddressOf(username: string | null | undefined, domain: string | undefined): string | null {
+  return username && domain ? `${username}@${domain}` : null;
+}
+
 export function authRoutes(app: FastifyInstance, ctx: AppContext, options: { turnstileFetch?: typeof fetch } = {}) {
   const { config, repos, auth } = ctx;
   const bookingProvider = providerInfo(resolveBookingProvider(config));
+  const withAddress = (me: Me): Me => ({ ...me, inboxAddress: inboxAddressOf(me.username, config.INBOX_USER_DOMAIN) });
 
   /** Tells the web app which sign-in options this deployment offers. */
   app.get("/auth/config", async () => ({
@@ -33,6 +50,8 @@ export function authRoutes(app: FastifyInstance, ctx: AppContext, options: { tur
     seed: config.SEED !== "off",
     /** The booking provider (feature 3, step 2), or null: then there is no Book button and the booking links stay. */
     booking: bookingProvider,
+    /** Where people's own addresses live (username@this), or null when this deployment gives none. */
+    inboxDomain: config.INBOX_USER_DOMAIN ?? null,
   }));
 
   /** Local development and CI only: sign in with just a name. */
@@ -105,13 +124,32 @@ export function authRoutes(app: FastifyInstance, ctx: AppContext, options: { tur
   app.get("/me", async (req) => {
     const user = ctx.user(req);
     const me = await repos.users.upsert({ id: user.id, guest: user.guest });
-    return { ...me, isDemo: user.isDemo };
+    return withAddress({ ...me, isDemo: user.isDemo });
   });
 
-  /** Lets an external sign-in (whose token may carry no name) set a display name. */
-  app.patch("/me", async (req) => {
+  /**
+   * Lets an external sign-in (whose token may carry no name) set a display name, and anyone choose their username.
+   * A username someone else has is a 409.
+   */
+  app.patch("/me", { config: { demoMessage: "The demo account can't change its profile" } }, async (req) => {
     const user = ctx.user(req);
-    const body = ctx.parse(updateMeBody, req.body);
-    return repos.users.update(user.id, body);
+    const { username, ...rest } = ctx.parse(updateMeBody, req.body);
+    let me = await repos.users.update(user.id, rest);
+    if (username !== undefined && username !== me?.username) {
+      me = await repos.users.setUsername(user.id, username);
+      if (!me) throw new AppError(409, "conflict", `Someone already has the username ${username}. Try another.`);
+    }
+    return me ? withAddress(me) : me;
+  });
+
+  /** Whether a username can be had, for the form to say so as it is typed. */
+  app.get("/usernames/:name", async (req): Promise<UsernameCheck> => {
+    const user = ctx.user(req);
+    const username = normalUsername(String((req.params as { name?: unknown }).name ?? ""));
+    const problem = usernameProblem(username);
+    if (problem) return { username, available: false, problem };
+    const owner = await repos.users.byUsername(username);
+    const available = !owner || owner.id === user.id;
+    return { username, available, problem: available ? null : "Someone already has that one." };
   });
 }

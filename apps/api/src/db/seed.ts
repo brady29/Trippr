@@ -112,7 +112,7 @@ const readJson = <T>(dir: string, file: string): T => JSON.parse(readFileSync(jo
 const json = (value: unknown) => (value == null ? null : JSON.stringify(value));
 
 /**
- * Load the real trip from seed/*.json with idempotent MERGE statements.
+ * Load the sample trip (made up: this repository is public) from seed/*.json with idempotent MERGE statements.
  * Reference data (countries, cities, activities, links) is refreshed on every
  * run; the trip and its routes are only created once, so re-running the seed
  * never overwrites what the group has edited.
@@ -246,7 +246,7 @@ async function seedRoute(db: GraphClient, tripId: string, route: SeedRoute, now:
 
 /**
  * The made-up trip anyone can open from the public demo. It is created once, with invented people and its own
- * activities and routes, so it never shares a node with the group's real trip. Its routes get idea legs from the
+ * activities and routes, so it never shares a node with another trip. Its routes get idea legs from the
  * explorer migration, which runs after the seed.
  */
 async function seedDemoTrip(db: GraphClient, demo: SeedDemoTrip, now: string) {

@@ -1,5 +1,6 @@
 import { ARRIVE_MODES, INTERESTS, PACES, isIsoDate, type ArriveMode, type Interest, type TripPace } from "@gadaboo/rules";
 import { z } from "zod";
+import { usernameSchema } from "./username";
 
 export const isoDate = z.string().refine(isIsoDate, { message: "Expected a real date as YYYY-MM-DD" });
 
@@ -50,6 +51,7 @@ export const devLoginBody = z.object({
 export const updateMeBody = z.object({
   name: shortText(60).min(1).optional(),
   email: z.string().trim().email().max(120).optional(),
+  username: usernameSchema.optional(),
 });
 
 // --- trips and invites ------------------------------------------------------

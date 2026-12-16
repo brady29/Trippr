@@ -27,7 +27,7 @@ const osaka = { code: "OSA", name: "Osaka", lat: 34.69, lon: 135.5, countryIso: 
 
 const view = {
   route: { id: "route-main", tripId: "asia-2027", name: "Main", tags: ["current"], isCurrent: true, version: 3, createdAt: "2026-01-01" },
-  trip: { id: "asia-2027", name: "Asia 2027", startDate: "2027-05-09", travellers: 4 },
+  trip: { id: "asia-2027", name: "Sample trip", startDate: "2027-05-09", travellers: 4 },
   role: "viewer",
   stops: [
     {
@@ -89,7 +89,7 @@ describe("trip snapshot", () => {
   it("lists routes, the current route's stops with dates and nights, and counts", () => {
     const seen = new Seen();
     const text = buildSnapshot(detail, view, seen);
-    expect(text).toContain("Trip: Asia 2027 (id asia-2027). Starts 2027-05-09. 4 travellers.");
+    expect(text).toContain("Trip: Sample trip (id asia-2027). Starts 2027-05-09. 4 travellers.");
     expect(text).toContain("route-main | Main [current]");
     expect(text).toContain("route-alt | With Seoul");
     expect(text).toContain("1. stop-tyo | Tokyo (TYO, Japan) | 2027-05-09 → 2027-05-13 | 4 | flight (1/1 tickets booked) | Hotel Gracery (booked) | 1");
@@ -140,7 +140,7 @@ describe("tool results", () => {
   });
   const bookings = (canSeePrivate: boolean, extra: object) =>
     ({
-      trip: { id: "asia-2027", name: "Asia 2027", travellers: 4 },
+      trip: { id: "asia-2027", name: "Sample trip", travellers: 4 },
       route: { id: "route-main", name: "Main", isCurrent: true },
       routes: [],
       canSeePrivate,

@@ -81,10 +81,10 @@ describe("RequireAuth, signed out", () => {
 
   it("shows just the pass, with its lead and no demo, on a page that says what it is", () => {
     nav.path = "/invite/abc";
-    page({ compact: true, lead: "Join Asia 2027" });
+    page({ compact: true, lead: "Join Japan in the spring" });
     expect(screen.getByTestId("boarding-pass")).toBeTruthy();
     expect(screen.queryByTestId("join-gate")).toBeNull();
-    expect(screen.getByText("Join Asia 2027")).toBeTruthy();
+    expect(screen.getByText("Join Japan in the spring")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Look around a sample trip first" })).toBeNull();
   });
 

@@ -20,6 +20,9 @@ name: Deploy
 #   features are off and trip setup plans with the built-in rules.
 #   Trip inbox (all optional): INBOX_EMAIL_ADDRESS (the inbound email service's base
 #   address) and INBOX_WEBHOOK_SECRET_NAME (name of the Secret Manager secret holding the webhook secret)
+#   Personal addresses (optional): INBOX_USER_DOMAIN (e.g. trips.gadaboo.ca, whose MX points at Postmark inbound),
+#   INBOX_REPLY_FROM (e.g. trips@gadaboo.ca, a Postmark sender) and POSTMARK_SECRET (name of the Secret Manager secret
+#   holding the Postmark server token) for the "here's what I added" emails
 #   Error reporting (optional): SENTRY_DSN (the API's Sentry DSN; not a secret)
 #   Calendar feeds (optional): PUBLIC_API_URL, only when the API sits behind a custom domain;
 #   otherwise feed links use the Cloud Run address requests arrive on. Add it to --set-env-vars to use it.
@@ -83,6 +86,7 @@ jobs:
       - name: Deploy to Cloud Run
         env:
           INBOX_WEBHOOK_SECRET_NAME: ${{ vars.INBOX_WEBHOOK_SECRET_NAME }}
+          POSTMARK_SECRET: ${{ vars.POSTMARK_SECRET }}
           CLOUDFLARE_QUERY_EMBEDDING: ${{ vars.CLOUDFLARE_QUERY_EMBEDDING }}
           CLOUDFLARE_ACCOUNT_ID_SECRET: ${{ vars.CLOUDFLARE_ACCOUNT_ID_SECRET || 'trippr-cloudflare-account-id' }}
           CLOUDFLARE_API_TOKEN_SECRET: ${{ vars.CLOUDFLARE_API_TOKEN_SECRET || 'trippr-cloudflare-api-token' }}
@@ -101,6 +105,7 @@ jobs:
           SECRETS="APP_JWT_SECRET=trippr-app-jwt-secret:latest,FALKORDB_URL=trippr-falkordb-url:latest"
           if [ -n "$YOUTUBE_KEY_SECRET" ]; then SECRETS="$SECRETS,YOUTUBE_API_KEY=$YOUTUBE_KEY_SECRET:latest"; fi
           if [ -n "$INBOX_WEBHOOK_SECRET_NAME" ]; then SECRETS="$SECRETS,INBOX_WEBHOOK_SECRET=$INBOX_WEBHOOK_SECRET_NAME:latest"; fi
+          if [ -n "$POSTMARK_SECRET" ]; then SECRETS="$SECRETS,POSTMARK_SERVER_TOKEN=$POSTMARK_SECRET:latest"; fi
           if [ "$CLOUDFLARE_QUERY_EMBEDDING" = "true" ]; then SECRETS="$SECRETS,CLOUDFLARE_ACCOUNT_ID=$CLOUDFLARE_ACCOUNT_ID_SECRET:latest,CLOUDFLARE_API_TOKEN=$CLOUDFLARE_API_TOKEN_SECRET:latest"; fi
           # The Telegram bot: both secrets, only once both variables name them (a missing secret would fail the deploy).
           if [ -n "$TELEGRAM_BOT_TOKEN_SECRET" ] && [ -n "$TELEGRAM_WEBHOOK_SECRET_NAME" ]; then SECRETS="$SECRETS,TELEGRAM_BOT_TOKEN=$TELEGRAM_BOT_TOKEN_SECRET:latest,TELEGRAM_WEBHOOK_SECRET=$TELEGRAM_WEBHOOK_SECRET_NAME:latest"; fi
@@ -115,7 +120,7 @@ jobs:
             --min-instances "${{ vars.API_MIN_INSTANCES || 0 }}" --max-instances "${{ vars.API_MAX_INSTANCES || 1 }}" --timeout 3600 \
             --memory 1Gi \
             --network default --subnet default --vpc-egress private-ranges-only \
-            --set-env-vars "^##^NODE_ENV=production##DB_DIALECT=${{ vars.DB_DIALECT || 'falkordb' }}##DB_AUTO_MIGRATE=true##DB_AUTO_SEED=true##PUBLIC_WEB_URL=${{ vars.PUBLIC_WEB_URL }}##WEB_ORIGIN=${{ vars.WEB_ORIGIN }}##DEMO_TRIP_ID=${{ vars.DEMO_TRIP_ID }}##AUTH_JWKS_URL=${{ vars.AUTH_JWKS_URL }}##AUTH_ISSUER=${{ vars.AUTH_ISSUER }}##INBOX_EMAIL_ADDRESS=${{ vars.INBOX_EMAIL_ADDRESS }}##SENTRY_DSN=${{ vars.SENTRY_DSN }}##SENTRY_RELEASE=${{ github.sha }}##ASSISTANT_ENABLED=${{ vars.ASSISTANT_ENABLED }}##ASSISTANT_DAILY_LIMIT=${{ vars.ASSISTANT_DAILY_LIMIT }}##FLIGHT_PRICES_ENABLED=${{ vars.FLIGHT_PRICES_ENABLED || 'false' }}##FLIGHT_PRICES_PROVIDER=${{ vars.FLIGHT_PRICES_PROVIDER || 'travelpayouts' }}##TELEGRAM_BOT_USERNAME=${{ vars.TELEGRAM_BOT_USERNAME }}##TELEGRAM_WEBHOOK_URL=${{ vars.TELEGRAM_WEBHOOK_URL }}##INSTAGRAM_USERNAME=${{ vars.INSTAGRAM_USERNAME }}##LIVE_BUS=${{ vars.LIVE_BUS || 'memory' }}##VERTEX_PROJECT_ID=${{ vars.VERTEX_PROJECT_ID }}##VERTEX_REGION=${{ vars.VERTEX_REGION || 'global' }}##PLANNER_PROVIDER=${{ vars.PLANNER_PROVIDER }}##PLANNER_MODEL=${{ vars.PLANNER_MODEL }}##PLANNER_THINKING=${{ vars.PLANNER_THINKING }}##ASSISTANT_MODEL=${{ vars.ASSISTANT_MODEL }}##INBOX_MODEL=${{ vars.INBOX_MODEL }}##AFFILIATES_JSON=$AFFILIATES_JSON" \
+            --set-env-vars "^##^NODE_ENV=production##DB_DIALECT=${{ vars.DB_DIALECT || 'falkordb' }}##DB_AUTO_MIGRATE=true##DB_AUTO_SEED=true##PUBLIC_WEB_URL=${{ vars.PUBLIC_WEB_URL }}##WEB_ORIGIN=${{ vars.WEB_ORIGIN }}##DEMO_TRIP_ID=${{ vars.DEMO_TRIP_ID }}##AUTH_JWKS_URL=${{ vars.AUTH_JWKS_URL }}##AUTH_ISSUER=${{ vars.AUTH_ISSUER }}##INBOX_EMAIL_ADDRESS=${{ vars.INBOX_EMAIL_ADDRESS }}##INBOX_USER_DOMAIN=${{ vars.INBOX_USER_DOMAIN }}##INBOX_REPLY_FROM=${{ vars.INBOX_REPLY_FROM }}##SENTRY_DSN=${{ vars.SENTRY_DSN }}##SENTRY_RELEASE=${{ github.sha }}##ASSISTANT_ENABLED=${{ vars.ASSISTANT_ENABLED }}##ASSISTANT_DAILY_LIMIT=${{ vars.ASSISTANT_DAILY_LIMIT }}##FLIGHT_PRICES_ENABLED=${{ vars.FLIGHT_PRICES_ENABLED || 'false' }}##FLIGHT_PRICES_PROVIDER=${{ vars.FLIGHT_PRICES_PROVIDER || 'travelpayouts' }}##TELEGRAM_BOT_USERNAME=${{ vars.TELEGRAM_BOT_USERNAME }}##TELEGRAM_WEBHOOK_URL=${{ vars.TELEGRAM_WEBHOOK_URL }}##INSTAGRAM_USERNAME=${{ vars.INSTAGRAM_USERNAME }}##LIVE_BUS=${{ vars.LIVE_BUS || 'memory' }}##VERTEX_PROJECT_ID=${{ vars.VERTEX_PROJECT_ID }}##VERTEX_REGION=${{ vars.VERTEX_REGION || 'global' }}##PLANNER_PROVIDER=${{ vars.PLANNER_PROVIDER }}##PLANNER_MODEL=${{ vars.PLANNER_MODEL }}##PLANNER_THINKING=${{ vars.PLANNER_THINKING }}##ASSISTANT_MODEL=${{ vars.ASSISTANT_MODEL }}##INBOX_MODEL=${{ vars.INBOX_MODEL }}##AFFILIATES_JSON=$AFFILIATES_JSON" \
             --set-secrets "$SECRETS"
       - name: Update the flight price job's image
         # The daily snapshot job runs the same image. Skipped until the job exists.

@@ -28,7 +28,7 @@ const osaka = { code: "OSA", name: "Osaka", lat: 34.69, lon: 135.5, countryIso: 
 
 const view = {
   route: { id: "route-main", tripId: "asia-2027", name: "Main", tags: [], isCurrent: true, version: 7, createdAt: "2026-01-01" },
-  trip: { id: "asia-2027", name: "Asia 2027", startDate: "2027-05-09", travellers: 2 },
+  trip: { id: "asia-2027", name: "Sample trip", startDate: "2027-05-09", travellers: 2 },
   role: "editor",
   stops: [
     {

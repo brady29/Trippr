@@ -467,7 +467,7 @@ export function NewTripWizard({ startOpen, seed = null }: { startOpen: boolean; 
           <>
             <div>
               <Label htmlFor="trip-name">Trip name</Label>
-              <Input ref={nameField} id="trip-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Asia 2027" required autoFocus={!startOpen} />
+              <Input ref={nameField} id="trip-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Japan in the spring" required autoFocus={!startOpen} />
             </div>
             <fieldset className="space-y-2">
               <legend className={SECTION}>When</legend>

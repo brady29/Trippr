@@ -116,7 +116,7 @@ describe("the Telegram bot", () => {
   it("links a group with /start <code>, then turns a shared reel into an idea and says so", async () => {
     const code = (await owner.api.get<TelegramStatus>(`/trips/${TRIP}/telegram`)).body.code!;
     expect((await hook(message(-1001, `/start@${BOT} ${code}`, { group: true }))).statusCode).toBe(200);
-    expect(lastReply(-1001)).toContain("Linked to Asia 2027");
+    expect(lastReply(-1001)).toContain("Linked to Sample trip: East Asia");
     const status = (await owner.api.get<TelegramStatus>(`/trips/${TRIP}/telegram`)).body;
     expect(status.chats).toEqual([expect.objectContaining({ chatId: "-1001", title: "Asia crew", kind: "group", linkedBy: "Telegram Owner" })]);
 
@@ -143,11 +143,11 @@ describe("the Telegram bot", () => {
 
   it("answers /trip and /top, and /unlink stops the chat", async () => {
     await hook(message(-1001, "/trip", { group: true }));
-    expect(lastReply(-1001)).toContain("This chat feeds Asia 2027, linked by Telegram Owner");
+    expect(lastReply(-1001)).toContain("This chat feeds Sample trip: East Asia, linked by Telegram Owner");
     await hook(message(-1001, "/top", { group: true }));
     expect(lastReply(-1001)).toMatch(/favourites|No favourites yet/);
     await hook(message(-1001, "/unlink", { group: true }));
-    expect(lastReply(-1001)).toContain("no longer sends to Asia 2027");
+    expect(lastReply(-1001)).toContain("no longer sends to Sample trip: East Asia");
     expect((await owner.api.get<TelegramStatus>(`/trips/${TRIP}/telegram`)).body.chats).toEqual([]);
   });
 
@@ -161,7 +161,7 @@ describe("the Telegram bot", () => {
   it("holds items for an editor when the person who linked the chat is now a viewer", async () => {
     const code = (await editor.api.get<TelegramStatus>(`/trips/${TRIP}/telegram`)).body.code!;
     await hook(message(88, `/start ${code}`));
-    expect(lastReply(88)).toContain("Linked to Asia 2027");
+    expect(lastReply(88)).toContain("Linked to Sample trip: East Asia");
     expect((await owner.api.put(`/trips/${TRIP}/members/${editor.id}`, { role: "viewer" })).status).toBe(200);
     next = { items: [idea("Golden Gai bar crawl")] };
     await hook(message(88, "https://www.instagram.com/reel/golden/"));

@@ -116,3 +116,8 @@ CREATE INDEX booking_trip IF NOT EXISTS FOR (n:Booking) ON (n.tripId);
 // Instagram bot: (:InstagramUser)-[:FEEDS]->(:Trip), -[:LINKED_BY]->(:User); message ids seen, kept for two days.
 CREATE CONSTRAINT instagram_user_igsid IF NOT EXISTS FOR (n:InstagramUser) REQUIRE n.igsid IS UNIQUE;
 CREATE CONSTRAINT instagram_message_mid IF NOT EXISTS FOR (n:InstagramMessage) REQUIRE n.mid IS UNIQUE;
+
+// Email addresses: a username is the first half of someone's address (username@trips.…), so no two users share one.
+// Mail to it that Gadaboo couldn't match to a trip waits as a HeldMessage: (:User)-[:HOLDS]->(:HeldMessage).
+CREATE CONSTRAINT user_username IF NOT EXISTS FOR (n:User) REQUIRE n.username IS UNIQUE;
+CREATE CONSTRAINT held_message_id IF NOT EXISTS FOR (n:HeldMessage) REQUIRE n.id IS UNIQUE;

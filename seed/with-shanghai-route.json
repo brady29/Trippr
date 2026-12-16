@@ -1,18 +1,75 @@
 {
-  "_comment": "The older plan from the Nov 8 cost estimate.",
+  "_comment": "A made-up older version of the plan, with Shanghai and Nanjing instead of the south.",
   "id": "route-with-shanghai",
   "name": "With Shanghai",
-  "tags": ["older", "cost estimate"],
-  "isCurrent": false,
+  "tags": [
+    "older",
+    "cost estimate"
+  ],
   "stops": [
-    { "city": "TYO", "nights": 4, "arriveMode": "flight", "arriveNote": "Toronto to Tokyo Haneda", "plans": ["act-npb", "act-sumo"] },
-    { "city": "BJS", "nights": 8, "arriveMode": "flight", "arriveNote": "Tokyo to Beijing", "plans": ["act-mutianyu", "act-forbidden-city"] },
-    { "city": "SIA", "nights": 4, "arriveMode": "hsr", "plans": ["act-terracotta"] },
-    { "city": "SHA", "nights": 8, "arriveMode": "hsr", "plans": ["act-maglev", "act-bund"] },
-    { "city": "HAN", "nights": 4, "arriveMode": "flight", "plans": ["act-halong"] },
-    { "city": "SGN", "nights": 2, "arriveMode": "flight", "plans": [] },
-    { "city": "LBJ", "nights": 1, "arriveMode": "flight", "plans": [] },
-    { "city": "KOM", "nights": 2, "arriveMode": "boat", "arriveNote": "Komodo boat", "plans": ["act-komodo"] },
-    { "city": "DPS", "nights": 3, "arriveMode": "flight", "plans": ["act-batur"] }
+    {
+      "city": "SEL",
+      "nights": 4,
+      "arriveMode": "flight",
+      "arriveNote": "Toronto to Seoul Incheon",
+      "plans": [
+        "act-sel-gyeongbokgung"
+      ]
+    },
+    {
+      "city": "TPE",
+      "nights": 4,
+      "arriveMode": "flight",
+      "arriveNote": "Seoul to Taipei",
+      "plans": [
+        "act-tpe-taipei-101"
+      ]
+    },
+    {
+      "city": "SHA",
+      "nights": 6,
+      "arriveMode": "flight",
+      "arriveNote": "Taipei to Shanghai",
+      "plans": [
+        "act-bund",
+        "act-shanghai-tower"
+      ]
+    },
+    {
+      "city": "NKG",
+      "nights": 3,
+      "arriveMode": "hsr",
+      "arriveNote": "About 1 h 30 min",
+      "plans": [
+        "act-nkg-city-wall"
+      ]
+    },
+    {
+      "city": "BJS",
+      "nights": 6,
+      "arriveMode": "hsr",
+      "arriveNote": "About 4 h",
+      "plans": [
+        "act-forbidden-city"
+      ]
+    },
+    {
+      "city": "BKK",
+      "nights": 5,
+      "arriveMode": "flight",
+      "arriveNote": "Beijing to Bangkok",
+      "plans": [
+        "act-bkk-yaowarat"
+      ]
+    },
+    {
+      "city": "CNX",
+      "nights": 4,
+      "arriveMode": "train",
+      "arriveNote": "Overnight sleeper train",
+      "plans": [
+        "act-cnx-sunday-market"
+      ]
+    }
   ]
 }

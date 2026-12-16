@@ -23,22 +23,23 @@ test.beforeEach(async ({ page }) => {
 const stopCities = (page: Page) =>
   page.getByTestId("stop-card").evaluateAll((cards) => cards.map((c) => (c as HTMLElement).dataset.city));
 
-test("trip home lists both real routes", async ({ page }) => {
+test("trip home lists the seeded trip's current route and its alternative", async ({ page }) => {
   await page.goto("/trips/asia-2027");
   const cards = page.getByTestId("route-card");
   await expect(cards.filter({ hasText: "Main" }).first()).toBeVisible();
   await expect(cards.filter({ hasText: "With Shanghai" })).toBeVisible();
-  await expect(cards.filter({ hasText: "Main" }).first()).toContainText("40");
+  await expect(cards.filter({ hasText: "Main" }).first()).toContainText("39");
 });
 
 test("add a stop", async ({ page }) => {
   await page.goto("/routes/route-with-shanghai");
-  await expect(page.getByTestId("stop-card")).toHaveCount(9);
+  await expect(page.getByTestId("stop-card")).toHaveCount(7);
   await page.getByRole("combobox", { name: "Search for a city to add" }).fill("Chengdu");
   await page.getByRole("option", { name: /Chengdu/ }).click();
   await page.getByRole("button", { name: "Add stop" }).click();
   await expect(page.locator('[data-testid="stop-card"][data-city="CTU"]')).toBeVisible();
-  await expect(page.getByTestId("total-nights")).toHaveText("38");
+  // 32 nights, and 2 for Chengdu (it's not near any stop already on the route).
+  await expect(page.getByTestId("total-nights")).toHaveText("34");
 });
 
 test("reorder stops and see the dates move", async ({ page }) => {
@@ -65,25 +66,25 @@ test("duplicate a route", async ({ page }) => {
 
 test("compare two routes", async ({ page }) => {
   await page.goto("/trips/asia-2027/compare?a=route-main&b=route-with-shanghai");
-  await expect(page.getByTestId("compare-a")).toContainText("Chongqing");
+  await expect(page.getByTestId("compare-a")).toContainText("Busan");
   await expect(page.getByTestId("compare-b")).toContainText("Shanghai");
-  await expect(page.getByTestId("compare-shared")).toContainText("Tokyo");
+  await expect(page.getByTestId("compare-shared")).toContainText("Seoul");
 });
 
 test("plan an activity from the city library", async ({ page }) => {
   await page.goto("/routes/route-main");
-  const ckg = page.locator('[data-testid="stop-card"][data-city="CKG"]');
-  await ckg.getByRole("button", { name: /^Activities \(\d+ in Chongqing\)$/ }).click();
-  const drawer = page.getByRole("dialog", { name: "Activities in Chongqing" });
+  const csx = page.locator('[data-testid="stop-card"][data-city="CSX"]');
+  await csx.getByRole("button", { name: /^Activities \(\d+ in Changsha\)$/ }).click();
+  const drawer = page.getByRole("dialog", { name: "Activities in Changsha" });
   // The checkbox is controlled by the optimistic update, which lands a tick after
   // the click, so click and then wait for it rather than using check().
-  const hotpot = drawer.getByRole("checkbox", { name: "Plan Chongqing hotpot for this stop" });
-  await hotpot.click();
-  await expect(hotpot).toBeChecked();
+  const tofu = drawer.getByRole("checkbox", { name: "Plan Stinky tofu on Pozi Street for this stop" });
+  await tofu.click();
+  await expect(tofu).toBeChecked();
   await page.keyboard.press("Escape");
-  await expect(ckg).toContainText("Chongqing hotpot");
+  await expect(csx).toContainText("Stinky tofu on Pozi Street");
   await page.reload();
-  await expect(page.locator('[data-testid="stop-card"][data-city="CKG"]')).toContainText("Chongqing hotpot");
+  await expect(page.locator('[data-testid="stop-card"][data-city="CSX"]')).toContainText("Stinky tofu on Pozi Street");
 });
 
 test("route editor fits a phone screen @phone", async ({ page }) => {
@@ -103,7 +104,7 @@ test("the Home map opens with the flight from home, then travels each leg by its
   await expect(intro).toHaveAttribute("data-from", "Toronto");
   await expect(intro).toContainText("TORONTO");
   await expect(intro.getByTestId("night-map-home-vehicle")).toHaveAttribute("data-kind", "plane");
-  await expect(map).toHaveAccessibleName(/from Toronto, Tokyo/);
+  await expect(map).toHaveAccessibleName(/from Toronto, Seoul/);
   // The route: a plane on the flights, a train on the rail legs, each shown only on its own legs.
   const kinds = ((await map.getByTestId("night-map-vehicles").getAttribute("data-kinds")) ?? "").split(" ");
   expect(kinds).toContain("plane");
@@ -180,7 +181,7 @@ test("To book lists what is still to book on the route, and Booked what is booke
   await expect(page.getByTestId("to-book")).toBeVisible();
   await expect(page.getByTestId("to-book").locator('a[data-provider="booking"]').first()).toHaveAttribute("href", /booking\.com\/searchresults/);
   // Agoda and Trip.com are offered too, for cities whose number on those sites is known.
-  await expect(page.getByTestId("to-book").locator('a[data-provider="agoda"]').first()).toHaveAttribute("href", /agoda\.com\/search\?city=\d+&checkIn=\d{4}-\d{2}-\d{2}&los=\d+&rooms=3&adults=6&currency=CAD/);
+  await expect(page.getByTestId("to-book").locator('a[data-provider="agoda"]').first()).toHaveAttribute("href", /agoda\.com\/search\?city=\d+&checkIn=\d{4}-\d{2}-\d{2}&los=\d+&rooms=2&adults=4&currency=CAD/);
   await expect(page.getByTestId("to-book").locator('a[data-provider="tripcom-hotels"]').first()).toHaveAttribute("href", /trip\.com\/hotels\/list\?city=\d+&cityName=/);
   await page.getByLabel("Route").selectOption("route-with-shanghai");
   await expect(page).toHaveURL(/route=route-with-shanghai/);
@@ -192,27 +193,27 @@ test("Inbox turns a pasted link into an activity idea", async ({ page }) => {
   await page.getByRole("link", { name: "Inbox", exact: true }).click();
   await expect(page).toHaveURL(/\/trips\/asia-2027\/inbox/);
   // The box's label follows what this server can read (links only here, bookings too with the AI reader on).
-  await page.getByLabel(/^Paste a (confirmation or a )?link$/).fill("Night view from Shibuya Sky in Tokyo\nhttps://www.youtube.com/watch?v=e2e123");
+  await page.getByLabel(/^Paste a (confirmation or a )?link$/).fill("Night view from N Seoul Tower in Seoul\nhttps://www.youtube.com/watch?v=e2e123");
   await page.getByRole("button", { name: "Read it" }).click();
-  const item = page.getByTestId("inbox-item").filter({ hasText: "Night view from Shibuya Sky in Tokyo" });
+  const item = page.getByTestId("inbox-item").filter({ hasText: "Night view from N Seoul Tower in Seoul" });
   await expect(item).toHaveAttribute("data-status", "applied");
-  await expect(item).toContainText("Tokyo (stop 1)");
+  await expect(item).toContainText("Seoul (stop 1)");
 });
 
 test("pin an activity by hand and see its map links", async ({ page }) => {
   await page.goto("/trips/asia-2027/library");
-  await page.getByRole("combobox", { name: "Filter by city" }).selectOption("CKG");
+  await page.getByRole("combobox", { name: "Filter by city" }).selectOption("CSX");
   const item = page.getByTestId("activity-item").first();
   await expect(item.getByTestId("place-links").locator('[data-kind="google-maps"]')).toBeVisible();
   // Pinning sits in the activity's "More" menu with Edit and Delete.
   await item.getByRole("button", { name: /^More for / }).click();
   await item.getByRole("menuitem", { name: /on the map$/ }).click();
   const editor = item.getByTestId("place-editor");
-  await editor.getByRole("textbox", { name: /Pin location/ }).fill("29.5536, 106.5418");
+  await editor.getByRole("textbox", { name: /Pin location/ }).fill("28.1953, 112.9672");
   await editor.getByRole("button", { name: "Set pin" }).click();
   await expect(editor.getByTestId("place-status")).toHaveText("Pinned by hand");
   // China stops also open in Apple Maps and, once pinned, Amap.
-  await expect(item.getByTestId("place-links").locator('[data-kind="amap"]')).toHaveAttribute("href", /position=106\.5418%2C29\.5536/);
+  await expect(item.getByTestId("place-links").locator('[data-kind="amap"]')).toHaveAttribute("href", /position=112\.9672%2C28\.1953/);
   await expect(item.getByTestId("place-links").locator('[data-kind="apple-maps"]')).toBeVisible();
 });
 
@@ -222,13 +223,13 @@ test("itinerary lists the route day by day and puts an activity on a day", async
   await expect(days.first()).toBeVisible();
   expect(await days.count()).toBeGreaterThan(35);
   await expect(days.first()).toHaveAttribute("data-kind", "travel");
-  // Chongqing hotpot was planned earlier in this run without a day.
-  const tray = page.getByTestId("unscheduled").filter({ hasText: "Chongqing" });
-  const hotpot = tray.getByTestId("itinerary-item").filter({ hasText: "Chongqing hotpot" });
-  await hotpot.getByRole("combobox", { name: "Day for Chongqing hotpot" }).selectOption({ index: 1 });
-  const ckgDay = page.locator('[data-testid="itinerary-day"]').filter({ has: page.getByTestId("itinerary-item").filter({ hasText: "Chongqing hotpot" }) });
-  await expect(ckgDay).toContainText("Chongqing");
-  await expect(page.getByTestId("unscheduled").filter({ hasText: "Chongqing hotpot" })).toHaveCount(0);
+  // Stinky tofu on Pozi Street was planned in Changsha earlier in this run without a day.
+  const tray = page.getByTestId("unscheduled").filter({ hasText: "Changsha" });
+  const tofu = tray.getByTestId("itinerary-item").filter({ hasText: "Stinky tofu on Pozi Street" });
+  await tofu.getByRole("combobox", { name: "Day for Stinky tofu on Pozi Street" }).selectOption({ index: 1 });
+  const csxDay = page.locator('[data-testid="itinerary-day"]').filter({ has: page.getByTestId("itinerary-item").filter({ hasText: "Stinky tofu on Pozi Street" }) });
+  await expect(csxDay).toContainText("Changsha");
+  await expect(page.getByTestId("unscheduled").filter({ hasText: "Stinky tofu on Pozi Street" })).toHaveCount(0);
 });
 
 test("Map tab lists pinned places and shows the assistant's focus", async ({ page }) => {
@@ -237,9 +238,9 @@ test("Map tab lists pinned places and shows the assistant's focus", async ({ pag
   const list = page.getByTestId("map-list");
   await expect(list).toBeVisible();
   await expect(list.locator('[data-type="stop"]').first()).toBeVisible();
-  // The Chongqing activity pinned by hand earlier in this run is the only one there with a pin of its own; the
-  // rest show near the city centre, marked approximate, so nothing is left off the map.
-  const pinned = list.locator('[data-testid="map-list-item"][data-type="activity"][data-city="CKG"]:not([data-approximate])').first();
+  // The Changsha activity pinned by hand earlier in this run is the only one there with a pin of its own; the rest
+  // show near the city centre, marked approximate, so nothing is left off the map.
+  const pinned = list.locator('[data-testid="map-list-item"][data-type="activity"][data-city="CSX"]:not([data-approximate])').first();
   await expect(pinned).toBeVisible();
   await expect(list.locator('[data-testid="map-list-item"][data-city="CKG"][data-approximate="true"]').first()).toBeAttached();
   await expect(page.getByTestId("map-approximate")).toContainText("shown near the city centre");

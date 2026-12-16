@@ -9,7 +9,8 @@ import { z } from "zod";
 export const INBOX_KINDS = ["leg", "stay", "activity", "expense", "unknown"] as const;
 export type InboxKind = (typeof INBOX_KINDS)[number];
 
-export const INBOX_STATUSES = ["applied", "pending", "dismissed", "failed"] as const;
+/** undone: it was added, then taken off the trip again from the inbox. */
+export const INBOX_STATUSES = ["applied", "pending", "dismissed", "failed", "undone"] as const;
 export type InboxStatus = (typeof INBOX_STATUSES)[number];
 
 /** "seed": the places from a trip started from a link or a screenshot (feature 5). */
@@ -62,6 +63,8 @@ export interface LegSuggestion {
   /** Only shown to editors and the owner. */
   bookingRef: string | null;
   seat: string | null;
+  /** The leg it became, once added (not when the stop already had it). */
+  legId?: string | null;
 }
 
 export interface StaySuggestion {
@@ -79,6 +82,10 @@ export interface StaySuggestion {
   bookingRef: string | null;
   /** Filled in by the place lookup. */
   place?: FoundPlace | null;
+  /** The hotel it was put on the stop as, once added (not when the stop already had it). */
+  hotelId?: string | null;
+  /** What the stop had for that hotel before (null: nothing), so undoing puts it back. */
+  previousStatus?: "shortlist" | "chosen" | "booked" | null;
 }
 
 export interface ActivitySuggestion {
@@ -94,6 +101,8 @@ export interface ActivitySuggestion {
   place?: FoundPlace | null;
   /** The activity it became, once added. */
   activityId?: string | null;
+  /** True when adding it made a new idea; false when it filled in one the city already had (which undo leaves). */
+  createdIdea?: boolean;
 }
 
 /** A receipt or bill someone paid for the group: it becomes a shared expense, paid by the sender and split between everyone. */
@@ -139,6 +148,16 @@ export interface InboxItem {
   lookup: InboxLookupState;
 }
 
+/** Whether an applied item can be taken off the trip again: it is still on, and adding it wrote something of its own. */
+export function canUndoInbox(item: Pick<InboxItem, "status" | "suggestion">): boolean {
+  const s = item.suggestion;
+  if (item.status !== "applied" || !s) return false;
+  if (s.kind === "leg") return Boolean(s.legId);
+  if (s.kind === "stay") return Boolean(s.hotelId);
+  if (s.kind === "activity") return Boolean(s.activityId && s.createdIdea);
+  return Boolean(s.expenseId);
+}
+
 export interface InboxResult {
   items: InboxItem[];
   /** The trip's email address, when inbound email is set up on this deployment. */
@@ -162,3 +181,34 @@ export const acceptBody = z.object({
   cityCode: z.string().trim().toUpperCase().regex(/^[A-Z]{3}$/).nullish(),
 });
 export type AcceptBody = z.infer<typeof acceptBody>;
+
+/**
+ * An email to someone's own address (username@…) that Gadaboo couldn't match to one of their trips. It waits in
+ * their inbox, already read, until they pick the trip; then its items are added there.
+ */
+export interface HeldMessage {
+  id: string;
+  receivedAt: string;
+  from: string | null;
+  fromName: string | null;
+  subject: string | null;
+  /** One line per thing found in it, e.g. "Flight AC7 Vancouver → Tokyo, May 2". */
+  summaries: string[];
+  /** waiting: for the person to pick a trip; assigned: added to `tripId`; dismissed: thrown away. */
+  status: "waiting" | "assigned" | "dismissed";
+  tripId: string | null;
+  /** Why it is waiting, e.g. "It could be Japan 2027 or Korea 2027." */
+  note: string | null;
+}
+
+/** The person's own inbox: their address and the mail waiting for a trip. */
+export interface UserInboxResult {
+  username: string | null;
+  address: string | null;
+  messages: HeldMessage[];
+  /** The trips they can add to (editor or owner), soonest first, for the picker. */
+  trips: { id: string; name: string; startDate: string; endDate: string | null }[];
+}
+
+export const assignHeldBody = z.object({ tripId: z.string().min(1).max(64) });
+export type AssignHeldBody = z.infer<typeof assignHeldBody>;

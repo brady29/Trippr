@@ -121,3 +121,8 @@ CREATE INDEX FOR (n:Booking) ON (n.tripId);
 // Instagram bot: (:InstagramUser)-[:FEEDS]->(:Trip), -[:LINKED_BY]->(:User); message ids seen, kept for two days.
 GRAPH.CONSTRAINT CREATE UNIQUE NODE InstagramUser PROPERTIES 1 igsid;
 GRAPH.CONSTRAINT CREATE UNIQUE NODE InstagramMessage PROPERTIES 1 mid;
+
+// Email addresses: a username is the first half of someone's address (username@trips.…), so no two users share one.
+// Mail to it that Gadaboo couldn't match to a trip waits as a HeldMessage: (:User)-[:HOLDS]->(:HeldMessage).
+GRAPH.CONSTRAINT CREATE UNIQUE NODE User PROPERTIES 1 username;
+GRAPH.CONSTRAINT CREATE UNIQUE NODE HeldMessage PROPERTIES 1 id;

@@ -50,7 +50,7 @@ Sources read: [Viator affiliate programme](https://partnerresources.viator.com/t
 
 - `BookingProvider` in `apps/api/src/services/booking/provider.ts`: `offers` (an activity or a stop's hotel, the dates, the group size), `createCheckout` (a hosted or embedded checkout address, and whether it can be framed) and `verifyWebhook` (the signature check hook, which also reads the event).
 - `none` (the default) and `demo` (made-up offers, and a checkout page the API serves with Confirm and Cancel and no card fields; Confirm sends a signed webhook to the API itself). `demo` is refused in production.
-- `GET /activities/:id/offers`, `GET /stops/:id/stays/:hotelId/offers`, `POST /bookings/checkout`, `GET /trips/:id/booking-records` and `POST /webhooks/booking/:provider`. See [operations](operations.md), section 16.
+- `GET /activities/:id/offers`, `GET /stops/:id/stays/:hotelId/offers`, `POST /bookings/checkout`, `GET /trips/:id/booking-records` and `POST /webhooks/booking/:provider`. See [operations](operations.md), section 18.
 - The web's Book button and sheet in the activity drawer and on a stop's hotels, with the provider's checkout in a frame (or a new tab), and the line "You pay \<provider\> on their page, not Gadaboo. Gadaboo never sees your card."
 
 ## Needs a person

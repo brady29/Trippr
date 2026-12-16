@@ -54,23 +54,23 @@ afterAll(async () => {
 describe("member actions: versions", () => {
   it("refuses a write pinned to an old version once another member has edited, and writes nothing", async () => {
     const before = await route();
-    const tokyo = before.stops.find((s) => s.city.code === "TYO")!;
+    const seoul = before.stops.find((s) => s.city.code === "SEL")!;
     // Another member edits by hand.
-    expect((await editor.api.patch(`/stops/${tokyo.id}`, { notes: "Edited by hand", version: before.route.version })).status).toBe(200);
+    expect((await editor.api.patch(`/stops/${seoul.id}`, { notes: "Edited by hand", version: before.route.version })).status).toBe(200);
 
     const stale = { version: before.route.version };
-    const nights = await refusal(asOwner.setNights(tokyo.id, tokyo.nights + 2, stale));
+    const nights = await refusal(asOwner.setNights(seoul.id, seoul.nights + 2, stale));
     expect(nights).toBeInstanceOf(MemberActionError);
     expect(nights).toMatchObject({ kind: "conflict", status: 409 });
     expect((await refusal(asOwner.addStop(MAIN, { cityCode: "OSA", nights: 2 }, stale)))?.kind).toBe("conflict");
     const hotelsBefore = (await owner.api.get(`/trips/${TRIP}/hotels`)).body.length;
-    const stay = await refusal(asOwner.setStay(tokyo.id, { name: "Never Added Hotel", areaName: "Never Added Area" }, { status: "chosen" }, stale));
+    const stay = await refusal(asOwner.setStay(seoul.id, { name: "Never Added Hotel", areaName: "Never Added Area" }, { status: "chosen" }, stale));
     expect(stay?.kind).toBe("conflict");
 
     const after = await route();
     expect(after.route.version).toBe(before.route.version + 1);
     expect(after.stops).toHaveLength(before.stops.length);
-    expect(after.stops.find((s) => s.id === tokyo.id)!.nights).toBe(tokyo.nights);
+    expect(after.stops.find((s) => s.id === seoul.id)!.nights).toBe(seoul.nights);
     expect((await owner.api.get(`/trips/${TRIP}/hotels`)).body.length).toBe(hotelsBefore);
   });
 

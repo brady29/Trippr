@@ -75,6 +75,7 @@ import type { Fx } from "./services/fx/service";
 import { createGuards, type Guards } from "./services/guards";
 import type { Ideas } from "./services/ideas/service";
 import type { InboxReader } from "./services/inbox/reader";
+import type { PersonalInbox } from "./services/inbox/personal";
 import type { Inbox } from "./services/inbox/service";
 import type { Media } from "./services/media/service";
 import type { MemberActions } from "./services/members";
@@ -135,6 +136,8 @@ export interface AppContext {
   cameraModel: CameraModel | null;
   /** Orders "Write it up" drafts (feature 10); null lists them as planned. */
   guideOrderer: GuideOrderer | null;
+  /** Each person's own address (username@INBOX_USER_DOMAIN): matches their mail to a trip, or holds it for them to pick. */
+  personalInbox: PersonalInbox;
   /** The Model the link lookup asks (Gemini with Search and Maps grounding); null when INBOX_LOOKUP is off or there is no Model. */
   lookupModel: Model | null;
   /** Finds and sets activity pins. */
