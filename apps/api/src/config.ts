@@ -219,6 +219,19 @@ const envSchema = z.object({
   HOTEL_PRICES_PROVIDER: z.preprocess((v) => (v === "" ? undefined : v), z.enum(["none"]).default("none")),
 
   /**
+   * Booking inside Gadaboo (spec feature 3, step 2; docs/booking-partners-spike.md). "none" (the default): no Book
+   * button, booking links go to the sites as before. "demo": a fake provider with made-up offers and a local checkout
+   * page that takes no payment, for tests and local demos (refused in production). A real provider slots in behind
+   * services/booking/provider.ts and adds its name here.
+   */
+  BOOKING_PROVIDER: z.preprocess((v) => (v === "" ? undefined : v), z.enum(["none", "demo"]).default("none")),
+  /**
+   * The secret that signs the booking provider's webhook calls (POST /webhooks/booking/:provider); a secret. For the
+   * demo provider it is optional: unset, one is derived from APP_JWT_SECRET.
+   */
+  BOOKING_WEBHOOK_SECRET: optional(z.string().min(16)),
+
+  /**
    * Requests per minute from one address to the API as a whole (429 above it); 0 turns the limits off.
    * Defaults to 600, or off when NODE_ENV=test.
    */
@@ -387,6 +400,9 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   }
   if (config.NODE_ENV === "production" && config.SEARCH_EMBEDDER === "fake") {
     throw new Error("SEARCH_EMBEDDER=fake must not be used in production");
+  }
+  if (config.NODE_ENV === "production" && config.BOOKING_PROVIDER === "demo") {
+    throw new Error("BOOKING_PROVIDER=demo must not be used in production: its bookings are made up");
   }
   if (Boolean(config.VAPID_PUBLIC_KEY) !== Boolean(config.VAPID_PRIVATE_KEY)) {
     throw new Error("VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY go together: set both, or neither");

@@ -4,6 +4,7 @@ import type { AppContext } from "../app";
 import { DEMO_USER_ID } from "../demo";
 import { AppError, badRequest, forbidden, notFound } from "../errors";
 import { newId, nowIso } from "../ids";
+import { providerInfo, resolveBookingProvider } from "../services/booking/provider";
 import { guestsOpen } from "../services/guests/access";
 import { claimGuest } from "../services/guests/service";
 import { verifyTurnstile } from "../services/guests/turnstile";
@@ -17,6 +18,7 @@ const slug = (s: string) =>
 
 export function authRoutes(app: FastifyInstance, ctx: AppContext, options: { turnstileFetch?: typeof fetch } = {}) {
   const { config, repos, auth } = ctx;
+  const bookingProvider = providerInfo(resolveBookingProvider(config));
 
   /** Tells the web app which sign-in options this deployment offers. */
   app.get("/auth/config", async () => ({
@@ -27,6 +29,8 @@ export function authRoutes(app: FastifyInstance, ctx: AppContext, options: { tur
     affiliates: Boolean(config.AFFILIATES_JSON && Object.keys(config.AFFILIATES_JSON).length),
     guests: guestsOpen(config),
     turnstileSiteKey: config.TURNSTILE_SITE_KEY ?? null,
+    /** The booking provider (feature 3, step 2), or null: then there is no Book button and the booking links stay. */
+    booking: bookingProvider,
   }));
 
   /** Local development and CI only: sign in with just a name. */

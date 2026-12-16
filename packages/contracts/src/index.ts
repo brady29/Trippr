@@ -29,3 +29,4 @@ export * from "./nearby";
 export * from "./taste";
 export * from "./guests";
 export * from "./chat";
+export * from "./checkout";

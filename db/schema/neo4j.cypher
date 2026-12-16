@@ -108,3 +108,7 @@ CREATE INDEX share_route IF NOT EXISTS FOR (n:Share) ON (n.routeId);
 CREATE CONSTRAINT message_id IF NOT EXISTS FOR (n:Message) REQUIRE n.id IS UNIQUE;
 CREATE INDEX message_trip IF NOT EXISTS FOR (n:Message) ON (n.tripId);
 CREATE INDEX message_created IF NOT EXISTS FOR (n:Message) ON (n.createdAt);
+
+// Bookings through the booking provider (spec feature 3, step 2): (:User)-[:BOOKED]->(:Booking)-[:FOR]->(:Trip).
+CREATE CONSTRAINT booking_id IF NOT EXISTS FOR (n:Booking) REQUIRE n.id IS UNIQUE;
+CREATE INDEX booking_trip IF NOT EXISTS FOR (n:Booking) ON (n.tripId);

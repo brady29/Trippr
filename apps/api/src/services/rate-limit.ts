@@ -53,6 +53,12 @@ export function publicRules(strictPerMinute: number): RateRule[] {
     // Shared trip pages are drawn on the web server, so every visitor comes from its few addresses: limited per page.
     { name: "share", perMinute: strictPerMinute * 6, keyBy: "path", matches: (m, r) => m === "GET" && (r === "/shares/:slug" || r === "/shares/popular") },
     { name: "share-copy", perMinute: strictPerMinute, matches: (m, r) => m === "POST" && r === "/shares/:slug/copy" },
-    { name: "webhook", perMinute: strictPerMinute * 6, matches: (m, r) => m === "POST" && (r.startsWith("/inbound/") || r.startsWith("/telegram/")) },
+    {
+      name: "webhook",
+      perMinute: strictPerMinute * 6,
+      matches: (m, r) => m === "POST" && (r.startsWith("/inbound/") || r.startsWith("/telegram/") || r.startsWith("/webhooks/")),
+    },
+    // The demo booking provider's checkout page (BOOKING_PROVIDER=demo), which anyone with the link can open.
+    { name: "booking-demo", perMinute: strictPerMinute * 3, matches: (_m, r) => r.startsWith("/booking-demo/") },
   ];
 }
