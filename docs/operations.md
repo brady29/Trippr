@@ -1,4 +1,4 @@
-# Operations: backups, restore, the restore drill and daily reminders
+# Operations: backups, restore, the restore drill, daily reminders, uploads and the AI budget
 
 Production keeps everything the group has done (routes, votes, comments,
 bookings, expenses, inbox items) in one FalkorDB graph on a small VM. This page
@@ -264,3 +264,65 @@ places a day. Each place is searched once a month at most, so a trip's cards fit
    variables → Actions → Variables) and deploy again. The deploy maps it to `YOUTUBE_API_KEY`.
 
 Locally, put `YOUTUBE_API_KEY=...` in `.env`.
+
+## 7. Uploads
+
+The web can send photos and PDFs to the API as `multipart/form-data`, only on the routes that take them (today:
+`POST /trips/:id/inbox/upload`, up to 3 files of 10 MB, 15 MB together). Everything else keeps the 64 KB JSON
+limit. The API checks each file's first bytes against its declared type, refuses PDFs over 20 pages, and passes
+inbox files to Gemini as inline data without keeping them. The browser makes photos smaller first (2048 px, JPEG).
+
+Files Gadaboo keeps (chat photos, later) go to a private bucket and are read through `GET /files/:id`, which checks
+trip membership and answers with a signed URL that works for 5 minutes. Metadata (location, camera) is stripped
+with sharp before a photo is stored.
+
+1. Create the bucket, private, in the API's region, with uniform access:
+
+   ```bash
+   gcloud storage buckets create gs://PROJECT-trippr-uploads --location=REGION --uniform-bucket-level-access --public-access-prevention
+   ```
+
+2. Let the API's service account write and read it, and sign URLs as itself (v4 signing on Cloud Run uses the IAM
+   signBlob call):
+
+   ```bash
+   gcloud storage buckets add-iam-policy-binding gs://PROJECT-trippr-uploads --member serviceAccount:RUNTIME_SA --role roles/storage.objectAdmin
+   gcloud iam service-accounts add-iam-policy-binding RUNTIME_SA --member serviceAccount:RUNTIME_SA --role roles/iam.serviceAccountTokenCreator
+   ```
+
+3. Set `UPLOADS_BUCKET=PROJECT-trippr-uploads` (the name, without `gs://`) and deploy.
+
+4. Deleted trips: files live under `trips/<tripId>/`. Removing a deleted trip's folder after 30 days is not
+   automatic yet; a lifecycle rule can only age out files, not tell which trips are gone.
+
+Without `UPLOADS_BUCKET`, files go to `UPLOADS_DIR` (the system temp folder by default) and `GET /files/:id`
+links to the API's own `/files/:id/raw`, signed with `APP_JWT_SECRET`. In production there is no local folder
+unless `UPLOADS_DIR` is set, so kept files are off.
+
+## 8. AI budget
+
+Every Gemini call (the agent, trip setup, the inbox reader and place lookup) goes through
+`services/ai-budget.ts`. Each feature takes one call from the caller's daily allowance before it runs, and every
+model request is counted for spend.
+
+| Who | Default per UTC day | Settings |
+|---|---|---|
+| Member | 60 agent turns, 6 setups, 40 inbox or seed reads, 40 camera reads | `AI_MEMBER_AGENT_TURNS` (or the old `ASSISTANT_DAILY_LIMIT`), `AI_MEMBER_SETUPS`, `AI_MEMBER_READS`, `AI_MEMBER_CAMERA` |
+| Guest | 15 agent turns, 2 setups, 5 reads, 10 camera reads | `AI_GUEST_*` |
+| Each address | 3 new guest accounts | `AI_GUESTS_PER_IP` |
+| Everyone | `AI_DAILY_BUDGET_USD` (15) | Past 80%, guests are paused. Past 100%, only members can use AI |
+
+- **What people see.** Over an allowance the API answers 429 with `code: "ai_limit"` (details: kind, limit,
+  seconds until midnight UTC) and a `retry-after` header. A paused guest or outside sender gets `code: "ai_busy"`.
+  An email or Telegram message that can't be read for this reason becomes an inbox item saying so; the webhook
+  still answers 200. A trip set up with the rules planner and a pasted link read without Gemini cost nothing.
+- **Spend.** Each Gemini request writes one log line, `"ai call"`, with `jsonPayload.ai`: `model`, `kind`,
+  `userId`, `guest`, `inputTokens`, `outputTokens`, `cachedTokens` and `costUsd`. To chart it, make a
+  log-based distribution metric on `jsonPayload.ai.costUsd` with the filter `jsonPayload.msg="ai call"`. At 80% the
+  API logs a warning and at 100% an error, once a day per instance; an alert on the error is enough.
+- **Prices.** Estimates only, from `AI_PRICES_JSON` (US dollars per million tokens; thinking counts as output).
+  Google Search grounding is charged per request and isn't in the estimate. Check the prices against the Vertex AI
+  price list when a model changes.
+- **Counters.** In Redis when `AI_USAGE_STORE=redis` (the default with `LIVE_BUS=redis`), as hashes that expire
+  after three days. Otherwise in the graph as `(:Usage {key, day, calls, inputTokens, outputTokens, costMicros})`,
+  pruned after a week. If the counters can't be reached, AI keeps working and a warning is logged.
