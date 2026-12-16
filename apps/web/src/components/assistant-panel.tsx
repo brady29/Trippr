@@ -2,23 +2,28 @@
 
 import {
   ASSISTANT_MAX_MESSAGE,
+  ASSISTANT_PLACEHOLDER,
   ASSISTANT_SUGGESTIONS,
   assistantFocusIds,
   hasRefs,
   type ApiError as ApiErrorBody,
+  type AssistantChangeCard,
   type AssistantEvent,
   type AssistantDiff,
+  type AssistantSettings,
   type AssistantProposal,
   type AssistantProposalResult,
   type AssistantProposalStatus,
   type AssistantRefLabel,
   type AssistantThread,
   type AssistantTurn,
+  type ChangeSetUndoResult,
 } from "@gadaboo/contracts";
 import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { diffKind, EXPANDED_KEY, keysAfter, mapHref, nodeId, targetLink, threadKey, withProposal } from "@/lib/assistant";
+import { diffKind, EXPANDED_KEY, keysAfter, keysAfterChange, mapHref, nodeId, targetLink, threadKey, withChangeUndone, withProposal } from "@/lib/assistant";
+import { routeHref } from "@/lib/routes";
 import { api, API_URL, ApiError, authHeaders } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { CollapseIcon, ExpandIcon, XIcon } from "./icons";
@@ -27,9 +32,11 @@ import { Button, ErrorNote, Spinner } from "./ui";
 /**
  * The Gadaboo agent: a sidebar (or, expanded, the whole screen) where members
  * ask about the trip. Gemini reads the plan with read-only tools, searches the
- * web and Google Flights, and suggests changes that show the plan before and
- * after and change nothing until an editor applies them. Loaded on demand from
- * the Gadaboo agent button, so none of this is in the main bundle.
+ * web and Google Flights, and changes the plan for editors: small changes
+ * straight away, each with an Undo, bigger ones as cards that show the plan
+ * before and after and change nothing until the editor approves them.
+ * Loaded on demand from the Gadaboo agent button, so none of this is in the
+ * main bundle.
  */
 
 
@@ -307,26 +314,115 @@ function ProposalCard({ proposal, tripId, onNavigate, split }: { proposal: Assis
   );
 }
 
+/** A change the agent made: what changed, the before and after on request, and Undo. Editors and owners only. */
+function ChangeCard({ change, tripId, actorName, onNavigate, split }: { change: AssistantChangeCard; tripId: string; actorName: string; onNavigate: () => void; split: boolean }) {
+  const qc = useQueryClient();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<unknown>(null);
+  const [showDiff, setShowDiff] = useState(false);
+  const undone = change.status === "undone";
+
+  const undo = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      const res = await api<ChangeSetUndoResult>(`/changesets/${encodeURIComponent(change.changeSetId)}/undo`, { method: "POST" });
+      qc.setQueryData<AssistantThread>(threadKey(tripId), (old) => withChangeUndone(old, change.changeSetId, res.changeSet.undoneAt ?? new Date().toISOString()));
+      for (const queryKey of keysAfterChange(tripId)) void qc.invalidateQueries({ queryKey });
+    } catch (e) {
+      setError(e);
+      void qc.invalidateQueries({ queryKey: threadKey(tripId) });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <li className="rounded-xl border border-ok/40 bg-ok/5 px-3 py-2.5" data-testid="assistant-change" data-status={change.status}>
+      <div className="flex items-start gap-2">
+        <div className="min-w-0 flex-1">
+          <div className={`font-medium leading-snug ${undone ? "text-ink-faint line-through" : ""}`}>{change.summary}</div>
+          <div className="mt-0.5 text-xs text-ink-soft">Changed by Gadaboo for {actorName}</div>
+        </div>
+        <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide ${undone ? "bg-board-3 text-ink-faint" : "bg-ok/15 text-ok"}`}>
+          {undone ? "Undone" : "Changed"}
+        </span>
+      </div>
+      {change.lines.length > 1 ? (
+        <ul className="mt-1 list-disc pl-4 text-xs text-ink-soft">
+          {change.lines.map((l, i) => (
+            <li key={i}>{l}</li>
+          ))}
+        </ul>
+      ) : null}
+      {change.diffs.length ? (
+        showDiff ? (
+          <>
+            {change.diffs.map((d, i) => (
+              <DiffView key={i} diff={d} split={split} />
+            ))}
+            <button onClick={() => setShowDiff(false)} className="mt-1 text-xs text-ink-faint underline-offset-2 hover:underline">
+              Hide before and after
+            </button>
+          </>
+        ) : (
+          <button onClick={() => setShowDiff(true)} className="mt-1 text-xs text-ink-faint underline-offset-2 hover:underline">
+            Show before and after
+          </button>
+        )
+      ) : null}
+      {change.note ? <p className="mt-1 text-xs text-ink-soft">{change.note}</p> : null}
+      <div className="mt-2 flex items-center gap-3">
+        {!undone ? (
+          <Button size="sm" variant="ghost" onClick={() => void undo()} disabled={busy} data-testid="assistant-undo">
+            {busy ? "Undoing…" : "Undo"}
+          </Button>
+        ) : null}
+        {change.routeId ? (
+          <Link href={routeHref(tripId, change.routeId)} onClick={onNavigate} className="text-xs font-medium text-sky underline-offset-2 hover:underline">
+            Open the route
+          </Link>
+        ) : null}
+      </div>
+      {error ? (
+        <div className="mt-1.5">
+          <ErrorNote error={error} />
+        </div>
+      ) : null}
+    </li>
+  );
+}
+
 function Answer({
   turn,
   tripId,
   onNavigate,
   canPropose = false,
   split = false,
+  actorName = "you",
 }: {
   turn: AssistantTurn;
   tripId: string;
   onNavigate: () => void;
   canPropose?: boolean;
   split?: boolean;
+  actorName?: string;
 }) {
   const labels = turn.labels ?? [];
   const proposals = canPropose ? (turn.proposals ?? []) : [];
+  const changes = canPropose ? (turn.changes ?? []) : [];
   return (
     <div className="rounded-2xl rounded-tl-sm border border-line bg-card px-3.5 py-3 text-sm" data-testid="assistant-answer">
       <ToolLines tools={turn.tools ?? []} />
       {turn.text ? <div className="whitespace-pre-wrap leading-relaxed">{turn.text}</div> : null}
       {turn.error ? <p className="mt-1 text-xs text-err">{turn.error}</p> : null}
+      {changes.length ? (
+        <ul className="mt-2.5 space-y-2" aria-label="Changes made">
+          {changes.map((c) => (
+            <ChangeCard key={c.changeSetId} change={c} tripId={tripId} actorName={actorName} onNavigate={onNavigate} split={split} />
+          ))}
+        </ul>
+      ) : null}
       {proposals.length ? (
         <ul className="mt-2.5 space-y-2" aria-label="Suggested changes">
           {proposals.map((p) => (
@@ -375,6 +471,34 @@ function Answer({
   );
 }
 
+/** "Ask me first": every change comes back as a card to approve. The member's own setting. */
+function AskFirstToggle({ tripId, askFirst }: { tripId: string; askFirst: boolean }) {
+  const qc = useQueryClient();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<unknown>(null);
+  const toggle = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      const res = await api<AssistantSettings>(`/trips/${tripId}/assistant/settings`, { method: "PUT", body: { askFirst: !askFirst } });
+      qc.setQueryData<AssistantThread>(threadKey(tripId), (old) => (old ? { ...old, askFirst: res.askFirst, directChanges: res.directChanges } : old));
+    } catch (e) {
+      setError(e);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="mt-1.5">
+      <label className="inline-flex min-h-[2.75rem] cursor-pointer items-center gap-2 text-xs text-amber-soft/80">
+        <input type="checkbox" checked={askFirst} onChange={() => void toggle()} disabled={busy} className="h-4 w-4" data-testid="assistant-ask-first" />
+        Ask me first before every change
+      </label>
+      {error ? <ErrorNote error={error} /> : null}
+    </div>
+  );
+}
+
 function Question({ text }: { text: string }) {
   return (
     <div className="ml-auto max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-tr-sm bg-board px-3.5 py-2.5 text-sm text-amber-soft">{text}</div>
@@ -387,12 +511,14 @@ function Conversation({
   onNavigate,
   canPropose = false,
   split = false,
+  actorName,
 }: {
   turns: AssistantTurn[];
   tripId: string;
   onNavigate: () => void;
   canPropose?: boolean;
   split?: boolean;
+  actorName?: string;
 }) {
   return (
     <>
@@ -400,7 +526,7 @@ function Conversation({
         t.role === "user" ? (
           <Question key={i} text={t.text} />
         ) : (
-          <Answer key={i} turn={t} tripId={tripId} onNavigate={onNavigate} canPropose={canPropose} split={split} />
+          <Answer key={i} turn={t} tripId={tripId} onNavigate={onNavigate} canPropose={canPropose} split={split} actorName={actorName} />
         ),
       )}
     </>
@@ -429,7 +555,9 @@ function useWide() {
 }
 
 export default function AssistantPanel({ tripId, onClose }: { tripId: string; onClose: () => void }) {
-  const ready = useAuth().status === "signedIn";
+  const auth = useAuth();
+  const ready = auth.status === "signedIn";
+  const myName = auth.me?.name ?? "you";
   const qc = useQueryClient();
   const thread = useQuery({
     queryKey: threadKey(tripId),
@@ -496,6 +624,8 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
           if (event.type === "text") setPending((p) => (p ? { ...p, text: p.text + event.text } : p));
           else if (event.type === "tool") setPending((p) => (p ? { ...p, tools: [...p.tools, event.label] } : p));
           else if (event.type === "done") {
+            // Live updates skip your own changes: refresh what the agent changed.
+            if (event.turn.changes?.length) for (const queryKey of keysAfterChange(tripId)) if (queryKey[0] !== "assistant") void qc.invalidateQueries({ queryKey });
             qc.setQueryData<AssistantThread>(threadKey(tripId), (old) =>
               old
                 ? { ...old, usedToday: event.usedToday, turns: [...old.turns, { role: "user", text: question, at: event.turn.at }, event.turn] }
@@ -580,9 +710,12 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
           <p className="mt-1.5 text-xs text-amber-soft/70">
             I answer from your trip plan, and search the web and Google Flights when the plan doesn&apos;t say.{" "}
             {data?.canPropose
-              ? "I can suggest changes with a before and after view, but I change nothing until you approve."
+              ? data.directChanges
+                ? "Tell me what to change and I'll do it, with an Undo. I ask first before bigger changes."
+                : "I suggest changes with a before and after view, and change nothing until you approve."
               : "I can read the plan but not change it."}
           </p>
+          {data?.canPropose ? <AskFirstToggle tripId={tripId} askFirst={Boolean(data.askFirst)} /> : null}
         </div>
 
         <div className="flex-1 overflow-y-auto overscroll-contain p-4" aria-live="polite">
@@ -625,7 +758,7 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
                   </div>
                 </div>
               ) : null}
-              <Conversation turns={turns} tripId={tripId} onNavigate={onClose} canPropose={Boolean(data?.canPropose)} split={split} />
+              <Conversation turns={turns} tripId={tripId} onNavigate={onClose} canPropose={Boolean(data?.canPropose)} split={split} actorName={myName} />
               {pending ? (
                 <>
                   <Question text={pending.question} />
@@ -671,7 +804,7 @@ export default function AssistantPanel({ tripId, onClose }: { tripId: string; on
                 }}
                 rows={2}
                 maxLength={ASSISTANT_MAX_MESSAGE}
-                placeholder={data?.canPropose ? "Ask me, or tell me what to change…" : "Ask me about your trip…"}
+                placeholder={data?.canPropose ? ASSISTANT_PLACEHOLDER : "Ask me about your trip…"}
                 disabled={Boolean(pending) || left === 0}
                 className="min-h-[2.75rem] flex-1 resize-none rounded-lg border border-line bg-paper px-3 py-2 text-base sm:text-sm"
               />

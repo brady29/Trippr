@@ -1,6 +1,6 @@
 "use client";
 
-import type { TripDetail, TripListItem } from "@gadaboo/contracts";
+import type { ChangeSetLive, TripDetail, TripListItem } from "@gadaboo/contracts";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -14,9 +14,23 @@ export interface Present {
   name: string;
 }
 
-type Change = ({ kind: "route"; routeId: string } | { kind: "trip" } | { kind: "activities" } | { kind: "members" } | { kind: "inbox" } | { kind: "expenses" } | { kind: "todos" } | { kind: "deleted" }) & {
+type Change = (
+  | { kind: "route"; routeId: string }
+  | { kind: "trip" }
+  | { kind: "activities" }
+  | { kind: "members" }
+  | { kind: "inbox" }
+  | { kind: "expenses" }
+  | { kind: "todos" }
+  | { kind: "deleted" }
+  | ChangeSetLive
+) & {
   by: string;
 };
+
+/** The window event a change made or undone by someone else (through Gadaboo) arrives as; the route page shows it. */
+export const CHANGESET_EVENT = "gadaboo:changeset";
+export type ChangeSetEvent = CustomEvent<ChangeSetLive & { tripId: string; by: string }>;
 
 /** Stop listening after this long without any interaction, so idle tabs don't keep the API busy. */
 const IDLE_MS = 15 * 60_000;
@@ -77,6 +91,8 @@ export function useTripLive(tripId: string | undefined): { present: Present[]; c
     const onChange = (change: Change) => {
       // An owner deleted the trip (perhaps you, in another tab).
       if (change.kind === "deleted") return leaveTrip(change.by);
+      // History changes for everyone, you included (an undo in another tab).
+      if (change.kind === "changeset") void qc.invalidateQueries({ queryKey: ["changesets", tripId] });
       if (change.by === myId) return;
       switch (change.kind) {
         case "route":
@@ -99,6 +115,9 @@ export function useTripLive(tripId: string | undefined): { present: Present[]; c
           break;
         case "todos":
           void qc.invalidateQueries({ queryKey: ["todos", tripId] });
+          break;
+        case "changeset":
+          window.dispatchEvent(new CustomEvent(CHANGESET_EVENT, { detail: { ...change, tripId } }));
           break;
         case "activities":
           void qc.invalidateQueries({ queryKey: ["library"] });

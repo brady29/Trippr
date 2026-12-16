@@ -50,6 +50,7 @@ import { RouteSkeleton } from "@/components/offline";
 import { BetterOrder, MapOrLine } from "@/components/route-views";
 import { BookedPrompt, NextToBook, useBookedPrompt } from "@/components/next-to-book";
 import { BudgetFlow } from "@/components/budget-flow";
+import { ChangeHistory, ChangeNotices } from "@/components/change-history";
 import { BudgetPanel, roughCad } from "@/components/budget-panel";
 import { ChecksPanel } from "@/components/checks-panel";
 import { FlightNotices } from "@/components/flight-prices";
@@ -250,6 +251,8 @@ function Editor({ view }: { view: RouteView }) {
   );
   const [trade, setTrade] = useState<{ stopId: string; delta: number; plan: NightsPlan } | null>(null);
   const [guard, setGuard] = useState<Guard | null>(null);
+  // The History sheet: what Gadaboo changed on this trip, with Undo.
+  const [history, setHistory] = useState(false);
   const [dragHint, setDragHint] = useState<string | null>(null);
   // Undo stack of this session's own edits: each entry knows how to put the route back.
   const [stack, setStack] = useState<{ message: string; inverse: RouteEdit }[]>([]);
@@ -474,6 +477,9 @@ function Editor({ view }: { view: RouteView }) {
               <Link href={`/trips/${view.trip.id}/graph?scope=route&route=${routeId}`} className={BOARD_LINK}>
                 View as graph
               </Link>
+              <button type="button" className={BOARD_LINK} onClick={() => setHistory(true)} data-testid="open-history">
+                History
+              </button>
               <ActionMenu label="Export" text="Export" onBoard actions={exports} />
             </span>
             <span className="sm:hidden">
@@ -485,6 +491,7 @@ function Editor({ view }: { view: RouteView }) {
                   { label: "Day by day", onSelect: () => router.push(`/trips/${view.trip.id}/itinerary?route=${routeId}`) },
                   { label: "Compare with another route", onSelect: () => router.push(`/trips/${view.trip.id}/compare?a=${routeId}`) },
                   { label: "View as a graph", onSelect: () => router.push(`/trips/${view.trip.id}/graph?scope=route&route=${routeId}`) },
+                  { label: "History of changes by Gadaboo", onSelect: () => setHistory(true) },
                   ...exports.map((e) => ({ ...e, label: `Export ${e.label.charAt(0).toLowerCase()}${e.label.slice(1)}` })),
                 ]}
               />
@@ -713,6 +720,8 @@ function Editor({ view }: { view: RouteView }) {
         />
       ) : null}
       {guard ? <GuardDialog guard={guard} onCancel={() => setGuard(null)} /> : null}
+      {history ? <ChangeHistory tripId={view.trip.id} onClose={() => setHistory(false)} /> : null}
+      <ChangeNotices tripId={view.trip.id} canUndo={canEdit} onSee={() => setHistory(true)} />
       {drawer ? (
         <ActivityDrawer
           routeId={routeId}
