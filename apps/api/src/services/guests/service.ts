@@ -1,5 +1,6 @@
 import { GUEST_LIFETIME_DAYS, hasRole, type ClaimResult } from "@gadaboo/contracts";
 import type { Repositories } from "../../repositories";
+import type { FileStore } from "../uploads";
 import { movePersonInLedger } from "../../routes/expenses";
 
 type Log = { info(obj: unknown, msg?: string): void; warn(obj: unknown, msg?: string): void };
@@ -43,7 +44,12 @@ export async function claimGuest(repos: Repositories, guestId: string, userId: s
  * Deletes guests not seen for GUEST_LIFETIME_DAYS, with the trips only they are on (a trip someone else is on stays,
  * without them). Run by the daily reminders job. Returns how many guests were deleted.
  */
-export async function deleteStaleGuests(repos: Repositories, now: Date, log: Log, options: { dryRun?: boolean } = {}): Promise<number> {
+export async function deleteStaleGuests(
+  repos: Repositories,
+  now: Date,
+  log: Log,
+  options: { dryRun?: boolean; files?: Pick<FileStore, "removeTrip"> | null } = {},
+): Promise<number> {
   const before = new Date(now.getTime() - GUEST_LIFETIME_DAYS * 86_400_000).toISOString();
   let deleted = 0;
   for (const guestId of await repos.guests.stale(before)) {
@@ -54,8 +60,10 @@ export async function deleteStaleGuests(repos: Repositories, now: Date, log: Log
         continue;
       }
       for (const trip of trips) {
-        if (trip.others === 0) await repos.trips.remove(trip.id);
-        else await repos.trips.removeMember(trip.id, guestId);
+        if (trip.others === 0) {
+          await repos.trips.remove(trip.id);
+          await options.files?.removeTrip(trip.id).catch((err: unknown) => log.warn({ tripId: trip.id, err: String(err) }, "couldn't remove a deleted guest trip's files"));
+        } else await repos.trips.removeMember(trip.id, guestId);
       }
       await repos.guests.remove(guestId);
       deleted++;

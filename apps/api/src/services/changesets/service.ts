@@ -21,6 +21,9 @@ import { bookedLosses, httpFor, inverseOf, legsLosingPrivate, opsFor, StaleChang
 /** A request against this API as one member, returning the body or throwing the API's error as an AppError. */
 export type Call = <T = unknown>(method: HttpMethod, url: string, payload?: object) => Promise<T>;
 
+/** How long an undo's claim holds before another undo may take it over (one that crashed part way). */
+const UNDO_CLAIM_MS = 2 * 60_000;
+
 /** One step of a run: a change (its operations worked out when it runs) or an operation as stored. */
 export type Step = { change: AssistantChange } | { op: Op };
 
@@ -399,10 +402,18 @@ export function createChangeSets(ctx: ChangeSetsContext) {
       if (booked.length) {
         throw new AppError(409, "version_conflict", `Undo would remove ${listNames(booked)}, which ${booked.length === 1 ? "is" : "are"} booked now. Change it by hand.`);
       }
+      // Claim it first: a change with no route has no version to stop a second undo running it again at the same time.
+      const claimedAt = Date.now();
+      if (!(await repos.changeSets.claimUndo(id, new Date(claimedAt).toISOString(), new Date(claimedAt - UNDO_CLAIM_MS).toISOString()))) {
+        throw new AppError(409, "version_conflict", "That change was already undone.");
+      }
       let run: RunResult;
       try {
         run = await execute(call, { by: user.id, tripId: cs.tripId, routeId: cs.versionAfter != null ? cs.routeId : null, expectVersion: cs.versionAfter != null ? expect : null, steps: inverse.map((op) => ({ op })) });
       } catch (e) {
+        // Nothing changed: let go, so it can be tried again. Part of it ran: keep the claim, so a retry right away
+        // doesn't run that part twice (another undo can take it over once the claim is stale).
+        if (!(e instanceof RunFailed) || e.rolledBack || e.ranBefore === 0) await repos.changeSets.releaseUndo(id).catch(() => undefined);
         if (!(e instanceof RunFailed)) throw e;
         if (e.reason.status === 409 && e.ranBefore === 0) throw new AppError(409, "version_conflict", UNDO_CONFLICT_MESSAGE);
         const status = e.reason.status >= 500 ? 500 : 409;

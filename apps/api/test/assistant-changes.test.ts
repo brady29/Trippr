@@ -209,6 +209,16 @@ describe("the agent changes the plan", () => {
     expect((again.body as any).error.message).toBe("That change was already undone.");
   });
 
+  it("runs an undo once when two people press Undo at the same moment", async () => {
+    const before = await route();
+    const tokyo = stopIn(before, "TYO");
+    const { result } = await change(editor.api, [{ kind: "set_nights", stopId: tokyo.id, nights: tokyo.nights + 1 }]);
+    expect(result.applied).toBe(true);
+    const both = await Promise.all([undo(editor.api, result.changeSetId), undo(owner.api, result.changeSetId)]);
+    expect(both.map((r) => r.status).sort()).toEqual([200, 409]);
+    expect(stopIn(await route(), "TYO").nights).toBe(tokyo.nights);
+  });
+
   it("won't undo a change once the route changed after it", async () => {
     const before = await route();
     const tokyo = stopIn(before, "TYO");

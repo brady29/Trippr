@@ -734,7 +734,9 @@ answers 404, and the booking links from section 11 stay as they are.
   nothing. A confirmation marks the booking confirmed with its reference, makes a stay the stop's booked hotel for
   the booking's dates (a route write at the current version), sends the member a `booking_confirmed` notice (push and
   email by default; changeable on the Notifications page) and publishes a live change. The same event twice is
-  ignored. A webhook for a booking Gadaboo doesn't know gets a 200, so the provider stops sending it. It shares the
+  ignored. If the provider later cancels a confirmed booking, the record turns cancelled and the member who booked
+  gets a notice of the same kind (a stay stays marked booked for the group to change). A webhook for a booking Gadaboo
+  doesn't know gets a 200, so the provider stops sending it. It shares the
   webhook rate limit (6x `RATE_LIMIT_PUBLIC_PER_MINUTE` per address).
 - `GET /trips/:id/booking-records` lists the trip's bookings. The reference is shown to editors and to whoever booked;
   viewers and the demo see "Booked" only. A pending booking shows only to whoever started it.

@@ -112,6 +112,17 @@ export function changeSetsRepository(db: GraphClient) {
     },
 
     /** False when it was already undone (by someone else, a moment ago). */
+    /** Claims the change set for one undo; false when it is undone already or another undo is running it. */
+    async claimUndo(id: string, now: string, staleBefore: string): Promise<boolean> {
+      const rows = await db.query(q("changesets/claim-undo"), { id, now, staleBefore });
+      return rows.length > 0;
+    },
+
+    /** Lets go of a claim when the undo didn't happen. */
+    async releaseUndo(id: string): Promise<void> {
+      await db.query(q("changesets/release-undo"), { id });
+    },
+
     async markUndone(id: string, userId: string, now: string, version: number | null): Promise<boolean> {
       const rows = await db.query(q("changesets/undone"), { id, userId, now, version });
       return rows.length > 0;

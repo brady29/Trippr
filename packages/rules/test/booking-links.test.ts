@@ -191,6 +191,13 @@ describe("affiliate parameters", () => {
     // A parameter of the same name is replaced, not doubled; a fragment stays last.
     expect(withAffiliate("klook", "https://www.klook.com/x?aid=old&q=1#top", { klook: { aid: "new" } })).toBe("https://www.klook.com/x?q=1&aid=new#top");
   });
+
+  it("keeps odd query strings whole instead of failing", () => {
+    // A malformed escape in a name is kept as written, not thrown on.
+    expect(withAffiliate("klook", "https://www.klook.com/x?%E0=1&q=2", { klook: { aid: "7" } })).toBe("https://www.klook.com/x?%E0=1&q=2&aid=7");
+    // A second "?" inside the query stays part of it.
+    expect(withAffiliate("klook", "https://www.klook.com/x?q=a?b&r=1", { klook: { aid: "7" } })).toBe("https://www.klook.com/x?q=a?b&r=1&aid=7");
+  });
 });
 
 describe("/go/ link ids", () => {

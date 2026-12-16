@@ -12,7 +12,7 @@ import {
 import { demoCheckoutPage, demoDonePage } from "../src/services/booking/demo-page";
 import { noBookingProvider } from "../src/services/booking/none";
 import { bookingWebhookSecret, providerInfo, resolveBookingProvider, type BookingTarget } from "../src/services/booking/provider";
-import { bookingRecordView, bookingUrl, confirmedNotice } from "../src/services/booking/service";
+import { bookingRecordView, bookingUrl, cancelledNotice, confirmedNotice } from "../src/services/booking/service";
 import type { StoredBooking } from "../src/repositories/booking-records";
 import { publicRules } from "../src/services/rate-limit";
 
@@ -211,6 +211,13 @@ describe("booking records and notices", () => {
     expect(notice.body).not.toContain("—");
     expect(notice.url).toBe("/trips/trip-1/routes/route-1#stop-stop-1");
     expect(bookingUrl({ tripId: "trip-1", routeId: null, stopId: null })).toBe("/trips/trip-1");
+  });
+
+  it("tells the member when a confirmed booking is cancelled", () => {
+    const notice = cancelledNotice(stored, "Demo Tours");
+    expect(notice).toMatchObject({ kind: "booking_confirmed", title: "Cancelled: Terracotta Army", dedupeKey: "booking_cancelled:bk_1" });
+    expect(notice.body).toContain("Demo Tours cancelled");
+    expect(notice.body).not.toContain("—");
   });
 
   it("sends a booking confirmation by push and email unless the member changes it", () => {

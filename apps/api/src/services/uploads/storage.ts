@@ -36,11 +36,14 @@ export interface FileStore {
   /** The bytes, for /files/:id/raw (local folder only); null when the signature is wrong or expired. */
   readSigned(id: string, exp: string, sig: string): Promise<{ file: StoredUpload; bytes: Buffer } | null>;
   remove(id: string): Promise<void>;
+  /** Removes the bytes of every file kept for a trip (its folder in the bucket or the local folder). */
+  removeTrip(tripId: string): Promise<void>;
 }
 
 /** The slice of @google-cloud/storage this module uses. */
 export interface GcsUploadsClient {
   bucket(name: string): {
+    deleteFiles(options: { prefix: string; force: boolean }): Promise<unknown>;
     file(path: string): {
       save(data: Buffer, options: { contentType: string; resumable: boolean; metadata?: Record<string, unknown> }): Promise<unknown>;
       getSignedUrl(options: { version: "v4"; action: "read"; expires: number }): Promise<[string]>;
@@ -117,6 +120,11 @@ export function createFileStore({ db, secret, bucket, dir, now = Date.now }: Fil
       if (bucket) await bucket.client.bucket(bucket.name).file(file.path).delete({ ignoreNotFound: true });
       else await rm(local(file.path), { force: true });
       await repo.remove(id);
+    },
+    async removeTrip(tripId) {
+      const folder = `trips/${encodeURIComponent(tripId)}`;
+      if (bucket) await bucket.client.bucket(bucket.name).deleteFiles({ prefix: `${folder}/`, force: true });
+      else await rm(local(folder), { recursive: true, force: true });
     },
   };
 }

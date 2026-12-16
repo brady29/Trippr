@@ -10,8 +10,8 @@
 //  2. its library (ideas and their comments, areas and the catalogue hotels in them, its own hotels, expenses,
 //     to-dos). Anything another trip also holds (a catalogue place loaded into both) stays for that trip;
 //  3. what points at it (inbox items, invites, linked chats and Instagram accounts, members' calendar feeds,
-//     assistant threads, suggestion and reminder records, trip chat messages), then the trip itself with its
-//     memberships.
+//     assistant threads, suggestion and reminder records, trip chat messages and the records of its kept files), then
+//     the trip itself with its memberships. The files' bytes are removed after this, by the file store (DELETE /trips/:id).
 // Each WITH keeps the lists so far and collects one new one under its own name (Neo4j won't mix a collect with the
 // variables it groups by), and the lists are only joined once nothing more is collected.
 MATCH (t:Trip {id: $tripId})
@@ -67,7 +67,9 @@ OPTIONAL MATCH (rs:ReminderSent {tripId: $tripId})
 WITH t, routes, own, stops, legsIn, legsHome, comments, hotels, inbox, invites, chats, igs, feeds, threads, shown, collect(DISTINCT rs) AS sent
 OPTIONAL MATCH (msg:Message {tripId: $tripId})
 WITH t, routes, own, stops, legsIn, legsHome, comments, hotels, inbox, invites, chats, igs, feeds, threads, shown, sent, collect(DISTINCT msg) AS messages
-WITH t, routes, own, stops, legsIn + legsHome AS legs, comments, hotels, inbox + invites + chats + igs + feeds + threads + shown + sent + messages AS gone
+OPTIONAL MATCH (up:Upload {tripId: $tripId})
+WITH t, routes, own, stops, legsIn, legsHome, comments, hotels, inbox, invites, chats, igs, feeds, threads, shown, sent, messages, collect(DISTINCT up) AS uploads
+WITH t, routes, own, stops, legsIn + legsHome AS legs, comments, hotels, inbox + invites + chats + igs + feeds + threads + shown + sent + messages + uploads AS gone
 FOREACH (n IN legs | DETACH DELETE n)
 FOREACH (n IN stops | DETACH DELETE n)
 FOREACH (n IN routes | DETACH DELETE n)
