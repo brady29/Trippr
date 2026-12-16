@@ -7,6 +7,9 @@ import { useAuth } from "./auth";
 
 /** Trip chat (feature 7): query keys, the unread badge, and how live messages go into the cache. */
 
+/** Trips whose chat is on screen now, so new messages there aren't counted as unread. */
+export const CHAT_OPEN = new Set<string>();
+
 export const chatKey = (tripId: string) => ["chat", tripId] as const;
 export const chatUnreadKey = (tripId: string) => ["chat-unread", tripId] as const;
 

@@ -125,14 +125,14 @@ describe("trip chat", () => {
     const edited = await viewer.api.patch<ChatMessage>(`/messages/${mine.id}`, { text: "Hot pot is perfect" });
     expect(edited.body).toMatchObject({ text: "Hot pot is perfect", editedAt: expect.any(String) });
 
-    expect((await editor.api.delete(`/messages/${mine.id}`)).status).toBe(403);
-    const gone = await owner.api.delete<ChatMessage>(`/messages/${mine.id}`);
+    expect((await editor.api.del(`/messages/${mine.id}`)).status).toBe(403);
+    const gone = await owner.api.del<ChatMessage>(`/messages/${mine.id}`);
     expect(gone.body).toMatchObject({ text: "", deletedAt: expect.any(String) });
     expect((await page()).messages.find((m) => m.id === mine.id)).toMatchObject({ deletedAt: expect.any(String), text: "" });
     expect((await viewer.api.patch(`/messages/${mine.id}`, { text: "again" })).status).toBe(400);
 
     const editors = (await post(editor, "Mine to delete")).body;
-    expect((await editor.api.delete(`/messages/${editors.id}`)).status).toBe(200);
+    expect((await editor.api.del(`/messages/${editors.id}`)).status).toBe(200);
   });
 
   it("keeps #references that are in the trip and drops the rest", async () => {
@@ -173,8 +173,8 @@ describe("trip chat", () => {
   it("takes up to 4 photos with a message", async () => {
     const { payload, headers } = form([
       { name: "text", value: "Look at this" },
-      { name: "photo", filename: "a.jpg", type: "image/jpeg", data: jpeg() },
-      { name: "photo", filename: "b.jpg", type: "image/jpeg", data: jpeg() },
+      { name: "photo", filename: "a.jpg", type: "image/jpeg", data: await jpeg() },
+      { name: "photo", filename: "b.jpg", type: "image/jpeg", data: await jpeg() },
     ]);
     const res = await h.app.inject({ method: "POST", url: chatUrl, payload, headers: { ...headers, authorization: `Bearer ${owner.token}` } });
     expect(res.statusCode).toBe(201);
