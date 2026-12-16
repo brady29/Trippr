@@ -1,9 +1,14 @@
+import type { PushKind } from "@gadaboo/contracts";
 import type { GraphClient } from "../db/graph";
 import { nowIso } from "../ids";
 import { cypher } from "./queries";
 
-/** One browser's push subscription (the keys come from PushSubscription.toJSON()). */
+/**
+ * One browser's push subscription (the keys come from PushSubscription.toJSON()), or the native app's device token
+ * (kind fcm or apns, endpoint "<kind>:<token>", no keys).
+ */
 export interface StoredPushSubscription {
+  kind: PushKind;
   endpoint: string;
   p256dh: string;
   auth: string;
@@ -27,12 +32,18 @@ export function notifyRepository(db: GraphClient) {
     async setSettings(userId: string, json: string): Promise<void> {
       await db.query(q("notify/settings-set"), { userId, json });
     },
-    async pushAdd(userId: string, sub: { endpoint: string; p256dh: string; auth: string }): Promise<void> {
-      await db.query(q("notify/push-add"), { userId, ...sub, now: nowIso() });
+    async pushAdd(userId: string, sub: { endpoint: string; p256dh: string; auth: string; kind?: PushKind }): Promise<void> {
+      await db.query(q("notify/push-add"), { userId, ...sub, kind: sub.kind ?? "web", now: nowIso() });
     },
     async pushList(userId: string): Promise<StoredPushSubscription[]> {
       const rows = await db.query<StoredPushSubscription>(q("notify/push-list"), { userId }, read);
-      return rows.map((r) => ({ endpoint: String(r.endpoint), p256dh: String(r.p256dh), auth: String(r.auth), createdAt: String(r.createdAt) }));
+      return rows.map((r) => ({
+        kind: r.kind === "fcm" || r.kind === "apns" ? r.kind : "web",
+        endpoint: String(r.endpoint),
+        p256dh: String(r.p256dh ?? ""),
+        auth: String(r.auth ?? ""),
+        createdAt: String(r.createdAt),
+      }));
     },
     async pushRemove(userId: string, endpoint: string): Promise<void> {
       await db.query(q("notify/push-remove"), { userId, endpoint });

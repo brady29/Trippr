@@ -1,8 +1,9 @@
 import {
   changeNotificationSettings,
+  nativeEndpoint,
   NOTICE_KIND_CHANNELS,
   notificationSettingsBody,
-  pushSubscriptionBody,
+  pushRegisterBody,
   pushUnsubscribeBody,
   type NotificationsView,
   type PushPublicKey,
@@ -57,12 +58,20 @@ export function notifyRoutes(app: FastifyInstance, ctx: AppContext) {
     return view(user.id);
   });
 
-  /** Turn notifications on in this browser (the subscription the browser gave after the member allowed it). */
+  /**
+   * Turn notifications on in this browser (the subscription the browser gave after the member allowed it), or in the
+   * native app (its device token, {kind: "fcm" | "apns", token}). Native tokens are kept even before the server can
+   * send to them, so the app doesn't have to ask again once it can.
+   */
   app.post("/me/push-subscriptions", async (req): Promise<NotificationsView> => {
     const user = ctx.user(req);
-    if (!notices.available.push) throw pushOff();
-    const body = ctx.parse(pushSubscriptionBody, req.body);
-    await repos.notify.pushAdd(user.id, { endpoint: body.endpoint, p256dh: body.keys.p256dh, auth: body.keys.auth });
+    const body = ctx.parse(pushRegisterBody, req.body);
+    if ("token" in body) {
+      await repos.notify.pushAdd(user.id, { endpoint: nativeEndpoint(body.kind, body.token), p256dh: "", auth: "", kind: body.kind });
+    } else {
+      if (!notices.publicKey) throw pushOff();
+      await repos.notify.pushAdd(user.id, { endpoint: body.endpoint, p256dh: body.keys.p256dh, auth: body.keys.auth, kind: "web" });
+    }
     const devices = await repos.notify.pushList(user.id);
     for (const old of devices.slice(MAX_DEVICES)) await repos.notify.pushRemove(user.id, old.endpoint);
     return view(user.id);
@@ -72,7 +81,7 @@ export function notifyRoutes(app: FastifyInstance, ctx: AppContext) {
   app.delete("/me/push-subscriptions", async (req): Promise<NotificationsView> => {
     const user = ctx.user(req);
     const body = ctx.parse(pushUnsubscribeBody, req.body);
-    await repos.notify.pushRemove(user.id, body.endpoint);
+    await repos.notify.pushRemove(user.id, "token" in body ? nativeEndpoint(body.kind, body.token) : body.endpoint);
     return view(user.id);
   });
 
