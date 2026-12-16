@@ -17,6 +17,7 @@ import { mapStops } from "@/lib/geo/stops";
 import { NightMap } from "@/components/night-map";
 import { NewTripWizard } from "@/components/new-trip";
 import { FirstTripWelcome } from "@/components/first-trip";
+import { UsernamePrompt } from "@/components/username";
 import { tripTile } from "@/lib/routes";
 
 const today = () => new Date().toLocaleDateString("en-CA");
@@ -250,6 +251,7 @@ function Trips() {
           </div>
         ) : null}
         {firstVisit ? <FirstTripWelcome name={me?.name} returning={returning} /> : null}
+        {!firstVisit ? <UsernamePrompt /> : null}
         {empty && !firstVisit ? (
           <div className="rounded-2xl border border-dashed border-line bg-card px-5 py-8 text-center">
             <p className="font-semibold">No trips yet</p>

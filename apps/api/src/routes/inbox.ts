@@ -1,5 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
-import { acceptBody, pasteBody, type InboxItem, type InboxResult } from "@gadaboo/contracts";
+import { acceptBody, assignHeldBody, pasteBody, type InboxItem, type InboxResult, type UserInboxResult } from "@gadaboo/contracts";
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";
@@ -16,6 +16,10 @@ const postmarkInbound = z
     FromFull: z.object({ Email: z.string().optional(), Name: z.string().optional() }).partial().optional(),
     To: z.string().optional(),
     ToFull: z.array(z.object({ Email: z.string().optional(), MailboxHash: z.string().optional() }).partial()).optional(),
+    CcFull: z.array(z.object({ Email: z.string().optional() }).partial()).optional(),
+    BccFull: z.array(z.object({ Email: z.string().optional() }).partial()).optional(),
+    /** The address the mail was delivered to (the envelope recipient), which may be in none of To, Cc or Bcc. */
+    OriginalRecipient: z.string().optional(),
     MailboxHash: z.string().optional(),
     Subject: z.string().optional(),
     TextBody: z.string().optional(),
@@ -141,24 +145,49 @@ export function inboxRoutes(app: FastifyInstance, ctx: AppContext) {
     return redact(updated, !user.isDemo);
   });
 
+  /** Takes an item the inbox added off the trip again. Editors only. */
+  app.post("/inbox/:id/undo", async (req): Promise<InboxItem> => {
+    const { user, item } = await itemFor(req);
+    return redact(await ctx.inbox.undo(item.id, { id: user.id, name: user.name ?? null }), !user.isDemo);
+  });
+
+  // --- the person's own address -------------------------------------------------
+
+  async function me(req: FastifyRequest) {
+    const user = ctx.user(req);
+    return { ...(await repos.users.upsert({ id: user.id })), isDemo: user.isDemo };
+  }
+
+  /** Mail sent to your own address that is waiting for you to pick its trip. */
+  app.get("/me/inbox", async (req): Promise<UserInboxResult> => ctx.personalInbox.list(await me(req)));
+
+  app.post("/me/inbox/:id/assign", async (req, reply): Promise<InboxItem[]> => {
+    const user = await me(req);
+    const { id } = ctx.parse(idParams, req.params);
+    const { tripId } = ctx.parse(assignHeldBody, req.body);
+    await guards.trip(ctx.user(req), tripId, "editor");
+    const items = await ctx.personalInbox.assign(user, id, tripId);
+    reply.status(201);
+    return items;
+  });
+
+  app.post("/me/inbox/:id/dismiss", async (req, reply) => {
+    const { id } = ctx.parse(idParams, req.params);
+    await ctx.personalInbox.dismiss(await me(req), id);
+    reply.status(204);
+  });
+
   /**
-   * Postmark's inbound webhook. The trip is found from the secret after the
-   * "+" in the address it was sent to; anything else is accepted and dropped
-   * so the address can't be probed.
+   * Postmark's inbound webhook. Mail to someone's own address (username@INBOX_USER_DOMAIN) goes to the personal
+   * inbox. Otherwise the trip is found from the secret after the "+" in the trip address it was sent to. Anything else
+   * is accepted and dropped so addresses can't be probed.
    */
   app.post("/inbound/postmark", { bodyLimit: 25 * 1024 * 1024 }, async (req, reply) => {
     const secret = config.INBOX_WEBHOOK_SECRET;
     if (!secret) throw notFound("Inbound email");
     if (!secretMatches(req, secret)) throw forbidden("Bad webhook secret");
     const mail = postmarkInbound.parse(req.body ?? {});
-    const token = mail.MailboxHash || mail.ToFull?.find((t) => t.MailboxHash)?.MailboxHash || "";
-    const tripId = token ? await repos.inbox.tripByToken(token) : null;
-    if (!tripId) {
-      req.log.info("inbound email for an unknown trip address");
-      return reply.status(200).send({ ok: true });
-    }
     const fromEmail = mail.FromFull?.Email ?? mail.From ?? null;
-    const member = fromEmail ? await repos.inbox.memberByEmail(tripId, fromEmail) : null;
     const pdfs =
       ctx.inboxReader.name === "gemini"
         ? (mail.Attachments ?? [])
@@ -175,6 +204,32 @@ export function inboxRoutes(app: FastifyInstance, ctx: AppContext) {
             .slice(0, 3)
             .map((a) => ({ name: a.Name ?? "photo", mediaType: a.ContentType as (typeof imageTypes)[number], base64: a.Content! }))
         : [];
+
+    const recipients = [
+      mail.OriginalRecipient,
+      ...[mail.ToFull, mail.CcFull, mail.BccFull].flatMap((list) => (list ?? []).map((r) => r.Email)),
+      ...(mail.To ?? "").split(","),
+    ].filter((r): r is string => Boolean(r?.trim()));
+    const personal = await ctx.personalInbox.receive({
+      recipients,
+      from: fromEmail,
+      fromName: mail.FromFull?.Name ?? mail.FromName ?? null,
+      subject: mail.Subject ?? null,
+      text: mail.TextBody ?? "",
+      html: mail.HtmlBody ?? null,
+      pdfs,
+      images,
+      headers: mail.Headers ?? [],
+    });
+    if (personal) return { ok: true };
+
+    const token = mail.MailboxHash || mail.ToFull?.find((t) => t.MailboxHash)?.MailboxHash || "";
+    const tripId = token ? await repos.inbox.tripByToken(token) : null;
+    if (!tripId) {
+      req.log.info("inbound email for an unknown trip address");
+      return reply.status(200).send({ ok: true });
+    }
+    const member = fromEmail ? await repos.inbox.memberByEmail(tripId, fromEmail) : null;
     await ctx.inbox.receive({
       tripId,
       source: "email",

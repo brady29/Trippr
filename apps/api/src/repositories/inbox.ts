@@ -1,8 +1,9 @@
-import { INBOX_LOOKUP_STATES, type InboxItem, type InboxKind, type InboxLookupState, type InboxSource, type InboxStatus, type InboxSuggestion, type Role } from "@gadaboo/contracts";
+import { INBOX_LOOKUP_STATES, type HeldMessage, type InboxItem, type InboxKind, type InboxLookupState, type InboxSource, type InboxStatus, type InboxSuggestion, type Role } from "@gadaboo/contracts";
 import type { GraphClient } from "../db/graph";
 import { newId, nowIso } from "../ids";
 import { cypher } from "./queries";
 import { str } from "./util";
+import type { ExtractedItem } from "../services/inbox/reader";
 
 type Row = Record<string, unknown>;
 
@@ -35,6 +36,48 @@ const toItem = (r: Row): InboxItem => ({
   appliedAt: str(r.appliedAt),
   lookup: (INBOX_LOOKUP_STATES as readonly unknown[]).includes(r.lookup) ? (r.lookup as InboxLookupState) : "skipped",
 });
+
+/** A held message with what the matcher and the reader need again when it's added to a trip. */
+export interface StoredHeldMessage extends HeldMessage {
+  userId: string;
+  /** What the reader found (null: reading failed, so read it again); the text is only on `heldMessage`. */
+  items: ExtractedItem[] | null;
+  text?: string;
+  /** Whether the sender was verified as the person themselves. */
+  verified: boolean;
+  /** The traveller count prices were read with. */
+  travellers: number;
+}
+
+function parseItems(json: unknown): ExtractedItem[] | null {
+  if (typeof json !== "string" || !json) return null;
+  try {
+    const items = JSON.parse(json) as unknown;
+    return Array.isArray(items) ? (items as ExtractedItem[]) : null;
+  } catch {
+    return null;
+  }
+}
+
+const toHeld = (r: Row): StoredHeldMessage => {
+  const items = parseItems(r.itemsJson);
+  return {
+    id: String(r.id),
+    userId: String(r.userId),
+    receivedAt: String(r.receivedAt),
+    from: str(r.sender),
+    fromName: str(r.senderName),
+    subject: str(r.subject),
+    summaries: (items ?? []).map((i) => i.summary).filter(Boolean),
+    status: (["waiting", "assigned", "dismissed"] as const).find((s) => s === r.status) ?? "waiting",
+    tripId: str(r.tripId),
+    note: str(r.note),
+    items,
+    ...(typeof r.text === "string" ? { text: r.text } : {}),
+    verified: r.verified === true,
+    travellers: typeof r.travellers === "number" && r.travellers >= 1 ? r.travellers : 1,
+  };
+};
 
 export interface NewInboxItem {
   tripId: string;
@@ -126,6 +169,37 @@ export function inboxRepository(db: GraphClient) {
     }): Promise<{ hubId: string; kind: "station" | "airport" }> {
       const [row] = await db.query<{ hubId: string; kind: "station" | "airport" }>(q("inbox/hub-ensure"), hub);
       return row!;
+    },
+    async holdMessage(message: {
+      userId: string;
+      from: string | null;
+      fromName: string | null;
+      subject: string | null;
+      text: string;
+      items: ExtractedItem[] | null;
+      verified: boolean;
+      travellers: number;
+      note: string | null;
+    }): Promise<string> {
+      const id = newId("hm");
+      const { items, ...rest } = message;
+      await db.query(q("inbox/held-create"), { ...rest, id, itemsJson: items ? JSON.stringify(items) : null, receivedAt: nowIso() });
+      return id;
+    },
+    async heldMessages(userId: string, limit = 50): Promise<StoredHeldMessage[]> {
+      return (await db.query<Row>(q("inbox/held-list"), { userId, limit }, read)).map(toHeld);
+    },
+    async heldMessage(id: string): Promise<StoredHeldMessage | null> {
+      const [row] = await db.query<Row>(q("inbox/held-get"), { id }, read);
+      return row ? toHeld(row) : null;
+    },
+    async updateHeld(id: string, patch: { status: HeldMessage["status"]; tripId: string | null; note: string | null }): Promise<void> {
+      await db.query(q("inbox/held-update"), { id, ...patch });
+    },
+    /** Counts one more unverified email for `userId` today (UTC); returns today's count so far. */
+    async countInbound(userId: string, day: string): Promise<number> {
+      const [row] = await db.query<{ count: number }>(q("inbox/inbound-count"), { userId, day });
+      return Number(row?.count ?? 0);
     },
     async memberByEmail(tripId: string, email: string): Promise<{ id: string; name: string | null; role: Role | null } | null> {
       const [row] = await db.query<{ id: string; name: string | null; role: Role | null }>(q("inbox/member-by-email"), { tripId, email }, read);

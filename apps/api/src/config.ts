@@ -64,6 +64,25 @@ const envSchema = z.object({
   INBOX_EMAIL_ADDRESS: optional(z.string().email()),
   /** Shared secret the inbound email webhook must present. */
   INBOX_WEBHOOK_SECRET: optional(z.string().min(16)),
+  /**
+   * The domain of each person's own address, e.g. "trips.gadaboo.ca": someone with the username brady gets
+   * brady@trips.gadaboo.ca (and brady+japan@… for one trip). Its MX record points at the inbound email service, which
+   * posts to the same webhook. Without it nobody has an address of their own; the trip addresses still work.
+   */
+  INBOX_USER_DOMAIN: optional(
+    z
+      .string()
+      .trim()
+      .toLowerCase()
+      .regex(/^[a-z0-9-]+(\.[a-z0-9-]+)+$/, "A domain like trips.example.com"),
+  ),
+  /**
+   * Who the "Here's what I added" emails come from, e.g. "trips@gadaboo.ca" (a sender signature or verified domain in
+   * Postmark). Needs POSTMARK_SERVER_TOKEN too; without either, nothing is sent and the inbox page is the only record.
+   */
+  INBOX_REPLY_FROM: optional(z.string().email()),
+  /** At most this many emails a day from senders Gadaboo can't verify are read for one person; the rest are dropped. */
+  INBOX_UNVERIFIED_DAILY_LIMIT: z.coerce.number().int().min(0).default(20),
   /** The Telegram bot's token from @BotFather. Without it the bot is off. */
   TELEGRAM_BOT_TOKEN: optional(z.string().min(20)),
   /** Secret Telegram sends with each webhook call (X-Telegram-Bot-Api-Secret-Token). */
@@ -209,7 +228,8 @@ const envSchema = z.object({
 
   /**
    * The daily reminders job (dist/reminders.js) sends digests to each trip's linked Telegram chats (with the bot set
-   * up) and, when these are set, by email through Postmark to members who opt in. The token is a secret.
+   * up) and, when these are set, by email through Postmark to members who opt in. The token is a secret. The API uses
+   * the same token for the inbox's replies (INBOX_REPLY_FROM).
    */
   POSTMARK_SERVER_TOKEN: optional(z.string()),
   REMINDERS_FROM_EMAIL: optional(z.string().email()),

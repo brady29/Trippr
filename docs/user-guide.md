@@ -60,6 +60,8 @@ Once you're spending, **Bookings → Expenses** tracks who paid what in any curr
 
 ## 8. Book it
 
+**Your own address.** Pick a username on **My email inbox** and you get `yourname@trips.gadaboo.ca` for all your trips. Forward a confirmation from the email on your account and Gadaboo works out which trip it's for from the dates and places, adds it, and emails you what it added. **Undo** on the trip's Inbox page takes it off again. When it can't tell which trip, the email waits on **My email inbox** for you to pick; `yourname+japan@…` sends it straight to your trip called Japan.
+
 **Bookings → To book** lists what's left, riskiest first, with search links filled in with your cities, dates and group size. After booking, forward the confirmation to the Inbox, or press **Did you book it?**. Booked tickets and hotels hold their dates: changing nights around them suggests a trade that keeps every booking.
 
 ## 9. On the trip

@@ -1,6 +1,6 @@
 "use client";
 
-import { hasRole, type City, type InboxItem, type InboxResult, type InboxSuggestion, type InstagramStatus, type StopView, type TelegramStatus } from "@gadaboo/contracts";
+import { canUndoInbox, hasRole, type City, type InboxItem, type InboxResult, type InboxSuggestion, type InstagramStatus, type StopView, type TelegramStatus } from "@gadaboo/contracts";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -23,6 +23,7 @@ const STATUS: Record<InboxItem["status"], { label: string; style: string }> = {
   pending: { label: "Waiting", style: "bg-warn/15 text-warn" },
   failed: { label: "Needs a look", style: "bg-err/15 text-err" },
   dismissed: { label: "Dismissed", style: "bg-paper-2 text-ink-faint" },
+  undone: { label: "Undone", style: "bg-paper-2 text-ink-faint" },
 };
 const when = (iso: string) =>
   new Date(iso).toLocaleString("en-CA", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
@@ -150,6 +151,14 @@ function ItemCard({ item, tripId, stops, canSeePrivate, routeId }: { item: Inbox
     mutationFn: () => api<InboxItem>(`/inbox/${item.id}/dismiss`, { method: "POST" }),
     onSuccess: refresh,
   });
+  const undo = useMutation({
+    mutationFn: () => api<InboxItem>(`/inbox/${item.id}/undo`, { method: "POST" }),
+    onSuccess: (updated) => {
+      refresh();
+      toast(updated.note ?? "Taken off the trip", "ok");
+    },
+    onError: (e) => toast(e instanceof Error ? e.message : "That didn't work", "error"),
+  });
   const open = item.status === "pending" || item.status === "failed";
   const cityMap = new Map(stops.map((s) => [s.city.code, s.city]));
   const cities = [...cityMap.values()];
@@ -223,6 +232,12 @@ function ItemCard({ item, tripId, stops, canSeePrivate, routeId }: { item: Inbox
         <div className="mt-1 border-t border-line pt-3">
           <Button size="sm" variant="ghost" onClick={() => dismiss.mutate()} disabled={dismiss.isPending}>
             Discard
+          </Button>
+        </div>
+      ) : canUndoInbox(item) ? (
+        <div className="mt-1 border-t border-line pt-3">
+          <Button size="sm" variant="ghost" onClick={() => undo.mutate()} disabled={undo.isPending} data-testid="inbox-undo">
+            {undo.isPending ? "Undoing…" : "Undo"}
           </Button>
         </div>
       ) : null}
@@ -470,6 +485,7 @@ function AddressPanel({ tripId, data, isOwner }: { tripId: string; data: InboxRe
       toast("New address made. The old one no longer works.", "ok");
     },
   });
+  const { me, config } = useAuth();
   return (
     <div className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-4">
       <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-faint">Forward to the trip</div>
@@ -506,6 +522,23 @@ function AddressPanel({ tripId, data, isOwner }: { tripId: string; data: InboxRe
       ) : (
         <p className="text-sm text-ink-soft">Forwarding by email isn&apos;t available yet. Paste confirmations and links in the box here instead.</p>
       )}
+      {config?.inboxDomain && me && !me.isDemo ? (
+        <p className="text-sm text-ink-soft" data-testid="my-address-hint">
+          {me.username ? (
+            <>
+              Or use your own address, <span className="font-mono font-medium text-ink">{me.inboxAddress ?? `${me.username}@${config.inboxDomain}`}</span>, for
+              all your trips: I work out which trip each email is for.
+            </>
+          ) : (
+            <>
+              <Link href="/inbox" className="font-medium text-sky hover:underline">
+                Pick a username
+              </Link>{" "}
+              to get your own address for all your trips.
+            </>
+          )}
+        </p>
+      ) : null}
       <p className="mt-auto border-t border-line pt-2 text-xs text-ink-faint">
         {data.reader === "gemini"
           ? data.lookup

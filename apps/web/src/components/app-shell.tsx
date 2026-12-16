@@ -13,7 +13,7 @@ import { useTrip, useTrips } from "@/lib/queries";
 import { routeHref, tripContext, tripTile } from "@/lib/routes";
 import { applyTheme, readTheme, type ThemeChoice } from "@/lib/theme";
 import { BrandMark } from "./brand";
-import { CardsIcon, ChatIcon, CheckIcon, CompassIcon, DatabaseIcon, DownIcon, HomeIcon, InfoIcon, LogOutIcon, MonitorIcon, MoonIcon, PanelIcon, SuitcaseIcon, SunIcon, TicketIcon } from "./icons";
+import { CardsIcon, ChatIcon, CheckIcon, CompassIcon, DatabaseIcon, DownIcon, HomeIcon, InboxIcon, InfoIcon, LogOutIcon, MonitorIcon, MoonIcon, PanelIcon, SuitcaseIcon, SunIcon, TicketIcon } from "./icons";
 
 // The Gadaboo agent panel (and its streaming code) loads only when someone opens it.
 const AssistantPanel = dynamic(() => import("./assistant-panel"), { ssr: false });
@@ -505,6 +505,9 @@ function AccountMenu({ open }: { open: boolean }) {
             ))}
           </div>
           <div className="my-1 h-px bg-board-3" />
+          <Link href="/inbox" role="menuitem" onClick={close} className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 hover:bg-board-3 hover:text-amber">
+            <InboxIcon className="h-4 w-4" /> My email inbox
+          </Link>
           <Link href="/guide" role="menuitem" onClick={close} className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 hover:bg-board-3 hover:text-amber">
             <InfoIcon className="h-4 w-4" /> Quick guide
           </Link>
@@ -580,6 +583,7 @@ function Sidebar({
       ) : (
         <nav aria-label="Gadaboo" className="grid gap-0.5">
           <NavItem href="/" icon={SuitcaseIcon} label="My trips" active={path === "/"} open={open} />
+          <NavItem href="/inbox" icon={InboxIcon} label="My email inbox" active={path.startsWith("/inbox")} open={open} />
           <NavItem href="/guide" icon={InfoIcon} label="Quick guide" active={path.startsWith("/guide")} open={open} />
           <NavItem href="/data" icon={DatabaseIcon} label="Data sources" active={path.startsWith("/data")} open={open} />
         </nav>

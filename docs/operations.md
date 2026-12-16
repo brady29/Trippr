@@ -264,3 +264,49 @@ places a day. Each place is searched once a month at most, so a trip's cards fit
    variables → Actions → Variables) and deploy again. The deploy maps it to `YOUTUBE_API_KEY`.
 
 Locally, put `YOUTUBE_API_KEY=...` in `.env`.
+
+## 7. Email: your own mailbox and everyone's Gadaboo address
+
+gadaboo.ca has two kinds of mail, on two names, because a domain's mail can go to only one provider:
+
+| Address | Goes to | For |
+|---|---|---|
+| `you@gadaboo.ca`, `hello@gadaboo.ca` | Google Workspace | The team's own mail |
+| `username@trips.gadaboo.ca` | Postmark inbound, then the API | Each user's address for forwarding bookings |
+
+**Google Workspace** (the root domain). Sign up with gadaboo.ca, create the mailboxes, then add at Spaceship:
+
+| Host | Type | Value |
+|---|---|---|
+| `@` | MX | `smtp.google.com`, priority 1 |
+| `@` | TXT | `v=spf1 include:_spf.google.com ~all` |
+| `google._domainkey` | TXT | the key from Admin console → Gmail → Authenticate email |
+| `_dmarc` | TXT | `v=DMARC1; p=none; rua=mailto:you@gadaboo.ca` |
+
+**Postmark** (the `trips` subdomain and the app's own mail):
+
+1. At Spaceship: `trips` MX → `inbound.postmarkapp.com`, priority 10.
+2. In the Postmark server: Settings → Inbound → set the inbound domain to `trips.gadaboo.ca`. The inbound webhook stays
+   `https://<api>/inbound/postmark?secret=<INBOX_WEBHOOK_SECRET>`.
+3. Sender Signatures → add the domain gadaboo.ca and add the DKIM TXT record and the `pm-bounces` CNAME → `pm.mtasv.net`
+   it shows, so mail from `trips@gadaboo.ca` isn't marked as spam.
+4. Put the Postmark server token in Secret Manager (or reuse the reminders one).
+
+**GitHub variables** for the deploy: `INBOX_USER_DOMAIN=trips.gadaboo.ca`, `INBOX_REPLY_FROM=trips@gadaboo.ca` and
+`POSTMARK_SECRET` (the Secret Manager secret's name). Without `INBOX_USER_DOMAIN` nobody gets an address of their own;
+the per-trip addresses keep working either way.
+
+**What happens to mail sent to `brady@trips.gadaboo.ca`:**
+
+- The username finds the user. An unknown username is dropped.
+- Gemini reads it once, then it's matched to one of their trips by its dates (give or take two days) and cities.
+  `brady+japan@…` picks the trip whose name starts with "japan". If it can't tell, it waits on `/inbox` for them to pick.
+- When it's from the email on their account and the sender checks out (SPF for an aligned envelope sender, or DKIM
+  from the From domain, read from the first `Received-SPF` / `X-Spam-Tests` / `Authentication-Results` header only),
+  it's added straight away and they get a "here's what I added" email with a link to undo it. Anything else waits on
+  the trip's inbox page for review and gets no reply.
+- At most `INBOX_UNVERIFIED_DAILY_LIMIT` (20) unverified emails a day are read for one person; the rest are dropped.
+
+After setting it up, send one real email to your own address and check it's added straight away. If it waits for
+review instead, look at the headers Postmark sent (Postmark → Inbound → the message → Raw) and check the first
+`Received-SPF` header names an `envelope-from` on the same domain as From.

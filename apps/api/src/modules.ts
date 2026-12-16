@@ -9,7 +9,9 @@ import { createFlightPrices, type FlightPricesOptions } from "./services/flights
 import { createFx } from "./services/fx/service";
 import { createIdeas } from "./services/ideas/service";
 import { basicReader, createModelReader, type InboxReader } from "./services/inbox/reader";
+import { createPersonalInbox } from "./services/inbox/personal";
 import { createInbox } from "./services/inbox/service";
+import { createPostmarkMailer, type Mailer } from "./services/reminders/mailer";
 import { createMedia } from "./services/media/service";
 import { createMemberActions } from "./services/members";
 import { createNominatim, noGeocoder, type Geocoder } from "./services/places/geocoder";
@@ -61,6 +63,8 @@ export interface ModuleOptions {
   instagramApi?: InstagramApi;
   /** Fake fetches for outside services. A fake turns its service on whatever the settings say. */
   fetches?: Partial<Record<FetchName, typeof fetch>>;
+  /** Overrides who sends the inbox's replies; null sends none. Otherwise Postmark, when its token and INBOX_REPLY_FROM are set. */
+  mailer?: Mailer | null;
 }
 
 /**
@@ -138,6 +142,13 @@ export function createModules(base: AppBase, options: ModuleOptions = {}): AppMo
   // On by default when there is a Model; INBOX_LOOKUP=off turns it off.
   const lookupModel = (config.INBOX_LOOKUP ? config.INBOX_LOOKUP === "on" : Boolean(model)) ? model : null;
   const inbox = createInbox({ ...base, places, members, inboxReader, lookupModel }, { linkPreviews: fetches.linkPreviews });
+  const mailer =
+    options.mailer !== undefined
+      ? options.mailer
+      : config.POSTMARK_SERVER_TOKEN && config.INBOX_REPLY_FROM
+        ? createPostmarkMailer({ token: config.POSTMARK_SERVER_TOKEN, from: config.INBOX_REPLY_FROM, base: config.POSTMARK_API_BASE })
+        : null;
+  const personalInbox = createPersonalInbox({ ...base, inboxReader }, inbox, mailer);
 
   const knownAreas = loadKnownAreas(config.SEED_DIR ?? fileURLToPath(new URL("../../../seed", import.meta.url)));
   const setup = createTripSetup({
@@ -172,5 +183,5 @@ export function createModules(base: AppBase, options: ModuleOptions = {}): AppMo
   // Finish any message an earlier instance stopped part way through.
   void instagram?.sweep();
 
-  return { places, members, fx, media, climate, ideas, flights, inboxReader, lookupModel, inbox, setup, search, recommend, assistant, telegram, instagram };
+  return { places, members, fx, media, climate, ideas, flights, inboxReader, lookupModel, inbox, personalInbox, setup, search, recommend, assistant, telegram, instagram };
 }

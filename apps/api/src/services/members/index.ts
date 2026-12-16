@@ -170,6 +170,13 @@ export interface MemberSession {
   patchTrip(tripId: string, patch: TripPatchDraft): Promise<TripDetail["trip"]>;
   /** A receipt paid by this Member, split equally between everyone on the ledger. */
   addSharedExpense(tripId: string, receipt: ReceiptDraft): Promise<{ expenseId: string }>;
+  /** Takes a leg off a stop (undoing what the inbox added). A leg already gone is "not_found". */
+  removeLeg(stopId: string, legId: string, at: At): Promise<UpdatedRoute>;
+  /** Takes a hotel off a stop, or puts it back at an earlier status (shortlisted, chosen). */
+  removeStay(stopId: string, hotelId: string, at: At, restore?: "shortlist" | "chosen" | null): Promise<UpdatedRoute>;
+  /** Deletes an idea everywhere: unplanned from every route, its votes and comments gone. */
+  removeIdea(activityId: string): Promise<void>;
+  removeExpense(expenseId: string): Promise<void>;
 }
 
 /**
@@ -227,7 +234,7 @@ export function createMemberActions(ctx: MemberActionsContext) {
     const token = await ctx.auth.issue({ id: member.id, name: member.name, isDemo: member.isDemo || member.id === DEMO_USER_ID }, "10m");
 
     /** One request to this API as the Member. A refusal becomes a MemberActionError with the route's message. */
-    async function send<T>(method: "GET" | "POST" | "PUT" | "PATCH", url: string, payload?: object): Promise<T> {
+    async function send<T>(method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE", url: string, payload?: object): Promise<T> {
       const res = await ctx.inject({ method, url, ...(payload !== undefined ? { payload } : {}), headers: { authorization: `Bearer ${token}` } });
       let body: { error?: { code?: ErrorCode; message?: string; details?: unknown } } | undefined;
       try {
@@ -537,6 +544,44 @@ export function createMemberActions(ctx: MemberActionsContext) {
           const body: z.input<typeof expenseBody> = { ...receipt, paidBy: member.id, split: { mode: "equal", people: ledger.people.map((p) => p.id) } };
           const created = await send<{ id: string }>("POST", `/trips/${enc(tripId)}/expenses`, body);
           return { expenseId: created.id };
+        });
+      },
+
+      async removeLeg(stopId, legId, at) {
+        const routeId = await routeOfStop(stopId);
+        return act(() =>
+          onRoute(routeId, at, async (view, version) => {
+            if (!view.stops.find((s) => s.id === stopId)?.legs.some((l) => l.id === legId)) throw new MemberActionError("not_found", "That leg is no longer on the stop.");
+            return written(await send<RouteView>("DELETE", `/legs/${enc(legId)}?version=${version}`));
+          }),
+        );
+      },
+
+      async removeStay(stopId, hotelId, at, restore) {
+        const routeId = await routeOfStop(stopId);
+        return act(() =>
+          onRoute(routeId, at, async (view, version) => {
+            if (!view.stops.find((s) => s.id === stopId)?.stays.some((s) => s.hotel.id === hotelId)) {
+              throw new MemberActionError("not_found", "That hotel is no longer on the stop.");
+            }
+            if (restore) {
+              const body: z.input<typeof stayBody> = { status: restore, version };
+              return written(await send<RouteView>("PUT", `/stops/${enc(stopId)}/stays/${enc(hotelId)}`, body));
+            }
+            return written(await send<RouteView>("DELETE", `/stops/${enc(stopId)}/stays/${enc(hotelId)}?version=${version}`));
+          }),
+        );
+      },
+
+      removeIdea(activityId) {
+        return act(async () => {
+          await send("DELETE", `/activities/${enc(activityId)}`);
+        });
+      },
+
+      removeExpense(expenseId) {
+        return act(async () => {
+          await send("DELETE", `/expenses/${enc(expenseId)}`);
         });
       },
     };
