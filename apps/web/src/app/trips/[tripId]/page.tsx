@@ -24,6 +24,7 @@ import { useAuth } from "@/lib/auth";
 import { keys, useCitySearch, useRoute, useTrip } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
 import { CityField } from "@/components/city-field";
+import { WriteItUp } from "@/components/guides";
 import { PLANNER_NAME, useTripSetup } from "@/lib/setup";
 
 function RouteTags({ route }: { route: RouteSummary }) {
@@ -498,6 +499,7 @@ function MorePages({ tripId }: { tripId: string }) {
     ["todos", "To-dos", "Passports, passes and who still has to do what"],
     ["itinerary", "Itinerary", "Day by day, with a calendar feed and a printable copy"],
     ["today", "Today", "Tonight's hotel, today's tickets and plans"],
+    ["guides", "Guides", "What people wrote about the cities on the route"],
   ];
   return (
     <Panel title="More for this trip">
@@ -734,6 +736,7 @@ function TripHome({ tripId }: { tripId: string }) {
             </Suspense>
             <ArchivedBanner trip={t} />
             <SetupCard tripId={tripId} isOwner={t.role === "owner"} />
+            <WriteItUp tripId={tripId} />
             {current ? <CurrentRoute trip={t} route={current} /> : null}
 
             {/* The list is its own container: its rows turn into a table when the list is wide enough, wherever it sits. */}

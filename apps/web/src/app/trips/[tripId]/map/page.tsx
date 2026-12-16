@@ -9,6 +9,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { DownIcon } from "@/components/icons";
 import { ShapeGlyph } from "@/components/map/glyph";
 import type { Bounds } from "@/components/map/trip-map";
+import { MentionedIn } from "@/components/guides";
 import { PlaceEditor } from "@/components/place-editor";
 import { PlaceLinks } from "@/components/place-links";
 import { StayCellCard, StayLegend, StayToggle, useStayHeat } from "@/components/stay-heat";
@@ -141,6 +142,7 @@ function DetailCard({
           ))}
         </ul>
       ) : null}
+      {activity ? <MentionedIn tripId={tripId} activityId={activity.id} /> : null}
       {activity ? <PlaceLinks activity={activity} className="mt-2 text-sm" /> : null}
       {hotelUrl ? (
         <a href={hotelUrl} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm text-sky hover:underline">

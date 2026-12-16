@@ -9,6 +9,7 @@ import { CatalogueFooter, humanize } from "@/components/catalogue-footer";
 import { DownIcon } from "@/components/icons";
 import { SemanticSearch } from "@/components/semantic-search";
 import { GroupTaste } from "@/components/group-taste";
+import { CityGuides } from "@/components/guides";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
 import { Button, ButtonLink, ErrorNote, Input, Select, Spinner, Tag } from "@/components/ui";
 import { BEST_TIME_LABEL, PRICE_LABEL, durationMaxLabel } from "@/lib/enrichment";
@@ -363,6 +364,7 @@ function Library({ tripId }: { tripId: string }) {
             ) : null}
           </div>
           <AddIdea canEdit={canEdit} tripId={tripId} city={oneCity} cityName={cityName} />
+          {oneCity ? <CityGuides tripId={tripId} cityCode={oneCity} cityName={cityName} compact /> : null}
         </aside>
 
         <section className="min-w-0 space-y-3">
