@@ -5,6 +5,7 @@
  * Only import from components loaded with next/dynamic (ssr: false).
  */
 import maplibregl, { type LngLatLike } from "maplibre-gl";
+import { initialView } from "@/lib/map-view";
 
 export const MAP_STYLE = process.env.NEXT_PUBLIC_MAP_STYLE ?? "https://tiles.openfreemap.org/styles/positron";
 /**
@@ -61,13 +62,16 @@ export function webglAvailable(): boolean {
   }
 }
 
-/** A map over East Asia with zoom buttons; scroll-zoom needs ctrl/cmd so the page still scrolls. */
-export function createMap(container: HTMLElement, opts: { center?: [number, number]; zoom?: number; night?: boolean } = {}): maplibregl.Map {
+/**
+ * A map with zoom buttons, opening around `points` ([lon, lat], the trip's stops) so it starts where the trip is,
+ * or on the whole world when there are none; scroll-zoom needs ctrl/cmd so the page still scrolls.
+ */
+export function createMap(container: HTMLElement, opts: { points?: [number, number][]; night?: boolean } = {}): maplibregl.Map {
+  const view = initialView(opts.points ?? []);
   const m = new maplibregl.Map({
     container,
     style: mapStyle(opts.night ?? false),
-    center: opts.center ?? [112, 18],
-    zoom: opts.zoom ?? 2.4,
+    ...("bounds" in view ? { bounds: view.bounds, fitBoundsOptions: { padding: view.padding, maxZoom: view.maxZoom } } : { center: view.center, zoom: view.zoom }),
     attributionControl: { compact: true },
     cooperativeGestures: true,
   });
