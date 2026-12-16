@@ -265,6 +265,13 @@ const envSchema = z.object({
   CLIMATE: optional(z.enum(["on", "off"])),
 
   /**
+   * "Near you now" on the Today page puts indoor places first when rain is coming: Open-Meteo's forecast (no key),
+   * asked about the area only (the point rounded to about 10 km) and kept 30 minutes. "off" ranks without the weather.
+   * Defaults to on, or off when NODE_ENV=test.
+   */
+  NEARBY_WEATHER: optional(z.enum(["on", "off"])),
+
+  /**
    * Photos and short clips on swipe cards from Wikidata and Wikimedia Commons (public APIs, no key). "on" looks them
    * up (once per place, cached); "off" shows only clips the group shared. Defaults to on, or off when NODE_ENV=test.
    */

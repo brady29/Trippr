@@ -68,6 +68,8 @@ export async function startHarness(
     pushSender?: PushSender;
     /** A fake mailer for notices; email is on only with one (or POSTMARK_SERVER_TOKEN and REMINDERS_FROM_EMAIL). */
     mailer?: Mailer;
+    /** A fake fetch for the nearby rain forecast; used only when the test also sets NEARBY_WEATHER=on. */
+    weatherFetch?: typeof fetch;
   } = {},
 ): Promise<Harness> {
   const graph = `gadaboo_test_${randomBytes(4).toString("hex")}`;
@@ -116,6 +118,7 @@ export async function startHarness(
     plannerModel: options.plannerModel ?? null,
     ...(options.pushSender ? { pushSender: options.pushSender } : {}),
     ...(options.mailer ? { mailer: options.mailer } : {}),
+    ...(options.weatherFetch ? { weatherFetch: options.weatherFetch } : {}),
   });
   return {
     app,
