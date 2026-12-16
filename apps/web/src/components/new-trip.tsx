@@ -389,6 +389,11 @@ export function NewTripWizard({ startOpen, seed = null }: { startOpen: boolean; 
   const last = STEPS.length - 1;
   const go = (n: number) => setStep(Math.max(0, Math.min(last, n)));
 
+  // Before the wizard's own open state: a guest's first trip makes the list non-empty, which closes the wizard.
+  if (quizThen) {
+    return <TasteQuizDialog intro="Before Gadaboo plans it, a minute on what you like. Skip anything." onClose={() => router.push(quizThen)} />;
+  }
+
   if (!open) {
     return (
       <Button
@@ -422,10 +427,6 @@ export function NewTripWizard({ startOpen, seed = null }: { startOpen: boolean; 
       />
     );
   };
-
-  if (quizThen) {
-    return <TasteQuizDialog intro="Before Gadaboo plans it, a minute on what you like. Skip anything." onClose={() => router.push(quizThen)} />;
-  }
 
   return (
     <form
