@@ -348,7 +348,7 @@ test".
 ## 8. Uploads
 
 The web can send photos and PDFs to the API as `multipart/form-data`, only on the routes that take them (today:
-`POST /trips/:id/inbox/upload`, up to 3 files of 10 MB, 15 MB together; `POST /trips/:id/assistant`, one photo or a
+`POST /trips/:id/inbox/upload`, up to 3 files of 10 MB, 15 MB together; `POST /seed`, one photo or PDF of 10 MB; `POST /trips/:id/assistant`, one photo or a
 30-second voice clip of 1 MB; `POST /trips/:id/chat`, up to 4 photos; `POST /trips/:id/chat/transcribe`, one voice clip). Everything else keeps the 64 KB JSON
 limit. The API checks each file's first bytes against its declared type, refuses PDFs over 20 pages, and passes
 inbox files to Gemini as inline data without keeping them. The browser makes photos smaller first (2048 px, JPEG).
@@ -614,3 +614,31 @@ read from `AI_MEMBER_READS`) and offered with "Save as booking"; it waits in the
 - **Mirror chat.** In the Inbox's Telegram panel an editor can turn on "Mirror chat" for a linked group
   (`PUT /trips/:id/telegram/chats/:chatId/mirror`). Trip chat then goes to the group as "Sam: ...", and group
   messages that mention the bot come back into the chat. Links and photos in them still go to the inbox.
+
+## 16. Starting a trip from a link or a screenshot
+
+"Start from a link or a screenshot" on the landing page (and `/start`) reads a TikTok, an Instagram post, a YouTube
+link, a pasted list, a screenshot or a PDF itinerary, then opens the new-trip wizard with the cities, a name, notes
+and the places filled in (spec feature 5). Someone signed out starts as a guest first.
+
+| Setting | Default | What it does |
+|---|---|---|
+| `SEED` | on | `off` hides the button and `POST /seed` and `POST /trips/:id/seed` answer 404 |
+| `SEED_MODEL` | `INBOX_MODEL` | The Gemini model that reads the link, text or file |
+
+- **Reading.** `POST /seed` takes JSON (`url`, `text`) or multipart (one JPEG, PNG, WebP, HEIC or PDF of 10 MB, with
+  `text` and `url` fields). Gemini reads links with URL context on Google's servers; the API itself only calls
+  TikTok's and YouTube's oEmbed (with `INBOX_LINK_PREVIEWS`). Instagram has no oEmbed, and when URL context can't open
+  a post the answer says "Send a screenshot of it instead". Without Gemini, only cities named in pasted text are found
+  and files answer 503.
+- **Cost.** Each `POST /seed` is one read from the caller's allowance (section 9: 40 a day for members, 5 for
+  guests). Adding the places after setup (`POST /trips/:id/seed`) looks each one up with Gemini, which is one more
+  read when the place lookup is on (`INBOX_LOOKUP`).
+- **Long lists.** At most 10 places become ideas straight away, each looked up for its links and pin. Up to 20 more
+  are kept as inbox items marked "Part of a long list" for someone to add; anything past that is dropped. The items
+  show in the trip's Inbox as "From the link … started the trip with".
+- **Share to Gadaboo.** The web app manifest has a `share_target` (Android, once the app is installed): sharing a
+  post, a link or up to 3 photos or PDFs to Gadaboo POSTs them to `/share`. The service worker keeps them in the
+  `gadaboo-share-v1` cache (only the latest share; signing out clears it) and opens `/share`, where the person picks
+  a trip (links and text go to the inbox like a paste, files like an upload) or "New trip". iOS needs the native
+  app's share extension (feature 8).
