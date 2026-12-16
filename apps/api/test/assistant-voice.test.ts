@@ -119,20 +119,20 @@ describe("voice messages to the agent", () => {
 
   it("marks changes made by voice, with an Undo", async () => {
     const before = await route();
-    const tokyo = before.stops.find((s) => s.city.code === "TYO")!;
-    heard = "Add a night in Tokyo";
-    steps = [() => ({ calls: [{ name: "change_plan", args: { changes: [{ kind: "set_nights", stopId: tokyo.id, nights: tokyo.nights + 1 }] } }] }), () => ({ text: "Added a night in Tokyo." })];
+    const seoul = before.stops.find((s) => s.city.code === "SEL")!;
+    heard = "Add a night in Seoul";
+    steps = [() => ({ calls: [{ name: "change_plan", args: { changes: [{ kind: "set_nights", stopId: seoul.id, nights: seoul.nights + 1 }] } }] }), () => ({ text: "Added a night in Seoul." })];
     const res = await voice();
     expect(res.events[0]!.event).toBe("transcript");
     const turn = res.events.at(-1)!.data.turn as AssistantTurn;
     expect(turn.changes).toHaveLength(1);
     expect(turn.changes![0]).toMatchObject({ status: "applied", via: "voice" });
-    expect((await route()).stops.find((s) => s.id === tokyo.id)!.nights).toBe(tokyo.nights + 1);
+    expect((await route()).stops.find((s) => s.id === seoul.id)!.nights).toBe(seoul.nights + 1);
 
     const history = (await editor.api.get<ChangeSetList>(`/trips/${TRIP}/changesets`)).body.changeSets;
     expect(history[0]).toMatchObject({ id: turn.changes![0]!.changeSetId, via: "voice", canUndo: true });
     expect((await editor.api.post(`/changesets/${turn.changes![0]!.changeSetId}/undo`)).status).toBe(200);
-    expect((await route()).stops.find((s) => s.id === tokyo.id)!.nights).toBe(tokyo.nights);
+    expect((await route()).stops.find((s) => s.id === seoul.id)!.nights).toBe(seoul.nights);
   });
 
   it("says so when nothing was heard, and asks nothing", async () => {
@@ -180,38 +180,38 @@ describe("photos to the agent", () => {
 
   it("offers a booking screenshot as Save as booking, and changes nothing until it is saved", async () => {
     const view = await route();
-    const sia = view.stops.find((s) => s.city.code === "SIA")!;
+    const csx = view.stops.find((s) => s.city.code === "CSX")!;
     found = {
       items: [
         {
           kind: "leg",
-          summary: "Train G89 Beijing West to Xi'an North",
+          summary: "Train G89 Guangzhou South to Changsha South",
           expense: null,
           stay: null,
           activity: null,
           leg: {
             mode: "hsr",
             status: "booked",
-            fromCityCode: "BJS",
-            toCityCode: "SIA",
-            fromName: "Beijing West",
-            toName: "Xi'an North",
+            fromCityCode: "CAN",
+            toCityCode: "CSX",
+            fromName: "Guangzhou South",
+            toName: "Changsha South",
             fromAirport: null,
             toAirport: null,
             operator: "China Railway",
             number: "G89",
-            departAt: `${sia.arrive}T09:00+08:00`,
-            arriveAt: `${sia.arrive}T13:30+08:00`,
+            departAt: `${csx.arrive}T09:00+08:00`,
+            arriveAt: `${csx.arrive}T13:30+08:00`,
             pricePerPersonCad: 120,
             bookingRef: "E99887766",
             seat: "05C",
           },
         },
         // Only bookings are offered: an idea in the same photo is left out.
-        { kind: "activity", summary: "Muslim Quarter", expense: null, stay: null, leg: null, activity: { title: "Muslim Quarter", cityCode: "SIA", url: null, tags: [], costCad: null, note: null } },
+        { kind: "activity", summary: "Pozi Street", expense: null, stay: null, leg: null, activity: { title: "Pozi Street", cityCode: "CSX", url: null, tags: [], costCad: null, note: null } },
       ],
     };
-    steps = [() => ({ text: "That's your train to Xi'an." })];
+    steps = [() => ({ text: "That's your train to Changsha." })];
     const res = await send(editor.token, [
       { name: "message", value: "Is this the right train?" },
       { name: "photo", filename: "ticket.jpg", type: "image/jpeg", data: await jpeg() },
@@ -219,7 +219,7 @@ describe("photos to the agent", () => {
     const turn = res.events.at(-1)!.data.turn as AssistantTurn;
     expect(turn.bookings).toHaveLength(1);
     const [offer] = turn.bookings!;
-    expect(offer).toMatchObject({ kind: "leg", status: "open", summary: "Train G89 Beijing West to Xi'an North" });
+    expect(offer).toMatchObject({ kind: "leg", status: "open", summary: "Train G89 Guangzhou South to Changsha South" });
     // Not applied: the route has no G89 yet, and the item waits in the Inbox.
     expect(JSON.stringify(await route())).not.toContain("G89");
     const items = (await editor.api.get<{ items: InboxItem[] }>(`/trips/${TRIP}/inbox`)).body.items;

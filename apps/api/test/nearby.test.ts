@@ -142,7 +142,7 @@ describe("GET /trips/:id/nearby", () => {
   });
 
   it("plans a place for today at the current time through the plan route, and then it's on your list", async () => {
-    const route = await owner.api.get<RouteView>("/routes/route-main");
+    const route = await owner.api.get<RouteView>("/routes/route-japan-rail");
     const tokyo = route.body.stops.find((s) => s.city.code === "TYO")!;
     const id = byTitle((await nearby(P, TUESDAY_LUNCH)).body, "Nearby Test Ramen").activity.id;
     const planned = await owner.api.put<RouteView>(`/stops/${tokyo.id}/plans/${id}`, { day: 2, startTime: "12:30" });

@@ -137,13 +137,13 @@ describe("trip chat", () => {
   });
 
   it("keeps #references that are in the trip and drops the rest", async () => {
-    const tokyo = (await route()).stops.find((s) => s.city.code === "TYO")!;
-    const res = await post(owner, "Two nights in #Tokyo?", [
-      { kind: "stop", id: tokyo.id, label: "Tokyo" },
+    const seoul = (await route()).stops.find((s) => s.city.code === "SEL")!;
+    const res = await post(owner, "Two nights in #Seoul?", [
+      { kind: "stop", id: seoul.id, label: "Seoul" },
       { kind: "stop", id: "stop-nowhere", label: "Nowhere" },
       { kind: "activity", id: "act-teamlab", label: "teamLab Planets" },
     ]);
-    expect(res.body.refs.map((r) => r.id)).toEqual([tokyo.id, "act-teamlab"]);
+    expect(res.body.refs.map((r) => r.id)).toEqual([seoul.id, "act-teamlab"]);
   });
 
   it("counts unread messages until the member reads the chat", async () => {
@@ -161,14 +161,14 @@ describe("trip chat", () => {
   it("notifies @mentioned members, and others only when they asked for every message", async () => {
     await post(owner, "@Vic can you check the trains?");
     await tick();
-    expect(pushesTo(3)).toEqual([expect.objectContaining({ kind: "chat_mention", title: "Chat Owner mentioned you in Asia 2027", url: `/trips/${TRIP}/chat` })]);
+    expect(pushesTo(3)).toEqual([expect.objectContaining({ kind: "chat_mention", title: "Chat Owner mentioned you in Sample trip: East Asia", url: `/trips/${TRIP}/chat` })]);
     // The editor didn't ask for every message.
     expect(pushesTo(2)).toEqual([]);
 
     await editor.api.patch("/me/notifications", { kinds: { chat_message: ["push"] } });
     await post(viewer, "Trains look fine");
     await tick();
-    expect(pushesTo(2)).toEqual([expect.objectContaining({ kind: "chat_message", title: "Vic Viewer in Asia 2027" })]);
+    expect(pushesTo(2)).toEqual([expect.objectContaining({ kind: "chat_message", title: "Vic Viewer in Sample trip: East Asia" })]);
   });
 
   it("takes up to 4 photos with a message", async () => {
@@ -197,50 +197,50 @@ describe("trip chat", () => {
 
 describe("@gadaboo in trip chat", () => {
   it("answers an editor in the chat, reads the chat, changes the plan as them, and counts their budget", async () => {
-    const tokyo = (await route()).stops.find((s) => s.city.code === "TYO")!;
+    const seoul = (await route()).stops.find((s) => s.city.code === "SEL")!;
     let asked: RoundRequest | undefined;
     steps = [
       (request) => {
         asked = request;
-        return { calls: [{ name: "change_plan", args: { changes: [{ kind: "set_nights", stopId: tokyo.id, nights: tokyo.nights + 1 }] } }] };
+        return { calls: [{ name: "change_plan", args: { changes: [{ kind: "set_nights", stopId: seoul.id, nights: seoul.nights + 1 }] } }] };
       },
-      () => ({ text: "Added a night in Tokyo. Sam wanted food, Alex wanted views: Shibuya does both." }),
+      () => ({ text: "Added a night in Seoul. Sam wanted food, Alex wanted views: Myeongdong does both." }),
     ];
     const before = await used(editor);
-    await post(owner, "Tokyo needs more time");
-    const question = (await post(editor, "@gadaboo add a night in Tokyo")).body;
+    await post(owner, "Seoul needs more time");
+    const question = (await post(editor, "@gadaboo add a night in Seoul")).body;
     await idle();
 
     const names = asked!.tools.map((f) => f.name);
     expect(names).toContain("change_plan");
     const system = asked!.instructions.join("\n");
     expect(system).toContain("group chat");
-    expect(system).toContain("Chat Owner: Tokyo needs more time");
+    expect(system).toContain("Chat Owner: Seoul needs more time");
     expect(system).not.toContain("@gadaboo add a night");
     const said = [...asked!.transcript].reverse().find((e) => e.role === "member");
     expect(said?.role === "member" ? said.parts.join("") : null).toBe(question.text);
 
     const answer = await latest();
     expect(answer).toMatchObject({ kind: "agent", streaming: false, askedBy: { name: "Chat Editor" }, error: null });
-    expect(answer.text).toContain("Added a night in Tokyo");
+    expect(answer.text).toContain("Added a night in Seoul");
     expect(answer.changes).toEqual([expect.objectContaining({ via: "chat", status: "applied" })]);
-    expect((await route()).stops.find((s) => s.id === tokyo.id)!.nights).toBe(tokyo.nights + 1);
+    expect((await route()).stops.find((s) => s.id === seoul.id)!.nights).toBe(seoul.nights + 1);
     // The change shows as the card, not also as a line.
     expect((await page()).messages.filter((m) => m.kind === "system" && m.about?.kind === "change")).toHaveLength(0);
     expect(await used(editor)).toBe(before + 1);
   });
 
   it("only suggests for a viewer, and an editor applies the suggestion", async () => {
-    const tokyo = (await route()).stops.find((s) => s.city.code === "TYO")!;
+    const seoul = (await route()).stops.find((s) => s.city.code === "SEL")!;
     let asked: RoundRequest | undefined;
     steps = [
       (request) => {
         asked = request;
-        return { calls: [{ name: "suggest_to_editors", args: { proposals: [{ kind: "set_nights", stopId: tokyo.id, nights: tokyo.nights - 1 }] } }] };
+        return { calls: [{ name: "suggest_to_editors", args: { proposals: [{ kind: "set_nights", stopId: seoul.id, nights: seoul.nights - 1 }] } }] };
       },
       () => ({ text: "I've suggested it for the editors." }),
     ];
-    await post(viewer, "@Gadaboo can we cut a night from Tokyo?");
+    await post(viewer, "@Gadaboo can we cut a night from Seoul?");
     await idle();
     const names = asked!.tools.map((f) => f.name);
     expect(names).not.toContain("change_plan");
@@ -250,23 +250,23 @@ describe("@gadaboo in trip chat", () => {
     const card = await latest();
     expect(card).toMatchObject({ kind: "agent", askedBy: { name: "Vic Viewer" } });
     expect(card.proposals).toEqual([expect.objectContaining({ status: "open", kind: "set_nights" })]);
-    expect((await route()).stops.find((s) => s.id === tokyo.id)!.nights).toBe(tokyo.nights);
+    expect((await route()).stops.find((s) => s.id === seoul.id)!.nights).toBe(seoul.nights);
 
     const proposal = card.proposals[0]!;
     expect((await viewer.api.post(`/messages/${card.id}/proposals/${proposal.id}/apply`)).status).toBe(403);
     const applied = await editor.api.post<{ message: ChatMessage }>(`/messages/${card.id}/proposals/${proposal.id}/apply`);
     expect(applied.status).toBe(200);
     expect(applied.body.message.proposals[0]).toMatchObject({ status: "applied" });
-    expect((await route()).stops.find((s) => s.id === tokyo.id)!.nights).toBe(tokyo.nights - 1);
+    expect((await route()).stops.find((s) => s.id === seoul.id)!.nights).toBe(seoul.nights - 1);
   });
 
   it("posts a viewer's suggestions from the private panel for the editors (Ask the editors in chat)", async () => {
-    const tokyo = (await route()).stops.find((s) => s.city.code === "TYO")!;
+    const seoul = (await route()).stops.find((s) => s.city.code === "SEL")!;
     steps = [
-      () => ({ calls: [{ name: "suggest_to_editors", args: { proposals: [{ kind: "set_nights", stopId: tokyo.id, nights: tokyo.nights + 2 }] } }] }),
+      () => ({ calls: [{ name: "suggest_to_editors", args: { proposals: [{ kind: "set_nights", stopId: seoul.id, nights: seoul.nights + 2 }] } }] }),
       () => ({ text: "Written up for the editors." }),
     ];
-    expect((await viewer.api.post(`/trips/${TRIP}/assistant`, { message: "Could Tokyo get two more nights?" })).status).toBe(200);
+    expect((await viewer.api.post(`/trips/${TRIP}/assistant`, { message: "Could Seoul get two more nights?" })).status).toBe(200);
     const thread = async () => (await viewer.api.get<AssistantThread>(`/trips/${TRIP}/assistant`)).body;
     const turn = (await thread()).turns.at(-1)!;
     expect(turn.suggestions).toEqual([expect.objectContaining({ kind: "set_nights", status: "open" })]);
@@ -282,12 +282,12 @@ describe("@gadaboo in trip chat", () => {
   });
 
   it("puts the agent panel's changes in the chat as a line", async () => {
-    const tokyo = (await route()).stops.find((s) => s.city.code === "TYO")!;
+    const seoul = (await route()).stops.find((s) => s.city.code === "SEL")!;
     steps = [
-      () => ({ calls: [{ name: "change_plan", args: { changes: [{ kind: "set_nights", stopId: tokyo.id, nights: tokyo.nights + 1 }] } }] }),
+      () => ({ calls: [{ name: "change_plan", args: { changes: [{ kind: "set_nights", stopId: seoul.id, nights: seoul.nights + 1 }] } }] }),
       () => ({ text: "Done." }),
     ];
-    await owner.api.post(`/trips/${TRIP}/assistant`, { message: "add a night in Tokyo" });
+    await owner.api.post(`/trips/${TRIP}/assistant`, { message: "add a night in Seoul" });
     await tick();
     expect(await latest()).toMatchObject({ kind: "system", text: expect.stringMatching(/^Gadaboo changed the plan for Chat Owner: /), about: { kind: "change" } });
   });
