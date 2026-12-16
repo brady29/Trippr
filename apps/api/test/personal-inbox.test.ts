@@ -26,22 +26,23 @@ const mailer: Mailer = {
 
 let h: Harness;
 let owner: Awaited<ReturnType<typeof signIn>>;
-let sia: RouteView["stops"][number];
+/** The made-up seed trip's Beijing stop, which a train from Wuhan arrives at. */
+let bjs: RouteView["stops"][number];
 let peru: string;
 
 const leg = (number: string, day: string) => ({
   kind: "leg" as const,
-  summary: `Train ${number} Beijing West → Xi'an North`,
+  summary: `Train ${number} Wuhan → Beijing West`,
   expense: null,
   stay: null,
   activity: null,
   leg: {
     mode: "hsr" as const,
     status: "booked" as const,
-    fromCityCode: "BJS",
-    toCityCode: "SIA",
-    fromName: "Beijing West",
-    toName: "Xi'an North",
+    fromCityCode: "WUH",
+    toCityCode: "BJS",
+    fromName: "Wuhan",
+    toName: "Beijing West",
     fromAirport: null,
     toAirport: null,
     operator: "China Railway",
@@ -77,7 +78,7 @@ beforeAll(async () => {
   owner = await signIn(h.app, "Mail Owner");
   await owner.api.post(`/invites/${h.ownerInvite}/accept`);
   await owner.api.patch("/me", { email: "owner@example.com" });
-  sia = (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body.stops.find((s) => s.city.code === "SIA")!;
+  bjs = (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body.stops.find((s) => s.city.code === "BJS")!;
   peru = (await owner.api.post<{ id: string }>("/trips", { name: "Peru 2028", startDate: "2028-03-01" })).body.id;
 });
 
@@ -104,17 +105,17 @@ describe("usernames", () => {
 
 describe("mail to your own address", () => {
   it("adds a booking from you to the trip its dates are on, and emails you what it added", async () => {
-    next = { items: [leg("G71", sia.arrive)] };
+    next = { items: [leg("G71", bjs.arrive)] };
     expect((await post(mail())).status).toBe(200);
     const [item] = await tripInbox();
     expect(item).toMatchObject({ source: "email", status: "applied", kind: "leg" });
     expect(item!.suggestion).toMatchObject({ kind: "leg", legId: expect.any(String) });
     const route = (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body;
-    expect(route.stops.find((s) => s.id === sia.id)!.legs.some((l) => l.number === "G71")).toBe(true);
+    expect(route.stops.find((s) => s.id === bjs.id)!.legs.some((l) => l.number === "G71")).toBe(true);
 
     expect(sent).toHaveLength(1);
     expect(sent[0]).toMatchObject({ to: "owner@example.com" });
-    expect(sent[0]!.subject).toContain("Added to Asia 2027");
+    expect(sent[0]!.subject).toContain("Added to Sample trip: East Asia");
     expect(sent[0]!.text).toContain("https://app.test/trips/asia-2027/inbox");
     expect(sent[0]!.text).toContain("Undo");
   });
@@ -126,7 +127,7 @@ describe("mail to your own address", () => {
     expect(inbox.address).toBe(`mail.owner@${DOMAIN}`);
     expect(inbox.trips.map((t) => t.id)).toEqual(expect.arrayContaining([TRIP, peru]));
     const held = inbox.messages[0]!;
-    expect(held).toMatchObject({ status: "waiting", subject: "Train in 2029", summaries: ["Train G73 Beijing West → Xi'an North"] });
+    expect(held).toMatchObject({ status: "waiting", subject: "Train in 2029", summaries: ["Train G73 Wuhan → Beijing West"] });
     expect(held.note).toMatch(/aren't on any of your trips/);
     expect(sent.at(-1)!.subject).toBe("Which trip is “Train in 2029” for?");
 
@@ -149,19 +150,19 @@ describe("mail to your own address", () => {
 
   it("keeps mail it can't verify for review, never answers it, and stops reading after the daily limit", async () => {
     const mails = sent.length;
-    next = { items: [leg("G75", sia.arrive)] };
+    next = { items: [leg("G75", bjs.arrive)] };
     await post(mail({ Headers: [] }));
     expect((await tripInbox())[0]).toMatchObject({ status: "pending" });
 
     // Signed by someone else's domain with the owner's address on it: not verified either.
-    next = { items: [leg("G77", sia.arrive)] };
+    next = { items: [leg("G77", bjs.arrive)] };
     await post(mail({ Headers: spf("bounce@attacker.example") }));
     expect((await tripInbox())[0]).toMatchObject({ status: "pending" });
     expect(sent.length).toBe(mails);
 
     // That was two today; the third unverified one isn't read.
     const count = (await tripInbox()).length;
-    next = { items: [leg("G79", sia.arrive)] };
+    next = { items: [leg("G79", bjs.arrive)] };
     expect((await post(mail({ FromFull: { Email: "stranger@example.com" } }))).status).toBe(200);
     expect((await tripInbox()).length).toBe(count);
   });
@@ -183,7 +184,7 @@ describe("undo", () => {
     expect(undone.body).toMatchObject({ status: "undone" });
     expect(undone.body.note).toContain("Taken off the trip by Mail Owner");
     const route = (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body;
-    expect(route.stops.find((s) => s.id === sia.id)!.legs.some((l) => l.number === "G71")).toBe(false);
+    expect(route.stops.find((s) => s.id === bjs.id)!.legs.some((l) => l.number === "G71")).toBe(false);
     expect((await owner.api.post(`/inbox/${item.id}/undo`)).status).toBe(400);
   });
 
@@ -196,7 +197,7 @@ describe("undo", () => {
           leg: null,
           activity: null,
           expense: null,
-          stay: { status: "booked", hotelName: "Undo Hotel Xi'an", cityCode: "SIA", areaName: null, checkIn: sia.arrive, checkOut: sia.depart, rooms: 1, perNightCad: 80, url: null, bookingRef: null },
+          stay: { status: "booked", hotelName: "Undo Hotel Beijing", cityCode: "BJS", areaName: null, checkIn: bjs.arrive, checkOut: bjs.depart, rooms: 1, perNightCad: 80, url: null, bookingRef: null },
         },
         {
           kind: "expense",
@@ -216,7 +217,7 @@ describe("undo", () => {
 
     await owner.api.post(`/inbox/${stay.id}/undo`);
     const route = (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body;
-    expect(route.stops.find((s) => s.id === sia.id)!.stays.some((s) => s.hotel.name === "Undo Hotel Xi'an")).toBe(false);
+    expect(route.stops.find((s) => s.id === bjs.id)!.stays.some((s) => s.hotel.name === "Undo Hotel Beijing")).toBe(false);
 
     await owner.api.post(`/inbox/${expense.id}/undo`);
     const ledger = (await owner.api.get<LedgerView>(`/trips/${TRIP}/expenses`)).body;

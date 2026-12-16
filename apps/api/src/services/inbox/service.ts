@@ -527,14 +527,6 @@ export function createInbox(ctx: InboxContext, options: { linkPreviews: typeof f
     );
     const view = await currentView(msg.tripId);
     const rctx = await readerContext(msg.tripId, view);
-    if (msg.found) {
-      // Items read elsewhere can name any city Gadaboo knows, not only the reader's list.
-      const listed = new Set(rctx.cities.map((c) => c.code));
-      const codes = [...new Set(msg.found.flatMap((f) => (f.activity?.cityCode ? [f.activity.cityCode] : [])))].filter((c) => !listed.has(c));
-      for (const c of (await repos.cities.getMany(codes)).values()) rctx.cities.push({ code: c.code, name: c.name, countryName: c.countryName });
-    }
-    const known = new Set(rctx.cities.map((c) => c.code));
-    const cityName = (code: string | null) => rctx.cities.find((c) => c.code === code)?.name ?? null;
     const messageId = `msg_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
     const base = {
       tripId: msg.tripId,
@@ -574,6 +566,15 @@ export function createInbox(ctx: InboxContext, options: { linkPreviews: typeof f
       ctx.notify(msg.tripId, { kind: "inbox" }, msg.sender?.id ?? "inbox");
       return [(await repos.inbox.get(id))!];
     }
+
+    // What was found can name any city Gadaboo knows, not only the reader's list (the route's cities and the 200
+    // biggest, which leaves out many now that the catalogue reaches past Asia).
+    const listed = new Set(rctx.cities.map((c) => c.code));
+    const named = found.flatMap((f) => [f.activity?.cityCode, f.stay?.cityCode, f.leg?.fromCityCode, f.leg?.toCityCode]);
+    const missing = [...new Set(named.map((c) => c?.trim().toUpperCase() ?? "").filter((c) => /^[A-Z]{3}$/.test(c) && !listed.has(c)))];
+    for (const c of (await repos.cities.getMany(missing)).values()) rctx.cities.push({ code: c.code, name: c.name, countryName: c.countryName });
+    const known = new Set(rctx.cities.map((c) => c.code));
+    const cityName = (code: string | null) => rctx.cities.find((c) => c.code === code)?.name ?? null;
 
     const truncated = text.length > MAX_BODY_CHARS ? " Only the first part of this long message was read." : "";
     const ids: string[] = [];
