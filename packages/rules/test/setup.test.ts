@@ -125,7 +125,8 @@ describe("flight class", () => {
     const stops = [{ id: "a", nights: 5, countryIso: "JP", ...TYO, arriveMode: "flight" as const }];
     const economy = estimateTrip(stops, { home: YTO, style: { flight: 1 } });
     const business = estimateTrip(stops, { home: YTO, style: { flight: 3 } });
-    expect(business.perPerson.travel).toBeCloseTo(economy.perPerson.travel * 3.8, 0);
+    // Each way is rounded to 5 CAD after the cabin factor, so the ratio is 3.8 give or take the rounding.
+    expect(business.perPerson.travel / economy.perPerson.travel).toBeCloseTo(3.8, 1);
     expect(business.perPerson.stay).toBe(economy.perPerson.stay);
   });
 

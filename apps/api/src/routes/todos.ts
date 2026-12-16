@@ -27,7 +27,7 @@ export function todoRoutes(app: FastifyInstance, ctx: AppContext) {
 
   /** The current route's facts the suggestions depend on. */
   async function suggestionsFor(tripId: string, existing: TodoView[]): Promise<TodosView["suggestions"]> {
-    const routeId = await repos.calendar.currentRouteId(tripId);
+    const routeId = await repos.trips.currentRouteId(tripId);
     const stored = routeId ? await repos.routes.load(routeId) : null;
     if (!stored) return [];
     const view = buildRouteView(stored, "owner");

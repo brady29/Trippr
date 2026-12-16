@@ -91,8 +91,8 @@ const envSchema = z.object({
   INSTAGRAM_WEBHOOK_WAIT_MS: z.coerce.number().int().min(0).max(15_000).default(10_000),
   /** The Instagram Graph API with its version; tests point it elsewhere. */
   INSTAGRAM_API_BASE: z.string().url().default("https://graph.instagram.com/v27.0"),
-  /** Look up titles and captions of TikTok and YouTube links (off in tests). */
-  INBOX_LINK_PREVIEWS: z.enum(["true", "false"]).default("true").transform((v) => v === "true"),
+  /** Look up titles and captions of TikTok and YouTube links. Defaults to true, or false when NODE_ENV=test. */
+  INBOX_LINK_PREVIEWS: optional(z.enum(["true", "false"]).transform((v) => v === "true")),
 
   /**
    * Gemini, which every AI feature uses: trip setup, the trip assistant, and the inbox reader and link lookup.

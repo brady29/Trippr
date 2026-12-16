@@ -23,12 +23,9 @@ export function bookingsRoutes(app: FastifyInstance, ctx: AppContext) {
     const { role } = await guards.trip(user, id, "viewer");
     const { routeId: wanted } = ctx.parse(bookingsQuery, req.query);
 
-    const ids = await repos.trips.routeIds(id);
-    const stored = (await Promise.all(ids.map((rid) => repos.routes.load(rid)))).filter((r) => r !== null);
-    if (!stored.length) throw notFound("Route");
-    const chosen = wanted
-      ? stored.find((r) => r.route.id === wanted)
-      : (stored.find((r) => r.route.isCurrent) ?? stored[0]);
+    const routes = await repos.trips.routeList(id);
+    const chosenId = wanted ? routes.find((r) => r.id === wanted)?.id : await repos.trips.currentRouteId(id);
+    const chosen = chosenId ? await repos.routes.load(chosenId) : null;
     if (!chosen) throw notFound("Route");
 
     const view = buildRouteView(chosen, role);
@@ -142,7 +139,7 @@ export function bookingsRoutes(app: FastifyInstance, ctx: AppContext) {
     return {
       trip: { id: view.trip.id, name: view.trip.name, travellers },
       route: { id: view.route.id, name: view.route.name, isCurrent: view.route.isCurrent },
-      routes: stored.map((r) => ({ id: r.route.id, name: r.route.name, isCurrent: r.route.isCurrent })),
+      routes,
       canSeePrivate,
       booked,
       pending,

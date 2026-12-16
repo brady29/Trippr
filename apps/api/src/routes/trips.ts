@@ -18,9 +18,9 @@ import { z } from "zod";
 import type { AppContext } from "../app";
 import { namesFor } from "../demo";
 import { badRequest, inviteExpired, notFound } from "../errors";
-import { addDays, budgetPerPerson, draftRoute, mustDoDay, travelOptions } from "@gadaboo/rules";
-import { placeFacts } from "../services/setup/tools";
-import { newId, newToken } from "../ids";
+import { budgetPerPerson, draftRoute } from "@gadaboo/rules";
+import { arriveModes } from "../services/leg-evidence";
+import { newToken } from "../ids";
 import { buildRouteView, summarize } from "../services/route-view";
 
 const idParams = z.object({ id: z.string().min(1) });
@@ -69,34 +69,26 @@ export function tripRoutes(app: FastifyInstance, ctx: AppContext) {
       return { id, routeId, missed: [], setup: "ready" as const };
     }
     const draft = draftRoute(body.startDate, mustDos, body.latestReturn ?? null);
-    const facts = await placeFacts(ctx.db, [...new Set(draft.stops.map((s) => s.cityCode))]);
-    let version = 0;
-    const stopIds: string[] = [];
-    for (const [order, stop] of draft.stops.entries()) {
-      const stopId = newId("st");
-      stopIds.push(stopId);
-      // The first stop is reached by air; later ones by whatever suits the distance (a train Osaka to Kyoto, a flight Seoul to Osaka).
-      const prev = order > 0 ? facts.get(draft.stops[order - 1]!.cityCode) : undefined;
-      const here = facts.get(stop.cityCode);
-      const arriveMode = !prev || !here ? "flight" : (travelOptions(prev, here, [], { travellers: body.travellers ?? 1 })[0]?.arriveMode ?? "flight");
-      const next = await repos.routes.addStop(
-        routeId,
-        version,
-        { id: stopId, cityCode: stop.cityCode, nights: stop.nights, arriveMode, order },
-        stopIds.map((sid, i) => ({ id: sid, order: i })),
-      );
-      if (next === null) break;
-      version = next;
-      for (const m of stop.mustDos) {
-        const activityId = await repos.activities.create(user.id, {
-          tripId: id,
-          cityCode: m.cityCode,
-          title: m.title,
-          tags: ["must-do"],
-          when: m.from === m.to ? { on: m.from } : { from: m.from, to: m.to },
-        });
-        const arrive = addDays(body.startDate, draft.stops.slice(0, order).reduce((n, x) => n + x.nights, 0));
-        await repos.routes.plan(stopId, activityId, { day: mustDoDay(arrive, stop.nights, m.from) });
+    if (draft.stops.length) {
+      try {
+        const modes = await arriveModes(
+          repos.travel,
+          draft.stops.map((s) => s.cityCode),
+          { date: body.startDate, travellers, cabin: body.styleFlight ?? 1 },
+        );
+        // Laid out as the owner through the app's own routes; a conflict is an error, not a half-drafted route.
+        const owner = await ctx.members.as({ id: user.id, name: user.name ?? null, isDemo: user.isDemo });
+        const laid = await owner.layOut(
+          routeId,
+          { startDate: body.startDate, stops: draft.stops.map((s, i) => ({ cityCode: s.cityCode, nights: s.nights, arriveMode: modes[i], mustDos: s.mustDos })) },
+          "latest",
+        );
+        const failed = laid.mustDos.failed[0];
+        if (failed) throw failed.error;
+      } catch (error) {
+        // The caller never hears of a trip whose first route failed, so nothing of it is kept.
+        await repos.trips.remove(id).catch((err: unknown) => ctx.log.warn({ err, tripId: id }, "couldn't remove a new trip whose route failed"));
+        throw error;
       }
     }
     reply.status(201);
@@ -114,18 +106,16 @@ export function tripRoutes(app: FastifyInstance, ctx: AppContext) {
   /**
    * Plans the trip from its quiz: a route with nights, neighbourhoods to stay in, ideas to swipe on, flight
    * estimates and a budget check. The owner can send new answers to plan again (a second plan goes on a new route).
+   * 409 while another run is going.
    */
   app.post("/trips/:id/setup", async (req) => {
     const user = ctx.user(req);
     const { id } = ctx.parse(idParams, req.params);
     await guards.trip(user, id, "owner");
     const body = ctx.parse(z.object({ answers: tripSetupBody.optional() }), req.body);
-    if (body.answers) {
-      const stored = await repos.setup.get(id);
-      const previous = stored?.answers ? (JSON.parse(stored.answers) as { mustDos?: unknown[] }) : {};
-      await repos.setup.save(id, { state: "ready", answers: JSON.stringify({ ...body.answers, mustDos: previous.mustDos ?? [] }) });
-    }
-    return ctx.setup.run(id, user.id);
+    // New answers are saved by the run's claim, so a run already going keeps its answers (and this one gets a 409).
+    const prepared = await ctx.setup.prepare(id, user.id, body.answers);
+    return ctx.setup.run(prepared);
   });
 
   /** Countries by name, for the trip setup "where" box. */

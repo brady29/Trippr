@@ -8,6 +8,7 @@ import {
   STYLE_LABELS,
   cityStayFactor,
   dailyEstimateCad,
+  effectiveStopCosts,
   estimateFlows,
   estimateNightly,
   estimateRoute,
@@ -16,7 +17,6 @@ import {
   normalizeStyle,
   overBudgetFixes,
   priceLevel,
-  travelEstimateCad,
   tripStyle,
   type EstimateStop,
 } from "../src";
@@ -92,23 +92,6 @@ describe("the daily estimate", () => {
     expect(normalizeStyle({ stay: 9, food: -2, activities: Number.NaN, flight: 7 })).toEqual({ stay: 5, food: 1, activities: 3, flight: 4 });
     expect(tripStyle({ styleStay: 2, styleFood: null, styleFlight: 3 })).toEqual({ stay: 2, food: 3, activities: 3, flight: 3 });
     for (const [key, labels] of Object.entries(STYLE_LABELS)) expect(labels).toHaveLength(key === "flight" ? 4 : 5);
-  });
-});
-
-describe("tickets", () => {
-  it("prices a long flight in the range of a real economy fare, and a short one far lower", () => {
-    const toTokyo = travelEstimateCad("flight", 10_300, "JP");
-    expect(toTokyo).toBeGreaterThan(700);
-    expect(toTokyo).toBeLessThan(1300);
-    expect(travelEstimateCad("flight", 900, "VN")).toBeLessThan(200);
-  });
-
-  it("prices ground travel by the country it is in", () => {
-    expect(travelEstimateCad("hsr", 900, "CN")).toBeGreaterThan(80);
-    expect(travelEstimateCad("hsr", 900, "CN")).toBeLessThan(160);
-    expect(travelEstimateCad("hsr", 400, "JP")).toBeGreaterThan(travelEstimateCad("hsr", 400, "CN"));
-    expect(travelEstimateCad("train", 400, "VN")).toBeLessThan(travelEstimateCad("hsr", 400, "VN"));
-    expect(travelEstimateCad("road", 0, "CN")).toBeGreaterThan(0);
   });
 });
 
@@ -232,6 +215,26 @@ describe("estimateRoute", () => {
     expect(homePoint({ ...view, stops: view.stops.map((s) => ({ ...s, legs: [] })) })).toBeNull();
     // A first ticket that starts in the stop's own city is not the way from home.
     expect(homePoint({ ...view, stops: [{ ...view.stops[0]!, legs: [{ from: hub("TYO", 35.5, 139.7) }] }] })).toBeNull();
+  });
+});
+
+describe("Live fares in the estimate", () => {
+  const legs = [{ mode: "flight", status: "idea", priceCad: 900, priceSource: "travelpayouts" }];
+
+  it("uses a Live fare on a Leg as a better guess, scaled by the cabin, and never as known money", () => {
+    const economy = estimateTrip([{ ...tokyo, legs }], { home: TORONTO });
+    expect(economy.stops[0]).toMatchObject({ travel: 900, travelKnown: false });
+    expect(economy.known.travel).toBe(0);
+    const business = estimateTrip([{ ...tokyo, legs }], { home: TORONTO, style: { flight: 3 } });
+    expect(business.stops[0]!.travel).toBe(3420);
+    // A booked ticket is known, and exact.
+    const booked = estimateTrip([{ ...tokyo, legs: [{ ...legs[0]!, status: "booked" }] }], { home: TORONTO, style: { flight: 3 } });
+    expect(booked.stops[0]).toMatchObject({ travel: 900, travelKnown: true });
+  });
+
+  it("keeps a Live fare out of the Budget's known travel", () => {
+    expect(effectiveStopCosts({ arriveCostCad: null, legs })).toMatchObject({ arriveCostCad: null, travelSource: null });
+    expect(effectiveStopCosts({ arriveCostCad: 120, legs })).toMatchObject({ arriveCostCad: 120, travelSource: "estimate" });
   });
 });
 

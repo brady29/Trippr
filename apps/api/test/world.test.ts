@@ -141,7 +141,7 @@ describe("a trip going anywhere", () => {
   const wiki = fakeWikidata();
 
   beforeAll(async () => {
-    h = await startHarness({ env: { IDEAS: "on" }, ideasFetch: wiki.fetchImpl, world: true, geocoder: fakeTowns });
+    h = await startHarness({ fetches: { ideas: wiki.fetchImpl }, world: true, geocoder: fakeTowns });
     const owner = await signIn(h.app, "World Owner");
     api = owner.api;
     await api.post(`/invites/${h.ownerInvite}/accept`);

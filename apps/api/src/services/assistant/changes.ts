@@ -13,10 +13,11 @@ import {
 import { classifyLink, urlsIn } from "@gadaboo/rules";
 import type { AppContext } from "../../app";
 import type { AuthUser } from "../../auth";
-import { AppError, badRequest, notFound } from "../../errors";
+import { badRequest, notFound } from "../../errors";
 import { newId, nowIso } from "../../ids";
 import type { AssistantRepository } from "../../repositories/assistant";
-import { findPlace, LOOKUP_BUDGET_MS, type LookupCity, type LookupInput } from "../inbox/lookup";
+import { findPlacesWithin, LOOKUP_BUDGET_MS, type LookupCity, type LookupInput } from "../inbox/lookup";
+import { MemberActionError, type MemberSession, type Pin } from "../members";
 import {
   advanceVersions,
   checkProposal,
@@ -33,13 +34,14 @@ import {
   type ProposalFacts,
   type ProposalInput,
 } from "./proposals";
+import { ToolError } from "../../ai";
 import { diffFor, type DiffFacts } from "./diff";
-import { ToolError, type CallAs } from "./tools";
 
 /** What propose_changes needs while one question is answered. */
 export interface ProposeContext {
   tripId: string;
-  call: CallAs;
+  /** GETs as the asking member. */
+  read: MemberSession["read"];
   currentRouteId: string | null;
   routeIds: string[];
   /** The member's question, for the place lookup's context. */
@@ -49,19 +51,21 @@ export interface ProposeContext {
 }
 
 const enc = encodeURIComponent;
-const norm = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
 /** Station kinds that suit each travel mode, best first. */
 const STATION_KIND: Record<string, string[]> = { hsr: ["hsr", "rail"], train: ["rail", "hsr"], maglev: ["maglev"], boat: ["ferry"], road: [] };
 
+/** What proposals use of the app. */
+export type ProposalsContext = Pick<AppContext, "repos" | "log" | "lookupModel" | "places" | "members">;
+
 /**
  * Suggested changes, the part that talks to the API: checking suggestions as
  * the editor sees the trip (and finding the place behind new ideas), then
- * Apply and Dismiss. Apply sends the normal API requests in-process as the
- * editor, so role checks, validation, version locking and live updates
- * behave exactly as if they had made the change by hand.
+ * Apply and Dismiss. Apply is a Member action as the editor, so role checks,
+ * validation, version locking and live updates behave exactly as if they had
+ * made the change by hand.
  */
-export function createProposals(ctx: AppContext, repo: AssistantRepository) {
+export function createProposals(ctx: ProposalsContext, repo: AssistantRepository) {
   const { repos } = ctx;
 
   async function hubsFor(items: ProposalInput[]): Promise<Map<string, Hub>> {
@@ -86,48 +90,42 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
   /** Runs the Feature 4 place lookup for new ideas, side by side, within the inbox's time budget. */
   async function lookUp(found: { checked: CheckedProposal }[], view: RouteView, question: string): Promise<Map<CheckedProposal, FoundPlace>> {
     const out = new Map<CheckedProposal, FoundPlace>();
-    const lookup = ctx.placeLookup;
+    const model = ctx.lookupModel;
     const ideas = found.filter((f) => f.checked.change.kind === "add_activity");
-    if (!lookup || !ideas.length) return out;
+    if (!model || !ideas.length) return out;
+    const deadline = Date.now() + LOOKUP_BUDGET_MS;
     const routeCities: LookupCity[] = [...new Map(view.stops.map((s) => [s.city.code, { code: s.city.code, name: s.city.name, countryName: s.country.name }])).values()];
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), LOOKUP_BUDGET_MS);
-    const outOfTime = new Promise<null>((resolve) => controller.signal.addEventListener("abort", () => resolve(null), { once: true }));
-    try {
-      await Promise.all(
-        ideas.map(async ({ checked }) => {
-          const change = checked.change;
-          if (change.kind !== "add_activity") return;
-          const city = await repos.cities.get(change.cityCode);
-          if (!city) return;
-          const input: LookupInput = {
-            kind: "activity",
-            title: change.title,
-            city: { code: city.code, name: city.name, countryName: city.countryName },
-            routeCities,
-            link: change.url ? { url: change.url, kind: classifyLink(change.url), title: null, author: null } : null,
-            note: change.note,
-            message: question.slice(0, 4000),
-          };
-          try {
-            const result = await Promise.race([
-              findPlace({ lookup, places: ctx.places, repos }, input, {
-                // Only links the member wrote back up what the lookup reports.
-                messageUrls: urlsIn(question),
-                knownCities: new Set([city.code]),
-                signal: controller.signal,
-              }),
-              outOfTime,
-            ]);
-            if (result?.place) out.set(checked, result.place);
-          } catch (err) {
-            ctx.log.warn({ err }, "assistant place lookup failed");
-          }
-        }),
-      );
-    } finally {
-      clearTimeout(timer);
+    const jobs: { checked: CheckedProposal; input: LookupInput; cityCode: string }[] = [];
+    for (const { checked } of ideas) {
+      const change = checked.change;
+      if (change.kind !== "add_activity") continue;
+      const city = await repos.cities.get(change.cityCode);
+      if (!city) continue;
+      jobs.push({
+        checked,
+        cityCode: city.code,
+        input: {
+          kind: "activity",
+          title: change.title,
+          city: { code: city.code, name: city.name, countryName: city.countryName },
+          routeCities,
+          link: change.url ? { url: change.url, kind: classifyLink(change.url), title: null, author: null } : null,
+          note: change.note,
+          message: question.slice(0, 4000),
+        },
+      });
     }
+    const results = await findPlacesWithin(
+      deadline,
+      { model, places: ctx.places, repos },
+      // Only links the member wrote back up what the lookup reports.
+      jobs.map(({ input, cityCode }) => ({ input, messageUrls: urlsIn(question), knownCities: new Set([cityCode]) })),
+      (err) => ctx.log.warn({ err }, "assistant place lookup failed"),
+    );
+    jobs.forEach(({ checked }, i) => {
+      const place = results[i]?.place;
+      if (place) out.set(checked, place);
+    });
     return out;
   }
 
@@ -146,8 +144,8 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
     const items = parsed.items.map((i) => i.proposal);
     const needsLibrary = items.some((p) => p.kind === "add_activity" || p.kind === "plan_activity");
     const [view, activities] = await Promise.all([
-      pc.call<RouteView>(`/routes/${enc(routeId)}`),
-      needsLibrary ? pc.call<LibraryActivity[]>(`/trips/${enc(pc.tripId)}/activities`) : Promise.resolve([] as LibraryActivity[]),
+      pc.read<RouteView>(`/routes/${enc(routeId)}`),
+      needsLibrary ? pc.read<LibraryActivity[]>(`/trips/${enc(pc.tripId)}/activities`) : Promise.resolve([] as LibraryActivity[]),
     ]);
     const codes = new Set<string>();
     for (const p of items) {
@@ -201,25 +199,6 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
 
   // --- apply and dismiss --------------------------------------------------------
 
-  /** A request against this API as `user`, returning the status and body instead of throwing. */
-  async function asUser(user: AuthUser) {
-    const token = await ctx.auth.issue({ id: user.id, name: user.name ?? null }, "5m");
-    return async <T = unknown>(method: "GET" | "POST" | "PUT" | "PATCH", url: string, payload?: object): Promise<T> => {
-      const res = await ctx.inject({ method, url, ...(payload ? { payload } : {}), headers: { authorization: `Bearer ${token}` } });
-      let body: { error?: { code?: string; message?: string } } | undefined;
-      try {
-        body = res.json() as typeof body;
-      } catch {
-        body = undefined;
-      }
-      if (res.statusCode >= 400) {
-        const code = res.statusCode === 409 ? "version_conflict" : res.statusCode === 403 ? "forbidden" : res.statusCode === 404 ? "not_found" : "bad_request";
-        throw new AppError(res.statusCode, code, body?.error?.message ?? `Request failed (${res.statusCode})`);
-      }
-      return body as T;
-    };
-  }
-
   /** Saves a change to the member's thread, on top of whatever is stored now. */
   async function save(user: AuthUser, tripId: string, change: (turns: AssistantTurn[]) => AssistantTurn[]): Promise<AssistantTurn[]> {
     const next = change(await repo.turns(user.id, tripId));
@@ -229,85 +208,56 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
 
   type Outcome = { note: string | null; target: AssistantProposalTarget; view?: RouteView };
 
-  async function run(call: Awaited<ReturnType<typeof asUser>>, user: AuthUser, tripId: string, p: AssistantProposal): Promise<Outcome> {
+  const pinNote = (pin: Pin) => (pin === "check" ? " Check the pin on the map." : pin === "not_found" ? " Couldn't find it on the map." : "");
+
+  /** Makes the change as the member, at the route version it was suggested against. */
+  async function run(session: MemberSession, tripId: string, p: AssistantProposal): Promise<Outcome> {
     const change = p.change;
     const routeId = p.routeId!;
-    const version = p.version!;
+    const at = { version: p.version! };
     switch (change.kind) {
       case "add_activity": {
-        const existing = await call<LibraryActivity[]>("GET", `/cities/${enc(change.cityCode)}/activities?tripId=${enc(tripId)}`);
-        const dup = existing.find((a) => norm(a.title) === norm(change.title));
-        if (dup) throw badRequest(`"${dup.title}" is already one of ${dup.cityName}'s ideas.`);
-        const place = change.place ?? null;
-        const created = await call<LibraryActivity>("POST", "/activities", {
-          tripId,
+        const added = await session.addIdea(tripId, {
           cityCode: change.cityCode,
           title: change.title,
           tags: change.tags,
           url: change.url,
-          // What the place lookup found; absent when it didn't run.
-          ...(place?.website ? { website: place.website } : {}),
-          ...(place?.ticketUrl ? { ticketUrl: place.ticketUrl } : {}),
-          ...(place?.reserveUrl ? { reserveUrl: place.reserveUrl } : {}),
-          ...(place?.eventDate ? { when: { on: place.eventDate } } : {}),
+          found: change.place ?? null,
+          note: change.note,
         });
-        if (change.note) await call("POST", `/activities/${enc(created.id)}/comments`, { text: change.note.slice(0, 280) });
-        let note = `Added to ${created.cityName}'s ideas.`;
-        // The pin follows the inbox's rules: the geocoder's point, "placed" only when the lookup was confident.
-        if (place && (place.placeStatus || place.mapsUrl)) {
-          await ctx.places.pinFound(
-            { id: created.id, placeStatus: created.placeStatus },
-            {
-              point: place.lat != null && place.lon != null ? { lat: place.lat, lon: place.lon } : null,
-              address: place.address ?? null,
-              status: place.placeStatus ?? null,
-              mapsUrl: place.mapsUrl ?? null,
-            },
-          );
-          ctx.notify(tripId, { kind: "activities" }, user.id);
-          if (place.placeStatus === "check") note += " Check the pin on the map.";
-          if (place.placeStatus === "not_found") note += " Couldn't find it on the map.";
-        }
-        return { note, target: { kind: "map", focus: [`act:${created.id}`] } };
+        const target: AssistantProposalTarget = { kind: "map", focus: [`act:${added.activityId}`] };
+        // Suggested again after someone added it: the existing idea gets what's missing.
+        if (added.existed) return { note: `"${added.title}" is already one of ${added.cityName}'s ideas; filled in missing links.${pinNote(added.pin)}`, target };
+        return { note: `Added to ${added.cityName}'s ideas.${pinNote(added.pin)}`, target };
       }
       case "plan_activity": {
-        // Planning needs no version in the API; apply() checked it just before.
-        const view = await call<RouteView>("PUT", `/stops/${enc(change.stopId)}/plans/${enc(change.activityId)}`, {
-          ...(change.day !== undefined ? { day: change.day } : {}),
-          ...(change.startTime !== undefined ? { startTime: change.startTime } : {}),
-          ...(change.durationMin !== undefined ? { durationMin: change.durationMin } : {}),
-        });
+        const { view } = await session.plan(
+          change.stopId,
+          change.activityId,
+          {
+            ...(change.day !== undefined ? { day: change.day } : {}),
+            ...(change.startTime !== undefined ? { startTime: change.startTime } : {}),
+            ...(change.durationMin !== undefined ? { durationMin: change.durationMin } : {}),
+          },
+          at,
+        );
         return { note: null, target: { kind: "itinerary", routeId }, view };
       }
       case "set_nights": {
-        const view = await call<RouteView>("PATCH", `/stops/${enc(change.stopId)}`, { nights: change.nights, version });
+        const { view } = await session.setNights(change.stopId, change.nights, at);
         return { note: null, target: { kind: "route", routeId }, view };
       }
       case "add_stop": {
-        const current = await call<RouteView>("GET", `/routes/${enc(routeId)}`);
-        const after = change.afterStopId ? current.stops.findIndex((s) => s.id === change.afterStopId) : -1;
-        if (change.afterStopId && after < 0) throw new AppError(409, "version_conflict", PROPOSAL_STALE_MESSAGE);
-        const view = await call<RouteView>("POST", `/routes/${enc(routeId)}/stops`, {
-          cityCode: change.cityCode,
-          nights: change.nights,
-          ...(change.afterStopId ? { position: after + 1 } : {}),
-          version,
-        });
+        const { view } = await session.addStop(routeId, { cityCode: change.cityCode, nights: change.nights, ...(change.afterStopId ? { after: change.afterStopId } : {}) }, at);
         return { note: null, target: { kind: "route", routeId }, view };
       }
       case "add_leg": {
-        const view = await call<RouteView>("POST", `/stops/${enc(change.stopId)}/legs`, {
-          mode: change.mode,
-          from: change.from,
-          to: change.to,
-          operator: change.operator,
-          number: change.number,
-          departAt: change.departAt,
-          arriveAt: change.arriveAt,
-          status: "idea",
-          version,
-        });
-        return { note: null, target: { kind: "route", routeId }, view };
+        const { view, existed } = await session.addLeg(
+          change.stopId,
+          { mode: change.mode, from: change.from, to: change.to, operator: change.operator, number: change.number, departAt: change.departAt, arriveAt: change.arriveAt, status: "idea" },
+          at,
+        );
+        return { note: existed ? `${change.number} is already on that stop.` : null, target: { kind: "route", routeId }, view };
       }
     }
   }
@@ -319,7 +269,7 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
    * null when only new ideas are shown again.
    */
   async function rediff(
-    call: Awaited<ReturnType<typeof asUser>>,
+    session: MemberSession,
     tripId: string,
     view: RouteView | null,
     proposals: AssistantProposal[],
@@ -331,7 +281,7 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
     const cityCodes = [...new Set(changes.flatMap((c) => (c.kind === "add_stop" || c.kind === "add_activity" ? [c.cityCode] : [])))];
     const hubIds = [...new Set(changes.flatMap((c) => (c.kind === "add_leg" ? [c.from.id, c.to.id] : [])))];
     const [activities, cities, hubs] = await Promise.all([
-      needsLibrary ? call<LibraryActivity[]>("GET", `/trips/${enc(tripId)}/activities`) : Promise.resolve([] as LibraryActivity[]),
+      needsLibrary ? session.read<LibraryActivity[]>(`/trips/${enc(tripId)}/activities`) : Promise.resolve([] as LibraryActivity[]),
       Promise.all(cityCodes.map(async (code) => [code, await repos.cities.get(code)] as const)),
       hubIds.length ? repos.explorer.getHubs(hubIds) : Promise.resolve(new Map<string, Hub>()),
     ]);
@@ -349,9 +299,10 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
     propose,
 
     /**
-     * Applies one of the member's open suggestions as them. A version conflict
-     * (the route changed since) marks it stale; any other refusal marks it
-     * failed with the API's message.
+     * Applies one of the member's open suggestions as them, at the route
+     * version it was made against. A conflict (the route changed since) or a
+     * route or stop that is gone marks it stale; a refusal (invalid, not
+     * found) marks it failed with the API's message.
      */
     async apply(user: AuthUser, tripId: string, proposalId: string): Promise<AssistantProposal> {
       const proposal = findProposal(await repo.turns(user.id, tripId), proposalId);
@@ -361,24 +312,18 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
 
       let result: AssistantProposal;
       let outcome: Outcome | null = null;
+      const session = await ctx.members.as({ id: user.id, name: user.name ?? null, isDemo: user.isDemo });
       try {
-        const call = await asUser(user);
-        if (proposal.routeId) {
-          // The route it was made against must still be at that version.
-          const view = await call<RouteView>("GET", `/routes/${enc(proposal.routeId)}`).catch((e: unknown) => {
-            if (e instanceof AppError && e.status === 404) throw new AppError(409, "version_conflict", "That route was deleted.");
-            throw e;
-          });
-          if (view.route.version !== proposal.version) throw new AppError(409, "version_conflict", PROPOSAL_STALE_MESSAGE);
-        }
-        outcome = await run(call, user, tripId, proposal);
+        outcome = await run(session, tripId, proposal);
         result = { ...proposal, status: "applied", note: outcome.note, target: outcome.target, appliedAt: nowIso() };
       } catch (e) {
-        if (!(e instanceof AppError) || e.status >= 500 || e.status === 401 || e.status === 403) throw e;
-        result =
-          e.status === 409
-            ? { ...proposal, status: "stale", note: e.message === "That route was deleted." ? e.message : PROPOSAL_STALE_MESSAGE }
-            : { ...proposal, status: "failed", note: e.message };
+        if (!(e instanceof MemberActionError) || e.kind === "forbidden") throw e;
+        if (e.kind === "conflict" || e.kind === "gone") {
+          const deleted = e.kind === "gone" && proposal.routeId != null && !(await repos.access.routeRole(proposal.routeId, user.id));
+          result = { ...proposal, status: "stale", note: deleted ? "That route was deleted." : PROPOSAL_STALE_MESSAGE };
+        } else {
+          result = { ...proposal, status: "failed", note: e.message };
+        }
       }
 
       const newVersion = outcome?.view?.route.version;
@@ -394,7 +339,7 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
           .flatMap((t) => t.proposals ?? [])
           .filter((p) => p.id !== proposalId && p.status === "open" && (onSameRoute(p) || sameCityIdea(p)));
         try {
-          diffs = await rediff(await asUser(user), tripId, outcome.view ?? null, siblings);
+          diffs = await rediff(session, tripId, outcome.view ?? null, siblings);
         } catch (err) {
           // The change is applied either way; the other cards keep their earlier view.
           ctx.log.warn({ err }, "assistant before/after refresh failed");

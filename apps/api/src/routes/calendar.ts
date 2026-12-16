@@ -91,7 +91,7 @@ export function calendarRoutes(app: FastifyInstance, ctx: AppContext) {
       await repos.calendar.remove(owner.userId, owner.tripId);
       throw notFound("Calendar");
     }
-    const routeId = await repos.calendar.currentRouteId(owner.tripId);
+    const routeId = await repos.trips.currentRouteId(owner.tripId);
     const stored = routeId ? await repos.routes.load(routeId) : null;
     if (!routeId || !stored) throw notFound("Calendar");
 

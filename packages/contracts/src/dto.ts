@@ -14,6 +14,8 @@ export type ErrorCode =
   | "forbidden"
   | "not_found"
   | "version_conflict"
+  /** 409: something else is already doing this (e.g. trip setup is running). */
+  | "conflict"
   | "invite_expired"
   | "unavailable"
   | "rate_limited"

@@ -5,7 +5,7 @@ import { z } from "zod";
 import type { AppContext } from "../app";
 import { badRequest, forbidden, notFound } from "../errors";
 import { newLinkCode } from "../repositories/instagram";
-import type { InstagramBot, InstagramMessaging } from "../services/instagram/bot";
+import type { InstagramMessaging } from "../services/instagram/bot";
 
 const idParams = z.object({ id: z.string().min(1) });
 const accountParams = z.object({ id: z.string().min(1), igsid: z.string().min(1).max(40) });
@@ -53,8 +53,8 @@ export function validSignature(raw: Buffer, header: string | undefined, appSecre
 
 type WithRaw = FastifyRequest & { rawBody?: Buffer };
 
-export function instagramRoutes(app: FastifyInstance, ctx: AppContext, bot: InstagramBot | null) {
-  const { repos, guards, config } = ctx;
+export function instagramRoutes(app: FastifyInstance, ctx: AppContext) {
+  const { repos, guards, config, instagram: bot } = ctx;
   const username = config.INSTAGRAM_USERNAME ?? null;
 
   const status = async (tripId: string, userId: string, canLink: boolean): Promise<InstagramStatus> => {

@@ -123,7 +123,7 @@ export function inboxMessage(text: string, shared: { url: string | null; caption
   return { text: parts.join("\n\n"), linkTitles };
 }
 
-export function createInstagramBot(ctx: AppContext, api: InstagramApi, tokens: TokenKeeper) {
+export function createInstagramBot(ctx: Pick<AppContext, "repos" | "config" | "inbox" | "inboxReader" | "log" | "notify">, api: InstagramApi, tokens: TokenKeeper) {
   const { repos, config } = ctx;
   const allow = rateLimiter();
   /** An unlinked sender hears how to link once a day; a linked one hears they're sending too much once a minute. */

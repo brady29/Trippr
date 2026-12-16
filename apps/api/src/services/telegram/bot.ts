@@ -62,7 +62,7 @@ export function replyFor(items: InboxItem[], inboxUrl: string): string {
   return `${lines.join("\n")}\n${inboxUrl}`;
 }
 
-export function createTelegramBot(ctx: AppContext, api: TelegramApi) {
+export function createTelegramBot(ctx: Pick<AppContext, "repos" | "config" | "inbox" | "inboxReader" | "log" | "notify">, api: TelegramApi) {
   const { repos, config } = ctx;
   const allow = rateLimiter();
   const web = config.PUBLIC_WEB_URL.replace(/\/$/, "");

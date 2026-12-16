@@ -14,7 +14,10 @@ import {
   trimActivities,
   trimBookings,
 } from "../src/services/assistant/helpers";
-import { prepareTool, toolDefinitions, ToolError, type ToolContext } from "../src/services/assistant/tools";
+import { ToolError } from "../src/ai";
+import { jsonSchemaOf } from "../src/ai/json";
+import { AppError } from "../src/errors";
+import { assistantTools, type ToolContext } from "../src/services/assistant/tools";
 
 // Pure helpers only: no database, so this file also runs without Docker
 // (pnpm --filter @gadaboo/api exec vitest run test/assistant-helpers.test.ts).
@@ -252,42 +255,52 @@ describe("thread history", () => {
   it("sends the last messages back, starting with a question and ending with an answer", () => {
     const turns = Array.from({ length: 30 }, (_, i) => turn(i % 2 ? "assistant" : "user", `m${i}`));
     const messages = historyMessages(turns, 5);
-    expect(messages.map((m) => m.parts![0]!.text)).toEqual(["m26", "m27", "m28", "m29"]);
-    expect(messages[0]!.role).toBe("user");
+    expect(messages.map((m) => m.text)).toEqual(["m26", "m27", "m28", "m29"]);
+    expect(messages[0]!.role).toBe("member");
     expect(messages.at(-1)!.role).toBe("model");
   });
 
   it("merges a question whose answer failed into the next one", () => {
     const messages = historyMessages([turn("user", "q1"), turn("assistant", ""), turn("user", "q2"), turn("assistant", "a2")]);
     expect(messages).toEqual([
-      { role: "user", parts: [{ text: "q1\n\nq2" }] },
-      { role: "model", parts: [{ text: "a2" }] },
+      { role: "member", text: "q1\n\nq2" },
+      { role: "model", text: "a2" },
     ]);
   });
 });
 
 describe("tools", () => {
-  const ctx = { tripId: "asia-2027", seen: new Seen(), currentRouteId: "route-main", routeIds: ["route-main"], call: async () => ({}) } as unknown as ToolContext;
+  const ctx = { tripId: "asia-2027", seen: new Seen(), currentRouteId: "route-main", routeIds: ["route-main"], read: async () => ({}) } as unknown as ToolContext;
+  const tools = assistantTools(ctx);
+  const named = (name: string) => tools.find((t) => t.name === name)!;
+  const signal = new AbortController().signal;
 
-  it("describes every tool to Gemini as a JSON schema with no $schema key", () => {
-    const defs = toolDefinitions();
-    expect(defs.map((d) => d.name)).toEqual(["get_route", "get_itinerary", "search_activities", "get_bookings", "find_paths", "near", "compare_routes", "semantic_search", "search_flights"]);
-    for (const d of defs) {
-      const schema = d.parametersJsonSchema as Record<string, unknown>;
-      expect(schema.type).toBe("object");
-      expect(schema).not.toHaveProperty("$schema");
-      expect(d.description).toBeTruthy();
+  it("describes every tool to the model as a JSON schema, in a fixed order", () => {
+    expect(tools.map((t) => t.name)).toEqual(["get_route", "get_itinerary", "search_activities", "get_bookings", "find_paths", "near", "compare_routes", "semantic_search", "search_flights"]);
+    for (const t of tools) {
+      expect(jsonSchemaOf(t.input).type).toBe("object");
+      expect(t.description).toBeTruthy();
     }
   });
 
-  it("validates input before anything runs", () => {
-    expect(() => prepareTool("near", { lat: 35, lon: 139, km: 500 }, ctx)).toThrow(ToolError);
-    expect(() => prepareTool("find_paths", { from: "Chengdu", to: "CKG" }, ctx)).toThrow(/three letters/);
-    expect(() => prepareTool("drop_tables", {}, ctx)).toThrow(/no tool called/);
-    expect(prepareTool("find_paths", { from: "ctu", to: "ckg", mode: "rail" }, ctx).label).toBe("Looking for a way from CTU to CKG…");
+  it("has a schema the Model checks the arguments against before anything runs, and a label from them", () => {
+    expect(named("near").input.safeParse({ lat: 35, lon: 139, km: 500 }).success).toBe(false);
+    expect(JSON.stringify(named("find_paths").input.safeParse({ from: "Chengdu", to: "CKG" }).error)).toMatch(/three letters/);
+    const args = named("find_paths").input.parse({ from: "ctu", to: "ckg", mode: "rail" });
+    expect(named("find_paths").label!(args)).toBe("Looking for a way from CTU to CKG…");
   });
 
   it("refuses routes from outside the trip", async () => {
-    await expect(prepareTool("get_route", { routeId: "someone-elses" }, ctx).run()).rejects.toThrow(/No route someone-elses/);
+    await expect(named("get_route").run({ routeId: "someone-elses" }, signal)).rejects.toThrow(ToolError);
+    await expect(named("get_route").run({ routeId: "someone-elses" }, signal)).rejects.toThrow(/No route someone-elses/);
+  });
+
+  it("answers with compact JSON, and passes the API's own refusals on for the model to read", async () => {
+    const calls = { ...ctx, read: async () => ({ stopIds: [], booked: [], pending: [], toBook: [], totals: null, canSeePrivate: false, route: null }) } as unknown as ToolContext;
+    const out = await assistantTools(calls).find((t) => t.name === "get_bookings")!.run({}, signal);
+    expect(typeof out).toBe("string");
+    expect(JSON.parse(out as string)).toEqual({ canSeeBookingRefs: false });
+    const refused = { ...ctx, read: async () => { throw new AppError(404, "not_found", "Trip not found"); } } as unknown as ToolContext;
+    await expect(assistantTools(refused).find((t) => t.name === "get_bookings")!.run({}, signal)).rejects.toThrow(new ToolError("Trip not found"));
   });
 });

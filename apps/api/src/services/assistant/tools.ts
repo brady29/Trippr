@@ -1,16 +1,15 @@
-import type { FunctionDeclaration } from "@google/genai";
 import type { BookingsResult, CompareResult, Hotel, LibraryActivity, PathResult, RouteView, SearchResponse } from "@gadaboo/contracts";
 import { buildItinerary } from "@gadaboo/rules";
 import { z } from "zod/v4";
+import { tool, ToolError, type AnyTool } from "../../ai";
+import { AppError } from "../../errors";
 import { MAX_BROWSER_SEARCHES_PER_ANSWER, type FlightSearcher } from "./flights";
-import { nearby, trimActivities, trimBookings, trimCompare, trimItinerary, trimPaths, trimRoute, trimSearch, type Seen } from "./helpers";
-
-/** A read-only GET against this API as the asking member. */
-export type CallAs = <T>(url: string) => Promise<T>;
+import { nearby, toolJson, trimActivities, trimBookings, trimCompare, trimItinerary, trimPaths, trimRoute, trimSearch, type Seen } from "./helpers";
 
 export interface ToolContext {
   tripId: string;
-  call: CallAs;
+  /** A GET against this API as the asking member (a Member session's read). */
+  read<T>(path: string): Promise<T>;
   seen: Seen;
   currentRouteId: string | null;
   routeIds: string[];
@@ -19,18 +18,16 @@ export interface ToolContext {
   signal?: AbortSignal;
 }
 
-/** A tool failure the model should read and explain (bad input, unknown id). */
-export class ToolError extends Error {}
-
 interface ToolDef<S extends z.ZodType> {
   name: string;
   description: string;
   schema: S;
   label(input: z.output<S>): string;
+  /** Throw a ToolError (or an AppError from the API) for a failure the model should read and explain. */
   run(input: z.output<S>, ctx: ToolContext): Promise<unknown>;
 }
 
-const tool = <S extends z.ZodType>(def: ToolDef<S>) => def;
+const define = <S extends z.ZodType>(def: ToolDef<S>) => def;
 
 const routeId = z.string().min(1).max(64).describe("A route id from the snapshot. Defaults to the current route.");
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD");
@@ -49,14 +46,14 @@ const placeLabel = (place: string) => (/^[A-Za-z]{3}$/.test(place) ? place.toUpp
 const round5 = (n: number | null | undefined) => (n == null ? null : Math.round(n * 1e5) / 1e5);
 
 export const TOOLS = [
-  tool({
+  define({
     name: "get_route",
     description:
       "One route in full: stops with dates and nights, tickets (legs) with times and status, hotels per stop with coordinates, planned activities with their day, open checks and the budget per person in CAD.",
     schema: z.object({ routeId: routeId.optional() }),
     label: () => "Looking at the route…",
     async run(input, ctx) {
-      const view = await ctx.call<RouteView>(`/routes/${encodeURIComponent(pickRoute(ctx, input.routeId))}`);
+      const view = await ctx.read<RouteView>(`/routes/${encodeURIComponent(pickRoute(ctx, input.routeId))}`);
       const trimmed = trimRoute(view, ctx.seen);
       // Hotel pins, so near() can start from "our hotel".
       const pins = new Map(view.stops.flatMap((s) => s.stays.map((st) => [st.hotel.id, st.hotel] as const)));
@@ -69,18 +66,18 @@ export const TOOLS = [
       };
     },
   }),
-  tool({
+  define({
     name: "get_itinerary",
     description:
       "The route day by day in local time: where you sleep, travel that day, planned activities with start times and clashes, the day type (travel, full, light, free), and activities planned at a stop but not on a day. Optionally only the days from..to.",
     schema: z.object({ routeId: routeId.optional(), from: date.optional().describe("First day, YYYY-MM-DD"), to: date.optional().describe("Last day, YYYY-MM-DD") }),
     label: () => "Checking the day-by-day plan…",
     async run(input, ctx) {
-      const view = await ctx.call<RouteView>(`/routes/${encodeURIComponent(pickRoute(ctx, input.routeId))}`);
+      const view = await ctx.read<RouteView>(`/routes/${encodeURIComponent(pickRoute(ctx, input.routeId))}`);
       return trimItinerary(buildItinerary(view.stops), { from: input.from, to: input.to }, ctx.seen);
     },
   }),
-  tool({
+  define({
     name: "search_activities",
     description:
       "Search the trip's activity ideas (the shared library across all cities). Filter by city code, tags (any of them), words in the title or address, and whether they are planned on the current route. Returns at most 40, most voted first, with coordinates when placed.",
@@ -92,23 +89,23 @@ export const TOOLS = [
     }),
     label: (input) => (input.cityCode ? `Searching activity ideas in ${input.cityCode.toUpperCase()}…` : "Searching the activity ideas…"),
     async run(input, ctx) {
-      const list = await ctx.call<LibraryActivity[]>(`/trips/${encodeURIComponent(ctx.tripId)}/activities`);
+      const list = await ctx.read<LibraryActivity[]>(`/trips/${encodeURIComponent(ctx.tripId)}/activities`);
       const result = trimActivities(list, { ...input, cityCode: input.cityCode?.toUpperCase() }, ctx.currentRouteId, ctx.seen);
       const pins = new Map(list.map((a) => [a.id, a]));
       return { ...result, activities: result.activities.map((a) => ({ ...a, lat: round5(pins.get(a.id)?.lat), lon: round5(pins.get(a.id)?.lon) })) };
     },
   }),
-  tool({
+  define({
     name: "get_bookings",
     description:
       "What is booked on the current route (tickets and hotels by date, with prices), what is picked but not booked yet, and the stops still missing a booked hotel or transport. Booking references appear only when the asking member is allowed to see them.",
     schema: z.object({}),
     label: () => "Checking what's booked…",
     async run(_input, ctx) {
-      return trimBookings(await ctx.call<BookingsResult>(`/trips/${encodeURIComponent(ctx.tripId)}/bookings`), ctx.seen);
+      return trimBookings(await ctx.read<BookingsResult>(`/trips/${encodeURIComponent(ctx.tripId)}/bookings`), ctx.seen);
     },
   }),
-  tool({
+  define({
     name: "find_paths",
     description:
       "Pathfinding over the stored train and flight links between two cities (three-letter city codes). mode 'rail' answers 'is there a train at all?'. Returns the cities passed through, each hop's mode, minutes and cost, and totals. Stored links are approximate; say so.",
@@ -123,10 +120,10 @@ export const TOOLS = [
       const params = new URLSearchParams({ from: input.from.toUpperCase(), to: input.to.toUpperCase(), by: input.by ?? "minutes" });
       // The API coerces any value to true, so only send it when wanted.
       if (input.mode === "rail") params.set("railOnly", "true");
-      return trimPaths(await ctx.call<PathResult>(`/paths?${params}`), ctx.seen);
+      return trimPaths(await ctx.read<PathResult>(`/paths?${params}`), ctx.seen);
     },
   }),
-  tool({
+  define({
     name: "near",
     description:
       "Places in this trip within km of a point: activity ideas with a pin, hotels, and the current route's stop cities, nearest first. Get the point from a hotel or activity's lat/lon in another tool result.",
@@ -139,14 +136,14 @@ export const TOOLS = [
     async run(input, ctx) {
       const trip = encodeURIComponent(ctx.tripId);
       const [activities, hotels, view] = await Promise.all([
-        ctx.call<LibraryActivity[]>(`/trips/${trip}/activities`),
-        ctx.call<Hotel[]>(`/trips/${trip}/hotels`),
-        ctx.currentRouteId ? ctx.call<RouteView>(`/routes/${encodeURIComponent(ctx.currentRouteId)}`) : Promise.resolve(null),
+        ctx.read<LibraryActivity[]>(`/trips/${trip}/activities`),
+        ctx.read<Hotel[]>(`/trips/${trip}/hotels`),
+        ctx.currentRouteId ? ctx.read<RouteView>(`/routes/${encodeURIComponent(ctx.currentRouteId)}`) : Promise.resolve(null),
       ]);
       return nearby({ lat: input.lat, lon: input.lon }, input.km, { activities, hotels, stops: view?.stops ?? [] }, ctx.seen);
     },
   }),
-  tool({
+  define({
     name: "compare_routes",
     description:
       "Two routes of this trip side by side: shared and unique cities, nights per country, activities planned in one but not the other, and the budget per person.",
@@ -156,10 +153,10 @@ export const TOOLS = [
       const a = pickRoute(ctx, input.a);
       const b = pickRoute(ctx, input.b);
       if (a === b) throw new ToolError("Pick two different routes.");
-      return trimCompare(await ctx.call<CompareResult>(`/compare?${new URLSearchParams({ a, b })}`), ctx.seen);
+      return trimCompare(await ctx.read<CompareResult>(`/compare?${new URLSearchParams({ a, b })}`), ctx.seen);
     },
   }),
-  tool({
+  define({
     name: "semantic_search",
     description:
       "Find places by what they are like, not just by their words: 'quiet viewpoints at sunset', 'cheap ramen near the hotel', 'temples with gardens'. Searches the whole place catalogue and the group's own ideas together, ranked by meaning and name match, in any language. Optional filters: city code, tag (sport, tech, nature, culture, food), category (viewpoint, temple_shrine, ...), and a point with a radius in km (take the point from a hotel or activity's lat/lon). Returns at most 15 places with why each matched, and says in mode whether meaning-based ranking was used or only words. Use search_activities instead to list the group's own ideas by vote.",
@@ -182,10 +179,10 @@ export const TOOLS = [
         params.set("near", `${input.near.lat},${input.near.lon}`);
         if (input.km) params.set("km", String(input.km));
       }
-      return trimSearch(await ctx.call<SearchResponse>(`/trips/${encodeURIComponent(ctx.tripId)}/search?${params}`), ctx.currentRouteId, ctx.seen);
+      return trimSearch(await ctx.read<SearchResponse>(`/trips/${encodeURIComponent(ctx.tripId)}/search?${params}`), ctx.currentRouteId, ctx.seen);
     },
   }),
-  tool({
+  define({
     name: "search_flights",
     description:
       "Search Google Flights for fares between two airports or cities on given dates (three-letter airport or city codes like YYZ or TYO, or city names). Returns up to 8 flights with price in CAD, airlines, stops, times and duration when the page could be read, and always a Google Flights link to share. For planned flight legs, compare with the snapshot prices the trip already has. Fares are a snapshot, not a booking. Live fares are read for at most " +
@@ -209,33 +206,36 @@ export const TOOLS = [
 
 export type ToolName = (typeof TOOLS)[number]["name"];
 
-/** Function declarations as Gemini takes them, in a fixed order so the cached prefix holds. */
-export function toolDefinitions(): FunctionDeclaration[] {
-  return TOOLS.map((t) => {
-    const { $schema: _ignored, ...schema } = z.toJSONSchema(t.schema) as Record<string, unknown>;
-    return { name: t.name, description: t.description, parametersJsonSchema: schema };
-  });
-}
-
-export function findTool(name: string) {
-  return TOOLS.find((t) => t.name === name);
+/**
+ * What the model reads back from a tool: its result as compact JSON (cut at a size that keeps a question cheap), or
+ * the API's own refusal (a 404, a role check) as a message it can explain. Anything else is the Model's "That lookup
+ * failed." (and is logged).
+ */
+export async function toolResult(work: () => Promise<unknown>): Promise<string> {
+  try {
+    return toolJson(await work());
+  } catch (error) {
+    if (error instanceof AppError) throw new ToolError(error.message);
+    throw error;
+  }
 }
 
 /**
- * Validates the model's input against the tool's schema (the model's
- * arguments are not guaranteed to match it) and returns a label for the
- * activity line plus a runner that calls the API as the asking member.
- * Throws ToolError for an unknown tool or invalid input.
+ * The trip's read-only lookups as the Model's tools, in a fixed order so the cached prefix holds. Each one calls this
+ * API as the asking member (so role checks and private-field stripping apply) and records the ids it shows in `seen`.
+ * The Model checks the arguments against each schema before anything runs.
  */
-export function prepareTool(name: string, input: unknown, ctx: ToolContext): { label: string; run: () => Promise<unknown> } {
-  const def = findTool(name);
-  if (!def) throw new ToolError(`There is no tool called ${name}.`);
-  const parsed = def.schema.safeParse(input ?? {});
-  if (!parsed.success) {
-    throw new ToolError(`Invalid input for ${name}: ${parsed.error.issues.map((i) => `${i.path.join(".") || "input"} ${i.message}`).join("; ")}`);
-  }
-  // Each definition's run takes its own schema's output; the union of definitions loses that link.
-  const run = def.run as (input: unknown, ctx: ToolContext) => Promise<unknown>;
-  const label = (def.label as (input: unknown) => string)(parsed.data);
-  return { label, run: () => run(parsed.data, ctx) };
+export function assistantTools(ctx: ToolContext): AnyTool[] {
+  return TOOLS.map((def) => {
+    // Each definition's run takes its own schema's output; the union of definitions loses that link.
+    const d = def as unknown as ToolDef<z.ZodType>;
+    return tool({
+      name: d.name,
+      description: d.description,
+      input: d.schema,
+      label: (input) => d.label(input),
+      // The Model's signal stops a slow lookup (a Google Flights search) when the member presses Stop or time runs out.
+      run: (input, signal) => toolResult(() => d.run(input, { ...ctx, signal })),
+    });
+  });
 }

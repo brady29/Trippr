@@ -3,14 +3,11 @@ import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";
 import { AppError } from "../errors";
-import type { QueryEmbedder } from "../services/search/embedder";
-import { createSearch } from "../services/search/service";
 
 const idParams = z.object({ id: z.string().min(1) });
 
-export function searchRoutes(app: FastifyInstance, ctx: AppContext, options: { embedder?: QueryEmbedder | null | undefined } = {}) {
-  const { config, guards, repos, log } = ctx;
-  const search = createSearch({ repos, config, log, embedder: options.embedder });
+export function searchRoutes(app: FastifyInstance, ctx: AppContext) {
+  const { guards, search } = ctx;
 
   /**
    * Semantic search over the trip's activities: ?q=&city=&tag=&category=&near=lat,lon&km=&limit=.
@@ -29,6 +26,4 @@ export function searchRoutes(app: FastifyInstance, ctx: AppContext, options: { e
     }
     return search.run({ id: user.id, isDemo: user.isDemo }, id, params);
   });
-
-  return search;
 }
