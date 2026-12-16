@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { dailyEstimateCad, quoteLeg, type BudgetStyle, type LegEvidence, type LegQuote, type PlaceFacts } from "@trippr/rules";
+import { dailyEstimateCad, quoteLeg, type BudgetStyle, type LegEvidence, type LegQuote, type PlaceFacts } from "@gadaboo/rules";
 import type { Repositories } from "../../repositories";
 import { loadLegEvidence, placeFacts } from "../leg-evidence";
 import type { CityDetails, HomePlace, PlaceSummary, PlannerTools, TravelBetween } from "./types";
@@ -14,7 +14,7 @@ export interface KnownArea {
 }
 
 /**
- * Neighbourhoods worth staying in that Trippr already suggests (seed/areas.json: suggestions for a group to vote
+ * Neighbourhoods worth staying in that Gadaboo already suggests (seed/areas.json: suggestions for a group to vote
  * on, not recommendations). Read once; an empty list when the file isn't there.
  */
 export function loadKnownAreas(seedDir: string | null): (cityCode: string) => KnownArea[] {

@@ -1,4 +1,4 @@
-import type { SetupStep } from "@trippr/contracts";
+import type { SetupStep } from "@gadaboo/contracts";
 import { describe, expect, it } from "vitest";
 import type { StoredSetup } from "../src/repositories/setup";
 import { advance, freshSteps, statusOf, STOPPED_MESSAGE } from "../src/services/setup/progress";

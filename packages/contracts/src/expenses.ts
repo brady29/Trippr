@@ -1,4 +1,4 @@
-import { CURRENCIES, EXPENSE_CATEGORIES, type Balance, type ExpenseCategory, type Share, type SplitMode, type Transfer } from "@trippr/rules";
+import { CURRENCIES, EXPENSE_CATEGORIES, type Balance, type ExpenseCategory, type Share, type SplitMode, type Transfer } from "@gadaboo/rules";
 import { z } from "zod";
 import { isoDate } from "./schemas";
 

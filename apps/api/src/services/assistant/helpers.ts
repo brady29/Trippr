@@ -12,8 +12,8 @@ import type {
   RouteView,
   SearchResponse,
   TripDetail,
-} from "@trippr/contracts";
-import { distanceKm, type Itinerary } from "@trippr/rules";
+} from "@gadaboo/contracts";
+import { distanceKm, type Itinerary } from "@gadaboo/rules";
 import type { HistoryTurn } from "../../ai";
 
 /**

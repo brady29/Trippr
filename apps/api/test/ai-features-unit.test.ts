@@ -58,9 +58,9 @@ describe("trip setup planner", () => {
     expect(out.ideas.map((i) => i.mapsUrl)).toEqual(["https://maps.google.com/?cid=1", null]);
   });
 
-  it("tells the model when a place isn't one Trippr knows", async () => {
+  it("tells the model when a place isn't one Gadaboo knows", async () => {
     const { requests } = await planWith([{ call: { name: "travel_between", args: { from: "HOME", to: "XXX" } } }, { answer: plan }], { travel: async () => null });
-    expect(lastResults(requests[1]!)[0]).toMatchObject({ error: "One of those codes isn't a place Trippr knows. Search for it first." });
+    expect(lastResults(requests[1]!)[0]).toMatchObject({ error: "One of those codes isn't a place Gadaboo knows. Search for it first." });
   });
 
   it("words each failure as the planner always has, keeping the reason", async () => {

@@ -24,8 +24,8 @@ describe("Gemini setup", () => {
   const base = { VERTEX_REGION: "global", GEMINI_API_KEY: undefined, VERTEX_PROJECT_ID: undefined, GOOGLE_CLOUD_PROJECT: undefined };
 
   it("uses Vertex AI when a project is set, the Developer API with a key, and nothing otherwise", () => {
-    expect(createGemini({ ...base, VERTEX_PROJECT_ID: "trippr-prod" })?.backend).toBe("vertex");
-    expect(createGemini({ ...base, GOOGLE_CLOUD_PROJECT: "trippr-prod", GEMINI_API_KEY: "k" })?.backend).toBe("vertex");
+    expect(createGemini({ ...base, VERTEX_PROJECT_ID: "gadaboo-prod" })?.backend).toBe("vertex");
+    expect(createGemini({ ...base, GOOGLE_CLOUD_PROJECT: "gadaboo-prod", GEMINI_API_KEY: "k" })?.backend).toBe("vertex");
     expect(createGemini({ ...base, GEMINI_API_KEY: "k" })?.backend).toBe("developer");
     expect(createGemini(base)).toBeNull();
     expect(createGemini({ ...base, VERTEX_PROJECT_ID: "" })).toBeNull();

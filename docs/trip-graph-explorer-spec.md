@@ -1,10 +1,10 @@
 # Trip Graph Explorer Spec
 
-Nov 18, 2026 · Trippr (Asia 2027) · feature spec, ready to build
+Nov 18, 2026 · Gadaboo (Asia 2027) · feature spec, ready to build
 
 ## Overview
 
-Trippr already stores the trip as a graph: routes, stops, cities, countries, activities, tags, votes and travel links. Today the app only shows it as lists, ticket cards and a flat map. The **Trip Graph Explorer** shows the graph itself:
+Gadaboo already stores the trip as a graph: routes, stops, cities, countries, activities, tags, votes and travel links. Today the app only shows it as lists, ticket cards and a flat map. The **Trip Graph Explorer** shows the graph itself:
 
 - a **2D knowledge-graph viewer** for the trip, one route, or one city's neighbourhood
 - a **3D globe overlay** that puts the same nodes at their real coordinates, with flights as raised arcs and trains as lines along the ground.
@@ -28,7 +28,7 @@ Users are the same group: Brady (owner) and 4 to 5 friends (editors and viewers)
 - Model real transport: a flight goes from an airport to an airport, a train from a station to a station. Store each leg's operator, number, times, price and booking status.
 - Keep the portfolio story: one Cypher graph export feeds both views, works on FalkorDB and Neo4j, and is tested on both.
 
-**Not in this version:** booking hotels or tickets inside Trippr, live prices or availability, turn-by-turn directions inside cities, offline 3D.
+**Not in this version:** booking hotels or tickets inside Gadaboo, live prices or availability, turn-by-turn directions inside cities, offline 3D.
 
 ## Features
 

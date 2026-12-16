@@ -74,6 +74,23 @@ const envSchema = z.object({
   TELEGRAM_WEBHOOK_URL: optional(z.string().url()),
   /** Telegram's API base; tests point it elsewhere. */
   TELEGRAM_API_BASE: z.string().url().default("https://api.telegram.org"),
+  /**
+   * The Instagram bot (Instagram API with Instagram Login). On only when the token, app secret and verify token are
+   * all set. The token is the Gadaboo professional account's Instagram User access token (instagram_business_basic and
+   * instagram_business_manage_messages). Long-lived tokens last 60 days: the API swaps it for a fresh one once a week,
+   * checking when it starts and when a message arrives, and keeps the fresh one encrypted in the graph.
+   */
+  INSTAGRAM_ACCESS_TOKEN: optional(z.string().min(20)),
+  /** The Meta app's Instagram app secret: every webhook call is signed with it (X-Hub-Signature-256). */
+  INSTAGRAM_APP_SECRET: optional(z.string().min(16)),
+  /** Any string, also typed into the App Dashboard; Meta sends it back when it checks the webhook address. */
+  INSTAGRAM_VERIFY_TOKEN: optional(z.string().min(16)),
+  /** Gadaboo's Instagram account, without the @, for the "Message us on Instagram" link. */
+  INSTAGRAM_USERNAME: optional(z.string().regex(/^[A-Za-z0-9._]{1,30}$/)),
+  /** How long the webhook waits for a message to be handled before answering Meta; the rest finishes after the answer. */
+  INSTAGRAM_WEBHOOK_WAIT_MS: z.coerce.number().int().min(0).max(15_000).default(10_000),
+  /** The Instagram Graph API with its version; tests point it elsewhere. */
+  INSTAGRAM_API_BASE: z.string().url().default("https://graph.instagram.com/v27.0"),
   /** Look up titles and captions of TikTok and YouTube links. Defaults to true, or false when NODE_ENV=test. */
   INBOX_LINK_PREVIEWS: optional(z.enum(["true", "false"]).transform((v) => v === "true")),
 
@@ -92,10 +109,17 @@ const envSchema = z.object({
   /** Trip assistant kill switch. Unset: on when Gemini is set up. */
   ASSISTANT_ENABLED: optional(z.enum(["true", "false", "1", "0"]).transform((v) => v === "true" || v === "1")),
   ASSISTANT_MODEL: text("gemini-4-neon"),
+  /**
+   * Chromium (or Chrome) for the Gadaboo agent's Google Flights search, such as /usr/bin/chromium. Unset: the
+   * search_flights tool returns the Google Flights link without reading fares.
+   */
+  FLIGHT_SEARCH_BROWSER: optional(z.string()),
+  /** How long one Google Flights search may take in all, browser start included, in milliseconds. */
+  FLIGHT_SEARCH_TIMEOUT_MS: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(2_000).default(30_000)),
 
   /**
    * Trip setup planner, which reads the new-trip quiz and drafts the route, stays, ideas and flight estimates.
-   * gemini: Gemini with Trippr's own lookups plus Google Maps and Search grounding. rules: no model.
+   * gemini: Gemini with Gadaboo's own lookups plus Google Maps and Search grounding. rules: no model.
    * Unset: gemini when Gemini is set up, else rules.
    */
   PLANNER_PROVIDER: optional(z.enum(["gemini", "rules"])),
@@ -141,7 +165,7 @@ const envSchema = z.object({
   /** Finds pins for activities: OpenStreetMap's Nominatim, or none (tests, offline). */
   GEOCODER: z.enum(["nominatim", "none"]).default("nominatim"),
   /** Nominatim's usage policy asks for a User-Agent that names the app. */
-  GEOCODER_USER_AGENT: z.string().default("Trippr (https://github.com/brady29/Trippr)"),
+  GEOCODER_USER_AGENT: z.string().default("Gadaboo (https://github.com/brady29/gadaboo)"),
 
   /**
    * Flight price history (docs/flight-prices-provider-spike.md). Off by default; when on, the history

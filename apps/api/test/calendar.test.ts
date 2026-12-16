@@ -1,5 +1,5 @@
-import type { CalendarFeedLink, CalendarFeedStatus, RouteView } from "@trippr/contracts";
-import { addDays, localInstant } from "@trippr/rules";
+import type { CalendarFeedLink, CalendarFeedStatus, RouteView } from "@gadaboo/contracts";
+import { addDays, localInstant } from "@gadaboo/rules";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { icsUtc } from "../src/services/export";
 import { client, signIn, startHarness, type Harness } from "./harness";
@@ -32,7 +32,7 @@ async function invite(role: "editor" | "viewer", who: Awaited<ReturnType<typeof 
 }
 
 beforeAll(async () => {
-  h = await startHarness({ env: { PUBLIC_WEB_URL: "https://trippr.test" } });
+  h = await startHarness({ env: { PUBLIC_WEB_URL: "https://gadaboo.test" } });
   anon = client(h.app);
   owner = await signIn(h.app, "Calendar Owner");
   editor = await signIn(h.app, "Calendar Editor");
@@ -112,13 +112,13 @@ describe("calendar feed links", () => {
     // The Tokyo stay, all day from check-in to check-out.
     expect(ics).toContain(`UID:stay-${tokyo.id}@trippr\r\nDTSTAMP:`);
     expect(ics).toContain(`DTSTART;VALUE=DATE:${tokyo.arrive.replace(/-/g, "")}\r\nDTEND;VALUE=DATE:${tokyo.depart.replace(/-/g, "")}`);
-    // The activity, timed in Asia/Tokyo, linked to Trippr and Google Maps.
+    // The activity, timed in Asia/Tokyo, linked to Gadaboo and Google Maps.
     const start = localInstant(addDays(tokyo.arrive, 1), "18:30", "Asia/Tokyo")!;
     expect(ics).toContain(`UID:act-${tokyo.id}-${activityId}@trippr`);
     expect(ics).toContain(`DTSTART:${icsUtc(start)}\r\nDTEND:${icsUtc(start + 90 * 60_000)}`);
     expect(ics).toContain("SUMMARY:Shibuya Sky\\, at sunset");
     expect(ics).toContain("https://www.google.com/maps/search/?api=1&query=");
-    expect(ics).toContain(`URL:https://trippr.test/trips/${TRIP}/itinerary`);
+    expect(ics).toContain(`URL:https://gadaboo.test/trips/${TRIP}/itinerary`);
     // Booking references are off by default.
     expect(ics).not.toContain(SECRET_REF);
   });
@@ -195,8 +195,9 @@ describe("calendar feed links", () => {
 
   it("keeps the demo account read-only and out of other trips", async () => {
     const demo = client(h.app, (await client(h.app).post("/auth/demo")).body.token);
-    expect((await demo.get<CalendarFeedStatus>(`/trips/${TRIP}/calendar`)).body).toMatchObject({ enabled: false, canIncludePrivate: false });
-    expect((await demo.post(`/trips/${TRIP}/calendar`, {})).status).toBe(403);
+    expect((await demo.get<CalendarFeedStatus>(`/trips/demo-trip/calendar`)).body).toMatchObject({ enabled: false, canIncludePrivate: false });
+    expect((await demo.post(`/trips/demo-trip/calendar`, {})).status).toBe(403);
+    expect((await demo.get(`/trips/${TRIP}/calendar`)).status).toBe(404);
     const stranger = await signIn(h.app, "Calendar Stranger");
     expect((await stranger.api.post(`/trips/${TRIP}/calendar`, {})).status).toBe(404);
   });

@@ -121,7 +121,8 @@ async function run<T>(adapter: ModelAdapter, req: AnswerRequest<T>, log: Logger 
         } catch (error) {
           if (error instanceof ToolError) reply({ error: error.message });
           else {
-            log?.warn({ err: error, tool: t.name, purpose: req.purpose }, "AI tool failed");
+            // A lookup cut short because the caller stopped (or time ran out) isn't worth a warning.
+            if (!controller.signal.aborted) log?.warn({ err: error, tool: t.name, purpose: req.purpose }, "AI tool failed");
             reply({ error: TOOL_FAILED });
           }
         }

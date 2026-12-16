@@ -1,5 +1,5 @@
-import { travelMatrixQuery, travelOptionsQuery, type TravelMatrixResult, type TravelOptionsResult } from "@trippr/contracts";
-import { quoteLeg, type PlaceFacts } from "@trippr/rules";
+import { travelMatrixQuery, travelOptionsQuery, type TravelMatrixResult, type TravelOptionsResult } from "@gadaboo/contracts";
+import { quoteLeg, type PlaceFacts } from "@gadaboo/rules";
 import type { FastifyInstance } from "fastify";
 import type { AppContext } from "../app";
 import { badRequest, notFound } from "../errors";

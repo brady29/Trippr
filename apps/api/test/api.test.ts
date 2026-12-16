@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { CompareResult, LibraryActivity, PathResult, RouteView, StopLibrary, TripDetail } from "@trippr/contracts";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import type { CompareResult, LibraryActivity, PathResult, RouteView, StopLibrary, TripDetail } from "@gadaboo/contracts";
+import { afterAll, beforeAll, describe, expect, it, onTestFinished } from "vitest";
 import { loadConfig } from "../src/config";
 import { createGraphClient } from "../src/db";
 import { client, SEED_DIR, signIn, startHarness, type Harness } from "./harness";
@@ -15,10 +15,12 @@ let stranger: Awaited<ReturnType<typeof signIn>>;
 const MAIN = "route-main";
 const SHANGHAI = "route-with-shanghai";
 const TRIP = "asia-2027";
+const DEMO_TRIP = "demo-trip";
+const DEMO_MAIN = "demo-route-main";
 
 beforeAll(async () => {
   h = await startHarness();
-  owner = await signIn(h.app, "Brady");
+  owner = await signIn(h.app, "Trip Owner");
   editor = await signIn(h.app, "Editor Friend");
   viewer = await signIn(h.app, "Viewer Friend");
   stranger = await signIn(h.app, "Stranger");
@@ -115,11 +117,61 @@ describe("health and errors", () => {
     expect((await listed())?.archivedAt ?? null).toBeNull();
   });
 
+  it("lets an owner delete a trip with everything in it, and leaves other trips alone", async () => {
+    const count = async (query: string, params: Record<string, unknown>) =>
+      Number((await h.db.query<{ n: number }>(query, params))[0]?.n ?? 0);
+    const seedRoutes = await count("MATCH (:Trip {id: $id})-[:HAS_ROUTE]->(r:Route) RETURN count(r) AS n", { id: TRIP });
+    const made = await owner.api.post<{ id: string; routeId: string }>("/trips", {
+      name: "Doomed trip",
+      startDate: "2027-10-01",
+      mustDos: [{ cityCode: "TYO", title: "Doomed fireworks", from: "2027-10-03", to: "2027-10-03" }],
+    });
+    expect(made.status).toBe(201);
+    const id = made.body.id;
+    // Something in every corner of it: a route with a stop and a planned idea, a comment, an area with a hotel, an invite.
+    const ideas = await count("MATCH (a:Activity)-[:FOR]->(:Trip {id: $id}) RETURN count(a) AS n", { id });
+    expect(ideas).toBe(1);
+    const [idea] = await h.db.query<{ id: string }>("MATCH (a:Activity)-[:FOR]->(:Trip {id: $id}) RETURN a.id AS id", { id });
+    expect((await owner.api.post(`/activities/${idea!.id}/comments`, { text: "Can't wait" })).status).toBe(201);
+    const area = await owner.api.post<{ id: string }>("/areas", { tripId: id, cityCode: "TYO", name: "Doomed area" });
+    expect(area.status).toBe(201);
+    const hotel = await owner.api.post<{ id: string }>("/hotels", { tripId: id, areaId: area.body.id, name: "Doomed hotel", priceCadPerNight: 90 });
+    expect(hotel.status).toBe(201);
+    expect((await owner.api.post(`/trips/${id}/invites`, { role: "editor", expiresInDays: 7 })).status).toBe(201);
+    // A catalogue place loaded into this trip and the seeded one: it stays for the seeded trip. Removed however the
+    // test ends, so a failure here never leaves it on the seeded trip for the tests after.
+    onTestFinished(() => h.db.query("MATCH (p:Activity {id: 'act_shared_doomed'}) DETACH DELETE p", {}).then(() => undefined));
+    await h.db.query(
+      "MATCH (a:Trip {id: $id}), (b:Trip {id: $other}) CREATE (p:Activity {id: 'act_shared_doomed', title: 'Shared place', catalogue: true})-[:FOR]->(a) CREATE (p)-[:FOR]->(b)",
+      { id, other: TRIP },
+    );
+
+    // Only an owner can, and a stranger can't even see it.
+    expect((await stranger.api.del(`/trips/${id}`)).status).toBe(404);
+    expect((await owner.api.del(`/trips/${id}`)).status).toBe(204);
+
+    expect((await owner.api.get(`/trips/${id}`)).status).toBe(404);
+    expect((await owner.api.get<{ id: string }[]>("/trips")).body.some((t) => t.id === id)).toBe(false);
+    expect((await owner.api.get(`/routes/${made.body.routeId}`)).status).toBe(404);
+    expect((await owner.api.del(`/trips/${id}`)).status).toBe(404);
+    // Nothing of it is left in the graph.
+    expect(await count("MATCH (t:Trip {id: $id}) RETURN count(t) AS n", { id })).toBe(0);
+    expect(await count("MATCH (r:Route {id: $id}) RETURN count(r) AS n", { id: made.body.routeId })).toBe(0);
+    expect(await count("MATCH (n) WHERE n.id IN $ids RETURN count(n) AS n", { ids: [idea!.id, area.body.id, hotel.body.id] })).toBe(0);
+    expect(await count("MATCH (c:Comment {text: $text}) RETURN count(c) AS n", { text: "Can't wait" })).toBe(0);
+    expect(await count("MATCH (i:Invite {tripId: $id}) RETURN count(i) AS n", { id })).toBe(0);
+    expect(await count("MATCH (s:Stop) OPTIONAL MATCH (r:Route)-[:HAS_STOP]->(s) WITH s, count(r) AS routes WHERE routes = 0 RETURN count(s) AS n", {})).toBe(0);
+    // The shared place stays for the seeded trip, unmarked.
+    expect(await count("MATCH (p:Activity {id: 'act_shared_doomed'})-[:FOR]->(:Trip {id: $id}) WHERE p.deletingAt IS NULL RETURN count(p) AS n", { id: TRIP })).toBe(1);
+    // The seeded trip is untouched.
+    expect(await count("MATCH (:Trip {id: $id})-[:HAS_ROUTE]->(r:Route) RETURN count(r) AS n", { id: TRIP })).toBe(seedRoutes);
+  });
+
   // FalkorDB only: Neo4j has no per-graph keys, and dropAll() there would wipe the shared test database.
   it.skipIf(process.env.DB_DIALECT === "neo4j")("pings a brand-new, empty database (regression: read-only queries fail on a missing FalkorDB graph)", async () => {
     const config = loadConfig({
       ...process.env,
-      FALKORDB_GRAPH: `trippr_empty_${Date.now()}`,
+      FALKORDB_GRAPH: `gadaboo_empty_${Date.now()}`,
       APP_JWT_SECRET: "test-secret-test-secret-test-secret-123",
     });
     const fresh = await createGraphClient(config);
@@ -228,35 +280,62 @@ describe("invites and roles", () => {
     expect(res.body.error.code).toBe("forbidden");
   });
 
-  it("gives the demo account read-only access", async () => {
+  it("gives the demo account read-only access to the made-up sample trip, and nothing else", async () => {
+    expect(h.seed.demo).toEqual({ tripId: DEMO_TRIP, tripCreated: true });
     const demo = await client(h.app).post("/auth/demo");
     const api = client(h.app, demo.body.token);
-    expect((await api.get(`/routes/${MAIN}`)).status).toBe(200);
-    const vote = await api.put("/activities/act-liziba/vote", { value: 1 });
+    const route = await api.get<RouteView>(`/routes/${DEMO_MAIN}`);
+    expect(route.status).toBe(200);
+    expect(route.body.stops.map((s) => s.city.code)).toEqual(["OSA", "UKY", "HIJ", "FUK", "PUS", "SEL"]);
+    const vote = await api.put("/activities/demo-act-dotonbori/vote", { value: 1 });
     expect(vote.status).toBe(403);
     expect(vote.body.error.message).toMatch(/read-only/);
+    // The group's own trip is out of reach.
+    expect((await api.get(`/trips/${TRIP}`)).status).toBe(404);
+    expect((await api.get(`/routes/${MAIN}`)).status).toBe(404);
   });
 
-  it("keeps the demo visitor out of the group, and shows it the group by first name only", async () => {
+  it("lists only the sample trip for the demo, and keeps it out of everyone else's list", async () => {
+    const demo = client(h.app, (await client(h.app).post("/auth/demo")).body.token);
+    const mine = (await demo.get<{ id: string; demo?: boolean }[]>("/trips")).body;
+    expect(mine.map((t) => [t.id, t.demo])).toEqual([[DEMO_TRIP, true]]);
+    const forOwner = (await owner.api.get<{ id: string; demo?: boolean }[]>("/trips")).body;
+    expect(forOwner.map((t) => t.id)).not.toContain(DEMO_TRIP);
+    expect(forOwner.every((t) => !t.demo)).toBe(true);
+    expect((await owner.api.get(`/trips/${DEMO_TRIP}`)).status).toBe(404);
+  });
+
+  it("takes the demo account off any other trip it was once on", async () => {
+    // Before the sample trip, the demo opened the group's real trip; a database from then still says so.
+    await h.db.query("MATCH (u:User {id: 'demo_viewer'}), (t:Trip {id: $trip}) MERGE (u)-[m:MEMBER_OF]->(t) SET m.role = 'viewer'", { trip: TRIP });
+    const demo = client(h.app, (await client(h.app).post("/auth/demo")).body.token);
+    expect((await demo.get(`/trips/${TRIP}`)).status).toBe(404);
+    expect((await demo.get(`/trips/${DEMO_TRIP}`)).status).toBe(200);
+  });
+
+  it("shows the demo visitor invented people, by first name only, and keeps it out of the group", async () => {
     const demo = await client(h.app).post("/auth/demo");
     const api = client(h.app, demo.body.token);
-    // The group never sees the visitor: not as a member, not on the expense ledger, not as a to-do assignee.
-    const forOwner = (await owner.api.get<TripDetail>("/trips/asia-2027")).body;
-    expect(forOwner.members.map((m) => m.id)).not.toContain("demo_viewer");
-    expect(forOwner.members.map((m) => m.name)).toContain("Editor Friend");
-    const ledger = (await owner.api.get<{ people: { id: string }[] }>("/trips/asia-2027/expenses")).body;
-    expect(ledger.people.map((p) => p.id)).not.toContain("demo_viewer");
-    const todos = (await owner.api.get<{ members: { id: string }[] }>("/trips/asia-2027/todos")).body;
-    expect(todos.members.map((m) => m.id)).not.toContain("demo_viewer");
-    // The visitor can still open the trip, and sees "Editor F.", not full names.
-    const forDemo = await api.get<TripDetail>("/trips/asia-2027");
+    const forDemo = await api.get<TripDetail>(`/trips/${DEMO_TRIP}`);
     expect(forDemo.status).toBe(200);
     expect(forDemo.body.role).toBe("viewer");
-    expect(forDemo.body.members.map((m) => m.name)).toEqual(expect.arrayContaining(["Brady", "Editor F.", "Viewer F."]));
-    expect(forDemo.body.members.map((m) => m.name)).not.toContain("Editor Friend");
-    expect(forDemo.body.members.every((m) => /^\S+( \S\.)?$/.test(m.name))).toBe(true);
-    const demoLedger = (await api.get<{ people: { name: string }[] }>("/trips/asia-2027/expenses")).body;
-    expect(demoLedger.people.map((p) => p.name)).toContain("Editor F.");
+    expect(forDemo.body.trip.name).toBe("Sample trip: Japan and Korea");
+    expect(forDemo.body.members.map((m) => m.name).sort()).toEqual(["Ava L.", "Jonah M.", "Priya R.", "Theo M."]);
+    expect(forDemo.body.members.map((m) => m.id)).not.toContain("demo_viewer");
+    const ledger = (await api.get<{ people: { id: string; name: string }[] }>(`/trips/${DEMO_TRIP}/expenses`)).body;
+    expect(ledger.people.map((p) => p.id)).not.toContain("demo_viewer");
+    expect(ledger.people.map((p) => p.name)).toContain("Ava L.");
+    const todos = (await api.get<{ members: { id: string }[] }>(`/trips/${DEMO_TRIP}/todos`)).body;
+    expect(todos.members.map((m) => m.id)).not.toContain("demo_viewer");
+    // The real group never sees the visitor either.
+    const forOwner = (await owner.api.get<TripDetail>(`/trips/${TRIP}`)).body;
+    expect(forOwner.members.map((m) => m.id)).not.toContain("demo_viewer");
+  });
+
+  it("is off when DEMO_TRIP_ID names a real trip instead of the sample", async () => {
+    const other = await startHarness({ env: { DEMO_TRIP_ID: TRIP } });
+    onTestFinished(() => other.close());
+    expect((await client(other.app).post("/auth/demo")).status).toBe(404);
   });
 });
 
@@ -746,7 +825,7 @@ describe("live updates", () => {
       const presence = await ownerStream.waitFor(
         (e) => e.event === "presence" && e.data.some((p: { id: string }) => p.id === editor.id),
       );
-      expect(presence.data.map((p: { name: string }) => p.name)).toEqual(expect.arrayContaining(["Brady", "Editor Friend"]));
+      expect(presence.data.map((p: { name: string }) => p.name)).toEqual(expect.arrayContaining(["Trip Owner", "Editor Friend"]));
 
       const view = (await editor.api.get<RouteView>(`/routes/${SHANGHAI}`)).body;
       await editor.api.patch(`/stops/${view.stops[0]!.id}`, { notes: "Live!", version: view.route.version });

@@ -7,7 +7,7 @@ What gets built tonight, in what order, how each piece is checked, and how it sh
 - Build a **Telegram bot** that turns shared reels and links into trip ideas, and **swipe to vote** on ideas.
 - Make the **trip-board page headers animate** like a real split-flap board.
 - Build **10 more improvements**: six planning and visualisation features, four polish and reliability passes.
-- Trippr is used **before the trip, not during it**. Connections abroad are shaky, so nothing here is for use on the road. The effort goes into planning, and into visualisations that make planning feel worth opening.
+- Gadaboo is used **before the trip, not during it**. Connections abroad are shaky, so nothing here is for use on the road. The effort goes into planning, and into visualisations that make planning feel worth opening.
 
 ## How it ships without anyone awake
 
@@ -53,7 +53,7 @@ Highest value first, so a short night still ships the important parts.
 
 ## 1. Telegram bot
 
-**What.** Add the Trippr bot to the group chat (or message it directly). Share a reel, a TikTok, a Google Maps link or any text, and it lands in the trip's Inbox, read by the same reader as forwarded emails. The bot replies with what happened: "Added Shibuya Sky to Tokyo's ideas", or "Saved to the Inbox; pick a city on Trippr".
+**What.** Add the Gadaboo bot to the group chat (or message it directly). Share a reel, a TikTok, a Google Maps link or any text, and it lands in the trip's Inbox, read by the same reader as forwarded emails. The bot replies with what happened: "Added Shibuya Sky to Tokyo's ideas", or "Saved to the Inbox; pick a city on Gadaboo".
 
 **Linking a chat to a trip.**
 - The Inbox page gets a Telegram panel with a link code and two buttons: "Add to a group" (`https://t.me/<bot>?startgroup=<code>`) and "Message the bot" (`?start=<code>`).
@@ -206,21 +206,21 @@ Planning often happens on bad hotel or café Wi-Fi.
 
 The bot stays off until these steps are done. Never paste the token into a chat or a file in the repo.
 
-1. **Create the bot.** In Telegram, open a chat with **@BotFather** and send `/newbot`. Give it a name (say *Trippr*) and a username ending in `bot` (say `trippr_trip_bot`). BotFather replies with a **token**. Keep it private.
+1. **Create the bot.** In Telegram, open a chat with **@BotFather** and send `/newbot`. Give it a name (say *Gadaboo*) and a username ending in `bot` (say `gadaboo_trip_bot`). BotFather replies with a **token**. Keep it private.
 2. **Let it read group messages.** In BotFather: `/setprivacy` → pick the bot → **Disable** (so it sees shared links in groups). Then `/setjoingroups` → **Enable**.
-3. **Store the token and a webhook secret** in Google Cloud: console.cloud.google.com → your Trippr project → **Secret Manager** → **Create secret**.
+3. **Store the token and a webhook secret** in Google Cloud: console.cloud.google.com → your Gadaboo project → **Secret Manager** → **Create secret**.
    - Name `trippr-telegram-bot-token`, value: paste the token. Create.
    - Name `trippr-telegram-webhook-secret`, value: any long random string. One way to make it, in PowerShell:
      `$b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); ($b | % { $_.ToString('x2') }) -join ''`
      Copy the output into the value box. Create.
-4. **Let the API read them.** On each of the two secrets: **Permissions** → **Grant access** → principal: the API's service account → role **Secret Manager Secret Accessor**. The API's account is shown on the Cloud Run service `trippr-api` → **Security** tab. If none is set there, it's the default compute account, `<project number>-compute@developer.gserviceaccount.com`. Your other `trippr-…` secrets already grant it, so you can copy from one of those.
+4. **Let the API read them.** On each of the two secrets: **Permissions** → **Grant access** → principal: the API's service account → role **Secret Manager Secret Accessor**. The API's account is shown on the Cloud Run service `trippr-api` → **Security** tab. If none is set there, it's the default compute account, `<project number>-compute@developer.gserviceaccount.com`. Your other `gadaboo-…` secrets already grant it, so you can copy from one of those.
 5. **Tell the deploy about them** (GitHub → the repo → Settings → Secrets and variables → Actions → Variables):
    - `TELEGRAM_BOT_TOKEN_SECRET` = `trippr-telegram-bot-token`
    - `TELEGRAM_WEBHOOK_SECRET_NAME` = `trippr-telegram-webhook-secret`
    - `TELEGRAM_BOT_USERNAME` = the bot's username, without the @
    - `TELEGRAM_WEBHOOK_URL` = your API's address plus `/telegram/webhook`. The address is shown at the top of the Cloud Run service `trippr-api` (it ends in `.run.app`).
 6. **Redeploy** (Actions → Deploy → Run workflow), or wait for the next merge. On startup the API registers its webhook with Telegram.
-7. **Link the trip.** In Trippr, open Inbox → Telegram → "Add to a group", pick your group chat, and send the code it shows. Share a reel to test.
+7. **Link the trip.** In Gadaboo, open Inbox → Telegram → "Add to a group", pick your group chat, and send the code it shows. Share a reel to test.
 
 Steps 3 to 5 can happen before the bot code is merged. The deploy only maps the secrets once step 5's variables exist, and the bot code ignores them until it's in.
 

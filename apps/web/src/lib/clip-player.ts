@@ -23,7 +23,7 @@ export function playerSrc(provider: ClipProvider, embedUrl: string, pageOrigin: 
 
 /** Sent once the player has loaded, so it starts reporting its state. */
 export function listenMessages(provider: ClipProvider): unknown[] {
-  return provider === "youtube" ? [JSON.stringify({ event: "listening", id: "trippr", channel: "widget" })] : [];
+  return provider === "youtube" ? [JSON.stringify({ event: "listening", id: "gadaboo", channel: "widget" })] : [];
 }
 
 /**

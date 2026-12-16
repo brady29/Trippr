@@ -3,7 +3,7 @@
  * scan, words, ranking). The labelled queries come from the pipeline, which resolves its label rules to place ids:
  *
  *   cd pipelines
- *   uv run python -m trippr_data eval-search --corpus out/bundles/<date>/places.parquet \
+ *   uv run python -m gadaboo_data eval-search --corpus out/bundles/<date>/places.parquet \
  *       --queries eval/search/queries_bundle.yaml --export-queries out/search-queries.json
  *   cd .. && pnpm eval:search --queries pipelines/out/search-queries.json [--path index|exact|auto] [--limit 10] [--min-mrr 0.5]
  *

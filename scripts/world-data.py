@@ -1,5 +1,5 @@
 """
-Builds Trippr's world reference data: seed/world/{countries,cities,airports}.json.
+Builds Gadaboo's world reference data: seed/world/{countries,cities,airports}.json.
 
 Sources (both free to reuse):
   - GeoNames, through the geonamescache package (cities over 15,000 people and
@@ -249,7 +249,7 @@ def main() -> None:
             }
         )
 
-    # Airports: those within reach of a Trippr city, each tagged with the city it serves: the one named as its
+    # Airports: those within reach of a Gadaboo city, each tagged with the city it serves: the one named as its
     # town, else the biggest pull (population over distance squared), so Lima's airport in Callao serves Lima.
     pops = {**seed_population, **{c["code"]: c["population"] for c in cities}}
     all_cities = [

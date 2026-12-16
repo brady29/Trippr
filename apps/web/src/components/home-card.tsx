@@ -1,7 +1,7 @@
 "use client";
 
-import type { RouteView } from "@trippr/contracts";
-import { dayDate, homeFlightLinks, shortDate, type AnchorState } from "@trippr/rules";
+import type { RouteView } from "@gadaboo/contracts";
+import { dayDate, homeFlightLinks, shortDate, type AnchorState } from "@gadaboo/rules";
 import type { ReactNode } from "react";
 import { useCitySearch } from "@/lib/queries";
 import { BookingLinks } from "./booking-links";

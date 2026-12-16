@@ -148,7 +148,7 @@ export function placeLinks(p: PlaceLinkInput): PlaceLink[] {
     else apple.set("q", query);
     add("apple-maps", "Apple Maps", `https://maps.apple.com/?${apple.toString()}`);
     if (pinned) {
-      const amap = new URLSearchParams({ position: `${p.lon},${p.lat}`, name: p.title, src: "trippr", coordinate: "wgs84", callnative: "1" });
+      const amap = new URLSearchParams({ position: `${p.lon},${p.lat}`, name: p.title, src: "gadaboo", coordinate: "wgs84", callnative: "1" });
       add("amap", "Amap", `https://uri.amap.com/marker?${amap.toString()}`);
     }
   }

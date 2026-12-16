@@ -1,5 +1,5 @@
-import { hasRole, todoBody, todoCheckBody, todoPatchBody, type TodosView, type TodoView } from "@trippr/contracts";
-import { suggestedTodos } from "@trippr/rules";
+import { hasRole, todoBody, todoCheckBody, todoPatchBody, type TodosView, type TodoView } from "@gadaboo/contracts";
+import { suggestedTodos } from "@gadaboo/rules";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";

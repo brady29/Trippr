@@ -1,4 +1,4 @@
-import type { Area, Hotel, RouteView } from "@trippr/contracts";
+import type { Area, Hotel, RouteView } from "@gadaboo/contracts";
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { E2E_API_URL, E2E_OWNER_INVITE } from "../playwright.config";
 
@@ -157,7 +157,7 @@ test("trip setup drafts a route around the must-dos and checks the home-by date"
   await row.getByLabel("On", { exact: true }).fill("2027-04-03");
   await page.getByRole("button", { name: "Skip to review" }).click();
   // Without the planner, the must-dos alone draft the route.
-  await page.getByRole("checkbox", { name: /Let Trippr set it up/ }).uncheck();
+  await page.getByRole("checkbox", { name: /Let Gadaboo set it up/ }).uncheck();
   await page.getByRole("button", { name: /^Create trip and draft a route/ }).click();
   await expect(page).toHaveURL(/\/routes\//);
   const kyoto = page.locator('[data-testid="stop-card"][data-city="UKY"]');

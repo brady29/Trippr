@@ -1,7 +1,7 @@
 "use client";
 
-import type { Activity } from "@trippr/contracts";
-import type { PlaceStatus } from "@trippr/rules";
+import type { Activity } from "@gadaboo/contracts";
+import type { PlaceStatus } from "@gadaboo/rules";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { useLookupPlace, useSetPlace } from "@/lib/queries";

@@ -1,18 +1,27 @@
 "use client";
 
-import type { TripListItem } from "@trippr/contracts";
-import { daysBetween, shortDate } from "@trippr/rules";
+import type { TripListItem } from "@gadaboo/contracts";
+import { daysBetween, shortDate } from "@gadaboo/rules";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { BoardHeader, Flaps, RequireAuth } from "@/components/shell";
-import { ErrorNote, Spinner, Tag } from "@/components/ui";
+import { useConfirm } from "@/components/confirm";
+import { useToast } from "@/components/toast";
+import { ActionMenu, Button, ErrorNote, Spinner, Tag } from "@/components/ui";
+import { api, storage } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
-import { useRoute, useTrip, useTrips } from "@/lib/queries";
+import { fetchedThisVisit } from "@/lib/persist";
+import { forgetTrip, keys, useRoute, useTrip, useTrips } from "@/lib/queries";
 import { mapStops } from "@/lib/geo/stops";
 import { NightMap } from "@/components/night-map";
 import { NewTripWizard } from "@/components/new-trip";
+import { FirstTripWelcome } from "@/components/first-trip";
 import { tripTile } from "@/lib/routes";
 
 const today = () => new Date().toLocaleDateString("en-CA");
+/** Set on this device once an account has had a trip, so an empty list later says "welcome back", not "first trip". */
+const hadTripsKey = (userId: string) => `trippr.had-trips:${userId}`;
 
 /** "Departs in 166 days", "Departs tomorrow", "Underway". */
 function departure(startDate: string): { big: string; small: string } {
@@ -33,7 +42,7 @@ function NextDeparture({ trip }: { trip: TripListItem }) {
   const stops = view.data ? mapStops(view.data.stops) : [];
   const d = departure(trip.startDate);
   return (
-    <Link href={`/trips/${trip.id}`} className="stagger group block overflow-hidden rounded-2xl shadow-[0_24px_50px_-30px_rgb(0_0_0/0.7)]" data-testid="next-departure">
+    <Link href={`/trips/${trip.id}`} className="stagger group block overflow-hidden rounded-3xl shadow-[var(--lift)] transition-transform duration-200 hover:-translate-y-0.5" data-testid="next-departure">
       {stops.length ? (
         <NightMap stops={stops} className="h-72 sm:h-80" label={`Map of ${trip.name}`} insetTop={22} insetBottom={56}>
           <Overlay trip={trip} d={d} cities={current?.cities ?? []} />
@@ -51,10 +60,10 @@ function Overlay({ trip, d, cities }: { trip: TripListItem; d: { big: string; sm
   return (
     <>
       <div className="pointer-events-none absolute left-4 top-3 font-mono text-[10px] uppercase tracking-[0.25em] text-amber-soft/75">
-        <span className="blink mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#ff5a4d] align-middle" />
+        <span className="blink mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-accent align-middle" />
         Next departure
       </div>
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-black/80 via-black/50 to-transparent px-4 pb-3.5 pt-14">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-board via-board/80 to-transparent px-4 pb-3.5 pt-14">
         <div className="min-w-0">
           <div className="truncate text-xl font-semibold text-white group-hover:underline sm:text-2xl">{trip.name}</div>
           <div className="mt-0.5 truncate font-mono text-[11px] text-amber-soft/80">
@@ -73,15 +82,28 @@ function Overlay({ trip, d, cities }: { trip: TripListItem; d: { big: string; sm
   );
 }
 
-function TripRow({ trip, index = 0 }: { trip: TripListItem; index?: number }) {
+function TripRow({
+  trip,
+  index = 0,
+  onDelete,
+  deleting = false,
+}: {
+  trip: TripListItem;
+  index?: number;
+  onDelete?: (trip: TripListItem) => void;
+  /** Its delete is on the way: the menu can't send another. */
+  deleting?: boolean;
+}) {
   const d = departure(trip.startDate);
   const archived = Boolean(trip.archivedAt);
   return (
     // The rows come in one after another, after the next departure above them has landed.
     <li className="stagger" style={{ ["--i" as string]: index + 2 }}>
-      <Link
-        href={`/trips/${trip.id}`}
-        className={`ticket group grid grid-cols-[minmax(0,1fr)_auto] items-stretch hover:border-ink-faint sm:grid-cols-[auto_minmax(0,1fr)_auto] ${archived ? "opacity-75" : ""}`}
+      {/* The trip's name is the link, stretched over the whole ticket; the "⋯" menu sits above it in its own stub. */}
+      <div
+        // An archived trip is dimmed, except while its "⋯" menu has the focus: a dimmed ticket is a stacking context, and
+        // the menu would open faded and underneath the next row.
+        className={`ticket group grid grid-cols-[minmax(0,1fr)_auto_auto] items-stretch hover:border-ink-faint sm:grid-cols-[auto_minmax(0,1fr)_auto_auto] ${archived ? "opacity-75 focus-within:opacity-100" : ""}`}
         data-testid="trip-row"
         data-archived={archived || undefined}
       >
@@ -92,7 +114,13 @@ function TripRow({ trip, index = 0 }: { trip: TripListItem; index?: number }) {
         </div>
         <div className="min-w-0 px-4 py-3.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="truncate text-lg font-semibold group-hover:underline">{trip.name}</span>
+            {/* Focused from the keyboard, the ring goes round the whole ticket (the stretched part), not just the name. */}
+            <Link
+              href={`/trips/${trip.id}`}
+              className="static truncate text-lg font-semibold after:absolute after:inset-0 after:z-[1] after:rounded-[14px] group-hover:underline focus-visible:outline-none! focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-sky"
+            >
+              {trip.name}
+            </Link>
             <Tag tone={trip.role === "owner" ? "dark" : "plain"}>{trip.role}</Tag>
           </div>
           <div className="mt-0.5 font-mono text-xs text-ink-soft">
@@ -110,19 +138,91 @@ function TripRow({ trip, index = 0 }: { trip: TripListItem; index?: number }) {
             </>
           )}
         </div>
-      </Link>
+        {onDelete ? (
+          <div className="relative z-10 grid place-items-center pr-1.5" data-testid="trip-row-menu">
+            <ActionMenu
+              label={`${trip.name} options`}
+              actions={[{ label: deleting ? "Deleting…" : "Delete trip", danger: true, disabled: deleting, onSelect: () => onDelete(trip) }]}
+            />
+          </div>
+        ) : (
+          // The same width as the menu's stub, so every row's countdown lines up. Not on a phone, where the trip's
+          // name needs the room more than the countdowns need lining up.
+          <div className="hidden w-[2.625rem] sm:block" aria-hidden />
+        )}
+      </div>
     </li>
   );
 }
 
+/**
+ * Deleting a trip from My trips, for its owners. It asks first, by name, because it can't be undone: the routes,
+ * tickets, ideas and what everyone owes all go, for everyone on the trip.
+ */
+function useDeleteTrip() {
+  const qc = useQueryClient();
+  const toast = useToast();
+  const confirm = useConfirm();
+  // Trips whose delete is on the way, so a second click doesn't send another (which would only fail: it's gone).
+  const [deleting, setDeleting] = useState<ReadonlySet<string>>(new Set());
+  const mark = (id: string, on: boolean) =>
+    setDeleting((was) => {
+      const next = new Set(was);
+      if (on) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+  const remove = useMutation({
+    mutationFn: (trip: TripListItem) => api(`/trips/${trip.id}`, { method: "DELETE" }),
+    onMutate: (trip) => mark(trip.id, true),
+    onSettled: (_data, _error, trip) => mark(trip.id, false),
+    onSuccess: (_data, trip) => {
+      forgetTrip(qc, trip.id);
+      void qc.invalidateQueries({ queryKey: keys.trips });
+      toast(`${trip.name} is deleted.`, "ok");
+    },
+    onError: (e: unknown) => toast(e instanceof Error ? e.message : "That trip wasn't deleted", "error"),
+  });
+  const ask = async (trip: TripListItem) => {
+    if (deleting.has(trip.id)) return;
+    const yes = await confirm({
+      title: `Delete ${trip.name}?`,
+      body: (
+        <>
+          <p>
+            Its routes, tickets, hotels, ideas, expenses and to-dos are deleted for everyone on the trip. This can&apos;t be undone.
+          </p>
+          {trip.archivedAt ? null : <p>To put it away and keep everything, archive it from the trip&apos;s page instead.</p>}
+        </>
+      ),
+      confirmLabel: "Delete trip",
+      danger: true,
+    });
+    if (yes) remove.mutate(trip);
+  };
+  return { ask, deleting };
+}
+
 function Trips() {
-  const { me } = useAuth();
+  const { me, canCreateAccount, signOut } = useAuth();
   const trips = useTrips();
+  const deleteTrip = useDeleteTrip();
+  // Only an owner can delete a trip (the demo account can't change anything, and the demo's own trip has to stay).
+  const canDelete = (t: TripListItem) => (t.role === "owner" && !t.demo && !me?.isDemo ? deleteTrip.ask : undefined);
   const all = [...(trips.data ?? [])].sort((a, b) => a.startDate.localeCompare(b.startDate));
   // Trips an owner put away sit in their own folded list, out of the way and still there.
   const list = all.filter((t) => !t.archivedAt);
   const archived = all.filter((t) => t.archivedAt);
   const empty = trips.data?.length === 0;
+  // The big first-trip welcome only once the API itself says there are no trips; an empty list from the device's
+  // offline copy gets the small note, so someone with trips doesn't see "let's plan your first trip" flash past.
+  const firstVisit = empty && !me?.isDemo && fetchedThisVisit(trips.dataUpdatedAt);
+  const userId = me?.id;
+  const hasTrips = Boolean(trips.data?.length);
+  useEffect(() => {
+    if (userId && hasTrips) storage.set(hadTripsKey(userId), "1");
+  }, [userId, hasTrips]);
+  const returning = userId ? storage.get(hadTripsKey(userId)) === "1" : false;
   // The soonest trip not long past (a trip that started recently may still be under way).
   const next = list.find((t) => daysBetween(today(), t.startDate) > -60) ?? list.at(-1);
   return (
@@ -135,20 +235,27 @@ function Trips() {
           <div className="rounded-2xl border border-mark/60 bg-mark/10 px-4 py-3 text-sm" data-testid="demo-banner">
             <p className="font-semibold">You&apos;re looking around the demo</p>
             <p className="mt-0.5 text-ink-soft">
-              This sample trip is read-only, so open it, swipe through the ideas and look around. When you&apos;re ready to plan your own, sign out from
-              the menu at the bottom left and sign in.{" "}
+              This sample trip is read-only, so open it, vote on the ideas and look around.
+              {canCreateAccount ? " When you're ready to plan your own, make a free account." : " This copy of Gadaboo doesn't take new accounts."}{" "}
               <Link href="/guide" className="font-medium text-accent-text underline-offset-2 hover:underline">
-                How Trippr works
+                How Gadaboo works
               </Link>
             </p>
+            {/* Leaving the demo signs it out, which brings back the welcome with the boarding pass on its first screen. */}
+            {canCreateAccount ? (
+              <Button variant="primary" size="sm" className="mt-2.5" onClick={() => void signOut()} data-testid="demo-make-account">
+                Make my own account
+              </Button>
+            ) : null}
           </div>
         ) : null}
-        {empty ? (
+        {firstVisit ? <FirstTripWelcome name={me?.name} returning={returning} /> : null}
+        {empty && !firstVisit ? (
           <div className="rounded-2xl border border-dashed border-line bg-card px-5 py-8 text-center">
             <p className="font-semibold">No trips yet</p>
             <p className="mt-1 text-sm text-ink-soft">Tell me about your first one below, or open an invite link a friend sent you.</p>
             <p className="mt-2 text-sm">
-              New to Trippr?{" "}
+              New to Gadaboo?{" "}
               <Link href="/guide" className="font-medium text-accent-text underline-offset-2 hover:underline">
                 Read the three-minute guide
               </Link>
@@ -168,7 +275,7 @@ function Trips() {
             ) : null}
             <ul className="space-y-2.5">
               {list.map((t, i) => (
-                <TripRow key={t.id} trip={t} index={i} />
+                <TripRow key={t.id} trip={t} index={i} onDelete={canDelete(t)} deleting={deleteTrip.deleting.has(t.id)} />
               ))}
             </ul>
           </section>
@@ -185,7 +292,7 @@ function Trips() {
             </summary>
             <ul className="mt-2.5 space-y-2.5">
               {archived.map((t) => (
-                <TripRow key={t.id} trip={t} />
+                <TripRow key={t.id} trip={t} onDelete={canDelete(t)} deleting={deleteTrip.deleting.has(t.id)} />
               ))}
             </ul>
           </details>

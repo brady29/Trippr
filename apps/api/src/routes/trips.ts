@@ -12,13 +12,13 @@ import {
   type InvitePreview,
   type RouteView,
   type TripDetail,
-} from "@trippr/contracts";
+} from "@gadaboo/contracts";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";
 import { namesFor } from "../demo";
 import { badRequest, inviteExpired, notFound } from "../errors";
-import { budgetPerPerson, draftRoute } from "@trippr/rules";
+import { budgetPerPerson, draftRoute } from "@gadaboo/rules";
 import { arriveModes } from "../services/leg-evidence";
 import { newToken } from "../ids";
 import { buildRouteView, summarize } from "../services/route-view";
@@ -34,7 +34,10 @@ export function tripRoutes(app: FastifyInstance, ctx: AppContext) {
     return buildRouteView(stored, role);
   }
 
-  app.get("/trips", async (req) => repos.trips.listForUser(ctx.user(req).id));
+  app.get("/trips", async (req) => {
+    const trips = await repos.trips.listForUser(ctx.user(req).id);
+    return trips.map((t) => (config.DEMO_TRIP_ID && t.id === config.DEMO_TRIP_ID ? { ...t, demo: true } : t));
+  });
 
   /**
    * A new trip. With must-dos (fixed-date things in cities), the first route is
@@ -154,6 +157,21 @@ export function tripRoutes(app: FastifyInstance, ctx: AppContext) {
     await repos.trips.patch(id, { ...patch, home });
     ctx.notify(id, { kind: "trip" }, user.id);
     return repos.trips.get(id);
+  });
+
+  /**
+   * An owner deletes the trip for everyone, with everything in it. It can't be undone (archiving is the gentle
+   * way to put a trip away). The demo's trip can't be deleted: the demo sign-in opens it.
+   */
+  app.delete("/trips/:id", async (req, reply) => {
+    const user = ctx.user(req);
+    const { id } = ctx.parse(idParams, req.params);
+    await guards.trip(user, id, "owner");
+    if (config.DEMO_TRIP_ID && id === config.DEMO_TRIP_ID) throw badRequest("This is the demo's trip, so it can't be deleted. Archive it instead.");
+    await repos.trips.remove(id);
+    // Anyone with it open is sent back to their trips.
+    ctx.notify(id, { kind: "deleted" }, user.id);
+    reply.status(204);
   });
 
   /** Owner changes a member's role. */

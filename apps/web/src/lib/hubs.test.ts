@@ -1,5 +1,5 @@
-import { createLegBody } from "@trippr/contracts";
-import { quoteLeg, ticketTotal } from "@trippr/rules";
+import { createLegBody } from "@gadaboo/contracts";
+import { quoteLeg, ticketTotal } from "@gadaboo/rules";
 import { describe, expect, it } from "vitest";
 import { returnHomeLegBody } from "./hubs";
 

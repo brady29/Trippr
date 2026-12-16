@@ -1,5 +1,5 @@
-import type { SetupFlight, SetupStep, SetupStepKey, TripRef, TripSetupAnswers, TripSetupResult, TripSetupStatus } from "@trippr/contracts";
-import { STYLE_LABELS, budgetPerPerson as quizBudget, daysBetween, tripStyle, type ArriveMode, type PlaceFacts } from "@trippr/rules";
+import type { SetupFlight, SetupStep, SetupStepKey, TripRef, TripSetupAnswers, TripSetupResult, TripSetupStatus } from "@gadaboo/contracts";
+import { STYLE_LABELS, budgetPerPerson as quizBudget, daysBetween, tripStyle, type ArriveMode, type PlaceFacts } from "@gadaboo/rules";
 import { ModelError } from "../../ai";
 import { AppError, badRequest, notFound } from "../../errors";
 import { newId, nowIso } from "../../ids";
@@ -121,7 +121,7 @@ export function createTripSetup(deps: TripSetupDeps) {
       const mustDos = answers.mustDos ?? [];
       const owner = await deps.members.as({ id: userId, name: null });
 
-      // Every city the must-dos and the planners name, looked up once: null for one Trippr doesn't know.
+      // Every city the must-dos and the planners name, looked up once: null for one Gadaboo doesn't know.
       const places = new Map<string, Place | null>();
       const lookUp = async (codes: string[]) => {
         const missing = [...new Set(codes)].filter((c) => !places.has(c));

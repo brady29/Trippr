@@ -1,4 +1,4 @@
-import type { ExpenseView, FxRatesView, LedgerView } from "@trippr/contracts";
+import type { ExpenseView, FxRatesView, LedgerView } from "@gadaboo/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createRepositories } from "../src/repositories";
 import { mergeWithTable, parseBoc, rateBetween, tableRates } from "../src/services/fx/rates";

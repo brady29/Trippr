@@ -1,4 +1,4 @@
-import type { SetupStep, SetupStepKey, TripSetupResult, TripSetupStatus } from "@trippr/contracts";
+import type { SetupStep, SetupStepKey, TripSetupResult, TripSetupStatus } from "@gadaboo/contracts";
 import type { StoredSetup } from "../../repositories/setup";
 import type { SavedAnswers } from "./types";
 

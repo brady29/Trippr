@@ -1,4 +1,4 @@
-import type { InboxItem, InboxResult, LibraryActivity } from "@trippr/contracts";
+import type { InboxItem, InboxResult, LibraryActivity } from "@gadaboo/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createScriptedAdapter } from "../src/ai/scripted";
 import type { LookupResult } from "../src/services/inbox/lookup";

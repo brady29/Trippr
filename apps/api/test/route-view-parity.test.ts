@@ -1,4 +1,4 @@
-import { applyEdit, deriveRoute, type RouteEdit, type RouteView, type StopLibrary } from "@trippr/contracts";
+import { applyEdit, deriveRoute, type RouteEdit, type RouteView, type StopLibrary } from "@gadaboo/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { signIn, startHarness, type Harness } from "./harness";
 

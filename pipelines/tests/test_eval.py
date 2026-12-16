@@ -6,9 +6,9 @@ import csv
 
 import pytest
 
-from trippr_data.eval_er import evaluate, format_eval, load_labelled, sample_pairs
-from trippr_data.layout import eval_file
-from trippr_data.match import MatchConfig
+from gadaboo_data.eval_er import evaluate, format_eval, load_labelled, sample_pairs
+from gadaboo_data.layout import eval_file
+from gadaboo_data.match import MatchConfig
 
 from .test_match import DATE, place, write_staged
 

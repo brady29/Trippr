@@ -11,7 +11,7 @@ import {
   type LibraryActivity,
   type RouteView,
   deriveRoute,
-} from "@trippr/contracts";
+} from "@gadaboo/contracts";
 import {
   addDays,
   bookingNames,
@@ -23,7 +23,7 @@ import {
   planNights,
   safeWebUrl,
   type RuleStop,
-} from "@trippr/rules";
+} from "@gadaboo/rules";
 import { z } from "zod/v4";
 import { jsonSchemaOf } from "../../ai/json";
 import { isSameIdea } from "../members";

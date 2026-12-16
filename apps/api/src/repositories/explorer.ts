@@ -1,4 +1,4 @@
-import type { Area, AreaVibe, Hotel, Hub, HubKind, PriceBasis, Role, StayStatus } from "@trippr/contracts";
+import type { Area, AreaVibe, Hotel, Hub, HubKind, PriceBasis, Role, StayStatus } from "@gadaboo/contracts";
 import type { GraphClient } from "../db/graph";
 import { newId, nowIso } from "../ids";
 import { cypher } from "./queries";

@@ -14,6 +14,7 @@ import { seedDatabase, type SeedResult } from "../src/db/seed";
 import type { FlightPricesOptions } from "../src/services/flights/service";
 import type { QueryEmbedder } from "../src/services/search/embedder";
 import type { TelegramApi } from "../src/services/telegram/api";
+import type { InstagramApi } from "../src/services/instagram/api";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 export const SEED_DIR = resolve(ROOT, "seed");
@@ -56,6 +57,8 @@ export async function startHarness(
     queryEmbedder?: QueryEmbedder | null;
     /** A fake Telegram Bot API; the bot is on only when the test also sets TELEGRAM_BOT_TOKEN and TELEGRAM_WEBHOOK_SECRET. */
     telegramApi?: TelegramApi;
+    /** A fake Instagram Graph API; the bot is on only when the test also sets the INSTAGRAM_* token, secret and verify token. */
+    instagramApi?: InstagramApi;
     /**
      * Fake fetches for outside services (exchange rates, card photos, the weather archive, Wikidata ideas, inbox link
      * previews, short Google Maps links). A fake turns its service on; without one it is off and nothing is fetched.
@@ -65,14 +68,14 @@ export async function startHarness(
     world?: boolean;
   } = {},
 ): Promise<Harness> {
-  const graph = `trippr_test_${randomBytes(4).toString("hex")}`;
+  const graph = `gadaboo_test_${randomBytes(4).toString("hex")}`;
   const config = loadConfig({
     ...process.env,
     NODE_ENV: "test",
     FALKORDB_GRAPH: graph,
     APP_JWT_SECRET: "test-secret-test-secret-test-secret-123",
     AUTH_DEV_LOGIN: "true",
-    DEMO_TRIP_ID: "asia-2027",
+    DEMO_TRIP_ID: "demo-trip",
     LOG_LEVEL: "warn",
     GEOCODER: "none",
     GEMINI_API_KEY: "",
@@ -83,6 +86,7 @@ export async function startHarness(
     VERTEX_PROJECT_ID: "",
     GOOGLE_CLOUD_PROJECT: "",
     PLANNER_PROVIDER: options.modelAdapter ? "gemini" : "rules",
+    INSTAGRAM_ACCESS_TOKEN: "",
     ...options.env,
   });
   const db = await createGraphClient(config);
@@ -104,6 +108,7 @@ export async function startHarness(
     ...(options.flightPrices ? { flightPrices: options.flightPrices } : {}),
     ...(options.queryEmbedder !== undefined ? { queryEmbedder: options.queryEmbedder } : {}),
     ...(options.telegramApi ? { telegramApi: options.telegramApi } : {}),
+    ...(options.instagramApi ? { instagramApi: options.instagramApi } : {}),
     ...(options.fetches ? { fetches: options.fetches } : {}),
     modelAdapter: options.modelAdapter ?? null,
   });

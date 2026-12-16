@@ -1,5 +1,5 @@
-import type { MediaItem } from "@trippr/contracts";
-import { mediaSearchText, mentionsPlace, placeKeywords, socialVideo } from "@trippr/rules";
+import type { MediaItem } from "@gadaboo/contracts";
+import { mediaSearchText, mentionsPlace, placeKeywords, socialVideo } from "@gadaboo/rules";
 import type { MediaPlace } from "../../repositories/media";
 import type { Repositories } from "../../repositories";
 import { commonsFiles, commonsNear, commonsSearch, rankNearbyFiles, toMediaItem, wikidataFiles, type CommonsDeps } from "./commons";

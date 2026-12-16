@@ -1,6 +1,6 @@
 import pytest
 
-from trippr_data.enrich.faithfulness import format_problems, unsupported_terms
+from gadaboo_data.enrich.faithfulness import format_problems, unsupported_terms
 
 from .conftest import make_place
 

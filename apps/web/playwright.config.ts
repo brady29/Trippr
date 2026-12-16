@@ -2,7 +2,7 @@ import { fileURLToPath } from "node:url";
 import { defineConfig, devices } from "@playwright/test";
 
 /**
- * Smoke tests against a real API and a throwaway graph (trippr_e2e), which
+ * Smoke tests against a real API and a throwaway graph (gadaboo_e2e), which
  * is reset, re-seeded with the real trip and loaded with a small catalogue bundle every run.
  */
 const API_PORT = 8081;
@@ -19,10 +19,10 @@ const apiEnv = {
   NODE_ENV: "test",
   PORT: String(API_PORT),
   FALKORDB_URL: process.env.FALKORDB_URL ?? "redis://localhost:6379",
-  FALKORDB_GRAPH: "trippr_e2e",
+  FALKORDB_GRAPH: "gadaboo_e2e",
   APP_JWT_SECRET: "e2e-secret-e2e-secret-e2e-secret-0123",
   AUTH_DEV_LOGIN: "true",
-  DEMO_TRIP_ID: "asia-2027",
+  DEMO_TRIP_ID: "demo-trip",
   WEB_ORIGIN: `http://localhost:${WEB_PORT}`,
   PUBLIC_WEB_URL: `http://localhost:${WEB_PORT}`,
   SEED_OWNER_INVITE: E2E_OWNER_INVITE,

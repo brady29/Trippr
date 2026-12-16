@@ -1,4 +1,4 @@
-import type { BookingsResult, InboxItem, InboxResult, LedgerView, LegPrivate, LibraryActivity, RouteView } from "@trippr/contracts";
+import type { BookingsResult, InboxItem, InboxResult, LedgerView, LegPrivate, LibraryActivity, RouteView } from "@gadaboo/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Extracted, InboxReader } from "../src/services/inbox/reader";
 import { client, signIn, startHarness, type Harness } from "./harness";
@@ -245,7 +245,7 @@ describe("receipts in the inbox", () => {
     expect(item!.suggestion).toMatchObject({ kind: "expense", expenseId: expense.id });
   });
 
-  it("waits for a person when the currency is one Trippr doesn't know", async () => {
+  it("waits for a person when the currency is one Gadaboo doesn't know", async () => {
     next = { items: [receipt(12, "XAU", "Gold leaf ice cream")] };
     const [item] = (await owner.api.post<InboxItem[]>(`/trips/${TRIP}/inbox`, { text: "Fancy" })).body;
     expect(item).toMatchObject({ kind: "expense", status: "pending" });

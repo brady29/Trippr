@@ -1,4 +1,4 @@
-import type { SearchMatch } from "@trippr/contracts";
+import type { SearchMatch } from "@gadaboo/contracts";
 import type { SearchCandidate } from "../../repositories/search";
 
 /**

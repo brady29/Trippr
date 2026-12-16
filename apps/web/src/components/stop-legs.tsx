@@ -1,7 +1,7 @@
 "use client";
 
-import { LEG_MODES, LEG_STATUSES, type Hub, type HubKind, type Leg, type LegMode, type LegStatus, type StopView, type TravelOptionsResult } from "@trippr/contracts";
-import { TRAVEL_LABEL } from "@trippr/rules";
+import { LEG_MODES, LEG_STATUSES, type Hub, type HubKind, type Leg, type LegMode, type LegStatus, type StopView, type TravelOptionsResult } from "@gadaboo/contracts";
+import { TRAVEL_LABEL } from "@gadaboo/rules";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useId, useState, type ComponentProps, type ReactNode } from "react";
 import { api } from "@/lib/api";

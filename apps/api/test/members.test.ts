@@ -1,5 +1,5 @@
-import type { LibraryActivity, RouteView } from "@trippr/contracts";
-import { addDays } from "@trippr/rules";
+import type { LibraryActivity, RouteView } from "@gadaboo/contracts";
+import { addDays } from "@gadaboo/rules";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { DEMO_USER_ID } from "../src/demo";
 import { isSameIdea, MemberActionError, type MemberSession } from "../src/services/members";
@@ -302,7 +302,7 @@ describe("member actions in-process", () => {
     // From outside the limit holds, and a guessed in-process header doesn't get around it.
     const statuses: number[] = [];
     for (let i = 0; i < 6; i++) {
-      const res = await limited.app.inject({ method: "GET", url: `/trips/${TRIP}`, headers: { authorization: `Bearer ${me.token}`, "x-trippr-in-process": "guess" } });
+      const res = await limited.app.inject({ method: "GET", url: `/trips/${TRIP}`, headers: { authorization: `Bearer ${me.token}`, "x-gadaboo-in-process": "guess" } });
       statuses.push(res.statusCode);
     }
     expect(statuses).toContain(429);

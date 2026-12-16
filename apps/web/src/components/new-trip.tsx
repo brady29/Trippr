@@ -1,6 +1,6 @@
 "use client";
 
-import type { City, TripSetupInput } from "@trippr/contracts";
+import type { City, TripSetupInput } from "@gadaboo/contracts";
 import {
   DEFAULT_BUDGET_STYLE,
   INTERESTS,
@@ -21,10 +21,10 @@ import {
   type Interest,
   type StyleKey,
   type TripPace,
-} from "@trippr/rules";
+} from "@gadaboo/rules";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { api } from "@/lib/api";
 import { keys } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
@@ -130,7 +130,7 @@ function Slider({
   );
 }
 
-/** One box that finds both countries and cities: a country lets Trippr choose the cities. */
+/** One box that finds both countries and cities: a country lets Gadaboo choose the cities. */
 function PlaceSearch({ onPick, taken }: { onPick: (p: Place) => void; taken: (p: Place) => boolean }) {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
@@ -230,10 +230,13 @@ function PlaceSearch({ onPick, taken }: { onPick: (p: Place) => void; taken: (p:
   );
 }
 
+/** Sent on `window` from outside the form (the first-trip welcome): open the form on its first step, cursor in the name. */
+export const START_TRIP_EVENT = "gadaboo:start-trip";
+
 /**
  * Starting a trip: a short quiz in five steps. The answers set the trip up (dates, home, group, comfort levels,
- * budget) and, unless the group turns it off, Trippr's planner drafts the first route from them: cities and
- * nights, neighbourhoods to stay in, ideas to swipe on, flight estimates and a budget check.
+ * budget) and, unless the group turns it off, Gadaboo's planner drafts the first route from them: cities and
+ * nights, neighbourhoods to stay in, ideas to vote on, flight estimates and a budget check.
  */
 export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
   const router = useRouter();
@@ -243,6 +246,23 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
   const [choice, setOpen] = useState<boolean | null>(null);
   const open = choice ?? startOpen;
   const [step, setStep] = useState(0);
+  // Bumped by START_TRIP_EVENT; the effect below runs once the first step is drawn, so the name field is there.
+  const [startAsked, setStartAsked] = useState(0);
+  const nameField = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const onStart = () => {
+      setOpen(true);
+      setStep(0);
+      setStartAsked((n) => n + 1);
+    };
+    window.addEventListener(START_TRIP_EVENT, onStart);
+    return () => window.removeEventListener(START_TRIP_EVENT, onStart);
+  }, []);
+  useEffect(() => {
+    if (!startAsked) return;
+    nameField.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    nameField.current?.focus({ preventScroll: true });
+  }, [startAsked]);
   // The trip
   const [name, setName] = useState("");
   const [startDate, setStartDate] = useState("");
@@ -390,7 +410,7 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
           <>
             <div>
               <Label htmlFor="trip-name">Trip name</Label>
-              <Input id="trip-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Asia 2027" required autoFocus={!startOpen} />
+              <Input ref={nameField} id="trip-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Asia 2027" required autoFocus={!startOpen} />
             </div>
             <fieldset className="space-y-2">
               <legend className={SECTION}>When</legend>
@@ -666,9 +686,9 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
             <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-line p-3">
               <input type="checkbox" className="mt-1 h-4 w-4 accent-[var(--color-accent)]" checked={plan} onChange={(e) => setPlan(e.target.checked)} />
               <span>
-                <span className="block text-sm font-semibold">Let Trippr set it up</span>
+                <span className="block text-sm font-semibold">Let Gadaboo set it up</span>
                 <span className="block text-xs text-ink-soft">
-                  I&apos;ll draft a route with nights in each city, pick neighbourhoods to stay in, add ideas to swipe on, and estimate flights and the budget. It takes about a minute, and you can change all of it afterwards.
+                  I&apos;ll draft a route with nights in each city, pick neighbourhoods to stay in, add ideas to vote on, and estimate flights and the budget. It takes about a minute, and you can change all of it afterwards.
                 </span>
               </span>
             </label>

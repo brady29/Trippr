@@ -1,4 +1,4 @@
-import type { MatrixLink } from "@trippr/rules";
+import type { MatrixLink } from "@gadaboo/rules";
 import type { GraphClient } from "../db/graph";
 import { cypher } from "./queries";
 import { num, optNum, str } from "./util";
@@ -48,7 +48,7 @@ type PlaceRow = Omit<StoredPlace, "hubs"> & { hubs: ({ kind: string | null; stat
 type LinkRow = { from: string; to: string; mode: string; minutes: unknown; costCad: unknown; source: unknown; note: unknown };
 type FareRow = { origin: string; destination: string; departDate: string; snapshotDate: string; priceCad: unknown; sample: boolean | null };
 
-/** What Trippr knows about getting between cities: the places, the stored Links, the airports and the Live fares. */
+/** What Gadaboo knows about getting between cities: the places, the stored Links, the airports and the Live fares. */
 export function travelRepository(db: GraphClient) {
   const q = (name: string) => cypher(name, db.dialect);
   const read = { readOnly: true };

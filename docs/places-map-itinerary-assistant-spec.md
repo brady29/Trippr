@@ -1,10 +1,10 @@
 # Places, Map, Itinerary and Trip Assistant Spec
 
-Nov 19, 2026 · Trippr (Asia 2027) · feature spec, ready to build
+Nov 19, 2026 · Gadaboo (Asia 2027) · feature spec, ready to build
 
 ## Overview
 
-Trippr can now plan routes, show the trip as a graph, list what's booked, and read confirmations and social links that arrive in the trip inbox. This spec covers the next step: making every idea a real **place** you can find, see on a map, put on a day, and ask questions about.
+Gadaboo can now plan routes, show the trip as a graph, list what's booked, and read confirmations and social links that arrive in the trip inbox. This spec covers the next step: making every idea a real **place** you can find, see on a map, put on a day, and ask questions about.
 
 | # | Feature | In one line |
 |---|---|---|
@@ -27,7 +27,7 @@ Users are the same group: Brady (owner) and 4 to 5 friends (editors and viewers)
 - Ask "what's still unbooked in China?" or "find a free day near Osaka for a day trip" and get an answer grounded in the trip graph, with changes proposed rather than made.
 - Make the public repo read well as a portfolio piece.
 
-**Not in this version:** live prices, booking inside Trippr, turn-by-turn directions, offline maps, an assistant that changes the trip without a person clicking Apply, reply emails from the inbox (these need a domain we own).
+**Not in this version:** live prices, booking inside Gadaboo, turn-by-turn directions, offline maps, an assistant that changes the trip without a person clicking Apply, reply emails from the inbox (these need a domain we own).
 
 ## Features
 
@@ -66,7 +66,7 @@ Browser ── Map tab ─────────► GET /trips/:id/graph (exis
 
 The obvious way to "find the Google Maps pin" is the Places API. It is the wrong fit here:
 
-- **Non-Google maps.** The Google Maps Platform terms don't allow showing Places content on a non-Google map, and Trippr's map is MapLibre with OpenFreeMap tiles.
+- **Non-Google maps.** The Google Maps Platform terms don't allow showing Places content on a non-Google map, and Gadaboo's map is MapLibre with OpenFreeMap tiles.
 - **Caching.** The terms allow storing place IDs, but coordinates may be cached for only 30 days, so every pin would need a refresh job.
 - **Coverage.** Google's place data in mainland China is thin, and the app is blocked there without a VPN.
 
@@ -121,7 +121,7 @@ The reader already pulls activities out of a message (title, city, source URL, t
 - An interface `Geocoder.search({ text, near: {lat, lon}, countryIso }) → { lat, lon, address, osmId } | null`.
 - First implementation: **Nominatim** (public OSM service). It needs no key. Its usage policy:
   - at most one request a second, enforced with a queue in the API
-  - a `User-Agent` naming the app (`Trippr (github.com/brady29/Trippr)`)
+  - a `User-Agent` naming the app (`Gadaboo (github.com/brady29/gadaboo)`)
   - results cached
   - no bulk jobs.
 
@@ -219,7 +219,7 @@ The existing per-route `.ics` download stays. The feed adds a subscription that 
   - Legs as timed events, converted to UTC from their stored offsets so every calendar shows them correctly.
   - Stays as all-day events from check-in to check-out.
   - Planned activities with a day: timed when they have a start time, all-day otherwise.
-  - Each event links back to Trippr and to the activity's Maps pin.
+  - Each event links back to Gadaboo and to the activity's Maps pin.
 - **Booking references:** included only when the member is an editor **and** ticks "Include booking references". Calendar providers store feed contents on their own servers, so this is off by default. Viewer feeds never include them.
 - **Event IDs and caching:**
   - Stable UIDs (`leg-<id>@trippr`, `stay-<stopId>@trippr`, `act-<stopId>-<activityId>@trippr`) plus `LAST-MODIFIED`, so a change updates the event instead of duplicating it.

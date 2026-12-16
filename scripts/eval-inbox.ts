@@ -23,7 +23,7 @@ import {
   type ExtractedItem,
   type LookupCity,
   type ReaderContext,
-} from "@trippr/api/inbox-eval";
+} from "@gadaboo/api/inbox-eval";
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 

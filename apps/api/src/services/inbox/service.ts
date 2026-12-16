@@ -12,8 +12,8 @@ import {
   type RouteView,
   type StaySuggestion,
   type StopView,
-} from "@trippr/contracts";
-import { classifyLink, CURRENCIES, decimalsOf, formatMoney, urlsIn } from "@trippr/rules";
+} from "@gadaboo/contracts";
+import { classifyLink, CURRENCIES, decimalsOf, formatMoney, urlsIn } from "@gadaboo/rules";
 import type { AppContext } from "../../app";
 import { AppError, badRequest } from "../../errors";
 import { nowIso } from "../../ids";
@@ -42,6 +42,11 @@ export interface Incoming {
   images?: NonNullable<import("./reader").ReaderMessage["images"]>;
   /** The trip member who sent it, when known. */
   sender: Sender | null;
+  /**
+   * What the sender's platform said about a link the message carries (a shared Reel's caption, from Instagram's
+   * webhook), used as its title where the link has no preview of its own.
+   */
+  linkTitles?: Record<string, string>;
   /** False when the sender stands in for someone else (a Telegram group): expenses then wait for whoever paid. */
   payerKnown?: boolean;
   /** Whether the sender is who they say they are (signed in, or SPF/DKIM passed). */
@@ -208,7 +213,7 @@ export function createInbox(ctx: InboxContext, options: { linkPreviews: typeof f
 
   function waitingNote(s: InboxSuggestion, target: StopView | null, cityName: (code: string | null) => string | null): string | null {
     if (s.kind === "activity") return s.cityCode ? null : "Which city is this in? Pick one to add it.";
-    if (s.kind === "expense") return s.currency in CURRENCIES ? null : `Trippr doesn't know the currency ${s.currency}. Record it on the Expenses page.`;
+    if (s.kind === "expense") return s.currency in CURRENCIES ? null : `Gadaboo doesn't know the currency ${s.currency}. Record it on the Expenses page.`;
     if (target) return null;
     const city = cityName(s.kind === "leg" ? s.toCityCode : s.cityCode);
     return `${city ?? "This place"} isn't on the current route. Pick a stop to add it to.`;
@@ -339,7 +344,7 @@ export function createInbox(ctx: InboxContext, options: { linkPreviews: typeof f
 
   /** A receipt becomes a shared expense: paid by whoever sent it (or accepts it), split equally between everyone on the ledger. */
   async function addExpense(session: MemberSession, tripId: string, s: ExpenseSuggestion): Promise<{ note: string; expenseId: string }> {
-    if (!(s.currency in CURRENCIES)) throw new ApplyError(`Trippr doesn't know the currency ${s.currency}. Record it on the Expenses page.`);
+    if (!(s.currency in CURRENCIES)) throw new ApplyError(`Gadaboo doesn't know the currency ${s.currency}. Record it on the Expenses page.`);
     const { expenseId } = await session.addSharedExpense(tripId, {
       title: s.title,
       amount: s.amount,
@@ -466,7 +471,9 @@ export function createInbox(ctx: InboxContext, options: { linkPreviews: typeof f
   /** Reads one message and stores what it found; trusted editors' finds are added straight away. */
   async function receive(msg: Incoming): Promise<InboxItem[]> {
     const text = (msg.text?.trim() || (msg.html ? htmlToText(msg.html) : "")).replace(/\r\n/g, "\n");
-    const previews = await previewLinks(findLinks(text), { fetch: options.linkPreviews });
+    const previews = (await previewLinks(findLinks(text), { fetch: options.linkPreviews })).map((p) =>
+      p.title || !msg.linkTitles?.[p.url] ? p : { ...p, title: msg.linkTitles[p.url]! },
+    );
     const view = await currentView(msg.tripId);
     const rctx = await readerContext(msg.tripId, view);
     const known = new Set(rctx.cities.map((c) => c.code));
@@ -516,7 +523,7 @@ export function createInbox(ctx: InboxContext, options: { linkPreviews: typeof f
       const target = matchStop(view, suggestion);
       const waiting =
         suggestion.kind === "expense" && msg.payerKnown === false
-          ? "Sent in the group chat, so Trippr can't tell who paid. Whoever paid can accept it here, and it's recorded as theirs."
+          ? "Sent in the group chat, so Gadaboo can't tell who paid. Whoever paid can accept it here, and it's recorded as theirs."
           : waitingNote(suggestion, target, cityName);
       const lookup = ctx.lookupModel && needsLookup(suggestion) && lookups < MAX_LOOKUPS_PER_MESSAGE;
       if (lookup) lookups++;
@@ -581,7 +588,7 @@ export function createInbox(ctx: InboxContext, options: { linkPreviews: typeof f
           note:
             ctx.inboxReader.name === "gemini"
               ? `Nothing to add was found in this message.${truncated}`
-              : "Trippr can only read links for now, and this message has none. Add it yourself in Activities, or discard it.",
+              : "Gadaboo can only read links for now, and this message has none. Add it yourself in Activities, or discard it.",
         }),
       );
     }

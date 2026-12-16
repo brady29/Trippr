@@ -1,6 +1,6 @@
 "use client";
 
-import type { Suggestion, SuggestionsRequest, SuggestionsResponse } from "@trippr/contracts";
+import type { Suggestion, SuggestionsRequest, SuggestionsResponse } from "@gadaboo/contracts";
 import { useState } from "react";
 import { BEST_TIME_LABEL } from "@/lib/enrichment";
 import { useActivityFacets, usePlanToggle, useSuggestions, useVote } from "@/lib/queries";

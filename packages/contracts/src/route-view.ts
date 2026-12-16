@@ -8,7 +8,7 @@ import {
   type RuleLeg,
   type RulePlace,
   type RuleStop,
-} from "@trippr/rules";
+} from "@gadaboo/rules";
 import type { ActivityRef, RouteView, StopView } from "./dto";
 import type { Leg } from "./explorer";
 import type { AddStopBody, PatchStopBody, PlanBody } from "./schemas";

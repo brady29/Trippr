@@ -23,6 +23,7 @@ import { expenseRoutes } from "./routes/expenses";
 import { explorerRoutes } from "./routes/explorer";
 import { flightRoutes } from "./routes/flights";
 import { inboxRoutes } from "./routes/inbox";
+import { instagramRoutes } from "./routes/instagram";
 import { liveRoutes } from "./routes/live";
 import { mediaRoutes } from "./routes/media";
 import { metaRoutes } from "./routes/meta";
@@ -51,6 +52,7 @@ import type { Recommend } from "./services/recommend/service";
 import type { Search } from "./services/search/service";
 import type { TripSetup } from "./services/setup/service";
 import type { TelegramBot } from "./services/telegram/bot";
+import type { InstagramBot } from "./services/instagram/bot";
 
 declare module "fastify" {
   interface FastifyRequest {
@@ -100,6 +102,8 @@ export interface AppContext {
   assistant: Assistant;
   /** The Telegram bot; null unless TELEGRAM_BOT_TOKEN and TELEGRAM_WEBHOOK_SECRET are set. */
   telegram: TelegramBot | null;
+  /** The Instagram bot; null unless INSTAGRAM_ACCESS_TOKEN, INSTAGRAM_APP_SECRET and INSTAGRAM_VERIFY_TOKEN are set. */
+  instagram: InstagramBot | null;
   log: FastifyBaseLogger;
   /** Calls this API in-process (for member actions). In-process calls don't count against any rate limit. */
   inject(opts: InjectOptions): Promise<{ statusCode: number; json(): unknown; body: string }>;
@@ -119,7 +123,7 @@ export interface BuildOptions extends ModuleOptions {
 }
 
 /** The header that marks a request this process made to itself (ctx.inject). */
-const IN_PROCESS_HEADER = "x-trippr-in-process";
+const IN_PROCESS_HEADER = "x-gadaboo-in-process";
 
 export async function buildApp({ config, db, logger = true, onError, expose, ...moduleOptions }: BuildOptions): Promise<FastifyInstance> {
   preloadQueries(db.dialect);
@@ -267,6 +271,7 @@ export async function buildApp({ config, db, logger = true, onError, expose, ...
     climateRoutes(scope, ctx);
     inboxRoutes(scope, ctx);
     telegramRoutes(scope, ctx);
+    instagramRoutes(scope, ctx);
     explorerRoutes(scope, ctx);
     stayRoutes(scope, ctx);
     calendarRoutes(scope, ctx);

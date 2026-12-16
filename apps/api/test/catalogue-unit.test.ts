@@ -8,7 +8,7 @@ import { planLoad } from "../src/services/catalogue/loader";
 import { GOLDEN_BUNDLE_DIR, enrichment, place, tempBundleRoot, writeBundle } from "./bundle-kit";
 
 // No database: the bundle reader and the load plan. Runs without Docker
-// (pnpm --filter @trippr/api exec vitest run test/catalogue-unit.test.ts).
+// (pnpm --filter @gadaboo/api exec vitest run test/catalogue-unit.test.ts).
 
 const existing = (over: Partial<ExistingActivity> & { id: string }): ExistingActivity => ({
   title: over.id,

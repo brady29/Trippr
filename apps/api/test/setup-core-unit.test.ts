@@ -1,5 +1,5 @@
-import { createActivityBody, createAreaBody } from "@trippr/contracts";
-import type { MustDo } from "@trippr/rules";
+import { createActivityBody, createAreaBody } from "@gadaboo/contracts";
+import type { MustDo } from "@gadaboo/rules";
 import { describe, expect, it } from "vitest";
 import {
   EMPTY_PLAN_MESSAGE,
@@ -235,7 +235,7 @@ describe("nextStep: the plan", () => {
       fellBack: null,
       summary: "Nothing yet.",
       stops: [],
-      target: { create: "Trippr's plan" },
+      target: { create: "Gadaboo's plan" },
     });
   });
 
@@ -249,7 +249,7 @@ describe("nextStep: the plan", () => {
     expect(s).toMatchObject({
       planner: "rules",
       fellBack: null,
-      target: { create: "Trippr's plan" },
+      target: { create: "Gadaboo's plan" },
     });
   });
 
@@ -336,9 +336,9 @@ describe("nextStep: the plan", () => {
       s.stays.map((x) => [x.cityCode, x.name, x.vibes, x.lat, x.lon]),
     ).toEqual([
       ["TYO", "Shibuya", ["nightlife", "beach"], 35.66, 139.7],
-      // 200 km off: Trippr's own pin for Asakusa.
+      // 200 km off: Gadaboo's own pin for Asakusa.
       ["TYO", "Asakusa", ["culture"], 35.71, 139.79],
-      // 200 km off and not an area Trippr knows: no pin.
+      // 200 km off and not an area Gadaboo knows: no pin.
       ["OSA", "Namba", ["food"], null, null],
     ]);
     expect(s.ideas).toHaveLength(5);

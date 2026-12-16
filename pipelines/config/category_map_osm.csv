@@ -1,5 +1,5 @@
 source_category,category
-# OpenStreetMap tags to Trippr categories.
+# OpenStreetMap tags to Gadaboo categories.
 # A rule is one tag ("tourism=museum") or several joined with + that must all be present
 # ("amenity=place_of_worship+religion=shinto"). A place takes the FIRST rule, in file order, that
 # its tags satisfy, so more specific rules come first. "exclude" drops the place on purpose.

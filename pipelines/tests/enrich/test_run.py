@@ -6,10 +6,10 @@ from pathlib import Path
 import duckdb
 import pytest
 
-from trippr_data.enrich.batches import MAX_ATTEMPTS
-from trippr_data.enrich.estimate import BudgetExceededError
-from trippr_data.enrich.prompt import build_params, request_text
-from trippr_data.enrich.run import ConfirmationRequiredError, enrich_places, make_runner
+from gadaboo_data.enrich.batches import MAX_ATTEMPTS
+from gadaboo_data.enrich.estimate import BudgetExceededError
+from gadaboo_data.enrich.prompt import build_params, request_text
+from gadaboo_data.enrich.run import ConfirmationRequiredError, enrich_places, make_runner
 
 from .conftest import make_place
 from .fakes import FakeGemini, default_responder
@@ -91,7 +91,7 @@ def test_changing_the_model_or_prompt_version_re_enriches(places, tmp_path, monk
     run(client, places, root)
     run(client, places, root, model="gemini-3.8-flash")
     assert client.requests_sent == 10
-    monkeypatch.setattr("trippr_data.enrich.run.PROMPT_VERSION", "next-version")
+    monkeypatch.setattr("gadaboo_data.enrich.run.PROMPT_VERSION", "next-version")
     run(client, places, root)
     assert client.requests_sent == 15
 

@@ -5,7 +5,7 @@ import { bundleStaySchema, type DataStayView } from "./stay";
 
 /**
  * The activity catalogue (docs/data-platform-spec.md, Feature 2): the seed bundle the data pipeline writes
- * (pipelines/src/trippr_data/bundle.py), the load job that reads it, the filtered and paged library, and the
+ * (pipelines/src/gadaboo_data/bundle.py), the load job that reads it, the filtered and paged library, and the
  * Data page's read model. The bundle's files use snake_case, like the pipeline's Parquet.
  */
 
@@ -22,7 +22,7 @@ export const BUNDLE_FILES = {
   enrichmentParquet: "enrichment.parquet",
 } as const;
 
-/** What the enrichment stage may say about a place (pipelines/src/trippr_data/enrich/schema.py). */
+/** What the enrichment stage may say about a place (pipelines/src/gadaboo_data/enrich/schema.py). */
 export const BEST_TIMES = ["morning", "afternoon", "evening", "night", "any"] as const;
 export const PRICE_LEVELS = ["free", "$", "$$", "$$$"] as const;
 export const GOOD_FOR = ["rain", "families", "nightlife", "views"] as const;
@@ -89,7 +89,7 @@ export const bundleEnrichmentProvenanceSchema = z
   })
   .strict();
 
-/** One line of enrichment.jsonl.gz (pipelines/src/trippr_data/bundle_enrichment.py). `id` is the place's bundle id. */
+/** One line of enrichment.jsonl.gz (pipelines/src/gadaboo_data/bundle_enrichment.py). `id` is the place's bundle id. */
 export const bundleEnrichmentSchema = z
   .object({
     id: z.string().regex(/^cat-[0-9a-z]{1,32}$/),

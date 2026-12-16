@@ -1,5 +1,5 @@
-import type { PlannerKind, TripSetupAnswers } from "@trippr/contracts";
-import type { BudgetStyle, MustDo } from "@trippr/rules";
+import type { PlannerKind, TripSetupAnswers } from "@gadaboo/contracts";
+import type { BudgetStyle, MustDo } from "@gadaboo/rules";
 import { z } from "zod/v4";
 
 /** The quiz answers as saved on the trip: the quiz, plus the must-dos from the first step. */
@@ -77,7 +77,7 @@ export const planSchema = z.object({
   ideas: z
     .array(
       plannedIdea.extend({
-        /** The place on Google Maps, from map grounding (filled in by Trippr, never by the model). */
+        /** The place on Google Maps, from map grounding (filled in by Gadaboo, never by the model). */
         mapsUrl: z.string().nullish(),
       }),
     )
@@ -86,7 +86,7 @@ export const planSchema = z.object({
 });
 export type Plan = z.infer<typeof planSchema>;
 
-/** The plan as the AI writes it: no pins and no Maps links (Trippr adds those from map grounding). */
+/** The plan as the AI writes it: no pins and no Maps links (Gadaboo adds those from map grounding). */
 export const planDraftSchema = z.object({
   summary,
   cities: z.array(plannedCity).max(14),
@@ -118,11 +118,11 @@ export interface PlaceSummary {
 }
 
 export interface CityDetails extends PlaceSummary {
-  /** How much Trippr knows: ideas trips have there. */
+  /** How much Gadaboo knows: ideas trips have there. */
   ideas: number;
   /** One person's day at the group's comfort level, CAD (stay, food, activities, getting around). */
   dailyPerPersonCad: number;
-  /** Neighbourhoods Trippr already suggests there. */
+  /** Neighbourhoods Gadaboo already suggests there. */
   knownAreas: { name: string; vibes: string[] }[];
   airport: boolean;
   rail: boolean;

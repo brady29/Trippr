@@ -11,7 +11,7 @@ importers:
       '@eslint/js':
         specifier: 9.39.5
         version: 9.39.5
-      '@trippr/api':
+      '@gadaboo/api':
         specifier: workspace:*
         version: link:apps/api
       '@types/node':
@@ -44,6 +44,12 @@ importers:
       '@fastify/cors':
         specifier: 10.1.0
         version: 10.1.0
+      '@gadaboo/contracts':
+        specifier: workspace:^
+        version: link:../../packages/contracts
+      '@gadaboo/rules':
+        specifier: workspace:^
+        version: link:../../packages/rules
       '@google-cloud/storage':
         specifier: 7.22.0
         version: 7.22.0
@@ -53,12 +59,6 @@ importers:
       '@sentry/node':
         specifier: 10.78.0
         version: 10.78.0(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))
-      '@trippr/contracts':
-        specifier: workspace:^
-        version: link:../../packages/contracts
-      '@trippr/rules':
-        specifier: workspace:^
-        version: link:../../packages/rules
       falkordb:
         specifier: 6.9.3
         version: 6.9.3(@opentelemetry/api@1.9.1)
@@ -71,6 +71,9 @@ importers:
       neo4j-driver:
         specifier: 5.28.3
         version: 5.28.3
+      playwright-core:
+        specifier: 1.65.1
+        version: 1.65.1
       redis:
         specifier: 6.4.0
         version: 6.4.0(@opentelemetry/api@1.9.1)
@@ -96,18 +99,18 @@ importers:
       '@dnd-kit/utilities':
         specifier: 3.2.2
         version: 3.2.2(react@19.3.1)
+      '@gadaboo/contracts':
+        specifier: workspace:^
+        version: link:../../packages/contracts
+      '@gadaboo/rules':
+        specifier: workspace:^
+        version: link:../../packages/rules
       '@sentry/browser':
         specifier: 10.78.0
         version: 10.78.0
       '@tanstack/react-query':
         specifier: 5.108.4
         version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
-      '@trippr/contracts':
-        specifier: workspace:^
-        version: link:../../packages/contracts
-      '@trippr/rules':
-        specifier: workspace:^
-        version: link:../../packages/rules
       cytoscape:
         specifier: 3.35.0
         version: 3.35.0
@@ -160,7 +163,7 @@ importers:
 
   packages/contracts:
     dependencies:
-      '@trippr/rules':
+      '@gadaboo/rules':
         specifier: workspace:*
         version: link:../rules
       zod:

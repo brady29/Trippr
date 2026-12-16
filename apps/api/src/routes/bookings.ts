@@ -1,5 +1,5 @@
-import { bookingsQuery, hasRole, type BookingItem, type BookingsResult, type Leg, type LegPrivate } from "@trippr/contracts";
-import { daysBetween } from "@trippr/rules";
+import { bookingsQuery, hasRole, type BookingItem, type BookingsResult, type Leg, type LegPrivate } from "@gadaboo/contracts";
+import { daysBetween } from "@gadaboo/rules";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";
@@ -121,7 +121,7 @@ export function bookingsRoutes(app: FastifyInstance, ctx: AppContext) {
         ? {
             date: view.checks.returnDate,
             fromCity: { code: last.city.code, name: last.city.name, countryIso: last.city.countryIso },
-            // The home city is free text when it isn't one of Trippr's cities ("Toronto").
+            // The home city is free text when it isn't one of Gadaboo's cities ("Toronto").
             toCity: home
               ? { code: home.code, name: home.name, countryIso: home.countryIso }
               : view.trip.homeCity

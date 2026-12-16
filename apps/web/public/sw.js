@@ -1,5 +1,5 @@
 /*
- * Trippr's service worker: keeps the app itself working without a connection.
+ * Gadaboo's service worker: keeps the app itself working without a connection.
  *
  *  - Built files (/_next/static, fonts, icons) never change once published:
  *    served from the cache first.
@@ -9,13 +9,14 @@
  *  - Nothing from other origins is touched: the API's answers are kept by the
  *    app itself (per account, in IndexedDB), and map tiles stay online-only.
  */
-const VERSION = "v1";
-const STATIC = `trippr-static-${VERSION}`;
-const PAGES = `trippr-pages-${VERSION}`;
+// Each cache has its own version. Bump STATIC when an icon or the manifest changes (their URLs stay the same and are
+// served from the cache first); bump PAGES only to drop every page people saved for offline.
+const STATIC = "trippr-static-v3";
+const PAGES = "trippr-pages-v1";
 const PAGE_TIMEOUT_MS = 4000;
 
-const OFFLINE_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline · Trippr</title>
-<style>body{font-family:system-ui,sans-serif;background:#1b1c1f;color:#f3c969;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;text-align:center}a{color:#f3c969}</style></head>
+const OFFLINE_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline · Gadaboo</title>
+<style>body{font-family:system-ui,sans-serif;background:#f4f4f2;color:#1f2b4d;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;text-align:center}h1{color:#1f2b4d}a{color:#1f5fbf}</style></head>
 <body><main><h1>You're offline</h1><p>This page isn't saved on this device yet. Pages you've opened before, and trips you saved for offline, still work.</p><p><a href="/">Back to my trips</a></p></main></body></html>`;
 
 self.addEventListener("install", (event) => {

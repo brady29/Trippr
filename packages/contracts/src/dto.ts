@@ -1,4 +1,4 @@
-import type { ArriveMode, Budget, TripEstimate, Check, CheckLevel, EventCheck, PlaceStatus, VisaRule, VisaSummary, When } from "@trippr/rules";
+import type { ArriveMode, Budget, TripEstimate, Check, CheckLevel, EventCheck, PlaceStatus, VisaRule, VisaSummary, When } from "@gadaboo/rules";
 import type { BestTime, GoodFor, PriceLevel } from "./catalogue";
 import type { Leg, StopStay } from "./explorer";
 import type { Role } from "./schemas";
@@ -20,6 +20,12 @@ export type ErrorCode =
   | "unavailable"
   | "rate_limited"
   | "internal";
+
+/**
+ * The name an account has until someone gives it one (a Clerk account with no name on it, say). The API writes the
+ * same word in users/upsert.cypher; the app greets nobody by it.
+ */
+export const PLACEHOLDER_NAME = "Traveller";
 
 export interface Me {
   id: string;
@@ -63,6 +69,8 @@ export interface TripRef {
 export interface TripListItem extends TripRef {
   role: Role;
   routeCount: number;
+  /** The live demo's trip: the demo sign-in opens it, so it can't be deleted. */
+  demo?: boolean;
 }
 
 export interface Member {
@@ -122,7 +130,7 @@ export interface Country {
   color?: string | null;
 }
 
-/** A town found by name on OpenStreetMap; `cityCode` is set when Trippr already has it as a city. */
+/** A town found by name on OpenStreetMap; `cityCode` is set when Gadaboo already has it as a city. */
 export interface TownResult {
   name: string;
   lat: number;

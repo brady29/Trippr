@@ -1,4 +1,4 @@
-import type { Activity } from "@trippr/contracts";
+import type { Activity } from "@gadaboo/contracts";
 import { aiLabelFor, enrichmentBadges, genericSubtitle, provenanceNote } from "@/lib/enrichment";
 
 /**

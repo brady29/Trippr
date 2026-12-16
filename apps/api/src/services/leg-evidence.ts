@@ -1,4 +1,4 @@
-import { addDays, quoteLeg, type ArriveMode, type KnownLink, type LegEvidence, type LegFare, type PlaceFacts } from "@trippr/rules";
+import { addDays, quoteLeg, type ArriveMode, type KnownLink, type LegEvidence, type LegFare, type PlaceFacts } from "@gadaboo/rules";
 import type { StoredFare, StoredPlace, TravelRepository } from "../repositories/travel";
 
 /** Two cities, by code, in the direction of travel. */
@@ -18,7 +18,7 @@ export type EvidenceLookup = (from: string, to: string) => LegEvidence;
 const pairKey = (from: string, to: string) => `${from.toUpperCase()}>${to.toUpperCase()}`;
 
 /**
- * The Evidence Trippr holds for travelling between pairs of cities, for the Leg estimate: the stored Links (either
+ * The Evidence Gadaboo holds for travelling between pairs of cities, for the Leg estimate: the stored Links (either
  * direction, one per mode, this direction first) and, when a date is given, the Live fare: the cheapest real (never
  * sample) fare between the cities' airports from the latest snapshot taken in the last week, for a departure within
  * three days of the date. Two queries for the Links and airports, one for the fares, whatever the number of pairs.

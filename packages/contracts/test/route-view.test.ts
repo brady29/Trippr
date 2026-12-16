@@ -1,4 +1,4 @@
-import { describeAnchors, nextToBook } from "@trippr/rules";
+import { describeAnchors, nextToBook } from "@gadaboo/rules";
 import { describe, expect, it } from "vitest";
 import { applyEdit, deriveRoute, legLabel, type Hub, type Leg, type RouteDraft, type RouteView, type StopDraft } from "../src";
 

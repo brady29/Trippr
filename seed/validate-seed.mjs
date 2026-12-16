@@ -94,6 +94,30 @@ for (const file of trip.routes) {
   summary.push(`${r.id}: ${r.stops.length} stops, ${nights} nights`);
 }
 
+// The made-up demo trip: its own ids, so it never shares a route, stop or activity with the real trip.
+const demo = read("demo-trip.json");
+if (demo.id === trip.id) fail(`demo trip can't reuse the trip id ${trip.id}`);
+const demoActs = new Map();
+for (const a of demo.activities) {
+  if (actIds.has(a.id) || demoActs.has(a.id)) fail(`demo activity ${a.id}: id already used`);
+  if (!codes.has(a.city)) fail(`demo activity ${a.id}: unknown city ${a.city}`);
+  demoActs.set(a.id, a.city);
+}
+for (const m of demo.members) if (!["owner", "editor", "viewer"].includes(m.role)) fail(`demo member ${m.id}: bad role ${m.role}`);
+if (demo.members.filter((m) => m.role === "owner").length !== 1) fail("demo trip needs exactly one owner");
+for (const r of demo.routes) {
+  if (routeIds.has(r.id)) fail(`demo route ${r.id}: id already used`);
+  routeIds.add(r.id);
+  r.stops.forEach((s, i) => {
+    if (!codes.has(s.city)) fail(`${r.id} stop ${i + 1}: unknown city ${s.city}`);
+    for (const p of s.plans ?? []) {
+      if (!demoActs.has(p)) fail(`${r.id} stop ${i + 1}: ${p} isn't one of the demo trip's activities`);
+      else if (demoActs.get(p) !== s.city) fail(`${r.id} stop ${i + 1}: ${p} is in ${demoActs.get(p)}, not ${s.city}`);
+    }
+  });
+  summary.push(`${r.id} (demo): ${r.stops.length} stops, ${r.stops.reduce((n, s) => n + s.nights, 0)} nights`);
+}
+
 console.log(
   `${countries.length} countries, ${cities.length} cities, ${hubs.hubs.length} hubs, ${links.length} links, ` +
     `${activities.length} activities, ${areas.length} areas, ${trip.routes.length} routes; world: ` +

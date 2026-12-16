@@ -1,5 +1,5 @@
 source_category,category
-# Overture Place Categories (taxonomy.hierarchy labels) to Trippr categories.
+# Overture Place Categories (taxonomy.hierarchy labels) to Gadaboo categories.
 # A place takes the rule for its most specific label: taxonomy.primary first, then each
 # ancestor in taxonomy.hierarchy from deepest to the top level. "exclude" drops the place on
 # purpose (not a trip activity); a place with no matching rule is "unmapped" and also dropped,

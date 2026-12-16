@@ -58,7 +58,9 @@ test("duplicate a route", async ({ page }) => {
   const main = page.getByTestId("route-card").filter({ has: page.getByRole("link", { name: "Main", exact: true }) });
   await main.getByRole("button", { name: "More actions for Main" }).click();
   await main.getByRole("menuitem", { name: "Duplicate" }).click();
-  await expect(page.getByRole("link", { name: "Main copy" })).toBeVisible();
+  // Opens the copy straight away.
+  await expect(page).toHaveURL(/\/trips\/asia-2027\/routes\/(?!route-main\b)[^/?#]+/);
+  await expect(page.getByRole("heading", { level: 1, name: "Main copy" })).toBeVisible();
 });
 
 test("compare two routes", async ({ page }) => {
@@ -127,7 +129,7 @@ test("the left menu folds to icons and slides out on a phone @phone", async ({ p
   const menu = page.getByTestId("sidebar");
   await expect(menu).toHaveAttribute("data-fold", "in");
   // Folded: one icon per group, and a group's pages open beside it.
-  await expect(menu.getByRole("link", { name: "Trippr Taste", exact: true })).toBeVisible();
+  await expect(menu.getByRole("link", { name: "Gadaboo Taste", exact: true })).toBeVisible();
   await menu.getByRole("button", { name: "Bookings", exact: true }).click();
   await page.getByRole("menuitem", { name: "Expenses" }).click();
   await expect(page).toHaveURL(/\/trips\/asia-2027\/expenses/);
@@ -146,7 +148,7 @@ test("the menu sorts the pages into dropdowns and remembers which are open", asy
   await expect(menu.getByRole("link", { name: "Home", exact: true })).toHaveAttribute("aria-current", "page");
   await expect(menu.getByRole("link", { name: "Route", exact: true })).toBeVisible();
   await expect(menu.getByRole("link", { name: "Map", exact: true })).toBeVisible();
-  await expect(menu.getByRole("link", { name: "Trippr Taste", exact: true })).toBeVisible();
+  await expect(menu.getByRole("link", { name: "Gadaboo Taste", exact: true })).toBeVisible();
   await expect(menu.getByRole("link", { name: "Booked", exact: true })).toHaveCount(0);
   for (const gone of ["Today", "Itinerary", "To-dos", "Swipe ideas"]) await expect(menu.getByRole("link", { name: gone, exact: true })).toHaveCount(0);
 
@@ -245,7 +247,7 @@ test("Map tab lists pinned places and shows the assistant's focus", async ({ pag
   const nodeId = await pinned.getAttribute("data-node-id");
   expect(nodeId).toMatch(/^act:/);
   await page.goto(`/trips/asia-2027/map?route=route-main&focus=${encodeURIComponent(`${nodeId},act:not-a-real-id`)}`);
-  await expect(page.getByTestId("map-focus-bar")).toContainText("Showing 1 place from the assistant");
+  await expect(page.getByTestId("map-focus-bar")).toContainText("Showing 1 place from the Gadaboo agent");
   await expect(page.locator(`[data-testid="map-list-item"][data-node-id="${nodeId}"]`)).toHaveAttribute("data-focused", "true");
   await page.getByTestId("map-focus-bar").getByRole("button", { name: "Show everything" }).click();
   await expect(page.getByTestId("map-focus-bar")).toHaveCount(0);
@@ -267,7 +269,7 @@ test("itinerary makes a private calendar link to subscribe to", async ({ page, r
   expect(await feed.text()).toContain("BEGIN:VEVENT");
 });
 
-test("Ask opens the trip assistant panel, which says when asking is off @phone", async ({ page }) => {
+test("The Gadaboo agent button opens its panel, which says when asking is off @phone", async ({ page }) => {
   await page.goto("/trips/asia-2027/bookings");
   await page.getByTestId("ask-button").click();
   const panel = page.getByTestId("assistant-panel");

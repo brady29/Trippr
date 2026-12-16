@@ -48,6 +48,6 @@ export function publicRules(strictPerMinute: number): RateRule[] {
     { name: "sign-in", perMinute: strictPerMinute, matches: (m, r) => m === "POST" && r.startsWith("/auth/") },
     { name: "invite", perMinute: strictPerMinute, matches: (_m, r) => r.startsWith("/invites/") },
     { name: "calendar", perMinute: strictPerMinute * 3, keyBy: "path", matches: (_m, r) => r === "/cal/:file" },
-    { name: "webhook", perMinute: strictPerMinute * 6, matches: (m, r) => m === "POST" && (r.startsWith("/inbound/") || r.startsWith("/telegram/")) },
+    { name: "webhook", perMinute: strictPerMinute * 6, matches: (m, r) => m === "POST" && (r.startsWith("/inbound/") || r.startsWith("/telegram/") || r.startsWith("/instagram/")) },
   ];
 }

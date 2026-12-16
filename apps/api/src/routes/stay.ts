@@ -1,4 +1,4 @@
-import { hotelSuggestionsQuery, stayCellsQuery, type AreaStay, type HotelSuggestionsResponse, type StayCellsResponse } from "@trippr/contracts";
+import { hotelSuggestionsQuery, stayCellsQuery, type AreaStay, type HotelSuggestionsResponse, type StayCellsResponse } from "@gadaboo/contracts";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";

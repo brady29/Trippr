@@ -1,7 +1,7 @@
 "use client";
 
 import { OfflineBanner, OfflineManager } from "./offline";
-import type { RouteSummary } from "@trippr/contracts";
+import type { RouteSummary } from "@gadaboo/contracts";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -12,9 +12,10 @@ import { useTripLive } from "@/lib/live";
 import { useTrip, useTrips } from "@/lib/queries";
 import { routeHref, tripContext, tripTile } from "@/lib/routes";
 import { applyTheme, readTheme, type ThemeChoice } from "@/lib/theme";
+import { BrandMark } from "./brand";
 import { CardsIcon, ChatIcon, CheckIcon, CompassIcon, DatabaseIcon, DownIcon, HomeIcon, InfoIcon, LogOutIcon, MonitorIcon, MoonIcon, PanelIcon, SuitcaseIcon, SunIcon, TicketIcon } from "./icons";
 
-// The Ask panel (and its streaming code) loads only when someone opens it.
+// The Gadaboo agent panel (and its streaming code) loads only when someone opens it.
 const AssistantPanel = dynamic(() => import("./assistant-panel"), { ssr: false });
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
@@ -123,7 +124,7 @@ function Popover({
 }
 
 function MenuHeading({ children }: { children: ReactNode }) {
-  return <div className="px-2.5 pb-1 pt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-amber-soft/70">{children}</div>;
+  return <div className="hud-eyebrow px-2.5 pb-1 pt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-amber-soft/70">{children}</div>;
 }
 
 function MenuLink({ href, children, active, onPick }: { href: string; children: ReactNode; active?: boolean; onPick: () => void }) {
@@ -214,7 +215,8 @@ function selectedRoute(routes: RouteSummary[] | undefined, routeId?: string) {
 }
 
 const ROW = "flex items-center rounded-lg text-sm transition-colors";
-const ROW_ON = "bg-board-3 font-medium text-amber shadow-[inset_2px_0_0_var(--color-accent)]";
+// The page you are on: a raised navy tile with an orange tab at its edge, the words in white.
+const ROW_ON = "bg-board-3 font-medium text-amber shadow-[inset_3px_0_0_var(--color-accent)]";
 const ROW_OFF = "text-amber-soft hover:bg-board-2 hover:text-amber";
 
 interface NavEntry {
@@ -373,7 +375,7 @@ function TripLinks({ tripId, routeId, path, open }: { tripId: string; routeId?: 
   return (
     <nav aria-label="Trip" className="grid gap-1">
       {group(overview)}
-      <NavItem {...page("swipe", "Trippr Taste")} icon={CardsIcon} open={open} />
+      <NavItem {...page("swipe", "Gadaboo Taste")} icon={CardsIcon} open={open} />
       {group(bookings)}
       {group(explore)}
     </nav>
@@ -432,13 +434,13 @@ function AskButton({ tripId, open }: { tripId: string; open: boolean }) {
         ref={button}
         onClick={() => setShow(true)}
         aria-haspopup="dialog"
-        aria-label={open ? undefined : "Ask about this trip"}
-        title={open ? undefined : "Ask about this trip"}
+        aria-label={open ? undefined : "Gadaboo agent"}
+        title={open ? undefined : "Gadaboo agent"}
         data-testid="ask-button"
-        className={`flex h-9 items-center gap-2.5 rounded-lg bg-amber font-medium text-board hover:bg-amber-soft ${open ? "px-2.5" : "justify-center"}`}
+        className={`flex h-9 items-center gap-2.5 rounded-lg bg-amber font-semibold text-board transition-[background-color,translate] hover:-translate-y-px hover:bg-amber-soft active:translate-y-px ${open ? "px-2.5" : "justify-center"}`}
       >
         <ChatIcon className="h-[18px] w-[18px] shrink-0" />
-        {open ? <span className="truncate">Ask about this trip</span> : null}
+        {open ? <span className="truncate">Gadaboo agent</span> : null}
       </button>
       {show ? <AssistantPanel tripId={tripId} onClose={close} /> : null}
     </>
@@ -548,15 +550,15 @@ function Sidebar({
       `sticky top-0 z-40 shrink-0 ${open ? "w-60" : "w-14"}`;
   return (
     <aside
-      className={`${size} flex h-dvh flex-col gap-3 overflow-y-auto overflow-x-hidden bg-board px-2 py-3 text-amber-soft transition-[width] duration-200 ease-out print:hidden`}
+      className={`${size} flex h-dvh flex-col gap-3 overflow-y-auto overflow-x-hidden border-r border-board-3 bg-board px-2 py-3 text-amber-soft transition-[width] duration-200 ease-out print:hidden`}
       aria-label="Main menu"
       data-testid="sidebar"
       data-fold={open ? "out" : "in"}
     >
       <div className={`flex items-center gap-2 ${open ? "justify-between" : "flex-col"}`}>
-        <Link href="/" className="flex items-center gap-2 px-1 font-mono text-sm font-semibold tracking-[0.2em] text-amber" aria-label="Trippr, all trips">
-          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-amber text-board">T</span>
-          {open ? "TRIPPR" : null}
+        <Link href="/" className="flex items-center gap-2 px-1 text-[17px] font-bold tracking-tight text-amber" aria-label="Gadaboo, all trips">
+          <BrandMark />
+          {open ? "Gadaboo" : null}
         </Link>
         <button
           onClick={onFold}
@@ -576,7 +578,7 @@ function Sidebar({
           <TripLinks tripId={tripId} routeId={routeId} path={path} open={open} />
         </>
       ) : (
-        <nav aria-label="Trippr" className="grid gap-0.5">
+        <nav aria-label="Gadaboo" className="grid gap-0.5">
           <NavItem href="/" icon={SuitcaseIcon} label="My trips" active={path === "/"} open={open} />
           <NavItem href="/guide" icon={InfoIcon} label="Quick guide" active={path.startsWith("/guide")} open={open} />
           <NavItem href="/data" icon={DatabaseIcon} label="Data sources" active={path.startsWith("/data")} open={open} />
@@ -599,11 +601,14 @@ function Sidebar({
 /** Logo only, for pages people can see before signing in. */
 function PublicBar() {
   return (
-    <header className="bg-board">
-      <div className="mx-auto flex max-w-6xl items-center px-4 py-2.5">
-        <Link href="/" className="flex items-center gap-2 font-mono text-sm font-semibold tracking-[0.2em] text-amber">
-          <span className="grid h-7 w-7 place-items-center rounded-md bg-amber text-board">T</span>
-          TRIPPR
+    <header className="hud-board bg-board">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5">
+        <Link href="/" className="flex items-center gap-2 text-[17px] font-bold tracking-tight text-amber">
+          <BrandMark />
+          Gadaboo
+        </Link>
+        <Link href="/guide" className="text-sm font-medium text-amber-soft underline-offset-4 hover:text-amber hover:underline">
+          How it works
         </Link>
       </div>
     </header>

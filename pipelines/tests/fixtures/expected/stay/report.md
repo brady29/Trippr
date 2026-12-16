@@ -2,7 +2,7 @@
 
 Stay checks: **passed**
 
-Inside Airbnb has data for 2 of Trippr's 108 cities (SIN, TYO); the other 106 cities have no market layer. 15 of 39 units have a stay score (units: city 2, area 19, neighbourhood 7, h3 11). Score weights: value 25%, centrality 30%, walkability 20%, quiet 15%, reviews 10%.
+Inside Airbnb has data for 2 of Gadaboo's 108 cities (SIN, TYO); the other 106 cities have no market layer. 15 of 39 units have a stay score (units: city 2, area 19, neighbourhood 7, h3 11). Score weights: value 25%, centrality 30%, walkability 20%, quiet 15%, reviews 10%.
 
 ### Inside Airbnb
 
@@ -30,7 +30,7 @@ Prices are in each city's local currency and converted at the Bank of Canada rat
 | osm_lodging | 2026-11-17T22:00:00Z | 11 | 0 | 1 | 1 | 1 | 8 | 0 |
 | overture | 2026-11-18.0 | 17 | 1 | 0 | 1 | 0 | 15 | 0 |
 
-21 hotels after merging 28 source records (5 found in more than one source; 10 merged pairs). 7 fall in a Trippr Area, 3 have a star rating, 9 have a website. Kinds: apartment 2, guest_house 2, hostel 3, hotel 11, inn 1, motel 1, other 1.
+21 hotels after merging 28 source records (5 found in more than one source; 10 merged pairs). 7 fall in a Gadaboo Area, 3 have a star rating, 9 have a website. Kinds: apartment 2, guest_house 2, hostel 3, hotel 11, inn 1, motel 1, other 1.
 
 38 seeded Areas have no coordinates yet and cannot be scored.
 

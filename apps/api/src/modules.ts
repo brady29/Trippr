@@ -24,6 +24,9 @@ import { loadKnownAreas } from "./services/setup/tools";
 import type { Planner } from "./services/setup/types";
 import { createTelegramApi, type TelegramApi } from "./services/telegram/api";
 import { createTelegramBot } from "./services/telegram/bot";
+import { createInstagramApi, type InstagramApi } from "./services/instagram/api";
+import { createInstagramBot } from "./services/instagram/bot";
+import { createTokenKeeper } from "./services/instagram/token";
 
 /**
  * The outside services the API fetches from on its own: exchange rates, card photos, the weather archive, Wikidata
@@ -54,6 +57,8 @@ export interface ModuleOptions {
   queryEmbedder?: QueryEmbedder | null;
   /** Overrides the Telegram Bot API; the bot is on only when TELEGRAM_BOT_TOKEN and TELEGRAM_WEBHOOK_SECRET are set. */
   telegramApi?: TelegramApi;
+  /** Overrides the Instagram Graph API; the bot is on only when the INSTAGRAM_ACCESS_TOKEN, _APP_SECRET and _VERIFY_TOKEN are set. */
+  instagramApi?: InstagramApi;
   /** Fake fetches for outside services. A fake turns its service on whatever the settings say. */
   fetches?: Partial<Record<FetchName, typeof fetch>>;
 }
@@ -156,6 +161,16 @@ export function createModules(base: AppBase, options: ModuleOptions = {}): AppMo
     config.TELEGRAM_BOT_TOKEN && config.TELEGRAM_WEBHOOK_SECRET
       ? createTelegramBot({ ...base, inbox, inboxReader }, options.telegramApi ?? createTelegramApi(config.TELEGRAM_BOT_TOKEN, config.TELEGRAM_API_BASE))
       : null;
+  const igApi = options.instagramApi ?? createInstagramApi(config.INSTAGRAM_API_BASE);
+  const igTokens =
+    config.INSTAGRAM_ACCESS_TOKEN && config.INSTAGRAM_APP_SECRET && config.INSTAGRAM_VERIFY_TOKEN
+      ? createTokenKeeper(repos.instagram, config.INSTAGRAM_ACCESS_TOKEN, config.INSTAGRAM_APP_SECRET, igApi, log)
+      : null;
+  const instagram = igTokens ? createInstagramBot({ ...base, inbox, inboxReader }, igApi, igTokens) : null;
+  // Check the token when the API starts too, so it stays fresh while the group uses Gadaboo but sends no Reels.
+  void igTokens?.maybeRefresh();
+  // Finish any message an earlier instance stopped part way through.
+  void instagram?.sweep();
 
-  return { places, members, fx, media, climate, ideas, flights, inboxReader, lookupModel, inbox, setup, search, recommend, assistant, telegram };
+  return { places, members, fx, media, climate, ideas, flights, inboxReader, lookupModel, inbox, setup, search, recommend, assistant, telegram, instagram };
 }

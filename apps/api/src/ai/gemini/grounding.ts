@@ -1,5 +1,5 @@
 import type { Candidate } from "@google/genai";
-import { safeWebUrl } from "@trippr/rules";
+import { safeWebUrl } from "@gadaboo/rules";
 import type { Place, Source } from "../model";
 
 /** Hosts whose search-result links are Google's redirects rather than the page itself. */

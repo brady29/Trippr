@@ -171,7 +171,7 @@ export interface RestoreOptions {
 export async function restoreGraph(db: GraphClient, backup: GraphBackup, options: RestoreOptions = {}): Promise<BackupCounts> {
   const batch = options.batchSize ?? 500;
   const log = options.log ?? (() => {});
-  if (!Array.isArray(backup.nodes) || !Array.isArray(backup.relationships)) throw new Error("Not a Trippr backup: nodes and relationships are missing");
+  if (!Array.isArray(backup.nodes) || !Array.isArray(backup.relationships)) throw new Error("Not a Gadaboo backup: nodes and relationships are missing");
   if ((backup.format ?? 1) > BACKUP_FORMAT) throw new Error(`This backup is format ${backup.format}; this version reads format ${BACKUP_FORMAT} and older`);
 
   const [existing] = await db.query<{ n: number }>("MATCH (n) RETURN count(n) AS n", {}, { readOnly: true });

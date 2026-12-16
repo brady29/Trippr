@@ -1,6 +1,6 @@
 "use client";
 
-import type { AuthToken, Me } from "@trippr/contracts";
+import { PLACEHOLDER_NAME, type AuthToken, type Me } from "@gadaboo/contracts";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { api, ApiError, setTokenGetter, storage } from "./api";
@@ -42,6 +42,11 @@ interface AuthContextValue {
   offline: boolean;
   config: AuthConfig | undefined;
   clerkEnabled: boolean;
+  /**
+   * Whether someone can make an account or sign in here (Clerk, or the local name-only sign-in), as against only the
+   * read-only demo, or nothing. Copy that asks for an account is shown only when this is true.
+   */
+  canCreateAccount: boolean;
   signInDev(name: string, email?: string): Promise<void>;
   signInDemo(): Promise<void>;
   signOut(): Promise<void>;
@@ -140,7 +145,7 @@ export function AuthProvider({ children, clerkEnabled }: { children: ReactNode; 
         // profile once. The email lets the trip inbox recognise mail you send it.
         if (!localToken && profile) {
           const patch = {
-            ...(profile.name && user.name === "Traveller" ? { name: profile.name } : {}),
+            ...(profile.name && user.name === PLACEHOLDER_NAME ? { name: profile.name } : {}),
             ...(profile.email && !user.email ? { email: profile.email } : {}),
           };
           if (Object.keys(patch).length) user = (await api<Me>("/me", { method: "PATCH", body: patch })) ?? user;
@@ -191,6 +196,7 @@ export function AuthProvider({ children, clerkEnabled }: { children: ReactNode; 
       offline,
       config: config.data,
       clerkEnabled,
+      canCreateAccount: clerkEnabled || Boolean(config.data?.devLogin),
       async signInDev(name, email) {
         adoptToken(await api<AuthToken>("/auth/dev-login", { method: "POST", body: { name, ...(email ? { email } : {}) } }));
       },

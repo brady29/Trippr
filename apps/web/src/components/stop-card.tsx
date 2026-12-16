@@ -1,9 +1,10 @@
 "use client";
 
 import type React from "react";
+import { countryTone } from "@/lib/country-tone";
 
-import type { StopView } from "@trippr/contracts";
-import { ARRIVE_MODES, dayDate, isFixedDate, stayClimateChip, stayClimateText, whenLabel, type AnchorState, type ArriveMode, type Pace, type StayClimate, type StopLock } from "@trippr/rules";
+import type { StopView } from "@gadaboo/contracts";
+import { ARRIVE_MODES, dayDate, isFixedDate, stayClimateChip, stayClimateText, whenLabel, type AnchorState, type ArriveMode, type Pace, type StayClimate, type StopLock } from "@gadaboo/rules";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { useEffect, useState } from "react";
@@ -194,7 +195,7 @@ export function StopCard({
   count: number;
   canEdit: boolean;
   libraryCount?: number;
-  /** Ideas in this city the group said yes to in Trippr Taste and hasn't planned here: suggested, one tap to plan. */
+  /** Ideas in this city the group said yes to in Gadaboo Taste and hasn't planned here: suggested, one tap to plan. */
   liked?: { top: LikedIdea[]; more: number };
   /** What the stop's dates are usually like there, from the city's monthly averages. */
   climate?: StayClimate | null;
@@ -380,7 +381,7 @@ export function StopCard({
             <MapsLink name={stop.city.name} near={stop.country.name} lat={stop.city.lat} lon={stop.city.lon} label="" />
           </div>
           <div className="flex items-center gap-1.5 text-xs text-ink-soft">
-            <span className="inline-block h-2 w-2 shrink-0 rounded-full" style={{ background: stop.country.color ?? "#5b616b" }} />
+            <span className="inline-block h-2 w-2 shrink-0 rounded-full" style={{ background: countryTone(stop.country.color) }} />
             <span className="truncate">{stop.country.name}</span>
           </div>
         </div>

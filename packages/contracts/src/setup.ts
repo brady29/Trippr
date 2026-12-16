@@ -61,7 +61,7 @@ export interface SetupFlight {
   cabin: string;
 }
 
-/** A must-do trip setup couldn't place: outside the trip's dates, or in a city Trippr doesn't know. */
+/** A must-do trip setup couldn't place: outside the trip's dates, or in a city Gadaboo doesn't know. */
 export interface MissedMustDo {
   title: string;
   why: "outside-dates" | "unknown-city";

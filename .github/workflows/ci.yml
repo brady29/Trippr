@@ -99,6 +99,8 @@ jobs:
             sleep 2
           done
           sleep 5
+      # Chromium for the Google Flights browser tests, from the API's own playwright-core (tests find it in its cache).
+      - run: pnpm --filter @gadaboo/api exec playwright-core install --with-deps --no-shell chromium
       - run: pnpm test:integration
 
   e2e:
@@ -119,7 +121,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @trippr/web exec playwright install --with-deps chromium
+      - run: pnpm --filter @gadaboo/web exec playwright install --with-deps chromium
       - run: pnpm test:e2e
         env:
           CI: "true"

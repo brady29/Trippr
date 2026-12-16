@@ -1,4 +1,4 @@
-import type { LibraryActivity, PlaceLookupResult, RouteView } from "@trippr/contracts";
+import type { LibraryActivity, PlaceLookupResult, RouteView } from "@gadaboo/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { GeoQuery, GeoResult, Geocoder } from "../src/services/places/geocoder";
 import { signIn, startHarness, type Harness } from "./harness";

@@ -1,6 +1,6 @@
 # Security
 
-Trippr holds a small group's travel plans, including booking references, so problems that could expose them matter.
+Gadaboo holds a small group's travel plans, including booking references, so problems that could expose them matter.
 
 ## Reporting a problem
 

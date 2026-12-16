@@ -1,6 +1,6 @@
 "use client";
 
-import type { BookingItem, ExpenseBody, ExpensePatchBody, ExpenseView, FxRatesView, LedgerPerson, LedgerView, SettlementBody, SplitBody } from "@trippr/contracts";
+import type { BookingItem, ExpenseBody, ExpensePatchBody, ExpenseView, FxRatesView, LedgerPerson, LedgerView, SettlementBody, SplitBody } from "@gadaboo/contracts";
 import {
   convertMinor,
   decimalsOf,
@@ -11,7 +11,7 @@ import {
   splitEqual,
   type ExpenseCategory,
   type Share,
-} from "@trippr/rules";
+} from "@gadaboo/rules";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./api";
 import { useAuth } from "./auth";

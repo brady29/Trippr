@@ -1,4 +1,4 @@
-import type { ExpenseView, LedgerPerson, LedgerView } from "@trippr/contracts";
+import type { ExpenseView, LedgerPerson, LedgerView } from "@gadaboo/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { client, signIn, startHarness, type Harness } from "./harness";
 

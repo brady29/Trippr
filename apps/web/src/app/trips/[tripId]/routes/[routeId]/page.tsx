@@ -1,6 +1,6 @@
 "use client";
 
-import { deriveRoute, hasRole, type City, type RouteView, type StopView } from "@trippr/contracts";
+import { deriveRoute, hasRole, type City, type RouteView, type StopView } from "@gadaboo/contracts";
 import {
   bookingNames,
   describeAnchors,
@@ -26,7 +26,7 @@ import {
   type NightsChange,
   type NightsPlan,
   withNights,
-} from "@trippr/rules";
+} from "@gadaboo/rules";
 import {
   closestCenter,
   DndContext,

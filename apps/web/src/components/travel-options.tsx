@@ -1,7 +1,7 @@
 "use client";
 
-import type { StopView, TravelOptionsResult } from "@trippr/contracts";
-import { TRAVEL_LABEL, formatDuration, travelLinks, type LegOption, type TravelPriority } from "@trippr/rules";
+import type { StopView, TravelOptionsResult } from "@gadaboo/contracts";
+import { TRAVEL_LABEL, formatDuration, travelLinks, type LegOption, type TravelPriority } from "@gadaboo/rules";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { api } from "@/lib/api";

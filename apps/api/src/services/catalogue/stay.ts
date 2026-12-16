@@ -8,7 +8,7 @@ import {
   type BundleHotel,
   type BundleStayUnit,
   type DataStayView,
-} from "@trippr/contracts";
+} from "@gadaboo/contracts";
 import { nowIso } from "../../ids";
 import type { Repositories } from "../../repositories";
 import type { StayHotelRow, StayAreaRow, StayMarketRow } from "../../repositories/stay";

@@ -1,6 +1,6 @@
-# Trippr
+# Gadaboo
 
-Trippr plans a group trip: the cities, how the group travels between them, where they stay, what they do, and what it costs.
+Gadaboo plans a group trip: the cities, how the group travels between them, where they stay, what they do, and what it costs.
 
 ## Trips and routes
 
@@ -158,7 +158,7 @@ The **Planner**'s answer before dates: cities with nights, stays, ideas, tips an
 The rules **Planner** standing in when the AI can't plan or plans nothing usable, reported with a reason.
 
 **Layout**:
-A **Plan** fitted to the Trip's dates and to places Trippr knows, with every **Must-do** placed or missed.
+A **Plan** fitted to the Trip's dates and to places Gadaboo knows, with every **Must-do** placed or missed.
 
 **Progress steps**:
 The six stages of a **Setup run** shown to the group. They only move forward.

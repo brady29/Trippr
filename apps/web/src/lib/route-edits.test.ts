@@ -1,4 +1,4 @@
-import type { AssistantProposal, AssistantThread } from "@trippr/contracts";
+import type { AssistantProposal, AssistantThread } from "@gadaboo/contracts";
 import { describe, expect, it } from "vitest";
 import { keysAfter, mapHref, nodeId, targetLink, withProposal } from "./assistant";
 import { hubCode, hubKindFor, navActive } from "./hubs";

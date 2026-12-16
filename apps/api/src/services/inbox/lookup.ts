@@ -16,8 +16,8 @@
  * - coordinates never come from the model: the pin is the geocoder's;
  * - the API itself fetches nothing new: page reads happen on the provider's servers.
  */
-import type { City, FoundPlace } from "@trippr/contracts";
-import { isIsoDate, judgeDistance, namesMatch, safeWebUrl, urlBackedBy, type LinkKind } from "@trippr/rules";
+import type { City, FoundPlace } from "@gadaboo/contracts";
+import { isIsoDate, judgeDistance, namesMatch, safeWebUrl, urlBackedBy, type LinkKind } from "@gadaboo/rules";
 import { z } from "zod/v4";
 import { ModelError, type Model, type Place, type Source } from "../../ai";
 import type { Repositories } from "../../repositories";

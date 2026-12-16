@@ -1,24 +1,24 @@
-import { INTEREST_LABEL, PACE_LABEL, STYLE_LABELS } from "@trippr/rules";
+import { INTEREST_LABEL, PACE_LABEL, STYLE_LABELS } from "@gadaboo/rules";
 import { z } from "zod/v4";
 import { ModelError, tool, ToolError, type Effort, type Model, type Place } from "../../ai";
 import { planDraftSchema, type Plan, type Planner, type PlannerInput, type PlannerTools } from "./types";
 
 /**
- * Trip setup with the AI: a small agent that reads the group's quiz, looks things up with Trippr's own data (city
- * search, the best-known cities of a country, what a day costs there, neighbourhoods Trippr already knows, how long
+ * Trip setup with the AI: a small agent that reads the group's quiz, looks things up with Gadaboo's own data (city
+ * search, the best-known cities of a country, what a day costs there, neighbourhoods Gadaboo already knows, how long
  * and how much it is between two places), checks real places with map and web grounding, and answers with a plan:
  * cities with nights, where to stay, ideas and tips. The tool loop, the deadline and checking the answer are the
  * Model's; this file is what to ask and how to read the answer. The dates are worked out afterwards by rules
  * (fitRoute), so a must-do can't land on the wrong day.
  */
 
-/** Trippr's own lookups, for the model to call. Each says what it is doing on the route step while it runs. */
+/** Gadaboo's own lookups, for the model to call. Each says what it is doing on the route step while it runs. */
 function plannerTools(tools: PlannerTools) {
   return [
     tool({
       name: "search_places",
       description:
-        "Find cities and towns Trippr knows by name, airport code or country name. Returns each place's three-letter city code, which every other tool and the final plan use. Search before using a city you haven't seen a code for.",
+        "Find cities and towns Gadaboo knows by name, airport code or country name. Returns each place's three-letter city code, which every other tool and the final plan use. Search before using a city you haven't seen a code for.",
       input: z.object({ query: z.string().describe("A place name, code or country, e.g. 'Kyoto' or 'Vietnam'.") }),
       label: ({ query }) => `Looking up ${query}`,
       run: ({ query }) => tools.searchPlaces(query),
@@ -26,7 +26,7 @@ function plannerTools(tools: PlannerTools) {
     tool({
       name: "cities_in_country",
       description:
-        "The best-known cities of one country, biggest and best-covered first, with how many ideas Trippr has there. Use it when the group named a country rather than cities.",
+        "The best-known cities of one country, biggest and best-covered first, with how many ideas Gadaboo has there. Use it when the group named a country rather than cities.",
       input: z.object({
         country_iso: z.string().describe("Two-letter country code, e.g. JP."),
         limit: z.number().int().describe("How many cities, 1 to 20."),
@@ -37,7 +37,7 @@ function plannerTools(tools: PlannerTools) {
     tool({
       name: "city_details",
       description:
-        "For up to 12 city codes: country, what one person's day costs there at the group's comfort level (CAD, stay + food + activities + getting around), whether it has an airport and trains, how many ideas Trippr has, and neighbourhoods Trippr already suggests staying in. Use it to check budget fit and to choose stays.",
+        "For up to 12 city codes: country, what one person's day costs there at the group's comfort level (CAD, stay + food + activities + getting around), whether it has an airport and trains, how many ideas Gadaboo has, and neighbourhoods Gadaboo already suggests staying in. Use it to check budget fit and to choose stays.",
       input: z.object({ city_codes: z.array(z.string()) }),
       label: ({ city_codes }) => `Checking costs and neighbourhoods in ${city_codes.slice(0, 4).join(", ")}${city_codes.length > 4 ? "…" : ""}`,
       run: ({ city_codes }) => tools.cityDetails(city_codes),
@@ -50,19 +50,19 @@ function plannerTools(tools: PlannerTools) {
       label: ({ from, to }) => `Working out ${from === "HOME" ? "the flight from home" : from} to ${to}`,
       async run({ from, to }) {
         const found = await tools.travel(from, to);
-        if (!found) throw new ToolError("One of those codes isn't a place Trippr knows. Search for it first.");
+        if (!found) throw new ToolError("One of those codes isn't a place Gadaboo knows. Search for it first.");
         return found;
       },
     }),
   ];
 }
 
-const SYSTEM = `You set up a new group trip in Trippr, a trip planner for friends travelling together. The group has just answered a short quiz. Your plan becomes their first route, the neighbourhoods they'll vote on for where to stay, and the ideas they'll swipe on, so it should feel like a thoughtful friend who knows these places drafted it.
+const SYSTEM = `You set up a new group trip in Gadaboo, a trip planner for friends travelling together. The group has just answered a short quiz. Your plan becomes their first route, the neighbourhoods they'll vote on for where to stay, and the ideas they'll swipe on, so it should feel like a thoughtful friend who knows these places drafted it.
 
 How to work:
-- Use Trippr's tools to look things up. Every city in your plan must use a three-letter city code that a tool returned; never guess a code.
+- Use Gadaboo's tools to look things up. Every city in your plan must use a three-letter city code that a tool returned; never guess a code.
 - Use Google Maps to check that the neighbourhoods and places you suggest are real and well thought of, and Google Search for things like entry rules or events on their dates. Name places exactly as Google Maps does.
-- Choose cities that fit the dates, the pace and the interests. The nights you give each city are a preference; Trippr's date rules fit them to the exact dates afterwards and place every must-do on its day, so include must-do cities in the order that makes geographic sense but don't do date arithmetic.
+- Choose cities that fit the dates, the pace and the interests. The nights you give each city are a preference; Gadaboo's date rules fit them to the exact dates afterwards and place every must-do on its day, so include must-do cities in the order that makes geographic sense but don't do date arithmetic.
 - Order cities so the trip flows from the home city without backtracking. Prefer trains where travel_between shows they're sensible.
 - If the group set a budget, check it: roughly, nights × dailyPerPersonCad plus flights. If it's tight, choose cheaper places, fewer flights or fewer cities, and say so plainly in the summary. If the budget is flexible or unknown, plan for the comfort level they chose.
 - Stays: one or two real, well-known neighbourhoods per city that suit the group (prefer the ones city_details lists when they fit), each with a one-sentence reason tied to their interests, comfort level or the route (near the station they arrive at, quiet, nightlife).
@@ -160,7 +160,7 @@ export interface ModelPlannerOptions {
   thinking?: Effort;
 }
 
-/** The AI planner: one Model request with Trippr's tools and map and web grounding. */
+/** The AI planner: one Model request with Gadaboo's tools and map and web grounding. */
 export function createModelPlanner(model: Model, options: ModelPlannerOptions): Planner {
   return {
     kind: "gemini",

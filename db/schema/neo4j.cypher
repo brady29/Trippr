@@ -1,4 +1,4 @@
-// Trippr schema for Neo4j 5 / AuraDB. Idempotent: safe to re-run.
+// Gadaboo schema for Neo4j 5 / AuraDB. Idempotent: safe to re-run.
 // Applied by `pnpm db:migrate` with DB_DIALECT=neo4j.
 
 CREATE CONSTRAINT user_id IF NOT EXISTS FOR (n:User) REQUIRE n.id IS UNIQUE;
@@ -70,3 +70,7 @@ CREATE CONSTRAINT todo_id IF NOT EXISTS FOR (n:Todo) REQUIRE n.id IS UNIQUE;
 
 // Swipe card media: photos and clips found for an activity, cached (JSON) so the lookups run rarely.
 CREATE CONSTRAINT media_cache_id IF NOT EXISTS FOR (n:MediaCache) REQUIRE n.id IS UNIQUE;
+
+// Instagram bot: (:InstagramUser)-[:FEEDS]->(:Trip), -[:LINKED_BY]->(:User); message ids seen, kept for two days.
+CREATE CONSTRAINT instagram_user_igsid IF NOT EXISTS FOR (n:InstagramUser) REQUIRE n.igsid IS UNIQUE;
+CREATE CONSTRAINT instagram_message_mid IF NOT EXISTS FOR (n:InstagramMessage) REQUIRE n.mid IS UNIQUE;

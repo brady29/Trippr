@@ -27,10 +27,10 @@ import {
   type RouteView,
   type StopView,
   type TripDetail,
-} from "@trippr/contracts";
+} from "@gadaboo/contracts";
 import type { z } from "zod";
 import type { AppContext } from "../../app";
-import { addDays, mustDoDay, type MustDo } from "@trippr/rules";
+import { addDays, mustDoDay, type MustDo } from "@gadaboo/rules";
 import { DEMO_USER_ID } from "../../demo";
 import { AppError, versionConflict } from "../../errors";
 

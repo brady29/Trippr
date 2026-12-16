@@ -1,5 +1,5 @@
-import type { RouteView, TripDetail, TripSetupResult, TripSetupStatus } from "@trippr/contracts";
-import { addDays } from "@trippr/rules";
+import type { RouteView, TripDetail, TripSetupResult, TripSetupStatus } from "@gadaboo/contracts";
+import { addDays } from "@gadaboo/rules";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { RoundRequest, ToolResult } from "../src/ai";
 import { createScriptedAdapter } from "../src/ai/scripted";
@@ -67,7 +67,7 @@ describe("trip setup with the Gemini planner", () => {
     expect(status.answers).toMatchObject({ pace: "balanced", interests: ["food", "culture"], mustDos: [{ cityCode: "UKY" }] });
   });
 
-  it("runs the agent: its tool calls are answered from Trippr's data, then the plan is written to the trip", async () => {
+  it("runs the agent: its tool calls are answered from Gadaboo's data, then the plan is written to the trip", async () => {
     let toolFare: number | undefined;
     fake.script("planner", [
       {
@@ -138,7 +138,7 @@ describe("trip setup with the Gemini planner", () => {
     expect(requests[0]!.ground).toEqual(["maps", "web"]);
     expect(requests[0]!.toolChoice).toBe("auto");
     expect(requests[0]!.outputJsonSchema).toMatchObject({ required: ["summary", "cities", "stays", "ideas", "tips"] });
-    // The model never writes Maps links: Trippr adds them from the places grounding showed.
+    // The model never writes Maps links: Gadaboo adds them from the places grounding showed.
     expect(JSON.stringify(requests[0]!.outputJsonSchema)).not.toContain("mapsUrl");
     expect(memberText(requests[0]!)).toContain("Aoi Matsuri");
     // Each round has the run's deadline, less what has gone by.
@@ -152,7 +152,7 @@ describe("trip setup with the Gemini planner", () => {
     expect(kyoto.arrive <= "2027-05-10" && addDays(kyoto.arrive, kyoto.nights) > "2027-05-10").toBe(true);
     expect(kyoto.mustDos).toEqual(["Aoi Matsuri"]);
 
-    // Stays only for cities on the route, with the planner's words turned into the vibes Trippr knows.
+    // Stays only for cities on the route, with the planner's words turned into the vibes Gadaboo knows.
     expect(r.stays.map((s) => `${s.cityCode}:${s.name}`)).toEqual(["TYO:Asakusa", "OSA:Namba"]);
     expect(r.stays.map((s) => s.vibes)).toEqual([
       ["culture", "quiet"],
@@ -215,7 +215,7 @@ describe("trip setup with the Gemini planner", () => {
     expect(res.body.stays.filter((s) => s.cityCode === "TYO").map((s) => s.name)).toContain("Asakusa");
   });
 
-  it("plans with the rules when the model names no city Trippr knows, keeping its ideas for the route's cities", async () => {
+  it("plans with the rules when the model names no city Gadaboo knows, keeping its ideas for the route's cities", async () => {
     fake.script("planner", [
       {
         answer: {
@@ -367,14 +367,14 @@ describe("trip setup with the rules planner alone", () => {
     expect(r.flights).toEqual([]);
   });
 
-  it("lists a must-do in a city Trippr doesn't know as missed, and plans the rest", async () => {
+  it("lists a must-do in a city Gadaboo doesn't know as missed, and plans the rest", async () => {
     const created = await owner.api.post<{ id: string }>("/trips", {
       name: "Unknown must-do",
       startDate: START,
       latestReturn: "2027-05-10",
       setup: { cityCodes: ["TYO"], pace: "balanced", budget: { mode: "flexible" } },
     });
-    // Saved before the city went away (the trip form only takes cities Trippr knows).
+    // Saved before the city went away (the trip form only takes cities Gadaboo knows).
     const answers = (await owner.api.get<TripSetupStatus>(`/trips/${created.body.id}/setup`)).body.answers;
     await h.db.query("MATCH (t:Trip {id: $id}) SET t.setupAnswers = $answers", {
       id: created.body.id,

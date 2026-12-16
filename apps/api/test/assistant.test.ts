@@ -1,4 +1,4 @@
-import type { AssistantThread, AssistantTurn, RouteView } from "@trippr/contracts";
+import type { AssistantThread, AssistantTurn, RouteView } from "@gadaboo/contracts";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import type { RoundRequest } from "../src/ai";
 import { createScriptedAdapter, type ScriptStep } from "../src/ai/scripted";
@@ -143,7 +143,7 @@ describe("trip assistant", () => {
     expect(request.instructions[2]).toContain("Assistant Owner");
     const names = request.tools.map((t) => t.name);
     // The owner can edit, so it also gets propose_changes (see assistant-proposals.test.ts).
-    expect(names).toEqual(["get_route", "get_itinerary", "search_activities", "get_bookings", "find_paths", "near", "compare_routes", "semantic_search", "propose_changes"]);
+    expect(names).toEqual(["get_route", "get_itinerary", "search_activities", "get_bookings", "find_paths", "near", "compare_routes", "semantic_search", "search_flights", "propose_changes"]);
     expect(request.tools.every((f) => f.jsonSchema.type === "object" && f.description)).toBe(true);
     expect(request.ground).toEqual(["web"]);
     // The whole answer has a deadline, which each round is told about.
@@ -291,11 +291,11 @@ describe("trip assistant", () => {
 
   it("is off for the demo account, which gets a friendly 403", async () => {
     const demo = client(h.app, (await client(h.app).post("/auth/demo")).body.token);
-    const res = await demo.post(`/trips/${TRIP}/assistant`, { message: "Hi" });
+    const res = await demo.post(`/trips/demo-trip/assistant`, { message: "Hi" });
     expect(res.status).toBe(403);
     expect(res.body.error.message).toMatch(/off for the demo account/);
-    expect((await demo.del(`/trips/${TRIP}/assistant`)).status).toBe(403);
-    const thread = (await demo.get<AssistantThread>(`/trips/${TRIP}/assistant`)).body;
+    expect((await demo.del(`/trips/demo-trip/assistant`)).status).toBe(403);
+    const thread = (await demo.get<AssistantThread>(`/trips/demo-trip/assistant`)).body;
     expect(thread).toMatchObject({ enabled: false, reason: "demo", turns: [] });
   });
 

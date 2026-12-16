@@ -1,5 +1,5 @@
 source_category,category,label
-# Wikidata instance-of (P31) classes to Trippr categories. Every QID was checked against its English label
+# Wikidata instance-of (P31) classes to Gadaboo categories. Every QID was checked against its English label
 # on 2026-11-22. An item takes the FIRST rule, in file order, that any of its P31 classes satisfies, so
 # specific classes come first. Only the direct class is matched (subclass paths time out on the public
 # query service), so list the specific classes you want. "exclude" drops the item on purpose.

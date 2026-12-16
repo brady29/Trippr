@@ -9,7 +9,9 @@ export type LiveChange =
   | { kind: "members" }
   | { kind: "inbox" }
   | { kind: "expenses" }
-  | { kind: "todos" };
+  | { kind: "todos" }
+  /** The trip is gone: open pages leave it. */
+  | { kind: "deleted" };
 
 export interface LivePresence {
   id: string;

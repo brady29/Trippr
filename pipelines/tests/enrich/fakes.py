@@ -13,9 +13,9 @@ from collections.abc import Callable
 from types import SimpleNamespace
 from typing import Any
 
-from trippr_data.enrich.evaluate import EvalPlace
-from trippr_data.enrich.inputs import taxonomy
-from trippr_data.enrich.prompt import request_text
+from gadaboo_data.enrich.evaluate import EvalPlace
+from gadaboo_data.enrich.inputs import taxonomy
+from gadaboo_data.enrich.prompt import request_text
 
 Responder = Callable[[dict[str, Any]], "str | Exception"]
 

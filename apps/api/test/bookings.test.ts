@@ -1,4 +1,4 @@
-import type { BookingsResult, LegBooking, RouteView, StayBooking } from "@trippr/contracts";
+import type { BookingsResult, LegBooking, RouteView, StayBooking } from "@gadaboo/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { client, signIn, startHarness, type Harness } from "./harness";
 

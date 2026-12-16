@@ -1,5 +1,5 @@
-import type { TravelMatrixResult, TravelOptionsResult } from "@trippr/contracts";
-import { travelTimes } from "@trippr/rules";
+import type { TravelMatrixResult, TravelOptionsResult } from "@gadaboo/contracts";
+import { travelTimes } from "@gadaboo/rules";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createRepositories } from "../src/repositories";
 import { loadLegEvidence } from "../src/services/leg-evidence";

@@ -10,7 +10,7 @@
  * means a headless instance there; left for later if 500+ node graphs
  * prove slow on phones.)
  */
-import type { GraphJSON, GraphNode } from "@trippr/contracts";
+import type { GraphJSON, GraphNode } from "@gadaboo/contracts";
 import type { Core, ElementDefinition, StylesheetJson } from "cytoscape";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { readingOrder, type GraphIndex, type GraphLayout } from "@/lib/graph";

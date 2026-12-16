@@ -1,5 +1,5 @@
-import { deriveRoute, type Leg, type Role, type RouteDraft, type RouteSummary, type RouteView, type StopStay } from "@trippr/contracts";
-import { perPersonNightly } from "@trippr/rules";
+import { deriveRoute, type Leg, type Role, type RouteDraft, type RouteSummary, type RouteView, type StopStay } from "@gadaboo/contracts";
+import { perPersonNightly } from "@gadaboo/rules";
 import type { StoredRoute } from "../repositories";
 import type { StoredLeg, StoredStay } from "../repositories/routes";
 

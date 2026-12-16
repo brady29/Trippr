@@ -1,8 +1,9 @@
-import type { BookingsResult, CompareResult, Hotel, LibraryActivity, PathResult, RouteView, SearchResponse } from "@trippr/contracts";
-import { buildItinerary } from "@trippr/rules";
+import type { BookingsResult, CompareResult, Hotel, LibraryActivity, PathResult, RouteView, SearchResponse } from "@gadaboo/contracts";
+import { buildItinerary } from "@gadaboo/rules";
 import { z } from "zod/v4";
 import { tool, ToolError, type AnyTool } from "../../ai";
 import { AppError } from "../../errors";
+import { MAX_BROWSER_SEARCHES_PER_ANSWER, type FlightSearcher } from "./flights";
 import { nearby, toolJson, trimActivities, trimBookings, trimCompare, trimItinerary, trimPaths, trimRoute, trimSearch, type Seen } from "./helpers";
 
 export interface ToolContext {
@@ -12,6 +13,9 @@ export interface ToolContext {
   seen: Seen;
   currentRouteId: string | null;
   routeIds: string[];
+  /** Google Flights, for live fares (a link only when no browser is set up). */
+  flights: FlightSearcher;
+  signal?: AbortSignal;
 }
 
 interface ToolDef<S extends z.ZodType> {
@@ -35,6 +39,9 @@ function pickRoute(ctx: ToolContext, wanted: string | undefined): string {
   if (!ctx.routeIds.includes(id)) throw new ToolError(`No route ${id} in this trip. Route ids: ${ctx.routeIds.join(", ")}.`);
   return id;
 }
+
+/** Codes in capitals ("YYZ"); city names as the model wrote them ("Toronto"). */
+const placeLabel = (place: string) => (/^[A-Za-z]{3}$/.test(place) ? place.toUpperCase() : place);
 
 const round5 = (n: number | null | undefined) => (n == null ? null : Math.round(n * 1e5) / 1e5);
 
@@ -175,6 +182,26 @@ export const TOOLS = [
       return trimSearch(await ctx.read<SearchResponse>(`/trips/${encodeURIComponent(ctx.tripId)}/search?${params}`), ctx.currentRouteId, ctx.seen);
     },
   }),
+  define({
+    name: "search_flights",
+    description:
+      "Search Google Flights for fares between two airports or cities on given dates (three-letter airport or city codes like YYZ or TYO, or city names). Returns up to 8 flights with price in CAD, airlines, stops, times and duration when the page could be read, and always a Google Flights link to share. For planned flight legs, compare with the snapshot prices the trip already has. Fares are a snapshot, not a booking. Live fares are read for at most " +
+      `${MAX_BROWSER_SEARCHES_PER_ANSWER} searches per question, so pick the dates that matter.`,
+    schema: z.object({
+      from: z.string().trim().min(2).max(60),
+      to: z.string().trim().min(2).max(60),
+      departDate: date.describe("Departure day, YYYY-MM-DD"),
+      returnDate: date.optional().describe("Return day for a round trip; leave out for one way"),
+      adults: z.number().int().min(1).max(9).optional().describe("Travellers, default 1"),
+      cabin: z.enum(["economy", "premium economy", "business", "first"]).optional(),
+      nonstop: z.boolean().optional(),
+    }),
+    label: (input) => `Searching Google Flights ${placeLabel(input.from)} → ${placeLabel(input.to)}…`,
+    async run(input, ctx) {
+      if (input.returnDate && input.returnDate < input.departDate) throw new ToolError("returnDate is before departDate.");
+      return ctx.flights.search(input, ctx.signal);
+    },
+  }),
 ];
 
 export type ToolName = (typeof TOOLS)[number]["name"];
@@ -207,7 +234,8 @@ export function assistantTools(ctx: ToolContext): AnyTool[] {
       description: d.description,
       input: d.schema,
       label: (input) => d.label(input),
-      run: (input) => toolResult(() => d.run(input, ctx)),
+      // The Model's signal stops a slow lookup (a Google Flights search) when the member presses Stop or time runs out.
+      run: (input, signal) => toolResult(() => d.run(input, { ...ctx, signal })),
     });
   });
 }

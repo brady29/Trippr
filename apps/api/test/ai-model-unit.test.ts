@@ -180,6 +180,33 @@ describe("tools", () => {
     expect(log.warn.mock.calls[0]![0]).toMatchObject({ tool: "broke", purpose: "planner" });
   });
 
+  it("doesn't log a lookup that failed because the caller stopped", async () => {
+    const log = { info: vi.fn(), warn: vi.fn() };
+    const controller = new AbortController();
+    const scripted = createScriptedAdapter();
+    scripted.script("assistant", [{ calls: [{ name: "browse" }] }, { text: "ok" }]);
+    const pending = createModel(scripted, { log }).answer({
+      purpose: "assistant",
+      instructions: [],
+      input: "Go",
+      output: "text",
+      signal: controller.signal,
+      tools: [
+        tool({
+          name: "browse",
+          description: "",
+          input: z.object({}),
+          run: async () => {
+            controller.abort();
+            throw new Error("browser has been closed");
+          },
+        }),
+      ],
+    });
+    await expect(pending).rejects.toMatchObject({ reason: "aborted" });
+    expect(log.warn).not.toHaveBeenCalled();
+  });
+
   it("runs calls side by side, and exclusive ones alone afterwards, in call order", async () => {
     const timeline: string[] = [];
     const slow = (name: string, exclusive = false) =>

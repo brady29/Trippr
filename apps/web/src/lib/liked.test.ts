@@ -1,4 +1,4 @@
-import type { StopActivity } from "@trippr/contracts";
+import type { StopActivity } from "@gadaboo/contracts";
 import { describe, expect, it } from "vitest";
 import { likedIdeas } from "./liked";
 

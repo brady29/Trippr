@@ -1,6 +1,6 @@
 /**
  * The Leg estimate: how long and how much it takes to travel between two places, for the Trip's travellers and
- * Cabin. The one place Trippr answers that question: the planner's travel tool, trip setup's Flights step, the
+ * Cabin. The one place Gadaboo answers that question: the planner's travel tool, trip setup's Flights step, the
  * Estimate, "Best way here" and the order suggestion all ask here.
  *
  * Evidence beats the formula. For cost, best first: a booked Leg's price, a price a person entered on a Leg, the

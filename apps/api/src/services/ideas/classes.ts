@@ -1,5 +1,5 @@
 /**
- * Wikidata classes (instance of, P31) that make a place worth a swipe card, each with the Trippr category it
+ * Wikidata classes (instance of, P31) that make a place worth a swipe card, each with the Gadaboo category it
  * becomes, in the order the first match wins. A copy of pipelines/config/category_map_wikidata.csv without its
  * "exclude" rows (a test checks the two agree), so the API doesn't need the pipeline's files.
  */

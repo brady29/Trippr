@@ -1,4 +1,4 @@
-import type { Me, Role } from "@trippr/contracts";
+import type { Me, Role } from "@gadaboo/contracts";
 import type { GraphClient } from "../db/graph";
 import { nowIso } from "../ids";
 import { cypher } from "./queries";

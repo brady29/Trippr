@@ -1,4 +1,4 @@
-import type { RouteView } from "@trippr/contracts";
+import type { RouteView } from "@gadaboo/contracts";
 import {
   addDays,
   dayDate,
@@ -10,7 +10,7 @@ import {
   whenLabel,
   type Itinerary,
   type PlaceLinkInput,
-} from "@trippr/rules";
+} from "@gadaboo/rules";
 
 const MODE_LABEL: Record<string, string> = {
   flight: "Flight",
@@ -117,7 +117,7 @@ export function routeToIcs(view: RouteView, stamp = new Date()): string {
     }
   }
   return icsCalendar(
-    ["PRODID:-//Trippr//Trip Graph//EN", "CALSCALE:GREGORIAN", `X-WR-CALNAME:${esc(`${view.trip.name}: ${view.route.name}`)}`],
+    ["PRODID:-//Gadaboo//Trip Graph//EN", "CALSCALE:GREGORIAN", `X-WR-CALNAME:${esc(`${view.trip.name}: ${view.route.name}`)}`],
     events,
   );
 }
@@ -182,7 +182,7 @@ export function itineraryToIcs(view: RouteView, itinerary: Itinerary, options: I
           `${nightsLabel(stop.nights)} in ${stop.city.name}`,
           stay ? `Hotel: ${stay.hotel.name}${stay.status === "booked" ? " (booked)" : " (chosen, not booked yet)"}` : "No hotel chosen yet",
           ...(stay?.hotel.url ? [stay.hotel.url] : []),
-          `Open in Trippr: ${tripUrl}`,
+          `Open in Gadaboo: ${tripUrl}`,
         ].join("\n"),
       )}`,
       `URL:${tripUrl}`,
@@ -218,7 +218,7 @@ export function itineraryToIcs(view: RouteView, itinerary: Itinerary, options: I
             `Status: ${leg.status ?? "idea"}`,
             ...(ref?.bookingRef ? [`Booking reference: ${ref.bookingRef}`] : []),
             ...(ref?.seat ? [`Seat: ${ref.seat}`] : []),
-            `Open in Trippr: ${tripUrl}`,
+            `Open in Gadaboo: ${tripUrl}`,
           ].join("\n"),
         )}`,
         `URL:${tripUrl}`,
@@ -241,7 +241,7 @@ export function itineraryToIcs(view: RouteView, itinerary: Itinerary, options: I
           [
             ...item.conflicts.map((c) => `Heads up: ${c.message}`),
             ...links.map((l) => `${l.label}: ${l.url}`),
-            `Open in Trippr: ${tripUrl}`,
+            `Open in Gadaboo: ${tripUrl}`,
           ].join("\n"),
         )}`,
         `URL:${tripUrl}`,
@@ -252,11 +252,11 @@ export function itineraryToIcs(view: RouteView, itinerary: Itinerary, options: I
 
   return icsCalendar(
     [
-      "PRODID:-//Trippr//Calendar feed//EN",
+      "PRODID:-//Gadaboo//Calendar feed//EN",
       "CALSCALE:GREGORIAN",
       "METHOD:PUBLISH",
-      `X-WR-CALNAME:${esc(`${view.trip.name} (Trippr)`)}`,
-      `X-WR-CALDESC:${esc(`The current route of ${view.trip.name}, kept up to date by Trippr`)}`,
+      `X-WR-CALNAME:${esc(`${view.trip.name} (Gadaboo)`)}`,
+      `X-WR-CALDESC:${esc(`The current route of ${view.trip.name}, kept up to date by Gadaboo`)}`,
       "REFRESH-INTERVAL;VALUE=DURATION:PT1H",
       "X-PUBLISHED-TTL:PT1H",
     ],

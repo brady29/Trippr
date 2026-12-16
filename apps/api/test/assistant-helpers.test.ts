@@ -1,4 +1,4 @@
-import type { BookingsResult, Hotel, LibraryActivity, RouteView, TripDetail } from "@trippr/contracts";
+import type { BookingsResult, Hotel, LibraryActivity, RouteView, TripDetail } from "@gadaboo/contracts";
 import { describe, expect, it } from "vitest";
 import {
   buildSnapshot,
@@ -20,7 +20,7 @@ import { AppError } from "../src/errors";
 import { assistantTools, type ToolContext } from "../src/services/assistant/tools";
 
 // Pure helpers only: no database, so this file also runs without Docker
-// (pnpm --filter @trippr/api exec vitest run test/assistant-helpers.test.ts).
+// (pnpm --filter @gadaboo/api exec vitest run test/assistant-helpers.test.ts).
 
 const tokyo = { code: "TYO", name: "Tokyo", lat: 35.68, lon: 139.76, countryIso: "JP", countryName: "Japan", tz: "Asia/Tokyo" };
 const osaka = { code: "OSA", name: "Osaka", lat: 34.69, lon: 135.5, countryIso: "JP", countryName: "Japan", tz: "Asia/Tokyo" };
@@ -76,7 +76,7 @@ const detail = {
   trip: view.trip,
   role: "viewer",
   members: [
-    { id: "u1", name: "Brady", role: "owner" },
+    { id: "u1", name: "Ada", role: "owner" },
     { id: "u2", name: "Sam", role: "viewer" },
   ],
   routes: [
@@ -276,7 +276,7 @@ describe("tools", () => {
   const signal = new AbortController().signal;
 
   it("describes every tool to the model as a JSON schema, in a fixed order", () => {
-    expect(tools.map((t) => t.name)).toEqual(["get_route", "get_itinerary", "search_activities", "get_bookings", "find_paths", "near", "compare_routes", "semantic_search"]);
+    expect(tools.map((t) => t.name)).toEqual(["get_route", "get_itinerary", "search_activities", "get_bookings", "find_paths", "near", "compare_routes", "semantic_search", "search_flights"]);
     for (const t of tools) {
       expect(jsonSchemaOf(t.input).type).toBe("object");
       expect(t.description).toBeTruthy();

@@ -20,6 +20,7 @@ import { routesRepository } from "./routes";
 import { searchRepository } from "./search";
 import { setupRepository } from "./setup";
 import { stayRepository } from "./stay";
+import { instagramRepository } from "./instagram";
 import { telegramRepository } from "./telegram";
 import { todosRepository } from "./todos";
 import { travelRepository } from "./travel";
@@ -54,6 +55,7 @@ export function createRepositories(db: GraphClient) {
     stay: stayRepository(db),
     setup: setupRepository(db),
     telegram: telegramRepository(db),
+    instagram: instagramRepository(db),
     todos: todosRepository(db),
     travel: travelRepository(db),
   };

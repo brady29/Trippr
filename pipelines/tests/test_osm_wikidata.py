@@ -4,12 +4,12 @@ import urllib.error
 import duckdb
 import pytest
 
-from trippr_data.cities import load_cities, select_cities
-from trippr_data.extract import osm, wikidata
-from trippr_data.extract.http import HttpError, PoliteClient
-from trippr_data.registry import load_registry
-from trippr_data.settings import CONFIG_DIR
-from trippr_data.taxonomy import load_category_map, load_taxonomy, osm_fetch_tags
+from gadaboo_data.cities import load_cities, select_cities
+from gadaboo_data.extract import osm, wikidata
+from gadaboo_data.extract.http import HttpError, PoliteClient
+from gadaboo_data.registry import load_registry
+from gadaboo_data.settings import CONFIG_DIR
+from gadaboo_data.taxonomy import load_category_map, load_taxonomy, osm_fetch_tags
 
 
 @pytest.fixture(scope="module")
@@ -22,7 +22,7 @@ def category(osm_map, **tags):
     return osm_map.resolve(key)
 
 
-def test_osm_tags_map_to_trippr_categories(osm_map):
+def test_osm_tags_map_to_gadaboo_categories(osm_map):
     assert category(osm_map, tourism="museum") == ("museum", "mapped")
     assert category(osm_map, tourism="viewpoint") == ("viewpoint", "mapped")
     assert category(osm_map, natural="peak") == ("hike", "mapped")
@@ -185,7 +185,7 @@ def test_polite_client_retries_and_identifies_itself(monkeypatch):
     monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
     client = PoliteClient(min_interval=2, retries=3, backoff=1, sleep=slept.append)
     assert client.request("https://example.test/") == b"ok"
-    assert all("Trippr" in a and "github.com/brady29/Trippr" in a for a in attempts)
+    assert all("Gadaboo" in a and "github.com/brady29/gadaboo" in a for a in attempts)
     assert max(slept) >= 6.9  # waited for Retry-After (minus a few microseconds of elapsed time)
 
 

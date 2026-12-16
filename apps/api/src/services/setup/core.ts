@@ -6,7 +6,7 @@ import {
   type PlannerKind,
   type SetupFlight,
   type TripSetupResult,
-} from "@trippr/contracts";
+} from "@gadaboo/contracts";
 import {
   addDays,
   distanceKm,
@@ -14,7 +14,7 @@ import {
   mustDoDay,
   type MustDo,
   type TripPace,
-} from "@trippr/rules";
+} from "@gadaboo/rules";
 import type { ModelErrorReason } from "../../ai";
 import type { StepEvent } from "./progress";
 import { listOf } from "./rules-planner";
@@ -28,7 +28,7 @@ import type { Plan } from "./types";
  * runs the planners, looks the places up, writes the plan and prices it.
  */
 
-/** A city Trippr knows. */
+/** A city Gadaboo knows. */
 export interface Place {
   code: string;
   name: string;
@@ -38,7 +38,7 @@ export interface Place {
 }
 
 /**
- * Every city code the must-dos and every attempt's plan name, looked up: null for a code Trippr doesn't know. A code
+ * Every city code the must-dos and every attempt's plan name, looked up: null for a code Gadaboo doesn't know. A code
  * missing from the map is the shell's mistake, and throws.
  */
 export type Places = ReadonlyMap<string, Place | null>;
@@ -59,7 +59,7 @@ export interface Brief {
   tripHasBudget: boolean;
   /** The trip's current route and how many stops it has; null when it has none. */
   currentRoute: { id: string; stops: number } | null;
-  /** Neighbourhoods Trippr already suggests in a city. */
+  /** Neighbourhoods Gadaboo already suggests in a city. */
   knownAreas: (cityCode: string) => KnownArea[];
   /** Whether an AI planner is configured. */
   hasModel: boolean;
@@ -131,7 +131,7 @@ export interface Settled {
   dropped: { cityCode: string; cityName: string }[];
   /** Every must-do is in exactly one stop's mustDos or here. */
   missed: Missed[];
-  /** City codes the planners named that Trippr doesn't know. */
+  /** City codes the planners named that Gadaboo doesn't know. */
   unknown: string[];
   stays: SettledStay[];
   ideas: SettledIdea[];
@@ -143,10 +143,10 @@ export interface Settled {
 }
 
 /** The name a new route from setup gets. */
-export const SETUP_ROUTE_NAME = "Trippr's plan";
-/** fellBack's message when the AI planner named no city Trippr knows. */
+export const SETUP_ROUTE_NAME = "Gadaboo's plan";
+/** fellBack's message when the AI planner named no city Gadaboo knows. */
 export const EMPTY_PLAN_MESSAGE =
-  "The planner didn't name any city Trippr knows";
+  "The planner didn't name any city Gadaboo knows";
 
 export const MAX_STAYS_PER_CITY = 2;
 export const MAX_IDEAS_PER_CITY = 5;
@@ -183,7 +183,7 @@ export function nextStep(
       plan: settle(brief, attempts, places, last, null, []),
     };
   }
-  // The rules planned: on their own, after the AI planner failed, or after it named no city Trippr knows.
+  // The rules planned: on their own, after the AI planner failed, or after it named no city Gadaboo knows.
   const before = attempts
     .slice(0, -1)
     .filter((a) => a.planner === "gemini")
@@ -244,7 +244,7 @@ function settle(
   };
   const plan = chosen.plan;
 
-  // Must-dos in cities Trippr doesn't know can't be placed: they're missed, not lost.
+  // Must-dos in cities Gadaboo doesn't know can't be placed: they're missed, not lost.
   const knownMustDos = brief.mustDos.filter((m) => place(m.cityCode));
   const cities = plan.cities.filter((c) => place(c.cityCode));
   const fit = fitRoute({
@@ -354,7 +354,7 @@ const latLon = (p: { lat: number; lon: number }) => ({
 
 const areaFields = createAreaBody.omit({ tripId: true });
 
-/** Words planners use for the kinds of neighbourhood Trippr knows (AREA_VIBES). */
+/** Words planners use for the kinds of neighbourhood Gadaboo knows (AREA_VIBES). */
 const VIBE_SYNONYMS: Record<string, AreaVibe> = {
   beaches: "beach",
   seaside: "beach",
@@ -462,7 +462,7 @@ function cleanStays(
     const known = knownAreas(s.cityCode).find(
       (a) => a.name.toLowerCase() === name.toLowerCase(),
     );
-    // A pin far from the city is a mistake: Trippr's own pin for the area, or none rather than mislead.
+    // A pin far from the city is a mistake: Gadaboo's own pin for the area, or none rather than mislead.
     const pin = near(city, s.lat, s.lon) ?? near(city, known?.lat, known?.lon);
     const stay: SettledStay = {
       cityCode: s.cityCode,
@@ -658,7 +658,7 @@ export function report(
       status: "done",
       detail: settled.ideas.length
         ? `${plural(settled.ideas.length, "idea", "ideas")} to swipe on`
-        : "Ideas are on their way to Trippr Taste",
+        : "Ideas are on their way to Gadaboo Taste",
     },
     flights.length
       ? {

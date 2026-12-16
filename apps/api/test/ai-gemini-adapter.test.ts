@@ -176,7 +176,7 @@ const plannerInput: PlannerInput = {
 const plan = { summary: "Peru.", cities: [], stays: [], ideas: [{ cityCode: "LIM", title: "Mercado de Surquillo", tags: ["food"], why: "Lunch." }], tips: [] };
 
 describe("trip setup requests", () => {
-  it("sends Trippr's functions with Maps and Search grounding, a schema Gemini takes, the thinking level and the time left", async () => {
+  it("sends Gadaboo's functions with Maps and Search grounding, a schema Gemini takes, the thinking level and the time left", async () => {
     const call = { functionCall: { id: "c1", name: "search_places", args: { query: "Lima" } }, thoughtSignature: "c2ln" };
     const { gemini, sent } = stub([
       { candidates: [{ content: { role: "model", parts: [call] }, finishReason: "STOP" as never }] },

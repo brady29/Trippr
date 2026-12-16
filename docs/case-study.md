@@ -1,8 +1,8 @@
-# Trippr case study: a group trip planner on a graph, and the data platform behind it
+# Gadaboo case study: a group trip planner on a graph, and the data platform behind it
 
-Nov 25, 2026 · live at https://trippr-chi.vercel.app · data page at https://trippr-chi.vercel.app/data · code in this repository
+Nov 25, 2026 · live at https://gadaboo.ca · data page at https://gadaboo.ca/data · code in this repository
 
-This is the write-up of how Trippr's data platform was built, what it measured, what it cost and where it falls short. If you have five minutes, read "The short version" and "What went wrong". Everything else is there to check the claims.
+This is the write-up of how Gadaboo's data platform was built, what it measured, what it cost and where it falls short. If you have five minutes, read "The short version" and "What went wrong". Everything else is there to check the claims.
 
 ## The short version
 
@@ -91,7 +91,7 @@ Only the load job writes catalogue data into the graph, and the browser never ta
 
 ```
 extract -> raw/<source>/<date>/        exactly as received, with a _meta.json (licence, query, rows, checksum)
-stage   -> staging/<date>/             one staged_place schema, normalised names, Trippr's 33 categories
+stage   -> staging/<date>/             one staged_place schema, normalised names, Gadaboo's 33 categories
 match   -> matched/<date>/             links.parquet + golden.parquet (one record per real-world place)
 curate  -> curated/<date>/             score, per-city budget, category mix
 enrich  -> enriched/<date>/            LLM fields, cached by content hash
@@ -253,7 +253,7 @@ Haiku was chosen: the same tag F1 at about one seventeenth of the cost, and it r
 
 **The hybrid as built.**
 
-- **Places** (laptop): `trippr-data embed` with the 8-bit BGE-M3. The text is "names in every script, category, city, summary, description". It is cached by content hash, so later runs embed only what changed. The real run embedded all 8,000 places (7,964 distinct texts) in 3,149 seconds, about 52 minutes, roughly twice the spike's 24 minutes; the text is longer now that it includes the AI summary, and why the rest was not isolated.
+- **Places** (laptop): `gadaboo-data embed` with the 8-bit BGE-M3. The text is "names in every script, category, city, summary, description". It is cached by content hash, so later runs embed only what changed. The real run embedded all 8,000 places (7,964 distinct texts) in 3,149 seconds, about 52 minutes, roughly twice the spike's 24 minutes; the text is longer now that it includes the AI summary, and why the rest was not isolated.
 - **Query** (cloud): Cloudflare Workers AI, `@cf/baai/bge-m3`, called from the API with a 2.5 s timeout, a 300-entry cache of repeated questions, and a circuit breaker after three failures. The vendor was chosen because it serves the same model; the alternative (a small Cloud Run service with the same weights) was costed at about $19 a month to avoid a cold start, and kept as the fallback.
 - **Parity check.** A script embeds 30 query strings both locally and through Cloudflare and compares them. The owner reports that the minimum cosine was at least 0.983, above the 0.98 gate. The script's output is not checked in, so that figure is the owner's, not reproduced here.
 
@@ -267,7 +267,7 @@ Haiku was chosen: the same tag F1 at about one seventeenth of the cost, and it r
 
 ### Stay analytics
 
-**Decision: aggregates only, and be explicit that coverage is thin.** Inside Airbnb (CC BY 4.0) publishes listing snapshots only for some cities. It covers **5 of Trippr's 108 cities**: Tokyo, Hong Kong, Singapore, Taipei and Bangkok (checked 2026-11-23; there is nothing for Osaka, Kyoto, Seoul, Bali or Hanoi). For every other city there is no market layer, only open-data hotels and a place-based score. Nothing is taken from Airbnb, Booking or Google; Inside Airbnb is read once, politely, and the app's "Search Airbnb" links are plain keyword searches.
+**Decision: aggregates only, and be explicit that coverage is thin.** Inside Airbnb (CC BY 4.0) publishes listing snapshots only for some cities. It covers **5 of Gadaboo's 108 cities**: Tokyo, Hong Kong, Singapore, Taipei and Bangkok (checked 2026-11-23; there is nothing for Osaka, Kyoto, Seoul, Bali or Hanoi). For every other city there is no market layer, only open-data hotels and a place-based score. Nothing is taken from Airbnb, Booking or Google; Inside Airbnb is read once, politely, and the app's "Search Airbnb" links are plain keyword searches.
 
 | City | Snapshot | Listings | With a usable price | Median per night (CAD) | Median per person-night (CAD) |
 |---|---|---:|---:|---:|---:|

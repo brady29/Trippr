@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One-time production setup for the daily graph backup, the daily reminders and the VM's disk snapshots
-# (docs/operations.md). Run it in Cloud Shell with the Trippr project selected. Safe to run again: each step
+# (docs/operations.md). Run it in Cloud Shell with the Gadaboo project selected. Safe to run again: each step
 # creates what is missing and updates what exists.
 #
 # It reuses what the live API already has: the image `trippr-api` runs, its service account (which can already
@@ -29,7 +29,7 @@ if [ -z "$RUNTIME_SA" ]; then
   RUNTIME_SA="${PROJECT_NUMBER}-compute@developer.gserviceaccount.com"
 fi
 PUBLIC_WEB_URL="$(jq -r '.spec.template.spec.containers[0].env[]? | select(.name=="PUBLIC_WEB_URL") | .value // empty' <<<"$SERVICE_JSON")"
-PUBLIC_WEB_URL="${PUBLIC_WEB_URL:-https://trippr-chi.vercel.app}"
+PUBLIC_WEB_URL="${PUBLIC_WEB_URL:-https://gadaboo.ca}"
 echo "Image:           $IMAGE"
 echo "Service account: $RUNTIME_SA"
 echo "Web URL:         $PUBLIC_WEB_URL"

@@ -245,6 +245,12 @@ export const LogOutIcon = (p: P) => (
   </svg>
 );
 
+export const GlobeIcon = (p: P) => (
+  <svg {...base(p)}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
+  </svg>
+);
 export function ModeIcon({ mode, ...p }: P & { mode: string }) {
   if (mode === "flight") return <PlaneIcon {...p} />;
   if (mode === "boat") return <BoatIcon {...p} />;
@@ -267,5 +273,15 @@ export const SoundOffIcon = (p: P) => (
   <svg {...base(p)}>
     <path d="M11 5 6 9H3v6h3l5 4z" />
     <path d="m22 9-6 6M16 9l6 6" />
+  </svg>
+);
+export const ExpandIcon = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+  </svg>
+);
+export const CollapseIcon = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" />
   </svg>
 );

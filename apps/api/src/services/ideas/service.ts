@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { CATALOGUE_ID_PREFIX } from "@trippr/rules";
+import { CATALOGUE_ID_PREFIX } from "@gadaboo/rules";
 import type { PlaceRow } from "../../repositories/catalogue";
 import type { IdeaCity } from "../../repositories/ideas";
 import type { Repositories } from "../../repositories";

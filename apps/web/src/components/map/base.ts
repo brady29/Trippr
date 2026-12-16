@@ -30,16 +30,20 @@ export interface MapInk {
   halo: string;
   /** The ring round whatever is selected. */
   selected: string;
+  /** The wide band under the leg in focus: the pass's orange, which no leg is drawn in, and deep enough to show on the pale map. */
+  focus: string;
 }
 
 export function mapInk(night: boolean): MapInk {
   return {
-    rail: token("--color-rail", night ? "#4cc38a" : "#1f7a4d"),
-    flight: token("--color-sky", night ? "#7aa2f7" : "#2a5aab"),
-    other: night ? "#d6b46a" : "#8a6d3b",
-    label: night ? "#f1f2f4" : "#15171a",
-    halo: night ? "#0f1012" : "#ffffff",
-    selected: night ? "#f1f2f4" : "#1b1c1f",
+    rail: token("--color-rail", night ? "#5cc28e" : "#1a7052"),
+    flight: token("--color-sky", night ? "#8cb8ff" : "#1f5fbf"),
+    other: night ? "#e9c46a" : "#8f5200",
+    label: night ? "#eef0f5" : "#1f2b4d",
+    halo: night ? "#0d1220" : "#ffffff",
+    // White at night: no route line is white, so the ring round the chosen stop stands out on a sky flight arc.
+    selected: night ? "#ffffff" : "#1f2b4d",
+    focus: night ? "#f7941d" : "#e8820a",
   };
 }
 
@@ -112,8 +116,8 @@ export function stopMarker(
 ): maplibregl.Marker {
   const el = document.createElement("button");
   el.type = "button";
-  el.className = `grid h-5 w-5 place-items-center rounded-full bg-[#1b1c1f] font-mono text-[10px] font-semibold text-white shadow ring-2 ${
-    highlighted ? "ring-[#d52b1e]" : "ring-white"
+  el.className = `grid h-5 w-5 place-items-center rounded-full bg-[#1f2b4d] font-mono text-[10px] font-semibold text-white shadow ring-2 ${
+    highlighted ? "ring-[#f7941d]" : "ring-white"
   }`;
   el.textContent = String(stop.n);
   el.title = stop.code ? `${stop.n}. ${stop.name} (${stop.code})` : `${stop.n}. ${stop.name}`;

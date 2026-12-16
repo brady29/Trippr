@@ -1,4 +1,4 @@
-import type { Hub } from "@trippr/contracts";
+import type { Hub } from "@gadaboo/contracts";
 import type { GraphClient } from "../db/graph";
 import { cypher } from "./queries";
 import { toHub } from "./routes";

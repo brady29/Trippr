@@ -16,10 +16,10 @@ from pathlib import Path
 import duckdb
 import pytest
 
-from trippr_data.layout import read_json
-from trippr_data.stay import checks as stay_checks
-from trippr_data.stay.layout import stay_stats_file, stay_summary_file, stay_table
-from trippr_data.stay.report import stay_section
+from gadaboo_data.layout import read_json
+from gadaboo_data.stay import checks as stay_checks
+from gadaboo_data.stay.layout import stay_stats_file, stay_summary_file, stay_table
+from gadaboo_data.stay.report import stay_section
 
 from .conftest import FIXTURE_DATE, FIXTURES
 

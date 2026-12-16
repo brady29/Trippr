@@ -1,4 +1,4 @@
-import type { GraphNode, GraphNodeType } from "@trippr/contracts";
+import type { GraphNode, GraphNodeType } from "@gadaboo/contracts";
 import { ICON_PATHS, nodeColor, primaryTag, TAG_COLOR, type ActivityTag } from "@/lib/graph-palette";
 
 /** The node's shape and colour as a small inline SVG, matching the canvas. */

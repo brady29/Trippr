@@ -1,4 +1,4 @@
-import type { StayCell, StayCellsResponse } from "@trippr/contracts";
+import type { StayCell, StayCellsResponse } from "@gadaboo/contracts";
 import { cellToBoundary, isValidCell } from "h3-js";
 
 // The map-bounds helpers have no H3 in them, so pages that only fetch stay data never load h3-js (about 200 KB).

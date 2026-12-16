@@ -4,10 +4,10 @@ from pathlib import Path
 import duckdb
 import pytest
 
-from trippr_data.cli import main
-from trippr_data.enrich import client as client_mod
-from trippr_data.enrich.evaluate import load_eval_set
-from trippr_data.enrich.settings import budget_usd
+from gadaboo_data.cli import main
+from gadaboo_data.enrich import client as client_mod
+from gadaboo_data.enrich.evaluate import load_eval_set
+from gadaboo_data.enrich.settings import budget_usd
 
 from .fakes import FakeGemini, reference_responder
 
@@ -162,7 +162,7 @@ def test_eval_enrich_dry_run_offline_and_compare(tmp_path, monkeypatch, capsys):
 
 
 def test_enrich_reads_the_newest_curated_run_by_default(curated_out, monkeypatch, capsys):
-    from trippr_data.enrich.inputs import default_input, read_places
+    from gadaboo_data.enrich.inputs import default_input, read_places
 
     expected = read_places(default_input(curated_out))
     fake = use_fake(monkeypatch, FakeGemini())
