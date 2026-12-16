@@ -27,6 +27,8 @@ export function authRoutes(app: FastifyInstance, ctx: AppContext, options: { tur
     affiliates: Boolean(config.AFFILIATES_JSON && Object.keys(config.AFFILIATES_JSON).length),
     guests: guestsOpen(config),
     turnstileSiteKey: config.TURNSTILE_SITE_KEY ?? null,
+    /** "Start from a link or a screenshot" (feature 5). */
+    seed: config.SEED !== "off",
   }));
 
   /** Local development and CI only: sign in with just a name. */

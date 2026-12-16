@@ -1,6 +1,6 @@
 "use client";
 
-import type { City, TripSetupInput } from "@gadaboo/contracts";
+import type { City, SeedResult, TripSetupInput } from "@gadaboo/contracts";
 import {
   DEFAULT_BUDGET_STYLE,
   INTERESTS,
@@ -28,6 +28,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { answeredTaste, useMyTaste } from "@/lib/taste-quiz";
+import { addSeedIdeas, clearSeed, ideasFrom, savePendingIdeas, seedPlacesLine, seedPrefill } from "@/lib/seed";
 import { TasteQuizDialog } from "./taste-quiz";
 import { keys } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
@@ -240,7 +241,7 @@ function PlaceSearch({ onPick, taken }: { onPick: (p: Place) => void; taken: (p:
  * budget) and, unless the group turns it off, Gadaboo's planner drafts the first route from them: cities and
  * nights, neighbourhoods to stay in, ideas to vote on, flight estimates and a budget check.
  */
-export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
+export function NewTripWizard({ startOpen, seed = null }: { startOpen: boolean; seed?: SeedResult | null }) {
   const router = useRouter();
   const qc = useQueryClient();
   // Open by default only while there are no trips. The list can arrive after a stale, empty copy of it (saved for
@@ -284,6 +285,25 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
     if (taste.pace) setPace(taste.pace);
   }, [mine.data]);
 
+  // Started from a link or a screenshot (spec feature 5): its cities, places and notes, filled in once.
+  const seeded = useRef<SeedResult | null>(null);
+  useEffect(() => {
+    if (!seed || seeded.current === seed) return;
+    seeded.current = seed;
+    const p = seedPrefill(seed);
+    setName((was) => was || p.name);
+    setPlaces(p.cities.map((city) => ({ kind: "city" as const, city })));
+    setNotes((was) => was || p.notes);
+    if (p.mustDos.length) {
+      setMustDos(p.mustDos.map((m) => ({ key: nextKey.current++, city: m.city, title: m.title, from: "", to: "" })));
+      setShowMustDos(true);
+    }
+    setOpen(true);
+    // Below a list of trips the form opens out of sight; bring it up.
+    requestAnimationFrame(() => document.querySelector('form[aria-label="Plan a new trip"]')?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  }, [seed]);
+  const seedIdeas = seed ? ideasFrom(seed) : null;
+
   const ready = mustDos.filter((m) => m.city && m.title.trim() && m.from);
   const nights = startDate && latestReturn && latestReturn > startDate ? daysBetween(startDate, latestReturn) : null;
   // Today where the person is, as the date boxes write it.
@@ -302,7 +322,7 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
   const groundPerPerson = dayTotal ? dayTotal * guessNights : null;
 
   const create = useMutation({
-    mutationFn: () => {
+    mutationFn: async () => {
       const setup: TripSetupInput = {
         cityCodes: cityPlaces.map((c) => c.code),
         countries: countryPlaces.map((c) => c.iso),
@@ -312,7 +332,7 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
         budget,
         plan,
       };
-      return api<{ id: string; routeId: string; setup?: string }>("/trips", {
+      const made = await api<{ id: string; routeId: string; setup?: string }>("/trips", {
         method: "POST",
         body: {
           name: name.trim(),
@@ -328,6 +348,13 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
           setup,
         },
       });
+      // The places from the link become ideas: after setup when Gadaboo plans the trip, otherwise now.
+      if (seedIdeas) {
+        if (plan) savePendingIdeas(made.id, seedIdeas);
+        else void addSeedIdeas(made.id, seedIdeas).catch(() => undefined);
+      }
+      if (seed) clearSeed();
+      return made;
     },
     onSuccess: ({ id, routeId }) => {
       void qc.invalidateQueries({ queryKey: keys.trips });
@@ -409,6 +436,12 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
       </ol>
 
       <div className="space-y-5 p-4 sm:p-5">
+        {seed ? (
+          <p className="rounded-xl border border-line bg-paper px-3 py-2 text-sm" role="status" data-testid="seed-banner">
+            Started from your link.{" "}
+            {seedIdeas ? seedPlacesLine(seedIdeas) : "Check the cities, then pick your dates."}
+          </p>
+        ) : null}
         {step === 0 ? (
           <>
             <div>
@@ -527,6 +560,11 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
               ) : (
                 <>
                   <p className="text-xs text-ink-faint">Anything on a fixed date you&apos;re building the trip around, like a festival, a match or a wedding. I&apos;ll plan the route so you&apos;re in the right city for each one.</p>
+                  {seedIdeas ? (
+                    <p className="text-xs text-ink-soft" data-testid="seed-must-do-hint">
+                      These are the places from your link. Give one a date to make it a must-do. The rest become ideas once the trip is set up.
+                    </p>
+                  ) : null}
                   <ul className="space-y-2" data-testid="must-dos">
                     {mustDos.map((m, i) => (
                       <li key={m.key} className="grid gap-2 rounded-xl bg-paper p-2.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_8.5rem_8.5rem_auto] sm:items-end">

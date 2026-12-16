@@ -77,6 +77,13 @@ const envSchema = z.object({
   TELEGRAM_API_BASE: z.string().url().default("https://api.telegram.org"),
   /** Look up titles and captions of TikTok and YouTube links (off in tests). */
   INBOX_LINK_PREVIEWS: z.enum(["true", "false"]).default("true").transform((v) => v === "true"),
+  /**
+   * Start a trip from a link or a screenshot (spec feature 5): POST /seed and POST /trips/:id/seed. On unless "off";
+   * without Gemini only pasted text is read, for the cities it names.
+   */
+  SEED: optional(z.enum(["on", "off"])),
+  /** The model that reads a seed link, text or file. Defaults to INBOX_MODEL. */
+  SEED_MODEL: optional(z.string()),
 
   /**
    * Gemini, which every AI feature uses: trip setup, the trip assistant, and the inbox reader and link lookup.

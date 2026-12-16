@@ -21,6 +21,7 @@ import type { GuideOrderer } from "../src/services/guides/write-up";
 import type { PersonaWriter } from "../src/services/taste/persona";
 import type { CameraModel } from "../src/services/camera/model";
 import type { NativePushSender } from "../src/services/notify/native";
+import type { SeedReader } from "../src/services/seed/reader";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 export const SEED_DIR = resolve(ROOT, "seed");
@@ -84,6 +85,8 @@ export async function startHarness(
     cameraModel?: CameraModel;
     /** A fake sender for the native app's device tokens; without one, native tokens are kept but nothing is sent. */
     nativePushSender?: NativePushSender;
+    /** A fake seed reader for starting a trip from a link or a screenshot; without one, the basic reader (cities named in text). */
+    seedReader?: SeedReader;
   } = {},
 ): Promise<Harness> {
   const graph = `gadaboo_test_${randomBytes(4).toString("hex")}`;
@@ -138,6 +141,7 @@ export async function startHarness(
     personaWriter: options.personaWriter ?? null,
     cameraModel: options.cameraModel ?? null,
     ...(options.nativePushSender ? { nativePushSender: options.nativePushSender } : {}),
+    ...(options.seedReader ? { seedReader: options.seedReader } : {}),
   });
   return {
     app,
