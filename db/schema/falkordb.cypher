@@ -103,3 +103,8 @@ GRAPH.CONSTRAINT CREATE UNIQUE NODE GuideReport PROPERTIES 1 id;
 
 // Booking link clicks (Feature 3): one counter per UTC day, site, kind and trip, nothing about who clicked.
 GRAPH.CONSTRAINT CREATE UNIQUE NODE BookingClick PROPERTIES 1 id;
+
+// Shareable trips (feature 13): (:Share {slug, routeId, showNames, listed, views, copies, revokedAt})-[:OF]->(:Route).
+GRAPH.CONSTRAINT CREATE UNIQUE NODE Share PROPERTIES 1 id;
+GRAPH.CONSTRAINT CREATE UNIQUE NODE Share PROPERTIES 1 slug;
+CREATE INDEX FOR (n:Share) ON (n.routeId);

@@ -5,6 +5,7 @@ import type { Config } from "./config";
 import { applySchema, createGraphClient, type AdminGraphClient } from "./db";
 import { migrateGraphExplorer } from "./db/explorer-migration";
 import { seedDatabase } from "./db/seed";
+import { seedDemoShare } from "./services/shares/demo";
 
 type Logger = { info(obj: unknown, msg?: string): void; warn(obj: unknown, msg?: string): void };
 
@@ -59,5 +60,10 @@ export async function prepareDatabase(db: AdminGraphClient, config: Config, log:
     // After the seed, so a brand-new database gets legs for its seeded routes.
     const result = await migrateGraphExplorer(db, { seedDir: config.SEED_DIR ?? repoPath("seed") });
     log.info(result, "graph explorer migration");
+  }
+  if (config.DB_AUTO_SEED && config.SHARES === "on" && config.DEMO_TRIP_ID) {
+    // The demo as a listed shared trip (feature 13): a copy of the demo trip's route, names hidden. Made once.
+    const share = await seedDemoShare(db, { tripId: config.DEMO_TRIP_ID });
+    if (share?.created) log.info({ slug: share.slug }, "demo share made");
   }
 }

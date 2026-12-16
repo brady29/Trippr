@@ -6,6 +6,7 @@
  */
 import { createGraphClient, dbConfigFromEnv } from "@gadaboo/api/db";
 import { migrateGraphExplorer, seedDatabase } from "@gadaboo/api/seed";
+import { seedDemoShare } from "@gadaboo/api/demo-share";
 import { resolve } from "node:path";
 
 const db = await createGraphClient(dbConfigFromEnv());
@@ -29,6 +30,12 @@ try {
       ? `Trip ${result.tripId}: routes ${result.routesSeeded.join(", ")}.`
       : `Trip ${result.tripId} already existed; routes left as they are (use --force-routes to re-create them).`,
   );
+  if (process.env.SHARES === "on") {
+    // The demo as a listed shared trip: a copy of the seeded route with names hidden (made once).
+    const share = await seedDemoShare(db, { tripId: result.tripId });
+    const web = process.env.PUBLIC_WEB_URL ?? "http://localhost:3000";
+    console.log(share ? `Demo share${share.created ? " made" : ""}: ${web}/t/${share.slug}` : "Demo share not made: the trip has no route with stops.");
+  }
   if (result.ownerInvite) {
     const web = process.env.PUBLIC_WEB_URL ?? "http://localhost:3000";
     console.log(`\nClaim ownership of the trip (expires ${result.ownerInvite.expiresAt}):`);

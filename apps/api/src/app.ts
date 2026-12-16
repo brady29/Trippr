@@ -70,6 +70,7 @@ import { fileRoutes } from "./routes/files";
 import { guideRoutes } from "./routes/guides";
 import { createGeminiOrderer, type GuideOrderer } from "./services/guides/write-up";
 import { mapRoutes } from "./routes/map";
+import { shareRoutes } from "./routes/shares";
 
 declare module "fastify" {
   interface FastifyRequest {
@@ -426,6 +427,7 @@ export async function buildApp({
     climateRoutes(scope, ctx);
     inboxRoutes(scope, ctx);
     fileRoutes(scope, ctx);
+    shareRoutes(scope, ctx);
     telegramRoutes(scope, ctx, telegram);
     explorerRoutes(scope, ctx);
     stayRoutes(scope, ctx);

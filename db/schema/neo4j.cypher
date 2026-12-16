@@ -98,3 +98,8 @@ CREATE CONSTRAINT guide_report_id IF NOT EXISTS FOR (n:GuideReport) REQUIRE n.id
 
 // Booking link clicks (Feature 3): one counter per UTC day, site, kind and trip, nothing about who clicked.
 CREATE CONSTRAINT booking_click_id IF NOT EXISTS FOR (n:BookingClick) REQUIRE n.id IS UNIQUE;
+
+// Shareable trips (feature 13): (:Share {slug, routeId, showNames, listed, views, copies, revokedAt})-[:OF]->(:Route).
+CREATE CONSTRAINT share_id IF NOT EXISTS FOR (n:Share) REQUIRE n.id IS UNIQUE;
+CREATE CONSTRAINT share_slug IF NOT EXISTS FOR (n:Share) REQUIRE n.slug IS UNIQUE;
+CREATE INDEX share_route IF NOT EXISTS FOR (n:Share) ON (n.routeId);

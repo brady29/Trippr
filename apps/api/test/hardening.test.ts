@@ -41,6 +41,10 @@ describe("rate limiter", () => {
     expect(find("POST", "/invites/:token/accept")).toBe("invite");
     expect(find("GET", "/cal/:file")).toBe("calendar");
     expect(find("POST", "/inbound/postmark")).toBe("webhook");
+    expect(find("GET", "/shares/:slug")).toBe("share");
+    expect(find("GET", "/shares/popular")).toBe("share");
+    expect(find("POST", "/shares/:slug/copy")).toBe("share-copy");
+    expect(find("POST", "/routes/:id/share")).toBeNull();
     expect(find("GET", "/trips/:id")).toBeNull();
   });
 });

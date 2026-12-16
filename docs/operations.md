@@ -500,3 +500,33 @@ secret: the parameters end up in the links people open.
    click (the site and the trip, not who you are), and the booking site may pay us a commission."
 
 To turn it off, clear the variable and deploy again.
+
+## 12. Shareable trips
+
+`SHARES=on` turns on public links. Off by default: the owner's Share button then says sharing isn't on, every
+`/shares/...` address answers 404 and the gallery is empty.
+
+- **What a link shows.** `GET /shares/:slug` is built by `services/shares/view.ts` from an allow-list: the stops
+  with their cities and cover photos, nights, arrive modes, planned activities (title, day, time, length and cover)
+  and a rough cost per person from the rules estimate (no flights from home, nothing booked or entered). Never
+  bookings, booking references, prices paid, expenses, the inbox, chat, comments, notes, emails or ids. Names only
+  when the owner turns on "Show names", as first name and initial. `apps/api/test/shares.test.ts` checks every
+  field against the allow-list: add a field to the view and the test together, or the test fails.
+- **Slugs.** 10 characters from the same random tokens as invites. "Stop sharing" sets `revokedAt`: the page then
+  says the trip isn't shared any more (410). Sharing again makes a new slug. A deleted trip or route counts as
+  revoked.
+- **Search engines.** `/t/<slug>` is `noindex` unless the owner lists it in the gallery. The API also sends
+  `x-robots-tag: noindex` on the JSON.
+- **Rate limits.** Share pages are limited per page (`RATE_LIMIT_PUBLIC_PER_MINUTE` x 6 for each slug, since the
+  web server renders them from one address), copies per address (`RATE_LIMIT_PUBLIC_PER_MINUTE`). Both answer 429.
+- **Counts.** Each page view adds one to `views` (the link preview image asks with `?count=0` and doesn't). Each
+  copy adds one to `copies` and to a 90-day list the gallery sorts by, and links the new trip to the share with
+  `(:Trip)-[:COPIED_FROM {at}]->(:Share)`.
+- **Copying.** `POST /shares/:slug/copy` (signed in, not the demo) makes a new trip owned by the copier, starting
+  on their date: stops, nights, arrive modes, the planned ideas on the same day of the trip (dates moved), and the
+  areas to stay in. No bookings, legs, hotels, votes, comments, notes or members.
+- **The demo share.** With `SHARES=on`, `DB_AUTO_SEED` (on start) or `pnpm db:seed` copies the demo trip's
+  current route into a trip owned by a "Gadaboo" account and shares it, listed, names hidden. It is made once
+  (`Share {demo: true}`): delete that node to make it again. The demo login is unchanged.
+- **Data.** `(:Share {id, slug, routeId, tripId, createdBy, createdAt, showNames, listed, views, copies,
+  recentCopies, revokedAt})-[:OF]->(:Route)`, unique on `id` and `slug`.

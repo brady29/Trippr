@@ -332,6 +332,11 @@ const envSchema = z.object({
       )
       .optional(),
   ),
+  /**
+   * Shareable trips (feature 13): owners can make a public, read-only link to a route (/t/<slug> on the web), list it
+   * in the gallery of popular trips, and anyone signed in can copy it into a trip of their own. Off when unset.
+   */
+  SHARES: optional(z.enum(["on", "off"])),
 
   /** Comma-separated origins allowed by CORS. */
   WEB_ORIGIN: z.string().default("http://localhost:3000"),

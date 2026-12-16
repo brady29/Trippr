@@ -23,6 +23,7 @@ import { remindersRepository } from "./reminders";
 import { routesRepository } from "./routes";
 import { searchRepository } from "./search";
 import { setupRepository } from "./setup";
+import { sharesRepository } from "./shares";
 import { stayRepository } from "./stay";
 import { telegramRepository } from "./telegram";
 import { todosRepository } from "./todos";
@@ -64,6 +65,7 @@ export function createRepositories(db: GraphClient) {
     watches: watchesRepository(db),
     changeSets: changeSetsRepository(db),
     guides: guidesRepository(db),
+    shares: sharesRepository(db),
   };
 }
 
