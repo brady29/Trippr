@@ -348,11 +348,12 @@ test".
 ## 8. Uploads
 
 The web can send photos and PDFs to the API as `multipart/form-data`, only on the routes that take them (today:
-`POST /trips/:id/inbox/upload`, up to 3 files of 10 MB, 15 MB together). Everything else keeps the 64 KB JSON
+`POST /trips/:id/inbox/upload`, up to 3 files of 10 MB, 15 MB together; `POST /trips/:id/assistant`, one photo or a
+30-second voice clip of 1 MB; `POST /trips/:id/chat`, up to 4 photos; `POST /trips/:id/chat/transcribe`, one voice clip). Everything else keeps the 64 KB JSON
 limit. The API checks each file's first bytes against its declared type, refuses PDFs over 20 pages, and passes
 inbox files to Gemini as inline data without keeping them. The browser makes photos smaller first (2048 px, JPEG).
 
-Files Gadaboo keeps (chat photos, later) go to a private bucket and are read through `GET /files/:id`, which checks
+Files Gadaboo keeps (trip chat photos) go to a private bucket and are read through `GET /files/:id`, which checks
 trip membership and answers with a signed URL that works for 5 minutes. Metadata (location, camera) is stripped
 with sharp before a photo is stored.
 
@@ -589,3 +590,27 @@ editable under "Your taste" on `/me`. Stored as `User.tasteJson` (`GET` and `PUT
   votes) and interests lean the cold start; the swipe feed puts ideas that fit the viewer's interests first after
   the group's votes; trip setup fills empty interests from the members and tells the planner who's going; the
   agent gets the asker's diet, allergies and tone. `pnpm eval:recommend` reports quiz-only groups.
+
+## 15. Trip chat and voice
+
+**Voice and photos in the agent panel** need nothing new: they use the agent's Gemini model. A voice clip (30
+seconds at most, recorded in the browser) is sent to Gemini as audio and written out first; the member sees what
+was heard, can tap it to fix and resend, and changes made from it are marked "voice" and keep their Undo. Each voice
+question is one agent turn. A photo of a ticket or hotel booking from an editor is also read the inbox's way (one
+read from `AI_MEMBER_READS`) and offered with "Save as booking"; it waits in the Inbox until saved.
+
+**Trip chat** is off unless `CHAT=on`. With it off the Chat tab is hidden and the chat routes answer 404.
+
+- Messages are `(:User)-[:WROTE]->(:Message)-[:IN]->(:Trip)`, read markers `(:User)-[:READ_UP_TO {at}]->(:Trip)`.
+  Deleting a trip deletes its messages; chat photos are kept files (section 8) and go when their message is deleted.
+- New and changed messages go out on the trip's live stream as `change` events of kind `chat`, which carry the
+  message. The public demo never gets them.
+- `@Name` sends the `chat_mention` notice; everyone else gets `chat_message` only if they turned it on in their
+  notification settings (off by default).
+- `@gadaboo` runs the agent as the member who wrote it: their role (viewers only suggest; editors apply cards) and
+  one turn from their allowance. It reads the last 30 messages and answers into the chat, streamed. Group taste
+  comes from `services/chat/group-taste.ts`, which returns nothing until the taste quiz fills it in.
+- Activity comments and changes made in the agent panel also show in the chat as small lines.
+- **Mirror chat.** In the Inbox's Telegram panel an editor can turn on "Mirror chat" for a linked group
+  (`PUT /trips/:id/telegram/chats/:chatId/mirror`). Trip chat then goes to the group as "Sam: ...", and group
+  messages that mention the bot come back into the chat. Links and photos in them still go to the inbox.

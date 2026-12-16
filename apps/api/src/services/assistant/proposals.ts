@@ -44,6 +44,8 @@ import { z } from "zod/v4";
 
 export const PROPOSE_TOOL_NAME = "propose_changes";
 export const CHANGE_TOOL_NAME = "change_plan";
+/** Viewers' tool, when trip chat is on: changes written up for an editor, posted in chat by the member. */
+export const SUGGEST_TOOL_NAME = "suggest_to_editors";
 /** Most changes change_plan takes in one call; more than ASSISTANT_MAX_PROPOSALS always asks first. */
 export const MAX_CHANGES_PER_CALL = 10;
 
@@ -194,6 +196,12 @@ const toolSchema = (schema: z.ZodType) => {
   const { $schema: _ignored, ...rest } = z.toJSONSchema(schema) as Record<string, unknown>;
   return rest;
 };
+
+export const SUGGEST_DESCRIPTION = `This member can't change the plan. When they want a change, write up to ${ASSISTANT_MAX_PROPOSALS} changes with this tool: it changes nothing, and each becomes a card the member can post in trip chat for an editor to apply (in trip chat itself, the cards are posted straight away). ${KINDS_TEXT} Use ids from the snapshot or tool results. Invalid changes come back with the reason.`;
+
+export function suggestToolDefinition(): FunctionDeclaration {
+  return { name: SUGGEST_TOOL_NAME, description: SUGGEST_DESCRIPTION, parametersJsonSchema: toolSchema(proposeSchema) };
+}
 
 export function proposeToolDefinition(): FunctionDeclaration {
   return { name: PROPOSE_TOOL_NAME, description: PROPOSE_DESCRIPTION, parametersJsonSchema: toolSchema(proposeSchema) };

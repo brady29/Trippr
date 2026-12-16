@@ -108,3 +108,8 @@ GRAPH.CONSTRAINT CREATE UNIQUE NODE BookingClick PROPERTIES 1 id;
 GRAPH.CONSTRAINT CREATE UNIQUE NODE Share PROPERTIES 1 id;
 GRAPH.CONSTRAINT CREATE UNIQUE NODE Share PROPERTIES 1 slug;
 CREATE INDEX FOR (n:Share) ON (n.routeId);
+
+// Trip chat (feature 7): (:User)-[:WROTE]->(:Message)-[:IN]->(:Trip), and (:User)-[:READ_UP_TO {at}]->(:Trip) for unread counts.
+GRAPH.CONSTRAINT CREATE UNIQUE NODE Message PROPERTIES 1 id;
+CREATE INDEX FOR (n:Message) ON (n.tripId);
+CREATE INDEX FOR (n:Message) ON (n.createdAt);

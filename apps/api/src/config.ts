@@ -99,6 +99,11 @@ const envSchema = z.object({
    */
   AGENT_DIRECT_CHANGES: optional(z.enum(["on", "off"])),
   /**
+   * Trip chat (feature 7): a group chat in each trip with @mentions, #references, photos and @gadaboo, and "Ask the
+   * editors in chat" in the agent panel. Unset or off: no Chat tab, and the chat routes answer 404.
+   */
+  CHAT: optional(z.enum(["on", "off"])),
+  /**
    * Chromium (or Chrome) for the Gadaboo agent's Google Flights search, such as /usr/bin/chromium. Unset: the
    * search_flights tool returns the Google Flights link without reading fares.
    */

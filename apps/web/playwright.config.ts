@@ -30,6 +30,8 @@ const apiEnv = {
   INBOX_LINK_PREVIEWS: "false",
   INBOX_LOOKUP: "off",
   GEOCODER: "none",
+  // Trip chat (feature 7), for e2e/chat.spec.ts.
+  CHAT: "on",
   // Never call Gemini from end-to-end runs: no project and no key, so the inbox uses the basic reader and the
   // Ask panel shows its "off" state.
   ASSISTANT_ENABLED: "false",

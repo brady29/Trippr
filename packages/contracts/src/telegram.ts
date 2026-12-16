@@ -1,3 +1,5 @@
+import { z } from "zod";
+
 /**
  * The Telegram bot: a group chat (or a direct chat with the bot) linked to a
  * trip. Shared reels and links land in the trip's Inbox.
@@ -9,6 +11,8 @@ export interface TelegramChatLink {
   kind: "private" | "group";
   linkedAt: string;
   linkedBy: string | null;
+  /** Groups only: trip chat is copied here, and messages that mention the bot come back (off by default). */
+  mirror?: boolean;
 }
 
 export interface TelegramStatus {
@@ -22,3 +26,6 @@ export interface TelegramStatus {
   directLink: string | null;
   chats: TelegramChatLink[];
 }
+
+/** PUT /trips/:id/telegram/chats/:chatId/mirror: turn "Mirror chat" on or off for a linked group. */
+export const telegramMirrorBody = z.object({ on: z.boolean() });

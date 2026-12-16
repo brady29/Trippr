@@ -63,10 +63,11 @@ export function createGeminiAssistantModel(gemini: Gemini, options: { model: str
     let emittedText = false;
     const config: GenerateContentConfig = {
       systemInstruction: request.system.join("\n\n"),
-      tools: [{ functionDeclarations: request.functions }, ...(request.webSearch ? [{ googleSearch: {} }] : [])],
-      toolConfig: {
-        functionCallingConfig: { mode: request.toolChoice === "none" ? FunctionCallingConfigMode.NONE : FunctionCallingConfigMode.AUTO },
-      },
+      // A request with no functions (transcribing a voice message) sends no function tool at all.
+      tools: [...(request.functions.length ? [{ functionDeclarations: request.functions }] : []), ...(request.webSearch ? [{ googleSearch: {} }] : [])],
+      ...(request.functions.length
+        ? { toolConfig: { functionCallingConfig: { mode: request.toolChoice === "none" ? FunctionCallingConfigMode.NONE : FunctionCallingConfigMode.AUTO } } }
+        : {}),
       // Members wait on a phone: a short think, then the answer.
       thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
       maxOutputTokens: request.maxTokens,

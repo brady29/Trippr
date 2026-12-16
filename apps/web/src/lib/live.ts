@@ -1,12 +1,13 @@
 "use client";
 
-import type { ChangeSetLive, TripDetail, TripListItem } from "@gadaboo/contracts";
+import type { ChangeSetLive, ChatLive, TripDetail, TripListItem } from "@gadaboo/contracts";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useToast } from "@/components/toast";
 import { API_URL, authHeaders } from "./api";
 import { useAuth } from "./auth";
+import { applyChatLive, CHAT_OPEN } from "./chat";
 import { forgetTrip, keys, tripRouteIds } from "./queries";
 
 export interface Present {
@@ -24,6 +25,7 @@ type Change = (
   | { kind: "todos" }
   | { kind: "deleted" }
   | ChangeSetLive
+  | ChatLive
 ) & {
   by: string;
 };
@@ -93,6 +95,8 @@ export function useTripLive(tripId: string | undefined): { present: Present[]; c
       if (change.kind === "deleted") return leaveTrip(change.by);
       // History changes for everyone, you included (an undo in another tab).
       if (change.kind === "changeset") void qc.invalidateQueries({ queryKey: ["changesets", tripId] });
+      // Chat messages for everyone, you included (your message from another tab, @gadaboo answering you).
+      if (change.kind === "chat") return void applyChatLive(qc, tripId, change, myId, CHAT_OPEN.has(tripId));
       if (change.by === myId) return;
       switch (change.kind) {
         case "route":

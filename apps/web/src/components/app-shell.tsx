@@ -10,6 +10,8 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode, type SVGProps } from "react";
 import { navActive } from "@/lib/hubs";
 import { useAuth } from "@/lib/auth";
+import { useChatUnread } from "@/lib/chat";
+import { unreadLabel } from "@gadaboo/contracts";
 import { useTripLive } from "@/lib/live";
 import { useTrip, useTrips } from "@/lib/queries";
 import { routeHref, tripContext, tripTile } from "@/lib/routes";
@@ -19,6 +21,7 @@ import { BellIcon, CardsIcon, ChatIcon, CheckIcon, CompassIcon, DatabaseIcon, Do
 
 // The Gadaboo agent panel (and its streaming code) loads only when someone opens it.
 const AssistantPanel = dynamic(() => import("./assistant-panel"), { ssr: false });
+const ChatPanel = dynamic(() => import("./chat-panel").then((m) => m.ChatPanel), { ssr: false });
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
 
@@ -378,9 +381,54 @@ function TripLinks({ tripId, routeId, path, open }: { tripId: string; routeId?: 
     <nav aria-label="Trip" className="grid gap-1">
       {group(overview)}
       <NavItem {...page("swipe", "Gadaboo Taste")} icon={CardsIcon} open={open} />
+      <ChatLink tripId={tripId} active={at("chat")} open={open} />
       {group(bookings)}
       {group(explore)}
     </nav>
+  );
+}
+
+/**
+ * The Chat tab (feature 7), with how many messages I haven't read; hidden when chat is off. On phones it opens the
+ * full-screen chat page; on wide screens a panel beside the page, so the route stays in view.
+ */
+function ChatLink({ tripId, active, open }: { tripId: string; active: boolean; open: boolean }) {
+  const { data } = useChatUnread(tripId);
+  const [docked, setDocked] = useState(false);
+  if (!data?.enabled) return null;
+  const unread = active || docked ? 0 : data.unread;
+  const label = unread ? `Chat, ${unread} unread` : "Chat";
+  return (
+    <>
+      <Link
+        href={`/trips/${tripId}/chat`}
+        aria-label={open ? undefined : label}
+        title={open ? undefined : label}
+        aria-current={active ? "page" : undefined}
+        data-testid="nav-chat"
+        onClick={(e) => {
+          if (active || e.metaKey || e.ctrlKey || !window.matchMedia("(min-width: 1024px)").matches) return;
+          e.preventDefault();
+          setDocked((d) => !d);
+        }}
+        className={`${ROW} relative h-9 ${open ? "px-2.5" : "justify-center"} ${active || docked ? ROW_ON : ROW_OFF}`}
+      >
+        {open ? <span className="min-w-0 flex-1 truncate">Chat</span> : <ChatIcon className="h-[18px] w-[18px] shrink-0" />}
+        {unread ? (
+          <span
+            className={`grid min-w-[18px] place-items-center rounded-full bg-err px-1 text-[10px] font-semibold leading-[18px] text-white ${open ? "" : "absolute right-0.5 top-0.5"}`}
+            data-testid="chat-unread"
+          >
+            {unreadLabel(unread)}
+          </span>
+        ) : null}
+      </Link>
+      {docked && !active ? (
+        <aside className="fixed bottom-0 right-0 top-0 z-40 hidden w-[400px] border-l border-line shadow-2xl lg:block" data-testid="chat-dock">
+          <ChatPanel tripId={tripId} onClose={() => setDocked(false)} />
+        </aside>
+      ) : null}
+    </>
   );
 }
 

@@ -103,3 +103,8 @@ CREATE CONSTRAINT booking_click_id IF NOT EXISTS FOR (n:BookingClick) REQUIRE n.
 CREATE CONSTRAINT share_id IF NOT EXISTS FOR (n:Share) REQUIRE n.id IS UNIQUE;
 CREATE CONSTRAINT share_slug IF NOT EXISTS FOR (n:Share) REQUIRE n.slug IS UNIQUE;
 CREATE INDEX share_route IF NOT EXISTS FOR (n:Share) ON (n.routeId);
+
+// Trip chat (feature 7): (:User)-[:WROTE]->(:Message)-[:IN]->(:Trip), and (:User)-[:READ_UP_TO {at}]->(:Trip) for unread counts.
+CREATE CONSTRAINT message_id IF NOT EXISTS FOR (n:Message) REQUIRE n.id IS UNIQUE;
+CREATE INDEX message_trip IF NOT EXISTS FOR (n:Message) ON (n.tripId);
+CREATE INDEX message_created IF NOT EXISTS FOR (n:Message) ON (n.createdAt);

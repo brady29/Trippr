@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { ChangeSetLive } from "@gadaboo/contracts";
+import type { ChangeSetLive, ChatLive } from "@gadaboo/contracts";
 
 /** What a write changed, so open clients refetch only what they need. */
 export type LiveChange =
@@ -12,6 +12,8 @@ export type LiveChange =
   | { kind: "todos" }
   /** The agent changed a route for someone (or it was undone): pages show who and offer Undo. */
   | ChangeSetLive
+  /** A trip chat message was posted or changed (feature 7); it carries the message, so pages add it without asking. */
+  | ChatLive
   /** The trip is gone: open pages leave it. */
   | { kind: "deleted" };
 
@@ -146,7 +148,11 @@ export class LiveHub {
   }
 
   private deliver(tripId: string, change: LiveChange, by: string) {
-    for (const c of this.trips.get(tripId) ?? []) c.send("change", { ...change, by });
+    for (const c of this.trips.get(tripId) ?? []) {
+      // The public demo's visitors never get the group's chat.
+      if (c.silent && change.kind === "chat") continue;
+      c.send("change", { ...change, by });
+    }
   }
 
   private broadcastPresence(tripId: string) {

@@ -126,6 +126,15 @@ export function createTelegramBot(ctx: AppContext, api: TelegramApi) {
     if (group && !hasLink(text) && !mentioned) return;
     if (!allow(chatId)) return say(chatId, "That's a lot at once. I'll take more in a minute.", msg.message_id);
 
+    // "Mirror chat" (feature 7): a group message that mentions the bot goes into trip chat. Links and photos in it
+    // still go to the inbox below; plain talk stops here.
+    if (group && mentioned && link.mirror && ctx.chat.enabled) {
+      const sender = [msg.from?.first_name, msg.from?.last_name].filter(Boolean).join(" ") || (msg.from?.username ? `@${msg.from.username}` : "Someone");
+      const said = config.TELEGRAM_BOT_USERNAME ? text.replace(new RegExp(`@${config.TELEGRAM_BOT_USERNAME}\\b`, "gi"), "").replace(/\s+/g, " ").trim() : text;
+      await ctx.chat.fromTelegram(link.tripId, sender, said || text);
+      if (!hasLink(text) && !photo) return;
+    }
+
     // A photo (a receipt, a booking screenshot) is read by Gemini; the basic reader only knows links.
     let images: { name: string; mediaType: "image/jpeg"; base64: string }[] = [];
     if (photo) {

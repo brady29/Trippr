@@ -6,7 +6,9 @@ import {
   ASSISTANT_SUGGESTIONS,
   assistantFocusIds,
   hasRefs,
+  acceptAttribute,
   type ApiError as ApiErrorBody,
+  type AssistantBookingOffer,
   type AssistantChangeCard,
   type AssistantEvent,
   type AssistantDiff,
@@ -18,6 +20,8 @@ import {
   type AssistantThread,
   type AssistantTurn,
   type ChangeSetUndoResult,
+  type ChatMessage,
+  type InboxItem,
 } from "@gadaboo/contracts";
 import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import Link from "next/link";
@@ -25,9 +29,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { diffKind, EXPANDED_KEY, keysAfter, keysAfterChange, mapHref, nodeId, targetLink, threadKey, withChangeUndone, withProposal } from "@/lib/assistant";
 import { routeHref } from "@/lib/routes";
 import { api, API_URL, ApiError, authHeaders } from "@/lib/api";
+import { useChatUnread } from "@/lib/chat";
 import { useAuth } from "@/lib/auth";
-import { CollapseIcon, ExpandIcon, XIcon } from "./icons";
+import type { Clip } from "@/lib/audio-recorder";
+import { prepareUploads } from "@/lib/image-resize";
+import { questionForm } from "@/lib/voice";
+import { CameraIcon, CollapseIcon, ExpandIcon, MicIcon, XIcon } from "./icons";
 import { Button, ErrorNote, Spinner } from "./ui";
+import { VoiceButton } from "./voice-button";
 
 /**
  * The Gadaboo agent: a sidebar (or, expanded, the whole screen) where members
@@ -77,14 +86,20 @@ const DEMO_TURNS: AssistantTurn[] = [
   },
 ];
 
-/** Posts a question and reads the server-sent events until the answer is done. */
-async function streamAnswer(tripId: string, message: string, signal: AbortSignal, onEvent: (event: AssistantEvent) => void) {
+/** Photos the agent takes: one at a time, as JPEG after resizing (Safari turns HEIC into JPEG too). */
+const PHOTO_ACCEPT = acceptAttribute(["jpeg", "png", "webp", "heic"]);
+
+/**
+ * Posts a question and reads the server-sent events until the answer is done. A photo or a voice clip goes as
+ * multipart/form-data (the browser sets the boundary); a typed question as JSON.
+ */
+async function streamAnswer(tripId: string, body: string | FormData, signal: AbortSignal, onEvent: (event: AssistantEvent) => void) {
   let res: Response;
   try {
     res = await fetch(`${API_URL}/trips/${tripId}/assistant`, {
       method: "POST",
-      headers: { ...(await authHeaders()), "content-type": "application/json" },
-      body: JSON.stringify({ message }),
+      headers: { ...(await authHeaders()), ...(typeof body === "string" ? { "content-type": "application/json" } : {}) },
+      body,
       signal,
     });
   } catch (e) {
@@ -342,7 +357,10 @@ function ChangeCard({ change, tripId, actorName, onNavigate, split }: { change: 
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
           <div className={`font-medium leading-snug ${undone ? "text-ink-faint line-through" : ""}`}>{change.summary}</div>
-          <div className="mt-0.5 text-xs text-ink-soft">Changed by Gadaboo for {actorName}</div>
+          <div className="mt-0.5 text-xs text-ink-soft">
+            Changed by Gadaboo for {actorName}
+            {change.via === "voice" ? " from a voice message. If it heard you wrong, Undo puts it back." : ""}
+          </div>
         </div>
         <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide ${undone ? "bg-board-3 text-ink-faint" : "bg-ok/15 text-ok"}`}>
           {undone ? "Undone" : "Changed"}
@@ -393,6 +411,91 @@ function ChangeCard({ change, tripId, actorName, onNavigate, split }: { change: 
   );
 }
 
+/** A booking read from a photo, offered rather than added: Save as booking or Not now. Editors and owners only. */
+function BookingOfferCard({ offer, tripId }: { offer: AssistantBookingOffer; tripId: string }) {
+  const qc = useQueryClient();
+  const [state, setState] = useState(offer);
+  const [busy, setBusy] = useState<"save" | "dismiss" | null>(null);
+  const [error, setError] = useState<unknown>(null);
+  const act = async (action: "save" | "dismiss") => {
+    setBusy(action);
+    setError(null);
+    try {
+      const item = await api<InboxItem>(`/inbox/${encodeURIComponent(offer.inboxItemId)}/${action === "save" ? "accept" : "dismiss"}`, { method: "POST" });
+      setState((s) => ({ ...s, status: item.status === "applied" ? "saved" : item.status === "dismissed" ? "dismissed" : item.status === "failed" ? "failed" : "open", note: item.note }));
+      for (const queryKey of keysAfterChange(tripId)) void qc.invalidateQueries({ queryKey });
+      void qc.invalidateQueries({ queryKey: ["inbox", tripId] });
+    } catch (e) {
+      setError(e);
+    } finally {
+      setBusy(null);
+    }
+  };
+  return (
+    <li className="rounded-xl border border-sky/40 bg-sky/5 px-3 py-2.5" data-testid="assistant-booking" data-status={state.status}>
+      <div className="text-[10px] font-medium uppercase tracking-wide text-ink-faint">{state.kind === "leg" ? "Ticket in your photo" : "Hotel booking in your photo"}</div>
+      <div className="font-medium leading-snug">{state.summary}</div>
+      {state.note ? <p className="mt-0.5 text-xs text-ink-soft">{state.note}</p> : null}
+      {state.status === "open" ? (
+        <div className="mt-2 flex gap-2">
+          <Button size="sm" variant="primary" onClick={() => void act("save")} disabled={busy !== null}>
+            {busy === "save" ? "Saving…" : "Save as booking"}
+          </Button>
+          <Button size="sm" variant="ghost" onClick={() => void act("dismiss")} disabled={busy !== null}>
+            Not now
+          </Button>
+        </div>
+      ) : (
+        <p className="mt-1 text-xs text-ink-soft">{state.status === "saved" ? "Saved to the trip." : state.status === "dismissed" ? "Not saved." : "Couldn't save it. It's in the Inbox."}</p>
+      )}
+      {error ? <ErrorNote error={error} /> : null}
+    </li>
+  );
+}
+
+/** A viewer's suggestions for the editors, and "Ask the editors in chat", which posts them there as a card. */
+function SuggestionsForEditors({ turn, tripId, onNavigate, chat }: { turn: AssistantTurn; tripId: string; onNavigate: () => void; chat: boolean }) {
+  const qc = useQueryClient();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<unknown>(null);
+  const suggestions = turn.suggestions ?? [];
+  if (!suggestions.length) return null;
+  const post = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      const message = await api<ChatMessage>(`/trips/${tripId}/chat/suggestions`, { method: "POST", body: { proposalIds: suggestions.map((p) => p.id) } });
+      qc.setQueryData<AssistantThread>(threadKey(tripId), (old) =>
+        old ? { ...old, turns: old.turns.map((t) => (t.suggestions?.some((p) => p.id === suggestions[0]!.id) ? { ...t, suggestionsPosted: message.id } : t)) } : old,
+      );
+    } catch (e) {
+      setError(e);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="mt-2.5 rounded-xl border border-line bg-paper px-3 py-2.5" data-testid="assistant-suggestions">
+      <div className="text-xs font-medium text-ink-soft">For an editor to apply</div>
+      <ul className="mt-1 list-disc pl-4 text-sm">
+        {suggestions.map((p) => (
+          <li key={p.id}>{p.summary}</li>
+        ))}
+      </ul>
+      {turn.suggestionsPosted ? (
+        <Link href={`/trips/${tripId}/chat`} onClick={onNavigate} className="mt-1.5 inline-block text-xs font-medium text-sky underline-offset-2 hover:underline">
+          Posted in chat. Open the chat
+        </Link>
+      ) : chat ? (
+        <Button size="sm" className="mt-2" onClick={() => void post()} disabled={busy} data-testid="ask-editors">
+          {busy ? "Posting…" : "Ask the editors in chat"}
+        </Button>
+      ) : null}
+      {error ? <ErrorNote error={error} /> : null}
+    </div>
+  );
+}
+
 function Answer({
   turn,
   tripId,
@@ -400,6 +503,7 @@ function Answer({
   canPropose = false,
   split = false,
   actorName = "you",
+  chat = false,
 }: {
   turn: AssistantTurn;
   tripId: string;
@@ -407,8 +511,10 @@ function Answer({
   canPropose?: boolean;
   split?: boolean;
   actorName?: string;
+  chat?: boolean;
 }) {
   const labels = turn.labels ?? [];
+  const bookings = canPropose ? (turn.bookings ?? []) : [];
   const proposals = canPropose ? (turn.proposals ?? []) : [];
   const changes = canPropose ? (turn.changes ?? []) : [];
   return (
@@ -430,6 +536,14 @@ function Answer({
           ))}
         </ul>
       ) : null}
+      {bookings.length ? (
+        <ul className="mt-2.5 space-y-2" aria-label="Bookings in your photo">
+          {bookings.map((b) => (
+            <BookingOfferCard key={b.inboxItemId} offer={b} tripId={tripId} />
+          ))}
+        </ul>
+      ) : null}
+      {!canPropose ? <SuggestionsForEditors turn={turn} tripId={tripId} onNavigate={onNavigate} chat={chat} /> : null}
       {labels.length ? (
         <div className="mt-2.5 flex flex-wrap gap-1.5" aria-label="Things this answer is about">
           {labels.map((l) => (
@@ -499,10 +613,32 @@ function AskFirstToggle({ tripId, askFirst }: { tripId: string; askFirst: boolea
   );
 }
 
-function Question({ text }: { text: string }) {
-  return (
-    <div className="ml-auto max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-tr-sm bg-board px-3.5 py-2.5 text-sm text-amber-soft">{text}</div>
+/**
+ * The member's own message. A voice message shows what Gadaboo heard; tapping it puts the words in the box to fix
+ * and send again.
+ */
+function Question({ text, input, onEdit, photo }: { text: string; input?: AssistantTurn["input"]; onEdit?: (text: string) => void; photo?: string | null }) {
+  const body = (
+    <>
+      {photo ? <img src={photo} alt="Your photo" className="mb-1.5 max-h-40 rounded-lg object-cover" /> : null}
+      {input === "voice" || input === "photo" ? (
+        <span className="mb-0.5 flex items-center gap-1 text-[10px] uppercase tracking-wide text-amber-soft/70">
+          {input === "voice" ? <MicIcon className="h-3 w-3" /> : <CameraIcon className="h-3 w-3" />}
+          {input === "voice" ? (onEdit ? "Heard. Tap to edit" : "Heard") : "With a photo"}
+        </span>
+      ) : null}
+      {text}
+    </>
   );
+  const style = "ml-auto block max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-tr-sm bg-board px-3.5 py-2.5 text-left text-sm text-amber-soft";
+  if (input === "voice" && onEdit) {
+    return (
+      <button type="button" className={`${style} hover:bg-board-3`} onClick={() => onEdit(text)} data-testid="assistant-transcript" title="Edit and send again">
+        {body}
+      </button>
+    );
+  }
+  return <div className={style}>{body}</div>;
 }
 
 function Conversation({
@@ -512,6 +648,8 @@ function Conversation({
   canPropose = false,
   split = false,
   actorName,
+  onEdit,
+  chat = false,
 }: {
   turns: AssistantTurn[];
   tripId: string;
@@ -519,14 +657,16 @@ function Conversation({
   canPropose?: boolean;
   split?: boolean;
   actorName?: string;
+  onEdit?: (text: string) => void;
+  chat?: boolean;
 }) {
   return (
     <>
       {turns.map((t, i) =>
         t.role === "user" ? (
-          <Question key={i} text={t.text} />
+          <Question key={i} text={t.text} input={t.input} onEdit={onEdit} />
         ) : (
-          <Answer key={i} turn={t} tripId={tripId} onNavigate={onNavigate} canPropose={canPropose} split={split} actorName={actorName} />
+          <Answer key={i} turn={t} tripId={tripId} onNavigate={onNavigate} canPropose={canPropose} split={split} actorName={actorName} chat={chat} />
         ),
       )}
     </>
@@ -537,6 +677,11 @@ interface Pending {
   question: string;
   text: string;
   tools: string[];
+  input?: AssistantTurn["input"];
+  /** A voice message whose words haven't come back yet. */
+  listening?: boolean;
+  /** The photo sent, shown in the bubble while the answer streams. */
+  photo?: string | null;
 }
 
 /** Wide enough for the expand button (Tailwind's sm) and for Before and After side by side. */
@@ -567,6 +712,10 @@ export default function AssistantPanel({ tripId, onClose, initialDraft }: { trip
   });
   const [draft, setDraft] = useState(initialDraft ?? "");
   const [pending, setPending] = useState<Pending | null>(null);
+  // A photo waiting to go with the next question (resized), and its preview.
+  const [photo, setPhoto] = useState<{ file: File; url: string } | null>(null);
+  const photoInput = useRef<HTMLInputElement>(null);
+  const chatOn = Boolean(useChatUnread(tripId).data?.enabled);
   const [error, setError] = useState<unknown>(null);
   const [clearing, setClearing] = useState(false);
   // Sidebar by default; full screen when asked, remembered for next time.
@@ -612,24 +761,40 @@ export default function AssistantPanel({ tripId, onClose, initialDraft }: { trip
   }, [turns.length, pending?.text, pending?.tools.length]);
 
   const ask = useCallback(
-    async (message: string) => {
+    async (message: string, clip?: Clip | null) => {
       const question = message.trim();
-      if (!question || pending) return;
+      const attached = clip ? null : photo;
+      if ((!question && !clip) || pending) return;
       setError(null);
       setDraft("");
-      setPending({ question, text: "", tools: [] });
+      setPhoto(null);
+      const how: AssistantTurn["input"] = clip ? "voice" : attached ? "photo" : undefined;
+      setPending({ question: clip ? "" : question, text: "", tools: [], input: how, listening: Boolean(clip), photo: attached?.url ?? null });
       const controller = new AbortController();
       abort.current = controller;
+      // A voice message stands for what was heard.
+      let asked = question;
+      let ok = false;
       try {
-        await streamAnswer(tripId, question, controller.signal, (event) => {
-          if (event.type === "text") setPending((p) => (p ? { ...p, text: p.text + event.text } : p));
+        const body = clip || attached ? questionForm(question, { photo: attached?.file, clip }) : JSON.stringify({ message: question });
+        await streamAnswer(tripId, body, controller.signal, (event) => {
+          if (event.type === "transcript") {
+            asked = event.text;
+            setPending((p) => (p ? { ...p, question: event.text, listening: false } : p));
+          } else if (event.type === "text") setPending((p) => (p ? { ...p, text: p.text + event.text } : p));
           else if (event.type === "tool") setPending((p) => (p ? { ...p, tools: [...p.tools, event.label] } : p));
+          else if (event.type === "error") setError(new Error(event.message));
           else if (event.type === "done") {
+            ok = true;
             // Live updates skip your own changes: refresh what the agent changed.
             if (event.turn.changes?.length) for (const queryKey of keysAfterChange(tripId)) if (queryKey[0] !== "assistant") void qc.invalidateQueries({ queryKey });
             qc.setQueryData<AssistantThread>(threadKey(tripId), (old) =>
               old
-                ? { ...old, usedToday: event.usedToday, turns: [...old.turns, { role: "user", text: question, at: event.turn.at }, event.turn] }
+                ? {
+                    ...old,
+                    usedToday: event.usedToday,
+                    turns: [...old.turns, { role: "user", text: asked, at: event.turn.at, ...(how ? { input: how } : {}) }, event.turn],
+                  }
                 : old,
             );
           }
@@ -638,17 +803,37 @@ export default function AssistantPanel({ tripId, onClose, initialDraft }: { trip
         if (!controller.signal.aborted) {
           setError(e);
           setDraft(question);
+          if (attached) setPhoto(attached);
         }
         // A stopped or failed answer may still have been saved; show what the server kept.
         void qc.invalidateQueries({ queryKey: threadKey(tripId) });
       } finally {
         abort.current = null;
         setPending(null);
+        if (ok && attached) URL.revokeObjectURL(attached.url);
         input.current?.focus();
       }
     },
-    [pending, qc, tripId],
+    [pending, photo, qc, tripId],
   );
+
+  const pickPhoto = async (files: FileList | null) => {
+    const file = files?.[0];
+    if (!file) return;
+    const [ready] = await prepareUploads([file]);
+    if (!ready) return;
+    setPhoto((old) => {
+      if (old) URL.revokeObjectURL(old.url);
+      return { file: ready, url: URL.createObjectURL(ready) };
+    });
+    input.current?.focus();
+  };
+
+  // Fix a misheard voice message: its words go in the box to edit and send again.
+  const editHeard = useCallback((text: string) => {
+    setDraft(text);
+    requestAnimationFrame(() => input.current?.focus());
+  }, []);
 
   const clear = async () => {
     setClearing(true);
@@ -759,10 +944,25 @@ export default function AssistantPanel({ tripId, onClose, initialDraft }: { trip
                   </div>
                 </div>
               ) : null}
-              <Conversation turns={turns} tripId={tripId} onNavigate={onClose} canPropose={Boolean(data?.canPropose)} split={split} actorName={myName} />
+              <Conversation
+                turns={turns}
+                tripId={tripId}
+                onNavigate={onClose}
+                canPropose={Boolean(data?.canPropose)}
+                split={split}
+                actorName={myName}
+                onEdit={pending ? undefined : editHeard}
+                chat={chatOn}
+              />
               {pending ? (
                 <>
-                  <Question text={pending.question} />
+                  {pending.listening ? (
+                    <div className="ml-auto w-fit rounded-2xl rounded-tr-sm bg-board px-3.5 py-2.5 text-sm text-amber-soft">
+                      <Spinner label="Listening to your voice message" />
+                    </div>
+                  ) : (
+                    <Question text={pending.question} input={pending.input} photo={pending.photo} />
+                  )}
                   <div className="rounded-2xl rounded-tl-sm border border-line bg-card px-3.5 py-3 text-sm">
                     <ToolLines tools={pending.tools} />
                     {pending.text ? (
@@ -788,7 +988,45 @@ export default function AssistantPanel({ tripId, onClose, initialDraft }: { trip
               void ask(draft);
             }}
           >
+            {photo ? (
+              <div className={`mb-2 flex items-center gap-2 ${expanded ? "mx-auto max-w-4xl" : ""}`} data-testid="assistant-photo">
+                <img src={photo.url} alt="Photo to send" className="h-14 w-14 rounded-lg object-cover" />
+                <span className="text-xs text-ink-soft">Goes with your question.</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    URL.revokeObjectURL(photo.url);
+                    setPhoto(null);
+                  }}
+                  className="ml-auto grid h-9 w-9 place-items-center rounded-lg text-ink-soft hover:text-err"
+                  aria-label="Remove the photo"
+                >
+                  <XIcon />
+                </button>
+              </div>
+            ) : null}
             <div className={`flex items-end gap-2 ${expanded ? "mx-auto max-w-4xl" : ""}`}>
+              <input
+                ref={photoInput}
+                type="file"
+                accept={PHOTO_ACCEPT}
+                className="hidden"
+                data-testid="assistant-photo-input"
+                onChange={(e) => {
+                  void pickPhoto(e.target.files);
+                  e.target.value = "";
+                }}
+              />
+              <button
+                type="button"
+                onClick={() => photoInput.current?.click()}
+                disabled={Boolean(pending) || left === 0}
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-line bg-paper hover:border-ink-faint disabled:opacity-50"
+                aria-label="Add a photo"
+                title="Add a photo: a screenshot, a sign, a booking"
+              >
+                <CameraIcon className="h-5 w-5" />
+              </button>
               <label htmlFor="assistant-question" className="sr-only">
                 Your question
               </label>
@@ -805,10 +1043,11 @@ export default function AssistantPanel({ tripId, onClose, initialDraft }: { trip
                 }}
                 rows={2}
                 maxLength={ASSISTANT_MAX_MESSAGE}
-                placeholder={data?.canPropose ? ASSISTANT_PLACEHOLDER : "Ask me about your trip…"}
+                placeholder={photo ? "Ask about the photo" : data?.canPropose ? ASSISTANT_PLACEHOLDER : "Ask me about your trip…"}
                 disabled={Boolean(pending) || left === 0}
                 className="min-h-[2.75rem] flex-1 resize-none rounded-lg border border-line bg-paper px-3 py-2 text-base sm:text-sm"
               />
+              {!pending && !draft.trim() && !photo ? <VoiceButton onClip={(clip) => void ask("", clip)} disabled={left === 0} /> : null}
               {pending ? (
                 <Button onClick={() => abort.current?.abort()}>Stop</Button>
               ) : (

@@ -50,6 +50,12 @@ export interface Incoming {
   payerKnown?: boolean;
   /** Whether the sender is who they say they are (signed in, or SPF/DKIM passed). */
   trusted: boolean;
+  /**
+   * A photo sent to the agent (feature 15): only tickets and hotel bookings are kept, as pending items the member
+   * saves from the agent's "Save as booking" card. Nothing is added straight away, and a photo with no booking in it
+   * leaves nothing in the Inbox.
+   */
+  offer?: boolean;
 }
 
 class ApplyError extends Error {}
@@ -623,6 +629,10 @@ export function createInbox(ctx: AppContext) {
       if (ctx.inboxReader.name === "gemini") await ctx.ai.charge(msg.sender ? { id: msg.sender.id } : null, "read");
       found = (await ctx.inboxReader.read({ from: msg.from, subject: msg.subject, text, links: previews, pdfs: msg.pdfs ?? [], images: msg.images ?? [] }, rctx)).items;
     } catch (e) {
+      if (msg.offer) {
+        if (!(e instanceof AiLimitError)) ctx.log.warn({ err: e }, "inbox reader failed on a photo for the agent");
+        return [];
+      }
       if (e instanceof AiLimitError && (msg.source === "paste" || msg.source === "upload")) throw e;
       if (!(e instanceof AiLimitError)) ctx.log.warn({ err: e }, "inbox reader failed");
       const id = await repos.inbox.create({
@@ -641,9 +651,9 @@ export function createInbox(ctx: AppContext) {
 
     const truncated = text.length > MAX_BODY_CHARS ? " Only the first part of this long message was read." : "";
     const ids: string[] = [];
-    const auto = msg.trusted && msg.sender != null && hasRole(msg.sender.role, "editor");
+    const auto = !msg.offer && msg.trusted && msg.sender != null && hasRole(msg.sender.role, "editor");
     const noteFor = (waiting: string | null) => {
-      const note = waiting ?? (auto ? null : msg.sender ? "Waiting for an editor to accept it." : `Sent by ${msg.from ?? "someone"}, who isn't on this trip.`);
+      const note = waiting ?? (auto || msg.offer ? null : msg.sender ? "Waiting for an editor to accept it." : `Sent by ${msg.from ?? "someone"}, who isn't on this trip.`);
       return note ? `${note}${truncated}` : truncated.trim() || null;
     };
     const created: Found[] = [];
@@ -651,6 +661,7 @@ export function createInbox(ctx: AppContext) {
     for (const ex of found) {
       const suggestion = toSuggestion(ex, known, previews);
       if (!suggestion) continue;
+      if (msg.offer && suggestion.kind !== "leg" && suggestion.kind !== "stay") continue;
       const target = matchStop(view, suggestion);
       const waiting =
         suggestion.kind === "expense" && msg.payerKnown === false
@@ -706,6 +717,7 @@ export function createInbox(ctx: AppContext) {
     if (auto) {
       for (const c of created) if (!c.waiting) await apply(c.id, { id: msg.sender!.id, name: msg.sender!.name });
     }
+    if (!ids.length && msg.offer) return [];
     if (!ids.length) {
       ids.push(
         await repos.inbox.create({

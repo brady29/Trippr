@@ -2,6 +2,7 @@ import type { GraphClient } from "../db/graph";
 import { activitiesRepository } from "./activities";
 import { calendarRepository } from "./calendar";
 import { changeSetsRepository } from "./changesets";
+import { chatRepository } from "./chat";
 import { catalogueRepository } from "./catalogue";
 import { citiesRepository } from "./cities";
 import { clicksRepository } from "./clicks";
@@ -72,6 +73,7 @@ export function createRepositories(db: GraphClient) {
     nearby: nearbyRepository(db),
     taste: tasteRepository(db),
     guests: guestsRepository(db),
+    chat: chatRepository(db),
   };
 }
 

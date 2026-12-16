@@ -13,6 +13,7 @@ import { useToast } from "@/components/toast";
 import { Button, ErrorNote, Select, Spinner } from "@/components/ui";
 import { api, upload } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
+import { useChatUnread } from "@/lib/chat";
 import { prepareUploads } from "@/lib/image-resize";
 import { inboxGroups, sentBy, suggestionFacts, uploadProblem } from "@/lib/inbox";
 import { keys, useRoute, useTrip } from "@/lib/queries";
@@ -340,6 +341,17 @@ function TelegramPanel({ tripId }: { tripId: string }) {
       toast("That chat no longer sends to the trip.", "ok");
     },
   });
+  // "Mirror chat" (feature 7): a linked group and trip chat copy each other. Only when trip chat is on.
+  const chatOn = Boolean(useChatUnread(tripId).data?.enabled);
+  const mirror = useMutation({
+    mutationFn: ({ chatId, on }: { chatId: string; on: boolean }) =>
+      api<{ chatId: string; mirror: boolean }>(`/trips/${tripId}/telegram/chats/${encodeURIComponent(chatId)}/mirror`, { method: "PUT", body: { on } }),
+    onSuccess: (r) => {
+      qc.setQueryData<TelegramStatus>(["telegram", tripId], (old) => (old ? { ...old, chats: old.chats.map((c) => (c.chatId === r.chatId ? { ...c, mirror: r.mirror } : c)) } : old));
+      toast(r.mirror ? "Trip chat and this group now copy each other." : "Mirror chat is off for this group.", "ok");
+    },
+    onError: (e) => toast(e instanceof Error ? e.message : "Something went wrong", "error"),
+  });
   const t = q.data;
   return (
     <div className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-4 lg:col-span-2" data-testid="telegram-panel">
@@ -391,7 +403,13 @@ function TelegramPanel({ tripId }: { tripId: string }) {
                   <span className="text-xs text-ink-faint">
                     {c.kind === "group" ? "group" : "direct"} · linked by {c.linkedBy ?? "someone"}
                   </span>
-                  <button className="ml-auto text-xs text-err hover:underline" onClick={() => unlink.mutate(c.chatId)} disabled={unlink.isPending}>
+                  {chatOn && c.kind === "group" ? (
+                    <label className="ml-auto flex items-center gap-1.5 text-xs text-ink-soft" title="Trip chat goes to the group, and group messages that mention the bot come into trip chat">
+                      <input type="checkbox" checked={Boolean(c.mirror)} disabled={mirror.isPending} onChange={(e) => mirror.mutate({ chatId: c.chatId, on: e.target.checked })} data-testid="telegram-mirror" />
+                      Mirror chat
+                    </label>
+                  ) : null}
+                  <button className={`${chatOn && c.kind === "group" ? "" : "ml-auto "}text-xs text-err hover:underline`} onClick={() => unlink.mutate(c.chatId)} disabled={unlink.isPending}>
                     Unlink
                   </button>
                 </li>
