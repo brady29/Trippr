@@ -2,6 +2,7 @@
 
 import type { RouteView } from "@gadaboo/contracts";
 import { ESTIMATE_CATEGORIES, ESTIMATE_LABEL, PRICE_LEVELS_SOURCE, STYLE_LABELS, STYLE_MAX_FOR, STYLE_MIN, listNames, type BudgetStyle, type StyleKey, type TripEstimate } from "@gadaboo/rules";
+import { FlightLines } from "./flight-prices";
 import { Panel } from "./ui";
 
 export const cad = (n: number) =>
@@ -131,6 +132,8 @@ export function BudgetPanel({
           </tr>
         </tbody>
       </table>
+
+      {view.route.isCurrent ? <FlightLines tripId={view.trip.id} /> : null}
 
       <div className="mt-3 space-y-1 text-xs text-ink-soft">
         <p>
