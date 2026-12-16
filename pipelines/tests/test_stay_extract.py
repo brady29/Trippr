@@ -154,7 +154,11 @@ def test_city_map_covers_the_known_cities():
     # No CAD: Bank of Canada has no CAD-to-CAD series, so a Canadian city needs a pass-through first.
     assert all(m.currency != "CAD" for m in mapping.values())
     assert {c.code for c in load_cities()} >= set(mapping)
-    assert all(m.country in insideairbnb.COUNTRY_SLUGS[c.country] for c in load_cities() if (m := mapping.get(c.code)))
+    assert all(
+        m.country in insideairbnb.COUNTRY_SLUGS[c.country]
+        for c in load_cities()
+        if (m := mapping.get(c.code))
+    )
 
 
 def test_quote_url_encodes_non_ascii_paths():
