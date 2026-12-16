@@ -2,7 +2,8 @@
  * pnpm eval:camera [--only <id>]
  *
  * Runs the camera's menu eval set (apps/api/test/fixtures/camera-eval/cases.json, with the photos beside it) against
- * the real Gemini camera model and the same checks the API runs, and prints scores per photo and overall:
+ * the real camera model (Gemini, through the Model) and the same checks the API runs, and prints scores per photo
+ * and overall:
  * - language: the language named matches the expected one;
  * - dishes: expected dishes found (an item whose translation or original contains one of the dish's words);
  * - allergens: expected allergens flagged on that dish for the case's diet and allergies (recall), and flags on

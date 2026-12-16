@@ -97,7 +97,14 @@ export default function InvitePage() {
           </section>
         ) : null}
         {preview.data ? (
-          <RequireAuth compact>
+          <RequireAuth
+            compact
+            lead={
+              <>
+                New to Gadaboo? Create a free account, or sign in, and you&apos;ll come straight back here to join <b className="text-ink">{preview.data.trip.name}</b>.
+              </>
+            }
+          >
             <Accept token={token} preview={preview.data} />
           </RequireAuth>
         ) : null}

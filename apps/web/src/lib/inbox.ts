@@ -59,6 +59,7 @@ export function sentBy(item: Pick<InboxItem, "source" | "from" | "fromName">): s
   const who = item.fromName ?? item.from ?? "someone";
   if (item.source === "email") return `Emailed by ${who}`;
   if (item.source === "telegram") return `Sent by ${who} on Telegram`;
+  if (item.source === "instagram") return `Sent by ${who} on Instagram`;
   if (item.source === "upload") return `Uploaded by ${item.fromName ?? "someone"}`;
   if (item.source === "seed") return `From the link ${item.fromName ?? "someone"} started the trip with`;
   return `Pasted by ${item.fromName ?? "someone"}`;

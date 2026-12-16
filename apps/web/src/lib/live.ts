@@ -113,6 +113,7 @@ export function useTripLive(tripId: string | undefined): { present: Present[]; c
           break;
         case "inbox":
           void qc.invalidateQueries({ queryKey: ["inbox", tripId] });
+          void qc.invalidateQueries({ queryKey: ["instagram", tripId] });
           break;
         case "expenses":
           void qc.invalidateQueries({ queryKey: ["expenses", tripId] });

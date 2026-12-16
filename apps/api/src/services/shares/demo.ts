@@ -15,7 +15,7 @@ export async function seedDemoShare(db: GraphClient, options: { tripId: string }
   const repos = createRepositories(db);
   const existing = await repos.shares.demo();
   if (existing) return { slug: existing.slug, created: false };
-  const routeId = await repos.calendar.currentRouteId(options.tripId);
+  const routeId = await repos.trips.currentRouteId(options.tripId);
   const source = routeId ? await repos.routes.load(routeId) : null;
   if (!source || !source.stops.length) return null;
   await repos.users.upsert({ id: DEMO_SHARE_OWNER, name: "Gadaboo" });

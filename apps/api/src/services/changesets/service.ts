@@ -97,7 +97,10 @@ export function undoVersion(cs: StoredChangeSet, all: StoredChangeSet[]): number
   }
 }
 
-export function createChangeSets(ctx: AppContext) {
+/** What change sets use of the app: they write as the member through its own routes. */
+export type ChangeSetsContext = Pick<AppContext, "repos" | "auth" | "inject" | "places" | "notify" | "log" | "guards">;
+
+export function createChangeSets(ctx: ChangeSetsContext) {
   const { repos } = ctx;
 
   async function asUser(user: AuthUser): Promise<Call> {

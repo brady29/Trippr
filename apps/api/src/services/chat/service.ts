@@ -81,7 +81,10 @@ export function toMessage(p: MessageProps, names: ReadonlyMap<string, string>): 
 /** What can be written when a message is made; the rest has defaults. */
 export type NewMessage = Pick<MessageProps, "tripId" | "kind"> & Partial<Omit<MessageProps, "tripId" | "kind" | "createdAt">>;
 
-export function createChat(ctx: AppContext, deps: ChatDeps) {
+/** What trip chat uses of the app. */
+export type ChatContext = Pick<AppContext, "repos" | "config" | "notify" | "log" | "notices" | "guards" | "files">;
+
+export function createChat(ctx: ChatContext, deps: ChatDeps) {
   const { repos, config } = ctx;
   const enabled = config.CHAT === "on";
   const repo = repos.chat;

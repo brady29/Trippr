@@ -4,7 +4,7 @@ import { z } from "zod";
 import type { AppContext } from "../app";
 import { AppError, notFound } from "../errors";
 import { nowIso } from "../ids";
-import { findLinks, previewLinks } from "../services/inbox/links";
+import { findLinks } from "../services/inbox/links";
 import { SeedReaderError, type SeedInput } from "../services/seed/reader";
 import { buildSeedResult, graphCityResolver, safeUrl, seedItems } from "../services/seed/service";
 import { multipartScope, readUploads, uploadBodyLimit, UPLOAD_RULES } from "../services/uploads";
@@ -64,7 +64,7 @@ export function seedRoutes(app: FastifyInstance, ctx: AppContext) {
         url ??= findLinks(text, 1)[0] ?? null;
 
         const read = async () => {
-          const links = url ? await previewLinks([url], { fetchPreviews: config.INBOX_LINK_PREVIEWS }) : [];
+          const links = url ? await ctx.inbox.previewLinks([url]) : [];
           const cities = await repos.cities.search("", 200);
           const input: SeedInput = { url, text, links, file };
           let found;
@@ -107,7 +107,7 @@ export function seedRoutes(app: FastifyInstance, ctx: AppContext) {
         trusted: true,
       });
     // Each place is looked up with Gemini (one read for the lot); without the lookup it costs nothing.
-    const items = ctx.placeLookup && body.places.length ? await ctx.ai.guard(user, "read", add) : await add();
+    const items = ctx.lookupModel && body.places.length ? await ctx.ai.guard(user, "read", add) : await add();
     reply.status(201);
     return {
       added: items.filter((i) => i.status === "applied").length,

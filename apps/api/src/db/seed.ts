@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { foldName } from "../repositories/cities";
 import { loadWorld, type WorldResult } from "./world";
@@ -70,6 +70,20 @@ interface SeedTrip {
   travellers?: number;
   routes: string[];
 }
+/** seed/demo-trip.json: the made-up trip the public demo opens, with its own people, activities and routes. */
+interface SeedDemoTrip {
+  id: string;
+  name: string;
+  startDate: string;
+  homeCity?: string;
+  travellers?: number;
+  members: { id: string; name: string; role: "owner" | "editor" | "viewer" }[];
+  activities: SeedActivity[];
+  routes: SeedRoute[];
+}
+
+/** The made-up trip behind the public demo sign-in; DEMO_TRIP_ID names it. */
+export const DEMO_SEED_FILE = "demo-trip.json";
 
 export interface SeedOptions {
   seedDir: string;
@@ -90,6 +104,8 @@ export interface SeedResult {
   /** The world data: whether it was loaded this time (it's skipped when that version is already in), and its size. */
   world: WorldResult | null;
   ownerInvite?: { token: string; expiresAt: string };
+  /** The made-up demo trip, when seed/demo-trip.json is there. */
+  demo?: { tripId: string; tripCreated: boolean };
 }
 
 const readJson = <T>(dir: string, file: string): T => JSON.parse(readFileSync(join(dir, file), "utf8")) as T;
@@ -147,19 +163,7 @@ export async function seedDatabase(db: GraphClient, options: SeedOptions): Promi
   });
   const tripCreated = Boolean(tripRow?.created);
 
-  await db.query(q("activity"), {
-    tripId: trip.id,
-    activities: activities.map((a) => ({
-      id: a.id,
-      city: a.city,
-      title: a.title,
-      tags: a.tags ?? [],
-      when: json(a.when),
-      url: a.url ?? null,
-      costCad: a.costCad ?? null,
-      mapsQuery: a.mapsQuery ?? null,
-    })),
-  });
+  await seedActivities(db, trip.id, activities);
 
   /**
    * Routes are created with the trip. Sample routes added to seed/ later are
@@ -174,25 +178,7 @@ export async function seedDatabase(db: GraphClient, options: SeedOptions): Promi
     const [state] = await db.query<{ present: boolean; marked: boolean }>(q("route-state"), { id: route.id, marker });
     const addLater = !tripCreated && !options.forceRoutes && !state?.present && !state?.marked;
     if (tripCreated || options.forceRoutes || addLater) {
-      const shortId = route.id.replace(/^route-/, "");
-      await db.query(q("route"), {
-        tripId: trip.id,
-        id: route.id,
-        name: route.name,
-        tags: route.tags ?? [],
-        isCurrent: route.isCurrent ?? false,
-        now: stamp,
-        stops: route.stops.map((s, i) => ({
-          id: `stop-${shortId}-${String(i + 1).padStart(2, "0")}`,
-          order: i,
-          city: s.city,
-          nights: s.nights,
-          arriveMode: s.arriveMode ?? "flight",
-          arriveNote: s.arriveNote ?? null,
-          notes: s.notes ?? null,
-          plans: s.plans ?? [],
-        })),
-      });
+      await seedRoute(db, trip.id, route, stamp);
       routesSeeded.push(route.id);
       if (addLater) await db.query(q("route-needs-legs"), { id: route.id });
     }
@@ -207,6 +193,8 @@ export async function seedDatabase(db: GraphClient, options: SeedOptions): Promi
     expiresAt,
   });
 
+  const demo = existsSync(join(dir, DEMO_SEED_FILE)) ? await seedDemoTrip(db, readJson<SeedDemoTrip>(dir, DEMO_SEED_FILE), stamp) : undefined;
+
   return {
     tripId: trip.id,
     tripCreated,
@@ -214,7 +202,73 @@ export async function seedDatabase(db: GraphClient, options: SeedOptions): Promi
     counts: { countries: countries.length, cities: cities.length, activities: activities.length, links: edges.length },
     world,
     ...(invite ? { ownerInvite: invite } : {}),
+    ...(demo ? { demo } : {}),
   };
+}
+
+async function seedActivities(db: GraphClient, tripId: string, activities: SeedActivity[]) {
+  await db.query(cypher("seed/activity", db.dialect), {
+    tripId,
+    activities: activities.map((a) => ({
+      id: a.id,
+      city: a.city,
+      title: a.title,
+      tags: a.tags ?? [],
+      when: json(a.when),
+      url: a.url ?? null,
+      costCad: a.costCad ?? null,
+      mapsQuery: a.mapsQuery ?? null,
+    })),
+  });
+}
+
+async function seedRoute(db: GraphClient, tripId: string, route: SeedRoute, now: string) {
+  const shortId = route.id.replace(/^route-/, "");
+  await db.query(cypher("seed/route", db.dialect), {
+    tripId,
+    id: route.id,
+    name: route.name,
+    tags: route.tags ?? [],
+    isCurrent: route.isCurrent ?? false,
+    now,
+    stops: route.stops.map((s, i) => ({
+      id: `stop-${shortId}-${String(i + 1).padStart(2, "0")}`,
+      order: i,
+      city: s.city,
+      nights: s.nights,
+      arriveMode: s.arriveMode ?? "flight",
+      arriveNote: s.arriveNote ?? null,
+      notes: s.notes ?? null,
+      plans: s.plans ?? [],
+    })),
+  });
+}
+
+/**
+ * The made-up trip anyone can open from the public demo. It is created once, with invented people and its own
+ * activities and routes, so it never shares a node with the group's real trip. Its routes get idea legs from the
+ * explorer migration, which runs after the seed.
+ */
+async function seedDemoTrip(db: GraphClient, demo: SeedDemoTrip, now: string) {
+  const q = (name: string) => cypher(`seed/${name}`, db.dialect);
+  const [row] = await db.query<{ created: boolean }>(q("sample-trip"), {
+    id: demo.id,
+    name: demo.name,
+    startDate: demo.startDate,
+    homeCity: demo.homeCity ?? null,
+    travellers: demo.travellers ?? demo.members.length,
+    now,
+  });
+  const tripCreated = Boolean(row?.created);
+  await seedActivities(db, demo.id, demo.activities);
+  if (tripCreated) {
+    await db.query(q("sample-member"), { tripId: demo.id, members: demo.members, now });
+    for (const route of demo.routes) {
+      await seedRoute(db, demo.id, route, now);
+      await db.query(q("route-needs-legs"), { id: route.id });
+    }
+  }
+  return { tripId: demo.id, tripCreated };
 }
 
 export { migrateGraphExplorer } from "./explorer-migration";

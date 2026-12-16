@@ -83,7 +83,7 @@ export function inboxRoutes(app: FastifyInstance, ctx: AppContext) {
       // A guest gets the address once they sign up (spec feature 2): it lets anyone who has it add to the trip.
       address: config.INBOX_EMAIL_ADDRESS && !user.guest ? addressFor(await ensureToken(id)) : null,
       reader: ctx.inboxReader.name,
-      lookup: ctx.placeLookup != null,
+      lookup: ctx.lookupModel != null,
       canSeePrivate,
     };
   });
@@ -172,7 +172,7 @@ export function inboxRoutes(app: FastifyInstance, ctx: AppContext) {
     const { user, item } = await itemFor(req);
     // Another Gemini call, so another read from today's allowance.
     const again = () => ctx.inbox.lookupAgain(item.id, { id: user.id, name: user.name ?? null });
-    const updated = ctx.placeLookup ? await ctx.ai.guard(user, "read", again) : await again();
+    const updated = ctx.lookupModel ? await ctx.ai.guard(user, "read", again) : await again();
     return redact(updated, !user.isDemo);
   });
 

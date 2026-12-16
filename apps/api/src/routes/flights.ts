@@ -32,9 +32,8 @@ export function flightRoutes(app: FastifyInstance, ctx: AppContext) {
     const { id } = ctx.parse(z.object({ id: z.string().min(1) }), req.params);
     const { role } = await guards.trip(user, id, "viewer");
     if (!flights.enabled) return flights.tripSummary(null);
-    const ids = await repos.trips.routeIds(id);
-    const stored = (await Promise.all(ids.map((rid) => repos.routes.load(rid)))).filter((r) => r !== null);
-    const chosen = stored.find((r) => r.route.isCurrent) ?? stored[0];
+    const currentId = await repos.trips.currentRouteId(id);
+    const chosen = currentId ? await repos.routes.load(currentId) : null;
     if (!chosen) throw notFound("Route");
     const summary = await flights.tripSummary(buildRouteView(chosen, role));
     // Who watches each flight, so the cost panel can show a Watch toggle on each line.

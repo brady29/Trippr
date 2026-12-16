@@ -5,7 +5,7 @@ import { z } from "zod";
 import type { AppContext } from "../app";
 import { forbidden, notFound } from "../errors";
 import { newToken } from "../ids";
-import type { TelegramBot, TelegramUpdate } from "../services/telegram/bot";
+import type { TelegramUpdate } from "../services/telegram/bot";
 
 const idParams = z.object({ id: z.string().min(1) });
 const chatParams = z.object({ id: z.string().min(1), chatId: z.string().min(1).max(40) });
@@ -32,8 +32,8 @@ function sameSecret(given: string | undefined, secret: string): boolean {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
-export function telegramRoutes(app: FastifyInstance, ctx: AppContext, bot: TelegramBot | null) {
-  const { repos, guards, config } = ctx;
+export function telegramRoutes(app: FastifyInstance, ctx: AppContext) {
+  const { repos, guards, config, telegram: bot } = ctx;
   const username = config.TELEGRAM_BOT_USERNAME ?? null;
 
   const status = async (tripId: string, userId: string, canLink: boolean): Promise<TelegramStatus> => {

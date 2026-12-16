@@ -157,7 +157,7 @@ describe("member guides", () => {
 
     it("gives the share page the route's public guides", async () => {
       const repos = createRepositories(h.db);
-      const media = createMedia({ repos, enabled: false, commons: { fetchImpl: fetch, userAgent: "test" } });
+      const media = createMedia({ repos, fetch: null, userAgent: "test" });
       const routeId = (await owner.api.get(`/trips/${TRIP}`)).body.routes.find((r: { isCurrent: boolean }) => r.isCurrent).id as string;
       const guides = await publicGuidesForRoute({ repos, media }, routeId);
       expect(guides.map((g) => g.id)).toEqual([guide.id]);

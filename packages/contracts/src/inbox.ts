@@ -13,7 +13,7 @@ export const INBOX_STATUSES = ["applied", "pending", "dismissed", "failed"] as c
 export type InboxStatus = (typeof INBOX_STATUSES)[number];
 
 /** "seed": the places from a trip started from a link or a screenshot (feature 5). */
-export type InboxSource = "email" | "paste" | "telegram" | "upload" | "seed";
+export type InboxSource = "email" | "paste" | "telegram" | "instagram" | "upload" | "seed";
 
 /**
  * The place lookup for an item: still running, finished, gave up (a person

@@ -14,8 +14,7 @@ import { loadConfig } from "../../config";
 import { applySchema, createGraphClient } from "../../db";
 import { migrateGraphExplorer } from "../../db/explorer-migration";
 import { seedDatabase } from "../../db/seed";
-import { createGemini } from "../gemini/client";
-import { createGeminiAssistantModel } from "./model";
+import { geminiConfigured } from "../../ai/gemini";
 
 export interface AgentEval {
   tripId: string;
@@ -45,15 +44,15 @@ export async function startAgentEval(options: { rootDir: string; env?: Record<st
     PLANNER_PROVIDER: "rules",
     ...options.env,
   });
-  const gemini = createGemini(config);
-  if (!gemini) return null;
+  // The app builds the agent on Gemini by itself when Gemini is set up.
+  if (!geminiConfigured(config)) return null;
   const db = await createGraphClient(config);
   if (db.dialect === "neo4j") throw new Error("eval:agent runs on a throwaway FalkorDB graph only.");
   await applySchema(db, readFileSync(resolve(options.rootDir, `db/schema/${db.dialect}.cypher`), "utf8"));
   const ownerInvite = `owner-${randomBytes(8).toString("hex")}`;
   await seedDatabase(db, { seedDir: resolve(options.rootDir, "seed"), ownerInviteToken: ownerInvite, world: false });
   await migrateGraphExplorer(db, { seedDir: resolve(options.rootDir, "seed") });
-  const app = await buildApp({ config, db, logger: false, assistantModel: createGeminiAssistantModel(gemini, { model: config.ASSISTANT_MODEL }), plannerModel: null });
+  const app = await buildApp({ config, db, logger: false });
 
   const call = async (method: "GET" | "POST" | "DELETE", url: string, token: string | null, payload?: object) => {
     const res = await app.inject({ method, url, ...(payload ? { payload } : {}), headers: token ? { authorization: `Bearer ${token}` } : {} });

@@ -10,8 +10,8 @@ import {
 } from "@gadaboo/contracts";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { createRepositories } from "../src/repositories";
-import { createScriptedModel, type ScriptStep } from "../src/services/assistant/fake";
-import type { AssistantModel, ModelRequest } from "../src/services/assistant/model";
+import type { RoundRequest } from "../src/ai";
+import { createScriptedAdapter, type ScriptStep } from "../src/ai/scripted";
 import { createFlightPrices } from "../src/services/flights/service";
 import { runReminders } from "../src/services/reminders/service";
 import { client, signIn, startHarness, type Harness } from "./harness";
@@ -20,20 +20,17 @@ const TRIP = "asia-2027";
 const MAIN = "route-main";
 
 /** The fake model answers from this queue; each entry sees the request it answers. */
-let steps: ((request: ModelRequest) => ScriptStep)[] = [];
+let steps: ((request: RoundRequest) => ScriptStep)[] = [];
 /** Runs before the next model turn, once: someone else editing the plan while the agent thinks. */
 let beforeTurn: (() => Promise<void>) | null = null;
-const scripted = createScriptedModel((request) => (steps.shift() ?? (() => ({ text: "Done." })))(request));
-const model: AssistantModel & { requests: ModelRequest[] } = {
-  name: "scripted",
-  requests: scripted.requests,
-  async turn(request, emit, signal) {
-    const hook = beforeTurn;
-    beforeTurn = null;
-    if (hook) await hook();
-    return scripted.turn(request, emit, signal);
-  },
-};
+const model = createScriptedAdapter();
+model.script("assistant", async (request) => {
+  const hook = beforeTurn;
+  beforeTurn = null;
+  if (hook) await hook();
+  return (steps.shift() ?? (() => ({ text: "Done." })))(request);
+});
+const requests = () => model.requests("assistant");
 
 type Event = { event: string; data: any };
 function parseEvents(text: string): Event[] {
@@ -47,10 +44,10 @@ function parseEvents(text: string): Event[] {
     .filter((e): e is Event => e !== null);
 }
 
-function toolResult(request: ModelRequest): { content: string; is_error?: boolean } {
-  const parts = request.contents.at(-1)?.parts ?? [];
-  const r = parts.find((p) => p.functionResponse)?.functionResponse?.response ?? {};
-  return "error" in r ? { content: String(r.error), is_error: true } : { content: String(r.output) };
+function toolResult(request: RoundRequest): { content: string; is_error?: boolean } {
+  const last = request.transcript.at(-1);
+  const r = last?.role === "tool" ? last.results[0] : undefined;
+  return r?.error !== undefined ? { content: r.error, is_error: true } : { content: String(r?.output) };
 }
 
 type Api = ReturnType<typeof client>;
@@ -67,7 +64,7 @@ const stopIn = (view: RouteView, code: string) => view.stops.find((s) => s.city.
 async function change(api: Api, changes: unknown[], message = "Please change the plan", extra: Record<string, unknown> = {}) {
   let raw: { content: string; is_error?: boolean } | undefined;
   steps = [
-    () => ({ toolCalls: [{ name: "change_plan", input: { changes, ...extra } }] }),
+    () => ({ calls: [{ name: "change_plan", args: { changes, ...extra } }] }),
     (request) => {
       raw = toolResult(request);
       return { text: "Done." };
@@ -100,7 +97,7 @@ function shape(view: RouteView) {
 
 describe("the agent changes the plan", () => {
   beforeAll(async () => {
-    h = await startHarness({ assistantModel: model, env: { ASSISTANT_DAILY_LIMIT: "200" } });
+    h = await startHarness({ modelAdapter: model, env: { ASSISTANT_DAILY_LIMIT: "200" } });
     owner = await signIn(h.app, "Changes Owner");
     editor = await signIn(h.app, "Changes Editor");
     viewer = await signIn(h.app, "Changes Viewer");
@@ -121,13 +118,13 @@ describe("the agent changes the plan", () => {
   });
 
   it("gives editors change_plan, viewers no change tools, and \"Ask me first\" the old cards", async () => {
-    const names = () => model.requests.at(-1)!.functions.map((t) => t.name);
+    const names = () => requests().at(-1)!.tools.map((t) => t.name);
     steps = [() => ({ text: "Hi." })];
     await editor.api.post(`/trips/${TRIP}/assistant`, { message: "Hello?" });
     expect(names()).toContain("change_plan");
     expect(names()).not.toContain("propose_changes");
-    expect(model.requests.at(-1)!.system[0]!).toContain("make it with change_plan");
-    expect(model.requests.at(-1)!.system[0]!).not.toContain("You never change the plan yourself");
+    expect(requests().at(-1)!.instructions[0]!).toContain("make it with change_plan");
+    expect(requests().at(-1)!.instructions[0]!).not.toContain("You never change the plan yourself");
     let thread = (await editor.api.get<AssistantThread>(`/trips/${TRIP}/assistant`)).body;
     expect(thread).toMatchObject({ canPropose: true, askFirst: false, directChanges: true });
 
@@ -135,7 +132,7 @@ describe("the agent changes the plan", () => {
     const before = await route();
     let raw: { content: string; is_error?: boolean } | undefined;
     steps = [
-      () => ({ toolCalls: [{ name: "change_plan", input: { changes: [{ kind: "set_nights", stopId: stopIn(before, "TYO").id, nights: 9 }] } }] }),
+      () => ({ calls: [{ name: "change_plan", args: { changes: [{ kind: "set_nights", stopId: stopIn(before, "TYO").id, nights: 9 }] } }] }),
       (request) => {
         raw = toolResult(request);
         return { text: "An editor could change that." };
@@ -188,7 +185,10 @@ describe("the agent changes the plan", () => {
     // The model hears about it on the next question.
     steps = [() => ({ text: "Ok." })];
     await editor.api.post(`/trips/${TRIP}/assistant`, { message: "Thanks" });
-    const said = model.requests.at(-1)!.contents.map((m) => (m.parts ?? []).map((p) => p.text ?? "").join("")).join("\n");
+    const said = requests()
+      .at(-1)!
+      .transcript.map((m) => (m.role === "member" ? m.parts.filter((p) => typeof p === "string").join("") : m.role === "model" ? m.text : ""))
+      .join("\n");
     expect(said).toContain(`[Changes made: "${card!.summary}" (applied)]`);
 
     // Anyone who could have made it can undo it: here the owner.

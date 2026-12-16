@@ -40,6 +40,7 @@ export function ClerkSignIn({ children }: { children: ReactNode }) {
   return <SignInButton mode="modal">{children}</SignInButton>;
 }
 
+/** Opens Clerk's create-an-account form, for someone who has never been here. */
 export function ClerkSignUp({ children }: { children: ReactNode }) {
   return <SignUpButton mode="modal">{children}</SignUpButton>;
 }

@@ -1,7 +1,7 @@
 import { NOTHING_HEARD, type AssistantThread, type AssistantTurn, type ChangeSetList, type InboxItem, type RouteView } from "@gadaboo/contracts";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { createScriptedModel, type ScriptStep } from "../src/services/assistant/fake";
-import type { ModelRequest } from "../src/services/assistant/model";
+import type { Attachment, RoundRequest } from "../src/ai";
+import { createScriptedAdapter, type ScriptStep } from "../src/ai/scripted";
 import { TRANSCRIBE_PROMPT } from "../src/services/assistant/service";
 import type { Extracted, InboxReader } from "../src/services/inbox/reader";
 import { signIn, startHarness, type Harness } from "./harness";
@@ -15,9 +15,16 @@ const MAIN = "route-main";
 /** What the fake model "hears" in the next clip. */
 let heard = "";
 /** The fake model's answers after the transcript, in order. */
-let steps: ((request: ModelRequest) => ScriptStep)[] = [];
-const isTranscription = (r: ModelRequest) => r.system[0] === TRANSCRIBE_PROMPT;
-const model = createScriptedModel((request) => (isTranscription(request) ? { text: heard } : (steps.shift() ?? (() => ({ text: "Done." })))(request)));
+let steps: ((request: RoundRequest) => ScriptStep)[] = [];
+const isTranscription = (r: RoundRequest) => r.instructions[0] === TRANSCRIBE_PROMPT;
+const model = createScriptedAdapter();
+model.script("assistant", (request) => (isTranscription(request) ? { text: heard } : (steps.shift() ?? (() => ({ text: "Done." })))(request)));
+const requests = () => model.requests("assistant");
+/** What the member sent in a request: their words and any files. */
+const memberParts = (r: RoundRequest): (string | Attachment)[] => {
+  const first = [...r.transcript].reverse().find((e) => e.role === "member");
+  return first?.role === "member" ? first.parts : [];
+};
 
 /** Stands in for the inbox's Gemini reader: finds whatever the test queues. */
 let found: Extracted = { items: [] };
@@ -56,7 +63,7 @@ const route = async () => (await editor.api.get<RouteView>(`/routes/${MAIN}`)).b
 const voice = async (data = webm()) => send(editor.token, [{ name: "audio", filename: "voice.webm", type: "audio/webm;codecs=opus", data }]);
 
 beforeAll(async () => {
-  h = await startHarness({ assistantModel: model, inboxReader: reader });
+  h = await startHarness({ modelAdapter: model, inboxReader: reader });
   const owner = await signIn(h.app, "Voice Owner");
   editor = await signIn(h.app, "Voice Editor");
   viewer = await signIn(h.app, "Voice Viewer");
@@ -83,7 +90,7 @@ beforeEach(() => {
 describe("voice messages to the agent", () => {
   it("sends the clip to Gemini as audio, says what it heard first, and answers that", async () => {
     heard = "What's still unbooked?";
-    let asked: ModelRequest | undefined;
+    let asked: RoundRequest | undefined;
     steps = [
       (request) => {
         asked = request;
@@ -95,16 +102,16 @@ describe("voice messages to the agent", () => {
     expect(res.events[0]).toEqual({ event: "transcript", data: { type: "transcript", text: "What's still unbooked?" } });
     expect(res.events.at(-1)!.event).toBe("done");
 
-    // The transcription request carried the clip as audio inlineData, and nothing else ran with it.
-    const transcription = model.requests.find(isTranscription)!;
-    const audio = transcription.contents[0]!.parts!.find((p) => p.inlineData)!.inlineData!;
-    expect(audio.mimeType).toBe("audio/webm");
-    expect(Buffer.from(audio.data!, "base64").equals(webm())).toBe(true);
-    expect(transcription.functions).toEqual([]);
+    // The transcription request carried the clip as audio, and nothing else ran with it.
+    const transcription = requests().find(isTranscription)!;
+    const audio = memberParts(transcription).find((p): p is Attachment => typeof p !== "string")!;
+    expect(audio.mediaType).toBe("audio/webm");
+    expect(Buffer.from(audio.data, "base64").equals(webm())).toBe(true);
+    expect(transcription.tools).toEqual([]);
     // The answer was asked with the words, as the member's message, and told it was spoken.
-    const question = asked!.contents.at(-1)!.parts!.map((p) => p.text ?? "").join("");
+    const question = memberParts(asked!).filter((p) => typeof p === "string").join("");
     expect(question).toBe("What's still unbooked?");
-    expect(asked!.system.join("\n")).toContain("voice message");
+    expect(asked!.instructions.join("\n")).toContain("voice message");
 
     const thread = (await editor.api.get<AssistantThread>(`/trips/${TRIP}/assistant`)).body;
     expect(thread.turns.at(-2)).toMatchObject({ role: "user", text: "What's still unbooked?", input: "voice" });
@@ -114,7 +121,7 @@ describe("voice messages to the agent", () => {
     const before = await route();
     const tokyo = before.stops.find((s) => s.city.code === "TYO")!;
     heard = "Add a night in Tokyo";
-    steps = [() => ({ toolCalls: [{ name: "change_plan", input: { changes: [{ kind: "set_nights", stopId: tokyo.id, nights: tokyo.nights + 1 }] } }] }), () => ({ text: "Added a night in Tokyo." })];
+    steps = [() => ({ calls: [{ name: "change_plan", args: { changes: [{ kind: "set_nights", stopId: tokyo.id, nights: tokyo.nights + 1 }] } }] }), () => ({ text: "Added a night in Tokyo." })];
     const res = await voice();
     expect(res.events[0]!.event).toBe("transcript");
     const turn = res.events.at(-1)!.data.turn as AssistantTurn;
@@ -129,12 +136,12 @@ describe("voice messages to the agent", () => {
   });
 
   it("says so when nothing was heard, and asks nothing", async () => {
-    const before = model.requests.length;
+    const before = requests().length;
     heard = "  ";
     const res = await voice();
     expect(res.events).toEqual([{ event: "error", data: { type: "error", message: NOTHING_HEARD } }]);
     // Only the transcription ran.
-    expect(model.requests.slice(before).every(isTranscription)).toBe(true);
+    expect(requests().slice(before).every(isTranscription)).toBe(true);
   });
 
   it("refuses a clip that isn't audio it can read, or too long", async () => {
@@ -146,8 +153,8 @@ describe("voice messages to the agent", () => {
 });
 
 describe("photos to the agent", () => {
-  it("sends the photo with the question as inlineData", async () => {
-    let asked: ModelRequest | undefined;
+  it("sends the photo with the question as an attachment", async () => {
+    let asked: RoundRequest | undefined;
     steps = [
       (request) => {
         asked = request;
@@ -160,9 +167,9 @@ describe("photos to the agent", () => {
       { name: "photo", filename: "IMG_1.jpg", type: "image/jpeg", data: photo },
     ]);
     expect(res.status).toBe(200);
-    const parts = asked!.contents.at(-1)!.parts!;
-    expect(parts[0]!.inlineData).toMatchObject({ mimeType: "image/jpeg" });
-    expect(parts[1]!.text).toBe("What is this?");
+    const parts = memberParts(asked!);
+    expect(parts[0]).toMatchObject({ mediaType: "image/jpeg" });
+    expect(parts[1]).toBe("What is this?");
     // Nothing that looks like a booking: no offer, and nothing left in the Inbox.
     expect((res.events.at(-1)!.data.turn as AssistantTurn).bookings).toBeUndefined();
     const inbox = (await editor.api.get<{ items: InboxItem[] }>(`/trips/${TRIP}/inbox`)).body.items;

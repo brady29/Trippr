@@ -1,7 +1,7 @@
 import type { ActivityPage, MemberTaste, TastePairs, TasteView } from "@gadaboo/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createScriptedModel } from "../src/services/assistant/fake";
-import type { ModelRequest } from "../src/services/assistant/model";
+import type { RoundRequest } from "../src/ai";
+import { createScriptedAdapter } from "../src/ai/scripted";
 import type { PersonaInput } from "../src/services/taste/persona";
 import { client, signIn, startHarness, type Harness } from "./harness";
 
@@ -13,8 +13,9 @@ let owner: Awaited<ReturnType<typeof signIn>>;
 let friend: Awaited<ReturnType<typeof signIn>>;
 const personaCalls: PersonaInput[] = [];
 let personaFails = false;
-const requests: ModelRequest[] = [];
-const model = createScriptedModel((request) => {
+const requests: RoundRequest[] = [];
+const model = createScriptedAdapter();
+model.script("assistant", (request) => {
   requests.push(request);
   return { text: "Sure." };
 });
@@ -31,7 +32,7 @@ const PLACES = [
 
 beforeAll(async () => {
   h = await startHarness({
-    assistantModel: model,
+    modelAdapter: model,
     personaWriter: {
       async write(input) {
         personaCalls.push(input);
@@ -152,7 +153,7 @@ describe("the taste in use", () => {
   it("tells the agent the asker's diet, allergies and tone, and only the others' persona and interests", async () => {
     const res = await owner.api.post(`/trips/${TRIP}/assistant`, { message: "Where should we eat in Tokyo?" });
     expect(res.status).toBe(200);
-    const system = requests.at(-1)!.system.join("\n");
+    const system = requests.at(-1)!.instructions.join("\n");
     expect(system).toContain("allergies: peanuts");
     expect(system).toContain("won't eat: no pork");
     expect(system).toContain("short and direct");

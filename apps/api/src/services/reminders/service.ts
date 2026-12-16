@@ -1,4 +1,4 @@
-import { ruleHome, ruleStops } from "@gadaboo/contracts";
+import { deriveRoute } from "@gadaboo/contracts";
 import { addDays, buildItinerary, buildReminders, digestText, formatMoney, nextToBook, unsent, type PriceDropNotice, type Reminder } from "@gadaboo/rules";
 import type { Repositories } from "../../repositories";
 import type { ReminderSettings } from "../../repositories/reminders";
@@ -38,7 +38,7 @@ export async function tripReminders(deps: ReminderDeps, tripId: string, today: s
   const settings = await repos.reminders.settings(tripId);
   if (!settings) return null;
   const sentKeys = await repos.reminders.sentKeys(tripId);
-  const routeId = await repos.calendar.currentRouteId(tripId);
+  const routeId = await repos.trips.currentRouteId(tripId);
   const stored = routeId ? await repos.routes.load(routeId) : null;
   if (!stored) return { settings, reminders: [], sentKeys };
   const view = buildRouteView(stored, "owner");
@@ -47,10 +47,11 @@ export async function tripReminders(deps: ReminderDeps, tripId: string, today: s
   const priceDrops: PriceDropNotice[] = (fares?.notices ?? []).flatMap((n) =>
     n.drop ? [{ legId: n.legId, cityName: n.cityName, departDate: n.departDate, pct: n.drop.pct, priceCad: n.drop.priceCad, previousLowCad: n.drop.previousLowCad, snapshotDate: n.drop.snapshotDate, priceDate: n.drop.priceDate ?? null }] : [],
   );
+  const { stops, home } = deriveRoute(view).rules;
   const toBook = nextToBook({
     startDate: view.trip.startDate,
-    stops: ruleStops(view.stops).map((r) => ({ ...r, arriveMode: r.view.arriveMode })),
-    home: ruleHome(view),
+    stops,
+    home,
     today,
     fareVerdicts: fares?.enabled ? Object.fromEntries(fares.items.map((i) => [i.stopId, i.verdict])) : {},
   });

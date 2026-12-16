@@ -1,4 +1,3 @@
-import type { FunctionDeclaration } from "@google/genai";
 import {
   ASSISTANT_MAX_PROPOSALS,
   LEG_MODES,
@@ -13,6 +12,7 @@ import {
   type LibraryActivity,
   type RouteView,
   type StopView,
+  deriveRoute,
 } from "@gadaboo/contracts";
 import {
   addDays,
@@ -30,8 +30,9 @@ import {
   type ArriveMode,
   type RuleStop,
 } from "@gadaboo/rules";
-import { ruleHomeOfView, ruleStopsOfView } from "../route-view";
 import { z } from "zod/v4";
+import { jsonSchemaOf } from "../../ai/json";
+import { isSameIdea } from "../members";
 
 /**
  * Changes to the plan (editors only), the pure part: the change_plan and
@@ -192,20 +193,17 @@ export const PROPOSE_DESCRIPTION = `Suggest up to ${ASSISTANT_MAX_PROPOSALS} cha
 
 export const CHANGE_DESCRIPTION = `Change the trip's plan as the member, through the same checks as the app. Give every change for one request in one call (it is saved, and undone, as one change). Small changes are made straight away and the result says applied: true, with the route as it is now. Some changes always need the member's approval first: removing a stop, removing more than 3 nights, moving a booked ticket or hotel or a must-do, going past the latest return date, another route than the current one (unless the member named it), or more than ${ASSISTANT_MAX_PROPOSALS} changes at once. Those come back as cards with applied: false and the reason, and nothing changes until the member applies them. ${KINDS_TEXT} Use ids from the snapshot or tool results. Invalid changes come back with the reason. Booked tickets and hotels fix their dates: a nights change or new stop that would move one comes back with a trade that keeps it, so make the trade unless the member asked to move the booking.`;
 
-const toolSchema = (schema: z.ZodType) => {
-  const { $schema: _ignored, ...rest } = z.toJSONSchema(schema) as Record<string, unknown>;
-  return rest;
-};
-
 export const SUGGEST_DESCRIPTION = `This member can't change the plan. When they want a change, write up to ${ASSISTANT_MAX_PROPOSALS} changes with this tool: it changes nothing, and each becomes a card the member can post in trip chat for an editor to apply (in trip chat itself, the cards are posted straight away). ${KINDS_TEXT} Use ids from the snapshot or tool results. Invalid changes come back with the reason.`;
 
-export function suggestToolDefinition(): FunctionDeclaration {
-  return { name: SUGGEST_TOOL_NAME, description: SUGGEST_DESCRIPTION, parametersJsonSchema: toolSchema(proposeSchema) };
-}
 
-export function proposeToolDefinition(): FunctionDeclaration {
-  return { name: PROPOSE_TOOL_NAME, description: PROPOSE_DESCRIPTION, parametersJsonSchema: toolSchema(proposeSchema) };
-}
+/**
+ * propose_changes' input as the Model takes it: the model is shown proposeSchema, but any arguments get through to
+ * parseProposeInput, which checks each suggestion on its own so one bad one doesn't sink the rest.
+ */
+export const proposeInput = z.unknown().meta(jsonSchemaOf(proposeSchema));
+
+/** suggest_to_editors' input: the same suggestions as propose_changes, checked the same way. */
+export const suggestInput = proposeInput;
 
 /** The schema the model sees for change_plan; checked leniently at runtime (see parseChangeInput). */
 export const changePlanSchema = z.object({
@@ -213,9 +211,8 @@ export const changePlanSchema = z.object({
   changes: z.array(proposalSchema).min(1).max(MAX_CHANGES_PER_CALL),
 });
 
-export function changeToolDefinition(): FunctionDeclaration {
-  return { name: CHANGE_TOOL_NAME, description: CHANGE_DESCRIPTION, parametersJsonSchema: toolSchema(changePlanSchema) };
-}
+/** change_plan's input as the Model takes it (any arguments get through to parseChangeInput). */
+export const changePlanInput = z.unknown().meta(jsonSchemaOf(changePlanSchema));
 
 export interface Dropped {
   /** 1-based position in the model's list. */
@@ -296,7 +293,6 @@ export interface CheckedProposal {
   risk?: string;
 }
 
-const norm = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const TAG = /^[a-z0-9][a-z0-9 -]*$/;
 
@@ -456,12 +452,13 @@ function reorderRules(rules: RuleStop[], order: string[]): RuleStop[] {
 
 /** Bookings whose dates the edited stops no longer keep. */
 function movedBookings(view: RouteView, after: RuleStop[]): string[] {
-  return bookingNames(editImpact(view.trip.startDate, ruleStopsOfView(view), after, ruleHomeOfView(view)).breaks);
+  const { stops, home } = deriveRoute(view).rules;
+  return bookingNames(editImpact(view.trip.startDate, stops, after, home).breaks);
 }
 
 /** The route's stops (as the date rules see them) after a list of checked changes, in order. */
 export function simulateStops(view: RouteView, changes: AssistantChange[], cityName: (code: string) => string = (c) => c): RuleStop[] {
-  let stops = ruleStopsOfView(view);
+  let stops: RuleStop[] = deriveRoute(view).rules.stops;
   changes.forEach((c, i) => {
     switch (c.kind) {
       case "set_nights":
@@ -525,7 +522,8 @@ export function askFirstReason(
   const nightsBefore = new Map(view.stops.map((s) => [s.id, s.nights]));
   const removed = after.reduce((sum, s) => sum + Math.max((nightsBefore.get(s.id) ?? s.nights) - s.nights, 0), 0);
   if (removed > DIRECT_MAX_NIGHTS_REMOVED) return `It removes ${plural(removed, "night")}.`;
-  const impact = editImpact(view.trip.startDate, ruleStopsOfView(view), after, ruleHomeOfView(view));
+  const { stops: before, home } = deriveRoute(view).rules;
+  const impact = editImpact(view.trip.startDate, before, after, home);
   const moved = bookingNames(impact.breaks);
   if (moved.length) return movesBookings(moved);
   const latest = view.trip.latestReturn;
@@ -552,13 +550,13 @@ export function checkProposal(p: ProposalInput, facts: ProposalFacts): CheckedPr
       const c = city(p.cityCode);
       if (!c) return { reason: `There is no city ${p.cityCode.toUpperCase()}.` };
       const title = p.title.trim();
-      const dup = facts.activities.find((a) => a.cityCode === c.code && norm(a.title) === norm(title));
-      if (dup) return { reason: `"${dup.title}" is already an idea in ${c.name} (activity id ${dup.id}). Suggest plan_activity to plan it instead.` };
       let url: string | null = null;
       if (p.url) {
         url = safeWebUrl(p.url);
         if (!url) return { reason: "url must be a public https link." };
       }
+      const dup = facts.activities.find((a) => a.cityCode === c.code && isSameIdea(a, { title, url }));
+      if (dup) return { reason: `"${dup.title}" is already an idea in ${c.name} (activity id ${dup.id}). Suggest plan_activity to plan it instead.` };
       const tags = [...new Set((p.tags ?? []).map((t) => t.trim().toLowerCase()).filter((t) => t.length <= 24 && TAG.test(t)))];
       return {
         kind: p.kind,
@@ -619,8 +617,7 @@ export function checkProposal(p: ProposalInput, facts: ProposalFacts): CheckedPr
       if (!stop) return noStop(p.stopId);
       if (stop.nights === p.nights) return { reason: `${stop.city.name} already has ${plural(p.nights, "night")}.` };
       // Booked tickets and hotels fix their dates: protect them unless the member asked to move them.
-      const rules = ruleStopsOfView(view);
-      const home = ruleHomeOfView(view);
+      const { stops: rules, home } = deriveRoute(view).rules;
       const plan = planNights(view.trip.startDate, rules, stop.id, p.nights - stop.nights, home);
       const moved = bookingNames(plan.shift.impact.breaks);
       if (moved.length && !p.moveBookings) {
@@ -649,15 +646,15 @@ export function checkProposal(p: ProposalInput, facts: ProposalFacts): CheckedPr
       if (!c) return { reason: `There is no city ${p.cityCode.toUpperCase()}.` };
       const after = p.afterStopId ? stopOf(p.afterStopId) : null;
       if (p.afterStopId && !after) return noStop(p.afterStopId);
-      const rules = ruleStopsOfView(view);
+      const { stops: rules, home } = deriveRoute(view).rules;
       const position = after ? view.stops.indexOf(after) + 1 : view.stops.length;
-      const plan = planInsert(
+      const plan = planInsert<RuleStop>(
         view.trip.startDate,
         rules,
         // Anchors only need the dates; the country matters for visa checks, which this doesn't run.
         { id: "new", nights: p.nights, cityName: c.name, countryIso: "", countryName: "", visaRule: null },
         position,
-        ruleHomeOfView(view),
+        home,
       );
       const moved = bookingNames(plan.impact.breaks);
       if (moved.length && !p.moveBookings) {
@@ -749,7 +746,7 @@ export function checkProposal(p: ProposalInput, facts: ProposalFacts): CheckedPr
         return { reason: `stopIds must list every stop of the route exactly once, in the new order: ${current.join(", ")}.` };
       }
       if (p.stopIds.every((sid, i) => sid === current[i])) return { reason: "The stops are already in that order." };
-      const moved = movedBookings(view, reorderRules(ruleStopsOfView(view), p.stopIds));
+      const moved = movedBookings(view, reorderRules(deriveRoute(view).rules.stops, p.stopIds));
       const names = view.stops.map((s) => ({ id: s.id, cityName: s.city.name }));
       return {
         kind: p.kind,
@@ -772,7 +769,7 @@ export function checkProposal(p: ProposalInput, facts: ProposalFacts): CheckedPr
         { stopId: from.id, nights: from.nights - n },
         { stopId: to.id, nights: to.nights + n },
       ];
-      const moved = movedBookings(view, withNightsRules(ruleStopsOfView(view), changes));
+      const moved = movedBookings(view, withNightsRules(deriveRoute(view).rules.stops, changes));
       if (moved.length && !p.moveBookings) {
         return {
           reason:

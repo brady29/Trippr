@@ -130,7 +130,15 @@ function Result({ tripId, result, travellers }: { tripId: string; result: TripSe
             })}
           </ol>
           {result.dropped.length ? <p className="mt-3 text-xs text-ink-soft">I couldn&apos;t fit {result.dropped.map((d) => d.cityName).join(", ")} into your dates. If you want them, add nights or swap a city on the route.</p> : null}
-          {result.missed.length ? <p className="mt-2 text-xs text-warn">Outside your dates: {result.missed.join(", ")}.</p> : null}
+          {result.missedMustDos ? (
+            result.missedMustDos.map((m, i) => (
+              <p key={`${i}-${m.title}`} className="mt-2 text-xs text-warn" data-testid="setup-missed">
+                Couldn&apos;t fit {m.title}: {m.why === "unknown-city" ? "I don't know that city yet" : "outside your dates"}.
+              </p>
+            ))
+          ) : result.missed.length ? (
+            <p className="mt-2 text-xs text-warn">Outside your dates: {result.missed.join(", ")}.</p>
+          ) : null}
         </Panel>
       ) : null}
 
@@ -150,7 +158,7 @@ function Result({ tripId, result, travellers }: { tripId: string; result: TripSe
             </ul>
             <p className="mt-2 border-t border-line pt-2 text-xs text-ink-soft">
               About {roughCad(flightsPerPerson)} per person in {result.flights[0]?.cabin.toLowerCase()}
-              {travellers > 1 ? `, ${roughCad(flightsPerPerson * travellers)} for the group` : ""}. Real fares move a lot, so check the live price before you book.
+              {travellers > 1 ? `, ${roughCad(flightsPerPerson * travellers)} for the group` : ""}. Hours are door to door, airport time included. Real fares move a lot, so check the live price before you book.
             </p>
           </Panel>
         ) : null}

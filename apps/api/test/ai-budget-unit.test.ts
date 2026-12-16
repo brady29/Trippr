@@ -19,7 +19,7 @@ import {
   tokensOf,
   type AiBudgetSettings,
 } from "../src/services/ai-budget";
-import type { Gemini } from "../src/services/gemini/client";
+import type { Gemini } from "../src/ai/gemini";
 
 const settings = (over: Partial<AiBudgetSettings> = {}): AiBudgetSettings => ({
   member: { agent: 3, setup: 1, read: 2, camera: 2 },
@@ -58,8 +58,8 @@ describe("the math", () => {
 
   it("counts tool results as input and thinking as output", () => {
     const usage = tokensOf({ promptTokenCount: 1000, toolUsePromptTokenCount: 200, candidatesTokenCount: 300, thoughtsTokenCount: 700, cachedContentTokenCount: 50 });
-    expect(usage).toEqual({ inputTokens: 1200, outputTokens: 1000 });
-    expect(tokensOf(undefined)).toEqual({ inputTokens: 0, outputTokens: 0 });
+    expect(usage).toEqual({ inputTokens: 1200, outputTokens: 1000, cachedTokens: 50 });
+    expect(tokensOf(undefined)).toEqual({ inputTokens: 0, outputTokens: 0, cachedTokens: 0 });
     // 1.2k input at $0.30/M and 1k output at $2.50/M.
     expect(costUsd(usage, { input: 0.3, output: 2.5 })).toBeCloseTo(0.00286, 8);
   });
@@ -222,7 +222,7 @@ describe("the meter and the global budget", () => {
     const budget = createAiBudget({ settings: settings(), store: broken, log });
     await budget.charge({ id: "u1" }, "agent");
     expect(await budget.used({ id: "u1" }, "agent")).toBe(0);
-    await budget.record("gemini-x", { promptTokenCount: 1 });
+    await budget.record("gemini-x", { inputTokens: 1, outputTokens: 0, cachedTokens: 0 });
     expect(lines.some((l) => l.msg === "ai budget: couldn't record a call")).toBe(true);
   });
 });

@@ -21,7 +21,7 @@ import { AppError, badRequest, notFound } from "../../errors";
 import { newId, nowIso } from "../../ids";
 import type { AssistantRepository } from "../../repositories/assistant";
 import { changeSummary, createChangeSets, RunFailed, type Call } from "../changesets/service";
-import { findPlace, LOOKUP_BUDGET_MS, type LookupCity, type LookupInput } from "../inbox/lookup";
+import { findPlacesWithin, LOOKUP_BUDGET_MS, type LookupCity, type LookupInput } from "../inbox/lookup";
 import {
   advanceVersions,
   askFirstReason,
@@ -44,12 +44,14 @@ import {
 } from "./proposals";
 import { diffFor, type DiffFacts } from "./diff";
 import { trimRoute, type Seen } from "./helpers";
-import { ToolError, type CallAs } from "./tools";
+import { ToolError } from "../../ai";
+import type { MemberSession } from "../members";
 
 /** What propose_changes and change_plan need while one question is answered. */
 export interface ProposeContext {
   tripId: string;
-  call: CallAs;
+  /** GETs as the asking member. */
+  read: MemberSession["read"];
   currentRouteId: string | null;
   routeIds: string[];
   /** The member's question, for the place lookup's context and for "the member named that route". */
@@ -78,6 +80,9 @@ const enc = encodeURIComponent;
 /** Station kinds that suit each travel mode, best first. */
 const STATION_KIND: Record<string, string[]> = { hsr: ["hsr", "rail"], train: ["rail", "hsr"], maglev: ["maglev"], boat: ["ferry"], road: [] };
 
+/** What proposals use of the app: change sets write as the member through its own routes. */
+export type ProposalsContext = Pick<AppContext, "repos" | "log" | "lookupModel" | "places" | "members" | "auth" | "inject" | "notify" | "guards">;
+
 /** What the tool says when the route moved on while the agent was working out the change. */
 const PLAN_CHANGED = "Someone changed the plan while you were working on this.";
 
@@ -93,7 +98,7 @@ const NEEDS_LIBRARY = new Set<AssistantChange["kind"]>(["add_activity", "plan_ac
  * editor, so role checks, validation, version locking and live updates
  * behave exactly as if they had made the change by hand.
  */
-export function createProposals(ctx: AppContext, repo: AssistantRepository) {
+export function createProposals(ctx: ProposalsContext, repo: AssistantRepository) {
   const { repos } = ctx;
   const changeSets = createChangeSets(ctx);
 
@@ -119,48 +124,42 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
   /** Runs the Feature 4 place lookup for new ideas, side by side, within the inbox's time budget. */
   async function lookUp(found: { checked: CheckedProposal }[], view: RouteView, question: string): Promise<Map<CheckedProposal, FoundPlace>> {
     const out = new Map<CheckedProposal, FoundPlace>();
-    const lookup = ctx.placeLookup;
+    const model = ctx.lookupModel;
     const ideas = found.filter((f) => f.checked.change.kind === "add_activity");
-    if (!lookup || !ideas.length) return out;
+    if (!model || !ideas.length) return out;
+    const deadline = Date.now() + LOOKUP_BUDGET_MS;
     const routeCities: LookupCity[] = [...new Map(view.stops.map((s) => [s.city.code, { code: s.city.code, name: s.city.name, countryName: s.country.name }])).values()];
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), LOOKUP_BUDGET_MS);
-    const outOfTime = new Promise<null>((resolve) => controller.signal.addEventListener("abort", () => resolve(null), { once: true }));
-    try {
-      await Promise.all(
-        ideas.map(async ({ checked }) => {
-          const change = checked.change;
-          if (change.kind !== "add_activity") return;
-          const city = await repos.cities.get(change.cityCode);
-          if (!city) return;
-          const input: LookupInput = {
-            kind: "activity",
-            title: change.title,
-            city: { code: city.code, name: city.name, countryName: city.countryName },
-            routeCities,
-            link: change.url ? { url: change.url, kind: classifyLink(change.url), title: null, author: null } : null,
-            note: change.note,
-            message: question.slice(0, 4000),
-          };
-          try {
-            const result = await Promise.race([
-              findPlace({ lookup, places: ctx.places, repos }, input, {
-                // Only links the member wrote back up what the lookup reports.
-                messageUrls: urlsIn(question),
-                knownCities: new Set([city.code]),
-                signal: controller.signal,
-              }),
-              outOfTime,
-            ]);
-            if (result?.place) out.set(checked, result.place);
-          } catch (err) {
-            ctx.log.warn({ err }, "assistant place lookup failed");
-          }
-        }),
-      );
-    } finally {
-      clearTimeout(timer);
+    const jobs: { checked: CheckedProposal; input: LookupInput; cityCode: string }[] = [];
+    for (const { checked } of ideas) {
+      const change = checked.change;
+      if (change.kind !== "add_activity") continue;
+      const city = await repos.cities.get(change.cityCode);
+      if (!city) continue;
+      jobs.push({
+        checked,
+        cityCode: city.code,
+        input: {
+          kind: "activity",
+          title: change.title,
+          city: { code: city.code, name: city.name, countryName: city.countryName },
+          routeCities,
+          link: change.url ? { url: change.url, kind: classifyLink(change.url), title: null, author: null } : null,
+          note: change.note,
+          message: question.slice(0, 4000),
+        },
+      });
     }
+    const results = await findPlacesWithin(
+      deadline,
+      { model, places: ctx.places, repos },
+      // Only links the member wrote back up what the lookup reports.
+      jobs.map(({ input, cityCode }) => ({ input, messageUrls: urlsIn(question), knownCities: new Set([cityCode]) })),
+      (err) => ctx.log.warn({ err }, "assistant place lookup failed"),
+    );
+    jobs.forEach(({ checked }, i) => {
+      const place = results[i]?.place;
+      if (place) out.set(checked, place);
+    });
     return out;
   }
 
@@ -177,9 +176,9 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
     const needsLibrary = inputs.some((p) => NEEDS_LIBRARY.has(p.kind));
     const needsHotels = inputs.some((p) => p.kind === "choose_stay");
     const [view, activities, hotels] = await Promise.all([
-      pc.call<RouteView>(`/routes/${enc(routeId)}`),
-      needsLibrary ? pc.call<LibraryActivity[]>(`/trips/${enc(pc.tripId)}/activities`) : Promise.resolve([] as LibraryActivity[]),
-      needsHotels ? pc.call<Hotel[]>(`/trips/${enc(pc.tripId)}/hotels`) : Promise.resolve([] as Hotel[]),
+      pc.read<RouteView>(`/routes/${enc(routeId)}`),
+      needsLibrary ? pc.read<LibraryActivity[]>(`/trips/${enc(pc.tripId)}/activities`) : Promise.resolve([] as LibraryActivity[]),
+      needsHotels ? pc.read<Hotel[]>(`/trips/${enc(pc.tripId)}/hotels`) : Promise.resolve([] as Hotel[]),
     ]);
     const codes = new Set<string>();
     for (const p of inputs) {

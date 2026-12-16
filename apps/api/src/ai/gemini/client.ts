@@ -1,8 +1,8 @@
-import { ApiError, GoogleGenAI, type Content, type GenerateContentConfig, type Part, type Tool } from "@google/genai";
+import { ApiError, GoogleGenAI, type GenerateContentConfig, type Part, type Tool } from "@google/genai";
 import type { Config } from "../../config";
 
 /**
- * Gemini, the model behind every AI feature: trip setup, the trip assistant, and the inbox reader and link lookup.
+ * Gemini, the model behind every AI feature: the trip assistant, trip setup, and the inbox reader and link lookup.
  *
  * On Google Cloud it runs on Vertex AI with the service account's Application Default Credentials (no key): set
  * VERTEX_PROJECT_ID (or GOOGLE_CLOUD_PROJECT) and give the service account the Vertex AI User role. For local
@@ -98,24 +98,27 @@ export const SEARCH_GROUNDING: Downgrade = {
   strip: (c) => ({ ...c, tools: toolList(c).filter((t) => !t.googleSearch) }),
 };
 
+/** URL context (not every model or location offers it): without it the model reads only what it was given. */
+export const PAGES_GROUNDING: Downgrade = {
+  name: "URL context",
+  grounding: true,
+  applies: (c) => toolList(c).some((t) => t.urlContext),
+  strip: (c) => ({ ...c, tools: toolList(c).filter((t) => !t.urlContext) }),
+};
+
 export interface Downgrades {
-  /** The config with every feature already known to fail taken out. */
-  prepare(config: GenerateContentConfig): GenerateContentConfig;
-  /** Sends with `send`, dropping optional features one at a time while the request is turned down. */
-  send<T>(config: GenerateContentConfig, send: (config: GenerateContentConfig) => Promise<T>): Promise<T>;
-  /** Features turned off so far, for logs and tests. */
-  off(): string[];
+  /**
+   * Sends with `send`, first taking out every feature already known to fail, then dropping optional features one at
+   * a time while the request is turned down. `onDrop` hears about the features this call turned off.
+   */
+  send<T>(config: GenerateContentConfig, send: (config: GenerateContentConfig) => Promise<T>, onDrop?: (feature: string, error: unknown) => void): Promise<T>;
 }
 
-export function createDowngrades(options: Downgrade[], onDrop?: (feature: string, error: unknown) => void): Downgrades {
+export function createDowngrades(options: Downgrade[]): Downgrades {
   const off = new Set<string>();
-  const prepare = (config: GenerateContentConfig) =>
-    options.reduce((c, d) => (off.has(d.name) && d.applies(c) ? d.strip(c) : c), config);
   return {
-    prepare,
-    off: () => [...off],
-    async send(config, send) {
-      let current = prepare(config);
+    async send(config, send, onDrop) {
+      let current = options.reduce((c, d) => (off.has(d.name) && d.applies(c) ? d.strip(c) : c), config);
       for (;;) {
         try {
           return await send(current);
@@ -141,22 +144,6 @@ export const textOf = (parts: readonly Part[] | undefined) =>
     .map((p) => p.text)
     .join("");
 
-/** JSON from a text answer, allowing a ```json fence around it. Throws when it isn't JSON. */
-export function parseJsonText(text: string): unknown {
-  const trimmed = text.trim();
-  const fenced = /^```(?:json)?\s*([\s\S]*?)\s*```$/i.exec(trimmed);
-  const body = fenced ? fenced[1]! : trimmed;
-  try {
-    return JSON.parse(body);
-  } catch {
-    // An answer with a sentence around the JSON: take the outermost object.
-    const start = body.indexOf("{");
-    const end = body.lastIndexOf("}");
-    if (start >= 0 && end > start) return JSON.parse(body.slice(start, end + 1));
-    throw new SyntaxError("Not JSON");
-  }
-}
-
 /**
  * Parts streamed in many chunks, joined into the model's turn. Adjacent plain text is merged; a part that carries a
  * thought signature, a function call or anything else stays as it came, because Gemini needs those back unchanged
@@ -172,9 +159,6 @@ export function joinParts(parts: readonly Part[]): Part[] {
   }
   return out;
 }
-
-/** The model's turn as Gemini wants it back in history. */
-export const modelTurn = (parts: Part[]): Content => ({ role: "model", parts });
 
 /** Why a finished response can't be used, or null when it can. */
 export function blocked(finishReason: string | undefined): "refused" | "cut_off" | "malformed" | null {

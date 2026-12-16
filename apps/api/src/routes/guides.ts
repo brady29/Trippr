@@ -56,7 +56,7 @@ export function guideRoutes(app: FastifyInstance, ctx: AppContext, options: Guid
 
   /** The current route's dates, cities in order and the trip day each planned idea is on. */
   async function tripFacts(tripId: string) {
-    const routeId = await repos.calendar.currentRouteId(tripId);
+    const routeId = await repos.trips.currentRouteId(tripId);
     const stored = routeId ? await repos.routes.load(routeId) : null;
     if (!routeId || !stored || !stored.stops.length) return null;
     const view = buildRouteView(stored, "owner");

@@ -16,6 +16,17 @@ export default tseslint.config(
     },
   },
   {
+    // Every AI feature asks the Model (apps/api/src/ai); only its Gemini adapter talks to the SDK.
+    files: ["apps/api/src/**/*.ts"],
+    ignores: ["apps/api/src/ai/gemini/**"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        { paths: [{ name: "@google/genai", message: "Only src/ai/gemini/ talks to Gemini: ask the Model (src/ai) instead." }] },
+      ],
+    },
+  },
+  {
     files: ["apps/api/test/**/*.ts"],
     rules: { "@typescript-eslint/no-explicit-any": "off" },
   },

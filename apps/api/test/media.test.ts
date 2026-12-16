@@ -183,7 +183,7 @@ describe("GET /trips/:id/media", () => {
   let ids: string[] = [];
 
   beforeAll(async () => {
-    h = await startHarness({ env: { MEDIA: "on" }, mediaFetch: wiki.fetchImpl });
+    h = await startHarness({ fetches: { media: wiki.fetchImpl } });
     const owner = await signIn(h.app, "Media Owner");
     api = owner.api;
     await api.post(`/invites/${h.ownerInvite}/accept`);

@@ -28,8 +28,10 @@ import { searchRepository } from "./search";
 import { setupRepository } from "./setup";
 import { sharesRepository } from "./shares";
 import { stayRepository } from "./stay";
+import { instagramRepository } from "./instagram";
 import { telegramRepository } from "./telegram";
 import { todosRepository } from "./todos";
+import { travelRepository } from "./travel";
 import { tripsRepository } from "./trips";
 import { accessRepository, usersRepository } from "./users";
 import { watchesRepository } from "./watches";
@@ -68,6 +70,7 @@ export function createRepositories(db: GraphClient) {
     stay: stayRepository(db),
     setup: setupRepository(db),
     telegram: telegramRepository(db),
+    instagram: instagramRepository(db),
     todos: todosRepository(db),
     watches: watchesRepository(db),
     changeSets: changeSetsRepository(db),
@@ -78,6 +81,7 @@ export function createRepositories(db: GraphClient) {
     guests: guestsRepository(db),
     chat: chatRepository(db),
     bookingRecords: bookingRecordsRepository(db),
+    travel: travelRepository(db),
   };
 }
 

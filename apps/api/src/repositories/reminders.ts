@@ -1,3 +1,4 @@
+import { PLACEHOLDER_NAME } from "@gadaboo/contracts";
 import type { GraphClient } from "../db/graph";
 import { cypher } from "./queries";
 
@@ -44,7 +45,7 @@ export function remindersRepository(db: GraphClient) {
         telegram: row.telegram !== false,
         members: (row.members ?? [])
           .filter((m) => m && m.id)
-          .map((m) => ({ id: String(m.id), name: String(m.name ?? "Traveller"), email: m.email ? String(m.email) : null, digestEmail: m.digestEmail === true })),
+          .map((m) => ({ id: String(m.id), name: String(m.name ?? PLACEHOLDER_NAME), email: m.email ? String(m.email) : null, digestEmail: m.digestEmail === true })),
       };
     },
     async setTelegram(tripId: string, on: boolean): Promise<void> {

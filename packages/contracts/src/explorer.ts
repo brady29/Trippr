@@ -336,6 +336,10 @@ export const travelOptionsQuery = z.object({
   to: cityCode,
   travellers: z.coerce.number().int().min(1).max(20).default(1),
   priority: z.enum(["balanced", "fastest", "cheapest"]).default("balanced"),
+  /** The Cabin level for flights: 1 economy to 4 first. */
+  cabin: z.coerce.number().int().min(1).max(4).default(1),
+  /** The day of travel: with it, a recent Live fare for a departure near that day is used. */
+  date: isoDate.optional(),
 });
 export type TravelOptionsQuery = z.input<typeof travelOptionsQuery>;
 
@@ -359,7 +363,7 @@ export interface TravelOptionsResult {
   distanceKm: number;
   priority: "balanced" | "fastest" | "cheapest";
   travellers: number;
-  options: import("@gadaboo/rules").TravelOption[];
+  options: import("@gadaboo/rules").LegOption[];
 }
 
 // --- bookings -------------------------------------------------------------

@@ -1,11 +1,11 @@
 "use client";
 
 import { LEG_MODES, LEG_STATUSES, type Hub, type HubKind, type Leg, type LegMode, type LegStatus, type StopView, type TravelOptionsResult } from "@gadaboo/contracts";
-import type { TravelMode } from "@gadaboo/rules";
+import { TRAVEL_LABEL } from "@gadaboo/rules";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useId, useState, type ComponentProps, type ReactNode } from "react";
 import { api } from "@/lib/api";
-import { hubCode, hubKindFor, likelyHub } from "@/lib/hubs";
+import { hubCode, hubKindFor, likelyHub, OPTION_LEG, returnHomeLegBody } from "@/lib/hubs";
 import {
   defaultOffset,
   deviceZone,
@@ -380,6 +380,7 @@ function LegList({
   openNew,
   onAdd,
   extra,
+  estimateCad,
 }: {
   routeId: string;
   legs: Leg[];
@@ -400,6 +401,8 @@ function LegList({
   onAdd: (body: Parameters<ComponentProps<typeof LegForm>["onSave"]>[0], done: () => void) => void;
   /** Extra quick actions under "Add a ticket"; given a way to open the new-ticket form. */
   extra?: (openForm: () => void) => ReactNode;
+  /** The modelled per-person cost of the whole journey, shown as "about $X" on a lone ticket with no price. */
+  estimateCad?: number | null;
 }) {
   const write = useRouteWrite(routeId);
   const confirm = useConfirm();
@@ -466,6 +469,10 @@ function LegList({
               {leg.priceCad != null ? (
                 <span className="font-mono" title={leg.priceSource ? `Estimated from recent searches (${leg.priceAsOf ?? "recent"})` : undefined}>
                   {leg.priceSource ? "~" : ""}${leg.priceCad}
+                </span>
+              ) : estimateCad != null && legs.length === 1 ? (
+                <span className="font-mono text-ink-faint" title="My estimate per person, not a fare. Add the price when you book." data-testid="leg-estimate">
+                  about ${Math.round(estimateCad)}
                 </span>
               ) : null}
               <span className={`rounded-full px-1.5 py-px text-[10px] font-semibold uppercase tracking-wide ${STATUS_STYLE[leg.status]}`}>{STATUS_LABEL[leg.status]}</span>
@@ -573,20 +580,11 @@ export function StopLegs({
   );
 }
 
-/** How a "best way" option becomes a ticket: the leg mode and the station kinds that suit it, best first. */
-const OPTION_LEG: Record<TravelMode, { mode: LegMode; stations: string[] }> = {
-  flight: { mode: "flight", stations: [] },
-  hsr: { mode: "hsr", stations: ["hsr", "rail"] },
-  train: { mode: "train", stations: ["rail", "hsr"] },
-  bus: { mode: "road", stations: [] },
-  car: { mode: "road", stations: [] },
-  boat: { mode: "boat", stations: ["ferry"] },
-};
-
 /**
  * "+ Return home": one click adds the recommended way from the last stop back
  * home (flight, train, whatever ranks best) as an idea ticket, between the
- * main airports or stations. If no hubs fit, it opens the form instead.
+ * main airports or stations, with no price: the Estimate models it until
+ * someone enters or books one. If no hubs fit, it opens the form instead.
  */
 function ReturnHomeButton({
   routeId,
@@ -628,11 +626,8 @@ function ReturnHomeButton({
         const [from, to] = await Promise.all([hubFor(lastCityCode, mode, stations), hubFor(homeCityCode, mode, stations)]);
         if (!from || !to || from.id === to.id) continue;
         write.mutate(
-          {
-            kind: "addHomeLeg",
-            body: { mode, from: { kind: from.kind, id: from.id }, to: { kind: to.kind, id: to.id }, priceCad: option.costPerPersonCad, durationMin: option.minutes, status: "idea" },
-          },
-          { onSuccess: () => toast(`Added ${option.label.toLowerCase()} home: ${hubCode(from)} → ${hubCode(to)}`, "ok") },
+          { kind: "addHomeLeg", body: returnHomeLegBody(option, from, to) },
+          { onSuccess: () => toast(`Added ${TRAVEL_LABEL[option.mode].toLowerCase()} home: ${hubCode(from)} → ${hubCode(to)}`, "ok") },
         );
         return;
       }
@@ -669,6 +664,7 @@ export function HomeLegs({
   canEdit,
   pricesOn = false,
   openNew,
+  estimateCad,
 }: {
   routeId: string;
   legs: Leg[];
@@ -681,6 +677,8 @@ export function HomeLegs({
   canEdit: boolean;
   pricesOn?: boolean;
   openNew?: number;
+  /** The Estimate's modelled per-person cost of getting home, when it isn't known money. */
+  estimateCad?: number | null;
 }) {
   const write = useRouteWrite(routeId);
   const canReturn = Boolean(lastCityCode && homeCityCode && lastCityCode !== homeCityCode && legs.length === 0);
@@ -701,6 +699,7 @@ export function HomeLegs({
       emptyText="No ticket home yet. Once you book it, I'll keep the home date fixed when you change the plan."
       testId="home-legs"
       openNew={openNew}
+      estimateCad={estimateCad}
       onAdd={(body, done) => write.mutate({ kind: "addHomeLeg", body }, { onSuccess: done })}
       extra={
         canReturn

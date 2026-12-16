@@ -112,3 +112,7 @@ CREATE INDEX message_created IF NOT EXISTS FOR (n:Message) ON (n.createdAt);
 // Bookings through the booking provider (spec feature 3, step 2): (:User)-[:BOOKED]->(:Booking)-[:FOR]->(:Trip).
 CREATE CONSTRAINT booking_id IF NOT EXISTS FOR (n:Booking) REQUIRE n.id IS UNIQUE;
 CREATE INDEX booking_trip IF NOT EXISTS FOR (n:Booking) ON (n.tripId);
+
+// Instagram bot: (:InstagramUser)-[:FEEDS]->(:Trip), -[:LINKED_BY]->(:User); message ids seen, kept for two days.
+CREATE CONSTRAINT instagram_user_igsid IF NOT EXISTS FOR (n:InstagramUser) REQUIRE n.igsid IS UNIQUE;
+CREATE CONSTRAINT instagram_message_mid IF NOT EXISTS FOR (n:InstagramMessage) REQUIRE n.mid IS UNIQUE;

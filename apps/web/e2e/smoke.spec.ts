@@ -58,7 +58,9 @@ test("duplicate a route", async ({ page }) => {
   const main = page.getByTestId("route-card").filter({ has: page.getByRole("link", { name: "Main", exact: true }) });
   await main.getByRole("button", { name: "More actions for Main" }).click();
   await main.getByRole("menuitem", { name: "Duplicate" }).click();
-  await expect(page.getByRole("link", { name: "Main copy" })).toBeVisible();
+  // Opens the copy straight away.
+  await expect(page).toHaveURL(/\/trips\/asia-2027\/routes\/(?!route-main\b)[^/?#]+/);
+  await expect(page.getByRole("heading", { level: 1, name: "Main copy" })).toBeVisible();
 });
 
 test("compare two routes", async ({ page }) => {

@@ -1,6 +1,7 @@
 import type { RouteView } from "@gadaboo/contracts";
 import { describe, expect, it } from "vitest";
-import { askFirstReason, changeToolDefinition, checkProposal, parseChangeInput, pastTense, type ProposalFacts } from "../src/services/assistant/proposals";
+import { z } from "zod/v4";
+import { askFirstReason, changePlanInput, CHANGE_TOOL_NAME, checkProposal, parseChangeInput, pastTense, type ProposalFacts } from "../src/services/assistant/proposals";
 import { bookedLosses, httpFor, inverseOf, opsFor, StaleChange, type Op } from "../src/services/changesets/ops";
 import { changeSummary, homeShift, undoVersion } from "../src/services/changesets/service";
 import type { StoredChangeSet } from "../src/repositories/changesets";
@@ -121,10 +122,10 @@ const ask = (changes: unknown[], view = makeView(), question = "Please change it
 
 describe("change_plan input", () => {
   it("is described to the model with every kind and a limit of 10", () => {
-    const tool = changeToolDefinition();
-    expect(tool.name).toBe("change_plan");
+    expect(CHANGE_TOOL_NAME).toBe("change_plan");
+    const schema = z.toJSONSchema(changePlanInput);
     for (const kind of ["remove_stop", "reorder_stops", "move_nights", "set_arrive_mode", "unplan_activity", "schedule_activity", "patch_leg", "remove_leg", "choose_stay", "add_note"]) {
-      expect(JSON.stringify(tool.parametersJsonSchema)).toContain(kind);
+      expect(JSON.stringify(schema)).toContain(kind);
     }
     const parsed = parseChangeInput({ changes: Array.from({ length: 12 }, () => ({ kind: "add_note", stopId: "stop-tyo", note: "x" })) });
     expect("error" in parsed ? 0 : parsed.items.length).toBe(10);

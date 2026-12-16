@@ -407,9 +407,11 @@ describe("flight prices: snapshots, history, signal and notices", () => {
     expect((await client(h.app).get(`/trips/${TRIP}/flight-prices`)).status).toBe(401);
     expect((await owner.api.get(`/legs/nope/flight-prices`)).status).toBe(404);
 
+    // The public demo reads its own made-up trip's prices, never the group's.
     const demo = client(h.app, (await client(h.app).post("/auth/demo")).body.token);
-    expect((await demo.get(`/legs/${leg}/flight-prices`)).status).toBe(200);
-    expect((await demo.get(`/trips/${TRIP}/flight-prices`)).status).toBe(200);
+    expect((await demo.get(`/legs/${leg}/flight-prices`)).status).toBe(404);
+    expect((await demo.get(`/trips/${TRIP}/flight-prices`)).status).toBe(404);
+    expect((await demo.get(`/trips/demo-trip/flight-prices`)).status).toBe(200);
   });
 
   it("says 'not a flight' for a train leg", async () => {

@@ -44,10 +44,15 @@ export function authRoutes(app: FastifyInstance, ctx: AppContext, options: { tur
     return { token: await auth.issue({ id, name: user.name, email: user.email }), user };
   });
 
-  /** A read-only viewer account on the seeded trip, for the live demo. */
+  /**
+   * A read-only viewer account on the made-up sample trip, for the live demo. Anyone on the internet can use it,
+   * so it refuses any trip that isn't the seeded sample (a real group's trip never is) and keeps the account off
+   * every other trip.
+   */
   app.post("/auth/demo", async (): Promise<AuthToken> => {
     const tripId = config.DEMO_TRIP_ID;
-    if (!tripId || !(await repos.trips.get(tripId))) throw notFound("Demo");
+    await repos.trips.scopeDemoAccount(tripId ?? "");
+    if (!tripId || !(await repos.trips.isSample(tripId))) throw notFound("Demo");
     const id = DEMO_USER_ID;
     const user = await repos.users.upsert({ id, name: "Demo viewer" });
     const existing = await repos.access.tripRole(tripId, id);

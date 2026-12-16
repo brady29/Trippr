@@ -2,7 +2,9 @@ import { ALLERGY_WARNING } from "@gadaboo/rules";
 import { describe, expect, it } from "vitest";
 import { languageName } from "../src/routes/camera";
 import { checkIdentification, checkTranslation, MAX_ITEMS } from "../src/services/camera/check";
-import { rawTranslationSchema } from "../src/services/camera/model";
+import { createModel } from "../src/ai";
+import { createScriptedAdapter } from "../src/ai/scripted";
+import { CameraModelError, createModelCameraModel, rawTranslationSchema } from "../src/services/camera/model";
 
 describe("checkTranslation", () => {
   const food = { diet: ["no pork"], allergies: ["peanut"] };
@@ -62,5 +64,39 @@ describe("languageName", () => {
     expect(languageName("fr-CA")).toBe("Canadian French");
     expect(languageName("ja")).toBe("Japanese");
     expect(languageName(undefined)).toBe("English");
+  });
+});
+
+describe("the camera on the Model", () => {
+  const image = { mimeType: "image/jpeg", base64: "AAAA" };
+
+  it("identifies with web search and takes links and titles from the search, not the model", async () => {
+    const adapter = createScriptedAdapter();
+    adapter.script("camera", [
+      {
+        answer: { name: "Wuhou Shrine", summary: "A temple.", kind: "place", sourceUrl: "https://en.wikipedia.org/wiki/Wuhou_Shrine" },
+        sources: [{ url: "https://en.wikipedia.org/wiki/Wuhou_Shrine", title: "Wuhou Shrine - Wikipedia", site: "https://en.wikipedia.org/" }],
+      },
+    ]);
+    const result = await createModelCameraModel(createModel(adapter)).identify({ image, place: "Chengdu, China" });
+    expect(result.name).toBe("Wuhou Shrine");
+    expect(result.seenUrls).toEqual(["https://en.wikipedia.org/wiki/Wuhou_Shrine", "https://en.wikipedia.org/"]);
+    expect(result.titles?.["https://en.wikipedia.org/wiki/Wuhou_Shrine"]).toBe("Wuhou Shrine - Wikipedia");
+    const [request] = adapter.requests("camera");
+    expect(request!.ground).toEqual(["web"]);
+    const first = request!.transcript[0]!;
+    expect(first.role === "member" && first.parts[0]).toEqual({ mediaType: "image/jpeg", data: "AAAA" });
+  });
+
+  it("reads a translation leniently, and a refusal is the photo's fault", async () => {
+    const adapter = createScriptedAdapter();
+    adapter.script("camera", [{ answer: { language: "Chinese", items: [{ original: "宫保鸡丁", translated: "Kung pao chicken", kind: "menu" }] } }]);
+    const model = createModelCameraModel(createModel(adapter));
+    const translation = await model.translate({ image, to: "English", food: null });
+    expect(translation.items[0]).toMatchObject({ kind: "text", contains: [], mayContain: [] });
+    adapter.script("camera", [{ text: "", finish: "refused" }]);
+    const refused = await model.translate({ image, to: "English", food: null }).catch((e: unknown) => e);
+    expect(refused).toBeInstanceOf(CameraModelError);
+    expect((refused as CameraModelError).refused).toBe(true);
   });
 });

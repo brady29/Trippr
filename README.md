@@ -4,13 +4,13 @@
 
 Gadaboo is a group trip planner built on a graph database, with a data platform behind it: a Python pipeline that merges five open datasets into a catalogue of places, enriches them with an LLM, makes them searchable by meaning, scores where to stay, and loads the result into the live graph without touching anything the group has done.
 
-- **Live app:** https://gadaboo.ca (choose "Look around the demo" for a read-only tour)
+- **Live app:** https://gadaboo.ca (choose "Look around a sample trip first" for a read-only tour)
 - **Live Data page:** https://gadaboo.ca/data (sources, licences, counts, freshness, quality checks)
 - **Case study:** [docs/case-study.md](docs/case-study.md): architecture, metrics, costs, and what went wrong
 
 ## What it looks like
 
-Screenshots of the read-only public demo (https://gadaboo.ca, choose "Look around the demo").
+Screenshots of the read-only public demo (https://gadaboo.ca, choose "Look around a sample trip first").
 
 | | |
 |---|---|
@@ -41,7 +41,7 @@ Version one plans the Asia 2027 graduation trip: 11 stops, 40 nights, 5 to 6 tra
 
 > **The modelling decision in one line:** activities belong to places, not plans. A route is an ordered list of stops; each stop points at a shared city; activities hang off the city. Add "Liziba station" to Chongqing once and every route through Chongqing can plan it.
 
-**Live demo:** https://gadaboo.ca. Choose "Look around the demo" for a read-only tour of the real trip.
+**Live demo:** https://gadaboo.ca. Choose "Look around a sample trip first" for a read-only tour of a made-up sample trip (`seed/demo-trip.json`): invented people and plans, never a real group's trip.
 
 ## What it does
 
@@ -82,6 +82,7 @@ Version one plans the Asia 2027 graduation trip: 11 stops, 40 nights, 5 to 6 tra
 | 35 | The trip on paper: every day of the current route with its tickets (references and seats for editors), hotels and plans in plain black on white, printed or saved as a PDF without the app around it | Itinerary (`/trips/:id/itinerary`, not in the menu) → Print, `/trips/:id/print` |
 | 36 | Plan a trip anywhere: about 10,700 more cities in 218 more countries (every city of 50,000 people or more, every capital, and towns with their own airport, from GeoNames) and 2,600 airports with scheduled flights (OurAirports), found by name, code or country without worrying about accents, and any smaller town looked up on OpenStreetMap from the same box; the first time a route goes to a city with hardly any ideas, its best-known sights (museums, temples, parks, landmarks) are looked up on Wikidata and land in Gadaboo Taste with their photos; expenses in any of 155 currencies ([world data](docs/world-data.md)) | Add stop, Swipe, Expenses |
 | 37 | A quick guide for new users, in the app and in [docs/user-guide.md](docs/user-guide.md); findings from the [mock user test](docs/user-test-2026-12-05.md) | Menu → Quick guide, `/guide` |
+| 38 | Instagram bot: each member links their Instagram once with a code, then sends Reels and posts to Gadaboo's Instagram account with Instagram's own Share button. The caption comes with each one, so the reader knows the place; receipt photos become expenses paid by the sender, and it replies with what it added. Off until the account's token is set ([setup](docs/instagram-bot.md)) | Inbox → Share from Instagram |
 
 Not built yet: splitting expenses by item on one receipt, and push notifications on the phone itself (reminders go to Telegram and email). The run that added rows 28 to 35 is written up in [docs/overnight-2026-11-28-report.md](docs/overnight-2026-11-28-report.md).
 
@@ -198,7 +199,7 @@ RETURN ... ORDER BY total LIMIT 1
 ## Trade-offs
 
 - **Why a graph.** The core questions are traversals: which activities can this route reach, what do two routes share, how do I get from Xi'an to Hong Kong by train. The schema is also a clean demonstration of the "shared node, route-specific edge" pattern.
-- **FalkorDB vs Neo4j.** Both speak Cypher, so one repository layer serves both. FalkorDB runs free in Docker and has built-in weighted shortest paths; AuraDB Free needs no maintenance but pauses after 72 idle hours. The differences are isolated in a few dialect files (`shortestPath` is only allowed in `WITH`/`RETURN` on FalkorDB; constraints use `GRAPH.CONSTRAINT`) and in the adapters (Neo4j integers). **The same API test suite (480 tests: integration against the database, and unit tests) runs against both in CI.**
+- **FalkorDB vs Neo4j.** Both speak Cypher, so one repository layer serves both. FalkorDB runs free in Docker and has built-in weighted shortest paths; AuraDB Free needs no maintenance but pauses after 72 idle hours. The differences are isolated in a few dialect files (`shortestPath` is only allowed in `WITH`/`RETURN` on FalkorDB; constraints use `GRAPH.CONSTRAINT`) and in the adapters (Neo4j integers). **The same API test suite (688 tests: integration against the database, and unit tests) runs against both in CI.**
 - **A FalkorDB bug caught by tests.** FalkorDB 4.4 assigned relationship properties to the wrong edges when `MERGE` ran inside `UNWIND` (modes and minutes were shuffled between edges). The integration suite has a regression test, and Compose and CI pin 4.22.1, which fixes it.
 - **Computed dates.** Dates come from `rules.ts`, not the database, so reordering is a single write and the rules are unit-tested in isolation. The browser runs the same module, so optimistic edits show the right dates instantly.
 - **Optimistic locking.** Every structural write sends the route's `version`; the Cypher only matches when it is unchanged and bumps it. A mismatch returns 409, and the client rolls back and refetches, so two friends editing at once never overwrite each other silently. Edits to one route are queued so each reads the version the last one returned.
@@ -238,8 +239,8 @@ To use Neo4j instead: `docker compose --profile neo4j up -d neo4j`, set `DB_DIAL
 
 | Area | Command | What it covers |
 |---|---|---|
-| Rules and web | `pnpm test` | 365 tests. The rules (235): dates across month ends, China entries split by Hong Kong, an event on the arrival day, a 31-day entry flagged, reorders, policy end date, splits and settling up, reminders, ordering by travel time. Contracts (31). The web app (99): its pure modules, the offline store and outbox, and components in jsdom (the expense form, the reminders card, Suggest a better order) |
-| API | `pnpm test:integration` | 480 tests, most against a throwaway graph seeded with the real trip: roles and invites, reorder and 409s, add/edit/remove stops, duplicate, shared library, votes and comments, compare, pathfinding, export, the graph explorer, bookings, the inbox (with a fake reader), expenses, reminders (with a fake Telegram and mailer), rate limits, live updates over Redis, backup and restore, search and recommendations. Set `DB_DIALECT=neo4j` to run them on Neo4j |
+| Rules and web | `pnpm test` | 584 tests. The rules (334): dates across month ends, China entries split by Hong Kong, an event on the arrival day, a 31-day entry flagged, reorders, policy end date, splits and settling up, reminders, ordering by travel time. Contracts (45). The web app (205): its pure modules, the offline store and outbox, and components in jsdom (the expense form, the reminders card, Suggest a better order, the sign-in gate) |
+| API | `pnpm test:integration` | 750 tests in 53 files, most against a throwaway graph seeded with the real trip: roles and invites, reorder and 409s, add/edit/remove stops, duplicate, shared library, votes and comments, compare, pathfinding, export, the graph explorer, bookings, the inbox (with a fake reader), expenses, reminders (with a fake Telegram and mailer), rate limits, live updates over Redis, backup and restore, search and recommendations. Set `DB_DIALECT=neo4j` to run them on Neo4j |
 | UI | `pnpm test:e2e` | Playwright (about 110 tests): add a stop, reorder, duplicate a route, compare, plan an activity from the library, the graph explorer, booking links, the inbox, expenses and settling up, reminders, offline (a saved trip opening with no network needs the production build, as in CI), a nights change under 100 ms on 11 and 20 stops, phone-width layout |
 
 CI runs all of these on every pull request, plus lint, typecheck and a Docker build of the API.
@@ -278,7 +279,7 @@ Each flight between two airports on a trip's current route gets a daily price sn
 3. **Fit the route.** `fitRoute` in `packages/rules` shares the nights to the home-by date and puts each must-do on its day, keeping the planner's order. Cities that don't fit are listed, not squeezed in.
 4. **Set it up.** Stops (with the best way between them), suggested neighbourhoods, ideas tagged "suggested", flight estimates there, between and home, and a budget check against the estimate. If the route is empty the plan goes on it; otherwise on a new route.
 
-The steps report progress while they run (`GET /trips/:id/setup`). If no model is configured, or the model fails or times out, the built-in rules plan instead: the cities named, plus the best-known cities of each country named, ordered from home. The result says which planner made it. To use Gemini on Vertex AI, enable the Vertex AI API in the project, give the API's service account `roles/aiplatform.user`, and set `VERTEX_PROJECT_ID` (and `VERTEX_REGION`, default `global`); see `.env.example`. The same setting turns on the inbox reader and the Gadaboo agent. The agent's Google Flights search reads fares only when `FLIGHT_SEARCH_BROWSER` points at a Chromium (the API image includes Chromium and sets it; build with `--build-arg WITH_CHROMIUM=0` to leave it out); otherwise it shares the Google Flights link.
+The steps report progress while they run (`GET /trips/:id/setup`); progress is kept on the trip, so any API instance can answer the poll. One run at a time: a second `POST` while one is going gets a 409, and a run that stops without finishing (its instance went away) reads as failed once the planner's time limit plus a minute has passed, and can be run again. If no model is configured, or the model fails or times out, the built-in rules plan instead: the cities named, plus the best-known cities of each country named, ordered from home. The result says which planner made it. To use Gemini on Vertex AI, enable the Vertex AI API in the project, give the API's service account `roles/aiplatform.user`, and set `VERTEX_PROJECT_ID` (and `VERTEX_REGION`, default `global`); see `.env.example`. The same setting turns on the inbox reader and the Gadaboo agent. The agent's Google Flights search reads fares only when `FLIGHT_SEARCH_BROWSER` points at a Chromium (the API image includes Chromium and sets it; build with `--build-arg WITH_CHROMIUM=0` to leave it out); otherwise it shares the Google Flights link.
 
 ## Deploying
 
@@ -300,7 +301,7 @@ Production runs in `us-central1`:
 Production settings:
 
 - **API secrets** (Secret Manager): `trippr-app-jwt-secret` (generated) and `trippr-falkordb-url` (`redis://<VM internal IP>:6379`); for email reminders, a Postmark server token (mapped into the reminders job as `POSTMARK_SERVER_TOKEN`).
-- **API settings** (repository variables): `AUTH_JWKS_URL` and `AUTH_ISSUER` from Clerk (public values), `DEMO_TRIP_ID=asia-2027`, and `WEB_ORIGIN` and `PUBLIC_WEB_URL` set to the Vercel URL. `AUTH_DEV_LOGIN` must stay off; the API refuses to start with it on in production. For the AI features (trip setup, the Gadaboo agent, the inbox), `VERTEX_PROJECT_ID` (optional `VERTEX_REGION`, `PLANNER_PROVIDER`, `PLANNER_MODEL`, `ASSISTANT_MODEL`, `INBOX_MODEL` to change models, and `PLANNER_THINKING` (default `low`) for how hard the planner thinks on each round), with the Vertex AI API enabled and `roles/aiplatform.user` for the API's service account. No AI key is stored anywhere. Without it the AI features are off and trip setup uses the built-in rules.
+- **API settings** (repository variables): `AUTH_JWKS_URL` and `AUTH_ISSUER` from Clerk (public values), `DEMO_TRIP_ID=demo-trip` (the made-up sample trip in `seed/demo-trip.json`; the demo refuses any other trip), and `WEB_ORIGIN` and `PUBLIC_WEB_URL` set to the Vercel URL. `AUTH_DEV_LOGIN` must stay off; the API refuses to start with it on in production. For the AI features (trip setup, the Gadaboo agent, the inbox), `VERTEX_PROJECT_ID` (optional `VERTEX_REGION`, `PLANNER_PROVIDER`, `PLANNER_MODEL`, `ASSISTANT_MODEL`, `INBOX_MODEL` to change models, and `PLANNER_THINKING` (default `low`) for how hard the planner thinks on each round), with the Vertex AI API enabled and `roles/aiplatform.user` for the API's service account. No AI key is stored anywhere. Without it the AI features are off and trip setup uses the built-in rules.
 - **Web** (Vercel environment variables): `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`. `CLERK_SECRET_KEY` is optional; without it Clerk runs client-side only and the Next.js middleware stays off.
 
 ## Decisions on the open questions

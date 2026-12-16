@@ -1,4 +1,3 @@
-import type { Content } from "@google/genai";
 import type {
   AssistantCitation,
   AssistantRefLabel,
@@ -15,6 +14,7 @@ import type {
   TripDetail,
 } from "@gadaboo/contracts";
 import { distanceKm, type Itinerary } from "@gadaboo/rules";
+import type { HistoryTurn } from "../../ai";
 
 /**
  * Pure helpers for the trip assistant: the cached trip snapshot, compact tool
@@ -518,13 +518,13 @@ export function withSuggestions(turn: AssistantTurn): string {
  * not replayed: they stay in the request they were made in, which keeps the
  * history small and free of thought signatures tied to another request.
  */
-export function historyMessages(turns: AssistantTurn[], max = HISTORY_TURNS): Content[] {
+export function historyMessages(turns: AssistantTurn[], max = HISTORY_TURNS): HistoryTurn[] {
   const usable = turns.filter((t) => t.text.trim().length > 0);
   let recent = usable.slice(-max);
   while (recent.length && recent[0]!.role !== "user") recent = recent.slice(1);
-  const out: { role: "user" | "model"; text: string }[] = [];
+  const out: HistoryTurn[] = [];
   for (const t of recent) {
-    const role = t.role === "user" ? "user" : "model";
+    const role = t.role === "user" ? "member" : "model";
     const last = out.at(-1);
     const text = withSuggestions(t);
     // Keep roles alternating: merge two in a row (an answer that failed leaves a lone question).
@@ -532,8 +532,8 @@ export function historyMessages(turns: AssistantTurn[], max = HISTORY_TURNS): Co
     else out.push({ role, text });
   }
   // The new question follows, so the history must end with an answer.
-  if (out.at(-1)?.role === "user") out.pop();
-  return out.map(({ role, text }) => ({ role, parts: [{ text }] }));
+  if (out.at(-1)?.role === "member") out.pop();
+  return out;
 }
 
 /** Most places a semantic search hands the model: it reads each one, so fewer and better than a list. */

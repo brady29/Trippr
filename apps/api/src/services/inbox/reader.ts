@@ -1,6 +1,5 @@
-import { ThinkingLevel, type Part } from "@google/genai";
 import { z } from "zod/v4";
-import { RESPONSE_SCHEMA, THINKING_LEVEL, blocked, createDowngrades, parseJsonText, textOf, type Gemini } from "../gemini/client";
+import { ModelError, type Attachment, type Model } from "../../ai";
 import type { LinkPreview } from "./links";
 
 /** What a reader finds in one message: zero or more things worth adding to the trip. */
@@ -93,6 +92,10 @@ export interface ReaderMessage {
   images?: { name: string; mediaType: "image/jpeg" | "image/png" | "image/webp" | "image/gif" | "image/heic"; base64: string }[];
 }
 
+/**
+ * Reads one message into things to add. Two adapters: the Model reader (named "gemini", as the inbox shows it) and
+ * the basic reader, which knows links only.
+ */
 export interface InboxReader {
   name: "gemini" | "basic";
   read(message: ReaderMessage, ctx: ReaderContext): Promise<Extracted>;
@@ -156,51 +159,40 @@ Subject: ${m.subject ?? "(none)"}
 ${m.text.slice(0, MAX_BODY_CHARS)}${links ? `\n\nLinks found in the message:\n${links}` : ""}`;
 }
 
-/** The answer's shape for Gemini's structured output (the zod check afterwards is the real check). */
-const EXTRACTED_JSON_SCHEMA = (() => {
-  const { $schema: _ignored, ...schema } = z.toJSONSchema(extractedSchema) as Record<string, unknown>;
-  return schema;
-})();
+/** What a member sees when the reader fails, by why the model failed. */
+function readerFailure(error: unknown): string {
+  const reason = error instanceof ModelError ? error.reason : null;
+  if (reason === "refused") return "Gemini declined to read this message.";
+  if (reason === "cut_off") return "The message was too long to read in one go.";
+  if (reason === "unreadable" || reason === "empty" || reason === "malformed") return "Gemini's answer couldn't be read.";
+  return "Gemini couldn't be reached. Try again in a while.";
+}
 
-export function createGeminiReader(gemini: Gemini, options: { model: string }): InboxReader {
-  const downgrades = createDowngrades([RESPONSE_SCHEMA, THINKING_LEVEL]);
+/** The reader that asks the Model: tickets, hotels, receipts and ideas, from the text, PDFs and photos. */
+export function createModelReader(model: Model): InboxReader {
   return {
     name: "gemini",
     async read(message, ctx) {
       const cityList = ctx.cities.map((c) => `${c.code} ${c.name} (${c.countryName})`).join("\n");
-      const parts: Part[] = [
-        ...message.pdfs.flatMap((pdf): Part[] => [{ text: `Attached PDF: ${pdf.name}` }, { inlineData: { mimeType: "application/pdf", data: pdf.base64 } }]),
-        ...(message.images ?? []).map((img): Part => ({ inlineData: { mimeType: img.mediaType, data: img.base64 } })),
-        { text: `${contextBlock(ctx)}\n\nMessage:\n${messageBlock(message)}` },
+      const input: (string | Attachment)[] = [
+        ...message.pdfs.flatMap((pdf): (string | Attachment)[] => [`Attached PDF: ${pdf.name}`, { mediaType: "application/pdf", data: pdf.base64, name: pdf.name }]),
+        ...(message.images ?? []).map((img): Attachment => ({ mediaType: img.mediaType, data: img.base64, name: img.name })),
+        `${contextBlock(ctx)}\n\nMessage:\n${messageBlock(message)}`,
       ];
-      let response;
       try {
-        response = await downgrades.send(
-          {
-            systemInstruction: `${SYSTEM}\n\nAnswer with JSON only.\n\nCity list (code, name, country):\n${cityList}`,
-            responseMimeType: "application/json",
-            responseJsonSchema: EXTRACTED_JSON_SCHEMA,
-            // Reading a confirmation is mostly copying: a short think is enough.
-            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-            maxOutputTokens: 16000,
-          },
-          (config) => gemini.client.models.generateContent({ model: options.model, contents: [{ role: "user", parts }], config }),
-        );
+        const answer = await model.answer({
+          purpose: "inbox",
+          instructions: [SYSTEM, "Answer with JSON only.", `City list (code, name, country):\n${cityList}`],
+          input,
+          output: extractedSchema,
+          // Reading a confirmation is mostly copying: a short think is enough.
+          effort: "low",
+          limits: { outputTokens: 16000 },
+        });
+        return answer.value;
       } catch (error) {
-        throw new ReaderError("Gemini couldn't be reached. Try again in a while.", { cause: error });
+        throw new ReaderError(readerFailure(error), { cause: error });
       }
-      const candidate = response.candidates?.[0];
-      if (response.promptFeedback?.blockReason || blocked(candidate?.finishReason) === "refused") throw new ReaderError("Gemini declined to read this message.");
-      if (blocked(candidate?.finishReason) === "cut_off") throw new ReaderError("The message was too long to read in one go.");
-      let json: unknown;
-      try {
-        json = parseJsonText(textOf(candidate?.content?.parts));
-      } catch {
-        throw new ReaderError("Gemini's answer couldn't be read.");
-      }
-      const parsed = extractedSchema.safeParse(json);
-      if (!parsed.success) throw new ReaderError("Gemini's answer couldn't be read.");
-      return parsed.data;
     },
   };
 }

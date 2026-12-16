@@ -21,6 +21,24 @@ export interface StoredSetup {
   /** JSON: TripSetupResult. */
   result: string | null;
   error: string | null;
+  /** The current (or last) run's id: only that run may write progress or its end. */
+  run?: string | null;
+  /** ISO time after which a run still marked running is taken to have stopped. */
+  deadline?: string | null;
+  /** JSON: SetupStep[], the run's progress. */
+  steps?: string | null;
+}
+
+export interface SetupClaim {
+  runId: string;
+  /** ISO time. */
+  deadline: string;
+  /** JSON: the fresh steps. */
+  steps: string;
+  /** JSON: new answers to plan from (saved with the claim); null keeps the saved ones. */
+  answers?: string | null;
+  /** ISO time; defaults to now. */
+  now?: string;
 }
 
 /** Trip setup's answers, state and last result, kept on the Trip node. */
@@ -49,21 +67,46 @@ export function setupRepository(db: GraphClient) {
       return row ?? null;
     },
 
-    /** Marks a run as started; false when another run is already going (and isn't older than `staleMs`). */
-    async claim(tripId: string, staleMs = 10 * 60_000): Promise<boolean> {
-      const rows = await db.query(q("setup/claim"), { tripId, now: nowIso(), staleBefore: new Date(Date.now() - staleMs).toISOString() });
+    /**
+     * Starts a run: true when it got the trip, false when another run is going (says running and its deadline
+     * hasn't passed). Saves the new answers, run id, deadline and fresh steps in the same statement.
+     */
+    async claim(tripId: string, input: SetupClaim): Promise<boolean> {
+      const rows = await db.query(q("setup/claim"), {
+        tripId,
+        runId: input.runId,
+        deadline: input.deadline,
+        steps: input.steps,
+        answers: input.answers ?? null,
+        now: input.now ?? nowIso(),
+      });
       return rows.length > 0;
     },
 
-    async save(tripId: string, input: { state: "ready" | "running" | "done" | "failed"; result?: string | null; error?: string | null; answers?: string | null }) {
-      await db.query(q("setup/save"), {
+    /** Whether the run is still the trip's current one (no newer run took it over). */
+    async owns(tripId: string, runId: string): Promise<boolean> {
+      const rows = await db.query(q("setup/owns"), { tripId, runId }, read);
+      return rows.length > 0;
+    },
+
+    /** A run's progress steps (JSON); false when the run is no longer the trip's current one. */
+    async progress(tripId: string, runId: string, steps: string): Promise<boolean> {
+      const rows = await db.query(q("setup/progress"), { tripId, runId, steps });
+      return rows.length > 0;
+    },
+
+    /** How a run ended; false (and nothing written) when the run is no longer the trip's current one. */
+    async finish(tripId: string, runId: string, input: { state: "done" | "failed"; steps: string; result?: string | null; error?: string | null }): Promise<boolean> {
+      const rows = await db.query(q("setup/finish"), {
         tripId,
+        runId,
         state: input.state,
+        steps: input.steps,
         result: input.result ?? null,
         error: input.error ?? null,
-        answers: input.answers ?? null,
         now: nowIso(),
       });
+      return rows.length > 0;
     },
   };
 }

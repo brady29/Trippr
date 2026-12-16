@@ -18,13 +18,10 @@ import { z } from "zod";
 import type { AppContext } from "../app";
 import { AppError, badRequest, forbidden, notFound } from "../errors";
 import { newId } from "../ids";
-import { createAssistant } from "../services/assistant/service";
-import type { AssistantModel } from "../services/assistant/model";
 import { createChatAgent } from "../services/chat/agent";
 import { groupTaste as defaultGroupTaste, type GroupTaste } from "../services/chat/group-taste";
 import type { Chat } from "../services/chat/service";
 import { multipartScope, readUploads, uploadBodyLimit, UPLOAD_RULES } from "../services/uploads";
-import { assistantModelFor } from "./assistant";
 
 const idParams = z.object({ id: z.string().min(1) });
 const proposalParams = z.object({ id: z.string().min(1), proposalId: z.string().min(1) });
@@ -36,8 +33,6 @@ const JSON_LIMIT = 64 * 1024;
 
 export interface ChatRouteOptions {
   chat: Chat;
-  /** The agent's model (tests pass a scripted one). */
-  model?: AssistantModel;
   /** Everyone's taste for @gadaboo (feature 6 plugs in here). */
   groupTaste?: GroupTaste;
 }
@@ -47,10 +42,9 @@ export interface ChatRouteOptions {
  * whether chat is on so the web knows to show the tab.
  */
 export function chatRoutes(app: FastifyInstance, ctx: AppContext, options: ChatRouteOptions) {
-  const { guards } = ctx;
+  // @gadaboo is the trip assistant, answering in the group.
+  const { guards, assistant } = ctx;
   const { chat } = options;
-  const model = assistantModelFor(ctx, options.model);
-  const assistant = createAssistant(ctx, model);
   const agent = createChatAgent(ctx, { assistant, chat, groupTaste: options.groupTaste ?? defaultGroupTaste });
   // Tests wait for @gadaboo to finish writing.
   app.decorate("chatAgentIdle", agent.idle);

@@ -1,6 +1,14 @@
-// Starts a setup run only if none is running: FalkorDB has no transactions, so the state check and the write are
-// one statement. Returns nothing when another run holds it.
+// Starts a setup run only if none is going: FalkorDB has no transactions, so the check and the write are one
+// statement. A run that says running but is past its deadline stopped (its instance went away), so it can be
+// taken over. Sets the new run's id, deadline and fresh steps, and the new answers when given. Returns nothing
+// when another run holds it.
 MATCH (t:Trip {id: $tripId})
-WHERE coalesce(t.setupState, 'none') <> 'running' OR coalesce(t.setupAt, '') < $staleBefore
-SET t.setupState = 'running', t.setupError = null, t.setupAt = $now
+WHERE coalesce(t.setupState, 'none') <> 'running' OR coalesce(t.setupDeadline, '') <= $now
+SET t.setupState = 'running',
+    t.setupError = null,
+    t.setupAt = $now,
+    t.setupRun = $runId,
+    t.setupDeadline = $deadline,
+    t.setupSteps = $steps,
+    t.setupAnswers = coalesce($answers, t.setupAnswers)
 RETURN t.id AS id

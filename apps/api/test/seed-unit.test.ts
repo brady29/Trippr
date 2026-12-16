@@ -3,7 +3,9 @@
  */
 import { SEED_MAX_CITIES, SEED_MAX_MORE, SEED_MAX_PLACES, seedResultSchema, type City } from "@gadaboo/contracts";
 import { describe, expect, it } from "vitest";
-import { basicSeedReader, EMPTY_SEED, urlRead, type SeedFound } from "../src/services/seed/reader";
+import { createModel } from "../src/ai";
+import { createScriptedAdapter } from "../src/ai/scripted";
+import { basicSeedReader, createModelSeedReader, EMPTY_SEED, SeedReaderError, type SeedFound } from "../src/services/seed/reader";
 import {
   buildSeedResult,
   INSTAGRAM_MESSAGE,
@@ -179,12 +181,43 @@ describe("pickCity", () => {
   });
 });
 
-describe("urlRead", () => {
-  it("reads URL context's status for the link", () => {
-    expect(urlRead({ urlContextMetadata: { urlMetadata: [{ retrievedUrl: "https://instagram.com/p/x", urlRetrievalStatus: "URL_RETRIEVAL_STATUS_ERROR" as never }] } })).toBe(false);
-    expect(urlRead({ urlContextMetadata: { urlMetadata: [{ retrievedUrl: "https://a.example", urlRetrievalStatus: "URL_RETRIEVAL_STATUS_SUCCESS" as never }] } })).toBe(true);
-    expect(urlRead({})).toBeNull();
-    expect(urlRead(undefined)).toBeNull();
+describe("the seed reader on the Model", () => {
+  const ctx = { cities: [{ code: "CTU", name: "Chengdu", countryName: "China" }], today: "2026-12-16" };
+  const found: SeedFound = { ...EMPTY_SEED, title: "Chengdu food trip", cities: [{ name: "Chengdu", cityCode: "CTU", countryIso: "CN" }] };
+
+  it("sends the file as an attachment, reads a link with page grounding, and checks the answer", async () => {
+    const adapter = createScriptedAdapter();
+    adapter.script("seed", [{ answer: found }]);
+    const reader = createModelSeedReader(createModel(adapter));
+    const result = await reader.read(
+      { url: "https://www.instagram.com/p/x", text: "", links: [], file: { name: "shot.png", mimeType: "image/png", base64: "AAAA" } },
+      ctx,
+    );
+    expect(result).toEqual(found);
+    const [request] = adapter.requests("seed");
+    expect(request!.ground).toEqual(["pages"]);
+    expect(request!.instructions.join("\n")).toContain("CTU Chengdu (China)");
+    const first = request!.transcript[0]!;
+    expect(first.role === "member" && first.parts[0]).toEqual({ mediaType: "image/png", data: "AAAA", name: "shot.png" });
+  });
+
+  it("reads pasted text without grounding", async () => {
+    const adapter = createScriptedAdapter();
+    adapter.script("seed", [{ answer: found }]);
+    await createModelSeedReader(createModel(adapter)).read({ url: null, text: "Eat in Chengdu", links: [], file: null }, ctx);
+    expect(adapter.requests("seed")[0]!.ground).toEqual([]);
+  });
+
+  it("says what went wrong in words", async () => {
+    const adapter = createScriptedAdapter();
+    adapter.script("seed", [{ text: "", finish: "refused" }]);
+    const read = createModelSeedReader(createModel(adapter)).read({ url: null, text: "x", links: [], file: null }, ctx);
+    await expect(read).rejects.toBeInstanceOf(SeedReaderError);
+    await expect(read).rejects.toThrow("Gemini declined to read this.");
+    adapter.script("seed", [{ text: "not json" }, { text: "still not json" }]);
+    await expect(createModelSeedReader(createModel(adapter)).read({ url: null, text: "x", links: [], file: null }, ctx)).rejects.toThrow(
+      "Gemini's answer couldn't be read.",
+    );
   });
 });
 

@@ -12,8 +12,7 @@ import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";
 import { AppError } from "../errors";
-import { createGeminiAssistantModel, type AssistantModel } from "../services/assistant/model";
-import { createAssistant, type InlineMedia } from "../services/assistant/service";
+import type { InlineMedia } from "../services/assistant/service";
 import { isAudio, multipartScope, readUploads, uploadBodyLimit, UPLOAD_RULES } from "../services/uploads";
 
 const idParams = z.object({ id: z.string().min(1) });
@@ -26,23 +25,8 @@ const DEMO_PROPOSAL_MESSAGE = "The demo account is read-only, so it can't apply 
 /** JSON questions keep the API's usual body limit; only the multipart variant may carry a photo or a clip. */
 const JSON_LIMIT = 64 * 1024;
 
-/** The agent's model: the one passed in (tests), else Gemini when it is set up, else none. */
-export function assistantModelFor(ctx: AppContext, override?: AssistantModel): AssistantModel | null {
-  return (
-    override ??
-    (ctx.gemini
-      ? createGeminiAssistantModel(ctx.gemini, {
-          model: ctx.config.ASSISTANT_MODEL,
-          log: (feature, err) => ctx.log.warn({ err, feature }, "assistant: Gemini turned down a feature; answering without it"),
-        })
-      : null)
-  );
-}
-
-export function assistantRoutes(app: FastifyInstance, ctx: AppContext, options: { model?: AssistantModel } = {}) {
-  const { config, guards } = ctx;
-  const model = assistantModelFor(ctx, options.model);
-  const assistant = createAssistant(ctx, model);
+export function assistantRoutes(app: FastifyInstance, ctx: AppContext) {
+  const { config, guards, assistant } = ctx;
   const chatOn = config.CHAT === "on";
   const allowed = new Set(config.WEB_ORIGIN.split(",").map((o) => o.trim()));
 

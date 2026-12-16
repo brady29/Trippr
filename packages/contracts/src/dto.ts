@@ -15,6 +15,8 @@ export type ErrorCode =
   | "forbidden"
   | "not_found"
   | "version_conflict"
+  /** 409: something else is already doing this (e.g. trip setup is running). */
+  | "conflict"
   | "invite_expired"
   | "unavailable"
   | "rate_limited"
@@ -27,6 +29,12 @@ export type ErrorCode =
   /** A guest tried something that needs an account (inviting, calendar feeds, the inbox address, Telegram, sharing). */
   | "sign_up_needed"
   | "internal";
+
+/**
+ * The name an account has until someone gives it one (a Clerk account with no name on it, say). The API writes the
+ * same word in users/upsert.cypher; the app greets nobody by it.
+ */
+export const PLACEHOLDER_NAME = "Traveller";
 
 export interface Me {
   id: string;

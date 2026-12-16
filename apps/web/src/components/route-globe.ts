@@ -22,7 +22,18 @@ import {
  * its own: the page calls `draw` from its one animation frame.
  */
 
-export type GlobeStop = { code: string; name: string; lon: number; lat: number; mode?: string };
+export type GlobeStop = {
+  code: string;
+  name: string;
+  lon: number;
+  lat: number;
+  /** How the leg into this stop travels (flight, hsr, train, road, boat). */
+  mode?: string;
+  /** False when the leg into this stop isn't booked yet: it draws dashed. Unset draws solid. */
+  booked?: boolean;
+  /** False to draw no dot or label, for a stop that repeats another (home, at the end of a round trip). */
+  label?: boolean;
+};
 
 /** Everything one frame needs, worked out by the page from the scroll. */
 export type GlobeFrame = {
@@ -42,7 +53,12 @@ export type GlobeFrame = {
   ghost: number;
   /** Seconds, for the slow ambient motion (frozen under reduced motion). */
   time: number;
+  /** The stop picked out with a steady ring, if any. */
+  focus?: number;
 };
+
+/** How many stops can warm the land round them. */
+const MAX_GLOW = 32;
 
 /** Line colours, the same as the route map's on the navy board: flights sky, rail green, roads and boats sand. */
 const MODE_COLOR: Record<string, string> = {
@@ -69,8 +85,8 @@ uniform vec2 uView;
 uniform float uSize;
 uniform float uTime;
 uniform float uScan;
-uniform vec3 uStops[12];
-uniform float uLit[12];
+uniform vec3 uStops[32];
+uniform float uLit[32];
 uniform int uCount;
 out float vAlpha;
 out vec3 vColor;
@@ -82,7 +98,7 @@ void main() {
   float horizon = 1.0 / uDist;
   float front = smoothstep(horizon - 0.03, horizon + 0.22, p.z);
   float glow = 0.0;
-  for (int i = 0; i < 12; i++) {
+  for (int i = 0; i < 32; i++) {
     if (i >= uCount) break;
     glow = max(glow, uLit[i] * smoothstep(0.9986, 0.99997, dot(aPos, uStops[i])));
   }
@@ -202,9 +218,11 @@ export class RouteGlobe {
     this.gl?.gl.viewport(0, 0, this.glCanvas.width, this.glCanvas.height);
     this.changes++;
   };
-  private stops: GlobeStop[];
-  private stopVecs: Vec3[];
-  private legs: Vec3[][];
+  private stops: GlobeStop[] = [];
+  private stopVecs: Vec3[] = [];
+  private legs: Vec3[][] = [];
+  /** Where each stop was drawn last frame, in CSS pixels, for `stopAt`. */
+  private spots: { x: number; y: number; hid: boolean }[] = [];
   private w = 0;
   private h = 0;
   private dpr = 1;
@@ -221,9 +239,7 @@ export class RouteGlobe {
     this.glCanvas = glCanvas;
     glCanvas.addEventListener("webglcontextlost", this.onLost);
     glCanvas.addEventListener("webglcontextrestored", this.onRestored);
-    this.stops = stops;
-    this.stopVecs = stops.map((s) => toVec(s.lon, s.lat));
-    this.legs = stops.slice(1).map((s, i) => legArc(this.stopVecs[i]!, this.stopVecs[i + 1]!, s.mode));
+    this.setStops(stops);
     const family = getComputedStyle(document.documentElement).getPropertyValue("--font-plex-mono").trim();
     if (family) this.mono = `${family}, monospace`;
   }
@@ -276,6 +292,30 @@ export class RouteGlobe {
       this.gl.gl.deleteProgram(this.gl.prog);
     }
     this.gl = null;
+  }
+
+  /** Swaps in new stops (the route changed) and keeps everything else: the land, the size, the graphics card's copy. */
+  setStops(stops: GlobeStop[]) {
+    this.stops = stops;
+    this.stopVecs = stops.map((s) => toVec(s.lon, s.lat));
+    this.legs = stops.slice(1).map((s, i) => legArc(this.stopVecs[i]!, this.stopVecs[i + 1]!, s.mode));
+    this.spots = [];
+    this.changes++;
+  }
+
+  /** The stop drawn nearest a point on the canvas (CSS pixels), within reach of a finger, or -1. */
+  stopAt(x: number, y: number, reach = 22): number {
+    let best = -1;
+    let bestD = reach * reach;
+    this.spots.forEach((s, i) => {
+      if (s.hid || this.stops[i]?.label === false) return;
+      const d = (s.x - x) ** 2 + (s.y - y) ** 2;
+      if (d < bestD) {
+        bestD = d;
+        best = i;
+      }
+    });
+    return best;
   }
 
   /** Whether the land is drawn by the graphics card (false: the lighter 2D fallback). */
@@ -414,9 +454,9 @@ export class RouteGlobe {
     gl.uniform1f(u.uSize!, clamp(lens.radius * 0.0085, 2.2, 5.2) * d);
     gl.uniform1f(u.uTime!, f.time);
     gl.uniform1f(u.uScan!, f.time * 0.35);
-    const n = Math.min(12, this.stopVecs.length);
-    const stops = new Float32Array(36);
-    const lit = new Float32Array(12);
+    const n = Math.min(MAX_GLOW, this.stopVecs.length);
+    const stops = new Float32Array(MAX_GLOW * 3);
+    const lit = new Float32Array(MAX_GLOW);
     for (let i = 0; i < n; i++) {
       stops.set(this.stopVecs[i]!, i * 3);
       lit[i] = f.lit[i] ?? 0;
@@ -475,12 +515,15 @@ export class RouteGlobe {
       const mode = this.stops[i + 1]!.mode;
       const col = colorOf(mode);
       const width = mode === "flight" || !mode ? 2.4 : 3.2;
+      // A leg not booked yet draws in dashes.
+      if (this.stops[i + 1]!.booked === false) c.setLineDash([7, 6]);
       c.strokeStyle = "rgba(24,34,63,0.7)";
       c.lineWidth = width + 3;
       this.polyline(c, pts, 0, t);
       c.strokeStyle = col;
       c.lineWidth = width;
       this.polyline(c, pts, 0, t);
+      c.setLineDash([]);
       if (t < 1) {
         const at = t * (pts.length - 1);
         const j = Math.min(pts.length - 2, Math.floor(at));
@@ -493,8 +536,20 @@ export class RouteGlobe {
     // Stops: white dots (the first in orange), an orange ring pulsing once lit, the code beside it (on the left when
     // another stop crowds its right).
     const spots = this.stopVecs.map(screen);
+    this.spots = spots;
+    // The picked stop: a steady orange ring under its dot.
+    const fs = f.focus !== undefined ? spots[f.focus] : undefined;
+    if (fs && !fs.hid) {
+      c.fillStyle = "rgba(247,148,29,0.18)";
+      c.strokeStyle = ORANGE;
+      c.lineWidth = 2;
+      c.beginPath();
+      c.arc(fs.x, fs.y, 12, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+    }
     spots.forEach((s, i) => {
-      if (s.hid) return;
+      if (s.hid || this.stops[i]!.label === false) return;
       const lit = f.lit[i] ?? 0;
       const ghost = 0.35 * f.ghost;
       const a = Math.max(lit, ghost);

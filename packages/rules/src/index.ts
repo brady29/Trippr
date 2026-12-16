@@ -12,6 +12,7 @@ export * from "./draft";
 export * from "./budget";
 export * from "./stays";
 export * from "./travel";
+export * from "./leg";
 export * from "./booking-links";
 export * from "./places";
 export * from "./itinerary";

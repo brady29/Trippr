@@ -1,11 +1,10 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import type { AiKind, AiLimitDetails } from "@gadaboo/contracts";
-import type { GenerateContentParameters, GenerateContentResponse, GenerateContentResponseUsageMetadata, GoogleGenAI } from "@google/genai";
 import type { Config } from "../config";
 import type { GraphClient } from "../db/graph";
 import { AppError } from "../errors";
 import { NO_USAGE, usageRepository, type UsageTotals } from "../repositories/usage";
-import type { Gemini } from "./gemini/client";
+import { meterGemini, type Gemini, type MeteredUsage } from "../ai/gemini";
 
 /**
  * The AI budget: every Gemini call is counted against the caller's daily allowance and Gadaboo's daily spend.
@@ -98,13 +97,8 @@ export interface TokenUsage {
   outputTokens: number;
 }
 
-/** Input is the prompt plus tool results fed back; output is the answer plus thinking. */
-export function tokensOf(meta: GenerateContentResponseUsageMetadata | undefined | null): TokenUsage {
-  return {
-    inputTokens: (meta?.promptTokenCount ?? 0) + (meta?.toolUsePromptTokenCount ?? 0),
-    outputTokens: (meta?.candidatesTokenCount ?? 0) + (meta?.thoughtsTokenCount ?? 0),
-  };
-}
+/** Input is the prompt plus tool results fed back; output is the answer plus thinking (see ai/gemini/meter.ts). */
+export { tokensOf } from "../ai/gemini";
 
 export const costUsd = (usage: TokenUsage, price: Price) => (usage.inputTokens * price.input + usage.outputTokens * price.output) / 1_000_000;
 
@@ -264,7 +258,7 @@ export interface AiBudget {
   /** Gadaboo's estimated AI spend today, in US dollars. */
   spentToday(): Promise<number>;
   /** Records one finished Gemini call: tokens, estimated cost, and a structured log line. */
-  record(model: string, meta: GenerateContentResponseUsageMetadata | undefined | null): Promise<void>;
+  record(model: string, usage: MeteredUsage): Promise<void>;
   /** The same Gemini, with every generateContent and generateContentStream call recorded. */
   meter(gemini: Gemini): Gemini;
   close(): Promise<void>;
@@ -323,11 +317,11 @@ export function createAiBudget({ settings, store, log, now = () => new Date() }:
     }
   }
 
-  async function record(model: string, meta: GenerateContentResponseUsageMetadata | undefined | null) {
+  async function record(model: string, tokens: MeteredUsage) {
     const at = now();
     const day = dayOf(at);
     const { who, kind } = scope.getStore() ?? { who: null, kind: null };
-    const usage = tokensOf(meta);
+    const usage: TokenUsage = { inputTokens: tokens.inputTokens, outputTokens: tokens.outputTokens };
     const cost = costUsd(usage, priceFor(settings.prices, model));
     log.info(
       {
@@ -338,7 +332,7 @@ export function createAiBudget({ settings, store, log, now = () => new Date() }:
           guest: Boolean(who?.guest),
           inputTokens: usage.inputTokens,
           outputTokens: usage.outputTokens,
-          cachedTokens: meta?.cachedContentTokenCount ?? 0,
+          cachedTokens: tokens.cachedTokens,
           costUsd: Math.round(cost * 1_000_000) / 1_000_000,
         },
       },
@@ -362,39 +356,6 @@ export function createAiBudget({ settings, store, log, now = () => new Date() }:
     } catch (err) {
       log.warn({ err }, "ai budget: couldn't record a call");
     }
-  }
-
-  function meter(gemini: Gemini): Gemini {
-    const models = gemini.client.models;
-    const wrapped: Record<string, unknown> = {
-      async generateContent(params: GenerateContentParameters): Promise<GenerateContentResponse> {
-        const response = await models.generateContent(params);
-        await record(params.model, response.usageMetadata);
-        return response;
-      },
-      async generateContentStream(params: GenerateContentParameters): Promise<AsyncGenerator<GenerateContentResponse>> {
-        const stream = await models.generateContentStream(params);
-        return (async function* () {
-          let meta: GenerateContentResponseUsageMetadata | undefined;
-          try {
-            for await (const chunk of stream) {
-              // Each chunk carries the totals so far; the last one has the whole call.
-              if (chunk.usageMetadata) meta = chunk.usageMetadata;
-              yield chunk;
-            }
-          } finally {
-            await record(params.model, meta);
-          }
-        })();
-      },
-    };
-    const bound = <T extends object>(target: T, prop: string | symbol) => {
-      const value = Reflect.get(target, prop, target) as unknown;
-      return typeof value === "function" ? (value as (...a: unknown[]) => unknown).bind(target) : value;
-    };
-    const modelsProxy = new Proxy(models, { get: (target, prop) => (typeof prop === "string" && prop in wrapped ? wrapped[prop] : bound(target, prop)) });
-    const client = new Proxy(gemini.client, { get: (target, prop) => (prop === "models" ? modelsProxy : bound(target, prop)) }) as GoogleGenAI;
-    return { ...gemini, client };
   }
 
   return {
@@ -425,7 +386,7 @@ export function createAiBudget({ settings, store, log, now = () => new Date() }:
     },
     spentToday: () => spent(dayOf(now())),
     record,
-    meter,
+    meter: (gemini: Gemini) => meterGemini(gemini, record),
     async close() {
       await store.close?.();
     },

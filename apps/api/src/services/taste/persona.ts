@@ -1,11 +1,10 @@
-import { ThinkingLevel } from "@google/genai";
 import { INTEREST_LABEL, PACE_LABEL, fallbackPersona, type Interest, type TripPace } from "@gadaboo/rules";
-import { blocked, createDowngrades, textOf, THINKING_LEVEL, type Gemini } from "../gemini/client";
+import { ModelError, type Model } from "../../ai";
 
 /**
- * The persona line ("Night-market hunter who'd rather walk than queue"), written by Gemini from someone's quiz. It is
- * shown to the whole trip, so the model never sees their food notes. Without Gemini, or when it fails, the plain
- * line from the answers is used.
+ * The persona line ("Night-market hunter who'd rather walk than queue"), written by the Model from someone's quiz. It
+ * is shown to the whole trip, so the model never sees their food notes. Without a Model, or when it declines, the
+ * plain line from the answers is used.
  */
 
 export interface PersonaInput {
@@ -63,17 +62,25 @@ export function personaPrompt(input: PersonaInput): string {
   return `Their answers:\n${lines.join("\n") || "They skipped most questions."}\n\nWrite their persona line.`;
 }
 
-export function createGeminiPersonaWriter(gemini: Gemini, options: { model: string }): PersonaWriter {
-  const downgrades = createDowngrades([THINKING_LEVEL]);
+/** The persona writer on the Model (purpose "taste"): one short answer, no tools. */
+export function createModelPersonaWriter(model: Model): PersonaWriter {
   return {
     async write(input) {
-      const response = await downgrades.send(
-        { systemInstruction: SYSTEM, thinkingConfig: { thinkingLevel: ThinkingLevel.LOW }, maxOutputTokens: 2000, temperature: 0.9 },
-        (config) => gemini.client.models.generateContent({ model: options.model, contents: [{ role: "user", parts: [{ text: personaPrompt(input) }] }], config }),
-      );
-      const candidate = response.candidates?.[0];
-      if (response.promptFeedback?.blockReason || blocked(candidate?.finishReason)) return null;
-      return cleanPersona(textOf(candidate?.content?.parts));
+      try {
+        const answer = await model.answer({
+          purpose: "taste",
+          instructions: [SYSTEM],
+          input: personaPrompt(input),
+          output: "text",
+          effort: "low",
+          limits: { rounds: 1, outputTokens: 2000 },
+        });
+        return cleanPersona(answer.text);
+      } catch (error) {
+        // Declined, cut off or empty: the plain line is used. Anything else (unreachable, busy) is the caller's to log.
+        if (error instanceof ModelError && (error.reason === "refused" || error.reason === "cut_off" || error.reason === "malformed" || error.reason === "empty")) return null;
+        throw error;
+      }
     },
   };
 }

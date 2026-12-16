@@ -22,8 +22,9 @@ type Log = { warn(obj: unknown, msg?: string): void; info?(obj: unknown, msg?: s
 
 export interface IdeasDeps {
   repos: Repositories;
-  enabled: boolean;
-  wikidata: WikidataDeps;
+  /** Asks Wikidata with this; null (off) looks nothing up. */
+  fetch: typeof fetch | null;
+  userAgent: string;
   log?: Log;
   /** Tells the trip's open pages that its ideas changed. */
   notify?: (tripId: string) => void;
@@ -93,12 +94,13 @@ export function createIdeas(deps: IdeasDeps) {
   const checked = new Set<string>();
   // One lookup at a time: the query service asks clients not to run requests in parallel.
   let queue: Promise<unknown> = Promise.resolve();
+  const wikidata: WikidataDeps | null = deps.fetch ? { fetchImpl: deps.fetch, userAgent: deps.userAgent } : null;
 
   /** Look up and add ideas for one city now, unless it has enough or was looked up before. Returns how many were added. */
   async function fill(tripId: string, city: IdeaCity): Promise<number> {
     const key = `ideas:${tripId}:${city.code}`;
-    if (city.ideas >= ENOUGH || (await deps.repos.ideas.tried(key))) return 0;
-    const sights = pickSights(await sightsNear(deps.wikidata, city));
+    if (!wikidata || city.ideas >= ENOUGH || (await deps.repos.ideas.tried(key))) return 0;
+    const sights = pickSights(await sightsNear(wikidata, city));
     const all = sightRows(tripId, city, sights, now());
     const taken = await deps.repos.ideas.existing(all.map((r) => r.id));
     const rows = all.filter((r) => !taken.has(r.id));
@@ -119,7 +121,7 @@ export function createIdeas(deps: IdeasDeps) {
    * done (for tests and jobs); callers on a request don't wait for it.
    */
   function ensure(tripId: string, cityCodes: string[]): Promise<void> {
-    if (!deps.enabled) return Promise.resolve();
+    if (!wikidata) return Promise.resolve();
     const fresh = [...new Set(cityCodes)].filter((c) => !checked.has(`${tripId}:${c}`));
     if (!fresh.length) return Promise.resolve();
     for (const c of fresh) checked.add(`${tripId}:${c}`);

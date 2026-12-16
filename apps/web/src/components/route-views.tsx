@@ -4,7 +4,8 @@ import type { RouteView, StopView, TravelMatrixResult } from "@gadaboo/contracts
 import { bestOrder, bestOrderByTime, editImpact, formatDuration, travelTimes, type RuleLeg, type RuleStop } from "@gadaboo/rules";
 import { api } from "@/lib/api";
 import dynamic from "next/dynamic";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { GlobeIcon } from "./icons";
 import { LineMap } from "./line-map";
 import { Button } from "./ui";
 
@@ -13,11 +14,20 @@ const RouteMap = dynamic(() => import("./route-map"), {
   loading: () => <div className="h-56 animate-pulse rounded-2xl border border-line bg-paper-2" />,
 });
 
+/** The 3D globe, loaded only when someone opens it. */
+const TripGlobe = dynamic(() => import("./trip-globe"), { ssr: false });
+
 const scrollToStop = (stopId: string) => document.getElementById(`stop-${stopId}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
 
 /** The route as a map or as a line diagram, the choice remembered on this device. */
 export function MapOrLine({ view, pinned }: { view: RouteView; pinned: Set<string> }) {
   const [mode, setMode] = useState<"map" | "line">("map");
+  const [globe, setGlobe] = useState(false);
+  const opener = useRef<HTMLButtonElement>(null);
+  const closeGlobe = () => {
+    setGlobe(false);
+    opener.current?.focus();
+  };
   useEffect(() => {
     try {
       if (localStorage.getItem("trippr.mapView") === "line") setMode("line");
@@ -37,20 +47,51 @@ export function MapOrLine({ view, pinned }: { view: RouteView; pinned: Set<strin
   const playKey = view.stops.map((s) => s.id).join(",");
   return (
     <section className="space-y-2" aria-label="Route picture">
-      <div className="flex gap-1 rounded-lg bg-paper-2 p-0.5 text-xs font-medium" role="tablist" aria-label="Show the route as">
-        {(["map", "line"] as const).map((m) => (
-          <button
-            key={m}
-            role="tab"
-            aria-selected={mode === m}
-            onClick={() => pick(m)}
-            className={`flex-1 rounded-md px-2 py-1 ${mode === m ? "bg-card text-ink shadow-sm" : "text-ink-soft hover:text-ink"}`}
-            data-testid={`view-${m}`}
-          >
-            {m === "map" ? "Map" : "Line"}
-          </button>
-        ))}
+      <div className="flex gap-1.5">
+        <div className="flex flex-1 gap-1 rounded-lg bg-paper-2 p-0.5 text-xs font-medium" role="tablist" aria-label="Show the route as">
+          {(["map", "line"] as const).map((m) => (
+            <button
+              key={m}
+              role="tab"
+              aria-selected={mode === m}
+              onClick={() => pick(m)}
+              className={`flex-1 rounded-md px-2 py-1 ${mode === m ? "bg-card text-ink shadow-sm" : "text-ink-soft hover:text-ink"}`}
+              data-testid={`view-${m}`}
+            >
+              {m === "map" ? "Map" : "Line"}
+            </button>
+          ))}
+        </div>
+        <button
+          ref={opener}
+          type="button"
+          onClick={() => setGlobe(true)}
+          aria-haspopup="dialog"
+          className="flex items-center gap-1 rounded-lg bg-paper-2 px-2.5 text-xs font-medium text-ink-soft hover:text-ink"
+          title="Open the route on a 3D globe"
+          data-testid="open-globe"
+        >
+          <GlobeIcon width={14} height={14} />
+          3D
+        </button>
       </div>
+      {globe ? (
+        <TripGlobe
+          view={view}
+          onClose={closeGlobe}
+          onShowStop={(id) => {
+            setGlobe(false);
+            // Once the page can scroll again: scroll to the stop and take focus there, so Tab carries on from its card.
+            requestAnimationFrame(() => {
+              const card = document.getElementById(`stop-${id}`);
+              if (!card) return opener.current?.focus();
+              if (!card.hasAttribute("tabindex")) card.setAttribute("tabindex", "-1");
+              card.focus({ preventScroll: true });
+              scrollToStop(id);
+            });
+          }}
+        />
+      ) : null}
       {mode === "map" ? (
         <RouteMap stops={view.stops} className="h-56" />
       ) : (

@@ -22,7 +22,7 @@ const apiEnv = {
   FALKORDB_GRAPH: "gadaboo_e2e",
   APP_JWT_SECRET: "e2e-secret-e2e-secret-e2e-secret-0123",
   AUTH_DEV_LOGIN: "true",
-  DEMO_TRIP_ID: "asia-2027",
+  DEMO_TRIP_ID: "demo-trip",
   WEB_ORIGIN: `http://localhost:${WEB_PORT}`,
   PUBLIC_WEB_URL: `http://localhost:${WEB_PORT}`,
   SEED_OWNER_INVITE: E2E_OWNER_INVITE,

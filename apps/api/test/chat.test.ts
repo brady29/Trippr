@@ -1,8 +1,8 @@
 import type { AssistantThread, ChatMessage, ChatPage, ChatUnread, PushPayload, RouteView, TelegramStatus } from "@gadaboo/contracts";
 import { generateVAPIDKeys } from "web-push";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { createScriptedModel, type ScriptStep } from "../src/services/assistant/fake";
-import type { ModelRequest } from "../src/services/assistant/model";
+import type { RoundRequest } from "../src/ai";
+import { createScriptedAdapter, type ScriptStep } from "../src/ai/scripted";
 import type { PushSender } from "../src/services/notify/push";
 import type { TelegramApi } from "../src/services/telegram/api";
 import { signIn, startHarness, type Harness } from "./harness";
@@ -15,8 +15,9 @@ const MAIN = "route-main";
 const SECRET = "chat-webhook-secret-0123456789";
 const BOT = "gadaboo_test_bot";
 
-let steps: ((request: ModelRequest) => ScriptStep)[] = [];
-const model = createScriptedModel((request) => (steps.shift() ?? (() => ({ text: "Sure." })))(request));
+let steps: ((request: RoundRequest) => ScriptStep)[] = [];
+const model = createScriptedAdapter();
+model.script("assistant", (request) => (steps.shift() ?? (() => ({ text: "Sure." })))(request));
 
 const vapid = generateVAPIDKeys();
 const pushed: PushPayload[] = [];
@@ -58,7 +59,7 @@ const tick = () => new Promise((r) => setTimeout(r, 30));
 
 beforeAll(async () => {
   h = await startHarness({
-    assistantModel: model,
+    modelAdapter: model,
     pushSender,
     telegramApi: fakeTelegram,
     env: {
@@ -197,11 +198,11 @@ describe("trip chat", () => {
 describe("@gadaboo in trip chat", () => {
   it("answers an editor in the chat, reads the chat, changes the plan as them, and counts their budget", async () => {
     const tokyo = (await route()).stops.find((s) => s.city.code === "TYO")!;
-    let asked: ModelRequest | undefined;
+    let asked: RoundRequest | undefined;
     steps = [
       (request) => {
         asked = request;
-        return { toolCalls: [{ name: "change_plan", input: { changes: [{ kind: "set_nights", stopId: tokyo.id, nights: tokyo.nights + 1 }] } }] };
+        return { calls: [{ name: "change_plan", args: { changes: [{ kind: "set_nights", stopId: tokyo.id, nights: tokyo.nights + 1 }] } }] };
       },
       () => ({ text: "Added a night in Tokyo. Sam wanted food, Alex wanted views: Shibuya does both." }),
     ];
@@ -210,13 +211,14 @@ describe("@gadaboo in trip chat", () => {
     const question = (await post(editor, "@gadaboo add a night in Tokyo")).body;
     await idle();
 
-    const names = asked!.functions.map((f) => f.name);
+    const names = asked!.tools.map((f) => f.name);
     expect(names).toContain("change_plan");
-    const system = asked!.system.join("\n");
+    const system = asked!.instructions.join("\n");
     expect(system).toContain("group chat");
     expect(system).toContain("Chat Owner: Tokyo needs more time");
     expect(system).not.toContain("@gadaboo add a night");
-    expect(asked!.contents.at(-1)!.parts!.map((p) => p.text).join("")).toBe(question.text);
+    const said = [...asked!.transcript].reverse().find((e) => e.role === "member");
+    expect(said?.role === "member" ? said.parts.join("") : null).toBe(question.text);
 
     const answer = await latest();
     expect(answer).toMatchObject({ kind: "agent", streaming: false, askedBy: { name: "Chat Editor" }, error: null });
@@ -230,17 +232,17 @@ describe("@gadaboo in trip chat", () => {
 
   it("only suggests for a viewer, and an editor applies the suggestion", async () => {
     const tokyo = (await route()).stops.find((s) => s.city.code === "TYO")!;
-    let asked: ModelRequest | undefined;
+    let asked: RoundRequest | undefined;
     steps = [
       (request) => {
         asked = request;
-        return { toolCalls: [{ name: "suggest_to_editors", input: { proposals: [{ kind: "set_nights", stopId: tokyo.id, nights: tokyo.nights - 1 }] } }] };
+        return { calls: [{ name: "suggest_to_editors", args: { proposals: [{ kind: "set_nights", stopId: tokyo.id, nights: tokyo.nights - 1 }] } }] };
       },
       () => ({ text: "I've suggested it for the editors." }),
     ];
     await post(viewer, "@Gadaboo can we cut a night from Tokyo?");
     await idle();
-    const names = asked!.functions.map((f) => f.name);
+    const names = asked!.tools.map((f) => f.name);
     expect(names).not.toContain("change_plan");
     expect(names).not.toContain("propose_changes");
     expect(names).toContain("suggest_to_editors");
@@ -261,7 +263,7 @@ describe("@gadaboo in trip chat", () => {
   it("posts a viewer's suggestions from the private panel for the editors (Ask the editors in chat)", async () => {
     const tokyo = (await route()).stops.find((s) => s.city.code === "TYO")!;
     steps = [
-      () => ({ toolCalls: [{ name: "suggest_to_editors", input: { proposals: [{ kind: "set_nights", stopId: tokyo.id, nights: tokyo.nights + 2 }] } }] }),
+      () => ({ calls: [{ name: "suggest_to_editors", args: { proposals: [{ kind: "set_nights", stopId: tokyo.id, nights: tokyo.nights + 2 }] } }] }),
       () => ({ text: "Written up for the editors." }),
     ];
     expect((await viewer.api.post(`/trips/${TRIP}/assistant`, { message: "Could Tokyo get two more nights?" })).status).toBe(200);
@@ -282,7 +284,7 @@ describe("@gadaboo in trip chat", () => {
   it("puts the agent panel's changes in the chat as a line", async () => {
     const tokyo = (await route()).stops.find((s) => s.city.code === "TYO")!;
     steps = [
-      () => ({ toolCalls: [{ name: "change_plan", input: { changes: [{ kind: "set_nights", stopId: tokyo.id, nights: tokyo.nights + 1 }] } }] }),
+      () => ({ calls: [{ name: "change_plan", args: { changes: [{ kind: "set_nights", stopId: tokyo.id, nights: tokyo.nights + 1 }] } }] }),
       () => ({ text: "Done." }),
     ];
     await owner.api.post(`/trips/${TRIP}/assistant`, { message: "add a night in Tokyo" });

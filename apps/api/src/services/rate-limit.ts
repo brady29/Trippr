@@ -56,7 +56,7 @@ export function publicRules(strictPerMinute: number): RateRule[] {
     {
       name: "webhook",
       perMinute: strictPerMinute * 6,
-      matches: (m, r) => m === "POST" && (r.startsWith("/inbound/") || r.startsWith("/telegram/") || r.startsWith("/webhooks/")),
+      matches: (m, r) => m === "POST" && (r.startsWith("/inbound/") || r.startsWith("/telegram/") || r.startsWith("/instagram/") || r.startsWith("/webhooks/")),
     },
     // The demo booking provider's checkout page (BOOKING_PROVIDER=demo), which anyone with the link can open.
     { name: "booking-demo", perMinute: strictPerMinute * 3, matches: (_m, r) => r.startsWith("/booking-demo/") },

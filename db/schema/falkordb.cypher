@@ -117,3 +117,7 @@ CREATE INDEX FOR (n:Message) ON (n.createdAt);
 // Bookings through the booking provider (spec feature 3, step 2): (:User)-[:BOOKED]->(:Booking)-[:FOR]->(:Trip).
 GRAPH.CONSTRAINT CREATE UNIQUE NODE Booking PROPERTIES 1 id;
 CREATE INDEX FOR (n:Booking) ON (n.tripId);
+
+// Instagram bot: (:InstagramUser)-[:FEEDS]->(:Trip), -[:LINKED_BY]->(:User); message ids seen, kept for two days.
+GRAPH.CONSTRAINT CREATE UNIQUE NODE InstagramUser PROPERTIES 1 igsid;
+GRAPH.CONSTRAINT CREATE UNIQUE NODE InstagramMessage PROPERTIES 1 mid;
