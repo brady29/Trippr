@@ -1,4 +1,4 @@
-# Operations: backups, restore, the restore drill, daily reminders, uploads and the AI budget
+# Operations: backups, restore, the restore drill, daily reminders, uploads, the AI budget, guests and the taste quiz
 
 Production keeps everything the group has done (routes, votes, comments,
 bookings, expenses, inbox items) in one FalkorDB graph on a small VM. This page
@@ -389,3 +389,45 @@ model request is counted for spend.
 - **Counters.** In Redis when `AI_USAGE_STORE=redis` (the default with `LIVE_BUS=redis`), as hashes that expire
   after three days. Otherwise in the graph as `(:Usage {key, day, calls, inputTokens, outputTokens, costMicros})`,
   pruned after a week. If the counters can't be reached, AI keeps working and a warning is logged.
+
+## 10. Guests
+
+"Plan a trip" on the landing page starts a guest account on that device (spec feature 2): no sign-up, a
+`guest_…` user and a 30-day token from `POST /auth/guest` with a `guest` claim, kept in `trippr.token` like the
+other local tokens.
+
+| Setting | Default | What it does |
+|---|---|---|
+| `GUESTS` | on, except in production without Turnstile | `off` hides "Plan a trip" and `POST /auth/guest` answers 404. Guests who already have a token keep working |
+| `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET` | unset | Cloudflare Turnstile checks each new guest (the web runs the widget; the API asks Cloudflare once per token). Set both or neither |
+| `AI_GUESTS_PER_IP` | 3 | New guests per address per UTC day (section 9) |
+
+- **What guests can do.** Plan, edit, vote, comment, record expenses and ask the agent on their own trips, within
+  the guest AI allowances. Up to 2 trips each. Inviting people, accepting an invite, calendar feeds, the inbox
+  email address and Telegram answer 403 `sign_up_needed`, and the web opens the sign-up sheet. The list is
+  `GUEST_BLOCKED_ROUTES` in `apps/api/src/services/guests/access.ts`; `requireAccount(user)` does the same inside a
+  handler.
+- **Signing up.** The web sends the new account's token to `POST /auth/claim` with the guest token in the body. The
+  guest's memberships (the higher role wins), votes, comments, agent threads, change sets, who made what, to-dos,
+  expenses (as the ledger merge does) and taste quiz move to the account, and the guest is deleted. Sending it
+  again is harmless.
+- **Cleanup.** The daily reminders job (section 5) deletes guests not seen for 30 days, with the trips only they
+  are on; the run's summary counts them as `guestsDeleted`. The web's banner warns from day 20. A dry run
+  (`--dry-run`) only logs them.
+
+## 11. The taste quiz
+
+A one-minute quiz after sign-up, after accepting an invite and for guests before trip setup (spec feature 6),
+editable under "Your taste" on `/me`. Stored as `User.tasteJson` (`GET` and `PUT /me/taste`).
+
+- **Persona line.** Written by Gemini (`TASTE_MODEL`, one short call, at most 3 a minute per person, skipped when
+  the day's budget pauses guests) from the pace, interests, "this or that" picks and spending answers, never the
+  food notes. Without Gemini, or when it fails, a plain line from the answers is used. A line the person writes
+  themselves is kept.
+- **Who sees what.** Other members see the persona line, interests and pace (`GET /trips/:id/tastes`). Diet and
+  allergies go to the agent only (for the person asking) and are never shown to the group; the setup planner hears
+  diets, not allergies.
+- **Where it's used.** Quiz picks count as liked places in "Suggested for this stop" (half a vote each, shared like
+  votes) and interests lean the cold start; the swipe feed puts ideas that fit the viewer's interests first after
+  the group's votes; trip setup fills empty interests from the members and tells the planner who's going; the
+  agent gets the asker's diet, allergies and tone. `pnpm eval:recommend` reports quiz-only groups.
