@@ -1,0 +1,110 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { CopyToTrips } from "@/components/copy-to-trips";
+import { BoardHeader } from "@/components/shell";
+import { SharedFacts, SharedMap, SharedStops, SharedStrip } from "@/components/shared-trip";
+import { fetchShare } from "@/lib/share-server";
+import { copiedTimes, tripLength } from "@/lib/share-format";
+
+/**
+ * A shared trip (docs/mindtrip-features-spec.md, feature 13): a read-only page anyone can open without signing in,
+ * drawn on the server so link previews work. Built only from the API's public share view.
+ */
+
+type Props = { params: Promise<{ slug: string }> };
+
+const HIDDEN = { index: false, follow: false } as const;
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const found = await fetchShare(slug);
+  if (found.kind !== "ok") return { robots: HIDDEN, openGraph: { title: "A trip on Gadaboo" } };
+  const s = found.share;
+  const cities = s.stops.map((x) => x.city.name);
+  const description = `${tripLength(s)}: ${cities.slice(0, 6).join(", ")}${cities.length > 6 ? " and more" : ""}. Open it and copy it into your own trip on Gadaboo.`;
+  return {
+    description,
+    // Only trips their owner listed in the gallery are for search engines.
+    robots: s.listed ? { index: true, follow: true } : HIDDEN,
+    alternates: { canonical: `/t/${slug}` },
+    openGraph: { type: "website", siteName: "Gadaboo", title: s.title, description, url: `/t/${slug}` },
+    twitter: { card: "summary_large_image", title: s.title, description },
+  };
+}
+
+function Gone({ title, body }: { title: string; body: string }) {
+  return (
+    <>
+      <BoardHeader eyebrow="Shared trip" title="Not shared" doc="Shared trip" width="max-w-xl" />
+      <main className="mx-auto max-w-xl px-4 py-8 sm:px-6">
+        <section className="rounded-2xl border border-line bg-card p-5" data-testid="share-gone">
+          <h1 className="font-semibold">{title}</h1>
+          <p className="mt-1 text-sm text-ink-soft">{body}</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Link href="/trips/popular" className="inline-flex h-10 items-center rounded-lg bg-accent px-4 text-sm font-medium text-on-accent hover:bg-accent-hover">
+              See popular trips
+            </Link>
+            <Link href="/" className="inline-flex h-10 items-center rounded-lg border border-line px-4 text-sm font-medium hover:border-ink-faint">
+              Plan your own
+            </Link>
+          </div>
+        </section>
+      </main>
+    </>
+  );
+}
+
+export default async function SharedTripPage({ params }: Props) {
+  const { slug } = await params;
+  const found = await fetchShare(slug);
+  if (found.kind === "missing") notFound();
+  if (found.kind === "gone") return <Gone title="This trip isn't shared any more" body="Whoever shared it has turned the link off. Copies people already made are still theirs." />;
+  if (found.kind === "error") return <Gone title="I can't load this trip right now" body="Try again in a minute." />;
+  const share = found.share;
+  const copied = copiedTimes(share.copies);
+
+  return (
+    <>
+      <BoardHeader
+        eyebrow="Shared trip"
+        title={share.title}
+        doc={[share.title, "Shared trip"]}
+        width="max-w-4xl"
+        meta={
+          <>
+            <span className="text-amber">{tripLength(share)}</span>
+            <span className="text-amber-soft/80">{share.countries.map((c) => c.name).join(", ")}</span>
+            {copied ? <span className="text-amber-soft/80" data-testid="share-copied">{copied}</span> : null}
+            {share.people ? <span className="text-amber-soft/80">By {share.people.join(", ")}</span> : null}
+          </>
+        }
+        actions={
+          <a href="#copy" className="inline-flex h-8 items-center rounded-lg bg-accent px-3 text-xs font-semibold text-on-accent hover:bg-accent-hover">
+            Copy to my trips
+          </a>
+        }
+      />
+      <main className="mx-auto max-w-4xl space-y-5 px-4 py-6 sm:px-6" data-testid="shared-trip">
+        <SharedMap share={share} />
+        <SharedStrip share={share} />
+        <SharedFacts share={share} />
+        <SharedStops share={share} />
+        {/*
+          GUIDES SLOT (feature 10). Public guides for the cities on this route go here, between the stops and the copy box.
+          TODO(guides): when the guides work is merged, fetch the public guides for this share's route on the server
+          (the guides agent's "public guides on a route" function, through the API) and render them here. Only guides that
+          are published and public; nothing from the trip's members. Deliberately no import yet, so this page builds
+          without it.
+        */}
+        <CopyToTrips slug={share.slug} title={share.title} />
+        <p className="text-center text-xs text-ink-faint">
+          Shared from Gadaboo, where groups plan big trips together.{" "}
+          <Link href="/trips/popular" className="underline-offset-2 hover:underline">
+            More trips to copy
+          </Link>
+        </p>
+      </main>
+    </>
+  );
+}

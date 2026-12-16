@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useAuth } from "@/lib/auth";
 import { alignBoard, flapSequence } from "@/lib/flaps";
@@ -288,6 +289,12 @@ function SignInPanel({ compact = false }: { compact?: boolean }) {
           <Button className="w-full" disabled={busy} onClick={() => void run(signInDemo)}>
             Look around the demo (read-only)
           </Button>
+        ) : null}
+        {/* Feature 13: trips people shared and listed, to copy and make your own. */}
+        {!compact ? (
+          <Link href="/trips/popular" className="block text-center text-sm text-ink-soft underline-offset-2 hover:text-ink hover:underline" data-testid="popular-link">
+            Or browse popular trips to copy
+          </Link>
         ) : null}
         {config && !config.devLogin && !config.demo && !clerkEnabled ? (
           <p className="text-sm text-ink-soft">Signing in isn&apos;t set up here yet.</p>

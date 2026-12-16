@@ -72,6 +72,7 @@ import { changeBar, dragOrder, moveLabel as describeMove, nightsInverse, pushUnd
 // The drawers open on demand, so their code loads then rather than with the page.
 const ActivityDrawer = dynamic(() => import("@/components/activity-drawer").then((m) => m.ActivityDrawer), { ssr: false });
 const HotelDrawer = dynamic(() => import("@/components/hotel-drawer").then((m) => m.HotelDrawer), { ssr: false });
+const ShareSheet = dynamic(() => import("@/components/share-sheet").then((m) => m.ShareSheet), { ssr: false });
 
 /** A link that looks like a small board button (a link holding a button would take two Tab stops). */
 const BOARD_LINK =
@@ -250,6 +251,7 @@ function Editor({ view }: { view: RouteView }) {
   );
   const [trade, setTrade] = useState<{ stopId: string; delta: number; plan: NightsPlan } | null>(null);
   const [guard, setGuard] = useState<Guard | null>(null);
+  const [sharing, setSharing] = useState(false);
   const [dragHint, setDragHint] = useState<string | null>(null);
   // Undo stack of this session's own edits: each entry knows how to put the route back.
   const [stack, setStack] = useState<{ message: string; inverse: RouteEdit }[]>([]);
@@ -464,6 +466,12 @@ function Editor({ view }: { view: RouteView }) {
               </button>
             ) : null}
             {/* On a phone four buttons took two rows of the first screen: the ones used now and then go in one menu. */}
+            {/* Share → Public link (feature 13): a read-only page anyone can open and copy. Not for the read-only demo. */}
+            {!me?.isDemo ? (
+              <button type="button" className={BOARD_LINK} onClick={() => setSharing(true)} data-testid="share-route">
+                Share
+              </button>
+            ) : null}
             <span className="contents max-sm:hidden">
               <Link href={`/trips/${view.trip.id}/itinerary?route=${routeId}`} className={BOARD_LINK}>
                 Day by day
@@ -713,6 +721,7 @@ function Editor({ view }: { view: RouteView }) {
         />
       ) : null}
       {guard ? <GuardDialog guard={guard} onCancel={() => setGuard(null)} /> : null}
+      {sharing ? <ShareSheet routeId={routeId} onClose={() => setSharing(false)} /> : null}
       {drawer ? (
         <ActivityDrawer
           routeId={routeId}
