@@ -17,6 +17,8 @@
 const STATIC = "trippr-static-v3";
 const PAGES = "trippr-pages-v1";
 const COVERS = "trippr-covers-v1";
+// What was shared to Gadaboo, waiting for the /share page.
+const SHARED = "trippr-shared-v1";
 const COVER_HOST = "upload.wikimedia.org";
 const PAGE_TIMEOUT_MS = 4000;
 
@@ -37,14 +39,14 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("trippr-") && ![STATIC, PAGES, COVERS].includes(k)).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("trippr-") && ![STATIC, PAGES, COVERS, SHARED].includes(k)).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
 
 self.addEventListener("message", (event) => {
   // Signing out forgets every saved page, so the next person on this device starts clean.
-  if (event.data && event.data.type === "trippr:clear") event.waitUntil(caches.delete(PAGES));
+  if (event.data && event.data.type === "trippr:clear") event.waitUntil(Promise.all([caches.delete(PAGES), caches.delete(SHARED)]));
 });
 
 const isStatic = (url) =>
@@ -133,6 +135,39 @@ self.addEventListener("fetch", (event) => {
   if (url.searchParams.has("_rsc") || request.headers.get("RSC") === "1") {
     event.respondWith(networkFirst(request, { navigate: false }));
   }
+});
+
+// Share to Gadaboo (the manifest's share_target): Android posts what was shared to /share. The files wait in a cache
+// for the /share page (lib/share.ts reads and clears them), and the text and link go on in the address.
+self.addEventListener("fetch", (event) => {
+  const { request } = event;
+  if (request.method !== "POST") return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin || url.pathname !== "/share") return;
+  event.respondWith(
+    (async () => {
+      const next = new URL("/share", self.location.origin);
+      try {
+        const form = await request.formData();
+        for (const key of ["title", "text", "url"]) {
+          const value = form.get(key);
+          if (typeof value === "string" && value.trim()) next.searchParams.set(key, value.trim().slice(0, 2000));
+        }
+        const files = form.getAll("files").filter((f) => typeof f !== "string").slice(0, 3);
+        const cache = await caches.open(SHARED);
+        for (const old of await cache.keys()) await cache.delete(old);
+        await Promise.all(
+          files.map((file, i) =>
+            cache.put(`/shared-file/${i}`, new Response(file, { headers: { "content-type": file.type || "application/octet-stream", "x-name": encodeURIComponent(file.name || `file-${i}`) } })),
+          ),
+        );
+        if (files.length) next.searchParams.set("files", String(files.length));
+      } catch {
+        // Whatever couldn't be read is left out; the page still opens.
+      }
+      return Response.redirect(next.href, 303);
+    })(),
+  );
 });
 
 // Web push (services/notify in the API): show the notice, and open its page when it is tapped.
