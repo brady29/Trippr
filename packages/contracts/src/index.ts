@@ -23,3 +23,4 @@ export * from "./notify";
 export * from "./uploads";
 export * from "./watch";
 export * from "./guide";
+export * from "./camera";

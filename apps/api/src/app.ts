@@ -68,6 +68,9 @@ import { openFileStore, type FileStore } from "./services/uploads";
 import { fileRoutes } from "./routes/files";
 import { guideRoutes } from "./routes/guides";
 import { createGeminiOrderer, type GuideOrderer } from "./services/guides/write-up";
+import { cameraRoutes } from "./routes/camera";
+import { createGeminiCameraModel, type CameraModel } from "./services/camera/model";
+import type { NativePushSender } from "./services/notify/native";
 
 declare module "fastify" {
   interface FastifyRequest {
@@ -164,6 +167,10 @@ export interface BuildOptions {
   mailer?: Mailer | null;
   /** Overrides the model that orders "Write it up" drafts (tests use a fake); null lists them as planned. */
   guideOrderer?: GuideOrderer | null;
+  /** Overrides the camera's model (tests use a fake); null turns the camera off. Otherwise Gemini with CAMERA_MODEL. */
+  cameraModel?: CameraModel | null;
+  /** Overrides how notices reach the native app (tests); otherwise the no-op sender until FCM sending is wired. */
+  nativePushSender?: NativePushSender;
 }
 
 /** The trip setup planner the settings ask for; null means the rules planner alone. */
@@ -206,6 +213,8 @@ export async function buildApp({
   pushSender,
   mailer,
   guideOrderer,
+  cameraModel,
+  nativePushSender,
 }: BuildOptions): Promise<FastifyInstance> {
   preloadQueries(db.dialect);
   const app = Fastify({
@@ -345,6 +354,7 @@ export async function buildApp({
     },
     notices: notifierFromConfig(config, repos.notify, {
       ...(pushSender ? { pushSender } : {}),
+      ...(nativePushSender ? { nativeSender: nativePushSender } : {}),
       ...(mailer !== undefined ? { mailer } : {}),
       telegram: config.TELEGRAM_BOT_TOKEN ? (telegramApi ?? createTelegramApi(config.TELEGRAM_BOT_TOKEN, config.TELEGRAM_API_BASE)) : null,
       log: app.log,
@@ -432,6 +442,9 @@ export async function buildApp({
     changeSetRoutes(scope, ctx);
     const search = searchRoutes(scope, ctx, { embedder: queryEmbedder });
     recommendRoutes(scope, ctx, { search });
+    cameraRoutes(scope, ctx, {
+      model: cameraModel !== undefined ? cameraModel : gemini ? createGeminiCameraModel(gemini, { model: config.CAMERA_MODEL }) : null,
+    });
     guideRoutes(scope, ctx, {
       orderer: guideOrderer !== undefined ? guideOrderer : gemini ? createGeminiOrderer(gemini, { model: config.GUIDE_MODEL }) : null,
       sectionsFile:

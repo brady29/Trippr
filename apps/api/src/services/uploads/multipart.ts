@@ -39,7 +39,7 @@ export const UPLOAD_RULES = {
   /** POST /trips/:id/chat, multipart: up to 4 photos. */
   chat: { accept: ["jpeg", "png", "webp", "heic"], maxFiles: 4, maxBytes: 10 * MB, fields: ["text"], maxFieldChars: 4_000 },
   /** POST /camera: one photo of a menu or sign. */
-  camera: { accept: ["jpeg", "png", "webp", "heic"], maxFiles: 1, maxBytes: 10 * MB, fields: ["question"], maxFieldChars: 1_000 },
+  camera: { accept: ["jpeg", "png", "webp", "heic"], maxFiles: 1, maxBytes: 10 * MB, fields: ["mode", "to", "question", "place"], maxFieldChars: 1_000 },
 } as const satisfies Record<string, UploadRule>;
 
 export interface UploadedFile {

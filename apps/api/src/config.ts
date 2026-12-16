@@ -309,6 +309,18 @@ const envSchema = z.object({
    */
   WIKIVOYAGE_SECTIONS_FILE: optional(z.string()),
 
+  /**
+   * The camera (spec feature 8): the model that translates menus and signs and says what a photo shows (with Google
+   * Search grounding). Off without Gemini. Photos are never kept; each read counts against AI_MEMBER_CAMERA.
+   */
+  CAMERA_MODEL: text("gemini-4-hydrogen"),
+  /**
+   * Push to the native app (spec feature 8): a Firebase service account's JSON key (a secret), for sending by Firebase
+   * Cloud Messaging's HTTP v1 API. Device tokens are stored either way; until a sender is wired to this, nothing is
+   * sent to them (services/notify/native.ts).
+   */
+  FCM_SERVICE_ACCOUNT: optional(z.string()),
+
   /** Comma-separated origins allowed by CORS. */
   WEB_ORIGIN: z.string().default("http://localhost:3000"),
   /** Base URL of the web app, used to build invite links. */
@@ -335,8 +347,21 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   if (Boolean(config.VAPID_PUBLIC_KEY) !== Boolean(config.VAPID_PRIVATE_KEY)) {
     throw new Error("VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY go together: set both, or neither");
   }
+  if (config.FCM_SERVICE_ACCOUNT && !fcmServiceAccountValid(config.FCM_SERVICE_ACCOUNT)) {
+    throw new Error("FCM_SERVICE_ACCOUNT must be a Firebase service account's JSON key (with project_id, client_email and private_key)");
+  }
   if (config.AUTH_JWKS_URL && !config.AUTH_ISSUER) {
     throw new Error("AUTH_ISSUER is required when AUTH_JWKS_URL is set");
   }
   return config;
+}
+
+/** Whether a Firebase service account key looks whole (its secret part is never logged). */
+function fcmServiceAccountValid(json: string): boolean {
+  try {
+    const v = JSON.parse(json) as Record<string, unknown>;
+    return ["project_id", "client_email", "private_key"].every((k) => typeof v[k] === "string" && (v[k] as string).length > 0);
+  } catch {
+    return false;
+  }
 }

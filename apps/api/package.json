@@ -9,6 +9,7 @@
     "./seed": "./src/db/seed.ts",
     "./inbox-eval": "./src/services/inbox/eval-kit.ts",
     "./agent-eval": "./src/services/assistant/eval-kit.ts",
+    "./camera-eval": "./src/services/camera/eval-kit.ts",
     "./backup": "./src/db/backup.ts",
     "./backup-store": "./src/db/backup-store.ts"
   },

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "zh-1",
+    "photo": "zh-1.jpg",
+    "language": "Chinese",
+    "taste": { "diet": ["no_pork"], "allergies": "peanuts, shellfish" },
+    "dishes": [
+      { "match": ["kung pao", "宫保"], "flags": ["peanut"], "notFlags": ["pork"] },
+      { "match": ["twice-cooked pork", "twice cooked pork", "回锅肉"], "flags": ["pork"] }
+    ]
+  }
+]

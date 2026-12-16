@@ -18,6 +18,8 @@ import type { TelegramApi } from "../src/services/telegram/api";
 import type { PushSender } from "../src/services/notify/push";
 import type { Mailer } from "../src/services/reminders/mailer";
 import type { GuideOrderer } from "../src/services/guides/write-up";
+import type { CameraModel } from "../src/services/camera/model";
+import type { NativePushSender } from "../src/services/notify/native";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 export const SEED_DIR = resolve(ROOT, "seed");
@@ -71,6 +73,10 @@ export async function startHarness(
     mailer?: Mailer;
     /** Orders "Write it up" drafts (a fake); without one they're listed as planned. */
     guideOrderer?: GuideOrderer;
+    /** The camera's model (a fake); without one the camera answers 503, as it does without Gemini. */
+    cameraModel?: CameraModel;
+    /** A fake sender for the native app's device tokens; without one, native tokens are kept but nothing is sent. */
+    nativePushSender?: NativePushSender;
   } = {},
 ): Promise<Harness> {
   const graph = `gadaboo_test_${randomBytes(4).toString("hex")}`;
@@ -120,6 +126,8 @@ export async function startHarness(
     ...(options.pushSender ? { pushSender: options.pushSender } : {}),
     ...(options.mailer ? { mailer: options.mailer } : {}),
     guideOrderer: options.guideOrderer ?? null,
+    cameraModel: options.cameraModel ?? null,
+    ...(options.nativePushSender ? { nativePushSender: options.nativePushSender } : {}),
   });
   return {
     app,
