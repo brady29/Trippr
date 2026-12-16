@@ -16,6 +16,7 @@ import { inboxRepository } from "./inbox";
 import { ideasRepository } from "./ideas";
 import { climateRepository } from "./climate";
 import { mediaRepository } from "./media";
+import { nearbyRepository } from "./nearby";
 import { notifyRepository } from "./notify";
 import { placesRepository } from "./places";
 import { recommendRepository } from "./recommend";
@@ -66,6 +67,7 @@ export function createRepositories(db: GraphClient) {
     changeSets: changeSetsRepository(db),
     guides: guidesRepository(db),
     shares: sharesRepository(db),
+    nearby: nearbyRepository(db),
   };
 }
 

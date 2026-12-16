@@ -71,6 +71,8 @@ import { guideRoutes } from "./routes/guides";
 import { createGeminiOrderer, type GuideOrderer } from "./services/guides/write-up";
 import { mapRoutes } from "./routes/map";
 import { shareRoutes } from "./routes/shares";
+import { nearbyRoutes } from "./routes/nearby";
+import { withRedactedRequests } from "./log-redact";
 
 declare module "fastify" {
   interface FastifyRequest {
@@ -167,6 +169,8 @@ export interface BuildOptions {
   mailer?: Mailer | null;
   /** Overrides the model that orders "Write it up" drafts (tests use a fake); null lists them as planned. */
   guideOrderer?: GuideOrderer | null;
+  /** A fake fetch for the "Near you now" rain forecast; used only with NEARBY_WEATHER=on. */
+  weatherFetch?: typeof fetch;
 }
 
 /** The trip setup planner the settings ask for; null means the rules planner alone. */
@@ -209,10 +213,17 @@ export async function buildApp({
   pushSender,
   mailer,
   guideOrderer,
+  weatherFetch,
 }: BuildOptions): Promise<FastifyInstance> {
   preloadQueries(db.dialect);
   const app = Fastify({
-    logger: logger === true ? { level: config.LOG_LEVEL, formatters: { level: cloudSeverity } } : logger,
+    // Request logs never carry a location: the nearby route's query string is dropped (log-redact.ts).
+    logger:
+      logger === true
+        ? withRedactedRequests({ level: config.LOG_LEVEL, formatters: { level: cloudSeverity } })
+        : typeof logger === "object"
+          ? withRedactedRequests(logger)
+          : logger,
     // Only the proxies we know about: with `true`, the left-most X-Forwarded-For entry (which the client writes) would
     // become req.ip, and per-address rate limits could be dodged with a made-up header.
     trustProxy: config.TRUST_PROXY_HOPS > 0 ? (_address: string, hop: number) => hop < config.TRUST_PROXY_HOPS : false,
@@ -445,6 +456,7 @@ export async function buildApp({
       sectionsFile:
         config.WIKIVOYAGE_SECTIONS_FILE ?? join(config.SEED_DIR ?? fileURLToPath(new URL("../../../seed", import.meta.url)), "wikivoyage-sections.json"),
     });
+    nearbyRoutes(scope, ctx, { weatherFetch });
   });
 
   return app;

@@ -35,3 +35,5 @@ export * from "./setup";
 export * from "./covers";
 export * from "./price-watch";
 export * from "./guide-markdown";
+export * from "./opening-hours";
+export * from "./nearby";

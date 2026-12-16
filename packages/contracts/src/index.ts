@@ -25,3 +25,4 @@ export * from "./watch";
 export * from "./guide";
 export * from "./explore";
 export * from "./share";
+export * from "./nearby";

@@ -71,6 +71,8 @@ export async function startHarness(
     mailer?: Mailer;
     /** Orders "Write it up" drafts (a fake); without one they're listed as planned. */
     guideOrderer?: GuideOrderer;
+    /** A fake fetch for the nearby rain forecast; used only when the test also sets NEARBY_WEATHER=on. */
+    weatherFetch?: typeof fetch;
   } = {},
 ): Promise<Harness> {
   const graph = `gadaboo_test_${randomBytes(4).toString("hex")}`;
@@ -120,6 +122,7 @@ export async function startHarness(
     ...(options.pushSender ? { pushSender: options.pushSender } : {}),
     ...(options.mailer ? { mailer: options.mailer } : {}),
     guideOrderer: options.guideOrderer ?? null,
+    ...(options.weatherFetch ? { weatherFetch: options.weatherFetch } : {}),
   });
   return {
     app,
