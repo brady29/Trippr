@@ -92,9 +92,9 @@ void main() {
 
 /**
  * Casts a ray from the eye (on the z axis, `uDist` from the centre, the same lens as `project`) through the pixel to
- * the sphere, turns the hit back into longitude and latitude, and reads the photo there. Then: daylight from the upper
- * left with the night side sinking to navy, a glint of sun on the oceans, sky blue at the limb, the slow scan band,
- * and orange warmth round each lit stop.
+ * the sphere, turns the hit back into longitude and latitude, and reads the photo there. Then, lightly, so the photo
+ * stays true: soft daylight from the upper left, a faint glint on the oceans and a thin sky-blue limb. And the old
+ * animations: the land twinkling, the scan band sweeping round, and the ground turning orange round each lit stop.
  */
 const FRAG = `#version 300 es
 precision highp float;
@@ -105,15 +105,34 @@ uniform float uScale;
 uniform float uDist;
 uniform float uRadius;
 uniform vec2 uView;
+uniform float uTime;
 uniform float uScan;
 uniform vec3 uStops[32];
 uniform float uLit[32];
 uniform int uCount;
 out vec4 outColor;
+float hash(vec2 c) {
+  return fract(sin(dot(c, vec2(12.9898, 78.233))) * 43758.5453);
+}
+// Each cell of a 0.6° grid flickers at its own pace (as each land dot did), blended smoothly across cells. The grid's
+// 600 columns wrap at the date line so no seam shows there.
+float twinkle(float lon, float lat) {
+  vec2 g = vec2(lon, lat) * (180.0 / 3.14159265) / 0.6;
+  vec2 i = floor(g);
+  vec2 f = fract(g);
+  f = f * f * (3.0 - 2.0 * f);
+  float x0 = mod(i.x, 600.0), x1 = mod(i.x + 1.0, 600.0);
+  float a = sin(uTime * 1.6 + hash(vec2(x0, i.y)) * 40.0);
+  float b = sin(uTime * 1.6 + hash(vec2(x1, i.y)) * 40.0);
+  float c = sin(uTime * 1.6 + hash(vec2(x0, i.y + 1.0)) * 40.0);
+  float d = sin(uTime * 1.6 + hash(vec2(x1, i.y + 1.0)) * 40.0);
+  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
 void main() {
   vec2 s = vec2(gl_FragCoord.x, uView.y - gl_FragCoord.y) - uCenter;
+  // Everything below runs for every pixel of the square (no discard), so the texture gradients stay defined; pixels
+  // off the sphere come out fully transparent.
   float edge = clamp(uRadius - length(s) + 0.5, 0.0, 1.0);
-  if (edge <= 0.0) discard;
   float f = uScale * (uDist - 1.0);
   vec3 d = vec3(s.x / f, -s.y / f, -1.0);
   float dd = dot(d, d);
@@ -131,24 +150,26 @@ void main() {
   vec2 gx = vec2(abs(ax) < abs(bx) ? ax : bx, dFdx(uv.y));
   vec2 gy = vec2(abs(ay) < abs(by) ? ay : by, dFdy(uv.y));
   vec3 photo = textureGrad(uEarth, uv, gx, gy).rgb;
+  float water = smoothstep(0.04, 0.16, photo.b - max(photo.r, photo.g));
   vec3 view = normalize(vec3(0.0, 0.0, uDist) - p);
   vec3 sun = normalize(vec3(-0.45, 0.5, 0.75));
-  float day = smoothstep(-0.3, 0.5, dot(p, sun));
-  vec3 navy = vec3(0.094, 0.133, 0.247);
-  vec3 col = photo * (0.3 + 0.85 * day);
-  col = mix(col, navy, (1.0 - day) * 0.45);
-  float water = smoothstep(0.04, 0.16, photo.b - max(photo.r, photo.g));
-  col += vec3(1.0, 0.93, 0.82) * pow(max(dot(p, normalize(sun + view)), 0.0), 70.0) * 0.45 * water * day;
+  float day = smoothstep(-0.4, 0.6, dot(p, sun));
+  vec3 col = photo * (0.6 + 0.45 * day);
+  col = mix(col, vec3(0.094, 0.133, 0.247), (1.0 - day) * 0.18);
+  col += vec3(1.0, 0.93, 0.82) * pow(max(dot(p, normalize(sun + view)), 0.0), 80.0) * 0.22 * water * day;
+  col *= 1.0 + 0.07 * twinkle(lon, lat) * (1.0 - water);
   vec3 sky = vec3(0.55, 0.72, 1.0);
-  col += sky * pow(1.0 - max(dot(p, view), 0.0), 2.5) * 0.6;
   float off = mod(lon - uScan + 3.14159265, 6.2831853) - 3.14159265;
-  col += sky * exp(-off * off * 40.0) * 0.05;
+  float band = exp(-off * off * 40.0);
+  col = mix(col, col * 1.3 + sky * 0.2, band);
+  col += sky * pow(1.0 - max(dot(p, view), 0.0), 3.0) * 0.35;
   float glow = 0.0;
   for (int i = 0; i < 32; i++) {
     if (i >= uCount) break;
     glow = max(glow, uLit[i] * smoothstep(0.9986, 0.99997, dot(n, uStops[i])));
   }
-  col = mix(col, col * 0.55 + vec3(0.97, 0.58, 0.11) * 0.55, glow * 0.75);
+  float luma = dot(photo, vec3(0.3, 0.59, 0.11));
+  col = mix(col, vec3(0.97, 0.58, 0.11) * (0.8 + 0.6 * luma), clamp(glow * 1.5, 0.0, 1.0) * 0.85);
   outColor = vec4(col * edge, edge);
 }`;
 
@@ -192,14 +213,14 @@ function setupGl(canvas: HTMLCanvasElement): Gl | null {
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const tex = gl.createTexture();
-  const names = ["uEarth", "uRot", "uCenter", "uReach", "uScale", "uDist", "uRadius", "uView", "uScan", "uStops", "uLit", "uCount"];
+  const names = ["uEarth", "uRot", "uCenter", "uReach", "uScale", "uDist", "uRadius", "uView", "uTime", "uScan", "uStops", "uLit", "uCount"];
   const u = Object.fromEntries(names.map((n) => [n, gl.getUniformLocation(prog, n)]));
   gl.uniform1i(u.uEarth!, 0);
   return { gl, prog, buf, tex, ready: false, u };
 }
 
 /** Puts a photo on the graphics card, mipmapped, with as much anisotropic filtering as it offers for the poles and limb. */
-function upload(g: Gl, img: HTMLImageElement) {
+function upload(g: Gl, img: ImageBitmap) {
   const { gl } = g;
   gl.activeTexture(gl.TEXTURE0);
   gl.bindTexture(gl.TEXTURE_2D, g.tex);
@@ -230,6 +251,16 @@ function whenIdle(fn: () => void): () => void {
   return () => window.clearTimeout(id);
 }
 
+/**
+ * Whether this is a phone or tablet, whose browser has far less graphics memory to spare than a computer's. iPads
+ * call themselves Macs, but a Mac has no touch screen. (A touch-screen laptop's pointer can read as "coarse", so the
+ * pointer media query can't tell them apart.)
+ */
+function handheld(): boolean {
+  const ua = navigator.userAgent;
+  return /Android|iPhone|iPad|iPod|Mobi/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+}
+
 /** A few hundred stars, placed once. */
 const STARS = Array.from({ length: 220 }, (_, i) => {
   const r = (n: number) => {
@@ -244,24 +275,27 @@ export class RouteGlobe {
   private front: CanvasRenderingContext2D;
   private glCanvas: HTMLCanvasElement;
   private gl: Gl | null = null;
-  /** The sharpest photo loaded so far, kept to put back on the card after a lost context. */
-  private earth: HTMLImageElement | null = null;
-  /** The photo on its way, if any. */
-  private loading: HTMLImageElement | null = null;
-  /** The 2D fallback's land dots, built only where there is no WebGL2. */
+  /** The sharpest photo on the card so far, fetched again (from the browser's cache) after a lost context. */
+  private earthSrc: string | null = null;
+  /** Stops the photo on its way, if any: its download, or its wait for an idle moment to go on the card. */
+  private cancelPhoto: (() => void) | null = null;
+  /** The 2D land dots: built where there is no WebGL2, or once the graphics card's context is lost. */
   private points: Float32Array = new Float32Array(0);
   private cancelLand: (() => void) | null = null;
   private changes = 0;
   private onLost = (e: Event) => {
-    // Keep the right to restore it; the plain navy body shows until then.
+    // Keep the right to restore it, and draw the land as 2D dots until then (or for good, if it never comes back).
     e.preventDefault();
     this.gl = null;
+    this.cancelPhoto?.();
+    this.cancelPhoto = null;
+    if (!this.points.length) this.loadDots();
     this.changes++;
   };
   private onRestored = () => {
     this.gl = setupGl(this.glCanvas);
     this.gl?.gl.viewport(0, 0, this.glCanvas.width, this.glCanvas.height);
-    if (this.gl && this.earth) upload(this.gl, this.earth);
+    if (this.gl && this.earthSrc) this.fetchPhoto(this.earthSrc);
     this.changes++;
   };
   private stops: GlobeStop[] = [];
@@ -292,7 +326,8 @@ export class RouteGlobe {
 
   /**
    * Puts the Earth on the globe: the small photo first, so there's a planet within a moment, then the sharpest one
-   * the screen and graphics card can use (8K on a big screen, 4K on a phone). Without WebGL2 it builds the pale land
+   * the device should hold: 8K on a computer, 4K on a phone or tablet (an 8K photo takes about 180 MB of graphics
+   * memory, and a phone's browser drops the whole context when short of it). Without WebGL2 it builds the pale land
    * dots instead, in idle slices so the page answers taps while it works. Until either is ready the body is plain navy.
    */
   loadLand() {
@@ -301,33 +336,52 @@ export class RouteGlobe {
     const { gl } = this.gl;
     gl.viewport(0, 0, this.glCanvas.width, this.glCanvas.height);
     const max = gl.getParameter(gl.MAX_TEXTURE_SIZE) as number;
-    const sharp = max >= 8192 && window.innerWidth >= 700 ? EARTH.large : max >= 4096 ? EARTH.mid : null;
+    const sharp = max >= 8192 && !handheld() ? EARTH.large : max >= 4096 ? EARTH.mid : null;
     this.fetchPhoto(EARTH.small, () => {
       if (sharp) this.fetchPhoto(sharp);
     });
   }
 
-  /** Loads and decodes a photo off the main thread, then hands it to the graphics card; `then` runs either way. */
-  private fetchPhoto(src: string, then?: () => void) {
-    const img = new Image();
-    img.decoding = "async";
-    img.src = src;
-    this.loading = img;
-    const done = (ok: boolean) => {
-      // Disposed, or overtaken: drop it.
-      if (this.loading !== img) return;
-      this.loading = null;
-      if (ok) {
-        this.earth = img;
-        if (this.gl && !this.gl.gl.isContextLost()) upload(this.gl, img);
-        this.changes++;
-      }
-      then?.();
+  /**
+   * Downloads a photo and decodes it off the main thread, then waits for an idle moment to put it on the graphics
+   * card, so a big upload doesn't land in the middle of a scroll. The decoded copy is let go once it's on the card.
+   * `after` runs once it's there, or once it failed.
+   */
+  private fetchPhoto(src: string, after?: () => void) {
+    this.cancelPhoto?.();
+    const ctl = new AbortController();
+    let cancelIdle: (() => void) | null = null;
+    let bitmap: ImageBitmap | null = null;
+    const cancel = () => {
+      ctl.abort();
+      cancelIdle?.();
+      bitmap?.close();
     };
-    img.decode().then(
-      () => done(true),
-      () => done(false),
-    );
+    this.cancelPhoto = cancel;
+    const finish = () => {
+      if (this.cancelPhoto === cancel) this.cancelPhoto = null;
+      after?.();
+    };
+    fetch(src, { signal: ctl.signal })
+      .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(`${r.status}`))))
+      .then((blob) => createImageBitmap(blob))
+      .then((bmp) => {
+        if (ctl.signal.aborted) return bmp.close();
+        bitmap = bmp;
+        cancelIdle = whenIdle(() => {
+          bitmap = null;
+          if (this.gl && !this.gl.gl.isContextLost()) {
+            upload(this.gl, bmp);
+            this.earthSrc = src;
+            this.changes++;
+          }
+          bmp.close();
+          finish();
+        });
+      })
+      .catch(() => {
+        if (!ctl.signal.aborted) finish();
+      });
   }
 
   private loadDots() {
@@ -365,9 +419,9 @@ export class RouteGlobe {
   dispose() {
     this.cancelLand?.();
     this.cancelLand = null;
-    this.loading?.removeAttribute("src");
-    this.loading = null;
-    this.earth = null;
+    this.cancelPhoto?.();
+    this.cancelPhoto = null;
+    this.earthSrc = null;
     this.glCanvas.removeEventListener("webglcontextlost", this.onLost);
     this.glCanvas.removeEventListener("webglcontextrestored", this.onRestored);
     if (this.gl && !this.gl.gl.isContextLost()) {
@@ -423,14 +477,14 @@ export class RouteGlobe {
     if (!this.w || !this.h) return;
     const m = faceMatrix(f.lon, f.lat, f.roll);
     const lens: Lens = { cx: f.cx * this.w, cy: f.cy * this.h, radius: f.radius * Math.min(this.w, this.h), dist: DIST };
-    this.drawBack(f, lens, m);
+    this.drawBack(f, lens);
     if (this.gl) this.drawLandGl(f, lens, m);
-    else this.drawLand2d(f, lens, m);
+    if (!this.gl?.ready) this.drawLand2d(f, lens, m);
     this.drawFront(f, lens, m);
   }
 
-  /** A few faint stars, a thin rim of sky, the navy body, its graticule, and the far half of the flight ring. */
-  private drawBack(f: GlobeFrame, lens: Lens, m: Mat3) {
+  /** A few faint stars, a thin rim of sky, the navy body, and the far half of the flight ring. */
+  private drawBack(f: GlobeFrame, lens: Lens) {
     const c = this.back;
     const { w, h } = this;
     c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
@@ -466,13 +520,6 @@ export class RouteGlobe {
     c.beginPath();
     c.arc(cx, cy, r, 0, Math.PI * 2);
     c.fill();
-    // Graticule every 15°, the near side only.
-    c.lineWidth = 1;
-    c.strokeStyle = "rgba(255,255,255,0.07)";
-    c.beginPath();
-    for (let lat = -75; lat <= 75; lat += 15) this.line(c, lens, m, (t) => toVec(t * 360 - 180, lat), 120);
-    for (let lon = -180; lon < 180; lon += 15) this.line(c, lens, m, (t) => toVec(lon, t * 160 - 80), 60);
-    c.stroke();
     this.ring(c, f, lens, "far");
   }
 
@@ -537,6 +584,7 @@ export class RouteGlobe {
     gl.uniform1f(u.uDist!, lens.dist);
     gl.uniform1f(u.uRadius!, lens.radius * d);
     gl.uniform2f(u.uView!, this.w * d, this.h * d);
+    gl.uniform1f(u.uTime!, f.time);
     gl.uniform1f(u.uScan!, f.time * 0.35);
     const n = Math.min(MAX_GLOW, this.stopVecs.length);
     const stops = new Float32Array(MAX_GLOW * 3);
@@ -551,7 +599,7 @@ export class RouteGlobe {
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
-  /** Without WebGL2: the near-side land dots only, every other one, as plain squares. */
+  /** Without WebGL2, or while its context is lost: the near-side land dots only, every other one, as plain squares. */
   private drawLand2d(f: GlobeFrame, lens: Lens, m: Mat3) {
     const c = this.back;
     const hz = horizonZ(lens.dist);
@@ -574,6 +622,13 @@ export class RouteGlobe {
     c.clearRect(0, 0, this.w, this.h);
     c.lineCap = "round";
     c.lineJoin = "round";
+    // Graticule every 15°, the near side only, faint over the land.
+    c.lineWidth = 1;
+    c.strokeStyle = "rgba(255,255,255,0.08)";
+    c.beginPath();
+    for (let lat = -75; lat <= 75; lat += 15) this.line(c, lens, m, (t) => toVec(t * 360 - 180, lat), 120);
+    for (let lon = -180; lon < 180; lon += 15) this.line(c, lens, m, (t) => toVec(lon, t * 160 - 80), 60);
+    c.stroke();
     const screen = (v: Vec3) => {
       const p = rotate(m, v);
       return { ...project(p, lens), hid: hidden(p, lens.dist) };
