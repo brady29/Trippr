@@ -3,13 +3,14 @@ import { E2E_API_URL, E2E_OWNER_INVITE } from "../playwright.config";
 
 // Feature 4: photos on stop cards and the trip home. The e2e API runs with MEDIA off and a bundle without covers,
 // so the route's answer is given covers here and Wikimedia's copies are a small local picture.
+// It signs in as "E2E Owner", the account that accepts the seeded trip's single-use owner invite (whichever spec runs first).
 
 test.describe.configure({ mode: "serial" });
 
 let token = "";
 
 test.beforeAll(async ({ request }) => {
-  const login = await request.post(`${E2E_API_URL}/auth/dev-login`, { data: { name: "E2E Photos" } });
+  const login = await request.post(`${E2E_API_URL}/auth/dev-login`, { data: { name: "E2E Owner" } });
   expect(login.ok()).toBeTruthy();
   token = (await login.json()).token;
   const accept = await request.post(`${E2E_API_URL}/invites/${E2E_OWNER_INVITE}/accept`, { headers: { authorization: `Bearer ${token}` } });
