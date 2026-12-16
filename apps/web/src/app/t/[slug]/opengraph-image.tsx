@@ -41,7 +41,8 @@ export default async function SharedTripImage({ params }: { params: Promise<{ sl
   const map = share ? previewMap(share.stops.map((s) => ({ name: s.city.name, lat: s.city.lat, lon: s.city.lon, arriveMode: s.arriveMode })), MAP_W, MAP_H) : null;
   const photo = share ? await coverData(share.stops[0]?.city.cover) : null;
   const cities = share?.stops.map((s) => s.city.name) ?? [];
-  const route = cities.length > 5 ? `${cities.slice(0, 4).join(" → ")} → … → ${cities.at(-1)}` : cities.join(" → ");
+  // Plain separators: the image font may have no arrow.
+  const route = cities.length > 5 ? `${cities.slice(0, 4).join(" · ")} and ${cities.length - 4} more` : cities.join(" · ");
 
   return new ImageResponse(
     (
