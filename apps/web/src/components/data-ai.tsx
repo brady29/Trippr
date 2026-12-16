@@ -1,9 +1,6 @@
-"use client";
-
 import type { AiUsageMetrics } from "@gadaboo/contracts";
-import { useQuery } from "@tanstack/react-query";
-import { api } from "@/lib/api";
-import { Panel } from "./ui";
+import { fetchPublic } from "@/lib/public-api";
+import { Panel } from "./static";
 
 const FEATURE: Record<string, string> = {
   assistant: "Trip assistant and chat",
@@ -25,9 +22,8 @@ const num = (n: number | null) => (n == null ? "–" : n.toLocaleString("en-CA")
  * AI in use: every AI feature asks one Model (Gemini or Claude behind the same interface), and each answer is
  * counted with what it cost. Last 7 days; counts and averages only.
  */
-export function DataAi() {
-  const q = useQuery({ queryKey: ["data-ai"], queryFn: () => api<AiUsageMetrics>("/data/ai"), staleTime: 60_000 });
-  const m = q.data;
+export async function DataAi() {
+  const m = await fetchPublic<AiUsageMetrics>("/data/ai");
   if (!m) return null;
   return (
     <Panel title="AI in use">

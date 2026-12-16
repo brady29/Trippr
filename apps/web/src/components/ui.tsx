@@ -14,6 +14,9 @@ import {
   type SelectHTMLAttributes,
 } from "react";
 import { AlertIcon, CheckIcon, InfoIcon } from "./icons";
+import { Panel, Tag } from "./static";
+
+export { Panel, Tag };
 
 type ButtonLook = {
   /** `board` is for buttons that sit on the dark departure board. */
@@ -90,21 +93,6 @@ export function Label({ children, htmlFor }: { children: ReactNode; htmlFor?: st
     <label htmlFor={htmlFor} className="mb-1 block text-xs font-semibold text-ink-soft">
       {children}
     </label>
-  );
-}
-
-export function Tag({ children, tone = "plain" }: { children: ReactNode; tone?: "plain" | "amber" | "dark" | "board" }) {
-  const tones = {
-    plain: "bg-paper-2 text-ink-soft",
-    amber: "bg-mark/25 text-ink",
-    dark: "bg-board text-amber",
-    /** For use on the dark departure board. */
-    board: "border border-amber/40 text-amber",
-  };
-  return (
-    <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium ${tones[tone]}`}>
-      {children}
-    </span>
   );
 }
 
@@ -257,14 +245,3 @@ export function ActionMenu({
   );
 }
 
-export function Panel({ title, children, action }: { title: string; children: ReactNode; action?: ReactNode }) {
-  return (
-    <section className="rounded-2xl border border-line bg-card p-4">
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <h2 className="hud-eyebrow text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">{title}</h2>
-        {action}
-      </div>
-      {children}
-    </section>
-  );
-}

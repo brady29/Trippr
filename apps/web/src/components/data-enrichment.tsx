@@ -1,6 +1,6 @@
 import type { DataLoadView } from "@gadaboo/contracts";
 import { coverage, evalRows } from "@/lib/enrichment";
-import { Panel } from "./ui";
+import { Panel } from "./static";
 
 /** What the AI enrichment stage did for the latest bundle: coverage, model, date and its eval scores. */
 export function EnrichmentStats({ load }: { load: DataLoadView }) {

@@ -5,7 +5,6 @@ import type {
   ActivityPage,
   ActivityPageQuery,
   City,
-  DataSourcesResponse,
   Comment,
   CompareResult,
   CreateActivityBody,
@@ -223,10 +222,6 @@ export const useActivityFacets = (tripId: string) => {
     enabled: ready && Boolean(tripId),
   });
 };
-
-/** The Data page: public, so it loads whether or not anyone is signed in. */
-export const useDataSources = () =>
-  useQuery({ queryKey: ["data-sources"], queryFn: () => api<DataSourcesResponse>("/data/sources"), staleTime: 60_000 });
 
 export const useComments = (activityId: string, enabled: boolean) => {
   const ready = useReady();
