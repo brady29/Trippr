@@ -25,7 +25,6 @@ import { findPlace, LOOKUP_BUDGET_MS, type LookupCity, type LookupInput } from "
 import {
   advanceVersions,
   askFirstReason,
-  CHANGE_TOOL_NAME,
   checkProposal,
   describePlace,
   findProposal,
