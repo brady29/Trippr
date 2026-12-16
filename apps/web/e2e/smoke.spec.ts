@@ -242,7 +242,7 @@ test("Map tab lists pinned places and shows the assistant's focus", async ({ pag
   // show near the city centre, marked approximate, so nothing is left off the map.
   const pinned = list.locator('[data-testid="map-list-item"][data-type="activity"][data-city="CSX"]:not([data-approximate])').first();
   await expect(pinned).toBeVisible();
-  await expect(list.locator('[data-testid="map-list-item"][data-city="CKG"][data-approximate="true"]').first()).toBeAttached();
+  await expect(list.locator('[data-testid="map-list-item"][data-city="CSX"][data-approximate="true"]').first()).toBeAttached();
   await expect(page.getByTestId("map-approximate")).toContainText("shown near the city centre");
   await pinned.click();
   const card = page.getByTestId("map-card");
