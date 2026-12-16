@@ -33,3 +33,4 @@ export * from "./city-stay-levels";
 export * from "./estimate";
 export * from "./setup";
 export * from "./covers";
+export * from "./price-watch";

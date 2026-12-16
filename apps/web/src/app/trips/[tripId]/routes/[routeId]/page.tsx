@@ -358,6 +358,11 @@ function Editor({ view }: { view: RouteView }) {
     const id = decodeURIComponent(window.location.hash.slice(1));
     if (id.startsWith("stop-") || id === "home-card") document.getElementById(id)?.scrollIntoView({ block: "start" });
   }, []);
+  // A stay price-drop notice links here with ?stay=<stop id>: open that stop's Where to stay drawer.
+  useEffect(() => {
+    const stay = new URLSearchParams(window.location.search).get("stay");
+    if (stay) setHotelStop(stay);
+  }, []);
   const china = view.checks.visa.find((v) => v.countryIso === "CN");
   // Warnings and errors only: the figures every route has (nights, the home date) aren't things to look at.
   const toLookAt = view.checks.checks.filter((c) => c.level === "warn" || c.level === "error").length;

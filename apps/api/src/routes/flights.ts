@@ -1,4 +1,4 @@
-import type { FlightPriceHistory, TripFlightPrices } from "@gadaboo/contracts";
+import type { FlightPriceHistory, TripFlightItem, TripFlightPrices } from "@gadaboo/contracts";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";
@@ -36,6 +36,13 @@ export function flightRoutes(app: FastifyInstance, ctx: AppContext) {
     const stored = (await Promise.all(ids.map((rid) => repos.routes.load(rid)))).filter((r) => r !== null);
     const chosen = stored.find((r) => r.route.isCurrent) ?? stored[0];
     if (!chosen) throw notFound("Route");
-    return flights.tripSummary(buildRouteView(chosen, role));
+    const summary = await flights.tripSummary(buildRouteView(chosen, role));
+    // Who watches each flight, so the cost panel can show a Watch toggle on each line.
+    const watches = await repos.watches.forLegs(summary.items.map((i) => i.legId));
+    const mark = <T extends TripFlightItem>(item: T): T => {
+      const on = watches.filter((w) => w.id === item.legId);
+      return { ...item, watching: on.some((w) => w.userId === user.id), watchers: on.length };
+    };
+    return { ...summary, items: summary.items.map(mark), notices: summary.notices.map(mark) };
   });
 }

@@ -1,9 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import { SAMPLE_DATA_NOTE, type FlightPriceHistory, type TripFlightItem } from "@gadaboo/contracts";
 import { dayDate, nearbyDayText, NEARBY_FARE_DAYS, shortDate, type SignalConfidence, type SignalVerdict } from "@gadaboo/rules";
 import { cad, nearbyFareDay as nearbyDay, nearbyFareNote, useLegFlightPrices, useTripFlightPrices } from "@/lib/flights";
 import { PriceChart } from "./price-chart";
+import { PriceWatch } from "./price-watch";
 import { ErrorNote, Spinner } from "./ui";
 
 const VERDICT: Record<SignalVerdict, { label: string; style: string }> = {
@@ -146,6 +148,7 @@ export function FlightPricePanel({ legId }: { legId: string }) {
         <p className="text-xs text-ink-soft">I only track prices for flights between two airports.</p>
       ) : q.data.status === "no_data" ? (
         <div className="space-y-1.5">
+          <PriceWatch kind="legs" id={legId} />
           {q.data.sample ? <SampleBadge /> : null}
           <p className="text-xs text-ink-soft" data-testid="flight-price-empty">
             No prices yet for {q.data.origin} to {q.data.destination}. I&apos;ll take the first snapshot at the next daily update.
@@ -153,7 +156,10 @@ export function FlightPricePanel({ legId }: { legId: string }) {
           <PriceDisclaimer text={q.data.disclaimer} />
         </div>
       ) : (
-        <Body data={q.data} />
+        <div className="space-y-2.5">
+          <PriceWatch kind="legs" id={legId} />
+          <Body data={q.data} />
+        </div>
       )}
     </div>
   );
@@ -182,5 +188,52 @@ export function FlightNotices({ tripId }: { tripId: string }) {
       </ul>
       <p className="mt-1 text-[11px] text-ink-soft">{q.data.disclaimer}</p>
     </section>
+  );
+}
+
+/**
+ * The cost panel's flight lines: each tracked flight on the current route with its latest price and advice, and a
+ * Watch toggle that opens the watch settings for that flight.
+ */
+export function FlightLines({ tripId }: { tripId: string }) {
+  const q = useTripFlightPrices(tripId);
+  const [open, setOpen] = useState<string | null>(null);
+  const data = q.data;
+  if (!data?.enabled || data.items.length === 0) return null;
+  return (
+    <div className="mt-3 border-t border-line pt-3" data-testid="cost-flight-lines">
+      <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-faint">Flight prices{data.sample ? " (sample data)" : ""}</h3>
+      <ul className="mt-1.5 space-y-1.5">
+        {data.items.map((i) => (
+          <li key={i.legId} className="text-xs" data-testid="cost-flight-line">
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+              <span className="font-medium">
+                {i.fromName ?? i.origin} to {i.toName ?? i.destination}
+              </span>
+              <span className="text-ink-faint">{shortDate(i.departDate)}</span>
+              <span className="font-mono">{cad(i.latestCad)}</span>
+              {i.verdict ? <span className={`rounded-full px-1.5 py-px text-[10px] font-semibold ${VERDICT[i.verdict].style}`}>{VERDICT[i.verdict].label}</span> : null}
+              <button
+                type="button"
+                className={`ml-auto font-medium hover:underline ${i.watching ? "text-ok" : "text-sky"}`}
+                aria-expanded={open === i.legId}
+                aria-label={`${i.watching ? "Watching" : "Watch"} ${i.fromName ?? i.origin} to ${i.toName ?? i.destination}`}
+                onClick={() => setOpen(open === i.legId ? null : i.legId)}
+              >
+                {i.watching ? "Watching" : "Watch"}
+              </button>
+            </div>
+            {open === i.legId ? (
+              <div className="mt-1">
+                <PriceWatch kind="legs" id={i.legId} />
+              </div>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+      <div className="mt-1.5">
+        <PriceDisclaimer text={data.disclaimer} />
+      </div>
+    </div>
   );
 }

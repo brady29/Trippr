@@ -1,11 +1,12 @@
 "use client";
 
-import type { AreaStay, HotelSuggestion, StayPart } from "@gadaboo/contracts";
+import { TYPICAL_PRICE_NOTE, type AreaStay, type HotelSuggestion, type StayPart } from "@gadaboo/contracts";
 import { stayLinks } from "@gadaboo/rules";
 import { useState } from "react";
 import { useCreateHotel } from "@/lib/explorer";
 import { useAreaStay, useHotelSuggestions } from "@/lib/stay";
 import { BookingLinks } from "./booking-links";
+import { PriceWatch } from "./price-watch";
 import { Button, ErrorNote, Spinner } from "./ui";
 
 const cad = (n: number | null | undefined) => (n == null ? "n/a" : `CAD ${Math.round(n).toLocaleString("en-CA")}`);
@@ -195,11 +196,17 @@ export function StayCard({
               </span>{" "}
               a night
               <span className="block text-xs text-ink-soft">
-                Median {cad(stay.price.medianCad)}
+                Typical price {cad(stay.price.medianCad)}
                 {stay.price.perPersonCad != null ? ` · ${cad(stay.price.perPersonCad)} a person` : ""}
                 {stay.price.cityMedianCad != null ? ` · ${stay.cityName} median ${cad(stay.price.cityMedianCad)}` : ""}
               </span>
             </p>
+          ) : null}
+          {stay.price?.medianCad != null ? (
+            <div className="mt-1.5">
+              <PriceWatch kind="areas" id={areaId} unit="a night" what="the typical price" />
+              <p className="mt-0.5 text-[11px] text-ink-faint">{TYPICAL_PRICE_NOTE}</p>
+            </div>
           ) : null}
           {stay.market ? (
             <p className="mt-1 text-xs text-ink-soft" data-testid="stay-market">

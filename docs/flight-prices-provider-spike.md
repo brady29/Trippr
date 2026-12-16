@@ -74,8 +74,8 @@ In the job's log line, `nearby` counts the flights tracked by a nearby day that 
 2. Put the API token in Secret Manager as `TRAVELPAYOUTS_TOKEN` and pass it to the Cloud Run Job.
 3. Run one manual job (`--dry-run` first) and compare a stored price with the same fare on the Aviasales site.
 
-## Running the daily job (not yet created)
+## Running the daily job
 
-The database is only reachable inside the VPC, so the job is a Cloud Run Job using the API image with the command `node dist/flight-snapshots.js`, the same VPC connector and database settings as the API, `FLIGHT_PRICES_ENABLED=true`, and `TRAVELPAYOUTS_TOKEN` mapped from Secret Manager. Trigger it once a day with Cloud Scheduler. No Google Cloud resources were created for this change. The notices and the leg price refresh on the next page load or tab focus (the live feed only runs in the API process).
+The database is only reachable inside the VPC, so the job is a Cloud Run Job using the API image with the command `node dist/flight-snapshots.js`, the same VPC connector and database settings as the API, `FLIGHT_PRICES_ENABLED=true`, and `TRAVELPAYOUTS_TOKEN` mapped from Secret Manager (`trippr-travelpayouts-token`). `scripts/setup-ops-jobs.sh` creates it as `trippr-flight-snapshots` with a daily Cloud Scheduler trigger at 09:05 UTC, and the deploy keeps it on the latest image. The notices and the leg price refresh on the next page load or tab focus (the live feed only runs in the API process).
 
-Limits to know: only flights between two airports on a trip's current route are tracked; the flight home is not a leg in the data model today, so it is not covered.
+The job tracks every flight between two airports on each trip's current route: the flight out from home into the first stop, the flights between stops and the ticket home. After each new snapshot it checks the price watches on those legs (Feature 12 of the [fifteen features spec](mindtrip-features-spec.md)) and sends a `price_drop` notice through notify to each member whose price fell past their threshold (default `FLIGHT_PRICES_DROP_PCT`) or under their target. Hotels have no provider yet; see [the hotel spike](hotel-prices-provider-spike.md).
