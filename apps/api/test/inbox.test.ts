@@ -31,27 +31,27 @@ const receipt = (total: number, currency: string, title = "Dinner at Ichiran") =
 let h: Harness;
 let owner: Awaited<ReturnType<typeof signIn>>;
 let viewer: Awaited<ReturnType<typeof signIn>>;
-let sia: RouteView["stops"][number];
+let wuh: RouteView["stops"][number];
 
 const leg = (over: Partial<NonNullable<Extracted["items"][number]["leg"]>> = {}) => ({
   kind: "leg" as const,
-  summary: "Train G89 Beijing West → Xi'an North",
+  summary: "Train G89 Changsha South → Wuhan",
   expense: null,
   stay: null,
   activity: null,
   leg: {
     mode: "hsr" as const,
     status: "booked" as const,
-    fromCityCode: "BJS",
-    toCityCode: "SIA",
-    fromName: "Beijing West",
-    toName: "Xi'an North",
+    fromCityCode: "CSX",
+    toCityCode: "WUH",
+    fromName: "Changsha South",
+    toName: "Wuhan",
     fromAirport: null,
     toAirport: null,
     operator: "China Railway",
     number: "G89",
-    departAt: `${sia.arrive}T09:00+08:00`,
-    arriveAt: `${sia.arrive}T13:30+08:00`,
+    departAt: `${wuh.arrive}T09:00+08:00`,
+    arriveAt: `${wuh.arrive}T10:30+08:00`,
     pricePerPersonCad: 120,
     bookingRef: "E99887766",
     seat: "05C",
@@ -69,7 +69,7 @@ beforeAll(async () => {
   await owner.api.post(`/invites/${h.ownerInvite}/accept`);
   const invite = await owner.api.post(`/trips/${TRIP}/invites`, { role: "viewer" });
   await viewer.api.post(`/invites/${invite.body.token}/accept`);
-  sia = (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body.stops.find((s) => s.city.code === "SIA")!;
+  wuh = (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body.stops.find((s) => s.city.code === "WUH")!;
 });
 
 afterAll(async () => {
@@ -83,17 +83,17 @@ describe("trip inbox", () => {
         leg(),
         {
           kind: "stay",
-          summary: "Inbox Hotel, Xi'an",
+          summary: "Inbox Hotel, Wuhan",
           expense: null,
           leg: null,
           activity: null,
           stay: {
             status: "booked",
-            hotelName: "Inbox Hotel Xi'an",
-            cityCode: "SIA",
-            areaName: "Muslim Quarter",
-            checkIn: sia.arrive,
-            checkOut: sia.depart,
+            hotelName: "Inbox Hotel Wuhan",
+            cityCode: "WUH",
+            areaName: "Jianghan Road",
+            checkIn: wuh.arrive,
+            checkOut: wuh.depart,
             rooms: 3,
             perNightCad: 90,
             url: "https://example.com/inbox-hotel",
@@ -102,13 +102,13 @@ describe("trip inbox", () => {
         },
         {
           kind: "activity",
-          summary: "Terracotta Warriors at night, Xi'an (from TikTok)",
+          summary: "Yellow Crane Tower at night, Wuhan (from TikTok)",
           expense: null,
           leg: null,
           stay: null,
           activity: {
-            title: "Terracotta Warriors night tour",
-            cityCode: "sia",
+            title: "Yellow Crane Tower night tour",
+            cityCode: "wuh",
             url: "https://www.tiktok.com/@someone/video/123",
             tags: ["History", "not a tag!"],
             costCad: 40,
@@ -124,17 +124,17 @@ describe("trip inbox", () => {
       ["stay", "applied"],
       ["activity", "applied"],
     ]);
-    expect(res.body[0]!.stopLabel).toBe(`Xi'an (stop ${sia.order + 1})`);
+    expect(res.body[0]!.stopLabel).toBe(`Wuhan (stop ${wuh.order + 1})`);
 
     const view = (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body;
-    const stop = view.stops.find((s) => s.id === sia.id)!;
+    const stop = view.stops.find((s) => s.id === wuh.id)!;
     const added = stop.legs.find((l) => l.number === "G89")!;
-    expect(added).toMatchObject({ mode: "hsr", status: "booked", priceCad: 120, departAt: `${sia.arrive}T09:00+08:00` });
+    expect(added).toMatchObject({ mode: "hsr", status: "booked", priceCad: 120, departAt: `${wuh.arrive}T09:00+08:00` });
     expect((await owner.api.get<LegPrivate>(`/legs/${added.id}/private`)).body).toMatchObject({ bookingRef: "E99887766", seat: "05C" });
-    expect(stop.stays.find((s) => s.hotel.name === "Inbox Hotel Xi'an")).toMatchObject({ status: "booked", rooms: 3 });
+    expect(stop.stays.find((s) => s.hotel.name === "Inbox Hotel Wuhan")).toMatchObject({ status: "booked", rooms: 3 });
 
-    const ideas = (await owner.api.get<LibraryActivity[]>(`/cities/SIA/activities?tripId=${TRIP}`)).body;
-    const idea = ideas.find((a) => a.title === "Terracotta Warriors night tour")!;
+    const ideas = (await owner.api.get<LibraryActivity[]>(`/cities/WUH/activities?tripId=${TRIP}`)).body;
+    const idea = ideas.find((a) => a.title === "Yellow Crane Tower night tour")!;
     expect(idea).toMatchObject({ url: "https://www.tiktok.com/@someone/video/123", costCad: 40 });
     expect(idea.tags).toEqual(["history"]);
     const comments = await owner.api.get<{ text: string }[]>(`/activities/${idea.id}/comments`);
@@ -149,20 +149,20 @@ describe("trip inbox", () => {
     const [item] = (await owner.api.post<InboxItem[]>(`/trips/${TRIP}/inbox`, { text: "Forwarded again" })).body;
     expect(item).toMatchObject({ status: "applied" });
     expect(item!.note).toContain("already on");
-    const stop = (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body.stops.find((s) => s.id === sia.id)!;
+    const stop = (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body.stops.find((s) => s.id === wuh.id)!;
     expect(stop.legs.filter((l) => l.number === "G89")).toHaveLength(1);
   });
 
   it("waits for a stop when the place isn't on the route, then adds it where you say", async () => {
-    next = { items: [leg({ number: "TG1", toCityCode: "BKK", toName: "Bangkok Hua Lamphong", departAt: null, arriveAt: null })] };
-    const [item] = (await owner.api.post<InboxItem[]>(`/trips/${TRIP}/inbox`, { text: "Train to Bangkok" })).body;
+    next = { items: [leg({ number: "G651", toCityCode: "SIA", toName: "Xi'an North", departAt: null, arriveAt: null })] };
+    const [item] = (await owner.api.post<InboxItem[]>(`/trips/${TRIP}/inbox`, { text: "Train to Xi'an" })).body;
     expect(item).toMatchObject({ status: "pending", stopId: null });
-    expect(item!.note).toContain("Bangkok isn't on the current route");
+    expect(item!.note).toContain("Xi'an isn't on the current route");
 
-    const accepted = await owner.api.post<InboxItem>(`/inbox/${item!.id}/accept`, { stopId: sia.id });
-    expect(accepted.body).toMatchObject({ status: "applied", stopId: sia.id });
-    const stop = (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body.stops.find((s) => s.id === sia.id)!;
-    expect(stop.legs.some((l) => l.number === "TG1")).toBe(true);
+    const accepted = await owner.api.post<InboxItem>(`/inbox/${item!.id}/accept`, { stopId: wuh.id });
+    expect(accepted.body).toMatchObject({ status: "applied", stopId: wuh.id });
+    const stop = (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body.stops.find((s) => s.id === wuh.id)!;
+    expect(stop.legs.some((l) => l.number === "G651")).toBe(true);
   });
 
   it("records a reader failure and lets you dismiss it", async () => {
@@ -200,7 +200,7 @@ describe("trip inbox", () => {
     const anon = client(h.app);
     expect((await anon.post(`/inbound/postmark?secret=wrong-secret-value-123`, mail())).status).toBe(403);
 
-    next = { items: [leg({ number: "G91", departAt: `${sia.arrive}T15:00+08:00`, arriveAt: null })] };
+    next = { items: [leg({ number: "G91", departAt: `${wuh.arrive}T15:00+08:00`, arriveAt: null })] };
     const before = (await owner.api.get<InboxResult>(`/trips/${TRIP}/inbox`)).body.items.length;
     expect((await anon.post(`/inbound/postmark?secret=${SECRET}`, mail())).status).toBe(200);
     let items = (await owner.api.get<InboxResult>(`/trips/${TRIP}/inbox`)).body.items;

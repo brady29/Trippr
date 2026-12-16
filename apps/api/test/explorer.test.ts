@@ -52,16 +52,19 @@ describe("migration", () => {
     const seedFile = (f: string) => JSON.parse(readFileSync(join(SEED_DIR, f), "utf8"));
     expect(h.explorer).toMatchObject({ ran: true, hubs: seedFile("hubs.json").hubs.length, areas: seedFile("areas.json").areas.length });
     const main = (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body;
-    const tyo = stopIn(main, "TYO");
-    expect(tyo.legs).toEqual([
-      expect.objectContaining({ mode: "flight", status: "idea", from: expect.objectContaining({ id: "YYZ", kind: "airport" }), to: expect.objectContaining({ id: "HND" }) }),
+    const sel = stopIn(main, "SEL");
+    expect(sel.legs).toEqual([
+      expect.objectContaining({ mode: "flight", status: "idea", from: expect.objectContaining({ id: "YYZ", kind: "airport" }), to: expect.objectContaining({ id: "ICN" }) }),
     ]);
-    expect(stopIn(main, "SIA").legs[0]).toMatchObject({ mode: "hsr", from: { id: "stn-beijing-west" }, to: { id: "stn-xian-north" } });
-    expect(stopIn(main, "HKG").legs[0]).toMatchObject({ mode: "train", from: { id: "stn-futian" }, to: { id: "stn-west-kowloon" } });
-    // A boat into Komodo has no hub, so no leg.
+    expect(stopIn(main, "PUS").legs[0]).toMatchObject({ mode: "hsr", from: { id: "stn-seoul" }, to: { id: "stn-busan" } });
+    expect(stopIn(main, "SZX").legs[0]).toMatchObject({ mode: "train", from: { id: "stn-west-kowloon" }, to: { id: "stn-futian" } });
+    // The slow boat into Luang Prabang has no hub, so no leg.
+    const indochina = (await owner.api.get<RouteView>(`/routes/route-indochina`)).body;
+    expect(stopIn(indochina, "LPQ").legs).toEqual([]);
+    // Shanghai's hubs are Pudong airport and Hongqiao station, not the retired city nodes.
     const shanghai = (await owner.api.get<RouteView>(`/routes/${SHANGHAI}`)).body;
-    expect(stopIn(shanghai, "KOM").legs).toEqual([]);
-    expect(stopIn(shanghai, "SHA").legs[0]).toMatchObject({ to: { id: "stn-shanghai-hongqiao" } });
+    expect(stopIn(shanghai, "SHA").legs[0]).toMatchObject({ to: { id: "PVG" } });
+    expect(stopIn(shanghai, "NKG").legs[0]).toMatchObject({ mode: "hsr", from: { id: "stn-shanghai-hongqiao" }, to: { id: "stn-nanjing-south" } });
   });
 
   it("retires the Pudong and Longyang Road city nodes and links the hubs instead", async () => {
@@ -95,14 +98,14 @@ describe("legs", () => {
 
   it("adds a leg with a booking reference and returns the route", async () => {
     const view = (await editor.api.get<RouteView>(`/routes/${SHANGHAI}`)).body;
-    const lbj = stopIn(view, "LBJ");
-    const res = await editor.api.post<RouteView>(`/stops/${lbj.id}/legs`, {
+    const bkk = stopIn(view, "BKK");
+    const res = await editor.api.post<RouteView>(`/stops/${bkk.id}/legs`, {
       mode: "flight",
-      from: { kind: "airport", id: "SGN" },
-      to: { kind: "airport", id: "LBJ" },
-      operator: "VietJet",
-      number: "VJ 999",
-      departAt: `${lbj.arrive}T08:05+07:00`,
+      from: { kind: "airport", id: "PEK" },
+      to: { kind: "airport", id: "BKK" },
+      operator: "Air China",
+      number: "CA 999",
+      departAt: `${bkk.arrive}T08:05+08:00`,
       priceCad: 240,
       status: "booked",
       bookingRef: SECRET_REF,
@@ -111,10 +114,10 @@ describe("legs", () => {
     });
     expect(res.status).toBe(201);
     expect(res.body.route.version).toBe(view.route.version + 1);
-    const legs = stopIn(res.body, "LBJ").legs;
-    const added = legs.find((l) => l.number === "VJ 999")!;
+    const legs = stopIn(res.body, "BKK").legs;
+    const added = legs.find((l) => l.number === "CA 999")!;
     legId = added.id;
-    expect(added).toMatchObject({ status: "booked", priceCad: 240, from: { id: "SGN" }, to: { id: "LBJ" } });
+    expect(added).toMatchObject({ status: "booked", priceCad: 240, from: { id: "PEK" }, to: { id: "BKK" } });
     expect(JSON.stringify(res.body)).not.toContain(SECRET_REF);
     // Priced legs replace the stop's travel estimate in the budget.
     expect(res.body.budget.perPerson.travel - view.budget.perPerson.travel).toBe(240);
@@ -136,14 +139,14 @@ describe("legs", () => {
   it("edits a leg, re-points its hubs, and refuses a stale version", async () => {
     const view = (await editor.api.get<RouteView>(`/routes/${SHANGHAI}`)).body;
     const res = await editor.api.patch<RouteView>(`/legs/${legId}`, {
-      from: { kind: "airport", id: "DPS" },
+      from: { kind: "airport", id: "PVG" },
       priceCad: 180,
       seat: null,
       version: view.route.version,
     });
     expect(res.status).toBe(200);
-    const leg = stopIn(res.body, "LBJ").legs.find((l) => l.id === legId)!;
-    expect(leg).toMatchObject({ priceCad: 180, from: { id: "DPS" }, operator: "VietJet" });
+    const leg = stopIn(res.body, "BKK").legs.find((l) => l.id === legId)!;
+    expect(leg).toMatchObject({ priceCad: 180, from: { id: "PVG" }, operator: "Air China" });
     expect((await editor.api.get<LegPrivate>(`/legs/${legId}/private`)).body.seat).toBeNull();
     const stale = await editor.api.patch(`/legs/${legId}`, { priceCad: 1, version: view.route.version });
     expect(stale.status).toBe(409);
@@ -163,7 +166,7 @@ describe("legs", () => {
     expect((await editor.api.del(`/legs/${legId}?version=${view.route.version - 1}`)).status).toBe(409);
     const res = await editor.api.del<RouteView>(`/legs/${legId}?version=${view.route.version}`);
     expect(res.status).toBe(200);
-    expect(stopIn(res.body, "LBJ").legs.map((l) => l.id)).not.toContain(legId);
+    expect(stopIn(res.body, "BKK").legs.map((l) => l.id)).not.toContain(legId);
   });
 });
 
@@ -173,22 +176,22 @@ describe("areas and hotels", () => {
   let hotelB = "";
 
   it("lists the suggested areas for a city and adds a new one", async () => {
-    const tokyo = (await viewer.api.get<Area[]>(`/cities/TYO/areas?tripId=${TRIP}`)).body;
-    expect(tokyo.map((a) => a.name).sort()).toEqual(["Asakusa", "Shibuya", "Shinjuku"]);
-    expect((await viewer.api.post("/areas", { tripId: TRIP, cityCode: "TYO", name: "Ginza" })).status).toBe(403);
+    const hongKong = (await viewer.api.get<Area[]>(`/cities/HKG/areas?tripId=${TRIP}`)).body;
+    expect(hongKong.map((a) => a.name).sort()).toEqual(["Sheung Wan", "Tsim Sha Tsui"]);
+    expect((await viewer.api.post("/areas", { tripId: TRIP, cityCode: "HKG", name: "Central" })).status).toBe(403);
     const created = await editor.api.post<Area>("/areas", {
       tripId: TRIP,
-      cityCode: "TYO",
-      name: "Ueno",
+      cityCode: "HKG",
+      name: "Mong Kok",
       vibes: ["budget", "transit"],
-      lat: 35.712,
-      lon: 139.776,
+      lat: 22.319,
+      lon: 114.169,
     });
     expect(created.status).toBe(201);
     areaId = created.body.id;
-    expect(created.body).toMatchObject({ name: "Ueno", vibes: ["budget", "transit"], hotelCount: 0, cityCode: "TYO" });
-    const patched = await editor.api.patch<Area>(`/areas/${areaId}`, { note: "Near the park", lat: null });
-    expect(patched.body).toMatchObject({ note: "Near the park", lat: null, lon: 139.776 });
+    expect(created.body).toMatchObject({ name: "Mong Kok", vibes: ["budget", "transit"], hotelCount: 0, cityCode: "HKG" });
+    const patched = await editor.api.patch<Area>(`/areas/${areaId}`, { note: "Near the markets", lat: null });
+    expect(patched.body).toMatchObject({ note: "Near the markets", lat: null, lon: 114.169 });
     const voted = await viewer.api.put<Area>(`/areas/${areaId}/vote`, { value: 1 });
     expect(voted.body).toMatchObject({ votes: 1, myVote: 1 });
   });
@@ -197,17 +200,17 @@ describe("areas and hotels", () => {
     const a = await editor.api.post<Hotel>("/hotels", {
       tripId: TRIP,
       areaId,
-      name: "Ueno Capsule & Rooms",
+      name: "Mong Kok Capsule & Rooms",
       priceCadPerNight: 200,
-      lat: 35.711,
-      lon: 139.777,
+      lat: 22.318,
+      lon: 114.17,
     });
     expect(a.status).toBe(201);
     hotelA = a.body.id;
-    expect(a.body).toMatchObject({ priceBasis: "room", sleeps: 2, areaName: "Ueno", cityCode: "TYO", stays: [] });
-    const b = await editor.api.post<Hotel>("/hotels", { tripId: TRIP, areaId, name: "Hostel Ueno", priceCadPerNight: 45, priceBasis: "person" });
+    expect(a.body).toMatchObject({ priceBasis: "room", sleeps: 2, areaName: "Mong Kok", cityCode: "HKG", stays: [] });
+    const b = await editor.api.post<Hotel>("/hotels", { tripId: TRIP, areaId, name: "Hostel Mong Kok", priceCadPerNight: 45, priceBasis: "person" });
     hotelB = b.body.id;
-    const list = (await viewer.api.get<Hotel[]>(`/trips/${TRIP}/hotels?city=TYO`)).body;
+    const list = (await viewer.api.get<Hotel[]>(`/trips/${TRIP}/hotels?city=HKG`)).body;
     expect(list.map((x) => x.id).sort()).toEqual([hotelA, hotelB].sort());
     expect((await viewer.api.put<Hotel>(`/hotels/${hotelA}/vote`, { value: -1 })).body).toMatchObject({ votes: -1, myVote: -1 });
     // An area with hotels cannot be deleted.
@@ -216,23 +219,23 @@ describe("areas and hotels", () => {
 
   it("chooses one hotel per stop, and the budget uses its per-person price", async () => {
     let view = (await editor.api.get<RouteView>(`/routes/${MAIN}`)).body;
-    const tyo = stopIn(view, "TYO");
-    let res = await editor.api.put<RouteView>(`/stops/${tyo.id}/stays/${hotelA}`, { status: "chosen", version: view.route.version });
+    const hkg = stopIn(view, "HKG");
+    let res = await editor.api.put<RouteView>(`/stops/${hkg.id}/stays/${hotelA}`, { status: "chosen", version: view.route.version });
     expect(res.status).toBe(200);
     view = res.body;
-    expect(stopIn(view, "TYO").stays).toEqual([
+    expect(stopIn(view, "HKG").stays).toEqual([
       expect.objectContaining({ status: "chosen", perPersonCadPerNight: 100, hotel: expect.objectContaining({ id: hotelA }) }),
     ]);
-    expect(view.budget.perPerson.stay).toBe(400); // 4 nights × $100
+    expect(view.budget.perPerson.stay).toBe(300); // 3 nights × $100
     // Choosing the other hotel demotes the first to the shortlist.
-    res = await editor.api.put<RouteView>(`/stops/${tyo.id}/stays/${hotelB}`, { status: "chosen", version: view.route.version });
+    res = await editor.api.put<RouteView>(`/stops/${hkg.id}/stays/${hotelB}`, { status: "chosen", version: view.route.version });
     view = res.body;
-    const stays = stopIn(view, "TYO").stays;
+    const stays = stopIn(view, "HKG").stays;
     expect(stays.find((s) => s.hotel.id === hotelB)!.status).toBe("chosen");
     expect(stays.find((s) => s.hotel.id === hotelA)!.status).toBe("shortlist");
-    expect(view.budget.perPerson.stay).toBe(180); // 4 × $45 per person
+    expect(view.budget.perPerson.stay).toBe(135); // 3 × $45 per person
     // A stale version is refused.
-    expect((await editor.api.put(`/stops/${tyo.id}/stays/${hotelA}`, { status: "chosen", version: 0 })).status).toBe(409);
+    expect((await editor.api.put(`/stops/${hkg.id}/stays/${hotelA}`, { status: "chosen", version: 0 })).status).toBe(409);
   });
 
   it("refuses a hotel from another city", async () => {
@@ -244,53 +247,53 @@ describe("areas and hotels", () => {
 
   it("records booked dates and warns when the stop moves", async () => {
     let view = (await editor.api.get<RouteView>(`/routes/${MAIN}`)).body;
-    const tyo = stopIn(view, "TYO");
-    view = (await editor.api.put<RouteView>(`/stops/${tyo.id}/stays/${hotelB}`, { status: "booked", rooms: 3, version: view.route.version })).body;
+    const hkg = stopIn(view, "HKG");
+    view = (await editor.api.put<RouteView>(`/stops/${hkg.id}/stays/${hotelB}`, { status: "booked", rooms: 3, version: view.route.version })).body;
     expect(view.checks.checks.some((c) => c.kind === "stay-dates")).toBe(false);
-    view = (await editor.api.patch<RouteView>(`/stops/${tyo.id}`, { nights: 5, version: view.route.version })).body;
+    view = (await editor.api.patch<RouteView>(`/stops/${hkg.id}`, { nights: 4, version: view.route.version })).body;
     expect(view.checks.checks.find((c) => c.kind === "stay-dates")).toMatchObject({ level: "warn", hotelId: hotelB });
-    view = (await editor.api.patch<RouteView>(`/stops/${tyo.id}`, { nights: 4, version: view.route.version })).body;
+    view = (await editor.api.patch<RouteView>(`/stops/${hkg.id}`, { nights: 3, version: view.route.version })).body;
     expect(view.checks.checks.some((c) => c.kind === "stay-dates")).toBe(false);
   });
 
   it("keeps the dates a booking was made for, given or already stored", async () => {
     let view = (await editor.api.get<RouteView>(`/routes/${MAIN}`)).body;
-    const tyo = stopIn(view, "TYO");
-    const booked = () => stopIn(view, "TYO").stays.find((s) => s.hotel.id === hotelB)!;
-    expect([booked().arrive, booked().depart]).toEqual([tyo.arrive, tyo.depart]);
+    const hkg = stopIn(view, "HKG");
+    const booked = () => stopIn(view, "HKG").stays.find((s) => s.hotel.id === hotelB)!;
+    expect([booked().arrive, booked().depart]).toEqual([hkg.arrive, hkg.depart]);
 
-    const later = { arrive: addDays(tyo.arrive, 1), depart: addDays(tyo.depart, 1) };
-    view = (await editor.api.put<RouteView>(`/stops/${tyo.id}/stays/${hotelB}`, { status: "booked", ...later, version: view.route.version })).body;
+    const later = { arrive: addDays(hkg.arrive, 1), depart: addDays(hkg.depart, 1) };
+    view = (await editor.api.put<RouteView>(`/stops/${hkg.id}/stays/${hotelB}`, { status: "booked", ...later, version: view.route.version })).body;
     expect([booked().arrive, booked().depart]).toEqual([later.arrive, later.depart]);
     expect(view.checks.checks.find((c) => c.kind === "stay-dates")).toMatchObject({ hotelId: hotelB });
 
     // Marking it booked again (say, to change the rooms) keeps those dates.
-    view = (await editor.api.put<RouteView>(`/stops/${tyo.id}/stays/${hotelB}`, { status: "booked", rooms: 2, version: view.route.version })).body;
+    view = (await editor.api.put<RouteView>(`/stops/${hkg.id}/stays/${hotelB}`, { status: "booked", rooms: 2, version: view.route.version })).body;
     expect(booked().arrive).toBe(later.arrive);
 
-    const bad = await editor.api.put(`/stops/${tyo.id}/stays/${hotelB}`, { status: "booked", arrive: tyo.depart, depart: tyo.arrive, version: view.route.version });
+    const bad = await editor.api.put(`/stops/${hkg.id}/stays/${hotelB}`, { status: "booked", arrive: hkg.depart, depart: hkg.arrive, version: view.route.version });
     expect(bad.status).toBe(400);
 
-    view = (await editor.api.put<RouteView>(`/stops/${tyo.id}/stays/${hotelB}`, { status: "booked", arrive: tyo.arrive, depart: tyo.depart, version: view.route.version })).body;
+    view = (await editor.api.put<RouteView>(`/stops/${hkg.id}/stays/${hotelB}`, { status: "booked", arrive: hkg.arrive, depart: hkg.depart, version: view.route.version })).body;
     expect(view.checks.checks.some((c) => c.kind === "stay-dates")).toBe(false);
   });
 
   it("keeps a booking's free-cancellation date on hotels and tickets", async () => {
     let view = (await editor.api.get<RouteView>(`/routes/${MAIN}`)).body;
-    const tyo = stopIn(view, "TYO");
-    view = (await editor.api.put<RouteView>(`/stops/${tyo.id}/stays/${hotelB}`, { status: "booked", freeCancelUntil: "2027-04-01", version: view.route.version })).body;
-    expect(stopIn(view, "TYO").stays.find((s) => s.hotel.id === hotelB)).toMatchObject({ status: "booked", freeCancelUntil: "2027-04-01" });
+    const hkg = stopIn(view, "HKG");
+    view = (await editor.api.put<RouteView>(`/stops/${hkg.id}/stays/${hotelB}`, { status: "booked", freeCancelUntil: "2027-04-01", version: view.route.version })).body;
+    expect(stopIn(view, "HKG").stays.find((s) => s.hotel.id === hotelB)).toMatchObject({ status: "booked", freeCancelUntil: "2027-04-01" });
     // Re-marking it booked without the field keeps it; null clears it.
-    view = (await editor.api.put<RouteView>(`/stops/${tyo.id}/stays/${hotelB}`, { status: "booked", rooms: 2, version: view.route.version })).body;
-    expect(stopIn(view, "TYO").stays.find((s) => s.hotel.id === hotelB)!.freeCancelUntil).toBe("2027-04-01");
-    view = (await editor.api.put<RouteView>(`/stops/${tyo.id}/stays/${hotelB}`, { status: "booked", freeCancelUntil: null, version: view.route.version })).body;
-    expect(stopIn(view, "TYO").stays.find((s) => s.hotel.id === hotelB)!.freeCancelUntil ?? null).toBeNull();
+    view = (await editor.api.put<RouteView>(`/stops/${hkg.id}/stays/${hotelB}`, { status: "booked", rooms: 2, version: view.route.version })).body;
+    expect(stopIn(view, "HKG").stays.find((s) => s.hotel.id === hotelB)!.freeCancelUntil).toBe("2027-04-01");
+    view = (await editor.api.put<RouteView>(`/stops/${hkg.id}/stays/${hotelB}`, { status: "booked", freeCancelUntil: null, version: view.route.version })).body;
+    expect(stopIn(view, "HKG").stays.find((s) => s.hotel.id === hotelB)!.freeCancelUntil ?? null).toBeNull();
 
-    const leg = stopIn(view, "TYO").legs[0]!;
+    const leg = stopIn(view, "HKG").legs[0]!;
     view = (await editor.api.patch<RouteView>(`/legs/${leg.id}`, { freeCancelUntil: "2027-03-20", version: view.route.version })).body;
-    expect(stopIn(view, "TYO").legs[0]!.freeCancelUntil).toBe("2027-03-20");
+    expect(stopIn(view, "HKG").legs[0]!.freeCancelUntil).toBe("2027-03-20");
     view = (await editor.api.patch<RouteView>(`/legs/${leg.id}`, { freeCancelUntil: null, version: view.route.version })).body;
-    expect(stopIn(view, "TYO").legs[0]!.freeCancelUntil ?? null).toBeNull();
+    expect(stopIn(view, "HKG").legs[0]!.freeCancelUntil ?? null).toBeNull();
   });
 
   it("sets several stops' nights in one versioned write", async () => {
@@ -324,17 +327,17 @@ describe("areas and hotels", () => {
     const copy = (await editor.api.post<RouteView>(`/trips/${TRIP}/routes`, { fromRouteId: MAIN, name: "Main with hotels" })).body;
     expect(copy.stops.map((s) => s.legs.length)).toEqual(source.stops.map((s) => s.legs.length));
     expect(copy.stops[0]!.legs[0]!.id).not.toBe(source.stops[0]!.legs[0]!.id);
-    expect(stopIn(copy, "TYO").stays.map((s) => [s.hotel.id, s.status])).toEqual(stopIn(source, "TYO").stays.map((s) => [s.hotel.id, s.status]));
+    expect(stopIn(copy, "HKG").stays.map((s) => [s.hotel.id, s.status])).toEqual(stopIn(source, "HKG").stays.map((s) => [s.hotel.id, s.status]));
     expect(copy.budget.perPerson.stay).toBe(source.budget.perPerson.stay);
   });
 
   it("removes a stay with ?version=", async () => {
     const view = (await editor.api.get<RouteView>(`/routes/${MAIN}`)).body;
-    const tyo = stopIn(view, "TYO");
-    const res = await editor.api.del<RouteView>(`/stops/${tyo.id}/stays/${hotelA}?version=${view.route.version}`);
+    const hkg = stopIn(view, "HKG");
+    const res = await editor.api.del<RouteView>(`/stops/${hkg.id}/stays/${hotelA}?version=${view.route.version}`);
     expect(res.status).toBe(200);
-    expect(stopIn(res.body, "TYO").stays.map((s) => s.hotel.id)).not.toContain(hotelA);
-    expect((await editor.api.del(`/stops/${tyo.id}/stays/${hotelA}?version=${res.body.route.version}`)).status).toBe(404);
+    expect(stopIn(res.body, "HKG").stays.map((s) => s.hotel.id)).not.toContain(hotelA);
+    expect((await editor.api.del(`/stops/${hkg.id}/stays/${hotelA}?version=${res.body.route.version}`)).status).toBe(404);
   });
 });
 
@@ -344,7 +347,7 @@ describe("graph export", () => {
     expect(res.status).toBe(200);
     expect(res.headers["etag"]).toBeTruthy();
     const g = res.body;
-    expect(g.meta).toMatchObject({ tripId: TRIP, scope: "trip", truncated: false, tripStart: "2027-05-10" });
+    expect(g.meta).toMatchObject({ tripId: TRIP, scope: "trip", truncated: false, tripStart: "2027-09-13" });
     expect(g.meta.routes.length).toBeGreaterThanOrEqual(2);
     const types = new Set(g.nodes.map((n) => n.type));
     for (const t of ["trip", "route", "stop", "city", "country", "activity", "area", "hotel", "station", "airport", "leg"]) {
@@ -357,18 +360,18 @@ describe("graph export", () => {
     const ids = new Set(g.nodes.map((n) => n.id));
     expect(g.edges.every((e) => ids.has(e.source) && ids.has(e.target))).toBe(true);
     // Prefixed ids, coordinates on placeable nodes, colour tags on activities.
-    expect(ids.has("city:CKG")).toBe(true);
-    expect(ids.has("apt:HND")).toBe(true);
-    expect(ids.has("stn:stn-xian-north")).toBe(true);
-    expect(ids.has("act:act-liziba")).toBe(true);
+    expect(ids.has("city:SZX")).toBe(true);
+    expect(ids.has("apt:ICN")).toBe(true);
+    expect(ids.has("stn:stn-busan")).toBe(true);
+    expect(ids.has("act:act-huaqiangbei")).toBe(true);
     for (const n of g.nodes.filter((n) => ["city", "stop", "station", "airport"].includes(n.type))) {
       expect(typeof n.lat).toBe("number");
       expect(typeof n.lon).toBe("number");
     }
-    const liziba = g.nodes.find((n) => n.id === "act:act-liziba")!;
-    expect(liziba.style).toMatchObject({ tag: "tech", planned: true });
-    expect(liziba.style.routes).toContain(MAIN);
-    expect(g.nodes.find((n) => n.id === "act:act-npb")!.style).toMatchObject({ tag: "sport", fixedDate: true });
+    const huaqiangbei = g.nodes.find((n) => n.id === "act:act-huaqiangbei")!;
+    expect(huaqiangbei.style).toMatchObject({ tag: "tech", planned: true });
+    expect(huaqiangbei.style.routes).toContain(MAIN);
+    expect(g.nodes.find((n) => n.id === "act:act-happy-valley")!.style).toMatchObject({ tag: "sport", fixedDate: true });
     // NEXT edges follow each route's stop order.
     expect(g.edges.filter((e) => e.type === "NEXT").length).toBe(
       g.nodes.filter((n) => n.type === "stop").length - g.nodes.filter((n) => n.type === "route").length,
@@ -394,13 +397,13 @@ describe("graph export", () => {
     // Bund is in Shanghai, which Main skips.
     expect(route.nodes.some((n) => n.id === "act:act-bund")).toBe(false);
 
-    const city = (await viewer.api.get<GraphJSON>(`/trips/${TRIP}/graph?scope=city&city=CKG`)).body;
-    expect(city.nodes.filter((n) => n.type === "city").map((n) => n.id)).toEqual(["city:CKG"]);
-    // Every station serving the city, plus the far end of legs into it (Xi'an North).
+    const city = (await viewer.api.get<GraphJSON>(`/trips/${TRIP}/graph?scope=city&city=SZX`)).body;
+    expect(city.nodes.filter((n) => n.type === "city").map((n) => n.id)).toEqual(["city:SZX"]);
+    // Every station serving the city, plus the far end of legs into it (Hong Kong West Kowloon).
     expect(city.nodes.filter((n) => n.type === "station").map((n) => n.id)).toEqual(
-      expect.arrayContaining(["stn:stn-chongqing-north", "stn:stn-chongqing-west", "stn:stn-xian-north"]),
+      expect.arrayContaining(["stn:stn-shenzhen-north", "stn:stn-futian", "stn:stn-west-kowloon"]),
     );
-    expect(city.nodes.filter((n) => n.type === "activity").every((n) => n.cityCode === "CKG")).toBe(true);
+    expect(city.nodes.filter((n) => n.type === "activity").every((n) => n.cityCode === "SZX")).toBe(true);
     expect((await viewer.api.get(`/trips/${TRIP}/graph?scope=city`)).status).toBe(400);
   });
 
@@ -424,10 +427,10 @@ describe("graph export", () => {
   });
 
   it("expands one node's neighbourhood", async () => {
-    const res = await viewer.api.get<GraphJSON>(`/trips/${TRIP}/graph/nodes/city:CKG/neighbours?limit=100`);
+    const res = await viewer.api.get<GraphJSON>(`/trips/${TRIP}/graph/nodes/city:SZX/neighbours?limit=100`);
     expect(res.status).toBe(200);
-    expect(res.body.nodes.map((n) => n.id)).toContain("act:act-liziba");
-    expect(res.body.edges.every((e) => e.source === "city:CKG" || e.target === "city:CKG")).toBe(true);
+    expect(res.body.nodes.map((n) => n.id)).toContain("act:act-huaqiangbei");
+    expect(res.body.edges.every((e) => e.source === "city:SZX" || e.target === "city:SZX")).toBe(true);
     expect((await viewer.api.get(`/trips/${TRIP}/graph/nodes/city:NOPE/neighbours`)).status).toBe(404);
   });
 

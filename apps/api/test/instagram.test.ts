@@ -106,7 +106,7 @@ const lastReply = (igsid: string) => sent.filter((s) => s.igsid === igsid).at(-1
 async function linkAs(who: typeof owner, igsid: string) {
   const code = (await who.api.get<InstagramStatus>(`/trips/${TRIP}/instagram`)).body.code!;
   await hook(dm(igsid, { text: code }));
-  expect(lastReply(igsid)).toContain("Linked to Asia 2027");
+  expect(lastReply(igsid)).toContain("Linked to Sample trip: East Asia");
 }
 
 beforeAll(async () => {
@@ -221,7 +221,7 @@ describe("the Instagram bot", () => {
   it("uses each link code once, and a code a week old has run out", async () => {
     const code = (await editor.api.get<InstagramStatus>(`/trips/${TRIP}/instagram`)).body.code!;
     await hook(dm("720", { text: code }));
-    expect(lastReply("720")).toContain("Linked to Asia 2027");
+    expect(lastReply("720")).toContain("Linked to Sample trip: East Asia");
     // Someone else who saw the same code can't link theirs.
     await hook(dm("721", { text: code }));
     expect(lastReply("721")).toContain("That code didn't work");
@@ -242,7 +242,7 @@ describe("the Instagram bot", () => {
   it("links one account when two race with the same code, and finds a code inside a sentence", async () => {
     const code = (await editor.api.get<InstagramStatus>(`/trips/${TRIP}/instagram`)).body.code!;
     await Promise.all([hook(dm("730", { text: code })), hook(dm("731", { text: code }))]);
-    const linked = ["730", "731"].filter((id) => lastReply(id).includes("Linked to Asia 2027"));
+    const linked = ["730", "731"].filter((id) => lastReply(id).includes("Linked to Sample trip: East Asia"));
     expect(linked).toHaveLength(1);
     expect((await editor.api.del(`/trips/${TRIP}/instagram/accounts/${linked[0]}`)).status).toBe(200);
 
@@ -257,7 +257,7 @@ describe("the Instagram bot", () => {
 
     const next = (await editor.api.get<InstagramStatus>(`/trips/${TRIP}/instagram`)).body.code!;
     await hook(dm("732", { text: `hi! my code is ${next}, thanks` }));
-    expect(lastReply("732")).toContain("Linked to Asia 2027");
+    expect(lastReply("732")).toContain("Linked to Sample trip: East Asia");
     expect((await editor.api.del(`/trips/${TRIP}/instagram/accounts/732`)).status).toBe(200);
   });
 
@@ -398,13 +398,13 @@ describe("the Instagram bot", () => {
 
   it("answers trip, top and help, and unlink stops it", async () => {
     await hook(dm("700", { text: "trip" }));
-    expect(lastReply("700")).toContain("You're sending to Asia 2027, as Instagram Owner");
+    expect(lastReply("700")).toContain("You're sending to Sample trip: East Asia, as Instagram Owner");
     await hook(dm("700", { text: "/top" }));
     expect(lastReply("700")).toMatch(/favourites|No favourites yet/);
     await hook(dm("700", { text: "help" }));
     expect(lastReply("700")).toContain("Tap Share on a Reel");
     await hook(dm("700", { text: "unlink" }));
-    expect(lastReply("700")).toContain("no longer send to Asia 2027");
+    expect(lastReply("700")).toContain("no longer send to Sample trip: East Asia");
     expect((await owner.api.get<InstagramStatus>(`/trips/${TRIP}/instagram`)).body.accounts).toEqual([]);
   });
 

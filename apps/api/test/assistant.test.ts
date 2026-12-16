@@ -39,7 +39,7 @@ function toolResults(request: ModelRequest): { content: string; is_error?: boole
 let h: Harness;
 let owner: Awaited<ReturnType<typeof signIn>>;
 let viewer: Awaited<ReturnType<typeof signIn>>;
-let sia: RouteView["stops"][number];
+let can: RouteView["stops"][number];
 
 async function ask(api: ReturnType<typeof client>, message: string) {
   const res = await api.post(`/trips/${TRIP}/assistant`, { message });
@@ -57,13 +57,13 @@ describe("trip assistant", () => {
 
     // A booked train with a reference and seat only editors may see.
     const view = (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body;
-    sia = view.stops.find((s) => s.city.code === "SIA")!;
-    const res = await owner.api.post<RouteView>(`/stops/${sia.id}/legs`, {
+    can = view.stops.find((s) => s.city.code === "CAN")!;
+    const res = await owner.api.post<RouteView>(`/stops/${can.id}/legs`, {
       mode: "hsr",
-      from: { kind: "station", id: "stn-beijing-west" },
-      to: { kind: "station", id: "stn-xian-north" },
-      number: "G87",
-      departAt: `${sia.arrive}T08:00+08:00`,
+      from: { kind: "station", id: "stn-shenzhen-north" },
+      to: { kind: "station", id: "stn-guangzhou-south" },
+      number: "G6012",
+      departAt: `${can.arrive}T08:00+08:00`,
       status: "booked",
       bookingRef: "E12345678",
       seat: "07A",
@@ -86,13 +86,13 @@ describe("trip assistant", () => {
       () => ({ toolCalls: [{ name: "get_bookings", input: {} }] }),
       (request) => {
         viewerResult = toolResults(request)[0]!.content;
-        return { text: `Xi'an's train is booked; the hotel isn't.\n<refs>{"stopIds":["${sia.id}","stop-made-up"],"cityCodes":["SIA"]}</refs>` };
+        return { text: `Guangzhou's train is booked; the hotel isn't.\n<refs>{"stopIds":["${can.id}","stop-made-up"],"cityCodes":["CAN"]}</refs>` };
       },
     ];
     const res = await ask(viewer.api, "What's still unbooked?");
     expect(res.status).toBe(200);
     expect(String(res.headers["content-type"])).toContain("text/event-stream");
-    expect(viewerResult).toContain("G87");
+    expect(viewerResult).toContain("G6012");
     expect(viewerResult).not.toContain("E12345678");
     expect(viewerResult).not.toContain("07A");
     expect(viewerResult).toContain('"canSeeBookingRefs":false');
@@ -103,7 +103,7 @@ describe("trip assistant", () => {
       () => ({ toolCalls: [{ name: "get_bookings", input: {} }] }),
       (request) => {
         ownerResult = toolResults(request)[0]!.content;
-        return { text: "Booked: G87." };
+        return { text: "Booked: G6012." };
       },
     ];
     await ask(owner.api, "What's booked?");
@@ -114,21 +114,21 @@ describe("trip assistant", () => {
   it("streams text and tool activity, then a final event with checked references", async () => {
     steps = [
       () => ({ toolCalls: [{ name: "get_route", input: {} }] }),
-      () => ({ text: `You arrive in Xi'an on ${sia.arrive}.\n<refs>{"stopIds":["${sia.id}","stop-made-up"],"activityIds":[],"legIds":[],"hotelIds":[],"cityCodes":["sia"]}</refs>` }),
+      () => ({ text: `You arrive in Guangzhou on ${can.arrive}.\n<refs>{"stopIds":["${can.id}","stop-made-up"],"activityIds":[],"legIds":[],"hotelIds":[],"cityCodes":["can"]}</refs>` }),
     ];
-    const res = await ask(viewer.api, "When do we get to Xi'an?");
+    const res = await ask(viewer.api, "When do we get to Guangzhou?");
     const kinds = res.events.map((e) => e.event);
     expect(kinds[0]).toBe("tool");
     expect(kinds.at(-1)).toBe("done");
     expect(res.events.find((e) => e.event === "tool")!.data).toEqual({ type: "tool", name: "get_route", label: "Looking at the route…" });
 
     const streamed = res.events.filter((e) => e.event === "text").map((e) => e.data.text).join("");
-    expect(streamed).toBe(`You arrive in Xi'an on ${sia.arrive}.\n`);
+    expect(streamed).toBe(`You arrive in Guangzhou on ${can.arrive}.\n`);
     expect(streamed).not.toContain("<refs>");
 
     const done = res.events.at(-1)!.data as { turn: AssistantTurn; usedToday: number };
-    expect(done.turn.text).toBe(`You arrive in Xi'an on ${sia.arrive}.`);
-    expect(done.turn.refs).toEqual({ stopIds: [sia.id], activityIds: [], legIds: [], hotelIds: [], cityCodes: ["SIA"] });
+    expect(done.turn.text).toBe(`You arrive in Guangzhou on ${can.arrive}.`);
+    expect(done.turn.refs).toEqual({ stopIds: [can.id], activityIds: [], legIds: [], hotelIds: [], cityCodes: ["CAN"] });
     expect(done.turn.labels!.map((l) => l.kind)).toEqual(["stop", "city"]);
     expect(done.turn.tools).toEqual(["Looking at the route…"]);
     expect(done.usedToday).toBe(2);
@@ -140,7 +140,7 @@ describe("trip assistant", () => {
     const request = model.requests.at(-1)!;
     expect(request.maxTokens).toBe(4000);
     expect(request.system).toHaveLength(3);
-    expect(request.system[1]).toContain(`${sia.id} | ${sia.city.name} (SIA`);
+    expect(request.system[1]).toContain(`${can.id} | ${can.city.name} (CAN`);
     expect(request.system[1]).toContain(`${MAIN} | `);
     expect(request.system[2]).toContain("Assistant Owner");
     const names = request.functions.map((t) => t.name);
@@ -172,7 +172,7 @@ describe("trip assistant", () => {
       toolCalls: [
         { name: "get_route", input: {} },
         { name: "find_paths", input: { from: "CTU", to: "CKG", mode: "rail" } },
-        { name: "get_itinerary", input: { from: "2027-05-01", to: "2027-05-31" } },
+        { name: "get_itinerary", input: { from: "2027-09-13", to: "2027-10-13" } },
       ],
     });
     steps = [busy, busy, busy, () => ({ text: "Here's what I found." })];

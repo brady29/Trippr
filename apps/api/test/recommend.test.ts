@@ -73,10 +73,15 @@ beforeAll(async () => {
   const invite = await owner.api.post(`/trips/${TRIP}/invites`, { role: "viewer" });
   await viewer.api.post(`/invites/${invite.body.token}/accept`);
   const route = await owner.api.get<RouteView>(`/routes/${MAIN}`);
-  tokyoStop = route.body.stops.find((s) => s.city.code === "TYO")!.id;
-  saigonStop = route.body.stops.find((s) => s.city.code === "SGN")!.id;
+  // The made-up trip's Main route has neither Tokyo nor Saigon, so add a stop in each (with nothing planned there).
+  const withTokyo = await owner.api.post<RouteView>(`/routes/${MAIN}/stops`, { cityCode: "TYO", nights: 4, version: route.body.route.version });
+  expect(withTokyo.status).toBe(201);
+  tokyoStop = withTokyo.body.stops.find((s) => s.city.code === "TYO")!.id;
+  const withSaigon = await owner.api.post<RouteView>(`/routes/${MAIN}/stops`, { cityCode: "SGN", nights: 3, version: withTokyo.body.route.version });
+  expect(withSaigon.status).toBe(201);
+  saigonStop = withSaigon.body.stops.find((s) => s.city.code === "SGN")!.id;
   // A stop in a city nobody has planned anything in, for the cold start.
-  const added = await owner.api.post<RouteView>(`/routes/${MAIN}/stops`, { cityCode: "NGO", nights: 2, version: route.body.route.version });
+  const added = await owner.api.post<RouteView>(`/routes/${MAIN}/stops`, { cityCode: "NGO", nights: 2, version: withSaigon.body.route.version });
   expect(added.status).toBe(201);
   nagoyaStop = added.body.stops.find((s) => s.city.code === "NGO")!.id;
   writeBundle(bundles, {

@@ -15,7 +15,7 @@ let editor: Awaited<ReturnType<typeof signIn>>;
 let viewer: Awaited<ReturnType<typeof signIn>>;
 let leaver: Awaited<ReturnType<typeof signIn>>;
 let anon: ReturnType<typeof client>;
-let tokyo: RouteView["stops"][number];
+let seoul: RouteView["stops"][number];
 let legId = "";
 let activityId = "";
 
@@ -43,17 +43,17 @@ beforeAll(async () => {
   await invite("viewer", viewer);
   await invite("viewer", leaver);
 
-  // A booked flight into Tokyo with a booking reference, and a timed activity there.
+  // A booked flight into Seoul with a booking reference, and a timed activity there.
   let view = (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body;
-  tokyo = view.stops.find((s) => s.city.code === "TYO")!;
-  const added = await owner.api.post<RouteView>(`/stops/${tokyo.id}/legs`, {
+  seoul = view.stops.find((s) => s.city.code === "SEL")!;
+  const added = await owner.api.post<RouteView>(`/stops/${seoul.id}/legs`, {
     mode: "flight",
     from: { kind: "airport", id: "YYZ" },
-    to: { kind: "airport", id: "HND" },
+    to: { kind: "airport", id: "ICN" },
     operator: "Air Canada",
     number: "AC 1",
-    departAt: `${addDays(tokyo.arrive, -1)}T13:00-04:00`,
-    arriveAt: `${tokyo.arrive}T15:30+09:00`,
+    departAt: `${addDays(seoul.arrive, -1)}T13:00-04:00`,
+    arriveAt: `${seoul.arrive}T15:30+09:00`,
     status: "booked",
     bookingRef: SECRET_REF,
     seat: "31K",
@@ -61,9 +61,9 @@ beforeAll(async () => {
   });
   expect(added.status).toBe(201);
   view = added.body;
-  legId = view.stops.find((s) => s.id === tokyo.id)!.legs.find((l) => l.number === "AC 1")!.id;
-  activityId = (await owner.api.post<{ id: string }>("/activities", { tripId: TRIP, cityCode: "TYO", title: "Shibuya Sky, at sunset" })).body.id;
-  const planned = await owner.api.put(`/stops/${tokyo.id}/plans/${activityId}`, { day: 2, startTime: "18:30", durationMin: 90 });
+  legId = view.stops.find((s) => s.id === seoul.id)!.legs.find((l) => l.number === "AC 1")!.id;
+  activityId = (await owner.api.post<{ id: string }>("/activities", { tripId: TRIP, cityCode: "SEL", title: "N Seoul Tower, at sunset" })).body.id;
+  const planned = await owner.api.put(`/stops/${seoul.id}/plans/${activityId}`, { day: 2, startTime: "18:30", durationMin: 90 });
   expect(planned.status).toBe(200);
 });
 
@@ -107,16 +107,16 @@ describe("calendar feed links", () => {
 
     // The flight, in UTC from its stored offsets.
     expect(ics).toContain(`UID:leg-${legId}@trippr`);
-    expect(ics).toContain(`DTSTART:${icsUtc(Date.parse(`${addDays(tokyo.arrive, -1)}T13:00-04:00`))}`);
-    expect(ics).toContain(`DTEND:${icsUtc(Date.parse(`${tokyo.arrive}T15:30+09:00`))}`);
-    // The Tokyo stay, all day from check-in to check-out.
-    expect(ics).toContain(`UID:stay-${tokyo.id}@trippr\r\nDTSTAMP:`);
-    expect(ics).toContain(`DTSTART;VALUE=DATE:${tokyo.arrive.replace(/-/g, "")}\r\nDTEND;VALUE=DATE:${tokyo.depart.replace(/-/g, "")}`);
-    // The activity, timed in Asia/Tokyo, linked to Gadaboo and Google Maps.
-    const start = localInstant(addDays(tokyo.arrive, 1), "18:30", "Asia/Tokyo")!;
-    expect(ics).toContain(`UID:act-${tokyo.id}-${activityId}@trippr`);
+    expect(ics).toContain(`DTSTART:${icsUtc(Date.parse(`${addDays(seoul.arrive, -1)}T13:00-04:00`))}`);
+    expect(ics).toContain(`DTEND:${icsUtc(Date.parse(`${seoul.arrive}T15:30+09:00`))}`);
+    // The Seoul stay, all day from check-in to check-out.
+    expect(ics).toContain(`UID:stay-${seoul.id}@trippr\r\nDTSTAMP:`);
+    expect(ics).toContain(`DTSTART;VALUE=DATE:${seoul.arrive.replace(/-/g, "")}\r\nDTEND;VALUE=DATE:${seoul.depart.replace(/-/g, "")}`);
+    // The activity, timed in Asia/Seoul, linked to Gadaboo and Google Maps.
+    const start = localInstant(addDays(seoul.arrive, 1), "18:30", "Asia/Seoul")!;
+    expect(ics).toContain(`UID:act-${seoul.id}-${activityId}@trippr`);
     expect(ics).toContain(`DTSTART:${icsUtc(start)}\r\nDTEND:${icsUtc(start + 90 * 60_000)}`);
-    expect(ics).toContain("SUMMARY:Shibuya Sky\\, at sunset");
+    expect(ics).toContain("SUMMARY:N Seoul Tower\\, at sunset");
     expect(ics).toContain("https://www.google.com/maps/search/?api=1&query=");
     expect(ics).toContain(`URL:https://gadaboo.test/trips/${TRIP}/itinerary`);
     // Booking references are off by default.
