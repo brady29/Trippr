@@ -593,7 +593,7 @@ export function planStopFor<S extends { id: string; city: { code: string } }>(ci
   return stops.find((s) => s.city.code === cityCode) ?? null;
 }
 
-/** The days to offer for "Plan for a day…": each day of each stop in the place's city, as the stop's own day number. */
+/** The days to offer for "Plan for a dayâ€¦": each day of each stop in the place's city, as the stop's own day number. */
 export function planDays(itinerary: Itinerary | null, stopIds: ReadonlySet<string>): { stopId: string; day: number; date: string; label: string }[] {
   if (!itinerary) return [];
   const out: { stopId: string; day: number; date: string; label: string }[] = [];

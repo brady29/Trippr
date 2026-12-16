@@ -1,28 +1,30 @@
 "use client";
 
-import { hasRole, type GraphNode, type StopView } from "@gadaboo/contracts";
-import { buildItinerary, dayDate, type Itinerary } from "@gadaboo/rules";
+import { hasRole, type ExploreQuery, type LibraryActivity } from "@gadaboo/contracts";
+import { buildItinerary, dayDate } from "@gadaboo/rules";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useParams, usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { DownIcon } from "@/components/icons";
 import { ShapeGlyph } from "@/components/map/glyph";
+import { PinCard, scoreText } from "@/components/map/pin-card";
+import { PinSheet } from "@/components/map/pin-sheet";
 import type { Bounds } from "@/components/map/trip-map";
-import { PlaceEditor } from "@/components/place-editor";
-import { PlaceLinks } from "@/components/place-links";
+import { SavedOnMap } from "@/components/saved-places";
 import { StayCellCard, StayLegend, StayToggle, useStayHeat } from "@/components/stay-heat";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
-import { Button, ErrorNote, Input, Select, Spinner, Tag } from "@/components/ui";
-import { plannedDay, whenText } from "@/lib/when";
+import { ErrorNote, Input, Select, Spinner } from "@/components/ui";
+import { useAuth } from "@/lib/auth";
 import { useGraph } from "@/lib/graph";
 import { ACTIVITY_TAGS, NODE_FILL, TAG_COLOR, TAG_LABEL, type ActivityTag } from "@/lib/graph-palette";
 import {
-  activityFromNode,
   buildMapItems,
   dayOptions,
   dayScope,
   describeItem,
+  EXPLORE_COLOR,
+  exploreItems,
   inBounds,
   itemKind,
   MAP_LAYER_LABEL,
@@ -30,13 +32,16 @@ import {
   parseFocus,
   resolveFocus,
   routeSegments,
+  tasteTags,
+  viewCircle,
   type MapItem,
   type MapLayer,
   type MapShape,
+  type SheetState,
 } from "@/lib/map-features";
-import { useRoute, useTrip } from "@/lib/queries";
+import { useRoute, useTrip, useTripActivities } from "@/lib/queries";
+import { useExplore, useSaved } from "@/lib/saved";
 import type { StayFeatureProps } from "@/lib/stay-cells";
-import { routeHref } from "@/lib/routes";
 
 const TripMap = dynamic(() => import("@/components/map/trip-map"), {
   ssr: false,
@@ -44,9 +49,28 @@ const TripMap = dynamic(() => import("@/components/map/trip-map"), {
 });
 
 const NO_LINES: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
+const NO_ITEMS: MapItem[] = [];
+const PHONE = "(max-width: 767px)";
 
-/** Yes votes minus no votes, as a score: "votes +2", "votes −1". */
-const scoreText = (net: number) => `votes ${net > 0 ? "+" : "−"}${Math.abs(net)}`;
+/** True on a phone-sized screen, where the pin card is a sheet along the bottom. */
+function usePhone() {
+  const [phone, setPhone] = useState(false);
+  useEffect(() => {
+    if (typeof window.matchMedia !== "function") return;
+    const mq = window.matchMedia(PHONE);
+    const sync = () => setPhone(mq.matches);
+    sync();
+    mq.addEventListener?.("change", sync);
+    return () => mq.removeEventListener?.("change", sync);
+  }, []);
+  return phone;
+}
+
+type Circle = { lat: number; lon: number; km: number };
+
+/** Two Explore circles close enough that asking again would show the same places. */
+const sameCircle = (a: Circle | null, b: Circle) =>
+  Boolean(a) && Math.abs(a!.lat - b.lat) < 0.002 && Math.abs(a!.lon - b.lon) < 0.002 && Math.abs(a!.km - b.km) < 0.5;
 
 /** The legend: each toggle shows its marker. */
 const LAYER_GLYPH: Record<MapLayer, { shape: MapShape; color: string }[]> = {
@@ -63,109 +87,8 @@ const LAYER_GLYPH: Record<MapLayer, { shape: MapShape; color: string }[]> = {
     { shape: "plane", color: NODE_FILL.airport.paper },
   ],
   areas: [{ shape: "area", color: NODE_FILL.area.paper }],
+  explore: [{ shape: "circle", color: EXPLORE_COLOR }],
 };
-
-function DetailCard({
-  item,
-  node,
-  stop,
-  itinerary,
-  routeId,
-  canEdit,
-  onClose,
-}: {
-  item: MapItem;
-  node: GraphNode | undefined;
-  stop: StopView | undefined;
-  itinerary: Itinerary | null;
-  routeId: string;
-  canEdit: boolean;
-  onClose(): void;
-}) {
-  const { tripId } = useParams<{ tripId: string }>();
-  const [moving, setMoving] = useState(false);
-  const activity = node?.type === "activity" ? activityFromNode(node, item.cityName) : null;
-  const facts: string[] = [];
-  if (activity) {
-    const w = whenText(activity.when);
-    if (w) facts.push(w);
-    const d = plannedDay(itinerary, activity.id);
-    if (d) facts.push(`Planned for ${d}`);
-    if (activity.address) facts.push(activity.address);
-  }
-  if (node?.type === "hotel") {
-    const price = node.attrs.priceCadPerNight;
-    if (typeof price === "number") facts.push(`$${price} CAD a night${node.attrs.priceBasis === "person" ? " per person" : ""}`);
-    if (typeof node.attrs.rating === "number") facts.push(`Rated ${node.attrs.rating}/10`);
-  }
-  if (node?.type === "station" && node.attrs.stationKind) facts.push(String(node.attrs.stationKind).toUpperCase());
-  if (node?.type === "area") {
-    const vibes = Array.isArray(node.attrs.vibes) ? (node.attrs.vibes as string[]) : [];
-    if (vibes.length) facts.push(vibes.join(", "));
-    if (node.attrs.note) facts.push(String(node.attrs.note));
-  }
-  if (stop) facts.push(`${stop.nights} night${stop.nights === 1 ? "" : "s"}, ${dayDate(stop.arrive)} to ${dayDate(stop.depart)}`);
-  const hotelUrl = node?.type === "hotel" && typeof node.attrs.url === "string" ? node.attrs.url : null;
-
-  return (
-    <section className="rounded-2xl border border-line bg-card p-3" data-testid="map-card" aria-label={`Details: ${item.label}`}>
-      <div className="flex items-start gap-2">
-        <ShapeGlyph shape={item.shape} color={item.color} n={item.n} className="mt-0.5 h-5 w-5" />
-        <div className="min-w-0 flex-1">
-          <h2 className="font-semibold leading-snug">{item.label}</h2>
-          <div className="text-xs text-ink-soft">
-            {itemKind(item)}
-            {item.cityName && item.layer !== "route" ? ` · ${item.cityName}` : ""}
-          </div>
-        </div>
-        <Button size="sm" variant="ghost" onClick={onClose} aria-label="Close details">
-          Close
-        </Button>
-      </div>
-      {item.tags.length || item.votes ? (
-        <div className="mt-2 flex flex-wrap items-center gap-1.5">
-          {item.tags.map((t) => (
-            <Tag key={t}>{TAG_LABEL[t as ActivityTag] ?? t}</Tag>
-          ))}
-          {item.votes ? (
-            <span className="text-xs text-ink-soft" title="Yes votes minus no votes">
-              {scoreText(item.votes)}
-            </span>
-          ) : null}
-        </div>
-      ) : null}
-      {facts.length ? (
-        <ul className="mt-2 space-y-0.5 text-sm text-ink-soft">
-          {facts.map((f) => (
-            <li key={f}>{f}</li>
-          ))}
-        </ul>
-      ) : null}
-      {activity ? <PlaceLinks activity={activity} className="mt-2 text-sm" /> : null}
-      {hotelUrl ? (
-        <a href={hotelUrl} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm text-sky hover:underline">
-          Hotel website
-        </a>
-      ) : null}
-      {stop ? (
-        <Link href={routeHref(tripId, routeId)} className="mt-2 inline-block text-sm text-sky hover:underline">
-          Open in the route editor
-        </Link>
-      ) : null}
-      {activity && canEdit ? (
-        moving ? (
-          <PlaceEditor activity={activity} onClose={() => setMoving(false)} />
-        ) : (
-          <div className="mt-2">
-            <Button size="sm" onClick={() => setMoving(true)} data-testid="move-pin">
-              Move pin
-            </Button>
-          </div>
-        )
-      ) : null}
-    </section>
-  );
-}
 
 function MapTab({ tripId }: { tripId: string }) {
   const trip = useTrip(tripId);
@@ -181,7 +104,16 @@ function MapTab({ tripId }: { tripId: string }) {
   const graph = useGraph(tripId, "route", routeId || null, null, Boolean(routeId));
   const noRoutes = Boolean(trip.data) && routes.length === 0;
   const canEdit = hasRole(trip.data?.role, "editor");
+  const canVote = Boolean(trip.data?.role);
   const isOwner = trip.data?.role === "owner";
+  const { me } = useAuth();
+  const canSave = Boolean(me) && !me?.isDemo;
+  const phone = usePhone();
+  // The library (votes, your vote, covers, summaries) for the pin card; the map's graph has the pins.
+  const library = useTripActivities(tripId);
+  const saved = useSaved(canSave);
+  const savedIds = useMemo(() => new Set((saved.data?.places ?? []).map((p) => p.id)), [saved.data]);
+  const taste = useMemo(() => tasteTags(me), [me]);
 
   const [layers, setLayers] = useState<Set<MapLayer>>(() => new Set(MAP_LAYERS));
   const [search, setSearch] = useState("");
@@ -193,6 +125,13 @@ function MapTab({ tripId }: { tripId: string }) {
   const [stayOn, setStayOn] = useState(false);
   const [stayCell, setStayCell] = useState<StayFeatureProps | null>(null);
   const [layersOpen, setLayersOpen] = useState(true);
+  // Explore (off until asked for): the circle asked about, and the tag chips.
+  const [exploreAt, setExploreAt] = useState<Circle | null>(null);
+  const [exploreTags, setExploreTags] = useState<Set<string>>(() => new Set());
+  const [tasteOnly, setTasteOnly] = useState(false);
+  // The pin card: the whole activity under it (comments and all), and on a phone how far up its sheet is.
+  const [expanded, setExpanded] = useState(false);
+  const [sheet, setSheet] = useState<SheetState>("peek");
   const card = useRef<HTMLDivElement>(null);
   // Whether the controls float over the map (a wide page) or sit above it. Read from the layout itself, so this
   // can never disagree with the CSS that decides it.
@@ -226,7 +165,7 @@ function MapTab({ tripId }: { tripId: string }) {
   const scopeDay = useMemo(() => (itinerary && day ? dayScope(itinerary, day, graph.data) : null), [itinerary, day, graph.data]);
   const focusIds = useMemo(() => parseFocus(focusRaw), [focusRaw]);
   const focus = useMemo(() => (focusIds.length ? resolveFocus(focusIds, graph.data, stops) : null), [focusIds, graph.data, stops]);
-  const { items, unplaced, truncated } = useMemo(
+  const { items, unplaced, approximate, truncated } = useMemo(
     () => buildMapItems(graph.data, stops, { layers, search, day: scopeDay, focus }),
     [graph.data, stops, layers, search, scopeDay, focus],
   );
@@ -236,6 +175,26 @@ function MapTab({ tripId }: { tripId: string }) {
   );
   const byId = useMemo(() => new Map((graph.data?.nodes ?? []).map((n) => [n.id, n])), [graph.data]);
 
+  // Explore: the places around the circle asked about, without the ones already on the map.
+  const exploreTagList = useMemo(() => {
+    const tags = new Set(exploreTags);
+    if (tasteOnly && taste) for (const t of taste) tags.add(t);
+    return [...tags].sort();
+  }, [exploreTags, tasteOnly, taste]);
+  const exploreRequest = useMemo<ExploreQuery | null>(
+    () => (exploreAt ? { ...exploreAt, ...(exploreTagList.length ? { tags: exploreTagList } : {}) } : null),
+    [exploreAt, exploreTagList],
+  );
+  const explore = useExplore(tripId, exploreRequest);
+  const shownIds = useMemo(() => new Set(items.map((i) => i.id)), [items]);
+  const exploreList = useMemo(() => (exploreAt ? exploreItems(explore.data?.places ?? [], shownIds) : NO_ITEMS), [exploreAt, explore.data, shownIds]);
+  const placeById = useMemo(() => {
+    const out = new Map<string, LibraryActivity>();
+    for (const p of explore.data?.places ?? []) out.set(p.id, p);
+    for (const a of library.data ?? []) out.set(a.id, a);
+    return out;
+  }, [explore.data, library.data]);
+
   // Frame the map when the route, the day or the focus changes, once both queries are in.
   const ready = Boolean(graph.data && route.data);
   const fitPoints = useMemo<[number, number][]>(() => {
@@ -243,10 +202,11 @@ function MapTab({ tripId }: { tripId: string }) {
     // The whole route: frame its stops. Framing everything on the map pulled in the airport back home, an ocean
     // away, and the trip opened as a dot on a map of the world. One day still frames all of that day, the flight
     // out included.
-    if (!scopeDay && stops.length) return stops.map((s) => [s.city.lon, s.city.lat]);
+    const stopPins = items.filter((i) => i.type === "stop").map((i) => [i.lon, i.lat] as [number, number]);
+    if (!scopeDay && stopPins.length) return stopPins;
     const pts = items.map((i) => [i.lon, i.lat] as [number, number]);
-    return pts.length ? pts : stops.map((s) => [s.city.lon, s.city.lat]);
-  }, [focus, items, stops, scopeDay]);
+    return pts.length ? pts : stopPins;
+  }, [focus, items, scopeDay]);
   // Keep the route clear of the controls when they float over the map's left side (22rem wide, plus its margin).
   const fit = ready
     ? { key: `${routeId}|${day ?? ""}|${focusRaw ?? ""}|${floating ? "wide" : "narrow"}`, points: fitPoints, padLeft: floating ? 376 : 0 }
@@ -256,11 +216,26 @@ function MapTab({ tripId }: { tripId: string }) {
     () => (inViewOnly && view && !unavailable ? items.filter((i) => inBounds([i.lon, i.lat], view)) : items),
     [items, inViewOnly, view, unavailable],
   );
-  const selectedItem = selected ? items.find((i) => i.id === selected) : undefined;
+  const visibleExplore = useMemo(
+    () => (inViewOnly && view && !unavailable ? exploreList.filter((i) => inBounds([i.lon, i.lat], view)) : exploreList),
+    [exploreList, inViewOnly, view, unavailable],
+  );
+  const selectedItem = selected ? (items.find((i) => i.id === selected) ?? exploreList.find((i) => i.id === selected)) : undefined;
+  const selectedPlace = selectedItem?.type === "activity" ? (placeById.get(selectedItem.id.replace(/^act:/, "")) ?? null) : null;
+  // "Explore this area" shows once the map has stopped somewhere Explore hasn't looked yet.
+  const here = view && !unavailable ? viewCircle(view) : null;
+  const canExploreHere = Boolean(here && ready && !noRoutes && !sameCircle(exploreAt, here!));
 
   useEffect(() => {
-    if (selected) card.current?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
-  }, [selected]);
+    if (!phone && selected) card.current?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
+    setExpanded(false);
+    setSheet("peek");
+  }, [selected, phone]);
+
+  const pick = (id: string) => {
+    setSelected(id);
+    setFly({ key: Date.now(), id });
+  };
 
   const toggle = (layer: MapLayer) =>
     setLayers((prev) => {
@@ -269,19 +244,48 @@ function MapTab({ tripId }: { tripId: string }) {
       else next.add(layer);
       return next;
     });
+  const toggleTag = (tag: string) =>
+    setExploreTags((prev) => {
+      const next = new Set(prev);
+      if (next.has(tag)) next.delete(tag);
+      else next.add(tag);
+      return next;
+    });
 
   const pointCount = items.filter((i) => i.type !== "stop").length;
   // Stay prices follow the map's viewport; before the map reports one (or when it cannot draw), the box around the route's stops.
   const stopView = useMemo<Bounds | null>(() => {
-    if (!stops.length) return null;
-    const lons = stops.map((s) => s.city.lon);
-    const lats = stops.map((s) => s.city.lat);
+    const pins = items.filter((i) => i.type === "stop");
+    if (!pins.length) return null;
+    const lons = pins.map((s) => s.lon);
+    const lats = pins.map((s) => s.lat);
     return [
       [Math.min(...lons) - 0.5, Math.min(...lats) - 0.5],
       [Math.max(...lons) + 0.5, Math.max(...lats) + 0.5],
     ];
-  }, [stops]);
+  }, [items]);
   const heat = useStayHeat(tripId, stayOn, view ?? stopView);
+
+  const cardFor = (item: MapItem, opts: { expanded: boolean; onExpand(next: boolean): void }) => (
+    <PinCard
+      key={item.id}
+      tripId={tripId}
+      routeId={routeId}
+      item={item}
+      node={byId.get(item.id)}
+      activity={selectedPlace}
+      stop={item.type === "stop" ? stops.find((s) => `stop:${s.id}` === item.id) : undefined}
+      stops={stops}
+      itinerary={itinerary}
+      canEdit={canEdit}
+      canVote={canVote}
+      canSave={canSave}
+      saved={selectedPlace ? savedIds.has(selectedPlace.id) : false}
+      expanded={opts.expanded}
+      onExpand={opts.onExpand}
+      onClose={() => setSelected(null)}
+    />
+  );
 
   return (
     // The map-and-list layout needs about 1000px of page, not of window: with the menu open on a laptop the
@@ -298,6 +302,7 @@ function MapTab({ tripId }: { tripId: string }) {
               <BoardStat label="Stops" value={stops.length} />
               <BoardStat label="On the map" value={pointCount} />
               <BoardStat label="Not on the map" value={unplaced} />
+              {exploreAt ? <BoardStat label="To explore" value={exploreList.length} /> : null}
             </>
           }
         />
@@ -380,6 +385,14 @@ function MapTab({ tripId }: { tripId: string }) {
               </span>
             ))}
             <span>· size is votes · hotels filled when booked or chosen</span>
+            <span className="inline-flex items-center gap-1">
+              <span className="inline-block h-3 w-3 rounded-full border-[1.5px] border-[#B7791F]" aria-hidden />
+              approximate
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: EXPLORE_COLOR }} aria-hidden />
+              not in the trip yet
+            </span>
           </p>
             </>
           ) : null}
@@ -415,6 +428,62 @@ function MapTab({ tripId }: { tripId: string }) {
               </Link>
             </div>
           ) : null}
+          {approximate > 0 ? (
+            <div className="flex flex-wrap items-center gap-2 text-xs text-ink-soft" data-testid="map-approximate">
+              <span className="inline-block h-3 w-3 shrink-0 rounded-full border-[1.5px] border-[#B7791F]" aria-hidden />
+              <span>
+                {approximate === 1 ? "1 place is" : `${approximate} places are`} shown near the city centre until {approximate === 1 ? "it has" : "they have"} a pin.
+              </span>
+              {isOwner ? (
+                <Link href={`/trips/${tripId}/library`} className="text-sky hover:underline">
+                  Find places
+                </Link>
+              ) : null}
+            </div>
+          ) : null}
+          {exploreAt ? (
+            <div className="space-y-1.5 rounded-xl border border-line bg-paper-2/60 px-2.5 py-2" data-testid="explore-bar">
+              <div className="flex flex-wrap items-center gap-2 text-sm">
+                <ShapeGlyph shape="circle" color={EXPLORE_COLOR} className="h-3.5 w-3.5" />
+                <span role="status" data-testid="explore-status">
+                  {explore.isPending
+                    ? "Looking for places here…"
+                    : explore.error
+                      ? "I couldn't load places here."
+                      : exploreList.length
+                        ? `${exploreList.length} place${exploreList.length === 1 ? "" : "s"} not in the trip yet${explore.data?.truncated ? " (the best 60)" : ""}`
+                        : "No other places here. Try another area or fewer tags."}
+                </span>
+                <button type="button" className="ml-auto text-xs font-medium text-sky hover:underline" onClick={() => setExploreAt(null)}>
+                  Hide
+                </button>
+              </div>
+              <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter places to explore">
+                {ACTIVITY_TAGS.map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    aria-pressed={exploreTags.has(t)}
+                    onClick={() => toggleTag(t)}
+                    className={`tap rounded-full border px-2.5 py-0.5 text-xs ${exploreTags.has(t) ? "border-ink bg-ink text-paper" : "border-line bg-card text-ink-soft hover:text-ink"}`}
+                  >
+                    {TAG_LABEL[t]}
+                  </button>
+                ))}
+                {taste ? (
+                  <button
+                    type="button"
+                    aria-pressed={tasteOnly}
+                    onClick={() => setTasteOnly((v) => !v)}
+                    data-testid="explore-taste"
+                    className={`tap rounded-full border px-2.5 py-0.5 text-xs ${tasteOnly ? "border-accent bg-accent text-on-accent" : "border-line bg-card text-ink-soft hover:text-ink"}`}
+                  >
+                    Matches my taste
+                  </button>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
           {graph.error ? <ErrorNote error={graph.error} /> : null}
           {route.error ? <ErrorNote error={route.error} /> : null}
           </div>
@@ -430,6 +499,7 @@ function MapTab({ tripId }: { tripId: string }) {
               ) : (
                 <TripMap
                   items={items}
+                  explore={exploreList}
                   segments={segments}
                   selected={selected}
                   fit={fit}
@@ -441,6 +511,18 @@ function MapTab({ tripId }: { tripId: string }) {
                   onStayPick={setStayCell}
                 />
               )}
+              {canExploreHere && here ? (
+                <div className="pointer-events-none absolute inset-x-0 top-3 z-10 flex justify-center @[64rem]:left-[23.5rem]">
+                  <button
+                    type="button"
+                    className="tap pointer-events-auto rounded-full border border-line bg-card/95 px-3.5 py-1.5 text-sm font-semibold shadow-lg backdrop-blur hover:bg-card"
+                    onClick={() => setExploreAt(here)}
+                    data-testid="explore-here"
+                  >
+                    Explore this area
+                  </button>
+                </div>
+              ) : null}
               {noRoutes ? (
                 <div className="absolute inset-x-3 bottom-3 rounded-xl border border-line bg-card/95 px-3 py-2 text-sm @[64rem]:inset-x-auto @[64rem]:right-14 @[64rem]:top-3 @[64rem]:bottom-auto" data-testid="map-no-route">
                   Once your trip has a route, I&apos;ll put its stops and places here.{" "}
@@ -460,20 +542,12 @@ function MapTab({ tripId }: { tripId: string }) {
               {stayOn && stayCell ? (
                 <StayCellCard cell={stayCell} cityName={heat.data?.cities.find((c) => c.cityCode === stayCell.city)?.cityName} onClose={() => setStayCell(null)} />
               ) : null}
-              <div ref={card}>
-                {selectedItem ? (
-                  <DetailCard
-                    key={selectedItem.id}
-                    item={selectedItem}
-                    node={byId.get(selectedItem.id)}
-                    stop={selectedItem.type === "stop" ? stops.find((s) => `stop:${s.id}` === selectedItem.id) : undefined}
-                    itinerary={itinerary}
-                    routeId={routeId}
-                    canEdit={canEdit}
-                    onClose={() => setSelected(null)}
-                  />
-                ) : null}
-              </div>
+              <div ref={card}>{selectedItem && !phone ? cardFor(selectedItem, { expanded, onExpand: setExpanded }) : null}</div>
+              {selectedItem && phone ? (
+                <PinSheet state={sheet} onState={setSheet} onClose={() => setSelected(null)} label={`Details: ${selectedItem.label}`}>
+                  {cardFor(selectedItem, { expanded: sheet === "full", onExpand: (next) => setSheet(next ? "full" : "peek") })}
+                </PinSheet>
+              ) : null}
               <section className="rounded-2xl border border-line bg-card" aria-labelledby="map-list-title">
                 <div className="flex flex-wrap items-center gap-2 border-b border-line px-3 py-2">
                   <h2 id="map-list-title" className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
@@ -505,10 +579,8 @@ function MapTab({ tripId }: { tripId: string }) {
                           data-type={i.type}
                           data-city={i.cityCode}
                           data-focused={i.focused ? "true" : undefined}
-                          onClick={() => {
-                            setSelected(i.id);
-                            setFly({ key: Date.now(), id: i.id });
-                          }}
+                          data-approximate={i.approximate ? "true" : undefined}
+                          onClick={() => pick(i.id)}
                         >
                           <ShapeGlyph shape={i.shape} color={i.color} n={i.n} className="mt-0.5 h-4 w-4" />
                           <span className="min-w-0 flex-1">
@@ -516,6 +588,7 @@ function MapTab({ tripId }: { tripId: string }) {
                             <span className="block truncate text-xs text-ink-soft">
                               {itemKind(i)}
                               {i.cityName && i.layer !== "route" ? ` · ${i.cityName}` : ""}
+                              {i.approximate ? " · approximate" : ""}
                               {i.votes ? ` · ${scoreText(i.votes)}` : ""}
                             </span>
                           </span>
@@ -529,6 +602,38 @@ function MapTab({ tripId }: { tripId: string }) {
                   </p>
                 )}
               </section>
+              {exploreAt && visibleExplore.length ? (
+                <section className="rounded-2xl border border-line bg-card" aria-labelledby="map-explore-title">
+                  <h2 id="map-explore-title" className="border-b border-line px-3 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
+                    Not in the trip yet
+                  </h2>
+                  <ul className="divide-y divide-line" aria-label="Places to explore" data-testid="explore-list">
+                    {visibleExplore.map((i) => (
+                      <li key={i.id}>
+                        <button
+                          type="button"
+                          className={`flex w-full min-w-0 items-start gap-2 px-3 py-2 text-left text-sm hover:bg-paper-2 focus-visible:bg-paper-2 ${i.id === selected ? "bg-paper-2" : ""}`}
+                          aria-label={describeItem(i)}
+                          aria-current={i.id === selected ? "true" : undefined}
+                          data-testid="explore-list-item"
+                          data-node-id={i.id}
+                          onClick={() => pick(i.id)}
+                        >
+                          <ShapeGlyph shape={i.shape} color={i.color} className="mt-0.5 h-4 w-4" />
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate font-medium">{i.label}</span>
+                            <span className="block truncate text-xs text-ink-soft">
+                              {i.cityName}
+                              {i.tags.length ? ` · ${i.tags.map((t) => TAG_LABEL[t as ActivityTag] ?? t).join(", ")}` : ""}
+                            </span>
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null}
+              {canSave ? <SavedOnMap tripId={tripId} isOnMap={(id) => shownIds.has(`act:${id}`)} onShow={(id) => pick(`act:${id}`)} /> : null}
             </aside>
         </main>
       </div>

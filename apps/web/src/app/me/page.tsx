@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { NotificationSettings } from "@/components/notification-settings";
+import { SavedPlaces } from "@/components/saved-places";
 import { BoardHeader } from "@/components/shell";
 import { Spinner } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
@@ -16,7 +17,10 @@ export default function MePage() {
         {status === "loading" ? (
           <Spinner />
         ) : status === "signedIn" ? (
-          <NotificationSettings />
+          <>
+            <NotificationSettings />
+            {me?.isDemo ? null : <SavedPlaces />}
+          </>
         ) : (
           <p className="text-sm text-ink-soft">
             <Link href="/" className="text-sky hover:underline">
