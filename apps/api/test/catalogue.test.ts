@@ -10,7 +10,8 @@ import { GOLDEN_BUNDLE_DIR, cover, enrichment, place, tempBundleRoot, writeBundl
 // Run on both databases in CI (DB_DIALECT=falkordb | neo4j).
 
 const TRIP = "asia-2027";
-const MAIN = "route-main";
+/** The made-up trip's own routes skip Japan; its Japan rail sample route starts in Tokyo, where the fixture places are. */
+const TOKYO_ROUTE = "route-japan-rail";
 
 let h: Harness;
 let owner: Awaited<ReturnType<typeof signIn>>;
@@ -50,7 +51,7 @@ beforeAll(async () => {
   await owner.api.post(`/invites/${h.ownerInvite}/accept`);
   const invite = await owner.api.post(`/trips/${TRIP}/invites`, { role: "viewer" });
   await viewer.api.post(`/invites/${invite.body.token}/accept`);
-  tokyoStop = (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body.stops.find((s) => s.city.code === "TYO")!.id;
+  tokyoStop = (await owner.api.get<RouteView>(`/routes/${TOKYO_ROUTE}`)).body.stops.find((s) => s.city.code === "TYO")!.id;
 });
 
 afterAll(async () => {
@@ -319,7 +320,7 @@ describe("LLM enrichment", () => {
     const list = (await owner.api.get<LibraryActivity[]>(`/trips/${TRIP}/activities`)).body.find((a) => a.id === id);
     expect(list?.enrichment?.summaryAi).toBe(true); // voted places join the group's own list
     // The Tokyo stop's library carries the adopted hand-written activity with its enrichment.
-    const library = (await owner.api.get<StopLibrary[]>(`/routes/${MAIN}/library`)).body;
+    const library = (await owner.api.get<StopLibrary[]>(`/routes/${TOKYO_ROUTE}/library`)).body;
     const fromLibrary = library.flatMap((s) => s.activities).find((a) => a.id === "act-teamlab");
     expect(fromLibrary?.enrichment).toMatchObject({ durationMin: 150, bestTime: "afternoon" });
   });
@@ -422,12 +423,12 @@ describe("cover photos", () => {
 
     // The hand-written activity matched to a catalogue place gets its cover too; planned, the route shows it.
     await owner.api.put(`/stops/${tokyoStop}/plans/act-teamlab`, { day: 1 });
-    const route = (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body;
+    const route = (await owner.api.get<RouteView>(`/routes/${TOKYO_ROUTE}`)).body;
     const tokyo = route.stops.find((s) => s.city.code === "TYO")!;
     expect(tokyo.city.cover).toMatchObject({ file: "Tokyo montage.jpg", credit: { licence: "CC BY-SA 4.0" } });
     expect(tokyo.planned.find((a) => a.id === "act-teamlab")?.cover).toMatchObject({ file: "TeamLab Planets 2023.jpg", credit: { author: null } });
     expect(route.stops.find((s) => s.city.code !== "TYO")?.city.cover).toBeUndefined();
-    const library = (await owner.api.get<StopLibrary[]>(`/routes/${MAIN}/library`)).body;
+    const library = (await owner.api.get<StopLibrary[]>(`/routes/${TOKYO_ROUTE}/library`)).body;
     expect(library.flatMap((s) => s.activities).find((a) => a.id === "act-teamlab")?.cover?.file).toBe("TeamLab Planets 2023.jpg");
   });
 
@@ -437,7 +438,7 @@ describe("cover photos", () => {
     expect((await run("2026-12-11")).exitCode).toBe(0);
     const p = (await page("?scope=all&q=covered&limit=100")).items.find((i) => i.title === "Covered Pagoda")!;
     expect(p.cover?.file).toBe("Five-storied pagoda.jpg");
-    const route = (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body;
+    const route = (await owner.api.get<RouteView>(`/routes/${TOKYO_ROUTE}`)).body;
     expect(route.stops.find((s) => s.city.code === "TYO")!.city.cover?.file).toBe("Tokyo montage.jpg");
   });
 

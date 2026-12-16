@@ -10,6 +10,8 @@ import { client, signIn, startHarness, SEED_DIR, type Harness } from "./harness"
 
 const TRIP = "asia-2027";
 const MAIN = "route-main";
+/** The made-up trip's main route skips Japan; its Japan rail sample route starts in Tokyo, where the catalogue places below are. */
+const TOKYO_ROUTE = "route-japan-rail";
 // Tokyo station; the catalogue places below sit around it.
 const TYO = { lat: 35.6812, lon: 139.7671 };
 
@@ -86,12 +88,12 @@ describe("exploring the map", () => {
   });
 
   it("leaves out a place once it is planned, and a place added with an up-vote", async () => {
-    const view = (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body;
+    const view = (await owner.api.get<RouteView>(`/routes/${TOKYO_ROUTE}`)).body;
     const tokyo = view.stops.find((s) => s.city.code === "TYO")!;
     expect((await owner.api.put(`/stops/${tokyo.id}/plans/cat-mid-nature`)).status).toBe(200);
     expect(ids((await explore({ ...TYO, km: 3 })).body)).not.toContain("cat-mid-nature");
     // The planned place is on the trip's map now.
-    const graph = (await owner.api.get<GraphJSON>(`/trips/${TRIP}/graph?scope=route&routeId=${MAIN}`)).body;
+    const graph = (await owner.api.get<GraphJSON>(`/trips/${TRIP}/graph?scope=route&routeId=${TOKYO_ROUTE}`)).body;
     expect(graph.nodes.some((n) => n.id === "act:cat-mid-nature")).toBe(true);
     await owner.api.del(`/stops/${tokyo.id}/plans/cat-mid-nature`);
   });
@@ -161,22 +163,22 @@ describe("saved places", () => {
 
 describe("cities without coordinates", () => {
   it("get them from GeoNames by name and country, and the map gaps report says so", async () => {
-    await h.db.query("MATCH (c:City {code: 'CKG'}) SET c.lat = null, c.lon = null");
+    await h.db.query("MATCH (c:City {code: 'WUH'}) SET c.lat = null, c.lon = null");
     const before = await mapGaps(h.db, TRIP);
-    expect(before.stops.gaps.some((g) => g.cityCode === "CKG" && g.reason === "city_no_coords")).toBe(true);
-    expect(before.planned.gaps.filter((g) => g.cityCode === "CKG").every((g) => g.reason === "city_no_coords" && !g.approximate)).toBe(true);
+    expect(before.stops.gaps.some((g) => g.cityCode === "WUH" && g.reason === "city_no_coords")).toBe(true);
+    expect(before.planned.gaps.filter((g) => g.cityCode === "WUH").every((g) => g.reason === "city_no_coords" && !g.approximate)).toBe(true);
 
     const result = await fillCityCoords(h.db, { seedDir: SEED_DIR });
-    expect(result.fixed.map((f) => f.code)).toEqual(["CKG"]);
-    expect(result.fixed[0]!.lat).toBeCloseTo(29.56, 1);
-    expect(result.fixed[0]!.lon).toBeCloseTo(106.55, 1);
+    expect(result.fixed.map((f) => f.code)).toEqual(["WUH"]);
+    expect(result.fixed[0]!.lat).toBeCloseTo(30.59, 1);
+    expect(result.fixed[0]!.lon).toBeCloseTo(114.31, 1);
 
     const view = (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body;
-    const ckg = view.stops.find((s) => s.city.code === "CKG")!;
-    expect(ckg.city.lat).toBeCloseTo(29.56, 1);
+    const wuh = view.stops.find((s) => s.city.code === "WUH")!;
+    expect(wuh.city.lat).toBeCloseTo(30.59, 1);
     const after = await mapGaps(h.db, TRIP);
     expect(after.stops.gaps).toEqual([]);
-    expect(after.planned.gaps.filter((g) => g.cityCode === "CKG").every((g) => g.reason === "never_looked_up" && g.approximate)).toBe(true);
+    expect(after.planned.gaps.filter((g) => g.cityCode === "WUH").every((g) => g.reason === "never_looked_up" && g.approximate)).toBe(true);
   });
 
   it("leaves a city alone when no city of that name is in that country", async () => {
@@ -187,18 +189,18 @@ describe("cities without coordinates", () => {
   });
 
   it("tells a lookup turned down for distance from one that found nothing", async () => {
-    const make = async (title: string) => (await owner.api.post<LibraryActivity>("/activities", { tripId: TRIP, cityCode: "SIA", title })).body;
+    const make = async (title: string) => (await owner.api.post<LibraryActivity>("/activities", { tripId: TRIP, cityCode: "CSX", title })).body;
     const far = await make("Faraway temple");
     const none = await make("Nothing at all");
     const view = (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body;
-    const xian = view.stops.find((s) => s.city.code === "SIA")!;
+    const changsha = view.stops.find((s) => s.city.code === "CSX")!;
     for (const a of [far, none]) {
-      await owner.api.put(`/stops/${xian.id}/plans/${a.id}`);
+      await owner.api.put(`/stops/${changsha.id}/plans/${a.id}`);
       await h.db.query("MATCH (a:Activity {id: $id}) SET a.placeStatus = 'not_found'", { id: a.id });
     }
-    // The geocoder found the first one, far from Xi'an (cached), and nothing for the second.
-    await h.db.query("CREATE (:GeocodeCache {key: $key, found: true, lat: 39.9, lon: 116.4})", { key: "nominatim|CN|faraway temple, xi'an" });
-    await h.db.query("CREATE (:GeocodeCache {key: $key, found: false})", { key: "nominatim|CN|nothing at all, xi'an" });
+    // The geocoder found the first one, far from Changsha (cached), and nothing for the second.
+    await h.db.query("CREATE (:GeocodeCache {key: $key, found: true, lat: 39.9, lon: 116.4})", { key: "nominatim|CN|faraway temple, changsha" });
+    await h.db.query("CREATE (:GeocodeCache {key: $key, found: false})", { key: "nominatim|CN|nothing at all, changsha" });
     const report = await mapGaps(h.db, TRIP);
     expect(report.planned.gaps.find((g) => g.id === far.id)).toMatchObject({ reason: "rejected_distance", approximate: true });
     expect(report.planned.gaps.find((g) => g.id === none.id)).toMatchObject({ reason: "not_found", approximate: true });

@@ -1,9 +1,10 @@
 {
+  "_comment": "A made-up trip for development, tests and new databases. Every date and plan here is invented: never put a real group's trip here, this repository is public.",
   "id": "asia-2027",
-  "name": "Asia 2027",
-  "startDate": "2027-05-10",
+  "name": "Sample trip: East Asia",
+  "startDate": "2027-09-13",
   "homeCity": "Toronto",
-  "travellers": 6,
+  "travellers": 4,
   "routes": [
     "main-route.json",
     "with-shanghai-route.json",

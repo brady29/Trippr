@@ -4,7 +4,8 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import { E2E_API_URL, E2E_BUNDLES, E2E_OWNER_INVITE } from "../playwright.config";
 
 /**
- * "Suggested for this stop" in the Tokyo stop's drawer, on the pipeline's golden bundle with the fake place vectors the
+ * "Suggested for this stop" in the Tokyo stop's drawer (on the trip's Japan rail route: Main doesn't go to Tokyo, and the
+ * bundle's places are in Tokyo and Osaka), on the pipeline's golden bundle with the fake place vectors the
  * webServer loaded (SEARCH_EMBEDDER=fake). The fake vectors are made from names, categories and descriptions, so places of
  * the same category sit close together: that is enough to see the whole path (votes -> suggestions -> reasons -> actions),
  * not to judge recommendation quality (pnpm eval:recommend does that). The loading, error, empty and cold-start states are
@@ -41,8 +42,11 @@ test.beforeEach(async ({ page }) => {
 const cardTitled = (page: Page, scope: Locator, name: string) =>
   scope.getByTestId("activity-item").filter({ has: page.locator("div.font-medium", { hasText: name }) });
 
+/** The trip's sample route that starts in Tokyo. */
+const TOKYO_ROUTE = "/routes/route-japan-rail";
+
 async function openTokyo(page: Page) {
-  await page.goto("/routes/route-main");
+  await page.goto(TOKYO_ROUTE);
   const stop = page.locator('[data-testid="stop-card"][data-city="TYO"]');
   await stop.getByRole("button", { name: /^Activities \(\d+ in Tokyo\)$/ }).click();
   const drawer = page.getByRole("dialog", { name: "Activities in Tokyo" });
@@ -171,7 +175,7 @@ test.describe("states", () => {
       await new Promise((r) => setTimeout(r, 1200));
       await route.fulfill({ status: 200, json: { ...base, notice: null } });
     });
-    await page.goto("/routes/route-main");
+    await page.goto(TOKYO_ROUTE);
     await page.locator('[data-testid="stop-card"][data-city="TYO"]').getByRole("button", { name: /^Activities \(\d+ in Tokyo\)$/ }).click();
     await expect(page.getByRole("dialog", { name: "Activities in Tokyo" }).getByText("Finding suggestions")).toBeVisible();
   });

@@ -24,16 +24,16 @@ afterAll(async () => {
 describe("GET /trips/:id/bookings", () => {
   it("lists booked legs and hotels by date with totals, and what is still to book", async () => {
     let view = (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body;
-    const sia = view.stops.find((s) => s.city.code === "SIA")!;
+    const can = view.stops.find((s) => s.city.code === "CAN")!;
 
-    // Book the train into Xi'an.
-    let res = await owner.api.post<RouteView>(`/stops/${sia.id}/legs`, {
+    // Book the train into Guangzhou.
+    let res = await owner.api.post<RouteView>(`/stops/${can.id}/legs`, {
       mode: "hsr",
-      from: { kind: "station", id: "stn-beijing-west" },
-      to: { kind: "station", id: "stn-xian-north" },
+      from: { kind: "station", id: "stn-shenzhen-north" },
+      to: { kind: "station", id: "stn-guangzhou-south" },
       operator: "China Railway",
-      number: "G87",
-      departAt: `${sia.arrive}T08:00+08:00`,
+      number: "G6012",
+      departAt: `${can.arrive}T08:00+08:00`,
       priceCad: 110,
       status: "booked",
       bookingRef: "E12345678",
@@ -43,10 +43,10 @@ describe("GET /trips/:id/bookings", () => {
     expect(res.status).toBe(201);
     view = res.body;
 
-    // Book a hotel in Xi'an.
-    const area = await owner.api.post<{ id: string }>("/areas", { tripId: TRIP, cityCode: "SIA", name: "Bell Tower" });
-    const hotel = await owner.api.post<{ id: string }>("/hotels", { tripId: TRIP, areaId: area.body.id, name: "Test Hotel Xi'an", priceCadPerNight: 100, sleeps: 2 });
-    res = await owner.api.put<RouteView>(`/stops/${sia.id}/stays/${hotel.body.id}`, { status: "booked", version: view.route.version });
+    // Book a hotel in Guangzhou.
+    const area = await owner.api.post<{ id: string }>("/areas", { tripId: TRIP, cityCode: "CAN", name: "Haizhu" });
+    const hotel = await owner.api.post<{ id: string }>("/hotels", { tripId: TRIP, areaId: area.body.id, name: "Test Hotel Guangzhou", priceCadPerNight: 100, sleeps: 2 });
+    res = await owner.api.put<RouteView>(`/stops/${can.id}/stays/${hotel.body.id}`, { status: "booked", version: view.route.version });
     expect(res.status).toBe(200);
 
     const b = (await owner.api.get<BookingsResult>(`/trips/${TRIP}/bookings`)).body;
@@ -54,12 +54,12 @@ describe("GET /trips/:id/bookings", () => {
     expect(b.canSeePrivate).toBe(true);
     expect(b.booked.map((i) => i.kind)).toEqual(["leg", "stay"]);
     const leg = b.booked[0] as LegBooking;
-    expect(leg).toMatchObject({ cityCode: "SIA", number: "G87", bookingRef: "E12345678", seat: "07A", pricePerPersonCad: 110 });
+    expect(leg).toMatchObject({ cityCode: "CAN", number: "G6012", bookingRef: "E12345678", seat: "07A", pricePerPersonCad: 110 });
     const stay = b.booked[1] as StayBooking;
     // $100 a room shared by 2 = $50 a night, for the stop's 3 nights.
-    expect(stay).toMatchObject({ hotelName: "Test Hotel Xi'an", checkIn: sia.arrive, checkOut: sia.depart, nights: 3, perPersonPerNightCad: 50, pricePerPersonCad: 150 });
+    expect(stay).toMatchObject({ hotelName: "Test Hotel Guangzhou", checkIn: can.arrive, checkOut: can.depart, nights: 3, perPersonPerNightCad: 50, pricePerPersonCad: 150 });
     expect(b.totals).toMatchObject({ bookedCount: 2, bookedPerPersonCad: 260 });
-    expect(b.toBook.find((t) => t.stopId === sia.id)).toBeUndefined();
+    expect(b.toBook.find((t) => t.stopId === can.id)).toBeUndefined();
     expect(b.toBook.length).toBe(view.stops.length - 1);
   });
 

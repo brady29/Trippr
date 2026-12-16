@@ -68,7 +68,7 @@ function sampleView(): RouteView {
   ];
   return {
     route: { id: "rt_main", tripId: "trip_1", name: "Main", tags: [], isCurrent: true, version: 1, createdAt: "2026-01-01T00:00:00Z" },
-    trip: { id: "trip_1", name: "Asia 2027", startDate: "2027-05-14" },
+    trip: { id: "trip_1", name: "Sample trip", startDate: "2027-05-14" },
     role: "editor",
     stops,
   } as unknown as RouteView;

@@ -66,20 +66,20 @@ describe("member guides", () => {
 
   it("lets a member write a draft that only they can see, with HTML stripped and mentions linked", async () => {
     const res = await owner.api.post<GuideView>(`/trips/${TRIP}/guides`, {
-      title: "Chongqing in four days",
-      cityCode: "CKG",
-      bodyMd: "## Go early\n\nRide [@Liziba](idea:act-liziba) <script>alert(1)</script>and skip [@Nowhere](idea:act-not-here).",
+      title: "Guangzhou in four days",
+      cityCode: "CAN",
+      bodyMd: "## Go early\n\nRide up [@Canton Tower](idea:act-canton-tower) <script>alert(1)</script>and skip [@Nowhere](idea:act-not-here).",
     });
     expect(res.status).toBe(201);
     guide = res.body;
-    expect(guide).toMatchObject({ status: "draft", visibility: "trip", review: null, cityName: "Chongqing", canEdit: true, canDelete: true });
+    expect(guide).toMatchObject({ status: "draft", visibility: "trip", review: null, cityName: "Guangzhou", canEdit: true, canDelete: true });
     expect(guide.author).toEqual({ name: "Guide Owner", me: true });
     expect(guide.bodyMd).not.toContain("<script>");
     expect(guide.bodyMd).toContain("alert(1)");
     // Only ideas in this trip count as mentions.
-    expect(guide.mentions).toEqual(["act-liziba"]);
-    expect(guide.places.map((p) => p.id)).toEqual(["act-liziba"]);
-    expect(guide.tripDates?.start).toBe("2027-05-10");
+    expect(guide.mentions).toEqual(["act-canton-tower"]);
+    expect(guide.places.map((p) => p.id)).toEqual(["act-canton-tower"]);
+    expect(guide.tripDates?.start).toBe("2027-09-13");
 
     expect((await viewer.api.get(`/guides/${guide.id}`)).status).toBe(404);
     expect((await viewer.api.get<TripGuidesView>(`/trips/${TRIP}/guides`)).body.guides).toEqual([]);
@@ -87,9 +87,9 @@ describe("member guides", () => {
   });
 
   it("refuses bad input and cities Gadaboo doesn't know", async () => {
-    expect((await owner.api.post(`/trips/${TRIP}/guides`, { title: "", cityCode: "CKG" })).status).toBe(400);
+    expect((await owner.api.post(`/trips/${TRIP}/guides`, { title: "", cityCode: "CAN" })).status).toBe(400);
     expect((await owner.api.post(`/trips/${TRIP}/guides`, { title: "x", cityCode: "ZZZ" })).status).toBe(400);
-    expect((await stranger.api.post(`/trips/${TRIP}/guides`, { title: "x", cityCode: "CKG" })).status).toBe(404);
+    expect((await stranger.api.post(`/trips/${TRIP}/guides`, { title: "x", cityCode: "CAN" })).status).toBe(404);
   });
 
   it("shows a published trip guide to the trip's members only", async () => {
@@ -99,7 +99,7 @@ describe("member guides", () => {
     const seen = await viewer.api.get<GuideView>(`/guides/${guide.id}`);
     expect(seen.status).toBe(200);
     expect(seen.body).toMatchObject({ author: { name: "Guide Owner", me: false }, tripId: TRIP, canEdit: false, canDelete: false });
-    const list = (await viewer.api.get<TripGuidesView>(`/trips/${TRIP}/guides?city=CKG`)).body;
+    const list = (await viewer.api.get<TripGuidesView>(`/trips/${TRIP}/guides?city=CAN`)).body;
     expect(list.guides.map((g) => g.id)).toEqual([guide.id]);
     expect((await viewer.api.get<TripGuidesView>(`/trips/${TRIP}/guides?city=TYO`)).body.guides).toEqual([]);
     expect((await stranger.api.get(`/guides/${guide.id}`)).status).toBe(404);
@@ -113,7 +113,7 @@ describe("member guides", () => {
     expect((await stranger.api.patch(`/guides/${guide.id}`, { title: "Mine now" })).status).toBe(404);
     expect((await viewer.api.del(`/guides/${guide.id}`)).status).toBe(403);
 
-    const theirs = await editor.api.post<GuideView>(`/trips/${TRIP}/guides`, { title: "Editor's Xi'an", cityCode: "SIA", status: "published" });
+    const theirs = await editor.api.post<GuideView>(`/trips/${TRIP}/guides`, { title: "Editor's Beijing", cityCode: "BJS", status: "published" });
     expect(theirs.status).toBe(201);
     expect((await viewer.api.del(`/guides/${theirs.body.id}`)).status).toBe(403);
     expect((await owner.api.del(`/guides/${theirs.body.id}`)).status).toBe(204);
@@ -151,7 +151,7 @@ describe("member guides", () => {
       const seen = await stranger.api.get<GuideView>(`/guides/${guide.id}`);
       expect(seen.status).toBe(200);
       expect(seen.body).toMatchObject({ author: { name: "Guide O.", me: false }, tripId: null, canEdit: false, reviewNote: null });
-      expect(seen.body.places[0]).toMatchObject({ id: "act-liziba", photo: null });
+      expect(seen.body.places[0]).toMatchObject({ id: "act-canton-tower", photo: null });
       expect((await anonymous().get(`/guides/${guide.id}`)).status).toBe(200);
     });
 
@@ -214,26 +214,26 @@ describe("write it up", () => {
   it("drafts a guide per city from what was planned, liked and commented on, in the member's own words", async () => {
     expect((await owner.api.patch(`/trips/${TRIP}`, { startDate: "2020-03-01" })).status).toBe(200);
     expect((await editor.api.get<TripGuidesView>(`/trips/${TRIP}/guides`)).body.writeUp.available).toBe(true);
-    await editor.api.post("/activities/act-liziba/comments", { text: "Stand at the back of the train.\n\n# Not a heading" });
-    await viewer.api.post("/activities/act-liziba/comments", { text: "Someone else's words" });
+    await editor.api.post("/activities/act-canton-tower/comments", { text: "Go up at sunset.\n\n# Not a heading" });
+    await viewer.api.post("/activities/act-canton-tower/comments", { text: "Someone else's words" });
 
     const res = await editor.api.post<WriteUpResult>(`/trips/${TRIP}/guides/write-up`);
     expect(res.status).toBe(201);
     expect(res.body.ordered).toBe(true);
-    const ckg = res.body.guides.find((g) => g.cityCode === "CKG")!;
-    expect(ckg).toMatchObject({ title: "Chongqing guide", status: "draft", visibility: "trip", author: { me: true } });
-    expect(ckg.bodyMd).toContain("(idea:act-liziba): Stand at the back of the train. # Not a heading");
-    expect(ckg.bodyMd).not.toContain("Someone else's words");
-    expect(ckg.mentions).toEqual(expect.arrayContaining(["act-liziba", "act-wulong"]));
+    const can = res.body.guides.find((g) => g.cityCode === "CAN")!;
+    expect(can).toMatchObject({ title: "Guangzhou guide", status: "draft", visibility: "trip", author: { me: true } });
+    expect(can.bodyMd).toContain("(idea:act-canton-tower): Go up at sunset. # Not a heading");
+    expect(can.bodyMd).not.toContain("Someone else's words");
+    expect(can.mentions).toEqual(expect.arrayContaining(["act-canton-tower", "act-dim-sum"]));
     // The model only saw refs, titles and the editor's own notes, and its order was used.
-    const call = orderCalls.at(-1)!.find((c) => c.cityCode === "CKG")!;
-    expect(call.items.flatMap((i) => i.notes)).toEqual(["Stand at the back of the train.\n\n# Not a heading"]);
+    const call = orderCalls.at(-1)!.find((c) => c.cityCode === "CAN")!;
+    expect(call.items.flatMap((i) => i.notes)).toEqual(["Go up at sunset.\n\n# Not a heading"]);
     const firstRef = call.items.at(-1)!;
-    expect(ckg.places[0]!.title).toBe(firstRef.title);
+    expect(can.places[0]!.title).toBe(firstRef.title);
     // Every city on the route with a plan gets a draft; none is published.
     expect(res.body.guides.length).toBeGreaterThan(3);
     expect(res.body.guides.every((g) => g.status === "draft")).toBe(true);
-    expect((await viewer.api.get(`/guides/${ckg.id}`)).status).toBe(404);
+    expect((await viewer.api.get(`/guides/${can.id}`)).status).toBe(404);
   });
 
   it("skips cities already written, and lists them as planned without the model", async () => {
@@ -245,8 +245,8 @@ describe("write it up", () => {
     const res = await viewer.api.post<WriteUpResult>(`/trips/${TRIP}/guides/write-up`);
     expect(res.status).toBe(201);
     expect(res.body.ordered).toBe(false);
-    const ckg = res.body.guides.find((g) => g.cityCode === "CKG")!;
-    expect(ckg.bodyMd).toContain("Someone else's words");
-    expect(ckg.bodyMd.split("\n").every((line) => line.startsWith("- [@"))).toBe(true);
+    const can = res.body.guides.find((g) => g.cityCode === "CAN")!;
+    expect(can.bodyMd).toContain("Someone else's words");
+    expect(can.bodyMd.split("\n").every((line) => line.startsWith("- [@"))).toBe(true);
   });
 });

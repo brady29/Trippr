@@ -100,7 +100,7 @@ def test_select_trip_cities(cities):
     """'trip' picks the seeded trip's cities, the current route's first; 'trip:current' only those."""
     current = select_cities(cities, "trip:current")
     every = select_cities(cities, "trip")
-    assert current[0].code == "TYO"
+    assert current[0].code == "SEL"
     assert [c.code for c in every][: len(current)] == [c.code for c in current]
     assert len(every) > len(current)
     assert len({c.code for c in every}) == len(every)

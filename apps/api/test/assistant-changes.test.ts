@@ -132,13 +132,13 @@ describe("the agent changes the plan", () => {
     const before = await route();
     let raw: { content: string; is_error?: boolean } | undefined;
     steps = [
-      () => ({ calls: [{ name: "change_plan", args: { changes: [{ kind: "set_nights", stopId: stopIn(before, "TYO").id, nights: 9 }] } }] }),
+      () => ({ calls: [{ name: "change_plan", args: { changes: [{ kind: "set_nights", stopId: stopIn(before, "SEL").id, nights: 9 }] } }] }),
       (request) => {
         raw = toolResult(request);
         return { text: "An editor could change that." };
       },
     ];
-    await viewer.api.post(`/trips/${TRIP}/assistant`, { message: "Make Tokyo 9 nights" });
+    await viewer.api.post(`/trips/${TRIP}/assistant`, { message: "Make Seoul 9 nights" });
     expect(names()).not.toContain("change_plan");
     expect(names()).not.toContain("propose_changes");
     expect(raw).toMatchObject({ is_error: true, content: "There is no tool called change_plan." });
@@ -160,21 +160,21 @@ describe("the agent changes the plan", () => {
 
   it("adds 2 nights in Chengdu within one answer, and Undo puts the route back exactly", async () => {
     const before = await route();
-    const ckg = stopIn(before, "CKG");
-    const { turn, result } = await change(editor.api, [{ kind: "add_stop", cityCode: "CTU", afterStopId: ckg.id, nights: 2 }], "Add 2 nights in Chengdu after Chongqing");
+    const wuh = stopIn(before, "WUH");
+    const { turn, result } = await change(editor.api, [{ kind: "add_stop", cityCode: "CTU", afterStopId: wuh.id, nights: 2 }], "Add 2 nights in Chengdu after Wuhan");
 
     // The tool told the model it was applied, with the plan as it is now.
-    expect(result).toMatchObject({ applied: true, changes: ["Added Chengdu for 2 nights after Chongqing"] });
+    expect(result).toMatchObject({ applied: true, changes: ["Added Chengdu for 2 nights after Wuhan"] });
     expect(result.route.stops.map((s: { city: string }) => s.city)).toContain("Chengdu (CTU)");
     const after = await route();
-    expect(after.stops[ckg.order + 1]).toMatchObject({ city: { code: "CTU" }, nights: 2 });
+    expect(after.stops[wuh.order + 1]).toMatchObject({ city: { code: "CTU" }, nights: 2 });
     expect(after.checks.returnDate > before.checks.returnDate).toBe(true);
 
     // The answer carries a change card with the before and after, and the change set behind it.
     expect(turn.proposals).toBeUndefined();
     const [card] = turn.changes!;
     expect(card).toMatchObject({ status: "applied", via: "agent", routeId: MAIN, changeSetId: result.changeSetId });
-    expect(card!.summary).toMatch(/^Added Chengdu for 2 nights after Chongqing\. You're now home on \w+ \d+, 2 days later\.$/);
+    expect(card!.summary).toMatch(/^Added Chengdu for 2 nights after Wuhan\. You're now home on \w+ \d+, 2 days later\.$/);
     expect(card!.diffs[0]!.rows.some((r) => r.before === null && r.after?.startsWith("Chengdu"))).toBe(true);
 
     // Everyone sees it in History; only editors can undo it.
@@ -194,7 +194,7 @@ describe("the agent changes the plan", () => {
     // Anyone who could have made it can undo it: here the owner.
     const res = await undo(owner.api, card!.changeSetId);
     expect(res.status).toBe(200);
-    expect(res.body.note).toBe("Undone: Added Chengdu for 2 nights after Chongqing.");
+    expect(res.body.note).toBe("Undone: Added Chengdu for 2 nights after Wuhan.");
     expect(res.body.changeSet).toMatchObject({ undoneBy: { id: owner.id }, canUndo: false });
     const back = await route();
     expect(back.stops.map((s) => s.id)).toEqual(before.stops.map((s) => s.id));
@@ -211,37 +211,37 @@ describe("the agent changes the plan", () => {
 
   it("runs an undo once when two people press Undo at the same moment", async () => {
     const before = await route();
-    const tokyo = stopIn(before, "TYO");
-    const { result } = await change(editor.api, [{ kind: "set_nights", stopId: tokyo.id, nights: tokyo.nights + 1 }]);
+    const seoul = stopIn(before, "SEL");
+    const { result } = await change(editor.api, [{ kind: "set_nights", stopId: seoul.id, nights: seoul.nights + 1 }]);
     expect(result.applied).toBe(true);
     const both = await Promise.all([undo(editor.api, result.changeSetId), undo(owner.api, result.changeSetId)]);
     expect(both.map((r) => r.status).sort()).toEqual([200, 409]);
-    expect(stopIn(await route(), "TYO").nights).toBe(tokyo.nights);
+    expect(stopIn(await route(), "SEL").nights).toBe(seoul.nights);
   });
 
   it("won't undo a change once the route changed after it", async () => {
     const before = await route();
-    const tokyo = stopIn(before, "TYO");
-    const { result } = await change(editor.api, [{ kind: "set_nights", stopId: tokyo.id, nights: tokyo.nights + 1 }]);
+    const seoul = stopIn(before, "SEL");
+    const { result } = await change(editor.api, [{ kind: "set_nights", stopId: seoul.id, nights: seoul.nights + 1 }]);
     expect(result.applied).toBe(true);
     const later = await route();
     // Someone else edits the route by hand after it.
-    expect((await owner.api.patch(`/stops/${tokyo.id}`, { notes: "Later change", version: later.route.version })).status).toBe(200);
+    expect((await owner.api.patch(`/stops/${seoul.id}`, { notes: "Later change", version: later.route.version })).status).toBe(200);
 
     const res = await undo(editor.api, result.changeSetId);
     expect(res.status).toBe(409);
     expect((res.body as any).error).toMatchObject({ code: "version_conflict", message: UNDO_CONFLICT_MESSAGE });
-    expect(stopIn(await route(), "TYO").nights).toBe(tokyo.nights + 1);
+    expect(stopIn(await route(), "SEL").nights).toBe(seoul.nights + 1);
     expect((await history()).find((c) => c.id === result.changeSetId)).toMatchObject({ canUndo: false, blocked: UNDO_CONFLICT_MESSAGE });
 
-    // Put Tokyo back by hand for the tests after this one.
+    // Put Seoul back by hand for the tests after this one.
     const now = await route();
-    await owner.api.patch(`/stops/${tokyo.id}`, { nights: tokyo.nights, notes: "", version: now.route.version });
+    await owner.api.patch(`/stops/${seoul.id}`, { nights: seoul.nights, notes: "", version: now.route.version });
   });
 
   it("lets no viewer or demo visitor write: not by asking, not by undoing", async () => {
-    const tokyo = stopIn(await route(), "TYO");
-    const { result } = await change(editor.api, [{ kind: "add_note", stopId: tokyo.id, note: "Sumo tickets sell out fast" }]);
+    const seoul = stopIn(await route(), "SEL");
+    const { result } = await change(editor.api, [{ kind: "add_note", stopId: seoul.id, note: "Palace tickets sell out fast" }]);
     expect(result.applied).toBe(true);
     const version = (await route()).route.version;
 
@@ -266,77 +266,77 @@ describe("the agent changes the plan", () => {
     expect((await route()).route.version).toBe(version);
 
     expect((await undo(editor.api, result.changeSetId)).status).toBe(200);
-    expect(stopIn(await route(), "TYO").notes || null).toBe(null);
+    expect(stopIn(await route(), "SEL").notes || null).toBe(null);
   });
 
   it("makes every new kind of change, and undoing them puts everything back", async () => {
-    // A hotel in Hanoi and two travel ideas to Xi'an to work with.
+    // A hotel in Guangzhou and two travel ideas to Changsha to work with.
     let view = await route();
-    const xian = stopIn(view, "SIA");
-    const hanoi = stopIn(view, "HAN");
-    const hotel = (await owner.api.post<{ id: string }>("/hotels", { tripId: TRIP, areaId: "area-han-old-quarter", name: "Old Quarter Inn", priceCadPerNight: 80 })).body;
-    const shortlisted = (await owner.api.post<{ id: string }>("/hotels", { tripId: TRIP, areaId: "area-han-old-quarter", name: "Lake View", priceCadPerNight: 120 })).body;
-    view = (await owner.api.put<RouteView>(`/stops/${hanoi.id}/stays/${shortlisted.id}`, { status: "chosen", version: view.route.version })).body;
+    const changsha = stopIn(view, "CSX");
+    const guangzhou = stopIn(view, "CAN");
+    const hotel = (await owner.api.post<{ id: string }>("/hotels", { tripId: TRIP, areaId: "area-can-tianhe", name: "Tianhe Inn", priceCadPerNight: 80 })).body;
+    const shortlisted = (await owner.api.post<{ id: string }>("/hotels", { tripId: TRIP, areaId: "area-can-tianhe", name: "Lake View", priceCadPerNight: 120 })).body;
+    view = (await owner.api.put<RouteView>(`/stops/${guangzhou.id}/stays/${shortlisted.id}`, { status: "chosen", version: view.route.version })).body;
     for (const number of ["G87", "G651"]) {
       view = (
-        await owner.api.post<RouteView>(`/stops/${xian.id}/legs`, {
+        await owner.api.post<RouteView>(`/stops/${changsha.id}/legs`, {
           mode: "hsr",
-          from: { kind: "station", id: "stn-beijing-west" },
-          to: { kind: "station", id: "stn-xian-north" },
+          from: { kind: "station", id: "stn-guangzhou-south" },
+          to: { kind: "station", id: "stn-changsha-south" },
           number,
-          departAt: `${stopIn(view, "SIA").arrive}T08:00+08:00`,
+          departAt: `${stopIn(view, "CSX").arrive}T08:00+08:00`,
           status: "idea",
           version: view.route.version,
         })
       ).body;
     }
     const before = await route();
-    const g87 = stopIn(before, "SIA").legs.find((l) => l.number === "G87");
-    const g651 = stopIn(before, "SIA").legs.find((l) => l.number === "G651");
+    const g87 = stopIn(before, "CSX").legs.find((l) => l.number === "G87");
+    const g651 = stopIn(before, "CSX").legs.find((l) => l.number === "G651");
     const ids = before.stops.map((s) => s.id);
-    const [bjs, sia, ckg] = [stopIn(before, "BJS"), stopIn(before, "SIA"), stopIn(before, "CKG")];
+    const [bjs, csx, wuh] = [stopIn(before, "BJS"), stopIn(before, "CSX"), stopIn(before, "WUH")];
     const swapped = [...ids];
     [swapped[3], swapped[4]] = [swapped[4]!, swapped[3]!];
 
     const first = await change(editor.api, [
       { kind: "reorder_stops", stopIds: swapped },
-      { kind: "move_nights", fromStopId: bjs.id, toStopId: sia.id, nights: 1 },
-      { kind: "set_arrive_mode", stopId: sia.id, arriveMode: "train", arriveNote: "Slow train" },
-      { kind: "add_note", stopId: ckg.id, note: "Hot pot on the first night" },
-      { kind: "schedule_activity", stopId: stopIn(before, "TYO").id, activityId: "act-npb", day: 3, startTime: "18:00" },
+      { kind: "move_nights", fromStopId: bjs.id, toStopId: csx.id, nights: 1 },
+      { kind: "set_arrive_mode", stopId: csx.id, arriveMode: "train", arriveNote: "Slow train" },
+      { kind: "add_note", stopId: wuh.id, note: "Hot dry noodles on the first morning" },
+      { kind: "schedule_activity", stopId: stopIn(before, "SEL").id, activityId: "act-sel-gwangjang", day: 3, startTime: "18:00" },
     ]);
     expect(first.result).toMatchObject({ applied: true });
     expect(first.result.changes).toEqual([
       `Moved ${before.stops[3]!.city.name} before ${before.stops[5]!.city.name}`,
-      "Moved 1 night from Beijing to Xi'an",
-      "Changed how you get to Xi'an: high-speed train → train",
-      'Added a note to Chongqing: "Hot pot on the first night"',
-      expect.stringMatching(/^(Planned|Moved) Tokyo Giants game|^(Planned|Moved) .+ on Day 3 \(.+\) at 18:00$/),
+      "Moved 1 night from Beijing to Changsha",
+      "Changed how you get to Changsha: high-speed train → train",
+      'Added a note to Wuhan: "Hot dry noodles on the first morning"',
+      expect.stringMatching(/^(Planned|Moved) Gwangjang Market on Day 3 \(.+\) at 18:00$/),
     ]);
-    expect(stopIn(await route(), "SIA")).toMatchObject({ arriveMode: "train", arriveNote: "Slow train" });
+    expect(stopIn(await route(), "CSX")).toMatchObject({ arriveMode: "train", arriveNote: "Slow train" });
     const second = await change(editor.api, [
-      { kind: "unplan_activity", stopId: stopIn(before, "TYO").id, activityId: "act-sumo" },
-      { kind: "patch_leg", legId: g87!.id, number: "G89", departAt: `${sia.arrive}T07:00+08:00` },
+      { kind: "unplan_activity", stopId: stopIn(before, "SEL").id, activityId: "act-sel-bukhansan" },
+      { kind: "patch_leg", legId: g87!.id, number: "G89", departAt: `${csx.arrive}T07:00+08:00` },
       { kind: "remove_leg", legId: g651!.id },
-      { kind: "choose_stay", stopId: hanoi.id, hotelId: hotel.id },
+      { kind: "choose_stay", stopId: guangzhou.id, hotelId: hotel.id },
     ]);
     expect(second.result).toMatchObject({ applied: true });
 
     view = await route();
     expect(view.stops.map((s) => s.id)).toEqual(swapped);
     expect(stopIn(view, "BJS").nights).toBe(bjs.nights - 1);
-    // Changing Xi'an's tickets sets how you get there from the last one, as a hand edit does.
-    expect(stopIn(view, "SIA")).toMatchObject({ nights: sia.nights + 1, arriveMode: "hsr", arriveNote: "Slow train" });
-    expect(stopIn(view, "CKG").notes).toBe("Hot pot on the first night");
-    expect(stopIn(view, "TYO").planned.find((a) => a.id === "act-npb")).toMatchObject({ day: 3, startTime: "18:00" });
-    expect(stopIn(view, "TYO").planned.some((a) => a.id === "act-sumo")).toBe(false);
-    const numbers = stopIn(view, "SIA").legs.map((l) => l.number);
+    // Changing Changsha's tickets sets how you get there from the last one, as a hand edit does.
+    expect(stopIn(view, "CSX")).toMatchObject({ nights: csx.nights + 1, arriveMode: "hsr", arriveNote: "Slow train" });
+    expect(stopIn(view, "WUH").notes).toBe("Hot dry noodles on the first morning");
+    expect(stopIn(view, "SEL").planned.find((a) => a.id === "act-sel-gwangjang")).toMatchObject({ day: 3, startTime: "18:00" });
+    expect(stopIn(view, "SEL").planned.some((a) => a.id === "act-sel-bukhansan")).toBe(false);
+    const numbers = stopIn(view, "CSX").legs.map((l) => l.number);
     expect(numbers).toContain("G89");
     expect(numbers).not.toContain("G87");
     expect(numbers).not.toContain("G651");
-    expect(stopIn(view, "HAN").stays.map((st) => [st.hotel.name, st.status]).sort()).toEqual([
+    expect(stopIn(view, "CAN").stays.map((st) => [st.hotel.name, st.status]).sort()).toEqual([
       ["Lake View", "shortlist"],
-      ["Old Quarter Inn", "chosen"],
+      ["Tianhe Inn", "chosen"],
     ]);
 
     // Newest first, each back to exactly how it was.
@@ -353,21 +353,21 @@ describe("the agent changes the plan", () => {
 
   it("asks before removing a stop, and Undo brings it back with its plans and tickets", async () => {
     const before = await route();
-    const xian = stopIn(before, "SIA");
-    const { turn, result } = await change(editor.api, [{ kind: "remove_stop", stopId: xian.id }], "Drop Xi'an");
+    const changsha = stopIn(before, "CSX");
+    const { turn, result } = await change(editor.api, [{ kind: "remove_stop", stopId: changsha.id }], "Drop Changsha");
     expect(result).toMatchObject({ applied: false, asked: "It removes a stop." });
     expect(result.note).toMatch(/^Nothing has changed\./);
     expect(turn.changes).toBeUndefined();
     const [card] = turn.proposals!;
-    expect(card).toMatchObject({ kind: "remove_stop", status: "open", ask: "It removes a stop.", summary: `Remove Xi'an (${xian.nights} nights) from the route` });
-    expect(card!.diff!.rows.find((r) => r.before?.startsWith("Xi'an"))!.after).toBeNull();
+    expect(card).toMatchObject({ kind: "remove_stop", status: "open", ask: "It removes a stop.", summary: `Remove Changsha (${changsha.nights} nights) from the route` });
+    expect(card!.diff!.rows.find((r) => r.before?.startsWith("Changsha"))!.after).toBeNull();
     expect((await route()).route.version).toBe(before.route.version);
 
     // The member approves it; it is recorded like any other change, so it can be undone.
     const applied = await editor.api.post<AssistantProposalResult>(`/trips/${TRIP}/assistant/proposals/${card!.id}/apply`);
     expect(applied.body.proposal).toMatchObject({ status: "applied" });
     expect(applied.body.proposal.changeSetId).toBeTruthy();
-    expect((await route()).stops.some((s) => s.city.code === "SIA")).toBe(false);
+    expect((await route()).stops.some((s) => s.city.code === "CSX")).toBe(false);
 
     const res = await undo(editor.api, applied.body.proposal.changeSetId!);
     expect(res.status).toBe(200);
@@ -378,11 +378,11 @@ describe("the agent changes the plan", () => {
 
   it("asks first for big changes: many nights, another route, more than 5 at once", async () => {
     const before = await route();
-    const [bjs, ckg] = [stopIn(before, "BJS"), stopIn(before, "CKG")];
+    const [bjs, wuh] = [stopIn(before, "BJS"), stopIn(before, "WUH")];
 
     const nights = await change(editor.api, [
       { kind: "set_nights", stopId: bjs.id, nights: bjs.nights - 2 },
-      { kind: "set_nights", stopId: ckg.id, nights: ckg.nights - 2 },
+      { kind: "set_nights", stopId: wuh.id, nights: wuh.nights - 2 },
     ]);
     expect(nights.result).toMatchObject({ applied: false, asked: "It removes 4 nights." });
     expect(nights.turn.proposals).toHaveLength(2);
@@ -429,8 +429,8 @@ describe("the agent changes the plan", () => {
     expect(patchLeg.result.dropped[0].reason).toMatch(/is booked/);
 
     // Moving it is only made after the member approves.
-    const tokyo = stopIn(before, "TYO");
-    const moving = await change(editor.api, [{ kind: "set_nights", stopId: tokyo.id, nights: tokyo.nights + 1, moveBookings: true }]);
+    const taipei = stopIn(before, "TPE");
+    const moving = await change(editor.api, [{ kind: "set_nights", stopId: taipei.id, nights: taipei.nights + 1, moveBookings: true }]);
     expect(moving.result).toMatchObject({ applied: false });
     expect(moving.result.asked).toMatch(/off its booked dates/);
     const removing = await change(editor.api, [{ kind: "remove_stop", stopId: hongKong.id }]);
@@ -443,16 +443,16 @@ describe("the agent changes the plan", () => {
 
   it("checks again when the plan changed while the agent was thinking", async () => {
     const before = await route();
-    const tokyo = stopIn(before, "TYO");
+    const seoul = stopIn(before, "SEL");
     // Someone edits the route after the question started.
     beforeTurn = async () => {
       const v = await route();
-      await owner.api.patch(`/stops/${tokyo.id}`, { notes: "Edited meanwhile", version: v.route.version });
+      await owner.api.patch(`/stops/${seoul.id}`, { notes: "Edited meanwhile", version: v.route.version });
     };
-    const ok = await change(editor.api, [{ kind: "set_nights", stopId: tokyo.id, nights: tokyo.nights + 1 }]);
+    const ok = await change(editor.api, [{ kind: "set_nights", stopId: seoul.id, nights: seoul.nights + 1 }]);
     expect(ok.result).toMatchObject({ applied: true });
     expect(ok.result.planChanged).toMatch(/^Someone changed the plan while you were working on this\./);
-    expect(stopIn(await route(), "TYO")).toMatchObject({ nights: tokyo.nights + 1, notes: "Edited meanwhile" });
+    expect(stopIn(await route(), "SEL")).toMatchObject({ nights: seoul.nights + 1, notes: "Edited meanwhile" });
     expect((await undo(editor.api, ok.result.changeSetId)).status).toBe(200);
 
     // A stop the change needs is gone by the time it is made: nothing changes, and the model is told why.
@@ -467,7 +467,7 @@ describe("the agent changes the plan", () => {
     expect(gone.result).toMatchObject({ applied: false });
     expect(gone.result.dropped[0].reason).toMatch(/There is no stop/);
     expect(gone.turn.changes).toBeUndefined();
-    await owner.api.patch(`/stops/${tokyo.id}`, { notes: "", version: (await route()).route.version });
+    await owner.api.patch(`/stops/${seoul.id}`, { notes: "", version: (await route()).route.version });
   });
 
   it("forgets change sets older than 30 days in the reminders job", async () => {

@@ -43,7 +43,7 @@ export interface Harness {
 /**
  * A throwaway database for each test run: a uniquely named FalkorDB graph
  * (or the Neo4j database when DB_DIALECT=neo4j), migrated and seeded with
- * the real trip, then deleted afterwards.
+ * the made-up sample trip, then deleted afterwards.
  */
 export async function startHarness(
   options: {
@@ -91,6 +91,8 @@ export async function startHarness(
     nativePushSender?: NativePushSender;
     /** A fake seed reader for starting a trip from a link or a screenshot; without one, the basic reader (cities named in text). */
     seedReader?: SeedReader;
+    /** A fake mailer for the inbox's replies to personal-address emails; without one none are sent. */
+    inboxMailer?: Mailer;
   } = {},
 ): Promise<Harness> {
   const graph = `gadaboo_test_${randomBytes(4).toString("hex")}`;
@@ -144,6 +146,7 @@ export async function startHarness(
     ...(options.seedReader ? { seedReader: options.seedReader } : {}),
     ...(options.instagramApi ? { instagramApi: options.instagramApi } : {}),
     ...(options.fetches ? { fetches: options.fetches } : {}),
+    inboxMailer: options.inboxMailer ?? null,
     modelAdapter: options.modelAdapter ?? null,
   });
   return {

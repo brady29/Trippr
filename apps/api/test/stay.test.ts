@@ -288,7 +288,8 @@ describe("what the group wrote stays", () => {
   });
 
   it("a newer bundle refreshes, removes and clears, and never touches the group's hotel or its stay", async () => {
-    const stops = (await owner.api.get<{ stops: { id: string; city: { code: string } }[]; route: { version: number } }>(`/routes/route-main`)).body;
+    // The made-up trip's own routes skip Tokyo; its Japan rail sample route starts there.
+    const stops = (await owner.api.get<{ stops: { id: string; city: { code: string } }[]; route: { version: number } }>(`/routes/route-japan-rail`)).body;
     const tyo = stops.stops.find((s) => s.city.code === "TYO")!;
     const shortlisted = await editor.api.put(`/stops/${tyo.id}/stays/${ownHotel}`, { status: "chosen", version: stops.route.version });
     expect(shortlisted.status).toBe(200);

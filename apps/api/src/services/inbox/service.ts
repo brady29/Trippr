@@ -1,4 +1,5 @@
 import {
+  canUndoInbox,
   hasRole,
   type AcceptBody,
   type ActivitySuggestion,
@@ -70,6 +71,8 @@ export interface Incoming {
    * person, without a lookup until someone asks for one.
    */
   autoLimit?: number;
+  /** What a reader already found in the message (it was read before the trip was known); it isn't read again. */
+  read?: ExtractedItem[];
 }
 
 /** The note on items past `autoLimit`. */
@@ -292,7 +295,8 @@ export function createInbox(ctx: InboxContext, options: { linkPreviews: typeof f
     return { kind: hub.kind, id: hub.hubId };
   }
 
-  async function addLeg(session: MemberSession, stop: StopView, s: LegSuggestion): Promise<string> {
+  async function addLeg(session: MemberSession, stop: StopView, s: LegSuggestion): Promise<{ note: string; legId: string | null }> {
+    const before = new Set(stop.legs.map((l) => l.id));
     const from = await hubFor("from", s);
     const to = await hubFor("to", s);
     const added = await session.addLeg(
@@ -312,11 +316,16 @@ export function createInbox(ctx: InboxContext, options: { linkPreviews: typeof f
       },
       "latest",
     );
-    if (added.existed) return `${s.number} is already on ${stopLabel(stop)}.`;
-    return `Added to ${stopLabel(stop)} as ${s.status}.`;
+    if (added.existed) return { note: `${s.number} is already on ${stopLabel(stop)}.`, legId: null };
+    const legId = added.view.stops.find((st) => st.id === stop.id)?.legs.find((l) => !before.has(l.id))?.id ?? null;
+    return { note: `Added to ${stopLabel(stop)} as ${s.status}.`, legId };
   }
 
-  async function addStay(session: MemberSession, stop: StopView, s: StaySuggestion): Promise<string> {
+  async function addStay(
+    session: MemberSession,
+    stop: StopView,
+    s: StaySuggestion,
+  ): Promise<{ note: string; hotelId: string | null; previousStatus: StaySuggestion["previousStatus"] }> {
     // A pin from the place lookup only when it was confident; otherwise the hotel waits for one.
     const pinned = s.place?.placeStatus === "placed" && s.place.lat != null && s.place.lon != null;
     const added = await session.setStay(
@@ -340,18 +349,20 @@ export function createInbox(ctx: InboxContext, options: { linkPreviews: typeof f
     );
     if (added.existed) {
       const kept = added.view.stops.find((st) => st.id === stop.id)?.stays.find((st) => normalTitle(st.hotel.name) === normalTitle(s.hotelName));
-      return `${s.hotelName} is already ${kept?.status ?? "booked"} for ${stopLabel(stop)}.`;
+      return { note: `${s.hotelName} is already ${kept?.status ?? "booked"} for ${stopLabel(stop)}.`, hotelId: null, previousStatus: null };
     }
+    const hotelId = added.view.stops.find((st) => st.id === stop.id)?.stays.find((st) => normalTitle(st.hotel.name) === normalTitle(s.hotelName))?.hotel.id ?? null;
+    const previousStatus = stop.stays.find((st) => st.hotel.id === hotelId)?.status ?? null;
     const dates =
       s.checkIn && s.checkOut && (s.checkIn !== stop.arrive || s.checkOut !== stop.depart)
         ? ` The booking is ${shortDay(s.checkIn)} to ${shortDay(s.checkOut)}; the stop is ${shortDay(stop.arrive)} to ${shortDay(stop.depart)}.`
         : "";
-    return `Added to ${stopLabel(stop)} as ${s.status}.${dates}`;
+    return { note: `Added to ${stopLabel(stop)} as ${s.status}.${dates}`, hotelId, previousStatus };
   }
 
   const pinNote = (pin: Pin) => (pin === "check" ? " Check the pin on the map." : pin === "not_found" ? " Couldn't find it on the map." : "");
 
-  async function addActivity(session: MemberSession, tripId: string, s: ActivitySuggestion): Promise<{ note: string; activityId: string }> {
+  async function addActivity(session: MemberSession, tripId: string, s: ActivitySuggestion): Promise<{ note: string; activityId: string; created: boolean }> {
     const added = await session.addIdea(tripId, {
       cityCode: s.cityCode!,
       title: s.title,
@@ -364,9 +375,9 @@ export function createInbox(ctx: InboxContext, options: { linkPreviews: typeof f
     if (added.existed) {
       // Already an idea: it still gets the links and pin the lookup found, where it has none.
       const filled = s.place ? " Added the links that were missing." : "";
-      return { note: `${added.title} is already in ${added.cityName}'s ideas.${filled}${pinNote(added.pin)}`, activityId: added.activityId };
+      return { note: `${added.title} is already in ${added.cityName}'s ideas.${filled}${pinNote(added.pin)}`, activityId: added.activityId, created: false };
     }
-    return { note: `Added to ${added.cityName}'s ideas.${pinNote(added.pin)}`, activityId: added.activityId };
+    return { note: `Added to ${added.cityName}'s ideas.${pinNote(added.pin)}`, activityId: added.activityId, created: true };
   }
 
   /** A receipt becomes a shared expense: paid by whoever sent it (or accepts it), split equally between everyone on the ledger. */
@@ -418,11 +429,19 @@ export function createInbox(ctx: InboxContext, options: { linkPreviews: typeof f
       } else if (suggestion.kind === "activity") {
         if (!suggestion.cityCode) throw new ApplyError("Pick the city this is in first.");
         const added = await addActivity(session, item.tripId, suggestion);
-        suggestion = { ...suggestion, activityId: added.activityId };
+        suggestion = { ...suggestion, activityId: added.activityId, createdIdea: added.created };
         note = added.note;
       } else {
         if (!view || !target) throw new ApplyError("Pick a stop on the current route first.");
-        note = suggestion.kind === "leg" ? await addLeg(session, target, suggestion) : await addStay(session, target, suggestion);
+        if (suggestion.kind === "leg") {
+          const added = await addLeg(session, target, suggestion);
+          suggestion = { ...suggestion, legId: added.legId };
+          note = added.note;
+        } else {
+          const added = await addStay(session, target, suggestion);
+          suggestion = { ...suggestion, hotelId: added.hotelId, previousStatus: added.previousStatus };
+          note = added.note;
+        }
       }
       await record("applied", note, { appliedBy: actor.name ?? "Someone", appliedAt: nowIso() });
     } catch (e) {
@@ -508,14 +527,6 @@ export function createInbox(ctx: InboxContext, options: { linkPreviews: typeof f
     );
     const view = await currentView(msg.tripId);
     const rctx = await readerContext(msg.tripId, view);
-    if (msg.found) {
-      // Items read elsewhere can name any city Gadaboo knows, not only the reader's list.
-      const listed = new Set(rctx.cities.map((c) => c.code));
-      const codes = [...new Set(msg.found.flatMap((f) => (f.activity?.cityCode ? [f.activity.cityCode] : [])))].filter((c) => !listed.has(c));
-      for (const c of (await repos.cities.getMany(codes)).values()) rctx.cities.push({ code: c.code, name: c.name, countryName: c.countryName });
-    }
-    const known = new Set(rctx.cities.map((c) => c.code));
-    const cityName = (code: string | null) => rctx.cities.find((c) => c.code === code)?.name ?? null;
     const messageId = `msg_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
     const base = {
       tripId: msg.tripId,
@@ -528,7 +539,8 @@ export function createInbox(ctx: InboxContext, options: { linkPreviews: typeof f
     const firstLine = cut(text.split("\n").find((l) => l.trim()), 120);
 
     let found: ExtractedItem[];
-    if (msg.found) found = msg.found;
+    const already = msg.found ?? msg.read;
+    if (already) found = already;
     else try {
       // Only Gemini costs anything. Over the allowance, a paste or upload gets the 429; an email or a Telegram
       // message (which can't be answered that way) becomes an item that says why it wasn't read.
@@ -554,6 +566,15 @@ export function createInbox(ctx: InboxContext, options: { linkPreviews: typeof f
       ctx.notify(msg.tripId, { kind: "inbox" }, msg.sender?.id ?? "inbox");
       return [(await repos.inbox.get(id))!];
     }
+
+    // What was found can name any city Gadaboo knows, not only the reader's list (the route's cities and the 200
+    // biggest, which leaves out many now that the catalogue reaches past Asia).
+    const listed = new Set(rctx.cities.map((c) => c.code));
+    const named = found.flatMap((f) => [f.activity?.cityCode, f.stay?.cityCode, f.leg?.fromCityCode, f.leg?.toCityCode]);
+    const missing = [...new Set(named.map((c) => c?.trim().toUpperCase() ?? "").filter((c) => /^[A-Z]{3}$/.test(c) && !listed.has(c)))];
+    for (const c of (await repos.cities.getMany(missing)).values()) rctx.cities.push({ code: c.code, name: c.name, countryName: c.countryName });
+    const known = new Set(rctx.cities.map((c) => c.code));
+    const cityName = (code: string | null) => rctx.cities.find((c) => c.code === code)?.name ?? null;
 
     const truncated = text.length > MAX_BODY_CHARS ? " Only the first part of this long message was read." : "";
     const ids: string[] = [];
@@ -700,10 +721,42 @@ export function createInbox(ctx: InboxContext, options: { linkPreviews: typeof f
     return (await repos.inbox.get(itemId))!;
   }
 
+  /**
+   * Takes an applied item off the trip again, as `actor` (an editor): the leg, the hotel on the stop (or back to how the
+   * stop had it), the new idea or the expense. One that someone already removed by hand counts as undone.
+   */
+  async function undo(itemId: string, actor: { id: string; name: string | null }): Promise<InboxItem> {
+    const item = await repos.inbox.get(itemId);
+    if (!item) throw badRequest("That inbox item is gone");
+    const s = item.suggestion;
+    if (!canUndoInbox(item) || !s) throw badRequest("This one wasn't added by the inbox, so there is nothing to undo.");
+    const session = await ctx.members.as(actor);
+    try {
+      if (s.kind === "leg") await session.removeLeg(item.stopId!, s.legId!, "latest");
+      else if (s.kind === "stay") await session.removeStay(item.stopId!, s.hotelId!, "latest", s.previousStatus === "booked" ? null : s.previousStatus);
+      else if (s.kind === "activity") await session.removeIdea(s.activityId!);
+      else await session.removeExpense(s.expenseId!);
+    } catch (e) {
+      if (e instanceof MemberActionError && e.kind === "forbidden") throw new AppError(403, "forbidden", "Only an editor can undo this.");
+      // Gone already (removed by hand, or the stop was): nothing left to take off.
+      if (!(e instanceof MemberActionError && (e.kind === "not_found" || e.kind === "gone"))) throw e;
+    }
+    await repos.inbox.update(itemId, {
+      status: "undone",
+      note: `Taken off the trip by ${actor.name ?? "someone"}.`,
+      stopId: item.stopId,
+      stopLabel: item.stopLabel,
+      suggestion: s,
+      appliedBy: item.appliedBy,
+      appliedAt: item.appliedAt,
+    });
+    ctx.notify(item.tripId, { kind: "inbox" }, actor.id);
+    return (await repos.inbox.get(itemId))!;
+  }
   /** What TikTok and YouTube say about links (titles and captions), when link previews are on; bare links otherwise. */
   const linkPreviews = (urls: string[]) => previewLinks(urls, { fetch: options.linkPreviews });
 
-  return { receive, apply, dismiss, lookupAgain, previewLinks: linkPreviews };
+  return { receive, apply, dismiss, lookupAgain, undo, previewLinks: linkPreviews };
 }
 
 export type Inbox = ReturnType<typeof createInbox>;

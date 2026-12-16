@@ -3,7 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 /**
  * Smoke tests against a real API and a throwaway graph (gadaboo_e2e), which
- * is reset, re-seeded with the real trip and loaded with a small catalogue bundle every run.
+ * is reset, re-seeded with the made-up sample trip and loaded with a small catalogue bundle every run.
  */
 const API_PORT = 8081;
 const WEB_PORT = 3100;

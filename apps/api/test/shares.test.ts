@@ -9,7 +9,7 @@ const MAIN = "route-main";
 const SECRETS = {
   bookingRef: "SHAREREF-9917",
   seat: "SEAT-77Q",
-  hotel: "Secret Hotel Shinjuku",
+  hotel: "Secret Hotel Myeongdong",
   note: "PRIVATE-NOTE door code 4417",
   arriveNote: "PRIVATE-ARRIVE gate B",
   comment: "PRIVATE-COMMENT about the bar",
@@ -74,7 +74,7 @@ let viewer: Awaited<ReturnType<typeof signIn>>;
 let copier: Awaited<ReturnType<typeof signIn>>;
 let slug = "";
 let skyId = "";
-let tokyoStopId = "";
+let seoulStopId = "";
 let tripStart = "";
 
 async function invite(role: "editor" | "viewer", who: Awaited<ReturnType<typeof signIn>>) {
@@ -96,16 +96,16 @@ beforeAll(async () => {
   // Everything private a trip can hold, on the route that gets shared.
   let view = (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body;
   tripStart = view.trip.startDate;
-  const tokyo = view.stops.find((s) => s.city.code === "TYO")!;
-  tokyoStopId = tokyo.id;
-  let res = await owner.api.post<RouteView>(`/stops/${tokyo.id}/legs`, {
+  const seoul = view.stops.find((s) => s.city.code === "SEL")!;
+  seoulStopId = seoul.id;
+  let res = await owner.api.post<RouteView>(`/stops/${seoul.id}/legs`, {
     mode: "flight",
     from: { kind: "airport", id: "YYZ" },
-    to: { kind: "airport", id: "HND" },
+    to: { kind: "airport", id: "ICN" },
     operator: "Air Canada",
     number: "AC 1",
-    departAt: `${addDays(tokyo.arrive, -1)}T13:00-04:00`,
-    arriveAt: `${tokyo.arrive}T15:30+09:00`,
+    departAt: `${addDays(seoul.arrive, -1)}T13:00-04:00`,
+    arriveAt: `${seoul.arrive}T15:30+09:00`,
     priceCad: 1987,
     status: "booked",
     bookingRef: SECRETS.bookingRef,
@@ -114,49 +114,49 @@ beforeAll(async () => {
   });
   expect(res.status).toBe(201);
   view = res.body;
-  const area = await owner.api.post<{ id: string }>("/areas", { tripId: TRIP, cityCode: "TYO", name: "Shinjuku test area", note: "PRIVATE area note" });
+  const area = await owner.api.post<{ id: string }>("/areas", { tripId: TRIP, cityCode: "SEL", name: "Myeongdong test area", note: "PRIVATE area note" });
   expect(area.status).toBe(201);
   const hotel = await owner.api.post<{ id: string }>("/hotels", { tripId: TRIP, areaId: area.body.id, name: SECRETS.hotel, priceCadPerNight: 321, sleeps: 2 });
-  res = await owner.api.put<RouteView>(`/stops/${tokyo.id}/stays/${hotel.body.id}`, { status: "booked", version: view.route.version });
+  res = await owner.api.put<RouteView>(`/stops/${seoul.id}/stays/${hotel.body.id}`, { status: "booked", version: view.route.version });
   expect(res.status).toBe(200);
   view = res.body;
-  res = await owner.api.patch<RouteView>(`/stops/${tokyo.id}`, { notes: SECRETS.note, arriveNote: SECRETS.arriveNote, stayCadPerNight: 77, version: view.route.version });
+  res = await owner.api.patch<RouteView>(`/stops/${seoul.id}`, { notes: SECRETS.note, arriveNote: SECRETS.arriveNote, stayCadPerNight: 77, version: view.route.version });
   expect(res.status).toBe(200);
 
   // A hand-written idea with a price, a source link and a fixed date, planned on day 2; voted on and commented on.
   const sky = await owner.api.post<{ id: string }>("/activities", {
     tripId: TRIP,
-    cityCode: "TYO",
-    title: "Shibuya Sky at sunset",
+    cityCode: "SEL",
+    title: "N Seoul Tower at sunset",
     tags: ["view"],
-    when: { on: addDays(tokyo.arrive, 1) },
+    when: { on: addDays(seoul.arrive, 1) },
     url: SECRETS.url,
     costCad: 4321,
   });
   skyId = sky.body.id;
-  expect((await owner.api.put(`/stops/${tokyo.id}/plans/${skyId}`, { day: 2, startTime: "18:30", durationMin: 90 })).status).toBe(200);
+  expect((await owner.api.put(`/stops/${seoul.id}/plans/${skyId}`, { day: 2, startTime: "18:30", durationMin: 90 })).status).toBe(200);
   await owner.api.put(`/activities/${skyId}/vote`, { value: 1 });
   await editor.api.post(`/activities/${skyId}/comments`, { text: SECRETS.comment });
 
-  // A catalogue place planned in Chongqing: catalogue places are shared between trips, so a copy plans the same one.
-  await h.db.query("MATCH (a:Activity {id: 'act-liziba'}) SET a.catalogue = true, a.listed = true");
-  // A cover photo on Tokyo, with a field that isn't part of a cover.
+  // A catalogue place planned in Chiang Mai: catalogue places are shared between trips, so a copy plans the same one.
+  await h.db.query("MATCH (a:Activity {id: 'act-cnx-doi-suthep'}) SET a.catalogue = true, a.listed = true");
+  // A cover photo on Seoul, with a field that isn't part of a cover.
   const cover = {
-    file: "Tokyo Tower 2023.jpg",
+    file: "N Seoul Tower 2023.jpg",
     url: null,
     width: 4000,
     height: 3000,
-    credit: { author: "Someone", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", sourceUrl: "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_2023.jpg", source: "Wikimedia Commons", uploaderEmail: "x@example.com" },
+    credit: { author: "Someone", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", sourceUrl: "https://commons.wikimedia.org/wiki/File:N_Seoul_Tower_2023.jpg", source: "Wikimedia Commons", uploaderEmail: "x@example.com" },
     internal: "PRIVATE-COVER-FIELD",
   };
-  await h.db.query("MATCH (c:City {code: 'TYO'}) SET c.cover = $cover", { cover: JSON.stringify(cover) });
+  await h.db.query("MATCH (c:City {code: 'SEL'}) SET c.cover = $cover", { cover: JSON.stringify(cover) });
 
   const spent = await owner.api.post(`/trips/${TRIP}/expenses`, {
     title: SECRETS.expense,
     amount: 300,
     currency: "CAD",
     paidBy: owner.id,
-    date: tokyo.arrive,
+    date: seoul.arrive,
     category: "food",
     split: { mode: "equal", people: [owner.id, editor.id] },
   });
@@ -215,15 +215,15 @@ describe("the public page", () => {
     const view = res.body;
     checkAllowList(view);
     const main = (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body;
-    expect(view).toMatchObject({ slug, title: "Asia 2027", routeName: main.route.name, nights: main.checks.totalNights, days: main.checks.totalNights + 1 });
+    expect(view).toMatchObject({ slug, title: "Sample trip: East Asia", routeName: main.route.name, nights: main.checks.totalNights, days: main.checks.totalNights + 1 });
     expect(view.stops.map((s) => s.city.code)).toEqual(main.stops.map((s) => s.city.code));
     expect(view.stops.map((s) => s.nights)).toEqual(main.stops.map((s) => s.nights));
     expect(view.stops.map((s) => s.arriveMode)).toEqual(main.stops.map((s) => s.arriveMode));
     expect(view.stops.map((s) => s.dayOffset)).toEqual(main.stops.map((s) => daysBetween(main.trip.startDate, s.arrive)));
     expect(view.cityCount).toBe(new Set(main.stops.map((s) => s.city.code)).size);
-    const tokyo = view.stops.find((s) => s.city.code === "TYO")!;
-    expect(tokyo.city.cover).toMatchObject({ file: "Tokyo Tower 2023.jpg", credit: { author: "Someone", source: "Wikimedia Commons" } });
-    expect(tokyo.planned.find((p) => p.title === "Shibuya Sky at sunset")).toEqual({ title: "Shibuya Sky at sunset", day: 2, startTime: "18:30", durationMin: 90, cover: null });
+    const seoul = view.stops.find((s) => s.city.code === "SEL")!;
+    expect(seoul.city.cover).toMatchObject({ file: "N Seoul Tower 2023.jpg", credit: { author: "Someone", source: "Wikimedia Commons" } });
+    expect(seoul.planned.find((p) => p.title === "N Seoul Tower at sunset")).toEqual({ title: "N Seoul Tower at sunset", day: 2, startTime: "18:30", durationMin: 90, cover: null });
     expect(view.estimate.perPersonCad).toBeGreaterThan(0);
     expect(view.estimate.lowCad).toBeLessThanOrEqual(view.estimate.perPersonCad);
   });
@@ -236,7 +236,7 @@ describe("the public page", () => {
       expect(text).not.toContain(word);
     }
     // No ids of any kind: not the trip, route, stops, activities or people.
-    for (const id of [TRIP, MAIN, tokyoStopId, skyId, "act-liziba", owner.id, editor.id]) expect(text).not.toContain(id);
+    for (const id of [TRIP, MAIN, seoulStopId, skyId, "act-cnx-doi-suthep", owner.id, editor.id]) expect(text).not.toContain(id);
     // The modelled estimate ignores the booked $1987 flight and the $321 hotel: the same as an unbooked copy's.
     expect(text).not.toContain("1987");
   });
@@ -284,7 +284,7 @@ describe("copy to my trips", () => {
     const detail = (await copier.api.get<TripDetail>(`/trips/${copy.tripId}`)).body;
     expect(detail.role).toBe("owner");
     expect(detail.members.map((m) => m.name)).toEqual(["Copy Cat"]);
-    expect(detail.trip).toMatchObject({ name: "Asia 2027", startDate: START });
+    expect(detail.trip).toMatchObject({ name: "Sample trip: East Asia", startDate: START });
     expect(detail.trip.homeCity ?? null).toBeNull();
     expect(detail.routes).toHaveLength(1);
     // The original's people can't see the copy, and the copier still can't see the original.
@@ -308,23 +308,23 @@ describe("copy to my trips", () => {
       expect(s.stayCadPerNight ?? null).toBeNull();
     }
     expect(view.homeLegs).toEqual([]);
-    // Nothing booked or entered comes along: only the catalogue place's own listed price ($1) is known.
-    expect(view.budget.perPerson).toMatchObject({ stay: 0, travel: 0, activities: 1 });
+    // Nothing booked or entered comes along: only the catalogue place's own listed price ($2) is known.
+    expect(view.budget.perPerson).toMatchObject({ stay: 0, travel: 0, activities: 2 });
     expect(JSON.stringify(view)).not.toContain(SECRETS.bookingRef);
   });
 
   it("plans the group's ideas as new ideas on the same day, with fixed dates moved, and no votes or comments", async () => {
     const view = (await copier.api.get<RouteView>(`/routes/${copy.routeId}`)).body;
-    const tokyo = view.stops.find((s) => s.city.code === "TYO")!;
-    const sky = tokyo.planned.find((p) => p.title === "Shibuya Sky at sunset")!;
+    const seoul = view.stops.find((s) => s.city.code === "SEL")!;
+    const sky = seoul.planned.find((p) => p.title === "N Seoul Tower at sunset")!;
     expect(sky).toBeDefined();
     expect(sky.id).not.toBe(skyId);
     expect(sky).toMatchObject({ day: 2, startTime: "18:30", durationMin: 90 });
-    expect(sky.when).toEqual({ on: addDays(tokyo.arrive, 1) });
+    expect(sky.when).toEqual({ on: addDays(seoul.arrive, 1) });
     expect(sky.costCad ?? null).toBeNull();
 
     const library = (await copier.api.get<StopLibrary[]>(`/routes/${copy.routeId}/library`)).body;
-    const idea = library.find((l) => l.stopId === tokyo.id)!.activities.find((a) => a.id === sky.id)!;
+    const idea = library.find((l) => l.stopId === seoul.id)!.activities.find((a) => a.id === sky.id)!;
     expect(idea).toMatchObject({ votes: 0, commentCount: 0, url: null, costCad: null, tags: ["view"] });
     expect((await copier.api.get<unknown[]>(`/activities/${sky.id}/comments`)).body).toEqual([]);
 
@@ -332,20 +332,20 @@ describe("copy to my trips", () => {
     const main = (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body;
     expect(view.stops.map((s) => s.planned.map((p) => p.title).sort())).toEqual(main.stops.map((s) => s.planned.map((p) => p.title).sort()));
     // The catalogue place is the same place, now in the copier's library too; the original's ideas are untouched.
-    const chongqing = view.stops.find((s) => s.city.code === "CKG")!;
-    expect(chongqing.planned.map((p) => p.id)).toContain("act-liziba");
+    const chiangMai = view.stops.find((s) => s.city.code === "CNX")!;
+    expect(chiangMai.planned.map((p) => p.id)).toContain("act-cnx-doi-suthep");
     const original = (await owner.api.get<LibraryActivity[]>(`/trips/${TRIP}/activities`)).body.find((a) => a.id === skyId);
     expect(original).toMatchObject({ costCad: 4321, url: SECRETS.url, votes: 1, commentCount: 1 });
   });
 
   it("copies the areas to stay in, without the group's notes or hotels", async () => {
-    const areas = (await copier.api.get<Area[]>(`/cities/TYO/areas?tripId=${copy.tripId}`)).body;
-    const mine = areas.find((a) => a.name === "Shinjuku test area")!;
+    const areas = (await copier.api.get<Area[]>(`/cities/SEL/areas?tripId=${copy.tripId}`)).body;
+    const mine = areas.find((a) => a.name === "Myeongdong test area")!;
     expect(mine).toBeDefined();
     expect(mine.note ?? null).toBeNull();
     expect(mine.hotelCount ?? 0).toBe(0);
     // Gadaboo's own suggested areas keep their notes.
-    const original = (await owner.api.get<Area[]>(`/cities/TYO/areas?tripId=${TRIP}`)).body;
+    const original = (await owner.api.get<Area[]>(`/cities/SEL/areas?tripId=${TRIP}`)).body;
     expect(areas.length).toBe(original.length);
     const hotels = (await copier.api.get<{ name: string }[]>(`/trips/${copy.tripId}/hotels`)).body;
     expect(hotels.map((x) => x.name)).not.toContain(SECRETS.hotel);
@@ -369,10 +369,10 @@ describe("the gallery", () => {
     await owner.api.post(`/routes/${MAIN}/share`, { listed: true });
     const after = (await anon.get<GalleryPage>("/shares/popular")).body;
     const item = after.items.find((i) => i.slug === slug)!;
-    expect(item).toMatchObject({ title: "Asia 2027", copies: 1, recentCopies: 1 });
-    expect(item.cities[0]).toBe("Tokyo");
-    expect(item.cover?.file).toBe("Tokyo Tower 2023.jpg");
-    expect(after.countries.map((c) => c.iso)).toContain("JP");
+    expect(item).toMatchObject({ title: "Sample trip: East Asia", copies: 1, recentCopies: 1 });
+    expect(item.cities[0]).toBe("Seoul");
+    expect(item.cover?.file).toBe("N Seoul Tower 2023.jpg");
+    expect(after.countries.map((c) => c.iso)).toContain("KR");
     expect((await anon.get<PublicShare>(`/shares/${slug}`)).body.listed).toBe(true);
   });
 
@@ -393,8 +393,8 @@ describe("the gallery", () => {
     expect(all.items.map((i) => i.slug).slice(0, 2)).toEqual([other, slug]);
     expect(all.items[0]).toMatchObject({ title: "Japan week", nights: 6, days: 7, copies: 2, recentCopies: 2, cities: ["Tokyo", "Osaka"] });
 
-    const vietnam = (await anon.get<GalleryPage>("/shares/popular?country=vn")).body;
-    expect(vietnam.items.map((i) => i.slug)).toEqual([slug]);
+    const thailand = (await anon.get<GalleryPage>("/shares/popular?country=th")).body;
+    expect(thailand.items.map((i) => i.slug)).toEqual([slug]);
     const short = (await anon.get<GalleryPage>("/shares/popular?length=short")).body;
     expect(short.items.map((i) => i.slug)).toEqual([other]);
     const long = (await anon.get<GalleryPage>("/shares/popular?length=long")).body;
@@ -416,7 +416,7 @@ describe("copying as a guest", () => {
     expect(made.status).toBe(201);
     const detail = (await guest.get<TripDetail>(`/trips/${made.body.tripId}`)).body;
     expect(detail.role).toBe("owner");
-    expect(detail.trip).toMatchObject({ name: "Asia 2027", startDate: "2028-06-01" });
+    expect(detail.trip).toMatchObject({ name: "Sample trip: East Asia", startDate: "2028-06-01" });
     expect((await guest.get<RouteView>(`/routes/${made.body.routeId}`)).body.stops.length).toBeGreaterThan(0);
     expect((await anon.get<PublicShare>(`/shares/${slug}`)).body.copies).toBe(before + 1);
 
@@ -466,7 +466,7 @@ describe("the demo share", () => {
     const res = await anon.get<PublicShare>(`/shares/${first!.slug}`);
     expect(res.status).toBe(200);
     checkAllowList(res.body);
-    expect(res.body).toMatchObject({ title: "Asia 2027", listed: true, people: null });
+    expect(res.body).toMatchObject({ title: "Sample trip: East Asia", listed: true, people: null });
     for (const secret of Object.values(SECRETS)) expect(res.text).not.toContain(secret);
     expect((await anon.get<GalleryPage>("/shares/popular")).body.items.map((i) => i.slug)).toContain(first!.slug);
     // It is a copy: the trip itself is unchanged, and the demo sign-in still opens only the demo's own trip.

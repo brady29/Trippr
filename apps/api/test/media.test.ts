@@ -250,7 +250,7 @@ describe("GET /trips/:id/media", () => {
   });
 
   it("gives a route's cities a cover the first time the route is read, once", async () => {
-    const tokyo = async () => (await api.get<RouteView>("/routes/route-main")).body.stops.find((s) => s.city.code === "TYO")!;
+    const tokyo = async () => (await api.get<RouteView>("/routes/route-japan-rail")).body.stops.find((s) => s.city.code === "TYO")!;
     expect((await tokyo()).city.cover ?? null).toBeNull();
     let cover = null;
     for (let i = 0; i < 50 && !cover; i++) {
@@ -261,7 +261,7 @@ describe("GET /trips/:id/media", () => {
     expect(cover).not.toBeNull();
     expect((await tokyo()).city.cover).toMatchObject({ file: "Tokyo montage.jpg", credit: { licence: "CC BY-SA 4.0" } });
     const before = wiki.calls.filter((c) => c.includes("wbsearchentities")).length;
-    await api.get("/routes/route-main");
+    await api.get("/routes/route-japan-rail");
     await new Promise((r) => setTimeout(r, 200));
     expect(wiki.calls.filter((c) => c.includes("wbsearchentities")).length).toBe(before);
   });

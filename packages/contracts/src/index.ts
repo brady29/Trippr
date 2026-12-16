@@ -34,3 +34,4 @@ export * from "./chat";
 export * from "./camera";
 export * from "./seed";
 export * from "./checkout";
+export * from "./username";

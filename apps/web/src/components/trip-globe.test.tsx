@@ -35,7 +35,7 @@ const stop = (id: string, code: string, name: string, lat: number, lon: number, 
   }) as unknown as StopView;
 const view = {
   route: { id: "r", name: "Main", tripId: "t", version: 1 },
-  trip: { id: "t", name: "Asia 2027", startDate: "2027-05-10", homeCity: "Toronto" },
+  trip: { id: "t", name: "Sample trip", startDate: "2027-05-10", homeCity: "Toronto" },
   stops: [stop("s1", "TYO", "Tokyo", 35.68, 139.69, [flight], ["Sumo", "Kabuki"]), stop("s2", "KYO", "Kyoto", 35.01, 135.77, [], [])],
   homeLegs: [],
   checks: { returnDate: "2027-06-16" },
@@ -44,7 +44,7 @@ const view = {
 afterEach(cleanup);
 
 describe("3D trip globe", () => {
-  it("shows the real trip in the card and steps through it from the rail", () => {
+  it("shows the trip in the card and steps through it from the rail", () => {
     // jsdom has no canvas, so no globe is drawn; the card and the rail still work.
     vi.spyOn(console, "error").mockImplementation(() => {});
     const onClose = vi.fn();
@@ -110,7 +110,7 @@ describe("3D trip globe", () => {
 
   it("opens on a route with no stops and nowhere called home", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
-    const empty = { ...view, trip: { id: "t", name: "Asia 2027" }, stops: [] } as unknown as RouteView;
+    const empty = { ...view, trip: { id: "t", name: "Sample trip" }, stops: [] } as unknown as RouteView;
     render(<TripGlobe view={empty} onClose={() => {}} onShowStop={() => {}} />);
     expect(screen.getByTestId("trip-globe-card").textContent).toContain("no stops yet");
     expect(screen.getByTestId("trip-globe-play")).toHaveProperty("disabled", true);
@@ -118,7 +118,7 @@ describe("3D trip globe", () => {
 
   it("has nothing to fly with one stop and no home", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
-    const one = { ...view, trip: { id: "t", name: "Asia 2027" }, stops: [view.stops[1]] } as unknown as RouteView;
+    const one = { ...view, trip: { id: "t", name: "Sample trip" }, stops: [view.stops[1]] } as unknown as RouteView;
     render(<TripGlobe view={one} onClose={() => {}} onShowStop={() => {}} />);
     const play = screen.getByTestId("trip-globe-play");
     expect(play).toHaveProperty("disabled", true);

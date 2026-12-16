@@ -6,7 +6,8 @@ import { E2E_API_URL, E2E_BUNDLES, E2E_OWNER_INVITE } from "../playwright.config
 /**
  * Stay analytics on the pipeline's golden bundle, which the webServer loads with the real load job: Inside Airbnb
  * aggregates for Tokyo and Singapore (fixture data), open-data hotels in Tokyo's seeded areas, and place-based scores for
- * a few more. Beijing has no Inside Airbnb data, so its areas show the honest empty state.
+ * a few more. Beijing has no Inside Airbnb data, so its areas show the honest empty state. Main doesn't go to Tokyo, so
+ * the Tokyo checks use the trip's Japan rail route.
  */
 const lines = (name: string) =>
   gunzipSync(readFileSync(`${E2E_BUNDLES}/2026-11-18/${name}`))
@@ -33,8 +34,11 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript((t) => window.localStorage.setItem("trippr.token", t), token);
 });
 
+/** The route each city's stop is on: Tokyo on the Japan rail route, the rest on Main. */
+const routeFor = (city: string) => (city === "TYO" ? "route-japan-rail" : "route-main");
+
 async function openStay(page: Page, city: string) {
-  await page.goto("/routes/route-main");
+  await page.goto(`/routes/${routeFor(city)}`);
   const stop = page.locator(`[data-testid="stop-card"][data-city="${city}"]`);
   await stop.getByRole("button", { name: "Where to stay" }).click();
   const drawer = page.getByRole("dialog");
@@ -119,7 +123,8 @@ test.describe("Area cards", () => {
 
 test.describe("the Stay prices map layer", () => {
   test("is off until switched on, then shows a colour scale per city with the snapshot and the credit", async ({ page }) => {
-    await page.goto("/trips/asia-2027/map?route=route-main");
+    // The Japan rail route, so the map is over Tokyo, which has the market data.
+    await page.goto("/trips/asia-2027/map?route=route-japan-rail");
     await expect(page.getByTestId("map-region")).toBeVisible();
     await expect(page.getByTestId("stay-legend")).toHaveCount(0);
     const cells = page.waitForResponse((r) => r.url().includes("/stay/cells") && r.ok());
