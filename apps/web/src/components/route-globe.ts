@@ -16,10 +16,11 @@ import {
 } from "@/lib/geo/globe";
 
 /**
- * The welcome page's globe, a seat-back map turned into a planet: the navy body, a thin rim of sky and a dashed
- * flight ring underneath (2D); the land as tens of thousands of pale dots that warm to the pass's orange round each
- * stop (WebGL2, or a lighter 2D fallback); and the route, the stops and the plane on top (2D). It keeps no loop of
- * its own: the page calls `draw` from its one animation frame.
+ * The welcome page's globe, and the trip's: the navy body, a thin rim of sky and a dashed flight ring underneath (2D);
+ * the Earth itself, NASA's Blue Marble photo wrapped round the sphere, lit from the upper left, its oceans catching
+ * the light and the ground warming to the pass's orange round each stop (WebGL2; without it, pale dots in 2D); and
+ * the route, the stops and the plane on top (2D). It keeps no loop of its own: the page calls `draw` from its one
+ * animation frame.
  */
 
 export type GlobeStop = {
@@ -75,66 +76,110 @@ const NAVY = "#1f2b4d";
 const ORANGE = "#f7941d";
 const DIST = 3.4;
 
+/** The photo, in three sizes: a small one that shows at once, then the sharpest the screen and graphics card can use. */
+const EARTH = { small: "/earth/earth-2048.webp", mid: "/earth/earth-4096.webp", large: "/earth/earth-8192.webp" };
+
+/** One square round the globe; the fragment shader finds the sphere under each pixel and paints it. */
 const VERT = `#version 300 es
-in vec3 aPos;
+in vec2 aCorner;
+uniform vec2 uCenter;
+uniform float uReach;
+uniform vec2 uView;
+void main() {
+  vec2 s = uCenter + aCorner * uReach;
+  gl_Position = vec4(s.x / uView.x * 2.0 - 1.0, 1.0 - s.y / uView.y * 2.0, 0.0, 1.0);
+}`;
+
+/**
+ * Casts a ray from the eye (on the z axis, `uDist` from the centre, the same lens as `project`) through the pixel to
+ * the sphere, turns the hit back into longitude and latitude, and reads the photo there. Then, lightly, so the photo
+ * stays true: soft daylight from the upper left, a faint glint on the oceans and a thin sky-blue limb. And the old
+ * animations: the land twinkling, the scan band sweeping round, and the ground turning orange round each lit stop.
+ */
+const FRAG = `#version 300 es
+precision highp float;
+uniform sampler2D uEarth;
 uniform mat3 uRot;
 uniform vec2 uCenter;
 uniform float uScale;
 uniform float uDist;
+uniform float uRadius;
 uniform vec2 uView;
-uniform float uSize;
 uniform float uTime;
 uniform float uScan;
 uniform vec3 uStops[32];
 uniform float uLit[32];
 uniform int uCount;
-out float vAlpha;
-out vec3 vColor;
+out vec4 outColor;
+float hash(vec2 c) {
+  return fract(sin(dot(c, vec2(12.9898, 78.233))) * 43758.5453);
+}
+// Each cell of a 0.6° grid flickers at its own pace (as each land dot did), blended smoothly across cells. The grid's
+// 600 columns wrap at the date line so no seam shows there.
+float twinkle(float lon, float lat) {
+  vec2 g = vec2(lon, lat) * (180.0 / 3.14159265) / 0.6;
+  vec2 i = floor(g);
+  vec2 f = fract(g);
+  f = f * f * (3.0 - 2.0 * f);
+  float x0 = mod(i.x, 600.0), x1 = mod(i.x + 1.0, 600.0);
+  float a = sin(uTime * 1.6 + hash(vec2(x0, i.y)) * 40.0);
+  float b = sin(uTime * 1.6 + hash(vec2(x1, i.y)) * 40.0);
+  float c = sin(uTime * 1.6 + hash(vec2(x0, i.y + 1.0)) * 40.0);
+  float d = sin(uTime * 1.6 + hash(vec2(x1, i.y + 1.0)) * 40.0);
+  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
 void main() {
-  vec3 p = uRot * aPos;
-  float k = (uDist - 1.0) / (uDist - p.z);
-  vec2 s = uCenter + vec2(p.x, -p.y) * uScale * k;
-  gl_Position = vec4(s.x / uView.x * 2.0 - 1.0, 1.0 - s.y / uView.y * 2.0, 0.0, 1.0);
-  float horizon = 1.0 / uDist;
-  float front = smoothstep(horizon - 0.03, horizon + 0.22, p.z);
+  vec2 s = vec2(gl_FragCoord.x, uView.y - gl_FragCoord.y) - uCenter;
+  // Everything below runs for every pixel of the square (no discard), so the texture gradients stay defined; pixels
+  // off the sphere come out fully transparent.
+  float edge = clamp(uRadius - length(s) + 0.5, 0.0, 1.0);
+  float f = uScale * (uDist - 1.0);
+  vec3 d = vec3(s.x / f, -s.y / f, -1.0);
+  float dd = dot(d, d);
+  float disc = max(uDist * uDist - dd * (uDist * uDist - 1.0), 0.0);
+  float t = (uDist - sqrt(disc)) / dd;
+  vec3 p = normalize(vec3(0.0, 0.0, uDist) + t * d);
+  vec3 n = transpose(uRot) * p;
+  float lon = atan(n.x, n.z);
+  float lat = asin(clamp(n.y, -1.0, 1.0));
+  vec2 uv = vec2(lon / 6.2831853 + 0.5, 0.5 - lat / 3.14159265);
+  // The photo's edges meet at the date line, where u jumps from 1 to 0: take each gradient from whichever of two
+  // wraps doesn't jump, so no seam of blurred pixels runs down the Pacific.
+  float u2 = fract(uv.x + 0.5);
+  float ax = dFdx(uv.x), bx = dFdx(u2), ay = dFdy(uv.x), by = dFdy(u2);
+  vec2 gx = vec2(abs(ax) < abs(bx) ? ax : bx, dFdx(uv.y));
+  vec2 gy = vec2(abs(ay) < abs(by) ? ay : by, dFdy(uv.y));
+  vec3 photo = textureGrad(uEarth, uv, gx, gy).rgb;
+  float water = smoothstep(0.04, 0.16, photo.b - max(photo.r, photo.g));
+  vec3 view = normalize(vec3(0.0, 0.0, uDist) - p);
+  vec3 sun = normalize(vec3(-0.45, 0.5, 0.75));
+  float day = smoothstep(-0.4, 0.6, dot(p, sun));
+  vec3 col = photo * (0.6 + 0.45 * day);
+  col = mix(col, vec3(0.094, 0.133, 0.247), (1.0 - day) * 0.18);
+  col += vec3(1.0, 0.93, 0.82) * pow(max(dot(p, normalize(sun + view)), 0.0), 80.0) * 0.22 * water * day;
+  col *= 1.0 + 0.07 * twinkle(lon, lat) * (1.0 - water);
+  vec3 sky = vec3(0.55, 0.72, 1.0);
+  float off = mod(lon - uScan + 3.14159265, 6.2831853) - 3.14159265;
+  float band = exp(-off * off * 40.0);
+  col = mix(col, col * 1.3 + sky * 0.2, band);
+  col += sky * pow(1.0 - max(dot(p, view), 0.0), 3.0) * 0.35;
   float glow = 0.0;
   for (int i = 0; i < 32; i++) {
     if (i >= uCount) break;
-    glow = max(glow, uLit[i] * smoothstep(0.9986, 0.99997, dot(aPos, uStops[i])));
+    glow = max(glow, uLit[i] * smoothstep(0.9986, 0.99997, dot(n, uStops[i])));
   }
-  float seed = fract(sin(dot(aPos.xy, vec2(12.9898, 78.233))) * 43758.5453);
-  float twinkle = 0.88 + 0.12 * sin(uTime * 1.6 + seed * 40.0);
-  float lon = atan(aPos.x, aPos.z);
-  float off = mod(lon - uScan + 3.14159265, 6.2831853) - 3.14159265;
-  float band = exp(-off * off * 40.0);
-  vec3 base = vec3(0.71, 0.74, 0.83);
-  vec3 sky = vec3(0.55, 0.72, 1.0);
-  vec3 orange = vec3(0.97, 0.58, 0.11);
-  vec3 col = mix(base, sky, band * 0.7);
-  col = mix(col, orange, clamp(glow * 1.5, 0.0, 1.0));
-  vColor = col;
-  vAlpha = mix(0.05, (0.5 + 0.3 * band + 0.6 * glow) * twinkle, front);
-  gl_PointSize = uSize * k * (1.0 + glow * 0.6) * mix(0.65, 1.0, front);
-}`;
-
-const FRAG = `#version 300 es
-precision mediump float;
-in float vAlpha;
-in vec3 vColor;
-out vec4 outColor;
-void main() {
-  vec2 d = gl_PointCoord - 0.5;
-  float r = length(d);
-  if (r > 0.5) discard;
-  float a = smoothstep(0.5, 0.2, r) * vAlpha;
-  outColor = vec4(vColor * a, a);
+  float luma = dot(photo, vec3(0.3, 0.59, 0.11));
+  col = mix(col, vec3(0.97, 0.58, 0.11) * (0.8 + 0.6 * luma), clamp(glow * 1.5, 0.0, 1.0) * 0.85);
+  outColor = vec4(col * edge, edge);
 }`;
 
 type Gl = {
   gl: WebGL2RenderingContext;
   prog: WebGLProgram;
   buf: WebGLBuffer | null;
-  count: number;
+  tex: WebGLTexture | null;
+  /** Whether the photo is on the card yet; until it is, the navy body shows. */
+  ready: boolean;
   u: Record<string, WebGLUniformLocation | null>;
 };
 
@@ -146,7 +191,7 @@ function compile(gl: WebGL2RenderingContext, type: number, src: string): WebGLSh
   return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
 }
 
-function setupGl(canvas: HTMLCanvasElement, points: Float32Array): Gl | null {
+function setupGl(canvas: HTMLCanvasElement): Gl | null {
   const gl = canvas.getContext("webgl2", { antialias: false, premultipliedAlpha: true, alpha: true });
   if (!gl) return null;
   const vs = compile(gl, gl.VERTEX_SHADER, VERT);
@@ -163,18 +208,35 @@ function setupGl(canvas: HTMLCanvasElement, points: Float32Array): Gl | null {
   gl.useProgram(prog);
   const buf = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(gl.ARRAY_BUFFER, points, gl.STATIC_DRAW);
-  const loc = gl.getAttribLocation(prog, "aPos");
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, "aCorner");
   gl.enableVertexAttribArray(loc);
-  gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0);
-  gl.enable(gl.BLEND);
-  gl.blendFunc(gl.ONE, gl.ONE);
-  const names = ["uRot", "uCenter", "uScale", "uDist", "uView", "uSize", "uTime", "uScan", "uStops", "uLit", "uCount"];
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const tex = gl.createTexture();
+  const names = ["uEarth", "uRot", "uCenter", "uReach", "uScale", "uDist", "uRadius", "uView", "uTime", "uScan", "uStops", "uLit", "uCount"];
   const u = Object.fromEntries(names.map((n) => [n, gl.getUniformLocation(prog, n)]));
-  return { gl, prog, buf, count: points.length / 3, u };
+  gl.uniform1i(u.uEarth!, 0);
+  return { gl, prog, buf, tex, ready: false, u };
 }
 
-/** The land lattice, built once per page load and kept for a remount (signing out and back, say). */
+/** Puts a photo on the graphics card, mipmapped, with as much anisotropic filtering as it offers for the poles and limb. */
+function upload(g: Gl, img: ImageBitmap) {
+  const { gl } = g;
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D, g.tex);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, img);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  const aniso = gl.getExtension("EXT_texture_filter_anisotropic");
+  if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT) as number));
+  g.ready = true;
+}
+
+/** The 2D fallback's land lattice, built once per page load and kept for a remount (signing out and back, say). */
 const landCache = new Map<number, Float32Array>();
 /** Lattice points worked through per idle slice: a few milliseconds of work. */
 const LAND_SLICE = 12_000;
@@ -187,6 +249,16 @@ function whenIdle(fn: () => void): () => void {
   }
   const id = window.setTimeout(fn, 16);
   return () => window.clearTimeout(id);
+}
+
+/**
+ * Whether this is a phone or tablet, whose browser has far less graphics memory to spare than a computer's. iPads
+ * call themselves Macs, but a Mac has no touch screen. (A touch-screen laptop's pointer can read as "coarse", so the
+ * pointer media query can't tell them apart.)
+ */
+function handheld(): boolean {
+  const ua = navigator.userAgent;
+  return /Android|iPhone|iPad|iPod|Mobi/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
 }
 
 /** A few hundred stars, placed once. */
@@ -203,19 +275,27 @@ export class RouteGlobe {
   private front: CanvasRenderingContext2D;
   private glCanvas: HTMLCanvasElement;
   private gl: Gl | null = null;
-  /** The land, empty until `loadLand` has built it. */
+  /** The sharpest photo on the card so far, fetched again (from the browser's cache) after a lost context. */
+  private earthSrc: string | null = null;
+  /** Stops the photo on its way, if any: its download, or its wait for an idle moment to go on the card. */
+  private cancelPhoto: (() => void) | null = null;
+  /** The 2D land dots: built where there is no WebGL2, or once the graphics card's context is lost. */
   private points: Float32Array = new Float32Array(0);
   private cancelLand: (() => void) | null = null;
   private changes = 0;
   private onLost = (e: Event) => {
-    // Keep the right to restore it, and draw the land in 2D until then.
+    // Keep the right to restore it, and draw the land as 2D dots until then (or for good, if it never comes back).
     e.preventDefault();
     this.gl = null;
+    this.cancelPhoto?.();
+    this.cancelPhoto = null;
+    if (!this.points.length) this.loadDots();
     this.changes++;
   };
   private onRestored = () => {
-    if (this.points.length) this.gl = setupGl(this.glCanvas, this.points);
+    this.gl = setupGl(this.glCanvas);
     this.gl?.gl.viewport(0, 0, this.glCanvas.width, this.glCanvas.height);
+    if (this.gl && this.earthSrc) this.fetchPhoto(this.earthSrc);
     this.changes++;
   };
   private stops: GlobeStop[] = [];
@@ -245,13 +325,69 @@ export class RouteGlobe {
   }
 
   /**
-   * Builds the land in idle slices, so the page answers taps while it works, then hands it to the graphics card. A
-   * denser lattice on a big screen, where the globe is drawn larger. Until it is done the globe has no land.
+   * Puts the Earth on the globe: the small photo first, so there's a planet within a moment, then the sharpest one
+   * the device should hold: 8K on a computer, 4K on a phone or tablet (an 8K photo takes about 180 MB of graphics
+   * memory, and a phone's browser drops the whole context when short of it). Without WebGL2 it builds the pale land
+   * dots instead, in idle slices so the page answers taps while it works. Until either is ready the body is plain navy.
    */
   loadLand() {
+    this.gl = setupGl(this.glCanvas);
+    if (!this.gl) return this.loadDots();
+    const { gl } = this.gl;
+    gl.viewport(0, 0, this.glCanvas.width, this.glCanvas.height);
+    const max = gl.getParameter(gl.MAX_TEXTURE_SIZE) as number;
+    const sharp = max >= 8192 && !handheld() ? EARTH.large : max >= 4096 ? EARTH.mid : null;
+    this.fetchPhoto(EARTH.small, () => {
+      if (sharp) this.fetchPhoto(sharp);
+    });
+  }
+
+  /**
+   * Downloads a photo and decodes it off the main thread, then waits for an idle moment to put it on the graphics
+   * card, so a big upload doesn't land in the middle of a scroll. The decoded copy is let go once it's on the card.
+   * `after` runs once it's there, or once it failed.
+   */
+  private fetchPhoto(src: string, after?: () => void) {
+    this.cancelPhoto?.();
+    const ctl = new AbortController();
+    let cancelIdle: (() => void) | null = null;
+    let bitmap: ImageBitmap | null = null;
+    const cancel = () => {
+      ctl.abort();
+      cancelIdle?.();
+      bitmap?.close();
+    };
+    this.cancelPhoto = cancel;
+    const finish = () => {
+      if (this.cancelPhoto === cancel) this.cancelPhoto = null;
+      after?.();
+    };
+    fetch(src, { signal: ctl.signal })
+      .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(`${r.status}`))))
+      .then((blob) => createImageBitmap(blob))
+      .then((bmp) => {
+        if (ctl.signal.aborted) return bmp.close();
+        bitmap = bmp;
+        cancelIdle = whenIdle(() => {
+          bitmap = null;
+          if (this.gl && !this.gl.gl.isContextLost()) {
+            upload(this.gl, bmp);
+            this.earthSrc = src;
+            this.changes++;
+          }
+          bmp.close();
+          finish();
+        });
+      })
+      .catch(() => {
+        if (!ctl.signal.aborted) finish();
+      });
+  }
+
+  private loadDots() {
     const n = window.innerWidth < 700 ? 90_000 : 150_000;
     const cached = landCache.get(n);
-    if (cached) return this.setLand(cached);
+    if (cached) return this.setDots(cached);
     const out: number[] = [];
     let i = 0;
     const slice = () => {
@@ -264,15 +400,13 @@ export class RouteGlobe {
       this.cancelLand = null;
       const points = new Float32Array(out);
       landCache.set(n, points);
-      this.setLand(points);
+      this.setDots(points);
     };
     this.cancelLand = whenIdle(slice);
   }
 
-  private setLand(points: Float32Array) {
+  private setDots(points: Float32Array) {
     this.points = points;
-    this.gl = setupGl(this.glCanvas, points);
-    this.gl?.gl.viewport(0, 0, this.glCanvas.width, this.glCanvas.height);
     this.changes++;
   }
 
@@ -281,13 +415,17 @@ export class RouteGlobe {
     return this.changes;
   }
 
-  /** Stops any land still being built and gives back what the graphics card holds. */
+  /** Stops any photo still loading or land still being built, and gives back what the graphics card holds. */
   dispose() {
     this.cancelLand?.();
     this.cancelLand = null;
+    this.cancelPhoto?.();
+    this.cancelPhoto = null;
+    this.earthSrc = null;
     this.glCanvas.removeEventListener("webglcontextlost", this.onLost);
     this.glCanvas.removeEventListener("webglcontextrestored", this.onRestored);
     if (this.gl && !this.gl.gl.isContextLost()) {
+      this.gl.gl.deleteTexture(this.gl.tex);
       this.gl.gl.deleteBuffer(this.gl.buf);
       this.gl.gl.deleteProgram(this.gl.prog);
     }
@@ -339,14 +477,14 @@ export class RouteGlobe {
     if (!this.w || !this.h) return;
     const m = faceMatrix(f.lon, f.lat, f.roll);
     const lens: Lens = { cx: f.cx * this.w, cy: f.cy * this.h, radius: f.radius * Math.min(this.w, this.h), dist: DIST };
-    this.drawBack(f, lens, m);
+    this.drawBack(f, lens);
     if (this.gl) this.drawLandGl(f, lens, m);
-    else this.drawLand2d(f, lens, m);
+    if (!this.gl?.ready) this.drawLand2d(f, lens, m);
     this.drawFront(f, lens, m);
   }
 
-  /** A few faint stars, a thin rim of sky, the navy body, its graticule, and the far half of the flight ring. */
-  private drawBack(f: GlobeFrame, lens: Lens, m: Mat3) {
+  /** A few faint stars, a thin rim of sky, the navy body, and the far half of the flight ring. */
+  private drawBack(f: GlobeFrame, lens: Lens) {
     const c = this.back;
     const { w, h } = this;
     c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
@@ -382,13 +520,6 @@ export class RouteGlobe {
     c.beginPath();
     c.arc(cx, cy, r, 0, Math.PI * 2);
     c.fill();
-    // Graticule every 15°, the near side only.
-    c.lineWidth = 1;
-    c.strokeStyle = "rgba(255,255,255,0.07)";
-    c.beginPath();
-    for (let lat = -75; lat <= 75; lat += 15) this.line(c, lens, m, (t) => toVec(t * 360 - 180, lat), 120);
-    for (let lon = -180; lon < 180; lon += 15) this.line(c, lens, m, (t) => toVec(lon, t * 160 - 80), 60);
-    c.stroke();
     this.ring(c, f, lens, "far");
   }
 
@@ -441,17 +572,18 @@ export class RouteGlobe {
   }
 
   private drawLandGl(f: GlobeFrame, lens: Lens, m: Mat3) {
-    const { gl, u, count } = this.gl!;
+    const { gl, u, ready } = this.gl!;
     const d = this.dpr;
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
+    if (!ready) return;
     gl.uniformMatrix3fv(u.uRot!, false, columnMajor(m));
     gl.uniform2f(u.uCenter!, lens.cx * d, lens.cy * d);
+    gl.uniform1f(u.uReach!, lens.radius * d + 2);
     gl.uniform1f(u.uScale!, (lens.radius / outlineRatio(lens.dist)) * d);
     gl.uniform1f(u.uDist!, lens.dist);
+    gl.uniform1f(u.uRadius!, lens.radius * d);
     gl.uniform2f(u.uView!, this.w * d, this.h * d);
-    // Dots grow with the globe, so a close-up reads as a dot-matrix screen rather than dust.
-    gl.uniform1f(u.uSize!, clamp(lens.radius * 0.0085, 2.2, 5.2) * d);
     gl.uniform1f(u.uTime!, f.time);
     gl.uniform1f(u.uScan!, f.time * 0.35);
     const n = Math.min(MAX_GLOW, this.stopVecs.length);
@@ -464,10 +596,10 @@ export class RouteGlobe {
     gl.uniform3fv(u.uStops!, stops);
     gl.uniform1fv(u.uLit!, lit);
     gl.uniform1i(u.uCount!, n);
-    gl.drawArrays(gl.POINTS, 0, count);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
-  /** Without WebGL2: the near-side land dots only, every other one, as plain squares. */
+  /** Without WebGL2, or while its context is lost: the near-side land dots only, every other one, as plain squares. */
   private drawLand2d(f: GlobeFrame, lens: Lens, m: Mat3) {
     const c = this.back;
     const hz = horizonZ(lens.dist);
@@ -490,6 +622,13 @@ export class RouteGlobe {
     c.clearRect(0, 0, this.w, this.h);
     c.lineCap = "round";
     c.lineJoin = "round";
+    // Graticule every 15°, the near side only, faint over the land.
+    c.lineWidth = 1;
+    c.strokeStyle = "rgba(255,255,255,0.08)";
+    c.beginPath();
+    for (let lat = -75; lat <= 75; lat += 15) this.line(c, lens, m, (t) => toVec(t * 360 - 180, lat), 120);
+    for (let lon = -180; lon < 180; lon += 15) this.line(c, lens, m, (t) => toVec(lon, t * 160 - 80), 60);
+    c.stroke();
     const screen = (v: Vec3) => {
       const p = rotate(m, v);
       return { ...project(p, lens), hid: hidden(p, lens.dist) };
@@ -507,7 +646,7 @@ export class RouteGlobe {
       c.setLineDash([]);
       c.globalAlpha = 1;
     }
-    // The drawn part, in its mode's colour, over a navy casing so it stands off the dots.
+    // The drawn part, in its mode's colour, over a navy casing so it stands off the map.
     let head: { x: number; y: number; angle: number; hid: boolean; mode?: string } | null = null;
     legs.forEach((pts, i) => {
       const t = clamp(f.drawn - i);
