@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { NotificationSettings } from "@/components/notification-settings";
+import { TasteSummary } from "@/components/taste-quiz";
 import { BoardHeader } from "@/components/shell";
 import { Spinner } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
@@ -16,7 +17,10 @@ export default function MePage() {
         {status === "loading" ? (
           <Spinner />
         ) : status === "signedIn" ? (
-          <NotificationSettings />
+          <>
+            {me?.isDemo ? null : <TasteSummary />}
+            <NotificationSettings />
+          </>
         ) : (
           <p className="text-sm text-ink-soft">
             <Link href="/" className="text-sky hover:underline">

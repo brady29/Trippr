@@ -1,5 +1,6 @@
 "use client";
 
+import { TasteNudge } from "@/components/taste-quiz";
 import type { Invite, Member, Role, RouteSummary, RouteView, TripDetail } from "@gadaboo/contracts";
 import { hasRole } from "@gadaboo/contracts";
 import { setOffDate, shortDate } from "@gadaboo/rules";
@@ -656,28 +657,32 @@ function Welcome({ trip }: { trip: TripDetail }) {
       ? "You can look around, vote on ideas and comment."
       : "You can vote on ideas, comment, and change the plan: stops, nights, tickets and hotels.";
   return (
-    <section className="rounded-2xl border border-ok/40 bg-ok/10 p-4" aria-labelledby="welcome-heading" data-testid="welcome-card">
-      <h2 id="welcome-heading" className="font-semibold">
-        You&apos;re in. Welcome to {trip.trip.name}
-      </h2>
-      <p className="mt-1 text-sm text-ink-soft">{can} A good place to start is the ideas: vote them up or down to say what you&apos;d like to do.</p>
-      <div className="mt-3 flex flex-wrap gap-2">
-        <ButtonLink href={`${base}/swipe`} variant="primary" size="sm">
-          Vote on the ideas
-        </ButtonLink>
-        {current ? (
-          <ButtonLink href={routeHref(trip.trip.id, current.id)} size="sm">
-            See the route
+    <>
+      <section className="rounded-2xl border border-ok/40 bg-ok/10 p-4" aria-labelledby="welcome-heading" data-testid="welcome-card">
+        <h2 id="welcome-heading" className="font-semibold">
+          You&apos;re in. Welcome to {trip.trip.name}
+        </h2>
+        <p className="mt-1 text-sm text-ink-soft">{can} A good place to start is the ideas: vote them up or down to say what you&apos;d like to do.</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <ButtonLink href={`${base}/swipe`} variant="primary" size="sm">
+            Vote on the ideas
           </ButtonLink>
-        ) : null}
-        <ButtonLink href="/guide" size="sm" variant="ghost">
-          How Gadaboo works
-        </ButtonLink>
-        <Button size="sm" variant="ghost" className="ml-auto" onClick={() => router.replace(base)}>
-          Got it
-        </Button>
-      </div>
-    </section>
+          {current ? (
+            <ButtonLink href={routeHref(trip.trip.id, current.id)} size="sm">
+              See the route
+            </ButtonLink>
+          ) : null}
+          <ButtonLink href="/guide" size="sm" variant="ghost">
+            How Gadaboo works
+          </ButtonLink>
+          <Button size="sm" variant="ghost" className="ml-auto" onClick={() => router.replace(base)}>
+            Got it
+          </Button>
+        </div>
+      </section>
+      {/* Just joined: the taste quiz, so the group's ideas and the agent fit them from the start. */}
+      <TasteNudge intro={`Your answers help ${trip.trip.name} fit you too.`} />
+    </>
   );
 }
 

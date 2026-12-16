@@ -6,6 +6,7 @@ import { alignBoard, flapSequence } from "@/lib/flaps";
 import { usePageTitle } from "@/lib/title";
 import { ClerkSignIn } from "@/lib/clerk";
 import { BrandMark } from "./brand";
+import { PlanATripButton } from "./guest";
 import { Button, Input, Spinner } from "./ui";
 import { Welcome } from "./welcome";
 
@@ -247,6 +248,8 @@ function SignInPanel({ compact = false }: { compact?: boolean }) {
         </dl>
       </div>
       <div className="space-y-4 px-5 pb-5 pt-4">
+        {/* Start planning without an account (a guest); signing in is for people who have one. */}
+        {!compact ? <PlanATripButton /> : null}
         {clerkEnabled ? (
           <ClerkSignIn>
             <Button variant="primary" className="w-full">

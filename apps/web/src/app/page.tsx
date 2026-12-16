@@ -15,6 +15,7 @@ import { forgetTrip, keys, useRoute, useTrip, useTrips } from "@/lib/queries";
 import { mapStops } from "@/lib/geo/stops";
 import { NightMap } from "@/components/night-map";
 import { NewTripWizard } from "@/components/new-trip";
+import { TasteNudge } from "@/components/taste-quiz";
 import { tripTile } from "@/lib/routes";
 
 const today = () => new Date().toLocaleDateString("en-CA");
@@ -242,6 +243,8 @@ function Trips() {
             </p>
           </div>
         ) : null}
+        {/* After signing up: the taste quiz, once (guests get it when they set up their first trip). */}
+        {!me?.isDemo && !me?.guest ? <TasteNudge /> : null}
         {next ? <NextDeparture trip={next} /> : null}
         {list.length ? (
           <section aria-label="Your trips" className="space-y-2.5">
