@@ -131,7 +131,8 @@ test.describe("Activities: catalogue filters and paging", () => {
 
   test("pages 50 at a time", async ({ page }) => {
     await page.goto("/trips/asia-2027/library");
-    await page.getByRole("combobox", { name: "Filter by city" }).selectOption("TYO");
+    // Every catalogue place in the bundle (Tokyo and Osaka): more than one page, fewer than two.
+    await page.getByRole("combobox", { name: "Show" }).selectOption("catalogue");
     const count = page.getByTestId("result-count");
     await expect(count).toContainText(/^50 of \d+ shown$/);
     await expect(page.getByTestId("activity-item")).toHaveCount(50);
