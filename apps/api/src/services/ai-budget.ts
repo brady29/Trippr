@@ -5,6 +5,9 @@ import type { GraphClient } from "../db/graph";
 import { AppError } from "../errors";
 import { NO_USAGE, usageRepository, type UsageTotals } from "../repositories/usage";
 import { meterGemini, type Gemini, type MeteredUsage } from "../ai/gemini";
+import { addCost } from "../telemetry/trace";
+import { meterCall, type AnswerOutcome } from "../ai/meter";
+import type { Purpose } from "../ai/model";
 
 /**
  * The AI budget: every Gemini call is counted against the caller's daily allowance and Gadaboo's daily spend.
@@ -269,7 +272,21 @@ export interface AiBudget {
   record(model: string, usage: MeteredUsage): Promise<void>;
   /** The same Gemini, with every generateContent and generateContentStream call recorded. */
   meter(gemini: Gemini): Gemini;
+  /** Counts how one Model answer ended and what it used (the Model's `observe`). Never throws. */
+  observe(outcome: AnswerOutcome): void;
+  /** Answers per feature over the last `days` UTC days (up to 7, today included), for the Data page. */
+  answers(features: readonly Purpose[], days: number): Promise<AnswerStats[]>;
   close(): Promise<void>;
+}
+
+/** One feature's answers over some days: how many, how many failed, and what they used. */
+export interface AnswerStats {
+  purpose: Purpose;
+  answers: number;
+  failed: number;
+  inputTokens: number;
+  outputTokens: number;
+  costMicros: number;
 }
 
 export interface AiBudgetOptions {
@@ -282,6 +299,7 @@ export interface AiBudgetOptions {
 const GLOBAL = "global";
 const personKey = (who: AiCaller) => `user:${who.id}`;
 const kindKey = (who: AiCaller, kind: AiKind) => `${personKey(who)}:${kind}`;
+const answerKey = (purpose: Purpose, ok: boolean) => `answers:${purpose}:${ok ? "ok" : "failed"}`;
 
 export function createAiBudget({ settings, store, log, now = () => new Date() }: AiBudgetOptions): AiBudget {
   const scope = new AsyncLocalStorage<Scope>();
@@ -331,6 +349,9 @@ export function createAiBudget({ settings, store, log, now = () => new Date() }:
     const { who, kind } = scope.getStore() ?? { who: null, kind: null };
     const usage: TokenUsage = { inputTokens: tokens.inputTokens, outputTokens: tokens.outputTokens };
     const cost = costUsd(usage, priceFor(settings.prices, model));
+    // On the model round's span too, so a trace shows what each answer cost, and on the answer's tally.
+    addCost(cost);
+    meterCall(cost, usage);
     log.info(
       {
         ai: {
@@ -395,6 +416,32 @@ export function createAiBudget({ settings, store, log, now = () => new Date() }:
     spentToday: () => spent(dayOf(now())),
     record,
     meter: (gemini: Gemini) => meterGemini(gemini, record),
+    observe(outcome) {
+      const delta = { calls: 1, inputTokens: outcome.inputTokens, outputTokens: outcome.outputTokens, costMicros: Math.round(outcome.costUsd * 1_000_000) };
+      store.add(answerKey(outcome.purpose, outcome.failed === null), dayOf(now()), delta).catch((err) => log.warn({ err }, "ai budget: couldn't count an answer"));
+    },
+    async answers(features, days) {
+      const back = Math.min(7, Math.max(1, days));
+      const dayList = Array.from({ length: back }, (_, i) => dayOf(new Date(now().getTime() - i * 86_400_000)));
+      return Promise.all(
+        features.map(async (purpose) => {
+          const [ok, failed] = await Promise.all(
+            [true, false].map(async (good) => {
+              const rows = await Promise.all(dayList.map((d) => store.get(answerKey(purpose, good), d)));
+              return rows.reduce((a, r) => ({ calls: a.calls + r.calls, inputTokens: a.inputTokens + r.inputTokens, outputTokens: a.outputTokens + r.outputTokens, costMicros: a.costMicros + r.costMicros }), { ...NO_USAGE });
+            }),
+          );
+          return {
+            purpose,
+            answers: ok!.calls + failed!.calls,
+            failed: failed!.calls,
+            inputTokens: ok!.inputTokens + failed!.inputTokens,
+            outputTokens: ok!.outputTokens + failed!.outputTokens,
+            costMicros: ok!.costMicros + failed!.costMicros,
+          };
+        }),
+      );
+    },
     async close() {
       await store.close?.();
     },

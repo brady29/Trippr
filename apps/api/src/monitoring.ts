@@ -17,7 +17,7 @@ export interface ErrorReporter {
  * pattern are sent: no request bodies, headers, users or breadcrumbs, since
  * those can hold booking references, emails and tokens.
  */
-export async function startErrorReporting(config: Config): Promise<ErrorReporter | undefined> {
+export async function startErrorReporting(config: Config, options: { tracing?: boolean } = {}): Promise<ErrorReporter | undefined> {
   if (!config.SENTRY_DSN) return undefined;
   const Sentry = await import("@sentry/node");
   Sentry.init({
@@ -28,6 +28,8 @@ export async function startErrorReporting(config: Config): Promise<ErrorReporter
     defaultIntegrations: false,
     integrations: [Sentry.onUncaughtExceptionIntegration(), Sentry.onUnhandledRejectionIntegration({ mode: "warn" })],
     maxBreadcrumbs: 0,
+    // With tracing on, the app's own OpenTelemetry setup (telemetry/index.ts) owns the tracer; Sentry only reports errors.
+    ...(options.tracing ? { skipOpenTelemetrySetup: true } : {}),
     beforeSend(event) {
       delete event.request;
       delete event.user;

@@ -154,7 +154,7 @@ export function createModules(base: AppBase, options: ModuleOptions = {}): AppMo
   // One Model for every AI feature: the trip assistant and trip chat, trip setup, the inbox and seed readers, the link
   // lookup, the camera, guide write-ups and persona lines, on Gemini or Claude (chooseAdapter).
   const adapter = options.modelAdapter !== undefined ? options.modelAdapter : chooseAdapter(base);
-  const model = adapter ? createModel(adapter, { log }) : null;
+  const model = adapter ? createModel(adapter, { log, observe: base.ai.observe }) : null;
 
   const places = createPlaces({
     repos,

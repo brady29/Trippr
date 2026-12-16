@@ -382,7 +382,7 @@ unless `UPLOADS_DIR` is set, so kept files are off.
 
 ## 9. AI budget
 
-Every Gemini call (the agent, trip setup, the inbox reader and place lookup) goes through
+Every AI call (the agent, trip setup, the inbox reader and place lookup, on Gemini or Claude) goes through
 `services/ai-budget.ts`. Each feature takes one call from the caller's daily allowance before it runs, and every
 model request is counted for spend.
 
@@ -407,6 +407,32 @@ model request is counted for spend.
 - **Counters.** In Redis when `AI_USAGE_STORE=redis` (the default with `LIVE_BUS=redis`), as hashes that expire
   after three days. Otherwise in the graph as `(:Usage {key, day, calls, inputTokens, outputTokens, costMicros})`,
   pruned after a week. If the counters can't be reached, AI keeps working and a warning is logged.
+- **Answers per feature.** The Model tells the budget how each answer ended and what it used, every call it took
+  added up. The Data page's "AI in use" (`GET /data/ai`) shows the last 7 days per feature: answers, the share that
+  came back, cost and tokens per answer. Counts and averages only: no people, no prompts, no daily spend.
+
+### Choosing the provider
+
+Every feature asks one Model (`src/ai`): the feature says what it wants, and an adapter talks to one provider.
+`AI_PROVIDER=gemini` (Vertex AI or `GEMINI_API_KEY`) or `AI_PROVIDER=anthropic` (`ANTHROPIC_API_KEY`, model
+`CLAUDE_MODEL`, default `claude-opus-5-5`). Unset, it is Gemini when set up, otherwise Claude with a key. Both
+adapters pass the same contract test (`test/ai-adapter-contract.test.ts`). On Claude, web grounding is the web
+search tool, reading pages is web fetch, and map grounding and voice clips aren't available (each is reported once
+and left out). To compare the providers on the agent eval, run `pnpm eval:agent` once with each setting.
+
+### Tracing
+
+Set `OTEL_EXPORTER_OTLP_ENDPOINT` (OTLP over HTTP) to turn on tracing; put a backend's key in
+`OTEL_EXPORTER_OTLP_HEADERS` (for example `Authorization=Basic ...` for Grafana Cloud, `x-honeycomb-team=...` for
+Honeycomb, or Langfuse's OTLP endpoint with its keys). `OTEL_TRACES_SAMPLER_ARG` keeps a share of traces (default
+all). Unset, the SDK is never loaded.
+
+One trace per request: the request's span (named by its route pattern, with `x-trace-id` on the response), each
+Cypher query under it, and for AI an `invoke_agent <feature>` span with a `chat <model>` span per round (provider,
+model, tokens, finish reason, `gadaboo.ai.cost_usd`) and an `execute_tool <name>` span per tool call. AI attributes
+follow OpenTelemetry's GenAI conventions, so backends that know them chart tokens and models without setup. Spans
+never carry prompts, answers, request bodies, query strings, raw paths or query parameters. A caller's
+`traceparent` is followed. With tracing on, Sentry leaves OpenTelemetry to the app and only reports errors.
 
 ## 10. Guides
 

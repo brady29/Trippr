@@ -84,6 +84,7 @@ import type { Search } from "./services/search/service";
 import type { TripSetup } from "./services/setup/service";
 import type { TelegramBot } from "./services/telegram/bot";
 import type { InstagramBot } from "./services/instagram/bot";
+import { traceRequests } from "./telemetry/http";
 
 declare module "fastify" {
   interface FastifyRequest {
@@ -211,6 +212,8 @@ export async function buildApp({
     // Booking link ids (GET /go/:linkId) carry the whole search link, longer than the default 100.
     routerOptions: { maxParamLength: 4096 },
   });
+  // First, so a request's span wraps every other hook, the handler, the database and the AI (off without a tracer).
+  traceRequests(app);
 
   await app.register(cors, {
     origin: config.WEB_ORIGIN.split(",").map((o) => o.trim()),

@@ -3,6 +3,7 @@
 import type { CheckStatus, DataCheckView, DataLoadView, DataSourceView } from "@gadaboo/contracts";
 import { longDate } from "@gadaboo/rules";
 import Link from "next/link";
+import { DataAi } from "@/components/data-ai";
 import { DataMedia } from "@/components/data-media";
 import { DataRecommendations } from "@/components/data-recommendations";
 import { EnrichmentStats } from "@/components/data-enrichment";
@@ -289,6 +290,7 @@ export default function DataPage() {
             <DataStay stay={data.data.stay} />
             <DataMedia />
             <DataRecommendations />
+            <DataAi />
 
             <Panel title="Licences and attribution">
               <ul className="list-disc space-y-1.5 pl-5 text-sm text-ink-soft" data-testid="licence-notes">

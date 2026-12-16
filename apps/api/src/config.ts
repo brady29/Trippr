@@ -124,6 +124,15 @@ const envSchema = z.object({
   /** The Claude model every feature uses when the provider is anthropic. */
   CLAUDE_MODEL: text("claude-opus-5-5"),
 
+  /**
+   * Tracing (OpenTelemetry): where to send spans over OTLP/HTTP, such as https://otlp-gateway.grafana.net/otlp or a
+   * local collector. Unset: tracing is off and its SDK is never loaded. A backend's key goes in
+   * OTEL_EXPORTER_OTLP_HEADERS (read by the exporter itself). See docs/operations.md.
+   */
+  OTEL_EXPORTER_OTLP_ENDPOINT: optional(z.string().url()),
+  /** The share of requests traced, 0 to 1 (default 1). A caller's sampled traceparent is always followed. */
+  OTEL_TRACES_SAMPLER_ARG: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().min(0).max(1).default(1)),
+
   /** Trip assistant kill switch. Unset: on when Gemini is set up. */
   ASSISTANT_ENABLED: optional(z.enum(["true", "false", "1", "0"]).transform((v) => v === "true" || v === "1")),
   ASSISTANT_MODEL: text("gemini-4-neon"),

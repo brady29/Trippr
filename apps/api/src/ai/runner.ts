@@ -1,6 +1,8 @@
 import { RoundFailure, type ModelAdapter, type RoundReply, type RoundRequest, type ToolCall, type ToolDefinition, type ToolResult, type TranscriptEntry } from "./adapter";
 import { jsonSchemaOf, parseJsonText } from "./json";
 import { ModelError, ToolError, type Answer, type AnswerRequest, type Logger, type Model, type ModelEvent, type Place, type Source, type AnyTool } from "./model";
+import { ATTR, inSpan } from "../telemetry/trace";
+import { tallyAnswer, type AnswerOutcome } from "./meter";
 
 const DEFAULT_ROUNDS = 10;
 const DEFAULT_OUTPUT_TOKENS = 8192;
@@ -17,9 +19,41 @@ export const limitReached = (max: number) => `That's the limit of ${max} lookups
  * final answer: once the tool calls are spent, and on the last round, the model gets no tools. The deadline bounds
  * the whole request and each round is told how much of it is left.
  */
-export function createModel(adapter: ModelAdapter, options: { log?: Logger } = {}): Model {
-  return { answer: (request) => run(adapter, request, options.log) };
+export function createModel(adapter: ModelAdapter, options: { log?: Logger; observe?: (outcome: AnswerOutcome) => void } = {}): Model {
+  return {
+    // One span per answer, with a span for each round (the adapter names its provider and model on it) and each tool
+    // call under it. See telemetry/trace.ts for the attribute names. `observe` hears how every answer ended and what
+    // it cost (the provider calls inside it report to the tally; see meter.ts).
+    answer: (request) =>
+      inSpan(
+        `invoke_agent ${request.purpose}`,
+        { attributes: { [ATTR.operation]: "invoke_agent", [ATTR.agent]: request.purpose }, errorType: (e) => (e instanceof ModelError ? e.reason : undefined) },
+        async (span) => {
+          const started = Date.now();
+          const { usage, result } = tallyAnswer(() => run(adapter, request, options.log));
+          const tell = (failed: string | null) => {
+            try {
+              options.observe?.({ purpose: request.purpose, failed, ms: Date.now() - started, ...usage });
+            } catch (err) {
+              options.log?.warn({ err }, "AI answer observer failed");
+            }
+          };
+          try {
+            const answer = await result;
+            span.setAttributes({ [ATTR.rounds]: answer.rounds, [ATTR.toolCalls]: answer.toolCalls });
+            tell(null);
+            return answer;
+          } catch (error) {
+            // A caller stopping the request isn't the model failing.
+            if (!(error instanceof ModelError && error.reason === "aborted")) tell(error instanceof ModelError ? error.reason : "unavailable");
+            throw error;
+          }
+        },
+      ),
+  };
 }
+
+const errorTypeOf = (error: unknown) => (error instanceof ModelError ? error.reason : error instanceof RoundFailure ? error.reason : undefined);
 
 const issueOf = (error: { issues: readonly { path: readonly PropertyKey[]; message: string }[] }) => {
   const issue = error.issues[0];
@@ -114,19 +148,21 @@ async function run<T>(adapter: ModelAdapter, req: AnswerRequest<T>, log: Logger 
         reply({ error: `The arguments didn't fit ${call.name}: ${issueOf(args.error)}` });
         continue;
       }
-      const go = async () => {
-        emit({ type: "tool", name: t.name, label: t.label?.(args.data) ?? t.name });
-        try {
-          reply({ output: (await t.run(args.data, controller.signal)) ?? null });
-        } catch (error) {
-          if (error instanceof ToolError) reply({ error: error.message });
-          else {
-            // A lookup cut short because the caller stopped (or time ran out) isn't worth a warning.
-            if (!controller.signal.aborted) log?.warn({ err: error, tool: t.name, purpose: req.purpose }, "AI tool failed");
-            reply({ error: TOOL_FAILED });
+      const go = () =>
+        inSpan(`execute_tool ${t.name}`, { attributes: { [ATTR.operation]: "execute_tool", [ATTR.toolName]: t.name, [ATTR.toolCallId]: call.id, [ATTR.toolType]: "function" } }, async (span) => {
+          emit({ type: "tool", name: t.name, label: t.label?.(args.data) ?? t.name });
+          try {
+            reply({ output: (await t.run(args.data, controller.signal)) ?? null });
+          } catch (error) {
+            span.setAttribute(ATTR.errorType, error instanceof ToolError ? "tool_error" : "tool_failed");
+            if (error instanceof ToolError) reply({ error: error.message });
+            else {
+              // A lookup cut short because the caller stopped (or time ran out) isn't worth a warning.
+              if (!controller.signal.aborted) log?.warn({ err: error, tool: t.name, purpose: req.purpose }, "AI tool failed");
+              reply({ error: TOOL_FAILED });
+            }
           }
-        }
-      };
+        });
       (t.exclusive ? alone : together).push(go);
     }
     await until(Promise.all(together.map((go) => go())));
@@ -157,7 +193,17 @@ async function run<T>(adapter: ModelAdapter, req: AnswerRequest<T>, log: Logger 
       };
       emit({ type: "request", round });
       const started = Date.now();
-      const reply = await playRound(request, round);
+      const reply = await inSpan("chat", { attributes: { [ATTR.operation]: "chat", [ATTR.round]: round }, errorType: errorTypeOf }, async (span) => {
+        const r = await playRound(request, round);
+        span.setAttributes({
+          [ATTR.finishReasons]: [r.finish],
+          [ATTR.toolCalls]: r.calls.length,
+          ...(r.usage?.inputTokens != null ? { [ATTR.inputTokens]: r.usage.inputTokens } : {}),
+          ...(r.usage?.outputTokens != null ? { [ATTR.outputTokens]: r.usage.outputTokens } : {}),
+          ...(r.degraded.length ? { [ATTR.degraded]: r.degraded } : {}),
+        });
+        return r;
+      });
       emit({ type: "round", ms: Date.now() - started, calls: reply.calls.length, finish: reply.finish, tokens: reply.usage });
       for (const feature of reply.degraded) emit({ type: "degraded", feature });
       if (reply.searched || reply.sources.some((s) => s.kind === "web")) emit({ type: "searching", round });

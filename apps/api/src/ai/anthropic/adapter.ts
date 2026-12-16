@@ -9,6 +9,7 @@ import type {
 } from "@anthropic-ai/sdk/resources/beta/messages/messages";
 import { RoundFailure, type ModelAdapter, type RoundReply, type RoundRequest, type ToolCall, type TranscriptEntry } from "../adapter";
 import type { Attachment, Effort, Finish, Logger, Purpose, Source } from "../model";
+import { ATTR, annotate } from "../../telemetry/trace";
 
 /** The one call the adapter makes. The SDK's client in production; a stub in tests. */
 export interface ClaudeStream {
@@ -239,6 +240,7 @@ export function createClaudeAdapter(claude: Claude, options: ClaudeAdapterOption
   return {
     async round(r, signal, onText): Promise<RoundReply> {
       const model = options.models[r.purpose];
+      annotate({ [ATTR.provider]: "anthropic", [ATTR.requestModel]: model }, `chat ${model}`);
       const degraded: string[] = [];
       if (r.ground.includes("maps") && !mapsReported.has(r.purpose)) {
         mapsReported.add(r.purpose);

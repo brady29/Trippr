@@ -11,6 +11,7 @@ export * from "./catalogue";
 export * from "./search";
 export * from "./stay";
 export * from "./recommend";
+export * from "./ai-usage";
 export * from "./telegram";
 export * from "./instagram";
 export * from "./expenses";

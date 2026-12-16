@@ -21,6 +21,9 @@ import {
   type AiBudgetSettings,
 } from "../src/services/ai-budget";
 import type { Gemini } from "../src/ai/gemini";
+import { createModel } from "../src/ai";
+import { createScriptedAdapter } from "../src/ai/scripted";
+import { featureUsage } from "../src/routes/data";
 
 const settings = (over: Partial<AiBudgetSettings> = {}): AiBudgetSettings => ({
   member: { agent: 3, setup: 1, read: 2, camera: 2 },
@@ -227,5 +230,44 @@ describe("the meter and the global budget", () => {
     expect(await budget.used({ id: "u1" }, "agent")).toBe(0);
     await budget.record("gemini-x", { inputTokens: 1, outputTokens: 0, cachedTokens: 0 });
     expect(lines.some((l) => l.msg === "ai budget: couldn't record a call")).toBe(true);
+  });
+});
+
+describe("answers per feature (the Data page's AI in use)", () => {
+  it("tallies each answer's calls and cost, counts how it ended, and sums the last days", async () => {
+    let now = new Date("2026-12-15T10:00:00Z");
+    const budget = createAiBudget({ settings: settings(), store: memoryUsageStore(), log: logs().log, now: () => now });
+    const adapter = createScriptedAdapter();
+    const model = createModel(adapter, { observe: budget.observe });
+    // Each round reports a call to the budget, as the Gemini meter and the Claude adapter do.
+    const step = (text: string) => async () => {
+      await budget.record("gemini-4-neon", { inputTokens: 1000, outputTokens: 100, cachedTokens: 0 });
+      return { text };
+    };
+    adapter.script("planner", [step("one"), step("two")]);
+    await model.answer({ purpose: "planner", instructions: ["x"], input: "y", output: "text" });
+    now = new Date("2026-12-16T10:00:00Z");
+    await model.answer({ purpose: "planner", instructions: ["x"], input: "y", output: "text" });
+    adapter.script("planner", [{ fail: "busy" }]);
+    await expect(model.answer({ purpose: "planner", instructions: ["x"], input: "y", output: "text" })).rejects.toMatchObject({ reason: "busy" });
+    await new Promise((r) => setTimeout(r, 0));
+
+    const [planner, inbox] = await budget.answers(["planner", "inbox"], 7);
+    expect(planner).toMatchObject({ purpose: "planner", answers: 3, failed: 1, inputTokens: 2000, outputTokens: 200 });
+    // Two calls of 1000 in and 100 out, at the settings' price for the model.
+    const perCall = costUsd({ inputTokens: 1000, outputTokens: 100 }, priceFor(settings().prices, "gemini-4-neon"));
+    expect(planner!.costMicros).toBe(2 * Math.round(perCall * 1_000_000));
+    expect(inbox).toMatchObject({ answers: 0, failed: 0 });
+    // Only today, then.
+    expect((await budget.answers(["planner"], 1))[0]).toMatchObject({ answers: 2, failed: 1 });
+    expect(featureUsage(planner!)).toEqual({
+      feature: "planner",
+      answers: 3,
+      failed: 1,
+      successRate: 0.667,
+      avgCostUsd: Math.round(((2 * perCall) / 3) * 1e6) / 1e6,
+      avgInputTokens: 667,
+      avgOutputTokens: 67,
+    });
   });
 });
