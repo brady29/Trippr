@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { gzipSync } from "node:zlib";
-import type { BundleEnrichment, BundleManifest, BundlePlace, BundleSourceInfo } from "@gadaboo/contracts";
+import type { BundleCityCover, BundleCover, BundleEnrichment, BundleManifest, BundlePlace, BundleSourceInfo } from "@gadaboo/contracts";
 
 /** The bundles folder the pipeline golden test commits: real Overture and Foursquare fixture rows for Tokyo and Osaka. */
 export const GOLDEN_BUNDLE_DIR = resolve(import.meta.dirname, "../../../pipelines/tests/fixtures/expected/bundle");
@@ -100,6 +100,11 @@ export function enrichment(p: BundlePlace, over: Partial<Omit<BundleEnrichment, 
   };
 }
 
+/** A valid cover from Commons; override anything. */
+export function cover(file: string, over: Partial<BundleCover> = {}): BundleCover {
+  return { file, width: 4000, height: 3000, author: "Kakidai", licence: "CC BY-SA 4.0", licence_url: "https://creativecommons.org/licenses/by-sa/4.0", ...over };
+}
+
 export interface BundleOptions {
   date: string;
   places: BundlePlace[];
@@ -109,6 +114,8 @@ export interface BundleOptions {
   enrichment?: BundleEnrichment[];
   /** Scores for the manifest's evals.enrich. */
   evals?: Record<string, unknown>;
+  /** City cover photos (city_covers.json). With these, or any place with a cover, the manifest gets its covers section. */
+  cityCovers?: BundleCityCover[];
   /** Corrupt a file after the manifest was written. */
   corrupt?: "places" | "sources" | "enrichment";
 }
@@ -130,6 +137,9 @@ export function writeBundle(root: string, options: BundleOptions): string {
   const sha = (b: Buffer) => createHash("sha256").update(b).digest("hex");
   const enriched = options.enrichment;
   const enrichmentFile = enriched ? gzipSync(Buffer.from(enriched.map((e) => JSON.stringify(e)).join("\n") + "\n", "utf8")) : undefined;
+  const withCover = options.places.filter((p) => p.cover).length;
+  const hasCovers = withCover > 0 || Boolean(options.cityCovers?.length);
+  const coversFile = options.cityCovers?.length ? Buffer.from(JSON.stringify(options.cityCovers, null, 2) + "\n", "utf8") : undefined;
   const manifest: BundleManifest = {
     format: 1,
     bundle_date: options.date,
@@ -142,6 +152,7 @@ export function writeBundle(root: string, options: BundleOptions): string {
       { name: "places.jsonl.gz", sha256: sha(placesFile), bytes: placesFile.length, rows: options.places.length },
       { name: "sources.json", sha256: sha(sourcesFile), bytes: sourcesFile.length, rows: sources.length },
       ...(enrichmentFile && enriched ? [{ name: "enrichment.jsonl.gz", sha256: sha(enrichmentFile), bytes: enrichmentFile.length, rows: enriched.length }] : []),
+      ...(coversFile ? [{ name: "city_covers.json", sha256: sha(coversFile), bytes: coversFile.length, rows: options.cityCovers!.length }] : []),
     ],
     counts: {
       places: options.places.length,
@@ -173,7 +184,9 @@ export function writeBundle(root: string, options: BundleOptions): string {
           },
         }
       : {}),
+    ...(hasCovers ? { covers: { places: withCover, cities: options.cityCovers?.length ?? 0, source_date: options.date } } : {}),
   };
+  if (coversFile) writeFileSync(join(dir, "city_covers.json"), coversFile);
   if (enrichmentFile) writeFileSync(join(dir, "enrichment.jsonl.gz"), options.corrupt === "enrichment" ? Buffer.concat([enrichmentFile, Buffer.from("x")]) : enrichmentFile);
   writeFileSync(join(dir, "places.jsonl.gz"), options.corrupt === "places" ? Buffer.concat([placesFile, Buffer.from("x")]) : placesFile);
   writeFileSync(join(dir, "sources.json"), options.corrupt === "sources" ? Buffer.from("[]") : sourcesFile);

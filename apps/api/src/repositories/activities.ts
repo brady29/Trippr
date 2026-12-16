@@ -10,6 +10,7 @@ import {
   type ActivitySource,
   type BestTime,
   type Comment,
+  type Cover,
   type GoodFor,
   type LibraryActivity,
   type PriceLevel,
@@ -17,6 +18,7 @@ import {
 import { PLACE_STATUSES, type PlaceStatus, type When } from "@gadaboo/rules";
 import type { GraphClient } from "../db/graph";
 import { newId, nowIso } from "../ids";
+import { parseCover } from "./media";
 import { cypher } from "./queries";
 import { num, optNum, parseJson, toJson } from "./util";
 
@@ -61,6 +63,8 @@ export type ActivityNode = {
   goodFor?: string[] | null;
   displayName?: string | null;
   genericName?: boolean | null;
+  /** JSON: the place's Cover (catalogue covers step). */
+  cover?: unknown;
 };
 
 /** The enrichment DTO, or nothing when the enrich stage never covered the place. */
@@ -85,6 +89,12 @@ export function enrichmentFields(a: ActivityNode): { enrichment: ActivityEnrichm
       enrichedAt: a.enrichedAt,
     },
   };
+}
+
+/** The cover DTO field, left out when there is no cover (so activities without one look as they always did). */
+export function coverField(raw: unknown): { cover: Cover } | Record<string, never> {
+  const cover = parseCover(raw);
+  return cover ? { cover } : {};
 }
 
 /** Fields shared by every activity DTO, from the stored node. */
@@ -117,6 +127,7 @@ export function activityFields(a: ActivityNode) {
     ...(a.openingHours != null ? { openingHours: a.openingHours } : {}),
     ...(a.sources != null ? { sources: parseJson<ActivitySource[]>(a.sources) ?? [] } : {}),
     ...enrichmentFields(a),
+    ...coverField(a.cover),
   } satisfies Partial<Activity>;
 }
 

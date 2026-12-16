@@ -2,6 +2,7 @@ import type { MediaItem } from "@gadaboo/contracts";
 import { mediaSearchText, mentionsPlace, placeKeywords, socialVideo } from "@gadaboo/rules";
 import type { MediaPlace } from "../../repositories/media";
 import type { Repositories } from "../../repositories";
+import { createCityCovers } from "./city-covers";
 import { commonsFiles, commonsNear, commonsSearch, rankNearbyFiles, toMediaItem, wikidataFiles, type CommonsDeps } from "./commons";
 import { openverseItem, pickOpenverse, type Openverse } from "./openverse";
 import { youtubeShorts, type YouTubeDeps } from "./youtube";
@@ -179,7 +180,17 @@ export function ttlDaysFor(items: MediaItem[]): number {
 /** A lookup that couldn't reach one of its sources is tried again the next day. */
 const FAILED_TTL_DAYS = 1;
 
-export function createMedia(deps: { repos: Repositories; enabled: boolean; commons: CommonsDeps; youtube?: YouTubeDeps | null; openverse?: Openverse | null; log?: Log; now?: () => number }) {
+export function createMedia(deps: {
+  repos: Repositories;
+  enabled: boolean;
+  commons: CommonsDeps;
+  youtube?: YouTubeDeps | null;
+  openverse?: Openverse | null;
+  log?: Log;
+  now?: () => number;
+  /** Tells a trip's open pages that a route changed (one of its cities got a cover photo). */
+  notify?: (tripId: string) => void;
+}) {
   const youtubeOn = Boolean(deps.youtube);
   const openverseOn = Boolean(deps.openverse) && deps.enabled;
   const key = (p: MediaPlace) => mediaKey(p, youtubeOn, openverseOn);
@@ -233,7 +244,13 @@ export function createMedia(deps: { repos: Repositories; enabled: boolean; commo
     return out;
   }
 
-  return { forActivities };
+  const cityCovers = createCityCovers({ repos: deps.repos, enabled: deps.enabled, commons: deps.commons, log: deps.log, notify: deps.notify, now });
+
+  return {
+    forActivities,
+    /** Cover photos for a route's cities the bundle doesn't cover, looked up in the background (MEDIA on only). */
+    ensureCityCovers: cityCovers.ensure,
+  };
 }
 
 /** A fetch that never reaches the network, for when lookups are off. */

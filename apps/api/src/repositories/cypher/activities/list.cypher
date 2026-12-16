@@ -23,7 +23,7 @@ WHERE ($activityId IS NOT NULL OR $ids IS NOT NULL OR coalesce(a.catalogue, fals
 RETURN a {.id, .title, .when, .url, .costCad, .mapsQuery, .website, .ticketUrl, .reserveUrl, .mapsUrl, .lat, .lon, .address, .placeStatus,
           .catalogue, .category, .score, .rank, .listed, .nameLocal, .phone, .openingHours, .sources,
           .enrichedAt, .enrichModel, .summary, .summaryAi, .aiLabel, .enrichTags, .durationMin, .bestTime, .indoor,
-          .priceLevel, .goodFor, .displayName, .genericName} AS activity,
+          .priceLevel, .goodFor, .displayName, .genericName, .cover} AS activity,
        c.code AS cityCode, c.name AS cityName, k.iso AS countryIso,
        votes, ups, downs, myVote, tags, commentCount, plannedIn
 ORDER BY votes DESC, a.title

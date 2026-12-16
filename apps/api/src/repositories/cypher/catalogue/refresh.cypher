@@ -27,7 +27,8 @@ SET a.title = CASE WHEN edited THEN a.title ELSE row.title END,
     a.genericName = CASE WHEN row.enriched THEN row.genericName ELSE a.genericName END,
     a.enrichModel = CASE WHEN row.enriched THEN row.enrichModel ELSE a.enrichModel END,
     a.enrichPromptVersion = CASE WHEN row.enriched THEN row.enrichPromptVersion ELSE a.enrichPromptVersion END,
-    a.enrichedAt = CASE WHEN row.enriched THEN row.enrichedAt ELSE a.enrichedAt END
+    a.enrichedAt = CASE WHEN row.enriched THEN row.enrichedAt ELSE a.enrichedAt END,
+    a.cover = coalesce(row.cover, a.cover)
 WITH a, row
 MERGE (tg:Tag {name: row.tag})
 MERGE (a)-[:TAGGED]->(tg)

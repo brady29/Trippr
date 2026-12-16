@@ -290,6 +290,7 @@ export async function buildApp({
           ? createOpenverse({ fetchImpl: mediaFetch ?? fetch, userAgent: config.GEOCODER_USER_AGENT, clientId: config.OPENVERSE_CLIENT_ID, clientSecret: config.OPENVERSE_CLIENT_SECRET })
           : null,
       log: app.log,
+      notify: (tripId) => live.publish(tripId, { kind: "trip" }, "system"),
     }),
     climate: createClimate({
       repos,

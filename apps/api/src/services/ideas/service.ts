@@ -82,6 +82,7 @@ export function sightRows(tripId: string, city: IdeaCity, sights: Sight[], now: 
       enrichModel: null,
       enrichPromptVersion: null,
       enrichedAt: s.description ? now : null,
+      cover: null,
     };
   });
 }
