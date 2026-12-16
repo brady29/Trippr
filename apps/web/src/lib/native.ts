@@ -233,3 +233,40 @@ export function onAppLink(go: (path: string) => void, env: NativeEnv = win()): (
   });
   return () => void Promise.resolve(handle).then((h: { remove?: () => void } | undefined) => h?.remove?.());
 }
+
+/** A file the Android app handed over (MainActivity's "gadaboo:shared-files" event), as base64. */
+export interface HandedFile {
+  type?: string;
+  data?: string;
+}
+
+const EXT: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/heic": "heic", "application/pdf": "pdf" };
+
+/** Files shared into the Android app, as Files: at most 3, only photos and PDFs. */
+export function handedFiles(detail: unknown): File[] {
+  if (!Array.isArray(detail)) return [];
+  const out: File[] = [];
+  for (const [i, f] of (detail as HandedFile[]).entries()) {
+    if (out.length >= 3 || !f || typeof f.data !== "string" || typeof f.type !== "string" || !EXT[f.type]) continue;
+    try {
+      const raw = atob(f.data);
+      const bytes = new Uint8Array(raw.length);
+      for (let j = 0; j < raw.length; j++) bytes[j] = raw.charCodeAt(j);
+      out.push(new File([bytes], `shared-${i + 1}.${EXT[f.type]}`, { type: f.type }));
+    } catch {
+      // Not base64: skipped.
+    }
+  }
+  return out;
+}
+
+/** Listens for files the Android app hands to the /share page. */
+export function onHandedFiles(take: (files: File[]) => void, target: Pick<Window, "addEventListener" | "removeEventListener"> | undefined = typeof window === "undefined" ? undefined : window): () => void {
+  if (!target) return () => undefined;
+  const listener = (e: Event) => {
+    const files = handedFiles((e as CustomEvent).detail);
+    if (files.length) take(files);
+  };
+  target.addEventListener("gadaboo:shared-files", listener);
+  return () => target.removeEventListener("gadaboo:shared-files", listener);
+}

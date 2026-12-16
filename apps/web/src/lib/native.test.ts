@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { currentPosition, inAppPath, isNative, nativePlatform, onAppLink, onNativeNotificationTap, plugin, registerNativePush, roundPosition, sharePath, shareLink, takePhoto, tap, type NativeEnv } from "./native";
+import { currentPosition, handedFiles, inAppPath, onHandedFiles, isNative, nativePlatform, onAppLink, onNativeNotificationTap, plugin, registerNativePush, roundPosition, sharePath, shareLink, takePhoto, tap, type NativeEnv } from "./native";
 
 /** A window as the Capacitor shell leaves it, with these plugins. */
 const app = (platform: "ios" | "android", plugins: Record<string, Record<string, unknown>>, extra: Partial<NativeEnv> = {}): NativeEnv =>
@@ -166,5 +166,32 @@ describe("links into the app", () => {
     expect(go).toHaveBeenCalledWith("/share?text=Shibuya%20Sky");
     stop();
     expect(onAppLink(go, {})).toBeTypeOf("function");
+  });
+});
+
+describe("files handed over by the Android app", () => {
+  it("turns base64 photos and PDFs into Files, and skips the rest", () => {
+    const files = handedFiles([
+      { type: "image/jpeg", data: btoa("abc") },
+      { type: "text/html", data: btoa("<b>") },
+      { type: "application/pdf", data: "%%%not base64" },
+      { type: "application/pdf", data: btoa("%PDF") },
+    ]);
+    expect(files.map((f) => [f.name, f.type, f.size])).toEqual([
+      ["shared-1.jpg", "image/jpeg", 3],
+      ["shared-4.pdf", "application/pdf", 4],
+    ]);
+    expect(handedFiles("nope")).toEqual([]);
+  });
+
+  it("listens for the app's event", () => {
+    const target = new EventTarget();
+    const take = vi.fn();
+    const stop = onHandedFiles(take, target as unknown as Window);
+    target.dispatchEvent(new CustomEvent("gadaboo:shared-files", { detail: [{ type: "image/png", data: btoa("x") }] }));
+    expect(take).toHaveBeenCalledTimes(1);
+    stop();
+    target.dispatchEvent(new CustomEvent("gadaboo:shared-files", { detail: [{ type: "image/png", data: btoa("x") }] }));
+    expect(take).toHaveBeenCalledTimes(1);
   });
 });

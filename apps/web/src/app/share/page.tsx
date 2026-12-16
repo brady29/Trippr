@@ -10,6 +10,7 @@ import { Button, ErrorNote, Select, Spinner } from "@/components/ui";
 import { api, upload } from "@/lib/api";
 import { prepareUploads } from "@/lib/image-resize";
 import { uploadProblem } from "@/lib/inbox";
+import { onHandedFiles } from "@/lib/native";
 import { useTrips } from "@/lib/queries";
 import { shareableTrips, sharedText, takeSharedFiles } from "@/lib/share";
 
@@ -31,6 +32,8 @@ function Share() {
     const count = Number(params.get("files") ?? 0);
     if (count > 0) void takeSharedFiles(count).then(setFiles).catch(() => setFiles([]));
   }, [params]);
+  // Photos and PDFs shared into the Android app arrive a moment after the page opens.
+  useEffect(() => onHandedFiles(setFiles), []);
 
   const send = useMutation({
     mutationFn: async () => {

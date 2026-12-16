@@ -1,0 +1,25 @@
+<!--
+  Add to ios/App/App/Info.plist after `npx cap add ios`. Apple rejects an app that uses the camera or location
+  without saying why, in words the member sees in the permission prompt.
+-->
+<key>NSCameraUsageDescription</key>
+<string>Gadaboo uses the camera to translate menus and signs, and to tell you what you're looking at.</string>
+<key>NSPhotoLibraryUsageDescription</key>
+<string>Choose a photo of a menu or a sign for Gadaboo to read.</string>
+<key>NSLocationWhenInUseUsageDescription</key>
+<string>Gadaboo uses your location to pin places you add and show what's near you.</string>
+<key>CFBundleURLTypes</key>
+<array>
+  <dict>
+    <key>CFBundleURLName</key>
+    <string>ca.gadaboo.app</string>
+    <key>CFBundleURLSchemes</key>
+    <array>
+      <string>ca.gadaboo.app</string>
+    </array>
+  </dict>
+</array>
+<key>UIBackgroundModes</key>
+<array>
+  <string>remote-notification</string>
+</array>
