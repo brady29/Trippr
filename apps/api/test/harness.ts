@@ -17,6 +17,7 @@ import type { QueryEmbedder } from "../src/services/search/embedder";
 import type { TelegramApi } from "../src/services/telegram/api";
 import type { PushSender } from "../src/services/notify/push";
 import type { Mailer } from "../src/services/reminders/mailer";
+import type { GuideOrderer } from "../src/services/guides/write-up";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 export const SEED_DIR = resolve(ROOT, "seed");
@@ -68,6 +69,8 @@ export async function startHarness(
     pushSender?: PushSender;
     /** A fake mailer for notices; email is on only with one (or POSTMARK_SERVER_TOKEN and REMINDERS_FROM_EMAIL). */
     mailer?: Mailer;
+    /** Orders "Write it up" drafts (a fake); without one they're listed as planned. */
+    guideOrderer?: GuideOrderer;
   } = {},
 ): Promise<Harness> {
   const graph = `gadaboo_test_${randomBytes(4).toString("hex")}`;
@@ -116,6 +119,7 @@ export async function startHarness(
     plannerModel: options.plannerModel ?? null,
     ...(options.pushSender ? { pushSender: options.pushSender } : {}),
     ...(options.mailer ? { mailer: options.mailer } : {}),
+    guideOrderer: options.guideOrderer ?? null,
   });
   return {
     app,

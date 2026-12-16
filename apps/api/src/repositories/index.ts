@@ -8,6 +8,7 @@ import { expensesRepository } from "./expenses";
 import { explorerRepository } from "./explorer";
 import { flightsRepository } from "./flights";
 import { fxRepository } from "./fx";
+import { guidesRepository } from "./guides";
 import { graphRepository } from "./graph";
 import { inboxRepository } from "./inbox";
 import { ideasRepository } from "./ideas";
@@ -56,6 +57,7 @@ export function createRepositories(db: GraphClient) {
     setup: setupRepository(db),
     telegram: telegramRepository(db),
     todos: todosRepository(db),
+    guides: guidesRepository(db),
   };
 }
 

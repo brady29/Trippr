@@ -83,3 +83,9 @@ CREATE CONSTRAINT usage_id IF NOT EXISTS FOR (n:Usage) REQUIRE n.id IS UNIQUE;
 // Files Gadaboo keeps for a trip (chat photos): the bytes are in the uploads bucket, the node says whose they are.
 CREATE CONSTRAINT upload_id IF NOT EXISTS FOR (n:Upload) REQUIRE n.id IS UNIQUE;
 CREATE INDEX upload_trip IF NOT EXISTS FOR (n:Upload) ON (n.tripId);
+
+// Guides (spec feature 10): (:User)-[:WROTE]->(:Guide)-[:FOR]->(:Trip), (:Guide)-[:MENTIONS]->(:Activity), and one
+// report per press of Report: (:User)-[:REPORTED]->(:GuideReport)-[:ON]->(:Guide).
+CREATE CONSTRAINT guide_id IF NOT EXISTS FOR (n:Guide) REQUIRE n.id IS UNIQUE;
+CREATE INDEX guide_city IF NOT EXISTS FOR (n:Guide) ON (n.cityCode);
+CREATE CONSTRAINT guide_report_id IF NOT EXISTS FOR (n:GuideReport) REQUIRE n.id IS UNIQUE;

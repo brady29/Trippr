@@ -1,3 +1,4 @@
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import cors from "@fastify/cors";
 import Fastify, { type FastifyBaseLogger, type FastifyInstance, type FastifyRequest, type InjectOptions } from "fastify";
@@ -63,6 +64,8 @@ import type { Mailer } from "./services/reminders/mailer";
 import { AiLimitError, openAiBudget, type AiBudget } from "./services/ai-budget";
 import { openFileStore, type FileStore } from "./services/uploads";
 import { fileRoutes } from "./routes/files";
+import { guideRoutes } from "./routes/guides";
+import { createGeminiOrderer, type GuideOrderer } from "./services/guides/write-up";
 
 declare module "fastify" {
   interface FastifyRequest {
@@ -157,6 +160,8 @@ export interface BuildOptions {
   pushSender?: PushSender;
   /** Overrides how notices are emailed (tests); otherwise Postmark when POSTMARK_SERVER_TOKEN and REMINDERS_FROM_EMAIL are set. */
   mailer?: Mailer | null;
+  /** Overrides the model that orders "Write it up" drafts (tests use a fake); null lists them as planned. */
+  guideOrderer?: GuideOrderer | null;
 }
 
 /** The trip setup planner the settings ask for; null means the rules planner alone. */
@@ -198,6 +203,7 @@ export async function buildApp({
   plannerModel,
   pushSender,
   mailer,
+  guideOrderer,
 }: BuildOptions): Promise<FastifyInstance> {
   preloadQueries(db.dialect);
   const app = Fastify({
@@ -421,6 +427,11 @@ export async function buildApp({
     assistantRoutes(scope, ctx, { model: assistantModel });
     const search = searchRoutes(scope, ctx, { embedder: queryEmbedder });
     recommendRoutes(scope, ctx, { search });
+    guideRoutes(scope, ctx, {
+      orderer: guideOrderer !== undefined ? guideOrderer : gemini ? createGeminiOrderer(gemini, { model: config.GUIDE_MODEL }) : null,
+      sectionsFile:
+        config.WIKIVOYAGE_SECTIONS_FILE ?? join(config.SEED_DIR ?? fileURLToPath(new URL("../../../seed", import.meta.url)), "wikivoyage-sections.json"),
+    });
   });
 
   return app;

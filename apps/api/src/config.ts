@@ -281,6 +281,22 @@ const envSchema = z.object({
    */
   IDEAS: optional(z.enum(["on", "off"])),
 
+  /**
+   * Guides (spec feature 10). Gadaboo's admins, as comma-separated user ids: they review public guides at
+   * /admin/guides and are told when one is reported. Unset: no public guide can be approved.
+   */
+  ADMIN_USER_IDS: z.preprocess(
+    (v) => (typeof v === "string" ? v.split(",").map((s) => s.trim()).filter(Boolean) : []),
+    z.array(z.string().min(1).max(128)),
+  ),
+  /** The model that puts a finished trip's ideas in order for "Write it up". It only orders; it writes no words. */
+  GUIDE_MODEL: text("gemini-4-hydrogen"),
+  /**
+   * Wikivoyage's See, Eat and Get around sections for the pipeline's cities, from `gadaboo-data wikivoyage-sections`.
+   * Defaults to <SEED_DIR>/wikivoyage-sections.json; without the file, cities show no Wikivoyage text.
+   */
+  WIKIVOYAGE_SECTIONS_FILE: optional(z.string()),
+
   /** Comma-separated origins allowed by CORS. */
   WEB_ORIGIN: z.string().default("http://localhost:3000"),
   /** Base URL of the web app, used to build invite links. */
