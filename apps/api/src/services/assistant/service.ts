@@ -16,7 +16,7 @@ import {
   type RouteView,
   type TripDetail,
 } from "@gadaboo/contracts";
-import { ModelError, tool, type Attachment, type Model, type ModelErrorReason } from "../../ai";
+import { ModelError, tool, type AnyTool, type Attachment, type Model, type ModelErrorReason } from "../../ai";
 import type { AppContext } from "../../app";
 import type { AuthUser } from "../../auth";
 import { AppError } from "../../errors";
@@ -36,6 +36,10 @@ import {
   SUGGEST_TOOL_NAME,
   suggestInput,
 } from "./proposals";
+
+/** propose_changes as an AI app sees it: the member applies each card in Gadaboo. */
+const APP_PROPOSE_DESCRIPTION = `${PROPOSE_DESCRIPTION} The cards appear in the member's Gadaboo agent thread; tell them to open the trip in Gadaboo to apply them.`;
+const APP_SUGGEST_DESCRIPTION = SUGGEST_DESCRIPTION.replace("(in trip chat itself, the cards are posted straight away)", "(they appear in the member's Gadaboo agent thread)");
 import { assistantTasteSection } from "../taste/prompt";
 import { createFlightSearcher, limitSearches } from "./flights";
 import { assistantTools, toolResult, type ToolContext } from "./tools";
@@ -512,6 +516,51 @@ export function createAssistant(
     undoneAt: (ids: string[]) => proposals.undoneAt(ids),
     /** The words for a voice message that had none. */
     nothingHeard: NOTHING_HEARD,
+
+    /**
+     * The agent's tools for an AI app the member connected (MCP): the same read tools as the agent, the trip snapshot
+     * it reads, and a way to suggest changes. Suggestions go through the agent's checks and land as cards in the
+     * member's own thread with Apply and Dismiss (editors), or as suggestions to post in trip chat (viewers). Nothing
+     * from an AI app changes the plan until the member applies it in Gadaboo.
+     */
+    async appTools(user: AuthUser, tripId: string, role: Role, client: string): Promise<{ snapshot: string; tools: AnyTool[] }> {
+      const { read, detail, current } = await this.prepare(user, tripId);
+      const seen = new Seen();
+      const snapshot = buildSnapshot(detail, current, seen);
+      const toolCtx: ToolContext = {
+        tripId,
+        read,
+        seen,
+        currentRouteId: current?.route.id ?? null,
+        routeIds: detail.routes.map((r) => r.id),
+        flights: limitSearches(flights),
+      };
+      const editor = canPropose(user, role);
+      const viewer = !editor && !user.isDemo;
+      const cards = async (input: unknown, forEditors: boolean) => {
+        const made: AssistantProposal[] = [];
+        const result = await proposals.propose(input, { ...toolCtx, question: "", made }, forEditors);
+        if (made.length) {
+          const turn: AssistantTurn = {
+            role: "assistant",
+            text: forEditors
+              ? `${client} wrote up these changes for the editors. Nothing has changed: post them in trip chat if you want them.`
+              : `${client} suggested these changes. Nothing has changed: apply the ones you want.`,
+            at: nowIso(),
+            tools: [client],
+            ...(forEditors ? { suggestions: made } : { proposals: made }),
+          };
+          await repo.save(user.id, tripId, [...(await repo.turns(user.id, tripId)), turn].slice(-STORED_TURNS));
+        }
+        return result;
+      };
+      const write: AnyTool[] = editor
+        ? [tool({ name: PROPOSE_TOOL_NAME, description: APP_PROPOSE_DESCRIPTION, input: proposeInput, exclusive: true, run: (input) => toolResult(() => cards(input, false)) })]
+        : viewer
+          ? [tool({ name: SUGGEST_TOOL_NAME, description: APP_SUGGEST_DESCRIPTION, input: suggestInput, exclusive: true, run: (input) => toolResult(() => cards(input, true)) })]
+          : [];
+      return { snapshot, tools: [...assistantTools(toolCtx), ...write] };
+    },
   };
 }
 

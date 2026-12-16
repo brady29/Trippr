@@ -420,6 +420,24 @@ adapters pass the same contract test (`test/ai-adapter-contract.test.ts`). On Cl
 search tool, reading pages is web fetch, and map grounding and voice clips aren't available (each is reported once
 and left out). To compare the providers on the agent eval, run `pnpm eval:agent` once with each setting.
 
+### AI apps (MCP)
+
+`POST /mcp` is an MCP server (Streamable HTTP, stateless, JSON responses), so a member can use their trips from
+Claude, ChatGPT or an editor. The tools are the agent's own (`src/mcp/server.ts` lists them from
+`services/assistant/tools.ts`), each with a `tripId`, plus `list_trips`, `get_trip` (the snapshot the agent reads) and
+`suggest_changes`. Every call runs as the member through the API's routes, so role checks and private fields behave as
+in the app. `suggest_changes` goes through the agent's checks and writes cards into the member's agent thread: an
+editor applies them there, and a viewer's become suggestions to post in trip chat. Nothing from an AI app changes the
+plan by itself. A suggestion counts as one agent turn in the AI budget.
+
+- **Tokens.** Account page, "AI apps": `POST /me/ai-apps` makes a 90-day token with `scope: "mcp"`, which the API
+  takes only on `/mcp`. "Disconnect every AI app" (`DELETE /me/ai-apps`) moves the user's `mcpGen` on, which ends every
+  earlier token. Guests and the demo account can't connect AI apps.
+- **Connecting.** In Claude Code: `claude mcp add --transport http gadaboo https://<api>/mcp --header "Authorization: Bearer <token>"`.
+  Other clients take the JSON the account page copies (`mcpServers.gadaboo` with `url` and `headers`).
+- **Not yet.** OAuth sign-in for MCP (so a client can connect without pasting a token) would need an authorization
+  server in front of Clerk; until then tokens are pasted.
+
 ### Tracing
 
 Set `OTEL_EXPORTER_OTLP_ENDPOINT` (OTLP over HTTP) to turn on tracing; put a backend's key in

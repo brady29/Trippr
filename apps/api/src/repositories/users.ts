@@ -34,6 +34,16 @@ export function usersRepository(db: GraphClient) {
       });
       return row ? toMe(row) : null;
     },
+    /** Which generation of AI-app (MCP) tokens is valid for this user; revoking moves it on. */
+    async mcpGeneration(id: string): Promise<number> {
+      const [row] = await db.query<{ gen: unknown }>(q("users/mcp-gen"), { id }, { readOnly: true });
+      return Number(row?.gen ?? 0);
+    },
+    /** Ends every AI-app token issued so far. */
+    async revokeMcp(id: string): Promise<number> {
+      const [row] = await db.query<{ gen: unknown }>(q("users/mcp-revoke"), { id });
+      return Number(row?.gen ?? 0);
+    },
   };
 }
 
