@@ -144,8 +144,8 @@ describe("trip assistant", () => {
     expect(request.system[1]).toContain(`${MAIN} | `);
     expect(request.system[2]).toContain("Assistant Owner");
     const names = request.functions.map((t) => t.name);
-    // The owner can edit, so it also gets propose_changes (see assistant-proposals.test.ts).
-    expect(names).toEqual(["get_route", "get_itinerary", "search_activities", "get_bookings", "find_paths", "near", "compare_routes", "semantic_search", "search_flights", "propose_changes"]);
+    // The owner can edit, so it also gets change_plan (see assistant-changes.test.ts).
+    expect(names).toEqual(["get_route", "get_itinerary", "search_activities", "get_bookings", "find_paths", "near", "compare_routes", "semantic_search", "search_flights", "change_plan"]);
     expect(request.functions.every((f) => f.parametersJsonSchema && f.description)).toBe(true);
     expect(request.webSearch).toBe(true);
   });

@@ -93,6 +93,11 @@ const envSchema = z.object({
   ASSISTANT_ENABLED: optional(z.enum(["true", "false", "1", "0"]).transform((v) => v === "true" || v === "1")),
   ASSISTANT_MODEL: text("gemini-4-neon"),
   /**
+   * Whether the agent makes editors' changes straight away (with Undo). off: every change comes back as a card to
+   * apply, for everyone. Unset means on.
+   */
+  AGENT_DIRECT_CHANGES: optional(z.enum(["on", "off"])),
+  /**
    * Chromium (or Chrome) for the Gadaboo agent's Google Flights search, such as /usr/bin/chromium. Unset: the
    * search_flights tool returns the Google Flights link without reading fares.
    */

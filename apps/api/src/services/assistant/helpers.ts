@@ -506,9 +506,10 @@ export const STORED_TURNS = 100;
 
 /** An answer's text plus what became of the changes it suggested, so the model knows on the next question. */
 export function withSuggestions(turn: AssistantTurn): string {
-  if (!turn.proposals?.length) return turn.text;
-  const list = turn.proposals.map((p) => `"${p.summary}" (${p.status})`).join("; ");
-  return `${turn.text}\n\n[Suggested changes: ${list}]`;
+  const notes: string[] = [];
+  if (turn.changes?.length) notes.push(`[Changes made: ${turn.changes.map((c) => `"${c.summary}" (${c.status})`).join("; ")}]`);
+  if (turn.proposals?.length) notes.push(`[Suggested changes: ${turn.proposals.map((p) => `"${p.summary}" (${p.status})`).join("; ")}]`);
+  return notes.length ? `${turn.text}\n\n${notes.join("\n")}` : turn.text;
 }
 
 /**

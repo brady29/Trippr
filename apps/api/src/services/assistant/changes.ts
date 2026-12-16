@@ -1,11 +1,15 @@
 import {
   ASSISTANT_MAX_PROPOSALS,
   PROPOSAL_STALE_MESSAGE,
+  type AssistantChange,
+  type AssistantChangeCard,
   type AssistantDiff,
   type AssistantProposal,
   type AssistantProposalTarget,
   type AssistantTurn,
+  type ChangeSetVia,
   type FoundPlace,
+  type Hotel,
   type Hub,
   type LibraryActivity,
   type RouteView,
@@ -16,9 +20,12 @@ import type { AuthUser } from "../../auth";
 import { AppError, badRequest, notFound } from "../../errors";
 import { newId, nowIso } from "../../ids";
 import type { AssistantRepository } from "../../repositories/assistant";
+import { changeSummary, createChangeSets, RunFailed, type Call } from "../changesets/service";
 import { findPlace, LOOKUP_BUDGET_MS, type LookupCity, type LookupInput } from "../inbox/lookup";
 import {
   advanceVersions,
+  askFirstReason,
+  CHANGE_TOOL_NAME,
   checkProposal,
   describePlace,
   findProposal,
@@ -26,7 +33,9 @@ import {
   hubKind,
   markStale,
   openRouteIds,
+  parseChangeInput,
   parseProposeInput,
+  pastTense,
   updateProposal,
   type CheckedProposal,
   type Dropped,
@@ -34,35 +43,59 @@ import {
   type ProposalInput,
 } from "./proposals";
 import { diffFor, type DiffFacts } from "./diff";
+import { trimRoute, type Seen } from "./helpers";
 import { ToolError, type CallAs } from "./tools";
 
-/** What propose_changes needs while one question is answered. */
+/** What propose_changes and change_plan need while one question is answered. */
 export interface ProposeContext {
   tripId: string;
   call: CallAs;
   currentRouteId: string | null;
   routeIds: string[];
-  /** The member's question, for the place lookup's context. */
+  /** The member's question, for the place lookup's context and for "the member named that route". */
   question: string;
   /** Suggestions made so far in this answer; new ones are added here. */
   made: AssistantProposal[];
 }
 
+/** change_plan also needs who is asking, and keeps what it changed. */
+export interface ChangeContext extends ProposeContext {
+  user: AuthUser;
+  /** The member's name, for "Changed by Gadaboo for Sam". */
+  actorName: string;
+  seen: Seen;
+  via: ChangeSetVia;
+  /** False when every change must come back as a card ("Ask me first", or direct changes switched off). */
+  direct: boolean;
+  /** The route versions the agent was shown (the current route at the start of the question), by route id. */
+  versions: Map<string, number>;
+  /** Changes made straight away in this answer; new ones are added here. */
+  changed: AssistantChangeCard[];
+}
+
 const enc = encodeURIComponent;
-const norm = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
 /** Station kinds that suit each travel mode, best first. */
 const STATION_KIND: Record<string, string[]> = { hsr: ["hsr", "rail"], train: ["rail", "hsr"], maglev: ["maglev"], boat: ["ferry"], road: [] };
 
+/** What the tool says when the route moved on while the agent was working out the change. */
+const PLAN_CHANGED = "Someone changed the plan while you were working on this.";
+
+/** Kinds whose check reads the city's ideas (titles, cities, must-do tags). */
+const NEEDS_LIBRARY = new Set<AssistantChange["kind"]>(["add_activity", "plan_activity", "schedule_activity", "unplan_activity"]);
+
 /**
- * Suggested changes, the part that talks to the API: checking suggestions as
- * the editor sees the trip (and finding the place behind new ideas), then
- * Apply and Dismiss. Apply sends the normal API requests in-process as the
+ * Changes to the plan, the part that talks to the API: checking changes as
+ * the editor sees the trip (and finding the place behind new ideas), making
+ * them straight away through change sets (change_plan), and suggestions with
+ * Apply and Dismiss (propose_changes, and change_plan when it must ask
+ * first). Every write is the normal API request, made in-process as the
  * editor, so role checks, validation, version locking and live updates
  * behave exactly as if they had made the change by hand.
  */
 export function createProposals(ctx: AppContext, repo: AssistantRepository) {
   const { repos } = ctx;
+  const changeSets = createChangeSets(ctx);
 
   async function hubsFor(items: ProposalInput[]): Promise<Map<string, Hub>> {
     const hubs = new Map<string, Hub>();
@@ -131,26 +164,25 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
     return out;
   }
 
-  /**
-   * The propose_changes tool. Writes nothing: checks each suggestion against
-   * the route and library as the editor sees them, drops the ones that don't
-   * fit (with the reason, for the model), and records the rest as open
-   * proposals on this answer. Returns what the model reads.
-   */
-  async function propose(input: unknown, pc: ProposeContext): Promise<unknown> {
-    const parsed = parseProposeInput(input, ASSISTANT_MAX_PROPOSALS - pc.made.length);
-    if ("error" in parsed) throw new ToolError(parsed.error);
-    const routeId = parsed.routeId ?? pc.currentRouteId;
-    if (!routeId) throw new ToolError("This trip has no routes yet.");
-    if (!pc.routeIds.includes(routeId)) throw new ToolError(`No route ${routeId} in this trip. Route ids: ${pc.routeIds.join(", ")}.`);
-    const items = parsed.items.map((i) => i.proposal);
-    const needsLibrary = items.some((p) => p.kind === "add_activity" || p.kind === "plan_activity");
-    const [view, activities] = await Promise.all([
+  interface Checked {
+    view: RouteView;
+    facts: ProposalFacts;
+    accepted: { n: number; checked: CheckedProposal }[];
+    dropped: Dropped[];
+  }
+
+  /** Checks each change against the route and library as the editor sees them now. */
+  async function checkAll(routeId: string, items: { n: number; proposal: ProposalInput }[], dropped: Dropped[], pc: ProposeContext): Promise<Checked> {
+    const inputs = items.map((i) => i.proposal);
+    const needsLibrary = inputs.some((p) => NEEDS_LIBRARY.has(p.kind));
+    const needsHotels = inputs.some((p) => p.kind === "choose_stay");
+    const [view, activities, hotels] = await Promise.all([
       pc.call<RouteView>(`/routes/${enc(routeId)}`),
       needsLibrary ? pc.call<LibraryActivity[]>(`/trips/${enc(pc.tripId)}/activities`) : Promise.resolve([] as LibraryActivity[]),
+      needsHotels ? pc.call<Hotel[]>(`/trips/${enc(pc.tripId)}/hotels`) : Promise.resolve([] as Hotel[]),
     ]);
     const codes = new Set<string>();
-    for (const p of items) {
+    for (const p of inputs) {
       if (p.kind === "add_activity" || p.kind === "add_stop") codes.add(p.cityCode.toUpperCase());
       if (p.kind === "add_leg") for (const side of [p.from, p.to]) if (side.cityCode) codes.add(side.cityCode.toUpperCase());
     }
@@ -161,18 +193,41 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
         if (city) cities.set(c, { code: city.code, name: city.name });
       }),
     );
-    const facts: ProposalFacts = { view, activities, cities, hubs: await hubsFor(items) };
-
-    const dropped: Dropped[] = [...parsed.dropped];
+    const facts: ProposalFacts = {
+      view,
+      activities,
+      cities,
+      hubs: await hubsFor(inputs),
+      hotels: new Map(hotels.map((h) => [h.id, { id: h.id, name: h.name, cityCode: h.cityCode, cityName: h.cityName }])),
+    };
+    const out: Dropped[] = [...dropped];
     const accepted: { n: number; checked: CheckedProposal }[] = [];
-    for (const { n, proposal } of parsed.items) {
+    for (const { n, proposal } of items) {
       const checked = checkProposal(proposal, facts);
-      if ("reason" in checked) dropped.push({ n, kind: proposal.kind, reason: checked.reason });
+      if ("reason" in checked) out.push({ n, kind: proposal.kind, reason: checked.reason });
       else accepted.push({ n, checked });
     }
-    const places = await lookUp(accepted, view, pc.question);
+    out.sort((a, b) => a.n - b.n);
+    return { view, facts, accepted, dropped: out };
+  }
 
-    const made = accepted.map(({ checked }): AssistantProposal => {
+  function pickRoute(wanted: string | undefined, pc: ProposeContext): string {
+    const routeId = wanted ?? pc.currentRouteId;
+    if (!routeId) throw new ToolError("This trip has no routes yet.");
+    if (!pc.routeIds.includes(routeId)) throw new ToolError(`No route ${routeId} in this trip. Route ids: ${pc.routeIds.join(", ")}.`);
+    return routeId;
+  }
+
+  /** Records checked changes as open cards on this answer, as many as there is room for; returns the cards and what didn't fit. */
+  async function makeCards(found: Checked, pc: ProposeContext, ask: string | null): Promise<{ made: AssistantProposal[]; dropped: Dropped[] }> {
+    const room = Math.max(ASSISTANT_MAX_PROPOSALS - pc.made.length, 0);
+    const fits = found.accepted.slice(0, room);
+    const dropped = [
+      ...found.dropped,
+      ...found.accepted.slice(room).map(({ n, checked }) => ({ n, kind: checked.kind, reason: `That's the limit of ${ASSISTANT_MAX_PROPOSALS} suggestions per answer.` })),
+    ].sort((a, b) => a.n - b.n);
+    const places = await lookUp(fits, found.view, pc.question);
+    const made = fits.map(({ checked }): AssistantProposal => {
       const place = places.get(checked);
       const change = checked.change.kind === "add_activity" && place ? { ...checked.change, place } : checked.change;
       return {
@@ -182,14 +237,29 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
         version: checked.version,
         summary: checked.summary,
         detail: describePlace(place),
-        diff: diffFor(change, facts),
+        diff: diffFor(change, found.facts),
         status: "open",
         note: null,
         change,
+        ...(ask ? { ask } : {}),
       };
     });
     pc.made.push(...made);
-    dropped.sort((a, b) => a.n - b.n);
+    return { made, dropped };
+  }
+
+  /**
+   * The propose_changes tool. Writes nothing: checks each suggestion against
+   * the route and library as the editor sees them, drops the ones that don't
+   * fit (with the reason, for the model), and records the rest as open
+   * proposals on this answer. Returns what the model reads.
+   */
+  async function propose(input: unknown, pc: ProposeContext): Promise<unknown> {
+    const parsed = parseProposeInput(input, ASSISTANT_MAX_PROPOSALS - pc.made.length);
+    if ("error" in parsed) throw new ToolError(parsed.error);
+    const routeId = pickRoute(parsed.routeId, pc);
+    const found = await checkAll(routeId, parsed.items, parsed.dropped, pc);
+    const { made, dropped } = await makeCards(found, pc, null);
     return {
       suggested: made.map((p) => ({ id: p.id, summary: p.summary, detail: p.detail })),
       dropped,
@@ -199,25 +269,121 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
     };
   }
 
-  // --- apply and dismiss --------------------------------------------------------
+  /** The member's name on this trip, for "Changed by Gadaboo for Sam". */
+  async function nameOf(user: AuthUser, tripId: string): Promise<string> {
+    return (await repos.trips.members(tripId)).find((m) => m.id === user.id)?.name ?? user.name ?? "a member";
+  }
 
-  /** A request against this API as `user`, returning the status and body instead of throwing. */
-  async function asUser(user: AuthUser) {
-    const token = await ctx.auth.issue({ id: user.id, name: user.name ?? null }, "5m");
-    return async <T = unknown>(method: "GET" | "POST" | "PUT" | "PATCH", url: string, payload?: object): Promise<T> => {
-      const res = await ctx.inject({ method, url, ...(payload ? { payload } : {}), headers: { authorization: `Bearer ${token}` } });
-      let body: { error?: { code?: string; message?: string } } | undefined;
-      try {
-        body = res.json() as typeof body;
-      } catch {
-        body = undefined;
-      }
-      if (res.statusCode >= 400) {
-        const code = res.statusCode === 409 ? "version_conflict" : res.statusCode === 403 ? "forbidden" : res.statusCode === 404 ? "not_found" : "bad_request";
-        throw new AppError(res.statusCode, code, body?.error?.message ?? `Request failed (${res.statusCode})`);
-      }
-      return body as T;
+  /**
+   * The change_plan tool. Checks the changes like propose_changes, then
+   * either makes them straight away as one change set (with an Undo), or,
+   * when a change must be approved first, returns cards instead. The result
+   * says which happened, so the model never claims a change that wasn't made.
+   */
+  async function changePlan(input: unknown, pc: ChangeContext): Promise<unknown> {
+    const parsed = parseChangeInput(input);
+    if ("error" in parsed) throw new ToolError(parsed.error);
+    const routeId = pickRoute(parsed.routeId, pc);
+    let found = await checkAll(routeId, parsed.items, parsed.dropped, pc);
+    const shown = pc.versions.get(routeId);
+    let moved = shown != null && shown !== found.view.route.version;
+    const changedNote = () => (moved ? { planChanged: `${PLAN_CHANGED} The changes were checked again against the plan as it is now.` } : {});
+
+    const asCards = async (ask: string) => {
+      const { made, dropped } = await makeCards(found, pc, ask);
+      return {
+        applied: false,
+        ...changedNote(),
+        asked: ask,
+        suggested: made.map((p) => ({ id: p.id, summary: p.summary, detail: p.detail })),
+        dropped,
+        note: made.length
+          ? `Nothing has changed. ${ask} So each change is a card the member applies or dismisses. Ask them in one short question whether to go ahead; don't say it's done.`
+          : "Nothing was changed.",
+      };
     };
+
+    for (let attempt = 0; ; attempt++) {
+      if (!found.accepted.length) return { applied: false, ...changedNote(), dropped: found.dropped, note: "Nothing was changed. Fix the changes or explain why they can't be made." };
+      // Ids that no longer fit the plan after someone else's edit: ask rather than guess.
+      if (moved && found.dropped.length > parsed.dropped.length) return asCards(PLAN_CHANGED);
+      const checked = found.accepted.map((a) => a.checked);
+      const ask = pc.direct
+        ? askFirstReason(checked, found.facts, { currentRouteId: pc.currentRouteId, question: pc.question })
+        : "The member asked to approve every change first.";
+      if (ask) return asCards(ask);
+
+      const places = await lookUp(found.accepted, found.view, pc.question);
+      const changes = checked.map((c) => (c.change.kind === "add_activity" && places.get(c) ? { ...c.change, place: places.get(c)! } : c.change));
+      const call = await changeSets.asUser(pc.user);
+      try {
+        const run = await changeSets.execute(call, { by: pc.user.id, tripId: pc.tripId, routeId, expectVersion: found.view.route.version, steps: changes.map((change) => ({ change })) });
+        const lines = checked.map((c) => pastTense(c.summary));
+        const summary = changeSummary(lines, run.before, run.after);
+        const changeSetId = await changeSets.record(pc.user, { tripId: pc.tripId, routeId, via: pc.via, lines, summary, run, actorName: pc.actorName });
+        const diffs = changes.map((change) => diffFor(change, found.facts)).filter((d): d is AssistantDiff => d !== null);
+        const note = run.notes.join(" ") || null;
+        pc.changed.push({ changeSetId, routeId, summary, lines, diffs, status: "applied", via: pc.via, note });
+        if (run.after) pc.versions.set(routeId, run.after.route.version);
+        return {
+          applied: true,
+          ...changedNote(),
+          changeSetId,
+          summary,
+          changes: lines,
+          ...(note ? { notes: note } : {}),
+          dropped: found.dropped,
+          route: run.after ? trimRoute(run.after, pc.seen) : null,
+          note: "Done: the plan is changed, and the member sees it with an Undo button. Say what you changed in one line, then answer from this route (the plan as it is now: dates, checks and cost).",
+        };
+      } catch (e) {
+        if (!(e instanceof RunFailed)) throw e;
+        // The plan moved between the check and the write: check again once against the plan as it is now.
+        if (e.reason.status === 409 && e.ranBefore === 0 && attempt === 0) {
+          found = await checkAll(routeId, parsed.items, parsed.dropped, pc);
+          moved = true;
+          continue;
+        }
+        if (e.reason.status === 409) return asCards(PLAN_CHANGED);
+        if (e.reason.status >= 500) throw e.reason;
+        return {
+          applied: false,
+          error: `${e.reason.message} ${e.rolledBack ? "Nothing was changed." : "Part of it may have changed; look at the route before saying anything."}`,
+          dropped: found.dropped,
+        };
+      }
+    }
+  }
+
+  type Outcome = { note: string | null; target: AssistantProposalTarget; view?: RouteView; changeSetId: string };
+
+  /** Makes one suggestion's change as the member, recorded as a change set (so History can undo it). */
+  async function run(call: Call, user: AuthUser, tripId: string, p: AssistantProposal): Promise<Outcome> {
+    let result;
+    try {
+      result = await changeSets.execute(call, { by: user.id, tripId, routeId: p.routeId, expectVersion: p.version, steps: [{ change: p.change }] });
+    } catch (e) {
+      if (e instanceof RunFailed) throw e.reason;
+      throw e;
+    }
+    const lines = [pastTense(p.summary)];
+    const changeSetId = await changeSets.record(user, {
+      tripId,
+      routeId: p.routeId,
+      via: "agent",
+      lines,
+      summary: changeSummary(lines, result.before, result.after),
+      run: result,
+      actorName: await nameOf(user, tripId),
+    });
+    const kind = p.change.kind;
+    const target: AssistantProposalTarget =
+      kind === "add_activity"
+        ? { kind: "map", focus: result.createdActivityIds.map((id) => `act:${id}`) }
+        : kind === "plan_activity" || kind === "schedule_activity" || kind === "unplan_activity"
+          ? { kind: "itinerary", routeId: p.routeId! }
+          : { kind: "route", routeId: p.routeId! };
+    return { note: result.notes.join(" ") || null, target, view: kind === "add_activity" ? undefined : (result.after ?? undefined), changeSetId };
   }
 
   /** Saves a change to the member's thread, on top of whatever is stored now. */
@@ -227,91 +393,6 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
     return next;
   }
 
-  type Outcome = { note: string | null; target: AssistantProposalTarget; view?: RouteView };
-
-  async function run(call: Awaited<ReturnType<typeof asUser>>, user: AuthUser, tripId: string, p: AssistantProposal): Promise<Outcome> {
-    const change = p.change;
-    const routeId = p.routeId!;
-    const version = p.version!;
-    switch (change.kind) {
-      case "add_activity": {
-        const existing = await call<LibraryActivity[]>("GET", `/cities/${enc(change.cityCode)}/activities?tripId=${enc(tripId)}`);
-        const dup = existing.find((a) => norm(a.title) === norm(change.title));
-        if (dup) throw badRequest(`"${dup.title}" is already one of ${dup.cityName}'s ideas.`);
-        const place = change.place ?? null;
-        const created = await call<LibraryActivity>("POST", "/activities", {
-          tripId,
-          cityCode: change.cityCode,
-          title: change.title,
-          tags: change.tags,
-          url: change.url,
-          // What the place lookup found; absent when it didn't run.
-          ...(place?.website ? { website: place.website } : {}),
-          ...(place?.ticketUrl ? { ticketUrl: place.ticketUrl } : {}),
-          ...(place?.reserveUrl ? { reserveUrl: place.reserveUrl } : {}),
-          ...(place?.eventDate ? { when: { on: place.eventDate } } : {}),
-        });
-        if (change.note) await call("POST", `/activities/${enc(created.id)}/comments`, { text: change.note.slice(0, 280) });
-        let note = `Added to ${created.cityName}'s ideas.`;
-        // The pin follows the inbox's rules: the geocoder's point, "placed" only when the lookup was confident.
-        if (place && (place.placeStatus || place.mapsUrl)) {
-          await ctx.places.pinFound(
-            { id: created.id, placeStatus: created.placeStatus },
-            {
-              point: place.lat != null && place.lon != null ? { lat: place.lat, lon: place.lon } : null,
-              address: place.address ?? null,
-              status: place.placeStatus ?? null,
-              mapsUrl: place.mapsUrl ?? null,
-            },
-          );
-          ctx.notify(tripId, { kind: "activities" }, user.id);
-          if (place.placeStatus === "check") note += " Check the pin on the map.";
-          if (place.placeStatus === "not_found") note += " Couldn't find it on the map.";
-        }
-        return { note, target: { kind: "map", focus: [`act:${created.id}`] } };
-      }
-      case "plan_activity": {
-        // Planning needs no version in the API; apply() checked it just before.
-        const view = await call<RouteView>("PUT", `/stops/${enc(change.stopId)}/plans/${enc(change.activityId)}`, {
-          ...(change.day !== undefined ? { day: change.day } : {}),
-          ...(change.startTime !== undefined ? { startTime: change.startTime } : {}),
-          ...(change.durationMin !== undefined ? { durationMin: change.durationMin } : {}),
-        });
-        return { note: null, target: { kind: "itinerary", routeId }, view };
-      }
-      case "set_nights": {
-        const view = await call<RouteView>("PATCH", `/stops/${enc(change.stopId)}`, { nights: change.nights, version });
-        return { note: null, target: { kind: "route", routeId }, view };
-      }
-      case "add_stop": {
-        const current = await call<RouteView>("GET", `/routes/${enc(routeId)}`);
-        const after = change.afterStopId ? current.stops.findIndex((s) => s.id === change.afterStopId) : -1;
-        if (change.afterStopId && after < 0) throw new AppError(409, "version_conflict", PROPOSAL_STALE_MESSAGE);
-        const view = await call<RouteView>("POST", `/routes/${enc(routeId)}/stops`, {
-          cityCode: change.cityCode,
-          nights: change.nights,
-          ...(change.afterStopId ? { position: after + 1 } : {}),
-          version,
-        });
-        return { note: null, target: { kind: "route", routeId }, view };
-      }
-      case "add_leg": {
-        const view = await call<RouteView>("POST", `/stops/${enc(change.stopId)}/legs`, {
-          mode: change.mode,
-          from: change.from,
-          to: change.to,
-          operator: change.operator,
-          number: change.number,
-          departAt: change.departAt,
-          arriveAt: change.arriveAt,
-          status: "idea",
-          version,
-        });
-        return { note: null, target: { kind: "route", routeId }, view };
-      }
-    }
-  }
-
   /**
    * Before/after views for suggestions still open, worked out again from the
    * plan as it is now (after another suggestion was applied), so each card
@@ -319,7 +400,7 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
    * null when only new ideas are shown again.
    */
   async function rediff(
-    call: Awaited<ReturnType<typeof asUser>>,
+    call: Call,
     tripId: string,
     view: RouteView | null,
     proposals: AssistantProposal[],
@@ -327,19 +408,21 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
     const out = new Map<string, AssistantDiff | null>();
     if (!proposals.length) return out;
     const changes = proposals.map((p) => p.change);
-    const needsLibrary = changes.some((c) => c.kind === "plan_activity" || c.kind === "add_activity");
+    const needsLibrary = changes.some((c) => NEEDS_LIBRARY.has(c.kind));
     const cityCodes = [...new Set(changes.flatMap((c) => (c.kind === "add_stop" || c.kind === "add_activity" ? [c.cityCode] : [])))];
     const hubIds = [...new Set(changes.flatMap((c) => (c.kind === "add_leg" ? [c.from.id, c.to.id] : [])))];
-    const [activities, cities, hubs] = await Promise.all([
+    const [activities, cities, hubs, hotels] = await Promise.all([
       needsLibrary ? call<LibraryActivity[]>("GET", `/trips/${enc(tripId)}/activities`) : Promise.resolve([] as LibraryActivity[]),
       Promise.all(cityCodes.map(async (code) => [code, await repos.cities.get(code)] as const)),
       hubIds.length ? repos.explorer.getHubs(hubIds) : Promise.resolve(new Map<string, Hub>()),
+      changes.some((c) => c.kind === "choose_stay") ? call<Hotel[]>("GET", `/trips/${enc(tripId)}/hotels`) : Promise.resolve([] as Hotel[]),
     ]);
     const facts: DiffFacts = {
       view,
       activities,
       cities: new Map(cities.flatMap(([code, city]) => (city ? [[code, { code: city.code, name: city.name }] as const] : []))),
       hubs,
+      hotels: new Map(hotels.map((h) => [h.id, { id: h.id, name: h.name }])),
     };
     for (const p of proposals) out.set(p.id, diffFor(p.change, facts));
     return out;
@@ -347,6 +430,10 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
 
   return {
     propose,
+    changePlan,
+    nameOf,
+    /** When each change set was undone (null: not undone). */
+    undoneAt: (ids: string[]) => changeSets.undoneAt(ids),
 
     /**
      * Applies one of the member's open suggestions as them. A version conflict
@@ -362,7 +449,7 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
       let result: AssistantProposal;
       let outcome: Outcome | null = null;
       try {
-        const call = await asUser(user);
+        const call = await changeSets.asUser(user);
         if (proposal.routeId) {
           // The route it was made against must still be at that version.
           const view = await call<RouteView>("GET", `/routes/${enc(proposal.routeId)}`).catch((e: unknown) => {
@@ -372,7 +459,7 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
           if (view.route.version !== proposal.version) throw new AppError(409, "version_conflict", PROPOSAL_STALE_MESSAGE);
         }
         outcome = await run(call, user, tripId, proposal);
-        result = { ...proposal, status: "applied", note: outcome.note, target: outcome.target, appliedAt: nowIso() };
+        result = { ...proposal, status: "applied", note: outcome.note, target: outcome.target, appliedAt: nowIso(), changeSetId: outcome.changeSetId };
       } catch (e) {
         if (!(e instanceof AppError) || e.status >= 500 || e.status === 401 || e.status === 403) throw e;
         result =
@@ -394,7 +481,7 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
           .flatMap((t) => t.proposals ?? [])
           .filter((p) => p.id !== proposalId && p.status === "open" && (onSameRoute(p) || sameCityIdea(p)));
         try {
-          diffs = await rediff(await asUser(user), tripId, outcome.view ?? null, siblings);
+          diffs = await rediff(await changeSets.asUser(user), tripId, outcome.view ?? null, siblings);
         } catch (err) {
           // The change is applied either way; the other cards keep their earlier view.
           ctx.log.warn({ err }, "assistant before/after refresh failed");

@@ -92,7 +92,8 @@ describe("assistant suggested changes", () => {
       assistantModel: model,
       placeLookup: fakeLookup,
       geocoder: fakeGeocoder,
-      env: { INBOX_LOOKUP: "on", ASSISTANT_DAILY_LIMIT: "100" },
+      // Suggestions with Apply and Dismiss: what every editor gets with direct changes off (see assistant-changes.test.ts).
+      env: { INBOX_LOOKUP: "on", ASSISTANT_DAILY_LIMIT: "100", AGENT_DIRECT_CHANGES: "off" },
     });
     owner = await signIn(h.app, "Proposals Owner");
     editor = await signIn(h.app, "Proposals Editor");
