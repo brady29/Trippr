@@ -1,6 +1,7 @@
 import type { GraphClient } from "../db/graph";
 import { activitiesRepository } from "./activities";
 import { calendarRepository } from "./calendar";
+import { cameraRepository } from "./camera";
 import { changeSetsRepository } from "./changesets";
 import { chatRepository } from "./chat";
 import { catalogueRepository } from "./catalogue";
@@ -55,6 +56,7 @@ export function createRepositories(db: GraphClient) {
     notify: notifyRepository(db),
     ideas: ideasRepository(db),
     calendar: calendarRepository(db),
+    camera: cameraRepository(db),
     flights: flightsRepository(db),
     fx: fxRepository(db),
     catalogue: catalogueRepository(db),

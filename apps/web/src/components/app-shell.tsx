@@ -6,7 +6,7 @@ import { useConfirm } from "./confirm";
 import type { RouteSummary } from "@gadaboo/contracts";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode, type SVGProps } from "react";
 import { navActive } from "@/lib/hubs";
 import { useAuth } from "@/lib/auth";
@@ -17,7 +17,9 @@ import { useTrip, useTrips } from "@/lib/queries";
 import { routeHref, tripContext, tripTile } from "@/lib/routes";
 import { applyTheme, readTheme, type ThemeChoice } from "@/lib/theme";
 import { BrandMark } from "./brand";
-import { BellIcon, CardsIcon, ChatIcon, CheckIcon, CompassIcon, DatabaseIcon, DownIcon, HomeIcon, InfoIcon, LogOutIcon, MonitorIcon, MoonIcon, PanelIcon, SuitcaseIcon, SunIcon, TicketIcon } from "./icons";
+import { cameraHref, tripIsOn } from "@/lib/camera";
+import { onAppLink, onNativeNotificationTap } from "@/lib/native";
+import { BellIcon, CameraIcon, CardsIcon, ChatIcon, CheckIcon, CompassIcon, DatabaseIcon, DownIcon, HomeIcon, InfoIcon, LogOutIcon, MonitorIcon, MoonIcon, PanelIcon, SuitcaseIcon, SunIcon, TicketIcon } from "./icons";
 
 // The Gadaboo agent panel (and its streaming code) loads only when someone opens it.
 const AssistantPanel = dynamic(() => import("./assistant-panel"), { ssr: false });
@@ -375,6 +377,10 @@ function TripLinks({ tripId, routeId, path, open }: { tripId: string; routeId?: 
     items: [page("library", "Activities"), page("inbox", "Inbox"), page("compare", "Compare routes"), page("paths", "Find a path"), page("graph", "Graph")],
   };
   const sections = [overview, bookings, explore];
+  // The camera (feature 8) sits in the menu while the trip is on: from its start to the current route's return.
+  const d = new Date();
+  const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const onTrip = tripIsOn(trip.data?.trip.startDate, route?.returnDate, today);
   const { shown, toggle } = useSections(sections.find((s) => s.items.some((i) => i.active))?.id);
   const group = (s: NavSection) => <NavGroup section={s} open={open} shown={Boolean(shown[s.id])} onToggle={() => toggle(s.id)} />;
   return (
@@ -382,6 +388,7 @@ function TripLinks({ tripId, routeId, path, open }: { tripId: string; routeId?: 
       {group(overview)}
       <NavItem {...page("swipe", "Gadaboo Taste")} icon={CardsIcon} open={open} />
       <ChatLink tripId={tripId} active={at("chat")} open={open} />
+      {onTrip ? <NavItem href={cameraHref(tripId)} label="Camera" active={path === "/camera"} icon={CameraIcon} open={open} /> : null}
       {group(bookings)}
       {group(explore)}
     </nav>
@@ -698,6 +705,13 @@ function PublicBar() {
 export function AppShell({ children }: { children: ReactNode }) {
   const { status } = useAuth();
   const path = usePathname();
+  const router = useRouter();
+  // In the native app (feature 8): a tapped notification, or something shared into the app, opens its page here.
+  useEffect(() => {
+    const go = (to: string) => router.push(to);
+    const stops = [onAppLink(go), onNativeNotificationTap(go)];
+    return () => stops.forEach((stop) => stop());
+  }, [router]);
   const fold = useFold();
   const { phone, set } = fold;
 

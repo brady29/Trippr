@@ -1,0 +1,14 @@
+node_modules/
+# Build output inside the platform folders, once they are added (cap add android / ios).
+android/app/build/
+android/.gradle/
+android/build/
+ios/App/Pods/
+ios/App/build/
+ios/DerivedData/
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+fastlane/report.xml
+fastlane/README.md

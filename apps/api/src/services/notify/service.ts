@@ -1,9 +1,10 @@
 import { randomBytes } from "node:crypto";
-import { NOTICE_CHANNELS, notificationSettings, type NoticeChannel, type NoticeKind, type NotificationSettings } from "@gadaboo/contracts";
+import { NOTICE_CHANNELS, notificationSettings, type NoticeChannel, type NoticeKind, type NotificationSettings, type PushPayload } from "@gadaboo/contracts";
 import type { Config } from "../../config";
 import type { NotifyRepository } from "../../repositories/notify";
 import { createPostmarkMailer, type Mailer } from "../reminders/mailer";
 import { createTelegramApi, type TelegramApi } from "../telegram/api";
+import { nativePushFromConfig, nativeTarget, type NativePushSender } from "./native";
 import { createWebPushSender, type PushSender, type PushTarget } from "./push";
 import { noticeEmail, noticeSentId, noticeTelegram, pushPayload, telegramChunks } from "./text";
 
@@ -72,6 +73,8 @@ export interface NotifierDeps {
   store: NotifyStore;
   /** Null when web push isn't set up (no VAPID keys). */
   push: { sender: PushSender; publicKey: string } | null;
+  /** Push to the native app's device tokens (feature 8); left out, or the no-op sender, means none is sent. */
+  native?: NativePushSender | null;
   /** Null when the bot isn't set up. */
   telegram: TelegramApi | null;
   /** Null when outgoing email isn't set up. */
@@ -104,13 +107,24 @@ const total = (c: Counts) => NOTICE_CHANNELS.reduce((n, ch) => n + c[ch], 0);
 export function createNotifier(deps: NotifierDeps): Notifier {
   const { store } = deps;
   const today = deps.today ?? (() => new Date().toISOString().slice(0, 10));
-  const available: Record<NoticeChannel, boolean> = { push: Boolean(deps.push), telegram: Boolean(deps.telegram), email: Boolean(deps.mailer) };
+  const native = deps.native?.enabled ? deps.native : null;
+  const available: Record<NoticeChannel, boolean> = { push: Boolean(deps.push || native), telegram: Boolean(deps.telegram), email: Boolean(deps.mailer) };
+
+  /** The devices a notice can reach: browsers when web push is on, native tokens of the kinds the native sender reaches. */
+  const reachable = (targets: (PushTarget & { kind?: string })[]) =>
+    targets.filter((t) => {
+      const app = nativeTarget(t.endpoint);
+      return app ? Boolean(native?.kinds.includes(app.kind)) : Boolean(deps.push);
+    });
 
   async function pushTo(targets: PushTarget[], payload: string, result: SendResult, userId: string) {
     await Promise.all(
       targets.map(async (target) => {
         try {
-          const outcome = await deps.push!.sender.send(target, payload, { ttlSeconds: PUSH_TTL_SECONDS });
+          const app = nativeTarget(target.endpoint);
+          const outcome = app
+            ? await native!.send(app, JSON.parse(payload) as PushPayload, { ttlSeconds: PUSH_TTL_SECONDS })
+            : await deps.push!.sender.send(target, payload, { ttlSeconds: PUSH_TTL_SECONDS });
           if (outcome === "sent") result.sent.push++;
           else {
             result.expired++;
@@ -134,7 +148,8 @@ export function createNotifier(deps: NotifierDeps): Notifier {
       if (!row) return result;
       const skip = new Set(options.skip ?? []);
       const wanted = new Set(readSettings(row.json)[notice.kind].filter((c) => available[c] && !skip.has(c)));
-      const [targets, chats] = await Promise.all([wanted.has("push") ? store.pushList(userId) : [], wanted.has("telegram") ? store.telegramChats(userId) : []]);
+      const [devices, chats] = await Promise.all([wanted.has("push") ? store.pushList(userId) : [], wanted.has("telegram") ? store.telegramChats(userId) : []]);
+      const targets = reachable(devices);
       const email = wanted.has("email") ? row.email : null;
       if (!targets.length && !chats.length && !email) return result;
 
@@ -182,8 +197,8 @@ export function createNotifier(deps: NotifierDeps): Notifier {
 
     async test(userId) {
       const result: SendResult = { status: "off", sent: zero(), failed: zero(), expired: 0 };
-      if (!deps.push) return result;
-      const targets = await store.pushList(userId);
+      if (!available.push) return result;
+      const targets = reachable(await store.pushList(userId));
       if (!targets.length) return result;
       const payload = pushPayload({ kind: "test", tripId: null, title: "Gadaboo", body: "Notifications are working.", url: "/me", dedupeKey: "test" });
       await pushTo(targets, payload, result, userId);
@@ -202,13 +217,22 @@ export function createNotifier(deps: NotifierDeps): Notifier {
 export function notifierFromConfig(
   config: Config,
   store: NotifyStore,
-  overrides: { pushSender?: PushSender; telegram?: TelegramApi | null; mailer?: Mailer | null; log?: Log; today?: () => string } = {},
+  overrides: {
+    pushSender?: PushSender;
+    /** Push to the native app; otherwise as FCM_SERVICE_ACCOUNT says (the no-op sender until FCM sending is wired). */
+    nativeSender?: NativePushSender;
+    telegram?: TelegramApi | null;
+    mailer?: Mailer | null;
+    log?: Log;
+    today?: () => string;
+  } = {},
 ): Notifier {
   const keys = config.VAPID_PUBLIC_KEY && config.VAPID_PRIVATE_KEY ? { publicKey: config.VAPID_PUBLIC_KEY, privateKey: config.VAPID_PRIVATE_KEY } : null;
   const subject = config.VAPID_SUBJECT ?? (config.PUBLIC_WEB_URL.startsWith("https://") ? config.PUBLIC_WEB_URL : "https://gadaboo.ca");
   return createNotifier({
     store,
     push: keys ? { sender: overrides.pushSender ?? createWebPushSender({ ...keys, subject }), publicKey: keys.publicKey } : null,
+    native: overrides.nativeSender ?? nativePushFromConfig(config, overrides.log && "info" in overrides.log ? (overrides.log as Log & { info(obj: unknown, msg?: string): void }) : undefined),
     telegram:
       overrides.telegram !== undefined ? overrides.telegram : config.TELEGRAM_BOT_TOKEN ? createTelegramApi(config.TELEGRAM_BOT_TOKEN, config.TELEGRAM_API_BASE) : null,
     mailer:

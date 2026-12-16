@@ -5,6 +5,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
+import { isNative, registerNativePush } from "@/lib/native";
 import { browserPushAvailability, currentSubscription, subscribe, unsubscribe, type PushAvailability } from "@/lib/push";
 import { Switch } from "./reminders-card";
 import { useToast } from "./toast";
@@ -37,7 +38,10 @@ export function NotificationSettings() {
   // What the browser can do and whether it is subscribed are only known in the browser.
   const [availability, setAvailability] = useState<PushAvailability | null>(null);
   const [subscribed, setSubscribed] = useState(false);
+  // In the iOS or Android app (feature 8), push goes through the phone's own notifications instead of web push.
+  const [native, setNative] = useState(false);
   useEffect(() => {
+    setNative(isNative());
     setAvailability(browserPushAvailability());
     void currentSubscription()
       .then((s) => setSubscribed(Boolean(s)))
@@ -65,6 +69,23 @@ export function NotificationSettings() {
       setAvailability(browserPushAvailability());
       fail(e);
     },
+  });
+  const turnOnNative = useMutation({
+    mutationFn: async () => {
+      let view: NotificationsView | null = null;
+      const outcome = await registerNativePush(async (body) => {
+        view = await api<NotificationsView>("/me/push-subscriptions", { method: "POST", body });
+      });
+      if (outcome === "denied") throw new Error("Notifications are off for Gadaboo. You can allow them in the phone's Settings.");
+      if (outcome === "unsupported") throw new Error("This version of the app can't show notifications. Update it from the store.");
+      return view;
+    },
+    onSuccess: (data) => {
+      if (data) qc.setQueryData(KEY, data);
+      setSubscribed(true);
+      toast("Notifications are on for this phone", "ok");
+    },
+    onError: fail,
   });
   const turnOff = useMutation({
     mutationFn: unsubscribe,
@@ -94,7 +115,18 @@ export function NotificationSettings() {
 
       <div className="mb-4 rounded-xl bg-paper p-3 text-sm" data-testid="push-device">
         <div className="mb-1 font-medium">This device</div>
-        {!key.data?.publicKey ? (
+        {native ? (
+          subscribed ? (
+            <p className="text-xs text-ink-soft">On for this phone.</p>
+          ) : (
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="mr-auto text-xs text-ink-soft">Get a notification on this phone for the things you pick below.</p>
+              <Button size="sm" variant="primary" onClick={() => turnOnNative.mutate()} disabled={turnOnNative.isPending || demo} data-testid="push-turn-on-native">
+                Turn on notifications
+              </Button>
+            </div>
+          )
+        ) : !key.data?.publicKey ? (
           <p className="text-xs text-ink-soft">Push notifications aren&apos;t set up on this server yet.</p>
         ) : availability === "home-screen" ? (
           <p className="text-xs text-ink-soft">On iPhone and iPad, add Gadaboo to your Home Screen first (Share, then Add to Home Screen), and open it from there.</p>

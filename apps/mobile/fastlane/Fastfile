@@ -1,0 +1,58 @@
+# Lanes for .github/workflows/mobile.yml (run from apps/mobile). Every secret comes from the environment, set from
+# GitHub secrets; nothing here is a key. See README.md for what each secret is.
+
+default_platform(:ios)
+
+platform :ios do
+  desc "Build the signed app, and upload it to TestFlight when UPLOAD is true"
+  lane :beta do
+    UI.user_error!("APP_STORE_CONNECT_KEY_ID isn't set") if ENV["APP_STORE_CONNECT_KEY_ID"].to_s.empty?
+    setup_ci
+    api_key = app_store_connect_api_key(
+      key_id: ENV["APP_STORE_CONNECT_KEY_ID"],
+      issuer_id: ENV["APP_STORE_CONNECT_ISSUER_ID"],
+      key_content: ENV["APP_STORE_CONNECT_KEY_P8_BASE64"],
+      is_key_content_base64: true,
+    )
+    import_certificate(
+      keychain_name: "fastlane_tmp_keychain",
+      certificate_path: write_base64("IOS_DIST_CERT_P12_BASE64", "dist.p12"),
+      certificate_password: ENV["IOS_DIST_CERT_PASSWORD"],
+    )
+    install_provisioning_profile(path: write_base64("IOS_PROVISIONING_PROFILE_BASE64", "app.mobileprovision"))
+    install_provisioning_profile(path: write_base64("IOS_SHARE_PROFILE_BASE64", "share.mobileprovision")) unless ENV["IOS_SHARE_PROFILE_BASE64"].to_s.empty?
+    increment_build_number(xcodeproj: "ios/App/App.xcodeproj", build_number: ENV["BUILD_NUMBER"])
+    build_app(
+      workspace: "ios/App/App.xcworkspace",
+      scheme: "App",
+      export_method: "app-store",
+      output_directory: "build",
+      output_name: "Gadaboo.ipa",
+      xcargs: "DEVELOPMENT_TEAM=#{ENV['APPLE_TEAM_ID']}",
+    )
+    upload_to_testflight(api_key: api_key, skip_waiting_for_build_processing: true) if ENV["UPLOAD"] == "true"
+  end
+end
+
+platform :android do
+  desc "Upload the signed bundle to the Play internal track"
+  lane :internal do
+    UI.user_error!("PLAY_SERVICE_ACCOUNT_JSON isn't set") if ENV["PLAY_SERVICE_ACCOUNT_JSON"].to_s.empty?
+    upload_to_play_store(
+      package_name: "ca.gadaboo.app",
+      track: "internal",
+      aab: Dir["android/app/build/outputs/bundle/release/*.aab"].first,
+      json_key_data: ENV["PLAY_SERVICE_ACCOUNT_JSON"],
+      release_status: "draft",
+    )
+  end
+end
+
+# Writes a base64 secret to a temporary file and returns its path.
+def write_base64(name, file)
+  value = ENV[name].to_s
+  UI.user_error!("#{name} isn't set") if value.empty?
+  path = File.join(Dir.tmpdir, file)
+  File.binwrite(path, Base64.decode64(value))
+  path
+end

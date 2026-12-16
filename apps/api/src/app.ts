@@ -80,6 +80,9 @@ import { guestMayCall, signUpNeeded } from "./services/guests/access";
 import { createGeminiPersonaWriter, type PersonaWriter } from "./services/taste/persona";
 import { createTasteService, type TasteService } from "./services/taste/service";
 import { groupTasteSection } from "./services/taste/prompt";
+import { cameraRoutes } from "./routes/camera";
+import { createGeminiCameraModel, type CameraModel } from "./services/camera/model";
+import type { NativePushSender } from "./services/notify/native";
 
 declare module "fastify" {
   interface FastifyRequest {
@@ -186,6 +189,10 @@ export interface BuildOptions {
   turnstileFetch?: typeof fetch;
   /** Overrides the taste quiz's persona writer (tests); null means the plain line only. */
   personaWriter?: PersonaWriter | null;
+  /** Overrides the camera's model (tests use a fake); null turns the camera off. Otherwise Gemini with CAMERA_MODEL. */
+  cameraModel?: CameraModel | null;
+  /** Overrides how notices reach the native app (tests); otherwise the no-op sender until FCM sending is wired. */
+  nativePushSender?: NativePushSender;
 }
 
 /** The trip setup planner the settings ask for; null means the rules planner alone. */
@@ -231,6 +238,8 @@ export async function buildApp({
   weatherFetch,
   turnstileFetch,
   personaWriter,
+  cameraModel,
+  nativePushSender,
 }: BuildOptions): Promise<FastifyInstance> {
   preloadQueries(db.dialect);
   const app = Fastify({
@@ -384,6 +393,7 @@ export async function buildApp({
     },
     notices: notifierFromConfig(config, repos.notify, {
       ...(pushSender ? { pushSender } : {}),
+      ...(nativePushSender ? { nativeSender: nativePushSender } : {}),
       ...(mailer !== undefined ? { mailer } : {}),
       telegram: config.TELEGRAM_BOT_TOKEN ? (telegramApi ?? createTelegramApi(config.TELEGRAM_BOT_TOKEN, config.TELEGRAM_API_BASE)) : null,
       log: app.log,
@@ -486,6 +496,9 @@ export async function buildApp({
     changeSetRoutes(scope, ctx);
     const search = searchRoutes(scope, ctx, { embedder: queryEmbedder });
     recommendRoutes(scope, ctx, { search });
+    cameraRoutes(scope, ctx, {
+      model: cameraModel !== undefined ? cameraModel : gemini ? createGeminiCameraModel(gemini, { model: config.CAMERA_MODEL }) : null,
+    });
     guideRoutes(scope, ctx, {
       orderer: guideOrderer !== undefined ? guideOrderer : gemini ? createGeminiOrderer(gemini, { model: config.GUIDE_MODEL }) : null,
       sectionsFile:

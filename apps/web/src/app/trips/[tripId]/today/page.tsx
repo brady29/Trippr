@@ -12,6 +12,7 @@ import { NearYouNow } from "@/components/near-you-now";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
 import { Button, ButtonLink, ErrorNote, Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
+import { cameraHref } from "@/lib/camera";
 import { useAuth } from "@/lib/auth";
 import { useRoute, useTrip } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
@@ -250,6 +251,9 @@ function Today({ tripId }: { tripId: string }) {
             ) : null}
 
             <div className="flex flex-wrap gap-2 text-sm">
+              <ButtonLink href={cameraHref(tripId)} size="sm" data-testid="today-camera">
+                Camera
+              </ButtonLink>
               <ButtonLink href={`/trips/${tripId}/expenses`} size="sm">
                 Record an expense
               </ButtonLink>

@@ -41,7 +41,7 @@ export const UPLOAD_RULES = {
   /** POST /trips/:id/chat/transcribe: one voice clip (30 seconds), written out to check before sending. */
   chatVoice: { accept: ["webm", "mp4"], maxFiles: 1, maxBytes: 1 * MB },
   /** POST /camera: one photo of a menu or sign. */
-  camera: { accept: ["jpeg", "png", "webp", "heic"], maxFiles: 1, maxBytes: 10 * MB, fields: ["question"], maxFieldChars: 1_000 },
+  camera: { accept: ["jpeg", "png", "webp", "heic"], maxFiles: 1, maxBytes: 10 * MB, fields: ["mode", "to", "question", "place"], maxFieldChars: 1_000 },
 } as const satisfies Record<string, UploadRule>;
 
 export interface UploadedFile {

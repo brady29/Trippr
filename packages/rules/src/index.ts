@@ -38,3 +38,5 @@ export * from "./guide-markdown";
 export * from "./opening-hours";
 export * from "./nearby";
 export * from "./taste";
+export * from "./menu-flags";
+export * from "./country-language";

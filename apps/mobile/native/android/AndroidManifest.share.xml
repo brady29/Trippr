@@ -1,0 +1,38 @@
+<!--
+  Share into Gadaboo on Android (spec features 5 and 8). After `npx cap add android`, paste these inside the
+  <activity android:name=".MainActivity" ...> element of android/app/src/main/AndroidManifest.xml, next to the
+  MAIN/LAUNCHER intent filter that is already there. MainActivity.java (beside this file) turns what arrives into the
+  web app's /share page.
+-->
+
+<!-- Links and text from TikTok, Instagram, YouTube, the browser and anything else with a Share button. -->
+<intent-filter android:label="Gadaboo">
+    <action android:name="android.intent.action.SEND" />
+    <category android:name="android.intent.category.DEFAULT" />
+    <data android:mimeType="text/plain" />
+</intent-filter>
+
+<!-- Screenshots and photos (one or several), and PDFs such as tickets. -->
+<intent-filter android:label="Gadaboo">
+    <action android:name="android.intent.action.SEND" />
+    <action android:name="android.intent.action.SEND_MULTIPLE" />
+    <category android:name="android.intent.category.DEFAULT" />
+    <data android:mimeType="image/*" />
+    <data android:mimeType="application/pdf" />
+</intent-filter>
+
+<!-- ca.gadaboo.app://share?text=... and other in-app links (lib/native.ts onAppLink). -->
+<intent-filter>
+    <action android:name="android.intent.action.VIEW" />
+    <category android:name="android.intent.category.DEFAULT" />
+    <category android:name="android.intent.category.BROWSABLE" />
+    <data android:scheme="ca.gadaboo.app" />
+</intent-filter>
+
+<!--
+  Also add, inside <manifest> (outside <application>), for the camera and location plugins:
+  <uses-permission android:name="android.permission.CAMERA" />
+  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+-->

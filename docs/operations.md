@@ -1,4 +1,4 @@
-# Operations: backups, restore, the restore drill, daily reminders, uploads, the AI budget and guides
+# Operations: backups, restore, the restore drill, daily reminders, uploads, the AI budget, guides, the camera and the native app
 
 # Operations: backups, restore, the restore drill, daily reminders, uploads, the AI budget, guests and the taste quiz
 
@@ -614,3 +614,67 @@ read from `AI_MEMBER_READS`) and offered with "Save as booking"; it waits in the
 - **Mirror chat.** In the Inbox's Telegram panel an editor can turn on "Mirror chat" for a linked group
   (`PUT /trips/:id/telegram/chats/:chatId/mirror`). Trip chat then goes to the group as "Sam: ...", and group
   messages that mention the bot come back into the chat. Links and photos in them still go to the inbox.
+
+## 16. The camera and the native app
+
+### The camera
+
+`POST /camera` (spec feature 8) takes one photo from a signed-in member, as a form upload (`photo`, up to 10 MB,
+JPEG, PNG, WebP or HEIC) with `mode` `translate` or `whats_this`. The web page is `/camera`; the trip menu shows it
+while a trip is on, and Today links to it.
+
+- **Translate** sends the photo to Gemini (`CAMERA_MODEL`, default `gemini-4-hydrogen`) with a JSON schema: the
+  language, and per dish or line the original, a plain translation, a one-line note and the ingredients it contains or
+  may contain. The flags come from those ingredients and the member's diet and allergies (`User.tasteJson`, from the
+  taste quiz, feature 6), worked out by `menuFlags` in `@gadaboo/rules`, never taken from the model. Without a taste
+  profile there are no flags, and the page says how to get them. Every allergy flag says "Check with staff.
+  Translation can be wrong." Nothing is ever called safe: sentences saying so are dropped.
+- **What's this** asks Gemini with Google Search grounding, and shows a source link only when it was in the search
+  results the model got. "Add as idea" adds it to today's stop, pinned at the phone's location (rounded to about
+  110 m) only when the member ticks "Pin it where I am".
+- **Cost and limits.** Each read is one camera read from the member's daily allowance (`AI_MEMBER_CAMERA`, default
+  40) and is metered like every other Gemini call (section 9). The demo account can't use it.
+- **Nothing is kept.** The photo goes to Gemini as inline data and is dropped: no file, no upload node.
+- **Checking quality.** `pnpm eval:camera` runs the menu photos in `apps/api/test/fixtures/camera-eval/` through the
+  real model and prints dishes found, flags found, false alarms, any "safe" claims and the time per photo. It costs
+  money and never runs in CI; the photos are added by hand (that folder's README lists the 30 to collect).
+
+### Push to the native app
+
+The iOS and Android app (`apps/mobile`, see its README) registers its device token with
+`POST /me/push-subscriptions` as `{kind: "fcm" | "apns", token}`. Tokens are stored like a browser's subscription,
+as `PushSubscription` nodes with `kind` and the endpoint `fcm:<token>` or `apns:<token>`, and
+`DELETE /me/push-subscriptions` with the same body forgets one.
+
+Sending to them goes through `services/notify/native.ts`. Until FCM sending is wired, its sender is a no-op: tokens
+are kept, nothing is sent to them, and notices still go by web push, Telegram and email. `fcmRequest` builds the FCM
+HTTP v1 call, so wiring it means getting an OAuth token for the service account (scope
+`https://www.googleapis.com/auth/firebase.messaging`) and sending that request.
+
+- `FCM_SERVICE_ACCOUNT` (a secret): the Firebase service account's JSON key, with the Firebase Cloud Messaging API
+  Admin role. Keep it in Secret Manager as `trippr-fcm-service-account` and map it in the deploy like the VAPID keys.
+  The API checks it has `project_id`, `client_email` and `private_key` at start and refuses to start otherwise.
+
+### Reaching Gadaboo from China
+
+Google (Gemini included) isn't reachable from mainland China without a VPN, but the phone never talks to Google:
+it talks to `gadaboo.ca` (Vercel) and the API (Cloud Run), and the API calls Gemini from Google Cloud. So what
+matters is whether those two hostnames load from China. Most travellers use a roaming eSIM, which routes traffic
+through their home network and gets around this anyway.
+
+**Before a trip to China**, test both from a China-based checker, following `scripts/check-china-reachability.md`.
+
+**If the API's `run.app` address is blocked** (common: `*.run.app` shares Google's front end), put the API behind
+the `gadaboo.ca` domain as `api.gadaboo.ca`, so there's one domain to worry about:
+
+1. Map `api.gadaboo.ca` to the `trippr-api` Cloud Run service (a Cloud Run domain mapping, or a global external
+   Application Load Balancer with a serverless NEG, which also works in regions without domain mappings). Google
+   gives the DNS records to add.
+2. Add those records at the `gadaboo.ca` DNS host. Nothing in this repo changes DNS; that is a manual step.
+3. Set `PUBLIC_API_URL=https://api.gadaboo.ca` on the API (calendar feed links), and the web app's
+   `NEXT_PUBLIC_API_URL=https://api.gadaboo.ca` in Vercel, then redeploy the web app.
+4. Add `https://gadaboo.ca` to the API's `WEB_ORIGIN` if it isn't there, and test again from the checker.
+
+Behind a Google load balancer the API still sits on Google's network, so it can stay blocked even with its own
+hostname. If it does, the next step is a proxy in a region China reaches well (Hong Kong or Singapore) on a
+non-Google host, which is out of scope here.

@@ -101,8 +101,34 @@ export const pushSubscriptionBody = z.object({
 });
 export type PushSubscriptionBody = z.infer<typeof pushSubscriptionBody>;
 
-/** DELETE /me/push-subscriptions: forget this device. */
-export const pushUnsubscribeBody = z.object({ endpoint: z.string().url().max(1000) });
+/**
+ * Where push messages go: a browser (web push, VAPID) or the native app (spec feature 8) by Firebase Cloud Messaging
+ * on Android, or by Apple's push service on iPhone and iPad.
+ */
+export const PUSH_KINDS = ["web", "fcm", "apns"] as const;
+export type PushKind = (typeof PUSH_KINDS)[number];
+export type NativePushKind = Exclude<PushKind, "web">;
+
+/** A device token from the native app's push plugin (FCM tokens run to about 160 characters, APNs tokens are 64 hex). */
+const deviceToken = z
+  .string()
+  .trim()
+  .min(20)
+  .max(4096)
+  .regex(/^[A-Za-z0-9_:\-.]+$/, "A device token");
+
+/** POST /me/push-subscriptions from the native app: its device token. */
+export const nativePushBody = z.object({ kind: z.enum(["fcm", "apns"]), token: deviceToken }).strict();
+export type NativePushBody = z.infer<typeof nativePushBody>;
+
+/** POST /me/push-subscriptions: a browser's subscription, or the native app's device token. */
+export const pushRegisterBody = z.union([nativePushBody, pushSubscriptionBody]);
+
+/** How a native device token is stored, in the place a browser's endpoint goes ("fcm:<token>"). */
+export const nativeEndpoint = (kind: NativePushKind, token: string) => `${kind}:${token}`;
+
+/** DELETE /me/push-subscriptions: forget this device (a browser by its endpoint, the native app by its token). */
+export const pushUnsubscribeBody = z.union([nativePushBody, z.object({ endpoint: z.string().url().max(1000) })]);
 
 export interface PushPublicKey {
   /** The server's VAPID public key, or null when web push isn't set up here. */

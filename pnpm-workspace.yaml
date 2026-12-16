@@ -1,3 +1,5 @@
 packages:
   - "apps/*"
   - "packages/*"
+  # The native app shell installs on its own (npm, inside apps/mobile), so CI's builds, typecheck and tests don't change.
+  - "!apps/mobile"
