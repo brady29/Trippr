@@ -1,6 +1,10 @@
 # Gadaboo city -> Inside Airbnb dataset (the path segments on https://insideairbnb.com/get-the-data/) and the
 # currency its listing prices are quoted in (Inside Airbnb shows local-currency prices with a "$" sign).
-# Checked 2026-11-23 against the index: these five are the only datasets in Gadaboo's 19 countries.
+# Checked 2026-11-23 against the index: these five are the only datasets in Gadaboo's first 19 countries.
+# The Europe and North America rows were checked 2026-12-15, only those whose link was read on the index page.
+# Paris, London, Rome, New York and others are listed there too but were not confirmed, so `stay-extract`
+# warns about them: add them after checking the path. Toronto (and Ottawa, Montreal, Vancouver) need a CAD
+# pass-through in the rates step first, since Bank of Canada has no CAD-to-CAD series.
 # `stay-extract` warns when the index lists another dataset in one of those countries.
 code,country,region,city,currency
 TYO,japan,kantō,tokyo,JPY
@@ -8,3 +12,17 @@ HKG,china,hk,hong-kong,HKD
 SIN,singapore,sg,singapore,SGD
 TPE,taiwan,northern-taiwan,taipei,TWD
 BKK,thailand,central-thailand,bangkok,THB
+BOD,france,nouvelle-aquitaine,bordeaux,EUR
+BLQ,italy,emilia-romagna,bologna,EUR
+BCN,spain,catalonia,barcelona,EUR
+SEV,spain,andalucía,sevilla,EUR
+AMS,the-netherlands,north-holland,amsterdam,EUR
+BRU,belgium,bru,brussels,EUR
+BER,germany,be,berlin,EUR
+ATN,greece,attica,athens,EUR
+STO,sweden,stockholms-län,stockholm,SEK
+SFO,united-states,ca,san-francisco,USD
+BOS,united-states,ma,boston,USD
+SEA,united-states,wa,seattle,USD
+SAN,united-states,ca,san-diego,USD
+AUS,united-states,tx,austin,USD

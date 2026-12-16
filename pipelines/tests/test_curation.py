@@ -39,7 +39,7 @@ def small_config(total: int = 60, floor: int = 5, cap: int = 40):
 def test_every_taxonomy_category_has_a_weight():
     cfg = load_curation_config()
     assert set(cfg.categories) == set(load_taxonomy())
-    assert cfg.budget.total == 8000 and cfg.budget.floor == 20 and cfg.budget.cap == 300
+    assert cfg.budget.total == 20000 and cfg.budget.floor == 20 and cfg.budget.cap == 300
     # Sights outrank chain cafes.
     assert (
         cfg.categories["viewpoint"].weight

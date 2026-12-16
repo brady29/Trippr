@@ -110,8 +110,11 @@ export function createInbox(ctx: AppContext) {
   async function readerContext(tripId: string, view: RouteView | null): Promise<ReaderContext> {
     const cities = await repos.cities.search("", 200);
     const trip = view ? null : await repos.trips.get(tripId);
+    // The route's own cities first: the 200 biggest need not include them now that there are more than 200 cities.
+    const onRoute = (view?.stops ?? []).map((s) => ({ code: s.city.code, name: s.city.name, countryName: s.country.name }));
+    const listed = new Set(onRoute.map((c) => c.code));
     return {
-      cities: cities.map((c) => ({ code: c.code, name: c.name, countryName: c.countryName })),
+      cities: [...new Map(onRoute.map((c) => [c.code, c])).values(), ...cities.filter((c) => !listed.has(c.code)).map((c) => ({ code: c.code, name: c.name, countryName: c.countryName }))],
       stops: view?.stops.map((s) => ({ code: s.city.code, name: s.city.name, arrive: s.arrive, depart: s.depart })) ?? [],
       travellers: view?.trip.travellers ?? trip?.travellers ?? 1,
       today: nowIso().slice(0, 10),

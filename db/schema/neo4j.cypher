@@ -95,3 +95,6 @@ CREATE INDEX change_set_created IF NOT EXISTS FOR (n:ChangeSet) ON (n.createdAt)
 CREATE CONSTRAINT guide_id IF NOT EXISTS FOR (n:Guide) REQUIRE n.id IS UNIQUE;
 CREATE INDEX guide_city IF NOT EXISTS FOR (n:Guide) ON (n.cityCode);
 CREATE CONSTRAINT guide_report_id IF NOT EXISTS FOR (n:GuideReport) REQUIRE n.id IS UNIQUE;
+
+// Booking link clicks (Feature 3): one counter per UTC day, site, kind and trip, nothing about who clicked.
+CREATE CONSTRAINT booking_click_id IF NOT EXISTS FOR (n:BookingClick) REQUIRE n.id IS UNIQUE;

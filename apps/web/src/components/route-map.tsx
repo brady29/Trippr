@@ -20,9 +20,13 @@ export default function RouteMap({ stops, className = "h-64 sm:h-80" }: { stops:
   // A dark basemap at night. The basemap is the map's style, so switching theme starts the map again.
   const night = useNight();
 
+  // Where the map first opens: the stops as they were when it was made (the effect below follows changes).
+  const firstPoints = useRef<[number, number][]>([]);
+  firstPoints.current = stops.map((s) => [s.city.lon, s.city.lat]);
+
   useEffect(() => {
     if (!container.current) return;
-    const m = createMap(container.current, { night });
+    const m = createMap(container.current, { night, points: firstPoints.current });
     m.on("load", () => {
       addRouteLayers(m, "route", night);
       setLoaded(true);

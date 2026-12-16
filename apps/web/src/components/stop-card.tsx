@@ -14,6 +14,7 @@ import { Photo } from "./photo";
 import { Flaps } from "./shell";
 import { DownIcon, GripIcon, LockIcon, MinusIcon, ModeIcon, PlusIcon, StarIcon, ThumbUpIcon, UpIcon, XIcon } from "./icons";
 import type { LikedIdea } from "@/lib/liked";
+import { CityGuideBadge } from "./city-guide";
 
 export const MODE_LABEL: Record<ArriveMode, string> = {
   flight: "Flight",
@@ -402,6 +403,7 @@ export function StopCard({
           <div className="flex items-center gap-1.5 text-xs text-ink-soft">
             <span className="inline-block h-2 w-2 shrink-0 rounded-full" style={{ background: countryTone(stop.country.color) }} />
             <span className="truncate">{stop.country.name}</span>
+            <CityGuideBadge guide={stop.city.guide} />
           </div>
         </div>
         {canEdit ? (

@@ -6,10 +6,12 @@ import {
   daysBetween,
   entryKindLabel,
   eventFits,
+  fixesFor,
   parseDate,
   reentryMatters,
   runChecks,
   visaSummaries,
+  visaSummaryFor,
   weekday,
   whenLabel,
   type RuleStop,
@@ -250,5 +252,87 @@ describe("entry rules beyond visa-free days", () => {
     const over = runChecks("2027-05-10", [stop("a", "VN", "Vietnam", 95, VN)]).checks.find((c) => c.kind === "visa-days")!;
     expect(over.level).toBe("error");
     expect(over.detail).toContain("6 days over the stay the visa allows");
+  });
+});
+
+describe("areas that count days together (Schengen) and rolling windows", () => {
+  const stop = (id: string, iso: string, name: string, nights: number, visaRule: VisaRule | null): RuleStop => ({ id, nights, cityName: `${name} city`, countryIso: iso, countryName: name, visaRule });
+  const SCHENGEN: VisaRule = { visaFreeDays: 90, windowDays: 180, zone: "schengen", zoneName: "Schengen area", kind: "visa-free", passport: "CA" };
+  const GB: VisaRule = { visaFreeDays: 180, kind: "eta", passport: "CA" };
+  const TR: VisaRule = { visaFreeDays: 90, windowDays: 180, kind: "visa-free", passport: "CA" };
+  const FR = (id: string, n: number) => stop(id, "FR", "France", n, SCHENGEN);
+  const IT = (id: string, n: number) => stop(id, "IT", "Italy", n, SCHENGEN);
+  const ES = (id: string, n: number) => stop(id, "ES", "Spain", n, SCHENGEN);
+  const UK = (id: string, n: number) => stop(id, "GB", "United Kingdom", n, GB);
+
+  it("treats France, Italy and Spain in a row as one Schengen entry", () => {
+    const [area, ...rest] = visaSummaries(computeSchedule("2027-05-10", [FR("a", 4), IT("b", 5), ES("c", 3)]));
+    expect(rest).toEqual([]);
+    expect(area).toMatchObject({ countryIso: "SCHENGEN", countryName: "Schengen area", zone: "schengen", members: ["FR", "IT", "ES"], limitDays: 90, windowDays: 180 });
+    expect(area!.entries).toHaveLength(1);
+    expect(area!.entries[0]).toMatchObject({ stopIds: ["a", "b", "c"], cities: ["France city", "Italy city", "Spain city"], days: 13, usedDays: 13, overLimit: false });
+    expect(runChecks("2027-05-10", [FR("a", 4), IT("b", 5), ES("c", 3)]).checks.find((c) => c.kind === "visa-days")!.title).toBe("Schengen area entry 1: 13 of 90 days in 180");
+  });
+
+  it("adds up the days across separate entries, with London in between", () => {
+    const schedule = computeSchedule("2027-05-10", [FR("a", 50), UK("b", 10), IT("c", 45)]);
+    const summaries = visaSummaries(schedule);
+    const area = visaSummaryFor(summaries, "IT")!;
+    expect(visaSummaryFor(summaries, "FR")).toBe(area);
+    expect(area.entries.map((e) => [e.days, e.usedDays, e.overLimit])).toEqual([
+      [51, 51, false],
+      [46, 97, true],
+    ]);
+    const checks = runChecks("2027-05-10", [FR("a", 50), UK("b", 10), IT("c", 45)]).checks;
+    const over = checks.find((c) => c.id === "visa-days-SCHENGEN-2")!;
+    expect(over).toMatchObject({ level: "error", title: "Schengen area entry 2: 97 of 90 days in 180", stopId: "c" });
+    expect(over.detail).toContain("7 days over the visa-free limit");
+    // The UK's ETA is its own country, 11 of 180, and coming back to Schengen raises no separate entries warning.
+    expect(checks.find((c) => c.id === "visa-days-GB-1")!.title).toBe("United Kingdom entry 1: 11 of 180 days");
+    expect(checks.filter((c) => c.kind === "visa-entries")).toEqual([]);
+  });
+
+  it("counts a day once when one entry ends and the next starts on it", () => {
+    // Paris to Rome via a day trip nowhere: two Schengen entries that touch on the same day.
+    const area = visaSummaries(computeSchedule("2027-05-10", [FR("a", 2), stop("x", "CH", "Elsewhere", 0, null), IT("b", 2)]))[0]!;
+    expect(area.entries.map((e) => e.usedDays)).toEqual([3, 5]);
+  });
+
+  it("forgets days that have left the 180-day window", () => {
+    // 80 days in France, 120 days away, then 80 days in Italy: the first stay has left the window by the second's end.
+    const area = visaSummaries(computeSchedule("2027-01-01", [FR("a", 79), stop("x", "CA", "Canada", 120, null), IT("b", 79)]))[0]!;
+    expect(area.entries.map((e) => [e.usedDays, e.overLimit])).toEqual([
+      [80, false],
+      [80, false],
+    ]);
+    // With only 60 days away, part of the first stay is still inside the window.
+    const tight = visaSummaries(computeSchedule("2027-01-01", [FR("a", 79), stop("x", "CA", "Canada", 60, null), IT("b", 79)]))[0]!;
+    expect(tight.entries[1]!.overLimit).toBe(true);
+  });
+
+  it("applies a country's own rolling window across its entries (Turkiye)", () => {
+    const tr = (id: string, n: number) => stop(id, "TR", "Turkiye", n, TR);
+    const [summary] = visaSummaries(computeSchedule("2027-05-10", [tr("a", 50), UK("b", 5), tr("c", 45)]));
+    expect(summary!.entries.map((e) => [e.usedDays, e.overLimit])).toEqual([
+      [51, false],
+      [97, true],
+    ]);
+  });
+
+  it("finds a fix that brings the area back under its limit", () => {
+    const stops = [FR("a", 50), UK("b", 10), IT("c", 45)];
+    const check = runChecks("2027-05-10", stops).checks.find((c) => c.kind === "visa-days" && c.level === "error")!;
+    const fixes = fixesFor("2027-05-10", stops, check);
+    expect(fixes.length).toBeGreaterThan(0);
+    for (const f of fixes) {
+      const after = stops.map((s) => ({ ...s, nights: f.changes.find((c) => c.stopId === s.id)?.nights ?? s.nights }));
+      expect(runChecks("2027-05-10", after).checks.some((c) => c.kind === "visa-days" && c.level === "error")).toBe(false);
+    }
+  });
+
+  it("does not warn about coming back for an ETA or a rolling window", () => {
+    expect(reentryMatters({ limitDays: 180, kind: "eta" })).toBe(false);
+    expect(reentryMatters({ limitDays: 30, kind: "eta" })).toBe(true);
+    expect(reentryMatters({ limitDays: 90, kind: "visa-free", windowDays: 180 })).toBe(false);
   });
 });

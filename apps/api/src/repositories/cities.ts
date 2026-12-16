@@ -8,6 +8,7 @@ type CityRow = {
   city: { code: string; name: string; lat: number; lon: number; population?: number | null; searchName?: string | null };
   countryIso: string;
   countryName: string;
+  guide?: "full" | "basic" | null;
 };
 
 /** Lower case without accents, so "sao paulo" finds São Paulo and "zurich" Zürich. */
@@ -25,6 +26,7 @@ const toCity = (r: CityRow): City => ({
   lon: num(r.city.lon),
   countryIso: r.countryIso,
   countryName: r.countryName,
+  ...(r.guide ? { guide: r.guide } : {}),
 });
 
 /** Modes that count as "a train exists". */

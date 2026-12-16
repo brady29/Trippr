@@ -2,10 +2,11 @@
 # Changes show up in review like the taxonomy and category CSVs; per-category weights are in
 # category_weight.csv.
 
-# The graph budget: about 8,000 curated activities in total (the FalkorDB VM has 1 GB of memory).
+# The graph budget: about 20,000 curated activities in total, raised from 8,000 for Europe and North America
+# (Feature 14). Resize the FalkorDB VM before loading a bundle this size (docs/data-platform.md, "World batches").
 # CURATE_BUDGET overrides total.
 budget:
-  total: 8000
+  total: 20000
   floor: 20      # every city gets at least this many (or all it has)
   cap: 300       # and at most this many
 

@@ -49,6 +49,6 @@ def test_main_report_gets_a_stay_section_when_the_stay_stages_ran(stay_out, stag
     shutil.copytree(stay_out / "curated", out / "curated")
     check(out, FIXTURE_DATE, registry=registry, baseline=None)
     text, _ = build_report(out, FIXTURE_DATE, registry=registry)
-    assert "## Stay analytics" in text and "Inside Airbnb has data for 2 of Gadaboo's 108 cities" in text
+    assert "## Stay analytics" in text and "Inside Airbnb has data for 2 of Gadaboo's 208 cities" in text
     plain, _ = build_report(staged_out, FIXTURE_DATE, registry=registry)
     assert "Stay analytics" not in plain

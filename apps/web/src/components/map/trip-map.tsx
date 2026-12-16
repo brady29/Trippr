@@ -114,7 +114,7 @@ export default function TripMap({ items, segments, selected, fit, fly, onSelect,
     }
     let m: maplibregl.Map;
     try {
-      m = createMap(container.current, { night });
+      m = createMap(container.current, { night, points: fitPoints.current });
     } catch {
       handlers.current.onUnavailable("I couldn't load the map. Everything is in the list instead.");
       return;

@@ -100,3 +100,6 @@ CREATE INDEX FOR (n:ChangeSet) ON (n.createdAt);
 GRAPH.CONSTRAINT CREATE UNIQUE NODE Guide PROPERTIES 1 id;
 CREATE INDEX FOR (n:Guide) ON (n.cityCode);
 GRAPH.CONSTRAINT CREATE UNIQUE NODE GuideReport PROPERTIES 1 id;
+
+// Booking link clicks (Feature 3): one counter per UTC day, site, kind and trip, nothing about who clicked.
+GRAPH.CONSTRAINT CREATE UNIQUE NODE BookingClick PROPERTIES 1 id;

@@ -428,3 +428,75 @@ uv run gadaboo-data wikivoyage-sections               # reads it and writes ../s
 
 `--dump` points at another dump, `--cities` at another city registry, `--out-file` somewhere else. Long sections
 are cut at a whole block and end with a link to the rest. Redeploy the API, or restart it, to pick the file up.
+
+## 11. Affiliate links
+
+Booking links (Trip.com, Booking.com, Agoda, Airbnb, Klook, 12Go, Trainline, Omio, Hostelworld and the rest) are
+plain searches on each site. Gadaboo can add each site's affiliate parameters to them and count the clicks. This is
+off until `AFFILIATES_JSON` is set; with it unset the links go straight to the sites exactly as before, nothing is
+counted and no disclosure shows.
+
+### How it works
+
+- The web app builds every link in the browser (`packages/rules/src/booking-links.ts`). When `GET /auth/config`
+  says `affiliates: true`, each link points at the API's `GET /go/:linkId` instead of the site, and a "We may earn a
+  commission." line shows under each group of links.
+- The link id is the provider, the search link and the trip id as base64url JSON (`goLinkId`). It is not signed: the
+  browser has no secret and links must also work offline. What keeps it safe is the API: it reads the id
+  (`readGoLinkId`) and redirects only to an `https` address on that provider's own hosts (`BOOKING_HOSTS`). Anything
+  else is a 404, so `/go/` can't be used as an open redirect.
+- The API counts the click as one `(:BookingClick)` counter per UTC day, site, kind (flight, stay, transport,
+  activity) and trip. The trip is kept only when it exists. Nothing about who clicked is stored or sent. Then it
+  redirects (302, `no-store`, `no-referrer`) with the site's parameters added by `withAffiliate`, the one place
+  they are added.
+- `/go/` needs no sign-in (a link opened in a new tab carries no token) and has its own per-address rate limit
+  (3x `RATE_LIMIT_PUBLIC_PER_MINUTE`). Counts can be inflated by someone calling it on purpose; treat them as a
+  guide to what people use, not as billing figures. The programmes' own dashboards are the record.
+
+Clicks so far, from `redis-cli` on the VM (or `GRAPH.QUERY` in FalkorDB Browser):
+
+```
+GRAPH.RO_QUERY trippr "MATCH (c:BookingClick) WHERE c.day >= '2027-01-01' RETURN c.site, c.kind, sum(c.count) AS clicks ORDER BY clicks DESC"
+```
+
+### What the owner signs up for
+
+Gadaboo never signs up for anything itself. Read each programme's terms before turning a site on, one site at a time
+(some forbid cloaked or redirected links, or links in apps; check that a redirect through our own domain is allowed).
+
+| Site (key in `AFFILIATES_JSON`) | Programme | Parameters it gives |
+|---|---|---|
+| `tripcom` (flights, hotels, trains) | Trip.com Affiliates, directly or through Travelpayouts | `Allianceid`, `SID` |
+| `booking` | Booking.com Affiliate Partner Programme (direct) | `aid` |
+| `agoda` | Agoda Partners, directly or through Travelpayouts | `cid` |
+| `klook` | Klook Affiliate, directly or through Travelpayouts | `aid` |
+| `12go` | 12Go affiliate, directly or through Travelpayouts | `z` (partner id) |
+| `airbnb` | No open programme at the time of writing: leave it out | |
+| `hostelworld` | Hostelworld affiliate programme (through its network) | as the network says |
+| `trainline`, `omio` | Their programmes run through affiliate networks (Awin, Partnerize and others) | as the network says |
+| `google-flights`, `smartex`, `korail`, `amtrak`, `viarail` | No programme: leave them out | |
+
+Travelpayouts is the obvious start since Gadaboo already uses it for flight prices: in its dashboard, join the
+Trip.com, Agoda, Klook and 12Go programmes and note what each says to add to a link. Some Travelpayouts programmes
+only work through their own wrapped links (`tp.media/r?...&u=<link>`); those need a small change in `withAffiliate`
+and `BOOKING_HOSTS` before they can be used, since plain parameters are all `AFFILIATES_JSON` holds today. The
+parameter names in the table are the usual ones; use what the programme's own dashboard gives.
+
+### Turning it on
+
+`AFFILIATES_JSON` maps a site to the query parameters to add (they replace a parameter of the same name). It is not a
+secret: the parameters end up in the links people open.
+
+```json
+{"booking":{"aid":"1234567"},"tripcom":{"Allianceid":"1234","SID":"5678"},"klook":{"aid":"9012"}}
+```
+
+1. Set the repository variable `AFFILIATES_JSON` to that JSON, on one line (GitHub → Settings → Secrets and
+   variables → Actions → Variables), and deploy again. The deploy passes it to the API. An unknown site or bad JSON
+   stops the API from starting, so check it locally first: `AFFILIATES_JSON='...' pnpm --filter @gadaboo/api dev`.
+2. Open a trip's To book page, check that the links point at `/go/` and the commission line shows, and open one:
+   the site's page should load with the parameters on the address.
+3. Add the privacy sentence to the site's privacy page when there is one: "When you open a booking link we count the
+   click (the site and the trip, not who you are), and the booking site may pay us a commission."
+
+To turn it off, clear the variable and deploy again.

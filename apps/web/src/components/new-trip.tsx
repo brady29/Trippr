@@ -31,6 +31,7 @@ import { routeHref } from "@/lib/routes";
 import { cad, forGroup } from "./budget-panel";
 import { CityField } from "./city-field";
 import { Button, ErrorNote, Input, Label } from "./ui";
+import { CityGuideBadge } from "./city-guide";
 
 type MustDoRow = { key: number; city: City | null; title: string; from: string; to: string };
 type Country = { iso: string; name: string; cities: number };
@@ -212,6 +213,7 @@ function PlaceSearch({ onPick, taken }: { onPick: (p: Place) => void; taken: (p:
                   <>
                     <span className="w-10 font-mono text-xs font-semibold">{p.city.code}</span>
                     <span className="flex-1">{p.city.name}</span>
+                    <CityGuideBadge guide={p.city.guide} />
                     <span className="text-xs text-ink-faint">{p.city.countryName}</span>
                   </>
                 ) : (

@@ -11,7 +11,7 @@ staged ─► (match) ─► curate ─► bundle ──► bundles/<date>/ ─�
 `python -m gadaboo_data curate` ranks golden records and chooses what goes into the graph. Settings are in `pipelines/config/curation.yaml` and `category_weight.csv`.
 
 - **Score** = sources agreeing + log of Wikidata sitelinks + listed in Wikivoyage + best source confidence + category weight (sights outrank chain cafes) + a small bonus for a website, minus a penalty for a branded chain in a chain-sensitive category. Candidates under a minimum confidence are dropped.
-- **Budget**: about 8,000 places in total (`CURATE_BUDGET` overrides). A city's share is proportional to `log(1 + eligible places) × (1 + nights / 5)`, where nights is what the seeded routes spend there, clamped to a floor of 20 and a cap of 300 and re-shared so the total holds.
+- **Budget**: about 20,000 places in total (`CURATE_BUDGET` overrides), raised from 8,000 for the Europe and North America batches (see [World batches](#world-batches-europe-and-north-america)). A city's share is proportional to `log(1 + eligible places) × (1 + nights / 5)`, where nights is what the seeded routes spend there, clamped to a floor of 20 and a cap of 300 and re-shared so the total holds.
 - **Mix**: inside a city each colour tag gets a target share (culture 30%, nature 25%, food 20%, sport 5%, tech 5%, other 15%), best places first, no category over its own share; what a tag cannot fill goes to the best of the rest. The first full run on the real data gave culture 32%, nature 25%, food 19%, other 14%, sport 4%, tech 4%, not 76% food.
 - **Input**: `matched/<date>/golden.parquet`, the match stage's output; `pipelines/src/gadaboo_data/golden.py` lists the columns curate reads from it (names, coordinates, Wikidata sitelinks, Wikivoyage listing, confidence, `sources[]`). Curate stops with a clear error when there is no match output.
 - **Ids** are stable: `cat-` plus a hash of the place's Wikidata QID, else of its best source record. The load job also matches by source record, so an id that changes when clusters change does not lose votes.
@@ -360,6 +360,89 @@ uv run python -m gadaboo_data run --cities trip:current
 Inside Airbnb only publishes some cities, so its coverage can't grow beyond its list; the hotel and OSM lodging
 sources cover the rest.
 
+## World batches (Europe and North America)
+
+Feature 14 adds 100 cities: 50 in Europe, then 50 in the United States, Canada, Mexico and the Caribbean. The app side
+is done and needs no pipeline run: the cities and their 35 countries moved from `seed/world/` into `seed/cities.json`
+and `seed/countries.json` (GeoNames coordinates, colours, time zones, entry rules for Canadian passports checked on
+travel.gc.ca on 2026-12-15, stay price factors in `packages/rules`), and `pipelines/config/countries.csv` and
+`city_radius.csv` have their boxes. Until the pipeline runs for them, these cities show **Basic** (ideas looked up on
+Wikidata when a stop is added); after the load they show **Full guide**, worked out from the graph (a city with at
+least one listed catalogue place that was not looked up live). **None of the steps below was run where this was
+written**: they need network, tokens and hours.
+
+**Before you start.**
+
+- Resize the FalkorDB VM. It is an e2-micro (1 GB). 20,000 places with 1,024-dimension vectors is about 82 MB of
+  vectors alone, plus nodes, edges and the vector index. Stop the VM, change it to e2-small (2 GB) or e2-medium (4 GB),
+  start it, then check `redis-cli INFO memory` (`used_memory_human`) before and after the load. Take a disk snapshot
+  first (docs/operations.md, section 2).
+- The API's exact search path holds every vector in memory: 20,000 x 1,024 float32 is 82 MB, under the 160 MB limit in
+  `matrix.ts`, but give the API service 1 GiB instead of 512 MiB (`gcloud run services update trippr-api --memory 1Gi`)
+  and watch its memory after the first search.
+- Embedding takes about an hour for 20,000 places on a laptop (24 minutes for 8,000); only new or changed places are
+  embedded again.
+- `pipelines/config/insideairbnb_cities.csv` gained 14 cities whose Inside Airbnb paths were read on the index page
+  (Bordeaux, Bologna, Barcelona, Seville, Amsterdam, Brussels, Berlin, Athens, Stockholm, San Francisco, Boston,
+  Seattle, San Diego, Austin). Paris, London, New York and others are listed there but were not confirmed:
+  `stay-extract` warns about each one, so add them after checking the path. Canadian cities need a CAD pass-through in
+  the rates step first (Bank of Canada has no CAD-to-CAD series).
+
+**Run it** (from `pipelines/`, one batch at a time so a failure costs one region; curate and bundle always run over
+every city in the matched output, so the last steps run once at the end):
+
+```sh
+cd pipelines
+EU=PAR,NIC,LYO,BOD,LON,EDN,ROM,MIL,VBB,FLC,NPS,BLQ,BCN,MAD,SEV,VLC,AGP,GRX,PAL,LIS,OPO,AMS,BRU,BFB,BER,MUC,FRA,HAM,VIE,SZG,ZRH,GVA,LZR,PRG,BUD,KRA,WAW,ATN,IRL,DBV,SPU,DUB,CPH,STO,OSL,HLS,KEF,TLL,IST,MLA
+NA=NYC,LAX,SFO,LAS,CHI,WAS,BOS,MIA,MCO,SEA,MSY,SAN,HON,BNA,AUS,PHL,DEN,PDX,ATL,SAV,CHS,SAT,YTO,YVR,YMQ,YQB,YYC,YOW,YYJ,YHZ,MEX,CUN,PLC,TQO,OAX,GDL,PVR,CSW,MID,SJU,SDQ,PUJ,POP,HAV,MBJ,KIN,NAS,AUA,BGI,CUR
+D=$(date -u +%F)                     # one run folder for the whole batch
+
+# 1. Extract the new cities into today's raw folder (Overture first, then the rest, as for Asia).
+uv run python -m gadaboo_data extract --date $D --source overture --cities $EU
+uv run python -m gadaboo_data extract --date $D --source osm,wikivoyage,wikidata --cities $EU
+uv run python -m gadaboo_data extract --date $D --source overture --cities $NA
+uv run python -m gadaboo_data extract --date $D --source osm,wikivoyage,wikidata --cities $NA
+#    The Asian cities must be in the same run folder too, or curate drops them: either extract them again
+#    (--cities all does everything in one go, about 2 hours for Overture) or copy their raw files from the last run.
+
+# 2. Stage, match, check and curate over every city, with the new budget.
+uv run python -m gadaboo_data stage --date $D
+uv run python -m gadaboo_data match --date $D
+uv run python -m gadaboo_data check --date $D
+CURATE_BUDGET=20000 uv run python -m gadaboo_data curate --date $D
+
+# 3. Photos (the covers step, where it is merged), enrichment (costs tokens: dry run first), stay data.
+uv run python -m gadaboo_data enrich --dry-run
+uv run python -m gadaboo_data enrich --yes
+uv run python -m gadaboo_data stay-extract --cities all
+uv run python -m gadaboo_data stay --places out/curated/$D/curated_place.parquet
+
+# 4. Bundle, vectors, and the evals for the new regions.
+uv run python -m gadaboo_data bundle --date $D
+uv sync --extra embed && uv run python -m gadaboo_data embed
+uv run python -m gadaboo_data eval-search --corpus out/bundles/$D/places.parquet --queries eval/search/queries_world.yaml
+pnpm eval:recommend --bundle "$PWD/out/bundles" --embeddings "$PWD/out/embeddings" --cities europe
+pnpm eval:recommend --bundle "$PWD/out/bundles" --embeddings "$PWD/out/embeddings" --cities americas
+
+# 5. Upload and load (the owner; nothing in the repo does it).
+uv run python -m gadaboo_data upload --date $D            # with DATA_BUCKET set
+gcloud storage cp -r out/embeddings/$D gs://$DATA_BUCKET/embeddings/
+gcloud run jobs execute trippr-load-bundle --region "$REGION" --args="dist/load-bundle.js,--dry-run" --wait
+gcloud run jobs execute trippr-load-bundle --region "$REGION" --wait
+```
+
+`queries_world.yaml` labels by English name, so check a query that fails with "has no relevant places" against the
+bundle's `name_en` and fix the label, not the bundle. `eval-recommend --cities asia` scores the first 108 cities on
+their own, to compare with the numbers above.
+
+**After the load.** Open a trip with a European stop: its card and the city picker should say **Full guide**. Check
+`/data/sources` for the new counts, the API's memory, and `INFO memory` on the VM.
+
+**Adding more cities later.** Move each city's line from `seed/world/cities.json` to the end of `seed/cities.json`
+(and its country from `seed/world/countries.json` with a visa rule), keep the city's `population` in
+`seed/world/cities.json`'s `seedPopulation` so search still ranks it, add the country to `pipelines/config/countries.csv`,
+then run `node seed/validate-seed.mjs` and the extract steps above for the new codes.
+
 ## Running it in Cloud Run (nothing here is created by the code)
 
 The job is the API image run with another command. After the one-time setup below, `deploy.yml` keeps its image current and `load-catalogue.yml` runs it, both only when the repository variable `CATALOGUE_LOAD_JOB` is set.
@@ -384,7 +467,7 @@ Then add the repository variable `CATALOGUE_LOAD_JOB=trippr-load-bundle`. Run it
 | `BUNDLE_LOCATION` | job | A folder or `gs://` location instead |
 | `EMBEDDINGS_LOCATION` | job | Where the `embeddings/<date>/` runs are; default: `embeddings` next to the bundles folder |
 | `CATALOGUE_TRIP_ID` | job | The trip that gets the places when there is more than one |
-| `CURATE_BUDGET` | pipeline | Total places in the graph (default 8000) |
+| `CURATE_BUDGET` | pipeline | Total places in the graph (default 20000, from `curation.yaml`) |
 
 ## Stay analytics (PR 7)
 

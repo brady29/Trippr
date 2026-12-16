@@ -4,6 +4,7 @@ import { calendarRepository } from "./calendar";
 import { changeSetsRepository } from "./changesets";
 import { catalogueRepository } from "./catalogue";
 import { citiesRepository } from "./cities";
+import { clicksRepository } from "./clicks";
 import { dataRepository } from "./data";
 import { expensesRepository } from "./expenses";
 import { explorerRepository } from "./explorer";
@@ -38,6 +39,7 @@ export function createRepositories(db: GraphClient) {
     routes: routesRepository(db),
     activities: activitiesRepository(db),
     cities: citiesRepository(db),
+    clicks: clicksRepository(db),
     explorer: explorerRepository(db),
     expenses: expensesRepository(db),
     graph: graphRepository(db),

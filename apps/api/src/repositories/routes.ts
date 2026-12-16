@@ -1,5 +1,6 @@
 import type {
   ActivityRef,
+  CityGuide,
   Country,
   Cover,
   Hub,
@@ -29,7 +30,7 @@ export interface StoredStop {
   notes: string | null;
   stayCadPerNight: number | null;
   arriveCostCad: number | null;
-  city: { code: string; name: string; lat: number; lon: number; tz?: string | null; cover?: Cover | null };
+  city: { code: string; name: string; lat: number; lon: number; tz?: string | null; cover?: Cover | null; guide?: CityGuide };
   country: Country & { color?: string | null };
   planned: ActivityRef[];
   /** Includes bookingRef and seat; route-view strips them before anything is sent. */
@@ -127,7 +128,7 @@ type LegInput = {
 
 type RawStop = {
   stop: Record<string, unknown>;
-  city: { code: string; name: string; lat: number; lon: number; tz?: string | null; cover?: unknown };
+  city: { code: string; name: string; lat: number; lon: number; tz?: string | null; cover?: unknown; guide?: string | null };
   country: { iso: string; name: string; visaRule: unknown; color?: string | null };
   planned: { id: string | null; title: string; when: unknown; costCad: unknown; day: unknown; startTime?: string | null; durationMin?: unknown; cover?: unknown }[];
 };
@@ -213,7 +214,15 @@ export function routesRepository(db: GraphClient) {
             notes: str(s.stop.notes),
             stayCadPerNight: optNum(s.stop.stayCadPerNight),
             arriveCostCad: optNum(s.stop.arriveCostCad),
-            city: { code: s.city.code, name: s.city.name, lat: num(s.city.lat), lon: num(s.city.lon), tz: s.city.tz ?? null, ...coverField(s.city.cover) },
+            city: {
+              code: s.city.code,
+              name: s.city.name,
+              lat: num(s.city.lat),
+              lon: num(s.city.lon),
+              tz: s.city.tz ?? null,
+              ...coverField(s.city.cover),
+              ...(s.city.guide === "full" || s.city.guide === "basic" ? { guide: s.city.guide } : {}),
+            },
             country: {
               iso: s.country.iso,
               name: s.country.name,

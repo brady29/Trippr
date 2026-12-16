@@ -18,6 +18,7 @@ import { useCitySearch } from "@/lib/queries";
 import { TownRows, useTownLookup } from "./town-lookup";
 import { MODE_LABEL } from "./stop-card";
 import { Button, Input, Select } from "./ui";
+import { CityGuideBadge } from "./city-guide";
 
 function useDebounced<T>(value: T, ms = 200) {
   const [v, setV] = useState(value);
@@ -173,6 +174,7 @@ export function AddStop({
                   >
                     <span className="w-10 font-mono text-xs font-semibold">{c.code}</span>
                     <span className="flex-1">{c.name}</span>
+                    <CityGuideBadge guide={c.guide} />
                     <span className="text-xs text-ink-faint">{c.countryName}</span>
                   </button>
                 </li>

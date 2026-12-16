@@ -34,6 +34,8 @@ interface AuthConfig {
   devLogin: boolean;
   demo: boolean;
   external: boolean;
+  /** Booking links go through the API's /go/ redirect, which adds affiliate parameters (AFFILIATES_JSON). */
+  affiliates?: boolean;
 }
 
 interface AuthContextValue {

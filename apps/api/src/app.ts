@@ -19,6 +19,7 @@ import { expenseRoutes } from "./routes/expenses";
 import { explorerRoutes } from "./routes/explorer";
 import { flightRoutes } from "./routes/flights";
 import { watchRoutes } from "./routes/watches";
+import { goRoutes } from "./routes/go";
 import { liveRoutes } from "./routes/live";
 import { travelRoutes } from "./routes/travel";
 import { bookingsRoutes } from "./routes/bookings";
@@ -214,6 +215,8 @@ export async function buildApp({
     // become req.ip, and per-address rate limits could be dodged with a made-up header.
     trustProxy: config.TRUST_PROXY_HOPS > 0 ? (_address: string, hop: number) => hop < config.TRUST_PROXY_HOPS : false,
     bodyLimit: 64 * 1024,
+    // Booking link ids (GET /go/:linkId) carry the whole search link, longer than the default 100.
+    routerOptions: { maxParamLength: 4096 },
   });
 
   await app.register(cors, {
@@ -428,6 +431,7 @@ export async function buildApp({
     calendarRoutes(scope, ctx);
     flightRoutes(scope, ctx);
     watchRoutes(scope, ctx);
+    goRoutes(scope, ctx);
     assistantRoutes(scope, ctx, { model: assistantModel });
     changeSetRoutes(scope, ctx);
     const search = searchRoutes(scope, ctx, { embedder: queryEmbedder });
