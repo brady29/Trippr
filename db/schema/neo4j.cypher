@@ -70,3 +70,9 @@ CREATE CONSTRAINT todo_id IF NOT EXISTS FOR (n:Todo) REQUIRE n.id IS UNIQUE;
 
 // Swipe card media: photos and clips found for an activity, cached (JSON) so the lookups run rarely.
 CREATE CONSTRAINT media_cache_id IF NOT EXISTS FOR (n:MediaCache) REQUIRE n.id IS UNIQUE;
+
+// Change sets: every change the agent makes to a route, with its inverse for undo
+// ((:User)-[:MADE]->(:ChangeSet)-[:ON]->(:Route)). The reminders job forgets them after 30 days.
+CREATE CONSTRAINT change_set_id IF NOT EXISTS FOR (n:ChangeSet) REQUIRE n.id IS UNIQUE;
+CREATE INDEX change_set_trip IF NOT EXISTS FOR (n:ChangeSet) ON (n.tripId);
+CREATE INDEX change_set_created IF NOT EXISTS FOR (n:ChangeSet) ON (n.createdAt);

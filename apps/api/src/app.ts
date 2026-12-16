@@ -21,6 +21,7 @@ import { liveRoutes } from "./routes/live";
 import { travelRoutes } from "./routes/travel";
 import { bookingsRoutes } from "./routes/bookings";
 import { calendarRoutes } from "./routes/calendar";
+import { changeSetRoutes } from "./routes/changesets";
 import { inboxRoutes } from "./routes/inbox";
 import { telegramRoutes } from "./routes/telegram";
 import { todoRoutes } from "./routes/todos";
@@ -385,6 +386,7 @@ export async function buildApp({
     calendarRoutes(scope, ctx);
     flightRoutes(scope, ctx);
     assistantRoutes(scope, ctx, { model: assistantModel });
+    changeSetRoutes(scope, ctx);
     const search = searchRoutes(scope, ctx, { embedder: queryEmbedder });
     recommendRoutes(scope, ctx, { search });
   });

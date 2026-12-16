@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import type { ChangeSetLive } from "@gadaboo/contracts";
 
 /** What a write changed, so open clients refetch only what they need. */
 export type LiveChange =
@@ -9,6 +10,8 @@ export type LiveChange =
   | { kind: "inbox" }
   | { kind: "expenses" }
   | { kind: "todos" }
+  /** The agent changed a route for someone (or it was undone): pages show who and offer Undo. */
+  | ChangeSetLive
   /** The trip is gone: open pages leave it. */
   | { kind: "deleted" };
 

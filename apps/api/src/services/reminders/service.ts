@@ -152,5 +152,18 @@ export async function runReminders(deps: ReminderDeps, options: { today: string;
       options.log.warn({ tripId: trip.id, err: String(error) }, "reminder: trip failed");
     }
   }
+  // The agent's change sets are kept for undo and the History sheet for 30 days.
+  if (!options.dryRun && !options.tripId) {
+    try {
+      const deleted = await repos.changeSets.prune(addDays(options.today, -CHANGE_SETS_KEPT_DAYS));
+      if (deleted) options.log.info({ deleted }, "reminders: old change sets deleted");
+    } catch (error) {
+      result.failures++;
+      options.log.warn({ err: String(error) }, "reminders: couldn't delete old change sets");
+    }
+  }
   return result;
 }
+
+/** How long the agent's change sets are kept. */
+export const CHANGE_SETS_KEPT_DAYS = 30;

@@ -75,3 +75,9 @@ GRAPH.CONSTRAINT CREATE UNIQUE NODE Todo PROPERTIES 1 id;
 
 // Swipe card media: photos and clips found for an activity, cached (JSON) so the lookups run rarely.
 GRAPH.CONSTRAINT CREATE UNIQUE NODE MediaCache PROPERTIES 1 id;
+
+// Change sets: every change the agent makes to a route, with its inverse for undo
+// ((:User)-[:MADE]->(:ChangeSet)-[:ON]->(:Route)). The reminders job forgets them after 30 days.
+GRAPH.CONSTRAINT CREATE UNIQUE NODE ChangeSet PROPERTIES 1 id;
+CREATE INDEX FOR (n:ChangeSet) ON (n.tripId);
+CREATE INDEX FOR (n:ChangeSet) ON (n.createdAt);

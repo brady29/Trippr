@@ -46,6 +46,16 @@ export function assistantRepository(db: GraphClient) {
       return Number(row?.count ?? 0);
     },
 
+    /** The member's "Ask me first" setting; off unless they turned it on. */
+    async askFirst(userId: string): Promise<boolean> {
+      const [row] = await db.query<{ askFirst: unknown }>(q("assistant/settings-get"), { userId }, { readOnly: true });
+      return row?.askFirst === true;
+    },
+
+    async setAskFirst(userId: string, askFirst: boolean): Promise<void> {
+      await db.query(q("assistant/settings-set"), { userId, askFirst });
+    },
+
     async save(userId: string, tripId: string, turns: AssistantTurn[]) {
       await db.query(q("assistant/thread-save"), { id: threadId(tripId, userId), messagesJson: JSON.stringify(turns), now: nowIso() });
     },
