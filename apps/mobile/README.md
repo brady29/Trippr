@@ -66,9 +66,11 @@ npx cap sync
 
 Then apply the native pieces in `native/`:
 
-- **Android:** paste `native/android/AndroidManifest.share.xml`'s intent filters into the `MainActivity` element of
-  `android/app/src/main/AndroidManifest.xml`, add the permissions it lists, and replace
-  `android/app/src/main/java/ca/gadaboo/app/MainActivity.java` with `native/android/MainActivity.java`. For push, add
+- **Android:** `npm run apply:native` (`scripts/apply-native.mjs`) puts `native/android/AndroidManifest.share.xml`'s
+  intent filters and permissions into the generated manifest and replaces `MainActivity.java` with
+  `native/android/MainActivity.java`. It is safe to run again. CI does the same on every change to this folder
+  (`.github/workflows/mobile-check.yml` builds an unsigned debug APK, no secrets needed), so `android/` doesn't have to
+  be committed. The Capacitor 9 CLI needs Node 24. For push, add
   the Google services Gradle plugin as the [push notifications guide](https://capacitorjs.com/docs/apis/push-notifications)
   says (the workflow writes `google-services.json` from its secret).
 - **iOS:** add the keys in `native/ios/Info.plist.additions.xml` to `ios/App/App/Info.plist`. In Xcode, under Signing &
