@@ -12,7 +12,7 @@ import { meterGemini, type Gemini, type MeteredUsage } from "../ai/gemini";
  * - **Allowances.** Before an AI feature runs, its route calls `charge(caller, kind)`: one agent turn, one trip
  *   setup, one inbox or seed read, or one camera read. Members and guests have their own limits per UTC day. Over
  *   the limit, `charge` throws a 429 with code `ai_limit`.
- * - **Spend.** Every Gemini call goes through `meter(gemini)`, which records the model's token counts and an
+ * - **Spend.** Every Gemini call goes through `meter(gemini)` and every Claude request reports to `record`, which records the model's token counts and an
  *   estimated cost (prices from AI_PRICES_JSON) and writes one structured log line (`"ai call"`) for Cloud Logging.
  *   The call is credited to whoever `run` (or `guard`) said it was for.
  * - **Global budget.** Past 80% of AI_DAILY_BUDGET_USD guests are paused (429 `ai_busy`, "Gadaboo is busy, sign in
@@ -48,8 +48,16 @@ export interface AiBudgetSettings {
   prices: Prices;
 }
 
-/** Used for any model AI_PRICES_JSON doesn't list (about what a Flash-class Gemini costs). */
-export const DEFAULT_PRICES: Prices = { "*": { input: 0.3, output: 2.5 } };
+/**
+ * "*" is used for any model AI_PRICES_JSON doesn't list (about what a Flash-class Gemini costs). Claude's list prices
+ * (USD per million tokens) are here too, so AI_PROVIDER=anthropic isn't counted at Flash rates.
+ */
+export const DEFAULT_PRICES: Prices = {
+  "*": { input: 0.3, output: 2.5 },
+  "claude-opus-5-5": { input: 4, output: 20 },
+  "claude-sonnet-5-5": { input: 2, output: 10 },
+  "claude-haiku-5-5": { input: 0.1, output: 0.5 },
+};
 
 /** AI_PRICES_JSON on top of the defaults. Bad JSON or bad entries are an error at startup, not a silent zero. */
 export function parsePrices(json: string | undefined): Prices {

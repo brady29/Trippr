@@ -2,7 +2,9 @@ import { fileURLToPath } from "node:url";
 import type { AppContext } from "./app";
 import type { Config } from "./config";
 import { createModel, type Model, type ModelAdapter } from "./ai";
+import { createClaude, createClaudeAdapter } from "./ai/anthropic";
 import { createGemini, createGeminiAdapter } from "./ai/gemini";
+import { chooseProvider } from "./ai/provider";
 import { createAssistant } from "./services/assistant/service";
 import { createModelCameraModel, type CameraModel } from "./services/camera/model";
 import { createChat } from "./services/chat/service";
@@ -105,6 +107,37 @@ export function chooseFetches(config: Config, fakes: Partial<Record<FetchName, t
   };
 }
 
+/**
+ * The provider behind the Model, as the settings ask (see ai/provider.ts), or null for no AI. Every call it makes is
+ * metered by the AI budget, which counts its tokens and cost whichever provider it is.
+ */
+export function chooseAdapter({ config, ai, log }: Pick<AppBase, "config" | "ai" | "log">): ModelAdapter | null {
+  const provider = chooseProvider(config);
+  if (provider === "anthropic") {
+    const m = config.CLAUDE_MODEL;
+    return createClaudeAdapter(createClaude(config.ANTHROPIC_API_KEY), {
+      models: { assistant: m, planner: m, inbox: m, lookup: m, seed: m, camera: m, guide: m, taste: m },
+      record: ai.record,
+      log,
+    });
+  }
+  const unmetered = provider === "gemini" ? createGemini(config) : null;
+  if (!unmetered) return null;
+  return createGeminiAdapter(ai.meter(unmetered), {
+    models: {
+      assistant: config.ASSISTANT_MODEL,
+      planner: config.PLANNER_MODEL,
+      inbox: config.INBOX_MODEL,
+      lookup: config.INBOX_MODEL,
+      seed: config.SEED_MODEL ?? config.INBOX_MODEL,
+      camera: config.CAMERA_MODEL,
+      guide: config.GUIDE_MODEL,
+      taste: config.TASTE_MODEL,
+    },
+    log,
+  });
+}
+
 /** The trip setup planner the settings ask for; null means the rules planner alone. */
 export function choosePlanner(config: Config, model: Model | null): Planner | null {
   const provider = config.PLANNER_PROVIDER ?? (model ? "gemini" : "rules");
@@ -119,28 +152,8 @@ export function createModules(base: AppBase, options: ModuleOptions = {}): AppMo
   const userAgent = config.GEOCODER_USER_AGENT;
 
   // One Model for every AI feature: the trip assistant and trip chat, trip setup, the inbox and seed readers, the link
-  // lookup, the camera, guide write-ups and persona lines. Every Gemini call goes through the AI budget's meter, which
-  // counts its tokens and cost.
-  const unmetered = createGemini(config);
-  const gemini = unmetered ? base.ai.meter(unmetered) : null;
-  const adapter =
-    options.modelAdapter !== undefined
-      ? options.modelAdapter
-      : gemini
-        ? createGeminiAdapter(gemini, {
-            models: {
-              assistant: config.ASSISTANT_MODEL,
-              planner: config.PLANNER_MODEL,
-              inbox: config.INBOX_MODEL,
-              lookup: config.INBOX_MODEL,
-              seed: config.SEED_MODEL ?? config.INBOX_MODEL,
-              camera: config.CAMERA_MODEL,
-              guide: config.GUIDE_MODEL,
-              taste: config.TASTE_MODEL,
-            },
-            log,
-          })
-        : null;
+  // lookup, the camera, guide write-ups and persona lines, on Gemini or Claude (chooseAdapter).
+  const adapter = options.modelAdapter !== undefined ? options.modelAdapter : chooseAdapter(base);
   const model = adapter ? createModel(adapter, { log }) : null;
 
   const places = createPlaces({

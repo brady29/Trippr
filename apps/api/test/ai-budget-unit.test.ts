@@ -13,6 +13,7 @@ import {
   costUsd,
   createAiBudget,
   memoryUsageStore,
+  DEFAULT_PRICES,
   parsePrices,
   priceFor,
   secondsToMidnightUtc,
@@ -51,7 +52,9 @@ describe("the math", () => {
     const prices = parsePrices('{"gemini-4-neon": {"input": 0.5, "output": 4}}');
     expect(priceFor(prices, "gemini-4-neon")).toEqual({ input: 0.5, output: 4 });
     expect(priceFor(prices, "something-else")).toEqual({ input: 0.3, output: 2.5 });
-    expect(parsePrices(undefined)).toEqual({ "*": { input: 0.3, output: 2.5 } });
+    expect(parsePrices(undefined)).toEqual(DEFAULT_PRICES);
+    expect(parsePrices(undefined)["*"]).toEqual({ input: 0.3, output: 2.5 });
+    expect(parsePrices(undefined)["claude-opus-5-5"]).toEqual({ input: 4, output: 20 });
     expect(() => parsePrices("{nope")).toThrow(/valid JSON/);
     expect(() => parsePrices('{"m": {"input": "1"}}')).toThrow(/numeric/);
   });
