@@ -1,13 +1,18 @@
 import { ApiError, type FunctionCall, type Part } from "@google/genai";
 import {
   hasRole,
+  NOTHING_HEARD,
+  type AssistantBookingOffer,
   type AssistantChangeCard,
   type AssistantCitation,
+  type AssistantInput,
   type AssistantEvent,
   type AssistantProposal,
   type AssistantSettings,
   type AssistantThread,
   type AssistantTurn,
+  type ChangeSetVia,
+  type InboxItem,
   type Role,
   type RouteView,
   type TripDetail,
@@ -20,7 +25,7 @@ import { assistantRepository } from "../../repositories/assistant";
 import { buildSnapshot, dedupeCitations, historyMessages, parseRefs, RefsSplitter, Seen, STORED_TURNS, toolJson } from "./helpers";
 import { createProposals, type ChangeContext, type ProposeContext } from "./changes";
 import type { AssistantModel, ModelRequest } from "./model";
-import { CHANGE_TOOL_NAME, changeToolDefinition, PROPOSE_TOOL_NAME, proposeToolDefinition } from "./proposals";
+import { CHANGE_TOOL_NAME, changeToolDefinition, PROPOSE_TOOL_NAME, proposeToolDefinition, SUGGEST_TOOL_NAME, suggestToolDefinition } from "./proposals";
 import { blocked, modelTurn } from "../gemini/client";
 import { createFlightSearcher, limitSearches } from "./flights";
 import { prepareTool, toolDefinitions, ToolError, type CallAs, type ToolContext } from "./tools";
@@ -62,7 +67,26 @@ References
 <refs>{"stopIds":[],"activityIds":[],"legIds":[],"hotelIds":[],"cityCodes":[]}</refs>
 - Leave a list empty when nothing of that kind is mentioned.`;
 
+/** Gemini is asked for the words of a voice message, and nothing else, before the answer starts. */
+export const TRANSCRIBE_PROMPT = `You transcribe voice messages that members of a group trip send to Gadaboo, their trip planner. Write down exactly what the speaker says, in the language they speak, with normal punctuation. Keep place names as said. Don't answer, summarise or add anything. If there are no words, reply with nothing.`;
+
+/** Longest transcript kept: the same as a typed question. */
+const MAX_TRANSCRIPT = 2000;
+
+/** What a viewer's agent is told when it can write suggestions for the editors (trip chat is on). */
+const VIEWER_SUGGESTS = "This member is a viewer and can't change the plan. When they want a change, write it with suggest_to_editors: nothing changes, and they can post it in trip chat for an editor to apply. Never say a change was made.";
+
+/** A voice message's text says it was spoken, so the model allows for mishearing. */
+const VOICE_NOTE = "This question was a voice message, transcribed: allow for a misheard word, and ask one short question if a name could be wrong.";
+
 const today = () => nowIso().slice(0, 10);
+
+/** A photo or a voice clip sent with a question, as Gemini takes it. */
+export interface InlineMedia {
+  mimeType: string;
+  /** base64 */
+  data: string;
+}
 
 export interface AskInput {
   user: AuthUser;
@@ -71,6 +95,20 @@ export interface AskInput {
   message: string;
   send(event: AssistantEvent): void;
   signal: AbortSignal;
+  /** private (default): the member's own thread. group: answering in trip chat, which `context` describes; nothing is kept in the thread. */
+  mode?: "private" | "group";
+  /** For group mode: the chat so far and the group's taste, as instructions after the snapshot. */
+  context?: string[];
+  /** What changes are recorded as: the agent panel, trip chat, or a voice message. */
+  via?: ChangeSetVia;
+  /** How the member asked (kept on their turn). */
+  input?: AssistantInput;
+  /** A photo sent with the question. */
+  photo?: InlineMedia | null;
+  /** Bookings read from that photo, still being read while the answer streams. */
+  bookings?: Promise<AssistantBookingOffer[]>;
+  /** Whether a viewer's agent gets suggest_to_editors (trip chat is on). */
+  suggest?: boolean;
 }
 
 /** What every question needs, loaded as the asking member before the stream opens. */
@@ -132,6 +170,23 @@ export function createAssistant(ctx: AppContext, model: AssistantModel | null) {
     return turns.map((t) => (t.changes?.length ? { ...t, changes: t.changes.map(state) } : t));
   }
 
+  /** Booking offers as they stand now: saved or dismissed since (here or in the Inbox). */
+  async function withBookingStates(turns: AssistantTurn[]): Promise<AssistantTurn[]> {
+    const ids = turns.flatMap((t) => (t.bookings ?? []).filter((b) => b.status === "open").map((b) => b.inboxItemId));
+    if (!ids.length) return turns;
+    const items = new Map<string, InboxItem | null>(await Promise.all(ids.map(async (id) => [id, await ctx.repos.inbox.get(id)] as const)));
+    const state = (b: AssistantBookingOffer): AssistantBookingOffer => {
+      if (b.status !== "open" || !items.has(b.inboxItemId)) return b;
+      const item = items.get(b.inboxItemId);
+      if (!item) return { ...b, status: "dismissed" };
+      if (item.status === "applied") return { ...b, status: "saved", note: item.note };
+      if (item.status === "dismissed") return { ...b, status: "dismissed" };
+      if (item.status === "failed") return { ...b, status: "failed", note: item.note };
+      return b;
+    };
+    return turns.map((t) => (t.bookings?.length ? { ...t, bookings: t.bookings.map(state) } : t));
+  }
+
   /** Read-only GETs against this API as `user`, with a short-lived token. */
   async function callAs(user: AuthUser): Promise<CallAs> {
     const token = await ctx.auth.issue({ id: user.id, name: user.name ?? null }, "10m");
@@ -156,9 +211,11 @@ export function createAssistant(ctx: AppContext, model: AssistantModel | null) {
       const [stored, usedToday, askFirst] = await Promise.all([repo.turns(user.id, tripId), ctx.ai.used(user, "agent"), repo.askFirst(user.id)]);
       const propose = canPropose(user, role);
       // Suggestions whose route changed since are shown as stale; a member who is no longer an editor sees none.
-      const turns = propose
-        ? await withChangeStates(await proposals.refresh(user, tripId, stored))
-        : stored.map(({ proposals: _hidden, changes: _made, ...t }) => t);
+      const turns = await withBookingStates(
+        propose
+          ? await withChangeStates(await proposals.refresh(user, tripId, stored))
+          : stored.map(({ proposals: _hidden, changes: _made, bookings: _offered, ...t }) => t),
+      );
       return { enabled, reason: enabled ? null : "off", dailyLimit: limit(user), usedToday, turns, canPropose: propose, askFirst, directChanges: propose && directOn && !askFirst };
     },
 
@@ -190,16 +247,77 @@ export function createAssistant(ctx: AppContext, model: AssistantModel | null) {
 
     count: (user: AuthUser, tripId: string) => repo.count(user.id, tripId, today()),
 
-    async ask(input: AskInput, prepared: Prepared) {
+    /**
+     * The words of a voice message (feature 15): the clip goes to Gemini as audio inlineData with the instruction to
+     * write down what was said and nothing else. Empty when nothing was heard.
+     */
+    async transcribe(clip: InlineMedia, signal: AbortSignal): Promise<string> {
+      if (!model) throw new AppError(503, "unavailable", "The trip assistant is turned off here.");
+      const turn = await model.turn(
+        {
+          system: [TRANSCRIBE_PROMPT],
+          functions: [],
+          webSearch: false,
+          contents: [{ role: "user", parts: [{ inlineData: { mimeType: clip.mimeType, data: clip.data } }, { text: "Transcribe this voice message." }] }],
+          maxTokens: 800,
+          toolChoice: "none",
+        },
+        () => undefined,
+        signal,
+      );
+      const text = turn.parts
+        .filter((p) => p.text && !p.thought)
+        .map((p) => p.text)
+        .join("")
+        .replace(/\s+/g, " ")
+        .trim();
+      return text.slice(0, MAX_TRANSCRIPT);
+    },
+
+    /**
+     * Tickets and hotel bookings in a photo sent to the agent, read the way the trip inbox reads them. They wait in
+     * the Inbox as pending items, offered in the answer with "Save as booking". Editors only; [] when there are none.
+     */
+    async offerBookings(user: AuthUser, tripId: string, role: Role, photo: InlineMedia, message: string, name: string | null): Promise<AssistantBookingOffer[]> {
+      if (!canPropose(user, role) || ctx.inboxReader.name !== "gemini" || !photo.mimeType.startsWith("image/")) return [];
+      try {
+        const items = await ctx.inbox.receive({
+          tripId,
+          source: "upload",
+          from: user.email ?? null,
+          fromName: name,
+          subject: null,
+          text: message,
+          images: [{ name: "photo", mediaType: photo.mimeType as "image/jpeg", base64: photo.data }],
+          sender: { id: user.id, name, role },
+          trusted: true,
+          offer: true,
+        });
+        return items
+          .filter((i) => i.kind === "leg" || i.kind === "stay")
+          .map((i) => ({ inboxItemId: i.id, kind: i.kind as "leg" | "stay", summary: i.summary, status: "open" as const, note: i.stopLabel ? `For ${i.stopLabel}` : null }));
+      } catch (err) {
+        ctx.log.warn({ err }, "assistant: reading a booking from a photo failed");
+        return [];
+      }
+    },
+
+    async ask(input: AskInput, prepared: Prepared): Promise<AssistantTurn> {
       if (!model) throw new AppError(503, "unavailable", "The trip assistant is turned off here.");
       const { user, tripId, role, message, send, signal } = input;
-      const { call, detail, current, turns } = prepared;
+      const group = input.mode === "group";
+      const via = input.via ?? "agent";
+      const { call, detail, current } = prepared;
+      // In trip chat the agent reads the chat, not this member's private thread.
+      const turns = group ? [] : prepared.turns;
       const seen = new Seen();
       const snapshot = buildSnapshot(detail, current, seen);
       const name = detail.members.find((m) => m.id === user.id)?.name ?? user.name ?? "a member";
       const proposing = canPropose(user, role);
       // Editors get change_plan, unless they asked to approve every change or direct changes are off here.
       const direct = proposing && directOn && !(await repo.askFirst(user.id));
+      // Viewers write suggestions for the editors instead, when trip chat is there to post them in.
+      const suggesting = !proposing && !user.isDemo && Boolean(input.suggest);
       const request: ModelRequest = {
         system: [
           SYSTEM_PROMPT,
@@ -207,11 +325,24 @@ export function createAssistant(ctx: AppContext, model: AssistantModel | null) {
           // that Gemini's implicit caching can reuse.
           `Trip snapshot:\n${snapshot}`,
           `Today is ${today()}. You are answering ${name}, who is a ${role} on this trip.`,
+          ...(input.context ?? []),
+          ...(suggesting ? [VIEWER_SUGGESTS] : []),
+          ...(input.input === "voice" ? [VOICE_NOTE] : []),
         ],
         // The change tools only for editors and owners: a viewer's model never sees them.
-        functions: [...toolDefinitions(), ...(proposing ? [direct ? changeToolDefinition() : proposeToolDefinition()] : [])],
+        functions: [
+          ...toolDefinitions(),
+          ...(proposing ? [direct ? changeToolDefinition() : proposeToolDefinition()] : []),
+          ...(suggesting ? [suggestToolDefinition()] : []),
+        ],
         webSearch: true,
-        contents: [...historyMessages(turns), { role: "user", parts: [{ text: message }] }],
+        contents: [
+          ...historyMessages(turns),
+          {
+            role: "user",
+            parts: [...(input.photo ? [{ inlineData: { mimeType: input.photo.mimeType, data: input.photo.data } }] : []), { text: message }],
+          },
+        ],
         maxTokens: MAX_TOKENS,
         toolChoice: "auto",
       };
@@ -225,14 +356,16 @@ export function createAssistant(ctx: AppContext, model: AssistantModel | null) {
         signal,
       };
       const made: AssistantProposal[] = [];
+      const suggested: AssistantProposal[] = [];
       const changed: AssistantChangeCard[] = [];
       const proposeCtx: ProposeContext = { ...toolCtx, question: message, made };
+      const suggestCtx: ProposeContext = { ...toolCtx, question: message, made: suggested };
       const changeCtx: ChangeContext = {
         ...proposeCtx,
         user,
         actorName: name,
         seen,
-        via: "agent",
+        via,
         direct,
         versions: new Map(current ? [[current.route.id, current.route.version]] : []),
         changed,
@@ -305,6 +438,11 @@ export function createAssistant(ctx: AppContext, model: AssistantModel | null) {
                 results.push(reply(use, { output: toolJson(await proposals.changePlan(use.args, changeCtx)) }));
                 continue;
               }
+              if (suggesting && name === SUGGEST_TOOL_NAME) {
+                activity(name, "Writing it up for the editors…");
+                results.push(reply(use, { output: toolJson(await proposals.propose(use.args, suggestCtx, true)) }));
+                continue;
+              }
               if (proposing && !direct && name === PROPOSE_TOOL_NAME) {
                 activity(name, "Preparing suggested changes…");
                 results.push(reply(use, { output: toolJson(await proposals.propose(use.args, proposeCtx)) }));
@@ -338,6 +476,7 @@ export function createAssistant(ctx: AppContext, model: AssistantModel | null) {
       if (!text && !error) error = "No answer came back. Try asking again.";
 
       const now = nowIso();
+      const bookings = input.bookings ? await input.bookings.catch(() => [] as AssistantBookingOffer[]) : [];
       const answer: AssistantTurn = {
         role: "assistant",
         text,
@@ -349,14 +488,51 @@ export function createAssistant(ctx: AppContext, model: AssistantModel | null) {
         error,
         ...(made.length ? { proposals: made } : {}),
         ...(changed.length ? { changes: changed } : {}),
+        ...(suggested.length ? { suggestions: suggested } : {}),
+        ...(bookings.length ? { bookings } : {}),
       };
-      // Re-read the thread: a suggestion may have been applied or dismissed while this answer streamed.
-      const latest = await repo.turns(user.id, tripId);
-      await repo.save(user.id, tripId, [...latest, { role: "user" as const, text: message, at: now }, answer].slice(-STORED_TURNS));
+      if (!group) {
+        // Re-read the thread: a suggestion may have been applied or dismissed while this answer streamed.
+        const latest = await repo.turns(user.id, tripId);
+        const question: AssistantTurn = { role: "user", text: message, at: now, ...(input.input ? { input: input.input } : {}) };
+        await repo.save(user.id, tripId, [...latest, question, answer].slice(-STORED_TURNS));
+      }
       const usedToday = await ctx.ai.used(user, "agent");
       if (error && !text) send({ type: "error", message: error });
       send({ type: "done", turn: answer, usedToday });
+      return answer;
     },
+
+    /**
+     * Marks a viewer's suggestions as posted in trip chat and gives them back (POST /trips/:id/chat/suggestions).
+     * Only suggestions on this member's own thread, not posted before.
+     */
+    async takeSuggestions(user: AuthUser, tripId: string, ids: string[], messageId: string): Promise<AssistantProposal[]> {
+      const stored = await repo.turns(user.id, tripId);
+      const turn = stored.find((t) => !t.suggestionsPosted && t.suggestions?.some((p) => ids.includes(p.id)));
+      if (!turn) return [];
+      const picked = turn.suggestions!.filter((p) => ids.includes(p.id));
+      await repo.save(
+        user.id,
+        tripId,
+        stored.map((t) => (t === turn ? { ...t, suggestionsPosted: messageId } : t)),
+      );
+      return picked;
+    },
+
+    /** Marks a turn's suggestions unposted again (the chat message couldn't be written). */
+    async releaseSuggestions(user: AuthUser, tripId: string, messageId: string) {
+      const stored = await repo.turns(user.id, tripId);
+      if (!stored.some((t) => t.suggestionsPosted === messageId)) return;
+      await repo.save(user.id, tripId, stored.map((t) => (t.suggestionsPosted === messageId ? { ...t, suggestionsPosted: null } : t)));
+    },
+
+    /** Applies a suggestion card from trip chat as `user` (an editor). */
+    applyCard: (user: AuthUser, tripId: string, proposal: AssistantProposal) => proposals.applyCard(user, tripId, proposal, "chat"),
+    /** When each change set was undone, for change cards in trip chat. */
+    undoneAt: (ids: string[]) => proposals.undoneAt(ids),
+    /** The words for a voice message that had none. */
+    nothingHeard: NOTHING_HEARD,
   };
 }
 

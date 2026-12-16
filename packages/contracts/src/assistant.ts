@@ -59,6 +59,30 @@ export interface AssistantTurn {
   proposals?: AssistantProposal[];
   /** Editors and owners only: changes the agent made straight away, each with an Undo. */
   changes?: AssistantChangeCard[];
+  /** Member turns: how it was asked. "voice": the text is what Gadaboo heard; "photo": a photo went with it. */
+  input?: AssistantInput;
+  /** Editors and owners: bookings read from a photo (a booking screenshot), each offered with "Save as booking". */
+  bookings?: AssistantBookingOffer[];
+  /** Viewers: changes written up for an editor, which the member can post in trip chat ("Ask the editors in chat"). */
+  suggestions?: AssistantProposal[];
+  /** The trip chat message the suggestions were posted as, once they were. */
+  suggestionsPosted?: string | null;
+}
+
+/** How a member asked: typed (no value), spoken, or with a photo. */
+export type AssistantInput = "voice" | "photo";
+
+/**
+ * A booking read from a photo sent to the agent, the way the trip inbox reads it. It waits in the trip's Inbox
+ * until someone saves it (POST /inbox/:id/accept) or dismisses it.
+ */
+export interface AssistantBookingOffer {
+  inboxItemId: string;
+  kind: "leg" | "stay";
+  /** "Flight CA123, Beijing to Chengdu, Tue 12 May". */
+  summary: string;
+  status: "open" | "saved" | "dismissed" | "failed";
+  note?: string | null;
 }
 
 /** GET /trips/:id/assistant: my thread on this trip, and whether I can ask. */
@@ -90,10 +114,21 @@ export const ASSISTANT_PLACEHOLDER = "Tell me what to change, or ask anything";
 
 /** Server-sent events from POST /trips/:id/assistant, one JSON object per `data:` line. */
 export type AssistantEvent =
+  /** A voice message: what Gadaboo heard, sent first, shown as the member's own message. */
+  | { type: "transcript"; text: string }
   | { type: "text"; text: string }
   | { type: "tool"; name: string; label: string }
   | { type: "done"; turn: AssistantTurn; usedToday: number }
   | { type: "error"; message: string };
+
+/** Voice messages to the agent and trip chat are cut off at this many seconds. */
+export const VOICE_MAX_SECONDS = 30;
+
+/** What the mic button says when the browser was told not to let Gadaboo use the microphone. */
+export const MIC_DENIED_HELP = "Gadaboo can't use your microphone. Allow it in your browser's site settings (the icon next to the address), then try again.";
+
+/** What the agent panel says when a voice message had no words in it. */
+export const NOTHING_HEARD = "I couldn't hear anything in that. Try again, a little closer to the mic.";
 
 export const ASSISTANT_SUGGESTIONS = [
   "What's still unbooked?",

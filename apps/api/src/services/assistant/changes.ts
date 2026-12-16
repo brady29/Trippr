@@ -35,6 +35,7 @@ import {
   parseChangeInput,
   parseProposeInput,
   pastTense,
+  SUGGEST_TOOL_NAME,
   updateProposal,
   type CheckedProposal,
   type Dropped,
@@ -253,8 +254,14 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
    * fit (with the reason, for the model), and records the rest as open
    * proposals on this answer. Returns what the model reads.
    */
-  async function propose(input: unknown, pc: ProposeContext): Promise<unknown> {
-    const parsed = parseProposeInput(input, ASSISTANT_MAX_PROPOSALS - pc.made.length);
+  async function propose(input: unknown, pc: ProposeContext, forEditors = false): Promise<unknown> {
+    const parsed = forEditors
+      ? parseProposeInput(input, ASSISTANT_MAX_PROPOSALS - pc.made.length, {
+          name: SUGGEST_TOOL_NAME,
+          list: "proposals",
+          limit: `That's the limit of ${ASSISTANT_MAX_PROPOSALS} suggestions per answer.`,
+        })
+      : parseProposeInput(input, ASSISTANT_MAX_PROPOSALS - pc.made.length);
     if ("error" in parsed) throw new ToolError(parsed.error);
     const routeId = pickRoute(parsed.routeId, pc);
     const found = await checkAll(routeId, parsed.items, parsed.dropped, pc);
@@ -262,9 +269,11 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
     return {
       suggested: made.map((p) => ({ id: p.id, summary: p.summary, detail: p.detail })),
       dropped,
-      note: made.length
-        ? "The member sees each suggestion as a card with Apply and Dismiss. Nothing has changed yet: don't say it has. Mention briefly what you suggested."
-        : "Nothing was suggested.",
+      note: !made.length
+        ? "Nothing was suggested."
+        : forEditors
+          ? "Nothing has changed: this member can't change the plan. Each suggestion is a card for an editor to apply from trip chat. Say briefly what you suggested and that an editor can apply it."
+          : "The member sees each suggestion as a card with Apply and Dismiss. Nothing has changed yet: don't say it has. Mention briefly what you suggested.",
     };
   }
 
@@ -357,7 +366,7 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
   type Outcome = { note: string | null; target: AssistantProposalTarget; view?: RouteView; changeSetId: string };
 
   /** Makes one suggestion's change as the member, recorded as a change set (so History can undo it). */
-  async function run(call: Call, user: AuthUser, tripId: string, p: AssistantProposal): Promise<Outcome> {
+  async function run(call: Call, user: AuthUser, tripId: string, p: AssistantProposal, via: ChangeSetVia = "agent"): Promise<Outcome> {
     let result;
     try {
       result = await changeSets.execute(call, { by: user.id, tripId, routeId: p.routeId, expectVersion: p.version, steps: [{ change: p.change }] });
@@ -369,7 +378,7 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
     const changeSetId = await changeSets.record(user, {
       tripId,
       routeId: p.routeId,
-      via: "agent",
+      via,
       lines,
       summary: changeSummary(lines, result.before, result.after),
       run: result,
@@ -427,9 +436,40 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
     return out;
   }
 
+  /**
+   * Makes one open suggestion's change as `user`, recorded as a change set. A version conflict (the route changed
+   * since) gives it back stale; any other refusal gives it back failed with the API's message.
+   */
+  async function applyOne(user: AuthUser, tripId: string, proposal: AssistantProposal, via: ChangeSetVia): Promise<{ result: AssistantProposal; outcome: Outcome | null }> {
+    let result: AssistantProposal;
+    let outcome: Outcome | null = null;
+    try {
+      const call = await changeSets.asUser(user);
+      if (proposal.routeId) {
+        // The route it was made against must still be at that version.
+        const view = await call<RouteView>("GET", `/routes/${enc(proposal.routeId)}`).catch((e: unknown) => {
+          if (e instanceof AppError && e.status === 404) throw new AppError(409, "version_conflict", "That route was deleted.");
+          throw e;
+        });
+        if (view.route.version !== proposal.version) throw new AppError(409, "version_conflict", PROPOSAL_STALE_MESSAGE);
+      }
+      outcome = await run(call, user, tripId, proposal, via);
+      result = { ...proposal, status: "applied", note: outcome.note, target: outcome.target, appliedAt: nowIso(), changeSetId: outcome.changeSetId };
+    } catch (e) {
+      if (!(e instanceof AppError) || e.status >= 500 || e.status === 401 || e.status === 403) throw e;
+      result =
+        e.status === 409
+          ? { ...proposal, status: "stale", note: e.message === "That route was deleted." ? e.message : PROPOSAL_STALE_MESSAGE }
+          : { ...proposal, status: "failed", note: e.message };
+    }
+    return { result, outcome };
+  }
+
   return {
     propose,
     changePlan,
+    /** Applies a suggestion that isn't in the member's own thread (a card in trip chat), as `user`. */
+    applyCard: async (user: AuthUser, tripId: string, proposal: AssistantProposal, via: ChangeSetVia) => (await applyOne(user, tripId, proposal, via)).result,
     nameOf,
     /** When each change set was undone (null: not undone). */
     undoneAt: (ids: string[]) => changeSets.undoneAt(ids),
@@ -445,27 +485,7 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
       if (proposal.status === "applied" || proposal.status === "stale") return proposal;
       if (proposal.status !== "open") throw badRequest(proposal.status === "dismissed" ? "That suggestion was dismissed. Ask again." : "That suggestion couldn't be applied. Ask again.");
 
-      let result: AssistantProposal;
-      let outcome: Outcome | null = null;
-      try {
-        const call = await changeSets.asUser(user);
-        if (proposal.routeId) {
-          // The route it was made against must still be at that version.
-          const view = await call<RouteView>("GET", `/routes/${enc(proposal.routeId)}`).catch((e: unknown) => {
-            if (e instanceof AppError && e.status === 404) throw new AppError(409, "version_conflict", "That route was deleted.");
-            throw e;
-          });
-          if (view.route.version !== proposal.version) throw new AppError(409, "version_conflict", PROPOSAL_STALE_MESSAGE);
-        }
-        outcome = await run(call, user, tripId, proposal);
-        result = { ...proposal, status: "applied", note: outcome.note, target: outcome.target, appliedAt: nowIso(), changeSetId: outcome.changeSetId };
-      } catch (e) {
-        if (!(e instanceof AppError) || e.status >= 500 || e.status === 401 || e.status === 403) throw e;
-        result =
-          e.status === 409
-            ? { ...proposal, status: "stale", note: e.message === "That route was deleted." ? e.message : PROPOSAL_STALE_MESSAGE }
-            : { ...proposal, status: "failed", note: e.message };
-      }
+      const { result, outcome } = await applyOne(user, tripId, proposal, "agent");
 
       const newVersion = outcome?.view?.route.version;
       // Open suggestions on the same route stay open on the new version: show them against the route as it is now.
