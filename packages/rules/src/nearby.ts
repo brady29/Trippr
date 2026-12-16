@@ -239,7 +239,7 @@ export function nearbyRadius(candidates: readonly Pick<NearbyCandidate, "distanc
 
 // --- going there --------------------------------------------------------------------------------
 
-export interface GoLink {
+export interface DirectionsLink {
   kind: "google-maps" | "apple-maps" | "amap";
   label: string;
   url: string;
@@ -249,11 +249,11 @@ export interface GoLink {
  * Walking directions from wherever you are (the maps app knows; your location is never in the link). Google Maps
  * then Apple Maps; in mainland China, Amap then Apple Maps, since Google Maps is blocked there.
  */
-export function goLinks(p: { title: string; lat: number; lon: number; countryIso?: string | null }): GoLink[] {
+export function goLinks(p: { title: string; lat: number; lon: number; countryIso?: string | null }): DirectionsLink[] {
   const point = `${p.lat},${p.lon}`;
   const google = new URLSearchParams({ api: "1", destination: point, travelmode: "walking" });
   const apple = new URLSearchParams({ daddr: point, dirflg: "w", q: p.title });
-  const links: GoLink[] = [
+  const links: DirectionsLink[] = [
     { kind: "google-maps", label: "Google Maps", url: `https://www.google.com/maps/dir/?${google.toString()}` },
     { kind: "apple-maps", label: "Apple Maps", url: `https://maps.apple.com/?${apple.toString()}` },
   ];
