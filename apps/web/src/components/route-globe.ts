@@ -16,10 +16,11 @@ import {
 } from "@/lib/geo/globe";
 
 /**
- * The welcome page's globe, a seat-back map turned into a planet: the navy body, a thin rim of sky and a dashed
- * flight ring underneath (2D); the land as tens of thousands of pale dots that warm to the pass's orange round each
- * stop (WebGL2, or a lighter 2D fallback); and the route, the stops and the plane on top (2D). It keeps no loop of
- * its own: the page calls `draw` from its one animation frame.
+ * The welcome page's globe, and the trip's: the navy body, a thin rim of sky and a dashed flight ring underneath (2D);
+ * the Earth itself, NASA's Blue Marble photo wrapped round the sphere, lit from the upper left, its oceans catching
+ * the light and the ground warming to the pass's orange round each stop (WebGL2; without it, pale dots in 2D); and
+ * the route, the stops and the plane on top (2D). It keeps no loop of its own: the page calls `draw` from its one
+ * animation frame.
  */
 
 export type GlobeStop = {
@@ -75,66 +76,89 @@ const NAVY = "#1f2b4d";
 const ORANGE = "#f7941d";
 const DIST = 3.4;
 
+/** The photo, in three sizes: a small one that shows at once, then the sharpest the screen and graphics card can use. */
+const EARTH = { small: "/earth/earth-2048.webp", mid: "/earth/earth-4096.webp", large: "/earth/earth-8192.webp" };
+
+/** One square round the globe; the fragment shader finds the sphere under each pixel and paints it. */
 const VERT = `#version 300 es
-in vec3 aPos;
+in vec2 aCorner;
+uniform vec2 uCenter;
+uniform float uReach;
+uniform vec2 uView;
+void main() {
+  vec2 s = uCenter + aCorner * uReach;
+  gl_Position = vec4(s.x / uView.x * 2.0 - 1.0, 1.0 - s.y / uView.y * 2.0, 0.0, 1.0);
+}`;
+
+/**
+ * Casts a ray from the eye (on the z axis, `uDist` from the centre, the same lens as `project`) through the pixel to
+ * the sphere, turns the hit back into longitude and latitude, and reads the photo there. Then: daylight from the upper
+ * left with the night side sinking to navy, a glint of sun on the oceans, sky blue at the limb, the slow scan band,
+ * and orange warmth round each lit stop.
+ */
+const FRAG = `#version 300 es
+precision highp float;
+uniform sampler2D uEarth;
 uniform mat3 uRot;
 uniform vec2 uCenter;
 uniform float uScale;
 uniform float uDist;
+uniform float uRadius;
 uniform vec2 uView;
-uniform float uSize;
-uniform float uTime;
 uniform float uScan;
 uniform vec3 uStops[32];
 uniform float uLit[32];
 uniform int uCount;
-out float vAlpha;
-out vec3 vColor;
+out vec4 outColor;
 void main() {
-  vec3 p = uRot * aPos;
-  float k = (uDist - 1.0) / (uDist - p.z);
-  vec2 s = uCenter + vec2(p.x, -p.y) * uScale * k;
-  gl_Position = vec4(s.x / uView.x * 2.0 - 1.0, 1.0 - s.y / uView.y * 2.0, 0.0, 1.0);
-  float horizon = 1.0 / uDist;
-  float front = smoothstep(horizon - 0.03, horizon + 0.22, p.z);
+  vec2 s = vec2(gl_FragCoord.x, uView.y - gl_FragCoord.y) - uCenter;
+  float edge = clamp(uRadius - length(s) + 0.5, 0.0, 1.0);
+  if (edge <= 0.0) discard;
+  float f = uScale * (uDist - 1.0);
+  vec3 d = vec3(s.x / f, -s.y / f, -1.0);
+  float dd = dot(d, d);
+  float disc = max(uDist * uDist - dd * (uDist * uDist - 1.0), 0.0);
+  float t = (uDist - sqrt(disc)) / dd;
+  vec3 p = normalize(vec3(0.0, 0.0, uDist) + t * d);
+  vec3 n = transpose(uRot) * p;
+  float lon = atan(n.x, n.z);
+  float lat = asin(clamp(n.y, -1.0, 1.0));
+  vec2 uv = vec2(lon / 6.2831853 + 0.5, 0.5 - lat / 3.14159265);
+  // The photo's edges meet at the date line, where u jumps from 1 to 0: take each gradient from whichever of two
+  // wraps doesn't jump, so no seam of blurred pixels runs down the Pacific.
+  float u2 = fract(uv.x + 0.5);
+  float ax = dFdx(uv.x), bx = dFdx(u2), ay = dFdy(uv.x), by = dFdy(u2);
+  vec2 gx = vec2(abs(ax) < abs(bx) ? ax : bx, dFdx(uv.y));
+  vec2 gy = vec2(abs(ay) < abs(by) ? ay : by, dFdy(uv.y));
+  vec3 photo = textureGrad(uEarth, uv, gx, gy).rgb;
+  vec3 view = normalize(vec3(0.0, 0.0, uDist) - p);
+  vec3 sun = normalize(vec3(-0.45, 0.5, 0.75));
+  float day = smoothstep(-0.3, 0.5, dot(p, sun));
+  vec3 navy = vec3(0.094, 0.133, 0.247);
+  vec3 col = photo * (0.3 + 0.85 * day);
+  col = mix(col, navy, (1.0 - day) * 0.45);
+  float water = smoothstep(0.04, 0.16, photo.b - max(photo.r, photo.g));
+  col += vec3(1.0, 0.93, 0.82) * pow(max(dot(p, normalize(sun + view)), 0.0), 70.0) * 0.45 * water * day;
+  vec3 sky = vec3(0.55, 0.72, 1.0);
+  col += sky * pow(1.0 - max(dot(p, view), 0.0), 2.5) * 0.6;
+  float off = mod(lon - uScan + 3.14159265, 6.2831853) - 3.14159265;
+  col += sky * exp(-off * off * 40.0) * 0.05;
   float glow = 0.0;
   for (int i = 0; i < 32; i++) {
     if (i >= uCount) break;
-    glow = max(glow, uLit[i] * smoothstep(0.9986, 0.99997, dot(aPos, uStops[i])));
+    glow = max(glow, uLit[i] * smoothstep(0.9986, 0.99997, dot(n, uStops[i])));
   }
-  float seed = fract(sin(dot(aPos.xy, vec2(12.9898, 78.233))) * 43758.5453);
-  float twinkle = 0.88 + 0.12 * sin(uTime * 1.6 + seed * 40.0);
-  float lon = atan(aPos.x, aPos.z);
-  float off = mod(lon - uScan + 3.14159265, 6.2831853) - 3.14159265;
-  float band = exp(-off * off * 40.0);
-  vec3 base = vec3(0.71, 0.74, 0.83);
-  vec3 sky = vec3(0.55, 0.72, 1.0);
-  vec3 orange = vec3(0.97, 0.58, 0.11);
-  vec3 col = mix(base, sky, band * 0.7);
-  col = mix(col, orange, clamp(glow * 1.5, 0.0, 1.0));
-  vColor = col;
-  vAlpha = mix(0.05, (0.5 + 0.3 * band + 0.6 * glow) * twinkle, front);
-  gl_PointSize = uSize * k * (1.0 + glow * 0.6) * mix(0.65, 1.0, front);
-}`;
-
-const FRAG = `#version 300 es
-precision mediump float;
-in float vAlpha;
-in vec3 vColor;
-out vec4 outColor;
-void main() {
-  vec2 d = gl_PointCoord - 0.5;
-  float r = length(d);
-  if (r > 0.5) discard;
-  float a = smoothstep(0.5, 0.2, r) * vAlpha;
-  outColor = vec4(vColor * a, a);
+  col = mix(col, col * 0.55 + vec3(0.97, 0.58, 0.11) * 0.55, glow * 0.75);
+  outColor = vec4(col * edge, edge);
 }`;
 
 type Gl = {
   gl: WebGL2RenderingContext;
   prog: WebGLProgram;
   buf: WebGLBuffer | null;
-  count: number;
+  tex: WebGLTexture | null;
+  /** Whether the photo is on the card yet; until it is, the navy body shows. */
+  ready: boolean;
   u: Record<string, WebGLUniformLocation | null>;
 };
 
@@ -146,7 +170,7 @@ function compile(gl: WebGL2RenderingContext, type: number, src: string): WebGLSh
   return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
 }
 
-function setupGl(canvas: HTMLCanvasElement, points: Float32Array): Gl | null {
+function setupGl(canvas: HTMLCanvasElement): Gl | null {
   const gl = canvas.getContext("webgl2", { antialias: false, premultipliedAlpha: true, alpha: true });
   if (!gl) return null;
   const vs = compile(gl, gl.VERTEX_SHADER, VERT);
@@ -163,18 +187,35 @@ function setupGl(canvas: HTMLCanvasElement, points: Float32Array): Gl | null {
   gl.useProgram(prog);
   const buf = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(gl.ARRAY_BUFFER, points, gl.STATIC_DRAW);
-  const loc = gl.getAttribLocation(prog, "aPos");
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, "aCorner");
   gl.enableVertexAttribArray(loc);
-  gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0);
-  gl.enable(gl.BLEND);
-  gl.blendFunc(gl.ONE, gl.ONE);
-  const names = ["uRot", "uCenter", "uScale", "uDist", "uView", "uSize", "uTime", "uScan", "uStops", "uLit", "uCount"];
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const tex = gl.createTexture();
+  const names = ["uEarth", "uRot", "uCenter", "uReach", "uScale", "uDist", "uRadius", "uView", "uScan", "uStops", "uLit", "uCount"];
   const u = Object.fromEntries(names.map((n) => [n, gl.getUniformLocation(prog, n)]));
-  return { gl, prog, buf, count: points.length / 3, u };
+  gl.uniform1i(u.uEarth!, 0);
+  return { gl, prog, buf, tex, ready: false, u };
 }
 
-/** The land lattice, built once per page load and kept for a remount (signing out and back, say). */
+/** Puts a photo on the graphics card, mipmapped, with as much anisotropic filtering as it offers for the poles and limb. */
+function upload(g: Gl, img: HTMLImageElement) {
+  const { gl } = g;
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D, g.tex);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, img);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  const aniso = gl.getExtension("EXT_texture_filter_anisotropic");
+  if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT) as number));
+  g.ready = true;
+}
+
+/** The 2D fallback's land lattice, built once per page load and kept for a remount (signing out and back, say). */
 const landCache = new Map<number, Float32Array>();
 /** Lattice points worked through per idle slice: a few milliseconds of work. */
 const LAND_SLICE = 12_000;
@@ -203,19 +244,24 @@ export class RouteGlobe {
   private front: CanvasRenderingContext2D;
   private glCanvas: HTMLCanvasElement;
   private gl: Gl | null = null;
-  /** The land, empty until `loadLand` has built it. */
+  /** The sharpest photo loaded so far, kept to put back on the card after a lost context. */
+  private earth: HTMLImageElement | null = null;
+  /** The photo on its way, if any. */
+  private loading: HTMLImageElement | null = null;
+  /** The 2D fallback's land dots, built only where there is no WebGL2. */
   private points: Float32Array = new Float32Array(0);
   private cancelLand: (() => void) | null = null;
   private changes = 0;
   private onLost = (e: Event) => {
-    // Keep the right to restore it, and draw the land in 2D until then.
+    // Keep the right to restore it; the plain navy body shows until then.
     e.preventDefault();
     this.gl = null;
     this.changes++;
   };
   private onRestored = () => {
-    if (this.points.length) this.gl = setupGl(this.glCanvas, this.points);
+    this.gl = setupGl(this.glCanvas);
     this.gl?.gl.viewport(0, 0, this.glCanvas.width, this.glCanvas.height);
+    if (this.gl && this.earth) upload(this.gl, this.earth);
     this.changes++;
   };
   private stops: GlobeStop[] = [];
@@ -245,13 +291,49 @@ export class RouteGlobe {
   }
 
   /**
-   * Builds the land in idle slices, so the page answers taps while it works, then hands it to the graphics card. A
-   * denser lattice on a big screen, where the globe is drawn larger. Until it is done the globe has no land.
+   * Puts the Earth on the globe: the small photo first, so there's a planet within a moment, then the sharpest one
+   * the screen and graphics card can use (8K on a big screen, 4K on a phone). Without WebGL2 it builds the pale land
+   * dots instead, in idle slices so the page answers taps while it works. Until either is ready the body is plain navy.
    */
   loadLand() {
+    this.gl = setupGl(this.glCanvas);
+    if (!this.gl) return this.loadDots();
+    const { gl } = this.gl;
+    gl.viewport(0, 0, this.glCanvas.width, this.glCanvas.height);
+    const max = gl.getParameter(gl.MAX_TEXTURE_SIZE) as number;
+    const sharp = max >= 8192 && window.innerWidth >= 700 ? EARTH.large : max >= 4096 ? EARTH.mid : null;
+    this.fetchPhoto(EARTH.small, () => {
+      if (sharp) this.fetchPhoto(sharp);
+    });
+  }
+
+  /** Loads and decodes a photo off the main thread, then hands it to the graphics card; `then` runs either way. */
+  private fetchPhoto(src: string, then?: () => void) {
+    const img = new Image();
+    img.decoding = "async";
+    img.src = src;
+    this.loading = img;
+    const done = (ok: boolean) => {
+      // Disposed, or overtaken: drop it.
+      if (this.loading !== img) return;
+      this.loading = null;
+      if (ok) {
+        this.earth = img;
+        if (this.gl && !this.gl.gl.isContextLost()) upload(this.gl, img);
+        this.changes++;
+      }
+      then?.();
+    };
+    img.decode().then(
+      () => done(true),
+      () => done(false),
+    );
+  }
+
+  private loadDots() {
     const n = window.innerWidth < 700 ? 90_000 : 150_000;
     const cached = landCache.get(n);
-    if (cached) return this.setLand(cached);
+    if (cached) return this.setDots(cached);
     const out: number[] = [];
     let i = 0;
     const slice = () => {
@@ -264,15 +346,13 @@ export class RouteGlobe {
       this.cancelLand = null;
       const points = new Float32Array(out);
       landCache.set(n, points);
-      this.setLand(points);
+      this.setDots(points);
     };
     this.cancelLand = whenIdle(slice);
   }
 
-  private setLand(points: Float32Array) {
+  private setDots(points: Float32Array) {
     this.points = points;
-    this.gl = setupGl(this.glCanvas, points);
-    this.gl?.gl.viewport(0, 0, this.glCanvas.width, this.glCanvas.height);
     this.changes++;
   }
 
@@ -281,13 +361,17 @@ export class RouteGlobe {
     return this.changes;
   }
 
-  /** Stops any land still being built and gives back what the graphics card holds. */
+  /** Stops any photo still loading or land still being built, and gives back what the graphics card holds. */
   dispose() {
     this.cancelLand?.();
     this.cancelLand = null;
+    this.loading?.removeAttribute("src");
+    this.loading = null;
+    this.earth = null;
     this.glCanvas.removeEventListener("webglcontextlost", this.onLost);
     this.glCanvas.removeEventListener("webglcontextrestored", this.onRestored);
     if (this.gl && !this.gl.gl.isContextLost()) {
+      this.gl.gl.deleteTexture(this.gl.tex);
       this.gl.gl.deleteBuffer(this.gl.buf);
       this.gl.gl.deleteProgram(this.gl.prog);
     }
@@ -441,18 +525,18 @@ export class RouteGlobe {
   }
 
   private drawLandGl(f: GlobeFrame, lens: Lens, m: Mat3) {
-    const { gl, u, count } = this.gl!;
+    const { gl, u, ready } = this.gl!;
     const d = this.dpr;
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
+    if (!ready) return;
     gl.uniformMatrix3fv(u.uRot!, false, columnMajor(m));
     gl.uniform2f(u.uCenter!, lens.cx * d, lens.cy * d);
+    gl.uniform1f(u.uReach!, lens.radius * d + 2);
     gl.uniform1f(u.uScale!, (lens.radius / outlineRatio(lens.dist)) * d);
     gl.uniform1f(u.uDist!, lens.dist);
+    gl.uniform1f(u.uRadius!, lens.radius * d);
     gl.uniform2f(u.uView!, this.w * d, this.h * d);
-    // Dots grow with the globe, so a close-up reads as a dot-matrix screen rather than dust.
-    gl.uniform1f(u.uSize!, clamp(lens.radius * 0.0085, 2.2, 5.2) * d);
-    gl.uniform1f(u.uTime!, f.time);
     gl.uniform1f(u.uScan!, f.time * 0.35);
     const n = Math.min(MAX_GLOW, this.stopVecs.length);
     const stops = new Float32Array(MAX_GLOW * 3);
@@ -464,7 +548,7 @@ export class RouteGlobe {
     gl.uniform3fv(u.uStops!, stops);
     gl.uniform1fv(u.uLit!, lit);
     gl.uniform1i(u.uCount!, n);
-    gl.drawArrays(gl.POINTS, 0, count);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
   /** Without WebGL2: the near-side land dots only, every other one, as plain squares. */
@@ -507,7 +591,7 @@ export class RouteGlobe {
       c.setLineDash([]);
       c.globalAlpha = 1;
     }
-    // The drawn part, in its mode's colour, over a navy casing so it stands off the dots.
+    // The drawn part, in its mode's colour, over a navy casing so it stands off the map.
     let head: { x: number; y: number; angle: number; hid: boolean; mode?: string } | null = null;
     legs.forEach((pts, i) => {
       const t = clamp(f.drawn - i);
