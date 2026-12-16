@@ -20,6 +20,7 @@ import type { AuthUser } from "../auth";
 import { namesFor } from "../demo";
 import { AppError, badRequest, forbidden, notFound } from "../errors";
 import { newId, nowIso } from "../ids";
+import type { Repositories } from "../repositories";
 import type { ExpenseProps } from "../repositories/expenses";
 import { buildLedger, expenseFields, ledgerCsv } from "../services/ledger";
 
@@ -31,6 +32,41 @@ function mergeBy(list: { personId: string; n: number }[]) {
   for (const x of list) map.set(x.personId, (map.get(x.personId) ?? 0) + x.n);
   return [...map].map(([personId, n]) => ({ personId, n }));
 }
+
+/**
+ * Moves everything one person paid and owes on a trip's ledger to another (a ledger guest who joined, or a guest
+ * account that signed up): who paid, the shares (added up when both were in a split) and the split as asked for.
+ * Returns how many expenses changed.
+ */
+export async function movePersonInLedger(repos: Pick<Repositories, "expenses">, tripId: string, fromId: string, toId: string): Promise<number> {
+  const guestId = fromId;
+  const userId = toId;
+  let moved = 0;
+  for (const e of await repos.expenses.list(tripId)) {
+    if (e.paidBy !== guestId && !e.shares.some((s) => s.personId === guestId)) continue;
+    // If both were in the split, their shares add up.
+    const merged = new Map<string, number>();
+    for (const s of e.shares) {
+      const pid = s.personId === guestId ? userId : s.personId;
+      merged.set(pid, (merged.get(pid) ?? 0) + s.cents);
+    }
+    const shares = [...merged].map(([personId, cents]) => ({ personId, cents }));
+    // The split as asked for, with the guest replaced; when both were in it, the exact amounts the stored shares hold.
+    const split: SplitBody | null = !e.split
+      ? null
+      : e.split.mode === "equal"
+        ? e.split.people.includes(userId) && e.split.people.includes(guestId)
+          ? { mode: "shares", weights: shares.map((s) => ({ personId: s.personId, weight: s.personId === userId ? 2 : 1 })) }
+          : { mode: "equal", people: e.split.people.map((p) => (p === guestId ? userId : p)) }
+        : e.split.mode === "shares"
+          ? { mode: "shares", weights: mergeBy(e.split.weights.map((w) => ({ personId: w.personId === guestId ? userId : w.personId, n: w.weight }))).map((w) => ({ personId: w.personId, weight: w.n })) }
+          : { mode: "exact", amounts: mergeBy(e.split.amounts.map((a) => ({ personId: a.personId === guestId ? userId : a.personId, n: a.amount }))).map((a) => ({ personId: a.personId, amount: a.n })) };
+    await repos.expenses.reassign(e.id, e.paidBy === guestId ? userId : e.paidBy, shares, split);
+    moved++;
+  }
+  return moved;
+}
+
 const guestParams = z.object({ id: z.string().min(1), guestId: z.string().min(1) });
 
 const staleExpense = (currentVersion?: number) =>
@@ -282,27 +318,7 @@ export function expenseRoutes(app: FastifyInstance, ctx: AppContext) {
     const { people, settings } = await peopleOf(id);
     if (!settings.guests.some((g) => g.id === guestId)) throw notFound("Guest");
     if (!people.some((p) => p.id === userId && p.kind === "member")) throw badRequest("Pick a member of the trip");
-    for (const e of await repos.expenses.list(id)) {
-      if (e.paidBy !== guestId && !e.shares.some((s) => s.personId === guestId)) continue;
-      // If both were in the split, their shares add up.
-      const merged = new Map<string, number>();
-      for (const s of e.shares) {
-        const pid = s.personId === guestId ? userId : s.personId;
-        merged.set(pid, (merged.get(pid) ?? 0) + s.cents);
-      }
-      const shares = [...merged].map(([personId, cents]) => ({ personId, cents }));
-      // The split as asked for, with the guest replaced; when both were in it, the exact amounts the stored shares hold.
-      const split: SplitBody | null = !e.split
-        ? null
-        : e.split.mode === "equal"
-          ? e.split.people.includes(userId) && e.split.people.includes(guestId)
-            ? { mode: "shares", weights: shares.map((s) => ({ personId: s.personId, weight: s.personId === userId ? 2 : 1 })) }
-            : { mode: "equal", people: e.split.people.map((p) => (p === guestId ? userId : p)) }
-          : e.split.mode === "shares"
-            ? { mode: "shares", weights: mergeBy(e.split.weights.map((w) => ({ personId: w.personId === guestId ? userId : w.personId, n: w.weight }))).map((w) => ({ personId: w.personId, weight: w.n })) }
-            : { mode: "exact", amounts: mergeBy(e.split.amounts.map((a) => ({ personId: a.personId === guestId ? userId : a.personId, n: a.amount }))).map((a) => ({ personId: a.personId, amount: a.n })) };
-      await repos.expenses.reassign(e.id, e.paidBy === guestId ? userId : e.paidBy, shares, split);
-    }
+    await movePersonInLedger(repos, id, guestId, userId);
     await repos.expenses.saveSettings(id, { ...settings, guests: settings.guests.filter((g) => g.id !== guestId) });
     ctx.notify(id, { kind: "expenses" }, user.id);
     return ledger(id, true);

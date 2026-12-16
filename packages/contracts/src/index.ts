@@ -26,3 +26,5 @@ export * from "./guide";
 export * from "./explore";
 export * from "./share";
 export * from "./nearby";
+export * from "./taste";
+export * from "./guests";

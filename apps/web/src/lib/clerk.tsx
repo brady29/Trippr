@@ -1,6 +1,6 @@
 "use client";
 
-import { ClerkProvider, SignInButton, useAuth as useClerkAuth, useClerk, useUser } from "@clerk/nextjs";
+import { ClerkProvider, SignInButton, SignUpButton, useAuth as useClerkAuth, useClerk, useUser } from "@clerk/nextjs";
 import { useEffect, useRef, type ReactNode } from "react";
 import { useAuth } from "./auth";
 
@@ -38,4 +38,8 @@ export function ClerkBridge() {
 
 export function ClerkSignIn({ children }: { children: ReactNode }) {
   return <SignInButton mode="modal">{children}</SignInButton>;
+}
+
+export function ClerkSignUp({ children }: { children: ReactNode }) {
+  return <SignUpButton mode="modal">{children}</SignUpButton>;
 }

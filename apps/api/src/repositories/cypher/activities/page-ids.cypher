@@ -10,7 +10,9 @@
 //   $cityCodes a list of city codes (the cities of one route): only ideas in those cities
 //   $unvoted   true = only ideas the member $userId hasn't voted on (swipe to vote)
 //   $voted     true = only ideas somebody has voted on, yes or no (the group-taste chart)
-//   $sort      relevance (votes, then own ideas, then score) | score | title
+//   $sort      relevance (votes, then own ideas, then the viewer's taste, then score) | score | title
+//   $tasteTags, $tasteCategories  the viewer's quiz interests and the catalogue categories they cover (spec feature 6):
+//              with relevance, ideas that fit more of them come first; empty lists change nothing
 MATCH (a:Activity)-[:FOR]->(:Trip {id: $tripId}), (a)-[:IN]->(c:City)
 WHERE coalesce(a.hidden, false) = false
   AND ($cityCode IS NULL OR c.code = $cityCode)
@@ -42,9 +44,12 @@ WITH a, votes, collect(tg.name) AS tags, (voters + plans + comments) AS engageme
 WHERE ($tag IS NULL OR $tag IN tags)
   AND ($scope <> 'mine' OR coalesce(a.catalogue, false) = false OR engagement > 0)
   AND ($includeUnlisted OR coalesce(a.listed, true) = true OR engagement > 0)
-WITH a, votes, CASE WHEN a.catalogue = true THEN 1 ELSE 0 END AS fromCatalogue
+WITH a, votes, tags, CASE WHEN a.catalogue = true THEN 1 ELSE 0 END AS fromCatalogue
 WITH a, CASE WHEN $sort = 'relevance' THEN votes ELSE 0 END AS k1,
         CASE WHEN $sort = 'relevance' THEN fromCatalogue ELSE 0 END AS k2,
+        CASE WHEN $sort = 'relevance'
+             THEN size([t IN tags WHERE t IN $tasteTags]) + CASE WHEN a.category IN $tasteCategories THEN 1 ELSE 0 END
+             ELSE 0 END AS kt,
         CASE WHEN $sort = 'title' THEN 0 ELSE coalesce(a.score, 0) END AS k3
 RETURN a.id AS id, k1, k2, k3
-ORDER BY k1 DESC, k2 ASC, k3 DESC, a.title ASC, a.id ASC
+ORDER BY k1 DESC, k2 ASC, kt DESC, k3 DESC, a.title ASC, a.id ASC

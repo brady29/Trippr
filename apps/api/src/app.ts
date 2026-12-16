@@ -73,6 +73,10 @@ import { mapRoutes } from "./routes/map";
 import { shareRoutes } from "./routes/shares";
 import { nearbyRoutes } from "./routes/nearby";
 import { withRedactedRequests } from "./log-redact";
+import { tasteRoutes } from "./routes/taste";
+import { guestMayCall, signUpNeeded } from "./services/guests/access";
+import { createGeminiPersonaWriter, type PersonaWriter } from "./services/taste/persona";
+import { createTasteService, type TasteService } from "./services/taste/service";
 
 declare module "fastify" {
   interface FastifyRequest {
@@ -106,6 +110,8 @@ export interface AppContext {
   setup: TripSetup;
   /** The AI budget: per-person daily allowances, Gadaboo's daily spend, and a log line per Gemini call. */
   ai: AiBudget;
+  /** Each person's taste quiz (spec feature 6): their answers, persona line, and what the recommender reads. */
+  taste: TasteService;
   /** Files kept for trips (the uploads bucket, or a local folder outside production); null when there's nowhere. */
   files: FileStore | null;
   live: LiveHub;
@@ -171,6 +177,10 @@ export interface BuildOptions {
   guideOrderer?: GuideOrderer | null;
   /** A fake fetch for the "Near you now" rain forecast; used only with NEARBY_WEATHER=on. */
   weatherFetch?: typeof fetch;
+  /** Overrides how Turnstile tokens are checked with Cloudflare (tests); checked only when TURNSTILE_SECRET is set. */
+  turnstileFetch?: typeof fetch;
+  /** Overrides the taste quiz's persona writer (tests); null means the plain line only. */
+  personaWriter?: PersonaWriter | null;
 }
 
 /** The trip setup planner the settings ask for; null means the rules planner alone. */
@@ -214,6 +224,8 @@ export async function buildApp({
   mailer,
   guideOrderer,
   weatherFetch,
+  turnstileFetch,
+  personaWriter,
 }: BuildOptions): Promise<FastifyInstance> {
   preloadQueries(db.dialect);
   const app = Fastify({
@@ -297,6 +309,8 @@ export async function buildApp({
     if (user.isDemo && req.method !== "GET" && req.method !== "HEAD") {
       throw forbidden(req.routeOptions.config.demoMessage ?? "The demo account is read-only");
     }
+    // Guests (spec feature 2) can plan their own trips; inviting, calendars, the inbox address and Telegram need an account.
+    if (user.guest && !guestMayCall(req.method, req.routeOptions.url)) throw signUpNeeded();
   });
 
   const ai = await openAiBudget(config, db, app.log);
@@ -316,6 +330,7 @@ export async function buildApp({
     placeLookup: lookup,
     inbox: undefined as unknown as Inbox,
     setup: undefined as unknown as TripSetup,
+    taste: undefined as unknown as TasteService,
     places: createPlaces({
       repos,
       geocoder: geocoder ?? (config.GEOCODER === "nominatim" ? createNominatim({ userAgent: config.GEOCODER_USER_AGENT }) : noGeocoder),
@@ -377,6 +392,13 @@ export async function buildApp({
   };
 
   ctx.inbox = createInbox(ctx);
+  ctx.taste = createTasteService({
+    repos,
+    media: ctx.media,
+    writer: personaWriter !== undefined ? personaWriter : gemini ? createGeminiPersonaWriter(gemini, { model: config.TASTE_MODEL }) : null,
+    ai,
+    log: app.log,
+  });
   const knownAreas = loadKnownAreas(config.SEED_DIR ?? fileURLToPath(new URL("../../../seed", import.meta.url)));
   ctx.setup = createTripSetup({
     db,
@@ -423,7 +445,8 @@ export async function buildApp({
   await app.register(async (scope) => {
     metaRoutes(scope, ctx);
     dataRoutes(scope, ctx);
-    authRoutes(scope, ctx);
+    authRoutes(scope, ctx, { turnstileFetch });
+    tasteRoutes(scope, ctx);
     tripRoutes(scope, ctx);
     routeRoutes(scope, ctx);
     activityRoutes(scope, ctx);

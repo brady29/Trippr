@@ -37,3 +37,4 @@ export * from "./price-watch";
 export * from "./guide-markdown";
 export * from "./opening-hours";
 export * from "./nearby";
+export * from "./taste";

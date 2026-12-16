@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { NotificationSettings } from "@/components/notification-settings";
 import { SavedPlaces } from "@/components/saved-places";
+import { TasteSummary } from "@/components/taste-quiz";
 import { BoardHeader } from "@/components/shell";
 import { Spinner } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
@@ -18,6 +19,7 @@ export default function MePage() {
           <Spinner />
         ) : status === "signedIn" ? (
           <>
+            {me?.isDemo ? null : <TasteSummary />}
             <NotificationSettings />
             {me?.isDemo ? null : <SavedPlaces />}
           </>

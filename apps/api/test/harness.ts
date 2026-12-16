@@ -18,6 +18,7 @@ import type { TelegramApi } from "../src/services/telegram/api";
 import type { PushSender } from "../src/services/notify/push";
 import type { Mailer } from "../src/services/reminders/mailer";
 import type { GuideOrderer } from "../src/services/guides/write-up";
+import type { PersonaWriter } from "../src/services/taste/persona";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 export const SEED_DIR = resolve(ROOT, "seed");
@@ -73,6 +74,10 @@ export async function startHarness(
     guideOrderer?: GuideOrderer;
     /** A fake fetch for the nearby rain forecast; used only when the test also sets NEARBY_WEATHER=on. */
     weatherFetch?: typeof fetch;
+    /** A fake fetch for Cloudflare Turnstile; checked only when the test also sets TURNSTILE_SECRET. */
+    turnstileFetch?: typeof fetch;
+    /** A fake persona writer for the taste quiz; without one, the plain line is used. */
+    personaWriter?: PersonaWriter;
   } = {},
 ): Promise<Harness> {
   const graph = `gadaboo_test_${randomBytes(4).toString("hex")}`;
@@ -123,6 +128,8 @@ export async function startHarness(
     ...(options.mailer ? { mailer: options.mailer } : {}),
     guideOrderer: options.guideOrderer ?? null,
     ...(options.weatherFetch ? { weatherFetch: options.weatherFetch } : {}),
+    ...(options.turnstileFetch ? { turnstileFetch: options.turnstileFetch } : {}),
+    personaWriter: options.personaWriter ?? null,
   });
   return {
     app,

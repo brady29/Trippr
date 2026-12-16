@@ -1,6 +1,8 @@
 "use client";
 
 import { OfflineBanner, OfflineManager } from "./offline";
+import { GuestBanner, SignUpSheet, openSignUp } from "./guest";
+import { useConfirm } from "./confirm";
 import type { RouteSummary } from "@gadaboo/contracts";
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -454,7 +456,8 @@ const THEMES: { id: ThemeChoice; label: string; icon: Icon }[] = [
 ];
 
 function AccountMenu({ open }: { open: boolean }) {
-  const { me, signOut } = useAuth();
+  const { me, signOut, isGuest } = useAuth();
+  const confirm = useConfirm();
   const btn = useRef<HTMLButtonElement>(null);
   const [show, setShow] = useState(false);
   const [theme, setTheme] = useState<ThemeChoice>("system");
@@ -486,7 +489,20 @@ function AccountMenu({ open }: { open: boolean }) {
           <div className="px-2.5 py-2">
             <div className="truncate font-medium text-amber">{me.name}</div>
             {me.isDemo ? <div className="text-xs text-amber-soft/70">Demo account, read-only</div> : null}
+            {isGuest ? <div className="text-xs text-amber-soft/70">Guest on this device</div> : null}
           </div>
+          {isGuest ? (
+            <button
+              role="menuitem"
+              onClick={() => {
+                close();
+                openSignUp();
+              }}
+              className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left font-medium text-amber hover:bg-board-3"
+            >
+              Sign up to keep your trips
+            </button>
+          ) : null}
           <MenuHeading>Appearance</MenuHeading>
           <div className="mx-1.5 mb-1 grid grid-cols-3 gap-1 rounded-lg bg-board p-1" role="group" aria-label="Appearance">
             {THEMES.map(({ id, label, icon: I }) => (
@@ -516,8 +532,19 @@ function AccountMenu({ open }: { open: boolean }) {
           </Link>
           <button
             role="menuitem"
-            onClick={() => {
+            onClick={async () => {
               close();
+              // A guest's trips live only in this browser's session: signing out loses them.
+              if (
+                isGuest &&
+                !(await confirm({
+                  title: "Sign out and lose your trips?",
+                  body: <p>You&apos;re a guest, so nothing is kept once you sign out. Sign up first to keep your trips.</p>,
+                  confirmLabel: "Sign out",
+                  danger: true,
+                }))
+              )
+                return;
               void signOut();
             }}
             className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left hover:bg-board-3 hover:text-amber"
@@ -664,6 +691,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       ) : null}
       <div className={`min-w-0 flex-1 ${phone ? "pl-14 print:pl-0" : ""}`}>
         <OfflineBanner />
+        <GuestBanner />
+        <SignUpSheet />
         <OfflineManager />
         {children}
       </div>

@@ -22,6 +22,7 @@ import { addDays, budgetPerPerson, draftRoute, mustDoDay, travelOptions } from "
 import { placeFacts } from "../services/setup/tools";
 import { newId, newToken } from "../ids";
 import { buildRouteView, summarize } from "../services/route-view";
+import { checkGuestTripLimit } from "../services/guests/access";
 
 const idParams = z.object({ id: z.string().min(1) });
 
@@ -49,6 +50,7 @@ export function tripRoutes(app: FastifyInstance, ctx: AppContext) {
   app.post("/trips", async (req, reply) => {
     const user = ctx.user(req);
     const body = ctx.parse(createTripBody, req.body);
+    await checkGuestTripLimit(repos, user);
     const mustDos = body.mustDos ?? [];
     const unknown = (await Promise.all(mustDos.map(async (m) => ((await repos.cities.get(m.cityCode)) ? null : m.cityCode)))).filter(Boolean);
     if (unknown.length) throw badRequest(`Unknown city ${unknown.join(", ")}`);

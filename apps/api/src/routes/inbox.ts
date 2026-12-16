@@ -80,7 +80,8 @@ export function inboxRoutes(app: FastifyInstance, ctx: AppContext) {
     const items = await repos.inbox.list(id);
     return {
       items: items.map((i) => redact(i, canSeePrivate)),
-      address: config.INBOX_EMAIL_ADDRESS ? addressFor(await ensureToken(id)) : null,
+      // A guest gets the address once they sign up (spec feature 2): it lets anyone who has it add to the trip.
+      address: config.INBOX_EMAIL_ADDRESS && !user.guest ? addressFor(await ensureToken(id)) : null,
       reader: ctx.inboxReader.name,
       lookup: ctx.placeLookup != null,
       canSeePrivate,

@@ -31,6 +31,8 @@ import { todosRepository } from "./todos";
 import { tripsRepository } from "./trips";
 import { accessRepository, usersRepository } from "./users";
 import { watchesRepository } from "./watches";
+import { tasteRepository } from "./taste";
+import { guestsRepository } from "./guests";
 
 /** One repository per aggregate; nothing outside this folder writes Cypher. */
 export function createRepositories(db: GraphClient) {
@@ -68,6 +70,8 @@ export function createRepositories(db: GraphClient) {
     guides: guidesRepository(db),
     shares: sharesRepository(db),
     nearby: nearbyRepository(db),
+    taste: tasteRepository(db),
+    guests: guestsRepository(db),
   };
 }
 

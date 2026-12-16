@@ -344,6 +344,21 @@ const envSchema = z.object({
    * in the gallery of popular trips, and anyone signed in can copy it into a trip of their own. Off when unset.
    */
   SHARES: optional(z.enum(["on", "off"])),
+  /**
+   * Starting without signing in (spec feature 2): POST /auth/guest makes a guest account for this device. "off" closes
+   * it (guests who already have one keep it). Unset: on, except in production without TURNSTILE_SECRET.
+   */
+  GUESTS: optional(z.enum(["on", "off"])),
+  /**
+   * Cloudflare Turnstile, which checks that a new guest is a person: the site key goes to the web app through
+   * /auth/config, and the secret (a secret) checks each token on the server. Unset: guests aren't checked (dev, tests).
+   */
+  TURNSTILE_SITE_KEY: optional(z.string().min(8)),
+  TURNSTILE_SECRET: optional(z.string().min(8)),
+  /** Cloudflare's token check; tests point it elsewhere. */
+  TURNSTILE_VERIFY_URL: z.string().url().default("https://challenges.cloudflare.com/turnstile/v0/siteverify"),
+  /** The model that writes each person's persona line from their taste quiz (a short, cheap call). */
+  TASTE_MODEL: text("gemini-4-hydrogen"),
 
   /** Comma-separated origins allowed by CORS. */
   WEB_ORIGIN: z.string().default("http://localhost:3000"),
@@ -370,6 +385,9 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   }
   if (Boolean(config.VAPID_PUBLIC_KEY) !== Boolean(config.VAPID_PRIVATE_KEY)) {
     throw new Error("VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY go together: set both, or neither");
+  }
+  if (Boolean(config.TURNSTILE_SITE_KEY) !== Boolean(config.TURNSTILE_SECRET)) {
+    throw new Error("TURNSTILE_SITE_KEY and TURNSTILE_SECRET go together: set both, or neither");
   }
   if (config.AUTH_JWKS_URL && !config.AUTH_ISSUER) {
     throw new Error("AUTH_ISSUER is required when AUTH_JWKS_URL is set");

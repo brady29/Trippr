@@ -15,7 +15,7 @@ import {
   type LibraryActivity,
   type PriceLevel,
 } from "@gadaboo/contracts";
-import { PLACE_STATUSES, type PlaceStatus, type When } from "@gadaboo/rules";
+import { INTEREST_CATEGORIES, PLACE_STATUSES, type PlaceStatus, type When } from "@gadaboo/rules";
 import type { GraphClient } from "../db/graph";
 import { newId, nowIso } from "../ids";
 import { parseCover } from "./media";
@@ -177,7 +177,7 @@ export function activitiesRepository(db: GraphClient) {
   }
 
   /** The filtered, ordered, paged view of the whole library, catalogue included. */
-  async function page(tripId: string, userId: string, query: ActivityPageParams): Promise<ActivityPage> {
+  async function page(tripId: string, userId: string, query: ActivityPageParams, tasteTags: readonly string[] = []): Promise<ActivityPage> {
     // "On the route": the cities that route stops in. A route with no stops (or of another trip) has no cities,
     // so nothing matches, which is the honest answer.
     const cityCodes = query.route
@@ -206,6 +206,8 @@ export function activitiesRepository(db: GraphClient) {
         priceLevel: query.priceLevel ?? null,
         q: query.q ? query.q.toLowerCase() : null,
         sort: query.sort,
+        tasteTags: [...tasteTags],
+        tasteCategories: [...new Set(tasteTags.flatMap((t) => (INTEREST_CATEGORIES as Record<string, readonly string[] | undefined>)[t] ?? []))],
       },
       read,
     );

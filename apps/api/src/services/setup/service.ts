@@ -7,6 +7,7 @@ import {
   daysBetween,
   distanceKm,
   fitRoute,
+  groupInterests,
   flightClassFactor,
   travelEstimateCad,
   travelOptions,
@@ -18,6 +19,8 @@ import { badRequest, notFound } from "../../errors";
 import { newId, nowIso } from "../../ids";
 import type { Repositories } from "../../repositories";
 import { buildRouteView } from "../route-view";
+import { answered } from "../taste/profile";
+import { plannerWhoIsGoing, tripTastes } from "../taste/prompt";
 import { listOf } from "./rules-planner";
 import { createPlannerTools, placeFacts, type KnownArea } from "./tools";
 import type { HomePlace, Plan, Planner, PlannerInput, SavedAnswers } from "./types";
@@ -101,6 +104,10 @@ export function createTripSetup(deps: TripSetupDeps) {
     try {
       const answers = JSON.parse(stored.answers) as SavedAnswers;
       step("read", "working");
+      // Who's going (spec feature 6): the members' quizzes, and their interests when the setup quiz named none.
+      const people = await tripTastes(repos, tripId).catch(() => []);
+      const group = plannerWhoIsGoing(people);
+      if (!answers.interests.length) answers.interests = groupInterests(people.filter((p) => answered(p.taste)).map((p) => p.taste!));
       const style = tripStyle(trip);
       const travellers = trip.travellers ?? 1;
       const homeCity = trip.homeCityCode ? await repos.cities.get(trip.homeCityCode) : null;
@@ -119,6 +126,7 @@ export function createTripSetup(deps: TripSetupDeps) {
         mustDos: mustDos.filter((m) => mustCities.has(m.cityCode)).map((m) => ({ ...m, cityName: mustCities.get(m.cityCode)!.name })),
         style,
         budgetPerPerson: trip.budgetPerPerson ?? quizBudget(answers.budget, travellers),
+        ...(group.length ? { group } : {}),
       };
       const tools = createPlannerTools({ db: deps.db, repos, style, travellers, home, knownAreas: deps.knownAreas });
       step("read", "done", `${input.travellers} ${input.travellers === 1 ? "traveller" : "travellers"}${input.totalNights ? `, ${input.totalNights} nights` : ""}`);

@@ -24,8 +24,11 @@ import {
 } from "@gadaboo/rules";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { api } from "@/lib/api";
+import { useAuth } from "@/lib/auth";
+import { answeredTaste, useMyTaste } from "@/lib/taste-quiz";
+import { TasteQuizDialog } from "./taste-quiz";
 import { keys } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
 import { cad, forGroup } from "./budget-panel";
@@ -267,6 +270,19 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
   const [style, setStyle] = useState<BudgetStyle>(DEFAULT_BUDGET_STYLE);
   // Review
   const [plan, setPlan] = useState(true);
+  // A guest who hasn't taken the taste quiz gets it between creating the trip and setting it up (spec feature 6).
+  const { isGuest } = useAuth();
+  const mine = useMyTaste();
+  const [quizThen, setQuizThen] = useState<string | null>(null);
+  // Start from the person's own taste: their interests and pace, until they change them here.
+  const prefilled = useRef(false);
+  useEffect(() => {
+    const taste = answeredTaste(mine.data);
+    if (prefilled.current || !taste) return;
+    prefilled.current = true;
+    if (taste.tags.length) setInterests((list) => (list.length ? list : taste.tags));
+    if (taste.pace) setPace(taste.pace);
+  }, [mine.data]);
 
   const ready = mustDos.filter((m) => m.city && m.title.trim() && m.from);
   const nights = startDate && latestReturn && latestReturn > startDate ? daysBetween(startDate, latestReturn) : null;
@@ -315,7 +331,8 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
     },
     onSuccess: ({ id, routeId }) => {
       void qc.invalidateQueries({ queryKey: keys.trips });
-      if (plan) router.push(`/trips/${id}/setup`);
+      if (plan && isGuest && mine.data && !mine.data.asked) setQuizThen(`/trips/${id}/setup`);
+      else if (plan) router.push(`/trips/${id}/setup`);
       else router.push(ready.length ? routeHref(id, routeId) : `/trips/${id}`);
     },
   });
@@ -358,6 +375,10 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
       />
     );
   };
+
+  if (quizThen) {
+    return <TasteQuizDialog intro="Before Gadaboo plans it, a minute on what you like. Skip anything." onClose={() => router.push(quizThen)} />;
+  }
 
   return (
     <form

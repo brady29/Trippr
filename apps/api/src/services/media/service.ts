@@ -198,7 +198,11 @@ export function createMedia(deps: {
   const now = deps.now ?? Date.now;
 
   async function forActivities(tripId: string, ids: string[]): Promise<Record<string, MediaItem[]>> {
-    const places = await deps.repos.media.places(tripId, ids);
+    return forPlaces(await deps.repos.media.places(tripId, ids));
+  }
+
+  /** The same for places already read (the taste quiz's catalogue places, which belong to no trip). */
+  async function forPlaces(places: MediaPlace[]): Promise<Record<string, MediaItem[]>> {
     const out: Record<string, MediaItem[]> = Object.fromEntries(places.map((p) => [p.id, []]));
     const cached = await deps.repos.media.cached(places.map((p) => p.id));
     const stale: MediaPlace[] = [];
@@ -248,6 +252,7 @@ export function createMedia(deps: {
 
   return {
     forActivities,
+    forPlaces,
     /** Cover photos for a route's cities the bundle doesn't cover, looked up in the background (MEDIA on only). */
     ensureCityCovers: cityCovers.ensure,
   };

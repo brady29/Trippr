@@ -16,6 +16,10 @@ export class ApiError extends Error {
 
 export const isConflict = (e: unknown) => e instanceof ApiError && e.code === "version_conflict";
 
+/** Sent on window when the API answers `sign_up_needed` (a guest tried something that needs an account). */
+export const SIGN_UP_NEEDED_EVENT = "gadaboo:sign-up-needed";
+export const isSignUpNeeded = (e: unknown) => e instanceof ApiError && e.code === "sign_up_needed";
+
 type TokenGetter = () => Promise<string | null>;
 let tokenGetter: TokenGetter = async () => null;
 
@@ -30,8 +34,8 @@ export async function authHeaders(): Promise<Record<string, string>> {
   return token ? { authorization: `Bearer ${token}` } : {};
 }
 
-async function request(path: string, init: RequestInit = {}): Promise<Response> {
-  const token = await tokenGetter();
+async function request(path: string, init: RequestInit = {}, explicitToken?: string): Promise<Response> {
+  const token = explicitToken ?? (await tokenGetter());
   const headers = new Headers(init.headers);
   if (token) headers.set("authorization", `Bearer ${token}`);
   if (init.body !== undefined && !(typeof FormData !== "undefined" && init.body instanceof FormData)) headers.set("content-type", "application/json");
@@ -48,22 +52,24 @@ async function request(path: string, init: RequestInit = {}): Promise<Response> 
     } catch {
       body = undefined;
     }
-    throw new ApiError(
-      res.status,
-      body?.error.code ?? "internal",
-      body?.error.message ?? `Request failed (${res.status})`,
-      body?.error.details,
-    );
+    const error = new ApiError(res.status, body?.error.code ?? "internal", body?.error.message ?? `Request failed (${res.status})`, body?.error.details);
+    // A guest tried something that needs an account: the app shell opens the sign-up sheet.
+    if (error.code === "sign_up_needed" && typeof window !== "undefined") window.dispatchEvent(new CustomEvent(SIGN_UP_NEEDED_EVENT, { detail: error.message }));
+    throw error;
   }
   return res;
 }
 
-export async function api<T>(path: string, options: { method?: string; body?: unknown; signal?: AbortSignal } = {}): Promise<T> {
-  const res = await request(path, {
-    method: options.method ?? "GET",
-    ...(options.body !== undefined ? { body: JSON.stringify(options.body) } : {}),
-    ...(options.signal ? { signal: options.signal } : {}),
-  });
+export async function api<T>(path: string, options: { method?: string; body?: unknown; signal?: AbortSignal; token?: string } = {}): Promise<T> {
+  const res = await request(
+    path,
+    {
+      method: options.method ?? "GET",
+      ...(options.body !== undefined ? { body: JSON.stringify(options.body) } : {}),
+      ...(options.signal ? { signal: options.signal } : {}),
+    },
+    options.token,
+  );
   if (res.status === 204) return undefined as T;
   return (await res.json()) as T;
 }

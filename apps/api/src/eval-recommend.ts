@@ -12,6 +12,8 @@
  * --min-hit10 0.5 (exit 1 below it), --cities europe|americas|asia|PAR,ROM,... (only those cities: the world batches from Feature 14
  * are scored on their own, so a weak new region doesn't hide behind the strong Asian one).
  * It exits 1 when an invariant check fails (a planned place suggested, a missing reason, ...), whatever the vectors.
+ * It also scores quiz-only groups (spec feature 6): members who took the taste quiz, picked places of a kind in other cities
+ * and have voted on nothing in the city yet, against the same city with no signal at all.
  */
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";

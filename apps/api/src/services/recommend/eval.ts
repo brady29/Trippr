@@ -1,5 +1,6 @@
+import { interestsFor } from "@gadaboo/rules";
 import type { CityActivity } from "../../repositories/recommend";
-import { TUNING, dot, isFresh, suggestForCity, type Tuning } from "./core";
+import { TUNING, dot, isFresh, suggestForCity, type QuizTaste, type Tuning } from "./core";
 
 /**
  * Offline evaluation of "Suggested for this stop" without a live group. It calls `suggestForCity`, the function the API
@@ -283,6 +284,34 @@ export interface ColdStart {
   explained: number;
 }
 
+/**
+ * Quiz only (spec feature 6): members who took the taste quiz and have voted on nothing in this city. Each synthetic member
+ * picked the profile's kind of place in "this or that" (two places of those categories from OTHER cities) and chose the
+ * interests that cover it. Measured against the same city with no signal at all.
+ */
+export interface QuizOnly {
+  cases: number;
+  /** Share of the top k in the profile's categories, with the quiz and with nothing. */
+  profileShareWithQuiz: number;
+  profileShareWithout: number;
+  /** The same with only the interests (no picks), to show what the picks add. */
+  profileShareTagsOnly: number;
+  basis: string[];
+  explained: number;
+}
+
+/** Synthetic quiz takers for a profile: each picked two places of its categories elsewhere and chose matching interests. */
+export function quizMembersFor(profile: Profile, elsewhere: EvalPlace[], options: EvalOptions, random: () => number): QuizTaste[] {
+  const kinds = elsewhere.filter((p) => profile.categories.includes(p.category));
+  return Array.from({ length: options.members }, (_, i) => ({
+    userId: `m${i + 1}`,
+    tags: [...new Set(profile.categories.flatMap((c) => interestsFor(c)))].slice(0, 5),
+    likes: shuffled(kinds, random)
+      .slice(0, 2)
+      .map((p) => ({ id: p.id, title: p.title, category: p.category, tags: [p.tag] })),
+  }));
+}
+
 export interface EvalReport {
   options: EvalOptions;
   cities: number;
@@ -292,6 +321,7 @@ export interface EvalReport {
   rows: MethodRow[];
   checks: Check[];
   coldStart: ColdStart;
+  quizOnly: QuizOnly;
 }
 
 const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
@@ -417,6 +447,39 @@ export function runEval(allPlaces: EvalPlace[], partial: Partial<EvalOptions> = 
   cold.tagShareWithoutTags = round(mean(without));
   cold.explained = coldPicks ? coldExplained / coldPicks : 1;
 
+  // Quiz only: the same profiles, but nobody voted here; the members only took the taste quiz.
+  const vectors = new Map(allPlaces.map((p) => [p.id, p.vector]));
+  const quizShares = { quiz: [] as number[], none: [] as number[], tags: [] as number[] };
+  const quizOnly: QuizOnly = { cases: 0, profileShareWithQuiz: 0, profileShareWithout: 0, profileShareTagsOnly: 0, basis: [], explained: 1 };
+  let quizPicks = 0;
+  let quizExplained = 0;
+  const quizRandom = mulberry32(options.seed + 6);
+  for (const [city, places] of cityList) {
+    const elsewhere = allPlaces.filter((p) => p.city !== city);
+    const base = { cityName: city, rows: rowsFor(places, null, null), otherTags: [], vectorOf: (id: string) => vectors.get(id) ?? null, userId: "m1", limit: options.k };
+    const none = suggestForCity(base);
+    for (const profile of profilesFor(city, places, { ...options, repeats: 1 }, quizRandom)) {
+      const quiz = quizMembersFor(profile, elsewhere, options, quizRandom);
+      if (!quiz.some((m) => m.likes.length)) continue;
+      quizOnly.cases++;
+      const withQuiz = suggestForCity({ ...base, quiz });
+      const tagsOnly = suggestForCity({ ...base, quiz: quiz.map((m) => ({ ...m, likes: [] })) });
+      const share = (ids: string[]) => ids.filter((id) => profile.categories.includes(places.find((p) => p.id === id)?.category ?? "")).length / Math.max(1, ids.length);
+      quizShares.quiz.push(share(withQuiz.picks.map((p) => p.row.id)));
+      quizShares.none.push(share(none.picks.map((p) => p.row.id)));
+      quizShares.tags.push(share(tagsOnly.picks.map((p) => p.row.id)));
+      quizOnly.basis.push(withQuiz.basis);
+      for (const p of withQuiz.picks) {
+        quizPicks++;
+        if (p.reason.text.trim()) quizExplained++;
+      }
+    }
+  }
+  quizOnly.profileShareWithQuiz = round(mean(quizShares.quiz));
+  quizOnly.profileShareWithout = round(mean(quizShares.none));
+  quizOnly.profileShareTagsOnly = round(mean(quizShares.tags));
+  quizOnly.explained = quizPicks ? quizExplained / quizPicks : 1;
+
   const shipped = rows[0]!;
   const checks: Check[] = [
     { kind: "invariant", name: "no suggestion is already planned, voted, commented on or the group's own", ok: violations.engaged === 0, detail: `${violations.engaged} of ${violations.picks} suggestions` },
@@ -428,10 +491,12 @@ export function runEval(allPlaces: EvalPlace[], partial: Partial<EvalOptions> = 
     { kind: "invariant", name: "cold start without any signal is based on the catalogue's ranking alone", ok: cold.basisWithoutSignals.every((b) => b === "catalogue_rank"), detail: `basis catalogue_rank in ${cold.basisWithoutSignals.filter((b) => b === "catalogue_rank").length} of ${cold.basisWithoutSignals.length} cities` },
     { kind: "quality", name: "cold start stays near the top of the catalogue's ranking", ok: cold.withinTop3k >= 0.9, detail: `${round(cold.withinTop3k * 100, 1)}% of the picks are in the catalogue's top ${3 * options.k}; ${round(cold.overlapWithRank * 100, 1)}% of its top ${options.k} are kept (diversity swaps some out)` },
     { kind: "quality", name: "cold start with a liked tag leans toward that tag", ok: cold.basisWithTags.every((b) => b === "tag_preferences") && cold.tagShareWithTags >= cold.tagShareWithoutTags, detail: `share of the top ${options.k} with the tag: ${cold.tagShareWithTags} (${cold.tagShareWithoutTags} without)` },
+    { kind: "invariant", name: "quiz-only members get suggestions from their taste, each with a reason", ok: quizOnly.basis.every((b) => b === "group_taste") && quizOnly.explained === 1, detail: `basis group_taste in ${quizOnly.basis.filter((b) => b === "group_taste").length} of ${quizOnly.cases} cases` },
+    { kind: "quality", name: "quiz-only members lean toward the kinds of place they picked", ok: quizOnly.profileShareWithQuiz >= quizOnly.profileShareWithout, detail: `share of the top ${options.k} in the picked categories: ${quizOnly.profileShareWithQuiz} with the quiz, ${quizOnly.profileShareTagsOnly} with its interests only, ${quizOnly.profileShareWithout} with nothing` },
     { kind: "quality", name: "the shipped method beats the baselines at hit@10", ok: rows.filter((r) => r.method.startsWith("baseline")).every((r) => shipped.hit10 >= r.hit10), detail: `${shipped.hit10} against ${rows.filter((r) => r.method.startsWith("baseline")).map((r) => `${r.method.replace("baseline: ", "")} ${r.hit10}`).join(", ")}` },
   ];
 
-  return { options, cities: cityList.length, profiles, cases, places: allPlaces.length, rows, checks, coldStart: cold };
+  return { options, cities: cityList.length, profiles, cases, places: allPlaces.length, rows, checks, coldStart: cold, quizOnly };
 }
 
 export function renderEval(report: EvalReport, title: string): string {
@@ -450,6 +515,8 @@ export function renderEval(report: EvalReport, title: string): string {
     "| check | kind | result | detail |",
     "|---|---|---|---|",
     ...report.checks.map((c) => `| ${c.name} | ${c.kind} | ${c.ok ? "pass" : "FAIL"} | ${c.detail} |`),
+    "",
+    `Quiz only (no votes in the city, every member took the taste quiz): ${report.quizOnly.cases} cases; share of the top ${report.options.k} in the kinds of place they picked: ${report.quizOnly.profileShareWithQuiz} with picks and interests, ${report.quizOnly.profileShareTagsOnly} with interests only, ${report.quizOnly.profileShareWithout} with nothing.`,
     "",
   ];
   return lines.join("\n");

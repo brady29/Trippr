@@ -9,6 +9,7 @@ import { createNotifier, type Notifier } from "../notify/service";
 import { telegramChunks } from "../notify/text";
 import type { TelegramApi } from "../telegram/api";
 import { digestHtml, type Mailer } from "./mailer";
+import { deleteStaleGuests } from "../guests/service";
 
 export interface ReminderDeps {
   repos: Repositories;
@@ -85,6 +86,8 @@ export interface RunResult {
   /** Members' devices the digest reached by web push. */
   pushSent: number;
   failures: number;
+  /** Unclaimed guests deleted after 30 days away (spec feature 2). */
+  guestsDeleted: number;
 }
 
 type Log = { info(obj: unknown, msg?: string): void; warn(obj: unknown, msg?: string): void };
@@ -102,7 +105,7 @@ export { telegramChunks };
  */
 export async function runReminders(deps: ReminderDeps, options: { today: string; dryRun?: boolean; tripId?: string; log: Log }): Promise<RunResult> {
   const { repos } = deps;
-  const result: RunResult = { trips: 0, digests: 0, telegramSent: 0, emailsSent: 0, pushSent: 0, failures: 0 };
+  const result: RunResult = { trips: 0, digests: 0, telegramSent: 0, emailsSent: 0, pushSent: 0, failures: 0, guestsDeleted: 0 };
   const notify = deps.notify ?? createNotifier({ store: repos.notify, push: null, telegram: null, mailer: deps.mailer, publicWebUrl: deps.publicWebUrl, log: options.log });
   const trips = options.tripId ? [{ id: options.tripId, name: "" }] : await repos.reminders.trips();
   for (const trip of trips) {
@@ -177,6 +180,13 @@ export async function runReminders(deps: ReminderDeps, options: { today: string;
       result.failures++;
       options.log.warn({ err: String(error) }, "reminders: couldn't delete old change sets");
     }
+  }
+  // Guests who never signed up are deleted 30 days after their last visit, with the trips only they were on.
+  if (!options.tripId) {
+    result.guestsDeleted = await deleteStaleGuests(repos, new Date(`${options.today}T00:00:00Z`), options.log, { dryRun: options.dryRun }).catch((error) => {
+      options.log.warn({ err: String(error) }, "reminder: guest cleanup failed");
+      return 0;
+    });
   }
   return result;
 }
