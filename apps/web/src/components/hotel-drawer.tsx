@@ -9,6 +9,7 @@ import { useConfirm } from "@/components/confirm";
 import { useDialogFocus } from "@/lib/focus";
 import { keys } from "@/lib/queries";
 import { BookingLinks } from "./booking-links";
+import { BookControl } from "./book-sheet";
 import { ThumbDownIcon, ThumbUpIcon, XIcon } from "./icons";
 import { MapsLink } from "./maps-link";
 import { StayCard } from "./stay-card";
@@ -390,6 +391,15 @@ export function HotelDrawer({
                         >
                           Delete
                         </button>
+                      </div>
+                    ) : null}
+                    {stay ? (
+                      <div className="mt-2 empty:hidden">
+                        <BookControl
+                          target={{ kind: "stay", tripId, stopId: stop.id, hotelId: h.id, title: h.name }}
+                          people={travellers}
+                          canBook={canEdit && stay.status !== "booked"}
+                        />
                       </div>
                     ) : null}
                     {bookedDates(h.id)?.arrive && booking !== h.id ? (

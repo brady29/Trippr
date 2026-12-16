@@ -8,7 +8,8 @@ import type { BookingEvent, BookingProvider } from "./provider";
 /**
  * What happens when the booking provider's webhook says how a checkout ended (spec feature 3, step 2): the booking
  * record settles, a confirmed stay becomes the stop's booked hotel (with the booking's dates), the member who booked
- * hears about it (notice kind booking_confirmed), and everyone looking at the trip sees the change.
+ * hears about it (notice kind booking_confirmed), and everyone looking at the trip sees the change. The live change is
+ * from "system", so the booker's own open pages refresh too.
  */
 
 /** A booking record as a member sees it: the reference only for editors and whoever booked it. */
@@ -110,9 +111,9 @@ export function createBookingSettler(ctx: Pick<AppContext, "repos" | "notify" | 
         await repos.bookingRecords.update(b.id, { status: "confirmed", reference: event.reference, confirmedAt: at, updatedAt: at });
         if (b.kind === "stay") {
           const routeId = await bookStay(b);
-          if (routeId) ctx.notify(b.tripId, { kind: "route", routeId }, b.userId);
+          if (routeId) ctx.notify(b.tripId, { kind: "route", routeId }, "system");
         }
-        ctx.notify(b.tripId, { kind: "activities" }, b.userId);
+        ctx.notify(b.tripId, { kind: "activities" }, "system");
         const sent = await ctx.notices.send(b.userId, confirmedNotice(b, event.reference, provider.name));
         if (sent.status === "failed") ctx.log.warn({ bookingId: b.id }, "booking: the confirmation notice didn't go out");
         return "applied";
@@ -123,7 +124,7 @@ export function createBookingSettler(ctx: Pick<AppContext, "repos" | "notify" | 
       if (b.status === event.type) return "duplicate";
       if (b.status === "confirmed" && event.type !== "cancelled") return "duplicate";
       await repos.bookingRecords.update(b.id, { status: event.type, updatedAt: at });
-      ctx.notify(b.tripId, { kind: "activities" }, b.userId);
+      ctx.notify(b.tripId, { kind: "activities" }, "system");
       return "applied";
     },
   };

@@ -127,6 +127,8 @@ export function useTripLive(tripId: string | undefined): { present: Present[]; c
           void qc.invalidateQueries({ queryKey: ["library"] });
           void qc.invalidateQueries({ queryKey: ["trip-activities"] });
           void qc.invalidateQueries({ queryKey: ["route"] });
+          // Bookings made in Gadaboo (feature 3) settle with an "activities" change.
+          void qc.invalidateQueries({ queryKey: ["booking-records", tripId] });
           break;
       }
     };
