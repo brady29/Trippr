@@ -8,7 +8,7 @@ description = "Local development and test values"
 paths = [
   '''^\.env\.example$''',
   '''^apps/api/test/''',
-  '''^packages/[^/]+/test/''',
+  '''^packages/contracts/test/''',
   '''^apps/web/e2e/''',
   '''^apps/web/playwright\.config\.ts$''',
   '''^docker-compose\.yml$''',
