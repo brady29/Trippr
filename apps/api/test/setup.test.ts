@@ -45,7 +45,8 @@ describe("trip setup with the Gemini planner", () => {
   const fake = createScriptedAdapter();
 
   beforeAll(async () => {
-    h = await startHarness({ modelAdapter: fake, env: { PLANNER_MODEL: "gemini-test" } });
+    // These tests run far more setups than a member's daily allowance (AI_MEMBER_SETUPS), which has its own tests.
+    h = await startHarness({ modelAdapter: fake, env: { PLANNER_MODEL: "gemini-test", AI_MEMBER_SETUPS: "1000" } });
     owner = await signIn(h.app, "Setup Owner");
   });
   afterAll(async () => {
@@ -288,6 +289,28 @@ describe("trip setup with the Gemini planner", () => {
     expect((await friend.api.post(`/trips/${tripId}/setup`)).status).toBe(403);
   });
 
+  it("tells the planner who's going from their taste quizzes, and fills empty interests from them", async () => {
+    const pal = await signIn(h.app, "Setup Pal");
+    const invite = await owner.api.post(`/trips/${tripId}/invites`, { role: "viewer" });
+    await pal.api.post(`/invites/${invite.body.token}/accept`);
+    await owner.api.put("/me/taste", { pace: "packed", tags: ["nightlife"], diet: ["vegetarian"], allergies: "peanuts", persona: "Night owl with a sweet tooth" });
+    await pal.api.put("/me/taste", { tags: ["art", "nightlife"] });
+    fake.script("planner", [{ fail: "unavailable", message: "Vertex AI is unavailable" }]);
+    const res = await owner.api.post<TripSetupResult>(`/trips/${tripId}/setup`, { answers: { ...quiz.setup, interests: [] } });
+    expect(res.status).toBe(200);
+    const first = fake.requests("planner")[0]!.transcript[0]!;
+    const asked = first.role === "member" ? first.parts.filter((p): p is string => typeof p === "string").join("") : "";
+    const brief = JSON.parse(asked.slice(asked.indexOf("{")));
+    expect(brief.interests).toEqual(["Nightlife", "Art and design"]);
+    expect(brief.whoIsGoing).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ name: "Setup Owner", persona: "Night owl with a sweet tooth", interests: ["Nightlife"], diet: ["Vegetarian"] }),
+        expect.objectContaining({ name: "Setup Pal", interests: ["Art and design", "Nightlife"] }),
+      ]),
+    );
+    expect(JSON.stringify(brief)).not.toContain("peanuts");
+  });
+
   it("finds countries by name", async () => {
     const res = await owner.api.get<{ iso: string; name: string }[]>("/countries?q=jap");
     expect(res.body[0]).toMatchObject({ iso: "JP", name: "Japan" });
@@ -479,7 +502,7 @@ describe("trip setup across API instances", () => {
     )[0]!;
 
   beforeAll(async () => {
-    h = await startHarness({ modelAdapter: held.model });
+    h = await startHarness({ modelAdapter: held.model, env: { AI_MEMBER_SETUPS: "1000" } });
     // A second instance on the same graph, as with API_MAX_INSTANCES > 1: nothing is shared but the database.
     b = await startInstance(h, { modelAdapter: held.model });
     owner = await signIn(h.app, "Instances Owner");

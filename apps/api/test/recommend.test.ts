@@ -290,3 +290,20 @@ describe("recommendations in use (GET /data/recommendations)", () => {
     expect((await metrics()).body.shown).toBe(before);
   });
 });
+
+describe("the taste quiz (spec feature 6)", () => {
+  it("a member's quiz picks count before anyone votes in the city, with a reason that says so", async () => {
+    // Nagoya: nobody has voted on or planned anything there.
+    const before = await suggest(nagoyaStop);
+    expect(before.body.basis).not.toBe("group_taste");
+    const saved = await viewer.api.put("/me/taste", { tags: ["food"], likes: [P.ramen.id, P.market.id], dislikes: [P.shrine.id] });
+    expect(saved.status).toBe(200);
+    const after = await suggest(nagoyaStop);
+    expect(after.status).toBe(200);
+    expect(after.body.basis).toBe("group_taste");
+    expect(after.body.signals.liked).toBeGreaterThanOrEqual(2);
+    const similar = after.body.suggestions.filter((s) => s.because === "similar");
+    for (const s of similar) expect(s.reason).toMatch(/taste quiz/);
+    await viewer.api.put("/me/taste", { tags: [], likes: [] });
+  });
+});

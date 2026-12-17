@@ -1,5 +1,6 @@
 "use client";
 
+import { TasteNudge } from "@/components/taste-quiz";
 import type { Invite, Member, Role, RouteSummary, RouteView, TripDetail } from "@gadaboo/contracts";
 import { hasRole } from "@gadaboo/contracts";
 import { setOffDate, shortDate } from "@gadaboo/rules";
@@ -9,6 +10,7 @@ import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
 import { roughCad } from "@/components/budget-panel";
 import { useConfirm } from "@/components/confirm";
+import { Photo } from "@/components/photo";
 import { SaveOffline } from "@/components/save-offline";
 import { ScreenError } from "@/components/screen-error";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
@@ -21,9 +23,11 @@ import { SwapIcon, usePulse } from "@/components/motion";
 import { ActionMenu, Button, ButtonLink, ChecksBadge, ErrorNote, Input, Panel, Select, Spinner, Tag, type MenuAction } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
+import { routeCityCovers } from "@/lib/photo";
 import { keys, useCitySearch, useCreateRoute, useRoute, useTrip } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
 import { CityField } from "@/components/city-field";
+import { WriteItUp } from "@/components/guides";
 import { PLANNER_NAME, useTripSetup } from "@/lib/setup";
 
 function RouteTags({ route }: { route: RouteSummary }) {
@@ -515,6 +519,7 @@ function MorePages({ tripId }: { tripId: string }) {
     ["todos", "To-dos", "Passports, passes and who still has to do what"],
     ["itinerary", "Itinerary", "Day by day, with a calendar feed and a printable copy"],
     ["today", "Today", "Tonight's hotel, today's tickets and plans"],
+    ["guides", "Guides", "What people wrote about the cities on the route"],
   ];
   return (
     <Panel title="More for this trip">
@@ -673,28 +678,46 @@ function Welcome({ trip }: { trip: TripDetail }) {
       ? "You can look around, vote on ideas and comment."
       : "You can vote on ideas, comment, and change the plan: stops, nights, tickets and hotels.";
   return (
-    <section className="rounded-2xl border border-ok/40 bg-ok/10 p-4" aria-labelledby="welcome-heading" data-testid="welcome-card">
-      <h2 id="welcome-heading" className="font-semibold">
-        You&apos;re in. Welcome to {trip.trip.name}
-      </h2>
-      <p className="mt-1 text-sm text-ink-soft">{can} A good place to start is the ideas: vote them up or down to say what you&apos;d like to do.</p>
-      <div className="mt-3 flex flex-wrap gap-2">
-        <ButtonLink href={`${base}/swipe`} variant="primary" size="sm">
-          Vote on the ideas
-        </ButtonLink>
-        {current ? (
-          <ButtonLink href={routeHref(trip.trip.id, current.id)} size="sm">
-            See the route
+    <>
+      <section className="rounded-2xl border border-ok/40 bg-ok/10 p-4" aria-labelledby="welcome-heading" data-testid="welcome-card">
+        <h2 id="welcome-heading" className="font-semibold">
+          You&apos;re in. Welcome to {trip.trip.name}
+        </h2>
+        <p className="mt-1 text-sm text-ink-soft">{can} A good place to start is the ideas: vote them up or down to say what you&apos;d like to do.</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <ButtonLink href={`${base}/swipe`} variant="primary" size="sm">
+            Vote on the ideas
           </ButtonLink>
-        ) : null}
-        <ButtonLink href="/guide" size="sm" variant="ghost">
-          How Gadaboo works
-        </ButtonLink>
-        <Button size="sm" variant="ghost" className="ml-auto" onClick={() => router.replace(base)}>
-          Got it
-        </Button>
-      </div>
-    </section>
+          {current ? (
+            <ButtonLink href={routeHref(trip.trip.id, current.id)} size="sm">
+              See the route
+            </ButtonLink>
+          ) : null}
+          <ButtonLink href="/guide" size="sm" variant="ghost">
+            How Gadaboo works
+          </ButtonLink>
+          <Button size="sm" variant="ghost" className="ml-auto" onClick={() => router.replace(base)}>
+            Got it
+          </Button>
+        </div>
+      </section>
+      {/* Just joined: the taste quiz, so the group's ideas and the agent fit them from the start. */}
+      <TasteNudge intro={`Your answers help ${trip.trip.name} fit you too.`} />
+    </>
+  );
+}
+
+/** The current route's cities, one photo after another, behind the trip's name. Credits are on the stop cards. */
+function CoverStrip({ covers }: { covers: ReturnType<typeof routeCityCovers> }) {
+  const shown = covers.slice(0, 6);
+  return (
+    <div className="flex h-full" data-testid="cover-strip">
+      {shown.map((c, i) => (
+        <div key={c.code} className="h-full min-w-0 flex-1">
+          <Photo cover={c.cover} aspect="fill" alt="" credit={false} eager={i < 3} sizes={`${Math.ceil(100 / shown.length)}vw`} />
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -712,12 +735,14 @@ function TripHome({ tripId }: { tripId: string }) {
   const current = t.routes.find((r) => r.isCurrent) ?? t.routes[0];
   const canEdit = hasRole(t.role, "editor");
   const compareReady = selected.length === 2;
+  const covers = routeCityCovers(currentView.data);
 
   return (
     <>
       <BoardHeader
         eyebrow={`Home · ${t.role}`}
         title={t.trip.name}
+        backdrop={covers.length ? <CoverStrip covers={covers} /> : undefined}
         meta={
           <>
             <BoardStat label="Departs" value={shortDate(setOffDate(t.trip.startDate, currentView.data?.stops[0]?.legs))} />
@@ -736,6 +761,7 @@ function TripHome({ tripId }: { tripId: string }) {
             </Suspense>
             <ArchivedBanner trip={t} />
             <SetupCard tripId={tripId} isOwner={t.role === "owner"} />
+            <WriteItUp tripId={tripId} />
             {current ? <CurrentRoute trip={t} route={current} /> : null}
 
             {/* The list is its own container: its rows turn into a table when the list is wide enough, wherever it sits. */}

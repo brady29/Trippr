@@ -3,6 +3,8 @@
     places.jsonl.gz   one curated place per line (BundlePlace), ordered by city and rank: what the load job reads
     places.parquet    the same places as the curated layer wrote them, for DuckDB and BigQuery
     sources.json      the source registry entries behind the places (licence, attribution, counts, freshness)
+    city_covers.json  optional: a cover photo per city (covers.py), written when the covers step has run; places
+                      then carry their own `cover` too
     stay_unit.jsonl.gz, hotels.jsonl.gz (+ Parquet copies)
                       optional: stay analytics units and open-data hotels (bundle_stay.py), written when the
                       stay stages have run for the same date; a bundle without them loads as before
@@ -51,6 +53,7 @@ from .bundle_stay import (
     write_parquet_copies,
 )
 from .cities import load_cities, load_countries
+from .covers import BundleCityCover, BundleCover, BundleCoversSummary, CoversFile, find_covers, read_covers
 from .curation import CurationConfig, load_curation_config
 from .duck import connect, rows, sql_str
 from .layout import (
@@ -75,6 +78,7 @@ PLACES_FILE = "places.jsonl.gz"
 PARQUET_FILE = "places.parquet"
 SOURCES_FILE = "sources.json"
 MANIFEST_FILE = "manifest.json"
+CITY_COVERS_FILE = "city_covers.json"
 
 
 class BundlePlaceSource(BaseModel):
@@ -113,6 +117,8 @@ class BundlePlace(BaseModel):
     wikidata_sitelinks: int | None
     wikivoyage_listed: bool | None
     sources: list[BundlePlaceSource] = Field(min_length=1)
+    # Its Wikidata P18 photo (covers step). Left out of the JSON line when there is none.
+    cover: BundleCover | None = None
 
 
 class BundleSourceInfo(BaseModel):
@@ -193,6 +199,8 @@ class BundleManifest(BaseModel):
     enrichment: BundleEnrichmentSummary | None = None
     # Present only when the stay stages ran for this date.
     stay: BundleStay | None = None
+    # Present only when the covers step ran before the bundle.
+    covers: BundleCoversSummary | None = None
 
 
 # --- writing ------------------------------------------------------------------------------------
@@ -268,7 +276,9 @@ def write_places(path: Path, places: Iterable[BundlePlace]) -> int:
     n = 0
     with open(path, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0, filename="") as gz:
         for p in places:
-            gz.write((p.model_dump_json() + "\n").encode("utf-8"))
+            # A place without a cover is written as it always was (no "cover": null).
+            line = p.model_dump_json(exclude={"cover"} if p.cover is None else None)
+            gz.write((line + "\n").encode("utf-8"))
             n += 1
     return n
 
@@ -276,6 +286,29 @@ def write_places(path: Path, places: Iterable[BundlePlace]) -> int:
 def read_places(path: Path) -> list[BundlePlace]:
     with gzip.open(path, "rt", encoding="utf-8") as fh:
         return [BundlePlace.model_validate_json(line) for line in fh if line.strip()]
+
+
+def attach_covers(places: list[BundlePlace], covers: CoversFile) -> list[BundlePlace]:
+    """Each place with the cover of its Wikidata item, when the covers step found one."""
+    return [
+        p.model_copy(update={"cover": covers.places.get(p.wikidata_qid)}) if p.wikidata_qid else p
+        for p in places
+    ]
+
+
+def read_city_covers(path: Path) -> list[BundleCityCover]:
+    return [BundleCityCover.model_validate(c) for c in read_json(path)]
+
+
+def covers_check(places: list[BundlePlace], city_covers: list[BundleCityCover]) -> CheckResult:
+    with_qid = sum(1 for p in places if p.wikidata_qid)
+    with_cover = sum(1 for p in places if p.cover)
+    return CheckResult(
+        "covers.coverage",
+        "info",
+        f"{with_cover:,} of {len(places):,} places ({with_qid:,} with a Wikidata item) and "
+        f"{len(city_covers)} cities have a cover photo",
+    )
 
 
 def source_infos(
@@ -352,6 +385,16 @@ def build_bundle(
         upstream = read_json(checks_file(out, date))
 
     enrichment = load_enrichment(out, date, [p.id for p in places])
+    found_covers = find_covers(out, date)
+    city_covers: list[BundleCityCover] = []
+    covers_summary: BundleCoversSummary | None = None
+    if found_covers is not None:
+        covers = read_covers(found_covers[0])
+        places = attach_covers(places, covers)
+        city_covers = covers.cities
+        covers_summary = BundleCoversSummary(
+            places=sum(1 for p in places if p.cover), cities=len(city_covers), source_date=found_covers[1]
+        )
 
     ctx = BundleCheckContext(
         registry=registry,
@@ -368,6 +411,8 @@ def build_bundle(
     stay_data = build_stay(out, date, registry=registry, config_dir=config_dir) if stay else None
     if stay_data:
         results += stay_data.results
+    if covers_summary is not None:
+        results.append(covers_check(places, city_covers))
     passed = not any(r.status == "fail" for r in results)
 
     target = bundle_dir(out, date)
@@ -382,6 +427,9 @@ def build_bundle(
         if parquet:
             write_enrichment_parquet(target / ENRICHMENT_PARQUET_FILE, enrichment)
             files.append(BundleFile(name=ENRICHMENT_PARQUET_FILE, sha256="", bytes=0, rows=n_enriched))
+    if city_covers:
+        write_json(target / CITY_COVERS_FILE, [c.model_dump(mode="json") for c in city_covers])
+        files.append(BundleFile(name=CITY_COVERS_FILE, sha256="", bytes=0, rows=len(city_covers)))
     infos = source_infos(registry, places, out, date)
     write_json(target / SOURCES_FILE, [i.model_dump(mode="json") for i in infos])
     files.append(BundleFile(name=SOURCES_FILE, sha256="", bytes=0, rows=len(infos)))
@@ -433,12 +481,15 @@ def build_bundle(
         checks=BundleChecks(passed=passed, results=[BundleCheck(**asdict(r)) for r in results]),
         enrichment=summarise(enrichment) if enrichment is not None else None,
         stay=stay_data.section if stay_data else None,
+        covers=covers_summary,
     )
     if enrichment is not None and (scores := eval_scores(out, models_by_use(enrichment))):
         manifest.evals["enrich"] = scores
     document = manifest.model_dump(mode="json")
     if document["stay"] is None:
         del document["stay"]  # bundles without stay data keep the format they always had
+    if document["covers"] is None:
+        del document["covers"]  # likewise bundles without covers
     write_json(target / MANIFEST_FILE, document)
     for r in results:
         log.log(
@@ -481,6 +532,13 @@ def bundle_report(manifest: BundleManifest) -> str:
             "",
             f"Enrichment: {e.places:,} of {c.places:,} places ({e.with_summary:,} AI summaries) by "
             f"{', '.join(e.models)}, newest answer {e.enriched_at}.",
+        ]
+    if manifest.covers:
+        cv = manifest.covers
+        lines += [
+            "",
+            f"Covers: {cv.places:,} of {c.places:,} places and {cv.cities} cities have a cover photo "
+            f"(covers/{cv.source_date}).",
         ]
     lines += ["", "| Source | Places citing it |", "|---|---:|"]
     lines += [f"| {s} | {n:,} |" for s, n in sorted(c.by_source.items())]

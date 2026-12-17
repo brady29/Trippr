@@ -1,16 +1,31 @@
-"use client";
-
-import type { CheckStatus, DataCheckView, DataLoadView, DataSourceView } from "@gadaboo/contracts";
+import type { CheckStatus, DataCheckView, DataLoadView, DataSourcesResponse, DataSourceView } from "@gadaboo/contracts";
 import { longDate } from "@gadaboo/rules";
-import Link from "next/link";
+import { Suspense } from "react";
+import { DataAi } from "@/components/data-ai";
+import { DataFooter } from "@/components/data-footer";
 import { DataMedia } from "@/components/data-media";
 import { DataRecommendations } from "@/components/data-recommendations";
 import { EnrichmentStats } from "@/components/data-enrichment";
 import { DataStay } from "@/components/data-stay";
 import { BoardHeader, BoardStat } from "@/components/shell";
-import { ErrorNote, Panel, Spinner, Tag } from "@/components/ui";
-import { useAuth } from "@/lib/auth";
-import { useDataSources } from "@/lib/queries";
+import { Panel, Tag } from "@/components/static";
+import { fetchPublic } from "@/lib/public-api";
+
+/**
+ * The Data page, drawn on the server: it is public, it only reads, and its numbers change when a bundle is loaded,
+ * so the HTML arrives with the content and the browser downloads no data-fetching code. The sources come first; the
+ * usage panels below stream in as their reads finish. Rendered per request, from reads cached for five minutes.
+ */
+export const dynamic = "force-dynamic";
+
+/** A panel's place while its read is on the way. */
+function Pending({ title }: { title: string }) {
+  return (
+    <Panel title={title}>
+      <p className="text-sm text-ink-faint">Loading…</p>
+    </Panel>
+  );
+}
 
 const day = (iso: string | null) => (iso ? iso.slice(0, 10) : "unknown");
 
@@ -189,10 +204,9 @@ function Evals({ load }: { load: DataLoadView }) {
   );
 }
 
-export default function DataPage() {
-  const { status } = useAuth();
-  const data = useDataSources();
-  const load = data.data?.latestLoad ?? null;
+export default async function DataPage() {
+  const sources = await fetchPublic<DataSourcesResponse>("/data/sources");
+  const load = sources?.latestLoad ?? null;
   return (
     <>
       <BoardHeader
@@ -205,7 +219,7 @@ export default function DataPage() {
               {/* Two dates, said apart: "2026-11-18 (today)" read as if the 18th were today. */}
               <BoardStat label="Data from" value={/^\d{4}-\d{2}-\d{2}$/.test(load.bundleDate) ? longDate(load.bundleDate) : load.bundleDate} />
               <BoardStat label="Loaded" value={ago(load.loadedAt)} />
-              <BoardStat label="Catalogue places" value={(data.data?.totals.listed ?? 0).toLocaleString("en-CA")} />
+              <BoardStat label="Catalogue places" value={(sources?.totals.listed ?? 0).toLocaleString("en-CA")} />
               <BoardStat label="Cities" value={load.counts.cities} />
               <BoardStat label="Checks" value={load.checks.passed ? "passed" : "FAILED"} />
             </>
@@ -213,9 +227,11 @@ export default function DataPage() {
         }
       />
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-6" data-testid="data-page">
-        {data.isPending ? <Spinner label="Loading the data sources" /> : null}
-        {data.error ? <ErrorNote error={data.error} /> : null}
-        {data.data ? (
+        {!sources ? (
+          <div role="alert" className="rounded-lg border border-err/30 bg-err/5 px-4 py-3 text-sm text-err">
+            The data sources couldn&apos;t be read just now. Try again in a minute.
+          </div>
+        ) : (
           <>
             <Panel title="How the places get here">
               <Pipeline />
@@ -272,9 +288,9 @@ export default function DataPage() {
               <h2 id="sources-heading" className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
                 Sources and licences
               </h2>
-              {data.data.sources.length ? (
+              {sources.sources.length ? (
                 <div className="grid gap-3 lg:grid-cols-2">
-                  {data.data.sources.map((s) => (
+                  {sources.sources.map((s) => (
                     <SourceCard key={s.id} source={s} />
                   ))}
                 </div>
@@ -286,28 +302,27 @@ export default function DataPage() {
             {load ? <EnrichmentStats load={load} /> : null}
             {load ? <Checks load={load} /> : null}
             {load ? <Evals load={load} /> : null}
-            <DataStay stay={data.data.stay} />
-            <DataMedia />
-            <DataRecommendations />
+            <DataStay stay={sources.stay} />
+            <Suspense fallback={<Pending title="Photos on idea cards" />}>
+              <DataMedia />
+            </Suspense>
+            <Suspense fallback={<Pending title="Recommendations in use" />}>
+              <DataRecommendations />
+            </Suspense>
+            <Suspense fallback={<Pending title="AI in use" />}>
+              <DataAi />
+            </Suspense>
 
             <Panel title="Licences and attribution">
               <ul className="list-disc space-y-1.5 pl-5 text-sm text-ink-soft" data-testid="licence-notes">
-                {data.data.notes.map((n) => (
+                {sources.notes.map((n) => (
                   <li key={n}>{n}</li>
                 ))}
               </ul>
-              <p className="mt-3 text-sm text-ink-soft">
-                {status === "signedIn" ? (
-                  <>
-                    Back to <Link href="/" className="text-sky hover:underline">your trips</Link>.
-                  </>
-                ) : (
-                  <>This page is public; the trip itself needs a sign-in.</>
-                )}
-              </p>
+              <DataFooter />
             </Panel>
           </>
-        ) : null}
+        )}
       </main>
     </>
   );

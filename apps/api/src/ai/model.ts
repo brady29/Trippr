@@ -11,7 +11,7 @@ export interface Model {
 }
 
 /** Which feature is asking. It picks the model name inside the adapter, tags logs and keys downgrade memory. */
-export type Purpose = "assistant" | "planner" | "inbox" | "lookup";
+export type Purpose = "assistant" | "planner" | "inbox" | "lookup" | "seed" | "camera" | "guide" | "taste";
 
 /** How hard the model thinks before answering. */
 export type Effort = "minimal" | "low" | "medium" | "high";
@@ -19,9 +19,9 @@ export type Effort = "minimal" | "low" | "medium" | "high";
 /** Grounding the model may use: web search, map search, and reading pages it is given or finds. */
 export type Grounding = "web" | "maps" | "pages";
 
-/** A file sent with the input, as base64. */
+/** A file sent with the input, as base64: a document, a photo, or a voice clip. */
 export interface Attachment {
-  mediaType: "application/pdf" | "image/jpeg" | "image/png" | "image/webp" | "image/gif";
+  mediaType: "application/pdf" | "image/jpeg" | "image/png" | "image/webp" | "image/gif" | "image/heic" | "audio/webm" | "audio/mp4" | "audio/ogg" | "audio/mpeg" | "audio/wav";
   data: string;
   name?: string;
 }

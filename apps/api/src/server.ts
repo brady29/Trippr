@@ -5,13 +5,18 @@ import { startErrorReporting } from "./monitoring";
 import { createTelegramApi } from "./services/telegram/api";
 
 const config = loadConfig();
-const errors = await startErrorReporting(config);
+// Tracing first, so error reporting knows not to set up its own (Sentry runs on OpenTelemetry too).
+const telemetry = config.OTEL_EXPORTER_OTLP_ENDPOINT
+  ? (await import("./telemetry")).startTelemetry({ ratio: config.OTEL_TRACES_SAMPLER_ARG, release: config.SENTRY_RELEASE, environment: config.NODE_ENV })
+  : null;
+const errors = await startErrorReporting(config, { tracing: Boolean(telemetry) });
 const startupLog = {
   info: (obj: unknown, msg?: string) => console.log(JSON.stringify({ level: 30, msg, ...(obj as object) })),
   warn: (obj: unknown, msg?: string) => console.warn(JSON.stringify({ level: 40, msg, ...(obj as object) })),
 };
 
-const db = await connectWithRetry(config, startupLog);
+const connected = await connectWithRetry(config, startupLog);
+const db = telemetry ? (await import("./telemetry/db")).traceQueries(connected) : connected;
 await prepareDatabase(db, config, startupLog);
 const app = await buildApp({ config, db, onError: errors?.capture });
 
@@ -20,6 +25,7 @@ const shutdown = async (signal: string) => {
   await app.close();
   await db.close();
   await errors?.close();
+  await telemetry?.close();
   process.exit(0);
 };
 process.on("SIGTERM", () => void shutdown("SIGTERM"));

@@ -33,7 +33,7 @@ interface Candidate extends TripCandidate {
 }
 
 /** What the personal inbox uses of the app. */
-export type PersonalInboxContext = Pick<AppContext, "repos" | "inboxReader" | "log" | "config">;
+export type PersonalInboxContext = Pick<AppContext, "repos" | "inboxReader" | "log" | "config" | "ai">;
 
 const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const stack = "font-family:system-ui,sans-serif";
@@ -171,6 +171,8 @@ export function createPersonalInbox(ctx: PersonalInboxContext, inbox: Inbox, mai
     let items: ExtractedItem[] | null = null;
     let readError: string | null = null;
     try {
+      // Gemini's read counts against the address owner's daily allowance; over it, the trip's inbox tries again later.
+      if (ctx.inboxReader.name === "gemini") await ctx.ai.charge({ id: owner.id }, "read");
       items = (await ctx.inboxReader.read({ from: mail.from, subject: mail.subject, text, links: [], pdfs: mail.pdfs, images: mail.images }, rctx)).items;
     } catch (e) {
       // The trip's inbox reads it again (and records the failure) once it's matched.

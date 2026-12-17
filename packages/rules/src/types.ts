@@ -32,6 +32,18 @@ export interface VisaRule {
   sourceUrl?: string;
   /** The day it was read, YYYY-MM-DD. */
   checkedOn?: string;
+  /**
+   * A shared area whose countries count days together, e.g. "schengen": moving between them is not a new entry,
+   * and the days add up across all of them. Every member country carries the same zone and rule.
+   */
+  zone?: string;
+  /** The area's name for people, e.g. "Schengen area". */
+  zoneName?: string;
+  /**
+   * Days are counted over a rolling window this long ("90 days in any 180"), across entries, instead of afresh
+   * for each entry.
+   */
+  windowDays?: number;
 }
 
 /**
@@ -143,6 +155,11 @@ export interface Check {
 }
 
 export interface VisaEntry extends CountryEntry {
+  /**
+   * The days that count against the limit by the end of this entry: the entry's own days, or with a rolling window,
+   * every day in the country (or area) in the window ending on this entry's last day.
+   */
+  usedDays: number;
   overLimit: boolean;
 }
 
@@ -159,6 +176,11 @@ export interface VisaSummary {
   sourceUrl?: string;
   checkedOn?: string;
   untilNote?: string;
+  /** For an area like Schengen: its id, and the countries on the route that count towards it (ISO codes). */
+  zone?: string;
+  members?: string[];
+  /** Days counted over a rolling window this long, across entries. */
+  windowDays?: number;
   entries: VisaEntry[];
 }
 

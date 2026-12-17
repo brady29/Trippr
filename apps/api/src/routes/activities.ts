@@ -39,7 +39,10 @@ export function activityRoutes(app: FastifyInstance, ctx: AppContext) {
     const user = ctx.user(req);
     const { id } = ctx.parse(idParams, req.params);
     await guards.trip(user, id, "viewer");
-    return repos.activities.page(id, user.id, ctx.parse(activityPageQuery, req.query));
+    const query = ctx.parse(activityPageQuery, req.query);
+    // With relevance, ideas that fit the viewer's taste quiz come before others the group hasn't voted on.
+    const taste = query.sort === "relevance" ? (await ctx.taste.view(user.id).catch(() => null))?.taste : null;
+    return repos.activities.page(id, user.id, query, taste && !taste.skipped ? taste.tags : []);
   });
 
   /** What the filter menus offer and the library's headline numbers. */
@@ -155,6 +158,8 @@ export function activityRoutes(app: FastifyInstance, ctx: AppContext) {
     const { text } = ctx.parse(commentBody, req.body);
     await repos.activities.addComment(user.id, id, text);
     ctx.notify(tripId, { kind: "activities" }, user.id);
+    // Each comment also shows in trip chat as a small line (feature 7), so the trip's talk is in one feed.
+    await ctx.chat.commentLine(user, tripId, id, text);
     reply.status(201);
     return repos.activities.comments(id);
   });

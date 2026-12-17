@@ -8,15 +8,18 @@
  *
  * Digests go to each trip's linked Telegram chats when the bot is set up
  * (TELEGRAM_BOT_TOKEN), and by email to members who opted in when
- * POSTMARK_SERVER_TOKEN and REMINDERS_FROM_EMAIL are set. Exit code 1 means
- * some sends failed.
+ * POSTMARK_SERVER_TOKEN and REMINDERS_FROM_EMAIL are set, and by web push to
+ * members who turn the digest on for their devices (VAPID_PUBLIC_KEY and
+ * VAPID_PRIVATE_KEY). Exit code 1 means some sends failed.
  */
 import { loadConfig } from "./config";
 import { createGraphClient } from "./db";
 import { createRepositories } from "./repositories";
 import { createFlightPrices } from "./services/flights/service";
+import { notifierFromConfig } from "./services/notify/service";
 import { createPostmarkMailer } from "./services/reminders/mailer";
 import { runReminders } from "./services/reminders/service";
+import { openFileStore } from "./services/uploads";
 import { createTelegramApi } from "./services/telegram/api";
 
 const log = {
@@ -36,16 +39,20 @@ const db = await createGraphClient(config);
 let exitCode = 0;
 try {
   const repos = createRepositories(db);
+  const telegram = config.TELEGRAM_BOT_TOKEN ? createTelegramApi(config.TELEGRAM_BOT_TOKEN, config.TELEGRAM_API_BASE) : null;
+  const mailer =
+    config.POSTMARK_SERVER_TOKEN && config.REMINDERS_FROM_EMAIL
+      ? createPostmarkMailer({ token: config.POSTMARK_SERVER_TOKEN, from: config.REMINDERS_FROM_EMAIL, base: config.POSTMARK_API_BASE })
+      : null;
   const result = await runReminders(
     {
       repos,
       flights: createFlightPrices({ config, repos, today: () => today }),
-      telegram: config.TELEGRAM_BOT_TOKEN ? createTelegramApi(config.TELEGRAM_BOT_TOKEN, config.TELEGRAM_API_BASE) : null,
-      mailer:
-        config.POSTMARK_SERVER_TOKEN && config.REMINDERS_FROM_EMAIL
-          ? createPostmarkMailer({ token: config.POSTMARK_SERVER_TOKEN, from: config.REMINDERS_FROM_EMAIL, base: config.POSTMARK_API_BASE })
-          : null,
+      telegram,
+      mailer,
       publicWebUrl: config.PUBLIC_WEB_URL,
+      notify: notifierFromConfig(config, repos.notify, { telegram, mailer, log, today: () => today }),
+      files: await openFileStore(config, db),
     },
     { today, dryRun: args.includes("--dry-run"), ...(option("--trip") ? { tripId: option("--trip")! } : {}), log },
   );

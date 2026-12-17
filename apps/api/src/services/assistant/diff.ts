@@ -1,6 +1,6 @@
 import type { ActivityRef, AssistantChange, AssistantDiff, AssistantDiffRow, Hub, Leg, RouteView } from "@gadaboo/contracts";
 import { computeSchedule, shortDate } from "@gadaboo/rules";
-import { MODE_LABEL } from "./proposals";
+import { findLeg, joinNote, MODE_LABEL } from "./proposals";
 
 /**
  * Before/after views for suggested changes, the pure part. Each view shows the
@@ -45,7 +45,12 @@ function stopsDiff(view: RouteView, after: StopLine[]): AssistantDiff {
   const before: StopLine[] = view.stops.map((s) => ({ id: s.id, cityName: s.city.name, nights: s.nights }));
   const was = stopLines(start, before);
   const now = stopLines(start, after);
-  const rows = after.map((s) => ({ before: was.get(s.id) ?? null, after: now.get(s.id)! }));
+  const rows: AssistantDiffRow[] = after.map((s) => ({ before: was.get(s.id) ?? null, after: now.get(s.id)! }));
+  // A stop that goes shows where it was.
+  const kept = new Set(after.map((s) => s.id));
+  before.forEach((s, i) => {
+    if (!kept.has(s.id)) rows.splice(Math.min(i, rows.length), 0, { before: was.get(s.id)!, after: null });
+  });
   const home = (lines: StopLine[]) => computeSchedule(start, lines.map((s) => ({ ...s, countryIso: "", countryName: "" }))).returnDate;
   const homeBefore = home(before);
   const homeAfter = home(after);
@@ -76,7 +81,23 @@ export interface DiffFacts {
   activities: { id: string; title: string; cityCode: string }[];
   cities: Map<string, { code: string; name: string }>;
   hubs: Map<string, Hub>;
+  /** The trip's hotels by id (choose_stay). */
+  hotels?: Map<string, { id: string; name: string }>;
 }
+
+/** One stop's planned activities before and after a change to one of them (null: it comes off the plan). */
+function plannedDiff(stop: RouteView["stops"][number], activityId: string, updated: ActivityRef | null): AssistantDiff {
+  const after = [...stop.planned.filter((a) => a.id !== activityId), ...(updated ? [updated] : [])].sort(byDay);
+  const rows: AssistantDiffRow[] = after.map((a) => {
+    const was = stop.planned.find((b) => b.id === a.id);
+    return { before: was ? activityLine(was) : null, after: activityLine(a) };
+  });
+  const gone = stop.planned.find((a) => a.id === activityId);
+  if (!updated && gone) rows.push({ before: activityLine(gone), after: null });
+  return { title: `Planned in ${stop.city.name}`, ...trimRows(rows, "activity") };
+}
+
+const lines = (view: RouteView): StopLine[] => view.stops.map((s) => ({ id: s.id, cityName: s.city.name, nights: s.nights }));
 
 /**
  * The before/after view for one checked change, or null when there is none to
@@ -98,7 +119,8 @@ export function diffFor(change: AssistantChange, facts: DiffFacts): AssistantDif
       lines.splice(at, 0, { id: "__new__", cityName, nights: change.nights });
       return stopsDiff(view!, lines);
     }
-    case "plan_activity": {
+    case "plan_activity":
+    case "schedule_activity": {
       const stop = view!.stops.find((s) => s.id === change.stopId);
       if (!stop) return null;
       const title = stop.planned.find((a) => a.id === change.activityId)?.title ?? facts.activities.find((a) => a.id === change.activityId)?.title ?? "Activity";
@@ -110,12 +132,68 @@ export function diffFor(change: AssistantChange, facts: DiffFacts): AssistantDif
         startTime: change.startTime ?? current?.startTime ?? null,
         durationMin: change.durationMin ?? current?.durationMin ?? null,
       };
-      const after = [...stop.planned.filter((a) => a.id !== change.activityId), updated].sort(byDay);
-      const rows = after.map((a) => {
-        const was = stop.planned.find((b) => b.id === a.id);
-        return { before: was ? activityLine(was) : null, after: activityLine(a) };
+      return plannedDiff(stop, change.activityId, updated);
+    }
+    case "unplan_activity": {
+      const stop = view!.stops.find((s) => s.id === change.stopId);
+      return stop ? plannedDiff(stop, change.activityId, null) : null;
+    }
+    case "remove_stop":
+      return stopsDiff(view!, lines(view!).filter((s) => s.id !== change.stopId));
+    case "reorder_stops": {
+      const byId = new Map(lines(view!).map((s) => [s.id, s]));
+      return stopsDiff(view!, change.stopIds.flatMap((id) => (byId.has(id) ? [byId.get(id)!] : [])));
+    }
+    case "move_nights":
+      return stopsDiff(
+        view!,
+        lines(view!).map((s) =>
+          s.id === change.fromStopId ? { ...s, nights: Math.max(s.nights - change.nights, 0) } : s.id === change.toStopId ? { ...s, nights: s.nights + change.nights } : s,
+        ),
+      );
+    case "set_arrive_mode": {
+      const stop = view!.stops.find((s) => s.id === change.stopId);
+      if (!stop) return null;
+      const line = (mode: Leg["mode"], note: string | null | undefined) => [`By ${MODE_LABEL[mode]}`, note || null].filter(Boolean).join(" · ");
+      return {
+        title: `Getting to ${stop.city.name}`,
+        rows: [{ before: line(stop.arriveMode, stop.arriveNote), after: line(change.arriveMode, change.arriveNote ?? stop.arriveNote) }],
+      };
+    }
+    case "add_note": {
+      const stop = view!.stops.find((s) => s.id === change.stopId);
+      if (!stop) return null;
+      const before = (stop.notes ?? "").split("\n").filter((l) => l.trim());
+      const after = joinNote(stop.notes, change.note).split("\n").filter((l) => l.trim());
+      const rows: AssistantDiffRow[] = after.map((l, i) => ({ before: i < before.length ? before[i]! : null, after: l }));
+      return { title: `Notes for ${stop.city.name}`, ...trimRows(rows, "line") };
+    }
+    case "patch_leg":
+    case "remove_leg": {
+      const found = findLeg(view!, change.legId);
+      if (!found) return null;
+      const legs = found.stop ? found.stop.legs : (view!.homeLegs ?? []);
+      const rows: AssistantDiffRow[] = legs.map((l) => {
+        const line = legLine(l, hubName(l.from), hubName(l.to));
+        if (l.id !== change.legId) return { before: line, after: line };
+        if (change.kind === "remove_leg") return { before: line, after: null };
+        const patched = { ...l, ...Object.fromEntries(Object.entries(change.patch).filter(([, v]) => v !== undefined)) } as Leg;
+        return { before: line, after: legLine(patched, hubName(l.from), hubName(l.to)) };
       });
-      return { title: `Planned in ${stop.city.name}`, ...trimRows(rows, "activity") };
+      return { title: found.stop ? `Getting to ${found.stop.city.name}` : "Getting home", ...trimRows(rows, "ticket") };
+    }
+    case "choose_stay": {
+      const stop = view!.stops.find((s) => s.id === change.stopId);
+      if (!stop) return null;
+      const hotelLine = (name: string, status: string) => `${name} · ${status}`;
+      const rows: AssistantDiffRow[] = stop.stays.map((st) => {
+        const now = st.hotel.id === change.hotelId ? "chosen" : st.status === "chosen" || st.status === "booked" ? "shortlist" : st.status;
+        return { before: hotelLine(st.hotel.name, st.status), after: hotelLine(st.hotel.name, now) };
+      });
+      if (!stop.stays.some((st) => st.hotel.id === change.hotelId)) {
+        rows.push({ before: null, after: hotelLine(facts.hotels?.get(change.hotelId)?.name ?? "Hotel", "chosen") });
+      }
+      return { title: `Hotels in ${stop.city.name}`, ...trimRows(rows, "hotel") };
     }
     case "add_activity": {
       const cityName = facts.cities.get(change.cityCode)?.name ?? change.cityCode;

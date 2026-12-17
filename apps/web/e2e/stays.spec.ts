@@ -66,7 +66,7 @@ test.describe("Area cards", () => {
     const drawer = await openStay(page, "TYO");
     const card = drawer.locator('[data-testid="stay-block"][data-area="area-tyo-shibuya"]').getByTestId("stay-card");
     await expect(card.getByTestId("stay-snapshot")).toHaveText("Snapshot 2026-09-25");
-    await expect(card.getByTestId("stay-coverage")).toHaveText("Inside Airbnb covers 2 of 108 cities.");
+    await expect(card.getByTestId("stay-coverage")).toHaveText("Inside Airbnb covers 2 of 208 cities.");
     await expect(card.getByTestId("stay-attribution")).toContainText("Data from Inside Airbnb (insideairbnb.com), CC BY 4.0");
   });
 
@@ -93,7 +93,7 @@ test.describe("Area cards", () => {
     const card = block.getByTestId("stay-card");
     await expect(card).toHaveAttribute("data-state", "none");
     await expect(card.getByTestId("stay-empty-title")).toHaveText("No stay data for this city");
-    await expect(card).toContainText("Inside Airbnb covers 2 of 108 cities");
+    await expect(card).toContainText("Inside Airbnb covers 2 of 208 cities");
     await expect(block.getByTestId("stay-score")).toHaveCount(0);
     await expect(block.getByTestId("stay-price")).toHaveCount(0);
     // The search links are still useful there.
@@ -165,7 +165,7 @@ test.describe("the Data page", () => {
     await page.goto("/data");
     const stay = page.getByTestId("data-stay");
     await expect(stay).toBeVisible();
-    await expect(page.getByTestId("stay-coverage-note")).toContainText("Inside Airbnb covers 2 of 108 cities");
+    await expect(page.getByTestId("stay-coverage-note")).toContainText("Inside Airbnb covers 2 of 208 cities");
     await expect(stay.locator('[data-testid="stay-city"][data-city="TYO"]')).toContainText("2026-09-25");
     await expect(stay.locator('[data-testid="stay-city"][data-city="SIN"]')).toContainText("2026-09-23");
     await expect(page.getByTestId("stay-attribution")).toContainText("Data from Inside Airbnb (insideairbnb.com), CC BY 4.0");

@@ -1,6 +1,6 @@
 import type { Hub, Leg, RouteView, StopView } from "@gadaboo/contracts";
 import { describe, expect, it } from "vitest";
-import { mapHome } from "./stops";
+import { mapHome, mapStops, stopPoints } from "./stops";
 
 const hub = (id: string, cityCode: string, cityName: string, lat: number, lon: number, kind: Hub["kind"] = "airport"): Hub => ({ kind, id, name: `${cityName} hub`, lat, lon, cityCode, cityName });
 const leg = (from: Hub, to: Hub, mode: Leg["mode"] = "flight") => ({ id: `${from.id}-${to.id}`, seq: 0, mode, from, to, status: "idea" }) as Leg;
@@ -30,5 +30,27 @@ describe("where the map's opening scene starts", () => {
   it("names a station by its own code, when it has one", () => {
     const station = { ...hub("stn-union", "YTO", "Toronto", 43.64, -79.38, "station"), code: "TUS" };
     expect(mapHome(view([stop("MTL", [leg(station, hub("stn-mtl", "MTL", "Montreal", 45.5, -73.57, "station"), "train")])]))?.code).toBe("TUS");
+  });
+});
+
+describe("stops never drop off the map", () => {
+  it("puts a stop whose city has no coordinates between its neighbours, marked approximate", () => {
+    const points = stopPoints([{ lat: 10, lon: 100 }, { lat: null, lon: null }, { lat: 20, lon: 110 }]);
+    expect(points[1]).toEqual({ lat: 15, lon: 105, approximate: true });
+    expect(points[0]).toEqual({ lat: 10, lon: 100, approximate: false });
+  });
+
+  it("treats 0, 0 as no coordinates, and puts a stop at an end beside its nearest neighbour", () => {
+    const points = stopPoints([{ lat: 0, lon: 0 }, { lat: 10, lon: 100 }]);
+    expect(points[0]).toMatchObject({ lat: 10, approximate: true });
+    expect(points[0]!.lon).toBeCloseTo(99.75);
+    expect(stopPoints([{ lat: null, lon: null }])).toEqual([null]);
+  });
+
+  it("keeps every stop on the night map", () => {
+    const missing = { id: "X", city: { code: "XXX", name: "Nowhere", lat: 0, lon: 0 }, legs: [], arriveMode: "flight" } as unknown as StopView;
+    const out = mapStops([stop("TYO", []), missing, { ...stop("OSA", []), city: { code: "OSA", name: "OSA", lat: 34.7, lon: 135.5 } } as StopView]);
+    expect(out.map((s) => s.code)).toEqual(["TYO", "XXX", "OSA"]);
+    expect(out[1]!.lat).toBeCloseTo(35.2);
   });
 });

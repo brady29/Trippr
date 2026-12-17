@@ -7,6 +7,8 @@ import { api } from "./api";
 import { useAuth } from "./auth";
 
 export const flightKeys = {
+  /** Every trip's flight lines (a prefix, for refreshing them all). */
+  trips: ["flight-prices", "trip"] as const,
   trip: (tripId: string) => ["flight-prices", "trip", tripId] as const,
   leg: (legId: string) => ["flight-prices", "leg", legId] as const,
 };

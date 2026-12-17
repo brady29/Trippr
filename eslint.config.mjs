@@ -5,7 +5,7 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   {
-    ignores: [".claude/**", "pipelines/**","**/node_modules/**", "**/dist/**", "**/.next/**", "**/.next-e2e/**", "**/.next-*/**", "**/playwright-report/**", "**/next-env.d.ts"],
+    ignores: [".claude/**", "pipelines/**","**/node_modules/**", "**/dist/**", "**/.next/**", "**/.next-e2e/**", "**/.next-*/**", "**/playwright-report/**", "**/next-env.d.ts", "apps/mobile/android/**", "apps/mobile/ios/**", "apps/mobile/www/**"],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

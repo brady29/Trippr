@@ -1,8 +1,6 @@
-"use client";
-
 import type { CheckStatus, DataStayView } from "@gadaboo/contracts";
 import { STAY_PART_KEYS, STAY_PART_LABELS } from "@gadaboo/contracts";
-import { Panel } from "./ui";
+import { Panel } from "./static";
 
 const STATUS_STYLE: Record<CheckStatus, string> = {
   pass: "bg-ok/10 text-ok",

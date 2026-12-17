@@ -1,0 +1,52 @@
+name: Mobile app check
+
+# Builds an unsigned debug APK of the Capacitor app on every change to apps/mobile, with no secrets: the Android
+# project is generated (npx cap add android), the share pieces in native/ are applied (scripts/apply-native.mjs) and
+# Gradle builds it. The signed store builds stay in mobile.yml, started by hand.
+
+on:
+  pull_request:
+    paths: ["apps/mobile/**", ".github/workflows/mobile-check.yml"]
+  push:
+    branches: [main]
+    paths: ["apps/mobile/**", ".github/workflows/mobile-check.yml"]
+
+concurrency:
+  group: mobile-check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: apps/mobile
+
+jobs:
+  android-debug:
+    name: Android debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm install --no-audit --no-fund
+      - name: Generate the Android project and apply native/
+        run: |
+          test -d android || npx cap add android
+          node scripts/apply-native.mjs
+          npx cap sync android
+      - name: Build
+        working-directory: apps/mobile/android
+        run: ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v6
+        with:
+          name: gadaboo-android-debug-${{ github.run_number }}
+          path: apps/mobile/android/app/build/outputs/apk/debug/*.apk
+          retention-days: 7

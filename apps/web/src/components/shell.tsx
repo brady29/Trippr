@@ -109,6 +109,7 @@ export function BoardHeader({
   meta,
   actions,
   below,
+  backdrop,
   width = "max-w-6xl",
 }: {
   eyebrow: string;
@@ -123,11 +124,21 @@ export function BoardHeader({
   actions?: ReactNode;
   /** A full-width strip under the header, e.g. the route timeline. */
   below?: ReactNode;
+  /** Laid behind the title and stats, e.g. the trip's city photos; a navy wash keeps the lettering readable. */
+  backdrop?: ReactNode;
 }) {
   usePageTitle(...(Array.isArray(doc) ? doc : [doc ?? title]));
   return (
-    <div className="hud-board bg-board text-amber-soft">
-      <div className={`mx-auto ${width} px-4 py-3 sm:px-6`}>
+    <div className={`hud-board bg-board text-amber-soft ${backdrop ? "relative overflow-hidden" : ""}`}>
+      {backdrop ? (
+        <>
+          <div className="absolute inset-0" aria-hidden>
+            {backdrop}
+          </div>
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-board via-board/80 to-board/40" aria-hidden />
+        </>
+      ) : null}
+      <div className={`mx-auto ${width} px-4 py-3 sm:px-6 ${backdrop ? "relative" : ""}`}>
         <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
           <div className="min-w-0">
             <div className="hud-eyebrow font-mono text-[10px] uppercase tracking-[0.25em] text-amber-soft/70">{eyebrow}</div>
@@ -190,7 +201,7 @@ export function RequireAuth({ children, compact = false, lead }: { children: Rea
     if (compact) return <JoinPass lead={lead} demo={false} />;
     return path === "/" ? (
       <Welcome>
-        <JoinPass />
+        <JoinPass starts />
       </Welcome>
     ) : (
       <JoinGate />

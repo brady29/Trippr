@@ -238,12 +238,25 @@ test("Map tab lists pinned places and shows the assistant's focus", async ({ pag
   const list = page.getByTestId("map-list");
   await expect(list).toBeVisible();
   await expect(list.locator('[data-type="stop"]').first()).toBeVisible();
-  // The Changsha activity pinned by hand earlier in this run is the only placed one there.
-  const pinned = list.locator('[data-testid="map-list-item"][data-type="activity"][data-city="CSX"]').first();
+  // The Changsha activity pinned by hand earlier in this run is the only one there with a pin of its own; the rest
+  // show near the city centre, marked approximate, so nothing is left off the map.
+  const pinned = list.locator('[data-testid="map-list-item"][data-type="activity"][data-city="CSX"]:not([data-approximate])').first();
   await expect(pinned).toBeVisible();
-  await expect(page.getByTestId("map-unplaced")).toContainText("Not on the map yet:");
+  await expect(list.locator('[data-testid="map-list-item"][data-city="CSX"][data-approximate="true"]').first()).toBeAttached();
+  await expect(page.getByTestId("map-approximate")).toContainText("shown near the city centre");
   await pinned.click();
-  await expect(page.getByTestId("map-card").getByTestId("place-links").locator('[data-kind="google-maps"]')).toBeVisible();
+  const card = page.getByTestId("map-card");
+  await expect(card.getByTestId("place-links").locator('[data-kind="google-maps"]')).toBeVisible();
+  // The pin card votes right there, and the heart keeps the place in your Saved list.
+  const count = card.getByTestId("pin-vote-count");
+  const before = Number(await count.textContent());
+  const up = card.getByRole("button", { name: /^Vote up / });
+  const wasUp = (await up.getAttribute("aria-pressed")) === "true";
+  await up.click();
+  await expect(count).toHaveText(String(wasUp ? before - 1 : before + 1));
+  await card.getByTestId("pin-save").click();
+  await expect(card.getByTestId("pin-save")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByTestId("map-saved")).toBeVisible();
 
   const nodeId = await pinned.getAttribute("data-node-id");
   expect(nodeId).toMatch(/^act:/);

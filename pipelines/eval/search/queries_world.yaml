@@ -1,0 +1,61 @@
+# Labelled search queries for Europe and North America (Feature 14), in the same form as queries_bundle.yaml.
+# Kept apart because they need a bundle that covers these cities: load_queries fails on a query with no relevant
+# places, so running them against the Asia-only bundle would stop the eval. After the first world bundle:
+#
+#   uv run python -m gadaboo_data eval-search --corpus out/bundles/<date>/places.parquet \
+#       --queries eval/search/queries_world.yaml
+#
+# The name_en values are Wikidata's English labels as of writing. Check each against the bundle the first time:
+# a label that resolves to nothing fails loudly, and the fix is to use the bundle's own name_en.
+
+queries:
+  # ---- name queries -------------------------------------------------------------------------
+  - {id: w-n-fr-eiffel, text: Tour Eiffel, lang: fr, kind: name, match: {city_code: PAR, name_en: Eiffel Tower}}
+  - {id: w-n-fr-louvre, text: musée du Louvre, lang: fr, kind: name, match: {city_code: PAR, name_en: Louvre}}
+  - {id: w-n-it-colosseum, text: Colosseo, lang: it, kind: name, match: {city_code: ROM, name_en: Colosseum}}
+  - {id: w-n-it-trevi, text: Fontana di Trevi, lang: it, kind: name, match: {city_code: ROM, name_en: Trevi Fountain}}
+  - {id: w-n-es-sagrada, text: Sagrada Familia, lang: es, kind: name, match: {city_code: BCN, name_en: Sagrada Família}}
+  - {id: w-n-ca-guell, text: Parc Güell, lang: ca, kind: name, match: {city_code: BCN, name_en: Park Güell}}
+  - {id: w-n-es-prado, text: Museo del Prado, lang: es, kind: name, match: {city_code: MAD, name_en: Museo del Prado}}
+  - {id: w-n-en-alhambra, text: the Alhambra palace in Granada, lang: en, kind: name, match: {city_code: GRX, name_en: Alhambra}}
+  - {id: w-n-en-tower-london, text: Tower of London, lang: en, kind: name, match: {city_code: LON, name_en: Tower of London}}
+  - {id: w-n-en-british-museum, text: British Museum, lang: en, kind: name, match: {city_code: LON, name_en: British Museum}}
+  - {id: w-n-nl-anne-frank, text: Anne Frank Huis, lang: nl, kind: name, match: {city_code: AMS, name_en: Anne Frank House}}
+  - {id: w-n-nl-rijksmuseum, text: Rijksmuseum, lang: nl, kind: name, match: {city_code: AMS, name_en: Rijksmuseum}}
+  - {id: w-n-de-brandenburg, text: Brandenburger Tor, lang: de, kind: name, match: {city_code: BER, name_en: Brandenburg Gate}}
+  - {id: w-n-de-schonbrunn, text: Schloss Schönbrunn, lang: de, kind: name, match: {city_code: VIE, name_en: Schönbrunn Palace}}
+  - {id: w-n-cs-charles-bridge, text: Karlův most, lang: cs, kind: name, match: {city_code: PRG, name_en: Charles Bridge}}
+  - {id: w-n-el-acropolis, text: Ακρόπολη Αθηνών, lang: el, kind: name, match: {city_code: ATN, name_en: Acropolis of Athens}}
+  - {id: w-n-en-liberty, text: Statue of Liberty, lang: en, kind: name, match: {city_code: NYC, name_en: Statue of Liberty}}
+  - {id: w-n-es-central-park, text: Parque Central Nueva York, lang: es, kind: name, match: {city_code: NYC, name_en: Central Park}}
+  - {id: w-n-en-golden-gate, text: Golden Gate Bridge, lang: en, kind: name, match: {city_code: SFO, name_en: Golden Gate Bridge}}
+  - {id: w-n-en-space-needle, text: Space Needle Seattle, lang: en, kind: name, match: {city_code: SEA, name_en: Space Needle}}
+  - {id: w-n-fr-cn-tower, text: Tour CN, lang: fr, kind: name, match: {city_code: YTO, name_en: CN Tower}}
+  - {id: w-n-es-bellas-artes, text: Palacio de Bellas Artes, lang: es, kind: name, match: {city_code: MEX, name_en: Palacio de Bellas Artes}}
+
+  # ---- category queries ---------------------------------------------------------------------
+  - {id: w-c-fr-paris-museums, text: musées à Paris, lang: fr, kind: category, match: {city_code: PAR, category: [museum]}}
+  - {id: w-c-en-barcelona-beaches, text: beaches in Barcelona, lang: en, kind: category, match: {city_code: BCN, category: [beach]}}
+  - {id: w-c-en-london-parks, text: parks in London, lang: en, kind: category, match: {city_code: LON, category: [park_garden]}}
+  - {id: w-c-en-nyc-galleries, text: art galleries in New York, lang: en, kind: category, match: {city_code: NYC, category: [gallery]}}
+  - {id: w-c-es-cancun-beaches, text: playas en Cancún, lang: es, kind: category, match: {city_code: CUN, category: [beach]}}
+  - {id: w-c-de-vienna-palaces, text: Schlösser und Paläste in Wien, lang: de, kind: category, match: {city_code: VIE, category: [castle_palace]}}
+  - {id: w-c-es-cdmx-markets, text: mercados en la Ciudad de México, lang: es, kind: category, match: {city_code: MEX, category: [market]}}
+  - {id: w-c-pt-lisbon-viewpoints, text: miradouros em Lisboa, lang: pt, kind: category, match: {city_code: LIS, category: [viewpoint]}}
+  - {id: w-c-de-berlin-bars, text: Bars in Berlin, lang: de, kind: category, match: {city_code: BER, category: [bar, nightlife]}}
+  - {id: w-c-it-rome-churches, text: chiese di Roma, lang: it, kind: category, match: {city_code: ROM, category: [place_of_worship]}}
+
+  # ---- intent queries -----------------------------------------------------------------------
+  - {id: w-i-en-paris-view, text: somewhere high up to see the whole of Paris, lang: en, kind: intent, match: {city_code: PAR, category: [viewpoint]}}
+  - {id: w-i-en-sandiego-animals, text: kids will love seeing animals in San Diego, lang: en, kind: intent, match: {city_code: SAN, category: [aquarium_zoo]}}
+  - {id: w-i-en-chicago-game, text: watch a baseball game in Chicago, lang: en, kind: intent, match: {city_code: CHI, category: [sports_venue]}}
+  - {id: w-i-fr-montreal-food, text: manger sur le pouce au marché à Montréal, lang: fr, kind: intent, match: {city_code: YMQ, category: [market, street_food]}}
+  - {id: w-i-es-madrid-art, text: quiero ver arte en Madrid, lang: es, kind: intent, match: {city_code: MAD, category: [gallery, museum]}}
+  - {id: w-i-en-amsterdam-green, text: a quiet green place to walk in Amsterdam, lang: en, kind: intent, match: {city_code: AMS, category: [park_garden]}}
+
+  # ---- description queries (answered from the Wikivoyage / Wikidata text) ------------------------
+  - {id: w-d-en-gothic, text: Gothic cathedral, lang: en, kind: description, match: {"description~": "gothic"}}
+  - {id: w-d-fr-gothic, text: cathédrale gothique, lang: fr, kind: description, match: {"description~": "gothic"}}
+  - {id: w-d-en-roman, text: ancient Roman ruins, lang: en, kind: description, match: {"description~": "roman"}}
+  - {id: w-d-es-gaudi, text: edificios de Gaudí, lang: es, kind: description, match: {"description~": "gaud"}}
+  - {id: w-d-en-art-deco, text: Art Deco skyscraper, lang: en, kind: description, match: {"description~": "art deco"}}

@@ -2,13 +2,15 @@ import type { Suggestion, SuggestionNotice, SuggestionsParams, SuggestionsRespon
 import type { FastifyBaseLogger } from "fastify";
 import type { Repositories } from "../../repositories";
 import type { Search } from "../search/service";
-import { suggestForCity, type Suggested } from "./core";
+import { suggestForCity, type QuizTaste, type Suggested } from "./core";
 
 export interface RecommendDeps {
   repos: Repositories;
   /** Where the stored place vectors come from (the search service's in-memory matrix). */
   search: Pick<Search, "vectorMatrix">;
   log: Pick<FastifyBaseLogger, "warn">;
+  /** The trip members' taste quizzes (spec feature 6); none when not given. */
+  quiz?: (tripId: string) => Promise<QuizTaste[]>;
 }
 
 export type Recommend = ReturnType<typeof createRecommend>;
@@ -66,10 +68,17 @@ export function createRecommend(deps: RecommendDeps) {
   async function run(userId: string, stopId: string, params: SuggestionsParams, options: { record?: boolean } = {}): Promise<SuggestionsResponse | null> {
     const stop = await repos.recommend.stop(stopId);
     if (!stop) return null;
-    const [rows, otherTags, matrix] = await Promise.all([
+    const [rows, otherTags, matrix, quiz] = await Promise.all([
       repos.recommend.cityActivities(stop.tripId, stop.cityCode),
       repos.recommend.tagPreferences(stop.tripId, stop.cityCode),
       search.vectorMatrix(),
+      // The quiz only adds to the suggestions; if it can't be read they work as before.
+      deps.quiz
+        ? deps.quiz(stop.tripId).catch((error: unknown) => {
+            log.warn({ err: String(error) }, "could not read the members' taste quizzes");
+            return [];
+          })
+        : [],
     ]);
     const result = suggestForCity({
       cityName: stop.cityName,
@@ -77,6 +86,7 @@ export function createRecommend(deps: RecommendDeps) {
       otherTags,
       vectorOf: (id) => (matrix ? matrix.unitVector(id) : null),
       userId,
+      quiz,
       limit: params.limit,
       bestTime: params.bestTime,
       indoor: params.indoor,

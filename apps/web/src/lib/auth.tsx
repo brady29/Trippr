@@ -1,10 +1,11 @@
 "use client";
 
-import { PLACEHOLDER_NAME, type AuthToken, type Me } from "@gadaboo/contracts";
+import { PLACEHOLDER_NAME, type AuthToken, type BookingProviderInfo, type ClaimResult, type Me } from "@gadaboo/contracts";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { api, ApiError, setTokenGetter, storage } from "./api";
 import { forgetDevice } from "./persist";
+import { unsubscribe as unsubscribePush } from "./push";
 
 const TOKEN_KEY = "trippr.token";
 /** The last account that signed in on this device, so the app can open offline. */
@@ -33,6 +34,16 @@ interface AuthConfig {
   devLogin: boolean;
   demo: boolean;
   external: boolean;
+  /** Booking links go through the API's /go/ redirect, which adds affiliate parameters (AFFILIATES_JSON). */
+  affiliates?: boolean;
+  /** "Plan a trip" without an account (spec feature 2). */
+  guests?: boolean;
+  /** Cloudflare Turnstile's site key, when the API checks guests with it. */
+  turnstileSiteKey?: string | null;
+  /** "Start from a link or a screenshot" (spec feature 5). */
+  seed?: boolean;
+  /** The booking provider (feature 3, step 2): Book buttons show only when there is one. */
+  booking?: BookingProviderInfo | null;
   /** Where people's own email addresses live (username@this); null or missing when this deployment gives none. */
   inboxDomain?: string | null;
 }
@@ -51,6 +62,13 @@ interface AuthContextValue {
   canCreateAccount: boolean;
   signInDev(name: string, email?: string): Promise<void>;
   signInDemo(): Promise<void>;
+  /** Start as a guest on this device (with Turnstile's token when the API asks for one). */
+  startAsGuest(turnstileToken?: string): Promise<void>;
+  /** Signed in as a guest: nothing is kept until they sign up. */
+  isGuest: boolean;
+  /** Moving the guest's trips to the new account failed; they're still the guest. */
+  claimError: string | null;
+  retryClaim(): void;
   signOut(): Promise<void>;
   /** Takes the account as the API just returned it (after choosing a username, say). */
   updateMe(user: Me): void;
@@ -78,6 +96,9 @@ export function AuthProvider({ children, clerkEnabled }: { children: ReactNode; 
   clerkRef.current = clerk;
   const localRef = useRef(localToken);
   localRef.current = localToken;
+  const [claimError, setClaimError] = useState<string | null>(null);
+  const [claimAttempt, setClaimAttempt] = useState(0);
+  const claiming = useRef(false);
 
   // Register the token getter during the first render: child components'
   // effects (and their queries) run before this provider's effects.
@@ -196,10 +217,35 @@ export function AuthProvider({ children, clerkEnabled }: { children: ReactNode; 
     (auth: AuthToken) => {
       queryClient.clear();
       storage.set(TOKEN_KEY, auth.token);
+      // Calls made straight after (a guest starting from a link, then reading it) carry the new token at once.
+      localRef.current = auth.token;
       setLocalToken(auth.token);
     },
     [queryClient],
   );
+
+  // A guest who signs up with Clerk: their local guest token still wins, so move the guest's trips to the Clerk
+  // account, then drop the guest token and carry on as the account.
+  const isGuest = Boolean(me?.guest && localToken);
+  useEffect(() => {
+    if (!isGuest || !clerk.signedIn || !clerk.getToken || !localToken || claiming.current) return;
+    claiming.current = true;
+    (async () => {
+      try {
+        const token = await clerk.getToken!();
+        if (!token) throw new Error("no session");
+        await api<ClaimResult>("/auth/claim", { method: "POST", token, body: { guestToken: localToken } });
+        setClaimError(null);
+        queryClient.clear();
+        storage.set(TOKEN_KEY, null);
+        setLocalToken(null);
+      } catch (error) {
+        setClaimError(error instanceof Error ? error.message : "Your trips couldn't be moved to your account.");
+      } finally {
+        claiming.current = false;
+      }
+    })();
+  }, [isGuest, clerk, localToken, queryClient, claimAttempt]);
 
   const value = useMemo<AuthContextValue>(
     () => ({
@@ -210,14 +256,25 @@ export function AuthProvider({ children, clerkEnabled }: { children: ReactNode; 
       clerkEnabled,
       canCreateAccount: clerkEnabled || Boolean(config.data?.devLogin),
       async signInDev(name, email) {
-        adoptToken(await api<AuthToken>("/auth/dev-login", { method: "POST", body: { name, ...(email ? { email } : {}) } }));
+        const next = await api<AuthToken>("/auth/dev-login", { method: "POST", body: { name, ...(email ? { email } : {}) } });
+        // Signing up from a guest session keeps everything the guest did.
+        if (me?.guest && localToken) await api<ClaimResult>("/auth/claim", { method: "POST", token: next.token, body: { guestToken: localToken } });
+        adoptToken(next);
       },
+      async startAsGuest(turnstileToken) {
+        adoptToken(await api<AuthToken>("/auth/guest", { method: "POST", body: turnstileToken ? { turnstileToken } : {} }));
+      },
+      isGuest,
+      claimError,
+      retryClaim: () => setClaimAttempt((n) => n + 1),
       async signInDemo() {
         adoptToken(await api<AuthToken>("/auth/demo", { method: "POST" }));
       },
       async signOut() {
         queryClient.clear();
         storage.set(ME_KEY, null);
+        // The next person to sign in here shouldn't get this account's notifications.
+        await unsubscribePush().catch(() => undefined);
         await forgetDevice();
         storage.set(TOKEN_KEY, null);
         setLocalToken(null);
@@ -230,7 +287,7 @@ export function AuthProvider({ children, clerkEnabled }: { children: ReactNode; 
       },
       setClerkState: setClerk,
     }),
-    [status, me, offline, config.data, clerkEnabled, adoptToken, queryClient, localToken, clerk],
+    [status, me, offline, config.data, clerkEnabled, adoptToken, queryClient, localToken, clerk, isGuest, claimError],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

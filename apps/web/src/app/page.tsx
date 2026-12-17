@@ -1,6 +1,6 @@
 "use client";
 
-import type { TripListItem } from "@gadaboo/contracts";
+import type { SeedResult, TripListItem } from "@gadaboo/contracts";
 import { daysBetween, shortDate } from "@gadaboo/rules";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
@@ -16,9 +16,11 @@ import { forgetTrip, keys, useRoute, useTrip, useTrips } from "@/lib/queries";
 import { mapStops } from "@/lib/geo/stops";
 import { NightMap } from "@/components/night-map";
 import { NewTripWizard } from "@/components/new-trip";
+import { TasteNudge } from "@/components/taste-quiz";
 import { FirstTripWelcome } from "@/components/first-trip";
 import { UsernamePrompt } from "@/components/username";
 import { tripTile } from "@/lib/routes";
+import { loadSeed } from "@/lib/seed";
 
 const today = () => new Date().toLocaleDateString("en-CA");
 /** Set on this device once an account has had a trip, so an empty list later says "welcome back", not "first trip". */
@@ -226,6 +228,13 @@ function Trips() {
   const returning = userId ? storage.get(hadTripsKey(userId)) === "1" : false;
   // The soonest trip not long past (a trip that started recently may still be under way).
   const next = list.find((t) => daysBetween(today(), t.startDate) > -60) ?? list.at(-1);
+  // Back from "Start from a link or a screenshot" (/?seed=1): the wizard opens with what Gadaboo read.
+  const [seed, setSeed] = useState<SeedResult | null>(null);
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("seed") !== "1") return;
+    setSeed(loadSeed());
+    window.history.replaceState(null, "", "/");
+  }, []);
   return (
     <>
       <BoardHeader eyebrow="Departures" title="My trips" width="max-w-3xl" meta={<span className="text-amber-soft/80">Signed in as {me?.name}</span>} />
@@ -264,6 +273,8 @@ function Trips() {
             </p>
           </div>
         ) : null}
+        {/* After signing up: the taste quiz, once (guests get it when they set up their first trip). */}
+        {!me?.isDemo && !me?.guest ? <TasteNudge /> : null}
         {next ? <NextDeparture trip={next} /> : null}
         {list.length ? (
           <section aria-label="Your trips" className="space-y-2.5">
@@ -299,7 +310,7 @@ function Trips() {
             </ul>
           </details>
         ) : null}
-        {!me?.isDemo && trips.data ? <NewTripWizard startOpen={empty} /> : null}
+        {!me?.isDemo && trips.data ? <NewTripWizard startOpen={empty || Boolean(seed)} seed={seed} /> : null}
       </main>
     </>
   );

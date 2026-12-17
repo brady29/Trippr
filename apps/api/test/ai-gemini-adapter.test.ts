@@ -16,7 +16,7 @@ import { createModelPlanner } from "../src/services/setup/model-planner";
 import type { PlannerInput, PlannerTools } from "../src/services/setup/types";
 import { answer, badRequest, stub } from "./gemini-stub";
 
-const MODELS = { assistant: "m-assistant", planner: "m-planner", inbox: "m-inbox", lookup: "m-lookup" };
+const MODELS = { assistant: "m-assistant", planner: "m-planner", inbox: "m-inbox", lookup: "m-lookup", seed: "m-seed", camera: "m-camera", guide: "m-guide", taste: "m-taste" };
 const modelOn = (gemini: Gemini, log?: { info: (...a: unknown[]) => void; warn: (...a: unknown[]) => void }) => createModel(createGeminiAdapter(gemini, { models: MODELS, log }));
 const contents = (p: GenerateContentParameters) => p.contents as { role: string; parts: Record<string, any>[] }[];
 

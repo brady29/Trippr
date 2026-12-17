@@ -809,6 +809,34 @@ main[tabindex="-1"]:focus {
   }
 }
 
+/* Cover photos (components/photo.tsx): a blurred navy until the photo arrives, then a 200 ms fade. At night the
+   photo is dimmed a little so it doesn't glare off the dark page. */
+.photo-placeholder {
+  background: radial-gradient(120% 90% at 30% 20%, var(--color-board-3), var(--color-board) 70%);
+  filter: blur(12px);
+  transform: scale(1.15);
+}
+.photo {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.photo[data-shown] {
+  opacity: 1;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .photo {
+    filter: brightness(0.85);
+  }
+}
+:root[data-theme="dark"] .photo {
+  filter: brightness(0.85);
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo {
+    transition: none;
+  }
+}
+
 /* Printing (the trip pack): plain paper colours, no shadows, and each day kept together where it fits. */
 @media print {
   :root {
@@ -824,5 +852,8 @@ main[tabindex="-1"]:focus {
   }
   .print-avoid-break {
     break-inside: avoid;
+  }
+  .photo {
+    opacity: 1;
   }
 }

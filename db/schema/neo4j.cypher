@@ -71,6 +71,48 @@ CREATE CONSTRAINT todo_id IF NOT EXISTS FOR (n:Todo) REQUIRE n.id IS UNIQUE;
 // Swipe card media: photos and clips found for an activity, cached (JSON) so the lookups run rarely.
 CREATE CONSTRAINT media_cache_id IF NOT EXISTS FOR (n:MediaCache) REQUIRE n.id IS UNIQUE;
 
+// Notifications (spec P3): (:User)-[:PUSH_TO]->(:PushSubscription {endpoint, p256dh, auth, createdAt}) per browser,
+// settings as User.notifyJson, and one NoticeSent per member, day and dedupe key so a notice goes out once a day.
+CREATE CONSTRAINT push_subscription_endpoint IF NOT EXISTS FOR (n:PushSubscription) REQUIRE n.endpoint IS UNIQUE;
+CREATE CONSTRAINT notice_sent_id IF NOT EXISTS FOR (n:NoticeSent) REQUIRE n.id IS UNIQUE;
+CREATE INDEX notice_sent_day IF NOT EXISTS FOR (n:NoticeSent) ON (n.day);
+
+// AI budget: one Usage per counter key and UTC day (calls, tokens, estimated cost), when Redis isn't used for them.
+CREATE CONSTRAINT usage_id IF NOT EXISTS FOR (n:Usage) REQUIRE n.id IS UNIQUE;
+
+// Files Gadaboo keeps for a trip (chat photos): the bytes are in the uploads bucket, the node says whose they are.
+CREATE CONSTRAINT upload_id IF NOT EXISTS FOR (n:Upload) REQUIRE n.id IS UNIQUE;
+CREATE INDEX upload_trip IF NOT EXISTS FOR (n:Upload) ON (n.tripId);
+
+// Change sets: every change the agent makes to a route, with its inverse for undo
+// ((:User)-[:MADE]->(:ChangeSet)-[:ON]->(:Route)). The reminders job forgets them after 30 days.
+CREATE CONSTRAINT change_set_id IF NOT EXISTS FOR (n:ChangeSet) REQUIRE n.id IS UNIQUE;
+CREATE INDEX change_set_trip IF NOT EXISTS FOR (n:ChangeSet) ON (n.tripId);
+CREATE INDEX change_set_created IF NOT EXISTS FOR (n:ChangeSet) ON (n.createdAt);
+
+// Guides (spec feature 10): (:User)-[:WROTE]->(:Guide)-[:FOR]->(:Trip), (:Guide)-[:MENTIONS]->(:Activity), and one
+// report per press of Report: (:User)-[:REPORTED]->(:GuideReport)-[:ON]->(:Guide).
+CREATE CONSTRAINT guide_id IF NOT EXISTS FOR (n:Guide) REQUIRE n.id IS UNIQUE;
+CREATE INDEX guide_city IF NOT EXISTS FOR (n:Guide) ON (n.cityCode);
+CREATE CONSTRAINT guide_report_id IF NOT EXISTS FOR (n:GuideReport) REQUIRE n.id IS UNIQUE;
+
+// Booking link clicks (Feature 3): one counter per UTC day, site, kind and trip, nothing about who clicked.
+CREATE CONSTRAINT booking_click_id IF NOT EXISTS FOR (n:BookingClick) REQUIRE n.id IS UNIQUE;
+
+// Shareable trips (feature 13): (:Share {slug, routeId, showNames, listed, views, copies, revokedAt})-[:OF]->(:Route).
+CREATE CONSTRAINT share_id IF NOT EXISTS FOR (n:Share) REQUIRE n.id IS UNIQUE;
+CREATE CONSTRAINT share_slug IF NOT EXISTS FOR (n:Share) REQUIRE n.slug IS UNIQUE;
+CREATE INDEX share_route IF NOT EXISTS FOR (n:Share) ON (n.routeId);
+
+// Trip chat (feature 7): (:User)-[:WROTE]->(:Message)-[:IN]->(:Trip), and (:User)-[:READ_UP_TO {at}]->(:Trip) for unread counts.
+CREATE CONSTRAINT message_id IF NOT EXISTS FOR (n:Message) REQUIRE n.id IS UNIQUE;
+CREATE INDEX message_trip IF NOT EXISTS FOR (n:Message) ON (n.tripId);
+CREATE INDEX message_created IF NOT EXISTS FOR (n:Message) ON (n.createdAt);
+
+// Bookings through the booking provider (spec feature 3, step 2): (:User)-[:BOOKED]->(:Booking)-[:FOR]->(:Trip).
+CREATE CONSTRAINT booking_id IF NOT EXISTS FOR (n:Booking) REQUIRE n.id IS UNIQUE;
+CREATE INDEX booking_trip IF NOT EXISTS FOR (n:Booking) ON (n.tripId);
+
 // Instagram bot: (:InstagramUser)-[:FEEDS]->(:Trip), -[:LINKED_BY]->(:User); message ids seen, kept for two days.
 CREATE CONSTRAINT instagram_user_igsid IF NOT EXISTS FOR (n:InstagramUser) REQUIRE n.igsid IS UNIQUE;
 CREATE CONSTRAINT instagram_message_mid IF NOT EXISTS FOR (n:InstagramMessage) REQUIRE n.mid IS UNIQUE;

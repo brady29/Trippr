@@ -1,5 +1,6 @@
-import type { MediaCoverage, MediaResponse } from "@gadaboo/contracts";
+import type { MediaCoverage, MediaResponse, RouteView } from "@gadaboo/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { lookUpCityCover, pickCityFile } from "../src/services/media/city-covers";
 import { parseCommonsPages, parseWikidataFiles, toMediaItem } from "../src/services/media/commons";
 import { lookUpMedia, mediaKey, ttlDaysFor } from "../src/services/media/service";
 import { client, signIn, startHarness, type Harness } from "./harness";
@@ -31,7 +32,17 @@ function fakeWikimedia() {
     const url = new URL(String(input));
     calls.push(url.hostname + url.search);
     let body: unknown = {};
-    if (url.hostname === "www.wikidata.org") {
+    if (url.hostname === "www.wikidata.org" && url.searchParams.get("action") === "wbsearchentities") {
+      // Every city name finds Tokyo's item (and one far away); only a city near it may take its photo.
+      body = { search: [{ id: "Q999" }, { id: "Q1490" }] };
+    } else if (url.hostname === "www.wikidata.org" && url.searchParams.get("ids") === "Q999|Q1490") {
+      body = {
+        entities: {
+          Q999: { claims: { P625: [{ mainsnak: { datavalue: { value: { latitude: 51.5, longitude: -0.12 } } } }], P18: [{ mainsnak: { datavalue: { value: "Elsewhere.jpg" } } }] } },
+          Q1490: { claims: { P625: [{ mainsnak: { datavalue: { value: { latitude: 35.69, longitude: 139.69 } } } }], P18: [{ mainsnak: { datavalue: { value: "Tokyo montage.jpg" } } }] } },
+        },
+      };
+    } else if (url.hostname === "www.wikidata.org") {
       const id = url.searchParams.get("ids")!;
       body = { entities: { [id]: { claims: { P18: [{ mainsnak: { datavalue: { value: "Tokyo Dome night.jpg" } } }], P10: [{ mainsnak: { datavalue: { value: "Tokyo Dome crowd.webm" } } }] } } } };
     } else if (url.hostname === "www.googleapis.com") {
@@ -140,6 +151,31 @@ describe("looking up a place", () => {
   });
 });
 
+describe("city covers", () => {
+  const near = (lat: number, lon: number, extra: Record<string, unknown> = {}) => ({ claims: { P625: [{ mainsnak: { datavalue: { value: { latitude: lat, longitude: lon } } } }], ...extra } });
+  const file = (name: string) => [{ mainsnak: { datavalue: { value: name } } }];
+
+  it("takes the first item near the city, its photo first and else its Wikivoyage banner", () => {
+    const body = { entities: { Q1: near(51.5, -0.1, { P18: file("London.jpg") }), Q2: near(35.7, 139.7, { P948: file("Tokyo banner.jpg") }), Q3: near(35.7, 139.7, { P18: file("Tokyo.jpg") }) } };
+    expect(pickCityFile(body, ["Q1", "Q2", "Q3"], { lat: 35.68, lon: 139.77 })).toEqual({ qid: "Q2", file: "Tokyo banner.jpg", property: "P948" });
+    expect(pickCityFile(body, ["Q3", "Q2"], { lat: 35.68, lon: 139.77 })).toEqual({ qid: "Q3", file: "Tokyo.jpg", property: "P18" });
+    expect(pickCityFile(body, ["Q1"], { lat: 35.68, lon: 139.77 })).toBeNull();
+  });
+
+  it("looks a city up on Wikidata and Commons and keeps the credit", async () => {
+    const wiki = fakeWikimedia();
+    const cover = await lookUpCityCover({ fetchImpl: wiki.fetchImpl, userAgent: "test" }, { code: "TYO", name: "Tokyo", lat: 35.68, lon: 139.77 });
+    expect(cover).toEqual({
+      file: "Tokyo montage.jpg",
+      url: null,
+      width: 4000,
+      height: 2667,
+      credit: { author: "Kakidai", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", sourceUrl: expect.stringContaining("commons.wikimedia.org/wiki/File:"), source: "Wikimedia Commons" },
+    });
+    expect(await lookUpCityCover({ fetchImpl: wiki.fetchImpl, userAgent: "test" }, { code: "LON", name: "London", lat: 51.5, lon: -0.12 })).toMatchObject({ file: "Elsewhere.jpg" });
+  });
+});
+
 describe("GET /trips/:id/media", () => {
   let h: Harness;
   let api: Awaited<ReturnType<typeof signIn>>["api"];
@@ -211,5 +247,22 @@ describe("GET /trips/:id/media", () => {
     const stranger = await signIn(h.app, "Media Stranger");
     expect((await stranger.api.get(`/trips/${TRIP}/media?ids=${ids[0]}`)).status).toBe(404);
     expect((await client(h.app).get(`/trips/${TRIP}/media?ids=${ids[0]}`)).status).toBe(401);
+  });
+
+  it("gives a route's cities a cover the first time the route is read, once", async () => {
+    const tokyo = async () => (await api.get<RouteView>("/routes/route-japan-rail")).body.stops.find((s) => s.city.code === "TYO")!;
+    expect((await tokyo()).city.cover ?? null).toBeNull();
+    let cover = null;
+    for (let i = 0; i < 50 && !cover; i++) {
+      await new Promise((r) => setTimeout(r, 100));
+      const [row] = await h.db.query<{ cover: string | null }>("MATCH (c:City {code: 'TYO'}) RETURN c.cover AS cover");
+      cover = row?.cover ?? null;
+    }
+    expect(cover).not.toBeNull();
+    expect((await tokyo()).city.cover).toMatchObject({ file: "Tokyo montage.jpg", credit: { licence: "CC BY-SA 4.0" } });
+    const before = wiki.calls.filter((c) => c.includes("wbsearchentities")).length;
+    await api.get("/routes/route-japan-rail");
+    await new Promise((r) => setTimeout(r, 200));
+    expect(wiki.calls.filter((c) => c.includes("wbsearchentities")).length).toBe(before);
   });
 });

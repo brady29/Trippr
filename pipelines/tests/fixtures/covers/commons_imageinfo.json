@@ -1,0 +1,215 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "normalized": [
+   {
+    "fromencoded": false,
+    "from": "File:Ikune-jinja haiden.JPG",
+    "to": "File:Ikune-jinja haiden.JPG"
+   }
+  ],
+  "pages": [
+   {
+    "pageid": 1001,
+    "ns": 6,
+    "title": "File:Osaka Tenmangu honden 2011.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 3000000,
+      "width": 4000,
+      "height": 3000,
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:663highland\" title=\"User:663highland\">663highland</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY 2.5",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by/2.5",
+        "source": "commons-desc-page",
+        "hidden": ""
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 1002,
+    "ns": 6,
+    "title": "File:Ikune-jinja haiden.JPG",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 1997568,
+      "width": 3264,
+      "height": 2448,
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "Artist": {
+        "value": "<bdi><a href=\"//commons.wikimedia.org/wiki/User:Saigen_Jiro\">Saigen Jiro</a></bdi>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "commons-desc-page",
+        "hidden": ""
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 1003,
+    "ns": 6,
+    "title": "File:Glico logo.svg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 65536,
+      "width": 512,
+      "height": 512,
+      "mime": "image/svg+xml",
+      "extmetadata": {
+       "Artist": {
+        "value": "Ezaki Glico",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       }
+      }
+     }
+    ]
+   },
+   {
+    "ns": 6,
+    "title": "File:Zeneiji deleted photo.jpg",
+    "missing": true,
+    "known": false
+   },
+   {
+    "pageid": 1004,
+    "ns": 6,
+    "title": "File:Skyscrapers of Shinjuku 2009 January.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 2509056,
+      "width": 3872,
+      "height": 2592,
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:Morio\" title=\"User:Morio\">Morio</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 3.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 1005,
+    "ns": 6,
+    "title": "File:Tokyo Wikivoyage banner.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 157500,
+      "width": 2100,
+      "height": 300,
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "Artist": {
+        "value": "Wikivoyage banner team",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 1006,
+    "ns": 6,
+    "title": "File:Osaka Castle 02bs3200.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 1706400,
+      "width": 3200,
+      "height": 2133,
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "Artist": {
+        "value": "Oilstreet",
+        "source": "commons-desc-page"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 1007,
+    "ns": 6,
+    "title": "File:Osaka banner Dotonbori.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 150016,
+      "width": 2048,
+      "height": 293,
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "Artist": {
+        "value": "<span class=\"fn\">Chris 73</span> &amp; friends",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 3.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "javascript:alert(1)",
+        "source": "commons-desc-page",
+        "hidden": ""
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -30,6 +30,8 @@ const apiEnv = {
   INBOX_LINK_PREVIEWS: "false",
   INBOX_LOOKUP: "off",
   GEOCODER: "none",
+  // Trip chat (feature 7), for e2e/chat.spec.ts.
+  CHAT: "on",
   // Never call Gemini from end-to-end runs: no project and no key, so the inbox uses the basic reader and the
   // Ask panel shows its "off" state.
   ASSISTANT_ENABLED: "false",
@@ -77,7 +79,7 @@ export default defineConfig({
     {
       command: process.env.CI ? `pnpm build && pnpm exec next start --port ${WEB_PORT}` : `pnpm exec next dev --port ${WEB_PORT}`,
       url: `http://localhost:${WEB_PORT}`,
-      env: { NEXT_PUBLIC_API_URL: E2E_API_URL, NEXT_PUBLIC_CLERK_TELEMETRY_DISABLED: "1", NEXT_DIST_DIR: ".next-e2e" },
+      env: { NEXT_PUBLIC_API_URL: E2E_API_URL, NEXT_PUBLIC_CLERK_TELEMETRY_DISABLED: "1", NEXT_DIST_DIR: ".next-e2e", DATA_PAGE_REVALIDATE: "0" },
       reuseExistingServer: !process.env.CI,
       timeout: 240_000,
     },

@@ -14,8 +14,14 @@ import { seedDatabase, type SeedResult } from "../src/db/seed";
 import type { FlightPricesOptions } from "../src/services/flights/service";
 import type { QueryEmbedder } from "../src/services/search/embedder";
 import type { TelegramApi } from "../src/services/telegram/api";
-import type { InstagramApi } from "../src/services/instagram/api";
+import type { PushSender } from "../src/services/notify/push";
 import type { Mailer } from "../src/services/reminders/mailer";
+import type { GuideOrderer } from "../src/services/guides/write-up";
+import type { PersonaWriter } from "../src/services/taste/persona";
+import type { CameraModel } from "../src/services/camera/model";
+import type { NativePushSender } from "../src/services/notify/native";
+import type { SeedReader } from "../src/services/seed/reader";
+import type { InstagramApi } from "../src/services/instagram/api";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 export const SEED_DIR = resolve(ROOT, "seed");
@@ -67,8 +73,26 @@ export async function startHarness(
     fetches?: Partial<Record<FetchName, typeof fetch>>;
     /** Load seed/world/ too (about 11,000 cities); off by default to keep test graphs small. */
     world?: boolean;
-    /** A fake mailer for the inbox's replies; without one none are sent. */
+    /** A fake web push sender; push is on only when the test also sets VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY. */
+    pushSender?: PushSender;
+    /** A fake mailer for notices; email is on only with one (or POSTMARK_SERVER_TOKEN and REMINDERS_FROM_EMAIL). */
     mailer?: Mailer;
+    /** Orders "Write it up" drafts (a fake); without one they're listed as planned. */
+    guideOrderer?: GuideOrderer;
+    /** A fake fetch for the nearby rain forecast; used only when the test also sets NEARBY_WEATHER=on. */
+    weatherFetch?: typeof fetch;
+    /** A fake fetch for Cloudflare Turnstile; checked only when the test also sets TURNSTILE_SECRET. */
+    turnstileFetch?: typeof fetch;
+    /** A fake persona writer for the taste quiz; without one, the plain line is used. */
+    personaWriter?: PersonaWriter;
+    /** The camera's model (a fake); without one the camera answers 503, as it does without Gemini. */
+    cameraModel?: CameraModel;
+    /** A fake sender for the native app's device tokens; without one, native tokens are kept but nothing is sent. */
+    nativePushSender?: NativePushSender;
+    /** A fake seed reader for starting a trip from a link or a screenshot; without one, the basic reader (cities named in text). */
+    seedReader?: SeedReader;
+    /** A fake mailer for the inbox's replies to personal-address emails; without one none are sent. */
+    inboxMailer?: Mailer;
   } = {},
 ): Promise<Harness> {
   const graph = `gadaboo_test_${randomBytes(4).toString("hex")}`;
@@ -111,9 +135,18 @@ export async function startHarness(
     ...(options.flightPrices ? { flightPrices: options.flightPrices } : {}),
     ...(options.queryEmbedder !== undefined ? { queryEmbedder: options.queryEmbedder } : {}),
     ...(options.telegramApi ? { telegramApi: options.telegramApi } : {}),
+    ...(options.pushSender ? { pushSender: options.pushSender } : {}),
+    ...(options.mailer ? { mailer: options.mailer } : {}),
+    guideOrderer: options.guideOrderer ?? null,
+    ...(options.weatherFetch ? { weatherFetch: options.weatherFetch } : {}),
+    ...(options.turnstileFetch ? { turnstileFetch: options.turnstileFetch } : {}),
+    personaWriter: options.personaWriter ?? null,
+    cameraModel: options.cameraModel ?? null,
+    ...(options.nativePushSender ? { nativePushSender: options.nativePushSender } : {}),
+    ...(options.seedReader ? { seedReader: options.seedReader } : {}),
     ...(options.instagramApi ? { instagramApi: options.instagramApi } : {}),
     ...(options.fetches ? { fetches: options.fetches } : {}),
-    mailer: options.mailer ?? null,
+    inboxMailer: options.inboxMailer ?? null,
     modelAdapter: options.modelAdapter ?? null,
   });
   return {

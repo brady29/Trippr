@@ -1,22 +1,29 @@
 "use client";
 
 import { OfflineBanner, OfflineManager } from "./offline";
+import { GuestBanner, SignUpSheet, openSignUp } from "./guest";
+import { useConfirm } from "./confirm";
 import type { RouteSummary } from "@gadaboo/contracts";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode, type SVGProps } from "react";
 import { navActive } from "@/lib/hubs";
 import { useAuth } from "@/lib/auth";
+import { useChatUnread } from "@/lib/chat";
+import { unreadLabel } from "@gadaboo/contracts";
 import { useTripLive } from "@/lib/live";
 import { useTrip, useTrips } from "@/lib/queries";
 import { routeHref, tripContext, tripTile } from "@/lib/routes";
 import { applyTheme, readTheme, type ThemeChoice } from "@/lib/theme";
 import { BrandMark } from "./brand";
-import { CardsIcon, ChatIcon, CheckIcon, CompassIcon, DatabaseIcon, DownIcon, HomeIcon, InboxIcon, InfoIcon, LogOutIcon, MonitorIcon, MoonIcon, PanelIcon, SuitcaseIcon, SunIcon, TicketIcon } from "./icons";
+import { cameraHref, tripIsOn } from "@/lib/camera";
+import { onAppLink, onNativeNotificationTap } from "@/lib/native";
+import { BellIcon, CameraIcon, CardsIcon, ChatIcon, CheckIcon, CompassIcon, DatabaseIcon, DownIcon, HomeIcon, InboxIcon, InfoIcon, LogOutIcon, MonitorIcon, MoonIcon, PanelIcon, SuitcaseIcon, SunIcon, TicketIcon } from "./icons";
 
 // The Gadaboo agent panel (and its streaming code) loads only when someone opens it.
 const AssistantPanel = dynamic(() => import("./assistant-panel"), { ssr: false });
+const ChatPanel = dynamic(() => import("./chat-panel").then((m) => m.ChatPanel), { ssr: false });
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
 
@@ -370,15 +377,65 @@ function TripLinks({ tripId, routeId, path, open }: { tripId: string; routeId?: 
     items: [page("library", "Activities"), page("inbox", "Inbox"), page("compare", "Compare routes"), page("paths", "Find a path"), page("graph", "Graph")],
   };
   const sections = [overview, bookings, explore];
+  // The camera (feature 8) sits in the menu while the trip is on: from its start to the current route's return.
+  const d = new Date();
+  const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const onTrip = tripIsOn(trip.data?.trip.startDate, route?.returnDate, today);
   const { shown, toggle } = useSections(sections.find((s) => s.items.some((i) => i.active))?.id);
   const group = (s: NavSection) => <NavGroup section={s} open={open} shown={Boolean(shown[s.id])} onToggle={() => toggle(s.id)} />;
   return (
     <nav aria-label="Trip" className="grid gap-1">
       {group(overview)}
       <NavItem {...page("swipe", "Gadaboo Taste")} icon={CardsIcon} open={open} />
+      <ChatLink tripId={tripId} active={at("chat")} open={open} />
+      {onTrip ? <NavItem href={cameraHref(tripId)} label="Camera" active={path === "/camera"} icon={CameraIcon} open={open} /> : null}
       {group(bookings)}
       {group(explore)}
     </nav>
+  );
+}
+
+/**
+ * The Chat tab (feature 7), with how many messages I haven't read; hidden when chat is off. On phones it opens the
+ * full-screen chat page; on wide screens a panel beside the page, so the route stays in view.
+ */
+function ChatLink({ tripId, active, open }: { tripId: string; active: boolean; open: boolean }) {
+  const { data } = useChatUnread(tripId);
+  const [docked, setDocked] = useState(false);
+  if (!data?.enabled) return null;
+  const unread = active || docked ? 0 : data.unread;
+  const label = unread ? `Chat, ${unread} unread` : "Chat";
+  return (
+    <>
+      <Link
+        href={`/trips/${tripId}/chat`}
+        aria-label={open ? undefined : label}
+        title={open ? undefined : label}
+        aria-current={active ? "page" : undefined}
+        data-testid="nav-chat"
+        onClick={(e) => {
+          if (active || e.metaKey || e.ctrlKey || !window.matchMedia("(min-width: 1024px)").matches) return;
+          e.preventDefault();
+          setDocked((d) => !d);
+        }}
+        className={`${ROW} relative h-9 ${open ? "px-2.5" : "justify-center"} ${active || docked ? ROW_ON : ROW_OFF}`}
+      >
+        {open ? <span className="min-w-0 flex-1 truncate">Chat</span> : <ChatIcon className="h-[18px] w-[18px] shrink-0" />}
+        {unread ? (
+          <span
+            className={`grid min-w-[18px] place-items-center rounded-full bg-err px-1 text-[10px] font-semibold leading-[18px] text-white ${open ? "" : "absolute right-0.5 top-0.5"}`}
+            data-testid="chat-unread"
+          >
+            {unreadLabel(unread)}
+          </span>
+        ) : null}
+      </Link>
+      {docked && !active ? (
+        <aside className="fixed bottom-0 right-0 top-0 z-40 hidden w-[400px] border-l border-line shadow-2xl lg:block" data-testid="chat-dock">
+          <ChatPanel tripId={tripId} onClose={() => setDocked(false)} />
+        </aside>
+      ) : null}
+    </>
   );
 }
 
@@ -454,7 +511,8 @@ const THEMES: { id: ThemeChoice; label: string; icon: Icon }[] = [
 ];
 
 function AccountMenu({ open }: { open: boolean }) {
-  const { me, signOut } = useAuth();
+  const { me, signOut, isGuest } = useAuth();
+  const confirm = useConfirm();
   const btn = useRef<HTMLButtonElement>(null);
   const [show, setShow] = useState(false);
   const [theme, setTheme] = useState<ThemeChoice>("system");
@@ -486,7 +544,20 @@ function AccountMenu({ open }: { open: boolean }) {
           <div className="px-2.5 py-2">
             <div className="truncate font-medium text-amber">{me.name}</div>
             {me.isDemo ? <div className="text-xs text-amber-soft/70">Demo account, read-only</div> : null}
+            {isGuest ? <div className="text-xs text-amber-soft/70">Guest on this device</div> : null}
           </div>
+          {isGuest ? (
+            <button
+              role="menuitem"
+              onClick={() => {
+                close();
+                openSignUp();
+              }}
+              className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left font-medium text-amber hover:bg-board-3"
+            >
+              Sign up to keep your trips
+            </button>
+          ) : null}
           <MenuHeading>Appearance</MenuHeading>
           <div className="mx-1.5 mb-1 grid grid-cols-3 gap-1 rounded-lg bg-board p-1" role="group" aria-label="Appearance">
             {THEMES.map(({ id, label, icon: I }) => (
@@ -508,6 +579,9 @@ function AccountMenu({ open }: { open: boolean }) {
           <Link href="/inbox" role="menuitem" onClick={close} className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 hover:bg-board-3 hover:text-amber">
             <InboxIcon className="h-4 w-4" /> My email inbox
           </Link>
+          <Link href="/me" role="menuitem" onClick={close} className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 hover:bg-board-3 hover:text-amber">
+            <BellIcon className="h-4 w-4" /> Notifications
+          </Link>
           <Link href="/guide" role="menuitem" onClick={close} className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 hover:bg-board-3 hover:text-amber">
             <InfoIcon className="h-4 w-4" /> Quick guide
           </Link>
@@ -516,8 +590,19 @@ function AccountMenu({ open }: { open: boolean }) {
           </Link>
           <button
             role="menuitem"
-            onClick={() => {
+            onClick={async () => {
               close();
+              // A guest's trips live only in this browser's session: signing out loses them.
+              if (
+                isGuest &&
+                !(await confirm({
+                  title: "Sign out and lose your trips?",
+                  body: <p>You&apos;re a guest, so nothing is kept once you sign out. Sign up first to keep your trips.</p>,
+                  confirmLabel: "Sign out",
+                  danger: true,
+                }))
+              )
+                return;
               void signOut();
             }}
             className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left hover:bg-board-3 hover:text-amber"
@@ -627,6 +712,13 @@ function PublicBar() {
 export function AppShell({ children }: { children: ReactNode }) {
   const { status } = useAuth();
   const path = usePathname();
+  const router = useRouter();
+  // In the native app (feature 8): a tapped notification, or something shared into the app, opens its page here.
+  useEffect(() => {
+    const go = (to: string) => router.push(to);
+    const stops = [onAppLink(go), onNativeNotificationTap(go)];
+    return () => stops.forEach((stop) => stop());
+  }, [router]);
   const fold = useFold();
   const { phone, set } = fold;
 
@@ -668,6 +760,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       ) : null}
       <div className={`min-w-0 flex-1 ${phone ? "pl-14 print:pl-0" : ""}`}>
         <OfflineBanner />
+        <GuestBanner />
+        <SignUpSheet />
         <OfflineManager />
         {children}
       </div>

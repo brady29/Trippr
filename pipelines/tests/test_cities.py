@@ -18,7 +18,7 @@ def cities():
 
 
 def test_every_seed_city_loads_with_a_radius(cities):
-    assert len(cities) == 108
+    assert len(cities) == 208
     by_code = {c.code: c for c in cities}
     assert by_code["TYO"].radius_km == 25  # default for big cities
     assert by_code["MFM"].radius_km == 10  # override in city_radius.csv
@@ -47,7 +47,7 @@ def test_haversine_tokyo_osaka():
 
 def test_select_cities(cities):
     assert [c.code for c in select_cities(cities, "tyo, OSA,TYO")] == ["TYO", "OSA"]
-    assert len(select_cities(cities, "all")) == 108
+    assert len(select_cities(cities, "all")) == 208
     with pytest.raises(ValueError, match="XXX"):
         select_cities(cities, "TYO,XXX")
 

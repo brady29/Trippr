@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# One-time production setup for the daily graph backup, the daily reminders and the VM's disk snapshots
+# One-time production setup for the daily graph backup, the daily reminders, the daily flight price snapshot and
+# the VM's disk snapshots
 # (docs/operations.md). Run it in Cloud Shell with the Gadaboo project selected. Safe to run again: each step
 # creates what is missing and updates what exists.
 #
@@ -82,8 +83,35 @@ gcloud run jobs deploy trippr-reminders \
   --set-secrets "$REMINDER_SECRETS" \
   --task-timeout 600 --max-retries 0
 
+echo "== 3b. Flight price snapshot job (trippr-flight-snapshots)"
+# It does nothing until FLIGHT_PRICES_ENABLED is on and the Travelpayouts token is set, so it is safe to create
+# before the token exists. Price-drop notices for watched flights go out by the same channels as reminders, plus
+# web push when the VAPID keys exist.
+FLIGHT_SECRETS="$REMINDER_SECRETS"
+FLIGHT_ENV="$REMINDER_ENV,FLIGHT_PRICES_ENABLED=${FLIGHT_PRICES_ENABLED:-true}"
+TRAVELPAYOUTS_SECRET="${TRAVELPAYOUTS_SECRET:-trippr-travelpayouts-token}"
+if gcloud secrets describe "$TRAVELPAYOUTS_SECRET" >/dev/null 2>&1; then
+  FLIGHT_SECRETS="$FLIGHT_SECRETS,TRAVELPAYOUTS_TOKEN=$TRAVELPAYOUTS_SECRET:latest"
+  echo "Flight prices: using secret $TRAVELPAYOUTS_SECRET"
+else
+  echo "Flight prices: no secret $TRAVELPAYOUTS_SECRET yet, so the job will do nothing. Run this script again after adding it."
+fi
+if gcloud secrets describe trippr-vapid-public >/dev/null 2>&1 && gcloud secrets describe trippr-vapid-private >/dev/null 2>&1; then
+  FLIGHT_SECRETS="$FLIGHT_SECRETS,VAPID_PUBLIC_KEY=trippr-vapid-public:latest,VAPID_PRIVATE_KEY=trippr-vapid-private:latest"
+  echo "Web push: on for price-drop notices"
+else
+  echo "Web push: off (no trippr-vapid-public and trippr-vapid-private secrets yet)"
+fi
+gcloud run jobs deploy trippr-flight-snapshots \
+  --image "$IMAGE" --region "$REGION" --service-account "$RUNTIME_SA" \
+  --command node --args dist/flight-snapshots.js \
+  "${VPC_FLAGS[@]}" \
+  --set-env-vars "$FLIGHT_ENV" \
+  --set-secrets "$FLIGHT_SECRETS" \
+  --task-timeout 1800 --max-retries 0
+
 echo "== 4. Daily schedules (Cloud Scheduler)"
-for JOB in trippr-backup trippr-reminders; do
+for JOB in trippr-backup trippr-reminders trippr-flight-snapshots; do
   gcloud run jobs add-iam-policy-binding "$JOB" --region "$REGION" \
     --member "serviceAccount:$RUNTIME_SA" --role roles/run.invoker >/dev/null
 done
@@ -96,6 +124,7 @@ schedule() { # name, cron, job
 }
 schedule trippr-backup-daily "17 3 * * *" trippr-backup      # 03:17 UTC
 schedule trippr-reminders-daily "41 22 * * *" trippr-reminders # 22:41 UTC: early morning in East Asia
+schedule trippr-flight-snapshots-daily "5 9 * * *" trippr-flight-snapshots # 09:05 UTC
 
 echo "== 5. Daily disk snapshots of the FalkorDB VM"
 if [ -n "${VM:-}" ] && [ -n "${ZONE:-}" ]; then
@@ -131,4 +160,4 @@ echo
 echo "Backups in gs://$BUCKET/graph:"
 gcloud storage ls "gs://$BUCKET/graph/"
 echo
-echo "Done. Backups run daily at 03:17 UTC and reminders at 22:41 UTC; deploys keep both jobs on the latest image."
+echo "Done. Backups run daily at 03:17 UTC, reminders at 22:41 UTC and flight price snapshots at 09:05 UTC; deploys keep the jobs on the latest image."

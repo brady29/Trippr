@@ -22,6 +22,7 @@ import { budgetPerPerson, draftRoute } from "@gadaboo/rules";
 import { arriveModes } from "../services/leg-evidence";
 import { newToken } from "../ids";
 import { buildRouteView, summarize } from "../services/route-view";
+import { checkGuestTripLimit } from "../services/guests/access";
 
 const idParams = z.object({ id: z.string().min(1) });
 
@@ -49,6 +50,7 @@ export function tripRoutes(app: FastifyInstance, ctx: AppContext) {
   app.post("/trips", async (req, reply) => {
     const user = ctx.user(req);
     const body = ctx.parse(createTripBody, req.body);
+    await checkGuestTripLimit(repos, user);
     const mustDos = body.mustDos ?? [];
     const unknown = (await Promise.all(mustDos.map(async (m) => ((await repos.cities.get(m.cityCode)) ? null : m.cityCode)))).filter(Boolean);
     if (unknown.length) throw badRequest(`Unknown city ${unknown.join(", ")}`);
@@ -113,9 +115,11 @@ export function tripRoutes(app: FastifyInstance, ctx: AppContext) {
     const { id } = ctx.parse(idParams, req.params);
     await guards.trip(user, id, "owner");
     const body = ctx.parse(z.object({ answers: tripSetupBody.optional() }), req.body);
+    // A plan by the Model is one setup from today's allowance (taken before the claim); the rules planner is free.
+    if (ctx.setup.usesModel) await ctx.ai.charge(user, "setup");
     // New answers are saved by the run's claim, so a run already going keeps its answers (and this one gets a 409).
     const prepared = await ctx.setup.prepare(id, user.id, body.answers);
-    return ctx.setup.run(prepared);
+    return ctx.ai.run(user, "setup", () => ctx.setup.run(prepared));
   });
 
   /** Countries by name, for the trip setup "where" box. */
@@ -169,6 +173,8 @@ export function tripRoutes(app: FastifyInstance, ctx: AppContext) {
     await guards.trip(user, id, "owner");
     if (config.DEMO_TRIP_ID && id === config.DEMO_TRIP_ID) throw badRequest("This is the demo's trip, so it can't be deleted. Archive it instead.");
     await repos.trips.remove(id);
+    // The bytes of its chat photos go too. The trip is already gone, so a failure here only leaves bytes behind.
+    await ctx.files?.removeTrip(id).catch((err: unknown) => req.log.warn({ err: String(err), tripId: id }, "trip delete: removing its files failed"));
     // Anyone with it open is sent back to their trips.
     ctx.notify(id, { kind: "deleted" }, user.id);
     reply.status(204);

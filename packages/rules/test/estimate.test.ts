@@ -327,3 +327,21 @@ describe("stays adjusted for the city", () => {
     expect(estimateRoute(view).stayAdjustedCities).toEqual(["DPS"]);
   });
 });
+
+describe("Europe and North America", () => {
+  // Every country Gadaboo has a full city in (seed/countries.json): a World Bank level, or a stated assumption.
+  const seedCountries = ["FR", "GB", "IT", "ES", "PT", "NL", "BE", "DE", "AT", "CH", "CZ", "HU", "PL", "GR", "HR", "IE", "DK", "SE", "NO", "FI", "IS", "EE", "TR", "MT", "US", "CA", "MX", "PR", "DO", "CU", "JM", "BS", "AW", "BB", "CW"];
+
+  it("has a price level for each new country, Cuba's assumed", () => {
+    for (const iso of seedCountries) expect(priceLevel(iso).level, iso).not.toBe(0.45);
+    expect(priceLevel("CU")).toEqual({ level: 0.6, assumed: true });
+    expect(priceLevel("FR").assumed).toBe(false);
+  });
+
+  it("prices a night in Paris above Lyon, and Naples below Rome", () => {
+    expect(dailyEstimateCad("FR", all(3), "PAR").stay).toBeGreaterThan(dailyEstimateCad("FR", all(3), "LYO").stay);
+    expect(cityStayFactor("NPS")).toBeLessThan(cityStayFactor("ROM"));
+    expect(cityStayFactor("LYO")).toBe(1);
+    for (const f of Object.values(CITY_STAY_FACTORS)) expect(Math.round(f.factor * 20) / 20).toBeCloseTo(f.factor, 10);
+  });
+});

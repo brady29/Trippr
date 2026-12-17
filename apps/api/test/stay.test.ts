@@ -374,7 +374,7 @@ describe("the bundle the pipeline's golden test writes", () => {
     const c = await card(SHIBUYA);
     expect(c).toMatchObject({ availability: "market", cityCovered: true, snapshotDate: "2026-09-25" });
     expect(c.parts.find((p) => p.key === "centrality")!.score).not.toBeNull();
-    expect(c.coverage!.note).toBe("Inside Airbnb covers 2 of 108 cities");
+    expect(c.coverage!.note).toBe("Inside Airbnb covers 2 of 208 cities");
     expect((await card("area-bjs-sanlitun")).availability).toBe("none");
     expect((await suggestions("area-tyo-asakusa")).total).toBe(3);
     const again = await load({ store });

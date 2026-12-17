@@ -14,9 +14,11 @@ eval-er ─► matched/<date>/eval.json          (precision and recall on eval/e
 check   ─► reports/<date>.checks.json        (exit 1 on a failed check)
 report  ─► reports/<date>.md + <date>.json   (+ $GITHUB_STEP_SUMMARY, + latest.json when passed)
 curate  ─► curated/<date>/curated_place.parquet + curate.stats.json   (from matched/<date>/golden.parquet)
+covers  ─► covers/<date>/covers.json         (cover photos from Wikidata and Commons; see Covers)
 bundle  ─► bundles/<date>/{places.jsonl.gz, places.parquet, sources.json, manifest.json}   (exit 1 if a check fails)
            + enrichment.jsonl.gz and enrichment.parquet when enriched/<date>/enrichment.parquet exists (see LLM enrichment)
            + stay_unit.jsonl.gz and hotels.jsonl.gz when the stay stages ran for the date (see Stay analytics)
+           + city_covers.json and a `cover` on places when covers/<date>/covers.json exists (see Covers)
 upload  ─► gs://$DATA_BUCKET/...             (same layout)
 ```
 
@@ -35,6 +37,7 @@ uv run python -m gadaboo_data eval-er      # precision / recall on the labelled 
 uv run python -m gadaboo_data check
 uv run python -m gadaboo_data report       # prints the report path
 uv run python -m gadaboo_data curate       # ranks places and picks ~8,000 for the graph (CURATE_BUDGET)
+uv run python -m gadaboo_data covers       # optional: cover photos for the curated places and the cities
 uv run python -m gadaboo_data bundle       # writes bundles/<date>/ with its checks
 
 uv run python -m gadaboo_data run --cities all   # all of the above, plus upload when DATA_BUCKET is set
@@ -531,3 +534,21 @@ Tests (`tests/enrich/`) use a fake client that implements the slice of the Gemin
 (`models.count_tokens`, `batches.create` and `batches.get`). They never touch the network, and a guard fails
 any test that constructs a real `genai.Client`. Switching models re-enriches every place, because the model is
 part of the cache key.
+
+## Covers
+
+`covers` (or `run --covers`) finds a cover photo for each curated place and city (docs/mindtrip-features-spec.md, P5):
+
+- A place with a `wikidata_qid` gets the file its item names as its image (P18), asked 150 items at a time.
+- A city's Wikidata item is the one labelled with its English name near its centre (most sitelinks first). Its
+  image (P18) is the cover or, failing that, its Wikivoyage page banner (P948).
+- The author and licence of each file come from the Commons API (`extmetadata`), 50 files at a time. Files with
+  no licence, and anything that isn't a still image, are never covers.
+
+It writes `covers/<date>/covers.json` and reuses the newest earlier one, so a rerun only asks about new QIDs and
+cities (`--refresh` asks again). `--cities` picks cities as `extract` does. `bundle` then gives each place its
+`cover` (`file`, `width`, `height`, `author`, `licence`, `licence_url`) and writes `city_covers.json`
+(`city_code`, `qid`, `property` P18 or P948, `cover`), with a `covers` section in the manifest. A place without a
+cover has no `cover` key, so a bundle built without the step is byte for byte what it was. The web builds the
+320, 640 and 1280 px thumbnails from the file name (`covers.commons_thumb_url`). The tests use recorded answers
+(`tests/fixtures/covers/`) and never call Wikidata or Commons.

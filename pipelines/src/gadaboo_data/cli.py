@@ -1,4 +1,4 @@
-"""Command line: python -m gadaboo_data <extract|stage|match|sample-er|eval-er|check|report|curate|bundle|enrich|eval-enrich|upload|run> [options]."""
+"""Command line: python -m gadaboo_data <extract|stage|match|sample-er|eval-er|check|report|curate|covers|bundle|enrich|eval-enrich|upload|run|wikivoyage-sections> [options]."""
 
 from __future__ import annotations
 
@@ -10,17 +10,20 @@ from pathlib import Path
 from . import checks as checks_mod
 from .bundle import append_bundle_report, build_bundle
 from .cities import load_cities, select_cities
+from .covers import build_covers
 from .curation import curate, default_date
 from .embed.cli import register as register_embed
 from .enrich.cli import register as register_enrich
 from .eval_er import EVAL_CITIES, evaluate, format_eval, sample_pairs
 from .extract import EXTRACTORS
 from .extract.foursquare import FoursquareNotConfiguredError
+from .extract.wikivoyage import SOURCE as WIKIVOYAGE
+from .extract.wikivoyage_sections import extract_sections, latest_dump, write_sections
 from .layout import latest_curated_date, latest_raw_date, latest_staging_date
 from .match import MatchConfig, match
 from .registry import Registry, SourceDisabledError, SourceNotRegisteredError, load_registry
 from .report import write_report
-from .settings import PIPELINE_ROOT, data_bucket, out_dir, today
+from .settings import PIPELINE_ROOT, SEED_DIR, data_bucket, out_dir, today
 from .stage import stage
 from .stay.runner import add_commands as stay_commands
 from .storage import upload
@@ -129,6 +132,15 @@ def cmd_curate(args: argparse.Namespace, registry: Registry, out: Path) -> int:
     return 0
 
 
+def cmd_covers(args: argparse.Namespace, registry: Registry, out: Path) -> int:
+    date = args.date or latest_curated_date(out)
+    if not date:
+        raise SystemExit(f"No curated data under {out}; run curate first or pass --date")
+    path, _ = build_covers(out, date, cities=select_cities(load_cities(), args.cities), refresh=args.refresh)
+    print(path)
+    return 0
+
+
 def cmd_bundle(args: argparse.Namespace, registry: Registry, out: Path) -> int:
     date = args.date or latest_curated_date(out)
     if not date:
@@ -166,6 +178,8 @@ def cmd_run(args: argparse.Namespace, registry: Registry, out: Path) -> int:
     print(write_report(out, date, registry=registry))
     if passed and not args.no_bundle:
         curate(out, date)
+        if args.covers:
+            build_covers(out, date, cities=select_cities(load_cities(), args.cities))
         _, manifest = build_bundle(out, date, registry=registry)
         append_bundle_report(out, date, manifest)
         passed = manifest.checks.passed
@@ -175,6 +189,27 @@ def cmd_run(args: argparse.Namespace, registry: Registry, out: Path) -> int:
     elif not bucket:
         log.info("DATA_BUCKET not set; outputs stay in %s", out)
     return 0 if passed else 1
+
+
+def cmd_wikivoyage_sections(args: argparse.Namespace, registry: Registry, out: Path) -> int:
+    """See, Eat and Get around for each city from a Wikivoyage dump already on disk (no download)."""
+    registry.require(WIKIVOYAGE)
+    cities = select_cities(load_cities(), args.cities)
+    if args.dump:
+        dump, stamp = args.dump, "local"
+    else:
+        found = latest_dump(out)
+        if not found:
+            raise FileNotFoundError(
+                f"No Wikivoyage dump under {out / 'downloads' / 'wikivoyage'}; "
+                "run `extract --source wikivoyage` first, or pass --dump"
+            )
+        dump, stamp = found
+    data = extract_sections(cities, dump, dump_date=stamp)
+    target = args.out_file or SEED_DIR / "wikivoyage-sections.json"
+    write_sections(data, target)
+    log.info("wikivoyage sections: %d of %d cities written to %s", len(data["cities"]), len(cities), target)
+    return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -222,6 +257,13 @@ def build_parser() -> argparse.ArgumentParser:
     add("check", cmd_check, "run the data quality checks; exits 1 on failure")
     add("report", cmd_report, "write the Markdown run report (and to $GITHUB_STEP_SUMMARY)")
     add("curate", cmd_curate, "rank golden records and choose the places for the graph (curated/)")
+    p = add("covers", cmd_covers, "cover photos for curated places and cities (Wikidata and Commons)")
+    p.add_argument(
+        "--cities", default="all", help="'all', city codes (e.g. TYO,OSA), 'trip' or 'trip:current'"
+    )
+    p.add_argument(
+        "--refresh", action="store_true", help="look everything up again, ignoring earlier answers"
+    )
     p = add("bundle", cmd_bundle, "write bundles/<date>/ from the curated places; exits 1 if a check fails")
     p.add_argument("--no-parquet", action="store_true", help="leave the Parquet copies out of the bundle")
     p.add_argument(
@@ -236,6 +278,22 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--no-upload", action="store_true", help="skip the upload even when DATA_BUCKET is set")
     p.add_argument(
         "--no-bundle", action="store_true", help="stop after the checks and report (no curate or bundle)"
+    )
+    p.add_argument("--covers", action="store_true", help="run the covers step before the bundle")
+
+    p = sub.add_parser(
+        "wikivoyage-sections",
+        help="write the See, Eat and Get around sections of each city's Wikivoyage article for the app",
+    )
+    p.set_defaults(fn=cmd_wikivoyage_sections)
+    p.add_argument(
+        "--dump", type=Path, help="a pages-articles .xml.bz2 (default: the newest one extract downloaded)"
+    )
+    p.add_argument(
+        "--cities", default="all", help="'all', city codes (e.g. TYO,OSA), 'trip' or 'trip:current'"
+    )
+    p.add_argument(
+        "--out-file", type=Path, help="where to write the JSON (default: seed/wikivoyage-sections.json)"
     )
 
     register_enrich(sub)  # enrich, enrich-status, eval-enrich

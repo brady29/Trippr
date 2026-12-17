@@ -98,6 +98,14 @@ export const SEARCH_GROUNDING: Downgrade = {
   strip: (c) => ({ ...c, tools: toolList(c).filter((t) => !t.googleSearch) }),
 };
 
+/** URL context (not every model or location offers it): without it the model reads only what it was given. */
+export const PAGES_GROUNDING: Downgrade = {
+  name: "URL context",
+  grounding: true,
+  applies: (c) => toolList(c).some((t) => t.urlContext),
+  strip: (c) => ({ ...c, tools: toolList(c).filter((t) => !t.urlContext) }),
+};
+
 export interface Downgrades {
   /**
    * Sends with `send`, first taking out every feature already known to fail, then dropping optional features one at

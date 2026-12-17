@@ -99,7 +99,18 @@ export interface TripFlightItem {
   asOf: string | null;
   verdict: SignalVerdict | null;
   drop: FlightDrop | null;
+  /** "out": the flight from home to the first stop. "home": the ticket home. "between": between two stops. */
+  kind?: FlightHopKind;
+  /** Where it goes from and to, by city ("Chengdu", "Xi'an"). */
+  fromName?: string;
+  toName?: string;
+  /** The viewer watches this flight's price. */
+  watching?: boolean;
+  /** How many on the trip watch it. */
+  watchers?: number;
 }
+
+export type FlightHopKind = "out" | "between" | "home";
 
 /** The current route's flights with their latest price and any price-drop notice. */
 export interface TripFlightPrices {

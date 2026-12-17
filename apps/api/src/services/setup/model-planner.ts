@@ -67,6 +67,7 @@ How to work:
 - If the group set a budget, check it: roughly, nights × dailyPerPersonCad plus flights. If it's tight, choose cheaper places, fewer flights or fewer cities, and say so plainly in the summary. If the budget is flexible or unknown, plan for the comfort level they chose.
 - Stays: one or two real, well-known neighbourhoods per city that suit the group (prefer the ones city_details lists when they fit), each with a one-sentence reason tied to their interests, comfort level or the route (near the station they arrive at, quiet, nightlife).
 - Ideas: three to five specific, real places or experiences per city that match their interests: named places, not generic categories ("Fushimi Inari at sunrise", not "visit a shrine"). Tags are one or two short lowercase words from their interests.
+- whoIsGoing, when given, describes the members from their own taste quizzes. Plan for the group as a whole: give each person something they'd love, and keep food ideas within what they won't eat.
 - Tips: two to five short, practical points this route needs (visas or entry rules, rail passes, the season, booking ahead). No filler.
 - The summary is two to four plain sentences to the group about the shape of the trip and any trade-off you made. No marketing language.
 - Keep tool use focused: a handful of calls is usually enough. Then answer with the JSON plan and nothing else.`;
@@ -100,6 +101,7 @@ function brief(input: PlannerInput): string {
         flights: STYLE_LABELS.flight[input.style.flight - 1],
       },
       mustDos: input.mustDos.map((m) => ({ city: `${m.cityName} (${m.cityCode})`, what: m.title, from: m.from, to: m.to })),
+      ...(input.group?.length ? { whoIsGoing: input.group } : {}),
     },
     null,
     2,

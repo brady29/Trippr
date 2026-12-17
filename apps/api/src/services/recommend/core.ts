@@ -1,4 +1,5 @@
 import type { SuggestionBasis } from "@gadaboo/contracts";
+import { matchesTasteTag } from "@gadaboo/rules";
 import type { CityActivity, TagWeight } from "../../repositories/recommend";
 import { prior } from "../search/ranking";
 import { explain, type Reason } from "./explain";
@@ -42,6 +43,13 @@ export const TUNING = {
   otherCityShare: 0.5,
   /** The reason may say "your group likes <tag>" for this many tags at most. */
   likedTagsMax: 2,
+  /**
+   * A place someone picked in the taste quiz's "this or that" counts this much, against 1 for a vote, shared like votes
+   * (1 / sqrt(picks)): choosing between two places is a weaker signal than choosing to vote, but it counts from day one.
+   */
+  quizLikeWeight: 0.5,
+  /** Each member who chose an interest in the quiz adds this to it, against one net vote for a colour tag. */
+  quizTagWeight: 1,
 } as const;
 export type Tuning = { -readonly [K in keyof typeof TUNING]: number };
 
@@ -83,7 +91,84 @@ export interface Signal {
   comments: number;
   /** Unit vector, or null when this place has none (the group's own idea the embed run did not cover). */
   vector: Float32Array | null;
+  /** Members who picked it in their taste quiz. */
+  quizBy?: string[];
 }
+
+// --- the taste quiz --------------------------------------------------------------------------------
+
+/** One catalogue place someone picked in the taste quiz's "this or that" (from any city). */
+export interface QuizLike {
+  id: string;
+  title: string;
+  category: string | null;
+  tags: string[];
+}
+
+/** One member's taste quiz as the recommender reads it: their interests and their picks. */
+export interface QuizTaste {
+  userId: string;
+  tags: string[];
+  likes: QuizLike[];
+}
+
+/**
+ * The quiz picks join the group's signals: each member's picks share `quizLikeWeight` the way votes share one unit, a
+ * pick of a place the group already has an opinion on adds to it, and a pick elsewhere becomes a liked place of its
+ * own (its vector says what kind of place they like, wherever it is).
+ */
+export function withQuizSignals(signals: Signal[], quiz: readonly QuizTaste[], vectorOf: (id: string) => Float32Array | null, tuning: Tuning = TUNING): Signal[] {
+  if (!quiz.length) return signals;
+  const byId = new Map(signals.map((s) => [s.id, { ...s }]));
+  for (const member of quiz) {
+    if (!member.likes.length) continue;
+    const share = tuning.quizLikeWeight / Math.sqrt(member.likes.length);
+    for (const like of member.likes) {
+      const had = byId.get(like.id);
+      const s: Signal = had ?? {
+        id: like.id,
+        title: like.title,
+        category: like.category,
+        tags: like.tags,
+        weight: 0,
+        voters: 0,
+        downVoters: 0,
+        votedBy: [],
+        planned: false,
+        comments: 0,
+        vector: vectorOf(like.id),
+      };
+      s.weight += share;
+      s.quizBy = [...(s.quizBy ?? []), member.userId];
+      byId.set(like.id, s);
+    }
+  }
+  return [...byId.values()].filter((s) => Math.abs(s.weight) >= 1e-9).sort((a, b) => b.weight - a.weight || a.id.localeCompare(b.id));
+}
+
+/** A liked tag; `byCategory` when it is a quiz interest, which also matches places of the categories it covers. */
+export type LikedTag = TagWeight & { byCategory?: boolean };
+
+/** The interests the group chose in the quiz, weighted by how many chose each. */
+export function quizTags(quiz: readonly QuizTaste[], tuning: Tuning = TUNING): LikedTag[] {
+  const totals = new Map<string, number>();
+  for (const member of quiz) for (const tag of new Set(member.tags)) totals.set(tag, (totals.get(tag) ?? 0) + tuning.quizTagWeight);
+  return [...totals].map(([tag, weight]) => ({ tag, weight, byCategory: true })).sort((a, b) => b.weight - a.weight || a.tag.localeCompare(b.tag));
+}
+
+/** Two tag lists added up, best first. */
+export function mergeTags(a: LikedTag[], b: LikedTag[]): LikedTag[] {
+  const totals = new Map<string, LikedTag>();
+  for (const t of [...a, ...b]) {
+    const had = totals.get(t.tag);
+    totals.set(t.tag, { tag: t.tag, weight: (had?.weight ?? 0) + t.weight, ...(had?.byCategory || t.byCategory ? { byCategory: true } : {}) });
+  }
+  return [...totals.values()].sort((x, y) => y.weight - x.weight || x.tag.localeCompare(y.tag));
+}
+
+/** Whether a place carries a liked tag: by name, or for a quiz interest also by its category. */
+export const hasLikedTag = (row: Pick<CityActivity, "tags" | "category">, t: Pick<LikedTag, "tag" | "byCategory">) =>
+  t.byCategory ? matchesTasteTag(row, t.tag) : row.tags.includes(t.tag);
 
 /**
  * What the group's votes, plans and comments say about the places in one city. Each member's votes share one unit of
@@ -194,6 +279,8 @@ export interface Scored {
   tag: string | null;
 }
 
+const centroidOf = (v: Float32Array, taste: Taste) => dot(v, taste.vector);
+
 /** Relevance to the taste: the blend of the average-taste similarity and the nearest liked place's, plus a small prior. */
 export function scoreByTaste(c: Candidate, taste: Taste, tuning: Tuning = TUNING): Scored | null {
   const v = c.vector;
@@ -206,6 +293,8 @@ export function scoreByTaste(c: Candidate, taste: Taste, tuning: Tuning = TUNING
   let firm: Signal | null = null;
   let firmSim = -Infinity;
   for (const s of taste.liked) {
+    // A quiz pick in this city is itself a candidate: it isn't "similar to" itself.
+    if (s.id === c.row.id) continue;
     const sim = dot(v, s.vector!);
     // Strictly greater: liked places are sorted by weight, so a tie keeps the one the group cares about most.
     if (sim > anchorSim) {
@@ -217,6 +306,7 @@ export function scoreByTaste(c: Candidate, taste: Taste, tuning: Tuning = TUNING
       firmSim = sim;
     }
   }
+  if (!anchor) anchorSim = centroidOf(v, taste);
   const named = firm && firmSim >= tuning.anchorClose ? { signal: firm, sim: firmSim } : { signal: anchor, sim: anchorSim };
   const centroid = dot(v, taste.vector);
   const relevance = tuning.centroidShare * centroid + (1 - tuning.centroidShare) * anchorSim + tuning.priorWeight * prior(c.row.rank);
@@ -233,13 +323,13 @@ export function coldRankScore(rank: number | null): number {
 }
 
 /** Cold start: the city's own ranking, leaning toward places that carry a tag the group likes. */
-export function scoreCold(c: Candidate, tags: TagWeight[], tuning: Tuning = TUNING): Scored {
+export function scoreCold(c: Candidate, tags: LikedTag[], tuning: Tuning = TUNING): Scored {
   const top = tags[0]?.weight ?? 0;
   let share = 0;
   let tag: string | null = null;
   if (top > 0) {
     for (const t of tags) {
-      if (t.weight <= 0 || !c.row.tags.includes(t.tag)) continue;
+      if (t.weight <= 0 || !hasLikedTag(c.row, t)) continue;
       if (t.weight / top > share) {
         share = t.weight / top;
         tag = t.tag;
@@ -311,6 +401,8 @@ export interface SuggestInput {
   vectorOf: (id: string) => Float32Array | null;
   /** The member asking, so the reason can say "you voted for". */
   userId: string;
+  /** The members' taste quizzes: their picks join the votes, their interests lean the cold start. */
+  quiz?: readonly QuizTaste[];
   limit: number;
   bestTime?: string | undefined;
   indoor?: boolean | undefined;
@@ -344,9 +436,10 @@ export const isFresh = (r: CityActivity) => r.catalogue && r.listed && !r.votes.
 
 export function suggestForCity(input: SuggestInput, tuning: Tuning = TUNING): Suggested {
   const { rows } = input;
-  const signals = buildSignals(rows, input.vectorOf, tuning);
+  const quiz = input.quiz ?? [];
+  const signals = withQuizSignals(buildSignals(rows, input.vectorOf, tuning), quiz, input.vectorOf, tuning);
   const taste = buildTaste(signals, tuning);
-  const tags = likedTags(signals, input.otherTags, tuning);
+  const tags = mergeTags(likedTags(signals, input.otherTags, tuning), quizTags(quiz, tuning));
   const ranks = categoryRanks(rows);
   const members = new Set(rows.flatMap((r) => r.votes.map((v) => v.userId))).size;
 
@@ -377,6 +470,7 @@ export function suggestForCity(input: SuggestInput, tuning: Tuning = TUNING): Su
       anchor: s.anchor,
       anchorSim: s.anchorSim,
       likedTags: likedNames,
+      categoryTags: tags.filter((t) => t.byCategory).map((t) => t.tag),
       userId: input.userId,
       tuning,
     });

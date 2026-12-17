@@ -15,6 +15,7 @@ import { api } from "@/lib/api";
 import { keys, useTrip } from "@/lib/queries";
 import { PLANNER_NAME, setupKey, useTripSetup } from "@/lib/setup";
 import { routeHref } from "@/lib/routes";
+import { addSeedIdeas, seedIdeasLine, takePendingIdeas, type PendingIdeas } from "@/lib/seed";
 
 function StepRow({ step }: { step: SetupStep }) {
   const icon =
@@ -196,6 +197,42 @@ function Result({ tripId, result, travellers }: { tripId: string; result: TripSe
   );
 }
 
+/** The places from the link the trip started from (spec feature 5), added as ideas once setup has run. */
+function SeedIdeas({ tripId, ready }: { tripId: string; ready: boolean }) {
+  const qc = useQueryClient();
+  const started = useRef(false);
+  const add = useMutation({
+    mutationFn: (ideas: PendingIdeas) => addSeedIdeas(tripId, ideas),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: keys.tripActivities(tripId) });
+      void qc.invalidateQueries({ queryKey: ["route"] });
+    },
+  });
+  const { mutate } = add;
+  useEffect(() => {
+    if (!ready || started.current) return;
+    started.current = true;
+    const ideas = takePendingIdeas(tripId);
+    if (ideas) mutate(ideas);
+  }, [ready, tripId, mutate]);
+  if (add.isIdle) return null;
+  if (add.error) return <ErrorNote error={add.error} />;
+  return (
+    <p role="status" className="rounded-xl border border-line bg-card px-4 py-3 text-sm" data-testid="seed-ideas">
+      {add.data ? (
+        <>
+          {seedIdeasLine(add.data)}{" "}
+          <Link href={`/trips/${tripId}/inbox`} className="font-medium underline-offset-2 hover:underline">
+            Open the inbox
+          </Link>
+        </>
+      ) : (
+        "Adding the places from your link as ideas…"
+      )}
+    </p>
+  );
+}
+
 function Setup({ tripId }: { tripId: string }) {
   const qc = useQueryClient();
   const confirm = useConfirm();
@@ -260,6 +297,7 @@ function Setup({ tripId }: { tripId: string }) {
           </Panel>
         ) : null}
         {run.error && !run.isPending ? <ErrorNote error={run.error} /> : null}
+        <SeedIdeas tripId={tripId} ready={!run.isPending && (state === "done" || state === "failed" || state === "none")} />
         {s?.state === "done" && isOwner && !run.isPending ? (
           <p className="text-xs text-ink-faint">
             Want a different take?{" "}

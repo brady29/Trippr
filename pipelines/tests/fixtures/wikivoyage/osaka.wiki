@@ -1,0 +1,35 @@
+{{pagebanner|Osaka banner.jpg}}
+'''Osaka''' is a fixture city made up for the tests.
+
+==Understand==
+Not kept: only See, Eat and Get around are.
+
+== Get around ==
+[[File:Osaka Metro map.png|thumb|The metro, with a [[map]] link]]
+The '''metro''' reaches most sights.<ref>A reference</ref>
+Buy an [[ICOCA]] card.
+
+* Taxis wait outside the stations.
+{| class="wikitable"
+| a table || is dropped
+|}
+
+== See ==
+{{mapframe}}
+=== Castles ===
+* {{see | name=Osaka Castle | alt=大阪城 | url=https://example.org/castle | lat=34.6873 | long=135.5262
+| content=A rebuilt castle with a [[museum]] inside. {{price|600}}
+}}
+* {{see | name=Castle Park | lat=34.68 | long=135.52 | content=}} Free to walk around.
+
+=== Empty heading ===
+
+== Eat ==
+Street food is the thing.
+* {{eat | name=Takoyaki stall | content=Octopus balls, best hot.}}
+
+== Sleep ==
+* {{sleep | name=Hotel Fixture | content=Not kept.}}
+
+== See ==
+A second See heading is ignored.

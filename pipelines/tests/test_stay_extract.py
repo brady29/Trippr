@@ -23,7 +23,7 @@ INDEX_LINKS = {
     ("japan", "kantō", "tokyo"): ["2026-06-20", "2026-09-25"],
     ("singapore", "sg", "singapore"): ["2026-09-23"],
     ("japan", "kansai", "osaka-fixture"): ["2026-09-01"],  # a dataset in a Gadaboo country we have not mapped
-    ("france", "idf", "paris"): ["2026-09-10"],
+    ("argentina", "ciudad-autónoma-de-buenos-aires", "buenos-aires"): ["2026-09-10"],
 }
 
 
@@ -142,14 +142,23 @@ def test_parse_index_finds_the_snapshots_of_each_dataset():
 def test_unmapped_datasets_in_gadaboo_countries_are_reported():
     index = insideairbnb.parse_index(index_html(insideairbnb.DATA_HOST))
     unmapped = insideairbnb.unmapped_datasets(index, insideairbnb.load_city_map(), load_cities())
-    assert unmapped == [("japan", "kansai", "osaka-fixture")]  # france is not one of Gadaboo's countries
+    assert unmapped == [("japan", "kansai", "osaka-fixture")]  # argentina is not one of Gadaboo's countries
 
 
-def test_city_map_covers_exactly_the_five_known_cities():
+def test_city_map_covers_the_known_cities():
     mapping = insideairbnb.load_city_map()
-    assert sorted(mapping) == ["BKK", "HKG", "SIN", "TPE", "TYO"]
-    assert {m.currency for m in mapping.values()} == {"JPY", "HKD", "SGD", "TWD", "THB"}
+    asia = ["BKK", "HKG", "SIN", "TPE", "TYO"]
+    world = ["AMS", "ATN", "AUS", "BCN", "BER", "BLQ", "BOD", "BOS", "BRU", "SAN", "SEA", "SEV", "SFO", "STO"]
+    assert sorted(mapping) == sorted(asia + world)
+    assert {m.currency for m in mapping.values()} == {"JPY", "HKD", "SGD", "TWD", "THB", "EUR", "SEK", "USD"}
+    # No CAD: Bank of Canada has no CAD-to-CAD series, so a Canadian city needs a pass-through first.
+    assert all(m.currency != "CAD" for m in mapping.values())
     assert {c.code for c in load_cities()} >= set(mapping)
+    assert all(
+        m.country in insideairbnb.COUNTRY_SLUGS[c.country]
+        for c in load_cities()
+        if (m := mapping.get(c.code))
+    )
 
 
 def test_quote_url_encodes_non_ascii_paths():

@@ -3,7 +3,7 @@ import { eventFits } from "./events";
 import { anchorStates, describeNights, routeAnchors, searchNights, type EditImpact, type NightsChange } from "./anchors";
 import { computeSchedule } from "./schedule";
 import type { Check, RuleLeg, RuleStop, When } from "./types";
-import { visaSummaries } from "./visa";
+import { visaSummaries, visaSummaryFor } from "./visa";
 
 /** One way to make a check pass by changing nights, worked out so it moves no booking that is on its dates. */
 export interface Fix {
@@ -54,13 +54,13 @@ function goalFor<S extends RuleStop>(startDate: string, stops: readonly S[], che
 
   if (check.kind === "visa-days" && check.level === "error" && check.stopId) {
     const iso = stops.find((s) => s.id === check.stopId)?.countryIso;
-    const country = visaSummaries(schedule).find((v) => v.countryIso === iso);
+    const country = iso ? visaSummaryFor(visaSummaries(schedule), iso) : undefined;
     if (!iso || !country) return null;
-    const over = Math.max(...country.entries.map((e) => e.days - country.limitDays));
+    const over = Math.max(...country.entries.map((e) => e.usedDays - country.limitDays));
     return {
       maxDelta: cap(over, 10),
       test: (after) => {
-        const now = visaSummaries(computeSchedule(startDate, after)).find((v) => v.countryIso === iso);
+        const now = visaSummaryFor(visaSummaries(computeSchedule(startDate, after)), iso);
         return !now || (now.entries.length <= country.entries.length && now.entries.every((e) => !e.overLimit));
       },
     };

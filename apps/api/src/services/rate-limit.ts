@@ -41,13 +41,24 @@ export interface RateRule {
 /**
  * The stricter limits for endpoints anyone can call without signing in: the
  * sign-in shortcuts and invite tokens (guessing), calendar feeds (fetched by
- * calendar apps) and the webhooks. Everything else shares the general limit.
+ * calendar apps), booking link clicks (counted), shared trip pages and copies, and the webhooks. Everything else shares
+ * the general limit.
  */
 export function publicRules(strictPerMinute: number): RateRule[] {
   return [
     { name: "sign-in", perMinute: strictPerMinute, matches: (m, r) => m === "POST" && r.startsWith("/auth/") },
     { name: "invite", perMinute: strictPerMinute, matches: (_m, r) => r.startsWith("/invites/") },
     { name: "calendar", perMinute: strictPerMinute * 3, keyBy: "path", matches: (_m, r) => r === "/cal/:file" },
-    { name: "webhook", perMinute: strictPerMinute * 6, matches: (m, r) => m === "POST" && (r.startsWith("/inbound/") || r.startsWith("/telegram/") || r.startsWith("/instagram/")) },
+    { name: "go", perMinute: strictPerMinute * 3, matches: (m, r) => m === "GET" && r === "/go/:linkId" },
+    // Shared trip pages are drawn on the web server, so every visitor comes from its few addresses: limited per page.
+    { name: "share", perMinute: strictPerMinute * 6, keyBy: "path", matches: (m, r) => m === "GET" && (r === "/shares/:slug" || r === "/shares/popular") },
+    { name: "share-copy", perMinute: strictPerMinute, matches: (m, r) => m === "POST" && r === "/shares/:slug/copy" },
+    {
+      name: "webhook",
+      perMinute: strictPerMinute * 6,
+      matches: (m, r) => m === "POST" && (r.startsWith("/inbound/") || r.startsWith("/telegram/") || r.startsWith("/instagram/") || r.startsWith("/webhooks/")),
+    },
+    // The demo booking provider's checkout page (BOOKING_PROVIDER=demo), which anyone with the link can open.
+    { name: "booking-demo", perMinute: strictPerMinute * 3, matches: (_m, r) => r.startsWith("/booking-demo/") },
   ];
 }

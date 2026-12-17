@@ -3,8 +3,9 @@ import { acceptBody, assignHeldBody, pasteBody, type InboxItem, type InboxResult
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";
-import { forbidden, notFound } from "../errors";
+import { AppError, forbidden, notFound } from "../errors";
 import { newToken } from "../ids";
+import { multipartScope, readUploads, uploadBodyLimit, UPLOAD_RULES } from "../services/uploads";
 
 const idParams = z.object({ id: z.string().min(1) });
 
@@ -83,7 +84,8 @@ export function inboxRoutes(app: FastifyInstance, ctx: AppContext) {
     const items = await repos.inbox.list(id);
     return {
       items: items.map((i) => redact(i, canSeePrivate)),
-      address: config.INBOX_EMAIL_ADDRESS ? addressFor(await ensureToken(id)) : null,
+      // A guest gets the address once they sign up (spec feature 2): it lets anyone who has it add to the trip.
+      address: config.INBOX_EMAIL_ADDRESS && !user.guest ? addressFor(await ensureToken(id)) : null,
       reader: ctx.inboxReader.name,
       lookup: ctx.lookupModel != null,
       canSeePrivate,
@@ -108,6 +110,37 @@ export function inboxRoutes(app: FastifyInstance, ctx: AppContext) {
     });
     reply.status(201);
     return items;
+  });
+
+  /**
+   * Upload photos (receipts, booking screenshots) and PDFs (tickets, invoices) instead of emailing them: up to 3
+   * files of 10 MB, read the same way as an emailed message's attachments. An optional `text` field goes with them.
+   */
+  multipartScope(app, (scope) => {
+    scope.post("/trips/:id/inbox/upload", { bodyLimit: uploadBodyLimit(UPLOAD_RULES.inbox) }, async (req, reply): Promise<InboxItem[]> => {
+      const user = ctx.user(req);
+      const { id } = ctx.parse(idParams, req.params);
+      const { role } = await guards.trip(user, id, "editor");
+      if (ctx.inboxReader.name !== "gemini") throw new AppError(503, "unavailable", "Reading files needs Gemini, which isn't set up here. Paste the text instead.");
+      const { files, fields } = await readUploads(req, UPLOAD_RULES.inbox);
+      if (!files.length) throw new AppError(400, "file_rejected", "Choose a photo or a PDF to upload.");
+      const items = await ctx.inbox.receive({
+        tripId: id,
+        source: "upload",
+        from: user.email ?? null,
+        fromName: user.name ?? null,
+        subject: files.map((f) => f.filename).filter(Boolean).join(", ").slice(0, 200) || null,
+        text: fields.text ?? "",
+        pdfs: files.filter((f) => f.kind === "pdf").map((f) => ({ name: f.filename || "upload.pdf", base64: f.bytes.toString("base64") })),
+        images: files
+          .filter((f) => f.kind !== "pdf")
+          .map((f) => ({ name: f.filename || "photo", mediaType: f.mimeType as "image/jpeg" | "image/png" | "image/webp" | "image/heic", base64: f.bytes.toString("base64") })),
+        sender: { id: user.id, name: user.name ?? null, role },
+        trusted: true,
+      });
+      reply.status(201);
+      return items;
+    });
   });
 
   /** A new address for the trip; the old one stops working. Owner only. */
@@ -141,7 +174,9 @@ export function inboxRoutes(app: FastifyInstance, ctx: AppContext) {
   /** Look for the place behind an idea or hotel again, e.g. after "Couldn't find the place". */
   app.post("/inbox/:id/lookup", async (req): Promise<InboxItem> => {
     const { user, item } = await itemFor(req);
-    const updated = await ctx.inbox.lookupAgain(item.id, { id: user.id, name: user.name ?? null });
+    // Another Gemini call, so another read from today's allowance.
+    const again = () => ctx.inbox.lookupAgain(item.id, { id: user.id, name: user.name ?? null });
+    const updated = ctx.lookupModel ? await ctx.ai.guard(user, "read", again) : await again();
     return redact(updated, !user.isDemo);
   });
 

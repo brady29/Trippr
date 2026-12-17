@@ -13,7 +13,8 @@ export type InboxKind = (typeof INBOX_KINDS)[number];
 export const INBOX_STATUSES = ["applied", "pending", "dismissed", "failed", "undone"] as const;
 export type InboxStatus = (typeof INBOX_STATUSES)[number];
 
-export type InboxSource = "email" | "paste" | "telegram" | "instagram";
+/** "seed": the places from a trip started from a link or a screenshot (feature 5). */
+export type InboxSource = "email" | "paste" | "telegram" | "instagram" | "upload" | "seed";
 
 /**
  * The place lookup for an item: still running, finished, gave up (a person

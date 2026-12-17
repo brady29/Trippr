@@ -17,6 +17,7 @@ import {
 import { classifyLink, CURRENCIES, decimalsOf, formatMoney, urlsIn } from "@gadaboo/rules";
 import type { AppContext } from "../../app";
 import { AppError, badRequest } from "../../errors";
+import { AiLimitError } from "../ai-budget";
 import { nowIso } from "../../ids";
 import { MemberActionError, normalTitle, type MemberSession, type Pin } from "../members";
 import { buildRouteView } from "../route-view";
@@ -52,9 +53,30 @@ export interface Incoming {
   payerKnown?: boolean;
   /** Whether the sender is who they say they are (signed in, or SPF/DKIM passed). */
   trusted: boolean;
+  /**
+   * A photo sent to the agent (feature 15): only tickets and hotel bookings are kept, as pending items the member
+   * saves from the agent's "Save as booking" card. Nothing is added straight away, and a photo with no booking in it
+   * leaves nothing in the Inbox.
+   */
+  offer?: boolean;
+  /**
+   * Items already read somewhere else (the places from a trip started from a link, feature 5): the reader is skipped
+   * and nothing is charged here; they go through the same lookup and apply steps as a message's items.
+   */
+  found?: ExtractedItem[];
+  /** How many items get a place lookup (default MAX_LOOKUPS_PER_MESSAGE). */
+  maxLookups?: number;
+  /**
+   * How many items a trusted editor's message adds straight away (default all). The rest wait in the inbox for a
+   * person, without a lookup until someone asks for one.
+   */
+  autoLimit?: number;
   /** What a reader already found in the message (it was read before the trip was known); it isn't read again. */
   read?: ExtractedItem[];
 }
+
+/** The note on items past `autoLimit`. */
+export const LONG_LIST_NOTE = "Part of a long list. Add it if you want it.";
 
 class ApplyError extends Error {}
 
@@ -95,10 +117,12 @@ interface Found {
   suggestion: InboxSuggestion;
   waiting: string | null;
   lookup: boolean;
+  /** Past the message's autoLimit: waits for a person whatever the lookup finds. */
+  held?: boolean;
 }
 
 /** What the inbox uses of the app. */
-export type InboxContext = Pick<AppContext, "repos" | "inboxReader" | "log" | "lookupModel" | "notify" | "places" | "members">;
+export type InboxContext = Pick<AppContext, "repos" | "inboxReader" | "log" | "lookupModel" | "notify" | "places" | "members" | "ai">;
 
 /**
  * Reads inbox messages into suggestions and applies them. Applying is a
@@ -120,8 +144,11 @@ export function createInbox(ctx: InboxContext, options: { linkPreviews: typeof f
   async function readerContext(tripId: string, view: RouteView | null): Promise<ReaderContext> {
     const cities = await repos.cities.search("", 200);
     const trip = view ? null : await repos.trips.get(tripId);
+    // The route's own cities first: the 200 biggest need not include them now that there are more than 200 cities.
+    const onRoute = (view?.stops ?? []).map((s) => ({ code: s.city.code, name: s.city.name, countryName: s.country.name }));
+    const listed = new Set(onRoute.map((c) => c.code));
     return {
-      cities: cities.map((c) => ({ code: c.code, name: c.name, countryName: c.countryName })),
+      cities: [...new Map(onRoute.map((c) => [c.code, c])).values(), ...cities.filter((c) => !listed.has(c.code)).map((c) => ({ code: c.code, name: c.name, countryName: c.countryName }))],
       stops: view?.stops.map((s) => ({ code: s.city.code, name: s.city.name, arrive: s.arrive, depart: s.depart })) ?? [],
       travellers: view?.trip.travellers ?? trip?.travellers ?? 1,
       today: nowIso().slice(0, 10),
@@ -488,15 +515,18 @@ export function createInbox(ctx: InboxContext, options: { linkPreviews: typeof f
   }
 
   /** Reads one message and stores what it found; trusted editors' finds are added straight away. */
-  async function receive(msg: Incoming): Promise<InboxItem[]> {
+  /** Reads one message, with its Gemini calls (the reader and the lookups) counted as one read for the sender. */
+  function receive(msg: Incoming): Promise<InboxItem[]> {
+    return ctx.ai.run(msg.sender ? { id: msg.sender.id } : null, "read", () => receiveNow(msg));
+  }
+
+  async function receiveNow(msg: Incoming): Promise<InboxItem[]> {
     const text = (msg.text?.trim() || (msg.html ? htmlToText(msg.html) : "")).replace(/\r\n/g, "\n");
     const previews = (await previewLinks(findLinks(text), { fetch: options.linkPreviews })).map((p) =>
       p.title || !msg.linkTitles?.[p.url] ? p : { ...p, title: msg.linkTitles[p.url]! },
     );
     const view = await currentView(msg.tripId);
     const rctx = await readerContext(msg.tripId, view);
-    const known = new Set(rctx.cities.map((c) => c.code));
-    const cityName = (code: string | null) => rctx.cities.find((c) => c.code === code)?.name ?? null;
     const messageId = `msg_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
     const base = {
       tripId: msg.tripId,
@@ -509,11 +539,20 @@ export function createInbox(ctx: InboxContext, options: { linkPreviews: typeof f
     const firstLine = cut(text.split("\n").find((l) => l.trim()), 120);
 
     let found: ExtractedItem[];
-    try {
-      found =
-        msg.read ?? (await ctx.inboxReader.read({ from: msg.from, subject: msg.subject, text, links: previews, pdfs: msg.pdfs ?? [], images: msg.images ?? [] }, rctx)).items;
+    const already = msg.found ?? msg.read;
+    if (already) found = already;
+    else try {
+      // Only Gemini costs anything. Over the allowance, a paste or upload gets the 429; an email or a Telegram
+      // message (which can't be answered that way) becomes an item that says why it wasn't read.
+      if (ctx.inboxReader.name === "gemini") await ctx.ai.charge(msg.sender ? { id: msg.sender.id } : null, "read");
+      found = (await ctx.inboxReader.read({ from: msg.from, subject: msg.subject, text, links: previews, pdfs: msg.pdfs ?? [], images: msg.images ?? [] }, rctx)).items;
     } catch (e) {
-      ctx.log.warn({ err: e }, "inbox reader failed");
+      if (msg.offer) {
+        if (!(e instanceof AiLimitError)) ctx.log.warn({ err: e }, "inbox reader failed on a photo for the agent");
+        return [];
+      }
+      if (e instanceof AiLimitError && (msg.source === "paste" || msg.source === "upload")) throw e;
+      if (!(e instanceof AiLimitError)) ctx.log.warn({ err: e }, "inbox reader failed");
       const id = await repos.inbox.create({
         ...base,
         kind: "unknown",
@@ -528,11 +567,20 @@ export function createInbox(ctx: InboxContext, options: { linkPreviews: typeof f
       return [(await repos.inbox.get(id))!];
     }
 
+    // What was found can name any city Gadaboo knows, not only the reader's list (the route's cities and the 200
+    // biggest, which leaves out many now that the catalogue reaches past Asia).
+    const listed = new Set(rctx.cities.map((c) => c.code));
+    const named = found.flatMap((f) => [f.activity?.cityCode, f.stay?.cityCode, f.leg?.fromCityCode, f.leg?.toCityCode]);
+    const missing = [...new Set(named.map((c) => c?.trim().toUpperCase() ?? "").filter((c) => /^[A-Z]{3}$/.test(c) && !listed.has(c)))];
+    for (const c of (await repos.cities.getMany(missing)).values()) rctx.cities.push({ code: c.code, name: c.name, countryName: c.countryName });
+    const known = new Set(rctx.cities.map((c) => c.code));
+    const cityName = (code: string | null) => rctx.cities.find((c) => c.code === code)?.name ?? null;
+
     const truncated = text.length > MAX_BODY_CHARS ? " Only the first part of this long message was read." : "";
     const ids: string[] = [];
-    const auto = msg.trusted && msg.sender != null && hasRole(msg.sender.role, "editor");
+    const auto = !msg.offer && msg.trusted && msg.sender != null && hasRole(msg.sender.role, "editor");
     const noteFor = (waiting: string | null) => {
-      const note = waiting ?? (auto ? null : msg.sender ? "Waiting for an editor to accept it." : `Sent by ${msg.from ?? "someone"}, who isn't on this trip.`);
+      const note = waiting ?? (auto || msg.offer ? null : msg.sender ? "Waiting for an editor to accept it." : `Sent by ${msg.from ?? "someone"}, who isn't on this trip.`);
       return note ? `${note}${truncated}` : truncated.trim() || null;
     };
     const created: Found[] = [];
@@ -540,12 +588,15 @@ export function createInbox(ctx: InboxContext, options: { linkPreviews: typeof f
     for (const ex of found) {
       const suggestion = toSuggestion(ex, known, previews);
       if (!suggestion) continue;
+      if (msg.offer && suggestion.kind !== "leg" && suggestion.kind !== "stay") continue;
       const target = matchStop(view, suggestion);
-      const waiting =
-        suggestion.kind === "expense" && msg.payerKnown === false
+      const held = msg.autoLimit !== undefined && created.length >= msg.autoLimit;
+      const waiting = held
+        ? LONG_LIST_NOTE
+        : suggestion.kind === "expense" && msg.payerKnown === false
           ? "Sent in the group chat, so Gadaboo can't tell who paid. Whoever paid can accept it here, and it's recorded as theirs."
           : waitingNote(suggestion, target, cityName);
-      const lookup = ctx.lookupModel && needsLookup(suggestion) && lookups < MAX_LOOKUPS_PER_MESSAGE;
+      const lookup = !held && ctx.lookupModel && needsLookup(suggestion) && lookups < (msg.maxLookups ?? MAX_LOOKUPS_PER_MESSAGE);
       if (lookup) lookups++;
       const id = await repos.inbox.create({
         ...base,
@@ -559,7 +610,7 @@ export function createInbox(ctx: InboxContext, options: { linkPreviews: typeof f
         lookup: lookup ? "pending" : "skipped",
       });
       ids.push(id);
-      created.push({ id, suggestion, waiting, lookup: Boolean(lookup) });
+      created.push({ id, suggestion, waiting, lookup: Boolean(lookup), held });
     }
 
     // Find the places behind the links before anything is added, so the activity
@@ -581,7 +632,7 @@ export function createInbox(ctx: InboxContext, options: { linkPreviews: typeof f
         if (!outcome) continue;
         c.suggestion = withPlace(c.suggestion, outcome.result);
         const target = matchStop(view, c.suggestion);
-        c.waiting = waitingNote(c.suggestion, target, cityName);
+        c.waiting = c.held ? LONG_LIST_NOTE : waitingNote(c.suggestion, target, cityName);
         await repos.inbox.update(c.id, {
           status: "pending",
           note: noteFor(c.waiting),
@@ -595,6 +646,7 @@ export function createInbox(ctx: InboxContext, options: { linkPreviews: typeof f
     if (auto) {
       for (const c of created) if (!c.waiting) await apply(c.id, { id: msg.sender!.id, name: msg.sender!.name });
     }
+    if (!ids.length && msg.offer) return [];
     if (!ids.length) {
       ids.push(
         await repos.inbox.create({
@@ -701,8 +753,10 @@ export function createInbox(ctx: InboxContext, options: { linkPreviews: typeof f
     ctx.notify(item.tripId, { kind: "inbox" }, actor.id);
     return (await repos.inbox.get(itemId))!;
   }
+  /** What TikTok and YouTube say about links (titles and captions), when link previews are on; bare links otherwise. */
+  const linkPreviews = (urls: string[]) => previewLinks(urls, { fetch: options.linkPreviews });
 
-  return { receive, apply, dismiss, lookupAgain, undo };
+  return { receive, apply, dismiss, lookupAgain, undo, previewLinks: linkPreviews };
 }
 
 export type Inbox = ReturnType<typeof createInbox>;

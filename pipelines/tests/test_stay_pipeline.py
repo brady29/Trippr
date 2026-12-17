@@ -333,7 +333,7 @@ def test_summary_headlines(stay_out):
 
     summary = read_json(stay_summary_file(stay_out, FIXTURE_DATE))
     assert summary["coverage"]["inside_airbnb_cities"] == ["SIN", "TYO"]
-    assert summary["coverage"]["no_inside_airbnb"] == 106
+    assert summary["coverage"]["no_inside_airbnb"] == 206
     assert summary["cities"]["TYO"]["areas"] == 3
     assert (
         summary["cities"]["TYO"]["top_neighbourhoods"][0]["stay_score"]
@@ -420,7 +420,7 @@ def test_report_section(stay_out, registry):
     text = "\n".join(stay_section(stay_out, FIXTURE_DATE, registry))
     assert (
         "## Stay analytics" in text
-        and "Inside Airbnb has data for 2 of Gadaboo's 108 cities (SIN, TYO)" in text
+        and "Inside Airbnb has data for 2 of Gadaboo's 208 cities (SIN, TYO)" in text
     )
     assert "| TYO | 2026-09-25 | JPY |" in text
     assert "21 hotels after merging 28 source records" in text

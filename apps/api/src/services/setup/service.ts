@@ -1,5 +1,5 @@
 import type { SetupFlight, SetupStep, SetupStepKey, TripRef, TripSetupAnswers, TripSetupResult, TripSetupStatus } from "@gadaboo/contracts";
-import { STYLE_LABELS, budgetPerPerson as quizBudget, daysBetween, tripStyle, type ArriveMode, type PlaceFacts } from "@gadaboo/rules";
+import { STYLE_LABELS, budgetPerPerson as quizBudget, daysBetween, groupInterests, tripStyle, type ArriveMode, type PlaceFacts } from "@gadaboo/rules";
 import { ModelError } from "../../ai";
 import { AppError, badRequest, notFound } from "../../errors";
 import { newId, nowIso } from "../../ids";
@@ -7,6 +7,8 @@ import type { LiveHub } from "../../live";
 import type { Repositories } from "../../repositories";
 import { loadLegEvidence, pickArriveModes, placeFacts } from "../leg-evidence";
 import type { MemberActions, MemberSession } from "../members";
+import { answered } from "../taste/profile";
+import { plannerWhoIsGoing, tripTastes } from "../taste/prompt";
 import { nextStep, plural, report, type Attempt, type Brief, type FailReason, type Place, type Settled, type Written } from "./core";
 import { freshSteps, SETUP_GRACE_MS, statusOf, advance, type StepEvent } from "./progress";
 import { createPlannerTools, homeFacts, hours, setupLeg, type KnownArea } from "./tools";
@@ -114,6 +116,10 @@ export function createTripSetup(deps: TripSetupDeps) {
       progress.apply(detail === undefined ? { key, status } : { key, status, detail });
     try {
       step("read", "working");
+      // Who's going (spec feature 6): the members' quizzes, and their interests when the setup quiz named none.
+      const people = await tripTastes(repos, tripId).catch(() => []);
+      const group = plannerWhoIsGoing(people);
+      if (!answers.interests.length) answers.interests = groupInterests(people.filter((p) => answered(p.taste)).map((p) => p.taste!));
       const style = tripStyle(trip);
       const travellers = trip.travellers ?? 1;
       const homeCity = trip.homeCityCode ? await repos.cities.get(trip.homeCityCode) : null;
@@ -164,6 +170,7 @@ export function createTripSetup(deps: TripSetupDeps) {
         }),
         style,
         budgetPerPerson,
+        ...(group.length ? { group } : {}),
       };
       const tools = createPlannerTools({ repos, style, travellers, home, date: trip.startDate, knownAreas: deps.knownAreas });
       step("read", "done", `${plural(travellers, "traveller", "travellers")}${input.totalNights ? `, ${input.totalNights} nights` : ""}`);
@@ -345,7 +352,8 @@ export function createTripSetup(deps: TripSetupDeps) {
     return { settled: { ...settled, stays, ideas, tips }, ids: { routeId, stopIds, areaIds, activityIds } };
   }
 
-  return { status, prepare, run };
+  // Whether plans come from a model (and so count against the AI budget) or from the rules alone.
+  return { status, prepare, run, usesModel: deps.planner != null };
 }
 
 export type TripSetup = ReturnType<typeof createTripSetup>;

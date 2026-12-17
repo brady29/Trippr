@@ -8,9 +8,11 @@ import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useMemo, type ReactNode } from "react";
 import { ModeIcon } from "@/components/icons";
 import { MapsLink } from "@/components/maps-link";
+import { NearYouNow } from "@/components/near-you-now";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
 import { Button, ButtonLink, ErrorNote, Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
+import { cameraHref } from "@/lib/camera";
 import { useAuth } from "@/lib/auth";
 import { useRoute, useTrip } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
@@ -230,6 +232,11 @@ function Today({ tripId }: { tripId: string }) {
               )}
             </Section>
 
+            {/* Near you now: only for the real today, where you are now. */}
+            {current && plan.date === localToday() ? (
+              <NearYouNow tripId={tripId} routeId={current.id} plan={plan} today={localToday()} canEdit={route.data?.role !== "viewer"} />
+            ) : null}
+
             {plan.tomorrow ? (
               <Section title={`Tomorrow, ${dayDate(plan.tomorrow.date)}`} testId="today-tomorrow">
                 <p className="text-sm text-ink-soft">
@@ -244,6 +251,9 @@ function Today({ tripId }: { tripId: string }) {
             ) : null}
 
             <div className="flex flex-wrap gap-2 text-sm">
+              <ButtonLink href={cameraHref(tripId)} size="sm" data-testid="today-camera">
+                Camera
+              </ButtonLink>
               <ButtonLink href={`/trips/${tripId}/expenses`} size="sm">
                 Record an expense
               </ButtonLink>

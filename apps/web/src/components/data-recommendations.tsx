@@ -1,9 +1,6 @@
-"use client";
-
 import type { OnlineRecommendationMetrics } from "@gadaboo/contracts";
-import { useQuery } from "@tanstack/react-query";
-import { api } from "@/lib/api";
-import { Panel } from "./ui";
+import { fetchPublic } from "@/lib/public-api";
+import { Panel } from "./static";
 
 const REASON: Record<string, string> = {
   similar: "Like a place the group liked",
@@ -17,9 +14,8 @@ const pct = (r: number | null) => (r == null ? "–" : `${Math.round(r * 100)}%`
  * shown, how many they voted up or planned. The offline evaluation used
  * simulated groups; this is the check against reality. Counts only.
  */
-export function DataRecommendations() {
-  const q = useQuery({ queryKey: ["data-recommendations"], queryFn: () => api<OnlineRecommendationMetrics>("/data/recommendations"), staleTime: 60_000 });
-  const m = q.data;
+export async function DataRecommendations() {
+  const m = await fetchPublic<OnlineRecommendationMetrics>("/data/recommendations");
   if (!m) return null;
   return (
     <Panel title="Recommendations in use">

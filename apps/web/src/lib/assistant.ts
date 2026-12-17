@@ -1,4 +1,12 @@
-import type { AssistantDiffRow, AssistantProposal, AssistantProposalTarget, AssistantRefLabel, AssistantThread } from "@gadaboo/contracts";
+import type {
+  AssistantChangeCard,
+  AssistantDiffRow,
+  AssistantProposal,
+  AssistantProposalTarget,
+  AssistantRefLabel,
+  AssistantThread,
+  ChangeSetView,
+} from "@gadaboo/contracts";
 import { routeHref } from "./routes";
 
 /** The Gadaboo agent's pure helpers, shared by the panel and its tests. */
@@ -38,6 +46,35 @@ export function keysAfter(tripId: string, proposal: Pick<AssistantProposal, "kin
   const always = [["trip", tripId], ["route"], ["library"], ["graph"]];
   return proposal.kind === "add_activity" ? [...always, ["trip-activities"]] : [...always, ["compare"], ["bookings"]];
 }
+
+/** The thread with one change card marked undone (after its Undo). */
+export function withChangeUndone(thread: AssistantThread | undefined, changeSetId: string, undoneAt: string): AssistantThread | undefined {
+  if (!thread) return thread;
+  const mark = (c: AssistantChangeCard): AssistantChangeCard => (c.changeSetId === changeSetId ? { ...c, status: "undone", undoneAt } : c);
+  return { ...thread, turns: thread.turns.map((t) => (t.changes?.some((c) => c.changeSetId === changeSetId) ? { ...t, changes: t.changes.map(mark) } : t)) };
+}
+
+/** The cached answers a change or its undo can change (live updates skip your own changes, so the page refreshes them). */
+export function keysAfterChange(tripId: string): (readonly string[])[] {
+  return [["trip", tripId], ["route"], ["library"], ["graph"], ["trip-activities"], ["compare"], ["bookings"], ["changesets", tripId], ["assistant", tripId]];
+}
+
+export const changeSetsKey = (tripId: string) => ["changesets", tripId] as const;
+
+/** "Undone by Sam" or "Undone", for the History sheet. */
+export function undoneLine(cs: Pick<ChangeSetView, "undoneAt" | "undoneBy">): string | null {
+  if (!cs.undoneAt) return null;
+  return cs.undoneBy ? `Undone by ${cs.undoneBy.name}` : "Undone";
+}
+
+/** The toast for a change someone else made through Gadaboo: "Gadaboo added Chengdu for Sam". */
+export function changeToastText(summary: string, actorName: string, undone: boolean): string {
+  if (undone) return `${actorName} undid a change: ${firstSentence(summary)}`;
+  const first = firstSentence(summary).replace(/\.$/, "");
+  return `Gadaboo ${first.charAt(0).toLowerCase()}${first.slice(1)} for ${actorName}`;
+}
+
+const firstSentence = (text: string) => text.split(/(?<=\.)\s/)[0] ?? text;
 
 /** How a before/after line changed: it stays, it is new, it goes, or it is different after. */
 export type DiffKind = "same" | "added" | "removed" | "changed";

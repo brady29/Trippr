@@ -411,7 +411,7 @@
       }
     ],
     "coverage": {
-      "trippr_cities": 108,
+      "trippr_cities": 208,
       "inside_airbnb_cities": 2,
       "cities_with_places": 2
     },

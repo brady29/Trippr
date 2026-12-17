@@ -29,6 +29,17 @@ export interface PlannerInput {
   mustDos: (MustDo & { cityName: string })[];
   style: BudgetStyle;
   budgetPerPerson: number | null;
+  /** Who's going, from the members' taste quizzes (spec feature 6): persona, pace, interests and diet. Never allergies. */
+  group?: GroupMember[];
+}
+
+/** One member of the group as the planner sees them. */
+export interface GroupMember {
+  name: string;
+  persona: string | null;
+  pace: string | null;
+  interests: string[];
+  diet: string[];
 }
 
 const cityCode = z.string().regex(/^[A-Z]{3}$/);

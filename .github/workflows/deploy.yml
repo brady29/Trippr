@@ -27,7 +27,7 @@ name: Deploy
 #   Calendar feeds (optional): PUBLIC_API_URL, only when the API sits behind a custom domain;
 #   otherwise feed links use the Cloud Run address requests arrive on. Add it to --set-env-vars to use it.
 #   Trip assistant (optional; uses Gemini): ASSISTANT_ENABLED (true/false kill switch; on by default when
-#   Gemini is set up), ASSISTANT_DAILY_LIMIT (questions per member per day, default 30).
+#   Gemini is set up), ASSISTANT_DAILY_LIMIT (agent turns per member per day, default 60; the AI_* budget settings are in docs/operations.md).
 #   Trip setup planner (optional): PLANNER_PROVIDER (gemini or rules; by default gemini when Gemini is set up).
 #   Data load job (optional): CATALOGUE_LOAD_JOB, the name of an existing Cloud Run Job made from this image;
 #   its image is updated on each deploy (see docs/data-platform.md and load-catalogue.yml)
@@ -96,6 +96,11 @@ jobs:
           INSTAGRAM_APP_SECRET_NAME: ${{ vars.INSTAGRAM_APP_SECRET_NAME }}
           INSTAGRAM_VERIFY_SECRET_NAME: ${{ vars.INSTAGRAM_VERIFY_SECRET_NAME }}
           YOUTUBE_KEY_SECRET: ${{ vars.YOUTUBE_KEY_SECRET }}
+          VAPID_PUBLIC_KEY_SECRET: ${{ vars.VAPID_PUBLIC_KEY_SECRET }}
+          VAPID_PRIVATE_KEY_SECRET: ${{ vars.VAPID_PRIVATE_KEY_SECRET }}
+          # Affiliate parameters for booking links (JSON; docs/operations.md, "Affiliate links"). Passed through the
+          # environment so its quotes and commas reach Cloud Run untouched.
+          AFFILIATES_JSON: ${{ vars.AFFILIATES_JSON }}
         run: |
           SECRETS="APP_JWT_SECRET=trippr-app-jwt-secret:latest,FALKORDB_URL=trippr-falkordb-url:latest"
           if [ -n "$YOUTUBE_KEY_SECRET" ]; then SECRETS="$SECRETS,YOUTUBE_API_KEY=$YOUTUBE_KEY_SECRET:latest"; fi
@@ -104,6 +109,8 @@ jobs:
           if [ "$CLOUDFLARE_QUERY_EMBEDDING" = "true" ]; then SECRETS="$SECRETS,CLOUDFLARE_ACCOUNT_ID=$CLOUDFLARE_ACCOUNT_ID_SECRET:latest,CLOUDFLARE_API_TOKEN=$CLOUDFLARE_API_TOKEN_SECRET:latest"; fi
           # The Telegram bot: both secrets, only once both variables name them (a missing secret would fail the deploy).
           if [ -n "$TELEGRAM_BOT_TOKEN_SECRET" ] && [ -n "$TELEGRAM_WEBHOOK_SECRET_NAME" ]; then SECRETS="$SECRETS,TELEGRAM_BOT_TOKEN=$TELEGRAM_BOT_TOKEN_SECRET:latest,TELEGRAM_WEBHOOK_SECRET=$TELEGRAM_WEBHOOK_SECRET_NAME:latest"; fi
+          # Web push (docs/operations.md, "Notifications"): both keys, only once both variables name their secrets.
+          if [ -n "$VAPID_PUBLIC_KEY_SECRET" ] && [ -n "$VAPID_PRIVATE_KEY_SECRET" ]; then SECRETS="$SECRETS,VAPID_PUBLIC_KEY=$VAPID_PUBLIC_KEY_SECRET:latest,VAPID_PRIVATE_KEY=$VAPID_PRIVATE_KEY_SECRET:latest"; fi
           # The Instagram bot: all three secrets, only once all three variables name them.
           if [ -n "$INSTAGRAM_TOKEN_SECRET" ] && [ -n "$INSTAGRAM_APP_SECRET_NAME" ] && [ -n "$INSTAGRAM_VERIFY_SECRET_NAME" ]; then SECRETS="$SECRETS,INSTAGRAM_ACCESS_TOKEN=$INSTAGRAM_TOKEN_SECRET:latest,INSTAGRAM_APP_SECRET=$INSTAGRAM_APP_SECRET_NAME:latest,INSTAGRAM_VERIFY_TOKEN=$INSTAGRAM_VERIFY_SECRET_NAME:latest"; fi
           gcloud run deploy trippr-api \
@@ -113,7 +120,7 @@ jobs:
             --min-instances "${{ vars.API_MIN_INSTANCES || 0 }}" --max-instances "${{ vars.API_MAX_INSTANCES || 1 }}" --timeout 3600 \
             --memory 1Gi \
             --network default --subnet default --vpc-egress private-ranges-only \
-            --set-env-vars "^##^NODE_ENV=production##DB_DIALECT=${{ vars.DB_DIALECT || 'falkordb' }}##DB_AUTO_MIGRATE=true##DB_AUTO_SEED=true##PUBLIC_WEB_URL=${{ vars.PUBLIC_WEB_URL }}##WEB_ORIGIN=${{ vars.WEB_ORIGIN }}##DEMO_TRIP_ID=${{ vars.DEMO_TRIP_ID }}##AUTH_JWKS_URL=${{ vars.AUTH_JWKS_URL }}##AUTH_ISSUER=${{ vars.AUTH_ISSUER }}##INBOX_EMAIL_ADDRESS=${{ vars.INBOX_EMAIL_ADDRESS }}##INBOX_USER_DOMAIN=${{ vars.INBOX_USER_DOMAIN }}##INBOX_REPLY_FROM=${{ vars.INBOX_REPLY_FROM }}##SENTRY_DSN=${{ vars.SENTRY_DSN }}##SENTRY_RELEASE=${{ github.sha }}##ASSISTANT_ENABLED=${{ vars.ASSISTANT_ENABLED }}##ASSISTANT_DAILY_LIMIT=${{ vars.ASSISTANT_DAILY_LIMIT }}##FLIGHT_PRICES_ENABLED=${{ vars.FLIGHT_PRICES_ENABLED || 'false' }}##FLIGHT_PRICES_PROVIDER=${{ vars.FLIGHT_PRICES_PROVIDER || 'travelpayouts' }}##TELEGRAM_BOT_USERNAME=${{ vars.TELEGRAM_BOT_USERNAME }}##TELEGRAM_WEBHOOK_URL=${{ vars.TELEGRAM_WEBHOOK_URL }}##INSTAGRAM_USERNAME=${{ vars.INSTAGRAM_USERNAME }}##LIVE_BUS=${{ vars.LIVE_BUS || 'memory' }}##VERTEX_PROJECT_ID=${{ vars.VERTEX_PROJECT_ID }}##VERTEX_REGION=${{ vars.VERTEX_REGION || 'global' }}##PLANNER_PROVIDER=${{ vars.PLANNER_PROVIDER }}##PLANNER_MODEL=${{ vars.PLANNER_MODEL }}##PLANNER_THINKING=${{ vars.PLANNER_THINKING }}##ASSISTANT_MODEL=${{ vars.ASSISTANT_MODEL }}##INBOX_MODEL=${{ vars.INBOX_MODEL }}" \
+            --set-env-vars "^##^NODE_ENV=production##DB_DIALECT=${{ vars.DB_DIALECT || 'falkordb' }}##DB_AUTO_MIGRATE=true##DB_AUTO_SEED=true##PUBLIC_WEB_URL=${{ vars.PUBLIC_WEB_URL }}##WEB_ORIGIN=${{ vars.WEB_ORIGIN }}##DEMO_TRIP_ID=${{ vars.DEMO_TRIP_ID }}##AUTH_JWKS_URL=${{ vars.AUTH_JWKS_URL }}##AUTH_ISSUER=${{ vars.AUTH_ISSUER }}##INBOX_EMAIL_ADDRESS=${{ vars.INBOX_EMAIL_ADDRESS }}##INBOX_USER_DOMAIN=${{ vars.INBOX_USER_DOMAIN }}##INBOX_REPLY_FROM=${{ vars.INBOX_REPLY_FROM }}##SENTRY_DSN=${{ vars.SENTRY_DSN }}##SENTRY_RELEASE=${{ github.sha }}##ASSISTANT_ENABLED=${{ vars.ASSISTANT_ENABLED }}##ASSISTANT_DAILY_LIMIT=${{ vars.ASSISTANT_DAILY_LIMIT }}##FLIGHT_PRICES_ENABLED=${{ vars.FLIGHT_PRICES_ENABLED || 'false' }}##FLIGHT_PRICES_PROVIDER=${{ vars.FLIGHT_PRICES_PROVIDER || 'travelpayouts' }}##TELEGRAM_BOT_USERNAME=${{ vars.TELEGRAM_BOT_USERNAME }}##TELEGRAM_WEBHOOK_URL=${{ vars.TELEGRAM_WEBHOOK_URL }}##INSTAGRAM_USERNAME=${{ vars.INSTAGRAM_USERNAME }}##LIVE_BUS=${{ vars.LIVE_BUS || 'memory' }}##VERTEX_PROJECT_ID=${{ vars.VERTEX_PROJECT_ID }}##VERTEX_REGION=${{ vars.VERTEX_REGION || 'global' }}##PLANNER_PROVIDER=${{ vars.PLANNER_PROVIDER }}##PLANNER_MODEL=${{ vars.PLANNER_MODEL }}##PLANNER_THINKING=${{ vars.PLANNER_THINKING }}##ASSISTANT_MODEL=${{ vars.ASSISTANT_MODEL }}##INBOX_MODEL=${{ vars.INBOX_MODEL }}##AFFILIATES_JSON=$AFFILIATES_JSON" \
             --set-secrets "$SECRETS"
       - name: Update the flight price job's image
         # The daily snapshot job runs the same image. Skipped until the job exists.
@@ -135,6 +142,13 @@ jobs:
         run: |
           if gcloud run jobs describe trippr-reminders --region "$REGION" >/dev/null 2>&1; then
             gcloud run jobs update trippr-reminders --image "$IMAGE" --region "$REGION"
+          fi
+      - name: Update the flight snapshot job's image
+        # The daily flight price snapshot (scripts/setup-ops-jobs.sh) runs the same image. Skipped until the job exists.
+        continue-on-error: true
+        run: |
+          if gcloud run jobs describe trippr-flight-snapshots --region "$REGION" >/dev/null 2>&1; then
+            gcloud run jobs update trippr-flight-snapshots --image "$IMAGE" --region "$REGION"
           fi
       - name: Update the data load job's image
         # The load job (docs/data-platform.md) runs the same image with another command. Only an existing job is

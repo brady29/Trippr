@@ -189,7 +189,7 @@ function matches(want: ExpectedItem, got: ExtractedItem): boolean {
 // --- run -----------------------------------------------------------------------
 
 const model = env("INBOX_MODEL") ?? "gemini-4-hydrogen";
-const ai = createModel(createGeminiAdapter(gemini, { models: { assistant: model, planner: model, inbox: model, lookup: model } }));
+const ai = createModel(createGeminiAdapter(gemini, { models: { assistant: model, planner: model, inbox: model, lookup: model, seed: model, camera: model, guide: model, taste: model } }));
 const reader = createModelReader(ai);
 console.log(`Inbox eval: ${selected.length} message${selected.length === 1 ? "" : "s"}, model ${model} (${gemini.backend}), lookup ${withLookup ? "on" : "off"}.\n`);
 

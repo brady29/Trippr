@@ -4,7 +4,9 @@ import {
   type FlightLatest,
   type FlightPriceHistory,
   type FlightPricesStatus,
+  type FlightHopKind,
   type FlightWindowDay,
+  type Leg,
   type RouteView,
   type TripFlightItem,
   type TripFlightPrices,
@@ -23,6 +25,7 @@ export const NOTICE_DAYS = 7;
 /** One flight between two airports on a route, with the date its price is looked up for. */
 export interface FlightHop {
   legId: string;
+  /** The stop the flight arrives at, or "home" for the ticket home. */
   stopId: string;
   cityName: string;
   origin: string;
@@ -31,32 +34,70 @@ export interface FlightHop {
   departDate: string;
   status: string;
   travellers: number;
+  /** "out": from home to the first stop. "home": the ticket home. "between": between two stops. */
+  kind: FlightHopKind;
+  /** Where it goes from and to, by city, for notices ("Chengdu to Xi'an"). */
+  fromName: string;
+  toName: string;
+}
+
+const AIRPORT = /^[A-Z]{3}$/;
+
+/** The airports at both ends, when the leg is a flight between two airports. */
+function airports(leg: Leg): { origin: string; destination: string } | null {
+  if (leg.mode !== "flight" || leg.from.kind !== "airport" || leg.to.kind !== "airport") return null;
+  const origin = leg.from.id.toUpperCase();
+  const destination = leg.to.id.toUpperCase();
+  if (!AIRPORT.test(origin) || !AIRPORT.test(destination) || origin === destination) return null;
+  return { origin, destination };
 }
 
 /**
- * Every flight between two airports on the route. The date is the leg's own
- * departure when it has one, otherwise the day the stop is reached.
+ * Every flight between two airports on the route: the flight out from home
+ * (into the first stop), the flights between stops and the ticket home. The
+ * date is the leg's own departure when it has one, otherwise the day the
+ * stop is reached (or, for the ticket home, the route's return date).
  */
 export function flightHops(view: RouteView): FlightHop[] {
   const travellers = view.trip.travellers ?? 1;
+  const homeName = view.trip.homeCity ?? null;
   const hops: FlightHop[] = [];
-  for (const stop of view.stops) {
+  view.stops.forEach((stop, i) => {
+    const prev = view.stops[i - 1];
     for (const leg of stop.legs) {
-      if (leg.mode !== "flight" || leg.from.kind !== "airport" || leg.to.kind !== "airport") continue;
-      const origin = leg.from.id.toUpperCase();
-      const destination = leg.to.id.toUpperCase();
-      if (!/^[A-Z]{3}$/.test(origin) || !/^[A-Z]{3}$/.test(destination) || origin === destination) continue;
+      const ends = airports(leg);
+      if (!ends) continue;
       hops.push({
         legId: leg.id,
         stopId: stop.id,
         cityName: stop.city.name,
-        origin,
-        destination,
+        ...ends,
         departDate: leg.departAt?.slice(0, 10) ?? stop.arrive,
         status: leg.status,
         travellers,
+        kind: prev ? "between" : "out",
+        fromName: prev?.city.name ?? homeName ?? leg.from.cityName ?? leg.from.name,
+        toName: stop.city.name,
       });
     }
+  });
+  const last = view.stops.at(-1);
+  for (const leg of view.homeLegs ?? []) {
+    const ends = airports(leg);
+    if (!ends) continue;
+    const toName = homeName ?? leg.to.cityName ?? leg.to.name;
+    hops.push({
+      legId: leg.id,
+      stopId: "home",
+      cityName: toName,
+      ...ends,
+      departDate: leg.departAt?.slice(0, 10) ?? view.checks.returnDate,
+      status: leg.status,
+      travellers,
+      kind: "home",
+      fromName: last?.city.name ?? leg.from.cityName ?? leg.from.name,
+      toName,
+    });
   }
   return hops;
 }
@@ -188,6 +229,9 @@ export function createFlightPrices({ config, repos, provider: override, today = 
             asOf: last?.snapshotDate ?? null,
             verdict,
             drop: toDrop(last, now),
+            kind: hop.kind,
+            fromName: hop.fromName,
+            toName: hop.toName,
           };
         }),
       );

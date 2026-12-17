@@ -4,6 +4,7 @@ import type { Attachment, Effort, Grounding, Logger, Place, Purpose, Source } fr
 import {
   BUILT_IN_WITH_FUNCTIONS,
   MAPS_GROUNDING,
+  PAGES_GROUNDING,
   RESPONSE_SCHEMA,
   SCHEMA_WITH_TOOLS,
   SEARCH_GROUNDING,
@@ -17,6 +18,7 @@ import {
   type Gemini,
 } from "./client";
 import { groundingOf } from "./grounding";
+import { ATTR, annotate } from "../../telemetry/trace";
 
 export interface GeminiAdapterOptions {
   /** The Gemini model each feature uses. */
@@ -35,10 +37,24 @@ const DOWNGRADES: Record<Purpose, Downgrade[]> = {
   inbox: [RESPONSE_SCHEMA, THINKING_LEVEL],
   // The link lookup can drop Search and still read pages with URL context.
   lookup: [SCHEMA_WITH_TOOLS, MAPS_GROUNDING, SEARCH_GROUNDING],
+  // A seed link is read with URL context when it can be; without it, only what was pasted or attached.
+  seed: [PAGES_GROUNDING, SCHEMA_WITH_TOOLS, RESPONSE_SCHEMA, THINKING_LEVEL],
+  camera: [SCHEMA_WITH_TOOLS, SEARCH_GROUNDING, RESPONSE_SCHEMA, THINKING_LEVEL],
+  guide: [RESPONSE_SCHEMA, THINKING_LEVEL],
+  taste: [THINKING_LEVEL],
 };
 
 /** How each purpose is named in the logs. */
-const LABEL: Record<Purpose, string> = { assistant: "assistant", planner: "trip setup", inbox: "inbox reader", lookup: "link lookup" };
+const LABEL: Record<Purpose, string> = {
+  assistant: "assistant",
+  planner: "trip setup",
+  inbox: "inbox reader",
+  lookup: "link lookup",
+  seed: "seed reader",
+  camera: "camera",
+  guide: "guide write-up",
+  taste: "persona writer",
+};
 
 const THINKING: Record<Effort, ThinkingLevel> = {
   minimal: ThinkingLevel.MINIMAL,
@@ -137,6 +153,7 @@ export function createGeminiAdapter(gemini: Gemini, options: GeminiAdapterOption
     async round(r, signal, onText): Promise<RoundReply> {
       const model = options.models[r.purpose];
       const label = LABEL[r.purpose];
+      annotate({ [ATTR.provider]: "gcp.gemini", [ATTR.requestModel]: model }, `chat ${model}`);
       const degraded: string[] = [];
       const started = Date.now();
       try {

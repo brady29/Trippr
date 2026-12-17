@@ -2,8 +2,13 @@ import { fileURLToPath } from "node:url";
 import type { AppContext } from "./app";
 import type { Config } from "./config";
 import { createModel, type Model, type ModelAdapter } from "./ai";
+import { createClaude, createClaudeAdapter } from "./ai/anthropic";
 import { createGemini, createGeminiAdapter } from "./ai/gemini";
+import { chooseProvider } from "./ai/provider";
 import { createAssistant } from "./services/assistant/service";
+import { createModelCameraModel, type CameraModel } from "./services/camera/model";
+import { createChat } from "./services/chat/service";
+import { createModelOrderer, type GuideOrderer } from "./services/guides/write-up";
 import { createClimate } from "./services/climate/service";
 import { createFlightPrices, type FlightPricesOptions } from "./services/flights/service";
 import { createFx } from "./services/fx/service";
@@ -19,11 +24,14 @@ import { createPlaces } from "./services/places/service";
 import { createRecommend } from "./services/recommend/service";
 import type { QueryEmbedder } from "./services/search/embedder";
 import { createSearch } from "./services/search/service";
+import { basicSeedReader, createModelSeedReader, type SeedReader } from "./services/seed/reader";
 import { createModelPlanner } from "./services/setup/model-planner";
 import { createRulesPlanner } from "./services/setup/rules-planner";
 import { createTripSetup } from "./services/setup/service";
 import { loadKnownAreas } from "./services/setup/tools";
 import type { Planner } from "./services/setup/types";
+import { createModelPersonaWriter, type PersonaWriter } from "./services/taste/persona";
+import { createTasteService } from "./services/taste/service";
 import { createTelegramApi, type TelegramApi } from "./services/telegram/api";
 import { createTelegramBot } from "./services/telegram/bot";
 import { createInstagramApi, type InstagramApi } from "./services/instagram/api";
@@ -37,7 +45,10 @@ import { createTokenKeeper } from "./services/instagram/token";
 export type FetchName = "fx" | "media" | "climate" | "ideas" | "linkPreviews" | "shortLinks";
 
 /** What every module is built on: the request-independent parts of AppContext. */
-export type AppBase = Pick<AppContext, "config" | "db" | "repos" | "auth" | "guards" | "live" | "notify" | "log" | "inject" | "user" | "parse">;
+export type AppBase = Pick<
+  AppContext,
+  "config" | "db" | "repos" | "auth" | "guards" | "live" | "notify" | "log" | "inject" | "user" | "parse" | "ai" | "files" | "notices"
+>;
 
 /** The modules createModules builds. */
 export type AppModules = Omit<AppContext, keyof AppBase>;
@@ -63,8 +74,16 @@ export interface ModuleOptions {
   instagramApi?: InstagramApi;
   /** Fake fetches for outside services. A fake turns its service on whatever the settings say. */
   fetches?: Partial<Record<FetchName, typeof fetch>>;
+  /** Overrides the model that orders "Write it up" drafts (a fake); null lists them as planned. */
+  guideOrderer?: GuideOrderer | null;
+  /** Overrides the taste quiz's persona writer (a fake); null means the plain line only. */
+  personaWriter?: PersonaWriter | null;
+  /** Overrides the camera's model (a fake); null turns the camera off. Otherwise the Model when there is one. */
+  cameraModel?: CameraModel | null;
+  /** Overrides the seed reader that starts a trip from a link or a screenshot. */
+  seedReader?: SeedReader;
   /** Overrides who sends the inbox's replies; null sends none. Otherwise Postmark, when its token and INBOX_REPLY_FROM are set. */
-  mailer?: Mailer | null;
+  inboxMailer?: Mailer | null;
 }
 
 /**
@@ -92,6 +111,37 @@ export function chooseFetches(config: Config, fakes: Partial<Record<FetchName, t
   };
 }
 
+/**
+ * The provider behind the Model, as the settings ask (see ai/provider.ts), or null for no AI. Every call it makes is
+ * metered by the AI budget, which counts its tokens and cost whichever provider it is.
+ */
+export function chooseAdapter({ config, ai, log }: Pick<AppBase, "config" | "ai" | "log">): ModelAdapter | null {
+  const provider = chooseProvider(config);
+  if (provider === "anthropic") {
+    const m = config.CLAUDE_MODEL;
+    return createClaudeAdapter(createClaude(config.ANTHROPIC_API_KEY), {
+      models: { assistant: m, planner: m, inbox: m, lookup: m, seed: m, camera: m, guide: m, taste: m },
+      record: ai.record,
+      log,
+    });
+  }
+  const unmetered = provider === "gemini" ? createGemini(config) : null;
+  if (!unmetered) return null;
+  return createGeminiAdapter(ai.meter(unmetered), {
+    models: {
+      assistant: config.ASSISTANT_MODEL,
+      planner: config.PLANNER_MODEL,
+      inbox: config.INBOX_MODEL,
+      lookup: config.INBOX_MODEL,
+      seed: config.SEED_MODEL ?? config.INBOX_MODEL,
+      camera: config.CAMERA_MODEL,
+      guide: config.GUIDE_MODEL,
+      taste: config.TASTE_MODEL,
+    },
+    log,
+  });
+}
+
 /** The trip setup planner the settings ask for; null means the rules planner alone. */
 export function choosePlanner(config: Config, model: Model | null): Planner | null {
   const provider = config.PLANNER_PROVIDER ?? (model ? "gemini" : "rules");
@@ -105,18 +155,10 @@ export function createModules(base: AppBase, options: ModuleOptions = {}): AppMo
   const fetches = chooseFetches(config, options.fetches);
   const userAgent = config.GEOCODER_USER_AGENT;
 
-  // One Model for every AI feature: the trip assistant, trip setup, the inbox reader and the link lookup.
-  const gemini = createGemini(config);
-  const adapter =
-    options.modelAdapter !== undefined
-      ? options.modelAdapter
-      : gemini
-        ? createGeminiAdapter(gemini, {
-            models: { assistant: config.ASSISTANT_MODEL, planner: config.PLANNER_MODEL, inbox: config.INBOX_MODEL, lookup: config.INBOX_MODEL },
-            log,
-          })
-        : null;
-  const model = adapter ? createModel(adapter, { log }) : null;
+  // One Model for every AI feature: the trip assistant and trip chat, trip setup, the inbox and seed readers, the link
+  // lookup, the camera, guide write-ups and persona lines, on Gemini or Claude (chooseAdapter).
+  const adapter = options.modelAdapter !== undefined ? options.modelAdapter : chooseAdapter(base);
+  const model = adapter ? createModel(adapter, { log, observe: base.ai.observe }) : null;
 
   const places = createPlaces({
     repos,
@@ -133,6 +175,8 @@ export function createModules(base: AppBase, options: ModuleOptions = {}): AppMo
     youtubeApiKey: config.YOUTUBE_API_KEY ?? null,
     openverse: (config.OPENVERSE ?? "on") === "on" ? { clientId: config.OPENVERSE_CLIENT_ID, clientSecret: config.OPENVERSE_CLIENT_SECRET } : null,
     log,
+    // A city's new cover photo shows on the trip's open pages.
+    notify: (tripId) => live.publish(tripId, { kind: "trip" }, "system"),
   });
   const climate = createClimate({ repos, fetch: fetches.climate, userAgent, log });
   const ideas = createIdeas({ repos, fetch: fetches.ideas, userAgent, log, notify: (tripId) => live.publish(tripId, { kind: "activities" }, "system") });
@@ -143,8 +187,8 @@ export function createModules(base: AppBase, options: ModuleOptions = {}): AppMo
   const lookupModel = (config.INBOX_LOOKUP ? config.INBOX_LOOKUP === "on" : Boolean(model)) ? model : null;
   const inbox = createInbox({ ...base, places, members, inboxReader, lookupModel }, { linkPreviews: fetches.linkPreviews });
   const mailer =
-    options.mailer !== undefined
-      ? options.mailer
+    options.inboxMailer !== undefined
+      ? options.inboxMailer
       : config.POSTMARK_SERVER_TOKEN && config.INBOX_REPLY_FROM
         ? createPostmarkMailer({ token: config.POSTMARK_SERVER_TOKEN, from: config.INBOX_REPLY_FROM, base: config.POSTMARK_API_BASE })
         : null;
@@ -165,12 +209,24 @@ export function createModules(base: AppBase, options: ModuleOptions = {}): AppMo
   });
 
   const search = createSearch({ repos, config, log, embedder: options.queryEmbedder });
-  const recommend = createRecommend({ repos, search, log });
-  // The trip assistant asks the same Model; it is off without one.
-  const assistant = createAssistant({ ...base, places, members, lookupModel }, model);
+  const taste = createTasteService({
+    repos,
+    media,
+    writer: options.personaWriter !== undefined ? options.personaWriter : model ? createModelPersonaWriter(model) : null,
+    ai: base.ai,
+    log,
+  });
+  const recommend = createRecommend({ repos, search, log, quiz: (tripId) => taste.forRecommender(tripId) });
+  // The trip assistant asks the same Model; it is off without one. In trip chat it answers as @gadaboo.
+  const assistant = createAssistant({ ...base, places, members, lookupModel, inbox, inboxReader }, model);
+  const seedReader = options.seedReader ?? (model ? createModelSeedReader(model) : basicSeedReader);
+  const cameraModel = options.cameraModel !== undefined ? options.cameraModel : model ? createModelCameraModel(model) : null;
+  const guideOrderer = options.guideOrderer !== undefined ? options.guideOrderer : model ? createModelOrderer(model) : null;
+  const telegramApi = config.TELEGRAM_BOT_TOKEN ? (options.telegramApi ?? createTelegramApi(config.TELEGRAM_BOT_TOKEN, config.TELEGRAM_API_BASE)) : null;
+  const chat = createChat(base, { telegram: telegramApi });
   const telegram =
     config.TELEGRAM_BOT_TOKEN && config.TELEGRAM_WEBHOOK_SECRET
-      ? createTelegramBot({ ...base, inbox, inboxReader }, options.telegramApi ?? createTelegramApi(config.TELEGRAM_BOT_TOKEN, config.TELEGRAM_API_BASE))
+      ? createTelegramBot({ ...base, inbox, inboxReader, chat }, telegramApi ?? createTelegramApi(config.TELEGRAM_BOT_TOKEN, config.TELEGRAM_API_BASE))
       : null;
   const igApi = options.instagramApi ?? createInstagramApi(config.INSTAGRAM_API_BASE);
   const igTokens =
@@ -183,5 +239,28 @@ export function createModules(base: AppBase, options: ModuleOptions = {}): AppMo
   // Finish any message an earlier instance stopped part way through.
   void instagram?.sweep();
 
-  return { places, members, fx, media, climate, ideas, flights, inboxReader, lookupModel, inbox, personalInbox, setup, search, recommend, assistant, telegram, instagram };
+  return {
+    places,
+    members,
+    fx,
+    media,
+    climate,
+    ideas,
+    flights,
+    inboxReader,
+    lookupModel,
+    inbox,
+    personalInbox,
+    setup,
+    search,
+    recommend,
+    assistant,
+    telegram,
+    instagram,
+    taste,
+    seedReader,
+    chat,
+    cameraModel,
+    guideOrderer,
+  };
 }

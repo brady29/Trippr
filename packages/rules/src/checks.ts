@@ -64,12 +64,12 @@ export function runChecks<S extends RuleStop>(
   const visa = visaSummaries(schedule);
   for (const country of visa) {
     country.entries.forEach((entry, i) => {
-      const over = entry.days - country.limitDays;
+      const over = entry.usedDays - country.limitDays;
       checks.push({
         id: `visa-days-${country.countryIso}-${i + 1}`,
         kind: "visa-days",
         level: entry.overLimit ? "error" : "ok",
-        title: `${country.countryName} entry ${i + 1}: ${entry.days} of ${country.limitDays} days`,
+        title: `${country.countryName} entry ${i + 1}: ${entry.usedDays} of ${country.limitDays} days${country.windowDays ? ` in ${country.windowDays}` : ""}`,
         detail:
           `${shortDate(entry.arrive)} to ${shortDate(entry.depart)} via ${entry.cities.join(", ")}` +
           (entry.overLimit ? `; ${plural(over, "day")} over the ${country.kind === "visa-free" ? "visa-free limit" : "stay the visa allows"}` : ""),

@@ -8,6 +8,8 @@ import { ClerkSignIn, ClerkSignUp } from "@/lib/clerk";
 import { tripContext } from "@/lib/routes";
 import { usePageTitle } from "@/lib/title";
 import { BrandMark } from "./brand";
+import { PlanATripButton } from "./guest";
+import { StartFromLinkButton } from "./seed-start";
 import { CardsIcon, InfoIcon, MapIcon, WalletIcon } from "./icons";
 import { Button, Input, Spinner } from "./ui";
 
@@ -44,11 +46,14 @@ function Barcode({ className = "" }: { className?: string }) {
 export function JoinPass({
   lead,
   demo = true,
+  starts = false,
   onDemo,
 }: {
   /** A line above the buttons; shown only where an account can be made, since it asks for one. */
   lead?: ReactNode;
   demo?: boolean;
+  /** The ways to start without an account (the home page): plan a trip as a guest, start from a link, copy a popular trip. */
+  starts?: boolean;
   /** Where to go once the demo account is in, when the page this pass is on isn't one the demo can open. */
   onDemo?: () => void;
 }) {
@@ -106,6 +111,10 @@ export function JoinPass({
       </div>
       <div className="space-y-4 px-5 pb-5 pt-4">
         {lead && canJoin ? <p className="text-sm text-ink-soft">{lead}</p> : null}
+        {/* Start planning without an account (a guest); signing in is for people who have one. */}
+        {starts ? <PlanATripButton /> : null}
+        {/* Feature 5: start from a TikTok, an Instagram post, a screenshot or a PDF (as a guest when signed out). */}
+        {starts ? <StartFromLinkButton /> : null}
         {clerkEnabled ? (
           <div className="space-y-2.5">
             <ClerkSignUp>
@@ -155,6 +164,12 @@ export function JoinPass({
             </Button>
             <p className="mt-1.5 text-center text-xs text-ink-faint">Read-only, and no account needed.</p>
           </div>
+        ) : null}
+        {/* Feature 13: trips people shared and listed, to copy and make your own. */}
+        {starts ? (
+          <Link href="/trips/popular" className="block text-center text-sm text-ink-soft underline-offset-2 hover:text-ink hover:underline" data-testid="popular-link">
+            Or browse popular trips to copy
+          </Link>
         ) : null}
         {config && !canJoin && !showDemo ? <p className="text-sm text-ink-soft">Signing in isn&apos;t set up here yet.</p> : null}
         {!config ? <Spinner label="Connecting" /> : null}

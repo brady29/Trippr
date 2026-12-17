@@ -2,6 +2,7 @@ import type { MediaItem } from "@gadaboo/contracts";
 import { mediaSearchText, mentionsPlace, placeKeywords, socialVideo } from "@gadaboo/rules";
 import type { MediaPlace } from "../../repositories/media";
 import type { Repositories } from "../../repositories";
+import { createCityCovers } from "./city-covers";
 import { commonsFiles, commonsNear, commonsSearch, rankNearbyFiles, toMediaItem, wikidataFiles, type CommonsDeps } from "./commons";
 import { createOpenverse, openverseItem, pickOpenverse, type Openverse } from "./openverse";
 import { youtubeShorts, type YouTubeDeps } from "./youtube";
@@ -190,6 +191,8 @@ export interface MediaOptions {
   openverse?: { clientId?: string | null; clientSecret?: string | null } | null;
   log?: Log;
   now?: () => number;
+  /** Tells a trip's open pages that a route changed (one of its cities got a cover photo). */
+  notify?: (tripId: string) => void;
 }
 
 export function createMedia(deps: MediaOptions) {
@@ -202,7 +205,11 @@ export function createMedia(deps: MediaOptions) {
   const now = deps.now ?? Date.now;
 
   async function forActivities(tripId: string, ids: string[]): Promise<Record<string, MediaItem[]>> {
-    const places = await deps.repos.media.places(tripId, ids);
+    return forPlaces(await deps.repos.media.places(tripId, ids));
+  }
+
+  /** The same for places already read (the taste quiz's catalogue places, which belong to no trip). */
+  async function forPlaces(places: MediaPlace[]): Promise<Record<string, MediaItem[]>> {
     const out: Record<string, MediaItem[]> = Object.fromEntries(places.map((p) => [p.id, []]));
     const cached = await deps.repos.media.cached(places.map((p) => p.id));
     const stale: MediaPlace[] = [];
@@ -248,7 +255,14 @@ export function createMedia(deps: MediaOptions) {
     return out;
   }
 
-  return { forActivities };
+  const cityCovers = createCityCovers({ repos: deps.repos, enabled: fetchImpl != null, commons, log: deps.log, notify: deps.notify, now });
+
+  return {
+    forActivities,
+    forPlaces,
+    /** Cover photos for a route's cities the bundle doesn't cover, looked up in the background (MEDIA on only). */
+    ensureCityCovers: cityCovers.ensure,
+  };
 }
 
 /** A fetch that never reaches the network, for when lookups are off. */

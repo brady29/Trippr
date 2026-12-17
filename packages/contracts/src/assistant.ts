@@ -1,11 +1,15 @@
+import type { ArriveMode } from "@gadaboo/rules";
 import { z } from "zod";
+import type { ChangeSetVia } from "./changes";
 import type { HubRef, LegMode } from "./explorer";
 import type { FoundPlace } from "./inbox";
 
 /**
  * The Gadaboo agent: members ask about the trip in plain words and get answers
- * grounded in the trip graph and the web. Editors also get suggested changes,
- * each shown before and after, that change the plan only when they apply them.
+ * grounded in the trip graph and the web. For editors the agent also changes the
+ * plan: small changes straight away (each with an Undo, see changes.ts), and
+ * bigger ones as cards shown before and after that change the plan only when
+ * they apply them.
  */
 
 export const ASSISTANT_MAX_MESSAGE = 2000;
@@ -53,6 +57,32 @@ export interface AssistantTurn {
   error?: string | null;
   /** Editors and owners only: changes the assistant suggested, each applied or dismissed by hand. */
   proposals?: AssistantProposal[];
+  /** Editors and owners only: changes the agent made straight away, each with an Undo. */
+  changes?: AssistantChangeCard[];
+  /** Member turns: how it was asked. "voice": the text is what Gadaboo heard; "photo": a photo went with it. */
+  input?: AssistantInput;
+  /** Editors and owners: bookings read from a photo (a booking screenshot), each offered with "Save as booking". */
+  bookings?: AssistantBookingOffer[];
+  /** Viewers: changes written up for an editor, which the member can post in trip chat ("Ask the editors in chat"). */
+  suggestions?: AssistantProposal[];
+  /** The trip chat message the suggestions were posted as, once they were. */
+  suggestionsPosted?: string | null;
+}
+
+/** How a member asked: typed (no value), spoken, or with a photo. */
+export type AssistantInput = "voice" | "photo";
+
+/**
+ * A booking read from a photo sent to the agent, the way the trip inbox reads it. It waits in the trip's Inbox
+ * until someone saves it (POST /inbox/:id/accept) or dismisses it.
+ */
+export interface AssistantBookingOffer {
+  inboxItemId: string;
+  kind: "leg" | "stay";
+  /** "Flight CA123, Beijing to Chengdu, Tue 12 May". */
+  summary: string;
+  status: "open" | "saved" | "dismissed" | "failed";
+  note?: string | null;
 }
 
 /** GET /trips/:id/assistant: my thread on this trip, and whether I can ask. */
@@ -65,14 +95,40 @@ export interface AssistantThread {
   turns: AssistantTurn[];
   /** Whether this member may get and apply suggested changes (editors and owners, never the demo). */
   canPropose?: boolean;
+  /** This member's "Ask me first" setting: every change comes back as a card to approve. */
+  askFirst?: boolean;
+  /** Whether the agent makes this member's changes straight away (an editor, direct changes on, "Ask me first" off). */
+  directChanges?: boolean;
 }
+
+/** PUT /trips/:id/assistant/settings: the member's own agent settings. */
+export const assistantSettingsBody = z.object({ askFirst: z.boolean() });
+export type AssistantSettingsBody = z.infer<typeof assistantSettingsBody>;
+export interface AssistantSettings {
+  askFirst: boolean;
+  directChanges: boolean;
+}
+
+/** The message box's hint for members who can change the plan. */
+export const ASSISTANT_PLACEHOLDER = "Tell me what to change, or ask anything";
 
 /** Server-sent events from POST /trips/:id/assistant, one JSON object per `data:` line. */
 export type AssistantEvent =
+  /** A voice message: what Gadaboo heard, sent first, shown as the member's own message. */
+  | { type: "transcript"; text: string }
   | { type: "text"; text: string }
   | { type: "tool"; name: string; label: string }
   | { type: "done"; turn: AssistantTurn; usedToday: number }
   | { type: "error"; message: string };
+
+/** Voice messages to the agent and trip chat are cut off at this many seconds. */
+export const VOICE_MAX_SECONDS = 30;
+
+/** What the mic button says when the browser was told not to let Gadaboo use the microphone. */
+export const MIC_DENIED_HELP = "Gadaboo can't use your microphone. Allow it in your browser's site settings (the icon next to the address), then try again.";
+
+/** What the agent panel says when a voice message had no words in it. */
+export const NOTHING_HEARD = "I couldn't hear anything in that. Try again, a little closer to the mic.";
 
 export const ASSISTANT_SUGGESTIONS = [
   "What's still unbooked?",
@@ -100,7 +156,23 @@ export const hasRefs = (refs: AssistantRefs | undefined | null): refs is Assista
 /** At most this many suggested changes per answer. */
 export const ASSISTANT_MAX_PROPOSALS = 5;
 
-export const ASSISTANT_PROPOSAL_KINDS = ["add_activity", "plan_activity", "set_nights", "add_stop", "add_leg"] as const;
+export const ASSISTANT_PROPOSAL_KINDS = [
+  "add_activity",
+  "plan_activity",
+  "set_nights",
+  "add_stop",
+  "add_leg",
+  "remove_stop",
+  "reorder_stops",
+  "move_nights",
+  "set_arrive_mode",
+  "unplan_activity",
+  "schedule_activity",
+  "patch_leg",
+  "remove_leg",
+  "choose_stay",
+  "add_note",
+] as const;
 export type AssistantProposalKind = (typeof ASSISTANT_PROPOSAL_KINDS)[number];
 
 /**
@@ -136,7 +208,30 @@ export type AssistantChange =
       departAt: string | null;
       arriveAt: string | null;
       status: "idea";
-    };
+    }
+  | { kind: "remove_stop"; stopId: string }
+  /** Every stop of the route, in the new order. */
+  | { kind: "reorder_stops"; stopIds: string[] }
+  /** Takes `nights` from one stop and gives them to another. */
+  | { kind: "move_nights"; fromStopId: string; toStopId: string; nights: number }
+  | { kind: "set_arrive_mode"; stopId: string; arriveMode: ArriveMode; arriveNote?: string }
+  | { kind: "unplan_activity"; stopId: string; activityId: string }
+  /** Puts a planned (or not yet planned) activity on a day of the stop, optionally at a time. */
+  | { kind: "schedule_activity"; stopId: string; activityId: string; day: number; startTime?: string; durationMin?: number }
+  /** Changes an unbooked ticket's details; null clears a field. */
+  | { kind: "patch_leg"; legId: string; patch: AssistantLegPatch }
+  | { kind: "remove_leg"; legId: string }
+  | { kind: "choose_stay"; stopId: string; hotelId: string }
+  /** Adds a line to the stop's notes. */
+  | { kind: "add_note"; stopId: string; note: string };
+
+export interface AssistantLegPatch {
+  operator?: string | null;
+  number?: string | null;
+  departAt?: string | null;
+  arriveAt?: string | null;
+  priceCad?: number | null;
+}
 
 /**
  * One line of a before/after view. before null: the line is new; after null:
@@ -185,6 +280,29 @@ export interface AssistantProposal {
   /** Set once applied: where the change can be seen. */
   target?: AssistantProposalTarget | null;
   appliedAt?: string | null;
+  /** Why the agent asked before making this change itself ("It removes a stop."). */
+  ask?: string | null;
+  /** Set once applied: the change set it made, which History can undo. */
+  changeSetId?: string | null;
+}
+
+/**
+ * A change the agent made straight away: one change set, however many
+ * changes it holds. Shown in the answer with the before and after, and Undo.
+ */
+export interface AssistantChangeCard {
+  changeSetId: string;
+  routeId: string | null;
+  /** "Added Chengdu for 2 nights after Chongqing. You're now home on Jun 14, one day later." */
+  summary: string;
+  /** One line per change. */
+  lines: string[];
+  diffs: AssistantDiff[];
+  status: "applied" | "undone";
+  via: ChangeSetVia;
+  /** What else happened (a pin to check, the plan having changed while the agent worked). */
+  note?: string | null;
+  undoneAt?: string | null;
 }
 
 /** POST /trips/:id/assistant/proposals/:proposalId/apply and .../dismiss. */

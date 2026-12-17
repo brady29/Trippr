@@ -1,4 +1,5 @@
 import type { Closeness, SuggestionBasis } from "@gadaboo/contracts";
+import { matchesTasteTag } from "@gadaboo/rules";
 import type { CityActivity } from "../../repositories/recommend";
 import type { Signal, Tuning } from "./core";
 
@@ -28,6 +29,8 @@ export interface ExplainInput {
   anchorSim: number | null;
   /** The tags the group likes most, best first. */
   likedTags: string[];
+  /** Those that are quiz interests, which also match places by their category ("history" fits a castle). */
+  categoryTags?: string[];
   /** The member asking. */
   userId: string;
   tuning: Pick<Tuning, "anchorClose" | "anchorVeryClose">;
@@ -51,6 +54,11 @@ export function whatTheGroupDid(anchor: Signal, userId: string): string {
         : "";
   if (voted) return anchor.planned ? `${voted} and planned` : voted;
   if (anchor.planned) return "your group planned";
+  const quiz = anchor.quizBy ?? [];
+  if (quiz.length && !anchor.comments) {
+    if (quiz.length >= 2) return `${quiz.length} of you picked in the taste quiz`;
+    return quiz[0] === userId ? "you picked in the taste quiz" : "one of you picked in the taste quiz";
+  }
   return "your group commented on";
 }
 
@@ -75,7 +83,7 @@ export function explain(i: ExplainInput): Reason {
       tag: null,
     };
   }
-  const tag = i.likedTags.find((t) => i.row.tags.includes(t)) ?? null;
+  const tag = i.likedTags.find((t) => (i.categoryTags?.includes(t) ? matchesTasteTag(i.row, t) : i.row.tags.includes(t))) ?? null;
   const fact = rankPhrase(i.row, i.cityName, i.categoryRank);
   if (tag) return { text: `${fact}; your group likes ${tag}`, because: "tag", anchor: null, closeness: null, tag };
   return { text: fact, because: "rank", anchor: null, closeness: null, tag: null };

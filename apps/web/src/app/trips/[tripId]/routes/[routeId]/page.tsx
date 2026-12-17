@@ -51,12 +51,14 @@ import { RouteSkeleton } from "@/components/offline";
 import { BetterOrder, MapOrLine } from "@/components/route-views";
 import { BookedPrompt, NextToBook, useBookedPrompt } from "@/components/next-to-book";
 import { BudgetFlow } from "@/components/budget-flow";
+import { ChangeHistory, ChangeNotices } from "@/components/change-history";
 import { BudgetPanel, roughCad } from "@/components/budget-panel";
 import { ChecksPanel } from "@/components/checks-panel";
 import { FlightNotices } from "@/components/flight-prices";
 import { ScreenError } from "@/components/screen-error";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
 import { StopCard } from "@/components/stop-card";
+import { GuidesChip } from "@/components/guides";
 import { StopLegs } from "@/components/stop-legs";
 import { TravelOptions } from "@/components/travel-options";
 import { StaySummary } from "@/components/stay-summary";
@@ -73,6 +75,7 @@ import { changeBar, dragOrder, moveLabel as describeMove, nightsInverse, pushUnd
 // The drawers open on demand, so their code loads then rather than with the page.
 const ActivityDrawer = dynamic(() => import("@/components/activity-drawer").then((m) => m.ActivityDrawer), { ssr: false });
 const HotelDrawer = dynamic(() => import("@/components/hotel-drawer").then((m) => m.HotelDrawer), { ssr: false });
+const ShareSheet = dynamic(() => import("@/components/share-sheet").then((m) => m.ShareSheet), { ssr: false });
 
 /** A link that looks like a small board button (a link holding a button would take two Tab stops). */
 const BOARD_LINK =
@@ -254,6 +257,9 @@ function Editor({ view }: { view: RouteView }) {
   );
   const [trade, setTrade] = useState<{ stopId: string; delta: number; plan: NightsPlan } | null>(null);
   const [guard, setGuard] = useState<Guard | null>(null);
+  // The History sheet: what Gadaboo changed on this trip, with Undo.
+  const [history, setHistory] = useState(false);
+  const [sharing, setSharing] = useState(false);
   const [dragHint, setDragHint] = useState<string | null>(null);
   // Undo stack of this session's own edits: each entry knows how to put the route back.
   const [stack, setStack] = useState<{ message: string; inverse: SavedEdit }[]>([]);
@@ -362,6 +368,11 @@ function Editor({ view }: { view: RouteView }) {
     const id = decodeURIComponent(window.location.hash.slice(1));
     if (id.startsWith("stop-") || id === "home-card") document.getElementById(id)?.scrollIntoView({ block: "start" });
   }, []);
+  // A stay price-drop notice links here with ?stay=<stop id>: open that stop's Where to stay drawer.
+  useEffect(() => {
+    const stay = new URLSearchParams(window.location.search).get("stay");
+    if (stay) setHotelStop(stay);
+  }, []);
   const china = view.checks.visa.find((v) => v.countryIso === "CN");
   // Warnings and errors only: the figures every route has (nights, the home date) aren't things to look at.
   const toLookAt = view.checks.checks.filter((c) => c.level === "warn" || c.level === "error").length;
@@ -468,6 +479,12 @@ function Editor({ view }: { view: RouteView }) {
               </button>
             ) : null}
             {/* On a phone four buttons took two rows of the first screen: the ones used now and then go in one menu. */}
+            {/* Share → Public link (feature 13): a read-only page anyone can open and copy. Not for the read-only demo. */}
+            {!me?.isDemo ? (
+              <button type="button" className={BOARD_LINK} onClick={() => setSharing(true)} data-testid="share-route">
+                Share
+              </button>
+            ) : null}
             <span className="contents max-sm:hidden">
               <Link href={`/trips/${view.trip.id}/itinerary?route=${routeId}`} className={BOARD_LINK}>
                 Day by day
@@ -478,6 +495,9 @@ function Editor({ view }: { view: RouteView }) {
               <Link href={`/trips/${view.trip.id}/graph?scope=route&route=${routeId}`} className={BOARD_LINK}>
                 View as graph
               </Link>
+              <button type="button" className={BOARD_LINK} onClick={() => setHistory(true)} data-testid="open-history">
+                History
+              </button>
               <ActionMenu label="Export" text="Export" onBoard actions={exports} />
             </span>
             <span className="sm:hidden">
@@ -489,6 +509,7 @@ function Editor({ view }: { view: RouteView }) {
                   { label: "Day by day", onSelect: () => router.push(`/trips/${view.trip.id}/itinerary?route=${routeId}`) },
                   { label: "Compare with another route", onSelect: () => router.push(`/trips/${view.trip.id}/compare?a=${routeId}`) },
                   { label: "View as a graph", onSelect: () => router.push(`/trips/${view.trip.id}/graph?scope=route&route=${routeId}`) },
+                  { label: "History of changes by Gadaboo", onSelect: () => setHistory(true) },
                   ...exports.map((e) => ({ ...e, label: `Export ${e.label.charAt(0).toLowerCase()}${e.label.slice(1)}` })),
                 ]}
               />
@@ -559,6 +580,7 @@ function Editor({ view }: { view: RouteView }) {
                       lock={anchors.locks[stop.id]}
                       pins={anchors.anchors.filter((a) => a.stopId === stop.id)}
                       compact={compact}
+                      guides={<GuidesChip tripId={view.trip.id} cityCode={stop.city.code} cityName={stop.city.name} />}
                       pace={stopPace({ nights: stop.nights, arriveAt: stop.legs.at(-1)?.arriveAt, planned: stop.planned })}
                       issueCount={issues.get(stop.id)?.length ?? 0}
                       issues={issues.get(stop.id)?.map(({ check, fixes }) => (
@@ -719,6 +741,9 @@ function Editor({ view }: { view: RouteView }) {
         />
       ) : null}
       {guard ? <GuardDialog guard={guard} onCancel={() => setGuard(null)} /> : null}
+      {history ? <ChangeHistory tripId={view.trip.id} onClose={() => setHistory(false)} /> : null}
+      <ChangeNotices tripId={view.trip.id} canUndo={canEdit} onSee={() => setHistory(true)} />
+      {sharing ? <ShareSheet routeId={routeId} onClose={() => setSharing(false)} /> : null}
       {drawer ? (
         <ActivityDrawer
           routeId={routeId}

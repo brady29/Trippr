@@ -9,8 +9,11 @@
  * Options: --date, --k 10, --max-rank 20, --seed N, --profiles-per-city 4, --repeats 2, --liked 6, --max-cities N (the N cities with
  * the most places; all 108 take a long while, 20 take minutes; progress goes to stderr),
  * --fake-dims 64 (vectors made in memory when --embeddings is not given), --sweep (rows for other diversity settings), --json,
- * --min-hit10 0.5 (exit 1 below it).
+ * --min-hit10 0.5 (exit 1 below it), --cities europe|americas|asia|PAR,ROM,... (only those cities: the world batches from Feature 14
+ * are scored on their own, so a weak new region doesn't hide behind the strong Asian one).
  * It exits 1 when an invariant check fails (a planned place suggested, a missing reason, ...), whatever the vectors.
+ * It also scores quiz-only groups (spec feature 6): members who took the taste quiz, picked places of a kind in other cities
+ * and have voted on nothing in the city yet, against the same city with no signal at all.
  */
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -55,7 +58,30 @@ if (embeddingsLocation) {
   vectorsFrom = `FAKE hashing vectors (${dims} dimensions): a plumbing run, the vectors say nothing about meaning`;
 }
 
+/**
+ * The cities of the world batches (Feature 14), by region, for --cities. Any other value is a list of city codes. "asia" is
+ * everything else: the 108 cities from before.
+ */
+const REGIONS: Record<"europe" | "americas", string[]> = {
+  europe: "PAR NIC LYO BOD LON EDN ROM MIL VBB FLC NPS BLQ BCN MAD SEV VLC AGP GRX PAL LIS OPO AMS BRU BFB BER MUC FRA HAM VIE SZG ZRH GVA LZR PRG BUD KRA WAW ATN IRL DBV SPU DUB CPH STO OSL HLS KEF TLL IST MLA".split(" "),
+  americas:
+    "NYC LAX SFO LAS CHI WAS BOS MIA MCO SEA MSY SAN HON BNA AUS PHL DEN PDX ATL SAV CHS SAT YTO YVR YMQ YQB YYC YOW YYJ YHZ MEX CUN PLC TQO OAX GDL PVR CSW MID SJU SDQ PUJ POP HAV MBJ KIN NAS AUA BGI CUR".split(
+      " ",
+    ),
+};
+const citiesArg = arg("--cities");
+const keepCity = (() => {
+  if (!citiesArg) return () => true;
+  if (citiesArg === "asia") {
+    const world = new Set([...REGIONS.europe, ...REGIONS.americas]);
+    return (code: string) => !world.has(code);
+  }
+  const wanted = new Set(citiesArg in REGIONS ? REGIONS[citiesArg as keyof typeof REGIONS] : citiesArg.toUpperCase().split(","));
+  return (code: string) => wanted.has(code);
+})();
+
 const places: EvalPlace[] = bundle.places.flatMap((p) => {
+  if (!keepCity(p.city_code)) return [];
   const vector = vectors.get(p.id);
   if (!vector) return [];
   const e = bundle.enrichment.get(p.id);
@@ -126,7 +152,7 @@ const sweep = process.argv.includes("--sweep")
   : [];
 const report = runEval(places, options, sweep, (m) => console.error(m));
 const seeded = seededTrip();
-const title = `# Recommendation eval: ${bundle.date} bundle (${bundle.places.length} places), ${vectorsFrom}`;
+const title = `# Recommendation eval: ${bundle.date} bundle (${bundle.places.length} places${citiesArg ? `, cities: ${citiesArg}` : ""}), ${vectorsFrom}`;
 const note = [
   "",
   `Seeded trip: ${seeded.ideas} hand-written ideas, ${seeded.votes} votes, ${seeded.plannedIdeas} planned ideas of which ${seeded.plannedWithVector} become a catalogue place with a vector in this bundle. Too few signals for a leave-one-out on it, so the groups above are synthetic (places, categories, ranks and vectors are real; who voted for what is simulated).`,
@@ -136,6 +162,10 @@ const note = [
 if (process.argv.includes("--json")) console.log(JSON.stringify({ title, seeded, report }, null, 1));
 else console.log(renderEval(report, title) + note);
 
+if (citiesArg && !places.length) {
+  console.error(`no places in this bundle for --cities ${citiesArg}: run the world batch first (docs/data-platform.md, "World batches")`);
+  process.exitCode = 1;
+}
 const failed = report.checks.filter((c) => c.kind === "invariant" && !c.ok);
 if (failed.length) {
   console.error(`invariant check failed: ${failed.map((c) => c.name).join("; ")}`);

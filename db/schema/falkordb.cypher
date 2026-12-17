@@ -76,6 +76,48 @@ GRAPH.CONSTRAINT CREATE UNIQUE NODE Todo PROPERTIES 1 id;
 // Swipe card media: photos and clips found for an activity, cached (JSON) so the lookups run rarely.
 GRAPH.CONSTRAINT CREATE UNIQUE NODE MediaCache PROPERTIES 1 id;
 
+// Notifications (spec P3): (:User)-[:PUSH_TO]->(:PushSubscription {endpoint, p256dh, auth, createdAt}) per browser,
+// settings as User.notifyJson, and one NoticeSent per member, day and dedupe key so a notice goes out once a day.
+GRAPH.CONSTRAINT CREATE UNIQUE NODE PushSubscription PROPERTIES 1 endpoint;
+GRAPH.CONSTRAINT CREATE UNIQUE NODE NoticeSent PROPERTIES 1 id;
+CREATE INDEX FOR (n:NoticeSent) ON (n.day);
+
+// AI budget: one Usage per counter key and UTC day (calls, tokens, estimated cost), when Redis isn't used for them.
+GRAPH.CONSTRAINT CREATE UNIQUE NODE Usage PROPERTIES 1 id;
+
+// Files Gadaboo keeps for a trip (chat photos): the bytes are in the uploads bucket, the node says whose they are.
+GRAPH.CONSTRAINT CREATE UNIQUE NODE Upload PROPERTIES 1 id;
+CREATE INDEX FOR (n:Upload) ON (n.tripId);
+
+// Change sets: every change the agent makes to a route, with its inverse for undo
+// ((:User)-[:MADE]->(:ChangeSet)-[:ON]->(:Route)). The reminders job forgets them after 30 days.
+GRAPH.CONSTRAINT CREATE UNIQUE NODE ChangeSet PROPERTIES 1 id;
+CREATE INDEX FOR (n:ChangeSet) ON (n.tripId);
+CREATE INDEX FOR (n:ChangeSet) ON (n.createdAt);
+
+// Guides (spec feature 10): (:User)-[:WROTE]->(:Guide)-[:FOR]->(:Trip), (:Guide)-[:MENTIONS]->(:Activity), and one
+// report per press of Report: (:User)-[:REPORTED]->(:GuideReport)-[:ON]->(:Guide).
+GRAPH.CONSTRAINT CREATE UNIQUE NODE Guide PROPERTIES 1 id;
+CREATE INDEX FOR (n:Guide) ON (n.cityCode);
+GRAPH.CONSTRAINT CREATE UNIQUE NODE GuideReport PROPERTIES 1 id;
+
+// Booking link clicks (Feature 3): one counter per UTC day, site, kind and trip, nothing about who clicked.
+GRAPH.CONSTRAINT CREATE UNIQUE NODE BookingClick PROPERTIES 1 id;
+
+// Shareable trips (feature 13): (:Share {slug, routeId, showNames, listed, views, copies, revokedAt})-[:OF]->(:Route).
+GRAPH.CONSTRAINT CREATE UNIQUE NODE Share PROPERTIES 1 id;
+GRAPH.CONSTRAINT CREATE UNIQUE NODE Share PROPERTIES 1 slug;
+CREATE INDEX FOR (n:Share) ON (n.routeId);
+
+// Trip chat (feature 7): (:User)-[:WROTE]->(:Message)-[:IN]->(:Trip), and (:User)-[:READ_UP_TO {at}]->(:Trip) for unread counts.
+GRAPH.CONSTRAINT CREATE UNIQUE NODE Message PROPERTIES 1 id;
+CREATE INDEX FOR (n:Message) ON (n.tripId);
+CREATE INDEX FOR (n:Message) ON (n.createdAt);
+
+// Bookings through the booking provider (spec feature 3, step 2): (:User)-[:BOOKED]->(:Booking)-[:FOR]->(:Trip).
+GRAPH.CONSTRAINT CREATE UNIQUE NODE Booking PROPERTIES 1 id;
+CREATE INDEX FOR (n:Booking) ON (n.tripId);
+
 // Instagram bot: (:InstagramUser)-[:FEEDS]->(:Trip), -[:LINKED_BY]->(:User); message ids seen, kept for two days.
 GRAPH.CONSTRAINT CREATE UNIQUE NODE InstagramUser PROPERTIES 1 igsid;
 GRAPH.CONSTRAINT CREATE UNIQUE NODE InstagramMessage PROPERTIES 1 mid;

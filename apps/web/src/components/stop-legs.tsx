@@ -411,6 +411,13 @@ function LegList({
   useEffect(() => {
     if (openNew && canEdit) setEditing("new");
   }, [openNew, canEdit]);
+  // A price-drop notice links to the route with ?leg=<id>: open that flight's prices, chart and watch.
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("leg");
+    if (wanted && legs.some((l) => l.id === wanted)) setPricesFor(wanted);
+    // Only when the page opens; the legs arrive with it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const extraNode = canEdit && editing === null ? extra?.(() => setEditing("new")) : null;
 
   return (

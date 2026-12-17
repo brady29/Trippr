@@ -1,6 +1,6 @@
 "use client";
 
-import type { City, TripSetupInput } from "@gadaboo/contracts";
+import type { City, SeedResult, TripSetupInput } from "@gadaboo/contracts";
 import {
   DEFAULT_BUDGET_STYLE,
   INTERESTS,
@@ -26,11 +26,16 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { api } from "@/lib/api";
+import { useAuth } from "@/lib/auth";
+import { answeredTaste, useMyTaste } from "@/lib/taste-quiz";
+import { addSeedIdeas, clearSeed, ideasFrom, savePendingIdeas, seedPlacesLine, seedPrefill } from "@/lib/seed";
+import { TasteQuizDialog } from "./taste-quiz";
 import { keys } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
 import { cad, forGroup } from "./budget-panel";
 import { CityField } from "./city-field";
 import { Button, ErrorNote, Input, Label } from "./ui";
+import { CityGuideBadge } from "./city-guide";
 
 type MustDoRow = { key: number; city: City | null; title: string; from: string; to: string };
 type Country = { iso: string; name: string; cities: number };
@@ -212,6 +217,7 @@ function PlaceSearch({ onPick, taken }: { onPick: (p: Place) => void; taken: (p:
                   <>
                     <span className="w-10 font-mono text-xs font-semibold">{p.city.code}</span>
                     <span className="flex-1">{p.city.name}</span>
+                    <CityGuideBadge guide={p.city.guide} />
                     <span className="text-xs text-ink-faint">{p.city.countryName}</span>
                   </>
                 ) : (
@@ -238,7 +244,7 @@ export const START_TRIP_EVENT = "gadaboo:start-trip";
  * budget) and, unless the group turns it off, Gadaboo's planner drafts the first route from them: cities and
  * nights, neighbourhoods to stay in, ideas to vote on, flight estimates and a budget check.
  */
-export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
+export function NewTripWizard({ startOpen, seed = null }: { startOpen: boolean; seed?: SeedResult | null }) {
   const router = useRouter();
   const qc = useQueryClient();
   // Open by default only while there are no trips. The list can arrive after a stale, empty copy of it (saved for
@@ -285,6 +291,38 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
   const [style, setStyle] = useState<BudgetStyle>(DEFAULT_BUDGET_STYLE);
   // Review
   const [plan, setPlan] = useState(true);
+  // A guest who hasn't taken the taste quiz gets it between creating the trip and setting it up (spec feature 6).
+  const { isGuest } = useAuth();
+  const mine = useMyTaste();
+  const [quizThen, setQuizThen] = useState<string | null>(null);
+  // Start from the person's own taste: their interests and pace, until they change them here.
+  const prefilled = useRef(false);
+  useEffect(() => {
+    const taste = answeredTaste(mine.data);
+    if (prefilled.current || !taste) return;
+    prefilled.current = true;
+    if (taste.tags.length) setInterests((list) => (list.length ? list : taste.tags));
+    if (taste.pace) setPace(taste.pace);
+  }, [mine.data]);
+
+  // Started from a link or a screenshot (spec feature 5): its cities, places and notes, filled in once.
+  const seeded = useRef<SeedResult | null>(null);
+  useEffect(() => {
+    if (!seed || seeded.current === seed) return;
+    seeded.current = seed;
+    const p = seedPrefill(seed);
+    setName((was) => was || p.name);
+    setPlaces(p.cities.map((city) => ({ kind: "city" as const, city })));
+    setNotes((was) => was || p.notes);
+    if (p.mustDos.length) {
+      setMustDos(p.mustDos.map((m) => ({ key: nextKey.current++, city: m.city, title: m.title, from: "", to: "" })));
+      setShowMustDos(true);
+    }
+    setOpen(true);
+    // Below a list of trips the form opens out of sight; bring it up.
+    requestAnimationFrame(() => document.querySelector('form[aria-label="Plan a new trip"]')?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  }, [seed]);
+  const seedIdeas = seed ? ideasFrom(seed) : null;
 
   const ready = mustDos.filter((m) => m.city && m.title.trim() && m.from);
   const nights = startDate && latestReturn && latestReturn > startDate ? daysBetween(startDate, latestReturn) : null;
@@ -304,7 +342,7 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
   const groundPerPerson = dayTotal ? dayTotal * guessNights : null;
 
   const create = useMutation({
-    mutationFn: () => {
+    mutationFn: async () => {
       const setup: TripSetupInput = {
         cityCodes: cityPlaces.map((c) => c.code),
         countries: countryPlaces.map((c) => c.iso),
@@ -314,7 +352,7 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
         budget,
         plan,
       };
-      return api<{ id: string; routeId: string; setup?: string }>("/trips", {
+      const made = await api<{ id: string; routeId: string; setup?: string }>("/trips", {
         method: "POST",
         body: {
           name: name.trim(),
@@ -330,10 +368,18 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
           setup,
         },
       });
+      // The places from the link become ideas: after setup when Gadaboo plans the trip, otherwise now.
+      if (seedIdeas) {
+        if (plan) savePendingIdeas(made.id, seedIdeas);
+        else void addSeedIdeas(made.id, seedIdeas).catch(() => undefined);
+      }
+      if (seed) clearSeed();
+      return made;
     },
     onSuccess: ({ id, routeId }) => {
       void qc.invalidateQueries({ queryKey: keys.trips });
-      if (plan) router.push(`/trips/${id}/setup`);
+      if (plan && isGuest && mine.data && !mine.data.asked) setQuizThen(`/trips/${id}/setup`);
+      else if (plan) router.push(`/trips/${id}/setup`);
       else router.push(ready.length ? routeHref(id, routeId) : `/trips/${id}`);
     },
   });
@@ -342,6 +388,11 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
   const samePlace = (a: Place, b: Place) => (a.kind === "city" && b.kind === "city" ? a.city.code === b.city.code : a.kind === "country" && b.kind === "country" ? a.country.iso === b.country.iso : false);
   const last = STEPS.length - 1;
   const go = (n: number) => setStep(Math.max(0, Math.min(last, n)));
+
+  // Before the wizard's own open state: a guest's first trip makes the list non-empty, which closes the wizard.
+  if (quizThen) {
+    return <TasteQuizDialog intro="Before Gadaboo plans it, a minute on what you like. Skip anything." onClose={() => router.push(quizThen)} />;
+  }
 
   if (!open) {
     return (
@@ -406,6 +457,12 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
       </ol>
 
       <div className="space-y-5 p-4 sm:p-5">
+        {seed ? (
+          <p className="rounded-xl border border-line bg-paper px-3 py-2 text-sm" role="status" data-testid="seed-banner">
+            Started from your link.{" "}
+            {seedIdeas ? seedPlacesLine(seedIdeas) : "Check the cities, then pick your dates."}
+          </p>
+        ) : null}
         {step === 0 ? (
           <>
             <div>
@@ -524,6 +581,11 @@ export function NewTripWizard({ startOpen }: { startOpen: boolean }) {
               ) : (
                 <>
                   <p className="text-xs text-ink-faint">Anything on a fixed date you&apos;re building the trip around, like a festival, a match or a wedding. I&apos;ll plan the route so you&apos;re in the right city for each one.</p>
+                  {seedIdeas ? (
+                    <p className="text-xs text-ink-soft" data-testid="seed-must-do-hint">
+                      These are the places from your link. Give one a date to make it a must-do. The rest become ideas once the trip is set up.
+                    </p>
+                  ) : null}
                   <ul className="space-y-2" data-testid="must-dos">
                     {mustDos.map((m, i) => (
                       <li key={m.key} className="grid gap-2 rounded-xl bg-paper p-2.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_8.5rem_8.5rem_auto] sm:items-end">

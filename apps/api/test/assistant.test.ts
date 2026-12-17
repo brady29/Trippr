@@ -142,8 +142,8 @@ describe("trip assistant", () => {
     expect(request.instructions[1]).toContain(`${MAIN} | `);
     expect(request.instructions[2]).toContain("Assistant Owner");
     const names = request.tools.map((t) => t.name);
-    // The owner can edit, so it also gets propose_changes (see assistant-proposals.test.ts).
-    expect(names).toEqual(["get_route", "get_itinerary", "search_activities", "get_bookings", "find_paths", "near", "compare_routes", "semantic_search", "search_flights", "propose_changes"]);
+    // The owner can edit, so it also gets change_plan (see assistant-changes.test.ts).
+    expect(names).toEqual(["get_route", "get_itinerary", "search_activities", "get_bookings", "find_paths", "near", "compare_routes", "semantic_search", "search_flights", "change_plan"]);
     expect(request.tools.every((f) => f.jsonSchema.type === "object" && f.description)).toBe(true);
     expect(request.ground).toEqual(["web"]);
     // The whole answer has a deadline, which each round is told about.
@@ -285,8 +285,10 @@ describe("trip assistant", () => {
     for (let i = 0; i < LIMIT; i++) expect((await ask(asker.api, `Question ${i}`)).status).toBe(200);
     const res = await asker.api.post(`/trips/${TRIP}/assistant`, { message: "One more?" });
     expect(res.status).toBe(429);
-    expect(res.body.error).toMatchObject({ code: "rate_limited" });
+    // The AI budget's 429: ASSISTANT_DAILY_LIMIT still sets the agent turns, and the web can tell when it resets.
+    expect(res.body.error).toMatchObject({ code: "ai_limit", details: { kind: "agent", limit: LIMIT } });
     expect(res.body.error.message).toContain("daily limit");
+    expect(Number(res.headers["retry-after"])).toBeGreaterThan(0);
   });
 
   it("is off for the demo account, which gets a friendly 403", async () => {

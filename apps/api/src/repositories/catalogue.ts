@@ -81,6 +81,17 @@ export interface PlaceRow {
   enrichModel: string | null;
   enrichPromptVersion: string | null;
   enrichedAt: string | null;
+  /** The place's cover photo as JSON (a Cover), from the bundle's covers step; null keeps what the graph has. */
+  cover: string | null;
+}
+
+/** A city's cover photo from the bundle (city_covers.json). */
+export interface CityCoverRow {
+  code: string;
+  /** JSON: a Cover. */
+  cover: string;
+  /** "P18" or "P948". */
+  source: string;
 }
 
 export interface SourceRow {
@@ -200,6 +211,10 @@ export function catalogueRepository(db: GraphClient) {
 
     async remove(ids: string[]) {
       await inBatches(ids, (batch) => db.query(q("catalogue/remove"), { ids: batch }));
+    },
+
+    async setCityCovers(rows: CityCoverRow[], now: string) {
+      await inBatches(rows, (batch) => db.query(q("catalogue/city-covers"), { rows: batch, now }));
     },
 
     async recordLoad(record: LoadRecord) {

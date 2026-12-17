@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 import {
   BUNDLE_FILES,
+  bundleCityCoverSchema,
   bundleEnrichmentSchema,
   bundleHotelSchema,
   bundleManifestSchema,
@@ -11,6 +12,7 @@ import {
   bundleSourceInfoSchema,
   bundleStayUnitSchema,
   STAY_BUNDLE_FILES,
+  type BundleCityCover,
   type BundleEnrichment,
   type BundleHotel,
   type BundleManifest,
@@ -103,6 +105,8 @@ export interface LoadedBundle {
   enrichment: Map<string, BundleEnrichment>;
   /** Null for bundles written without stay data; they load exactly as before. */
   stay: LoadedStay | null;
+  /** City cover photos (city_covers.json); empty when the bundle has none. */
+  cityCovers: BundleCityCover[];
 }
 
 const jsonLines = (file: Buffer): unknown[] =>
@@ -165,7 +169,31 @@ export async function readBundle(store: BundleStore, date: string): Promise<Load
   const known = new Set(sources.map((s) => s.id));
   const unknown = places.flatMap((p) => p.sources.map((s) => s.source)).filter((s) => !known.has(s));
   if (unknown.length) throw new Error(`places cite sources missing from sources.json: ${[...new Set(unknown)].join(", ")}`);
-  return { date, manifest, places, sources, enrichment: readEnrichment(files.get(BUNDLE_FILES.enrichment), manifest, places), stay: readStay(manifest, files, known) };
+  return {
+    date,
+    manifest,
+    places,
+    sources,
+    enrichment: readEnrichment(files.get(BUNDLE_FILES.enrichment), manifest, places),
+    stay: readStay(manifest, files, known),
+    cityCovers: readCityCovers(files.get(BUNDLE_FILES.cityCovers), manifest, places),
+  };
+}
+
+/** The optional city covers file, checked against the manifest's covers section. */
+function readCityCovers(file: Buffer | undefined, manifest: BundleManifest, places: BundlePlace[]): BundleCityCover[] {
+  const section = manifest.covers;
+  const withCover = places.filter((p) => p.cover).length;
+  if (!section) {
+    if (file) throw new Error("the bundle has city covers but the manifest has no covers section");
+    if (withCover) throw new Error("places carry covers but the manifest has no covers section");
+    return [];
+  }
+  if (withCover !== section.places) throw new Error(`${withCover} places with a cover, but the manifest says ${section.places}`);
+  const covers = file ? (JSON.parse(file.toString("utf8")) as unknown[]).map((c) => bundleCityCoverSchema.parse(c)) : [];
+  if (covers.length !== section.cities) throw new Error(`${covers.length} city covers, but the manifest says ${section.cities}`);
+  if (new Set(covers.map((c) => c.city_code)).size !== covers.length) throw new Error("a city has two covers");
+  return covers;
 }
 
 /** The optional enrichment file, checked against the places and the manifest. Nothing here may be an unlabelled AI summary. */

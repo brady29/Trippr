@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import type { ActivitySource, BundleEnrichment, BundlePlace } from "@gadaboo/contracts";
-import { isCatalogueId, planAdoptions } from "@gadaboo/rules";
+import type { ActivitySource, BundleCover, BundleEnrichment, BundlePlace, Cover } from "@gadaboo/contracts";
+import { commonsFileKey, isCatalogueId, planAdoptions } from "@gadaboo/rules";
 import { nowIso } from "../../ids";
 import type { Repositories } from "../../repositories";
 import type { ExistingActivity, PlaceRow, SourceLink } from "../../repositories/catalogue";
@@ -38,12 +38,31 @@ export interface LoadOptions {
 const sourceKey = (s: { source: string; source_id: string }) => `${s.source}:${s.source_id}`;
 const keysOf = (p: BundlePlace) => [...p.sources.map(sourceKey), ...(p.wikidata_qid ? [`wikidata:${p.wikidata_qid}`] : [])];
 
+/** A bundle cover as the app shows it: a Commons file with its credit. */
+export function coverFromBundle(c: BundleCover): Cover {
+  return {
+    file: c.file,
+    url: null,
+    width: c.width,
+    height: c.height,
+    credit: {
+      author: c.author,
+      licence: c.licence,
+      licenceUrl: c.licence_url && /^https?:\/\//.test(c.licence_url) ? c.licence_url : null,
+      sourceUrl: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(commonsFileKey(c.file))}`,
+      source: "Wikimedia Commons",
+    },
+  };
+}
+
 /** The place's content as the graph stores it (not the bundle date), so an unchanged place is not rewritten. */
 function hashOf(p: BundlePlace, e?: BundleEnrichment): string {
   const content: unknown[] = [
     p.name, p.name_en, p.name_local, p.category, p.tag, p.score, p.rank, p.n_sources, p.lat, p.lon, p.address, p.website,
     p.phone, p.opening_hours, p.wikidata_qid, p.sources.map((s) => [s.source, s.source_id, s.licence, s.fetched_at]),
   ];
+  // Only when there is a cover, so a place without one keeps the hash it had before covers existed.
+  if (p.cover) content.push(["cover", p.cover.file, p.cover.width, p.cover.height, p.cover.author, p.cover.licence, p.cover.licence_url]);
   // Only when there is enrichment, so a place without it keeps the hash it had before enrichment existed.
   if (e) {
     content.push([
@@ -107,6 +126,7 @@ function toRow(p: BundlePlace, activityId: string, bundleDate: string, now: stri
     bundleDate,
     now,
     ...enrichmentColumns(enrichment),
+    cover: p.cover ? JSON.stringify(coverFromBundle(p.cover)) : null,
   };
 }
 
@@ -284,6 +304,12 @@ export async function loadBundle(repos: Repositories, bundle: LoadedBundle, opti
     checks: JSON.stringify(manifest.checks),
     evals: JSON.stringify(manifest.evals),
   });
+  if (bundle.cityCovers.length) {
+    await repos.catalogue.setCityCovers(
+      bundle.cityCovers.map((c) => ({ code: c.city_code, cover: JSON.stringify(coverFromBundle(c.cover)), source: c.property })),
+      now,
+    );
+  }
   summary.stay = await loadStay(repos, bundle, { now: () => now });
   return summary;
 }
