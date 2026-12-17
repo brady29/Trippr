@@ -185,7 +185,7 @@ describe("reading a bundle's stay tables", () => {
   it("builds the Data page's stay section from it", async () => {
     const b = await readBundle(localStore(GOLDEN_BUNDLE_DIR), "2026-11-18");
     const view = dataStayView(b, 7, "2026-11-24T00:00:00Z");
-    expect(view.coverage).toEqual({ coveredCities: 2, trippCities: 108, note: "Inside Airbnb covers 2 of 108 cities" });
+    expect(view.coverage).toEqual({ coveredCities: 2, trippCities: 208, note: "Inside Airbnb covers 2 of 208 cities" });
     expect(view.cities.map((c) => c.cityCode)).toEqual(["SIN", "TYO"]);
     expect(view.cities.every((c) => c.snapshotDate)).toBe(true);
     expect(view.checks?.passed).toBe(true);
