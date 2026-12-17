@@ -333,7 +333,7 @@ def test_summary_headlines(stay_out):
 
     summary = read_json(stay_summary_file(stay_out, FIXTURE_DATE))
     assert summary["coverage"]["inside_airbnb_cities"] == ["SIN", "TYO"]
-    assert summary["coverage"]["no_inside_airbnb"] == 106
+    assert summary["coverage"]["no_inside_airbnb"] == 206
     assert summary["cities"]["TYO"]["areas"] == 3
     assert (
         summary["cities"]["TYO"]["top_neighbourhoods"][0]["stay_score"]
