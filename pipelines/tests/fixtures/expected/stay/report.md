@@ -2,7 +2,7 @@
 
 Stay checks: **passed**
 
-Inside Airbnb has data for 2 of Gadaboo's 108 cities (SIN, TYO); the other 106 cities have no market layer. 15 of 39 units have a stay score (units: city 2, area 19, neighbourhood 7, h3 11). Score weights: value 25%, centrality 30%, walkability 20%, quiet 15%, reviews 10%.
+Inside Airbnb has data for 2 of Gadaboo's 208 cities (SIN, TYO); the other 206 cities have no market layer. 15 of 39 units have a stay score (units: city 2, area 19, neighbourhood 7, h3 11). Score weights: value 25%, centrality 30%, walkability 20%, quiet 15%, reviews 10%.
 
 ### Inside Airbnb
 
