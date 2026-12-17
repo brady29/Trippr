@@ -326,6 +326,30 @@ The taste signal beats every baseline at every depth. The checks that must alway
 
 **Not proven.** No real group has used it, so there is no evidence that real groups like the suggestions or that the 0.45 closeness cutoff for naming a liked place is right on BGE-M3. Per-member taste vectors and day-trip candidates from nearby cities were not built. The Cypher and the end-to-end tests ran in CI, not against a hosted deployment's real data.
 
+## The AI platform
+
+Eight features use a model, and they all go through one port (`apps/api/src/ai`): a feature says what it wants
+(instructions, tools defined once with zod, an output schema, limits, a deadline) and an adapter does one round with
+one provider. Gemini and Claude both pass the same contract test, and `AI_PROVIDER` picks one. The decisions are
+written up in [docs/adr](adr/README.md).
+
+- **Claude adapter.** Streaming with structured output, web search and web fetch as server tools, server-side
+  fallback on refusals, and prompt caching on the system prompt. A feature the account doesn't have (a 400) is dropped
+  for that purpose and the round is retried; what Claude can't do (map grounding, audio) is reported once and left out.
+- **Tracing.** OpenTelemetry spans for each request, Cypher query, AI answer, model round and tool call, after the
+  GenAI conventions, with cost per round. No prompts or trip data on spans.
+- **AI in use.** Each answer's calls are added up, and `/data` shows answers per feature for the last week, the
+  share that came back and the cost and tokens per answer.
+- **MCP.** `POST /mcp` gives Claude, ChatGPT or an editor the agent's own tools on a member's trips. The only write is
+  a suggestion card the member applies in Gadaboo. Tokens are scoped to `/mcp` and revocable all at once.
+- **Next.js 16.** `/data` is drawn on the server and streams its panels; measured, the content now arrives in the first
+  HTML and the browser makes 2 API calls instead of 7, but JavaScript only fell from 340 to 333 KB because the
+  layout's providers dominate (ADR 0004).
+
+Not done: OAuth for MCP, an OpenAPI document generated from the zod schemas (the routes parse with zod inside their
+handlers, so a spec would mean declaring every route's schema), infrastructure as code, and a recorded agent eval on
+Claude against Gemini (it costs real money, so it is run by hand).
+
 ## What it looks like
 
 These are screenshots of the read-only public demo, taken after the data platform was loaded.
@@ -399,6 +423,7 @@ The enrichment figures are what the pipeline's own state files recorded at batch
 
 | What | Where |
 |---|---|
+| Architecture decisions (Model port, tracing, MCP, Server Components, mobile CI) | [adr/README.md](adr/README.md) |
 | Pipeline commands, sources, staging and matching detail, first full run | [pipelines/README.md](../pipelines/README.md) |
 | Curation, bundle, load job, semantic search, stay analytics in the app | [data-platform.md](data-platform.md) |
 | The original spec, risks and build plan | [data-platform-spec.md](data-platform-spec.md) |

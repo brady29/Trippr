@@ -16,6 +16,7 @@ import { preloadQueries } from "./repositories/queries";
 import type { Model } from "./ai";
 import { activityRoutes } from "./routes/activities";
 import { assistantRoutes } from "./routes/assistant";
+import { mcpRoutes } from "./routes/mcp";
 import { authRoutes } from "./routes/auth";
 import { bookingCheckoutRoutes } from "./routes/booking-checkout";
 import { bookingsRoutes } from "./routes/bookings";
@@ -85,6 +86,7 @@ import type { Search } from "./services/search/service";
 import type { TripSetup } from "./services/setup/service";
 import type { TelegramBot } from "./services/telegram/bot";
 import type { InstagramBot } from "./services/instagram/bot";
+import { traceRequests } from "./telemetry/http";
 
 declare module "fastify" {
   interface FastifyRequest {
@@ -214,6 +216,8 @@ export async function buildApp({
     // Booking link ids (GET /go/:linkId) carry the whole search link, longer than the default 100.
     routerOptions: { maxParamLength: 4096 },
   });
+  // First, so a request's span wraps every other hook, the handler, the database and the AI (off without a tracer).
+  traceRequests(app);
 
   await app.register(cors, {
     origin: config.WEB_ORIGIN.split(",").map((o) => o.trim()),
@@ -274,6 +278,8 @@ export async function buildApp({
     const header = req.headers.authorization;
     if (!header?.startsWith("Bearer ")) return;
     const user = await auth.verify(header.slice(7));
+    // An AI app's token opens /mcp and nothing else (the MCP route checks it hasn't been revoked).
+    if (user.mcp && req.routeOptions.url !== "/mcp") throw unauthorized("This token is for AI apps and only works on /mcp.");
     const seen = knownUsers.get(user.id);
     if (!seen || Date.now() - seen > 10 * 60_000) {
       await repos.users.upsert(user);
@@ -387,6 +393,7 @@ export async function buildApp({
     goRoutes(scope, ctx);
     bookingCheckoutRoutes(scope, ctx);
     assistantRoutes(scope, ctx);
+    mcpRoutes(scope, ctx);
     chatIdle = chatRoutes(scope, ctx, { chat: ctx.chat, groupTaste: (tripId) => groupTasteSection(repos, tripId) }).idle;
     changeSetRoutes(scope, ctx);
     searchRoutes(scope, ctx);

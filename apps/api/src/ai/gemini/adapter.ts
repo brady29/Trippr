@@ -18,6 +18,7 @@ import {
   type Gemini,
 } from "./client";
 import { groundingOf } from "./grounding";
+import { ATTR, annotate } from "../../telemetry/trace";
 
 export interface GeminiAdapterOptions {
   /** The Gemini model each feature uses. */
@@ -152,6 +153,7 @@ export function createGeminiAdapter(gemini: Gemini, options: GeminiAdapterOption
     async round(r, signal, onText): Promise<RoundReply> {
       const model = options.models[r.purpose];
       const label = LABEL[r.purpose];
+      annotate({ [ATTR.provider]: "gcp.gemini", [ATTR.requestModel]: model }, `chat ${model}`);
       const degraded: string[] = [];
       const started = Date.now();
       try {

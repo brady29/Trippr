@@ -1,9 +1,6 @@
-"use client";
-
 import type { MediaCoverage } from "@gadaboo/contracts";
-import { useQuery } from "@tanstack/react-query";
-import { api } from "@/lib/api";
-import { Panel } from "./ui";
+import { fetchPublic } from "@/lib/public-api";
+import { Panel } from "./static";
 
 const pct = (part: number, whole: number) => (whole ? `${Math.round((part / whole) * 100)}%` : "–");
 
@@ -11,9 +8,8 @@ const pct = (part: number, whole: number) => (whole ? `${Math.round((part / whol
  * Photos and clips on idea cards: of the ideas looked up so far (an idea is looked up the first time somebody sees
  * it in Gadaboo Taste), how many have something to show, and where the photos come from. Counts only.
  */
-export function DataMedia() {
-  const q = useQuery({ queryKey: ["data-media"], queryFn: () => api<MediaCoverage>("/data/media"), staleTime: 60_000 });
-  const m = q.data;
+export async function DataMedia() {
+  const m = await fetchPublic<MediaCoverage>("/data/media");
   if (!m) return null;
   const none = m.lookedUp - m.withMedia;
   return (

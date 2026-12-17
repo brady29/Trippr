@@ -57,7 +57,7 @@ export function assistantRepository(db: GraphClient) {
     },
 
     async save(userId: string, tripId: string, turns: AssistantTurn[]) {
-      await db.query(q("assistant/thread-save"), { id: threadId(tripId, userId), messagesJson: JSON.stringify(turns), now: nowIso() });
+      await db.query(q("assistant/thread-save"), { id: threadId(tripId, userId), userId, tripId, messagesJson: JSON.stringify(turns), now: nowIso() });
     },
   };
 }

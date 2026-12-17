@@ -133,6 +133,25 @@ const envSchema = z.object({
   VERTEX_REGION: text("global"),
   GEMINI_API_KEY: optional(z.string()),
 
+  /**
+   * Which AI provider the Model uses: gemini or anthropic. Unset: Gemini when it is set up, otherwise Claude when
+   * ANTHROPIC_API_KEY is set. Every feature asks the same Model either way (see src/ai), so this is the only switch.
+   */
+  AI_PROVIDER: optional(z.enum(["gemini", "anthropic"])),
+  /** The Anthropic API key, for AI_PROVIDER=anthropic (locally, `ant auth login` works without one). */
+  ANTHROPIC_API_KEY: optional(z.string()),
+  /** The Claude model every feature uses when the provider is anthropic. */
+  CLAUDE_MODEL: text("claude-opus-5-5"),
+
+  /**
+   * Tracing (OpenTelemetry): where to send spans over OTLP/HTTP, such as https://otlp-gateway.grafana.net/otlp or a
+   * local collector. Unset: tracing is off and its SDK is never loaded. A backend's key goes in
+   * OTEL_EXPORTER_OTLP_HEADERS (read by the exporter itself). See docs/operations.md.
+   */
+  OTEL_EXPORTER_OTLP_ENDPOINT: optional(z.string().url()),
+  /** The share of requests traced, 0 to 1 (default 1). A caller's sampled traceparent is always followed. */
+  OTEL_TRACES_SAMPLER_ARG: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().min(0).max(1).default(1)),
+
   /** Trip assistant kill switch. Unset: on when Gemini is set up. */
   ASSISTANT_ENABLED: optional(z.enum(["true", "false", "1", "0"]).transform((v) => v === "true" || v === "1")),
   ASSISTANT_MODEL: text("gemini-4-neon"),

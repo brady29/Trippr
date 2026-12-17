@@ -1,15 +1,17 @@
 /**
- * What every ModelAdapter promises the Model, run against each adapter: the scripted one tests use, and Gemini with
- * a stub in place of the SDK. A driver sets each adapter up to play the same scene its own way.
+ * What every ModelAdapter promises the Model, run against each adapter: the scripted one tests use, and Gemini and
+ * Claude with a stub in place of each SDK. A driver sets each adapter up to play the same scene its own way.
  */
 import type { GenerateContentParameters } from "@google/genai";
 import { describe, expect, it } from "vitest";
 import { z } from "zod/v4";
 import { createModel, tool, type ModelAdapter, type RoundReply, type RoundRequest } from "../src/ai";
+import { createClaudeAdapter } from "../src/ai/anthropic";
 import { createGeminiAdapter } from "../src/ai/gemini";
 import { createScriptedAdapter, type ScriptStep } from "../src/ai/scripted";
 import type { Finish } from "../src/ai/model";
 import { answer, badRequest, billing, stub, type Reply } from "./gemini-stub";
+import { claudeStub, message, textBlock, type ClaudeReply } from "./claude-stub";
 
 type Scene =
   | { kind: "finish"; finish: Finish }
@@ -30,6 +32,8 @@ interface Made {
 interface Driver {
   name: string;
   make(scenes: Scene[]): Made;
+  /** What the "grounded" scene reports, when the provider's grounding differs (Claude has no map places). */
+  grounded?: Pick<RoundReply, "sources" | "places">;
 }
 
 const CALLS = [
@@ -125,6 +129,60 @@ const gemini: Driver = {
   },
 };
 
+
+const claudeCallBlocks = [
+  { type: "thinking", thinking: "", signature: "sig-0" },
+  ...CALLS.map((c) => ({ type: "tool_use", id: c.id, name: c.name, input: c.args })),
+];
+
+const claude: Driver = {
+  name: "Claude",
+  make(scenes) {
+    const stop: Record<Finish, "end_turn" | "refusal" | "max_tokens" | "tool_use"> = { done: "end_turn", refused: "refusal", cut_off: "max_tokens", malformed: "tool_use" };
+    const replies: ClaudeReply[] = scenes.map((s): ClaudeReply => {
+      switch (s.kind) {
+        case "finish":
+          // A tool call whose input isn't an object is the malformed case.
+          return s.finish === "malformed"
+            ? message([textBlock("x"), { type: "tool_use", id: "bad", name: "echo", input: "oops" } as never], "tool_use")
+            : message([textBlock("x")], stop[s.finish]);
+        case "calls":
+          return message(claudeCallBlocks as never, "tool_use");
+        case "text":
+          return message([textBlock(s.text)]);
+        case "grounded":
+          return message([
+            { type: "server_tool_use", id: "s1", name: "web_search", input: { query: "somewhere" } },
+            { type: "web_search_tool_result", tool_use_id: "s1", content: [{ type: "web_search_result", url: "https://www.example.com/page", title: "Example", encrypted_content: "e", page_age: null }] },
+            { type: "server_tool_use", id: "s2", name: "web_fetch", input: { url: "https://read.example.com/" } },
+            { type: "web_fetch_tool_result", tool_use_id: "s2", content: { type: "web_fetch_result", url: "https://read.example.com/", retrieved_at: null, content: { type: "document", source: { type: "text", media_type: "text/plain", data: "" }, title: null, citations: null } } },
+            textBlock("ok", [{ type: "web_search_result_location", url: "https://www.example.com/page", title: "Example", cited_text: "ok", encrypted_index: "i" }]),
+          ] as never);
+        case "turned_down":
+          // Claude has no map grounding: the adapter reports it once per purpose and asks without it.
+          return message([textBlock("ok")]);
+      }
+    });
+    const { claude: client, sent } = claudeStub(replies);
+    const messages = (i: number) => sent[i]?.messages as { role: string; content: Record<string, any>[] }[] | undefined;
+    const names = new Map(CALLS.map((c) => [c.id, c.name]));
+    return {
+      adapter: createClaudeAdapter(client, { models: { assistant: "m", planner: "m", inbox: "m", lookup: "m-lookup", seed: "m", camera: "m", guide: "m", taste: "m" } }),
+      sentTurn: (i) => messages(i)?.find((m) => m.role === "assistant")?.content,
+      firstTurn: () => claudeCallBlocks,
+      // Claude pairs a result with its call by id alone.
+      sentResults: (i) => (messages(i)?.at(-1)?.content ?? []).filter((b) => b.type === "tool_result").map((b) => ({ id: b.tool_use_id, name: names.get(b.tool_use_id) ?? "?" })),
+    };
+  },
+  grounded: {
+    sources: [
+      { kind: "web", url: "https://www.example.com/page", direct: true, title: "Example", site: "https://example.com/", citedText: "ok" },
+      { kind: "page", url: "https://read.example.com/", direct: true, title: null, site: null, citedText: null },
+    ],
+    places: [],
+  },
+};
+
 const request = (over: Partial<RoundRequest> = {}): RoundRequest => ({
   purpose: "lookup",
   instructions: ["Find it."],
@@ -144,7 +202,7 @@ const roundOf = (adapter: ModelAdapter, over: Partial<RoundRequest> = {}) => {
   return adapter.round(request(over), new AbortController().signal, (t) => texts.push(t)).then((reply): RoundReply & { streamed: string } => ({ ...reply, streamed: texts.join("") }));
 };
 
-describe.each([scripted, gemini])("ModelAdapter contract: $name", (driver) => {
+describe.each([scripted, gemini, claude])("ModelAdapter contract: $name", (driver) => {
   it("maps how a round ended to done, refused, cut off or malformed", async () => {
     for (const finish of ["done", "refused", "cut_off", "malformed"] as const) {
       const { adapter } = driver.make([{ kind: "finish", finish }]);
@@ -177,12 +235,16 @@ describe.each([scripted, gemini])("ModelAdapter contract: $name", (driver) => {
     const { adapter } = driver.make([{ kind: "grounded" }]);
     const reply = await roundOf(adapter);
     expect(reply.searched).toBe(true);
-    expect(reply.sources).toEqual([
-      { kind: "web", url: "https://www.example.com/page", direct: true, title: "Example", site: "https://example.com/", citedText: null },
-      { kind: "maps", url: "https://maps.google.com/?cid=7", direct: true, title: "Somewhere", site: null, citedText: null },
-      { kind: "page", url: "https://read.example.com/", direct: true, title: null, site: null, citedText: null },
-    ]);
-    expect(reply.places).toEqual([{ title: "Somewhere", url: "https://maps.google.com/?cid=7", placeId: "places/7" }]);
+    const expected = driver.grounded ?? {
+      sources: [
+        { kind: "web", url: "https://www.example.com/page", direct: true, title: "Example", site: "https://example.com/", citedText: null },
+        { kind: "maps", url: "https://maps.google.com/?cid=7", direct: true, title: "Somewhere", site: null, citedText: null },
+        { kind: "page", url: "https://read.example.com/", direct: true, title: null, site: null, citedText: null },
+      ],
+      places: [{ title: "Somewhere", url: "https://maps.google.com/?cid=7", placeId: "places/7" }],
+    };
+    expect(reply.sources).toEqual(expected.sources);
+    expect(reply.places).toEqual(expected.places);
   });
 
   for (const status of [400, 403] as const) {

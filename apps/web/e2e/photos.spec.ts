@@ -6,8 +6,7 @@ import { E2E_API_URL, E2E_OWNER_INVITE } from "../playwright.config";
 // It signs in as "E2E Owner", the account that accepts the seeded trip's single-use owner invite (whichever spec runs first).
 
 test.describe.configure({ mode: "serial" });
-// The production build's service worker fetches Wikimedia covers itself (to keep them offline), and page.route
-// never sees a worker's requests: block it so the small local picture below is what loads.
+// The service worker fetches cover photos itself, and page.route can't see its requests: block it so the stand-ins below are used.
 test.use({ serviceWorkers: "block" });
 
 let token = "";

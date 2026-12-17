@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { AiApps } from "@/components/ai-apps";
 import { NotificationSettings } from "@/components/notification-settings";
 import { SavedPlaces } from "@/components/saved-places";
 import { TasteSummary } from "@/components/taste-quiz";
@@ -22,6 +23,7 @@ export default function MePage() {
             {me?.isDemo ? null : <TasteSummary />}
             <NotificationSettings />
             {me?.isDemo ? null : <SavedPlaces />}
+            {me?.isDemo || me?.guest ? null : <AiApps />}
           </>
         ) : (
           <p className="text-sm text-ink-soft">

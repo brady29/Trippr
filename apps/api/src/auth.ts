@@ -9,7 +9,15 @@ export interface AuthUser {
   isDemo: boolean;
   /** A guest account (spec feature 2): an API-signed token with the `guest` claim. */
   guest?: boolean;
+  /**
+   * An AI app's token (MCP, `scope: "mcp"`): good only on /mcp, for the generation of AI-app tokens it was issued in
+   * (revoking every AI app moves the user's generation on).
+   */
+  mcp?: { generation: number; app: string | null };
 }
+
+/** How long an AI app's token lasts. */
+export const MCP_TOKEN_DAYS = 90;
 
 const APP_ISSUER = "trippr";
 
@@ -40,6 +48,17 @@ export function createAuth(config: Config) {
         .sign(secret);
     },
 
+    /** A token for an AI app (MCP client): only /mcp takes it. */
+    async issueMcp(user: { id: string; name?: string | null; app?: string | null }, generation: number) {
+      return new SignJWT({ name: user.name ?? undefined, scope: "mcp", gen: generation, app: user.app ?? undefined })
+        .setProtectedHeader({ alg: "HS256" })
+        .setIssuer(APP_ISSUER)
+        .setSubject(user.id)
+        .setIssuedAt()
+        .setExpirationTime(`${MCP_TOKEN_DAYS}d`)
+        .sign(secret);
+    },
+
     async verify(token: string): Promise<AuthUser> {
       let issuer: string | undefined;
       try {
@@ -56,6 +75,7 @@ export function createAuth(config: Config) {
             email: claim(payload, "email"),
             isDemo: payload.demo === true,
             ...(payload.guest === true ? { guest: true } : {}),
+            ...(payload.scope === "mcp" ? { mcp: { generation: typeof payload.gen === "number" ? payload.gen : -1, app: claim(payload, "app") } } : {}),
           };
         }
         if (jwks && issuer === config.AUTH_ISSUER) {

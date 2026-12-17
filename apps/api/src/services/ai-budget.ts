@@ -5,6 +5,9 @@ import type { GraphClient } from "../db/graph";
 import { AppError } from "../errors";
 import { NO_USAGE, usageRepository, type UsageTotals } from "../repositories/usage";
 import { meterGemini, type Gemini, type MeteredUsage } from "../ai/gemini";
+import { addCost } from "../telemetry/trace";
+import { meterCall, type AnswerOutcome } from "../ai/meter";
+import type { Purpose } from "../ai/model";
 
 /**
  * The AI budget: every Gemini call is counted against the caller's daily allowance and Gadaboo's daily spend.
@@ -12,7 +15,7 @@ import { meterGemini, type Gemini, type MeteredUsage } from "../ai/gemini";
  * - **Allowances.** Before an AI feature runs, its route calls `charge(caller, kind)`: one agent turn, one trip
  *   setup, one inbox or seed read, or one camera read. Members and guests have their own limits per UTC day. Over
  *   the limit, `charge` throws a 429 with code `ai_limit`.
- * - **Spend.** Every Gemini call goes through `meter(gemini)`, which records the model's token counts and an
+ * - **Spend.** Every Gemini call goes through `meter(gemini)` and every Claude request reports to `record`, which records the model's token counts and an
  *   estimated cost (prices from AI_PRICES_JSON) and writes one structured log line (`"ai call"`) for Cloud Logging.
  *   The call is credited to whoever `run` (or `guard`) said it was for.
  * - **Global budget.** Past 80% of AI_DAILY_BUDGET_USD guests are paused (429 `ai_busy`, "Gadaboo is busy, sign in
@@ -48,8 +51,16 @@ export interface AiBudgetSettings {
   prices: Prices;
 }
 
-/** Used for any model AI_PRICES_JSON doesn't list (about what a Flash-class Gemini costs). */
-export const DEFAULT_PRICES: Prices = { "*": { input: 0.3, output: 2.5 } };
+/**
+ * "*" is used for any model AI_PRICES_JSON doesn't list (about what a Flash-class Gemini costs). Claude's list prices
+ * (USD per million tokens) are here too, so AI_PROVIDER=anthropic isn't counted at Flash rates.
+ */
+export const DEFAULT_PRICES: Prices = {
+  "*": { input: 0.3, output: 2.5 },
+  "claude-opus-5-5": { input: 4, output: 20 },
+  "claude-sonnet-5-5": { input: 2, output: 10 },
+  "claude-haiku-5-5": { input: 0.1, output: 0.5 },
+};
 
 /** AI_PRICES_JSON on top of the defaults. Bad JSON or bad entries are an error at startup, not a silent zero. */
 export function parsePrices(json: string | undefined): Prices {
@@ -261,7 +272,21 @@ export interface AiBudget {
   record(model: string, usage: MeteredUsage): Promise<void>;
   /** The same Gemini, with every generateContent and generateContentStream call recorded. */
   meter(gemini: Gemini): Gemini;
+  /** Counts how one Model answer ended and what it used (the Model's `observe`). Never throws. */
+  observe(outcome: AnswerOutcome): void;
+  /** Answers per feature over the last `days` UTC days (up to 7, today included), for the Data page. */
+  answers(features: readonly Purpose[], days: number): Promise<AnswerStats[]>;
   close(): Promise<void>;
+}
+
+/** One feature's answers over some days: how many, how many failed, and what they used. */
+export interface AnswerStats {
+  purpose: Purpose;
+  answers: number;
+  failed: number;
+  inputTokens: number;
+  outputTokens: number;
+  costMicros: number;
 }
 
 export interface AiBudgetOptions {
@@ -274,6 +299,7 @@ export interface AiBudgetOptions {
 const GLOBAL = "global";
 const personKey = (who: AiCaller) => `user:${who.id}`;
 const kindKey = (who: AiCaller, kind: AiKind) => `${personKey(who)}:${kind}`;
+const answerKey = (purpose: Purpose, ok: boolean) => `answers:${purpose}:${ok ? "ok" : "failed"}`;
 
 export function createAiBudget({ settings, store, log, now = () => new Date() }: AiBudgetOptions): AiBudget {
   const scope = new AsyncLocalStorage<Scope>();
@@ -323,6 +349,9 @@ export function createAiBudget({ settings, store, log, now = () => new Date() }:
     const { who, kind } = scope.getStore() ?? { who: null, kind: null };
     const usage: TokenUsage = { inputTokens: tokens.inputTokens, outputTokens: tokens.outputTokens };
     const cost = costUsd(usage, priceFor(settings.prices, model));
+    // On the model round's span too, so a trace shows what each answer cost, and on the answer's tally.
+    addCost(cost);
+    meterCall(cost, usage);
     log.info(
       {
         ai: {
@@ -387,6 +416,32 @@ export function createAiBudget({ settings, store, log, now = () => new Date() }:
     spentToday: () => spent(dayOf(now())),
     record,
     meter: (gemini: Gemini) => meterGemini(gemini, record),
+    observe(outcome) {
+      const delta = { calls: 1, inputTokens: outcome.inputTokens, outputTokens: outcome.outputTokens, costMicros: Math.round(outcome.costUsd * 1_000_000) };
+      store.add(answerKey(outcome.purpose, outcome.failed === null), dayOf(now()), delta).catch((err) => log.warn({ err }, "ai budget: couldn't count an answer"));
+    },
+    async answers(features, days) {
+      const back = Math.min(7, Math.max(1, days));
+      const dayList = Array.from({ length: back }, (_, i) => dayOf(new Date(now().getTime() - i * 86_400_000)));
+      return Promise.all(
+        features.map(async (purpose) => {
+          const [ok, failed] = await Promise.all(
+            [true, false].map(async (good) => {
+              const rows = await Promise.all(dayList.map((d) => store.get(answerKey(purpose, good), d)));
+              return rows.reduce((a, r) => ({ calls: a.calls + r.calls, inputTokens: a.inputTokens + r.inputTokens, outputTokens: a.outputTokens + r.outputTokens, costMicros: a.costMicros + r.costMicros }), { ...NO_USAGE });
+            }),
+          );
+          return {
+            purpose,
+            answers: ok!.calls + failed!.calls,
+            failed: failed!.calls,
+            inputTokens: ok!.inputTokens + failed!.inputTokens,
+            outputTokens: ok!.outputTokens + failed!.outputTokens,
+            costMicros: ok!.costMicros + failed!.costMicros,
+          };
+        }),
+      );
+    },
     async close() {
       await store.close?.();
     },

@@ -14,7 +14,7 @@ import { loadConfig } from "../../config";
 import { applySchema, createGraphClient } from "../../db";
 import { migrateGraphExplorer } from "../../db/explorer-migration";
 import { seedDatabase } from "../../db/seed";
-import { geminiConfigured } from "../../ai/gemini";
+import { chooseProvider } from "../../ai/provider";
 
 export interface AgentEval {
   tripId: string;
@@ -44,8 +44,8 @@ export async function startAgentEval(options: { rootDir: string; env?: Record<st
     PLANNER_PROVIDER: "rules",
     ...options.env,
   });
-  // The app builds the agent on Gemini by itself when Gemini is set up.
-  if (!geminiConfigured(config)) return null;
+  // The app builds the agent by itself on whichever provider is set up (AI_PROVIDER picks Gemini or Claude).
+  if (!chooseProvider(config)) return null;
   const db = await createGraphClient(config);
   if (db.dialect === "neo4j") throw new Error("eval:agent runs on a throwaway FalkorDB graph only.");
   await applySchema(db, readFileSync(resolve(options.rootDir, `db/schema/${db.dialect}.cypher`), "utf8"));
