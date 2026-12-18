@@ -840,10 +840,37 @@ main[tabindex="-1"]:focus {
   outline-color: var(--color-mark-glow);
 }
 
+/* With reduced motion asked for, everything finishes at once. A looping animation runs once and stops rather than
+   repeating every 0.01 ms, which made spinners race or look frozen. Loading signals stay, calmly: skeletons keep
+   their slow fade and the spinner breathes in place (both below). */
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .animate-pulse {
+    animation-duration: 2s !important;
+    animation-iteration-count: infinite !important;
+  }
+  .spinner {
+    animation: spinner-breathe 1.6s ease-in-out infinite !important;
+  }
+}
+
+/* The loading spinner (SpinnerIcon in components/ui.tsx): one steady turn every 0.9 s, the same everywhere. */
+.spinner {
+  transform-origin: 50% 50%;
+  animation: spinner-turn 0.9s linear infinite;
+}
+@keyframes spinner-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes spinner-breathe {
+  50% {
+    opacity: 0.35;
   }
 }
 
