@@ -24,7 +24,7 @@ Only the first step is required: press **Skip to review** whenever you've said e
 
 ## 3. Let Gadaboo set it up
 
-With **Let Gadaboo set it up** ticked, the planner reads your answers and, in about a minute, makes:
+With **Let Gadaboo set it up** ticked, a first route is on the trip within seconds: the setup page shows it, with a link to open it, while the planner refines it. In a minute or so the full plan takes its place:
 
 - a route with nights in each city, fitted to your dates, with every must-do on its day;
 - neighbourhoods to stay in, chosen for what you're into;
