@@ -1,6 +1,6 @@
 "use client";
 
-import { PLACEHOLDER_NAME } from "@gadaboo/contracts";
+import { PLACEHOLDER_NAME, tripSetupBody, type TripDetail, type TripSetupStatus } from "@gadaboo/contracts";
 import { shortDate } from "@gadaboo/rules";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
@@ -9,8 +9,8 @@ import { useEffect, useRef } from "react";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { localToday } from "@/lib/local-date";
-import { signupTripDraft, tripBody } from "@/lib/new-trip";
-import { refreshAfter } from "@/lib/query-keys";
+import { signupTripDraft, tripBody, type NewTripBody } from "@/lib/new-trip";
+import { keys, refreshAfter } from "@/lib/query-keys";
 import { autoPlanDates, claimDraft, draftTripName, saveDraft, type SignupDraft } from "@/lib/signup-draft";
 import { START_TRIP_EVENT } from "./new-trip";
 import { Button, Spinner } from "./ui";
@@ -82,6 +82,20 @@ export function FirstTripWelcome({ name, returning = false }: { name?: string | 
 }
 
 /**
+ * What the new trip's setup page asks for first, put in the cache before it opens so it starts planning without
+ * waiting on them: the setup state (the API answered "ready" for a trip made with `plan` on, so it is exactly that),
+ * and the trip as it was sent, owned by the person who made it. The trip has no routes yet as far as this copy knows
+ * and is marked stale, so the page asks for the real one at once and it replaces this one.
+ */
+export function seedNewTrip(qc: ReturnType<typeof useQueryClient>, id: string, body: NewTripBody, me: { id: string; name: string } | null) {
+  const status: TripSetupStatus = { state: "ready", answers: tripSetupBody.safeParse(body.setup).data ?? null, steps: [] };
+  qc.setQueryData(keys.tripSetup(id), status);
+  const { setup: _setup, mustDos: _mustDos, ...trip } = body;
+  const detail: TripDetail = { trip: { ...trip, id }, role: "owner", members: me ? [{ id: me.id, name: me.name, role: "owner" }] : [], routes: [] };
+  qc.setQueryData(keys.trip(id), detail, { updatedAt: 0 });
+}
+
+/**
  * Straight after sign-up (or after "Plan a trip" as a guest), when the welcome page's answers are enough to plan from
  * (lib/signup-draft canAutoPlan): makes the first trip from them and opens its setup page, where the planner agent
  * starts on its own. The answers are claimed off this device before the trip is sent (claimDraft), so a reload or a
@@ -103,8 +117,12 @@ export function FirstTripAutoPlan({
   const { me } = useAuth();
   const started = useRef(false);
   const create = useMutation({
-    mutationFn: (claimed: SignupDraft) => api<{ id: string; routeId: string }>("/trips", { method: "POST", body: tripBody(signupTripDraft(claimed, localToday())) }),
-    onSuccess: ({ id }) => {
+    mutationFn: async (claimed: SignupDraft) => {
+      const body = tripBody(signupTripDraft(claimed, localToday()));
+      return { body, made: await api<{ id: string; routeId: string }>("/trips", { method: "POST", body }) };
+    },
+    onSuccess: ({ body, made: { id } }) => {
+      seedNewTrip(qc, id, body, me);
       router.replace(`/trips/${id}/setup`);
       refreshAfter(qc, { kind: "tripList" });
     },
