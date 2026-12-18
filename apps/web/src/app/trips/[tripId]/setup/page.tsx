@@ -1,6 +1,6 @@
 "use client";
 
-import type { SetupStep, TripSetupResult } from "@gadaboo/contracts";
+import type { SetupStep, TripSetupDraft, TripSetupResult } from "@gadaboo/contracts";
 import { shortDate } from "@gadaboo/rules";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
@@ -54,6 +54,68 @@ function Working({ steps }: { steps: SetupStep[] }) {
         ))}
       </ol>
     </Panel>
+  );
+}
+
+/**
+ * The rules' first route, on the trip already, while the AI planner works on the real plan: the stops and a way to
+ * open them, with the progress underneath. The plan replaces it here (and on the route) when it is done.
+ */
+function Draft({ tripId, draft, steps }: { tripId: string; draft: TripSetupDraft; steps: SetupStep[] }) {
+  const nights = draft.stops.reduce((n, s) => n + s.nights, 0);
+  const working = steps.find((s) => s.status === "working");
+  return (
+    <div className="space-y-4" data-testid="setup-draft">
+      <section className="rounded-2xl border border-line bg-card p-4 sm:p-5" aria-busy="true">
+        <div className="flex flex-wrap items-center gap-2">
+          <Tag tone="amber">First draft</Tag>
+          {nights ? <Tag>{nights} nights</Tag> : null}
+          <Tag>
+            {draft.stops.length} stop{draft.stops.length === 1 ? "" : "s"}
+          </Tag>
+        </div>
+        <p role="status" className="mt-3 flex items-center gap-2 text-[15px] font-medium" data-testid="setup-refining">
+          <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-line border-t-accent" aria-hidden="true" />
+          Gadaboo is refining this plan…
+        </p>
+        <p className="mt-1 text-sm text-ink-soft">
+          Here&apos;s a first route to look at while I work out the details. I&apos;ll swap in the full plan, with places to stay and ideas, when it&apos;s ready.
+          {working?.detail ? <span className="text-ink-faint"> {working.detail}.</span> : null}
+        </p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Link href={routeHref(tripId, draft.routeId)} className="inline-flex h-10 items-center rounded-lg border border-line bg-card px-3.5 text-sm font-medium hover:border-ink-faint">
+            Open the draft route
+          </Link>
+        </div>
+      </section>
+
+      <Panel title="The route so far">
+        <ol className="space-y-3" data-testid="setup-draft-stops">
+          {draft.stops.map((s, i) => (
+            <li key={s.stopId} className="flex gap-3">
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-board font-mono text-xs text-amber">{i + 1}</span>
+              <div className="min-w-0 flex-1">
+                <p className="flex flex-wrap items-baseline gap-x-2">
+                  <span className="font-semibold">{s.cityName}</span>
+                  <span className="text-sm text-ink-soft">
+                    {s.nights} night{s.nights === 1 ? "" : "s"} · from {shortDate(s.arrive)}
+                  </span>
+                </p>
+                {s.mustDos.length ? <p className="mt-1 text-xs font-medium text-accent-text">For: {s.mustDos.join(", ")}</p> : null}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Panel>
+
+      <Panel title="Still working on">
+        <ol className="divide-y divide-line" aria-label="Progress" data-testid="setup-steps">
+          {steps.map((s) => (
+            <StepRow key={s.key} step={s} />
+          ))}
+        </ol>
+      </Panel>
+    </div>
   );
 }
 
@@ -259,13 +321,15 @@ function Setup({ tripId }: { tripId: string }) {
   const s = status.data;
   const working = run.isPending || state === "running" || (state === "ready" && isOwner);
   const name = trip.data?.trip.name ?? "Trip";
+  // The run's first route, once it is on the trip: shown in place of the bare progress until the plan is done.
+  const draft = s && working && s.state === "running" ? (s.draft ?? null) : null;
   return (
     <>
-      <BoardHeader title={s?.state === "done" ? "Your first plan" : "Setting it up"} doc={["Trip setup", name]} width="max-w-3xl" />
+      <BoardHeader title={s?.state === "done" ? "Your first plan" : draft ? "Your first draft" : "Setting it up"} doc={["Trip setup", name]} width="max-w-3xl" />
       <main className="mx-auto max-w-3xl space-y-4 px-4 py-6 sm:px-6">
         {status.isPending || trip.isPending ? <Spinner /> : null}
         {status.error ? <ErrorNote error={status.error} /> : null}
-        {s && working && s.state !== "done" ? <Working steps={s.steps} /> : null}
+        {s && draft ? <Draft tripId={tripId} draft={draft} steps={s.steps} /> : s && working && s.state !== "done" ? <Working steps={s.steps} /> : null}
         {s?.state === "done" && s.result && !run.isPending ? <Result tripId={tripId} result={s.result} travellers={trip.data?.trip.travellers ?? 1} /> : null}
         {s?.state === "failed" && !run.isPending ? (
           <Panel title="That didn't work">
@@ -275,6 +339,11 @@ function Setup({ tripId }: { tripId: string }) {
                 <Button variant="primary" onClick={() => run.mutate()}>
                   Try again
                 </Button>
+              ) : null}
+              {s.draft ? (
+                <Link href={routeHref(tripId, s.draft.routeId)} className="inline-flex h-10 items-center rounded-lg border border-line px-3.5 text-sm font-medium hover:border-ink-faint">
+                  Open the first draft
+                </Link>
               ) : null}
               <Link href={`/trips/${tripId}`} className="inline-flex h-10 items-center rounded-lg border border-line px-3.5 text-sm font-medium hover:border-ink-faint">
                 Open the trip
