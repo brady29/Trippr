@@ -32,7 +32,7 @@ export function useStartGuest(): { ready: boolean; start(): Promise<void> } {
 }
 
 /** "Plan a trip": starts a guest session on this device, checked by Turnstile when the API asks for it. */
-export function PlanATripButton({ className = "" }: { className?: string }) {
+export function PlanATripButton({ className = "", variant = "primary" }: { className?: string; variant?: "primary" | "secondary" }) {
   const { config, startAsGuest } = useAuth();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -40,7 +40,7 @@ export function PlanATripButton({ className = "" }: { className?: string }) {
   return (
     <div className={`space-y-1.5 ${className}`}>
       <Button
-        variant="primary"
+        variant={variant}
         className="w-full"
         disabled={busy}
         data-testid="plan-a-trip"
