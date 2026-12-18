@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import overload
 
 PIPELINE_ROOT = Path(__file__).resolve().parents[2]
 REPO_ROOT = PIPELINE_ROOT.parent
@@ -39,3 +40,19 @@ def today() -> str:
 
 def utc_now() -> datetime:
     return datetime.now(UTC).replace(microsecond=0)
+
+
+@overload
+def utc_timestamp(value: datetime | str) -> str: ...
+@overload
+def utc_timestamp(value: None) -> None: ...
+def utc_timestamp(value: datetime | str | None) -> str | None:
+    """`value` as the UTC timestamp the pipeline publishes, "2026-11-22T18:13:26Z"; None stays None. A naive
+    datetime is taken as UTC, and a string is read as ISO 8601."""
+    if value is None:
+        return None
+    if isinstance(value, str):
+        value = datetime.fromisoformat(value)
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=UTC)
+    return value.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")

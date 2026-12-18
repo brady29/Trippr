@@ -1,0 +1,28 @@
+[
+  {
+    "city_code": "OSA",
+    "qid": "Q35765",
+    "property": "P948",
+    "cover": {
+      "file": "Osaka banner Dotonbori.jpg",
+      "width": 2048,
+      "height": 293,
+      "author": "Chris 73 & friends",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": null
+    }
+  },
+  {
+    "city_code": "TYO",
+    "qid": "Q1490",
+    "property": "P18",
+    "cover": {
+      "file": "Skyscrapers of Shinjuku 2009 January.jpg",
+      "width": 3872,
+      "height": 2592,
+      "author": "Morio",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  }
+]

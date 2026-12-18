@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import logging
 import time
 from dataclasses import dataclass, field
@@ -13,19 +12,12 @@ import duckdb
 
 from ..cities import City
 from ..duck import run, scalar
+from ..files import sha256_file
 from ..layout import raw_dir, read_json, write_json
 from ..registry import SourceEntry
 from ..settings import utc_now
 
 log = logging.getLogger(__name__)
-
-
-def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with open(path, "rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def bbox_filter(city: City, lon_col: str, lat_col: str) -> str:

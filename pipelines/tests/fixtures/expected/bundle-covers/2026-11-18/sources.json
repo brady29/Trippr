@@ -1,0 +1,180 @@
+[
+  {
+    "id": "overture",
+    "name": "Overture Maps Places",
+    "url": "https://docs.overturemaps.org/guides/places/",
+    "licence": "CDLA-Permissive-2.0 AND Apache-2.0 AND CC0-1.0",
+    "licence_detail": "The Places theme is licensed per data provider and each record carries its provider's licence in sources[].license: CDLA Permissive 2.0 (Meta, Microsoft, PinMeTo, Krick, RenderSEO, DAC, BrightQuery, Birdeye, Uberall, OpenTravel Alliance), Apache 2.0 (Foursquare) and CC0 1.0 (AllThePlaces). Places contains no OpenStreetMap data.",
+    "licence_urls": [
+      "https://cdla.dev/permissive-2-0/",
+      "https://www.apache.org/licenses/LICENSE-2.0",
+      "https://creativecommons.org/publicdomain/zero/1.0/"
+    ],
+    "attribution": "© Overture Maps Foundation, overturemaps.org. Places data from Meta, Microsoft, Foursquare, AllThePlaces and other providers under CDLA Permissive 2.0, Apache 2.0 and CC0 1.0. Includes data Copyright 2024 Foursquare Labs, Inc. All rights reserved (Apache 2.0).",
+    "terms_checked_on": "2026-11-22",
+    "allowed_uses": [
+      "Read, transform and combine with other data (permissive licences; no share-alike)",
+      "Show places and derived fields in the app with the attribution above",
+      "Keep raw and staged copies in our own bucket"
+    ],
+    "enabled": true,
+    "version": "2026-11-18.0",
+    "fetched_at": "2026-11-18T00:00:00Z",
+    "staged_rows": 138,
+    "places": 59
+  },
+  {
+    "id": "foursquare",
+    "name": "Foursquare Open Source Places",
+    "url": "https://docs.foursquare.com/data-products/docs/access-fsq-os-places",
+    "licence": "Apache-2.0",
+    "licence_detail": null,
+    "licence_urls": [
+      "https://www.apache.org/licenses/LICENSE-2.0"
+    ],
+    "attribution": "Foursquare Open Source Places, Copyright 2024 Foursquare Labs, Inc. All rights reserved. Licensed under the Apache License, Version 2.0.",
+    "terms_checked_on": "2026-11-22",
+    "allowed_uses": [
+      "Read, transform and combine with other data (Apache 2.0; keep the copyright and licence notice)",
+      "Show places and derived fields in the app with the attribution above",
+      "Keep raw and staged copies in our own bucket"
+    ],
+    "enabled": true,
+    "version": "fixture",
+    "fetched_at": "2026-11-18T00:00:00Z",
+    "staged_rows": 10,
+    "places": 10
+  },
+  {
+    "id": "osm",
+    "name": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/",
+    "licence": "ODbL-1.0",
+    "licence_detail": "Open Database Licence 1.0. Attribution to OpenStreetMap and its contributors is required, and a database derived from OSM data and made public must be offered under the ODbL (share-alike).",
+    "licence_urls": [
+      "https://opendatacommons.org/licenses/odbl/1-0/",
+      "https://www.openstreetmap.org/copyright"
+    ],
+    "attribution": "© OpenStreetMap contributors, available under the Open Database Licence (https://www.openstreetmap.org/copyright).",
+    "terms_checked_on": "2026-11-22",
+    "allowed_uses": [
+      "Read, transform and combine with other data; OSM-derived fields stay traceable through sources[]",
+      "Show places and derived fields in the app with the attribution above and a link to the copyright page",
+      "Keep raw and staged copies in our own bucket (not published as a dataset; if a database derived from OSM is ever published it must be ODbL)"
+    ],
+    "enabled": true,
+    "version": "overpass-fixture",
+    "fetched_at": "2026-11-18T00:00:00Z",
+    "staged_rows": 17,
+    "places": 6
+  },
+  {
+    "id": "wikidata",
+    "name": "Wikidata",
+    "url": "https://www.wikidata.org/",
+    "licence": "CC0-1.0",
+    "licence_detail": "Wikidata's structured data is released under CC0 1.0 (public domain dedication).",
+    "licence_urls": [
+      "https://creativecommons.org/publicdomain/zero/1.0/",
+      "https://www.wikidata.org/wiki/Wikidata:Licensing"
+    ],
+    "attribution": "Wikidata (wikidata.org), structured data under CC0 1.0. No attribution is required; we give it anyway.",
+    "terms_checked_on": "2026-11-22",
+    "allowed_uses": [
+      "Read, transform and combine with other data (CC0, no conditions)",
+      "Show labels, descriptions, links and sitelink counts in the app",
+      "Keep raw and staged copies in our own bucket"
+    ],
+    "enabled": true,
+    "version": "wdqs-fixture",
+    "fetched_at": "2026-11-18T00:00:00Z",
+    "staged_rows": 36,
+    "places": 21
+  },
+  {
+    "id": "wikivoyage",
+    "name": "Wikivoyage",
+    "url": "https://en.wikivoyage.org/",
+    "licence": "CC-BY-SA-4.0",
+    "licence_detail": "Wikivoyage text is CC BY-SA 4.0 (some older text is also GFDL). Reusers must attribute Wikivoyage and its contributors, link to the licence, and release derived text under the same licence.",
+    "licence_urls": [
+      "https://creativecommons.org/licenses/by-sa/4.0/",
+      "https://en.wikivoyage.org/wiki/Wikivoyage:Copyleft"
+    ],
+    "attribution": "Text from Wikivoyage (en.wikivoyage.org) by its contributors, licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).",
+    "terms_checked_on": "2026-11-22",
+    "allowed_uses": [
+      "Read and parse the dump; use listing facts (names, coordinates, websites, QIDs) like any open fact",
+      "Quote listing text (`content`) only with the attribution above, flagged as CC BY-SA in the data",
+      "Text-derived output (including AI summaries) is a derivative and stays CC BY-SA with attribution"
+    ],
+    "enabled": true,
+    "version": "enwikivoyage-fixture",
+    "fetched_at": "2026-11-18T00:00:00Z",
+    "staged_rows": 18,
+    "places": 17
+  },
+  {
+    "id": "insideairbnb",
+    "name": "Inside Airbnb",
+    "url": "https://insideairbnb.com/get-the-data/",
+    "licence": "CC-BY-4.0",
+    "licence_detail": null,
+    "licence_urls": [
+      "https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "attribution": "Data from Inside Airbnb (insideairbnb.com), CC BY 4.0. Location and snapshot date are shown with every figure.",
+    "terms_checked_on": "2026-11-23",
+    "allowed_uses": [
+      "Aggregate (medians, counts, shares by area, neighbourhood and map cell) and show the aggregates with the attribution above",
+      "Keep the downloaded snapshot in our own private bucket for reproducibility"
+    ],
+    "enabled": true,
+    "version": null,
+    "fetched_at": null,
+    "staged_rows": null,
+    "places": 0
+  },
+  {
+    "id": "osm_lodging",
+    "name": "OpenStreetMap lodging (tourism=hotel|hostel|guest_house|apartment|motel)",
+    "url": "https://wiki.openstreetmap.org/wiki/Key:tourism",
+    "licence": "ODbL-1.0",
+    "licence_detail": null,
+    "licence_urls": [
+      "https://opendatacommons.org/licenses/odbl/1-0/"
+    ],
+    "attribution": "© OpenStreetMap contributors, available under the Open Database Licence (openstreetmap.org/copyright).",
+    "terms_checked_on": "2026-11-23",
+    "allowed_uses": [
+      "Read, transform and combine with other data with attribution; a public database derived from it must be offered under ODbL",
+      "Keep OSM-derived fields traceable per record (sources) and do not publish the curated bundle as a dataset"
+    ],
+    "enabled": true,
+    "version": null,
+    "fetched_at": null,
+    "staged_rows": null,
+    "places": 0
+  },
+  {
+    "id": "boc_fx",
+    "name": "Bank of Canada exchange rates (Valet API)",
+    "url": "https://www.bankofcanada.ca/valet/docs",
+    "licence": "Bank of Canada Terms of Use (free use with attribution)",
+    "licence_detail": null,
+    "licence_urls": [
+      "https://www.bankofcanada.ca/terms/"
+    ],
+    "attribution": "Exchange rates from the Bank of Canada (bankofcanada.ca), daily average rates; converted prices are approximations.",
+    "terms_checked_on": "2026-11-23",
+    "allowed_uses": [
+      "Use, copy and distribute with attribution to the Bank of Canada and a note that changes were made",
+      "Keep requests few (the terms forbid circumventing request limits)"
+    ],
+    "enabled": true,
+    "version": null,
+    "fetched_at": null,
+    "staged_rows": null,
+    "places": 0
+  }
+]

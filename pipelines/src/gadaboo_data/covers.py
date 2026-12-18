@@ -29,7 +29,6 @@ import re
 import urllib.parse
 from collections.abc import Iterable
 from dataclasses import dataclass
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal, Protocol
 
@@ -37,6 +36,8 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from .cities import City
 from .layout import covers_file, curated_file, dated_dirs, read_json, write_json
+from .settings import utc_now, utc_timestamp
+from .wire import CityCode, Count, IsoDay, NonEmpty, Qid, WireModel
 
 log = logging.getLogger(__name__)
 
@@ -76,38 +77,32 @@ LIMIT 5"""
 # --- shapes -------------------------------------------------------------------------------------------
 
 
-class BundleCover(BaseModel):
+class BundleCover(WireModel):
     """A Commons file with the credit it needs (bundleCoverSchema)."""
-
-    model_config = ConfigDict(extra="forbid")
 
     file: str = Field(min_length=1, max_length=255)
     width: int | None = Field(default=None, ge=1)
     height: int | None = Field(default=None, ge=1)
     author: str | None
-    licence: str = Field(min_length=1)
+    licence: NonEmpty
     licence_url: str | None
 
 
-class BundleCityCover(BaseModel):
+class BundleCityCover(WireModel):
     """One entry of city_covers.json (bundleCityCoverSchema)."""
 
-    model_config = ConfigDict(extra="forbid")
-
-    city_code: str = Field(pattern=r"^[A-Z]{3}$")
-    qid: str = Field(pattern=r"^Q[1-9]\d*$")
+    city_code: CityCode
+    qid: Qid
     property: Literal["P18", "P948"]
     cover: BundleCover
 
 
-class BundleCoversSummary(BaseModel):
+class BundleCoversSummary(WireModel):
     """The manifest's `covers` section (bundleCoversSummarySchema)."""
 
-    model_config = ConfigDict(extra="forbid")
-
-    places: int = Field(ge=0)
-    cities: int = Field(ge=0)
-    source_date: str
+    places: Count
+    cities: Count
+    source_date: IsoDay
 
 
 class CoversFile(BaseModel):
@@ -306,10 +301,6 @@ def commons_covers(fetcher: CoverFetcher, files: Iterable[str]) -> dict[str, Bun
 # --- the step -----------------------------------------------------------------------------------------
 
 
-def _utc_now() -> str:
-    return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
-
-
 def find_covers(out: Path, date: str) -> tuple[Path, str] | None:
     """covers.json for the date, else the newest one before it."""
     for d in [date, *reversed([d for d in dated_dirs(out / "covers") if d < date])]:
@@ -390,7 +381,7 @@ def build_covers(
                 break
 
     result = CoversFile(
-        fetched_at=fetched_at or _utc_now(),
+        fetched_at=fetched_at or utc_timestamp(utc_now()),
         places=dict(sorted(place_covers.items(), key=lambda kv: int(kv[0][1:]))),
         cities=sorted(city_covers.values(), key=lambda c: c.city_code),
         checked_cities=sorted(checked),

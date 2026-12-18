@@ -21,12 +21,15 @@ import time
 from collections.abc import Mapping
 from dataclasses import dataclass, replace
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 import numpy as np
+from pydantic import BaseModel, ConfigDict, Field
 
+from ..files import sha256_file
 from ..layout import read_json, write_json
 from ..settings import utc_now
+from ..wire import Count, NonEmpty, Sha256Hex
 from .embedders import Embedder, fingerprint
 from .inputs import PlaceRow, read_places
 from .text import TEXT_VERSION, build_texts
@@ -37,6 +40,30 @@ log = logging.getLogger(__name__)
 DEFAULT_BATCH_SIZE = 64
 VECTORS_FILE = "embeddings.parquet"
 MANIFEST_FILE = "manifest.json"
+
+
+class EmbeddingsManifest(BaseModel):
+    """What the API's load job reads of an embed run's manifest.json (embeddingsManifestSchema in
+    packages/contracts/src/search.ts). The run writes more (timings, cache counts); those are not part of the
+    contract, and the reader keeps unknown fields."""
+
+    model_config = ConfigDict(extra="allow", json_schema_serialization_defaults_required=True)
+
+    stage: Literal["embed"]
+    model: NonEmpty
+    version: str
+    dims: int = Field(ge=1, le=4096)
+    normalized: Literal[True]
+    similarity: Literal["cosine"]
+    text_version: str
+    count: Count
+    created_at: str
+    vectors_file: str
+    vectors_sha256: Sha256Hex
+    matrix_file: NonEmpty
+    matrix_sha256: Sha256Hex
+    ids_file: NonEmpty
+    ids_sha256: Sha256Hex
 
 
 def embeddings_dir(out: Path, date: str) -> Path:
@@ -82,14 +109,6 @@ def _load_cache(path: Path, dims: int) -> dict[str, np.ndarray]:
     if matrix.size == 0 or matrix.shape[1] != dims:
         return {}
     return dict(zip(hashes, matrix, strict=True))
-
-
-def _sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with open(path, "rb") as fh:
-        for block in iter(lambda: fh.read(1 << 20), b""):
-            digest.update(block)
-    return digest.hexdigest()
 
 
 def embed_places(
@@ -156,15 +175,16 @@ def embed_places(
         "cache_hits": hits,
         "input": input_label,
         "vectors_file": VECTORS_FILE,
-        "vectors_sha256": _sha256(vectors_path),
+        "vectors_sha256": sha256_file(vectors_path),
         # The sidecar the API's load job reads (no Parquet library in Node): same rows, same order.
         "matrix_file": MATRIX_FILE,
-        "matrix_sha256": _sha256(directory / MATRIX_FILE),
+        "matrix_sha256": sha256_file(directory / MATRIX_FILE),
         "ids_file": IDS_FILE,
-        "ids_sha256": _sha256(directory / IDS_FILE),
+        "ids_sha256": sha256_file(directory / IDS_FILE),
         "created_at": utc_now().isoformat(),
         "seconds": round(time.monotonic() - started, 2),
     }
+    EmbeddingsManifest.model_validate(manifest)  # the load job would refuse anything else
     write_json(directory / MANIFEST_FILE, manifest)
     log.info(
         "embed: %d places, %d vectors computed, %d from cache (%s, %d dims)",
@@ -212,7 +232,7 @@ def load_run(directory: Path) -> tuple[dict[str, Any], list[str], np.ndarray]:
     """(manifest, ids, matrix) of a finished embed run; checks the file against the manifest."""
     manifest = read_json(directory / MANIFEST_FILE)
     path = directory / manifest["vectors_file"]
-    if _sha256(path) != manifest["vectors_sha256"]:
+    if sha256_file(path) != manifest["vectors_sha256"]:
         raise ValueError(f"{path} does not match its manifest checksum")
     ids, _, matrix = read_vectors(path)
     if matrix.shape != (manifest["count"], manifest["dims"]):
@@ -220,6 +240,6 @@ def load_run(directory: Path) -> tuple[dict[str, Any], list[str], np.ndarray]:
     # Older runs have no sidecar; when there is one it must match its own checksums and the Parquet.
     if "matrix_file" in manifest:
         for name, key in ((manifest["matrix_file"], "matrix_sha256"), (manifest["ids_file"], "ids_sha256")):
-            if _sha256(directory / name) != manifest[key]:
+            if sha256_file(directory / name) != manifest[key]:
                 raise ValueError(f"{directory / name} does not match its manifest checksum")
     return manifest, ids, matrix

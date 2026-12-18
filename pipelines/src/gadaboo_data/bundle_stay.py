@@ -10,34 +10,47 @@
     stay_unit.parquet, hotels.parquet   the same rows for DuckDB (only when the bundle writes Parquet)
 
 Both are optional: a bundle without them loads exactly as before. The manifest's `stay` section carries the
-coverage numbers, snapshot dates and the stay check results the Data page shows. The shapes are mirrored by
-zod schemas in packages/contracts/src/stay.ts.
+coverage numbers, snapshot dates and the stay check results the Data page shows. The shapes are read by the
+zod schemas in packages/contracts/src/stay.ts (held to these models by contract.py).
 """
 
 from __future__ import annotations
 
-import gzip
 import logging
 from collections import Counter
-from collections.abc import Iterable
 from dataclasses import dataclass
-from datetime import UTC, datetime
 from datetime import date as date_type
 from pathlib import Path
 from typing import Any, Literal
 
 import h3
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import Field
 
 from .cities import load_cities
 from .duck import connect, rows, run, sql_str
 from .layout import read_json
 from .quality import CheckResult, licence_missing, unregistered_licences
 from .registry import Registry
-from .settings import CONFIG_DIR, SEED_DIR
+from .settings import CONFIG_DIR, SEED_DIR, utc_timestamp
 from .stay.areas import load_areas
 from .stay.config import StayConfig, load_stay_config
 from .stay.layout import stay_checks_file, stay_summary_file, stay_table
+from .wire import (
+    BundleWriter,
+    CheckStatus,
+    CityCode,
+    Count,
+    IsoDay,
+    Latitude,
+    Longitude,
+    Name,
+    NonEmpty,
+    Rejected,
+    Unit,
+    UtcTimestamp,
+    WireModel,
+    accept,
+)
 
 log = logging.getLogger(__name__)
 
@@ -48,25 +61,21 @@ HOTELS_PARQUET = "hotels.parquet"
 STAY_FILES = (STAY_UNIT_FILE, HOTELS_FILE)
 
 
-class _Strict(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-
-class BundleStayUnit(_Strict):
+class BundleStayUnit(WireModel):
     unit_kind: Literal["city", "area", "neighbourhood", "h3"]
-    unit_id: str
-    city_code: str
+    unit_id: NonEmpty
+    city_code: CityCode
     name: str | None
-    lat: float
-    lon: float
+    lat: Latitude
+    lon: Longitude
     radius_km: float | None
     area_km2: float | None
     centre_km: float | None
     station_km: float | None
-    snapshot_date: str | None
-    n_listings: int
-    n_priced: int
-    n_rated: int
+    snapshot_date: IsoDay | None
+    n_listings: Count
+    n_priced: Count
+    n_rated: Count
     n_reviewed10: int | None
     median_price_cad: float | None
     p25_price_cad: float | None
@@ -103,69 +112,70 @@ class BundleStayUnit(_Strict):
     explanation: str | None
 
 
-class BundleHotelSource(_Strict):
-    source: str
-    source_id: str
-    licence: str
-    fetched_at: str
+class BundleHotelSource(WireModel):
+    source: NonEmpty
+    source_id: NonEmpty
+    licence: NonEmpty
+    fetched_at: UtcTimestamp
 
 
-class BundleHotel(_Strict):
-    id: str
-    city_code: str
-    area_id: str
+class BundleHotel(WireModel):
+    id: str = Field(min_length=1, max_length=80)
+    city_code: CityCode
+    area_id: NonEmpty
     area_dist_km: float | None
-    name: str
+    name: Name
     name_local: str | None
     name_en: str | None
-    kind: str
-    lat: float = Field(ge=-90, le=90)
-    lon: float = Field(ge=-180, le=180)
+    kind: NonEmpty
+    lat: Latitude
+    lon: Longitude
     address: str | None
     website: str | None
     phone: str | None
-    stars: int | None
+    stars: int | None = Field(ge=1, le=5)
     wikidata_qid: str | None
-    confidence: float | None
+    confidence: Unit | None
     n_sources: int = Field(ge=1)
     sources: list[BundleHotelSource] = Field(min_length=1)
 
 
-class BundleStayCity(_Strict):
-    city_code: str
+class BundleStayCity(WireModel):
+    city_code: CityCode
     name: str
-    snapshot_date: str | None
-    n_listings: int
-    n_priced: int
+    snapshot_date: IsoDay | None
+    n_listings: Count
+    n_priced: Count
     median_price_cad: float | None
     median_price_pp_cad: float | None
 
 
-class BundleStayCoverage(_Strict):
-    trippr_cities: int
-    inside_airbnb_cities: int
-    cities_with_places: int
+class BundleStayCoverage(WireModel):
+    # "trippr" is the project's earlier name. The key stays: bundles already loaded carry it.
+    trippr_cities: Count
+    inside_airbnb_cities: Count
+    cities_with_places: Count
 
 
-class BundleStayCheck(_Strict):
+class BundleStayCheck(WireModel):
     name: str
-    status: Literal["pass", "fail", "warn", "info"]
+    status: CheckStatus
     detail: str
 
 
-class BundleStayChecks(_Strict):
+class BundleStayChecks(WireModel):
     passed: bool
     results: list[BundleStayCheck]
 
 
-class BundleStay(_Strict):
+class BundleStay(WireModel):
     """The manifest's `stay` section: what the Data page shows about stay analytics."""
 
-    run_date: str
-    units: dict[str, int]
-    hotels: int
-    hotels_in_areas: int
-    hotels_per_area_cap: int
+    run_date: IsoDay
+    units: dict[str, Count]
+    hotels: Count
+    hotels_in_areas: Count
+    hotels_per_area_cap: int = Field(ge=1)
     cities: list[BundleStayCity]
     coverage: BundleStayCoverage
     weights: dict[str, float]
@@ -185,15 +195,7 @@ def have_stay_tables(out: Path, date: str) -> bool:
     return stay_table(out, date, "stay_unit").is_file() and stay_table(out, date, "hotel").is_file()
 
 
-def _utc(value: datetime | None) -> str:
-    if value is None:
-        return ""
-    if value.tzinfo is None:
-        value = value.replace(tzinfo=UTC)
-    return value.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
-
-
-def _unit_row(r: dict[str, Any]) -> BundleStayUnit:
+def _unit_row(r: dict[str, Any]) -> dict[str, Any]:
     snapshot = r.get("snapshot_date")
     clean = {k: v for k, v in r.items() if k in BundleStayUnit.model_fields}
     clean["snapshot_date"] = snapshot.isoformat() if isinstance(snapshot, date_type) else snapshot
@@ -201,25 +203,37 @@ def _unit_row(r: dict[str, Any]) -> BundleStayUnit:
     # Cell centres come from h3 and differ in the last digits between platforms: publish 6 decimals (about 0.1 m).
     for key in ("lat", "lon"):
         clean[key] = round(clean[key], 6)
-    return BundleStayUnit.model_validate(clean)
+    return clean
 
 
-def load_units(path: Path) -> list[BundleStayUnit]:
+def load_units(path: Path, *, rejected: list[Rejected] | None = None) -> list[BundleStayUnit]:
+    """The stay_unit table as bundle rows. A row that breaks the bundle format is left out and noted in
+    `rejected` (raised when there is no list)."""
     con = connect()
-    out = [
-        _unit_row(r)
-        for r in rows(
-            con,
-            f"SELECT * FROM read_parquet({sql_str(path.as_posix())}) ORDER BY unit_kind, city_code, unit_id",
+    out = []
+    for r in rows(
+        con,
+        f"SELECT * FROM read_parquet({sql_str(path.as_posix())}) ORDER BY unit_kind, city_code, unit_id",
+    ):
+        unit = accept(
+            BundleStayUnit,
+            _unit_row(r),
+            file=STAY_UNIT_FILE,
+            row=f"{r['unit_kind']}:{r['unit_id']}",
+            rejected=rejected,
         )
-    ]
+        if unit is not None:
+            out.append(unit)
     con.close()
     return out
 
 
-def load_hotels(out: Path, date: str, per_area: int) -> tuple[list[BundleHotel], int]:
+def load_hotels(
+    out: Path, date: str, per_area: int, *, rejected: list[Rejected] | None = None
+) -> tuple[list[BundleHotel], int]:
     """Hotels inside an Area's radius, at most `per_area` per Area (more sources, a website, stars and a
-    closer centre first). Returns the hotels and how many there were before the cap."""
+    closer centre first). Returns the hotels and how many there were before the cap. A hotel that breaks the
+    bundle format is left out and noted in `rejected` (raised when there is no list)."""
     con = connect()
     hotel_path, source_path = stay_table(out, date, "hotel"), stay_table(out, date, "hotel_source")
     records = {
@@ -252,59 +266,50 @@ def load_hotels(out: Path, date: str, per_area: int) -> tuple[list[BundleHotel],
             rec = records.get((source, source_id))
             if rec is not None:
                 sources.append(
-                    BundleHotelSource(
-                        source=source,
-                        source_id=source_id,
-                        licence=rec["licence"] or "",
-                        fetched_at=_utc(rec["fetched_at"]),
-                    )
+                    {
+                        "source": source,
+                        "source_id": source_id,
+                        "licence": rec["licence"],
+                        "fetched_at": utc_timestamp(rec["fetched_at"]),
+                    }
                 )
-        hotels.append(
-            BundleHotel(
-                id=r["hotel_id"],
-                city_code=r["city_code"],
-                area_id=r["area_id"],
-                area_dist_km=r["area_dist_km"],
-                name=r["name"],
-                name_local=r["name_local"],
-                name_en=r["name_en"],
-                kind=r["kind"],
-                lat=round(r["lat"], 7),
-                lon=round(r["lon"], 7),
-                address=r["address"],
-                website=r["website"],
-                phone=r["phone"],
-                stars=r["stars"],
-                wikidata_qid=r["wikidata_qid"],
-                confidence=None if r["confidence"] is None else round(r["confidence"], 3),
-                n_sources=r["n_sources"],
-                sources=sources,
-            )
+        hotel = accept(
+            BundleHotel,
+            {
+                "id": r["hotel_id"],
+                "city_code": r["city_code"],
+                "area_id": r["area_id"],
+                "area_dist_km": r["area_dist_km"],
+                "name": r["name"],
+                "name_local": r["name_local"],
+                "name_en": r["name_en"],
+                "kind": r["kind"],
+                "lat": round(r["lat"], 7),
+                "lon": round(r["lon"], 7),
+                "address": r["address"],
+                "website": r["website"],
+                "phone": r["phone"],
+                "stars": r["stars"],
+                "wikidata_qid": r["wikidata_qid"],
+                "confidence": None if r["confidence"] is None else round(r["confidence"], 3),
+                "n_sources": r["n_sources"],
+                "sources": sources,
+            },
+            file=HOTELS_FILE,
+            row=str(r["hotel_id"]),
+            rejected=rejected,
         )
+        if hotel is not None:
+            hotels.append(hotel)
     con.close()
     return hotels, total
 
 
-def write_jsonl_gz(path: Path, items: Iterable[BaseModel]) -> int:
-    """Gzipped JSON Lines; mtime 0 so the same rows always give the same bytes."""
-    n = 0
-    with open(path, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0, filename="") as gz:
-        for item in items:
-            gz.write((item.model_dump_json() + "\n").encode("utf-8"))
-            n += 1
-    return n
-
-
-def read_jsonl_gz(path: Path, model: type[BaseModel]) -> list[Any]:
-    with gzip.open(path, "rt", encoding="utf-8") as fh:
-        return [model.model_validate_json(line) for line in fh if line.strip()]
-
-
-def write_parquet_copies(out: Path, date: str, target: Path, hotels: list[BundleHotel]) -> list[str]:
+def write_parquet_copies(
+    out: Path, date: str, writer: BundleWriter, units: list[BundleStayUnit], hotels: list[BundleHotel]
+) -> None:
     """stay_unit.parquet (a copy of the curated table) and hotels.parquet (the bundled hotels)."""
-    import shutil
-
-    shutil.copyfile(stay_table(out, date, "stay_unit"), target / STAY_UNIT_PARQUET)
+    writer.copy(STAY_UNIT_PARQUET, stay_table(out, date, "stay_unit"), len(units))
     con = connect()
     run(
         con,
@@ -332,11 +337,19 @@ def write_parquet_copies(out: Path, date: str, target: Path, hotels: list[Bundle
     )
     run(
         con,
-        f"COPY (SELECT * FROM hotels ORDER BY city_code, area_id, id) TO {sql_str((target / HOTELS_PARQUET).as_posix())} "
-        "(FORMAT parquet, COMPRESSION zstd)",
+        f"COPY (SELECT * FROM hotels ORDER BY city_code, area_id, id) TO "
+        f"{sql_str(writer.path(HOTELS_PARQUET).as_posix())} (FORMAT parquet, COMPRESSION zstd)",
     )
     con.close()
-    return [STAY_UNIT_PARQUET, HOTELS_PARQUET]
+    writer.record(HOTELS_PARQUET, len(hotels))
+
+
+def write_stay(out: Path, date: str, writer: BundleWriter, data: StayData, *, parquet: bool) -> None:
+    """The stay tables of the bundle, each listed as it is written."""
+    writer.jsonl(STAY_UNIT_FILE, data.units)
+    writer.jsonl(HOTELS_FILE, data.hotels)
+    if parquet:
+        write_parquet_copies(out, date, writer, data.units, data.hotels)
 
 
 # --- checks -------------------------------------------------------------------------------------------
@@ -449,13 +462,14 @@ def build_stay(
     registry: Registry,
     config_dir: Path = CONFIG_DIR,
     seed_dir: Path = SEED_DIR,
+    rejected: list[Rejected] | None = None,
 ) -> StayData | None:
     """Everything the bundle takes from the stay stages for `date`, or None when they have not run."""
     if not have_stay_tables(out, date):
         return None
     cfg = load_stay_config(config_dir)
-    units = load_units(stay_table(out, date, "stay_unit"))
-    hotels, in_areas = load_hotels(out, date, cfg.hotels.bundle_per_area)
+    units = load_units(stay_table(out, date, "stay_unit"), rejected=rejected)
+    hotels, in_areas = load_hotels(out, date, cfg.hotels.bundle_per_area, rejected=rejected)
     results = check_stay_bundle(units, hotels, registry=registry, cfg=cfg, seed_dir=seed_dir)
 
     checks_path = stay_checks_file(out, date)
