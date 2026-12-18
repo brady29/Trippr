@@ -1,14 +1,15 @@
 """Stage: map each source's raw rows onto the common staged_place schema.
 
-Steps per source: read the raw city files, keep one row per source id, drop closed places, assign the
-nearest Gadaboo city within its radius (preferring a city in the record's own country), normalise names,
-map categories through the source's CSV, and write staging/<date>/<source>.parquet plus a stats file.
+Per source: project the raw city files onto the common `pre` shape (the projections below), run the
+staging chain (staging.py: one row per source id, drop closed places, assign the nearest Gadaboo city
+within its radius, normalise names, map categories through the source's CSV), and write
+staging/<date>/<source>.parquet plus a stats file.
 """
 
 from __future__ import annotations
 
 import logging
-from collections.abc import Callable, Iterable
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -16,7 +17,7 @@ from typing import Any
 import duckdb
 
 from .cities import City, Country, load_cities, load_countries
-from .duck import connect, rows, run, scalar, sql_str
+from .duck import connect, run, scalar, sql_str
 from .layout import (
     raw_dir,
     raw_root,
@@ -26,24 +27,17 @@ from .layout import (
     wikidata_qids_file,
     write_json,
 )
-from .raw_manifest import read_raw_manifest
+from .raw_manifest import RawManifest, read_raw_manifest
 from .registry import Registry, SourceEntry
-from .schema import SIGNALS_TYPE, STAGED_COLUMNS
+from .schema import SIGNAL_FIELDS, SIGNALS_TYPE, STAGED_COLUMNS
 from .settings import CONFIG_DIR
+from .source_facts import PLACE_SOURCES
+from .staging import NAME_LANG_TYPE, chain_counts, load_cities_table, run_chain, shared_columns
 from .taxonomy import Category, CategoryMap, load_category_map, load_taxonomy, osm_relevant_tags
 
 log = logging.getLogger(__name__)
 
-SIGNAL_DEFAULTS: dict[str, str] = {
-    "confidence": "NULL::DOUBLE",
-    "providers": "NULL::VARCHAR[]",
-    "brand_wikidata": "NULL::VARCHAR",
-    "wikidata_sitelinks": "NULL::INTEGER",
-    "wikivoyage_listed": "NULL::BOOLEAN",
-    "description": "NULL::VARCHAR",
-    "description_licence": "NULL::VARCHAR",
-    "wikipedia_url": "NULL::VARCHAR",
-}
+SIGNAL_DEFAULTS: dict[str, str] = {name: f"NULL::{typ}" for name, typ in SIGNAL_FIELDS.items()}
 
 
 def signals_sql(**exprs: str) -> str:
@@ -114,8 +108,6 @@ FOURSQUARE_PRE = f"""
           filename AS raw_file
         FROM raw
 """
-
-NAME_LANG_TYPE = 'STRUCT("language" VARCHAR, value VARCHAR)[]'
 
 
 def osm_pre(cmap: CategoryMap) -> str:
@@ -228,6 +220,7 @@ PRE_SQL: dict[str, str | Callable[[CategoryMap], str]] = {
     "wikidata": wikidata_pre,
     "wikivoyage": wikivoyage_pre,
 }
+assert tuple(PRE_SQL) == PLACE_SOURCES, "every place source needs a projection"
 
 
 def pre_sql(source: str, cmap: CategoryMap) -> str:
@@ -252,117 +245,28 @@ class StageContext:
         )
 
 
-def load_cities_table(
-    con: duckdb.DuckDBPyConnection, cities: Iterable[City], countries: dict[str, Country]
-) -> None:
-    run(
-        con,
-        """CREATE OR REPLACE TABLE cities (code VARCHAR, country VARCHAR, lat DOUBLE, lon DOUBLE,
-           radius_km DOUBLE, min_lon DOUBLE, min_lat DOUBLE, max_lon DOUBLE, max_lat DOUBLE, languages VARCHAR[])""",
-    )
-    con.executemany(
-        "INSERT INTO cities VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-        [
-            [
-                c.code,
-                c.country,
-                c.lat,
-                c.lon,
-                c.radius_km,
-                *c.bbox,
-                list(countries[c.country].languages) if c.country in countries else [],
-            ]
-            for c in cities
-        ],
-    )
-
-
-def assign_cities_sql(source_table: str) -> str:
-    """Nearest Gadaboo city within its radius, preferring cities in the record's own country.
-
-    Adds city_code (NULL when no city is in range) and country_ok (false when the record names a
-    different country than every city in range, e.g. a Zhuhai shop inside Macau's circle).
-    """
-    return f"""
-        WITH cand AS (
-          SELECT p.source_id, c.code, c.country AS city_country,
-                 hav_km(p.lat, p.lon, c.lat, c.lon) AS dist_km, c.radius_km,
-                 (p.country IS NOT NULL AND p.country = c.country) AS same_country
-          FROM {source_table} p
-          JOIN cities c ON p.lat BETWEEN c.min_lat AND c.max_lat AND p.lon BETWEEN c.min_lon AND c.max_lon
-        ),
-        best AS (
-          SELECT source_id, code, city_country, dist_km FROM cand
-          WHERE dist_km <= radius_km
-          QUALIFY row_number() OVER (PARTITION BY source_id ORDER BY same_country DESC, dist_km, code) = 1
-        )
-        SELECT p.*, b.code AS city_code, b.dist_km AS city_dist_km,
-               (b.code IS NOT NULL AND (p.country IS NULL OR p.country = b.city_country)) AS country_ok
-        FROM {source_table} p LEFT JOIN best b USING (source_id)
-    """
-
-
-def _category_table(con: duckdb.DuckDBPyConnection, cmap: CategoryMap) -> None:
-    keys = rows(con, "SELECT DISTINCT cat_key, category_primary, category_hierarchy FROM located")
-    run(con, "CREATE OR REPLACE TABLE catmap (cat_key VARCHAR, category VARCHAR, status VARCHAR)")
-    resolved = []
-    for k in keys:
-        category, status = cmap.resolve(k["category_primary"], k["category_hierarchy"])
-        resolved.append([k["cat_key"], category, status])
-    if resolved:
-        con.executemany("INSERT INTO catmap VALUES (?, ?, ?)", resolved)
-
-
 def stage_source(out: Path, date: str, source: str, entry: SourceEntry, ctx: StageContext) -> dict[str, Any]:
     directory = raw_dir(out, source, date)
     meta = read_raw_manifest(out, source, date)
-    extracted = sorted({f.city for f in meta.files.values()})
+    extracted = meta.cities()
     raw_glob = (directory / "*.parquet").as_posix()
     cmap = load_category_map(source, ctx.taxonomy, ctx.config_dir)
 
     con = connect()
     load_cities_table(con, ctx.cities, ctx.countries)
-    run(con, "CREATE TABLE raw_files (file VARCHAR, fetched_at TIMESTAMPTZ)")
-    con.executemany(
-        "INSERT INTO raw_files VALUES (?, ?)", [[name, f.fetched_at] for name, f in meta.files.items()]
-    )
     run(
         con,
         f"CREATE VIEW raw AS SELECT * FROM read_parquet({sql_str(raw_glob)}, filename = true, union_by_name = true)",
     )
     run(con, f"CREATE TABLE pre AS {pre_sql(source, cmap)}")
-    run(
+    # A place needs a Gadaboo category to be shown: a category with no rule is dropped and reported.
+    run_chain(
         con,
-        """CREATE TABLE uniq AS SELECT * FROM pre
-                QUALIFY row_number() OVER (PARTITION BY source_id ORDER BY raw_file) = 1""",
-    )
-    run(con, "CREATE TABLE open_places AS SELECT * FROM uniq WHERE NOT closed")
-    run(con, f"CREATE TABLE assigned AS {assign_cities_sql('open_places')}")
-    extracted_sql = ", ".join(sql_str(c) for c in extracted)
-    run(
-        con,
-        f"""CREATE TABLE located AS
-            SELECT a.*, normalize_name(a.name_raw) AS name,
-                   coalesce(a.category_primary, '') || '|' || coalesce(array_to_string(a.category_hierarchy, ' > '), '')
-                     AS cat_key
-            FROM assigned a
-            WHERE a.country_ok AND a.city_code IN ({extracted_sql})""",
-    )
-    _category_table(con, cmap)
-    run(
-        con,
-        "CREATE TABLE categorised AS SELECT l.*, m.category, m.status FROM located l JOIN catmap m USING (cat_key)",
-    )
-
-    columns = ",\n".join(f"{expr} AS {col}" for col, expr in _final_exprs(source, date, entry).items())
-    run(
-        con,
-        f"""CREATE TABLE staged AS
-            SELECT {columns}
-            FROM categorised p
-            JOIN cities c ON c.code = p.city_code
-            JOIN raw_files f ON f.file = parse_filename(p.raw_file)
-            WHERE p.status = 'mapped' AND p.name IS NOT NULL""",
+        manifest=meta,
+        classifier=cmap.resolve,
+        columns=_final_exprs(source, date, entry, meta),
+        types=STAGED_COLUMNS,
+        unmapped="drop",
     )
     target = staged_file(out, date, source)
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -396,58 +300,25 @@ def stage_source(out: Path, date: str, source: str, entry: SourceEntry, ctx: Sta
     return stats
 
 
-def _final_exprs(source: str, date: str, entry: SourceEntry) -> dict[str, str]:
-    english = (
-        "list_filter(p.names_by_lang, lambda x: x.\"language\" = 'en' OR starts_with(x.\"language\", 'en-'))"
-    )
-    local = (
-        "list_filter(p.names_by_lang, "
-        'lambda x: list_contains(c.languages, x."language") OR x."language" = \'local\')'
-    )
-    exprs = {
-        "source": sql_str(source),
-        "source_id": "p.source_id",
-        "name": "p.name",
-        "name_local": f"coalesce(normalize_name({local}[1].value), CASE WHEN NOT is_latin(p.name) THEN p.name END)",
-        "name_en": f"coalesce(normalize_name({english}[1].value), CASE WHEN is_latin(p.name) THEN p.name END)",
-        "category_source": "p.category_primary",
-        "category": "p.category",
-        "lat": "round(p.lat, 7)",
-        "lon": "round(p.lon, 7)",
-        "city_code": "p.city_code",
-        "address": "normalize_name(p.address)",
-        "website": "nullif(trim(p.website), '')",
-        "phone": "nullif(trim(p.phone), '')",
-        "opening_hours": "p.opening_hours",
-        "wikidata_qid": "p.wikidata_qid",
-        "signals": "p.signals",
-        "licence": f"coalesce(p.licence, {sql_str(entry.licence)})",
-        "fetched_at": "f.fetched_at",
-        "raw_ref": f"{sql_str(f'raw/{source}/{date}/')} || parse_filename(p.raw_file)",
-    }
-    assert list(exprs) == list(STAGED_COLUMNS)
-    return {col: f"CAST({expr} AS {STAGED_COLUMNS[col]})" for col, expr in exprs.items()}
+def _final_exprs(source: str, date: str, entry: SourceEntry, meta: RawManifest) -> dict[str, str]:
+    """The staged_place columns: the chain's shared ones plus what only places carry."""
+    shared = shared_columns(source, date, entry, meta)
+    own = {"opening_hours": "p.opening_hours", "wikidata_qid": "p.wikidata_qid", "signals": "p.signals"}
+    return {col: own[col] if col in own else shared[col] for col in STAGED_COLUMNS}
 
 
 def _stats(
-    con: duckdb.DuckDBPyConnection, source: str, date: str, meta: dict[str, Any], extracted: list[str]
+    con: duckdb.DuckDBPyConnection, source: str, date: str, meta: RawManifest, extracted: list[str]
 ) -> dict[str, Any]:
-    raw_rows = scalar(con, "SELECT count(*) FROM pre")
-    unique_rows = scalar(con, "SELECT count(*) FROM uniq")
-    closed = scalar(con, "SELECT count(*) FROM uniq WHERE closed")
-    no_city = scalar(con, "SELECT count(*) FROM assigned WHERE city_code IS NULL")
-    country_mismatch = scalar(
-        con, "SELECT count(*) FROM assigned WHERE city_code IS NOT NULL AND NOT country_ok"
-    )
+    counts = chain_counts(con)
+    located = counts["located"]
     other_city = scalar(
         con,
         "SELECT count(*) FROM assigned WHERE country_ok AND city_code NOT IN (SELECT unnest(?))",
         [extracted],
     )
-    located = scalar(con, "SELECT count(*) FROM located")
     no_name = scalar(con, "SELECT count(*) FROM categorised WHERE name IS NULL")
     by_status = dict(run(con, "SELECT status, count(*) FROM categorised GROUP BY status"))
-    staged = scalar(con, "SELECT count(*) FROM staged")
     file_rows = {name: f.rows for name, f in meta.files.items() if f.rows is not None}
     per_city = {
         code: {"raw_rows": file_rows.get(f"{code}.parquet", 0), "staged_rows": 0} for code in extracted
@@ -471,19 +342,19 @@ def _stats(
         "licence": meta.licence,
         "fetched_at": meta.fetched_at,
         "cities": extracted,
-        "raw_rows": raw_rows,
-        "unique_rows": unique_rows,
-        "duplicate_rows": raw_rows - unique_rows,
-        "closed": closed,
-        "no_city": no_city,
-        "country_mismatch": country_mismatch,
+        "raw_rows": counts["raw_rows"],
+        "unique_rows": counts["unique_rows"],
+        "duplicate_rows": counts["duplicate_rows"],
+        "closed": counts["closed"],
+        "no_city": counts["no_city"],
+        "country_mismatch": counts["country_mismatch"],
         "other_city": other_city,
         "located": located,
         "excluded": by_status.get("excluded", 0),
         "unmapped": by_status.get("unmapped", 0),
         "uncategorised": by_status.get("uncategorised", 0),
         "no_name": no_name,
-        "staged_rows": staged,
+        "staged_rows": counts["staged_rows"],
         "excluded_share": round(by_status.get("excluded", 0) / categorised, 4),
         "unmapped_share": round(by_status.get("unmapped", 0) / categorised, 4),
         "uncategorised_share": round(by_status.get("uncategorised", 0) / categorised, 4),

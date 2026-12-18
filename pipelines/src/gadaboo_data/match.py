@@ -12,9 +12,10 @@ Per city:
    linearly to 0 at 500 m. A pair needs name similarity >= 0.5 (or a matching phone) to count.
 4. Pruning: a scored pair is kept when each record is the other's best match in its source, or its score
    is very high (>= 0.92).
-5. Clustering: union-find over the accepted pairs, strongest first; a merge that would make the cluster
-   wider than 500 m is refused (the spread guard).
-6. Survivorship: one golden record per cluster with field-level source precedence and `sources[]`.
+5. Clustering (cluster.py): union-find over the accepted pairs, strongest first; a merge that would make
+   the cluster wider than 500 m is refused (the spread guard).
+6. Survivorship (survivorship.py): one golden record per cluster with field-level source precedence and
+   `sources[]`.
 
 Writes matched/<date>/links.parquet (source record -> cluster id, score, rule), golden.parquet and
 match.stats.json.
@@ -31,7 +32,7 @@ from typing import Any
 
 import duckdb
 
-from .cities import haversine_km
+from .cluster import cluster_pairs
 from .duck import connect, run, scalar, sql_str
 from .layout import (
     duckdb_temp_dir,
@@ -46,26 +47,15 @@ from .layout import (
 from .registry import Registry
 from .settings import CONFIG_DIR
 from .similarity import address_key, name_key, name_tokens, phone_key, website_key
+from .source_facts import FIELD_PRECEDENCE
+from .survivorship import licences_sql, survivor_sql
 
 log = logging.getLogger(__name__)
 
 CELL_DEGREES = 360 / 2**18  # a geohash-7 cell is 18 bits of longitude and 17 of latitude: 0.001373 degrees
 
-# Field-level source precedence for golden records (lower is better, first available wins).
-PRECEDENCE: dict[str, list[str]] = {
-    "name": ["wikidata", "wikivoyage", "osm", "overture", "foursquare"],
-    "name_en": ["wikidata", "wikivoyage", "osm", "overture", "foursquare"],
-    "name_local": ["wikidata", "osm", "overture", "foursquare", "wikivoyage"],
-    "coords": ["osm", "overture", "foursquare", "wikidata", "wikivoyage"],
-    "website": ["overture", "wikidata", "osm", "foursquare", "wikivoyage"],
-    "phone": ["overture", "osm", "foursquare", "wikivoyage", "wikidata"],
-    "address": ["overture", "osm", "foursquare", "wikivoyage", "wikidata"],
-    "opening_hours": ["osm", "wikivoyage", "overture", "foursquare", "wikidata"],
-    "category": ["osm", "wikidata", "overture", "foursquare", "wikivoyage"],
-    "description": ["wikivoyage", "wikidata", "osm", "overture", "foursquare"],
-    "wikidata_qid": ["osm", "wikivoyage", "wikidata", "overture", "foursquare"],
-    "wikipedia_url": ["wikidata", "wikivoyage", "osm", "overture", "foursquare"],
-}
+# Field-level source precedence for golden records (source_facts.py; first available wins).
+PRECEDENCE = FIELD_PRECEDENCE
 GENERIC_CATEGORIES = ("landmark", "tour")
 
 
@@ -322,52 +312,6 @@ def accepted_edges(
 # ---------------------------------------------------------------------------------------------
 
 
-def _dist_m(p: tuple[float, float], q: tuple[float, float]) -> float:
-    return 1000 * haversine_km(p[0], p[1], q[0], q[1])
-
-
-class SpreadGuardedClusters:
-    """Union-find that refuses a merge when the merged cluster would be wider than max_spread_m."""
-
-    def __init__(self, coords: dict[str, tuple[float, float]], max_spread_m: float) -> None:
-        self.coords = coords
-        self.max_spread_m = max_spread_m
-        self.parent: dict[str, str] = {}
-        self.members: dict[str, list[str]] = {}
-        self.refused = 0
-
-    def find(self, x: str) -> str:
-        self.parent.setdefault(x, x)
-        self.members.setdefault(x, [x])
-        root = x
-        while self.parent[root] != root:
-            root = self.parent[root]
-        while self.parent[x] != root:
-            self.parent[x], x = root, self.parent[x]
-        return root
-
-    def _wide(self, a: list[str], b: list[str]) -> bool:
-        if len(a) * len(b) > 4000:  # very large clusters: compare each member with the other's centre only
-            pts = [self.coords[m] for m in a + b]
-            lat0 = sum(p[0] for p in pts) / len(pts)
-            lon0 = sum(p[1] for p in pts) / len(pts)
-            return any(_dist_m((lat0, lon0), p) > self.max_spread_m / 2 for p in pts)
-        return any(_dist_m(self.coords[x], self.coords[y]) > self.max_spread_m for x in a for y in b)
-
-    def union(self, a: str, b: str) -> bool:
-        ra, rb = self.find(a), self.find(b)
-        if ra == rb:
-            return True
-        if self._wide(self.members[ra], self.members[rb]):
-            self.refused += 1
-            return False
-        if len(self.members[ra]) < len(self.members[rb]):
-            ra, rb = rb, ra
-        self.parent[rb] = ra
-        self.members[ra].extend(self.members.pop(rb))
-        return True
-
-
 def cluster_id(city: str, rid: str) -> str:
     return f"{city}-{hashlib.md5(rid.encode()).hexdigest()[:10]}"
 
@@ -379,25 +323,23 @@ def cluster_edges(
     cfg: MatchConfig,
 ) -> tuple[dict[str, tuple[str, float, str]], dict[str, int]]:
     """record -> (cluster id, best edge score, rule) for every record that joined a cluster, and counters."""
-    guard = SpreadGuardedClusters(coords, cfg.max_spread_m)
     strong_first = sorted(edges, key=lambda e: (not e[3].startswith("strong"), -e[2], e[0], e[1]))
+    clusters = cluster_pairs([(a, b) for a, b, *_ in strong_first], coords, cfg.max_spread_m)
     best: dict[str, tuple[float, str]] = {}
-    merged = 0
-    for a, b, score, rule, _ in strong_first:
-        if guard.union(a, b):
-            merged += 1
-            for r in (a, b):
-                if r not in best or (score, rule.startswith("strong")) > (
-                    best[r][0],
-                    best[r][1].startswith("strong"),
-                ):
-                    best[r] = (score, rule)
-    result: dict[str, tuple[str, float, str]] = {}
-    for r in best:
-        members = guard.members[guard.find(r)]
-        cid = cluster_id(city, min(members))
-        result[r] = (cid, best[r][0], best[r][1])
-    return result, {"edges": len(edges), "merged": merged, "refused_by_spread": guard.refused}
+    for (a, b, score, rule, _), held in zip(strong_first, clusters.held, strict=True):
+        if not held:
+            continue
+        for r in (a, b):
+            if r not in best or (score, rule.startswith("strong")) > (
+                best[r][0],
+                best[r][1].startswith("strong"),
+            ):
+                best[r] = (score, rule)
+    result = {
+        r: (cluster_id(city, clusters.representative[r]), score, rule) for r, (score, rule) in best.items()
+    }
+    counters = {"edges": len(edges), "merged": sum(clusters.held), "refused_by_spread": clusters.refused}
+    return result, counters
 
 
 # ---------------------------------------------------------------------------------------------
@@ -447,12 +389,6 @@ def match_city(con: duckdb.DuckDBPyConnection, city: str, cfg: MatchConfig) -> d
     return stats
 
 
-def _prec_case(field: str) -> str:
-    order = PRECEDENCE[field]
-    whens = " ".join(f"WHEN source = '{s}' THEN {i}" for i, s in enumerate(order))
-    return f"CASE {whens} ELSE {len(order)} END"
-
-
 def _has_golden(con: duckdb.DuckDBPyConnection) -> bool:
     return bool(scalar(con, "SELECT count(*) FROM duckdb_tables() WHERE table_name = 'golden'"))
 
@@ -478,14 +414,15 @@ def build_golden(con: duckdb.DuckDBPyConnection, out: Path, date: str, city: str
             "NULL::VARCHAR wikipedia_url WHERE false",
         )
 
-    def pick(column: str, field: str, extra_order: str = "") -> str:
-        return f"arg_min({column}, {_prec_case(field)}{extra_order}) FILTER (WHERE {column} IS NOT NULL)"
+    def pick(column: str, field: str, penalty: str | None = None) -> str:
+        return survivor_sql(column, PRECEDENCE[field], penalty=penalty)
 
-    def pick_source(column: str, field: str, extra_order: str = "") -> str:
-        return f"arg_min(source, {_prec_case(field)}{extra_order}) FILTER (WHERE {column} IS NOT NULL)"
+    def pick_source(column: str, field: str, penalty: str | None = None) -> str:
+        return survivor_sql(column, PRECEDENCE[field], take="source", penalty=penalty)
 
+    # A generic category (landmark, tour) loses to any specific one, whatever its source.
     generic = ", ".join(sql_str(c) for c in GENERIC_CATEGORIES)
-    category_order = f" + 10 * CASE WHEN category IN ({generic}) THEN 1 ELSE 0 END"
+    category_order = f"10 * CASE WHEN category IN ({generic}) THEN 1 ELSE 0 END"
     run(
         con,
         f"""CREATE OR REPLACE TABLE golden_base AS
@@ -513,7 +450,7 @@ def build_golden(con: duckdb.DuckDBPyConnection, out: Path, date: str, city: str
               count(*) AS n_records,
               max(link_score) AS best_link_score,
               list_sort(list_distinct(list(source))) AS source_names,
-              list_sort(list_distinct(flatten(list(string_split(licence, ' AND '))))) AS licences,
+              {licences_sql()} AS licences,
               list_sort(list_distinct(list_filter(list(name), lambda x: x IS NOT NULL)
                         || list_filter(list(name_en), lambda x: x IS NOT NULL)
                         || list_filter(list(name_local), lambda x: x IS NOT NULL))) AS names_all,

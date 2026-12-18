@@ -24,6 +24,7 @@ from .match import MatchConfig, match
 from .registry import Registry, SourceDisabledError, SourceNotRegisteredError, load_registry
 from .report import write_report
 from .settings import PIPELINE_ROOT, SEED_DIR, data_bucket, out_dir, today
+from .source_facts import PLACE_SOURCES
 from .stage import stage
 from .stay.runner import add_commands as stay_commands
 from .storage import upload
@@ -229,7 +230,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = add("extract", cmd_extract, "read each city's bounding box from a source into raw/")
     p.add_argument(
         "--source",
-        help="overture, foursquare, osm, wikidata, wikivoyage or a comma list (default: enabled sources)",
+        help=f"{', '.join(PLACE_SOURCES)} or a comma list (default: enabled sources)",
     )
     p.add_argument(
         "--cities",

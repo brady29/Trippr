@@ -164,6 +164,12 @@ def licence_parts(expression: str | None) -> set[str]:
     return {part.strip() for part in (expression or "").split(LICENCE_SEPARATOR) if part.strip()}
 
 
+def licence_parts_sql(expression: str) -> str:
+    """licence_parts as a SQL list expression over the column or expression `expression`."""
+    parts = f"list_transform(string_split({expression}, '{LICENCE_SEPARATOR}'), lambda part: trim(part))"
+    return f"list_filter({parts}, lambda part: part <> '')"
+
+
 def licence_missing(expression: str | None) -> bool:
     return not (expression or "").strip()
 

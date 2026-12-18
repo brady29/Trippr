@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from ..source_facts import source_label  # noqa: F401  (re-exported: run.py and the tests import it from here)
 from .inputs import EnrichInput, cities_by_code, taxonomy
 from .schema import GOOD_FOR, MAX_SUMMARY_CHARS, response_schema
 
@@ -58,18 +59,6 @@ When unsure, leave the field empty (null, [] or "") rather than guess.
 Categories
 {_category_lines()}
 """
-
-_SOURCE_LABELS = {
-    "osm": "OpenStreetMap",
-    "wikidata": "Wikidata",
-    "wikivoyage": "Wikivoyage",
-    "overture": "Overture Maps",
-    "foursquare": "Foursquare",
-}
-
-
-def source_label(source: str) -> str:
-    return _SOURCE_LABELS.get(source, source)
 
 
 def _data(text: str) -> str:

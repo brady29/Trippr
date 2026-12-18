@@ -12,6 +12,7 @@ from __future__ import annotations
 import duckdb
 
 from .duck import rows, run, sql_str
+from .source_facts import SOURCE_PRIORITY
 
 GOLDEN_SIGNALS_TYPE = (
     "STRUCT(confidence DOUBLE, wikidata_sitelinks INTEGER, wikivoyage_listed BOOLEAN, brand_wikidata VARCHAR)"
@@ -63,11 +64,6 @@ MATCHED_REQUIRED = (
     "confidence",
     "sources",
 )
-
-# Which source wins when two records disagree, and which one a place's stable id is built from
-# (best first). Matches the spec's survivorship: names from Wikidata/Wikivoyage, coordinates and
-# websites from OSM/Overture.
-SOURCE_PRIORITY = ("wikidata", "wikivoyage", "osm", "overture", "foursquare")
 
 
 def source_priority_sql(column: str = "source") -> str:

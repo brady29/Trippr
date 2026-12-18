@@ -15,7 +15,6 @@ from gadaboo_data.duck import rows
 from gadaboo_data.layout import golden_file, links_file, staged_file
 from gadaboo_data.match import (
     MatchConfig,
-    SpreadGuardedClusters,
     accepted_edges,
     candidate_pairs,
     cluster_edges,
@@ -385,18 +384,6 @@ def test_a_shared_website_needs_some_name_similarity(tmp_path):
     assert frozenset(("foursquare:spa", "overture:restaurant")) not in found
 
 
-def test_the_spread_guard_refuses_a_merge_that_would_make_a_wide_cluster():
-    coords = {
-        "a": (35.0, 139.0),
-        "b": (35.0, 139.0 + 300 * LON_PER_METRE),
-        "c": (35.0, 139.0 + 600 * LON_PER_METRE),
-    }
-    guard = SpreadGuardedClusters(coords, max_spread_m=500)
-    assert guard.union("a", "b") and guard.union("b", "c") is False  # a-c would be 600 m
-    assert guard.find("a") == guard.find("b") != guard.find("c")
-    assert guard.refused == 1
-
-
 def test_clusters_take_strong_links_first_and_report_the_best_score():
     coords = {r: (35.0, 139.0) for r in "abc"}
     edges = [("a", "b", 0.9, "scored", 10.0), ("b", "c", 1.0, "strong_qid", 10.0)]
@@ -404,6 +391,19 @@ def test_clusters_take_strong_links_first_and_report_the_best_score():
     assert len({cid for cid, _, _ in assigned.values()}) == 1
     assert assigned["b"][1:] == (1.0, "strong_qid") and assigned["a"][1:] == (0.9, "scored")
     assert counters == {"edges": 2, "merged": 2, "refused_by_spread": 0}
+
+
+def test_a_refused_edge_gives_its_records_no_link():
+    """The spread guard itself is tested in test_cluster.py; here, what the match stage does with it."""
+    coords = {
+        "a": (35.0, 139.0),
+        "b": (35.0, 139.0 + 300 * LON_PER_METRE),
+        "c": (35.0, 139.0 + 600 * LON_PER_METRE),
+    }
+    edges = [("a", "b", 0.95, "scored", 300.0), ("b", "c", 0.9, "scored", 300.0)]
+    assigned, counters = cluster_edges("TYO", edges, coords, MatchConfig())
+    assert set(assigned) == {"a", "b"} and assigned["a"][0] == assigned["b"][0]  # c stays a singleton
+    assert counters == {"edges": 2, "merged": 1, "refused_by_spread": 1}
 
 
 # End to end: survivorship, links, golden and checks -----------------------------------------------
