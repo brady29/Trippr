@@ -36,6 +36,8 @@ test.beforeAll(async ({ request }) => {
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript((t) => window.localStorage.setItem("trippr.token", t), token);
+  // These tests read every stop at once: the list view, not the carousel (carousel.spec.ts covers that).
+  await page.addInitScript(() => window.localStorage.setItem("trippr.stopView", "list"));
 });
 
 /** The card whose own title (not a reason that names it) is `name`. */

@@ -30,6 +30,8 @@ test.beforeAll(async ({ request }) => {
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript((t) => window.localStorage.setItem("trippr.token", t), token);
+  // These tests read every stop at once: the list view, not the carousel (carousel.spec.ts covers that).
+  await page.addInitScript(() => window.localStorage.setItem("trippr.stopView", "list"));
 });
 
 test("the sidebar switches to a line map, remembers it, and a station jumps to its stop", async ({ page }) => {

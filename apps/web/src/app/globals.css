@@ -922,3 +922,33 @@ main[tabindex="-1"]:focus {
     opacity: 1;
   }
 }
+
+/* The route's stops on a ring (components/stop-carousel.tsx): on the black board under the page header, each card
+   edged in sky, the one in front lit. The one place a card glows; it marks where you are on the ring. */
+.stop-ring-band {
+  background:
+    radial-gradient(60% 70% at 50% 45%, color-mix(in srgb, var(--color-sky) 22%, transparent), transparent 70%),
+    var(--color-board);
+  overflow-x: clip;
+}
+.stop-ring-slot {
+  transition:
+    transform 550ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 450ms ease,
+    height 450ms ease;
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, #8cb8ff 55%, transparent),
+    0 0 26px -8px #8cb8ff;
+  will-change: transform;
+}
+.stop-ring-slot.is-front {
+  box-shadow:
+    0 0 0 2px #8cb8ff,
+    0 0 42px -6px color-mix(in srgb, #8cb8ff 80%, transparent),
+    0 30px 60px -30px rgb(0 0 0 / 0.9);
+}
+@media (prefers-reduced-motion: reduce) {
+  .stop-ring-slot {
+    transition: none;
+  }
+}

@@ -192,6 +192,8 @@ export function StopCard({
   pace,
   compact = false,
   guides,
+  as: Tag = "li",
+  sortable = true,
 }: {
   stop: StopView;
   index: number;
@@ -224,13 +226,17 @@ export function StopCard({
   compact?: boolean;
   /** The "2 guides" chip, when people wrote guides to this city. */
   guides?: React.ReactNode;
+  /** An item of the stop list, or a card on its own (the carousel). */
+  as?: "li" | "article";
+  /** Dragged to reorder in the list; the carousel moves stops with the earlier/later buttons only. */
+  sortable?: boolean;
 }) {
   const broken = pins.some((p) => p.strength === "booked" && !p.holds);
   const [expanded, setExpanded] = useState(false);
   const folded = compact && !expanded && !trade;
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({
     id: stop.id,
-    disabled: !canEdit,
+    disabled: !canEdit || !sortable,
   });
   const hasCosts = stop.stayCadPerNight != null || stop.arriveCostCad != null;
   const [costsOpen, setCostsOpen] = useState(false);
@@ -306,7 +312,7 @@ export function StopCard({
     </div>
   );
 
-  const grip = canEdit ? (
+  const grip = canEdit && sortable ? (
     <button
       ref={setActivatorNodeRef}
       {...attributes}
@@ -331,7 +337,7 @@ export function StopCard({
   if (folded) {
     const bookedCount = stop.legs.filter((l) => l.status === "booked").length + stop.stays.filter((s) => s.status === "booked").length;
     return (
-      <li {...shared} data-compact="true" className={`ticket flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2 ${isDragging ? "z-10 opacity-90 shadow-2xl" : ""} ${broken ? "outline outline-1 outline-err" : ""}`}>
+      <Tag {...shared} data-compact="true" className={`ticket flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2 ${isDragging ? "z-10 opacity-90 shadow-2xl" : ""} ${broken ? "outline outline-1 outline-err" : ""}`}>
         <div className="flex items-center gap-1">
           {grip}
           <span className="font-mono text-[11px] text-ink-faint">{String(index + 1).padStart(2, "0")}</span>
@@ -358,12 +364,12 @@ export function StopCard({
           {pace && pace.level !== "empty" ? <PaceChip pace={pace} /> : null}
         </span>
         {stepper}
-      </li>
+      </Tag>
     );
   }
 
   return (
-    <li
+    <Tag
       {...shared}
       className={`ticket grid scroll-mt-4 grid-cols-1 sm:grid-cols-[104px_minmax(0,1fr)] ${isDragging ? "z-10 opacity-90 shadow-2xl" : ""} ${broken ? "outline outline-1 outline-err" : ""}`}
     >
@@ -598,6 +604,6 @@ export function StopCard({
           />
         ) : null}
       </div>
-    </li>
+    </Tag>
   );
 }
