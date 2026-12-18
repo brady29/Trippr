@@ -14,14 +14,10 @@ import { Button, ButtonLink, ErrorNote, Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
 import { cameraHref } from "@/lib/camera";
 import { useAuth } from "@/lib/auth";
+import { localToday } from "@/lib/local-date";
 import { useRoute, useTrip } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
 import { clock, legDuration, todayPlan } from "@/lib/today";
-
-const localToday = () => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-};
 
 const MODE: Record<string, string> = { flight: "Flight", hsr: "High-speed train", train: "Train", road: "Road", boat: "Boat", maglev: "Maglev" };
 
@@ -201,7 +197,11 @@ function Today({ tripId }: { tripId: string }) {
                 </div>
               ) : (
                 <p className="text-sm text-ink-soft">
-                  {noNight === "Setting off" ? "No hotel tonight: you're on the way there." : "No hotel tonight: you're on the way home."}
+                  {plan.day?.stopId
+                    ? `No hotel tonight: a day out in ${plan.day.cityName ?? "town"}, home tonight.`
+                    : noNight === "Setting off"
+                      ? "No hotel tonight: you're on the way there."
+                      : "No hotel tonight: you're on the way home."}
                 </p>
               )}
             </Section>

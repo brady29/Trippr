@@ -7,6 +7,7 @@ import { SIGN_UP_NEEDED_EVENT } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { ClerkSignUp } from "@/lib/clerk";
 import { useDialogFocus } from "@/lib/focus";
+import { localToday } from "@/lib/local-date";
 import { turnstileToken } from "@/lib/turnstile";
 import { Button, Input } from "./ui";
 
@@ -32,7 +33,7 @@ export function useStartGuest(): { ready: boolean; start(): Promise<void> } {
 }
 
 /** "Plan a trip": starts a guest session on this device, checked by Turnstile when the API asks for it. */
-export function PlanATripButton({ className = "" }: { className?: string }) {
+export function PlanATripButton({ className = "", variant = "primary" }: { className?: string; variant?: "primary" | "secondary" }) {
   const { config, startAsGuest } = useAuth();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -40,7 +41,7 @@ export function PlanATripButton({ className = "" }: { className?: string }) {
   return (
     <div className={`space-y-1.5 ${className}`}>
       <Button
-        variant="primary"
+        variant={variant}
         className="w-full"
         disabled={busy}
         data-testid="plan-a-trip"
@@ -165,7 +166,7 @@ export const openSignUp = () => window.dispatchEvent(new Event("gadaboo:sign-up"
 export function GuestBanner() {
   const { me, isGuest, claimError, retryClaim } = useAuth();
   if (!isGuest || !me) return null;
-  const today = new Date().toLocaleDateString("en-CA");
+  const today = localToday();
   const since = me.guestSince ? me.guestSince.slice(0, 10) : today;
   const age = Math.max(0, daysBetween(since, today));
   const left = Math.max(1, GUEST_LIFETIME_DAYS - age);

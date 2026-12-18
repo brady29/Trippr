@@ -5,8 +5,12 @@ Gadaboo plans a group trip: the cities, how the group travels between them, wher
 ## Trips and routes
 
 **Trip**:
-A group's journey, with its **Members**, start date, optional home-by date, home city, travellers and **Comfort style**.
+A group's journey, with its **Members**, **Trip shape**, start date, optional home-by date, home city, travellers and **Comfort style**.
 _Avoid_: Journey, holiday
+
+**Trip shape**:
+What kind of **Trip** it is: a tour of several places, a stay in one place (a resort, a cabin, a city break) or a day trip out and back the same day. A Trip with none is a tour. It decides what the Trip's pages put first, never how its **Routes** are stored.
+_Avoid_: Trip type, mode
 
 **Member**:
 A person on a **Trip**, as an owner, editor or viewer.
@@ -22,6 +26,9 @@ The **Route** the group has marked current, or the Trip's first Route if none is
 **Stop**:
 A city on a **Route**, with its nights and how the group arrives. Its dates are always worked out from the order and nights, never stored.
 _Avoid_: Destination, leg
+
+**Day stop**:
+A **Stop** with no nights: the group visits and moves on, or goes home, the same day. It owns its day in the itinerary when no Stop sleeps there.
 
 **Route draft**:
 A **Route** with nothing worked out yet: Stops in order, their **Legs**, **Stays** and planned **Ideas**, plus the home Legs and the Trip's settings.

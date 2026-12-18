@@ -10,6 +10,7 @@ import { useToast } from "@/components/toast";
 import { Button, ErrorNote, Input, Label, Select, Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
+import { localToday } from "@/lib/local-date";
 import { useTrip } from "@/lib/queries";
 
 const DUE_STYLE: Record<ReturnType<typeof dueState>, string> = {
@@ -19,7 +20,6 @@ const DUE_STYLE: Record<ReturnType<typeof dueState>, string> = {
   later: "bg-paper-2 text-ink-soft",
   none: "",
 };
-const localToday = () => new Date().toISOString().slice(0, 10);
 const errorText = (e: unknown) => (e instanceof Error ? e.message : "Something went wrong");
 
 function useTodos(tripId: string) {

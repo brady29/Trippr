@@ -1,6 +1,7 @@
 import { addDays, daysBetween } from "./dates";
-import { draftRoute, type MustDo } from "./draft";
+import { draftDay, draftRoute, isDayTrip, type MustDo } from "./draft";
 import type { LatLon } from "./places";
+import type { TripShape } from "./shape";
 import { distanceKm } from "./travel";
 
 /**
@@ -85,6 +86,11 @@ export interface FitInput {
   cities: readonly WishCity[];
   pace?: TripPace;
   home?: LatLon | null;
+  /**
+   * The kind of trip. A day trip is fitted as a day out whatever its dates; a stay keeps one place unless must-dos
+   * name more. Unset, a trip home the day it starts is a day trip and anything else a tour.
+   */
+  shape?: TripShape | null;
 }
 
 export interface FittedStop {
@@ -153,6 +159,12 @@ export function orderByNearest<T extends LatLon>(cities: readonly T[], from?: La
   return out;
 }
 
+/** A day trip: the must-do places that day first, then the planner's, each a 0-night stop. */
+function fitDay(day: string, mustDos: readonly MustDo[], free: readonly WishCity[]): Fit {
+  const { stops, missed, dropped } = draftDay(day, mustDos, free.map((c) => c.cityCode));
+  return { stops, returnDate: day, missed, dropped };
+}
+
 /**
  * A first route from the planner's cities. Without must-dos the cities share the nights between the start and the
  * home-by date (or each gets its own nights when there is no home-by date). With must-dos, the route drafted around
@@ -165,18 +177,27 @@ export function fitRoute(input: FitInput): Fit {
   const mustDos = input.mustDos ?? [];
   const mustCities = new Set(mustDos.map((m) => m.cityCode));
   const seen = new Set<string>();
-  const free = input.cities.filter((c) => {
+  const wished = input.cities.filter((c) => {
     if (mustCities.has(c.cityCode) || seen.has(c.cityCode)) return false;
     seen.add(c.cityCode);
     return true;
   });
   const latest = input.latestReturn && input.latestReturn > input.startDate ? input.latestReturn : null;
 
+  // Home the same day: a day out, with up to a few places and no nights anywhere.
+  if (isDayTrip(input.startDate, input.latestReturn, input.shape)) return fitDay(input.startDate, mustDos, wished);
+
+  // A stay is one place: the planner's first, unless must-dos already name where it is.
+  const stay = input.shape === "stay";
+  const free = stay ? (mustDos.length ? [] : wished.slice(0, 1)) : wished;
+  const spare = wished.filter((c) => !free.includes(c)).map((c) => c.cityCode);
+  const withSpare = (fit: Fit): Fit => (spare.length ? { ...fit, dropped: [...fit.dropped, ...spare] } : fit);
+
   if (!mustDos.length) {
-    if (!free.length) return { stops: [], returnDate: input.startDate, missed: [], dropped: [] };
+    if (!free.length) return withSpare({ stops: [], returnDate: input.startDate, missed: [], dropped: [] });
     if (!latest) {
       const stops = free.map((c) => ({ cityCode: c.cityCode, nights: want(c), mustDos: [] }));
-      return { stops, returnDate: addDays(input.startDate, stops.reduce((n, s) => n + s.nights, 0)), missed: [], dropped: [] };
+      return withSpare({ stops, returnDate: addDays(input.startDate, stops.reduce((n, s) => n + s.nights, 0)), missed: [], dropped: [] });
     }
     const total = daysBetween(input.startDate, latest);
     // Keep at least two nights a city where the dates allow; drop the last cities otherwise.
@@ -184,10 +205,10 @@ export function fitRoute(input: FitInput): Fit {
     const kept = free.slice(0, keep);
     const nights = shareNights(total, kept.map(want), Math.min(2, Math.floor(total / kept.length)) || 1);
     const stops = kept.map((c, i) => ({ cityCode: c.cityCode, nights: nights[i]!, mustDos: [] })).filter((s) => s.nights > 0);
-    return { stops, returnDate: latest, missed: [], dropped: free.slice(keep).map((c) => c.cityCode) };
+    return withSpare({ stops, returnDate: latest, missed: [], dropped: free.slice(keep).map((c) => c.cityCode) });
   }
 
-  const draft = draftRoute(input.startDate, mustDos, latest);
+  const draft = draftRoute(input.startDate, mustDos, latest, input.shape ?? "tour");
   const places = input.mustDoPlaces ?? {};
   const where = (code: string): LatLon | null => places[code] ?? input.cities.find((c) => c.cityCode === code) ?? null;
 
@@ -303,5 +324,5 @@ export function fitRoute(input: FitInput): Fit {
     for (const c of end.cities) stops.push({ cityCode: c.city.cityCode, nights: c.nights, mustDos: [] });
   }
   const returnDate = addDays(input.startDate, stops.reduce((n, s) => n + s.nights, 0));
-  return { stops: stops.filter((s) => s.nights > 0), returnDate, missed: draft.missed, dropped };
+  return withSpare({ stops: stops.filter((s) => s.nights > 0), returnDate, missed: draft.missed, dropped });
 }

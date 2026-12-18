@@ -13,14 +13,10 @@ import { Button, ErrorNote, Select, Spinner } from "@/components/ui";
 import { api, upload } from "@/lib/api";
 import { appendNote, browserLanguages, cameraForm, cameraHref, dishLine, photoProblem, placeHint } from "@/lib/camera";
 import { prepareUploads } from "@/lib/image-resize";
+import { localToday } from "@/lib/local-date";
 import { currentPosition, isNative, takePhoto, tap } from "@/lib/native";
 import { useRoute, useRouteEdit, useTrip, useTrips } from "@/lib/queries";
 import { todayPlan } from "@/lib/today";
-
-const localToday = () => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-};
 
 const MODES: { id: CameraMode; label: string; hint: string }[] = [
   { id: "translate", label: "Translate", hint: "A menu, a sign or a label" },

@@ -84,8 +84,12 @@ describe("member actions: versions", () => {
     // Two at once read the same version; the one that loses the race retries and still lands.
     const asEditor = await h.members.as({ id: editor.id, name: "Members Editor" });
     const both = await Promise.all([asOwner.setNights(a.id, a.nights, "latest"), asEditor.setNights(b.id, b.nights + 1, "latest")]);
-    expect(both.map((w) => w.version).sort()).toEqual([before.route.version + 2, before.route.version + 3]);
+    // Each answer is the route as read after its write, which may already include the other write: on Neo4j both can
+    // come back at the last version. Each landed once, so the route moved on by exactly two.
+    for (const w of both) expect([before.route.version + 2, before.route.version + 3]).toContain(w.version);
+    expect(Math.max(...both.map((w) => w.version))).toBe(before.route.version + 3);
     const after = await route();
+    expect(after.route.version).toBe(before.route.version + 3);
     expect(after.stops.find((s) => s.id === a.id)!.nights).toBe(a.nights);
     expect(after.stops.find((s) => s.id === b.id)!.nights).toBe(b.nights + 1);
   });

@@ -1,5 +1,5 @@
 import type { SetupFlight, SetupStep, SetupStepKey, TripRef, TripSetupAnswers, TripSetupResult, TripSetupStatus } from "@gadaboo/contracts";
-import { STYLE_LABELS, budgetPerPerson as quizBudget, daysBetween, groupInterests, tripStyle, type ArriveMode, type PlaceFacts } from "@gadaboo/rules";
+import { STYLE_LABELS, budgetPerPerson as quizBudget, daysBetween, groupInterests, homeTheWayItCame, quoteLeg, tripShape, tripStyle, type ArriveMode, type PlaceFacts } from "@gadaboo/rules";
 import { ModelError } from "../../ai";
 import { AppError, badRequest, notFound } from "../../errors";
 import { newId, nowIso } from "../../ids";
@@ -144,6 +144,7 @@ export function createTripSetup(deps: TripSetupDeps) {
       const brief: Brief = {
         startDate: trip.startDate,
         latestReturn: trip.latestReturn ?? null,
+        shape: tripShape(trip),
         travellers,
         pace: answers.pace,
         home,
@@ -206,7 +207,7 @@ export function createTripSetup(deps: TripSetupDeps) {
       // Every journey on the route, home included, priced as the planner's travel tool prices it: the same places,
       // Evidence and Cabin, so the way each stop is reached and the flight fares match what the planner was shown.
       const codes = settled.stops.map((s) => s.cityCode);
-      const facts = await placeFacts(repos.travel, [...new Set(codes)]);
+      const facts = await placeFacts(repos.travel, [...new Set([...codes, ...(home ? [home.code] : [])])]);
       const ends = [...(home ? [home.code] : []), ...codes, ...(home ? [home.code] : [])];
       const evidence = await loadLegEvidence(
         repos.travel,
@@ -215,6 +216,13 @@ export function createTripSetup(deps: TripSetupDeps) {
       );
       const quote = (a: PlaceFacts, b: PlaceFacts) => setupLeg(a, b, { travellers, style }, evidence(a.code, b.code));
       const arriveModes = pickArriveModes(codes, facts, evidence, { travellers, cabin: style.flight });
+      // A stay or a day trip is reached from home, often in the group's own car; a tour's first stop is flown to.
+      const local = tripShape(trip) !== "tour";
+      const firstFacts = codes[0] ? facts.get(codes[0]) : undefined;
+      if (local && home && firstFacts && firstFacts.code !== home.code) {
+        const out = quoteLeg(facts.get(home.code) ?? homeFacts(home), firstFacts, { travellers, cabin: style.flight, evidence: evidence(home.code, firstFacts.code), ownCar: true });
+        arriveModes[0] = out.best.arriveMode;
+      }
 
       // --- write, as the owner, while this run still owns the trip ----------------------------------------
       const plan = settled;
@@ -238,13 +246,14 @@ export function createTripSetup(deps: TripSetupDeps) {
       };
       view.stops.forEach((s, i) => {
         if (i === 0) {
-          if (home) flight("out", homeFacts(home), factsOf(s.city));
+          if (home && (!local || s.arriveMode === "flight")) flight("out", homeFacts(home), factsOf(s.city));
         } else if (s.arriveMode === "flight") {
           flight("between", factsOf(view.stops[i - 1]!.city), factsOf(s.city));
         }
       });
       const last = view.stops.at(-1);
-      if (home && last) flight("home", factsOf(last.city), homeFacts(home));
+      const sameWayHome = homeTheWayItCame(tripShape(trip), view.stops.length);
+      if (home && last && (!sameWayHome || view.stops[0]?.arriveMode === "flight")) flight("home", factsOf(last.city), homeFacts(home));
       step("budget", "working");
       const estimate = view.estimate;
 
