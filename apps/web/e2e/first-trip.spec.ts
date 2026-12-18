@@ -5,8 +5,8 @@ const japan = { kind: "country", country: { iso: "JP", name: "Japan", cities: 20
 
 /*
  * Straight after sign-up: the welcome page's answers wait on the device (lib/signup-draft). With somewhere to go and
- * a start date ahead, My trips makes the first trip from them and opens its setup page, where the planner starts on
- * its own; with too little, the new-trip form opens with them filled in.
+ * a start date ahead (or none, which is pencilled in), My trips makes the first trip from them and opens its setup
+ * page, where the planner starts on its own; with too little, the new-trip form opens with them filled in.
  */
 
 const DRAFT_KEY = "trippr.signup-draft";
@@ -53,6 +53,19 @@ test("a new account with enough answers goes straight to Gadaboo planning its fi
   expect(await page.evaluate((key) => window.localStorage.getItem(key), DRAFT_KEY)).toBeNull();
   await page.goto("/");
   await expect(page.getByTestId("first-trip-autoplan")).toHaveCount(0);
+});
+
+test("a new account that left the dates empty still gets its first trip planned, with a start pencilled in", async ({ page }) => {
+  await newAccount(page, `No Dates ${Date.now()}`, { home: null, places: [japan], startDate: "", latestReturn: "", travellers: 2 });
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/trips\/[^/]+\/setup$/, { timeout: 20_000 });
+  await expect(page.getByTestId("setup-result")).toBeVisible({ timeout: 30_000 });
+  const tripId = /\/trips\/([^/]+)\/setup$/.exec(page.url())![1];
+  const token = await page.evaluate(() => window.localStorage.getItem("trippr.token"));
+  const trip = await page.request.get(`${E2E_API_URL}/trips/${tripId}`, { headers: { authorization: `Bearer ${token}` } });
+  // About eight weeks out (a day either side for time zones).
+  const start = ((await trip.json()) as { trip: { startDate: string } }).trip.startDate;
+  expect([isoInDays(55), isoInDays(56), isoInDays(57)]).toContain(start);
 });
 
 test("a new account without somewhere to go gets the trip form with its answers filled in", async ({ page }) => {

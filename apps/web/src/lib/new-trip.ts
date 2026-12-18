@@ -14,7 +14,7 @@ import {
   type TripShape,
 } from "@gadaboo/rules";
 import { seedPrefill } from "./seed";
-import { draftTripName, type SignupDraft } from "./signup-draft";
+import { autoPlanDates, draftTripName, type SignupDraft } from "./signup-draft";
 
 /**
  * The new-trip wizard's draft: what the five steps hold while someone fills them in, and what it becomes when the
@@ -139,11 +139,12 @@ export function withSignup(draft: NewTripDraft, signup: SignupDraft): NewTripDra
 
 /**
  * The first trip made straight from the welcome page's answers, for Gadaboo to plan without the form: the answers on
- * an empty draft, with planning on. Interests, pace, budget and comfort start at their defaults; the planner works
- * from those, and the group changes the plan afterwards.
+ * an empty draft, with planning on. A start left empty is pencilled in (autoPlanDates; `today` is the person's own
+ * date). Interests, pace, budget and comfort start at their defaults; the planner works from those, and the group
+ * changes the plan afterwards.
  */
-export function signupTripDraft(signup: SignupDraft): NewTripDraft {
-  const draft = withSignup(newDraft(), signup);
+export function signupTripDraft(signup: SignupDraft, today: string): NewTripDraft {
+  const draft = withSignup(newDraft(), { ...signup, ...autoPlanDates(signup, today) });
   return { ...draft, name: draft.name || "My first trip", plan: true };
 }
 

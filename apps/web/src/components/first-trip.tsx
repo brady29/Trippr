@@ -1,14 +1,16 @@
 "use client";
 
 import { PLACEHOLDER_NAME } from "@gadaboo/contracts";
+import { shortDate } from "@gadaboo/rules";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { api } from "@/lib/api";
+import { localToday } from "@/lib/local-date";
 import { signupTripDraft, tripBody } from "@/lib/new-trip";
 import { refreshAfter } from "@/lib/query-keys";
-import { claimDraft, draftTripName, saveDraft, type SignupDraft } from "@/lib/signup-draft";
+import { autoPlanDates, claimDraft, draftTripName, saveDraft, type SignupDraft } from "@/lib/signup-draft";
 import { START_TRIP_EVENT } from "./new-trip";
 import { Button, Spinner } from "./ui";
 
@@ -98,7 +100,7 @@ export function FirstTripAutoPlan({
   const qc = useQueryClient();
   const started = useRef(false);
   const create = useMutation({
-    mutationFn: (claimed: SignupDraft) => api<{ id: string; routeId: string }>("/trips", { method: "POST", body: tripBody(signupTripDraft(claimed)) }),
+    mutationFn: (claimed: SignupDraft) => api<{ id: string; routeId: string }>("/trips", { method: "POST", body: tripBody(signupTripDraft(claimed, localToday())) }),
     onSuccess: ({ id }) => {
       router.replace(`/trips/${id}/setup`);
       refreshAfter(qc, { kind: "tripList" });
@@ -115,6 +117,7 @@ export function FirstTripAutoPlan({
     void claimDraft().then((claimed) => (claimed ? mutate(claimed) : onTaken()));
   }, [mutate, onTaken]);
   const where = draftTripName(draft).replace(/ trip$/, "");
+  const dates = autoPlanDates(draft, localToday());
   return (
     <section className="rounded-3xl bg-board px-5 py-6 text-amber-soft shadow-[var(--lift)] sm:px-7" role="status" aria-live="polite" data-testid="first-trip-autoplan">
       <div className="text-xs text-amber-soft/75">
@@ -125,6 +128,11 @@ export function FirstTripAutoPlan({
       <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-amber-soft/90">
         I&apos;m making the trip from what you told me on the way in, then drafting a route: cities, nights, areas to stay in and ideas to vote on. You can change all of it after.
       </p>
+      {dates.pencilled ? (
+        <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-amber-soft/90" data-testid="first-trip-pencilled">
+          You didn&apos;t pick a start date, so I&apos;ve pencilled in {shortDate(dates.startDate)}. Change it on the trip whenever you know.
+        </p>
+      ) : null}
       <div className="mt-4">
         <Spinner />
       </div>

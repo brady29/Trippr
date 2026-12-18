@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { canAutoPlan, claimDraft, saveDraft, draftSummary, draftTripName, EMPTY_DRAFT, hasAnswers, parseDraft, type SignupDraft } from "./signup-draft";
+import { autoPlanDates, canAutoPlan, claimDraft, saveDraft, draftSummary, draftTripName, EMPTY_DRAFT, hasAnswers, parseDraft, type SignupDraft } from "./signup-draft";
 
 const toronto = { code: "YTO", name: "Toronto", lat: 43.71, lon: -79.4, countryIso: "CA", countryName: "Canada" };
 const lisbon = { code: "LIS", name: "Lisbon", lat: 38.72, lon: -9.13, countryIso: "PT", countryName: "Portugal" };
@@ -42,6 +42,8 @@ describe("the sign-up draft", () => {
   it("says the answers in a few words", () => {
     expect(draftSummary(full, (d) => d)).toEqual(["From Toronto", "Japan, Lisbon", "2027-05-03 to 2027-05-24", "4 people"]);
     expect(draftSummary({ ...EMPTY_DRAFT, startDate: "2027-05-03", travellers: 1 }, (d) => d)).toEqual(["From 2027-05-03", "Just you"]);
+    expect(draftSummary({ ...full, startDate: "", latestReturn: "" }, (d) => d)).toEqual(["From Toronto", "Japan, Lisbon", "Dates pencilled in for now", "4 people"]);
+    expect(draftSummary({ ...full, startDate: "" }, (d) => d)).toEqual(["From Toronto", "Japan, Lisbon", "Home by 2027-05-24", "4 people"]);
   });
 });
 
@@ -52,12 +54,36 @@ describe("planning the first trip straight after sign-up", () => {
     expect(canAutoPlan({ ...full, latestReturn: "", home: null, travellers: null }, "2027-01-10")).toBe(true);
   });
 
-  it("opens the form instead with nowhere to go, no start, a start that has passed or home before the start", () => {
+  it("plans without a start date, pencilling one in", () => {
+    expect(canAutoPlan({ ...full, startDate: "", latestReturn: "" }, "2027-01-10")).toBe(true);
+    expect(canAutoPlan({ ...full, startDate: "" }, "2027-01-10")).toBe(true);
+  });
+
+  it("opens the form instead with nowhere to go, a start that has passed or home before the start", () => {
     expect(canAutoPlan(null, "2027-01-10")).toBe(false);
     expect(canAutoPlan({ ...full, places: [] }, "2027-01-10")).toBe(false);
-    expect(canAutoPlan({ ...full, startDate: "" }, "2027-01-10")).toBe(false);
+    expect(canAutoPlan({ ...full, places: [], startDate: "" }, "2027-01-10")).toBe(false);
+    // Only "home by", and it has passed: there is no start to pencil in before it.
+    expect(canAutoPlan({ ...full, startDate: "", latestReturn: "2027-01-09" }, "2027-01-10")).toBe(false);
     expect(canAutoPlan(full, "2027-05-04")).toBe(false);
     expect(canAutoPlan({ ...full, latestReturn: "2027-05-01" }, "2027-01-10")).toBe(false);
+  });
+});
+
+describe("the first trip's dates", () => {
+  it("keeps the dates given", () => {
+    expect(autoPlanDates(full, "2027-01-10")).toEqual({ startDate: "2027-05-03", latestReturn: "2027-05-24", pencilled: false });
+  });
+
+  it("pencils in a start about two months out when none was given", () => {
+    expect(autoPlanDates({ startDate: "", latestReturn: "" }, "2027-01-10")).toEqual({ startDate: "2027-03-07", latestReturn: "", pencilled: true });
+    // "Home by" further off than that leaves the start where it was.
+    expect(autoPlanDates({ startDate: "", latestReturn: "2027-06-01" }, "2027-01-10")).toEqual({ startDate: "2027-03-07", latestReturn: "2027-06-01", pencilled: true });
+  });
+
+  it("starts two weeks before a near \"home by\", and never before today", () => {
+    expect(autoPlanDates({ startDate: "", latestReturn: "2027-02-20" }, "2027-01-10")).toEqual({ startDate: "2027-02-06", latestReturn: "2027-02-20", pencilled: true });
+    expect(autoPlanDates({ startDate: "", latestReturn: "2027-01-15" }, "2027-01-10")).toEqual({ startDate: "2027-01-10", latestReturn: "2027-01-15", pencilled: true });
   });
 });
 
