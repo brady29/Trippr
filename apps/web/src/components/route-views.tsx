@@ -1,5 +1,6 @@
 "use client";
 
+import { revealStop } from "@/lib/reveal-stop";
 import type { RouteView, StopView, TravelMatrixResult } from "@gadaboo/contracts";
 import { bestOrder, bestOrderByTime, editImpact, formatDuration, travelTimes, type RuleLeg, type RuleStop } from "@gadaboo/rules";
 import { api } from "@/lib/api";
@@ -17,7 +18,10 @@ const RouteMap = dynamic(() => import("./route-map"), {
 /** The 3D globe, loaded only when someone opens it. */
 const TripGlobe = dynamic(() => import("./trip-globe"), { ssr: false });
 
-const scrollToStop = (stopId: string) => document.getElementById(`stop-${stopId}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+const scrollToStop = (stopId: string) => {
+  revealStop(stopId);
+  document.getElementById(`stop-${stopId}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+};
 
 /** The route as a map or as a line diagram, the choice remembered on this device. */
 export function MapOrLine({ view, pinned }: { view: RouteView; pinned: Set<string> }) {
@@ -83,6 +87,7 @@ export function MapOrLine({ view, pinned }: { view: RouteView; pinned: Set<strin
             setGlobe(false);
             // Once the page can scroll again: scroll to the stop and take focus there, so Tab carries on from its card.
             requestAnimationFrame(() => {
+              revealStop(id);
               const card = document.getElementById(`stop-${id}`);
               if (!card) return opener.current?.focus();
               if (!card.hasAttribute("tabindex")) card.setAttribute("tabindex", "-1");

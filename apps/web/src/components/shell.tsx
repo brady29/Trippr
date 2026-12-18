@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useAuth } from "@/lib/auth";
 import { alignBoard, flapSequence } from "@/lib/flaps";
 import { usePageTitle } from "@/lib/title";
-import { JoinGate, JoinPass } from "./join";
+import { JoinCard, JoinGate, SignInLink } from "./join";
 import { Spinner } from "./ui";
 import { Welcome } from "./welcome";
 
@@ -175,9 +175,9 @@ export function BoardStat({
 }
 
 /**
- * Renders children only when signed in. Signed out, the home page shows the whole welcome with the boarding pass on
- * it; any other page says where its link goes and lets the person in right there (`compact`: just the pass, for a page
- * that already says what it is, like an invite).
+ * Renders children only when signed in. Signed out, the home page shows the whole welcome, whose questions end at the
+ * account card; any other page says where its link goes and lets the person in right there (`compact`: just the
+ * card, for a page that already says what it is, like an invite).
  */
 export function RequireAuth({ children, compact = false, lead }: { children: ReactNode; compact?: boolean; lead?: ReactNode }) {
   const { status } = useAuth();
@@ -192,10 +192,10 @@ export function RequireAuth({ children, compact = false, lead }: { children: Rea
     );
   }
   if (status === "signedOut") {
-    if (compact) return <JoinPass lead={lead} demo={false} />;
+    if (compact) return <JoinCard lead={lead} demo={false} />;
     return path === "/" ? (
-      <Welcome>
-        <JoinPass starts />
+      <Welcome signIn={<SignInLink />}>
+        <JoinCard starts />
       </Welcome>
     ) : (
       <JoinGate />

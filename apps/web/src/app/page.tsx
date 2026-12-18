@@ -11,6 +11,7 @@ import { useToast } from "@/components/toast";
 import { ActionMenu, Button, ErrorNote, Spinner, Tag } from "@/components/ui";
 import { api, storage } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
+import { localToday } from "@/lib/local-date";
 import { fetchedThisVisit } from "@/lib/persist";
 import { forgetTrip, keys, useRoute, useTrip, useTrips } from "@/lib/queries";
 import { mapStops } from "@/lib/geo/stops";
@@ -22,8 +23,9 @@ import { TasteNudge } from "@/components/taste-quiz";
 import { FirstTripWelcome } from "@/components/first-trip";
 import { tripTile } from "@/lib/routes";
 import { loadSeed } from "@/lib/seed";
+import { loadDraft, type SignupDraft } from "@/lib/signup-draft";
 
-const today = () => new Date().toLocaleDateString("en-CA");
+const today = () => localToday();
 /** Set on this device once an account has had a trip, so an empty list later says "welcome back", not "first trip". */
 const hadTripsKey = (userId: string) => `trippr.had-trips:${userId}`;
 
@@ -350,6 +352,10 @@ function Trips() {
     setSeed(loadSeed());
     window.history.replaceState(null, "", "/");
   }, []);
+  // Signed up from the welcome page: what they answered there (where they are based, where to, when, how many)
+  // waits on this device, and the trip form opens with it.
+  const [draft, setDraft] = useState<SignupDraft | null>(null);
+  useEffect(() => setDraft(loadDraft()), []);
   return (
     <>
       <BoardHeader title="My trips" width="max-w-6xl" meta={<span className="text-amber-soft/80">Signed in as {me?.name}</span>} />
@@ -366,7 +372,7 @@ function Trips() {
                 How Gadaboo works
               </Link>
             </p>
-            {/* Leaving the demo signs it out, which brings back the welcome with the boarding pass on its first screen. */}
+            {/* Leaving the demo signs it out, which brings back the welcome and its sign-up steps. */}
             {canCreateAccount ? (
               <Button variant="primary" size="sm" className="mt-2.5" onClick={() => void signOut()} data-testid="demo-make-account">
                 Make my own account
@@ -428,7 +434,7 @@ function Trips() {
         ) : null}
         {!me?.isDemo && trips.data ? (
           <div className="mx-auto max-w-3xl empty:hidden">
-            <NewTripWizard startOpen={empty || Boolean(seed)} seed={seed} launcher={false} />
+            <NewTripWizard startOpen={empty || Boolean(seed)} seed={seed} draft={draft} launcher={false} />
           </div>
         ) : null}
       </main>

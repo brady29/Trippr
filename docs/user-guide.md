@@ -4,7 +4,7 @@ Gadaboo is a shared planner for group trips. You answer a few questions, Gadaboo
 
 ## 1. Get in
 
-- **New here**: on the welcome page, press **Create a free account**. Been here before? **Sign in** is just under it.
+- **New here**: the welcome page asks five quick things, starting with the airport you're based out of, and ends at **Create a free account**. Your first trip opens with those answers filled in. Been here before? **Sign in** is in the top corner.
 - **Just looking**: **Look around a sample trip first** opens a real trip, read-only, with no account. When you're ready, press **Make my own account** on **My trips**.
 - **Joining a friend's trip**: open the invite link they sent you, make an account or sign in on the same page, then press **Join as…**. You land on their trip. A link to one of the trip's pages isn't enough on its own: ask for the invite link.
 

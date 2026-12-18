@@ -22,6 +22,8 @@ test.beforeAll(async ({ request }) => {
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript((t) => window.localStorage.setItem("trippr.token", t), token);
+  // These tests read every stop at once: the list view, not the carousel (carousel.spec.ts covers that).
+  await page.addInitScript(() => window.localStorage.setItem("trippr.stopView", "list"));
 });
 
 test("a flight shows its price history, the booking signal and the disclaimer", async ({ page }) => {

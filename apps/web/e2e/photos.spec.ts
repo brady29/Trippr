@@ -25,6 +25,8 @@ const credit = { author: "Kakidai", licence: "CC BY-SA 4.0", licenceUrl: null, s
 
 async function withCovers(page: Page) {
   await page.addInitScript((t) => window.localStorage.setItem("trippr.token", t), token);
+  // These tests read every stop at once: the list view, not the carousel (carousel.spec.ts covers that).
+  await page.addInitScript(() => window.localStorage.setItem("trippr.stopView", "list"));
   await page.route("https://upload.wikimedia.org/**", (route) => route.fulfill({ status: 200, contentType: "image/png", body: PIXEL }));
   await page.route(
     (url) => url.href.startsWith(E2E_API_URL) && /\/routes\/[^/]+$/.test(url.pathname),

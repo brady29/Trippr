@@ -14,6 +14,7 @@ import {
   type TripShape,
 } from "@gadaboo/rules";
 import { seedPrefill } from "./seed";
+import { draftTripName, type SignupDraft } from "./signup-draft";
 
 /**
  * The new-trip wizard's draft: what the five steps hold while someone fills them in, and what it becomes when the
@@ -118,6 +119,28 @@ export function withSeed(draft: NewTripDraft, seed: SeedResult): NewTripDraft {
     notes: draft.notes || p.notes,
     ...(rows.length ? { mustDos: rows, nextKey: draft.nextKey + rows.length } : {}),
   };
+}
+
+/**
+ * Signed up from the welcome page: where they are based, where to, when and how many. Anything already typed here
+ * stays, except the group size, which the welcome page's answer replaces.
+ */
+export function withSignup(draft: NewTripDraft, signup: SignupDraft): NewTripDraft {
+  return {
+    ...draft,
+    name: draft.name || draftTripName(signup),
+    home: signup.home ? (draft.home ?? signup.home.city) : draft.home,
+    places: signup.places.length && !draft.places.length ? signup.places : draft.places,
+    startDate: signup.startDate ? draft.startDate || signup.startDate : draft.startDate,
+    latestReturn: signup.latestReturn ? draft.latestReturn || signup.latestReturn : draft.latestReturn,
+    travellers: signup.travellers ? signup.travellers : draft.travellers,
+  };
+}
+
+/** "Start empty" after a welcome-page prefill: the answers it fills in go back to their start. The rest is kept. */
+export function withoutSignup(draft: NewTripDraft): NewTripDraft {
+  const empty = newDraft();
+  return { ...draft, name: empty.name, home: empty.home, places: empty.places, startDate: empty.startDate, latestReturn: empty.latestReturn, travellers: empty.travellers };
 }
 
 // --- editing ------------------------------------------------------------------------------------------------

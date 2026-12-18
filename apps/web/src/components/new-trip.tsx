@@ -31,12 +31,15 @@ import {
   typedAmount,
   updateMustDo,
   withSeed,
+  withSignup,
   withTaste,
+  withoutSignup,
   type Country,
   type NewTripDraft,
   type Place,
 } from "@/lib/new-trip";
 import { addSeedIdeas, clearSeed, ideasFrom, savePendingIdeas, seedPlacesLine, seedPrefill } from "@/lib/seed";
+import { clearDraft, type SignupDraft } from "@/lib/signup-draft";
 import { TasteQuizDialog } from "./taste-quiz";
 import { keys } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
@@ -247,10 +250,13 @@ export const START_TRIP_EVENT = "gadaboo:start-trip";
 export function NewTripWizard({
   startOpen,
   seed = null,
+  draft: signup = null,
   launcher = true,
 }: {
   startOpen: boolean;
   seed?: SeedResult | null;
+  /** What the person answered on the welcome page before they had an account: the form opens with it filled in. */
+  draft?: SignupDraft | null;
   /** Show the "Plan a new trip" button while closed. Off where something else opens it with START_TRIP_EVENT. */
   launcher?: boolean;
 }) {
@@ -310,6 +316,18 @@ export function NewTripWizard({
   }, [seed]);
   const seedIdeas = seed ? ideasFrom(seed) : null;
 
+  // Signed up from the welcome page: where they are based, where to, when and how many, filled in once. Anything
+  // already typed here stays.
+  const drafted = useRef<SignupDraft | null>(null);
+  const [fromDraft, setFromDraft] = useState(false);
+  useEffect(() => {
+    if (!signup || drafted.current === signup) return;
+    drafted.current = signup;
+    setDraft((d) => withSignup(d, signup));
+    setFromDraft(true);
+    setOpen(true);
+  }, [signup]);
+
   const ready = readyMustDos(draft);
   const nights = tripNights(draft);
   // Today where the person is, as the date boxes write it.
@@ -331,6 +349,8 @@ export function NewTripWizard({
         else void addSeedIdeas(made.id, seedIdeas).catch(() => undefined);
       }
       if (seed) clearSeed();
+      // The welcome page's answers have done their job.
+      if (signup) clearDraft();
       return made;
     },
     onSuccess: ({ id, routeId }) => {
@@ -417,6 +437,22 @@ export function NewTripWizard({
           <p className="rounded-xl border border-line bg-paper px-3 py-2 text-sm" role="status" data-testid="seed-banner">
             Started from your link.{" "}
             {seedIdeas ? seedPlacesLine(seedIdeas) : "Check the cities, then pick your dates."}
+          </p>
+        ) : null}
+        {fromDraft && !seed ? (
+          <p className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 rounded-xl border border-line bg-paper px-3 py-2 text-sm" role="status" data-testid="draft-banner">
+            <span>I filled in what you told me on the way in. Check each step and change anything.</span>
+            <button
+              type="button"
+              className="shrink-0 text-xs font-semibold text-sky underline-offset-2 hover:underline"
+              onClick={() => {
+                clearDraft();
+                setFromDraft(false);
+                setDraft(withoutSignup);
+              }}
+            >
+              Start empty
+            </button>
           </p>
         ) : null}
         {step === 0 ? (

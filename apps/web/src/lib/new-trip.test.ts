@@ -2,6 +2,7 @@ import type { City, SeedPlace, SeedResult } from "@gadaboo/contracts";
 import { tripSetupBody, createTripBody } from "@gadaboo/contracts";
 import { DEFAULT_BUDGET_STYLE, dailyEstimateCad } from "@gadaboo/rules";
 import { describe, expect, it } from "vitest";
+import { EMPTY_DRAFT, type SignupDraft } from "./signup-draft";
 import {
   MAX_PLACES,
   addMustDo,
@@ -27,7 +28,9 @@ import {
   typedAmount,
   updateMustDo,
   withSeed,
+  withSignup,
   withTaste,
+  withoutSignup,
   type NewTripDraft,
   type Place,
 } from "./new-trip";
@@ -282,6 +285,46 @@ describe("prefill", () => {
     const typed = withMustDo(draft(), {});
     expect(withSeed(typed, seed({ places: [] })).mustDos).toEqual(typed.mustDos);
     expect(withSeed(typed, seed()).mustDos.map((m) => m.title)).toEqual(["Fushimi Inari"]);
+  });
+});
+
+describe("prefill from the welcome page", () => {
+  const toronto = city("YTO", "Toronto", "CA", "Canada");
+  const signup = (over: Partial<SignupDraft> = {}): SignupDraft => ({
+    ...EMPTY_DRAFT,
+    home: { airport: { code: "YYZ", name: "Toronto Pearson" }, city: toronto },
+    places: [inCity(kyoto), vietnam],
+    startDate: "2027-05-03",
+    latestReturn: "2027-05-17",
+    travellers: 4,
+    savedAt: 1,
+    ...over,
+  });
+
+  it("fills in where they are based, where to, when and how many", () => {
+    expect(withSignup(newDraft(), signup())).toMatchObject({
+      name: "Kyoto and Vietnam trip",
+      home: toronto,
+      places: [inCity(kyoto), vietnam],
+      startDate: "2027-05-03",
+      latestReturn: "2027-05-17",
+      travellers: 4,
+    });
+  });
+
+  it("keeps what was already typed, but takes the group size from the welcome page", () => {
+    const typed = { ...draft({ latestReturn: "2027-04-10", places: [inCity(tokyo)], travellers: 6 }), home: hanoi };
+    expect(withSignup(typed, signup())).toMatchObject({ name: "Japan in the spring", home: hanoi, places: [inCity(tokyo)], startDate: "2027-04-01", latestReturn: "2027-04-10", travellers: 4 });
+  });
+
+  it("leaves alone what the welcome page didn't answer", () => {
+    const typed = draft({ travellers: 6 });
+    expect(withSignup(typed, signup({ home: null, places: [], startDate: "", latestReturn: "", travellers: null }))).toEqual(typed);
+  });
+
+  it("starts empty again on request, keeping the other steps' answers", () => {
+    const filled = { ...withSignup(newDraft(), signup()), notes: "No early starts", pace: "packed" as const };
+    expect(withoutSignup(filled)).toMatchObject({ name: "", home: null, places: [], startDate: "", latestReturn: "", travellers: 2, notes: "No early starts", pace: "packed" });
   });
 });
 
