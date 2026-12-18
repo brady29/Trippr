@@ -150,7 +150,7 @@ function PlaceSearch({ onPick, taken }: { onPick: (p: Place) => void; taken: (p:
     staleTime: 5 * 60_000,
   });
   const cities = useQuery({
-    queryKey: ["cities", text],
+    queryKey: keys.cities(text),
     queryFn: () => api<City[]>(`/cities?q=${encodeURIComponent(text)}&limit=8`),
     enabled: text.length >= 1,
     staleTime: 5 * 60_000,
@@ -245,7 +245,16 @@ export const START_TRIP_EVENT = "gadaboo:start-trip";
  * budget) and, unless the group turns it off, Gadaboo's planner drafts the first route from them: cities and
  * nights, neighbourhoods to stay in, ideas to vote on, flight estimates and a budget check.
  */
-export function NewTripWizard({ startOpen, seed = null }: { startOpen: boolean; seed?: SeedResult | null }) {
+export function NewTripWizard({
+  startOpen,
+  seed = null,
+  launcher = true,
+}: {
+  startOpen: boolean;
+  seed?: SeedResult | null;
+  /** Show the "Plan a new trip" button while closed. Off where something else opens it with START_TRIP_EVENT. */
+  launcher?: boolean;
+}) {
   const router = useRouter();
   const qc = useQueryClient();
   // Open by default only while there are no trips. The list can arrive after a stale, empty copy of it (saved for
@@ -402,6 +411,7 @@ export function NewTripWizard({ startOpen, seed = null }: { startOpen: boolean; 
   }
 
   if (!open) {
+    if (!launcher) return null;
     return (
       <Button
         variant="primary"

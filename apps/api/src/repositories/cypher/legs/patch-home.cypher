@@ -1,5 +1,9 @@
 // Patch a ticket home (see patch.cypher for the set-flags). A route-structure write.
 MATCH (r:Route)-[v:RETURNS_VIA]->(l:Leg {id: $legId})
+// Neo4j reads without locks: writing first locks r, so two writers at once see each other in the check below.
+SET r._lock = true
+REMOVE r._lock
+WITH *
 WHERE r.version = $version
 SET r.version = r.version + 1,
     v.seq = coalesce($seq, v.seq),
