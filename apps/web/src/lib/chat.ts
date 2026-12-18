@@ -4,20 +4,18 @@ import type { ChatLive, ChatMessage, ChatPage, ChatRef, ChatUnread } from "@gada
 import { useQuery, type QueryClient } from "@tanstack/react-query";
 import { api } from "./api";
 import { useAuth } from "./auth";
+import { keys } from "./query-keys";
 
 /** Trip chat (feature 7): query keys, the unread badge, and how live messages go into the cache. */
 
 /** Trips whose chat is on screen now, so new messages there aren't counted as unread. */
 export const CHAT_OPEN = new Set<string>();
 
-export const chatKey = (tripId: string) => ["chat", tripId] as const;
-export const chatUnreadKey = (tripId: string) => ["chat-unread", tripId] as const;
-
 /** Whether chat is on for this trip, and how many messages I haven't read. Off (and never asked again) when chat is off. */
 export function useChatUnread(tripId: string | undefined) {
   const { status } = useAuth();
   return useQuery({
-    queryKey: chatUnreadKey(tripId ?? ""),
+    queryKey: keys.chatUnread(tripId ?? ""),
     queryFn: () => api<ChatUnread>(`/trips/${tripId}/chat/unread`),
     enabled: Boolean(tripId) && status === "signedIn",
     staleTime: 60_000,
@@ -44,14 +42,14 @@ export function mergeMessage(messages: readonly ChatMessage[], next: ChatMessage
 /** A live chat event into the cached page and the badge. `open`: the chat is on screen, so it isn't unread. */
 export function applyChatLive(qc: QueryClient, tripId: string, change: ChatLive, myId: string | undefined, open: boolean) {
   let added = false;
-  qc.setQueryData<ChatPage>(chatKey(tripId), (page) => {
+  qc.setQueryData<ChatPage>(keys.chat(tripId), (page) => {
     if (!page) return page;
     added = !page.messages.some((m) => m.id === change.message.id);
     return { ...page, messages: mergeMessage(page.messages, change.message) };
   });
   const fromSomeoneElse = change.message.author?.id !== myId;
   if (change.action === "new" && fromSomeoneElse && !open) {
-    qc.setQueryData<ChatUnread>(chatUnreadKey(tripId), (u) => (u ? { ...u, unread: u.unread + 1 } : u));
+    qc.setQueryData<ChatUnread>(keys.chatUnread(tripId), (u) => (u ? { ...u, unread: u.unread + 1 } : u));
   }
   return added;
 }

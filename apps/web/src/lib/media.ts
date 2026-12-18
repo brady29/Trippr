@@ -1,6 +1,7 @@
 "use client";
 
 import type { MediaItem, MediaResponse } from "@gadaboo/contracts";
+import { keys } from "./query-keys";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "./api";
 import { useAuth } from "./auth";
@@ -48,7 +49,7 @@ export function loadMedia(tripId: string, activityId: string): Promise<MediaItem
 export function useMedia(tripId: string, activityId: string | undefined) {
   const ready = useAuth().status === "signedIn";
   return useQuery({
-    queryKey: ["media", tripId, activityId],
+    queryKey: keys.media(tripId, activityId ?? ""),
     queryFn: () => loadMedia(tripId, activityId!),
     enabled: ready && Boolean(activityId),
     staleTime: 60 * 60 * 1000,

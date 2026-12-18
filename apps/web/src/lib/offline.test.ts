@@ -30,10 +30,10 @@ describe("saved answers", () => {
     keys.suggestions("t1", "s1", { limit: 5 }),
     keys.cities("tok"),
     keys.path({ from: "TYO", to: "OSA", by: "2027-04-01", railOnly: true }),
-    ["travel-options", "TYO", "OSA", 2, "balanced"], // stop-legs.tsx
-    ["travel-options", "TYO", "OSA", 2, "cheapest", "economy", "2027-04-01"], // travel-options.tsx
-    ["invite", "token"], // app/invite/[token]/page.tsx
-    ["graph", "t1", "trip", null, null], // graphKey in graph.ts
+    keys.travelOptions("TYO", "OSA", 2, "balanced"), // stop-legs.tsx
+    keys.travelOptions("TYO", "OSA", 2, "cheapest", "economy", "2027-04-01"), // travel-options.tsx
+    keys.invite("token"),
+    keys.graph("t1", "trip", null, null),
   ];
   // The rest of the activities prefix is the offline library, and is saved.
   const saved: (readonly unknown[])[] = [
@@ -45,6 +45,10 @@ describe("saved answers", () => {
     keys.activityPage("t1", { city: "TYO", offset: 0 }),
     keys.activityFacets("t1"),
     keys.comments("a1"),
+    keys.explore("t1", { lat: 35, lon: 139, radiusKm: 2 } as never),
+    keys.tasteVotes("t1"),
+    keys.taste.trip("t1"),
+    keys.bookings("t1", null),
   ];
 
   it("keeps recent successful answers, but not searches, suggestions or failures", () => {

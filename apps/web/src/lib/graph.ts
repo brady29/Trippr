@@ -9,6 +9,7 @@ import { addDays } from "@gadaboo/rules";
 import { api } from "./api";
 import { useAuth } from "./auth";
 import { ACTIVITY_TAGS, type ActivityTag } from "./graph-palette";
+import { keys } from "./query-keys";
 
 // --- URL state ----------------------------------------------------------------
 
@@ -107,14 +108,11 @@ async function loadFixture(): Promise<GraphJSON> {
   throw new Error("The graph fixture is development-only");
 }
 
-export const graphKey = (tripId: string, scope: GraphScope, routeId: string | null, city: string | null) =>
-  ["graph", tripId, scope, routeId, city] as const;
-
 export function useGraph(tripId: string, scope: GraphScope, routeId: string | null, city: string | null, enabled = true) {
   const { status } = useAuth();
   const fixture = useFixtureMode();
   return useQuery({
-    queryKey: graphKey(tripId, scope, routeId, city),
+    queryKey: keys.graph(tripId, scope, routeId, city),
     queryFn: async () => {
       if (fixture) return scopeFixture(await loadFixture(), scope, routeId, city);
       const q = new URLSearchParams({ scope });

@@ -1,18 +1,15 @@
 "use client";
 
-import type { BookingsResult } from "@gadaboo/contracts";
 import { buildItinerary, dayDate, dayPlaceName, shortDate } from "@gadaboo/rules";
-import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useMemo } from "react";
 import { RequireAuth } from "@/components/shell";
 import { Button, ErrorNote, Spinner } from "@/components/ui";
-import { api } from "@/lib/api";
-import { useAuth } from "@/lib/auth";
 import { useRoute, useTrip } from "@/lib/queries";
 import { clock } from "@/lib/today";
 import { usePageTitle } from "@/lib/title";
+import { useBookings } from "@/components/bookings-shared";
 
 const MODE: Record<string, string> = { flight: "Flight", hsr: "High-speed train", train: "Train", road: "Road", boat: "Boat", maglev: "Maglev" };
 
@@ -22,11 +19,10 @@ const MODE: Record<string, string> = { flight: "Flight", hsr: "High-speed train"
  * on white. Print it, or save it as a PDF, as a backup for when phones die.
  */
 function Pack({ tripId }: { tripId: string }) {
-  const ready = useAuth().status === "signedIn";
   const trip = useTrip(tripId);
   const current = trip.data?.routes.find((r) => r.isCurrent) ?? trip.data?.routes[0];
   const route = useRoute(current?.id ?? "");
-  const bookings = useQuery({ queryKey: ["bookings", tripId, "current"], queryFn: () => api<BookingsResult>(`/trips/${tripId}/bookings`), enabled: ready });
+  const bookings = useBookings(tripId, null);
   const refs = useMemo(() => new Map((bookings.data?.booked ?? []).flatMap((b) => (b.kind === "leg" ? [[b.id, b] as const] : []))), [bookings.data]);
   const itinerary = useMemo(() => (route.data ? buildItinerary(route.data.stops) : null), [route.data]);
   const stopById = useMemo(() => new Map((route.data?.stops ?? []).map((s) => [s.id, s])), [route.data]);

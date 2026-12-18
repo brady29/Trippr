@@ -8,6 +8,7 @@ import { api } from "@/lib/api";
 import { mentionQuery, wrapSelection, prefixLines, type Edit } from "@/lib/guide-editing";
 import { GuideText } from "./guide-text";
 import { Button, Input, Label, Select } from "./ui";
+import { keys } from "@/lib/query-keys";
 
 export interface GuideDraft {
   title: string;
@@ -33,7 +34,7 @@ function usePlaceSearch(tripId: string, cityCode: string, q: string | null) {
     return () => clearTimeout(t);
   }, [q]);
   return useQuery({
-    queryKey: ["guide-place-search", tripId, cityCode, debounced],
+    queryKey: keys.guides.placeSearch(tripId, cityCode, debounced),
     queryFn: () =>
       api<ActivityPage>(`/trips/${tripId}/activities/page?limit=8&city=${encodeURIComponent(cityCode)}${debounced ? `&q=${encodeURIComponent(debounced)}` : ""}`),
     enabled: debounced !== null && Boolean(cityCode),

@@ -31,7 +31,7 @@ import { useRouter } from "next/navigation";
 import { api, isConflict } from "./api";
 import { useToast } from "@/components/toast";
 import { useAuth } from "./auth";
-import { keys } from "./query-keys";
+import { keys, refreshAfter } from "./query-keys";
 import { routeHref } from "./routes";
 
 /** Queries wait for sign-in so they never fire without a token. */
@@ -45,7 +45,7 @@ export { keys };
  */
 export function tripRouteIds(qc: QueryClient, tripId: string): Set<string> {
   const ids = new Set(qc.getQueryData<TripDetail>(keys.trip(tripId))?.routes.map((r) => r.id) ?? []);
-  for (const q of qc.getQueryCache().findAll({ queryKey: ["route"] })) {
+  for (const q of qc.getQueryCache().findAll({ queryKey: keys.all.routes })) {
     const view = q.state.data as RouteView | undefined;
     if (view?.route?.tripId === tripId) ids.add(view.route.id);
   }
@@ -68,10 +68,10 @@ export function forgetTrip(qc: QueryClient, tripId: string) {
   const text = (list: Iterable<Query>) => [...list].map((q) => JSON.stringify(q.state.data ?? null)).join("\n");
   const shown = text(doomed);
   const candidates = cache.findAll({
-    queryKey: ["comments"],
+    queryKey: keys.all.comments,
     predicate: (q) => typeof q.queryKey[1] === "string" && shown.includes(JSON.stringify(q.queryKey[1])),
   });
-  const elsewhere = candidates.length ? text(cache.findAll({ predicate: (q) => !doomed.has(q) && q.queryKey[0] !== "comments" })) : "";
+  const elsewhere = candidates.length ? text(cache.findAll({ predicate: (q) => !doomed.has(q) && q.queryKey[0] !== keys.all.comments[0] })) : "";
   const comments = candidates.filter((q) => !elsewhere.includes(JSON.stringify(q.queryKey[1])));
   qc.setQueryData<TripListItem[]>(keys.trips, (list) => list?.filter((t) => t.id !== tripId));
   for (const q of [...doomed, ...comments]) cache.remove(q);
@@ -120,7 +120,7 @@ export const useClimate = (cityCodes: readonly string[]) => {
   const ready = useReady();
   const qc = useQueryClient();
   const codes = [...new Set(cityCodes)].sort();
-  const queryKey = ["climate", codes.join(",")];
+  const queryKey = keys.climate(codes.join(","));
   return useQuery({
     queryKey,
     queryFn: () =>
@@ -276,10 +276,6 @@ function send(routeId: string, version: number, edit: SavedEdit): Promise<RouteV
   }
 }
 
-function invalidateTrip(qc: QueryClient, view: RouteView | undefined) {
-  if (view) void qc.invalidateQueries({ queryKey: keys.trip(view.route.tripId) });
-}
-
 /**
  * Every structural edit to a route: applied to the screen at once, sent with
  * the route's version, and rolled back on a 409 or an error. Edits to one
@@ -314,12 +310,9 @@ export function useRouteEdit(routeId: string) {
         "error",
       );
     },
-    onSuccess: (view, edit) => {
+    onSuccess: (view) => {
       qc.setQueryData(keys.route(routeId), view);
-      invalidateTrip(qc, view);
-      if (edit.kind === "addStop" || edit.kind === "deleteStop") {
-        void qc.invalidateQueries({ queryKey: keys.library(routeId) });
-      }
+      refreshAfter(qc, { kind: "route", tripId: view.route.tripId, routeId }, { holds: [keys.route(routeId)] });
     },
   });
 }
@@ -366,11 +359,10 @@ export function usePlanToggle(routeId: string) {
     },
     onSuccess: (view) => {
       qc.setQueryData(keys.route(routeId), view);
-      invalidateTrip(qc, view);
-      void qc.invalidateQueries({ queryKey: keys.tripActivities(view.route.tripId) });
-      // A catalogue place only shows in the stop's library once the group has engaged with it, so planning one (from the
-      // suggestions, say) adds a row that the cached library does not have yet; unplanning one can remove it.
-      void qc.invalidateQueries({ queryKey: keys.library(routeId) });
+      // Among the rest, the stop's library: a catalogue place only shows there once the group has engaged with it, so
+      // planning one (from the suggestions, say) adds a row the cached library does not have yet; unplanning one can
+      // remove it.
+      refreshAfter(qc, { kind: "plans", tripId: view.route.tripId, routeId }, { holds: [keys.route(routeId)] });
     },
   });
 }
@@ -392,7 +384,10 @@ export function usePlanDay(routeId: string) {
       if (context?.previous) qc.setQueryData(keys.route(routeId), context.previous);
       toast(error instanceof Error ? error.message : "I couldn't save that. Try again.", "error");
     },
-    onSuccess: (view) => qc.setQueryData(keys.route(routeId), view),
+    onSuccess: (view) => {
+      qc.setQueryData(keys.route(routeId), view);
+      refreshAfter(qc, { kind: "plans", tripId: view.route.tripId, routeId }, { holds: [keys.route(routeId)] });
+    },
   });
 }
 
@@ -406,11 +401,11 @@ export function useVote() {
     onMutate: ({ activityId, value }) => {
       const patch = <T extends { id: string; votes: number; myVote: -1 | 0 | 1 }>(a: T): T =>
         a.id === activityId ? { ...a, votes: a.votes - a.myVote + value, myVote: value } : a;
-      qc.setQueriesData<StopLibrary[]>({ queryKey: ["library"] }, (old) =>
+      qc.setQueriesData<StopLibrary[]>({ queryKey: keys.all.libraries }, (old) =>
         old?.map((l) => ({ ...l, activities: l.activities.map(patch) })),
       );
       // Both the plain list and the paged library (pages of items) hold activities.
-      qc.setQueriesData({ queryKey: ["trip-activities"] }, (old: unknown) => {
+      qc.setQueriesData({ queryKey: keys.all.activities }, (old: unknown) => {
         if (Array.isArray(old)) return (old as LibraryActivity[]).map(patch);
         const paged = old as { pages?: ActivityPage[] } | undefined;
         if (paged?.pages) return { ...paged, pages: paged.pages.map((p) => ({ ...p, items: p.items.map(patch) })) };
@@ -418,14 +413,10 @@ export function useVote() {
       });
     },
     onError: (error) => {
-      void qc.invalidateQueries({ queryKey: ["library"] });
-      void qc.invalidateQueries({ queryKey: ["trip-activities"] });
+      refreshAfter(qc, { kind: "ideaTally" });
       toast(error instanceof Error ? error.message : "I couldn't record your vote. Try again.", "error");
     },
-    onSettled: () => {
-      void qc.invalidateQueries({ queryKey: ["library"] });
-      void qc.invalidateQueries({ queryKey: ["trip-activities"] });
-    },
+    onSettled: () => refreshAfter(qc, { kind: "ideaTally" }),
   });
 }
 
@@ -437,7 +428,7 @@ export function useCreateRoute(tripId: string) {
     mutationFn: (body: CreateRouteBody) => api<RouteView>(`/trips/${tripId}/routes`, { method: "POST", body }),
     onSuccess: (view) => {
       qc.setQueryData(keys.route(view.route.id), view);
-      void qc.invalidateQueries({ queryKey: keys.trip(tripId) });
+      refreshAfter(qc, { kind: "route", tripId, routeId: view.route.id }, { holds: [keys.route(view.route.id)] });
       router.push(routeHref(tripId, view.route.id));
     },
   });
@@ -447,20 +438,12 @@ export function useCreateActivity() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (body: CreateActivityBody) => api<LibraryActivity>("/activities", { method: "POST", body }),
-    onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: ["library"] });
-      void qc.invalidateQueries({ queryKey: ["trip-activities"] });
-    },
+    onSuccess: (_idea, body) => refreshAfter(qc, { kind: "idea", tripId: body.tripId }),
   });
 }
 
 /** Changes an activity everywhere it appears, so every view of it refetches. */
-function invalidateActivityViews(qc: QueryClient) {
-  void qc.invalidateQueries({ queryKey: ["library"] });
-  void qc.invalidateQueries({ queryKey: ["trip-activities"] });
-  void qc.invalidateQueries({ queryKey: ["route"] });
-  void qc.invalidateQueries({ queryKey: ["graph"] });
-}
+const invalidateActivityViews = (qc: QueryClient) => refreshAfter(qc, { kind: "idea" });
 
 export function useUpdateActivity() {
   const qc = useQueryClient();
@@ -527,8 +510,8 @@ export function useAddComment(activityId: string) {
     },
     onSuccess: (comments) => {
       qc.setQueryData(keys.comments(activityId), comments);
-      void qc.invalidateQueries({ queryKey: ["library"] });
-      void qc.invalidateQueries({ queryKey: ["trip-activities"] });
+      // Lists show how many comments an Idea has.
+      refreshAfter(qc, { kind: "ideaTally" });
     },
   });
 }

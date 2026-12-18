@@ -10,6 +10,7 @@ import { browserPushAvailability, currentSubscription, subscribe, unsubscribe, t
 import { Switch } from "./reminders-card";
 import { useToast } from "./toast";
 import { Button } from "./ui";
+import { keys } from "@/lib/query-keys";
 
 const KINDS: Record<NoticeKind, { label: string; note: string }> = {
   chat_mention: { label: "Mentions", note: "When someone @mentions you in a trip's chat" },
@@ -23,7 +24,7 @@ const KINDS: Record<NoticeKind, { label: string; note: string }> = {
 
 const CHANNELS: Record<NoticeChannel, string> = { push: "Push", telegram: "Telegram", email: "Email" };
 
-const KEY = ["notifications"];
+const KEY = keys.notifications;
 
 /**
  * Notifications: turn them on for this browser (the permission prompt only
@@ -35,7 +36,7 @@ export function NotificationSettings() {
   const qc = useQueryClient();
   const toast = useToast();
   const q = useQuery({ queryKey: KEY, queryFn: () => api<NotificationsView>("/me/notifications"), enabled: ready });
-  const key = useQuery({ queryKey: ["push-key"], queryFn: () => api<PushPublicKey>("/push/public-key"), staleTime: Infinity });
+  const key = useQuery({ queryKey: keys.pushKey, queryFn: () => api<PushPublicKey>("/push/public-key"), staleTime: Infinity });
   // What the browser can do and whether it is subscribed are only known in the browser.
   const [availability, setAvailability] = useState<PushAvailability | null>(null);
   const [subscribed, setSubscribed] = useState(false);

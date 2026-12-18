@@ -4,6 +4,7 @@ import type { BookingOffersResult, BookingProviderInfo, BookingRecord, CheckoutB
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./api";
 import { useAuth } from "./auth";
+import { keys } from "./query-keys";
 
 /**
  * Booking inside Gadaboo (spec feature 3, step 2): the provider's offers for an activity or a stop's hotel, a checkout
@@ -15,14 +16,6 @@ import { useAuth } from "./auth";
 export type BookTarget =
   | { kind: "activity"; tripId: string; activityId: string; stopId: string; title: string; date: string | null }
   | { kind: "stay"; tripId: string; stopId: string; hotelId: string; title: string };
-
-export const bookingKeys = {
-  records: (tripId: string) => ["booking-records", tripId] as const,
-  offers: (target: BookTarget, people: number) =>
-    target.kind === "activity"
-      ? (["booking-offers", "activity", target.activityId, target.date ?? "", people] as const)
-      : (["booking-offers", "stay", target.stopId, target.hotelId, people] as const),
-};
 
 /** The booking provider, or null when there is none (or the config hasn't loaded). */
 export function useBookingProvider(): BookingProviderInfo | null {
@@ -47,7 +40,7 @@ export function useBookingOffers(target: BookTarget, people: number, enabled: bo
   const ready = useAuth().status === "signedIn";
   const provider = useBookingProvider();
   return useQuery({
-    queryKey: bookingKeys.offers(target, people),
+    queryKey: keys.bookingOffers(target, people),
     queryFn: () => api<BookingOffersResult>(offersPath(target, people)),
     enabled: ready && enabled && provider !== null,
     staleTime: 10 * 60_000,
@@ -60,7 +53,7 @@ export function useBookingRecords(tripId: string) {
   const ready = useAuth().status === "signedIn";
   const provider = useBookingProvider();
   return useQuery({
-    queryKey: bookingKeys.records(tripId),
+    queryKey: keys.bookingRecords(tripId),
     queryFn: () => api<TripBookingRecords>(`/trips/${encodeURIComponent(tripId)}/booking-records`),
     enabled: ready && provider !== null,
     staleTime: 60_000,
@@ -72,7 +65,7 @@ export function useCheckout(tripId: string) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (body: CheckoutBody) => api<CheckoutResult>("/bookings/checkout", { method: "POST", body }),
-    onSuccess: () => void qc.invalidateQueries({ queryKey: bookingKeys.records(tripId) }),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: keys.bookingRecords(tripId) }),
   });
 }
 

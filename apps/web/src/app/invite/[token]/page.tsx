@@ -9,6 +9,7 @@ import { BoardHeader, RequireAuth } from "@/components/shell";
 import { Button, ButtonLink, ErrorNote, Spinner } from "@/components/ui";
 import { ApiError, api } from "@/lib/api";
 import { keys, useTrips } from "@/lib/queries";
+import { refreshAfter } from "@/lib/query-keys";
 
 /** What each role can do, as the person joining would say it. */
 const CAN: Record<Role, string> = {
@@ -28,7 +29,7 @@ function Accept({ token, preview }: { token: string; preview: InvitePreview }) {
     // Someone new gets a welcome on the trip's home page; someone who was on it already just goes there.
     onSuccess: ({ tripId }) => {
       // The list of trips now has one more in it.
-      void qc.invalidateQueries({ queryKey: keys.trips });
+      refreshAfter(qc, { kind: "tripList" });
       router.replace(`/trips/${tripId}${mine ? "" : "?welcome=1"}`);
     },
   });
@@ -57,7 +58,7 @@ function Accept({ token, preview }: { token: string; preview: InvitePreview }) {
 
 export default function InvitePage() {
   const { token } = useParams<{ token: string }>();
-  const preview = useQuery({ queryKey: ["invite", token], queryFn: () => api<InvitePreview>(`/invites/${token}`) });
+  const preview = useQuery({ queryKey: keys.invite(token), queryFn: () => api<InvitePreview>(`/invites/${token}`) });
   return (
     <>
       <BoardHeader title={preview.data?.trip.name ?? "Invite"} doc={["Invite", preview.data?.trip.name]} width="max-w-xl" />

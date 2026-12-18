@@ -5,7 +5,7 @@ import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tansta
 import { useToast } from "@/components/toast";
 import { api } from "./api";
 import { useAuth } from "./auth";
-import { keys } from "./queries";
+import { keys, refreshAfter } from "./query-keys";
 
 /**
  * The map's Explore layer and each member's Saved places (docs/mindtrip-features-spec.md, feature 9).
@@ -13,13 +13,9 @@ import { keys } from "./queries";
 
 const useReady = () => useAuth().status === "signedIn";
 
-export const savedKey = ["saved"] as const;
-
 /** Anything that changes which places are the trip's ideas: lists, the map's graph and Explore. */
 export function refreshTripPlaces(qc: QueryClient, tripId: string) {
-  void qc.invalidateQueries({ queryKey: ["library"] });
-  void qc.invalidateQueries({ queryKey: ["trip-activities"] });
-  void qc.invalidateQueries({ queryKey: ["graph", tripId] });
+  refreshAfter(qc, { kind: "idea", tripId });
 }
 
 /**
@@ -29,7 +25,7 @@ export function refreshTripPlaces(qc: QueryClient, tripId: string) {
 export function useExplore(tripId: string, request: ExploreQuery | null) {
   const ready = useReady();
   return useQuery({
-    queryKey: ["trip-activities", tripId, "explore", request] as const,
+    queryKey: keys.explore(tripId, request),
     queryFn: ({ signal }) => {
       const q = new URLSearchParams();
       for (const [k, v] of Object.entries(request ?? {})) {
@@ -47,7 +43,7 @@ export function useExplore(tripId: string, request: ExploreQuery | null) {
 export function useSaved(enabled = true) {
   const { status, me } = useAuth();
   return useQuery({
-    queryKey: savedKey,
+    queryKey: keys.saved,
     queryFn: () => api<SavedResponse>("/me/saved"),
     enabled: enabled && status === "signedIn" && !me?.isDemo,
     staleTime: 30_000,
@@ -62,11 +58,11 @@ export function useToggleSave() {
     mutationFn: ({ activityId, saved }: { activityId: string; saved: boolean; title?: string }) =>
       api(`/activities/${encodeURIComponent(activityId)}/save`, { method: saved ? "PUT" : "DELETE" }),
     onMutate: async ({ activityId, saved, title }) => {
-      await qc.cancelQueries({ queryKey: savedKey });
-      const previous = qc.getQueryData<SavedResponse>(savedKey);
+      await qc.cancelQueries({ queryKey: keys.saved });
+      const previous = qc.getQueryData<SavedResponse>(keys.saved);
       if (previous) {
         const without = previous.places.filter((p) => p.id !== activityId);
-        qc.setQueryData<SavedResponse>(savedKey, {
+        qc.setQueryData<SavedResponse>(keys.saved, {
           places: saved
             ? [{ id: activityId, title: title ?? "", cityCode: "", cityName: "", countryIso: null, lat: null, lon: null, tags: [], summary: null, savedAt: new Date().toISOString(), tripIds: [] }, ...without]
             : without,
@@ -75,10 +71,10 @@ export function useToggleSave() {
       return { previous };
     },
     onError: (error, _v, context) => {
-      if (context?.previous) qc.setQueryData(savedKey, context.previous);
+      if (context?.previous) qc.setQueryData(keys.saved, context.previous);
       toast(error instanceof Error ? error.message : "I couldn't save that. Try again.", "error");
     },
-    onSettled: () => void qc.invalidateQueries({ queryKey: savedKey }),
+    onSettled: () => void qc.invalidateQueries({ queryKey: keys.saved }),
   });
 }
 
@@ -90,7 +86,7 @@ export function useAddSaved(tripId: string) {
     mutationFn: (activityId: string) => api<AddSavedResult>(`/trips/${encodeURIComponent(tripId)}/saved/${encodeURIComponent(activityId)}`, { method: "POST" }),
     onSuccess: (result) => {
       refreshTripPlaces(qc, tripId);
-      void qc.invalidateQueries({ queryKey: savedKey });
+      void qc.invalidateQueries({ queryKey: keys.saved });
       toast(result.outcome === "copied" ? `Added ${result.activity.title} to the trip's ideas` : `${result.activity.title} is one of the trip's ideas now`, "ok");
     },
     onError: (error) => toast(error instanceof Error ? error.message : "I couldn't add that. Try again.", "error"),
@@ -106,8 +102,7 @@ export function usePlanFromMap(tripId: string, routeId: string) {
       api<RouteView>(`/stops/${encodeURIComponent(stopId)}/plans/${encodeURIComponent(activityId)}`, { method: "PUT", body: day ? { day } : {} }),
     onSuccess: (view) => {
       qc.setQueryData(keys.route(routeId), view);
-      void qc.invalidateQueries({ queryKey: keys.trip(tripId) });
-      refreshTripPlaces(qc, tripId);
+      refreshAfter(qc, { kind: "plans", tripId, routeId }, { holds: [keys.route(routeId)] });
     },
     onError: (error) => toast(error instanceof Error ? error.message : "I couldn't plan that. Try again.", "error"),
   });

@@ -1,6 +1,7 @@
 "use client";
 
 import { PLACEHOLDER_NAME, type AuthToken, type BookingProviderInfo, type ClaimResult, type Me } from "@gadaboo/contracts";
+import { keys } from "./query-keys";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { api, ApiError, setTokenGetter, storage } from "./api";
@@ -113,7 +114,7 @@ export function AuthProvider({ children, clerkEnabled }: { children: ReactNode; 
   });
 
   const config = useQuery({
-    queryKey: ["auth-config"],
+    queryKey: keys.authConfig,
     queryFn: () => api<AuthConfig>("/auth/config"),
     staleTime: Infinity,
     retry: 1,
@@ -131,7 +132,7 @@ export function AuthProvider({ children, clerkEnabled }: { children: ReactNode; 
   useEffect(() => {
     if (!offline) return;
     return queryClient.getQueryCache().subscribe((event) => {
-      if (event.type === "updated" && event.action.type === "success" && event.query.queryKey[0] !== "auth-config") setAttempt((n) => n + 1);
+      if (event.type === "updated" && event.action.type === "success" && event.query.queryKey[0] !== keys.authConfig[0]) setAttempt((n) => n + 1);
     });
   }, [offline, queryClient]);
 

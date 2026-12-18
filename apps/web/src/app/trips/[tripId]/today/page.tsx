@@ -1,8 +1,6 @@
 "use client";
 
-import type { BookingsResult } from "@gadaboo/contracts";
 import { buildItinerary, dayDate, dayPlaceName, daysBetween } from "@gadaboo/rules";
-import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useMemo, type ReactNode } from "react";
@@ -11,13 +9,12 @@ import { MapsLink } from "@/components/maps-link";
 import { NearYouNow } from "@/components/near-you-now";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
 import { Button, ButtonLink, ErrorNote, Spinner } from "@/components/ui";
-import { api } from "@/lib/api";
 import { cameraHref } from "@/lib/camera";
-import { useAuth } from "@/lib/auth";
 import { localToday } from "@/lib/local-date";
 import { useRoute, useTrip } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
 import { clock, legDuration, todayPlan } from "@/lib/today";
+import { useBookings } from "@/components/bookings-shared";
 
 const MODE: Record<string, string> = { flight: "Flight", hsr: "High-speed train", train: "Train", road: "Road", boat: "Boat", maglev: "Maglev" };
 
@@ -33,16 +30,11 @@ function Section({ title, children, testId }: { title: string; children: ReactNo
 function Today({ tripId }: { tripId: string }) {
   const router = useRouter();
   const params = useSearchParams();
-  const ready = useAuth().status === "signedIn";
   const trip = useTrip(tripId);
   const current = trip.data?.routes.find((r) => r.isCurrent) ?? trip.data?.routes[0];
   const route = useRoute(current?.id ?? "");
   // Shares the Bookings page's cached answer (and its offline copy): booking references and seats for editors.
-  const bookings = useQuery({
-    queryKey: ["bookings", tripId, "current"],
-    queryFn: () => api<BookingsResult>(`/trips/${tripId}/bookings`),
-    enabled: ready,
-  });
+  const bookings = useBookings(tripId, null);
   const refs = useMemo(
     () => new Map((bookings.data?.booked ?? []).flatMap((b) => (b.kind === "leg" ? [[b.id, { bookingRef: b.bookingRef, seat: b.seat }] as const] : []))),
     [bookings.data],

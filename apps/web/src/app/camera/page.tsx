@@ -2,7 +2,7 @@
 
 import { CAMERA_UPLOAD, acceptAttribute, type CameraIdentification, type CameraItem, type CameraMode, type CameraResult, type CameraTranslation, type LibraryActivity } from "@gadaboo/contracts";
 import { buildItinerary, cameraDefaultMode } from "@gadaboo/rules";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
@@ -17,6 +17,7 @@ import { localToday } from "@/lib/local-date";
 import { currentPosition, isNative, takePhoto, tap } from "@/lib/native";
 import { useRoute, useRouteEdit, useTrip, useTrips } from "@/lib/queries";
 import { todayPlan } from "@/lib/today";
+import { refreshAfter } from "@/lib/query-keys";
 
 const MODES: { id: CameraMode; label: string; hint: string }[] = [
   { id: "translate", label: "Translate", hint: "A menu, a sign or a label" },
@@ -104,6 +105,7 @@ function Camera() {
   const router = useRouter();
   const params = useSearchParams();
   const toast = useToast();
+  const qc = useQueryClient();
   const trips = useTrips();
   const tripId = params.get("trip") ?? "";
   const trip = useTrip(tripId);
@@ -179,6 +181,7 @@ function Camera() {
     },
     onSuccess: ({ pinned, wanted }) => {
       setIdeaAdded(true);
+      refreshAfter(qc, { kind: "idea", tripId });
       toast(wanted && !pinned ? "Added as an idea. I couldn't tell where you are, so it has no pin yet." : `Added as an idea in ${stop?.city.name ?? "the trip"}`, "ok");
     },
     onError: (e) => toast(e instanceof Error ? e.message : "I couldn't add that", "error"),

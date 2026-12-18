@@ -6,6 +6,7 @@ import Link from "next/link";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useToast } from "./toast";
+import { keys } from "@/lib/query-keys";
 
 /** An on-off switch, as on the reminders card and the notification settings. */
 export function Switch({ on, onChange, label, disabled, testId }: { on: boolean; onChange: (on: boolean) => void; label: string; disabled?: boolean; testId?: string }) {
@@ -33,7 +34,7 @@ export function RemindersCard({ tripId }: { tripId: string }) {
   const ready = useAuth().status === "signedIn";
   const qc = useQueryClient();
   const toast = useToast();
-  const key = ["reminders", tripId];
+  const key = keys.reminders(tripId);
   const q = useQuery({ queryKey: key, queryFn: () => api<RemindersView>(`/trips/${tripId}/reminders`), enabled: ready });
   const save = useMutation({
     mutationFn: (body: ReminderSettingsBody) => api<RemindersView>(`/trips/${tripId}/reminders`, { method: "PUT", body }),
