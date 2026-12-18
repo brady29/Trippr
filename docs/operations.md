@@ -844,8 +844,10 @@ either way.
 - The handle (the trip's name and a random code, made the first time someone opens the trip's inbox) finds the trip.
   Trip handles and usernames share one set of names, so neither can take the other's. **Make a new address** (owner)
   gives the trip a new code and retires the old address and the older +token one.
-- The email is kept on the trip (`:InboxMessage`) and everyone on the trip can read it on the Inbox page; the demo
-  account sees what was read from it but not the email. Booking references and seats
+- The email is kept on the trip (`:InboxMessage`, the newest 300 per trip) and everyone on the trip can read it on the
+  Inbox page, as are pastes and uploads; Telegram and Instagram messages aren't kept. The public demo account never
+  sees an address and sees what was read from messages but not the messages.
+- An email sent to several trips' addresses goes to each of them. Booking references and seats
   on the items read from it show to editors only, as on Bookings.
 - From a member's account email, with the sender checking out (as below), editors' items are added straight away;
   viewers' wait for an editor. Either way the member gets a "here's what I added" email. Anything else waits on the

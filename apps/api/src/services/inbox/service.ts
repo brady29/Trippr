@@ -537,9 +537,12 @@ export function createInbox(ctx: InboxContext, options: { linkPreviews: typeof f
       subject: cut(msg.subject, 200),
     };
     const firstLine = cut(text.split("\n").find((l) => l.trim()), 120);
-    // The message itself, for everyone on the trip to read; not a photo for the agent or places read elsewhere.
+    // The message itself, for everyone on the trip to read: emails, pastes and uploads, which members send to the
+    // trip. Not chat messages (a Telegram group can include people who aren't on the trip, who never sent anything to
+    // it), a photo for the agent or places read elsewhere.
+    const kept = !msg.offer && !msg.found && (msg.source === "email" || msg.source === "paste" || msg.source === "upload");
     const keep = () =>
-      msg.offer || msg.found
+      !kept
         ? Promise.resolve()
         : repos.inbox.createMessage({
             ...base,

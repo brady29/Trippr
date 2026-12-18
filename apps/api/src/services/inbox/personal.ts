@@ -5,7 +5,7 @@ import { nowIso } from "../../ids";
 import type { StoredHeldMessage } from "../../repositories/inbox";
 import { buildRouteView } from "../route-view";
 import type { Mailer } from "../reminders/mailer";
-import { isAutomated, personalRecipient, sameEmail, senderVerified } from "./addresses";
+import { isAutomated, recipientsOn, sameEmail, senderVerified, type PersonalRecipient } from "./addresses";
 import { htmlToText } from "./links";
 import { matchTrip, type TripCandidate } from "./match-trip";
 import type { ExtractedItem, ReaderContext, ReaderMessage } from "./reader";
@@ -213,24 +213,37 @@ export function createPersonalInbox(ctx: PersonalInboxContext, inbox: Inbox, mai
    * (an unknown name, over the daily limit).
    */
   async function receive(mail: InboundMail): Promise<boolean> {
-    const to = personalRecipient(mail.recipients, config.INBOX_USER_DOMAIN);
-    if (!to) return false;
-    const tripsAddress = await repos.inbox.tripByHandle(to.username);
-    if (tripsAddress) {
-      await receiveForTrip(tripsAddress, mail);
-      return true;
+    const all = recipientsOn(mail.recipients, config.INBOX_USER_DOMAIN);
+    if (!all.length) return false;
+    // Every trip it was sent to gets it (one email to two trips' addresses, say), each read on its own.
+    const trips = new Set<string>();
+    let personal: PersonalRecipient | null = null;
+    for (const to of all) {
+      const trip = await repos.inbox.tripByHandle(to.username);
+      if (!trip) personal ??= to;
+      else if (!trips.has(trip.tripId)) {
+        trips.add(trip.tripId);
+        await receiveForTrip(trip, mail);
+      }
     }
+    // A personal address on it too: that person's inbox also gets it (the first such address, as before).
+    if (personal) await receivePersonal(personal, mail);
+    return true;
+  }
+
+  /** Mail to someone's own address: read once, matched to one of their trips, or held for them to pick. */
+  async function receivePersonal(to: PersonalRecipient, mail: InboundMail): Promise<void> {
     const owner = await repos.users.byUsername(to.username);
     if (!owner) {
       log.info("inbound email for an unknown username");
-      return true;
+      return;
     }
     const fromOwner = sameEmail(mail.from, owner.email);
     const verified = senderVerified(mail.headers, mail.from);
     const theirs = fromOwner && verified;
     if (!theirs && (await repos.inbox.countInbound(owner.id, today())) > config.INBOX_UNVERIFIED_DAILY_LIMIT) {
       log.warn({ userId: owner.id }, "dropped an inbound email: over the daily limit for unverified senders");
-      return true;
+      return;
     }
     const answer = theirs && !isAutomated(mail.headers, mail.from) && owner.email ? owner.email : null;
 
@@ -265,7 +278,7 @@ export function createPersonalInbox(ctx: PersonalInboxContext, inbox: Inbox, mai
         note,
       });
       if (answer) await replyHeld(answer, mail.subject, items, note);
-      return true;
+      return;
     }
 
     const member = fromOwner ? { id: owner.id, name: owner.name, role: trip.role } : mail.from ? await repos.inbox.memberByEmail(trip.id, mail.from) : null;
@@ -284,7 +297,6 @@ export function createPersonalInbox(ctx: PersonalInboxContext, inbox: Inbox, mai
       ...(items ? { read: rescale(items, rctx.travellers, trip.travellers) } : {}),
     });
     if (answer) await replyAdded(answer, trip, mail.subject, result);
-    return true;
   }
 
   async function list(me: Me): Promise<UserInboxResult> {

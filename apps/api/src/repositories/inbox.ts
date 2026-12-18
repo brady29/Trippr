@@ -129,6 +129,9 @@ export interface InboxUpdate {
   lookup?: InboxLookupState;
 }
 
+/** How many messages each trip keeps (with up to 60,000 characters of text each). */
+export const MESSAGES_KEPT = 300;
+
 /**
  * Inbox items and the messages they came from hang off their trip; the trip also holds its address (its handle, and
  * the secret part of the older +token address).
@@ -220,6 +223,8 @@ export function inboxRepository(db: GraphClient) {
     }): Promise<void> {
       const { attachments, ...rest } = message;
       await db.query(q("inbox/message-create"), { ...rest, attachmentsJson: JSON.stringify(attachments), receivedAt: nowIso() });
+      // Only the newest are kept; an older item then just has no message to open.
+      await db.query(q("inbox/message-prune"), { tripId: message.tripId, keep: MESSAGES_KEPT });
     },
     async messages(tripId: string, limit = 100): Promise<InboxMessageMeta[]> {
       return (await db.query<Row>(q("inbox/message-list"), { tripId, limit }, read)).map(toMessage);

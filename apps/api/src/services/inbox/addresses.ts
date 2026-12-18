@@ -17,9 +17,13 @@ const domainOf = (email: string | null | undefined) => {
   return at > 0 ? email!.slice(at + 1).trim().toLowerCase().replace(/>$/, "") : null;
 };
 
-/** The first of `recipients` on `domain`, read as a username and tag; null when none is. */
-export function personalRecipient(recipients: (string | null | undefined)[], domain: string | undefined): PersonalRecipient | null {
-  if (!domain) return null;
+/**
+ * Every one of `recipients` on `domain`, read as a name (a trip's handle or a username) and tag, in order, each name
+ * once (the first tag it came with).
+ */
+export function recipientsOn(recipients: (string | null | undefined)[], domain: string | undefined): PersonalRecipient[] {
+  if (!domain) return [];
+  const found = new Map<string, PersonalRecipient>();
   for (const raw of recipients) {
     const email = raw?.trim().replace(/^.*</, "").replace(/>.*$/, "").toLowerCase();
     if (!email || domainOf(email) !== domain) continue;
@@ -27,9 +31,14 @@ export function personalRecipient(recipients: (string | null | undefined)[], dom
     const plus = local.indexOf("+");
     const username = plus < 0 ? local : local.slice(0, plus);
     const tag = plus < 0 ? null : local.slice(plus + 1) || null;
-    if (username) return { username, tag };
+    if (username && !found.has(username)) found.set(username, { username, tag });
   }
-  return null;
+  return [...found.values()];
+}
+
+/** The first of `recipients` on `domain`, read as a username and tag; null when none is. */
+export function personalRecipient(recipients: (string | null | undefined)[], domain: string | undefined): PersonalRecipient | null {
+  return recipientsOn(recipients, domain)[0] ?? null;
 }
 
 /**

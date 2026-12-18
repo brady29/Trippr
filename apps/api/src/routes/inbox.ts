@@ -101,8 +101,9 @@ export function inboxRoutes(app: FastifyInstance, ctx: AppContext) {
     return {
       items: items.map((i) => redact(i, canSeePrivate)),
       messages,
-      // A guest gets the address once they sign up (spec feature 2): it lets anyone who has it send to the trip.
-      address: user.guest ? null : await tripAddress(id),
+      // It lets anyone who has it send to the trip: a guest gets it once they sign up (spec feature 2), and the
+      // public demo never does (anyone could mail the shared demo trip, read on Gadaboo's AI budget, for every visitor).
+      address: user.guest || user.isDemo ? null : await tripAddress(id),
       canEdit: hasRole(role, "editor"),
       canReadMessages: !user.isDemo,
       reader: ctx.inboxReader.name,

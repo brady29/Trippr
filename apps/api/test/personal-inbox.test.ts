@@ -238,6 +238,26 @@ describe("the trip's own address", () => {
     expect((await viewer.api.post(`/trips/${TRIP}/inbox/address`)).status).toBe(403);
   });
 
+  it("never shows the public demo an address, so nobody can mail the shared demo trip", async () => {
+    const demo = client(h.app, (await client(h.app).post("/auth/demo")).body.token);
+    const inbox = await demo.get<InboxResult>("/trips/demo-trip/inbox");
+    expect(inbox.status).toBe(200);
+    expect(inbox.body).toMatchObject({ address: null, canEdit: false, canReadMessages: false });
+  });
+
+  it("gives one email to every trip whose address it's sent to", async () => {
+    const korea = (await owner.api.post<{ id: string }>("/trips", { name: "Korea 2029", startDate: "2029-04-01" })).body.id;
+    const japan = (await owner.api.post<{ id: string }>("/trips", { name: "Japan 2029", startDate: "2029-04-10" })).body.id;
+    const [a, b] = await Promise.all([korea, japan].map(async (t) => (await owner.api.get<InboxResult>(`/trips/${t}/inbox`)).body.address!));
+    next = { items: [{ kind: "activity", summary: "Night market", leg: null, stay: null, expense: null, activity: { title: "Night market", cityCode: null, url: null, tags: [], costCad: null, note: null } }] };
+    await post(mail({ ToFull: [{ Email: a }], CcFull: [{ Email: b }, { Email: a }], Subject: "For both trips" }));
+    for (const t of [korea, japan]) {
+      const items = await tripInbox(t);
+      expect(items).toHaveLength(1);
+      expect(items[0]).toMatchObject({ subject: "For both trips", summary: "Night market" });
+    }
+  });
+
   it("gives everyone opening a new trip's inbox at once the same address", async () => {
     const fresh = (await owner.api.post<{ id: string }>("/trips", { name: "Iceland 2029", startDate: "2029-06-01" })).body.id;
     const opened = await Promise.all(Array.from({ length: 5 }, () => owner.api.get<InboxResult>(`/trips/${fresh}/inbox`)));

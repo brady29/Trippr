@@ -125,13 +125,17 @@ function MyInbox() {
                 Change my username
               </button>
             </>
+          ) : me?.username ? (
+            <UsernameForm domain={domain} onDone={() => setChanging(false)} />
           ) : (
-            <>
-              <p className="text-sm text-ink-soft">
-                Pick a username to get your own address. Forward booking emails to it and I&apos;ll add them to the right trip.
-              </p>
-              <UsernameForm domain={domain} onDone={() => setChanging(false)} />
-            </>
+            // Personal addresses aren't given out any more: each trip has its own, which everyone on it can read.
+            <p className="text-sm text-ink-soft" data-testid="trip-addresses-instead">
+              Each trip has its own email address now, which everyone on the trip can send to and read. Find it on the trip&apos;s Inbox page, from{" "}
+              <Link href="/" className="font-medium text-sky hover:underline">
+                your trips
+              </Link>
+              .
+            </p>
           )}
         </section>
 

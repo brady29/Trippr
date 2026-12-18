@@ -1,5 +1,7 @@
 import type { BookingsResult, InboxItem, InboxMessage, InboxResult, LedgerView, LegPrivate, LibraryActivity, RouteView } from "@gadaboo/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { inboxRepository } from "../src/repositories/inbox";
+import { cypher } from "../src/repositories/queries";
 import type { Extracted, InboxReader } from "../src/services/inbox/reader";
 import { client, signIn, startHarness, type Harness } from "./harness";
 
@@ -256,6 +258,19 @@ describe("trip inbox", () => {
     const rotated = await owner.api.post<{ address: string }>(`/trips/${TRIP}/inbox/address`);
     expect(rotated.body.address).not.toContain(token);
     expect((await viewer.api.post(`/trips/${TRIP}/inbox/address`)).status).toBe(403);
+  });
+});
+
+describe("kept messages", () => {
+  it("keeps only a trip's newest messages; their items stay", async () => {
+    const repo = inboxRepository(h.db);
+    const trip = (await owner.api.post<{ id: string }>("/trips", { name: "Prune test", startDate: "2029-01-01" })).body.id;
+    for (const n of [1, 2, 3, 4]) {
+      await repo.createMessage({ id: `msg_prune_${n}`, tripId: trip, source: "paste", from: null, fromName: null, subject: `#${n}`, text: "x", attachments: [] });
+      await new Promise((r) => setTimeout(r, 5));
+    }
+    await h.db.query(cypher("inbox/message-prune", h.db.dialect), { tripId: trip, keep: 2 });
+    expect((await repo.messages(trip)).map((m) => m.subject)).toEqual(["#4", "#3"]);
   });
 });
 
