@@ -2,7 +2,7 @@ import type { ActivityPage, RouteView } from "@gadaboo/contracts";
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { E2E_API_URL, E2E_OWNER_INVITE } from "../playwright.config";
 
-/** Gadaboo Taste: the feed, its filter and votes, the group taste charts, and the split-flap boards. */
+/** Gadaboo Taste: the feed, its filter and votes, and the group taste charts. */
 test.describe.configure({ mode: "serial" });
 
 let token = "";
