@@ -5,6 +5,7 @@ import {
   type AreaVibe,
   type PlannerKind,
   type SetupFlight,
+  type SetupStop,
   type TripSetupResult,
 } from "@gadaboo/contracts";
 import {
@@ -572,6 +573,20 @@ const cad = (n: number) => `$${n.toLocaleString("en-CA")}`;
 export const plural = (n: number, one: string, many: string) =>
   `${n} ${n === 1 ? one : many}`;
 
+/** Settled stops as the result (and a draft) show them, with the ids they were written with, in the same order. */
+export function setupStops(stops: readonly SettledStop[], stopIds: readonly string[]): SetupStop[] {
+  return stops.map((s, i) => ({
+    stopId: at(stopIds, i, "stop"),
+    cityCode: s.cityCode,
+    cityName: s.cityName,
+    countryIso: s.countryIso,
+    nights: s.nights,
+    arrive: s.arrive,
+    why: s.why,
+    mustDos: s.mustDos.map((m) => m.title),
+  }));
+}
+
 /** The run's result and the progress steps' last words, once the settled plan is written and priced. */
 export function report(
   settled: Settled,
@@ -596,16 +611,7 @@ export function report(
     fellBack: settled.fellBack?.message ?? null,
     summary: settled.summary,
     routeId: written.routeId,
-    stops: settled.stops.map((s, i) => ({
-      stopId: at(written.stopIds, i, "stop"),
-      cityCode: s.cityCode,
-      cityName: s.cityName,
-      countryIso: s.countryIso,
-      nights: s.nights,
-      arrive: s.arrive,
-      why: s.why,
-      mustDos: s.mustDos.map((m) => m.title),
-    })),
+    stops: setupStops(settled.stops, written.stopIds),
     dropped: settled.dropped,
     missed: settled.missed.map((m) => m.mustDo.title),
     missedMustDos: settled.missed.map((m) => ({ title: m.mustDo.title, why: m.why })),

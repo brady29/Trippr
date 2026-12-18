@@ -1,4 +1,4 @@
-import type { RouteView, TripDetail, TripSetupResult, TripSetupStatus } from "@gadaboo/contracts";
+import type { RouteView, TripDetail, TripSetupDraft, TripSetupResult, TripSetupStatus } from "@gadaboo/contracts";
 import { addDays } from "@gadaboo/rules";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { RoundRequest, ToolResult } from "../src/ai";
@@ -142,6 +142,15 @@ describe("trip setup with the Gemini planner", () => {
     // The model never writes Maps links: Gadaboo adds them from the places grounding showed.
     expect(JSON.stringify(requests[0]!.outputJsonSchema)).not.toContain("mapsUrl");
     expect(memberText(requests[0]!)).toContain("Aoi Matsuri");
+    // What it nearly always looks up first is in the quiz already: the picked and must-do cities' details, and the
+    // wanted country's best-known cities.
+    const quizText = JSON.parse(memberText(requests[0]!).slice(memberText(requests[0]!).indexOf("{"))) as {
+      cityDetails: { code: string; knownAreas: { name: string }[] }[];
+      citiesInCountries: Record<string, { code: string; name: string }[]>;
+    };
+    expect(quizText.cityDetails.map((c) => c.code).sort()).toEqual(["TYO", "UKY"]);
+    expect(quizText.cityDetails.find((c) => c.code === "TYO")!.knownAreas.map((a) => a.name)).toContain("Asakusa");
+    expect(quizText.citiesInCountries.JP!.map((c) => c.name)).toContain("Osaka");
     // Each round has the run's deadline, less what has gone by.
     expect(requests[0]!.remainingMs).toBeGreaterThan(0);
     expect(requests[0]!.remainingMs).toBeLessThanOrEqual(h.config.PLANNER_TIMEOUT_MS);
@@ -206,6 +215,14 @@ describe("trip setup with the Gemini planner", () => {
     });
     expect(res.status).toBe(200);
     expect(res.body).toMatchObject({ planner: "rules", fellBack: "Vertex AI is unavailable" });
+    // The rules' draft, written while the model was asked, stands as it was: the same route and the same stops.
+    const [row] = await h.db.query<{ draft: string }>("MATCH (t:Trip {id: $tripId}) RETURN t.setupDraft AS draft", { tripId });
+    const drafted = JSON.parse(row!.draft) as TripSetupDraft;
+    expect(drafted.planner).toBe("rules");
+    expect(res.body.routeId).toBe(drafted.routeId);
+    expect(res.body.stops.map((s) => s.stopId)).toEqual(drafted.stops.map((s) => s.stopId));
+    // Once the run is done the result is what shows, not the draft.
+    expect((await owner.api.get<TripSetupStatus>(`/trips/${tripId}/setup`)).body.draft).toBeNull();
     // The first plan's route had stops, so this one is new and the must-do is kept.
     const trip = (await owner.api.get<TripDetail>(`/trips/${tripId}`)).body;
     expect(trip.routes).toHaveLength(2);
@@ -529,7 +546,22 @@ describe("trip setup across API instances", () => {
       },
       { timeout: 5_000, interval: 50 },
     );
+    // The rules' draft is on the trip's (empty) current route within moments, while the planner is still working.
+    await vi.waitFor(
+      async () => {
+        expect((await status(onB)).draft).toBeTruthy();
+      },
+      { timeout: 5_000, interval: 50 },
+    );
     const s = await status(onB);
+    const draft = s.draft!;
+    expect(draft).toMatchObject({ planner: "rules" });
+    expect(draft.stops.length).toBeGreaterThan(0);
+    expect(draft.stops.reduce((n, x) => n + x.nights, 0)).toBe(14);
+    expect(draft.stops.find((x) => x.cityCode === "UKY")?.mustDos).toEqual(["Aoi Matsuri"]);
+    const drafted = (await onB.get<RouteView>(`/routes/${draft.routeId}`)).body;
+    expect(drafted.route.isCurrent).toBe(true);
+    expect(drafted.stops.map((x) => x.id)).toEqual(draft.stops.map((x) => x.stopId));
     expect(s.steps.find((x) => x.key === "read")).toMatchObject({ status: "done", detail: "4 travellers, 14 nights" });
     expect(s.steps.filter((x) => x.status === "waiting").map((x) => x.key)).toEqual(["stays", "ideas", "flights", "budget"]);
     const before = await stored();
@@ -549,13 +581,53 @@ describe("trip setup across API instances", () => {
     const res = await first;
     expect(res.status).toBe(200);
     expect(res.body.stops.map((x) => x.cityCode)).toEqual(["TYO", "UKY", "OSA"]);
+    // The planner's plan took the draft's place on the same route: its stops replaced, the must-do planned once.
+    expect(res.body.routeId).toBe(draft.routeId);
+    const planned = (await owner.api.get<RouteView>(`/routes/${draft.routeId}`)).body;
+    expect(planned.stops.map((x) => x.city.code)).toEqual(["TYO", "UKY", "OSA"]);
+    expect(planned.stops.some((x) => draft.stops.some((d) => d.stopId === x.id))).toBe(false);
+    expect(planned.stops.flatMap((x) => x.planned.map((p) => p.title))).toEqual(["Aoi Matsuri"]);
+    const ideas = (await owner.api.get<{ title: string }[]>(`/trips/${tripId}/activities`)).body;
+    expect(ideas.filter((i) => i.title === "Aoi Matsuri")).toHaveLength(1);
     for (const api of [owner.api, onB]) {
       const done = await status(api);
       expect(done.state).toBe("done");
       expect(done.result?.summary).toBe("Tokyo, then Osaka.");
       expect(done.steps.find((x) => x.key === "route")).toMatchObject({ status: "done" });
       expect(done.steps.some((x) => x.status === "waiting" || x.status === "working")).toBe(false);
+      expect(done.draft).toBeNull();
     }
+  });
+
+  it("leaves a draft the group changed while the planner worked as it is, and puts the plan on a new route", async () => {
+    // The trip's current route has stops now, so the draft goes on a new route of its own.
+    const routesBefore = (await owner.api.get<TripDetail>(`/trips/${tripId}`)).body.routes.length;
+    held.hold();
+    const run = owner.api.post<TripSetupResult>(`/trips/${tripId}/setup`);
+    await held.inside;
+    await vi.waitFor(
+      async () => {
+        expect((await status(owner.api)).draft).toBeTruthy();
+      },
+      { timeout: 5_000, interval: 50 },
+    );
+    const draft = (await status(owner.api)).draft!;
+    const view = (await owner.api.get<RouteView>(`/routes/${draft.routeId}`)).body;
+    const first = view.stops[0]!;
+    const changed = await owner.api.patch<RouteView>(`/stops/${first.id}`, { nights: first.nights + 1, version: view.route.version });
+    expect(changed.status).toBe(200);
+
+    held.release();
+    const res = await run;
+    expect(res.status).toBe(200);
+    expect(res.body.routeId).not.toBe(draft.routeId);
+    expect(res.body.stops.map((x) => x.cityCode)).toEqual(["TYO", "UKY", "OSA"]);
+    // The changed draft is just as the group left it.
+    const kept = (await owner.api.get<RouteView>(`/routes/${draft.routeId}`)).body;
+    expect(kept.route.version).toBe(changed.body.route.version);
+    expect(kept.stops.map((x) => x.id)).toEqual(draft.stops.map((x) => x.stopId));
+    expect(kept.stops[0]!.nights).toBe(first.nights + 1);
+    expect((await owner.api.get<TripDetail>(`/trips/${tripId}`)).body.routes).toHaveLength(routesBefore + 2);
   });
 
   it("reads a run whose instance went away as failed once its deadline passes, and lets the owner run it again", async () => {
@@ -605,14 +677,21 @@ describe("trip setup across API instances", () => {
     held.hold();
     const late = owner.api.post<{ error: { code: string; message: string } }>(`/trips/${tripId}/setup`);
     await held.inside;
+    // Its draft is written first, on a route of its own.
+    await vi.waitFor(
+      async () => {
+        expect((await status(owner.api)).draft).toBeTruthy();
+      },
+      { timeout: 5_000, interval: 50 },
+    );
     // Its deadline passes while it plans (as if its instance had gone), so a run on instance B takes the trip over.
     await h.db.query("MATCH (t:Trip {id: $tripId}) SET t.setupDeadline = $past", { tripId, past: new Date(Date.now() - 1_000).toISOString() });
     const newer = await onB.post<TripSetupResult>(`/trips/${tripId}/setup`);
     expect(newer.status).toBe(200);
     const taken = await stored();
     const after = await written();
-    // The newer run wrote a route with stops, a neighbourhood and an idea...
-    expect(after.routes).toBe(before.routes + 1);
+    // The newer run wrote a route with stops (the late run's draft is one more), a neighbourhood and an idea...
+    expect(after.routes).toBe(before.routes + 2);
     expect(after.stops).toBeGreaterThan(before.stops);
     expect(after.areas).toBe(before.areas + 1);
     expect(after.ideas).toBe(before.ideas + 1);
