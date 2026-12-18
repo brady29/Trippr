@@ -21,7 +21,7 @@ vi.mock("@/lib/clerk", () => ({
   ClerkSignIn: ({ children }: { children: ReactNode }) => children,
   ClerkSignUp: ({ children }: { children: ReactNode }) => children,
 }));
-// The home page's globe needs a canvas; here it only matters that the welcome wraps the pass.
+// The home page's globe needs a canvas; here it only matters that the welcome wraps the account card.
 vi.mock("./welcome", () => ({ Welcome: ({ children }: { children: ReactNode }) => <div data-testid="home-welcome">{children}</div> }));
 
 const { RequireAuth } = await import("./shell");
@@ -41,10 +41,10 @@ const page = (props: { compact?: boolean; lead?: ReactNode } = {}) =>
   );
 
 describe("RequireAuth, signed out", () => {
-  it("shows the home page's whole welcome, with the pass, on the home page", () => {
+  it("shows the home page's whole welcome, with the account card, on the home page", () => {
     page();
     expect(screen.getByTestId("home-welcome")).toBeTruthy();
-    expect(screen.getByTestId("boarding-pass")).toBeTruthy();
+    expect(screen.getByTestId("join-card")).toBeTruthy();
     expect(screen.queryByTestId("join-gate")).toBeNull();
     expect(screen.queryByText("The page")).toBeNull();
   });
@@ -79,10 +79,10 @@ describe("RequireAuth, signed out", () => {
     expect(nav.push).not.toHaveBeenCalled();
   });
 
-  it("shows just the pass, with its lead and no demo, on a page that says what it is", () => {
+  it("shows just the account card, with its lead and no demo, on a page that says what it is", () => {
     nav.path = "/invite/abc";
     page({ compact: true, lead: "Join Japan in the spring" });
-    expect(screen.getByTestId("boarding-pass")).toBeTruthy();
+    expect(screen.getByTestId("join-card")).toBeTruthy();
     expect(screen.queryByTestId("join-gate")).toBeNull();
     expect(screen.getByText("Join Japan in the spring")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Look around a sample trip first" })).toBeNull();
@@ -104,7 +104,7 @@ describe("RequireAuth, signed out", () => {
     expect(screen.queryByTestId("join-gate-invite-tip")).toBeNull();
   });
 
-  it("drops the invite's sign-up lead, and says signing in isn't set up, where the pass has nothing to offer", () => {
+  it("drops the invite's sign-up lead, and says signing in isn't set up, where the card has nothing to offer", () => {
     auth.value = { ...auth.value, canCreateAccount: false, config: { devLogin: false, demo: true, external: false } };
     nav.path = "/invite/abc";
     page({ compact: true, lead: "Create a free account to join" });
@@ -119,6 +119,6 @@ describe("RequireAuth, signed in", () => {
     nav.path = "/trips/asia-2027/map";
     page();
     expect(screen.getByText("The page")).toBeTruthy();
-    expect(screen.queryByTestId("boarding-pass")).toBeNull();
+    expect(screen.queryByTestId("join-card")).toBeNull();
   });
 });

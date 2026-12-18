@@ -41,6 +41,17 @@ that exists.
 - **Names are tidied.** GeoNames writes some Japanese and Korean cities with their suffix ("Nara-shi"); the script
   drops it.
 
+### The welcome page's airport list
+
+The welcome page's "Based out of" box searches before anyone has signed in, so it can't use the API. It reads
+`apps/web/public/data/home-airports.json`, made from these files and `seed/hubs.json`:
+
+```sh
+node scripts/home-airports.mjs
+```
+
+Run it whenever the seed changes. A web test fails when the file is out of step.
+
 ### How they get into the graph
 
 `seedDatabase` loads the world after the trip's own cities (`apps/api/src/db/world.ts`), in batches of 1,000.
