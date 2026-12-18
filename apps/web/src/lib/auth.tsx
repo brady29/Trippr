@@ -1,12 +1,13 @@
 "use client";
 
-import { PLACEHOLDER_NAME, type AuthToken, type BookingProviderInfo, type ClaimResult, type Me } from "@gadaboo/contracts";
+import { PLACEHOLDER_NAME, type AuthToken, type BookingProviderInfo, type ClaimResult, type Me, type TripListItem } from "@gadaboo/contracts";
 import { keys } from "./query-keys";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { api, ApiError, setTokenGetter, storage } from "./api";
 import { forgetDevice } from "./persist";
 import { unsubscribe as unsubscribePush } from "./push";
+import { loadDraft } from "./signup-draft";
 
 const TOKEN_KEY = "trippr.token";
 /** The last account that signed in on this device, so the app can open offline. */
@@ -163,25 +164,39 @@ export function AuthProvider({ children, clerkEnabled }: { children: ReactNode; 
       return;
     }
     let cancelled = false;
+    const signedIn = (user: Me) => {
+      storage.set(ME_KEY, JSON.stringify(user));
+      setMe(user);
+      setOffline(false);
+      setStatus("signedIn");
+    };
+    // Straight after sign-up the first trip is only made once the list of trips says there are none (app/page.tsx):
+    // ask for the list alongside the account rather than after it. Only while the welcome page's answers wait here.
+    if (loadDraft()) void queryClient.prefetchQuery({ queryKey: keys.trips, queryFn: () => api<TripListItem[]>("/trips") });
     (async () => {
       try {
-        let user = await api<Me>("/me");
+        const user = await api<Me>("/me");
         const profile = clerk.profile;
         // Clerk session tokens carry no name or email by default; copy them from the Clerk
         // profile once. The email lets the trip inbox recognise mail you send it.
-        if (!localToken && profile) {
-          const patch = {
-            ...(profile.name && user.name === PLACEHOLDER_NAME ? { name: profile.name } : {}),
-            ...(profile.email && !user.email ? { email: profile.email } : {}),
-          };
-          if (Object.keys(patch).length) user = (await api<Me>("/me", { method: "PATCH", body: patch })) ?? user;
-          // A Clerk username isn't copied over: it would be an email address of its own, and each trip has one now.
-        }
-        if (!cancelled) {
-          storage.set(ME_KEY, JSON.stringify(user));
-          setMe(user);
-          setOffline(false);
-          setStatus("signedIn");
+        const patch =
+          !localToken && profile
+            ? {
+                ...(profile.name && user.name === PLACEHOLDER_NAME ? { name: profile.name } : {}),
+                ...(profile.email && !user.email ? { email: profile.email } : {}),
+              }
+            : {};
+        // A Clerk username isn't copied over: it would be an email address of its own, and each trip has one now.
+        if (cancelled) return;
+        signedIn(user);
+        // The app opens without waiting for the copy: the name and email arrive a moment later. If it fails, the
+        // next sign-in tries again (the account still has the placeholder name or no email).
+        if (Object.keys(patch).length) {
+          api<Me>("/me", { method: "PATCH", body: patch })
+            .then((patched) => {
+              if (!cancelled && patched) signedIn(patched);
+            })
+            .catch(() => undefined);
         }
       } catch (error) {
         if (cancelled) return;
@@ -205,7 +220,7 @@ export function AuthProvider({ children, clerkEnabled }: { children: ReactNode; 
     return () => {
       cancelled = true;
     };
-  }, [localToken, clerk.loaded, clerk.signedIn, clerk.profile, attempt]);
+  }, [localToken, clerk.loaded, clerk.signedIn, clerk.profile, attempt, queryClient]);
 
   const adoptToken = useCallback(
     (auth: AuthToken) => {
