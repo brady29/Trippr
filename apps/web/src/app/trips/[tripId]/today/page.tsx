@@ -193,7 +193,11 @@ function Today({ tripId }: { tripId: string }) {
                 </div>
               ) : (
                 <p className="text-sm text-ink-soft">
-                  {noNight === "Setting off" ? "No hotel tonight: you're on the way there." : "No hotel tonight: you're on the way home."}
+                  {plan.day?.stopId
+                    ? `No hotel tonight: a day out in ${plan.day.cityName ?? "town"}, home tonight.`
+                    : noNight === "Setting off"
+                      ? "No hotel tonight: you're on the way there."
+                      : "No hotel tonight: you're on the way home."}
                 </p>
               )}
             </Section>

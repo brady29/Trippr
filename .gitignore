@@ -11,6 +11,8 @@ coverage/
 .env.*.local
 playwright-report/
 test-results/
+usertest-results/
+apps/web/usertest/scratch/
 .e2e-embeddings/
 .turbo/
 .vercel/

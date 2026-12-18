@@ -15,6 +15,7 @@ import {
   dailyEstimateCad,
   daysBetween,
   flightClassFactor,
+  guessTripShape,
   shortDate,
   type BudgetMode,
   type BudgetStyle,
@@ -342,14 +343,19 @@ export function NewTripWizard({
   const countryPlaces = places.flatMap((p) => (p.kind === "country" ? [p.country] : []));
   const budget = { mode: budgetMode, amountCad: budgetMode === "set" ? amount : null, per: budgetPer };
   const perPersonBudget = budgetPerPerson(budget, travellers);
-  const tripOk = Boolean(name.trim() && startDate && (!latestReturn || latestReturn > startDate));
+  // Home the same day is a day trip.
+  const tripOk = Boolean(name.trim() && startDate && (!latestReturn || latestReturn >= startDate));
+  const sameDay = Boolean(startDate && latestReturn === startDate);
 
   // A rough figure for the review: days on the ground at these comfort levels, before flights.
   const previewIso = cityPlaces[0]?.countryIso ?? countryPlaces[0]?.iso ?? ready[0]?.city?.countryIso ?? null;
   const day = previewIso ? dailyEstimateCad(previewIso, style) : null;
   const dayTotal = day ? day.stay + day.food + day.activities + day.local : null;
   const guessNights = nights ?? Math.max(7, PACE_NIGHTS[pace] * Math.max(1, cityPlaces.length + countryPlaces.length * 2));
-  const groundPerPerson = dayTotal ? dayTotal * guessNights : null;
+  // A day trip is one day out: food, getting around and things to do, with no stay.
+  const groundPerPerson = day && dayTotal ? (sameDay ? day.food + day.activities + day.local : dayTotal * guessNights) : null;
+  // The places named so far, must-do cities included, for guessing the kind of trip.
+  const namedPlaces = new Set([...cityPlaces.map((c) => c.code), ...ready.map((m) => m.city!.code)]).size + countryPlaces.length * 2;
 
   const create = useMutation({
     mutationFn: async () => {
@@ -367,6 +373,7 @@ export function NewTripWizard({
         body: {
           name: name.trim(),
           startDate,
+          shape: guessTripShape({ startDate, latestReturn, places: namedPlaces }),
           travellers,
           ...(home ? { homeCity: home.name, homeCityCode: home.code } : {}),
           ...(latestReturn ? { latestReturn } : {}),
@@ -500,14 +507,16 @@ export function NewTripWizard({
                     {shortDate(startDate)}, {startDate.slice(0, 4)} has already passed. Check the year.{" "}
                   </span>
                 ) : null}
-                {nights
+                {sameDay
+                  ? "A day trip: out and back the same day."
+                  : nights
                   ? `Up to ${nights} nights. I'll plan to fit, and if a route runs past ${shortDate(latestReturn)}, I'll flag it with ways to fix it.`
-                  : latestReturn && startDate && latestReturn <= startDate
-                    ? "Home by has to be after the start."
+                  : latestReturn && startDate && latestReturn < startDate
+                    ? "Home by can't be before the start."
                     : "If you need to be home by a certain day, set it here. Otherwise I'll suggest a length."}
               </p>
             </fieldset>
-            <CityField id="trip-home" label="Flying from (optional)" value={home} onChange={setHome} placeholder="Toronto" hint="I'll use this to estimate flights there and back." />
+            <CityField id="trip-home" label="Home city (optional)" value={home} onChange={setHome} placeholder="Toronto" hint="I'll use this to estimate getting there and back." />
           </>
         ) : null}
 
@@ -727,7 +736,7 @@ export function NewTripWizard({
             <dl className="divide-y divide-line rounded-xl border border-line text-sm" data-testid="quiz-review">
               {[
                 ["Trip", `${name.trim() || "Untitled"} · from ${startDate ? shortDate(startDate) : "?"}${latestReturn ? ` · home by ${shortDate(latestReturn)}` : ""}`, 0],
-                ["Flying from", home ? home.name : "Not set (no flight estimates)", 0],
+                ["Home city", home ? home.name : "Not set (no travel estimates from home)", 0],
                 ["Where", places.length ? places.map((p) => (p.kind === "city" ? p.city.name : p.country.name)).join(", ") : "Not chosen yet", 1],
                 ["Into", interests.length ? interests.map((i) => INTEREST_LABEL[i]).join(", ") : "Anything", 1],
                 ["Pace", PACE_LABEL[pace].title, 1],
@@ -752,7 +761,8 @@ export function NewTripWizard({
             </dl>
             {groundPerPerson ? (
               <p className="text-xs text-ink-soft">
-                Rough guide: about {cad(Math.round(groundPerPerson / 50) * 50)} per person for {guessNights} nights on the ground, before flights.
+                Rough guide: about {cad(Math.round(groundPerPerson / (sameDay ? 10 : 50)) * (sameDay ? 10 : 50))} per person for{" "}
+                {sameDay ? "the day out" : `${guessNights} nights on the ground`}, before getting there.
                 {perPersonBudget && perPersonBudget < groundPerPerson ? " That's over your budget, so I'll look for cheaper options." : ""}
               </p>
             ) : null}

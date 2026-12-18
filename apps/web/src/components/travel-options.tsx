@@ -43,14 +43,25 @@ const PRICED: Record<LegOption["cost"]["source"], { label: string; tone: string 
   distance: { label: "estimate", tone: "bg-paper-2 text-ink-faint" },
 };
 
+/** Where a journey leaves from: the stop before, or home. */
+interface Origin {
+  code: string;
+  name: string;
+  countryIso: string;
+}
+
 /**
- * "Best way here": compares flying, rail, bus and a rental car from the
- * previous stop, with door-to-door time and an estimated cost (flights in the
- * trip's cabin), and lets an editor apply one to the stop.
+ * "Best way here": compares flying, rail, bus and a car from the previous
+ * stop (or from home, for the first stop), with door-to-door time and an
+ * estimated cost (flights in the trip's cabin), and lets an editor apply one
+ * to the stop. With `ownCar` the car is the group's own, costing fuel and
+ * tolls rather than a rental.
  */
 export function TravelOptions({
   stop,
   prev,
+  home,
+  ownCar = false,
   travellers,
   cabin,
   canEdit,
@@ -58,6 +69,9 @@ export function TravelOptions({
 }: {
   stop: StopView;
   prev?: StopView;
+  /** Home, for the first stop: where the group leaves from when there is no stop before. */
+  home?: Origin | null;
+  ownCar?: boolean;
   travellers: number;
   /** The trip's flight comfort level: 1 economy to 4 first. */
   cabin: number;
@@ -67,17 +81,20 @@ export function TravelOptions({
   const [open, setOpen] = useState(false);
   const [priority, setPriority] = useState<TravelPriority>("balanced");
   const ready = useAuth().status === "signedIn";
-  const from = prev?.city.code;
+  const origin: Origin | null = prev ? linkCity(prev) : (home ?? null);
+  const from = origin?.code;
+  // Leave the day before the stop starts, or on its first day from home.
+  const date = prev ? prev.depart : stop.arrive;
   const query = useQuery({
-    queryKey: keys.travelOptions(from, stop.city.code, travellers, priority, cabin, prev?.depart),
+    queryKey: keys.travelOptions(from, stop.city.code, travellers, priority, cabin, date, ownCar),
     queryFn: () =>
       api<TravelOptionsResult>(
-        `/travel-options?from=${from}&to=${stop.city.code}&travellers=${travellers}&priority=${priority}&cabin=${cabin}${prev?.depart ? `&date=${prev.depart}` : ""}`,
+        `/travel-options?from=${from}&to=${stop.city.code}&travellers=${travellers}&priority=${priority}&cabin=${cabin}${date ? `&date=${date}` : ""}${ownCar ? "&ownCar=true" : ""}`,
       ),
     enabled: ready && open && Boolean(from) && from !== stop.city.code,
     staleTime: 10 * 60_000,
   });
-  if (!prev || prev.city.code === stop.city.code) return null;
+  if (!origin || origin.code === stop.city.code) return null;
 
   return (
     <div className="text-xs" data-testid="travel-options">
@@ -86,7 +103,7 @@ export function TravelOptions({
         aria-expanded={open}
         className="inline-flex items-center gap-1 font-medium text-sky hover:underline"
       >
-        {open ? "Hide" : "Best way here"} from {prev.city.name}
+        {open ? "Hide" : "Best way here"} from {origin.name}
       </button>
       {open ? (
         <div className="mt-2 space-y-2 rounded-xl border border-line bg-paper p-2.5">
@@ -112,7 +129,7 @@ export function TravelOptions({
                 className={`flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg px-2 py-1.5 ${o.recommended ? "border border-ok/40 bg-ok/10" : "bg-card"}`}
               >
                 <OptionIcon option={o} />
-                <span className="font-medium">{TRAVEL_LABEL[o.mode]}</span>
+                <span className="font-medium">{o.mode === "car" && ownCar ? "Your car" : TRAVEL_LABEL[o.mode]}</span>
                 {o.recommended ? <span className="rounded-full bg-ok px-1.5 py-px text-xs font-semibold text-on-ok">Recommended</span> : null}
                 <span className="font-mono">{formatDuration(o.minutes)}</span>
                 <span className="font-mono">${o.perPersonCad} pp</span>
@@ -127,7 +144,8 @@ export function TravelOptions({
                 <BookingLinks
                   className="w-full"
                   label="Find tickets on"
-                  links={travelLinks(o.mode, linkCity(prev), linkCity(stop), prev.depart, travellers)}
+                  // The group's own car needs no booking; the home city's country comes from the API when the page lacks it.
+                  links={o.mode === "car" && ownCar ? [] : travelLinks(o.mode, { ...origin, countryIso: origin.countryIso || (query.data?.from.countryIso ?? "") }, linkCity(stop), date, travellers)}
                 />
               </li>
             ))}

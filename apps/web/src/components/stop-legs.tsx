@@ -666,9 +666,12 @@ export function HomeLegs({
   pricesOn = false,
   openNew,
   estimateCad,
+  mode = "flight",
 }: {
   routeId: string;
   legs: Leg[];
+  /** How the group is likely to go home: the form starts on it, and by road there is no ticket to chase. */
+  mode?: LegMode;
   lastCityCode?: string;
   /** The last stop's time zone and the day the plan leaves it. */
   lastTz?: string | null;
@@ -682,13 +685,14 @@ export function HomeLegs({
   estimateCad?: number | null;
 }) {
   const write = useRouteWrite(routeId);
-  const canReturn = Boolean(lastCityCode && homeCityCode && lastCityCode !== homeCityCode && legs.length === 0);
+  const driving = mode === "road";
+  const canReturn = !driving && Boolean(lastCityCode && homeCityCode && lastCityCode !== homeCityCode && legs.length === 0);
   return (
     <LegList
       routeId={routeId}
       legs={legs}
       formId="home"
-      defaultMode="flight"
+      defaultMode={mode}
       toCityCode={homeCityCode ?? undefined}
       prevCityCode={lastCityCode}
       toTz={deviceZone()}
@@ -697,7 +701,11 @@ export function HomeLegs({
       canEdit={canEdit}
       pricesOn={pricesOn}
       lead={sectionLabel("Getting home")}
-      emptyText="No ticket home yet. Once you book it, I'll keep the home date fixed when you change the plan."
+      emptyText={
+        driving
+          ? "You're driving home, so there's no ticket to book. Add one if part of the way is a ferry or a bus."
+          : "No ticket home yet. Once you book it, I'll keep the home date fixed when you change the plan."
+      }
       testId="home-legs"
       openNew={openNew}
       estimateCad={estimateCad}

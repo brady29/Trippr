@@ -1,4 +1,5 @@
 import type { Member, Role, TripListItem, TripRef } from "@gadaboo/contracts";
+import type { TripShape } from "@gadaboo/rules";
 import type { GraphClient } from "../db/graph";
 import { DEMO_USER_ID } from "../demo";
 import { newId, nowIso } from "../ids";
@@ -24,6 +25,7 @@ export function tripsRepository(db: GraphClient) {
       input: {
         name: string;
         startDate: string;
+        shape?: TripShape | null;
         homeCity?: string;
         travellers?: number;
         latestReturn?: string | null;
@@ -46,6 +48,7 @@ export function tripsRepository(db: GraphClient) {
         routeId,
         name: input.name,
         startDate: input.startDate,
+        shape: input.shape ?? null,
         homeCity: input.homeCity ?? null,
         travellers: input.travellers ?? 1,
         latestReturn: input.latestReturn ?? null,
@@ -75,6 +78,7 @@ export function tripsRepository(db: GraphClient) {
       input: {
         name?: string;
         startDate?: string;
+        shape?: TripShape;
         homeCity?: string;
         travellers?: number;
         latestReturn?: string | null;
@@ -92,6 +96,7 @@ export function tripsRepository(db: GraphClient) {
         tripId,
         name: input.name ?? null,
         startDate: input.startDate ?? null,
+        shape: input.shape ?? null,
         homeCity: input.homeCity ?? null,
         travellers: input.travellers ?? null,
         setLatestReturn: input.latestReturn !== undefined,

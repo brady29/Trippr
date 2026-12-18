@@ -1,4 +1,4 @@
-import type { ArriveMode, Budget, TripEstimate, Check, CheckLevel, EventCheck, PlaceStatus, VisaRule, VisaSummary, When } from "@gadaboo/rules";
+import type { ArriveMode, Budget, TripShape, TripEstimate, Check, CheckLevel, EventCheck, PlaceStatus, VisaRule, VisaSummary, When } from "@gadaboo/rules";
 import type { BestTime, GoodFor, PriceLevel } from "./catalogue";
 import type { Leg, StopStay } from "./explorer";
 import type { Cover } from "./media";
@@ -60,6 +60,8 @@ export interface TripRef {
   id: string;
   name: string;
   startDate: string;
+  /** A tour of several places, a stay in one, or a day trip. Unset (older trips) is a tour. */
+  shape?: TripShape | null;
   homeCity?: string | null;
   /** Number of people travelling; 1 when not set. */
   travellers?: number | null;
