@@ -158,10 +158,37 @@ export function canUndoInbox(item: Pick<InboxItem, "status" | "suggestion">): bo
   return Boolean(s.expenseId);
 }
 
+/**
+ * A message sent to the trip (an email, a paste, an upload, a chat message), as everyone on the trip sees it. Its
+ * items point at it by `messageId`.
+ */
+export interface InboxMessageMeta {
+  id: string;
+  source: InboxSource;
+  from: string | null;
+  fromName: string | null;
+  subject: string | null;
+  receivedAt: string;
+  /** The names of the files that came with it. */
+  attachments: string[];
+}
+
+/** A message with its text, for reading it in the trip's inbox. */
+export interface InboxMessage extends InboxMessageMeta {
+  /** The plain text (an HTML email turned into text), cut at 60,000 characters. */
+  text: string;
+}
+
 export interface InboxResult {
   items: InboxItem[];
-  /** The trip's email address, when inbound email is set up on this deployment. */
+  /** The messages the items came from, newest first (only those kept since messages have been kept). */
+  messages: InboxMessageMeta[];
+  /** The trip's own email address (name-code@trips.…), when inbound email is set up on this deployment. */
   address: string | null;
+  /** Whether you can add, discard and undo items (editors); everyone on the trip can read the inbox and send to it. */
+  canEdit: boolean;
+  /** Whether you can open the messages themselves: everyone on the trip but the demo account. */
+  canReadMessages: boolean;
   /** Whether Gemini reads the items (otherwise only links are recognised). */
   reader: "gemini" | "basic";
   /** Whether links are looked up to find the place behind them. */

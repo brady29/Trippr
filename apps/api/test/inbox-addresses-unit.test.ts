@@ -1,8 +1,24 @@
 import { usernameProblem } from "@gadaboo/contracts";
 import { describe, expect, it } from "vitest";
-import { aligned, isAutomated, personalRecipient, senderVerified } from "../src/services/inbox/addresses";
+import { aligned, isAutomated, personalRecipient, senderVerified, tripHandle } from "../src/services/inbox/addresses";
 import { matchTrip, type TripCandidate } from "../src/services/inbox/match-trip";
 import type { ExtractedItem } from "../src/services/inbox/reader";
+
+describe("trip addresses", () => {
+  it("names the trip, with a code after it, as a valid username", () => {
+    expect(tripHandle("Japan Spring 2027", "k3x9")).toBe("japan-spring-2027-k3x9");
+    expect(tripHandle("Sample trip: East Asia", "AB12")).toBe("sample-trip-east-asia-ab12");
+    expect(tripHandle("Café crawl ☕ Montréal", "0000")).toBe("cafe-crawl-montreal-0000");
+    expect(tripHandle("🌏🌏", "zz99")).toBe("trip-zz99");
+  });
+
+  it("keeps long names within a username's length, cut between words", () => {
+    const handle = tripHandle("The big family reunion road trip across Canada", "q1w2");
+    expect(handle).toBe("the-big-family-reunion-q1w2");
+    expect(usernameProblem(handle)).toBeNull();
+    expect(usernameProblem(tripHandle("x".repeat(80), "q1w2"))).toBeNull();
+  });
+});
 
 describe("usernames", () => {
   it("takes names that work as the first half of an email address", () => {

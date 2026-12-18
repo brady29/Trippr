@@ -17,9 +17,13 @@ const domainOf = (email: string | null | undefined) => {
   return at > 0 ? email!.slice(at + 1).trim().toLowerCase().replace(/>$/, "") : null;
 };
 
-/** The first of `recipients` on `domain`, read as a username and tag; null when none is. */
-export function personalRecipient(recipients: (string | null | undefined)[], domain: string | undefined): PersonalRecipient | null {
-  if (!domain) return null;
+/**
+ * Every one of `recipients` on `domain`, read as a name (a trip's handle or a username) and tag, in order, each name
+ * once (the first tag it came with).
+ */
+export function recipientsOn(recipients: (string | null | undefined)[], domain: string | undefined): PersonalRecipient[] {
+  if (!domain) return [];
+  const found = new Map<string, PersonalRecipient>();
   for (const raw of recipients) {
     const email = raw?.trim().replace(/^.*</, "").replace(/>.*$/, "").toLowerCase();
     if (!email || domainOf(email) !== domain) continue;
@@ -27,9 +31,14 @@ export function personalRecipient(recipients: (string | null | undefined)[], dom
     const plus = local.indexOf("+");
     const username = plus < 0 ? local : local.slice(0, plus);
     const tag = plus < 0 ? null : local.slice(plus + 1) || null;
-    if (username) return { username, tag };
+    if (username && !found.has(username)) found.set(username, { username, tag });
   }
-  return null;
+  return [...found.values()];
+}
+
+/** The first of `recipients` on `domain`, read as a username and tag; null when none is. */
+export function personalRecipient(recipients: (string | null | undefined)[], domain: string | undefined): PersonalRecipient | null {
+  return recipientsOn(recipients, domain)[0] ?? null;
 }
 
 /**
@@ -86,6 +95,25 @@ export function isAutomated(headers: Header[] = [], fromEmail: string | null): b
     if (name === "precedence") return /\b(bulk|junk|list|auto_reply)\b/i.test(h.Value);
     return name === "x-autoreply" || name === "x-autorespond" || name === "list-id";
   });
+}
+
+/**
+ * A trip's own address is handle@domain, where the handle is the trip's name and a short random code
+ * (japan-spring-k3x9), so it reads as the trip's and can't be guessed from the name alone. Always a valid username
+ * shape, since usernames share the same addresses.
+ */
+export function tripHandle(name: string, code: string): string {
+  const words = name
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  // At most 24 characters of the name (with the code, within a username's 30), cut at a dash where one is near.
+  let base = words.slice(0, 24);
+  if (words.length > 24 && words[24] !== "-" && base.lastIndexOf("-") >= 12) base = base.slice(0, base.lastIndexOf("-"));
+  base = base.replace(/-+$/, "") || "trip";
+  return `${base}-${code.toLowerCase()}`;
 }
 
 /** The same address however it was written: trimmed, lower case. */

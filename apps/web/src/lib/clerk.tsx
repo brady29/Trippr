@@ -22,17 +22,16 @@ export function ClerkBridge() {
 
   const name = user?.fullName ?? user?.username ?? undefined;
   const email = user?.primaryEmailAddress?.emailAddress ?? undefined;
-  const username = user?.username ?? undefined;
 
   useEffect(() => {
     setClerkState({
       loaded: isLoaded,
       signedIn: Boolean(isSignedIn),
       getToken: () => getTokenRef.current(),
-      profile: name || email || username ? { name, email, username } : undefined,
+      profile: name || email ? { name, email } : undefined,
       signOut: () => clerk.signOut(),
     });
-  }, [isLoaded, isSignedIn, name, email, username, clerk, setClerkState]);
+  }, [isLoaded, isSignedIn, name, email, clerk, setClerkState]);
 
   return null;
 }

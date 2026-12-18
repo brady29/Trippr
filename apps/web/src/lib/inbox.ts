@@ -64,3 +64,15 @@ export function sentBy(item: Pick<InboxItem, "source" | "from" | "fromName">): s
   if (item.source === "seed") return `From the link ${item.fromName ?? "someone"} started the trip with`;
   return `Pasted by ${item.fromName ?? "someone"}`;
 }
+
+/**
+ * The note under an item, for who is reading it. An editor sees the inbox's own note, which tells them what to do
+ * ("Pick a stop to add it to"). Someone who can't add or discard sees what's happening instead: an item still
+ * waiting waits for an editor. Notes about what already happened (added, undone, couldn't read it) are the same for
+ * everyone.
+ */
+export function itemNote(item: Pick<InboxItem, "status" | "kind" | "note">, canEdit: boolean): string | null {
+  if (canEdit || item.status !== "pending") return item.note;
+  if (item.kind === "unknown") return "Nothing to add to the trip was found in this. An editor can add it by hand or discard it.";
+  return "Waiting for an editor to add it.";
+}

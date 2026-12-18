@@ -1,4 +1,4 @@
-import { INBOX_LOOKUP_STATES, type HeldMessage, type InboxItem, type InboxKind, type InboxLookupState, type InboxSource, type InboxStatus, type InboxSuggestion, type Role } from "@gadaboo/contracts";
+import { INBOX_LOOKUP_STATES, type HeldMessage, type InboxItem, type InboxMessage, type InboxMessageMeta, type InboxKind, type InboxLookupState, type InboxSource, type InboxStatus, type InboxSuggestion, type Role } from "@gadaboo/contracts";
 import type { GraphClient } from "../db/graph";
 import { newId, nowIso } from "../ids";
 import { cypher } from "./queries";
@@ -35,6 +35,26 @@ const toItem = (r: Row): InboxItem => ({
   appliedBy: str(r.appliedBy),
   appliedAt: str(r.appliedAt),
   lookup: (INBOX_LOOKUP_STATES as readonly unknown[]).includes(r.lookup) ? (r.lookup as InboxLookupState) : "skipped",
+});
+
+function parseNames(json: unknown): string[] {
+  if (typeof json !== "string" || !json) return [];
+  try {
+    const names = JSON.parse(json) as unknown;
+    return Array.isArray(names) ? names.filter((n): n is string => typeof n === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+const toMessage = (r: Row): InboxMessageMeta => ({
+  id: String(r.id),
+  source: (r.source as InboxSource) ?? "paste",
+  from: str(r.sender),
+  fromName: str(r.senderName),
+  subject: str(r.subject),
+  receivedAt: String(r.receivedAt),
+  attachments: parseNames(r.attachmentsJson),
 });
 
 /** A held message with what the matcher and the reader need again when it's added to a trip. */
@@ -109,7 +129,13 @@ export interface InboxUpdate {
   lookup?: InboxLookupState;
 }
 
-/** Inbox items hang off their trip; the trip also holds the secret part of its inbox address. */
+/** How many messages each trip keeps (with up to 60,000 characters of text each). */
+export const MESSAGES_KEPT = 300;
+
+/**
+ * Inbox items and the messages they came from hang off their trip; the trip also holds its address (its handle, and
+ * the secret part of the older +token address).
+ */
 export function inboxRepository(db: GraphClient) {
   const q = (name: string) => cypher(name, db.dialect);
   const read = { readOnly: true };
@@ -152,6 +178,65 @@ export function inboxRepository(db: GraphClient) {
     async setToken(tripId: string, token: string): Promise<string> {
       await db.query(q("inbox/token-set"), { tripId, token });
       return token;
+    },
+    async getHandle(tripId: string): Promise<string | null> {
+      const [row] = await db.query<{ handle: string | null }>(q("inbox/handle-get"), { tripId }, read);
+      return row?.handle ?? null;
+    },
+    /** Null when another trip, or a person as their username, already has `handle`. */
+    async setHandle(tripId: string, handle: string): Promise<string | null> {
+      try {
+        const [row] = await db.query<{ handle: string }>(q("inbox/handle-set"), { tripId, handle });
+        return row?.handle ?? null;
+      } catch (e) {
+        // Two trips taking the same handle at once: the unique constraint stops the second.
+        if (e instanceof Error && /unique|constraint|already exists/i.test(e.message)) return null;
+        throw e;
+      }
+    },
+    /**
+     * The trip's handle, `handle` when it had none; null when it had none and another trip or a person has `handle`.
+     */
+    async ensureHandle(tripId: string, handle: string): Promise<string | null> {
+      try {
+        const [row] = await db.query<{ handle: string | null }>(q("inbox/handle-ensure"), { tripId, handle });
+        return row?.handle ?? null;
+      } catch (e) {
+        if (e instanceof Error && /unique|constraint|already exists/i.test(e.message)) return null;
+        throw e;
+      }
+    },
+    async tripByHandle(handle: string): Promise<{ tripId: string; name: string } | null> {
+      const [row] = await db.query<{ tripId: string; name: string }>(q("inbox/trip-by-handle"), { handle }, read);
+      return row ?? null;
+    },
+    /** Keeps a message sent to the trip; `id` is what its items carry as messageId. */
+    async createMessage(message: {
+      id: string;
+      tripId: string;
+      source: InboxSource;
+      from: string | null;
+      fromName: string | null;
+      subject: string | null;
+      text: string;
+      attachments: string[];
+    }): Promise<void> {
+      const { attachments, ...rest } = message;
+      await db.query(q("inbox/message-create"), { ...rest, attachmentsJson: JSON.stringify(attachments), receivedAt: nowIso() });
+      // Only the newest are kept; an older item then just has no message to open.
+      await db.query(q("inbox/message-prune"), { tripId: message.tripId, keep: MESSAGES_KEPT });
+    },
+    async messages(tripId: string, limit = 100): Promise<InboxMessageMeta[]> {
+      return (await db.query<Row>(q("inbox/message-list"), { tripId, limit }, read)).map(toMessage);
+    },
+    async message(tripId: string, id: string): Promise<InboxMessage | null> {
+      const [row] = await db.query<Row>(q("inbox/message-get"), { tripId, id }, read);
+      return row ? { ...toMessage(row), text: typeof row.text === "string" ? row.text : "" } : null;
+    },
+    /** Counts one more unverified email to the trip's address today (UTC); returns today's count so far. */
+    async countTripInbound(tripId: string, day: string): Promise<number> {
+      const [row] = await db.query<{ count: number }>(q("inbox/inbound-count-trip"), { tripId, day });
+      return Number(row?.count ?? 0);
     },
     async tripByToken(token: string): Promise<string | null> {
       const [row] = await db.query<{ tripId: string }>(q("inbox/trip-by-token"), { token }, read);

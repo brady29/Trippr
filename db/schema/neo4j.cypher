@@ -25,6 +25,10 @@ CREATE INDEX area_name IF NOT EXISTS FOR (n:Area) ON (n.name);
 // Trip inbox: confirmations and links sent to the trip address.
 CREATE CONSTRAINT inbox_item_id IF NOT EXISTS FOR (n:InboxItem) REQUIRE n.id IS UNIQUE;
 CREATE INDEX trip_inbox_token IF NOT EXISTS FOR (n:Trip) ON (n.inboxToken);
+// The trip's own address, handle@trips.… (one handle per trip; usernames share the same names).
+// Each message sent to it is kept for everyone on the trip to read: (:Trip)-[:HAS_INBOX_MESSAGE]->(:InboxMessage).
+CREATE CONSTRAINT trip_inbox_handle IF NOT EXISTS FOR (n:Trip) REQUIRE n.inboxHandle IS UNIQUE;
+CREATE CONSTRAINT inbox_message_id IF NOT EXISTS FOR (n:InboxMessage) REQUIRE n.id IS UNIQUE;
 
 // Geocoder answers, shared across trips.
 CREATE CONSTRAINT geocode_cache_key IF NOT EXISTS FOR (n:GeocodeCache) REQUIRE n.key IS UNIQUE;
