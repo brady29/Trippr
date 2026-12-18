@@ -377,35 +377,26 @@ class Artefact:
 def run_artefacts(out: Path, date: str) -> list[Artefact]:
     """Every dated folder and report of the run for `date`, in upload order, whether it exists or not.
 
-    This is the one place that says what is left out of the upload. The working state that is not dated
-    (enrich/, enrich-eval/, cache/, downloads/, tmp/) belongs to no run and is never uploaded."""
+    This is the one place that says what is left out of the upload. Everything a run makes is uploaded,
+    including what cannot be made again the same way: the enrichment (a paid LLM batch run whose text a
+    re-run would not repeat), the covers (answers from Wikidata and Commons, which change) and the check
+    results. Only the embeddings are left out (see below). The working state that is not dated (enrich/,
+    enrich-eval/, cache/, downloads/, tmp/) belongs to no run and is never uploaded."""
     return [
         *(Artefact(raw_dir(out, s, date)) for s in raw_sources(out, date)),
         Artefact(staging_dir(out, date)),
         Artefact(matched_dir(out, date)),
         Artefact(curated_dir(out, date)),
+        Artefact(covers_file(out, date).parent),
+        Artefact(enriched_file(out, date).parent),
         Artefact(bundle_dir(out, date)),
         Artefact(report_md(out, date)),
         Artefact(report_json(out, date)),
+        Artefact(checks_file(out, date)),
         Artefact(stay_report_md(out, date)),
         Artefact(stay_checks_file(out, date)),
         # Only on a passed run (report.py writes it then): it is the next run's baseline.
         Artefact(latest_json(out)),
-        Artefact(
-            checks_file(out, date),
-            uploaded=False,
-            note="not known to be deliberate: its results are also in reports/<date>.json, which is uploaded",
-        ),
-        Artefact(
-            covers_file(out, date).parent,
-            uploaded=False,
-            note="not known to be deliberate: the bundle carries the covers it used (city_covers.json)",
-        ),
-        Artefact(
-            enriched_file(out, date).parent,
-            uploaded=False,
-            note="not known to be deliberate: made on the owner's laptop; the bundle carries enrichment.parquet",
-        ),
         Artefact(
             embeddings_dir(out, date),
             uploaded=False,
