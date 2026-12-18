@@ -23,8 +23,7 @@ from typing import Any, Literal
 from pydantic import Field
 
 from .duck import connect, rows, run, sql_str
-from .enrich.settings import enriched_file, eval_root
-from .layout import dated_dirs, read_json
+from .layout import enrich_eval_root, enriched_file, latest_enriched_date, read_json
 from .quality import CheckResult
 from .settings import utc_timestamp
 from .wire import Count, IsoDay, PlaceId, Rejected, UtcTimestamp, WireModel, accept
@@ -99,11 +98,8 @@ class EnrichmentData:
 def find_enrichment(out: Path, date: str) -> tuple[Path, str] | None:
     """The enrichment for the bundle's date, else the newest one before it (enrichment is cached across
     runs, so a bundle built a day later still uses the last enriched answers)."""
-    for d in [date, *reversed([d for d in dated_dirs(out / "enriched") if d < date])]:
-        path = enriched_file(out, d)
-        if path.is_file():
-            return path, d
-    return None
+    found = latest_enriched_date(out, upto=date)
+    return (enriched_file(out, found), found) if found else None
 
 
 def load_enrichment(
@@ -182,7 +178,7 @@ def eval_scores(out: Path, models: list[str]) -> dict[str, Any] | None:
     """The newest-model eval report (out/enrich-eval/<model>/report.json) for the model that enriched the
     most places; None when `eval-enrich` has not been run for it."""
     for model in models:
-        report = eval_root(out, model) / "report.json"
+        report = enrich_eval_root(out, model) / "report.json"
         if not report.is_file():
             continue
         data = read_json(report)

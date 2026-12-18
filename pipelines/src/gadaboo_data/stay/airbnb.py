@@ -24,12 +24,21 @@ from ..cities import City, load_cities
 from ..duck import connect, rows, run, scalar, sql_str
 from ..extract.boc_fx import load_rates, rate_on
 from ..extract.insideairbnb import AirbnbCity, load_city_map
-from ..layout import dated_dirs, raw_dir, read_json, write_json
+from ..layout import (
+    fx_rates_file,
+    latest_fx_date,
+    raw_dir,
+    raw_source_dir,
+    stay_staging_dir,
+    stay_stats_file,
+    stay_table,
+    write_json,
+)
+from ..raw_manifest import read_raw_manifest
 from ..registry import Registry
 from ..settings import CONFIG_DIR
 from .config import StayConfig, load_stay_config
 from .geo import h3_cell, neighbourhood_areas
-from .layout import stay_staging_dir, stay_stats_file, stay_table
 
 log = logging.getLogger(__name__)
 
@@ -113,14 +122,12 @@ def _column_getter(con: duckdb.DuckDBPyConnection, path: Path):
 
 def find_fx_rates(out: Path, date: str) -> tuple[dict[str, dict[str, float]], str]:
     """The newest Bank of Canada response at or before `date`."""
-    candidates = [
-        d
-        for d in dated_dirs(out / "raw" / "boc_fx")
-        if d <= date and (out / "raw" / "boc_fx" / d / "rates.json").is_file()
-    ]
-    if not candidates:
-        raise FileNotFoundError(f"No Bank of Canada rates under {out / 'raw' / 'boc_fx'}; run stay-extract")
-    return load_rates(out / "raw" / "boc_fx" / candidates[-1] / "rates.json"), candidates[-1]
+    found = latest_fx_date(out, date)
+    if not found:
+        raise FileNotFoundError(
+            f"No Bank of Canada rates under {raw_source_dir(out, 'boc_fx')}; run stay-extract"
+        )
+    return load_rates(fx_rates_file(out, found)), found
 
 
 def _listing_select(
@@ -182,10 +189,10 @@ def stage_airbnb(
     registry.require(SOURCE)
     cfg = cfg or load_stay_config(config_dir)
     directory = raw_dir(out, SOURCE, date)
-    meta = read_json(directory / "_meta.json")
+    meta = read_raw_manifest(out, SOURCE, date)
     mapping = load_city_map(config_dir)
     by_code = {c.code: c for c in (cities or load_cities(config_dir=config_dir))}
-    snapshots: dict[str, str] = meta["snapshots"]
+    snapshots = meta.snapshots
     rates, fx_date = find_fx_rates(out, date)
 
     con = connect()
@@ -456,8 +463,8 @@ def _stats(
     return {
         "source": SOURCE,
         "snapshots": dict(sorted(snapshots.items())),
-        "licence": meta.get("licence"),
-        "attribution": meta.get("attribution"),
+        "licence": meta.licence,
+        "attribution": meta.attribution,
         "fx_raw_date": fx_date,
         "listings": scalar(con, "SELECT count(*) FROM airbnb_listing"),
         "per_city": per_city,
@@ -465,7 +472,5 @@ def _stats(
         "price_floor_cad": cfg.price.floor_cad,
         "outlier_percentile": cfg.price.outlier_percentile,
         "max_min_nights": cfg.price.max_min_nights,
-        "raw_files": {
-            k: {"sha256": v["sha256"], "snapshot": v["snapshot"]} for k, v in meta["files"].items()
-        },
+        "raw_files": {k: {"sha256": v.sha256, "snapshot": v.snapshot} for k, v in meta.files.items()},
     }

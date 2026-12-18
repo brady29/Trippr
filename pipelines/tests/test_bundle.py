@@ -57,12 +57,11 @@ from gadaboo_data.checks import check
 from gadaboo_data.cities import load_cities, load_countries
 from gadaboo_data.curation import curate, load_curation_config
 from gadaboo_data.files import read_jsonl_gz
-from gadaboo_data.layout import bundle_dir, curated_file
+from gadaboo_data.layout import bundle_dir, curated_file, curated_stay_dir, stay_staging_dir, stay_table
 from gadaboo_data.match import match
 from gadaboo_data.quality import run_checks
 from gadaboo_data.stay import checks as stay_checks
 from gadaboo_data.stay.config import load_stay_config
-from gadaboo_data.stay.layout import curated_stay_dir, stay_staging_dir, stay_table
 from gadaboo_data.taxonomy import load_taxonomy
 
 from .conftest import FIXTURE_DATE, FIXTURES

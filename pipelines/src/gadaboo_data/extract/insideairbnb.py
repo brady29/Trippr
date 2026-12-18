@@ -27,11 +27,12 @@ from typing import Any
 
 from ..cities import City
 from ..duck import connect, scalar, sql_str
-from ..layout import raw_dir, read_json, write_json
+from ..layout import raw_dir, raw_meta_file
+from ..raw_manifest import read_manifest_file, write_raw_manifest
 from ..registry import Registry
 from ..settings import CONFIG_DIR, utc_now
 from .common import sha256_file
-from .polite_http import PoliteClient
+from .http import PoliteClient
 
 log = logging.getLogger(__name__)
 
@@ -202,16 +203,16 @@ def extract(
     not_covered = [c.code for c in cities if c.code not in mapping]
     directory = raw_dir(out, SOURCE, date)
     directory.mkdir(parents=True, exist_ok=True)
-    meta_path = directory / "_meta.json"
-    previous = read_json(meta_path) if meta_path.is_file() else {}
-    files: dict[str, dict[str, Any]] = dict(previous.get("files", {}))
+    meta_path = raw_meta_file(out, SOURCE, date)
+    previous = read_manifest_file(meta_path) if meta_path.is_file() else None
+    files: dict[str, dict[str, Any]] = previous.to_wire().get("files", {}) if previous else {}
 
     log.info("insideairbnb: %d of %d cities are covered", len(wanted), len(cities))
     index = parse_index(client.get_text(index_url), data_host)
     for key in unmapped_datasets(index, mapping, cities):
         log.warning("Inside Airbnb now lists %s; add it to config/insideairbnb_cities.csv", "/".join(key))
 
-    snapshots: dict[str, str] = dict(previous.get("snapshots", {}))
+    snapshots: dict[str, str] = dict(previous.snapshots) if previous else {}
     for city in wanted:
         ab = mapping[city.code]
         dates = index.get(ab.key)
@@ -249,27 +250,25 @@ def extract(
             }
 
     covered = sorted({f["city"] for f in files.values()})
-    meta = {
-        "source": SOURCE,
-        "source_name": entry.name,
-        "licence": entry.licence,
-        "attribution": entry.attribution.strip(),
-        "terms_checked_on": entry.terms_checked_on.isoformat(),
-        "version": max(snapshots.values()) if snapshots else None,
-        "dataset_path": index_url,
-        "query_template": f"{DATA_HOST}/<country>/<region>/<city>/<snapshot>/<file>",
-        "run_date": date,
-        "fetched_at": max((f["fetched_at"] for f in files.values()), default=utc_now().isoformat()),
-        "row_count": sum(f["rows"] or 0 for f in files.values() if f["name"] == "listings.csv.gz"),
-        "user_agent": client.user_agent,
-        "requests": client.requests,
-        "snapshots": dict(sorted(snapshots.items())),
-        "coverage": {
-            "covered": covered,
-            "not_covered_in_this_run": sorted(not_covered),
-            "note": "Inside Airbnb has datasets only for some cities; see config/insideairbnb_cities.csv",
+    return write_raw_manifest(
+        meta_path,
+        source=SOURCE,
+        entry=entry,
+        version=max(snapshots.values()) if snapshots else None,
+        dataset_path=index_url,
+        query_template=f"{DATA_HOST}/<country>/<region>/<city>/<snapshot>/<file>",
+        run_date=date,
+        fetched_at=max((f["fetched_at"] for f in files.values()), default=utc_now().isoformat()),
+        row_count=sum(f["rows"] or 0 for f in files.values() if f["name"] == "listings.csv.gz"),
+        extra={
+            "user_agent": client.user_agent,
+            "requests": client.requests,
+            "snapshots": dict(sorted(snapshots.items())),
+            "coverage": {
+                "covered": covered,
+                "not_covered_in_this_run": sorted(not_covered),
+                "note": "Inside Airbnb has datasets only for some cities; see config/insideairbnb_cities.csv",
+            },
         },
-        "files": dict(sorted(files.items())),
-    }
-    write_json(meta_path, meta)
-    return meta
+        files=files,
+    ).to_wire()

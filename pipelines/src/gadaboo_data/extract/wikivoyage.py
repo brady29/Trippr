@@ -33,7 +33,7 @@ from typing import Any
 
 from ..cities import City
 from ..duck import connect, sql_str
-from ..layout import raw_dir
+from ..layout import raw_dir, wikivoyage_downloads_dir
 from ..registry import Registry
 from .common import ExtractRun
 from .http import USER_AGENT, PoliteClient
@@ -331,7 +331,7 @@ def fetch_dump(out: Path, client: PoliteClient) -> tuple[Path, dict[str, Any]]:
     """The dump file (downloaded when missing) and facts about it."""
     latest_url = f"{DUMP_BASE}/latest/{DUMP_FILE}"
     stamp = dump_date_of(client, latest_url)
-    folder = out / "downloads" / "wikivoyage" / stamp
+    folder = wikivoyage_downloads_dir(out) / stamp
     path = folder / DUMP_FILE
     sha_expected = None
     try:
@@ -367,7 +367,15 @@ def extract(
     client: PoliteClient | None = None,
 ) -> dict[str, Any]:
     entry = registry.require(SOURCE)
-    client = client or PoliteClient(min_interval=2.0, timeout=120)
+    client = (
+        client
+        or PoliteClient(
+            min_interval=2.0,
+            timeout=120,
+            backoff=30.0,
+            check_robots=False,  # as before the clients were merged; dumps.wikimedia.org's robots.txt was not checked
+        )
+    )
     facts: dict[str, Any]
     if dump is None:
         dump, facts = fetch_dump(out, client)

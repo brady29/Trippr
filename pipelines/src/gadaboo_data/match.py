@@ -33,7 +33,16 @@ import duckdb
 
 from .cities import haversine_km
 from .duck import connect, run, scalar, sql_str
-from .layout import golden_file, links_file, match_stats_file, staged_file, staged_sources, write_json
+from .layout import (
+    duckdb_temp_dir,
+    golden_file,
+    links_file,
+    match_stats_file,
+    staged_file,
+    staged_sources,
+    wikidata_qids_file,
+    write_json,
+)
 from .registry import Registry
 from .settings import CONFIG_DIR
 from .similarity import address_key, name_key, name_tokens, phone_key, website_key
@@ -459,7 +468,7 @@ def build_golden(con: duckdb.DuckDBPyConnection, out: Path, date: str, city: str
            FROM links l JOIN staged s ON s.source = l.source AND s.source_id = l.source_id
            WHERE s.city_code = {sql_str(city)}""",
     )
-    aux = out / "staging" / date / "aux" / "wikidata_qids.parquet"
+    aux = wikidata_qids_file(out, date)
     if aux.is_file():
         run(con, f"CREATE OR REPLACE VIEW qid_info AS SELECT * FROM read_parquet({sql_str(aux.as_posix())})")
     else:
@@ -605,7 +614,7 @@ def match(
     if not sources:
         raise FileNotFoundError(f"No staged data for {date} under {out}; run stage first")
     started = time.monotonic()
-    con = open_match_connection(out, date, sources, temp_dir=out / "tmp" / "duckdb")
+    con = open_match_connection(out, date, sources, temp_dir=duckdb_temp_dir(out))
     load_families(con, config_dir)
     _create_output_tables(con)
     all_cities = [r[0] for r in run(con, "SELECT DISTINCT city_code FROM staged ORDER BY 1")]

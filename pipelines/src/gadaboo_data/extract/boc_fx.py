@@ -13,11 +13,12 @@ from datetime import timedelta
 from pathlib import Path
 from typing import Any
 
-from ..layout import raw_dir, write_json
+from ..layout import fx_rates_file, raw_meta_file
+from ..raw_manifest import write_raw_manifest
 from ..registry import Registry
 from ..settings import utc_now
 from .common import sha256_file
-from .polite_http import PoliteClient
+from .http import PoliteClient
 
 log = logging.getLogger(__name__)
 
@@ -39,36 +40,34 @@ def extract(
     date: str,
     registry: Registry,
     client: PoliteClient | None = None,
+    endpoint: str = VALET,
 ) -> dict[str, Any]:
     """Fetch the daily rates of `currencies` from LOOKBACK_DAYS before `first` through `last`."""
     entry = registry.require(SOURCE)
     client = client or PoliteClient()
     start = (date_cls.fromisoformat(first) - timedelta(days=LOOKBACK_DAYS)).isoformat()
     series = ",".join(series_id(c) for c in sorted(set(currencies)))
-    url = f"{VALET}/{series}/json?start_date={start}&end_date={last}"
+    url = f"{endpoint}/{series}/json?start_date={start}&end_date={last}"
     log.info("bank of canada rates %s..%s for %s", start, last, series)
     body = client.get_bytes(url, accept="application/json")
-    directory = raw_dir(out, SOURCE, date)
-    directory.mkdir(parents=True, exist_ok=True)
-    target = directory / "rates.json"
+    target = fx_rates_file(out, date)
+    target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(body)
     observations = json.loads(body).get("observations", [])
     fetched = utc_now().isoformat()
-    meta = {
-        "source": SOURCE,
-        "source_name": entry.name,
-        "licence": entry.licence,
-        "attribution": entry.attribution.strip(),
-        "terms_checked_on": entry.terms_checked_on.isoformat(),
-        "version": last,
-        "dataset_path": VALET,
-        "query_template": url,
-        "run_date": date,
-        "fetched_at": fetched,
-        "row_count": len(observations),
-        "currencies": sorted(set(currencies)),
-        "files": {
-            "rates.json": {
+    return write_raw_manifest(
+        raw_meta_file(out, SOURCE, date),
+        source=SOURCE,
+        entry=entry,
+        version=last,
+        dataset_path=endpoint,
+        query_template=url,
+        run_date=date,
+        fetched_at=fetched,
+        row_count=len(observations),
+        extra={"currencies": sorted(set(currencies))},
+        files={
+            target.name: {
                 "city": None,
                 "rows": len(observations),
                 "bytes": target.stat().st_size,
@@ -76,9 +75,7 @@ def extract(
                 "fetched_at": fetched,
             }
         },
-    }
-    write_json(directory / "_meta.json", meta)
-    return meta
+    ).to_wire()
 
 
 def load_rates(path: Path) -> dict[str, dict[str, float]]:

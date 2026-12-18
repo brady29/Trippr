@@ -8,8 +8,7 @@ from types import SimpleNamespace
 
 from gadaboo_data.enrich.inputs import read_places, taxonomy
 from gadaboo_data.enrich.run import write_enrichment
-from gadaboo_data.enrich.settings import enriched_file, eval_root
-from gadaboo_data.layout import curated_file, write_json
+from gadaboo_data.layout import curated_file, enrich_eval_root, enriched_file, write_json
 
 MODEL = "claude-haiku-5-5"
 ENRICHED_AT = "2026-11-18T09:30:00+00:00"
@@ -42,7 +41,7 @@ def answer(i: int, name: str, category: str, *, empty_summary: bool = False) -> 
 def write_fixture_eval(out: Path) -> Path:
     """An eval-enrich report.json with made-up scores (a fixture, not a real run), so the bundle test and the
     app's Data page cover the scores path."""
-    report = eval_root(out, MODEL) / "report.json"
+    report = enrich_eval_root(out, MODEL) / "report.json"
     write_json(
         report,
         {

@@ -27,7 +27,7 @@ import numpy as np
 from pydantic import BaseModel, ConfigDict, Field
 
 from ..files import sha256_file
-from ..layout import read_json, write_json
+from ..layout import embeddings_cache_file, embeddings_dir, read_json, write_json
 from ..settings import utc_now
 from ..wire import Count, NonEmpty, Sha256Hex
 from .embedders import Embedder, fingerprint
@@ -66,20 +66,9 @@ class EmbeddingsManifest(BaseModel):
     ids_sha256: Sha256Hex
 
 
-def embeddings_dir(out: Path, date: str) -> Path:
-    return out / "embeddings" / date
-
-
-def latest_embeddings_date(out: Path) -> str | None:
-    from ..layout import dated_dirs
-
-    dates = dated_dirs(out / "embeddings")
-    return dates[-1] if dates else None
-
-
 def cache_file(out: Path, embedder: Embedder) -> Path:
     slug = re.sub(r"[^A-Za-z0-9._-]+", "_", embedder.name)
-    return out / "cache" / "embeddings" / f"{slug}.parquet"
+    return embeddings_cache_file(out, slug)
 
 
 def content_hash(embedder: Embedder, text: str) -> str:

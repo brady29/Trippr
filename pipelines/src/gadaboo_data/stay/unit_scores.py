@@ -12,8 +12,8 @@ import duckdb
 
 from ..cities import City
 from ..duck import rows, run, sql_str
+from ..layout import stay_table
 from .config import StayConfig
-from .layout import stay_table
 from .scoring import UnitFacts, blend, cheaper_than_share, explain, parts_for
 
 UNIT_KINDS = ("city", "area", "neighbourhood", "h3")

@@ -22,6 +22,10 @@ bundle  ─► bundles/<date>/{places.jsonl.gz, places.parquet, sources.json, ma
 upload  ─► gs://$DATA_BUCKET/...             (same layout)
 ```
 
+`upload` copies the run's `raw/`, `staging/`, `matched/`, `curated/` and `bundles/` folders and its reports. It does not copy
+`embeddings/<date>/` (uploaded by hand, see docs/data-platform.md), `enriched/<date>/`, `covers/<date>/` or
+`reports/<date>.checks.json`; the list and the reason for each is `run_artefacts` in `layout.py`.
+
 ## Running it locally
 
 Needs Python 3.12 and [uv](https://docs.astral.sh/uv/) (`pip install uv` works too).
@@ -79,7 +83,7 @@ took about 37 minutes on a home connection for 6.8 million rows (560 MB of raw P
 | `config/city_radius.csv` | Per-city radius overrides (small towns and islands at 10 km, Macau at 10 km) |
 | `config/curation.yaml`, `config/category_weight.csv` | Curation settings: graph budget, per-city floor and cap, score weights, category weights and shares, colour-tag mix |
 | `config/countries.csv` | Country bounding boxes (for the coordinate check) and local languages (for `name_local`) |
-| `src/gadaboo_data/` | `extract/` (one module per source), `stage.py`, `match.py`, `similarity.py`, `eval_er.py`, `checks.py`, `quality.py` (what each shared rule means, and the check runner), `wire.py` and `contract.py` (the bundle format's value types and writer, and its export as JSON Schema for the API's tests), `files.py`, `report.py`, `storage.py`, `cli.py` |
+| `src/gadaboo_data/` | `layout.py` (where every file of a run lives, the newest and the previous dated folder, and what is uploaded), `raw_manifest.py` (the `_meta.json` every extract writes), `extract/` (one module per source; `extract/http.py` is the one polite HTTP client), `stage.py`, `match.py`, `similarity.py`, `eval_er.py`, `checks.py`, `quality.py` (what each shared rule means, and the check runner), `wire.py` and `contract.py` (the bundle format's value types and writer, and its export as JSON Schema for the API's tests), `files.py`, `report.py`, `storage.py`, `cli.py` |
 | `eval/` | The hand-labelled pairs for entity resolution and how they were labelled (`eval/README.md`) |
 | `tests/` | pytest; `tests/fixtures/` holds the two-city fixtures and the golden output |
 
@@ -348,7 +352,7 @@ no market layer, only open-data hotels and place-based scores. The city to datas
 
 **Licences and manners.** Inside Airbnb is CC BY 4.0; its Data Policies ask for attribution, not to scrape the
 site, to download once rather than on every run and not to republish the data. So the downloader reads the
-index page once, fetches one file at a time with a pause, identifies itself with a generic User-Agent, obeys
+index page once, fetches one file at a time with a pause, identifies itself with the pipeline's User-Agent, obeys
 `robots.txt`, never refetches a snapshot whose checksum matches, keeps raw and staged listings private and
 publishes aggregates only (units under 3 listings are emptied; no listing ids, host ids, names or links leave
 `staging/`). Nothing is taken from Airbnb, Booking or Google. Exchange rates come from the Bank of Canada

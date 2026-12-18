@@ -19,7 +19,7 @@ import duckdb
 from ..cities import City, Country, load_cities, load_countries
 from ..duck import connect, rows, run, scalar, sql_str
 from ..extract.common import sha256_file
-from ..layout import DATE_RE, raw_dir, read_json, reports_dir
+from ..layout import raw_dir, read_json, stay_checks_file, stay_checks_files, stay_stats_file, stay_table
 from ..quality import (
     DUPLICATE_RADIUS_M,
     MAX_OUTSIDE_COUNTRY_SHARE,
@@ -39,12 +39,12 @@ from ..quality import (
     unregistered_licences,
     with_name_key_sql,
 )
+from ..raw_manifest import read_raw_manifest
 from ..registry import Registry
 from ..settings import CONFIG_DIR
 from .airbnb import LISTING_COLUMNS
 from .config import StayConfig, load_stay_config
 from .hotels import HOTEL_COLUMNS, KINDS
-from .layout import stay_checks_file, stay_stats_file, stay_table
 from .unit_scores import LISTING_STAT_COLUMNS, UNIT_COLUMNS
 
 log = logging.getLogger(__name__)
@@ -389,12 +389,12 @@ def check_airbnb(con: duckdb.DuckDBPyConnection, ctx: StayCheckContext) -> list[
         )
     )
     entry = ctx.registry.sources.get("insideairbnb")
-    meta = read_json(raw_dir(ctx.out, "insideairbnb", ctx.date) / "_meta.json")
+    meta = read_raw_manifest(ctx.out, "insideairbnb", ctx.date)
     licence_ok = bool(
         entry
-        and licence_parts(meta.get("licence"))
-        and licence_parts(meta.get("licence")) == entry.licence_ids()
-        and meta.get("attribution")
+        and licence_parts(meta.licence)
+        and licence_parts(meta.licence) == entry.licence_ids()
+        and meta.attribution
     )
     results.append(
         CheckResult(
@@ -408,9 +408,9 @@ def check_airbnb(con: duckdb.DuckDBPyConnection, ctx: StayCheckContext) -> list[
     if ctx.verify_raw:
         mismatched = []
         directory = raw_dir(ctx.out, "insideairbnb", ctx.date)
-        for rel, f in meta["files"].items():
+        for rel, f in meta.files.items():
             path = directory / rel
-            if not path.is_file() or sha256_file(path) != f["sha256"]:
+            if not path.is_file() or sha256_file(path) != f.sha256:
                 mismatched.append(rel)
         results.append(
             CheckResult(
@@ -418,7 +418,7 @@ def check_airbnb(con: duckdb.DuckDBPyConnection, ctx: StayCheckContext) -> list[
                 "fail" if mismatched else "pass",
                 f"raw files missing or changed since download: {mismatched}"
                 if mismatched
-                else f"{len(meta['files'])} raw files match their recorded checksums",
+                else f"{len(meta.files)} raw files match their recorded checksums",
             )
         )
     return results
@@ -571,8 +571,7 @@ def _units_missing() -> list[CheckResult]:
 
 def find_stay_baseline(out: Path, date: str) -> dict[str, Any] | None:
     """The most recent earlier stay checks file that passed."""
-    files = reports_dir(out).glob("*.stay.checks.json")
-    return latest_passed(((p.name[:10], p) for p in files if DATE_RE.match(p.name[:10])), date)
+    return latest_passed(stay_checks_files(out), date)
 
 
 def check(

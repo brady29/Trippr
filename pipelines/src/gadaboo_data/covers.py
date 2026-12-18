@@ -35,7 +35,7 @@ from typing import Any, Literal, Protocol
 from pydantic import BaseModel, ConfigDict, Field
 
 from .cities import City
-from .layout import covers_file, curated_file, dated_dirs, read_json, write_json
+from .layout import covers_file, curated_file, latest_covers_date, read_json, write_json
 from .settings import utc_now, utc_timestamp
 from .wire import CityCode, Count, IsoDay, NonEmpty, Qid, WireModel
 
@@ -259,7 +259,11 @@ class WikimediaFetcher:
         if client is None:
             from .extract.http import PoliteClient
 
-            client = PoliteClient(min_interval=MIN_INTERVAL_S)
+            client = PoliteClient(
+                min_interval=MIN_INTERVAL_S,
+                backoff=30.0,
+                check_robots=False,  # a documented API, not pages to crawl (see extract/http.py)
+            )
         self.client = client
 
     def sparql(self, query: str) -> list[dict[str, dict[str, str]]]:
@@ -303,11 +307,8 @@ def commons_covers(fetcher: CoverFetcher, files: Iterable[str]) -> dict[str, Bun
 
 def find_covers(out: Path, date: str) -> tuple[Path, str] | None:
     """covers.json for the date, else the newest one before it."""
-    for d in [date, *reversed([d for d in dated_dirs(out / "covers") if d < date])]:
-        path = covers_file(out, d)
-        if path.is_file():
-            return path, d
-    return None
+    found = latest_covers_date(out, upto=date)
+    return (covers_file(out, found), found) if found else None
 
 
 def read_covers(path: Path) -> CoversFile:

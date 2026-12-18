@@ -28,13 +28,12 @@ from pydantic import Field
 
 from .cities import load_cities
 from .duck import connect, rows, run, sql_str
-from .layout import read_json
+from .layout import read_json, stay_checks_file, stay_summary_file, stay_table
 from .quality import CheckResult, licence_missing, unregistered_licences
 from .registry import Registry
 from .settings import CONFIG_DIR, SEED_DIR, utc_timestamp
 from .stay.areas import load_areas
 from .stay.config import StayConfig, load_stay_config
-from .stay.layout import stay_checks_file, stay_summary_file, stay_table
 from .wire import (
     BundleWriter,
     CheckStatus,

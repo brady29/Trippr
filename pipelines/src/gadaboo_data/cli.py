@@ -19,7 +19,7 @@ from .extract import EXTRACTORS
 from .extract.foursquare import FoursquareNotConfiguredError
 from .extract.wikivoyage import SOURCE as WIKIVOYAGE
 from .extract.wikivoyage_sections import extract_sections, latest_dump, write_sections
-from .layout import latest_curated_date, latest_raw_date, latest_staging_date
+from .layout import latest_curated_date, latest_raw_date, latest_staging_date, wikivoyage_downloads_dir
 from .match import MatchConfig, match
 from .registry import Registry, SourceDisabledError, SourceNotRegisteredError, load_registry
 from .report import write_report
@@ -201,7 +201,7 @@ def cmd_wikivoyage_sections(args: argparse.Namespace, registry: Registry, out: P
         found = latest_dump(out)
         if not found:
             raise FileNotFoundError(
-                f"No Wikivoyage dump under {out / 'downloads' / 'wikivoyage'}; "
+                f"No Wikivoyage dump under {wikivoyage_downloads_dir(out)}; "
                 "run `extract --source wikivoyage` first, or pass --dump"
             )
         dump, stamp = found

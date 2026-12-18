@@ -92,11 +92,11 @@ class FakeClient(PoliteClient):
     """Serves canned Overpass / SPARQL answers and records what was asked."""
 
     def __init__(self, handler):
-        super().__init__(min_interval=0, retries=1, backoff=0, sleep=lambda s: None)
+        super().__init__(min_interval=0, attempts=1, backoff=0, sleep=lambda s: None)
         self.handler = handler
         self.calls: list[tuple[str, dict | None]] = []
 
-    def request(self, url, *, data=None, headers=None, retries=None):
+    def request(self, url, *, data=None, headers=None, attempts=None):
         self.calls.append((url, data))
         return self.handler(url, data)
 
@@ -183,7 +183,7 @@ def test_polite_client_retries_and_identifies_itself(monkeypatch):
 
     slept = []
     monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
-    client = PoliteClient(min_interval=2, retries=3, backoff=1, sleep=slept.append)
+    client = PoliteClient(min_interval=2, attempts=3, backoff=1, sleep=slept.append, check_robots=False)
     assert client.request("https://example.test/") == b"ok"
     assert all("Gadaboo" in a and "github.com/brady29/gadaboo" in a for a in attempts)
     assert max(slept) >= 6.9  # waited for Retry-After (minus a few microseconds of elapsed time)

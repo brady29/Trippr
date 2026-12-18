@@ -41,7 +41,7 @@ import numpy as np
 import yaml
 
 from ..duck import connect, rows, sql_str
-from ..layout import write_json
+from ..layout import search_eval_file, write_json
 from .embedders import Embedder
 
 log = logging.getLogger(__name__)
@@ -276,5 +276,5 @@ def run_eval_search(
         failures.append(f"recall@10 {overall['recall@10']:.3f} < {min_recall10}")
     result["passed"] = not failures
     result["failures"] = failures
-    write_json(out / "reports" / f"{date}.search-eval.json", result)
+    write_json(search_eval_file(out, date), result)
     return not failures, result

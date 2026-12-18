@@ -26,13 +26,12 @@ from gadaboo_data.embed.run import (
     cache_file,
     content_hash,
     embed_places,
-    embeddings_dir,
     load_run,
     run_embed,
 )
 from gadaboo_data.embed.text import SEPARATOR, build_text, build_texts
 from gadaboo_data.embed.vectors import read_sidecar, read_vectors, write_vectors
-from gadaboo_data.layout import read_json, staging_dir
+from gadaboo_data.layout import embeddings_dir, read_json, staging_dir
 
 from .conftest import FIXTURE_DATE
 

@@ -100,7 +100,7 @@ def wait_for_slot(client: PoliteClient, status_url: str, sleep: Callable[[float]
     """Ask /api/status for a free slot and wait for it, so the query is not queued or rejected."""
     for _ in range(10):
         try:
-            text = client.request(status_url, retries=1).decode("utf-8", "replace")
+            text = client.request(status_url, attempts=1).decode("utf-8", "replace")
         except HttpError as err:  # the status page is a courtesy check; a busy server may not answer it
             log.warning("overpass status unavailable (%s); trying the query anyway", err)
             return
@@ -173,7 +173,7 @@ def fetch_group(
                 endpoint,
                 data={"data": query},
                 headers={"Accept": "application/json"},
-                retries=2 if endpoint == endpoints[0][0] else 1,
+                attempts=2 if endpoint == endpoints[0][0] else 1,
             )
             json.loads(payload)  # a busy server can answer 200 with an HTML or remark page
         except (HttpError, ValueError) as err:
@@ -246,7 +246,11 @@ def extract(
     rules = load_category_map(SOURCE, load_taxonomy(config_dir), config_dir).rules
     fetch = osm_fetch_tags(rules)
     client = client or PoliteClient(
-        min_interval=MIN_INTERVAL_S, timeout=QUERY_TIMEOUT_S + 30, retries=5, backoff=30.0
+        min_interval=MIN_INTERVAL_S,
+        timeout=QUERY_TIMEOUT_S + 30,
+        attempts=5,
+        backoff=30.0,
+        check_robots=False,  # a documented API, not pages to crawl (see extract/http.py)
     )
     template_city = City("<code>", "", "", 0.0, 0.0, "city", 0.0)
     job = ExtractRun(

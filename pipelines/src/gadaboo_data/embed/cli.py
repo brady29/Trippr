@@ -7,13 +7,20 @@ import json
 import logging
 from pathlib import Path
 
-from ..layout import read_json
+from ..layout import (
+    bundles_root,
+    embeddings_dir,
+    embeddings_root,
+    latest_bundle_date,
+    latest_embeddings_date,
+    read_json,
+)
 from ..registry import Registry
 from ..settings import PIPELINE_ROOT, today
 from .embedders import available_models, make_embedder
 from .evaluate import export_queries, render_markdown, run_eval_search
-from .inputs import bundle_places_path, latest_bundle_date, latest_enriched_path, read_summaries
-from .run import MANIFEST_FILE, embeddings_dir, latest_embeddings_date, run_embed
+from .inputs import bundle_places_path, latest_enriched_path, read_summaries
+from .run import MANIFEST_FILE, run_embed
 
 log = logging.getLogger(__name__)
 
@@ -29,7 +36,7 @@ def cmd_embed(args: argparse.Namespace, registry: Registry, out: Path) -> int:
         input_path = bundle_places_path(out, bundle)
     else:
         raise SystemExit(
-            f"No bundle under {out / 'bundles'}; run `bundle` first or pass --input (Parquet or CSV)"
+            f"No bundle under {bundles_root(out)}; run `bundle` first or pass --input (Parquet or CSV)"
         )
     date = bundle or today()
     enriched = (
@@ -59,7 +66,7 @@ def cmd_eval_search(args: argparse.Namespace, registry: Registry, out: Path) -> 
         return 0
     date = args.date or latest_embeddings_date(out)
     if not date:
-        raise SystemExit(f"No embeddings under {out / 'embeddings'}; run `embed` first or pass --date")
+        raise SystemExit(f"No embeddings under {embeddings_root(out)}; run `embed` first or pass --date")
     directory = embeddings_dir(out, date)
     manifest = read_json(directory / MANIFEST_FILE)
     embedder = make_embedder(manifest["model"], threads=args.threads)

@@ -17,7 +17,16 @@ import duckdb
 
 from .cities import City, Country, load_cities, load_countries
 from .duck import connect, rows, run, scalar, sql_str
-from .layout import raw_dir, raw_sources, read_json, stage_stats_file, staged_file, write_json
+from .layout import (
+    raw_dir,
+    raw_root,
+    raw_sources,
+    stage_stats_file,
+    staged_file,
+    wikidata_qids_file,
+    write_json,
+)
+from .raw_manifest import read_raw_manifest
 from .registry import Registry, SourceEntry
 from .schema import SIGNALS_TYPE, STAGED_COLUMNS
 from .settings import CONFIG_DIR
@@ -306,8 +315,8 @@ def _category_table(con: duckdb.DuckDBPyConnection, cmap: CategoryMap) -> None:
 
 def stage_source(out: Path, date: str, source: str, entry: SourceEntry, ctx: StageContext) -> dict[str, Any]:
     directory = raw_dir(out, source, date)
-    meta = read_json(directory / "_meta.json")
-    extracted = sorted({f["city"] for f in meta["files"].values()})
+    meta = read_raw_manifest(out, source, date)
+    extracted = sorted({f.city for f in meta.files.values()})
     raw_glob = (directory / "*.parquet").as_posix()
     cmap = load_category_map(source, ctx.taxonomy, ctx.config_dir)
 
@@ -315,7 +324,7 @@ def stage_source(out: Path, date: str, source: str, entry: SourceEntry, ctx: Sta
     load_cities_table(con, ctx.cities, ctx.countries)
     run(con, "CREATE TABLE raw_files (file VARCHAR, fetched_at TIMESTAMPTZ)")
     con.executemany(
-        "INSERT INTO raw_files VALUES (?, ?)", [[name, f["fetched_at"]] for name, f in meta["files"].items()]
+        "INSERT INTO raw_files VALUES (?, ?)", [[name, f.fetched_at] for name, f in meta.files.items()]
     )
     run(
         con,
@@ -366,7 +375,7 @@ def stage_source(out: Path, date: str, source: str, entry: SourceEntry, ctx: Sta
     if source == "wikidata":
         # Every fetched item, including those whose class has no category: the match stage uses it to
         # attach sitelink counts to places that only name the QID (OpenStreetMap, Wikivoyage).
-        aux = staged_file(out, date, source).parent / "aux" / "wikidata_qids.parquet"
+        aux = wikidata_qids_file(out, date)
         aux.parent.mkdir(parents=True, exist_ok=True)
         run(
             con,
@@ -439,9 +448,9 @@ def _stats(
     no_name = scalar(con, "SELECT count(*) FROM categorised WHERE name IS NULL")
     by_status = dict(run(con, "SELECT status, count(*) FROM categorised GROUP BY status"))
     staged = scalar(con, "SELECT count(*) FROM staged")
+    file_rows = {name: f.rows for name, f in meta.files.items() if f.rows is not None}
     per_city = {
-        code: {"raw_rows": meta["files"].get(f"{code}.parquet", {}).get("rows", 0), "staged_rows": 0}
-        for code in extracted
+        code: {"raw_rows": file_rows.get(f"{code}.parquet", 0), "staged_rows": 0} for code in extracted
     }
     for code, n in run(con, "SELECT city_code, count(*) FROM staged GROUP BY city_code"):
         per_city[code]["staged_rows"] = n
@@ -458,9 +467,9 @@ def _stats(
     return {
         "source": source,
         "run_date": date,
-        "version": meta.get("version"),
-        "licence": meta.get("licence"),
-        "fetched_at": meta.get("fetched_at"),
+        "version": meta.version,
+        "licence": meta.licence,
+        "fetched_at": meta.fetched_at,
         "cities": extracted,
         "raw_rows": raw_rows,
         "unique_rows": unique_rows,
@@ -498,9 +507,9 @@ def stage(
     chosen = sources or [s for s in available if s in PRE_SQL]
     missing = [s for s in chosen if s not in available]
     if missing:
-        raise FileNotFoundError(f"No raw data for {missing} on {date} under {out / 'raw'}")
+        raise FileNotFoundError(f"No raw data for {missing} on {date} under {raw_root(out)}")
     if not chosen:
-        raise FileNotFoundError(f"No raw data for {date} under {out / 'raw'}; run extract first")
+        raise FileNotFoundError(f"No raw data for {date} under {raw_root(out)}; run extract first")
     results = {}
     for source in chosen:
         if source not in PRE_SQL:
