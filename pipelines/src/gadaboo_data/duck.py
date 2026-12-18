@@ -8,6 +8,7 @@ import duckdb
 
 from .cities import EARTH_RADIUS_KM
 from .names import is_latin, normalize_name
+from .quality import register_name_key
 
 
 def connect(*, remote: bool = False, s3_region: str | None = None) -> duckdb.DuckDBPyConnection:
@@ -29,6 +30,7 @@ def connect(*, remote: bool = False, s3_region: str | None = None) -> duckdb.Duc
     # null_handling="special": the functions receive NULLs and may return NULL (an empty name).
     con.create_function("normalize_name", normalize_name, ["VARCHAR"], "VARCHAR", null_handling="special")
     con.create_function("is_latin", is_latin, ["VARCHAR"], "BOOLEAN", null_handling="special")
+    register_name_key(con)  # duplicate_name_key(name): what "the same name" means in every duplicate rule
     if remote:
         run(con, "INSTALL httpfs; LOAD httpfs;")
         if s3_region:

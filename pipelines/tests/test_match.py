@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 from pathlib import Path
 
 import duckdb
@@ -530,7 +531,7 @@ def test_match_checks_pass_and_catch_broken_links(tmp_path):
         "match.duplicate_golden": "pass",
         "match.eval": "info",
     }
-    # a link to a record that does not exist, and a golden record without licences, are failures
+    # a link to a record that does not exist is a failure (the licence and duplicate rules: test_quality.py)
     broken = tmp_path / "broken"
     broken.mkdir()
     duckdb.connect().execute(
@@ -540,9 +541,6 @@ def test_match_checks_pass_and_catch_broken_links(tmp_path):
     out2 = tmp_path / "out2"
     (out2 / "matched" / DATE).mkdir(parents=True)
     (broken / "links.parquet").replace(out2 / "matched" / DATE / "links.parquet")
-    duckdb.connect().execute(
-        f"COPY (SELECT * REPLACE ([]::VARCHAR[] AS licences) FROM read_parquet('{golden_file(tmp_path, DATE).as_posix()}')) "
-        f"TO '{(out2 / 'matched' / DATE / 'golden.parquet').as_posix()}' (FORMAT parquet)"
-    )
+    shutil.copyfile(golden_file(tmp_path, DATE), out2 / "matched" / DATE / "golden.parquet")
     failed = {r.name for r in check_match(con, ctx, out2, DATE) if r.status == "fail"}
-    assert {"match.links", "match.golden_licences"} <= failed
+    assert failed == {"match.links"}

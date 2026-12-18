@@ -1,7 +1,9 @@
 """Data quality checks on the staged Parquet (docs/data-platform-spec.md, Feature 7).
 
 Each check is a plain function taking a DuckDB connection with a `staged` view and a CheckContext,
-returning one or more CheckResults. Any "fail" fails the run (the CLI exits non-zero).
+returning one or more CheckResults. Any "fail" fails the run (the CLI exits non-zero). What the shared
+rules mean (same name, licences, the country box, counts against the last run) and how the list is run
+live in quality.py.
 """
 
 from __future__ import annotations
@@ -11,7 +13,8 @@ import logging
 import shutil
 import subprocess
 from collections.abc import Callable
-from dataclasses import asdict, dataclass, field
+from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
 from typing import Any, Literal
 
@@ -30,8 +33,28 @@ from .layout import (
     reports_dir,
     staged_file,
     staged_sources,
-    write_json,
 )
+from .quality import (
+    DUPLICATE_RADIUS_M,
+    MAX_OUTSIDE_COUNTRY_SHARE,
+    CheckReport,
+    CheckResult,
+    Status,
+    counts_vs_previous,
+    latest_passed,
+    licence_parts,
+    load_countries_table,
+    named,
+    outside_city_radius_sql,
+    outside_country_box_sql,
+    registered_licence_ids,
+    same_name_nearby_sql,
+    share,
+    share_status,
+    unregistered_licences,
+    with_name_key_sql,
+)
+from .quality import run_checks as run_check_list
 from .registry import Registry
 from .schema import STAGED_COLUMNS
 from .settings import CONFIG_DIR, data_bucket
@@ -40,12 +63,6 @@ from .taxonomy import load_taxonomy
 
 log = logging.getLogger(__name__)
 
-Status = Literal["pass", "fail", "warn", "info"]
-
-# Thresholds. ROW_COUNT_TOLERANCE is the spec's ±40% of the last run; cities below
-# ROW_COUNT_MIN_ROWS in both runs are only warned about, since small counts swing a lot.
-ROW_COUNT_TOLERANCE = 0.40
-ROW_COUNT_MIN_ROWS = 100
 REQUIRED_FIELDS = (
     "source",
     "source_id",
@@ -60,17 +77,6 @@ REQUIRED_FIELDS = (
     "raw_ref",
 )
 REPORTED_FIELDS = ("name_local", "name_en", "address", "website", "phone")
-RADIUS_SLACK_KM = 0.01
-COUNTRY_BBOX_MARGIN_DEG = 0.05
-MAX_OUTSIDE_COUNTRY_SHARE = 0.001
-
-
-@dataclass
-class CheckResult:
-    name: str
-    status: Status
-    detail: str
-    data: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass
@@ -103,53 +109,14 @@ def check_row_counts(con: duckdb.DuckDBPyConnection, ctx: CheckContext) -> list[
     empty_sources = [s for s, cities in current.items() if sum(cities.values()) == 0]
     if empty_sources:
         results.append(CheckResult("row_counts.non_empty", "fail", f"no staged rows for {empty_sources}"))
-    previous = (ctx.baseline or {}).get("counts")
-    if not previous:
-        results.append(
-            CheckResult("row_counts.vs_previous", "info", "no previous run; counts recorded as the baseline")
-        )
-        return results
-    failures, warnings, compared = [], [], 0
-    for source, cities in current.items():
-        for city, n in cities.items():
-            before = previous.get(source, {}).get(city)
-            if before is None:
-                continue
-            compared += 1
-            change = (n - before) / before if before else (0.0 if n == 0 else 1.0)
-            if abs(change) <= ROW_COUNT_TOLERANCE:
-                continue
-            entry = {
-                "source": source,
-                "city": city,
-                "previous": before,
-                "current": n,
-                "change": round(change, 3),
-            }
-            (failures if max(n, before) >= ROW_COUNT_MIN_ROWS else warnings).append(entry)
-    base = f"{compared} source/city counts compared with the run of {ctx.baseline.get('run_date')}"
-    if failures:
-        results.append(
-            CheckResult(
-                "row_counts.vs_previous",
-                "fail",
-                f"{len(failures)} outside ±{ROW_COUNT_TOLERANCE:.0%}; {base}",
-                {"outside": failures},
-            )
-        )
-    else:
-        results.append(
-            CheckResult("row_counts.vs_previous", "pass", f"all within ±{ROW_COUNT_TOLERANCE:.0%}; {base}")
-        )
-    if warnings:
-        results.append(
-            CheckResult(
-                "row_counts.small_cities",
-                "warn",
-                f"{len(warnings)} small counts moved more than ±{ROW_COUNT_TOLERANCE:.0%}",
-                {"outside": warnings},
-            )
-        )
+    results += counts_vs_previous(
+        current,
+        ctx.baseline,
+        prefix="row_counts",
+        group="source",
+        what="source/city counts",
+        run="run",
+    )
     return results
 
 
@@ -184,29 +151,20 @@ def check_null_rates(con: duckdb.DuckDBPyConnection, ctx: CheckContext) -> list[
 
 
 def check_coordinates(con: duckdb.DuckDBPyConnection, ctx: CheckContext) -> list[CheckResult]:
-    run(
-        con,
-        "CREATE OR REPLACE TABLE countries (iso VARCHAR, min_lon DOUBLE, min_lat DOUBLE, max_lon DOUBLE, max_lat DOUBLE)",
-    )
-    con.executemany(
-        "INSERT INTO countries VALUES (?, ?, ?, ?, ?)",
-        [[c.iso, c.min_lon, c.min_lat, c.max_lon, c.max_lat] for c in ctx.countries.values()],
-    )
+    load_countries_table(con, ctx.countries)
     load_cities_table(con, ctx.cities.values(), ctx.countries)
     total = scalar(con, "SELECT count(*) FROM staged") or 0
     outside_radius = rows(
         con,
         f"""SELECT s.city_code, count(*) n FROM staged s LEFT JOIN cities c ON c.code = s.city_code
-            WHERE c.code IS NULL OR hav_km(s.lat, s.lon, c.lat, c.lon) > c.radius_km + {RADIUS_SLACK_KM}
+            WHERE c.code IS NULL OR {outside_city_radius_sql("s", "c")}
             GROUP BY 1 ORDER BY n DESC""",
     )
-    m = COUNTRY_BBOX_MARGIN_DEG
     outside_country = rows(
         con,
         f"""SELECT s.city_code, count(*) n FROM staged s
             JOIN cities c ON c.code = s.city_code LEFT JOIN countries k ON k.iso = c.country
-            WHERE k.iso IS NULL OR s.lon NOT BETWEEN k.min_lon - {m} AND k.max_lon + {m}
-               OR s.lat NOT BETWEEN k.min_lat - {m} AND k.max_lat + {m}
+            WHERE k.iso IS NULL OR {outside_country_box_sql("s", "k")}
             GROUP BY 1 ORDER BY n DESC""",
     )
     results = []
@@ -222,13 +180,14 @@ def check_coordinates(con: duckdb.DuckDBPyConnection, ctx: CheckContext) -> list
         else CheckResult("coordinates.city_radius", "pass", f"all {total} rows inside their city's radius")
     )
     n_country = sum(r["n"] for r in outside_country)
-    share = n_country / total if total else 0.0
-    status: Status = "fail" if share > MAX_OUTSIDE_COUNTRY_SHARE else ("warn" if n_country else "pass")
+    outside_share = share(n_country, total)
+    # A stage tolerates a small share outside the box (and warns about any); the bundle allows none.
+    status = share_status(n_country, total, max_share=MAX_OUTSIDE_COUNTRY_SHARE, warn_on_any=True)
     results.append(
         CheckResult(
             "coordinates.country_bbox",
             status,
-            f"{n_country} rows ({share:.3%}) outside the country's bounding box "
+            f"{n_country} rows ({outside_share:.3%}) outside the country's bounding box "
             f"(limit {MAX_OUTSIDE_COUNTRY_SHARE:.1%})",
             {"by_city": outside_country},
         )
@@ -237,19 +196,13 @@ def check_coordinates(con: duckdb.DuckDBPyConnection, ctx: CheckContext) -> list
 
 
 def check_licences(con: duckdb.DuckDBPyConnection, ctx: CheckContext) -> list[CheckResult]:
-    missing = scalar(con, "SELECT count(*) FROM staged WHERE licence IS NULL OR trim(licence) = ''")
-    used = rows(
+    used = [(r["source"], r["licence"]) for r in rows(con, "SELECT DISTINCT source, licence FROM staged")]
+    missing = scalar(
         con,
-        "SELECT DISTINCT source, unnest(string_split(licence, ' AND ')) AS licence FROM staged WHERE licence IS NOT NULL",
+        "SELECT count(*) FROM staged WHERE licence IS NULL OR trim(licence) = ''",
     )
-    unregistered = sorted(
-        {
-            f"{r['source']}:{r['licence']}"
-            for r in used
-            if r["source"] not in ctx.registry.sources
-            or r["licence"] not in ctx.registry.sources[r["source"]].licence_ids()
-        }
-    )
+    unknown, unlisted = unregistered_licences(ctx.registry, used)
+    unregistered = sorted({f"{s}:{lic}" for s, lic in used if s in unknown} | unlisted)
     results = [
         CheckResult("licence.present", "fail", f"{missing} rows without a licence")
         if missing
@@ -261,7 +214,7 @@ def check_licences(con: duckdb.DuckDBPyConnection, ctx: CheckContext) -> list[Ch
         else CheckResult(
             "licence.registered",
             "pass",
-            "licences in use: " + ", ".join(sorted({r["licence"] for r in used})),
+            "licences in use: " + ", ".join(sorted({part for _, lic in used for part in licence_parts(lic)})),
         )
     )
     return results
@@ -294,6 +247,61 @@ SPREAD_SLACK_M = 1.0
 MIN_ER_PRECISION = 0.95
 MIN_ER_RECALL = 0.85
 MAX_DUPLICATE_GOLDEN_SHARE = 0.005
+
+
+def check_golden_licences(con: duckdb.DuckDBPyConnection, ctx: CheckContext) -> list[CheckResult]:
+    """Golden records (the `golden` view) keep a licence list that is covered by the registry."""
+    results: list[CheckResult] = []
+    no_licence = scalar(con, "SELECT count(*) FROM golden WHERE licences IS NULL OR len(licences) = 0")
+    inconsistent = scalar(con, "SELECT count(*) FROM golden WHERE n_records <> len(sources)")
+    licences_used = sorted(
+        r["licence"] for r in rows(con, "SELECT DISTINCT unnest(licences) AS licence FROM golden")
+    )
+    unregistered = sorted(
+        {part for lic in licences_used for part in licence_parts(lic)} - registered_licence_ids(ctx.registry)
+    )
+    if no_licence or inconsistent or unregistered:
+        results.append(
+            CheckResult(
+                "match.golden_licences",
+                "fail",
+                f"{no_licence} golden records without a licence list, {inconsistent} with an inconsistent "
+                f"sources list, licences not in sources.yaml: {unregistered}",
+            )
+        )
+    else:
+        results.append(
+            CheckResult(
+                "match.golden_licences",
+                "pass",
+                "every golden record lists its sources and licences (" + ", ".join(licences_used) + ")",
+            )
+        )
+    return results
+
+
+def check_duplicate_golden(con: duckdb.DuckDBPyConnection, ctx: CheckContext) -> list[CheckResult]:
+    """No two golden records within 50 m with the same name (spec, Feature 7), on the `golden` view."""
+    results: list[CheckResult] = []
+    total = scalar(con, "SELECT count(*) FROM golden") or 0
+    dup = scalar(
+        con,
+        f"""SELECT count(DISTINCT a.golden_id)
+            FROM {with_name_key_sql("golden")} a JOIN {with_name_key_sql("golden")} b
+              ON {same_name_nearby_sql("a", "b")} AND a.golden_id < b.golden_id""",
+    )
+    dup_share = share(dup, total)
+    results.append(
+        CheckResult(
+            "match.duplicate_golden",
+            # the match stage may leave a few (curation folds them); the bundle's own check allows none
+            share_status(dup, total, max_share=MAX_DUPLICATE_GOLDEN_SHARE, warn_on_any=True),
+            f"{dup} golden records ({dup_share:.2%}) have another golden record within "
+            f"{DUPLICATE_RADIUS_M:.0f} m with the same name "
+            f"(limit {MAX_DUPLICATE_GOLDEN_SHARE:.1%})",
+        )
+    )
+    return results
 
 
 def check_match(con: duckdb.DuckDBPyConnection, ctx: CheckContext, out: Path, date: str) -> list[CheckResult]:
@@ -365,50 +373,8 @@ def check_match(con: duckdb.DuckDBPyConnection, ctx: CheckContext, out: Path, da
         else CheckResult("match.links", "pass", "every link points at an existing record and cluster")
     )
 
-    # golden records keep a licence list that is covered by the registry
-    no_licence = scalar(con, "SELECT count(*) FROM golden WHERE licences IS NULL OR len(licences) = 0")
-    inconsistent = scalar(con, "SELECT count(*) FROM golden WHERE n_records <> len(sources)")
-    licences_used = sorted(
-        r["licence"] for r in rows(con, "SELECT DISTINCT unnest(licences) AS licence FROM golden")
-    )
-    registered = {lic for entry in ctx.registry.sources.values() for lic in entry.licence_ids()}
-    unregistered = sorted(set(licences_used) - registered)
-    if no_licence or inconsistent or unregistered:
-        results.append(
-            CheckResult(
-                "match.golden_licences",
-                "fail",
-                f"{no_licence} golden records without a licence list, {inconsistent} with an inconsistent "
-                f"sources list, licences not in sources.yaml: {unregistered}",
-            )
-        )
-    else:
-        results.append(
-            CheckResult(
-                "match.golden_licences",
-                "pass",
-                "every golden record lists its sources and licences (" + ", ".join(licences_used) + ")",
-            )
-        )
-
-    # no two golden records within 50 m with the same name (spec, Feature 7)
-    total = scalar(con, "SELECT count(*) FROM golden") or 0
-    dup = scalar(
-        con,
-        """SELECT count(DISTINCT a.golden_id) FROM golden a JOIN golden b
-             ON a.city_code = b.city_code AND a.golden_id < b.golden_id AND lower(a.name) = lower(b.name)
-            AND abs(a.lat - b.lat) < 0.0006 AND abs(a.lon - b.lon) < 0.0007
-            AND 1000 * hav_km(a.lat, a.lon, b.lat, b.lon) < 50""",
-    )
-    share = dup / total if total else 0.0
-    results.append(
-        CheckResult(
-            "match.duplicate_golden",
-            "fail" if share > MAX_DUPLICATE_GOLDEN_SHARE else ("warn" if dup else "pass"),
-            f"{dup} golden records ({share:.2%}) have another golden record within 50 m with the same name "
-            f"(limit {MAX_DUPLICATE_GOLDEN_SHARE:.1%})",
-        )
-    )
+    results += check_golden_licences(con, ctx)
+    results += check_duplicate_golden(con, ctx)
 
     # entity-resolution quality on the labelled pairs
     if eval_file(out, date).is_file():
@@ -457,27 +423,16 @@ def open_staged(paths: list[Path]) -> duckdb.DuckDBPyConnection:
 
 
 def run_checks(con: duckdb.DuckDBPyConnection, ctx: CheckContext) -> list[CheckResult]:
-    results: list[CheckResult] = []
-    for check in CHECKS:
-        try:
-            results.extend(check(con, ctx))
-        except Exception as exc:  # a crashing check is a failed check
-            log.exception("check %s crashed", check.__name__)
-            results.append(CheckResult(check.__name__, "fail", f"check crashed: {exc}"))
-    return results
+    """The staged checks alone, with no report (check() below is the stage)."""
+    return run_check_list([partial(c, con, ctx) for c in CHECKS], log=log).results
 
 
 def find_baseline(out: Path, date: str) -> dict[str, Any] | None:
     """The newest passed run before `date`: a local reports/<date>.json, else the bucket's latest.json."""
-    local = (
-        sorted(p for p in reports_dir(out).glob("*.json") if DATE_RE.match(p.stem) and p.stem < date)
-        if reports_dir(out).is_dir()
-        else []
-    )
-    for path in reversed(local):
-        data = read_json(path)
-        if data.get("passed"):
-            return data
+    reports = reports_dir(out).glob("*.json") if reports_dir(out).is_dir() else []
+    local = latest_passed(((p.stem, p) for p in reports if DATE_RE.match(p.stem)), date)
+    if local is not None:
+        return local
     if latest_json(out).is_file():
         data = read_json(latest_json(out))
         if data.get("run_date", "") < date:
@@ -520,27 +475,14 @@ def check(
         baseline=find_baseline(out, date) if baseline == "auto" else baseline,
     )
     con = open_staged([staged_file(out, date, s) for s in sources])
-    results = run_checks(con, ctx)
-    try:
-        results.extend(check_match(con, ctx, out, date))
-    except Exception as exc:  # a crashing check is a failed check
-        log.exception("match checks crashed")
-        results.append(CheckResult("match", "fail", f"match checks crashed: {exc}"))
     counts = counts_by_source_city(con)
-    con.close()
-    passed = not any(r.status == "fail" for r in results)
-    write_json(
-        checks_file(out, date),
-        {
-            "run_date": date,
-            "passed": passed,
-            "baseline_run_date": (ctx.baseline or {}).get("run_date"),
-            "counts": counts,
-            "results": [asdict(r) for r in results],
-        },
+    outcome = run_check_list(
+        [
+            *(partial(c, con, ctx) for c in CHECKS),
+            named("match", partial(check_match, con, ctx, out, date)),
+        ],
+        log=log,
+        report=CheckReport(checks_file(out, date), date, ctx.baseline, counts),
     )
-    for r in results:
-        log.log(
-            logging.ERROR if r.status == "fail" else logging.INFO, "[%s] %s: %s", r.status, r.name, r.detail
-        )
-    return passed, results
+    con.close()
+    return outcome.passed, outcome.results

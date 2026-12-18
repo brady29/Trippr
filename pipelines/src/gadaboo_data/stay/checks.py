@@ -1,23 +1,44 @@
 """Data quality checks for the stay tables (docs/data-platform-spec.md, Feature 7). Same contract as
 checks.py: each check returns CheckResults, any "fail" fails the run, and results land in
-reports/<date>.stay.checks.json for the report. Only the tables that exist are checked."""
+reports/<date>.stay.checks.json for the report. Only the tables that exist are checked. The rules shared
+with the other stages (same name within 50 m, licences, the country box, counts against the last run) and
+the runner are quality.py's."""
 
 from __future__ import annotations
 
 import logging
 from collections.abc import Callable
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from datetime import date as date_cls
+from functools import partial
 from pathlib import Path
 from typing import Any
 
 import duckdb
 
-from ..checks import RADIUS_SLACK_KM, ROW_COUNT_MIN_ROWS, ROW_COUNT_TOLERANCE, CheckResult
 from ..cities import City, Country, load_cities, load_countries
 from ..duck import connect, rows, run, scalar, sql_str
 from ..extract.common import sha256_file
-from ..layout import raw_dir, read_json, reports_dir, write_json
+from ..layout import DATE_RE, raw_dir, read_json, reports_dir
+from ..quality import (
+    DUPLICATE_RADIUS_M,
+    MAX_OUTSIDE_COUNTRY_SHARE,
+    MAX_OUTSIDE_COUNTRY_SHARE_AIRBNB,
+    CheckReport,
+    CheckResult,
+    counts_vs_previous,
+    latest_passed,
+    licence_parts,
+    load_countries_table,
+    outside_city_radius_sql,
+    outside_country_box_sql,
+    run_checks,
+    same_name_nearby_sql,
+    share,
+    share_status,
+    unregistered_licences,
+    with_name_key_sql,
+)
 from ..registry import Registry
 from ..settings import CONFIG_DIR
 from .airbnb import LISTING_COLUMNS
@@ -33,7 +54,6 @@ MIN_PRICE_SHARE_FAIL = 0.50  # listings with a parseable price, per city
 MIN_PRICE_SHARE_WARN = 0.80
 MIN_GEO_OK_SHARE = 0.995
 MIN_IN_RADIUS_SHARE_WARN = 0.90
-MAX_OUTSIDE_COUNTRY_SHARE = 0.005
 MEDIAN_PRICE_CAD_RANGE = (15.0, 1000.0)
 MAX_OTHER_ROOM_SHARE = 0.01
 MIN_NEIGHBOURHOOD_MATCH = 0.99
@@ -41,7 +61,6 @@ MIN_CALENDAR_SHARE_WARN = 0.90
 REVIEWS_CONSISTENCY_TOLERANCE = 0.10
 MAX_SNAPSHOT_AGE_DAYS = 200
 MAX_OTHER_KIND_SHARE_WARN = 0.30
-DUPLICATE_HOTEL_KM = 0.05
 
 
 @dataclass
@@ -82,6 +101,25 @@ def _nulls(con: duckdb.DuckDBPyConnection, view: str, fields: tuple[str, ...], n
 # --- hotels -----------------------------------------------------------------------------------------
 
 
+def check_hotel_duplicates(con: duckdb.DuckDBPyConnection) -> CheckResult:
+    """No two hotels (the `hotel` view) in a city with the same name within 50 m."""
+    near = rows(
+        con,
+        f"""SELECT a.city_code, a.name, a.hotel_id AS a_id, b.hotel_id AS b_id
+            FROM {with_name_key_sql("hotel")} a JOIN {with_name_key_sql("hotel")} b
+              ON {same_name_nearby_sql("a", "b")} AND a.hotel_id < b.hotel_id
+            ORDER BY a_id, b_id LIMIT 20""",
+    )
+    return CheckResult(
+        "stay.hotel.duplicates",
+        "fail" if near else "pass",
+        f"{len(near)}+ hotel pairs with the same name within {DUPLICATE_RADIUS_M:.0f} m"
+        if near
+        else f"no same-name hotels within {DUPLICATE_RADIUS_M:.0f} m",
+        {"examples": near},
+    )
+
+
 def check_hotels(con: duckdb.DuckDBPyConnection, ctx: StayCheckContext) -> list[CheckResult]:
     results = [
         _schema(con, "hotel", HOTEL_COLUMNS, "stay.hotel.schema"),
@@ -100,17 +138,11 @@ def check_hotels(con: duckdb.DuckDBPyConnection, ctx: StayCheckContext) -> list[
             f"{dup_ids} duplicate hotel ids" if dup_ids else "hotel ids are unique",
         )
     )
-    run(
-        con, "CREATE TABLE city_ref (code VARCHAR, country VARCHAR, lat DOUBLE, lon DOUBLE, radius_km DOUBLE)"
-    )
-    con.executemany(
-        "INSERT INTO city_ref VALUES (?, ?, ?, ?, ?)",
-        [[c.code, c.country, c.lat, c.lon, c.radius_km] for c in ctx.cities.values()],
-    )
+    _load_reference_tables(con, ctx)
     outside = rows(
         con,
         f"""SELECT h.city_code, count(*) AS n FROM hotel h JOIN city_ref c ON c.code = h.city_code
-            WHERE hav_km(h.lat, h.lon, c.lat, c.lon) > c.radius_km + {RADIUS_SLACK_KM} GROUP BY 1""",
+            WHERE {outside_city_radius_sql("h", "c")} GROUP BY 1""",
     )
     results.append(
         CheckResult(
@@ -122,30 +154,25 @@ def check_hotels(con: duckdb.DuckDBPyConnection, ctx: StayCheckContext) -> list[
             {"outside": outside},
         )
     )
-    total = scalar(con, "SELECT count(*) FROM hotel") or 1
-    out_country = 0
-    for iso, c in ctx.countries.items():
-        out_country += scalar(
-            con,
-            f"""SELECT count(*) FROM hotel h JOIN city_ref c ON c.code = h.city_code
-                WHERE c.country = {sql_str(iso)} AND NOT (h.lon BETWEEN {c.min_lon - 0.05} AND {c.max_lon + 0.05}
-                  AND h.lat BETWEEN {c.min_lat - 0.05} AND {c.max_lat + 0.05})""",
-        )
-    share = out_country / total
+    total = scalar(con, "SELECT count(*) FROM hotel") or 0
+    out_country = scalar(
+        con,
+        f"""SELECT count(*) FROM hotel h JOIN city_ref c ON c.code = h.city_code
+            JOIN countries k ON k.iso = c.country WHERE {outside_country_box_sql("h", "k")}""",
+    )
     results.append(
         CheckResult(
             "stay.hotel.country_bbox",
-            "fail" if share > 0.001 else "pass",
-            f"{out_country} hotels ({share:.2%}) outside their country's bounding box",
+            share_status(out_country, total, max_share=MAX_OUTSIDE_COUNTRY_SHARE),
+            f"{out_country} hotels ({share(out_country, total):.2%}) outside their country's bounding box",
         )
     )
     # Licences: every source record has one, and each is listed for its source in sources.yaml.
-    missing = scalar(con, "SELECT count(*) FROM hotel_source WHERE licence IS NULL OR licence = ''")
+    missing = scalar(con, "SELECT count(*) FROM hotel_source WHERE licence IS NULL OR trim(licence) = ''")
     unregistered = []
-    for r in rows(con, "SELECT source, licence, count(*) AS n FROM hotel_source GROUP BY 1, 2"):
-        entry = ctx.registry.sources.get(r["source"])
-        used = {p.strip() for p in (r["licence"] or "").split(" AND ") if p.strip()}
-        if entry is None or not used <= entry.licence_ids():
+    for r in rows(con, "SELECT source, licence, count(*) AS n FROM hotel_source GROUP BY 1, 2 ORDER BY 1, 2"):
+        unknown, unlisted = unregistered_licences(ctx.registry, [(r["source"], r["licence"])])
+        if unknown or unlisted:
             unregistered.append({"source": r["source"], "licence": r["licence"], "rows": r["n"]})
     results.append(
         CheckResult(
@@ -157,27 +184,11 @@ def check_hotels(con: duckdb.DuckDBPyConnection, ctx: StayCheckContext) -> list[
             {"unregistered": unregistered},
         )
     )
-    near = rows(
-        con,
-        f"""SELECT a.city_code, a.name, a.hotel_id AS a_id, b.hotel_id AS b_id
-            FROM hotel a JOIN hotel b ON a.city_code = b.city_code AND a.hotel_id < b.hotel_id
-              AND abs(a.lat - b.lat) < 0.001 AND abs(a.lon - b.lon) < 0.001 AND lower(a.name) = lower(b.name)
-            WHERE hav_km(a.lat, a.lon, b.lat, b.lon) <= {DUPLICATE_HOTEL_KM} LIMIT 20""",
-    )
-    results.append(
-        CheckResult(
-            "stay.hotel.duplicates",
-            "fail" if near else "pass",
-            f"{len(near)}+ hotel pairs with the same name within {DUPLICATE_HOTEL_KM * 1000:.0f} m"
-            if near
-            else "no same-name hotels within 50 m",
-            {"examples": near},
-        )
-    )
+    results.append(check_hotel_duplicates(con))
     bad_kind = scalar(
         con, f"SELECT count(*) FROM hotel WHERE kind NOT IN ({', '.join(sql_str(k) for k in KINDS)})"
     )
-    other_share = (scalar(con, "SELECT count(*) FROM hotel WHERE kind = 'other'") or 0) / total
+    other_share = share(scalar(con, "SELECT count(*) FROM hotel WHERE kind = 'other'") or 0, total)
     status = "fail" if bad_kind else ("warn" if other_share > MAX_OTHER_KIND_SHARE_WARN else "pass")
     results.append(
         CheckResult(
@@ -194,7 +205,10 @@ def check_hotels(con: duckdb.DuckDBPyConnection, ctx: StayCheckContext) -> list[
 
 def check_airbnb(con: duckdb.DuckDBPyConnection, ctx: StayCheckContext) -> list[CheckResult]:
     stats = read_json(stay_stats_file(ctx.out, ctx.date, "airbnb"))
-    per_city = stats["per_city"]
+    # A city whose snapshot has no listings has no shares to judge: it fails by name, and the per-city
+    # share rules below look at the cities that have listings.
+    empty = sorted(k for k, v in stats["per_city"].items() if not v["listings"])
+    per_city = {k: v for k, v in stats["per_city"].items() if v["listings"]}
     results = [
         _schema(con, "airbnb_listing", LISTING_COLUMNS, "stay.airbnb.schema"),
         _nulls(
@@ -204,6 +218,8 @@ def check_airbnb(con: duckdb.DuckDBPyConnection, ctx: StayCheckContext) -> list[
             "stay.airbnb.required",
         ),
     ]
+    if empty:
+        results.append(CheckResult("stay.airbnb.non_empty", "fail", f"no listings for {empty}"))
     dups = sum(c["duplicate_ids"] for c in per_city.values())
     results.append(
         CheckResult(
@@ -240,22 +256,17 @@ def check_airbnb(con: duckdb.DuckDBPyConnection, ctx: StayCheckContext) -> list[
             else f"at least {MIN_IN_RADIUS_SHARE_WARN:.0%} of listings are inside the city radius",
         )
     )
-    outside = 0
-    total = sum(v["listings"] for v in per_city.values()) or 1
-    for iso, c in ctx.countries.items():
-        codes = [code for code in per_city if ctx.cities[code].country == iso]
-        if not codes:
-            continue
-        in_list = ", ".join(sql_str(x) for x in codes)
-        outside += scalar(
-            con,
-            f"""SELECT count(*) FROM airbnb_listing WHERE city_code IN ({in_list}) AND geo_ok AND NOT
-                (lon BETWEEN {c.min_lon - 0.05} AND {c.max_lon + 0.05} AND lat BETWEEN {c.min_lat - 0.05} AND {c.max_lat + 0.05})""",
-        )
+    _load_reference_tables(con, ctx)
+    total = sum(v["listings"] for v in per_city.values())
+    outside = scalar(
+        con,
+        f"""SELECT count(*) FROM airbnb_listing l JOIN city_ref c ON c.code = l.city_code
+            JOIN countries k ON k.iso = c.country WHERE l.geo_ok AND {outside_country_box_sql("l", "k")}""",
+    )
     results.append(
         CheckResult(
             "stay.airbnb.country_bbox",
-            "fail" if outside / total > MAX_OUTSIDE_COUNTRY_SHARE else "pass",
+            share_status(outside, total, max_share=MAX_OUTSIDE_COUNTRY_SHARE_AIRBNB),
             f"{outside} listings outside their country's bounding box",
         )
     )
@@ -379,7 +390,12 @@ def check_airbnb(con: duckdb.DuckDBPyConnection, ctx: StayCheckContext) -> list[
     )
     entry = ctx.registry.sources.get("insideairbnb")
     meta = read_json(raw_dir(ctx.out, "insideairbnb", ctx.date) / "_meta.json")
-    licence_ok = bool(entry and meta.get("licence") == entry.licence and meta.get("attribution"))
+    licence_ok = bool(
+        entry
+        and licence_parts(meta.get("licence"))
+        and licence_parts(meta.get("licence")) == entry.licence_ids()
+        and meta.get("attribution")
+    )
     results.append(
         CheckResult(
             "stay.airbnb.licence",
@@ -527,63 +543,36 @@ def counts(con: duckdb.DuckDBPyConnection, tables: set[str]) -> dict[str, dict[s
 
 
 def check_counts(current: dict[str, dict[str, int]], baseline: dict[str, Any] | None) -> list[CheckResult]:
-    previous = (baseline or {}).get("counts")
-    if not previous:
-        return [
-            CheckResult(
-                "stay.counts.vs_previous", "info", "no previous stay run; counts recorded as the baseline"
-            )
-        ]
-    failures, warnings, compared = [], [], 0
-    for table, cities in current.items():
-        for city, n in cities.items():
-            before = previous.get(table, {}).get(city)
-            if before is None:
-                continue
-            compared += 1
-            change = (n - before) / before if before else (0.0 if n == 0 else 1.0)
-            if abs(change) <= ROW_COUNT_TOLERANCE:
-                continue
-            entry = {
-                "table": table,
-                "city": city,
-                "previous": before,
-                "current": n,
-                "change": round(change, 3),
-            }
-            (failures if max(n, before) >= ROW_COUNT_MIN_ROWS else warnings).append(entry)
-    base = f"{compared} counts compared with the stay run of {baseline.get('run_date')}"
-    out = [
+    return counts_vs_previous(
+        current, baseline, prefix="stay.counts", group="table", what="counts", run="stay run"
+    )
+
+
+def _load_reference_tables(con: duckdb.DuckDBPyConnection, ctx: StayCheckContext) -> None:
+    run(
+        con,
+        "CREATE OR REPLACE TABLE city_ref "
+        "(code VARCHAR, country VARCHAR, lat DOUBLE, lon DOUBLE, radius_km DOUBLE)",
+    )
+    con.executemany(
+        "INSERT INTO city_ref VALUES (?, ?, ?, ?, ?)",
+        [[c.code, c.country, c.lat, c.lon, c.radius_km] for c in ctx.cities.values()],
+    )
+    load_countries_table(con, ctx.countries)
+
+
+def _units_missing() -> list[CheckResult]:
+    return [
         CheckResult(
-            "stay.counts.vs_previous",
-            "fail" if failures else "pass",
-            f"{len(failures)} outside ±{ROW_COUNT_TOLERANCE:.0%}; {base}"
-            if failures
-            else f"all within ±{ROW_COUNT_TOLERANCE:.0%}; {base}",
-            {"outside": failures},
+            "stay.unit.exists", "fail", "airbnb is staged but stay-analyse has not produced stay_unit"
         )
     ]
-    if warnings:
-        out.append(
-            CheckResult(
-                "stay.counts.small_cities",
-                "warn",
-                f"{len(warnings)} small counts moved more than ±{ROW_COUNT_TOLERANCE:.0%}",
-                {"outside": warnings},
-            )
-        )
-    return out
 
 
 def find_stay_baseline(out: Path, date: str) -> dict[str, Any] | None:
     """The most recent earlier stay checks file that passed."""
-    files = sorted(reports_dir(out).glob("*.stay.checks.json"))
-    for path in reversed(files):
-        if path.name[:10] < date:
-            data = read_json(path)
-            if data.get("passed"):
-                return data
-    return None
+    files = reports_dir(out).glob("*.stay.checks.json")
+    return latest_passed(((p.name[:10], p) for p in files if DATE_RE.match(p.name[:10])), date)
 
 
 def check(
@@ -619,37 +608,20 @@ def check(
             con,
             f"CREATE VIEW {name} AS SELECT * FROM read_parquet({sql_str(stay_table(out, date, name).as_posix())})",
         )
-    results: list[CheckResult] = []
     groups: list[tuple[str, Callable[[duckdb.DuckDBPyConnection, StayCheckContext], list[CheckResult]]]] = [
         ("hotel", check_hotels),
         ("airbnb_listing", check_airbnb),
         ("stay_unit", check_units),
     ]
-    for table, fn in groups:
-        if table in tables:
-            results += fn(con, ctx)
+    checks: list[Callable[[], list[CheckResult]]] = [
+        partial(fn, con, ctx) for table, fn in groups if table in tables
+    ]
     if "airbnb_listing" in tables and "stay_unit" not in tables:
-        results.append(
-            CheckResult(
-                "stay.unit.exists", "fail", "airbnb is staged but stay-analyse has not produced stay_unit"
-            )
-        )
+        checks.append(_units_missing)
     current = counts(con, tables)
-    results += check_counts(current, ctx.baseline)
-    con.close()
-    passed = not any(r.status == "fail" for r in results)
-    write_json(
-        stay_checks_file(out, date),
-        {
-            "run_date": date,
-            "passed": passed,
-            "baseline_run_date": (ctx.baseline or {}).get("run_date"),
-            "counts": current,
-            "results": [asdict(r) for r in results],
-        },
+    checks.append(partial(check_counts, current, ctx.baseline))
+    outcome = run_checks(
+        checks, log=log, report=CheckReport(stay_checks_file(out, date), date, ctx.baseline, current)
     )
-    for r in results:
-        log.log(
-            logging.ERROR if r.status == "fail" else logging.INFO, "[%s] %s: %s", r.status, r.name, r.detail
-        )
-    return passed, results
+    con.close()
+    return outcome.passed, outcome.results

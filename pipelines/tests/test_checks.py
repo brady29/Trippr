@@ -112,7 +112,7 @@ def test_row_counts_large_drop_fails(con, cctx):
 
 
 def test_row_counts_small_swings_only_warn(con, cctx, monkeypatch):
-    monkeypatch.setattr("gadaboo_data.checks.ROW_COUNT_MIN_ROWS", 10_000)  # every fixture count is "small"
+    monkeypatch.setattr("gadaboo_data.quality.ROW_COUNT_MIN_ROWS", 10_000)  # every fixture count is "small"
     cctx.baseline = baseline_from(con, 2.0)
     result = statuses(check_row_counts(con, cctx))
     assert result["row_counts.vs_previous"] == "pass"
