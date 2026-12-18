@@ -1,5 +1,7 @@
-import type { BookingsResult, InboxItem, InboxResult, LedgerView, LegPrivate, LibraryActivity, RouteView } from "@gadaboo/contracts";
+import type { BookingsResult, InboxItem, InboxMessage, InboxResult, LedgerView, LegPrivate, LibraryActivity, RouteView } from "@gadaboo/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { inboxRepository } from "../src/repositories/inbox";
+import { cypher } from "../src/repositories/queries";
 import type { Extracted, InboxReader } from "../src/services/inbox/reader";
 import { client, signIn, startHarness, type Harness } from "./harness";
 
@@ -173,13 +175,38 @@ describe("trip inbox", () => {
     expect((await owner.api.post<InboxItem>(`/inbox/${item!.id}/dismiss`)).body.status).toBe("dismissed");
   });
 
-  it("is for editors only", async () => {
-    expect((await viewer.api.get(`/trips/${TRIP}/inbox`)).status).toBe(403);
-    expect((await viewer.api.post(`/trips/${TRIP}/inbox`, { text: "hi" })).status).toBe(403);
+  it("lets everyone on the trip read it and send to it, and only editors add from it", async () => {
+    // A viewer sends something: it's kept, and waits for an editor.
+    next = { items: [leg({ number: "G97" })] };
+    const sent = await viewer.api.post<InboxItem[]>(`/trips/${TRIP}/inbox`, { text: "Train confirmation G97", subject: "Our train" });
+    expect(sent.status).toBe(201);
+    expect(sent.body[0]).toMatchObject({ status: "pending", note: "Waiting for an editor to accept it." });
+
+    const seen = (await viewer.api.get<InboxResult>(`/trips/${TRIP}/inbox`)).body;
+    expect(seen).toMatchObject({ canEdit: false, canReadMessages: true, canSeePrivate: false });
+    expect(seen.items[0]!.id).toBe(sent.body[0]!.id);
+    const mine = (await owner.api.get<InboxResult>(`/trips/${TRIP}/inbox`)).body;
+    expect(mine).toMatchObject({ canEdit: true, canSeePrivate: true });
+
+    // Booking references and seats show to editors only, as on Bookings.
+    const refs = (r: InboxResult) => r.items.flatMap((i) => (i.suggestion?.kind === "leg" ? [i.suggestion.bookingRef, i.suggestion.seat] : [])).filter(Boolean);
+    expect(refs(mine)).toContain("E99887766");
+    expect(refs(seen)).toEqual([]);
+
+    // The message itself, for anyone on the trip to read.
+    const meta = seen.messages.find((m) => m.id === sent.body[0]!.messageId)!;
+    expect(meta).toMatchObject({ subject: "Our train", source: "paste", attachments: [] });
+    const message = await owner.api.get<InboxMessage>(`/trips/${TRIP}/inbox/messages/${meta.id}`);
+    expect(message.body.text).toBe("Train confirmation G97");
+    expect((await viewer.api.get<InboxMessage>(`/trips/${TRIP}/inbox/messages/${meta.id}`)).body.text).toBe("Train confirmation G97");
+
     const stranger = await signIn(h.app, "Inbox Stranger");
     expect((await stranger.api.get(`/trips/${TRIP}/inbox`)).status).toBe(404);
-    const list = (await owner.api.get<InboxResult>(`/trips/${TRIP}/inbox`)).body;
-    expect((await viewer.api.post(`/inbox/${list.items[0]!.id}/accept`, {})).status).toBe(403);
+    expect((await stranger.api.post(`/trips/${TRIP}/inbox`, { text: "hi" })).status).toBe(404);
+    expect((await stranger.api.get(`/trips/${TRIP}/inbox/messages/${meta.id}`)).status).toBe(404);
+    expect((await viewer.api.post(`/inbox/${sent.body[0]!.id}/accept`, {})).status).toBe(403);
+    expect((await viewer.api.post(`/inbox/${sent.body[0]!.id}/dismiss`)).status).toBe(403);
+    expect((await owner.api.post<InboxItem>(`/inbox/${sent.body[0]!.id}/dismiss`)).body.status).toBe("dismissed");
   });
 
   it("gives the trip an email address and reads mail sent to it", async () => {
@@ -194,7 +221,7 @@ describe("trip inbox", () => {
       MailboxHash: token,
       Subject: "Fwd: Your train",
       TextBody: "Booking confirmed",
-      Headers: [{ Name: "Received-SPF", Value: "Pass (sender SPF authorized)" }],
+      Headers: [{ Name: "Received-SPF", Value: 'Pass (sender SPF authorized) identity=mailfrom; envelope-from="owner@example.com"' }],
       ...over,
     });
     const anon = client(h.app);
@@ -206,6 +233,8 @@ describe("trip inbox", () => {
     let items = (await owner.api.get<InboxResult>(`/trips/${TRIP}/inbox`)).body.items;
     expect(items.length).toBe(before + 1);
     expect(items[0]).toMatchObject({ source: "email", status: "applied", from: "Owner@Example.com" });
+    const email = (await viewer.api.get<InboxMessage>(`/trips/${TRIP}/inbox/messages/${items[0]!.messageId}`)).body;
+    expect(email).toMatchObject({ source: "email", subject: "Fwd: Your train", text: "Booking confirmed" });
 
     // Someone who isn't on the trip: kept for an editor to look at, never added on its own.
     next = { items: [leg({ number: "G93" })] };
@@ -229,6 +258,19 @@ describe("trip inbox", () => {
     const rotated = await owner.api.post<{ address: string }>(`/trips/${TRIP}/inbox/address`);
     expect(rotated.body.address).not.toContain(token);
     expect((await viewer.api.post(`/trips/${TRIP}/inbox/address`)).status).toBe(403);
+  });
+});
+
+describe("kept messages", () => {
+  it("keeps only a trip's newest messages; their items stay", async () => {
+    const repo = inboxRepository(h.db);
+    const trip = (await owner.api.post<{ id: string }>("/trips", { name: "Prune test", startDate: "2029-01-01" })).body.id;
+    for (const n of [1, 2, 3, 4]) {
+      await repo.createMessage({ id: `msg_prune_${n}`, tripId: trip, source: "paste", from: null, fromName: null, subject: `#${n}`, text: "x", attachments: [] });
+      await new Promise((r) => setTimeout(r, 5));
+    }
+    await h.db.query(cypher("inbox/message-prune", h.db.dialect), { tripId: trip, keep: 2 });
+    expect((await repo.messages(trip)).map((m) => m.subject)).toEqual(["#4", "#3"]);
   });
 });
 
@@ -261,7 +303,7 @@ describe("receipts in the inbox", () => {
       MailboxHash: token,
       Subject: "receipt",
       TextBody: "",
-      Headers: [{ Name: "Received-SPF", Value: "Pass (sender SPF authorized)" }],
+      Headers: [{ Name: "Received-SPF", Value: 'Pass (sender SPF authorized) identity=mailfrom; envelope-from="owner@example.com"' }],
       Attachments: [
         { Name: "receipt.jpg", ContentType: "image/jpeg", Content: Buffer.from("fake jpeg").toString("base64"), ContentLength: 9 },
         { Name: "notes.txt", ContentType: "text/plain", Content: "aGk=", ContentLength: 2 },
@@ -270,7 +312,11 @@ describe("receipts in the inbox", () => {
     expect(res.status).toBe(200);
     expect(lastRead?.images).toEqual([{ name: "receipt.jpg", mediaType: "image/jpeg", base64: Buffer.from("fake jpeg").toString("base64") }]);
     const items = (await owner.api.get<InboxResult>(`/trips/${TRIP}/inbox`)).body.items;
-    expect(items.find((i) => i.summary.startsWith("Dim sum"))).toMatchObject({ kind: "expense", status: "applied" });
+    const dimSum = items.find((i) => i.summary.startsWith("Dim sum"))!;
+    expect(dimSum).toMatchObject({ kind: "expense", status: "applied" });
+    // The photo's name is kept with the message (the photo itself isn't).
+    const messages = (await owner.api.get<InboxResult>(`/trips/${TRIP}/inbox`)).body.messages;
+    expect(messages.find((m) => m.id === dimSum.messageId)).toMatchObject({ subject: "receipt", attachments: ["receipt.jpg"] });
   });
 });
 

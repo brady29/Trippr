@@ -59,3 +59,23 @@ describe("the latest return", () => {
     expect(runChecks("2027-05-10", stops, [], "2027-05-19").checks.some((c) => c.kind === "return-window")).toBe(false);
   });
 });
+
+describe("draftRoute for a day trip", () => {
+  const day = "2027-06-12";
+  const show = { cityCode: "XLV", title: "Falls boat", from: day, to: day };
+
+  it("drafts the day's must-dos as stops with no nights, home the same day", () => {
+    const draft = draftRoute(day, [show], day, "day");
+    expect(draft.stops).toEqual([{ cityCode: "XLV", nights: 0, mustDos: [show] }]);
+    expect(draft.returnDate).toBe(day);
+  });
+
+  it("misses must-dos on other days", () => {
+    const later = { cityCode: "YYZ", title: "Game", from: "2027-06-20", to: "2027-06-20" };
+    expect(draftRoute(day, [show, later], day, "day").missed).toEqual([later]);
+  });
+
+  it("drafts a stay home the day it starts as nights, not a day out", () => {
+    expect(draftRoute(day, [show], null, "stay").stops[0]!.nights).toBeGreaterThan(0);
+  });
+});

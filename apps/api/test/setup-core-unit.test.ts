@@ -53,6 +53,7 @@ const areas: Record<string, KnownArea[]> = {
 const brief = (over: Partial<Brief> = {}): Brief => ({
   startDate: "2027-05-01",
   latestReturn: "2027-05-15",
+  shape: "tour",
   travellers: 2,
   pace: "balanced",
   home: YVR,

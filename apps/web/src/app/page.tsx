@@ -20,7 +20,6 @@ import { Carousel } from "@/components/carousel";
 import { PlusIcon } from "@/components/icons";
 import { TasteNudge } from "@/components/taste-quiz";
 import { FirstTripWelcome } from "@/components/first-trip";
-import { UsernamePrompt } from "@/components/username";
 import { tripTile } from "@/lib/routes";
 import { loadSeed } from "@/lib/seed";
 
@@ -397,7 +396,6 @@ function Trips() {
             </div>
           ) : null}
           <Carousel label="Your trips">
-            {!firstVisit ? <UsernamePrompt layout="card" /> : null}
             {/* After signing up: the taste quiz, once (guests get it when they set up their first trip). */}
             {!me?.isDemo && !me?.guest ? <TasteNudge layout="card" /> : null}
             {next ? <NextDeparture trip={next} onDelete={canDelete(next)} deleting={deleteTrip.deleting.has(next.id)} /> : null}

@@ -179,7 +179,7 @@ test("the new-trip quiz sets a trip up: route, stays, flights and a budget check
   await page.getByLabel("Trip name").fill("Japan in spring");
   await page.getByLabel("Starts").fill("2027-04-01");
   await page.getByLabel("Home by (optional)").fill("2027-04-13");
-  await page.getByRole("combobox", { name: "Flying from (optional)" }).fill("Hong Kong");
+  await page.getByRole("combobox", { name: "Home city (optional)" }).fill("Hong Kong");
   await page.getByRole("option", { name: /Hong Kong/ }).first().click();
   await page.getByRole("button", { name: "Next: Where" }).click();
 

@@ -3,7 +3,7 @@
 import { TasteNudge } from "@/components/taste-quiz";
 import type { Invite, Member, Role, RouteSummary, RouteView, TripDetail } from "@gadaboo/contracts";
 import { hasRole } from "@gadaboo/contracts";
-import { setOffDate, shortDate } from "@gadaboo/rules";
+import { TRIP_SHAPES, TRIP_SHAPE_LABEL, movesBetweenPlaces, setOffDate, shortDate, tripShape, type TripShape } from "@gadaboo/rules";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
@@ -225,10 +225,20 @@ function NewRouteButton({ tripId }: { tripId: string }) {
   );
 }
 
+/** The line under the map: nights and stops on a tour, nights in one place on a stay, just the day on a day trip. */
+function routeCaption(shape: TripShape, route: RouteSummary): string {
+  const nights = `${route.totalNights} night${route.totalNights === 1 ? "" : "s"}`;
+  if (shape === "day" && route.totalNights === 0) return route.stopCount > 1 ? `A day out · ${route.stopCount} places` : "A day out";
+  if (shape !== "tour" && route.stopCount <= 1) return nights;
+  return `${nights} · ${route.stopCount} stop${route.stopCount === 1 ? "" : "s"}`;
+}
+
 /** The route the group is going with, up top: its timeline and the numbers that matter. */
 function CurrentRoute({ trip, route }: { trip: TripDetail; route: RouteSummary }) {
   const router = useRouter();
   const view = useRoute(route.id);
+  const shape = tripShape(trip.trip);
+  const tour = movesBetweenPlaces(shape);
   const href = routeHref(trip.trip.id, route.id);
   const canEdit = hasRole(trip.role, "editor");
   return (
@@ -238,7 +248,7 @@ function CurrentRoute({ trip, route }: { trip: TripDetail; route: RouteSummary }
         <RouteLineGlobe view={view.data} className="h-[26rem] rounded-t-[13px]" onShowStop={(stopId) => router.push(`${href}#stop-${stopId}`)}>
           <div className="px-4 pb-2.5">
             <span className="whitespace-nowrap text-xs text-ink-faint">
-              {route.totalNights} nights · {route.stopCount} stops
+              {routeCaption(shape, route)}
             </span>
           </div>
         </RouteLineGlobe>
@@ -247,7 +257,7 @@ function CurrentRoute({ trip, route }: { trip: TripDetail; route: RouteSummary }
       ) : null}
       <div className="flex flex-wrap items-start justify-between gap-3 p-4 sm:p-5">
         <div className="min-w-0">
-          <div className="text-xs text-ink-faint">Current route</div>
+          <div className="text-xs text-ink-faint">{tour ? "Current route" : TRIP_SHAPE_LABEL[shape].title}</div>
           <h2 className="title mt-1 text-xl font-semibold">
             <Link href={href} className="hover:underline">
               {route.name}
@@ -257,9 +267,9 @@ function CurrentRoute({ trip, route }: { trip: TripDetail; route: RouteSummary }
         </div>
         <div className="flex flex-wrap gap-2">
           <ButtonLink href={href} variant="primary">
-            Open route
+            {tour ? "Open route" : "Open the plan"}
           </ButtonLink>
-          {canEdit ? <NewRouteButton tripId={trip.trip.id} /> : null}
+          {tour ? canEdit ? <NewRouteButton tripId={trip.trip.id} /> : null : <ButtonLink href={`/trips/${trip.trip.id}/itinerary`}>Day by day</ButtonLink>}
         </div>
       </div>
       <div className="border-t-2 border-dashed border-line px-4 py-4 sm:px-5">
@@ -267,7 +277,7 @@ function CurrentRoute({ trip, route }: { trip: TripDetail; route: RouteSummary }
         <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {[
             ["Nights", String(route.totalNights)],
-            ["Stops", String(route.stopCount)],
+            tour ? ["Stops", String(route.stopCount)] : ["Days", String(route.totalNights + 1)],
             ["Home", shortDate(route.returnDate)],
             ["Per person, about", roughCad(route.estimatePerPersonCad ?? route.perPersonCad)],
           ].map(([label, value]) => (
@@ -496,11 +506,49 @@ function TravellersPanel({ trip }: { trip: TripDetail }) {
       {isOwner ? (
         <div className="mt-4 space-y-4 border-t border-line pt-4">
           <InviteFriends tripId={tripId} />
+          <TripShapePicker trip={trip} />
           <GroupSize key={trip.trip.travellers ?? 1} tripId={tripId} travellers={trip.trip.travellers ?? 1} />
           <HomeCity trip={trip} />
         </div>
       ) : null}
     </Panel>
+  );
+}
+
+/** What kind of trip this is: a tour, a stay in one place or a day trip. It decides what the trip's pages put first. */
+function TripShapePicker({ trip }: { trip: TripDetail }) {
+  const qc = useQueryClient();
+  const toast = useToast();
+  const tripId = trip.trip.id;
+  const shape = tripShape(trip.trip);
+  const save = useMutation({
+    mutationFn: (next: TripShape) => api(`/trips/${tripId}`, { method: "PATCH", body: { shape: next } }),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: keys.trip(tripId) });
+      void qc.invalidateQueries({ queryKey: ["route"] });
+    },
+    onError: (e) => toast(e instanceof Error ? e.message : "That didn't save", "error"),
+  });
+  return (
+    <fieldset data-testid="trip-shape">
+      <legend className="text-xs font-semibold text-ink-soft">Kind of trip</legend>
+      <div className="mt-1.5 grid grid-cols-3 gap-1" role="group">
+        {TRIP_SHAPES.map((s) => (
+          <button
+            key={s}
+            type="button"
+            aria-pressed={shape === s}
+            disabled={save.isPending}
+            title={TRIP_SHAPE_LABEL[s].detail}
+            onClick={() => (s === shape ? undefined : save.mutate(s))}
+            className={`rounded-md border px-2 py-1.5 text-xs font-medium ${shape === s ? "border-board bg-board text-amber" : "border-line bg-card hover:border-ink-faint"}`}
+          >
+            {TRIP_SHAPE_LABEL[s].title}
+          </button>
+        ))}
+      </div>
+      <p className="mt-1.5 text-xs text-ink-faint">{TRIP_SHAPE_LABEL[shape].detail}.</p>
+    </fieldset>
   );
 }
 
@@ -547,14 +595,14 @@ function HomeCity({ trip }: { trip: TripDetail }) {
     <div data-testid="home-city">
       <CityField
         id="trip-home-city"
-        label="Flying from"
+        label="Home city"
         value={null}
         clearOnPick
         onChange={(c) => (c ? save.mutate(c.code) : undefined)}
         placeholder={trip.trip.homeCity ? `${trip.trip.homeCity}${known ? ` (${known})` : ""}` : "Toronto"}
       />
       <p className="mt-1.5 text-xs text-ink-faint">
-        {known ? "I've added flights there and home to the cost estimate." : "Pick your city from the list and I'll add flights there and home to the cost estimate."}
+        {known ? "I've added getting there and back to the cost estimate." : "Pick your city from the list and I'll add getting there and back to the cost estimate."}
       </p>
     </div>
   );
@@ -727,6 +775,8 @@ function TripHome({ tripId }: { tripId: string }) {
   const canEdit = hasRole(t.role, "editor");
   const compareReady = selected.length === 2;
   const covers = routeCityCovers(currentView.data);
+  // A stay or a day trip has one plan; the list of routes only shows once someone made a second one.
+  const showRoutes = movesBetweenPlaces(tripShape(t.trip)) || t.routes.length > 1;
 
   return (
     <>
@@ -737,7 +787,7 @@ function TripHome({ tripId }: { tripId: string }) {
           <>
             <BoardStat label="Departs" value={shortDate(setOffDate(t.trip.startDate, currentView.data?.stops[0]?.legs))} />
             {t.trip.homeCity ? <BoardStat label="From" value={t.trip.homeCity} /> : null}
-            <BoardStat label="Routes" value={t.routes.length} />
+            {showRoutes ? <BoardStat label="Routes" value={t.routes.length} /> : null}
             <BoardStat label="Group size" value={t.trip.travellers ?? 1} />
           </>
         }
@@ -755,6 +805,7 @@ function TripHome({ tripId }: { tripId: string }) {
             {current ? <CurrentRoute trip={t} route={current} /> : null}
 
             {/* The list is its own container: its rows turn into a table when the list is wide enough, wherever it sits. */}
+            {showRoutes ? (
             <section aria-labelledby="routes-heading" className="@container overflow-visible rounded-2xl border border-line bg-card">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3">
                 <div>
@@ -804,6 +855,7 @@ function TripHome({ tripId }: { tripId: string }) {
                 </div>
               ) : null}
             </section>
+            ) : null}
           </div>
           <aside className="space-y-4">
             <TravellersPanel trip={t} />

@@ -99,6 +99,11 @@ export interface LegContext {
   cabin: number;
   evidence: LegEvidence;
   priority?: TravelPriority;
+  /**
+   * The group drives its own car, so a car costs fuel and tolls only: no rental and no one-way fee. True for the
+   * drive from and to home on a stay or a day trip.
+   */
+  ownCar?: boolean;
 }
 
 /**
@@ -118,6 +123,8 @@ const HUB_MINUTES: Record<TravelMode, number> = { flight: 150, hsr: 50, train: 4
 /** A flight's ride time includes taxiing, on top of the air time a timetable, Leg or Link gives. */
 export const FLIGHT_TAXI_MINUTES = 25;
 const TAXI_MINUTES = FLIGHT_TAXI_MINUTES;
+/** Fuel and tolls per km of road for one car, CAD: about 8 L/100 km at about 1.6 CAD a litre, plus a little for tolls. */
+export const OWN_CAR_CAD_PER_KM = 0.14;
 /** Getting to a nearby airport when the place has no airport or station on record. */
 const NEARBY_HUB_MINUTES = 120;
 /** Closer than this, the two places are the same. */
@@ -144,8 +151,14 @@ export function ticketTotal(legs: readonly LegTicket[] | undefined): { cad: numb
 }
 
 /** One economy fare at United States prices, per person. Ground and sea fares are scaled by the arrival country later. */
-function modelledCost(mode: TravelMode, km: number, travellers: number): { perPerson: number; group: number; cars?: number; days?: number } {
+function modelledCost(mode: TravelMode, km: number, travellers: number, ownCar = false): { perPerson: number; group: number; cars?: number; days?: number } {
   const d = Math.max(0, km);
+  if (mode === "car" && ownCar) {
+    // Fuel and tolls, per car of five.
+    const cars = Math.max(1, Math.ceil(travellers / 5));
+    const group = cars * d * 1.3 * OWN_CAR_CAD_PER_KM;
+    return { perPerson: group / travellers, group, cars };
+  }
   switch (mode) {
     // A base, then per km, cheaper per km on long hauls.
     case "flight": {
@@ -189,7 +202,11 @@ function modelledRide(mode: TravelMode, km: number): number {
   }
 }
 
-function modelledNote(mode: TravelMode, km: number, travellers: number, from: LegPlace, to: LegPlace, minutes: number): string {
+function modelledNote(mode: TravelMode, km: number, travellers: number, from: LegPlace, to: LegPlace, minutes: number, ownCar = false): string {
+  if (mode === "car" && ownCar) {
+    const { cars = 1 } = modelledCost("car", km, travellers, true);
+    return `About ${Math.round(km * 1.3)} km by road in your own ${cars === 1 ? "car" : `${cars} cars`}: fuel and tolls.`;
+  }
   switch (mode) {
     case "flight":
       return `About ${Math.max(1, Math.round((km / 750) * 10) / 10)} h in the air; door to door includes about 2.5 h at airports.`;
@@ -251,7 +268,9 @@ export function quoteLeg(from: LegPlace, to: LegPlace, ctx: LegContext): LegQuot
     const mode = MODE_FOR[l.mode];
     if (mode && !links.has(mode)) links.set(mode, l);
   }
-  const legMode = evidenceMode(evidence);
+  // On the road in their own car, what the group entered or booked for the road is for the car, not a bus.
+  const roadMode = evidenceMode(evidence);
+  const legMode = ctx.ownCar && roadMode === "bus" ? "car" : roadMode;
   const legs = evidence.legs ?? [];
   const tickets = ticketTotal(legs);
   const entered = evidence.enteredCad ?? null;
@@ -280,7 +299,7 @@ export function quoteLeg(from: LegPlace, to: LegPlace, ctx: LegContext): LegQuot
     const minutes = same ? 0 : roundMin(ride + HUB_MINUTES[mode]);
 
     // Cost: tickets, the entered figure, a Live fare, a Link, then the formula.
-    const model = modelledCost(mode, km, travellers);
+    const model = modelledCost(mode, km, travellers, ctx.ownCar);
     let perPerson: number;
     let group: number;
     let source: LegCostSource;
@@ -310,7 +329,7 @@ export function quoteLeg(from: LegPlace, to: LegPlace, ctx: LegContext): LegQuot
       ? "The same place: no travel needed."
       : link?.note
         ? `${link.note}${flight ? " (plus airport time)" : ""}`
-        : modelledNote(mode, km, travellers, from, to, minutes);
+        : modelledNote(mode, km, travellers, from, to, minutes, ctx.ownCar);
     return {
       mode,
       arriveMode: ARRIVE_FOR[mode],
@@ -357,7 +376,9 @@ export function quoteLeg(from: LegPlace, to: LegPlace, ctx: LegContext): LegQuot
     best,
     as(mode) {
       if (mode !== "road") return pick(mode);
-      // Tickets for the road are on the bus option; otherwise the better of bus and car.
+      // Their own car when the group drives one; tickets for the road are on the bus option; else the better of bus
+      // and car.
+      if (ctx.ownCar) return pick("car");
       if (legMode === "bus") return pick("bus");
       return options.find((o) => o.mode === "bus" || o.mode === "car") ?? pick("bus");
     },

@@ -85,6 +85,11 @@ const envSchema = z.object({
   INBOX_REPLY_FROM: optional(z.string().email()),
   /** At most this many emails a day from senders Gadaboo can't verify are read for one person; the rest are dropped. */
   INBOX_UNVERIFIED_DAILY_LIMIT: z.coerce.number().int().min(0).default(20),
+  /**
+   * At most this many emails a day to one trip's address are read from senders who aren't verified members (a
+   * forward from a work address, a hotel writing back); the rest are dropped, and the first one dropped leaves a note.
+   */
+  INBOX_TRIP_UNVERIFIED_DAILY_LIMIT: z.coerce.number().int().min(0).default(100),
   /** The Telegram bot's token from @BotFather. Without it the bot is off. */
   TELEGRAM_BOT_TOKEN: optional(z.string().min(20)),
   /** Secret Telegram sends with each webhook call (X-Telegram-Bot-Api-Secret-Token). */

@@ -1,13 +1,15 @@
-import { timingSafeEqual } from "node:crypto";
-import { acceptBody, assignHeldBody, pasteBody, type InboxItem, type InboxResult, type UserInboxResult } from "@gadaboo/contracts";
+import { randomInt, timingSafeEqual } from "node:crypto";
+import { acceptBody, assignHeldBody, hasRole, pasteBody, type InboxItem, type InboxMessage, type InboxResult, type UserInboxResult } from "@gadaboo/contracts";
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";
 import { AppError, forbidden, notFound } from "../errors";
 import { newToken } from "../ids";
+import { tripHandle } from "../services/inbox/addresses";
 import { multipartScope, readUploads, uploadBodyLimit, UPLOAD_RULES } from "../services/uploads";
 
 const idParams = z.object({ id: z.string().min(1) });
+const messageParams = z.object({ id: z.string().min(1), messageId: z.string().min(1).max(64) });
 
 /** The fields of Postmark's inbound webhook that Gadaboo uses; everything else is ignored. */
 const postmarkInbound = z
@@ -52,51 +54,84 @@ function secretMatches(req: FastifyRequest, secret: string): boolean {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
-/** SPF or DKIM passed for the sender's domain, per the headers the email service adds. */
-function senderAuthenticated(headers: { Name: string; Value: string }[] = []): boolean {
-  return headers.some(
-    (h) =>
-      (/^received-spf$/i.test(h.Name) && /^\s*pass\b/i.test(h.Value)) ||
-      (/^authentication-results$/i.test(h.Name) && /\b(dkim|spf)=pass\b/i.test(h.Value)),
-  );
-}
-
 export function inboxRoutes(app: FastifyInstance, ctx: AppContext) {
   const { repos, guards, config } = ctx;
 
-  const addressFor = (token: string | null) => {
+  /** The older address, base+token@ the inbound service's domain, for deployments without INBOX_USER_DOMAIN. */
+  const tokenAddress = (token: string | null) => {
     const base = config.INBOX_EMAIL_ADDRESS;
     if (!base || !token) return null;
     const [local, domain] = base.split("@");
     return `${local}+${token}@${domain}`;
   };
 
-  async function ensureToken(tripId: string) {
-    return (await repos.inbox.getToken(tripId)) ?? (await repos.inbox.setToken(tripId, newToken()));
+  /**
+   * Gives the trip a handle of its name and a random code, tried again on the rare clash. `replace` makes a new one
+   * (the owner asked for a new address); otherwise one the trip already has is kept, so two people opening a new
+   * trip's inbox at once both get the same address.
+   */
+  async function handleFor(tripId: string, replace: boolean): Promise<string> {
+    const name = (await repos.trips.get(tripId))?.name ?? "trip";
+    for (let attempt = 0; attempt < 6; attempt++) {
+      const handle = tripHandle(name, randomInt(36 ** 4).toString(36).padStart(4, "0"));
+      const set = replace ? await repos.inbox.setHandle(tripId, handle) : await repos.inbox.ensureHandle(tripId, handle);
+      if (set) return set;
+    }
+    throw new AppError(503, "unavailable", "Couldn't make an address for the trip. Try again.");
   }
 
-  /** The trip's inbox: what was read from each message and what happened to it. Editors only. */
+  /** The trip's address, made the first time it's asked for: handle@INBOX_USER_DOMAIN, else the older +token one. */
+  async function tripAddress(tripId: string): Promise<string | null> {
+    if (config.INBOX_USER_DOMAIN) return `${(await repos.inbox.getHandle(tripId)) ?? (await handleFor(tripId, false))}@${config.INBOX_USER_DOMAIN}`;
+    if (!config.INBOX_EMAIL_ADDRESS) return null;
+    return tokenAddress((await repos.inbox.getToken(tripId)) ?? (await repos.inbox.setToken(tripId, newToken())));
+  }
+
+  /**
+   * The trip's inbox: the messages sent to it, what was read from each and what happened to it. Everyone on the trip
+   * can read it and send to it; adding, discarding and undoing are for editors.
+   */
   app.get("/trips/:id/inbox", async (req): Promise<InboxResult> => {
     const user = ctx.user(req);
     const { id } = ctx.parse(idParams, req.params);
-    await guards.trip(user, id, "editor");
-    const canSeePrivate = !user.isDemo;
-    const items = await repos.inbox.list(id);
+    const { role } = await guards.trip(user, id, "viewer");
+    // Booking references and seats as Bookings shows them: to editors, never to the demo.
+    const canSeePrivate = hasRole(role, "editor") && !user.isDemo;
+    const [items, messages] = await Promise.all([repos.inbox.list(id), repos.inbox.messages(id)]);
     return {
       items: items.map((i) => redact(i, canSeePrivate)),
-      // A guest gets the address once they sign up (spec feature 2): it lets anyone who has it add to the trip.
-      address: config.INBOX_EMAIL_ADDRESS && !user.guest ? addressFor(await ensureToken(id)) : null,
+      messages,
+      // It lets anyone who has it send to the trip: a guest gets it once they sign up (spec feature 2), and the
+      // public demo never does (anyone could mail the shared demo trip, read on Gadaboo's AI budget, for every visitor).
+      address: user.guest || user.isDemo ? null : await tripAddress(id),
+      canEdit: hasRole(role, "editor"),
+      canReadMessages: !user.isDemo,
       reader: ctx.inboxReader.name,
       lookup: ctx.lookupModel != null,
       canSeePrivate,
     };
   });
 
-  /** Paste a confirmation, a link or a note instead of emailing it. */
+  /** One message sent to the trip, with its text, for anyone on the trip to read. */
+  app.get("/trips/:id/inbox/messages/:messageId", async (req): Promise<InboxMessage> => {
+    const user = ctx.user(req);
+    const { id, messageId } = ctx.parse(messageParams, req.params);
+    await guards.trip(user, id, "viewer");
+    // Emails carry booking references and names; the demo shows what was read from them, not the emails.
+    if (user.isDemo) throw forbidden("The demo doesn't show the emails themselves");
+    const message = await repos.inbox.message(id, messageId);
+    if (!message) throw notFound("Message");
+    return message;
+  });
+
+  /**
+   * Paste a confirmation, a link or a note instead of emailing it. Anyone on the trip can; what a viewer sends waits
+   * for an editor.
+   */
   app.post("/trips/:id/inbox", { bodyLimit: 256 * 1024 }, async (req, reply): Promise<InboxItem[]> => {
     const user = ctx.user(req);
     const { id } = ctx.parse(idParams, req.params);
-    const { role } = await guards.trip(user, id, "editor");
+    const { role } = await guards.trip(user, id, "viewer");
     const body = ctx.parse(pasteBody, req.body);
     const items = await ctx.inbox.receive({
       tripId: id,
@@ -120,7 +155,7 @@ export function inboxRoutes(app: FastifyInstance, ctx: AppContext) {
     scope.post("/trips/:id/inbox/upload", { bodyLimit: uploadBodyLimit(UPLOAD_RULES.inbox) }, async (req, reply): Promise<InboxItem[]> => {
       const user = ctx.user(req);
       const { id } = ctx.parse(idParams, req.params);
-      const { role } = await guards.trip(user, id, "editor");
+      const { role } = await guards.trip(user, id, "viewer");
       if (ctx.inboxReader.name !== "gemini") throw new AppError(503, "unavailable", "Reading files needs Gemini, which isn't set up here. Paste the text instead.");
       const { files, fields } = await readUploads(req, UPLOAD_RULES.inbox);
       if (!files.length) throw new AppError(400, "file_rejected", "Choose a photo or a PDF to upload.");
@@ -143,12 +178,15 @@ export function inboxRoutes(app: FastifyInstance, ctx: AppContext) {
     });
   });
 
-  /** A new address for the trip; the old one stops working. Owner only. */
+  /** A new address for the trip; the old one (and the older +token one) stops working. Owner only. */
   app.post("/trips/:id/inbox/address", async (req): Promise<{ address: string | null }> => {
     const user = ctx.user(req);
     const { id } = ctx.parse(idParams, req.params);
     await guards.trip(user, id, "owner");
-    return { address: addressFor(await repos.inbox.setToken(id, newToken())) };
+    // The new handle first: if it can't be made, nothing has changed yet.
+    const handle = config.INBOX_USER_DOMAIN ? await handleFor(id, true) : null;
+    const token = await repos.inbox.setToken(id, newToken());
+    return { address: handle ? `${handle}@${config.INBOX_USER_DOMAIN}` : tokenAddress(token) };
   });
 
   async function itemFor(req: FastifyRequest) {
@@ -213,9 +251,9 @@ export function inboxRoutes(app: FastifyInstance, ctx: AppContext) {
   });
 
   /**
-   * Postmark's inbound webhook. Mail to someone's own address (username@INBOX_USER_DOMAIN) goes to the personal
-   * inbox. Otherwise the trip is found from the secret after the "+" in the trip address it was sent to. Anything else
-   * is accepted and dropped so addresses can't be probed.
+   * Postmark's inbound webhook. Mail to an address on INBOX_USER_DOMAIN goes to the trip whose address it is (or to
+   * the person whose username it is). Otherwise the trip is found from the secret after the "+" in the older trip
+   * address it was sent to. Anything else is accepted and dropped so addresses can't be probed.
    */
   app.post("/inbound/postmark", { bodyLimit: 25 * 1024 * 1024 }, async (req, reply) => {
     const secret = config.INBOX_WEBHOOK_SECRET;
@@ -245,7 +283,7 @@ export function inboxRoutes(app: FastifyInstance, ctx: AppContext) {
       ...[mail.ToFull, mail.CcFull, mail.BccFull].flatMap((list) => (list ?? []).map((r) => r.Email)),
       ...(mail.To ?? "").split(","),
     ].filter((r): r is string => Boolean(r?.trim()));
-    const personal = await ctx.personalInbox.receive({
+    const inbound = {
       recipients,
       from: fromEmail,
       fromName: mail.FromFull?.Name ?? mail.FromName ?? null,
@@ -255,29 +293,17 @@ export function inboxRoutes(app: FastifyInstance, ctx: AppContext) {
       pdfs,
       images,
       headers: mail.Headers ?? [],
-    });
-    if (personal) return { ok: true };
+    };
+    if (await ctx.personalInbox.receive(inbound)) return { ok: true };
 
     const token = mail.MailboxHash || mail.ToFull?.find((t) => t.MailboxHash)?.MailboxHash || "";
     const tripId = token ? await repos.inbox.tripByToken(token) : null;
-    if (!tripId) {
+    const trip = tripId ? await repos.trips.get(tripId) : null;
+    if (!trip) {
       req.log.info("inbound email for an unknown trip address");
       return reply.status(200).send({ ok: true });
     }
-    const member = fromEmail ? await repos.inbox.memberByEmail(tripId, fromEmail) : null;
-    await ctx.inbox.receive({
-      tripId,
-      source: "email",
-      images,
-      from: fromEmail,
-      fromName: mail.FromFull?.Name ?? mail.FromName ?? null,
-      subject: mail.Subject ?? null,
-      text: mail.TextBody ?? "",
-      html: mail.HtmlBody ?? null,
-      pdfs,
-      sender: member ? { id: member.id, name: member.name, role: member.role } : null,
-      trusted: senderAuthenticated(mail.Headers),
-    });
+    await ctx.personalInbox.receiveForTrip({ tripId: trip.id, name: trip.name }, inbound);
     return { ok: true };
   });
 }
