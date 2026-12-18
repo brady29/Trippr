@@ -1,5 +1,6 @@
 import type { CopyShareResult, RouteView, ShareStatus, TripDetail, TripSetupResult } from "@gadaboo/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { tripsRepository } from "../src/repositories/trips";
 import { signIn, startHarness, type Harness } from "./harness";
 
 const DAY = "2027-05-01";
@@ -83,6 +84,27 @@ describe("trip shapes: tours, stays and day trips", () => {
     expect((await owner.api.patch(`/trips/${id}`, { latestReturn: "2027-05-01" })).status).toBe(400);
     expect((await owner.api.patch(`/trips/${id}`, { latestReturn: "2027-05-03" })).status).toBe(400);
     expect((await owner.api.patch(`/trips/${id}`, { latestReturn: "2027-05-06" })).status).toBe(200);
+  });
+
+  it("lets other edits through on a trip whose saved dates are already out of order", async () => {
+    const made = await owner.api.post<{ id: string }>("/trips", { name: "Old dates", startDate: "2027-06-01", latestReturn: "2027-06-08" });
+    // As an older PATCH, which never checked dates, could have left it.
+    await h.db.query("MATCH (t:Trip {id: $id}) SET t.latestReturn = '2027-05-01'", { id: made.body.id });
+    expect((await owner.api.patch(`/trips/${made.body.id}`, { travellers: 4 })).status).toBe(200);
+    expect((await owner.api.patch(`/trips/${made.body.id}`, { archived: true })).status).toBe(200);
+    // An edit to the dates still has to leave them in order.
+    expect((await owner.api.patch(`/trips/${made.body.id}`, { startDate: "2027-05-20" })).status).toBe(400);
+  });
+
+  it("writes checked dates only while they are still the ones that were checked", async () => {
+    const made = await owner.api.post<{ id: string }>("/trips", { name: "Race", startDate: "2027-06-01", latestReturn: "2027-06-08" });
+    const trips = tripsRepository(h.db);
+    const stale = { startDate: "2027-05-01", latestReturn: "2027-06-08", shape: null };
+    expect(await trips.patch(made.body.id, { latestReturn: "2027-06-03" }, stale)).toBe(false);
+    expect((await trips.get(made.body.id))?.latestReturn).toBe("2027-06-08");
+    const fresh = { startDate: "2027-06-01", latestReturn: "2027-06-08", shape: null };
+    expect(await trips.patch(made.body.id, { latestReturn: "2027-06-03" }, fresh)).toBe(true);
+    expect((await trips.get(made.body.id))?.latestReturn).toBe("2027-06-03");
   });
 
   it("copies a shared day trip as a day trip", async () => {

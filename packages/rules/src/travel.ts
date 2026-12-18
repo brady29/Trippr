@@ -146,13 +146,19 @@ const ISLAND_BOXES: readonly [string, string, number, number, number, number][] 
   ["GB", "", 58.65, 61, -3.6, 0], // Orkney and Shetland
   ["GB", "isleofwight", 50.55, 50.72, -1.59, -1.4],
   ["GB", "isleofwight", 50.55, 50.77, -1.4, -1.06],
-  // North America: Hawaii island by island, Vancouver Island, Newfoundland and Alaska's panhandle.
+  // North America: Hawaii island by island, Alaska's panhandle, islands off New England, California, Washington and
+  // the Yucatán, Vancouver Island and Newfoundland.
   ["US", "oahu", 21.2, 21.75, -158.3, -157.6],
   ["US", "maui", 20.55, 21.05, -156.7, -155.95],
   ["US", "hawaii", 18.9, 20.3, -156.1, -154.8],
   ["US", "kauai", 21.85, 22.25, -159.8, -159.25],
   ["US", "", 18.5, 22.5, -161, -154.5], // Hawaii's other islands
   ["US", "", 54.5, 59.5, -137.5, -130], // Juneau, Sitka and Ketchikan have no road out
+  ["US", "", 41.2, 41.48, -70.85, -69.9], // Martha's Vineyard and Nantucket
+  ["US", "catalina", 33.28, 33.5, -118.62, -118.28],
+  ["US", "", 48.4, 48.8, -123.25, -122.75], // the San Juan Islands
+  ["MX", "cozumel", 20.25, 20.6, -87.05, -86.7],
+  ["MX", "islamujeres", 21.19, 21.27, -86.76, -86.69],
   ["CA", "vancouverisland", 48.3, 50.8, -128.5, -123.3],
   ["CA", "newfoundland", 46.6, 51.7, -59.5, -52.6],
 ];

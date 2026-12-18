@@ -57,7 +57,7 @@ export function SharedFacts({ share }: { share: PublicShare }) {
         <dt className="text-xs text-ink-faint">Rough cost</dt>
         <dd className="text-lg font-semibold" data-testid="share-estimate">
           {roughDollars(share.estimate.perPersonCad)}
-          <span className="block text-[11px] font-normal text-ink-soft">per person, before flights from home</span>
+          <span className="block text-[11px] font-normal text-ink-soft">per person, before getting there from home</span>
         </dd>
       </div>
     </dl>
