@@ -25,6 +25,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { useAuth } from "@/lib/auth";
 import { useDialogFocus } from "@/lib/focus";
 import { answeredTaste, useMyTaste, useSaveTaste, useTastePairs } from "@/lib/taste-quiz";
+import { HeartIcon } from "./icons";
 import { Button, ErrorNote, Input, Spinner } from "./ui";
 
 /**
@@ -352,12 +353,39 @@ function TasteQuiz({ onClose, intro, firstRef }: { onClose: (saved: boolean) => 
 }
 
 /** "Take the one-minute taste quiz": shown until the person answers it or says "Not now". */
-export function TasteNudge({ intro }: { intro?: string }) {
+export function TasteNudge({ intro, layout = "row" }: { intro?: string; layout?: "row" | "card" }) {
   const { me } = useAuth();
   const mine = useMyTaste();
   const save = useSaveTaste();
   const [open, setOpen] = useState(false);
   if (!me || me.isDemo || !mine.data || mine.data.asked) return open ? <TasteQuizDialog onClose={() => setOpen(false)} intro={intro} /> : null;
+  if (layout === "card") {
+    return (
+      <>
+        <div className="home-card home-card-lift flex flex-col overflow-hidden" data-testid="taste-nudge">
+          <div className="home-dots relative grid h-36 shrink-0 place-items-center rounded-t-[19px] bg-accent/10 text-accent-text" aria-hidden>
+            <span className="absolute left-4 top-3 font-mono text-[10px] uppercase tracking-[0.25em] text-ink-faint">Set up · one minute</span>
+            <span className="grid h-16 w-16 place-items-center rounded-2xl border border-accent/40 bg-card shadow-[var(--lift)]">
+              <HeartIcon width={30} height={30} />
+            </span>
+          </div>
+          <div className="flex min-h-0 flex-1 flex-col border-t-2 border-dashed border-line px-4 pb-4 pt-4">
+            <p className="text-lg font-semibold leading-snug">Tell Gadaboo your taste</p>
+            <p className="mt-1.5 text-sm text-ink-soft">Every question is optional. Ideas and the agent fit you better from day one.</p>
+            <div className="mt-auto flex items-center gap-2 pt-3">
+              <Button variant="primary" onClick={() => setOpen(true)} data-testid="taste-start">
+                Take the quiz
+              </Button>
+              <Button variant="ghost" disabled={save.isPending} onClick={() => save.mutate({ skipped: true })}>
+                Not now
+              </Button>
+            </div>
+          </div>
+        </div>
+        {open ? <TasteQuizDialog onClose={() => setOpen(false)} intro={intro} /> : null}
+      </>
+    );
+  }
   return (
     <>
       <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-card px-4 py-3" data-testid="taste-nudge">
