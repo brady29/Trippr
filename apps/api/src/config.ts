@@ -1,5 +1,6 @@
 import { BOOKING_SITES } from "@gadaboo/rules";
 import { z } from "zod";
+import { webOriginProblems } from "./origins";
 
 const bool = z
   .enum(["true", "false", "1", "0", ""])
@@ -453,7 +454,10 @@ const envSchema = z.object({
    */
   FCM_SERVICE_ACCOUNT: optional(z.string()),
 
-  /** Comma-separated origins allowed by CORS. */
+  /**
+   * Comma-separated origins of the web app, allowed by CORS. An entry may be a narrow pattern with one "*" for
+   * preview deployments, e.g. https://gadaboo-git-*-brady-e9fc.vercel.app (see origins.ts for what is allowed).
+   */
   WEB_ORIGIN: z.string().default("http://localhost:3000"),
   /** Base URL of the web app, used to build invite links. */
   PUBLIC_WEB_URL: z.string().default("http://localhost:3000"),
@@ -487,6 +491,10 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   }
   if (config.FCM_SERVICE_ACCOUNT && !fcmServiceAccountValid(config.FCM_SERVICE_ACCOUNT)) {
     throw new Error("FCM_SERVICE_ACCOUNT must be a Firebase service account's JSON key (with project_id, client_email and private_key)");
+  }
+  const originProblems = webOriginProblems(config.WEB_ORIGIN);
+  if (originProblems.length) {
+    throw new Error(`WEB_ORIGIN has a pattern that is too broad or malformed:\n${originProblems.map((p) => `  ${p}`).join("\n")}`);
   }
   if (config.AUTH_JWKS_URL && !config.AUTH_ISSUER) {
     throw new Error("AUTH_ISSUER is required when AUTH_JWKS_URL is set");

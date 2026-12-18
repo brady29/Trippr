@@ -14,6 +14,7 @@ import type { AppContext } from "../app";
 import { AppError } from "../errors";
 import type { InlineMedia } from "../services/assistant/service";
 import { isAudio, multipartScope, readUploads, uploadBodyLimit, UPLOAD_RULES } from "../services/uploads";
+import { parseWebOrigins } from "../origins";
 
 const idParams = z.object({ id: z.string().min(1) });
 const proposalParams = z.object({ id: z.string().min(1), proposalId: z.string().min(1).max(80) });
@@ -28,7 +29,7 @@ const JSON_LIMIT = 64 * 1024;
 export function assistantRoutes(app: FastifyInstance, ctx: AppContext) {
   const { config, guards, assistant } = ctx;
   const chatOn = config.CHAT === "on";
-  const allowed = new Set(config.WEB_ORIGIN.split(",").map((o) => o.trim()));
+  const allowed = parseWebOrigins(config.WEB_ORIGIN);
 
   /** My thread on this trip, and whether I can ask. */
   app.get("/trips/:id/assistant", async (req): Promise<AssistantThread> => {
@@ -141,7 +142,7 @@ export function assistantRoutes(app: FastifyInstance, ctx: AppContext) {
           "cache-control": "no-cache, no-transform",
           connection: "keep-alive",
           "x-accel-buffering": "no",
-          ...(origin && allowed.has(origin) ? { "access-control-allow-origin": origin, vary: "Origin" } : {}),
+          ...(origin && allowed.allows(origin) ? { "access-control-allow-origin": origin, vary: "Origin" } : {}),
         });
         const controller = new AbortController();
         // The browser closed the panel or lost the connection before the answer finished.
