@@ -10,15 +10,11 @@ import { NearYouNow } from "@/components/near-you-now";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
 import { Button, ButtonLink, ErrorNote, Spinner } from "@/components/ui";
 import { cameraHref } from "@/lib/camera";
+import { localToday } from "@/lib/local-date";
 import { useRoute, useTrip } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
 import { clock, legDuration, todayPlan } from "@/lib/today";
 import { useBookings } from "@/components/bookings-shared";
-
-const localToday = () => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-};
 
 const MODE: Record<string, string> = { flight: "Flight", hsr: "High-speed train", train: "Train", road: "Road", boat: "Boat", maglev: "Maglev" };
 

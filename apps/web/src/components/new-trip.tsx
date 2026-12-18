@@ -30,6 +30,7 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { answeredTaste, useMyTaste } from "@/lib/taste-quiz";
 import { addSeedIdeas, clearSeed, ideasFrom, savePendingIdeas, seedPlacesLine, seedPrefill } from "@/lib/seed";
+import { clearDraft, draftTripName, type SignupDraft } from "@/lib/signup-draft";
 import { TasteQuizDialog } from "./taste-quiz";
 import { keys } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
@@ -249,10 +250,13 @@ export const START_TRIP_EVENT = "gadaboo:start-trip";
 export function NewTripWizard({
   startOpen,
   seed = null,
+  draft = null,
   launcher = true,
 }: {
   startOpen: boolean;
   seed?: SeedResult | null;
+  /** What the person answered on the welcome page before they had an account: the form opens with it filled in. */
+  draft?: SignupDraft | null;
   /** Show the "Plan a new trip" button while closed. Off where something else opens it with START_TRIP_EVENT. */
   launcher?: boolean;
 }) {
@@ -335,6 +339,23 @@ export function NewTripWizard({
   }, [seed]);
   const seedIdeas = seed ? ideasFrom(seed) : null;
 
+  // Signed up from the welcome page: where they are based, where to, when and how many, filled in once. Anything
+  // already typed here stays.
+  const drafted = useRef<SignupDraft | null>(null);
+  const [fromDraft, setFromDraft] = useState(false);
+  useEffect(() => {
+    if (!draft || drafted.current === draft) return;
+    drafted.current = draft;
+    setName((was) => was || draftTripName(draft));
+    if (draft.home) setHome((was) => was ?? draft.home!.city);
+    if (draft.places.length) setPlaces((was) => (was.length ? was : draft.places));
+    if (draft.startDate) setStartDate((was) => was || draft.startDate);
+    if (draft.latestReturn) setLatestReturn((was) => was || draft.latestReturn);
+    if (draft.travellers) setTravellers(draft.travellers);
+    setFromDraft(true);
+    setOpen(true);
+  }, [draft]);
+
   const ready = mustDos.filter((m) => m.city && m.title.trim() && m.from);
   const nights = startDate && latestReturn && latestReturn > startDate ? daysBetween(startDate, latestReturn) : null;
   // Today where the person is, as the date boxes write it.
@@ -391,6 +412,8 @@ export function NewTripWizard({
         else void addSeedIdeas(made.id, seedIdeas).catch(() => undefined);
       }
       if (seed) clearSeed();
+      // The welcome page's answers have done their job.
+      if (draft) clearDraft();
       return made;
     },
     onSuccess: ({ id, routeId }) => {
@@ -479,6 +502,27 @@ export function NewTripWizard({
           <p className="rounded-xl border border-line bg-paper px-3 py-2 text-sm" role="status" data-testid="seed-banner">
             Started from your link.{" "}
             {seedIdeas ? seedPlacesLine(seedIdeas) : "Check the cities, then pick your dates."}
+          </p>
+        ) : null}
+        {fromDraft && !seed ? (
+          <p className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 rounded-xl border border-line bg-paper px-3 py-2 text-sm" role="status" data-testid="draft-banner">
+            <span>I filled in what you told me on the way in. Check each step and change anything.</span>
+            <button
+              type="button"
+              className="shrink-0 text-xs font-semibold text-sky underline-offset-2 hover:underline"
+              onClick={() => {
+                clearDraft();
+                setFromDraft(false);
+                setName("");
+                setHome(null);
+                setPlaces([]);
+                setStartDate("");
+                setLatestReturn("");
+                setTravellers(2);
+              }}
+            >
+              Start empty
+            </button>
           </p>
         ) : null}
         {step === 0 ? (

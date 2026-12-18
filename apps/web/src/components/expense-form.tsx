@@ -5,6 +5,7 @@ import { CURRENCIES, EXPENSE_CATEGORIES, EXPENSE_CATEGORY_LABEL, formatMoney, sh
 import { useRef, useState } from "react";
 import { checkDraft, draftFrom, newDraft, startingRate, useFxRates, type ExpenseDraft } from "@/lib/expenses";
 import { useDialogFocus } from "@/lib/focus";
+import { localToday } from "@/lib/local-date";
 import { Button, Input, Label, Select } from "./ui";
 import { useSwipeToClose } from "./motion";
 
@@ -46,7 +47,7 @@ export function ExpenseForm({
   const first = useRef<HTMLInputElement>(null);
   useDialogFocus(panel, onClose, first);
   useSwipeToClose(panel, onClose);
-  const [d, setD] = useState<ExpenseDraft>(() => (expense ? draftFrom(expense, view) : newDraft(view, me, new Date().toISOString().slice(0, 10), initial)));
+  const [d, setD] = useState<ExpenseDraft>(() => (expense ? draftFrom(expense, view) : newDraft(view, me, localToday(), initial)));
   const [tried, setTried] = useState(false);
   const set = <K extends keyof ExpenseDraft>(key: K, value: ExpenseDraft[K]) => setD((x) => ({ ...x, [key]: value }));
   const fx = useFxRates().data;
