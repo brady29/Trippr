@@ -96,32 +96,26 @@ test("route editor fits a phone screen @phone", async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(0);
 });
 
-test("the Home map opens with the flight from home, then travels each leg by its own vehicle", async ({ page }) => {
+test("the trip page shows the route's line view, and clicking it opens the 3D globe", async ({ page }) => {
   await page.goto("/trips/asia-2027");
-  const map = page.getByTestId("night-map");
-  // The opening scene: from where the first ticket leaves (Toronto) to the first stop, by plane.
-  const intro = map.getByTestId("night-map-intro");
-  await expect(intro).toHaveAttribute("data-from", "Toronto");
-  await expect(intro).toContainText("TORONTO");
-  await expect(intro.getByTestId("night-map-home-vehicle")).toHaveAttribute("data-kind", "plane");
-  await expect(map).toHaveAccessibleName(/from Toronto, Seoul/);
-  // The route: a plane on the flights, a train on the rail legs, each shown only on its own legs.
-  const kinds = ((await map.getByTestId("night-map-vehicles").getAttribute("data-kinds")) ?? "").split(" ");
-  expect(kinds).toContain("plane");
-  expect(kinds).toContain("train");
-  await expect(map.getByTestId("night-map-plane")).toHaveCount(1);
-  await expect(map.locator('[data-testid="night-map-vehicle"][data-kind="train"]')).toHaveCount(1);
-  await expect(map.locator('[data-testid="night-map-vehicle"][data-kind="bus"]')).toHaveCount(0);
+  const line = page.getByTestId("route-line");
+  await expect(line.getByRole("group", { name: /Line map of/ })).toBeVisible();
+  await expect(line.locator("svg text").filter({ hasText: "Seoul" }).first()).toBeVisible();
+  // The train runs along the line.
+  await expect(line.locator("svg animateMotion")).toHaveCount(1);
+  await line.getByTestId("open-globe").click();
+  await expect(page.getByTestId("trip-globe")).toBeVisible();
+  await page.getByTestId("trip-globe-close").click();
+  await expect(page.getByTestId("trip-globe")).toHaveCount(0);
+  await expect(line.getByTestId("open-globe")).toBeFocused();
 });
 
-test("with reduced motion the Home map shows the route and nothing moves", async ({ page }) => {
+test("with reduced motion the trip page's line view shows the route and nothing moves", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/trips/asia-2027");
-  const map = page.getByTestId("night-map");
-  await expect(map).toBeVisible();
-  await expect(map.locator("svg text").first()).toBeVisible();
-  await expect(map.getByTestId("night-map-intro")).toHaveCount(0);
-  await expect(map.getByTestId("night-map-vehicles")).toHaveCount(0);
+  const line = page.getByTestId("route-line");
+  await expect(line.locator("svg text").first()).toBeVisible();
+  await expect(line.locator("svg animateMotion")).toHaveCount(0);
 });
 
 test("the left menu folds to icons and slides out on a phone @phone", async ({ page, isMobile }) => {
