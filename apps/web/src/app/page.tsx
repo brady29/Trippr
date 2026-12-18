@@ -90,12 +90,16 @@ function NextDeparture({ trip }: { trip: TripListItem }) {
       </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] flex items-end justify-between gap-3 bg-gradient-to-t from-board via-board/85 to-transparent px-5 pb-4 pt-16">
         <div className="min-w-0">
-          <Link
-            href={`/trips/${trip.id}`}
-            className="pointer-events-auto block truncate text-2xl font-semibold text-white underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky"
-          >
-            {trip.name}
-          </Link>
+          <div className="flex min-w-0 items-center gap-2">
+            <Link
+              href={`/trips/${trip.id}`}
+              className="pointer-events-auto truncate text-2xl font-semibold text-white underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky"
+            >
+              {trip.name}
+            </Link>
+            {/* It has no trip card of its own, so its role shows here. */}
+            <span className="shrink-0 rounded-full border border-white/20 px-2 py-0.5 text-[11px] font-medium text-white/80">{trip.role}</span>
+          </div>
           <div className="mt-1 truncate font-mono text-[11px] text-amber-soft/80">
             {shortDate(trip.startDate)}
             {cities.length ? ` · ${cities[0]} → ${cities.at(-1)}` : trip.homeCity ? ` from ${trip.homeCity}` : ""}
@@ -415,10 +419,12 @@ function Trips() {
               {/* After signing up: the taste quiz, once (guests get it when they set up their first trip). */}
               {!me?.isDemo && !me?.guest ? <TasteNudge layout="card" /> : null}
               {next ? <NextDeparture trip={next} /> : null}
-              {/* Every trip gets a card of its own, the next departure's included: the map card is its route, this is the trip. */}
-              {list.map((t) => (
-                <TripCard key={t.id} trip={t} onDelete={canDelete(t)} deleting={deleteTrip.deleting.has(t.id)} />
-              ))}
+              {/* The next departure is the map card; every other trip gets a card of its own. */}
+              {list
+                .filter((t) => t.id !== next?.id)
+                .map((t) => (
+                  <TripCard key={t.id} trip={t} onDelete={canDelete(t)} deleting={deleteTrip.deleting.has(t.id)} />
+                ))}
               {!me?.isDemo ? <NewTripCard /> : null}
             </Carousel>
           </>

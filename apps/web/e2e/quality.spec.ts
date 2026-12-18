@@ -28,7 +28,7 @@ const PAGES = [
   ["today", "/trips/asia-2027/today", '[data-testid="today-tonight"]'],
   ["expenses", "/trips/asia-2027/expenses", '[data-testid="balances-section"]'],
   ["to-dos", "/trips/asia-2027/todos", '[aria-label="The list"]'],
-  ["my trips", "/", '[data-testid="trip-row"]'],
+  ["my trips", "/", '[data-testid="next-departure"]'],
 ] as const;
 
 /** Buttons, links and form fields with no accessible name, by a simple version of the browser's rules. */
