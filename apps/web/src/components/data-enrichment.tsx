@@ -11,22 +11,22 @@ export function EnrichmentStats({ load }: { load: DataLoadView }) {
       {e ? (
         <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-4" data-testid="enrichment-stats">
           <div>
-            <dt className="text-xs uppercase tracking-wide text-ink-faint">Places enriched</dt>
+            <dt className="text-xs text-ink-faint">Places enriched</dt>
             <dd data-testid="enrichment-places">{coverage(e, load.counts.places)}</dd>
           </div>
           <div>
-            <dt className="text-xs uppercase tracking-wide text-ink-faint">With an AI summary</dt>
+            <dt className="text-xs text-ink-faint">With an AI summary</dt>
             <dd data-testid="enrichment-summaries">{e.withSummary.toLocaleString("en-CA")}</dd>
           </div>
           <div>
-            <dt className="text-xs uppercase tracking-wide text-ink-faint">Model</dt>
+            <dt className="text-xs text-ink-faint">Model</dt>
             <dd data-testid="enrichment-model">
               {e.models.join(", ") || "unknown"}
               {e.promptVersions.length ? <span className="text-ink-faint"> · prompt {e.promptVersions.join(", ")}</span> : null}
             </dd>
           </div>
           <div>
-            <dt className="text-xs uppercase tracking-wide text-ink-faint">Enriched on</dt>
+            <dt className="text-xs text-ink-faint">Enriched on</dt>
             <dd data-testid="enrichment-date">{e.enrichedAt ? e.enrichedAt.slice(0, 10) : e.sourceDate}</dd>
           </div>
         </dl>
@@ -42,7 +42,7 @@ export function EnrichmentStats({ load }: { load: DataLoadView }) {
       {e ? (
         scores ? (
           <div className="mt-3" data-testid="enrichment-eval">
-            <div className="text-xs uppercase tracking-wide text-ink-faint">
+            <div className="text-xs text-ink-faint">
               Scores on the labelled places
               {scores.eval.metrics.n != null ? ` (${scores.eval.metrics.n})` : ""} · {scores.eval.model}
               {scores.eval.judge_model ? ` judged by ${scores.eval.judge_model}` : ""}

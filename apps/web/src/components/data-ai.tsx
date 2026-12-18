@@ -43,7 +43,7 @@ export async function DataAi() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[32rem] text-xs">
-              <caption className="mb-1 text-left text-[10px] uppercase tracking-[0.14em] text-ink-faint">Last {m.days} days, by feature</caption>
+              <caption className="mb-1 text-left text-xs text-ink-faint">Last {m.days} days, by feature</caption>
               <thead>
                 <tr className="text-left text-ink-faint">
                   <th className="py-1 font-normal">Feature</th>

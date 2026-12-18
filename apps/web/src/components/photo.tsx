@@ -11,7 +11,7 @@ import { MediaCredit } from "./swipe-media";
 /**
  * A cover photo inside a ticket frame (docs/mindtrip-features-spec.md, feature 4). A plain <img> (Commons and Flickr
  * already serve sized copies): `srcset` at 320, 640 and 1280 px, lazy, decoded off the main thread, in a box of a
- * fixed shape so nothing moves when it arrives. Until then the box is a blurred navy. It fades in over 200 ms (not
+ * fixed shape so nothing moves when it arrives. Until then the box is a blurred dark grey. It fades in over 200 ms (not
  * when less motion is asked for), is dimmed a little at night (.photo in globals.css), and has an "i" that shows who
  * took it and its licence, the same credit line the Taste feed shows.
  */

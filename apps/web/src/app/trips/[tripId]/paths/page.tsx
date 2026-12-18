@@ -61,7 +61,7 @@ function Paths({ tripId }: { tripId: string }) {
 
   return (
     <>
-      <BoardHeader eyebrow={`${trip.data?.trip.name ?? "Trip"} · trains and flights on file`} title="Find a path" doc={["Find a path", trip.data?.trip.name]} width="max-w-3xl" />
+      <BoardHeader title="Find a path" doc={["Find a path", trip.data?.trip.name]} width="max-w-3xl" />
       <main className="mx-auto max-w-3xl space-y-5 px-4 py-5 sm:px-6">
         <form
           className="space-y-3 rounded-2xl border border-line bg-card p-4 sm:p-5"
@@ -151,15 +151,15 @@ function Paths({ tripId }: { tripId: string }) {
               </div>
               <dl className="flex gap-5 font-mono text-xs">
                 <div>
-                  <dt className="text-[10px] uppercase tracking-[0.16em] text-amber-soft/70">Time</dt>
+                  <dt className="text-xs text-amber-soft/70">Time</dt>
                   <dd className="text-amber">{path.data.totalMinutes != null ? fmt(path.data.totalMinutes) : "unknown"}</dd>
                 </div>
                 <div>
-                  <dt className="text-[10px] uppercase tracking-[0.16em] text-amber-soft/70">Cost</dt>
+                  <dt className="text-xs text-amber-soft/70">Cost</dt>
                   <dd className="text-amber">{path.data.totalCostCad != null ? `$${path.data.totalCostCad} CAD` : "unknown"}</dd>
                 </div>
                 <div>
-                  <dt className="text-[10px] uppercase tracking-[0.16em] text-amber-soft/70">Changes</dt>
+                  <dt className="text-xs text-amber-soft/70">Changes</dt>
                   <dd className="text-amber">{Math.max(0, path.data.legs.length - 1)}</dd>
                 </div>
               </dl>

@@ -66,7 +66,6 @@ function Today({ tripId }: { tripId: string }) {
   return (
     <>
       <BoardHeader
-        eyebrow={`${trip.data?.trip.name ?? "Trip"} · today`}
         doc={["Today", trip.data?.trip.name]}
         title={plan?.tonight?.stop.city.name ?? plan?.day?.cityName ?? noNight ?? "Today"}
         width="max-w-3xl"

@@ -64,7 +64,7 @@ function Pack({ tripId }: { tripId: string }) {
       >
       <div className="mb-4 flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold">{view.trip.name}</h1>
+          <h1 className="text-xl">{view.trip.name}</h1>
           <p className="text-sm">
             {view.route.name} · {days[0] ? dayDate(days[0].date) : ""} to {days.at(-1) ? dayDate(days.at(-1)!.date) : ""} · {days.length} days ·{" "}
             {view.trip.travellers} traveller{view.trip.travellers === 1 ? "" : "s"}

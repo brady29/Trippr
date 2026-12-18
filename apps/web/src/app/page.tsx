@@ -61,7 +61,7 @@ function NextDeparture({ trip }: { trip: TripListItem }) {
 function Overlay({ trip, d, cities }: { trip: TripListItem; d: { big: string; small: string }; cities: string[] }) {
   return (
     <>
-      <div className="pointer-events-none absolute left-4 top-3 font-mono text-[10px] uppercase tracking-[0.25em] text-amber-soft/75">
+      <div className="pointer-events-none absolute left-4 top-3 text-xs text-amber-soft/75">
         <span className="blink mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-accent align-middle" />
         Next departure
       </div>
@@ -77,7 +77,7 @@ function Overlay({ trip, d, cities }: { trip: TripListItem; d: { big: string; sm
           <div className="text-xl leading-none sm:text-2xl">
             <Flaps text={d.big} />
           </div>
-          <div className="mt-1 font-mono text-[9px] uppercase tracking-[0.2em] text-amber-soft/70">{d.small}</div>
+          <div className="mt-1 text-xs text-amber-soft/70">{d.small}</div>
         </div>
       </div>
     </>
@@ -132,11 +132,11 @@ function TripRow({
         </div>
         <div className="flex flex-col items-end justify-center border-l-2 border-dashed border-line px-4 py-3 text-right">
           {archived ? (
-            <span className="text-[10px] uppercase tracking-[0.16em] text-ink-faint">Archived</span>
+            <span className="text-xs text-ink-faint">Archived</span>
           ) : (
             <>
               <span className="font-mono text-2xl font-semibold leading-none">{d.big}</span>
-              <span className="mt-1 text-[10px] uppercase tracking-[0.16em] text-ink-faint">{d.small}</span>
+              <span className="mt-1 text-xs text-ink-faint">{d.small}</span>
             </>
           )}
         </div>
@@ -236,7 +236,7 @@ function Trips() {
   }, []);
   return (
     <>
-      <BoardHeader eyebrow="Departures" title="My trips" width="max-w-3xl" meta={<span className="text-amber-soft/80">Signed in as {me?.name}</span>} />
+      <BoardHeader title="My trips" width="max-w-3xl" meta={<span className="text-amber-soft/80">Signed in as {me?.name}</span>} />
       <main className="mx-auto max-w-3xl space-y-5 px-4 py-6 sm:px-6">
         {trips.isPending ? <Spinner /> : null}
         {trips.error ? <ErrorNote error={trips.error} /> : null}
@@ -279,7 +279,7 @@ function Trips() {
             {/* Says the order and nothing more (an arrow here read as a sort menu, and there isn't one); a list of
                 one has no order to say. */}
             {list.length > 1 ? (
-              <div className="flex items-center justify-between px-1 text-[10px] uppercase tracking-[0.18em] text-ink-faint">
+              <div className="flex items-center justify-between px-1 text-xs text-ink-faint">
                 <span>Trip</span>
                 <span>Soonest first</span>
               </div>
@@ -298,7 +298,7 @@ function Trips() {
         ) : null}
         {archived.length ? (
           <details className="group" data-testid="archived-trips">
-            <summary className="cursor-pointer px-1 text-[10px] uppercase tracking-[0.18em] text-ink-faint hover:text-ink">
+            <summary className="cursor-pointer px-1 text-xs text-ink-faint hover:text-ink">
               Archived · {archived.length}
             </summary>
             <ul className="mt-2.5 space-y-2.5">

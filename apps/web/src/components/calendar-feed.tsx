@@ -64,7 +64,7 @@ export function CalendarFeedPanel({ tripId, onClose }: { tripId: string; onClose
     <section className="rounded-2xl border border-line bg-card p-4 text-sm" data-testid="calendar-panel" aria-label="Add to calendar">
       <div className="mb-2 flex items-center gap-2">
         <CalendarIcon className="h-4 w-4 text-ink-soft" />
-        <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">Add to calendar</h2>
+        <h2 className="text-xs font-semibold text-ink-soft">Add to calendar</h2>
         {onClose ? (
           <button className="ml-auto text-xs text-ink-soft hover:underline" onClick={onClose}>
             Close

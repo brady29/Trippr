@@ -140,7 +140,7 @@ const STYLE: StylesheetJson = [
       width: "data(w)",
       height: "data(h)",
       label: "data(label)",
-      "font-family": "IBM Plex Sans, system-ui, sans-serif",
+      "font-family": "Public Sans, system-ui, sans-serif",
       "font-size": "data(fontSize)" as never,
       color: LABEL.paper,
       "text-valign": "bottom",

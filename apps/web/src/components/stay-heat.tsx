@@ -36,7 +36,7 @@ export function StayLegend({ heat, enabled }: { heat: ReturnType<typeof useStayH
   return (
     <section className="rounded-xl border border-line bg-card px-3 py-2 text-xs" aria-label="Stay prices legend" data-testid="stay-legend" data-cells={shown}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span className="font-semibold uppercase tracking-[0.14em] text-ink-soft">Stay prices</span>
+        <span className="font-semibold text-ink-soft">Stay prices</span>
         <span className="inline-flex items-center gap-1.5">
           <span className="text-ink-soft">cheaper</span>
           <span aria-hidden className="inline-block h-2.5 w-28 rounded-sm border border-line" style={{ background: GRADIENT }} />

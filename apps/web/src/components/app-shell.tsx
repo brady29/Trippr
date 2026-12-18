@@ -16,7 +16,7 @@ import { useTripLive } from "@/lib/live";
 import { useTrip, useTrips } from "@/lib/queries";
 import { routeHref, tripContext, tripTile } from "@/lib/routes";
 import { applyTheme, readTheme, type ThemeChoice } from "@/lib/theme";
-import { BrandMark } from "./brand";
+import { Wordmark } from "./brand";
 import { cameraHref, tripIsOn } from "@/lib/camera";
 import { onAppLink, onNativeNotificationTap } from "@/lib/native";
 import { BellIcon, CameraIcon, CardsIcon, ChatIcon, CheckIcon, CompassIcon, DatabaseIcon, DownIcon, HomeIcon, InboxIcon, InfoIcon, LogOutIcon, MonitorIcon, MoonIcon, PanelIcon, SuitcaseIcon, SunIcon, TicketIcon } from "./icons";
@@ -131,7 +131,7 @@ function Popover({
 }
 
 function MenuHeading({ children }: { children: ReactNode }) {
-  return <div className="hud-eyebrow px-2.5 pb-1 pt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-amber-soft/70">{children}</div>;
+  return <div className="px-2.5 pb-1 pt-3 text-xs text-amber-soft">{children}</div>;
 }
 
 function MenuLink({ href, children, active, onPick }: { href: string; children: ReactNode; active?: boolean; onPick: () => void }) {
@@ -222,7 +222,7 @@ function selectedRoute(routes: RouteSummary[] | undefined, routeId?: string) {
 }
 
 const ROW = "flex items-center rounded-lg text-sm transition-colors";
-// The page you are on: a raised navy tile with an orange tab at its edge, the words in white.
+// The page you are on: a raised grey tile with an orange edge, the words in white.
 const ROW_ON = "bg-board-3 font-medium text-amber shadow-[inset_3px_0_0_var(--color-accent)]";
 const ROW_OFF = "text-amber-soft hover:bg-board-2 hover:text-amber";
 
@@ -648,9 +648,8 @@ function Sidebar({
       data-fold={open ? "out" : "in"}
     >
       <div className={`flex items-center gap-2 ${open ? "justify-between" : "flex-col"}`}>
-        <Link href="/" className="flex items-center gap-2 px-1 text-[17px] font-bold tracking-tight text-amber" aria-label="Gadaboo, all trips">
-          <BrandMark />
-          {open ? "Gadaboo" : null}
+        <Link href="/" className="flex items-center px-1.5 text-xl text-amber" aria-label="Gadaboo, all trips">
+          <Wordmark short={!open} />
         </Link>
         <button
           onClick={onFold}
@@ -694,11 +693,10 @@ function Sidebar({
 /** Logo only, for pages people can see before signing in. */
 function PublicBar() {
   return (
-    <header className="hud-board bg-board">
+    <header className="bg-board">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5">
-        <Link href="/" className="flex items-center gap-2 text-[17px] font-bold tracking-tight text-amber">
-          <BrandMark />
-          Gadaboo
+        <Link href="/" className="flex items-center text-xl text-amber">
+          <Wordmark />
         </Link>
         <Link href="/guide" className="text-sm font-medium text-amber-soft underline-offset-4 hover:text-amber hover:underline">
           How it works

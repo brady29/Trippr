@@ -11,7 +11,7 @@ import { BoardHeader } from "@/components/shell";
 export default function StartPage() {
   return (
     <>
-      <BoardHeader eyebrow="New trip" title="Start from a link or a screenshot" doc="Start from a link" width="max-w-2xl" />
+      <BoardHeader title="Start from a link or a screenshot" doc="Start from a link" width="max-w-2xl" />
       <main className="mx-auto max-w-2xl space-y-4 px-4 py-6 sm:px-6">
         <section className="ticket space-y-3 p-4 sm:p-5">
           <p className="text-sm text-ink-soft">Saw a place on TikTok or Instagram? Paste the link, or add a screenshot of the post or a PDF itinerary. Gadaboo finds the cities and places and sets up a trip around them.</p>

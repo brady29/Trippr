@@ -20,6 +20,7 @@ import {
 import { STAMPS } from "./passport-stamps";
 import { RouteGlobe, type GlobeStop } from "./route-globe";
 import { Flaps } from "./shell";
+import { TryIt } from "./try-it";
 
 /** A sample trip for the welcome scene: westward round the world, from Tokyo to Mexico City. */
 export const SAMPLE: GlobeStop[] = [
@@ -124,8 +125,8 @@ function DeparturesBoard({ leg }: { leg: number }) {
   // Following the route, the board runs out at the last stop; ticking by itself, it goes round.
   const rows = leg >= 0 ? DEPARTURES.slice(leg, leg + 3) : [0, 1, 2].map((i) => DEPARTURES[(start + i) % DEPARTURES.length]!);
   return (
-    <div className="flaps-pass rounded-2xl bg-[#27355c]/95 p-4 text-[#b4bdd4] shadow-[0_1px_2px_rgb(0_0_0/0.25),0_18px_40px_-22px_rgb(0_0_0/0.7)]" data-testid="departures-board">
-      <div className="mb-2.5 grid grid-cols-[4.6rem_minmax(0,1fr)_auto] gap-2 border-b border-[#34446f] pb-2 font-mono text-[10px] uppercase tracking-[0.18em]">
+    <div className="flaps-pass rounded-2xl border border-white/10 bg-[#0d0d0d]/90 p-4 text-[#a3a3a3] shadow-[0_1px_2px_rgb(0_0_0/0.25),0_18px_40px_-22px_rgb(0_0_0/0.7)]" data-testid="departures-board">
+      <div className="mb-2.5 grid grid-cols-[4.6rem_minmax(0,1fr)_auto] gap-2 border-b border-white/10 pb-2 font-mono text-[10px] uppercase tracking-[0.18em]">
         <span>Time</span>
         <span>Destination</span>
         <span>Status</span>
@@ -361,13 +362,8 @@ function useGlobeStage() {
   return { stage, pin, hero, back, land, front, hud, legText, coordText, kmText, stopsText, bars, leg };
 }
 
-/** The pass's tab: a short orange bar before a label. */
-function Tab() {
-  return <span className="mr-2.5 inline-block h-[2px] w-[0.9em] rounded-full bg-[#f7941d] align-[0.32em]" aria-hidden />;
-}
-
 /**
- * The welcome page for someone signed out, set like a passport opened on a seat-back map: a navy globe pinned behind
+ * The welcome page for someone signed out, set like a passport opened on a seat-back map: a globe in a starfield pinned behind
  * the page. It turns by itself behind the pitch and the sign-in pass; scrolling dives onto Tokyo and flies a sample
  * trip west round the world to Mexico City, the camera riding the plane, while four cards say what Gadaboo does and
  * each card is stamped with the passport stamps of the countries its flights land in. At the end the camera pulls back
@@ -378,10 +374,10 @@ export function Welcome({ children }: { children: ReactNode }) {
   const g = useGlobeStage();
   const left = "mx-auto w-full max-w-6xl px-4 sm:px-6";
   return (
-    <main className="pb-16">
+    <main className="night pb-16">
       {/* The stamps wait above the page from the first paint (see the stylesheet); without a script they are simply
           there. */}
-      <section ref={g.stage} className="relative bg-[#18223f] text-[#b4bdd4]" aria-label="Gadaboo" data-armed="">
+      <section ref={g.stage} className="relative bg-black text-[#a3a3a3]" aria-label="Gadaboo" data-armed="">
         <noscript>
           <style>{"[data-armed] [data-stamp-card] .stamp-ink { opacity: 0.92 !important; transform: none !important; }"}</style>
         </noscript>
@@ -389,7 +385,7 @@ export function Welcome({ children }: { children: ReactNode }) {
         {/* The pinned stage: everything the scroll moves. Decorative; what it says is in the copy that scrolls over it. */}
         <div
           ref={g.pin}
-          className="sticky top-0 h-svh overflow-hidden bg-[radial-gradient(ellipse_at_68%_45%,#26365f_0%,#1c2747_45%,#151d36_100%)]"
+          className="sticky top-0 h-svh overflow-hidden bg-black"
           aria-hidden
         >
           <div className="globe-in absolute inset-0 opacity-[var(--globe-dim,1)]">
@@ -397,18 +393,14 @@ export function Welcome({ children }: { children: ReactNode }) {
             <canvas ref={g.land} className="absolute inset-0 h-full w-full" />
             <canvas ref={g.front} className="absolute inset-0 h-full w-full" />
           </div>
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_60%,rgb(17_24_46/0.7)_100%)]" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_60%,rgb(0_0_0/0.6)_100%)]" />
 
           <div ref={g.hud} className="absolute inset-0 opacity-0">
             <div className="absolute right-4 top-4 w-[min(22rem,calc(100%-2rem))] text-right sm:right-6 sm:top-6">
-              <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#b4bdd4]">
-                <Tab />
-                Sample trip · round the world
-              </div>
               <div className="mt-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
                 <span ref={g.legText} />
               </div>
-              <div className="mt-0.5 font-mono text-[10px] tracking-[0.12em] text-[#b4bdd4] tabular-nums">
+              <div className="mt-0.5 font-mono text-[10px] tracking-[0.12em] text-[#a3a3a3] tabular-nums">
                 <span ref={g.coordText} />
               </div>
               <span ref={g.bars} className="ml-auto mt-2.5 flex w-40 gap-1">
@@ -424,7 +416,7 @@ export function Welcome({ children }: { children: ReactNode }) {
               <div className="font-mono text-[10px] uppercase tracking-[0.18em]">Distance travelled</div>
               <div className="mt-0.5 text-3xl font-bold leading-none tracking-tight text-white tabular-nums">
                 <span ref={g.kmText}>0</span>
-                <span className="ml-1.5 font-mono text-[11px] font-normal tracking-[0.14em] text-[#b4bdd4]">/ {km(TOTAL_KM)} km</span>
+                <span className="ml-1.5 font-mono text-[11px] font-normal tracking-[0.14em] text-[#a3a3a3]">/ {km(TOTAL_KM)} km</span>
               </div>
               <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em]">
                 Stops reached <span ref={g.stopsText} className="font-semibold text-[#f7941d] tabular-nums" />
@@ -437,11 +429,7 @@ export function Welcome({ children }: { children: ReactNode }) {
         <div className="relative" style={{ marginTop: "-100svh" }}>
           <div ref={g.hero} className={`${left} flex flex-col justify-center pb-10 pt-8 lg:pt-4`} style={{ minHeight: `${SVH.hero}svh` }}>
             <div className="rise max-w-xl space-y-5">
-              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#b4bdd4]">
-                <Tab />
-                Group trip planner
-              </div>
-              <h1 className="font-sans text-4xl font-bold leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
+              <h1 className="text-4xl leading-[1.04] text-white sm:text-5xl lg:text-[3.5rem]">
                 Plan the big trip with your{" "}
                 <span className="relative whitespace-nowrap">
                   whole group
@@ -451,14 +439,14 @@ export function Welcome({ children }: { children: ReactNode }) {
                 </span>
                 .
               </h1>
-              <p className="max-w-md text-[15px] leading-relaxed text-[#d3d8e6] [text-shadow:0_1px_12px_rgb(21_29_54)]">
+              <p className="max-w-md text-[15px] leading-relaxed text-[#d4d4d4] [text-shadow:0_1px_12px_rgb(0_0_0)]">
                 Tell Gadaboo where the group wants to go and when, and it drafts a route for everyone. Gadaboo takes your taste into account: everyone votes on ideas, and it keeps an eye on visa days, fixed-date events, bookings and the budget.
               </p>
               {/* The sign-in card straight after the pitch, at every width, so signing in is on the first screen. */}
               <div id="sign-in" className="max-w-md scroll-mt-6" data-testid="welcome-sign-in">
                 {children}
               </div>
-              <p className="hidden items-center gap-2.5 pt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#b4bdd4] lg:flex" aria-hidden>
+              <p className="hidden items-center gap-2.5 pt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#a3a3a3] lg:flex" aria-hidden>
                 <span className="inline-block h-4 w-[2px] animate-pulse rounded-full bg-[#f7941d]" />
                 Scroll to fly the route
               </p>
@@ -484,25 +472,19 @@ export function Welcome({ children }: { children: ReactNode }) {
                 <div key={f.title} className={`${left} flex items-end pb-[8svh] lg:items-center lg:pb-0`} style={{ height: `${SVH.chapter}svh` }}>
                   <article
                     data-stamp-card
-                    className="relative w-full max-w-[34rem] rounded-[14px] bg-white text-[#1f2b4d] shadow-[0_1px_2px_rgb(0_0_0/0.25),0_30px_60px_-28px_rgb(0_0_0/0.75)]"
+                    className="relative w-full max-w-[34rem] rounded-[14px] bg-white text-[#0a0a0a] shadow-[0_1px_2px_rgb(0_0_0/0.25),0_30px_60px_-28px_rgb(0_0_0/0.75)]"
                   >
                     <div className="px-6 pb-5 pt-5 sm:px-8 sm:pb-6 sm:pt-6">
-                      <div className="flex items-center justify-between gap-3 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5f6880]">
-                        <span>
-                          <Tab />
-                          {first === lastLeg ? `Leg ${String(first).padStart(2, "0")}` : `Legs ${String(first).padStart(2, "0")}–${String(lastLeg).padStart(2, "0")}`}
-                        </span>
-                        <span>
-                          {a.code} → {b.code}
-                        </span>
+                      <div className="text-sm text-[#5c5c5c]">
+                        {a.name} to {b.name}
                       </div>
-                      <h3 className="mt-3 max-w-[13ch] font-sans text-[2.1rem] font-bold leading-[1.02] tracking-tight sm:text-[2.75rem]">{f.title}</h3>
-                      <p className="mt-3 max-w-[30rem] text-[17px] leading-relaxed text-[#4f5872] sm:text-lg">{f.body}</p>
+                      <h3 className="title mt-2 max-w-[14ch] text-[2.1rem] leading-[1.02] sm:text-[2.75rem]">{f.title}</h3>
+                      <p className="mt-3 max-w-[30rem] text-[17px] leading-relaxed text-[#474747] sm:text-lg">{f.body}</p>
                     </div>
-                    {/* The tear line of the pass, punched out at both ends in the stage's navy. */}
-                    <div className="relative border-t-2 border-dashed border-[#dfe1e6]">
-                      <span className="absolute -left-3 -top-3 h-6 w-6 rounded-full bg-[#1c2747]" />
-                      <span className="absolute -right-3 -top-3 h-6 w-6 rounded-full bg-[#1c2747]" />
+                    {/* The tear line of the pass, punched out at both ends in the stage's black. */}
+                    <div className="relative border-t-2 border-dashed border-[#e2e2e2]">
+                      <span className="absolute -left-3 -top-3 h-6 w-6 rounded-full bg-black" />
+                      <span className="absolute -right-3 -top-3 h-6 w-6 rounded-full bg-black" />
                     </div>
                     {/* A strip of passport page, stamped by each country these legs land in. */}
                     <div className="relative mx-5 mb-4 mt-3 h-[6.75rem] sm:mx-7 sm:h-[8.25rem]">
@@ -535,17 +517,16 @@ export function Welcome({ children }: { children: ReactNode }) {
 
           <div className={`${left} flex flex-col justify-end pb-[16svh] lg:pb-[26svh]`} style={{ height: `${SVH.final}svh` }}>
             <div className="max-w-lg">
-              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#b4bdd4]">
-                <Tab />
-                {SAMPLE.length} stops · {LEGS} legs · {km(TOTAL_KM)} km
-              </div>
-              <h2 className="mt-3 font-sans text-3xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl">Every decision the group makes, in one plan.</h2>
-              <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#d3d8e6] [text-shadow:0_1px_12px_rgb(21_29_54)]">
+              <h2 className="title text-3xl leading-[1.05] text-white sm:text-5xl">Every decision the group makes, in one plan.</h2>
+              <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#d4d4d4] [text-shadow:0_1px_12px_rgb(0_0_0)]">
                 Routes, ideas, bookings and the budget stay together, and everyone on the trip sees the same plan.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-                <a href="#sign-in" className="inline-flex items-center rounded-lg bg-[#f7941d] px-5 py-3 text-sm font-semibold text-[#1f2b4d] transition-colors hover:bg-[#ffa940]">
+                <a href="#sign-in" className="inline-flex items-center rounded-lg bg-[#f7941d] px-5 py-3 text-sm font-semibold text-[#0a0a0a] transition-colors hover:bg-[#ffa940]">
                   Start planning
+                </a>
+                <a href="#try-it" className="font-medium text-[#8cb8ff] underline-offset-4 hover:underline">
+                  Try it first
                 </a>
                 <Link href="/guide" className="font-medium text-[#8cb8ff] underline-offset-4 hover:underline">
                   How Gadaboo works
@@ -555,6 +536,8 @@ export function Welcome({ children }: { children: ReactNode }) {
           </div>
         </div>
       </section>
+
+      <TryIt />
 
       <footer className="mx-auto mt-12 flex max-w-6xl flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-line px-4 pt-6 text-sm text-ink-soft sm:px-6">
         <Link href="/guide" className="font-medium text-sky underline-offset-4 hover:underline">

@@ -259,7 +259,7 @@ export function GraphExplorer({ tripId }: { tripId: string }) {
       <div className="bg-board py-3 text-amber-soft">
         <div className="flex flex-wrap items-center gap-3 px-4 sm:px-6">
           <div className="min-w-0">
-            <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-amber-soft/70">{scopeLabel} · graph</div>
+            <div className="text-xs text-amber-soft/70">{scopeLabel} · graph</div>
             <h1 className="mt-1.5 text-xl sm:text-2xl">
               <Flaps text="Graph" />
             </h1>

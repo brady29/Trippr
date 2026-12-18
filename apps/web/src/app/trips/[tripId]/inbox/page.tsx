@@ -244,9 +244,9 @@ function ItemCard({
   return (
     <li className="ticket flex flex-col gap-2 p-3 sm:p-4" data-testid="inbox-item" data-status={item.status} data-kind={item.kind}>
       <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded bg-board px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-amber">{KIND_LABEL[item.kind]}</span>
+        <span className="rounded bg-board px-1.5 py-0.5 text-xs text-amber">{KIND_LABEL[item.kind]}</span>
         <span className="min-w-0 flex-1 font-semibold">{item.summary}</span>
-        <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${status.style}`}>{status.label}</span>
+        <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${status.style}`}>{status.label}</span>
       </div>
       {item.suggestion ? <Details s={item.suggestion} canSeePrivate={canSeePrivate} cities={cityMap} /> : null}
       <LookupState item={item} tripId={tripId} canEdit={canEdit} />
@@ -379,7 +379,7 @@ function PasteBox({ tripId, linksOnly, canEdit }: { tripId: string; linksOnly: b
       }}
     >
       {/* The box promises only what this Gadaboo can read: where bookings can't be read yet, it asks for links. */}
-      <label htmlFor="inbox-paste" className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-faint">
+      <label htmlFor="inbox-paste" className="text-xs font-semibold text-ink-faint">
         {linksOnly ? "Paste a link" : "Paste a confirmation or a link"}
       </label>
       <textarea
@@ -454,7 +454,7 @@ function InstagramPanel({ tripId }: { tripId: string }) {
   const handle = t?.username ? `@${t.username}` : "Gadaboo on Instagram";
   return (
     <div className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-4 lg:col-span-2" data-testid="instagram-panel">
-      <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-faint">
+      <div className="flex items-center gap-2 text-xs font-semibold text-ink-faint">
         <svg viewBox="0 0 24 24" className="h-4 w-4 text-accent" aria-hidden fill="none" stroke="currentColor" strokeWidth="2">
           <rect x="3" y="3" width="18" height="18" rx="5" />
           <circle cx="12" cy="12" r="4" />
@@ -553,7 +553,7 @@ function TelegramPanel({ tripId }: { tripId: string }) {
   const t = q.data;
   return (
     <div className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-4 lg:col-span-2" data-testid="telegram-panel">
-      <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-faint">
+      <div className="flex items-center gap-2 text-xs font-semibold text-ink-faint">
         <svg viewBox="0 0 24 24" className="h-4 w-4 text-sky" aria-hidden fill="currentColor">
           <path d="M21.5 4.2 2.9 11.4c-1 .4-1 1.8.1 2.1l4.6 1.4 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.6 4.8 3.5c.8.6 1.9.1 2.1-.9l3-14.6c.2-1.1-.8-2-1.9-1.6ZM9.6 14.4l8.3-7.2-6.4 8.8-.4 3.1-1.5-4.7Z" />
         </svg>
@@ -635,7 +635,7 @@ function AddressPanel({ tripId, data, isOwner }: { tripId: string; data: InboxRe
   });
   return (
     <div className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-4">
-      <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-faint">The trip&apos;s email address</div>
+      <div className="text-xs font-semibold text-ink-faint">The trip&apos;s email address</div>
       {data.address ? (
         <>
           <div className="flex items-center gap-2 rounded-xl border border-line bg-paper p-2 pl-3">
@@ -760,7 +760,6 @@ function Inbox({ tripId }: { tripId: string }) {
   return (
     <>
       <BoardHeader
-        eyebrow={`${trip.data?.trip.name ?? "Trip"} · inbox`}
         title="Inbox"
         doc={["Inbox", trip.data?.trip.name]}
         width="max-w-5xl"

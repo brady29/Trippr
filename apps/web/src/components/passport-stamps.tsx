@@ -39,8 +39,8 @@ function Stamp({ viewBox, seed, ink, label, children }: { viewBox: string; seed:
   );
 }
 
-const MONO = "var(--font-plex-mono), ui-monospace, monospace";
-const SANS = "var(--font-plex-sans), ui-sans-serif, sans-serif";
+const MONO = "var(--font-chivo-mono), ui-monospace, monospace";
+const SANS = "var(--font-public-sans), ui-sans-serif, sans-serif";
 const CJK = '"Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Hiragino Sans", sans-serif';
 const ARABIC = '"Segoe UI", "Geeza Pro", "Noto Sans Arabic", sans-serif';
 const HAND = '"Segoe Print", "Bradley Hand", "Comic Sans MS", cursive';

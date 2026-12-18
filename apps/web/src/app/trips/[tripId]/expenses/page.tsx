@@ -232,7 +232,6 @@ function Expenses({ tripId }: { tripId: string }) {
   return (
     <>
       <BoardHeader
-        eyebrow={`${trip.data?.trip.name ?? "Trip"} · money`}
         title="Expenses"
         doc={["Expenses", trip.data?.trip.name]}
         width="max-w-5xl"
@@ -325,7 +324,7 @@ function Expenses({ tripId }: { tripId: string }) {
                 <div className="space-y-4">
                   {byDate.map(([date, list]) => (
                     <div key={date}>
-                      <div className="mb-1 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-faint">{dayDate(date)}</div>
+                      <div className="mb-1 text-xs text-ink-faint">{dayDate(date)}</div>
                       <ul className="divide-y divide-line">
                         {list.map((e) => (
                           <ExpenseRow key={e.id} e={e} view={view} me={me?.id} onOpen={view.canEdit ? () => setEditing(e) : undefined} />

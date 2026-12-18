@@ -184,7 +184,7 @@ export function TradePanel({
             >
               <span className="text-sm font-semibold">
                 {delta > 0 ? `Take a night from ${nameOf(other)}` : `Give the night to ${nameOf(other)}`}
-                {i === 0 ? <span className="ml-2 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ok">Suggested</span> : null}
+                {i === 0 ? <span className="ml-2 text-xs font-medium text-ok">Suggested</span> : null}
               </span>
               <span className="text-xs text-ink-soft">
                 {nameOf(other)} {nightsOf(other)} → {nightsWord(after)}
