@@ -26,7 +26,7 @@ export interface ClerkState {
   loaded: boolean;
   signedIn: boolean;
   getToken?: () => Promise<string | null>;
-  profile?: { name?: string; email?: string; username?: string };
+  profile?: { name?: string; email?: string };
   signOut?: () => Promise<void>;
 }
 
@@ -174,14 +174,7 @@ export function AuthProvider({ children, clerkEnabled }: { children: ReactNode; 
             ...(profile.email && !user.email ? { email: profile.email } : {}),
           };
           if (Object.keys(patch).length) user = (await api<Me>("/me", { method: "PATCH", body: patch })) ?? user;
-          // A username chosen when signing up with Clerk becomes the Gadaboo one, when it's free and fits an email address.
-          if (profile.username && !user.username) {
-            try {
-              user = (await api<Me>("/me", { method: "PATCH", body: { username: profile.username } })) ?? user;
-            } catch {
-              // Taken or not allowed: they pick another on the inbox page.
-            }
-          }
+          // A Clerk username isn't copied over: it would be an email address of its own, and each trip has one now.
         }
         if (!cancelled) {
           storage.set(ME_KEY, JSON.stringify(user));

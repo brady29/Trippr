@@ -1,4 +1,4 @@
-import type { InboxItem, InboxResult, LedgerView, Me, RouteView, UserInboxResult, UsernameCheck } from "@gadaboo/contracts";
+import type { InboxItem, InboxMessage, InboxResult, LedgerView, Me, RouteView, UserInboxResult, UsernameCheck } from "@gadaboo/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Extracted, InboxReader } from "../src/services/inbox/reader";
 import type { Mailer } from "../src/services/reminders/mailer";
@@ -73,7 +73,13 @@ beforeAll(async () => {
   h = await startHarness({
     inboxReader: fakeReader,
     inboxMailer: mailer,
-    env: { INBOX_WEBHOOK_SECRET: SECRET, INBOX_USER_DOMAIN: DOMAIN, INBOX_UNVERIFIED_DAILY_LIMIT: "2", PUBLIC_WEB_URL: "https://app.test" },
+    env: {
+      INBOX_WEBHOOK_SECRET: SECRET,
+      INBOX_USER_DOMAIN: DOMAIN,
+      INBOX_UNVERIFIED_DAILY_LIMIT: "2",
+      INBOX_TRIP_UNVERIFIED_DAILY_LIMIT: "1",
+      PUBLIC_WEB_URL: "https://app.test",
+    },
   });
   owner = await signIn(h.app, "Mail Owner");
   await owner.api.post(`/invites/${h.ownerInvite}/accept`);
@@ -171,6 +177,74 @@ describe("mail to your own address", () => {
     const count = (await tripInbox()).length;
     expect((await post(mail({ ToFull: [{ Email: `nobody.here@${DOMAIN}` }] }))).status).toBe(200);
     expect((await tripInbox()).length).toBe(count);
+  });
+});
+
+describe("the trip's own address", () => {
+  it("gives the trip an address everyone on it can see and send to, and keeps the mail for them to read", async () => {
+    const viewer = await signIn(h.app, "Trip Viewer");
+    const invite = await owner.api.post(`/trips/${TRIP}/invites`, { role: "viewer" });
+    await viewer.api.post(`/invites/${invite.body.token}/accept`);
+    await viewer.api.patch("/me", { email: "viewer@example.com" });
+
+    const seen = (await viewer.api.get<InboxResult>(`/trips/${TRIP}/inbox`)).body;
+    expect(seen.address).toMatch(new RegExp(`^sample-trip-east-asia-[a-z0-9]{4}@${DOMAIN.replace(/\./g, "\\.")}$`));
+    expect((await owner.api.get<InboxResult>(`/trips/${TRIP}/inbox`)).body.address).toBe(seen.address);
+    const handle = seen.address!.split("@")[0]!;
+    // The name is the trip's now: nobody can take it as a username.
+    expect((await owner.api.get<UsernameCheck>(`/usernames/${handle}`)).body.available).toBe(false);
+    expect((await owner.api.patch("/me", { username: handle })).status).toBe(409);
+
+    // The owner's verified mail is added straight away, and they hear what was added.
+    const mails = sent.length;
+    next = { items: [leg("G81", bjs.arrive)] };
+    await post(mail({ ToFull: [{ Email: seen.address }], Subject: "Fwd: G81", TextBody: "Your train G81 is booked. Ref E1." }));
+    const [added] = await tripInbox();
+    expect(added).toMatchObject({ status: "applied", from: "owner@example.com", subject: "Fwd: G81" });
+    expect(sent.length).toBe(mails + 1);
+    expect(sent.at(-1)).toMatchObject({ to: "owner@example.com" });
+
+    // Everyone on the trip can read the email itself.
+    const email = await viewer.api.get<InboxMessage>(`/trips/${TRIP}/inbox/messages/${added!.messageId}`);
+    expect(email.body).toMatchObject({ from: "owner@example.com", subject: "Fwd: G81", text: "Your train G81 is booked. Ref E1." });
+
+    // A viewer's verified mail is kept and waits for an editor; they still hear what was found.
+    next = { items: [leg("G83", bjs.arrive)] };
+    await post(mail({ ToFull: [{ Email: seen.address }], FromFull: { Email: "viewer@example.com" }, Headers: spf("viewer@example.com") }));
+    expect((await tripInbox())[0]).toMatchObject({ status: "pending", from: "viewer@example.com", note: "Waiting for an editor to accept it." });
+    expect(sent.at(-1)).toMatchObject({ to: "viewer@example.com" });
+    // They can't add it themselves, so the email says it waits for an editor.
+    expect(sent.at(-1)!.text).toContain("waiting for an editor");
+    expect(sent.at(-1)!.text).not.toContain("waiting for you");
+
+    // Mail from people who aren't verified members: one a day is read here, and the first one over leaves a note.
+    next = { items: [leg("G85", bjs.arrive)] };
+    const stranger = { FromFull: { Email: "hotel@example.org" }, Headers: [] };
+    await post(mail({ ToFull: [{ Email: seen.address }], ...stranger }));
+    expect((await tripInbox())[0]).toMatchObject({ status: "pending", from: "hotel@example.org" });
+    await post(mail({ ToFull: [{ Email: seen.address }], ...stranger }));
+    await post(mail({ ToFull: [{ Email: seen.address }], ...stranger }));
+    const after = await tripInbox();
+    expect(after[0]).toMatchObject({ kind: "unknown", status: "failed", summary: "Some emails weren't read today" });
+    expect(after.filter((i) => i.summary === "Some emails weren't read today")).toHaveLength(1);
+
+    // A new address retires the old one: mail to it is dropped.
+    const rotated = (await owner.api.post<{ address: string }>(`/trips/${TRIP}/inbox/address`)).body.address;
+    expect(rotated).not.toBe(seen.address);
+    expect(rotated.endsWith(`@${DOMAIN}`)).toBe(true);
+    const count = (await tripInbox()).length;
+    await post(mail({ ToFull: [{ Email: seen.address }] }));
+    expect((await tripInbox()).length).toBe(count);
+    expect((await viewer.api.post(`/trips/${TRIP}/inbox/address`)).status).toBe(403);
+  });
+
+  it("gives everyone opening a new trip's inbox at once the same address", async () => {
+    const fresh = (await owner.api.post<{ id: string }>("/trips", { name: "Iceland 2029", startDate: "2029-06-01" })).body.id;
+    const opened = await Promise.all(Array.from({ length: 5 }, () => owner.api.get<InboxResult>(`/trips/${fresh}/inbox`)));
+    const addresses = new Set(opened.map((r) => r.body.address));
+    expect(addresses.size).toBe(1);
+    expect([...addresses][0]).toMatch(/^iceland-2029-[a-z0-9]{4}@/);
+    expect((await owner.api.get<InboxResult>(`/trips/${fresh}/inbox`)).body.address).toBe([...addresses][0]);
   });
 });
 

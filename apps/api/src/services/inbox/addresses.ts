@@ -88,6 +88,25 @@ export function isAutomated(headers: Header[] = [], fromEmail: string | null): b
   });
 }
 
+/**
+ * A trip's own address is handle@domain, where the handle is the trip's name and a short random code
+ * (japan-spring-k3x9), so it reads as the trip's and can't be guessed from the name alone. Always a valid username
+ * shape, since usernames share the same addresses.
+ */
+export function tripHandle(name: string, code: string): string {
+  const words = name
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  // At most 24 characters of the name (with the code, within a username's 30), cut at a dash where one is near.
+  let base = words.slice(0, 24);
+  if (words.length > 24 && words[24] !== "-" && base.lastIndexOf("-") >= 12) base = base.slice(0, base.lastIndexOf("-"));
+  base = base.replace(/-+$/, "") || "trip";
+  return `${base}-${code.toLowerCase()}`;
+}
+
 /** The same address however it was written: trimmed, lower case. */
 export const sameEmail = (a: string | null | undefined, b: string | null | undefined) =>
   Boolean(a && b && a.trim().toLowerCase() === b.trim().toLowerCase());

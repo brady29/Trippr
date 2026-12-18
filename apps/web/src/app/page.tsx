@@ -18,7 +18,6 @@ import { NightMap } from "@/components/night-map";
 import { NewTripWizard } from "@/components/new-trip";
 import { TasteNudge } from "@/components/taste-quiz";
 import { FirstTripWelcome } from "@/components/first-trip";
-import { UsernamePrompt } from "@/components/username";
 import { tripTile } from "@/lib/routes";
 import { loadSeed } from "@/lib/seed";
 
@@ -260,7 +259,6 @@ function Trips() {
           </div>
         ) : null}
         {firstVisit ? <FirstTripWelcome name={me?.name} returning={returning} /> : null}
-        {!firstVisit ? <UsernamePrompt /> : null}
         {empty && !firstVisit ? (
           <div className="rounded-2xl border border-dashed border-line bg-card px-5 py-8 text-center">
             <p className="font-semibold">No trips yet</p>

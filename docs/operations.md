@@ -807,14 +807,14 @@ GRAPH.RO_QUERY trippr "MATCH (b:Booking) RETURN b.provider, b.kind, b.status, co
 4. Register `https://<api>/webhooks/booking/<name>` in the provider's dashboard and test with its sandbox.
 5. Add a sentence to the privacy page: what the provider receives and that it is the merchant of record.
 
-## 19. Email: your own mailbox and everyone's Gadaboo address
+## 19. Email: your own mailbox and each trip's Gadaboo address
 
 gadaboo.ca has two kinds of mail, on two names, because a domain's mail can go to only one provider:
 
 | Address | Goes to | For |
 |---|---|---|
 | `you@gadaboo.ca`, `hello@gadaboo.ca` | Google Workspace | The team's own mail |
-| `username@trips.gadaboo.ca` | Postmark inbound, then the API | Each user's address for forwarding bookings |
+| `trip-name-code@trips.gadaboo.ca` | Postmark inbound, then the API | Each trip's shared inbox |
 
 **Google Workspace** (the root domain). Sign up with gadaboo.ca, create the mailboxes, then add at Spaceship:
 
@@ -835,10 +835,27 @@ gadaboo.ca has two kinds of mail, on two names, because a domain's mail can go t
 4. Put the Postmark server token in Secret Manager (or reuse the reminders one).
 
 **GitHub variables** for the deploy: `INBOX_USER_DOMAIN=trips.gadaboo.ca`, `INBOX_REPLY_FROM=trips@gadaboo.ca` and
-`POSTMARK_SECRET` (the Secret Manager secret's name). Without `INBOX_USER_DOMAIN` nobody gets an address of their own;
-the per-trip addresses keep working either way.
+`POSTMARK_SECRET` (the Secret Manager secret's name). Without `INBOX_USER_DOMAIN` trips get the older
+`<INBOX_EMAIL_ADDRESS local part>+<token>@inbound.postmarkapp.com` address instead; those older addresses keep working
+either way.
 
-**What happens to mail sent to `brady@trips.gadaboo.ca`:**
+**What happens to mail sent to a trip's address (`japan-spring-k3x9@trips.gadaboo.ca`):**
+
+- The handle (the trip's name and a random code, made the first time someone opens the trip's inbox) finds the trip.
+  Trip handles and usernames share one set of names, so neither can take the other's. **Make a new address** (owner)
+  gives the trip a new code and retires the old address and the older +token one.
+- The email is kept on the trip (`:InboxMessage`) and everyone on the trip can read it on the Inbox page; the demo
+  account sees what was read from it but not the email. Booking references and seats
+  on the items read from it show to editors only, as on Bookings.
+- From a member's account email, with the sender checking out (as below), editors' items are added straight away;
+  viewers' wait for an editor. Either way the member gets a "here's what I added" email. Anything else waits on the
+  inbox page for an editor and gets no reply.
+- At most `INBOX_TRIP_UNVERIFIED_DAILY_LIMIT` (100) emails a day from senders who aren't verified members are read for
+  one trip; the rest are dropped, and the first one dropped leaves a "Some emails weren't read today" note in the inbox.
+
+**Personal addresses (`brady@trips.gadaboo.ca`), from before trips had their own.** No longer offered in the app (a
+Clerk username isn't copied over any more), but anyone who picked a username keeps theirs, and **My email inbox** shows
+for them:
 
 - The username finds the user. An unknown username is dropped.
 - Gemini reads it once, then it's matched to one of their trips by its dates (give or take two days) and cities.
@@ -849,6 +866,6 @@ the per-trip addresses keep working either way.
   the trip's inbox page for review and gets no reply.
 - At most `INBOX_UNVERIFIED_DAILY_LIMIT` (20) unverified emails a day are read for one person; the rest are dropped.
 
-After setting it up, send one real email to your own address and check it's added straight away. If it waits for
+After setting it up, send one real email to a trip's address and check it's added straight away. If it waits for
 review instead, look at the headers Postmark sent (Postmark → Inbound → the message → Raw) and check the first
 `Received-SPF` header names an `envelope-from` on the same domain as From.

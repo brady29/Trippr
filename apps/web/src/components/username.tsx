@@ -2,7 +2,6 @@
 
 import { normalUsername, usernameProblem, type Me, type UsernameCheck } from "@gadaboo/contracts";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useToast } from "@/components/toast";
 import { Button, Input, Label } from "@/components/ui";
@@ -90,24 +89,5 @@ export function UsernameForm({ domain, onDone }: { domain: string; onDone?: () =
       </p>
       {me?.username && !unchanged ? <p className="text-xs text-warn">Changing it retires {me.username}@{domain}: mail sent there after this is lost.</p> : null}
     </form>
-  );
-}
-
-/** On the trips page: asks someone without a username to choose one, so they get their own address. */
-export function UsernamePrompt() {
-  const { me, config } = useAuth();
-  if (!config?.inboxDomain || !me || me.username || me.isDemo) return null;
-  return (
-    <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-card p-4" data-testid="username-prompt">
-      <div className="min-w-0 flex-1">
-        <p className="font-semibold">Get your own Gadaboo email address</p>
-        <p className="text-sm text-ink-soft">
-          Pick a username and forward booking emails to <span className="font-mono">yourname@{config.inboxDomain}</span>. I&apos;ll add them to the right trip.
-        </p>
-      </div>
-      <Link href="/inbox" className="text-sm font-semibold text-sky hover:underline">
-        Pick a username
-      </Link>
-    </div>
   );
 }

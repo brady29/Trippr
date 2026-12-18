@@ -9,7 +9,7 @@
 //  1. its routes, with their stops, the tickets into them and the tickets home;
 //  2. its library (ideas and their comments, areas and the catalogue hotels in them, its own hotels, expenses,
 //     to-dos). Anything another trip also holds (a catalogue place loaded into both) stays for that trip;
-//  3. what points at it (inbox items, invites, linked chats and Instagram accounts, members' calendar feeds,
+//  3. what points at it (inbox items and messages, invites, linked chats and Instagram accounts, members' calendar feeds,
 //     assistant threads, suggestion and reminder records, trip chat messages and the records of its kept files), then
 //     the trip itself with its memberships. The files' bytes are removed after this, by the file store (DELETE /trips/:id).
 // Each WITH keeps the lists so far and collects one new one under its own name (Neo4j won't mix a collect with the
@@ -49,7 +49,7 @@ WITH t, routes, own, stops, legsIn, legsHome, collect(DISTINCT cm) AS comments
 OPTIONAL MATCH (t)<-[:FOR]-(z)<-[:IN]-(ch:Hotel)
 WHERE z IN own AND ch.catalogue = true
 WITH t, routes, own, stops, legsIn, legsHome, comments, collect(DISTINCT ch) AS hotels
-OPTIONAL MATCH (t)-[:HAS_INBOX_ITEM]->(i:InboxItem)
+OPTIONAL MATCH (t)-[:HAS_INBOX_ITEM|HAS_INBOX_MESSAGE]->(i)
 WITH t, routes, own, stops, legsIn, legsHome, comments, hotels, collect(DISTINCT i) AS inbox
 OPTIONAL MATCH (inv:Invite)-[:TO]->(t)
 WITH t, routes, own, stops, legsIn, legsHome, comments, hotels, inbox, collect(DISTINCT inv) AS invites

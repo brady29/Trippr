@@ -122,9 +122,13 @@ describe("uploading to the trip inbox", () => {
     for (let i = 0; i < READS; i++) expect((await upload(editor.token, [{ name: "files", filename: "a.pdf", type: "application/pdf", data: pdf(1) }])).status).toBe(201);
   });
 
-  it("is for editors, with multipart only on upload routes", async () => {
+  it("is for everyone on the trip, with multipart only on upload routes", async () => {
     const pdfPart = [{ name: "files", filename: "a.pdf", type: "application/pdf", data: pdf(1) }];
-    expect((await upload(viewer.token, pdfPart)).status).toBe(403);
+    // A viewer can send files to the trip; what they send waits for an editor.
+    next = { items: [] };
+    const sent = await upload(viewer.token, pdfPart);
+    expect(sent.status).toBe(201);
+    expect((sent.body as InboxItem[])[0]).toMatchObject({ status: "pending" });
     expect((await upload(null, pdfPart)).status).toBe(401);
     const demo = (await client(h.app).post("/auth/demo")).body.token as string;
     expect((await upload(demo, pdfPart)).status).toBe(403);

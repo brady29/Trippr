@@ -576,9 +576,12 @@ function AccountMenu({ open }: { open: boolean }) {
             ))}
           </div>
           <div className="my-1 h-px bg-board-3" />
-          <Link href="/inbox" role="menuitem" onClick={close} className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 hover:bg-board-3 hover:text-amber">
-            <InboxIcon className="h-4 w-4" /> My email inbox
-          </Link>
+          {/* Each trip has its own inbox now; the personal one stays for those who had an address before. */}
+          {me?.username ? (
+            <Link href="/inbox" role="menuitem" onClick={close} className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 hover:bg-board-3 hover:text-amber">
+              <InboxIcon className="h-4 w-4" /> My email inbox
+            </Link>
+          ) : null}
           <Link href="/me" role="menuitem" onClick={close} className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 hover:bg-board-3 hover:text-amber">
             <BellIcon className="h-4 w-4" /> Notifications
           </Link>
@@ -627,6 +630,7 @@ function Sidebar({
   path: string;
 }) {
   const { tripId: namedTrip, routeId } = tripContext(path);
+  const { me } = useAuth();
   // An address that names a trip which isn't there (or isn't yours) gets the plain menu: the trip's own links
   // would each lead to another "not found".
   const named = useTrip(namedTrip ?? "");
@@ -668,7 +672,7 @@ function Sidebar({
       ) : (
         <nav aria-label="Gadaboo" className="grid gap-0.5">
           <NavItem href="/" icon={SuitcaseIcon} label="My trips" active={path === "/"} open={open} />
-          <NavItem href="/inbox" icon={InboxIcon} label="My email inbox" active={path.startsWith("/inbox")} open={open} />
+          {me?.username ? <NavItem href="/inbox" icon={InboxIcon} label="My email inbox" active={path.startsWith("/inbox")} open={open} /> : null}
           <NavItem href="/guide" icon={InfoIcon} label="Quick guide" active={path.startsWith("/guide")} open={open} />
           <NavItem href="/data" icon={DatabaseIcon} label="Data sources" active={path.startsWith("/data")} open={open} />
         </nav>

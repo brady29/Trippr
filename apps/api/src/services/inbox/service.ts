@@ -537,6 +537,16 @@ export function createInbox(ctx: InboxContext, options: { linkPreviews: typeof f
       subject: cut(msg.subject, 200),
     };
     const firstLine = cut(text.split("\n").find((l) => l.trim()), 120);
+    // The message itself, for everyone on the trip to read; not a photo for the agent or places read elsewhere.
+    const keep = () =>
+      msg.offer || msg.found
+        ? Promise.resolve()
+        : repos.inbox.createMessage({
+            ...base,
+            id: messageId,
+            text: text.slice(0, 60_000),
+            attachments: [...(msg.pdfs ?? []), ...(msg.images ?? [])].map((f) => f.name.slice(0, 200)),
+          });
 
     let found: ExtractedItem[];
     const already = msg.found ?? msg.read;
@@ -553,6 +563,7 @@ export function createInbox(ctx: InboxContext, options: { linkPreviews: typeof f
       }
       if (e instanceof AiLimitError && (msg.source === "paste" || msg.source === "upload")) throw e;
       if (!(e instanceof AiLimitError)) ctx.log.warn({ err: e }, "inbox reader failed");
+      await keep();
       const id = await repos.inbox.create({
         ...base,
         kind: "unknown",
@@ -566,6 +577,8 @@ export function createInbox(ctx: InboxContext, options: { linkPreviews: typeof f
       ctx.notify(msg.tripId, { kind: "inbox" }, msg.sender?.id ?? "inbox");
       return [(await repos.inbox.get(id))!];
     }
+
+    await keep();
 
     // What was found can name any city Gadaboo knows, not only the reader's list (the route's cities and the 200
     // biggest, which leaves out many now that the catalogue reaches past Asia).

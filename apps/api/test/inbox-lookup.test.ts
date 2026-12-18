@@ -269,7 +269,7 @@ describe("inbox link lookup", () => {
       MailboxHash: token,
       Subject: "Look at this",
       TextBody: "https://www.tiktok.com/@a/video/5",
-      Headers: [{ Name: "Received-SPF", Value: "Pass" }],
+      Headers: [{ Name: "Received-SPF", Value: 'Pass identity=mailfrom; envelope-from="lookup-owner@example.com"' }],
       ...over,
     });
     const anon = client(h.app);
