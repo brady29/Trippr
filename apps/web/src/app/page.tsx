@@ -4,7 +4,7 @@ import type { SeedResult, TripListItem } from "@gadaboo/contracts";
 import { daysBetween, shortDate } from "@gadaboo/rules";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { BoardHeader, Flaps, RequireAuth } from "@/components/shell";
 import { useConfirm } from "@/components/confirm";
 import { useToast } from "@/components/toast";
@@ -327,6 +327,7 @@ function useDeleteTrip() {
 function Trips() {
   const { me, canCreateAccount, signOut } = useAuth();
   const trips = useTrips();
+  const qc = useQueryClient();
   const deleteTrip = useDeleteTrip();
   // Only an owner can delete a trip (the demo account can't change anything, and the demo's own trip has to stay).
   const canDelete = (t: TripListItem) => (t.role === "owner" && !t.demo && !me?.isDemo ? deleteTrip.ask : undefined);
@@ -360,8 +361,26 @@ function Trips() {
   // When those answers are enough to plan from (somewhere to go and a start date still ahead), a brand-new account
   // doesn't get the form at all: the first trip is made from them and the planner agent starts on it. Only on a
   // first visit the API itself confirmed (not an offline copy of an empty list), and never for the demo or a guest.
+  // Once it starts, the answers move from `draft` to `autoPlan`: the form below never gets them while the trip is
+  // being made, even after the refreshed list (now with that trip) arrives before the setup page opens.
+  const [autoPlan, setAutoPlan] = useState<SignupDraft | null>(null);
   const [autoFailed, setAutoFailed] = useState(false);
-  const autoPlan = firstVisit && !me?.guest && !seed && !autoFailed && canAutoPlan(draft, today());
+  const autoPlanNow = firstVisit && !me?.guest && !seed && !autoFailed && !autoPlan && canAutoPlan(draft, today());
+  useEffect(() => {
+    if (!autoPlanNow || !draft) return;
+    setAutoPlan(draft);
+    setDraft(null);
+  }, [autoPlanNow, draft]);
+  const autoPlanFailed = useCallback((kept: SignupDraft) => {
+    setAutoPlan(null);
+    setDraft(kept);
+    setAutoFailed(true);
+  }, []);
+  // Another tab took the answers and is making the trip: this one shows the list, which the refresh fills in.
+  const autoPlanTaken = useCallback(() => {
+    setAutoPlan(null);
+    refreshAfter(qc, { kind: "tripList" });
+  }, [qc]);
   return (
     <>
       <BoardHeader title="My trips" width="max-w-6xl" meta={<span className="text-amber-soft/80">Signed in as {me?.name}</span>} />
@@ -386,16 +405,8 @@ function Trips() {
             ) : null}
           </div>
         ) : null}
-        {autoPlan ? (
-          <FirstTripAutoPlan
-            draft={draft}
-            onFailed={(kept) => {
-              setDraft(kept);
-              setAutoFailed(true);
-            }}
-          />
-        ) : null}
-        {firstVisit && !autoPlan ? <FirstTripWelcome name={me?.name} returning={returning} /> : null}
+        {autoPlan ? <FirstTripAutoPlan draft={autoPlan} onFailed={autoPlanFailed} onTaken={autoPlanTaken} /> : null}
+        {firstVisit && !autoPlan && !autoPlanNow ? <FirstTripWelcome name={me?.name} returning={returning} /> : null}
         {autoFailed ? (
           <p className="rounded-2xl border border-warn/40 bg-card px-4 py-3 text-sm" role="alert" data-testid="first-trip-autoplan-failed">
             I couldn&apos;t make your trip just now. Your answers are filled in below: check them and make the trip from the last step.
@@ -452,7 +463,7 @@ function Trips() {
             </ul>
           </details>
         ) : null}
-        {!me?.isDemo && trips.data && !autoPlan ? (
+        {!me?.isDemo && trips.data && !autoPlan && !autoPlanNow ? (
           <div className="mx-auto max-w-3xl empty:hidden">
             <NewTripWizard startOpen={empty || Boolean(seed)} seed={seed} draft={draft} launcher={false} />
           </div>

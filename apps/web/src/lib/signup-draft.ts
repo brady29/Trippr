@@ -80,6 +80,23 @@ export function saveDraft(draft: SignupDraft, now = Date.now()) {
 export const clearDraft = () => storage.set(KEY, null);
 
 /**
+ * Takes the draft off this device and hands it back, or null when it is gone. When the browser has Web Locks, it
+ * does this under a lock that every tab of the app shares, so if two tabs both loaded the draft, only one of them gets
+ * it (and only one makes a trip from it). Without Web Locks it reads and clears in one step, which narrows the window
+ * to almost nothing.
+ */
+export async function claimDraft(): Promise<SignupDraft | null> {
+  const take = () => {
+    const draft = loadDraft();
+    if (draft) clearDraft();
+    return draft;
+  };
+  const locks = typeof navigator === "undefined" ? undefined : navigator.locks;
+  if (!locks) return take();
+  return locks.request(`${KEY}.claim`, take);
+}
+
+/**
  * Whether the welcome page's answers are enough for Gadaboo to make the first trip and start planning it straight
  * after sign-up, without the new-trip form: somewhere to go, and a start date that hasn't passed (with "home by", if
  * given, on or after it). `today` is the person's own date as an ISO string. Anything less opens the form instead.
