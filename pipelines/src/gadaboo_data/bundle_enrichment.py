@@ -9,25 +9,25 @@ places, keyed by the same id:
 The places file itself is unchanged (so the embeddings, the golden places and the loader's place contract are
 not touched); the load job joins the two files by id. A bundle without enrichment is still valid. The manifest
 gets an `enrichment` section (counts, model, date) and `evals.enrich` (the model's eval scores, when
-`eval-enrich` has been run for it). Mirrored by zod schemas in packages/contracts/src/catalogue.ts.
+`eval-enrich` has been run for it). Read by the zod schemas in packages/contracts/src/catalogue.ts (held to these models by contract.py).
 """
 
 from __future__ import annotations
 
-import gzip
 from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import Field
 
 from .duck import connect, rows, run, sql_str
 from .enrich.settings import enriched_file, eval_root
 from .layout import dated_dirs, read_json
 from .quality import CheckResult
+from .settings import utc_timestamp
+from .wire import Count, IsoDay, PlaceId, Rejected, UtcTimestamp, WireModel, accept
 
 ENRICHMENT_FILE = "enrichment.jsonl.gz"
 ENRICHMENT_PARQUET_FILE = "enrichment.parquet"
@@ -46,25 +46,23 @@ EVAL_METRICS = (
 )
 
 
-class BundleEnrichmentProvenance(BaseModel):
+class BundleEnrichmentProvenance(WireModel):
     """Where the AI-written fields came from. `summary_ai` is what the app's label hangs on."""
-
-    model_config = ConfigDict(extra="forbid")
 
     summary_ai: bool
     model: str
     prompt_version: str
-    enriched_at: str
+    enriched_at: UtcTimestamp
     batch_id: str | None
     input_sources: list[str]
 
 
-class BundleEnrichment(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    id: str
-    tags: list[str]
-    summary: str
+class BundleEnrichment(WireModel):
+    id: PlaceId
+    # Taxonomy categories the model chose, at most four (enrich/schema.py).
+    tags: list[str] = Field(max_length=4)
+    # One line; empty when the model could not say anything the sources support.
+    summary: str = Field(max_length=140)
     duration_min: int | None = Field(ge=5, le=1440)
     best_time: Literal["morning", "afternoon", "evening", "night", "any"] | None
     indoor: bool | None
@@ -78,18 +76,16 @@ class BundleEnrichment(BaseModel):
     provenance: BundleEnrichmentProvenance
 
 
-class BundleEnrichmentSummary(BaseModel):
+class BundleEnrichmentSummary(WireModel):
     """The manifest's `enrichment` section."""
 
-    model_config = ConfigDict(extra="forbid")
-
-    places: int
-    with_summary: int
+    places: Count
+    with_summary: Count
     models: list[str]
     prompt_versions: list[str]
     # The newest enriched_at among the places, and the enriched/<date> folder the rows came from.
-    enriched_at: str | None
-    source_date: str
+    enriched_at: UtcTimestamp | None
+    source_date: IsoDay
 
 
 @dataclass
@@ -98,16 +94,6 @@ class EnrichmentData:
     source_date: str
     source: Path
     dropped: int  # enriched places that are not in the bundle (curation moved on)
-
-
-def _utc(value: datetime | str | None) -> str | None:
-    if value is None:
-        return None
-    if isinstance(value, str):
-        value = datetime.fromisoformat(value)
-    if value.tzinfo is None:
-        value = value.replace(tzinfo=UTC)
-    return value.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def find_enrichment(out: Path, date: str) -> tuple[Path, str] | None:
@@ -120,8 +106,11 @@ def find_enrichment(out: Path, date: str) -> tuple[Path, str] | None:
     return None
 
 
-def load_enrichment(out: Path, date: str, place_ids: Iterable[str]) -> EnrichmentData | None:
-    """The enrichment rows for the bundle's places, in the order of `place_ids`; None when there is none."""
+def load_enrichment(
+    out: Path, date: str, place_ids: Iterable[str], *, rejected: list[Rejected] | None = None
+) -> EnrichmentData | None:
+    """The enrichment rows for the bundle's places, in the order of `place_ids`; None when there is none. A row
+    that breaks the bundle format is left out and noted in `rejected` (raised when there is no list)."""
     found = find_enrichment(out, date)
     if found is None:
         return None
@@ -130,46 +119,39 @@ def load_enrichment(out: Path, date: str, place_ids: Iterable[str]) -> Enrichmen
     by_id: dict[str, BundleEnrichment] = {}
     for r in rows(con, f"SELECT * FROM read_parquet({sql_str(path.as_posix())}) ORDER BY place_id"):
         p = r["provenance"]
-        by_id[r["place_id"]] = BundleEnrichment(
-            id=r["place_id"],
-            tags=list(r["tags"] or []),
-            summary=r["summary"] or "",
-            duration_min=r["duration_min"],
-            best_time=r["best_time"],
-            indoor=r["indoor"],
-            price_level=r["price_level"],
-            good_for=list(r["good_for"] or []),
-            display_name=r["display_name"],
-            is_generic_name=bool(r["is_generic_name"]),
-            ai=bool(r["ai"]),
-            ai_label=r["ai_label"],
-            provenance=BundleEnrichmentProvenance(
-                summary_ai=bool(p["summary_ai"]),
-                model=p["model"],
-                prompt_version=p["prompt_version"],
-                enriched_at=_utc(p["enriched_at"]) or "",
-                batch_id=p["batch_id"],
-                input_sources=list(p["input_sources"] or []),
-            ),
+        item = accept(
+            BundleEnrichment,
+            {
+                "id": r["place_id"],
+                "tags": list(r["tags"] or []),
+                "summary": r["summary"] or "",
+                "duration_min": r["duration_min"],
+                "best_time": r["best_time"],
+                "indoor": r["indoor"],
+                "price_level": r["price_level"],
+                "good_for": list(r["good_for"] or []),
+                "display_name": r["display_name"],
+                "is_generic_name": bool(r["is_generic_name"]),
+                "ai": bool(r["ai"]),
+                "ai_label": r["ai_label"],
+                "provenance": {
+                    "summary_ai": bool(p["summary_ai"]),
+                    "model": p["model"],
+                    "prompt_version": p["prompt_version"],
+                    "enriched_at": utc_timestamp(p["enriched_at"]),
+                    "batch_id": p["batch_id"],
+                    "input_sources": list(p["input_sources"] or []),
+                },
+            },
+            file=ENRICHMENT_FILE,
+            row=str(r["place_id"]),
+            rejected=rejected,
         )
+        if item is not None:
+            by_id[item.id] = item
     con.close()
     ordered = [e for pid in place_ids if (e := by_id.get(pid)) is not None]
     return EnrichmentData(ordered, source_date, path, dropped=len(by_id) - len(ordered))
-
-
-def write_enrichment_jsonl(path: Path, items: Iterable[BundleEnrichment]) -> int:
-    """Gzipped JSON Lines; mtime 0 so the same rows always give the same bytes."""
-    n = 0
-    with open(path, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0, filename="") as gz:
-        for item in items:
-            gz.write((item.model_dump_json() + "\n").encode("utf-8"))
-            n += 1
-    return n
-
-
-def read_enrichment(path: Path) -> list[BundleEnrichment]:
-    with gzip.open(path, "rt", encoding="utf-8") as fh:
-        return [BundleEnrichment.model_validate_json(line) for line in fh if line.strip()]
 
 
 def write_enrichment_parquet(target: Path, data: EnrichmentData) -> None:
@@ -185,7 +167,7 @@ def write_enrichment_parquet(target: Path, data: EnrichmentData) -> None:
 
 
 def summarise(data: EnrichmentData) -> BundleEnrichmentSummary:
-    stamps = [e.provenance.enriched_at for e in data.rows if e.provenance.enriched_at]
+    stamps = [e.provenance.enriched_at for e in data.rows]
     return BundleEnrichmentSummary(
         places=len(data.rows),
         with_summary=sum(1 for e in data.rows if e.summary),

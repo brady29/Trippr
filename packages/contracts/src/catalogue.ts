@@ -7,6 +7,10 @@ import { bundleStaySchema, type DataStayView } from "./stay";
  * The activity catalogue (docs/data-platform-spec.md, Feature 2): the seed bundle the data pipeline writes
  * (pipelines/src/gadaboo_data/bundle.py), the load job that reads it, the filtered and paged library, and the
  * Data page's read model. The bundle's files use snake_case, like the pipeline's Parquet.
+ *
+ * The bundle schemas here and in stay.ts are held to the pipeline's own models: test/pipeline-contract.test.ts compares
+ * each one with the JSON Schema the pipeline exports (pipelines/tests/fixtures/expected/contract.json), so a field,
+ * an enum or a limit cannot change on one side only.
  */
 
 // --- the seed bundle: bundles/<date>/ -------------------------------------------------------------

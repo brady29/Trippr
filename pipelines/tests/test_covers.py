@@ -5,7 +5,9 @@ from __future__ import annotations
 
 import gzip
 import json
+import os
 import re
+import shutil
 from pathlib import Path
 from typing import Any
 
@@ -268,3 +270,47 @@ def test_a_bundle_without_covers_has_no_cover_keys(bundle_parts, registry):
     with gzip.open(path / PLACES_FILE, "rt", encoding="utf-8") as fh:
         assert not any("cover" in json.loads(line) for line in fh)
     assert not any(r.name.startswith("covers.") for r in manifest.checks.results)
+
+
+# --- the committed bundle with covers -----------------------------------------------------------------
+
+EXPECTED_COVERS_BUNDLE = FIXTURES / "expected" / "bundle-covers" / FIXTURE_DATE
+
+
+def test_golden_bundle_with_covers(bundle_parts, registry):
+    """A second, smaller committed bundle (no stay tables, no enrichment) whose places and cities carry covers,
+    so packages/contracts parses covers the pipeline really wrote. Regenerate with
+    UPDATE_GOLDEN=1 uv run pytest tests/test_covers.py"""
+    from gadaboo_data.bundle import CITY_COVERS_FILE, MANIFEST_FILE, PLACES_FILE, SOURCES_FILE, build_bundle
+    from gadaboo_data.bundle import verify_bundle as verify
+    from gadaboo_data.checks import check
+
+    from .test_bundle import CREATED_AT, normalised_manifest
+
+    out, cfg = bundle_parts
+    check(out, FIXTURE_DATE, registry=registry, baseline=None)  # the staging checks, as in a real run
+    build_covers(
+        out, FIXTURE_DATE, cities=[TOKYO, OSAKA], fetcher=FakeFetcher(), fetched_at="2026-11-18T10:00:00Z"
+    )
+    path, _ = build_bundle(
+        out, FIXTURE_DATE, registry=registry, config=cfg, created_at=CREATED_AT, parquet=False, stay=False
+    )
+    if os.environ.get("UPDATE_GOLDEN"):
+        shutil.rmtree(EXPECTED_COVERS_BUNDLE, ignore_errors=True)
+        shutil.copytree(path, EXPECTED_COVERS_BUNDLE)
+        pytest.skip("golden bundle with covers updated")
+    assert sorted(p.name for p in EXPECTED_COVERS_BUNDLE.iterdir()) == sorted(p.name for p in path.iterdir())
+    assert normalised_manifest(path / MANIFEST_FILE) == normalised_manifest(
+        EXPECTED_COVERS_BUNDLE / MANIFEST_FILE
+    )
+    for name in (CITY_COVERS_FILE, SOURCES_FILE):
+        assert (path / name).read_text(encoding="utf-8") == (EXPECTED_COVERS_BUNDLE / name).read_text(
+            encoding="utf-8"
+        ), name
+    with (
+        gzip.open(path / PLACES_FILE, "rt", encoding="utf-8") as a,
+        gzip.open(EXPECTED_COVERS_BUNDLE / PLACES_FILE, "rt", encoding="utf-8") as b,
+    ):
+        assert a.read() == b.read()
+    committed = verify(EXPECTED_COVERS_BUNDLE)
+    assert committed.checks.passed and committed.covers is not None and committed.covers.places == 2

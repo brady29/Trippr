@@ -30,9 +30,18 @@ staged ─► (match) ─► curate ─► bundle ──► bundles/<date>/ ─�
 | `enrichment.jsonl.gz`, `enrichment.parquet` | Optional. The LLM enrichment (see below), one line per enriched place, joined to the places by id |
 | `stay_unit.jsonl.gz`, `hotels.jsonl.gz` | Optional: stay analytics units and open-data hotels (see [Stay analytics](#stay-analytics-pr-7)). Parquet copies sit beside them |
 
-The JSON shapes are defined twice, in `pipelines/src/gadaboo_data/bundle.py` (pydantic) and `packages/contracts/src/catalogue.ts` (zod). The pipeline's golden test writes a bundle from the fixtures and commits it (`pipelines/tests/fixtures/expected/bundle/`); the contract tests, the API integration tests and the e2e tests all read that same bundle, so the two sides cannot drift.
+The format is defined by the pipeline's pydantic models (`bundle.py`, `bundle_stay.py`, `bundle_enrichment.py`, `covers.py`; shared value types in `wire.py`). The API reads it with zod schemas (`packages/contracts/src/catalogue.ts`, `stay.ts`), which the API uses directly, so they are written by hand and held to the models by a test:
 
-Bundle checks (any failure sets `checks.passed: false`, so the bundle is never loaded): non-empty; unique ids; every place has sources and a licence for each, all listed in `sources.yaml`; categories in the taxonomy; coordinates inside the city radius and the country box; no two places with the same name within 50 m; within the budget, floor and cap; no colour tag far above its share; plus the staging checks of the same run.
+- `gadaboo_data/contract.py` exports the models as JSON Schema, with the file names and the format number, to `pipelines/tests/fixtures/expected/contract.json`. `pipelines/tests/test_contract.py` fails when that file is out of date.
+- `packages/contracts/test/pipeline-contract.test.ts` compares every zod schema with it: the same fields, the same optionality, and the same enums, lengths, ranges and patterns. The few places where the reader accepts more on purpose (older bundles) are listed in that test with the reason.
+
+So to change the format: change the model, run `UPDATE_GOLDEN=1 uv run pytest tests/test_contract.py tests/test_bundle.py tests/test_covers.py` in `pipelines/`, then `pnpm test`, which says what the zod side must change. The embeddings run's `manifest.json` is covered the same way.
+
+Two bundles written by the pipeline's tests are committed and parsed by the contract tests: `expected/bundle/` (places, enrichment and stay tables; the API integration tests and the e2e tests load it too) and the smaller `expected/bundle-covers/` (places and cities with cover photos).
+
+An optional part that is absent (the `enrichment`, `stay` or `covers` section, a place's `cover`) is left out of the JSON, never written as `null`. Rows are validated against the models as they are read from the curated tables: a row that breaks the format (a source record with no fetch time, a name over 300 characters, a hotel with six stars) is left out and fails the `contract.rows` check, so a bundle that passed its checks always parses at load.
+
+Bundle checks (any failure sets `checks.passed: false`, so the bundle is never loaded): non-empty; unique ids; every place has sources and a licence for each, all listed in `sources.yaml`; categories in the taxonomy; coordinates inside the city radius and the country box; no two places with the same name within 50 m; within the budget, floor and cap; no colour tag far above its share; every row satisfies the format (`contract.rows`); plus the staging checks of the same run.
 
 ### Enrichment
 

@@ -11,25 +11,28 @@
     manifest.json     counts, file checksums and the check results; the load job only takes a bundle whose
                       checks passed
 
-The JSON shapes are mirrored by zod schemas in packages/contracts/src/bundle.ts; the golden test writes a
-bundle from the fixtures and the API tests load that very bundle.
+The models here (with bundle_stay.py, bundle_enrichment.py and covers.py) are the bundle's format. The API reads
+it with the zod schemas in packages/contracts/src/catalogue.ts and stay.ts; contract.py exports the models as
+JSON Schema and a test in packages/contracts holds the zod schemas to that file. The golden test writes a bundle
+from the fixtures, and the contracts and API tests load that very bundle.
+
+An optional part (enrichment, stay, covers, a place's cover) that is absent is left out of the JSON, never
+written as null (wire.absent_when_none). A row that breaks the format is left out of the bundle and fails the
+`contract.rows` check, so a bundle that passed its checks always parses.
 """
 
 from __future__ import annotations
 
-import gzip
-import hashlib
 import logging
 import os
 import shutil
 from collections import Counter
-from collections.abc import Iterable
 from dataclasses import asdict
-from datetime import UTC, datetime
+from datetime import datetime
 from pathlib import Path
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import Field
 
 from . import __version__
 from .bundle_checks import BundleCheckContext, bundle_checks
@@ -41,21 +44,14 @@ from .bundle_enrichment import (
     load_enrichment,
     models_by_use,
     summarise,
-    write_enrichment_jsonl,
     write_enrichment_parquet,
 )
-from .bundle_stay import (
-    HOTELS_FILE,
-    STAY_UNIT_FILE,
-    BundleStay,
-    build_stay,
-    write_jsonl_gz,
-    write_parquet_copies,
-)
+from .bundle_stay import BundleStay, build_stay, write_stay
 from .cities import load_cities, load_countries
 from .covers import BundleCityCover, BundleCover, BundleCoversSummary, CoversFile, find_covers, read_covers
 from .curation import CurationConfig, load_curation_config
 from .duck import connect, rows, sql_str
+from .files import read_jsonl_gz, sha256_file
 from .layout import (
     bundle_dir,
     checks_file,
@@ -69,8 +65,28 @@ from .layout import (
 )
 from .quality import CheckResult, latest_passed, licence_missing, named, run_checks
 from .registry import Registry
-from .settings import CONFIG_DIR
+from .settings import CONFIG_DIR, utc_now, utc_timestamp
 from .taxonomy import load_taxonomy
+from .wire import (
+    BundleFile,
+    BundleWriter,
+    CheckStatus,
+    CityCode,
+    Count,
+    IsoDay,
+    Latitude,
+    Longitude,
+    Name,
+    NonEmpty,
+    PlaceId,
+    Rejected,
+    Unit,
+    UtcTimestamp,
+    WireModel,
+    absent_when_none,
+    accept,
+    contract_check,
+)
 
 log = logging.getLogger(__name__)
 
@@ -82,29 +98,26 @@ MANIFEST_FILE = "manifest.json"
 CITY_COVERS_FILE = "city_covers.json"
 
 
-class BundlePlaceSource(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    source: str
-    source_id: str
-    licence: str
-    fetched_at: str
+class BundlePlaceSource(WireModel):
+    source: NonEmpty
+    source_id: NonEmpty
+    licence: NonEmpty
+    fetched_at: UtcTimestamp
     raw_ref: str
 
 
-class BundlePlace(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    id: str
-    golden_id: str
-    city_code: str
-    name: str
+class BundlePlace(WireModel):
+    id: PlaceId
+    golden_id: NonEmpty
+    city_code: CityCode
+    name: Name
     name_local: str | None
     name_en: str | None
-    category: str
-    tag: str
-    lat: float = Field(ge=-90, le=90)
-    lon: float = Field(ge=-180, le=180)
+    category: NonEmpty
+    # The app's colour tag for the category (taxonomy.TAGS).
+    tag: Literal["sport", "tech", "nature", "culture", "food", "other"]
+    lat: Latitude
+    lon: Longitude
     address: str | None
     website: str | None
     phone: str | None
@@ -114,20 +127,18 @@ class BundlePlace(BaseModel):
     score: float
     rank: int = Field(ge=1)
     n_sources: int = Field(ge=1)
-    confidence: float | None
-    wikidata_sitelinks: int | None
+    confidence: Unit | None
+    wikidata_sitelinks: Count | None
     wikivoyage_listed: bool | None
     sources: list[BundlePlaceSource] = Field(min_length=1)
-    # Its Wikidata P18 photo (covers step). Left out of the JSON line when there is none.
-    cover: BundleCover | None = None
+    # Its Wikidata P18 photo (covers step).
+    cover: BundleCover | None = absent_when_none()
 
 
-class BundleSourceInfo(BaseModel):
+class BundleSourceInfo(WireModel):
     """A registry source as the Data page shows it."""
 
-    model_config = ConfigDict(extra="forbid")
-
-    id: str
+    id: NonEmpty
     name: str
     url: str
     licence: str
@@ -140,54 +151,37 @@ class BundleSourceInfo(BaseModel):
     version: str | None
     fetched_at: str | None
     staged_rows: int | None
-    places: int
+    places: Count
 
 
-class BundleFile(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
+class BundleCheck(WireModel):
     name: str
-    sha256: str
-    bytes: int
-    rows: int | None = None
-
-
-class BundleCheck(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    name: str
-    status: Literal["pass", "fail", "warn", "info"]
+    status: CheckStatus
     detail: str
     data: dict[str, Any] = Field(default_factory=dict)
 
 
-class BundleChecks(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
+class BundleChecks(WireModel):
     passed: bool
     results: list[BundleCheck]
 
 
-class BundleCounts(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    places: int
-    cities: int
+class BundleCounts(WireModel):
+    places: Count
+    cities: Count
     by_city: dict[str, int]
     by_category: dict[str, int]
     by_tag: dict[str, int]
     by_source: dict[str, int]
-    with_licence: int
-    with_sources: int
+    with_licence: Count
+    with_sources: Count
 
 
-class BundleManifest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    format: int = FORMAT_VERSION
-    bundle_date: str
-    run_date: str
-    created_at: str
+class BundleManifest(WireModel):
+    format: Literal[1] = FORMAT_VERSION
+    bundle_date: IsoDay
+    run_date: IsoDay
+    created_at: UtcTimestamp
     pipeline_version: str
     # Always the match stage's output: golden records.
     input: Literal["golden"]
@@ -197,26 +191,19 @@ class BundleManifest(BaseModel):
     checks: BundleChecks
     evals: dict[str, Any] = Field(default_factory=dict)
     # Present when the enrich stage has run: counts, model and date of enrichment.jsonl.gz.
-    enrichment: BundleEnrichmentSummary | None = None
+    enrichment: BundleEnrichmentSummary | None = absent_when_none()
     # Present only when the stay stages ran for this date.
-    stay: BundleStay | None = None
+    stay: BundleStay | None = absent_when_none()
     # Present only when the covers step ran before the bundle.
-    covers: BundleCoversSummary | None = None
+    covers: BundleCoversSummary | None = absent_when_none()
 
 
 # --- writing ------------------------------------------------------------------------------------
 
 
-def _utc(value: datetime | None) -> str | None:
-    if value is None:
-        return None
-    if value.tzinfo is None:
-        value = value.replace(tzinfo=UTC)
-    return value.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
-
-
-def load_places(parquet: Path) -> list[BundlePlace]:
-    """The curated layer as bundle places, ordered by city and rank."""
+def load_places(parquet: Path, *, rejected: list[Rejected] | None = None) -> list[BundlePlace]:
+    """The curated layer as bundle places, ordered by city and rank. A place that breaks the bundle format is
+    left out and noted in `rejected` (raised when there is no list)."""
     con = connect()
     out: list[BundlePlace] = []
     for r in rows(
@@ -224,69 +211,54 @@ def load_places(parquet: Path) -> list[BundlePlace]:
         f"SELECT * FROM read_parquet({sql_str(parquet.as_posix())}) ORDER BY city_code, city_rank, place_id",
     ):
         signals = r["signals"] or {}
-        out.append(
-            BundlePlace(
-                id=r["place_id"],
-                golden_id=r["golden_id"],
-                city_code=r["city_code"],
-                name=r["name"],
-                name_local=r["name_local"],
-                name_en=r["name_en"],
-                category=r["category"],
-                tag=r["tag"],
-                lat=round(r["lat"], 7),
-                lon=round(r["lon"], 7),
-                address=r["address"],
-                website=r["website"],
-                phone=r["phone"],
-                opening_hours=r["opening_hours"],
-                wikidata_qid=r["wikidata_qid"],
-                description=r["description"],
-                score=r["score"],
-                rank=r["city_rank"],
-                n_sources=r["n_sources"],
-                confidence=signals.get("confidence"),
-                wikidata_sitelinks=signals.get("wikidata_sitelinks"),
-                wikivoyage_listed=signals.get("wikivoyage_listed"),
-                sources=[
-                    BundlePlaceSource(
-                        source=s["source"],
-                        source_id=s["source_id"],
-                        licence=s["licence"],
-                        fetched_at=_utc(s["fetched_at"]) or "",
-                        raw_ref=s["raw_ref"],
-                    )
+        place = accept(
+            BundlePlace,
+            {
+                "id": r["place_id"],
+                "golden_id": r["golden_id"],
+                "city_code": r["city_code"],
+                "name": r["name"],
+                "name_local": r["name_local"],
+                "name_en": r["name_en"],
+                "category": r["category"],
+                "tag": r["tag"],
+                "lat": round(r["lat"], 7),
+                "lon": round(r["lon"], 7),
+                "address": r["address"],
+                "website": r["website"],
+                "phone": r["phone"],
+                "opening_hours": r["opening_hours"],
+                "wikidata_qid": r["wikidata_qid"],
+                "description": r["description"],
+                "score": r["score"],
+                "rank": r["city_rank"],
+                "n_sources": r["n_sources"],
+                "confidence": signals.get("confidence"),
+                "wikidata_sitelinks": signals.get("wikidata_sitelinks"),
+                "wikivoyage_listed": signals.get("wikivoyage_listed"),
+                "sources": [
+                    {
+                        "source": s["source"],
+                        "source_id": s["source_id"],
+                        "licence": s["licence"],
+                        "fetched_at": utc_timestamp(s["fetched_at"]),
+                        "raw_ref": s["raw_ref"],
+                    }
                     for s in r["sources"]
                 ],
-            )
+            },
+            file=PLACES_FILE,
+            row=str(r["place_id"]),
+            rejected=rejected,
         )
+        if place is not None:
+            out.append(place)
     con.close()
     return out
 
 
-def _sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with open(path, "rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
-def write_places(path: Path, places: Iterable[BundlePlace]) -> int:
-    """Gzipped JSON Lines; mtime 0 so the same places always give the same bytes."""
-    n = 0
-    with open(path, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0, filename="") as gz:
-        for p in places:
-            # A place without a cover is written as it always was (no "cover": null).
-            line = p.model_dump_json(exclude={"cover"} if p.cover is None else None)
-            gz.write((line + "\n").encode("utf-8"))
-            n += 1
-    return n
-
-
 def read_places(path: Path) -> list[BundlePlace]:
-    with gzip.open(path, "rt", encoding="utf-8") as fh:
-        return [BundlePlace.model_validate_json(line) for line in fh if line.strip()]
+    return read_jsonl_gz(path, BundlePlace)
 
 
 def attach_covers(places: list[BundlePlace], covers: CoversFile) -> list[BundlePlace]:
@@ -377,13 +349,14 @@ def build_bundle(
     if not curated.is_file():
         raise FileNotFoundError(f"No curated places for {date} ({curated}); run curate first")
     curate_stats = read_json(curate_stats_file(out, date))
-    places = load_places(curated)
+    rejected: list[Rejected] = []
+    places = load_places(curated, rejected=rejected)
 
     upstream = None
     if checks_file(out, date).is_file():
         upstream = read_json(checks_file(out, date))
 
-    enrichment = load_enrichment(out, date, [p.id for p in places])
+    enrichment = load_enrichment(out, date, [p.id for p in places], rejected=rejected)
     found_covers = find_covers(out, date)
     city_covers: list[BundleCityCover] = []
     covers_summary: BundleCoversSummary | None = None
@@ -406,8 +379,10 @@ def build_bundle(
         previous=previous_manifest(out, date),
         enrichment=enrichment,
     )
-    stay_data = build_stay(out, date, registry=registry, config_dir=config_dir) if stay else None
-    checks = bundle_checks(places, ctx)
+    stay_data = (
+        build_stay(out, date, registry=registry, config_dir=config_dir, rejected=rejected) if stay else None
+    )
+    checks = [*bundle_checks(places, ctx), named("contract", lambda: [contract_check(rejected)])]
     if stay_data:  # the stay rows were checked as they loaded (bundle_stay.check_stay_bundle)
         checks.append(named("stay", lambda: stay_data.results))
     if covers_summary is not None:
@@ -419,37 +394,20 @@ def build_bundle(
     if target.exists():
         shutil.rmtree(target)
     target.mkdir(parents=True)
-    n_places = write_places(target / PLACES_FILE, places)
-    files = [BundleFile(name=PLACES_FILE, sha256=_sha256(target / PLACES_FILE), bytes=0, rows=n_places)]
+    writer = BundleWriter(target)
+    writer.jsonl(PLACES_FILE, places)
     if enrichment is not None:
-        n_enriched = write_enrichment_jsonl(target / ENRICHMENT_FILE, enrichment.rows)
-        files.append(BundleFile(name=ENRICHMENT_FILE, sha256="", bytes=0, rows=n_enriched))
+        writer.jsonl(ENRICHMENT_FILE, enrichment.rows)
         if parquet:
-            write_enrichment_parquet(target / ENRICHMENT_PARQUET_FILE, enrichment)
-            files.append(BundleFile(name=ENRICHMENT_PARQUET_FILE, sha256="", bytes=0, rows=n_enriched))
+            write_enrichment_parquet(writer.path(ENRICHMENT_PARQUET_FILE), enrichment)
+            writer.record(ENRICHMENT_PARQUET_FILE, len(enrichment.rows))
     if city_covers:
-        write_json(target / CITY_COVERS_FILE, [c.model_dump(mode="json") for c in city_covers])
-        files.append(BundleFile(name=CITY_COVERS_FILE, sha256="", bytes=0, rows=len(city_covers)))
-    infos = source_infos(registry, places, out, date)
-    write_json(target / SOURCES_FILE, [i.model_dump(mode="json") for i in infos])
-    files.append(BundleFile(name=SOURCES_FILE, sha256="", bytes=0, rows=len(infos)))
+        writer.json(CITY_COVERS_FILE, city_covers)
+    writer.json(SOURCES_FILE, source_infos(registry, places, out, date))
     if parquet:
-        shutil.copyfile(curated, target / PARQUET_FILE)
-        files.append(BundleFile(name=PARQUET_FILE, sha256="", bytes=0, rows=n_places))
+        writer.copy(PARQUET_FILE, curated, len(places))
     if stay_data:
-        n_units = write_jsonl_gz(target / STAY_UNIT_FILE, stay_data.units)
-        n_hotels = write_jsonl_gz(target / HOTELS_FILE, stay_data.hotels)
-        files += [
-            BundleFile(name=STAY_UNIT_FILE, sha256="", bytes=0, rows=n_units),
-            BundleFile(name=HOTELS_FILE, sha256="", bytes=0, rows=n_hotels),
-        ]
-        if parquet:
-            copies = write_parquet_copies(out, date, target, stay_data.hotels)
-            for name, n in zip(copies, (n_units, n_hotels), strict=True):
-                files.append(BundleFile(name=name, sha256="", bytes=0, rows=n))
-    for f in files:
-        path = target / f.name
-        f.sha256, f.bytes = _sha256(path), path.stat().st_size
+        write_stay(out, date, writer, stay_data, parquet=parquet)
 
     by_source: Counter[str] = Counter()
     for p in places:
@@ -468,7 +426,7 @@ def build_bundle(
     manifest = BundleManifest(
         bundle_date=date,
         run_date=date,
-        created_at=_utc(created_at or datetime.now(UTC)) or "",
+        created_at=utc_timestamp(created_at or utc_now()),
         pipeline_version=__version__,
         input=curate_stats["input"],
         settings={
@@ -476,7 +434,7 @@ def build_bundle(
             "min_confidence": cfg.min_confidence,
             "mix": cfg.mix.model_dump(),
         },
-        files=files,
+        files=writer.files,
         counts=counts,
         checks=BundleChecks(passed=passed, results=[BundleCheck(**asdict(r)) for r in results]),
         enrichment=summarise(enrichment) if enrichment is not None else None,
@@ -485,12 +443,7 @@ def build_bundle(
     )
     if enrichment is not None and (scores := eval_scores(out, models_by_use(enrichment))):
         manifest.evals["enrich"] = scores
-    document = manifest.model_dump(mode="json")
-    if document["stay"] is None:
-        del document["stay"]  # bundles without stay data keep the format they always had
-    if document["covers"] is None:
-        del document["covers"]  # likewise bundles without covers
-    write_json(target / MANIFEST_FILE, document)
+    write_json(target / MANIFEST_FILE, manifest.model_dump(mode="json"))
     log.info("bundle %s: %s places, checks %s", target, f"{len(places):,}", "passed" if passed else "FAILED")
     return target, manifest
 
@@ -499,7 +452,7 @@ def verify_bundle(path: Path) -> BundleManifest:
     """Re-read a bundle folder and check each file's size and checksum against its manifest."""
     manifest = BundleManifest.model_validate(read_json(path / MANIFEST_FILE))
     for f in manifest.files:
-        actual = _sha256(path / f.name)
+        actual = sha256_file(path / f.name)
         if actual != f.sha256:
             raise ValueError(f"{f.name}: checksum {actual} does not match the manifest ({f.sha256})")
     return manifest

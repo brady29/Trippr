@@ -44,7 +44,7 @@ from gadaboo_data.bundle_enrichment import (
     ENRICHMENT_PARQUET_FILE,
     BundleEnrichment,
     check_enrichment,
-    read_enrichment,
+    load_enrichment,
 )
 from gadaboo_data.bundle_stay import (
     HOTELS_FILE,
@@ -52,17 +52,17 @@ from gadaboo_data.bundle_stay import (
     BundleHotel,
     BundleStayUnit,
     check_stay_bundle,
-    read_jsonl_gz,
 )
 from gadaboo_data.checks import check
 from gadaboo_data.cities import load_cities, load_countries
 from gadaboo_data.curation import curate, load_curation_config
-from gadaboo_data.layout import bundle_dir
+from gadaboo_data.files import read_jsonl_gz
+from gadaboo_data.layout import bundle_dir, curated_file
 from gadaboo_data.match import match
 from gadaboo_data.quality import run_checks
 from gadaboo_data.stay import checks as stay_checks
 from gadaboo_data.stay.config import load_stay_config
-from gadaboo_data.stay.layout import curated_stay_dir, stay_staging_dir
+from gadaboo_data.stay.layout import curated_stay_dir, stay_staging_dir, stay_table
 from gadaboo_data.taxonomy import load_taxonomy
 
 from .conftest import FIXTURE_DATE, FIXTURES
@@ -176,7 +176,7 @@ def test_places_round_trip_with_provenance(built):
 def test_enrichment_is_bundled_with_provenance(built):
     _, path, manifest = built
     places = read_places(path / PLACES_FILE)
-    items = read_enrichment(path / ENRICHMENT_FILE)
+    items = read_jsonl_gz(path / ENRICHMENT_FILE, BundleEnrichment)
     ids = [p.id for p in places]
     assert [i.id for i in items] == [i for i in ids if i in {e.id for e in items}]  # same order as the places
     assert 0 < len(items) < len(places)
@@ -215,6 +215,8 @@ def test_a_bundle_without_enrichment_has_no_enrichment_files(staged_out, tmp_pat
     path, manifest = build_bundle(out, FIXTURE_DATE, registry=registry, config=golden_config(), parquet=False)
     assert manifest.enrichment is None and "enrich" not in manifest.evals
     assert not (path / ENRICHMENT_FILE).exists()
+    # Absent means left out, as for stay and covers: never "enrichment": null.
+    assert "enrichment" not in json.loads((path / MANIFEST_FILE).read_text(encoding="utf-8"))
     assert "enrichment.summary_provenance" not in {r.name for r in manifest.checks.results}
 
 
@@ -404,6 +406,96 @@ def test_missing_staging_checks_only_warn(staged_out, tmp_path, registry):
     _, manifest = build_bundle(out, FIXTURE_DATE, registry=registry, config=golden_config())
     status = {r.name: r.status for r in manifest.checks.results}
     assert status["staging.checks"] == "warn" and manifest.checks.passed
+
+
+# --- rows that break the format ---------------------------------------------------------------------
+
+
+def rewrite_parquet(path: Path, select: str) -> None:
+    """Replace a Parquet file with `select` over it (the placeholder {src} is the file)."""
+    tmp = path.with_suffix(".tmp.parquet")
+    con = duckdb.connect()
+    con.execute(f"COPY ({select.format(src=f"read_parquet('{path.as_posix()}')")}) TO '{tmp.as_posix()}'")
+    con.close()
+    tmp.replace(path)
+
+
+def test_a_row_the_load_job_would_refuse_fails_the_bundle(staged_out, stay_out, tmp_path, registry):
+    """Each of these passed the pipeline's own checks once and was then refused by the API's schema at load:
+    a source record with no fetch time, a place name over 300 characters, a summary over 140 and a hotel
+    with six stars. Now the row is left out and the bundle fails `contract.rows`."""
+    out = matched_copy(staged_out, tmp_path, registry)
+    cfg = golden_config()
+    curate(out, FIXTURE_DATE, config=cfg)
+    write_fixture_enrichment(out, FIXTURE_DATE)
+    with_stay_tables(out, stay_out, registry)
+    _, good = build_bundle(out, FIXTURE_DATE, registry=registry, config=cfg, parquet=False)
+    assert {r.name: r.status for r in good.checks.results}["contract.rows"] == "pass"
+
+    curated = curated_file(out, FIXTURE_DATE)
+    places = read_places(bundle_dir(out, FIXTURE_DATE) / PLACES_FILE)
+    no_time, long_name = places[0].id, places[1].id
+    rewrite_parquet(
+        curated,
+        f"""SELECT * REPLACE (
+              CASE WHEN place_id = '{long_name}' THEN repeat('x', 301) ELSE name END AS name,
+              CASE WHEN place_id = '{no_time}'
+                   THEN list_transform(sources, lambda s: struct_update(s, fetched_at := NULL))
+                   ELSE sources END AS sources)
+            FROM {{src}}""",
+    )
+    enriched_ids = [e.id for e in load_enrichment(out, FIXTURE_DATE, [p.id for p in places]).rows]
+    wordy = next(i for i in enriched_ids if i not in (no_time, long_name))
+    rewrite_parquet(
+        out / "enriched" / FIXTURE_DATE / "enrichment.parquet",
+        f"SELECT * REPLACE (CASE WHEN place_id = '{wordy}' THEN repeat('y', 141) ELSE summary END AS summary) "
+        "FROM {src}",
+    )
+    hotel_table = stay_table(out, FIXTURE_DATE, "hotel")
+    grand = read_jsonl_gz(bundle_dir(out, FIXTURE_DATE) / HOTELS_FILE, BundleHotel)[0].id
+    rewrite_parquet(
+        hotel_table,
+        f"SELECT * REPLACE (CASE WHEN hotel_id = '{grand}' THEN 6 ELSE stars END AS stars) FROM {{src}}",
+    )
+
+    path, manifest = build_bundle(out, FIXTURE_DATE, registry=registry, config=cfg, parquet=False)
+    assert not manifest.checks.passed
+    contract = next(r for r in manifest.checks.results if r.name == "contract.rows")
+    assert contract.status == "fail" and "4 rows" in contract.detail
+    examples = " ".join(contract.data["examples"])
+    assert f"{PLACES_FILE} {no_time}: sources.0.fetched_at" in examples
+    assert f"{PLACES_FILE} {long_name}: name" in examples
+    assert f"{ENRICHMENT_FILE} {wordy}: summary" in examples
+    assert f"{HOTELS_FILE} {grand}: stars" in examples
+    # What was written still parses: the rows that broke the format are not in it.
+    assert {no_time, long_name}.isdisjoint(p.id for p in read_places(path / PLACES_FILE))
+    assert wordy not in {e.id for e in read_jsonl_gz(path / ENRICHMENT_FILE, BundleEnrichment)}
+    assert grand not in {h.id for h in read_jsonl_gz(path / HOTELS_FILE, BundleHotel)}
+    assert verify_bundle(path).checks.passed is False
+
+
+def test_the_models_are_as_strict_as_the_load_job():
+    for over in (
+        {"id": "act-1"},
+        {"id": "cat-ABC"},
+        {"tag": "shopping"},
+        {"name": ""},
+        {"city_code": "tyo"},
+        {"confidence": 1.5},
+        {"sources": [{**place(1).sources[0].model_dump(), "fetched_at": ""}]},
+        {"sources": [{**place(1).sources[0].model_dump(), "fetched_at": "2026-11-18T00:00:00+00:00"}]},
+        {"sources": [{**place(1).sources[0].model_dump(), "licence": ""}]},
+    ):
+        with pytest.raises(ValueError):
+            place(1, **over)
+    for over in (
+        {"id": "golden-1"},
+        {"tags": ["a", "b", "c", "d", "e"]},
+        {"summary": "x" * 141},
+        {"provenance": {"enriched_at": ""}},
+    ):
+        with pytest.raises(ValueError):
+            enriched(1, **over)
 
 
 # --- individual checks ----------------------------------------------------------------------------
