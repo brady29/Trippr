@@ -16,7 +16,7 @@ import {
 } from "@/lib/geo/globe";
 
 /**
- * The welcome page's globe, and the trip's: the navy body, a thin rim of sky and a dashed flight ring underneath (2D);
+ * The welcome page's globe, and the trip's: a dark body under a starfield, a thin rim of sky and a dashed flight ring underneath (2D);
  * the Earth itself, NASA's Blue Marble photo wrapped round the sphere, lit from the upper left, its oceans catching
  * the light and the ground warming to the pass's orange round each stop (WebGL2; without it, pale dots in 2D); and
  * the route, the stops and the plane on top (2D). It keeps no loop of its own: the page calls `draw` from its one
@@ -61,7 +61,7 @@ export type GlobeFrame = {
 /** How many stops can warm the land round them. */
 const MAX_GLOW = 32;
 
-/** Line colours, the same as the route map's on the navy board: flights sky, rail green, roads and boats sand. */
+/** Line colours, the same as the route map's on the black board: flights sky, rail green, roads and boats sand. */
 const MODE_COLOR: Record<string, string> = {
   flight: "#8cb8ff",
   hsr: "#5cc28e",
@@ -71,7 +71,7 @@ const MODE_COLOR: Record<string, string> = {
   boat: "#e9c46a",
 };
 const colorOf = (mode?: string) => MODE_COLOR[mode ?? "flight"] ?? "#8cb8ff";
-/** The pass's colours: navy board, sunrise orange. */
+/** The page's colours: near-black ink, sunrise orange. */
 const INK = "#0a0a0a";
 const ORANGE = "#f7941d";
 const DIST = 3.4;
@@ -178,7 +178,7 @@ type Gl = {
   prog: WebGLProgram;
   buf: WebGLBuffer | null;
   tex: WebGLTexture | null;
-  /** Whether the photo is on the card yet; until it is, the navy body shows. */
+  /** Whether the photo is on the card yet; until it is, the dark body shows. */
   ready: boolean;
   u: Record<string, WebGLUniformLocation | null>;
 };
@@ -353,7 +353,7 @@ export class RouteGlobe {
    * Puts the Earth on the globe: the small photo first, so there's a planet within a moment, then the sharpest one
    * the device should hold: 8K on a computer, 4K on a phone or tablet (an 8K photo takes about 180 MB of graphics
    * memory, and a phone's browser drops the whole context when short of it). Without WebGL2 it builds the pale land
-   * dots instead, in idle slices so the page answers taps while it works. Until either is ready the body is plain navy.
+   * dots instead, in idle slices so the page answers taps while it works. Until either is ready the body is plain dark grey.
    */
   loadLand() {
     this.gl = setupGl(this.glCanvas);
@@ -686,7 +686,7 @@ export class RouteGlobe {
       c.setLineDash([]);
       c.globalAlpha = 1;
     }
-    // The drawn part, in its mode's colour, over a navy casing so it stands off the map.
+    // The drawn part, in its mode's colour, over a dark casing so it stands off the map.
     let head: { x: number; y: number; angle: number; hid: boolean; mode?: string } | null = null;
     legs.forEach((pts, i) => {
       const t = clamp(f.drawn - i);

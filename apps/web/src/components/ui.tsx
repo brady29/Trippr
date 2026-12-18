@@ -25,7 +25,7 @@ type ButtonLook = {
 };
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & ButtonLook;
 
-// Boarding Pass buttons: the primary is the one orange fill with navy lettering; the rest are white card stock
+// Buttons: the primary is the one orange fill with black lettering; the rest are white card stock
 // with a hairline that darkens on hover. Every one steps on hover and presses on click.
 const BUTTON_VARIANTS = {
   primary: "bg-accent text-on-accent hover:bg-accent-hover border border-accent hover:border-accent-hover shadow-[0_1px_0_rgb(31_43_77/0.15)]",

@@ -144,7 +144,7 @@ function SheetBody({ box, message, onClose }: { box: React.RefObject<HTMLDivElem
       <div className="stage-backdrop absolute inset-0 bg-board/50" aria-hidden onClick={onClose} />
       <div className="stage-dialog relative w-full max-w-md space-y-3 rounded-t-2xl border border-line bg-card p-5 shadow-2xl sm:rounded-2xl">
         <div className="flex items-start justify-between gap-3">
-          <h2 id="sign-up-title" className="text-lg font-semibold">
+          <h2 id="sign-up-title" className="title text-lg font-semibold">
             Sign up to keep going
           </h2>
           <Button variant="ghost" size="sm" onClick={onClose}>

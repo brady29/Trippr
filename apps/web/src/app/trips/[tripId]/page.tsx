@@ -257,7 +257,7 @@ function CurrentRoute({ trip, route }: { trip: TripDetail; route: RouteSummary }
       <div className="flex flex-wrap items-start justify-between gap-3 p-4 sm:p-5">
         <div className="min-w-0">
           <div className="text-xs text-ink-faint">Current route</div>
-          <h2 className="mt-1 text-xl font-semibold">
+          <h2 className="title mt-1 text-xl font-semibold">
             <Link href={href} className="hover:underline">
               {route.name}
             </Link>
@@ -740,7 +740,6 @@ function TripHome({ tripId }: { tripId: string }) {
   return (
     <>
       <BoardHeader
-        eyebrow={`Home · ${t.role}`}
         title={t.trip.name}
         backdrop={covers.length ? <CoverStrip covers={covers} /> : undefined}
         meta={

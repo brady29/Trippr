@@ -241,7 +241,7 @@ export function JoinGate() {
           <span className="mr-2.5 inline-block h-[2px] w-[0.9em] rounded-full bg-accent align-[0.32em]" aria-hidden />
           Welcome to Gadaboo
         </div>
-        <h1 className="max-w-xl text-3xl font-bold leading-[1.08] tracking-tight sm:text-[2.6rem]">
+        <h1 className="max-w-xl text-3xl leading-[1.08] sm:text-[2.6rem]">
           {demoOnly ? `This link opens ${what} on Gadaboo.` : `Sign in to see ${what}.`}
         </h1>
         <p className="max-w-lg text-[15px] leading-relaxed text-ink-soft" data-testid="join-gate-pitch">

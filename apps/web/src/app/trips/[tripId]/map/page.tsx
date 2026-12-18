@@ -293,7 +293,6 @@ function MapTab({ tripId }: { tripId: string }) {
     <div className="@container">
       <div className="@[64rem]:flex @[64rem]:h-dvh @[64rem]:flex-col">
         <BoardHeader
-          eyebrow={`${trip.data?.trip.name ?? "Trip"}${route.data ? ` · ${route.data.route.name}` : ""}`}
           title="Map"
           doc={["Map", trip.data?.trip.name]}
           width="max-w-none"

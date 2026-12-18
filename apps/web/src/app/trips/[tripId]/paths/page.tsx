@@ -61,7 +61,7 @@ function Paths({ tripId }: { tripId: string }) {
 
   return (
     <>
-      <BoardHeader eyebrow={`${trip.data?.trip.name ?? "Trip"} · trains and flights on file`} title="Find a path" doc={["Find a path", trip.data?.trip.name]} width="max-w-3xl" />
+      <BoardHeader title="Find a path" doc={["Find a path", trip.data?.trip.name]} width="max-w-3xl" />
       <main className="mx-auto max-w-3xl space-y-5 px-4 py-5 sm:px-6">
         <form
           className="space-y-3 rounded-2xl border border-line bg-card p-4 sm:p-5"

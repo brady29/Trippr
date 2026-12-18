@@ -204,7 +204,7 @@ function Compare({ tripId }: { tripId: string }) {
   const byId = new Map(routes.map((r) => [r.id, r]));
   return (
     <>
-      <BoardHeader eyebrow={`${trip.data?.trip.name ?? "Trip"} · compare`} title="Compare routes" doc={["Compare routes", trip.data?.trip.name]} width="max-w-5xl" />
+      <BoardHeader title="Compare routes" doc={["Compare routes", trip.data?.trip.name]} width="max-w-5xl" />
       <main className="mx-auto max-w-5xl space-y-5 px-4 py-5 sm:px-6">
         {trip.data && routes.length < 2 ? (
           <section className="rounded-2xl border border-dashed border-line bg-card px-5 py-8 text-center" data-testid="compare-one-route">

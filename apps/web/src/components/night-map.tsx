@@ -7,7 +7,7 @@ export type MapStop = { code: string; name: string; lat: number; lon: number; mo
 /** Where the trip starts from, and how the first stop is reached from there. */
 export type MapHome = { code?: string; name: string; lat: number; lon: number; mode?: string };
 
-/** Line colours on the route map, which is always on the navy board. The same as the trip map's at night
+/** Line colours on the route map, which is always on the black board. The same as the trip map's at night
  *  (map/base.ts): rail green, flights sky, roads and boats sand, so one colour means one way of travelling on every map. */
 export const MODE_COLOR: Record<string, string> = {
   flight: "#8cb8ff",
@@ -22,7 +22,7 @@ const START = "#f7941d";
 const colorOf = (mode?: string) => MODE_COLOR[mode ?? "flight"] ?? MODE_COLOR.flight!;
 /** How thick each kind of leg is drawn: flights thin, everything on the ground or the water heavier. */
 const widthOf = (mode?: string) => (mode === "flight" ? 1.75 : 2.5);
-/** Boats share the roads' sand (as on the trip map) and run dotted: gaps in the board's navy cut across the drawn
+/** Boats share the roads' sand (as on the trip map) and run dotted: gaps in the board's black cut across the drawn
  *  line, 3px of sand every 7px. The gaps are a separate path, so the leg itself can still draw in. */
 const BOAT_GAP = { dash: "4 3", offset: 4, color: "var(--color-board)" } as const;
 
@@ -38,7 +38,7 @@ const SLIDE_MS = 900;
 /** Laps of the route before the whole story plays again from home. */
 const LAPS = 2;
 
-/** A train, bus or ferry on the map: a small navy badge ringed in the line's colour, upright whichever way it travels. */
+/** A train, bus or ferry on the map: a small dark badge ringed in the line's colour, upright whichever way it travels. */
 function Badge({ kind }: { kind: VehicleKind }) {
   return (
     <>

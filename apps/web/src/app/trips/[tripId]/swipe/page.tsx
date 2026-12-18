@@ -157,7 +157,7 @@ function PhotoInfo({ a, ups, downs }: { a: LibraryActivity; ups: number; downs: 
         <span className="">{a.cityName}</span>
         {a.category ? <span className="capitalize">{a.category.replace(/_/g, " ")}</span> : null}
       </div>
-      <h2 className="mt-1 text-2xl font-semibold leading-tight text-balance drop-shadow">{a.title}</h2>
+      <h2 className="title mt-1 text-2xl font-semibold leading-tight text-balance drop-shadow">{a.title}</h2>
       <DietFlags idea={{ title: a.title, category: a.category, tags: a.tags, text: e?.summary ?? null }} className="mt-1" />
       {isFixedDate(a.when) ? (
         <p className="mt-1 inline-flex items-center gap-1.5 text-sm text-amber">
@@ -201,7 +201,7 @@ function Postcard({ a, stamp, ups, downs }: { a: LibraryActivity; stamp?: string
           {a.category ? <span className="block capitalize">{a.category.replace(/_/g, " ")}</span> : null}
         </span>
       </div>
-      <h2 className="text-2xl font-semibold leading-tight text-balance">{a.title}</h2>
+      <h2 className="title text-2xl font-semibold leading-tight text-balance">{a.title}</h2>
       <DietFlags idea={{ title: a.title, category: a.category, tags: a.tags, text: e?.summary ?? null }} />
       {isFixedDate(a.when) ? (
         <p className="inline-flex items-center gap-1.5 text-sm text-mark-glow">

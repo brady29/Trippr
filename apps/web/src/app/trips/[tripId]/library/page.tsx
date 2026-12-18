@@ -208,7 +208,6 @@ function Library({ tripId }: { tripId: string }) {
   return (
     <>
       <BoardHeader
-        eyebrow={`${trip.data?.trip.name ?? "Trip"} · activity library`}
         title="Activities"
         doc={["Activities", trip.data?.trip.name]}
         meta={

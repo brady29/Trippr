@@ -866,7 +866,7 @@ export default function AssistantPanel({ tripId, onClose, initialDraft }: { trip
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <div className="text-xs text-amber-soft/70">Ask, plan, change</div>
-              <h2 className="mt-1 text-xl font-semibold text-amber">Gadaboo agent</h2>
+              <h2 className="title mt-1 text-xl font-semibold text-amber">Gadaboo agent</h2>
             </div>
             <div className="flex shrink-0 items-center gap-1">
               {canAsk && turns.length ? (

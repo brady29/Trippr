@@ -222,7 +222,7 @@ function selectedRoute(routes: RouteSummary[] | undefined, routeId?: string) {
 }
 
 const ROW = "flex items-center rounded-lg text-sm transition-colors";
-// The page you are on: a raised navy tile with an orange tab at its edge, the words in white.
+// The page you are on: a raised grey tile with an orange edge, the words in white.
 const ROW_ON = "bg-board-3 font-medium text-amber shadow-[inset_3px_0_0_var(--color-accent)]";
 const ROW_OFF = "text-amber-soft hover:bg-board-2 hover:text-amber";
 

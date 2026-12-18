@@ -210,7 +210,6 @@ export default async function DataPage() {
   return (
     <>
       <BoardHeader
-        eyebrow="Open data behind the activity catalogue"
         title="Data"
         doc="Data sources"
         meta={

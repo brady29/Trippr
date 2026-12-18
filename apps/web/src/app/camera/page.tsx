@@ -193,7 +193,7 @@ function Camera() {
 
   return (
     <>
-      <BoardHeader eyebrow={trip.data ? `${trip.data.trip.name} · camera` : "Camera"} title="Camera" doc={["Camera", trip.data?.trip.name]} width="max-w-3xl" />
+      <BoardHeader title="Camera" doc={["Camera", trip.data?.trip.name]} width="max-w-3xl" />
       <main className="mx-auto max-w-3xl space-y-4 px-4 py-5 sm:px-6" data-testid="camera">
         <div className="flex flex-wrap items-end gap-3">
           <div className="grid grid-cols-2 gap-1 rounded-xl bg-paper-2 p-1" role="group" aria-label="What to do with the photo">

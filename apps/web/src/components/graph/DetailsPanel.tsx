@@ -75,7 +75,7 @@ export function DetailsPanel({
         <NodeGlyph node={node} size={22} />
         <div className="min-w-0 flex-1">
           <div className="text-xs font-medium text-ink-faint">{NODE_LABEL[node.type]}</div>
-          <h2 className="text-lg font-semibold leading-snug">{node.label}</h2>
+          <h2 className="title text-lg font-semibold leading-snug">{node.label}</h2>
         </div>
         <button type="button" onClick={onClose} className="grid h-11 w-11 place-items-center rounded-lg text-ink-soft hover:bg-paper-2" aria-label="Close details">
           <XIcon />

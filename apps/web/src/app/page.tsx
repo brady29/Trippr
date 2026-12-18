@@ -237,7 +237,7 @@ function Trips() {
   }, []);
   return (
     <>
-      <BoardHeader eyebrow="Departures" title="My trips" width="max-w-3xl" meta={<span className="text-amber-soft/80">Signed in as {me?.name}</span>} />
+      <BoardHeader title="My trips" width="max-w-3xl" meta={<span className="text-amber-soft/80">Signed in as {me?.name}</span>} />
       <main className="mx-auto max-w-3xl space-y-5 px-4 py-6 sm:px-6">
         {trips.isPending ? <Spinner /> : null}
         {trips.error ? <ErrorNote error={trips.error} /> : null}

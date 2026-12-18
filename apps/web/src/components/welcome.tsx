@@ -363,7 +363,7 @@ function useGlobeStage() {
 }
 
 /**
- * The welcome page for someone signed out, set like a passport opened on a seat-back map: a navy globe pinned behind
+ * The welcome page for someone signed out, set like a passport opened on a seat-back map: a globe in a starfield pinned behind
  * the page. It turns by itself behind the pitch and the sign-in pass; scrolling dives onto Tokyo and flies a sample
  * trip west round the world to Mexico City, the camera riding the plane, while four cards say what Gadaboo does and
  * each card is stamped with the passport stamps of the countries its flights land in. At the end the camera pulls back
@@ -481,7 +481,7 @@ export function Welcome({ children }: { children: ReactNode }) {
                       <h3 className="title mt-2 max-w-[14ch] text-[2.1rem] leading-[1.02] sm:text-[2.75rem]">{f.title}</h3>
                       <p className="mt-3 max-w-[30rem] text-[17px] leading-relaxed text-[#474747] sm:text-lg">{f.body}</p>
                     </div>
-                    {/* The tear line of the pass, punched out at both ends in the stage's navy. */}
+                    {/* The tear line of the pass, punched out at both ends in the stage's black. */}
                     <div className="relative border-t-2 border-dashed border-[#e2e2e2]">
                       <span className="absolute -left-3 -top-3 h-6 w-6 rounded-full bg-black" />
                       <span className="absolute -right-3 -top-3 h-6 w-6 rounded-full bg-black" />
@@ -517,7 +517,7 @@ export function Welcome({ children }: { children: ReactNode }) {
 
           <div className={`${left} flex flex-col justify-end pb-[16svh] lg:pb-[26svh]`} style={{ height: `${SVH.final}svh` }}>
             <div className="max-w-lg">
-              <h2 className="text-3xl leading-[1.05] text-white sm:text-5xl">Every decision the group makes, in one plan.</h2>
+              <h2 className="title text-3xl leading-[1.05] text-white sm:text-5xl">Every decision the group makes, in one plan.</h2>
               <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#d4d4d4] [text-shadow:0_1px_12px_rgb(0_0_0)]">
                 Routes, ideas, bookings and the budget stay together, and everyone on the trip sees the same plan.
               </p>

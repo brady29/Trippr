@@ -8,7 +8,7 @@ const TONES: Record<string, string> = {
   "#d94f4f": "#c4553b", // red → brick
   "#e0a030": "#d9a441", // amber → sand gold
   "#8e5cc7": "#3f8a86", // violet → sea teal
-  "#5c7cc7": "#3d5a99", // blue → pass navy-blue
+  "#5c7cc7": "#3d5a99", // blue → deeper blue
   "#3fa7a0": "#2f8c8a", // teal → deep teal
   "#4f86d9": "#4a7fc1", // azure → sky
   "#3f9b5a": "#4e8a4a", // green → field green

@@ -403,7 +403,7 @@ export default function TripGlobe({ view, onClose, onShowStop }: { view: RouteVi
           <p className="text-xs text-[#a3a3a3]">
             {view.trip.name} · 3D
           </p>
-          <h2 className="mt-1 truncate text-2xl font-bold tracking-tight text-white sm:text-3xl">{view.route.name}</h2>
+          <h2 className="title mt-1 truncate text-2xl font-bold tracking-tight text-white sm:text-3xl">{view.route.name}</h2>
           <p className="mt-1 text-xs">
             {view.stops.length} stops · {nights} nights · {km(totalKm)}
           </p>

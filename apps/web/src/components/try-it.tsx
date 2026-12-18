@@ -463,7 +463,7 @@ export function TryIt() {
   return (
     <section id="try-it" aria-labelledby={`${base}-title`} className="mx-auto w-full max-w-6xl scroll-mt-6 px-4 pt-16 sm:px-6 sm:pt-24">
       <div className="max-w-2xl">
-        <h2 id={`${base}-title`} className="text-3xl leading-[1.05] text-ink sm:text-[2.75rem]">
+        <h2 id={`${base}-title`} className="title text-3xl leading-[1.05] text-ink sm:text-[2.75rem]">
           Plan a weekend in Lisbon with a sample group.
         </h2>
         <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ink-soft">

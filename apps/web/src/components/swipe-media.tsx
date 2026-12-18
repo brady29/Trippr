@@ -7,6 +7,9 @@ import { creditLine } from "@/lib/media";
 import { SoundOffIcon, SoundOnIcon } from "./icons";
 import { SwapIcon } from "./motion";
 
+/** How each clip host writes its own name. */
+const PROVIDER_NAME: Record<"youtube" | "tiktok" | "instagram", string> = { youtube: "YouTube", tiktok: "TikTok", instagram: "Instagram" };
+
 /** How long a loaded player gets to start by itself before the card lets a tap through to it. */
 const STUCK_AFTER_MS = 3000;
 /** When to ask the player again to play, after it loads. */
@@ -192,7 +195,7 @@ function MediaSlide({ item, active, tap, onBroken }: { item: MediaItem; active: 
         <Photo src={item.poster} />
       ) : (
         <div className="grid h-full w-full place-items-center bg-board text-amber-soft/70">
-          <span className="text-xs">{item.provider}</span>
+          <span className="text-xs">{PROVIDER_NAME[item.provider]}</span>
         </div>
       )}
       {active && playing ? (

@@ -32,7 +32,6 @@ function Guides({ tripId }: { tripId: string }) {
   return (
     <>
       <BoardHeader
-        eyebrow={`${trip.data?.trip.name ?? "Trip"} · guides`}
         title={city ? `Guides to ${cityName}` : "Guides"}
         doc={["Guides", trip.data?.trip.name]}
         width="max-w-3xl"

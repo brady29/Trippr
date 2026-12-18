@@ -194,7 +194,7 @@ const WORDS: [string, string][] = [
 export default function GuidePage() {
   return (
     <>
-      <BoardHeader eyebrow="Help" title="Quick guide" width="max-w-3xl" />
+      <BoardHeader title="Quick guide" width="max-w-3xl" />
       <main className="mx-auto max-w-3xl space-y-6 px-4 py-6 sm:px-6">
         <section className="rounded-2xl border border-line bg-card p-4 sm:p-5">
           <p className="text-[15px] leading-relaxed">

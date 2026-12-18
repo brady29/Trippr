@@ -621,7 +621,7 @@ function Inbox({ tripId }: { tripId: string }) {
   if (trip.data && !canEdit) {
     return (
       <>
-        <BoardHeader eyebrow={`${trip.data.trip.name} · inbox`} title="Inbox" doc={["Inbox", trip.data.trip.name]} width="max-w-5xl" />
+        <BoardHeader title="Inbox" doc={["Inbox", trip.data.trip.name]} width="max-w-5xl" />
         <main className="mx-auto max-w-5xl px-4 py-5 sm:px-6">
           <div className="rounded-2xl border border-dashed border-line bg-card px-5 py-8 text-center">
             <p className="font-semibold">The inbox is for editors</p>
@@ -690,7 +690,6 @@ function Inbox({ tripId }: { tripId: string }) {
   return (
     <>
       <BoardHeader
-        eyebrow={`${trip.data?.trip.name ?? "Trip"} · inbox`}
         title="Inbox"
         doc={["Inbox", trip.data?.trip.name]}
         width="max-w-5xl"

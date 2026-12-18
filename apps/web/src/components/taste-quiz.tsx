@@ -180,7 +180,7 @@ function TasteQuiz({ onClose, intro, firstRef }: { onClose: (saved: boolean) => 
   if (step === "done" && result) {
     return (
       <div className="space-y-4">
-        <h2 id="taste-title" className="text-lg font-semibold">
+        <h2 id="taste-title" className="title text-lg font-semibold">
           This is you
         </h2>
         <p className="text-sm text-ink-soft">Your group sees this line and your interests. Change the line if it isn&apos;t you.</p>
@@ -213,7 +213,7 @@ function TasteQuiz({ onClose, intro, firstRef }: { onClose: (saved: boolean) => 
           <div className="text-xs text-ink-faint">
             Your taste · {index + 1} of {STEPS.length}
           </div>
-          <h2 id="taste-title" className="mt-1 text-lg font-semibold">
+          <h2 id="taste-title" className="title mt-1 text-lg font-semibold">
             {TITLES[current]}
           </h2>
           {intro && index === 0 ? <p className="mt-1 text-sm text-ink-soft">{intro}</p> : null}

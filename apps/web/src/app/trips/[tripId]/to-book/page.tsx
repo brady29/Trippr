@@ -29,7 +29,6 @@ function ToBook({ tripId }: { tripId: string }) {
   return (
     <>
       <BoardHeader
-        eyebrow={`${b?.trip.name ?? "Trip"} · bookings`}
         title="To book"
         doc={["To book", b?.trip.name]}
         width="max-w-5xl"

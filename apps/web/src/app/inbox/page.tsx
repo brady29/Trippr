@@ -91,7 +91,7 @@ function MyInbox() {
 
   return (
     <>
-      <BoardHeader eyebrow="Your email" title="Inbox" doc="Your inbox" width="max-w-3xl" />
+      <BoardHeader title="Inbox" doc="Your inbox" width="max-w-3xl" />
       <main className="mx-auto flex max-w-3xl flex-col gap-5 px-4 py-5 sm:px-6">
         <section className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-4">
           <div className="text-xs font-semibold text-ink-faint">Your address</div>

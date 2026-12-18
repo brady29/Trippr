@@ -111,8 +111,6 @@ export function BoardHeader({
   backdrop,
   width = "max-w-6xl",
 }: {
-  /** Kept so callers still compile; no longer shown (the small label over the title is gone). */
-  eyebrow?: string;
   title: string;
   /** The browser tab's words, when the board's title alone doesn't say which page and trip this is. */
   doc?: string | (string | null | undefined)[];
@@ -124,7 +122,7 @@ export function BoardHeader({
   actions?: ReactNode;
   /** A full-width strip under the header, e.g. the route timeline. */
   below?: ReactNode;
-  /** Laid behind the title and stats, e.g. the trip's city photos; a navy wash keeps the lettering readable. */
+  /** Laid behind the title and stats, e.g. the trip's city photos; a dark wash keeps the lettering readable. */
   backdrop?: ReactNode;
 }) {
   usePageTitle(...(Array.isArray(doc) ? doc : [doc ?? title]));

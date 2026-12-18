@@ -60,7 +60,7 @@ export default function InvitePage() {
   const preview = useQuery({ queryKey: ["invite", token], queryFn: () => api<InvitePreview>(`/invites/${token}`) });
   return (
     <>
-      <BoardHeader eyebrow="You're invited" title={preview.data?.trip.name ?? "Invite"} doc={["Invite", preview.data?.trip.name]} width="max-w-xl" />
+      <BoardHeader title={preview.data?.trip.name ?? "Invite"} doc={["Invite", preview.data?.trip.name]} width="max-w-xl" />
       <main className="mx-auto max-w-xl space-y-4 px-4 py-6 sm:px-6">
         {preview.isPending ? <Spinner /> : null}
         {preview.error instanceof ApiError && preview.error.status === 404 ? (

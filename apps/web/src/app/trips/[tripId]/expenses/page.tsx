@@ -232,7 +232,6 @@ function Expenses({ tripId }: { tripId: string }) {
   return (
     <>
       <BoardHeader
-        eyebrow={`${trip.data?.trip.name ?? "Trip"} · money`}
         title="Expenses"
         doc={["Expenses", trip.data?.trip.name]}
         width="max-w-5xl"
