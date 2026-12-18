@@ -8,6 +8,7 @@ from pathlib import Path
 import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
+from .quality import licence_parts
 from .settings import REGISTRY_PATH
 
 
@@ -37,7 +38,7 @@ class SourceEntry(BaseModel):
 
     def licence_ids(self) -> set[str]:
         """SPDX ids named in the licence expression, e.g. {"CDLA-Permissive-2.0", "Apache-2.0"}."""
-        return {part.strip() for part in self.licence.split(" AND ") if part.strip()}
+        return licence_parts(self.licence)
 
 
 class Registry(BaseModel):

@@ -79,7 +79,7 @@ took about 37 minutes on a home connection for 6.8 million rows (560 MB of raw P
 | `config/city_radius.csv` | Per-city radius overrides (small towns and islands at 10 km, Macau at 10 km) |
 | `config/curation.yaml`, `config/category_weight.csv` | Curation settings: graph budget, per-city floor and cap, score weights, category weights and shares, colour-tag mix |
 | `config/countries.csv` | Country bounding boxes (for the coordinate check) and local languages (for `name_local`) |
-| `src/gadaboo_data/` | `extract/` (one module per source), `stage.py`, `match.py`, `similarity.py`, `eval_er.py`, `checks.py`, `report.py`, `storage.py`, `cli.py` |
+| `src/gadaboo_data/` | `extract/` (one module per source), `stage.py`, `match.py`, `similarity.py`, `eval_er.py`, `checks.py`, `quality.py` (what each shared rule means, and the check runner), `report.py`, `storage.py`, `cli.py` |
 | `eval/` | The hand-labelled pairs for entity resolution and how they were labelled (`eval/README.md`) |
 | `tests/` | pytest; `tests/fixtures/` holds the two-city fixtures and the golden output |
 
@@ -117,6 +117,17 @@ top-level one (`shopping`, `food_and_drink`, ...). Overture has no viewpoint cat
 stays empty until OpenStreetMap arrives in PR 2.
 
 ## Checks
+
+`quality.py` owns what the rules shared by the stages mean, and the one runner that the staging checks,
+the stay checks and the bundle all call (a check that crashes is a failed check; any `fail` fails the run).
+
+| Rule | Meaning | Where the stages differ on purpose |
+|---|---|---|
+| The same name | Equal after Unicode NFKC, case folding and collapsing whitespace (`duplicate_name_key`, also a DuckDB function). "Straße" and "STRASSE" are the same name | Nowhere: curation's merge, `match.duplicate_golden`, `stay.hotel.duplicates` and the bundle's `duplicates.name_50m` use the one key |
+| Nearby | Within 50 m (haversine), same city. No degree prefilter, so it holds at every latitude | `match.duplicate_golden` tolerates 0.5% and warns on any; hotels and the bundle fail on one pair |
+| A registered licence | Every id in the expression (split on `" AND "`) is listed for that record's own source in `sources.yaml` | Golden records merge sources, so their licence list is checked against every registered id |
+| Inside the country | Inside the country's bounding box plus 0.05° | Staged places and hotels tolerate 0.1% (staged places warn on any), Inside Airbnb listings 0.5%; the bundle allows none |
+| Count against the last run | Within ±40% of the newest earlier run that passed | A stage fails (counts under 100 in both runs only warn); the bundle's total only warns |
 
 | Check | Fails when |
 |---|---|
@@ -397,7 +408,8 @@ The kind `other` counts lodging with no more specific category.
 box, licences listed in `sources.yaml`, no same-name hotels within 50 m, price coverage and sanity per city,
 exchange rate present and not after the snapshot, snapshot age, neighbourhood names, calendar coverage,
 reviews summary against `reviews_ltm`, raw file checksums, scores within 0..100, shares within 0..1, the
-privacy minimum, every score explained, and counts within 40% of the previous stay run.
+privacy minimum, every score explained, and counts within 40% of the previous stay run. A city whose
+Inside Airbnb snapshot has no listings fails `stay.airbnb.non_empty` (reported only when it fails).
 
 **Tests.** Offline: `tests/test_stay_*.py` use fixtures in `tests/fixtures/stay/` (built by
 `tests/fixtures/make_stay_fixtures.py`: real Overture lodging rows plus synthetic Foursquare, OSM and Inside
