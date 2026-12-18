@@ -38,7 +38,7 @@ export function travelRoutes(app: FastifyInstance, ctx: AppContext) {
     const from = facts(q.from);
     const to = facts(q.to);
     const evidence = await loadLegEvidence(repos.travel, [{ from: q.from, to: q.to }], { date: q.date ?? null });
-    const quote = quoteLeg(from, to, { travellers: q.travellers, cabin: q.cabin, priority: q.priority, evidence: evidence(q.from, q.to) });
+    const quote = quoteLeg(from, to, { travellers: q.travellers, cabin: q.cabin, priority: q.priority, evidence: evidence(q.from, q.to), ownCar: q.ownCar });
     return {
       from: { code: from.code, name: from.name },
       to: { code: to.code, name: to.name },

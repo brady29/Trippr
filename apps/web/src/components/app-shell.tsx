@@ -12,6 +12,7 @@ import { navActive } from "@/lib/hubs";
 import { useAuth } from "@/lib/auth";
 import { useChatUnread } from "@/lib/chat";
 import { unreadLabel } from "@gadaboo/contracts";
+import { movesBetweenPlaces, tripShape } from "@gadaboo/rules";
 import { useTripLive } from "@/lib/live";
 import { useTrip, useTrips } from "@/lib/queries";
 import { routeHref, tripContext, tripTile } from "@/lib/routes";
@@ -354,15 +355,21 @@ function TripLinks({ tripId, routeId, path, open }: { tripId: string; routeId?: 
   const route = selectedRoute(trip.data?.routes, routeId);
   const at = (seg: string) => navActive(path, base, seg);
   const page = (seg: string, label: string): NavEntry => ({ href: `${base}/${seg}`, label, active: at(seg) });
+  // A stay or a day trip is about the days, not moving between cities: the plan day by day comes first, and the
+  // tools for comparing routes and finding paths between cities are left out.
+  const tour = movesBetweenPlaces(tripShape(trip.data?.trip));
   const overview: NavSection = {
     id: "overview",
     label: "Overview",
     icon: HomeIcon,
-    items: [
-      { href: base, label: "Home", active: path === base },
-      { href: route ? routeHref(tripId, route.id) : base, label: "Route", active: at("routes") },
-      page("map", "Map"),
-    ],
+    items: tour
+      ? [{ href: base, label: "Home", active: path === base }, { href: route ? routeHref(tripId, route.id) : base, label: "Route", active: at("routes") }, page("map", "Map")]
+      : [
+          { href: base, label: "Home", active: path === base },
+          page("itinerary", "Day by day"),
+          { href: route ? routeHref(tripId, route.id) : base, label: "The plan", active: at("routes") },
+          page("map", "Map"),
+        ],
   };
   const bookings: NavSection = {
     id: "bookings",
@@ -374,7 +381,9 @@ function TripLinks({ tripId, routeId, path, open }: { tripId: string; routeId?: 
     id: "explore",
     label: "Explore",
     icon: CompassIcon,
-    items: [page("library", "Activities"), page("inbox", "Inbox"), page("compare", "Compare routes"), page("paths", "Find a path"), page("graph", "Graph")],
+    items: tour
+      ? [page("library", "Activities"), page("inbox", "Inbox"), page("compare", "Compare routes"), page("paths", "Find a path"), page("graph", "Graph")]
+      : [page("library", "Activities"), page("inbox", "Inbox")],
   };
   const sections = [overview, bookings, explore];
   // The camera (feature 8) sits in the menu while the trip is on: from its start to the current route's return.

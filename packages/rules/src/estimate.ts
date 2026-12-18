@@ -2,6 +2,7 @@ import { CITY_STAY_FACTORS } from "./city-stay-levels";
 import { PRICE_LEVELS, PRICE_LEVELS_YEAR } from "./price-levels";
 import { quoteLeg, ticketTotal, type LegPlace, type LegTicket } from "./leg";
 import { effectiveStopCosts, type StopCostSources } from "./stays";
+import type { TripShape } from "./shape";
 import type { ArriveMode } from "./types";
 
 /**
@@ -157,6 +158,11 @@ export interface EstimateOptions {
   homeCostCad?: number | null;
   /** The Legs home after the last stop. */
   homeLegs?: readonly LegTicket[];
+  /**
+   * What kind of trip. On a stay or a day trip the group goes home the way it came and drives its own car; on a tour
+   * (the default) the way home is a flight unless tickets say otherwise.
+   */
+  shape?: TripShape | null;
 }
 
 export type EstimateAmounts = Record<EstimateCategory, number> & { total: number };
@@ -235,8 +241,15 @@ export function estimateTrip(stops: readonly EstimateStop[], options: EstimateOp
   const leg = { travellers, cabin: style.flight };
   const place = (s: EstimateStop): LegPlace => ({ lat: s.lat, lon: s.lon, countryIso: s.countryIso, code: s.cityCode });
 
+  const shape = options.shape ?? "tour";
+  const local = shape !== "tour";
+  const ownCar = { ...leg, ownCar: local };
+  // A trip with no nights at all is still a day out: its stops share one day of food, getting around and things to do.
+  const dayOut = stops.length > 0 && stops.every((s) => s.nights <= 0);
+
   stops.forEach((stop, i) => {
     const nights = Math.max(0, stop.nights);
+    const days = dayOut ? 1 / stops.length : nights;
     const daily = dailyEstimateCad(stop.countryIso, style, stop.cityCode);
     if (priceLevel(stop.countryIso).assumed) assumed.add(stop.countryIso.toUpperCase());
 
@@ -246,10 +259,10 @@ export function estimateTrip(stops: readonly EstimateStop[], options: EstimateOp
 
     // What is planned is the least the group will spend on activities there.
     const planned = (stop.planned ?? []).reduce((n, a) => n + (a.costCad ?? 0), 0);
-    const activities = Math.max(planned, daily.activities * nights);
+    const activities = Math.max(planned, daily.activities * days);
 
     const from = i === 0 ? (options.home ?? null) : place(stops[i - 1]!);
-    const arrival = journey(from, place(stop), stop.arriveMode, { legs: stop.legs, enteredCad: stop.arriveCostCad }, leg);
+    const arrival = journey(from, place(stop), stop.arriveMode, { legs: stop.legs, enteredCad: stop.arriveCostCad }, i === 0 ? ownCar : leg);
     if (!arrival) notIncluded.push("from_home");
     const travel = arrival?.cad ?? 0;
     const travelKnown = arrival?.known ?? false;
@@ -257,9 +270,9 @@ export function estimateTrip(stops: readonly EstimateStop[], options: EstimateOp
     const r: EstimateStopResult = {
       id: stop.id,
       stay: cents(stay),
-      food: cents(daily.food * nights),
+      food: cents(daily.food * days),
       activities: cents(activities),
-      local: cents(daily.local * nights),
+      local: cents(daily.local * days),
       travel: cents(travel),
       stayKnown,
       travelKnown,
@@ -275,11 +288,16 @@ export function estimateTrip(stops: readonly EstimateStop[], options: EstimateOp
     known.activities += Math.min(planned, r.activities);
   });
 
-  // The way home is a flight unless tickets say otherwise.
+  // The way home: what the tickets say; else, on a stay or a day trip, the way the group came; else a flight.
   const last = stops[stops.length - 1];
   const homeLegs = options.homeLegs ?? [];
-  const homeMode: ArriveMode = homeLegs.length && !homeLegs.some((l) => l.mode === "flight") ? (ARRIVE_FOR_LEG[homeLegs[0]!.mode ?? ""] ?? "flight") : "flight";
-  const home = last ? journey(place(last), options.home ?? null, homeMode, { legs: homeLegs, enteredCad: options.homeCostCad }, leg) : null;
+  const fallbackHome: ArriveMode = local ? (stops[0]?.arriveMode ?? "flight") : "flight";
+  const homeMode: ArriveMode = homeLegs.length
+    ? homeLegs.some((l) => l.mode === "flight")
+      ? "flight"
+      : (ARRIVE_FOR_LEG[homeLegs[0]!.mode ?? ""] ?? fallbackHome)
+    : fallbackHome;
+  const home = last ? journey(place(last), options.home ?? null, homeMode, { legs: homeLegs, enteredCad: options.homeCostCad }, ownCar) : null;
   if (last && !home) notIncluded.push("to_home");
   const homeTravel = home?.cad ?? 0;
   const homeTravelKnown = home?.known ?? false;
@@ -338,6 +356,8 @@ export interface EstimateView {
     /** Where the group flies from, when trip setup found the city. */
     homeLat?: number | null;
     homeLon?: number | null;
+    /** A tour, a stay or a day trip. */
+    shape?: TripShape | null;
   };
   stops: readonly EstimateViewStop[];
   homeLegs?: readonly (LegTicket & { to?: ViewPlace | null })[];
@@ -385,6 +405,7 @@ export function estimateRoute(view: EstimateView, style?: Partial<BudgetStyle> |
       style: style ?? tripStyle(view.trip),
       home: home ?? homePoint(view),
       homeLegs: view.homeLegs,
+      shape: view.trip.shape ?? null,
     },
   );
 }

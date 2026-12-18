@@ -340,6 +340,11 @@ export const travelOptionsQuery = z.object({
   cabin: z.coerce.number().int().min(1).max(4).default(1),
   /** The day of travel: with it, a recent Live fare for a departure near that day is used. */
   date: isoDate.optional(),
+  /** The group drives its own car (a stay or a day trip from home): the car costs fuel and tolls, not a rental. */
+  ownCar: z
+    .enum(["true", "false"])
+    .optional()
+    .transform((v) => v === "true"),
 });
 export type TravelOptionsQuery = z.input<typeof travelOptionsQuery>;
 

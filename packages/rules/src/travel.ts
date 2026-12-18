@@ -69,12 +69,30 @@ const ISLAND_BY_CITY: Record<string, string> = {
   // Thai islands.
   USM: "samui", HKT: "phuket",
   PQC: "phuquoc",
+  // North America: islands with no road to the mainland.
+  HNL: "oahu", OGG: "maui", KOA: "hawaii", LIH: "kauai", YYJ: "vancouverisland", YCD: "vancouverisland", YYT: "newfoundland",
+  // Europe: islands with no road to the mainland.
+  PMI: "mallorca", IBZ: "ibiza", MAH: "menorca", LPA: "grancanaria", TFS: "tenerife", TFN: "tenerife", ACE: "lanzarote", FUE: "fuerteventura",
+  PMO: "sicily", CTA: "sicily", CAG: "sardinia", OLB: "sardinia", AJA: "corsica", BIA: "corsica", MLA: "malta",
+  JTR: "santorini", JMK: "mykonos", HER: "crete", CHQ: "crete", RHO: "rhodes", CFU: "corfu", FNC: "madeira", PDL: "azores",
 };
 const LANDMASS_BY_COUNTRY: Record<string, string> = {
   JP: "japan", KR: "korea", TW: "taiwan", LK: "srilanka", MV: "maldives", PH: "luzon", ID: "java",
   CN: "asia", HK: "asia", MO: "asia", MN: "asia", VN: "asia", LA: "asia", KH: "asia", TH: "asia", MY: "asia", SG: "asia", NP: "asia",
   BN: "borneo",
+  // North America by road (Hawaii and the islands above are listed by city).
+  CA: "northamerica", US: "northamerica", MX: "northamerica",
+  // Mainland Europe by road (Britain, Ireland and Iceland are their own).
+  ...Object.fromEntries(
+    ["FR", "ES", "PT", "IT", "DE", "NL", "BE", "LU", "CH", "AT", "LI", "MC", "AD", "SM", "CZ", "SK", "PL", "HU", "SI", "HR", "BA", "RS", "ME", "AL", "MK", "GR", "BG", "RO", "DK", "SE", "NO", "FI"].map((iso) => [iso, "europe"]),
+  ),
+  // Islands and island nations with no road off them.
+  GB: "britain", IE: "ireland", IS: "iceland", CY: "cyprus", PR: "puertorico", JM: "jamaica", CU: "cuba", BS: "bahamas", BB: "barbados",
 };
+/**
+ * The land a place is on: two places on the same land can be reached by road. Countries not listed are islands of
+ * their own (each city by itself), which never offers a road that isn't there.
+ */
 export function landmassOf(p: Pick<PlaceFacts, "code" | "countryIso">): string {
   return ISLAND_BY_CITY[p.code] ?? LANDMASS_BY_COUNTRY[p.countryIso] ?? `${p.countryIso}-${p.code}`;
 }

@@ -60,6 +60,8 @@ export function tripRoutes(app: FastifyInstance, ctx: AppContext) {
     const travellers = body.travellers ?? 1;
     const { id, routeId } = await repos.trips.create(user.id, {
       ...body,
+      // A day trip is home the same day unless the group said otherwise.
+      latestReturn: body.latestReturn ?? (body.shape === "day" ? body.startDate : undefined),
       homeCity: body.homeCity ?? homeCity?.name,
       home: homeCity ? { code: homeCity.code, lat: homeCity.lat, lon: homeCity.lon } : null,
       budgetPerPerson: setup ? budgetPerPerson(setup.budget, travellers) : null,

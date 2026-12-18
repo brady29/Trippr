@@ -53,3 +53,22 @@ describe("distances and geography", () => {
     expect(formatDuration(45)).toBe("45 min");
   });
 });
+
+describe("road travel outside Asia", () => {
+  const YTO = place("YTO", "CA", 43.65, -79.38);
+  const IAG = place("IAG", "US", 43.09, -79.06);
+  const HNL = place("HNL", "US", 21.31, -157.86);
+  const PAR = place("PAR", "FR", 48.86, 2.35);
+  const BRU = place("BRU", "BE", 50.85, 4.35);
+  const LON = place("LON", "GB", 51.51, -0.13);
+
+  it("drives within North America and mainland Europe", () => {
+    expect(possibleModes(YTO, IAG, distanceKm(YTO, IAG))).toContain("car");
+    expect(possibleModes(PAR, BRU, distanceKm(PAR, BRU))).toContain("car");
+  });
+
+  it("never drives to an island", () => {
+    expect(landmassOf(HNL)).not.toBe(landmassOf(IAG));
+    expect(possibleModes(PAR, LON, distanceKm(PAR, LON))).not.toContain("car");
+  });
+});

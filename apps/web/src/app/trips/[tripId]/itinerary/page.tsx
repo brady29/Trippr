@@ -2,7 +2,7 @@
 
 import { DndContext, PointerSensor, TouchSensor, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
 import { hasRole, type ActivityRef } from "@gadaboo/contracts";
-import { buildItinerary, dayDate, dayPlaceName, type DayKind, type Itinerary as TripItinerary, type ItineraryDay, type ItineraryItem, type ItineraryLeg, type ItineraryStop } from "@gadaboo/rules";
+import { buildItinerary, dayDate, dayPlaceName, tripShape, type DayKind, type Itinerary as TripItinerary, type ItineraryDay, type ItineraryItem, type ItineraryLeg, type ItineraryStop } from "@gadaboo/rules";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { createContext, Suspense, useContext, useMemo, useState } from "react";
@@ -324,10 +324,15 @@ function Itinerary({ tripId }: { tripId: string }) {
   const missingTicket = (d: ItineraryDay): { text: string; href: string } | null => {
     if (!route.data || d.kind !== "travel" || d.legs.length) return null;
     const href = routeHref(tripId, routeId);
+    // On a stay or a day trip driven from home, there is no ticket there or back to chase.
+    const first = route.data.stops[0];
+    const driven = tripShape(route.data.trip) !== "tour" && first?.arriveMode === "road";
     if (d.stopId) {
       const stop = d.stopDay === 1 ? route.data.stops.find((s) => s.id === d.stopId) : undefined;
+      if (driven && stop?.id === first?.id) return null;
       return stop && !stop.legs.length ? { text: `No ticket to ${stop.city.name} yet.`, href: `${href}#stop-${stop.id}` } : null;
     }
+    if (driven) return null;
     return d.date === route.data.checks.returnDate && !(route.data.homeLegs ?? []).length ? { text: "No ticket home yet.", href: `${href}#home-card` } : null;
   };
   return (

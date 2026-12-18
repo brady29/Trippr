@@ -153,6 +153,23 @@ export function orderByNearest<T extends LatLon>(cities: readonly T[], from?: La
   return out;
 }
 
+/** The most places a day trip visits. */
+export const DAY_TRIP_MAX_PLACES = 3;
+
+/** A day trip: the must-do places that day first, then the planner's, each a 0-night stop. */
+function fitDay(day: string, mustDos: readonly MustDo[], free: readonly WishCity[]): Fit {
+  const today = mustDos.filter((m) => m.from <= day && m.to >= day);
+  const missed = mustDos.filter((m) => !today.includes(m));
+  const codes = [...new Set([...today.map((m) => m.cityCode), ...free.map((c) => c.cityCode)])];
+  const kept = codes.slice(0, DAY_TRIP_MAX_PLACES);
+  return {
+    stops: kept.map((cityCode) => ({ cityCode, nights: 0, mustDos: today.filter((m) => m.cityCode === cityCode) })),
+    returnDate: day,
+    missed: [...missed, ...today.filter((m) => !kept.includes(m.cityCode))],
+    dropped: codes.slice(DAY_TRIP_MAX_PLACES).filter((c) => !today.some((m) => m.cityCode === c)),
+  };
+}
+
 /**
  * A first route from the planner's cities. Without must-dos the cities share the nights between the start and the
  * home-by date (or each gets its own nights when there is no home-by date). With must-dos, the route drafted around
@@ -171,6 +188,9 @@ export function fitRoute(input: FitInput): Fit {
     return true;
   });
   const latest = input.latestReturn && input.latestReturn > input.startDate ? input.latestReturn : null;
+
+  // Home the same day: a day out, with up to a few places and no nights anywhere.
+  if (input.latestReturn && input.latestReturn === input.startDate) return fitDay(input.startDate, mustDos, free);
 
   if (!mustDos.length) {
     if (!free.length) return { stops: [], returnDate: input.startDate, missed: [], dropped: [] };
