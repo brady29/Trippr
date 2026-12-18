@@ -29,12 +29,12 @@ from ..layout import (
     latest_fx_date,
     raw_dir,
     raw_source_dir,
-    read_json,
     stay_staging_dir,
     stay_stats_file,
     stay_table,
     write_json,
 )
+from ..raw_manifest import read_raw_manifest
 from ..registry import Registry
 from ..settings import CONFIG_DIR
 from .config import StayConfig, load_stay_config
@@ -189,10 +189,10 @@ def stage_airbnb(
     registry.require(SOURCE)
     cfg = cfg or load_stay_config(config_dir)
     directory = raw_dir(out, SOURCE, date)
-    meta = read_json(directory / "_meta.json")
+    meta = read_raw_manifest(out, SOURCE, date)
     mapping = load_city_map(config_dir)
     by_code = {c.code: c for c in (cities or load_cities(config_dir=config_dir))}
-    snapshots: dict[str, str] = meta["snapshots"]
+    snapshots = meta.snapshots
     rates, fx_date = find_fx_rates(out, date)
 
     con = connect()
@@ -463,8 +463,8 @@ def _stats(
     return {
         "source": SOURCE,
         "snapshots": dict(sorted(snapshots.items())),
-        "licence": meta.get("licence"),
-        "attribution": meta.get("attribution"),
+        "licence": meta.licence,
+        "attribution": meta.attribution,
         "fx_raw_date": fx_date,
         "listings": scalar(con, "SELECT count(*) FROM airbnb_listing"),
         "per_city": per_city,
@@ -472,7 +472,5 @@ def _stats(
         "price_floor_cad": cfg.price.floor_cad,
         "outlier_percentile": cfg.price.outlier_percentile,
         "max_min_nights": cfg.price.max_min_nights,
-        "raw_files": {
-            k: {"sha256": v["sha256"], "snapshot": v["snapshot"]} for k, v in meta["files"].items()
-        },
+        "raw_files": {k: {"sha256": v.sha256, "snapshot": v.snapshot} for k, v in meta.files.items()},
     }

@@ -13,7 +13,8 @@ import duckdb
 from ..cities import City
 from ..duck import run, scalar
 from ..files import sha256_file
-from ..layout import raw_dir, read_json, write_json
+from ..layout import raw_dir, raw_meta_file
+from ..raw_manifest import read_manifest_file, write_raw_manifest
 from ..registry import SourceEntry
 from ..settings import utc_now
 
@@ -71,26 +72,22 @@ class ExtractRun:
 
     def write_meta(self, files: dict[str, dict[str, Any]]) -> dict[str, Any]:
         """Merge with an existing _meta.json so cities extracted in separate calls share one manifest."""
-        meta_path = self.directory / "_meta.json"
-        existing = read_json(meta_path) if meta_path.is_file() else {}
-        if existing and existing.get("version") != self.version:
-            log.warning("replacing %s extracted from version %s", meta_path, existing.get("version"))
-            existing = {}
-        merged_files = {**existing.get("files", {}), **files}
-        meta = {
-            "source": self.source,
-            "source_name": self.entry.name,
-            "licence": self.entry.licence,
-            "attribution": self.entry.attribution.strip(),
-            "terms_checked_on": self.entry.terms_checked_on.isoformat(),
-            "version": self.version,
-            "dataset_path": self.dataset_path,
-            "query_template": self.query_template,
-            "run_date": self.date,
-            "fetched_at": max(f["fetched_at"] for f in merged_files.values()),
-            "row_count": sum(f["rows"] for f in merged_files.values()),
-            **self.extra,
-            "files": dict(sorted(merged_files.items())),
-        }
-        write_json(meta_path, meta)
-        return meta
+        meta_path = raw_meta_file(self.out, self.source, self.date)
+        kept: dict[str, dict[str, Any]] = {}
+        if meta_path.is_file():
+            existing = read_manifest_file(meta_path)
+            if existing.to_wire() and existing.version != self.version:
+                log.warning("replacing %s extracted from version %s", meta_path, existing.version)
+            else:
+                kept = existing.to_wire().get("files", {})
+        return write_raw_manifest(
+            meta_path,
+            source=self.source,
+            entry=self.entry,
+            version=self.version,
+            dataset_path=self.dataset_path,
+            query_template=self.query_template,
+            run_date=self.date,
+            files={**kept, **files},
+            extra=self.extra,
+        ).to_wire()

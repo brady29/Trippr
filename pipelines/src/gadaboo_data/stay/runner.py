@@ -16,7 +16,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from ..cities import load_cities, select_cities
-from ..layout import latest_raw_date, raw_dir, read_json
+from ..layout import latest_extract_date, latest_raw_date, raw_sources
 from ..registry import Registry
 from ..settings import today
 
@@ -29,9 +29,9 @@ def _date(args: argparse.Namespace, out: Path) -> str:
     if args.date:
         return args.date
     for source in ("insideairbnb", "overture", "osm_lodging"):
-        dates = sorted(p.name for p in (out / "raw" / source).glob("*") if (p / "_meta.json").is_file())
-        if dates:
-            return dates[-1]
+        found = latest_extract_date(out, source)
+        if found:
+            return found
     found = latest_raw_date(out)
     if not found:
         raise SystemExit(f"No raw data under {out}; run stay-extract first or pass --date")
@@ -71,7 +71,7 @@ def cmd_stay_stage(args: argparse.Namespace, registry: Registry, out: Path) -> i
     from . import airbnb, hotels
 
     date = _date(args, out)
-    sources_present = {p.name for p in (out / "raw").glob("*") if (p / date / "_meta.json").is_file()}
+    sources_present = set(raw_sources(out, date))
     if sources_present & set(hotels.HOTEL_SOURCES):
         hotels.stage_hotels(out, date, registry=registry)
     else:
@@ -145,7 +145,3 @@ def add_commands(add: Callable[[str, Callable, str], argparse.ArgumentParser]) -
                 type=Path,
                 help="a Parquet file or folder of places (city_code, lat, lon, category), e.g. a bundle's places.parquet",
             )
-
-
-def raw_meta(out: Path, source: str, date: str) -> dict:
-    return read_json(raw_dir(out, source, date) / "_meta.json")

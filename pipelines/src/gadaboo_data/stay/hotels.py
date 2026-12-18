@@ -29,12 +29,12 @@ from ..layout import (
     raw_dir,
     raw_root,
     raw_sources,
-    read_json,
     stay_staging_dir,
     stay_stats_file,
     stay_table,
     write_json,
 )
+from ..raw_manifest import RawManifest, read_raw_manifest
 from ..registry import Registry
 from ..settings import CONFIG_DIR
 from ..stage import PRE_SQL, assign_cities_sql, load_cities_table
@@ -186,9 +186,9 @@ def osm_pre_rows(elements: list[dict[str, Any]], raw_file: str) -> list[dict[str
     return out
 
 
-def _load_osm_pre(con: duckdb.DuckDBPyConnection, directory: Path, meta: dict[str, Any]) -> None:
+def _load_osm_pre(con: duckdb.DuckDBPyConnection, directory: Path, meta: RawManifest) -> None:
     rows_: list[dict[str, Any]] = []
-    for name in sorted(meta["files"]):
+    for name in sorted(meta.files):
         path = directory / name
         data = json.loads(path.read_text(encoding="utf-8"))
         rows_ += osm_pre_rows(data["elements"], path.as_posix())
@@ -243,8 +243,8 @@ def stage_hotel_source(
     stage_hotels merges across sources; returns the source's stats."""
     entry = registry.require(source)
     directory = raw_dir(out, source, date)
-    meta = read_json(directory / "_meta.json")
-    extracted = sorted({f["city"] for f in meta["files"].values()})
+    meta = read_raw_manifest(out, source, date)
+    extracted = sorted({f.city for f in meta.files.values()})
     cmap = ctx.kinds[source]
     con = connect()
     load_cities_table(con, ctx.cities, ctx.countries)
@@ -311,7 +311,7 @@ def stage_hotel_source(
     )
     run(con, "CREATE TABLE raw_files (file VARCHAR, fetched_at TIMESTAMPTZ)")
     con.executemany(
-        "INSERT INTO raw_files VALUES (?, ?)", [[name, f["fetched_at"]] for name, f in meta["files"].items()]
+        "INSERT INTO raw_files VALUES (?, ?)", [[name, f.fetched_at] for name, f in meta.files.items()]
     )
     con.execute(
         f"""CREATE TABLE staged AS
@@ -320,11 +320,11 @@ def stage_hotel_source(
             JOIN cities c ON c.code = p.city_code
             LEFT JOIN raw_files f ON f.file = parse_filename(p.raw_file)
             WHERE p.status <> 'excluded' AND p.name IS NOT NULL""",
-        [meta["fetched_at"]],
+        [meta.fetched_at],
     ).fetchall()
     stats = {
         "source": source,
-        "version": meta.get("version"),
+        "version": meta.version,
         "raw_lodging_rows": scalar(con, "SELECT count(*) FROM pre"),
         "duplicate_rows": scalar(con, "SELECT count(*) FROM pre") - scalar(con, "SELECT count(*) FROM uniq"),
         "closed": scalar(con, "SELECT count(*) FROM uniq WHERE closed"),

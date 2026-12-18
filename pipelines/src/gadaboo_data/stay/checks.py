@@ -39,6 +39,7 @@ from ..quality import (
     unregistered_licences,
     with_name_key_sql,
 )
+from ..raw_manifest import read_raw_manifest
 from ..registry import Registry
 from ..settings import CONFIG_DIR
 from .airbnb import LISTING_COLUMNS
@@ -388,12 +389,12 @@ def check_airbnb(con: duckdb.DuckDBPyConnection, ctx: StayCheckContext) -> list[
         )
     )
     entry = ctx.registry.sources.get("insideairbnb")
-    meta = read_json(raw_dir(ctx.out, "insideairbnb", ctx.date) / "_meta.json")
+    meta = read_raw_manifest(ctx.out, "insideairbnb", ctx.date)
     licence_ok = bool(
         entry
-        and licence_parts(meta.get("licence"))
-        and licence_parts(meta.get("licence")) == entry.licence_ids()
-        and meta.get("attribution")
+        and licence_parts(meta.licence)
+        and licence_parts(meta.licence) == entry.licence_ids()
+        and meta.attribution
     )
     results.append(
         CheckResult(
@@ -407,9 +408,9 @@ def check_airbnb(con: duckdb.DuckDBPyConnection, ctx: StayCheckContext) -> list[
     if ctx.verify_raw:
         mismatched = []
         directory = raw_dir(ctx.out, "insideairbnb", ctx.date)
-        for rel, f in meta["files"].items():
+        for rel, f in meta.files.items():
             path = directory / rel
-            if not path.is_file() or sha256_file(path) != f["sha256"]:
+            if not path.is_file() or sha256_file(path) != f.sha256:
                 mismatched.append(rel)
         results.append(
             CheckResult(
@@ -417,7 +418,7 @@ def check_airbnb(con: duckdb.DuckDBPyConnection, ctx: StayCheckContext) -> list[
                 "fail" if mismatched else "pass",
                 f"raw files missing or changed since download: {mismatched}"
                 if mismatched
-                else f"{len(meta['files'])} raw files match their recorded checksums",
+                else f"{len(meta.files)} raw files match their recorded checksums",
             )
         )
     return results

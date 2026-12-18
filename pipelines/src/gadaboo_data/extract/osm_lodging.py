@@ -15,7 +15,8 @@ from pathlib import Path
 from typing import Any
 
 from ..cities import City
-from ..layout import raw_dir, read_json, write_json
+from ..layout import raw_dir, raw_meta_file
+from ..raw_manifest import existing_files, write_raw_manifest
 from ..registry import Registry
 from ..settings import utc_now
 from .common import sha256_file
@@ -54,8 +55,8 @@ def extract(
     client = client or PoliteClient(min_interval_s=pause_s, timeout_s=240.0, backoff_s=30.0)
     directory = raw_dir(out, SOURCE, date)
     directory.mkdir(parents=True, exist_ok=True)
-    meta_path = directory / "_meta.json"
-    files: dict[str, dict[str, Any]] = read_json(meta_path)["files"] if meta_path.is_file() else {}
+    meta_path = raw_meta_file(out, SOURCE, date)
+    files = existing_files(meta_path)
     for city in cities:
         started = time.monotonic()
         body = client.post_form(endpoint, {"data": city_query(city)})
@@ -79,19 +80,13 @@ def extract(
             "seconds": round(time.monotonic() - started, 1),
         }
         log.info("osm_lodging %s: %s elements", city.code, f"{len(data['elements']):,}")
-    meta = {
-        "source": SOURCE,
-        "source_name": entry.name,
-        "licence": entry.licence,
-        "attribution": entry.attribution.strip(),
-        "terms_checked_on": entry.terms_checked_on.isoformat(),
-        "version": max((f["osm_base"] or "" for f in files.values()), default="") or date,
-        "dataset_path": endpoint,
-        "query_template": QUERY,
-        "run_date": date,
-        "fetched_at": max(f["fetched_at"] for f in files.values()),
-        "row_count": sum(f["rows"] for f in files.values()),
-        "files": dict(sorted(files.items())),
-    }
-    write_json(meta_path, meta)
-    return meta
+    return write_raw_manifest(
+        meta_path,
+        source=SOURCE,
+        entry=entry,
+        version=max((f["osm_base"] or "" for f in files.values()), default="") or date,
+        dataset_path=endpoint,
+        query_template=QUERY,
+        run_date=date,
+        files=files,
+    ).to_wire()
