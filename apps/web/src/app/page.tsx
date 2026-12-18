@@ -3,10 +3,8 @@
 import type { SeedResult, TripListItem } from "@gadaboo/contracts";
 import { daysBetween, shortDate } from "@gadaboo/rules";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { BoardHeader, Flaps, RequireAuth } from "@/components/shell";
 import { useConfirm } from "@/components/confirm";
 import { useToast } from "@/components/toast";
@@ -19,15 +17,12 @@ import { mapStops } from "@/lib/geo/stops";
 import { NightMap } from "@/components/night-map";
 import { NewTripWizard, START_TRIP_EVENT } from "@/components/new-trip";
 import { Carousel } from "@/components/carousel";
-import { GlobeIcon, PlusIcon } from "@/components/icons";
+import { PlusIcon } from "@/components/icons";
 import { TasteNudge } from "@/components/taste-quiz";
 import { FirstTripWelcome } from "@/components/first-trip";
 import { UsernamePrompt } from "@/components/username";
 import { tripTile } from "@/lib/routes";
 import { loadSeed } from "@/lib/seed";
-
-/** The route's 3D globe, loaded only when someone opens it from the map card. */
-const TripGlobe = dynamic(() => import("@/components/trip-globe"), { ssr: false });
 
 const today = () => new Date().toLocaleDateString("en-CA");
 /** Set on this device once an account has had a trip, so an empty list later says "welcome back", not "first trip". */
@@ -45,8 +40,8 @@ function departure(startDate: string): { big: string; small: string } {
 }
 
 /**
- * The soonest trip as a night-flight map of its current route, with the countdown on flaps. The map itself opens the
- * route on the 3D globe; the trip's name opens the trip.
+ * The soonest trip as a night-flight map of its current route, with the countdown on flaps. The whole card opens the
+ * trip; its route's line view there opens the 3D globe.
  */
 function NextDeparture({
   trip,
@@ -58,15 +53,11 @@ function NextDeparture({
   onDelete?: (trip: TripListItem) => void;
   deleting?: boolean;
 }) {
-  const router = useRouter();
   const detail = useTrip(trip.id);
   const current = detail.data?.routes.find((r) => r.isCurrent) ?? detail.data?.routes[0];
   const view = useRoute(current?.id ?? "");
   const stops = view.data ? mapStops(view.data.stops) : [];
   const d = departure(trip.startDate);
-  const [globe, setGlobe] = useState(false);
-  const opener = useRef<HTMLButtonElement>(null);
-  const canFly = Boolean(view.data?.stops.length);
   const cities = current?.cities ?? [];
   return (
     <div
@@ -74,50 +65,33 @@ function NextDeparture({
       data-testid="next-departure"
     >
       {stops.length ? <NightMap stops={stops} className="h-full" label={`Map of ${trip.name}`} insetTop={30} insetBottom={86} /> : <div className="home-dots h-full" />}
-      {canFly ? (
-        <button
-          ref={opener}
-          type="button"
-          onClick={() => setGlobe(true)}
-          aria-haspopup="dialog"
-          aria-label={`Fly ${trip.name} on the 3D globe`}
-          className="absolute inset-0 z-[1] cursor-zoom-in rounded-[20px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky"
-          data-testid="open-globe"
-        />
-      ) : null}
+      {/* The whole card is the trip's link; the menu sits above it. */}
+      <Link
+        href={`/trips/${trip.id}`}
+        aria-label={`Open ${trip.name}`}
+        className="absolute inset-0 z-[1] rounded-[20px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky"
+        data-testid="open-trip"
+      />
       <div className="pointer-events-none absolute inset-x-4 top-3.5 z-[2] flex items-center justify-between">
         <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-amber-soft/75">
           <span className="blink mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-accent align-middle" />
           Next departure
         </span>
-        <div className="flex items-center gap-1.5">
-          {canFly ? (
-            <span className="flex items-center gap-1.5 rounded-full border border-white/15 bg-board/70 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white/85 backdrop-blur-sm transition group-hover:border-accent/70 group-hover:text-white">
-              <GlobeIcon width={12} height={12} />
-              3D globe
-            </span>
-          ) : null}
-          {onDelete ? (
-            // Above the map's button, so opening the menu doesn't open the globe.
-            <div className="pointer-events-auto relative z-[3] -mr-1.5" data-testid="trip-row-menu">
-              <ActionMenu
-                onBoard
-                label={`${trip.name} options`}
-                actions={[{ label: deleting ? "Deleting…" : "Delete trip", danger: true, disabled: deleting, onSelect: () => onDelete(trip) }]}
-              />
-            </div>
-          ) : null}
-        </div>
+        {onDelete ? (
+          // Above the card's link, so opening the menu doesn't open the trip.
+          <div className="pointer-events-auto relative z-[3] -mr-1.5" data-testid="trip-row-menu">
+            <ActionMenu
+              onBoard
+              label={`${trip.name} options`}
+              actions={[{ label: deleting ? "Deleting…" : "Delete trip", danger: true, disabled: deleting, onSelect: () => onDelete(trip) }]}
+            />
+          </div>
+        ) : null}
       </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] flex items-end justify-between gap-3 bg-gradient-to-t from-board via-board/85 to-transparent px-5 pb-4 pt-16">
         <div className="min-w-0">
           <div className="flex min-w-0 items-center gap-2">
-            <Link
-              href={`/trips/${trip.id}`}
-              className="pointer-events-auto truncate text-2xl font-semibold text-white underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky"
-            >
-              {trip.name}
-            </Link>
+            <span className="truncate text-2xl font-semibold text-white underline-offset-4 group-hover:underline">{trip.name}</span>
             {/* It has no trip card of its own, so its role shows here. */}
             <span className="shrink-0 rounded-full border border-white/20 px-2 py-0.5 text-[11px] font-medium text-white/80">{trip.role}</span>
           </div>
@@ -125,7 +99,6 @@ function NextDeparture({
             {shortDate(trip.startDate)}
             {cities.length ? ` · ${cities[0]} → ${cities.at(-1)}` : trip.homeCity ? ` from ${trip.homeCity}` : ""}
           </div>
-          {canFly ? <div className="mt-2 text-xs text-white/55 transition group-hover:text-white/80">Click the map to fly the route</div> : null}
         </div>
         <div className="shrink-0 text-right">
           <div className="text-xl leading-none sm:text-2xl">
@@ -134,20 +107,6 @@ function NextDeparture({
           <div className="mt-1 font-mono text-[9px] uppercase tracking-[0.2em] text-amber-soft/70">{d.small}</div>
         </div>
       </div>
-      {globe && view.data ? (
-        <TripGlobe
-          view={view.data}
-          onClose={() => {
-            setGlobe(false);
-            opener.current?.focus();
-          }}
-          // "Show on the route" goes to the route's page, at that stop.
-          onShowStop={(stopId) => {
-            setGlobe(false);
-            if (current) router.push(`/trips/${trip.id}/routes/${current.id}#stop-${stopId}`);
-          }}
-        />
-      ) : null}
     </div>
   );
 }

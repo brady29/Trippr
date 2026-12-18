@@ -7,15 +7,14 @@ import { setOffDate, shortDate } from "@gadaboo/rules";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useState, type ReactNode } from "react";
 import { roughCad } from "@/components/budget-panel";
 import { useConfirm } from "@/components/confirm";
 import { Photo } from "@/components/photo";
 import { SaveOffline } from "@/components/save-offline";
 import { ScreenError } from "@/components/screen-error";
 import { BoardHeader, BoardStat, RequireAuth } from "@/components/shell";
-import { mapHome, mapStops } from "@/lib/geo/stops";
-import { NightMap, NightMapKey, type MapHome } from "@/components/night-map";
+import { RouteLineGlobe } from "@/components/route-line-globe";
 import { Timeline } from "@/components/timeline";
 import { useToast } from "@/components/toast";
 import { CheckIcon, CopyIcon } from "@/components/icons";
@@ -24,7 +23,7 @@ import { ActionMenu, Button, ButtonLink, ChecksBadge, ErrorNote, Input, Panel, S
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { routeCityCovers } from "@/lib/photo";
-import { keys, useCitySearch, useCreateRoute, useRoute, useTrip } from "@/lib/queries";
+import { keys, useCreateRoute, useRoute, useTrip } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
 import { CityField } from "@/components/city-field";
 import { WriteItUp } from "@/components/guides";
@@ -228,31 +227,23 @@ function NewRouteButton({ tripId }: { tripId: string }) {
 
 /** The route the group is going with, up top: its timeline and the numbers that matter. */
 function CurrentRoute({ trip, route }: { trip: TripDetail; route: RouteSummary }) {
+  const router = useRouter();
   const view = useRoute(route.id);
   const href = routeHref(trip.trip.id, route.id);
   const canEdit = hasRole(trip.role, "editor");
-  // Where the map's opening scene starts: where the tickets say home is, else the trip's home city by name.
-  const ticketHome = useMemo(() => (view.data ? mapHome(view.data) : null), [view.data]);
-  const homeName = trip.trip.homeCity?.trim().toLowerCase() ?? "";
-  const homeSearch = useCitySearch(ticketHome ? "" : (trip.trip.homeCity?.trim() ?? ""));
-  const namedHome = homeName ? homeSearch.data?.find((c) => c.code.toLowerCase() === homeName || c.name.toLowerCase() === homeName) : undefined;
-  const home = useMemo<MapHome | null>(
-    () => ticketHome ?? (namedHome ? { code: namedHome.code, name: namedHome.name, lat: namedHome.lat, lon: namedHome.lon, mode: "flight" } : null),
-    [ticketHome, namedHome],
-  );
   return (
     <section className="ticket" aria-label="Current route">
       {view.data?.stops.length ? (
-        <NightMap stops={mapStops(view.data.stops)} home={home} className="h-60 rounded-t-[13px] sm:h-72" label={`Map of ${route.name}`} insetBottom={28}>
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-black/70 to-transparent px-4 pb-3 pt-8">
-            <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.14em] text-amber-soft/80">
+        // The route's line view; clicking it opens the route on the 3D globe.
+        <RouteLineGlobe view={view.data} className="h-[26rem] rounded-t-[13px]" onShowStop={(stopId) => router.push(`${href}#stop-${stopId}`)}>
+          <div className="px-4 pb-2.5">
+            <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">
               {route.totalNights} nights · {route.stopCount} stops
             </span>
-            <NightMapKey modes={view.data.stops.slice(1).map((s) => s.legs.at(-1)?.mode ?? s.arriveMode)} />
           </div>
-        </NightMap>
+        </RouteLineGlobe>
       ) : view.isPending ? (
-        <div className="h-60 animate-pulse rounded-t-[13px] bg-board sm:h-72" />
+        <div className="h-[26rem] animate-pulse rounded-t-[13px] bg-paper-2" />
       ) : null}
       <div className="flex flex-wrap items-start justify-between gap-3 p-4 sm:p-5">
         <div className="min-w-0">
