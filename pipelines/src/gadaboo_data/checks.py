@@ -58,7 +58,7 @@ from .quality import run_checks as run_check_list
 from .registry import Registry
 from .schema import STAGED_COLUMNS
 from .settings import CONFIG_DIR, data_bucket
-from .stage import load_cities_table
+from .staging import load_cities_table
 from .taxonomy import load_taxonomy
 
 log = logging.getLogger(__name__)

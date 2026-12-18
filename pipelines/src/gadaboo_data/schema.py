@@ -44,11 +44,19 @@ class StagedPlace(BaseModel):
     raw_ref: str
 
 
-SIGNALS_TYPE = (
-    "STRUCT(confidence DOUBLE, providers VARCHAR[], brand_wikidata VARCHAR, "
-    "wikidata_sitelinks INTEGER, wikivoyage_listed BOOLEAN, description VARCHAR, "
-    "description_licence VARCHAR, wikipedia_url VARCHAR)"
-)
+# The signals struct: field -> DuckDB type, in the order of the Signals model. SIGNALS_TYPE and the
+# staging projections' NULL defaults (stage.signals_sql) are built from it.
+SIGNAL_FIELDS: dict[str, str] = {
+    "confidence": "DOUBLE",
+    "providers": "VARCHAR[]",
+    "brand_wikidata": "VARCHAR",
+    "wikidata_sitelinks": "INTEGER",
+    "wikivoyage_listed": "BOOLEAN",
+    "description": "VARCHAR",
+    "description_licence": "VARCHAR",
+    "wikipedia_url": "VARCHAR",
+}
+SIGNALS_TYPE = "STRUCT(" + ", ".join(f"{name} {typ}" for name, typ in SIGNAL_FIELDS.items()) + ")"
 
 # Column order and DuckDB types of the staged Parquet files.
 STAGED_COLUMNS: dict[str, str] = {
@@ -74,3 +82,4 @@ STAGED_COLUMNS: dict[str, str] = {
 }
 
 assert list(STAGED_COLUMNS) == list(StagedPlace.model_fields), "schema drift"
+assert list(SIGNAL_FIELDS) == list(Signals.model_fields), "signals drift"

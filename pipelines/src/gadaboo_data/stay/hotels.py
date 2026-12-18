@@ -23,7 +23,8 @@ from typing import Any
 
 import duckdb
 
-from ..cities import City, Country, haversine_km, load_cities, load_countries
+from ..cities import City, Country, load_cities, load_countries
+from ..cluster import cluster_pairs
 from ..duck import connect, rows, run, scalar, sql_str
 from ..layout import (
     raw_dir,
@@ -37,14 +38,16 @@ from ..layout import (
 from ..raw_manifest import RawManifest, read_raw_manifest
 from ..registry import Registry
 from ..settings import CONFIG_DIR
-from ..stage import PRE_SQL, assign_cities_sql, load_cities_table
+from ..source_facts import HOTEL_SOURCES, SOURCES
+from ..stage import PRE_SQL
+from ..staging import Classifier, chain_counts, load_cities_table, run_chain, shared_columns
+from ..survivorship import licences_sql, record_order_sql, survivor_sql
 from ..taxonomy import EXCLUDE, CategoryMap
 from .areas import Area, load_areas
 from .config import StayConfig, load_stay_config
 
 log = logging.getLogger(__name__)
 
-HOTEL_SOURCES = ("overture", "foursquare", "osm_lodging")
 KINDS = ("hotel", "hostel", "guest_house", "apartment", "resort", "inn", "motel", "other")
 
 # Column order and DuckDB types of hotel_source.parquet.
@@ -111,8 +114,18 @@ def load_kind_maps(config_dir: Path = CONFIG_DIR) -> dict[str, CategoryMap]:
             if key in rules[source]:
                 raise ValueError(f"lodging_kinds.csv: duplicate rule for {source}/{key!r}")
             rules[source][key] = kind
-    styles = {"overture": "label", "foursquare": "path", "osm_lodging": "label"}
-    return {s: CategoryMap(source=s, style=styles[s], rules=r) for s, r in rules.items()}  # type: ignore[arg-type]
+    return {s: CategoryMap(source=s, style=SOURCES[s].lodging_style, rules=r) for s, r in rules.items()}  # type: ignore[arg-type]
+
+
+def kind_classifier(cmap: CategoryMap) -> Classifier:
+    """A lodging row's kind: its category's rule, and "other" when the category has no rule or is
+    missing (the row passed the lodging filter, so it is lodging of a kind the CSV does not name yet)."""
+
+    def classify(primary: str | None, hierarchy: Any) -> tuple[str | None, Any]:
+        kind, status = cmap.resolve(primary, hierarchy)
+        return (kind if status == "mapped" else (None if status == "excluded" else "other")), status
+
+    return classify
 
 
 @dataclass
@@ -239,116 +252,53 @@ def _pre_table(con: duckdb.DuckDBPyConnection, source: str, directory: Path, met
 def stage_hotel_source(
     out: Path, date: str, source: str, registry: Registry, ctx: HotelContext
 ) -> dict[str, Any]:
-    """Stage one source's lodging rows. They go to a temporary Parquet beside the final tables, which
-    stage_hotels merges across sources; returns the source's stats."""
+    """Stage one source's lodging rows through the staging chain. They go to a temporary Parquet beside
+    the final tables, which stage_hotels merges across sources; returns the source's stats."""
     entry = registry.require(source)
     directory = raw_dir(out, source, date)
     meta = read_raw_manifest(out, source, date)
-    extracted = sorted({f.city for f in meta.files.values()})
-    cmap = ctx.kinds[source]
     con = connect()
     load_cities_table(con, ctx.cities, ctx.countries)
     _pre_table(con, source, directory, meta)
-    run(
-        con,
-        """CREATE TABLE uniq AS SELECT * FROM pre
-           QUALIFY row_number() OVER (PARTITION BY source_id ORDER BY raw_file) = 1""",
-    )
-    run(con, "CREATE TABLE open_places AS SELECT * FROM uniq WHERE NOT closed")
-    run(con, f"CREATE TABLE assigned AS {assign_cities_sql('open_places')}")
-    extracted_sql = ", ".join(sql_str(c) for c in extracted)
-    run(
-        con,
-        f"""CREATE TABLE located AS
-            SELECT a.*, normalize_name(a.name_raw) AS name,
-                   coalesce(a.category_primary, '') || '|' || coalesce(array_to_string(a.category_hierarchy, ' > '), '')
-                     AS cat_key
-            FROM assigned a WHERE a.country_ok AND a.city_code IN ({extracted_sql})""",
-    )
-    # Lodging kind per distinct category.
-    run(con, "CREATE TABLE kindmap (cat_key VARCHAR, kind VARCHAR, status VARCHAR)")
-    resolved = []
-    for k in rows(con, "SELECT DISTINCT cat_key, category_primary, category_hierarchy FROM located"):
-        kind, status = cmap.resolve(k["category_primary"], k["category_hierarchy"])
-        resolved.append(
-            [
-                k["cat_key"],
-                kind if status == "mapped" else ("other" if status != "excluded" else None),
-                status,
-            ]
-        )
-    if resolved:
-        con.executemany("INSERT INTO kindmap VALUES (?, ?, ?)", resolved)
-
-    english = (
-        "list_filter(p.names_by_lang, lambda x: x.\"language\" = 'en' OR starts_with(x.\"language\", 'en-'))"
-    )
-    local = 'list_filter(p.names_by_lang, lambda x: list_contains(c.languages, x."language"))'
-    exprs = {
-        "source": sql_str(source),
-        "source_id": "p.source_id",
-        "name": "p.name",
-        "name_local": f"coalesce(normalize_name({local}[1].value), CASE WHEN NOT is_latin(p.name) THEN p.name END)",
-        "name_en": f"coalesce(normalize_name({english}[1].value), CASE WHEN is_latin(p.name) THEN p.name END)",
-        "kind": "p.kind",
-        "category_source": "p.category_primary",
-        "lat": "round(p.lat, 7)",
-        "lon": "round(p.lon, 7)",
-        "city_code": "p.city_code",
-        "address": "normalize_name(p.address)",
-        "website": "nullif(trim(p.website), '')",
-        "phone": "nullif(trim(p.phone), '')",
+    shared = shared_columns(source, date, entry, meta)
+    own = {
+        "kind": "p.category",
         "stars": "p.stars",
         "wikidata_qid": "nullif(trim(p.wikidata_qid), '')",
         "confidence": "p.confidence",
-        "licence": f"coalesce(p.licence, {sql_str(entry.licence)})",
-        "fetched_at": "coalesce(f.fetched_at, CAST(? AS TIMESTAMPTZ))",
-        "raw_ref": f"{sql_str(f'raw/{source}/{date}/')} || parse_filename(p.raw_file)",
     }
-    assert list(exprs) == list(HOTEL_SOURCE_COLUMNS)
-    columns = ",\n".join(
-        f"CAST({expr} AS {HOTEL_SOURCE_COLUMNS[col]}) AS {col}" for col, expr in exprs.items()
+    # Lodging with a category the kinds CSV has no rule for is still lodging: kept, as kind "other".
+    run_chain(
+        con,
+        manifest=meta,
+        classifier=kind_classifier(ctx.kinds[source]),
+        columns={col: own[col] if col in own else shared[col] for col in HOTEL_SOURCE_COLUMNS},
+        types=HOTEL_SOURCE_COLUMNS,
+        unmapped="keep",
     )
-    run(con, "CREATE TABLE raw_files (file VARCHAR, fetched_at TIMESTAMPTZ)")
-    con.executemany(
-        "INSERT INTO raw_files VALUES (?, ?)", [[name, f.fetched_at] for name, f in meta.files.items()]
-    )
-    con.execute(
-        f"""CREATE TABLE staged AS
-            SELECT {columns}
-            FROM (SELECT l.*, m.kind, m.status FROM located l JOIN kindmap m USING (cat_key)) p
-            JOIN cities c ON c.code = p.city_code
-            LEFT JOIN raw_files f ON f.file = parse_filename(p.raw_file)
-            WHERE p.status <> 'excluded' AND p.name IS NOT NULL""",
-        [meta.fetched_at],
-    ).fetchall()
+    counts = chain_counts(con)
     stats = {
         "source": source,
         "version": meta.version,
-        "raw_lodging_rows": scalar(con, "SELECT count(*) FROM pre"),
-        "duplicate_rows": scalar(con, "SELECT count(*) FROM pre") - scalar(con, "SELECT count(*) FROM uniq"),
-        "closed": scalar(con, "SELECT count(*) FROM uniq WHERE closed"),
-        "no_city": scalar(con, "SELECT count(*) FROM assigned WHERE city_code IS NULL"),
-        "country_mismatch": scalar(
-            con, "SELECT count(*) FROM assigned WHERE city_code IS NOT NULL AND NOT country_ok"
-        ),
-        "excluded_kind": scalar(
-            con, "SELECT count(*) FROM located l JOIN kindmap m USING (cat_key) WHERE m.status = 'excluded'"
-        ),
+        "raw_lodging_rows": counts["raw_rows"],
+        "duplicate_rows": counts["duplicate_rows"],
+        "closed": counts["closed"],
+        "no_city": counts["no_city"],
+        "country_mismatch": counts["country_mismatch"],
+        "excluded_kind": scalar(con, "SELECT count(*) FROM categorised WHERE status = 'excluded'"),
         "no_name": scalar(
-            con,
-            "SELECT count(*) FROM located l JOIN kindmap m USING (cat_key) WHERE m.status <> 'excluded' AND l.name IS NULL",
+            con, "SELECT count(*) FROM categorised WHERE status <> 'excluded' AND name IS NULL"
         ),
         "other_kind": scalar(con, "SELECT count(*) FROM staged WHERE kind = 'other'"),
-        "staged_rows": scalar(con, "SELECT count(*) FROM staged"),
+        "staged_rows": counts["staged_rows"],
         "by_kind": dict(run(con, "SELECT kind, count(*) FROM staged GROUP BY 1 ORDER BY 1")),
         "per_city": dict(run(con, "SELECT city_code, count(*) FROM staged GROUP BY 1 ORDER BY 1")),
         "unmapped_top": [
             {"category_source": c, "rows": n}
             for c, n in run(
                 con,
-                """SELECT coalesce(category_primary, '(none)'), count(*) n FROM located l JOIN kindmap m USING (cat_key)
-                   WHERE m.status IN ('unmapped', 'uncategorised') GROUP BY 1 ORDER BY n DESC, 1 LIMIT 15""",
+                """SELECT coalesce(category_primary, '(none)'), count(*) n FROM categorised
+                   WHERE status IN ('unmapped', 'uncategorised') GROUP BY 1 ORDER BY n DESC, 1 LIMIT 15""",
             )
         ],
     }
@@ -366,40 +316,6 @@ def stage_hotel_source(
 # --- merging -------------------------------------------------------------------------------------------
 
 
-def _find(parent: dict[int, int], x: int) -> int:
-    while parent[x] != x:
-        parent[x] = parent[parent[x]]
-        x = parent[x]
-    return x
-
-
-def cluster_pairs(
-    pairs: list[tuple[int, int, float, float]],
-    coords: dict[int, tuple[float, float]],
-    max_cluster_km: float,
-) -> dict[int, int]:
-    """Union-find over accepted pairs (a, b, distance_km, similarity), best pairs first. A merge that would
-    make a cluster wider than max_cluster_km is skipped. Returns {record: cluster representative}."""
-    parent = {k: k for k in coords}
-    members: dict[int, list[int]] = {k: [k] for k in coords}
-    for a, b, _d, _s in sorted(pairs, key=lambda p: (-p[3], p[2], p[0], p[1])):
-        ra, rb = _find(parent, a), _find(parent, b)
-        if ra == rb:
-            continue
-        merged = members[ra] + members[rb]
-        if any(
-            haversine_km(*coords[x], *coords[y]) > max_cluster_km
-            for i, x in enumerate(merged)
-            for y in merged[i + 1 :]
-        ):
-            continue
-        lo, hi = (ra, rb) if ra < rb else (rb, ra)
-        parent[hi] = lo
-        members[lo] = merged
-        del members[hi]
-    return {k: _find(parent, k) for k in coords}
-
-
 def hotel_id_for(source: str, source_id: str) -> str:
     return "h_" + sha1(f"{source}:{source_id}".encode()).hexdigest()[:12]
 
@@ -407,12 +323,10 @@ def hotel_id_for(source: str, source_id: str) -> str:
 def merge_hotels(con: duckdb.DuckDBPyConnection, ctx: HotelContext, precedence: list[str]) -> dict[str, Any]:
     """From the table hotel_source build hotel_clustered (record -> hotel) and the table hotel."""
     m = ctx.cfg.hotels.merge
-    rank_case = " ".join(f"WHEN {sql_str(s)} THEN {i}" for i, s in enumerate(precedence))
+    # rk numbers the records best first (source precedence, then source_id): the survivorship order.
     run(
         con,
-        f"""CREATE TABLE hs AS SELECT *, row_number() OVER (
-              ORDER BY CASE source {rank_case} ELSE 99 END, source_id) AS rk,
-              CASE source {rank_case} ELSE 99 END AS prec
+        f"""CREATE TABLE hs AS SELECT *, row_number() OVER (ORDER BY {record_order_sql(precedence)}) AS rk
             FROM hotel_source""",
     )
     sim = """greatest(
@@ -448,7 +362,9 @@ def merge_hotels(con: duckdb.DuckDBPyConnection, ctx: HotelContext, precedence: 
         if ok:
             accepted.append((c["a_rk"], c["b_rk"], c["dist_km"], c["sim"]))
     coords = {r["rk"]: (r["lat"], r["lon"]) for r in rows(con, "SELECT rk, lat, lon FROM hs")}
-    rep = cluster_pairs(accepted, coords, m.max_cluster_km)
+    # Best pairs first: most similar names, then nearest.
+    accepted.sort(key=lambda p: (-p[3], p[2], p[0], p[1]))
+    rep = cluster_pairs([(a, b) for a, b, _d, _s in accepted], coords, 1000 * m.max_cluster_km).representative
     run(con, "CREATE TABLE cluster_map (rk BIGINT, rep BIGINT)")
     con.executemany("INSERT INTO cluster_map VALUES (?, ?)", [[k, v] for k, v in rep.items()])
     run(
@@ -472,33 +388,33 @@ def merge_hotels(con: duckdb.DuckDBPyConnection, ctx: HotelContext, precedence: 
     }
 
 
-def _first(col: str, extra: str = "") -> str:
-    """The value of col from the highest-precedence record that has one."""
-    return f"arg_min({col}, rk) FILTER (WHERE {col} IS NOT NULL{extra})"
+def build_hotel_table(con: duckdb.DuckDBPyConnection, precedence: list[str]) -> None:
+    """One hotel per cluster: each field from the best record that has it (survivorship.py)."""
 
+    def first(col: str, where: str | None = None) -> str:
+        return survivor_sql(col, precedence, where=where)
 
-def build_hotel_table(con: duckdb.DuckDBPyConnection) -> None:
     run(
         con,
         f"""CREATE TABLE hotel AS
             SELECT
               hid.hotel_id,
-              {_first("name")} AS name,
-              {_first("name_local")} AS name_local,
-              {_first("name_en")} AS name_en,
-              coalesce({_first("kind", " AND kind <> 'other'")}, 'other') AS kind,
-              arg_min(lat, rk) AS lat,
-              arg_min(lon, rk) AS lon,
-              arg_min(city_code, rk) AS city_code,
-              {_first("address")} AS address,
-              {_first("website")} AS website,
-              {_first("phone")} AS phone,
-              {_first("stars")} AS stars,
-              {_first("wikidata_qid")} AS wikidata_qid,
+              {first("name")} AS name,
+              {first("name_local")} AS name_local,
+              {first("name_en")} AS name_en,
+              coalesce({first("kind", "kind <> 'other'")}, 'other') AS kind,
+              {first("lat")} AS lat,
+              {first("lon")} AS lon,
+              {first("city_code")} AS city_code,
+              {first("address")} AS address,
+              {first("website")} AS website,
+              {first("phone")} AS phone,
+              {first("stars")} AS stars,
+              {first("wikidata_qid")} AS wikidata_qid,
               max(confidence) AS confidence,
               list_sort(list(source || ':' || source_id)) AS sources,
               count(*)::INTEGER AS n_sources,
-              list_sort(list_distinct(list(licence))) AS licences,
+              {licences_sql()} AS licences,
               max(fetched_at) AS fetched_at
             FROM hs2 JOIN hotel_ids hid ON hid.rep = hs2.rep
             GROUP BY hid.hotel_id""",
@@ -556,7 +472,7 @@ def stage_hotels(
     union = " UNION ALL ".join(f"SELECT * FROM read_parquet({sql_str(f.as_posix())})" for f in tmp_files)
     run(con, f"CREATE TABLE hotel_source AS {union}")
     merge_stats = merge_hotels(con, ctx, precedence)
-    build_hotel_table(con)
+    build_hotel_table(con, precedence)
     assign_areas(con, ctx.areas)
 
     cols = ", ".join(HOTEL_COLUMNS)

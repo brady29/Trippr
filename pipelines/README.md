@@ -83,7 +83,7 @@ took about 37 minutes on a home connection for 6.8 million rows (560 MB of raw P
 | `config/city_radius.csv` | Per-city radius overrides (small towns and islands at 10 km, Macau at 10 km) |
 | `config/curation.yaml`, `config/category_weight.csv` | Curation settings: graph budget, per-city floor and cap, score weights, category weights and shares, colour-tag mix |
 | `config/countries.csv` | Country bounding boxes (for the coordinate check) and local languages (for `name_local`) |
-| `src/gadaboo_data/` | `layout.py` (where every file of a run lives, the newest and the previous dated folder, and what is uploaded), `raw_manifest.py` (the `_meta.json` every extract writes), `extract/` (one module per source; `extract/http.py` is the one polite HTTP client), `stage.py`, `match.py`, `similarity.py`, `eval_er.py`, `checks.py`, `quality.py` (what each shared rule means, and the check runner), `wire.py` and `contract.py` (the bundle format's value types and writer, and its export as JSON Schema for the API's tests), `files.py`, `report.py`, `storage.py`, `cli.py` |
+| `src/gadaboo_data/` | `layout.py` (where every file of a run lives, the newest and the previous dated folder, and what is uploaded), `raw_manifest.py` (the `_meta.json` every extract writes), `extract/` (one module per source; `extract/http.py` is the one polite HTTP client), `source_facts.py` (which sources carry places and lodging, their category-map styles and their precedence), `staging.py` (the staging chain places and hotels both run), `stage.py`, `match.py`, `cluster.py` (the spread-guarded union-find) and `survivorship.py` (the surviving value by source precedence), both shared with the hotels merge, `similarity.py`, `eval_er.py`, `checks.py`, `quality.py` (what each shared rule means, and the check runner), `wire.py` and `contract.py` (the bundle format's value types and writer, and its export as JSON Schema for the API's tests), `files.py`, `report.py`, `storage.py`, `cli.py` |
 | `eval/` | The hand-labelled pairs for entity resolution and how they were labelled (`eval/README.md`) |
 | `tests/` | pytest; `tests/fixtures/` holds the two-city fixtures and the golden output |
 
@@ -108,6 +108,12 @@ Shenzhen shop does not land in Hong Kong and a Zhuhai shop is not counted as Mac
 Staging also drops duplicate source ids, permanently closed places, places outside every city's
 radius, places whose country does not match, and places without a name. Each step's count is in
 `<source>.stats.json` and the report.
+
+These steps are one chain (`staging.py`) that hotels run too (`stay/hotels.py`): a source supplies its
+projection of the raw rows and its category mapping, nothing else. The callers differ in one named
+argument: places drop a row whose category has no rule (`unmapped="drop"`), hotels keep it as kind
+`other` (`unmapped="keep"`). A row's `fetched_at` is its raw file's entry in `_meta.json`, else the
+manifest's own fetch time.
 
 ### Categories
 
@@ -255,6 +261,10 @@ record -> cluster id, score, rule), `golden.parquet` (one record per cluster, wi
    coordinates from OSM, then Overture; websites from Overture, then Wikidata; opening hours from OSM, then
    Wikivoyage; descriptions from Wikivoyage, then Wikidata; category from OSM, Wikidata, Overture, then the
    generic Wikivoyage one. The sitelink count is the maximum over the cluster and the Wikidata item.
+   Two records of the same source in one cluster tie on precedence; the smaller source id wins.
+
+Clustering (`cluster.py`) and survivorship (`survivorship.py`) are shared with the hotels merge, which
+passes its own distances, spread limit and precedence (`config/stay_score.yaml`).
 
 ### Evaluation
 

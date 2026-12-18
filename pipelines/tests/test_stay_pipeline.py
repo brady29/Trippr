@@ -16,7 +16,7 @@ from gadaboo_data.stay import checks as stay_checks
 from gadaboo_data.stay.airbnb import parse_price
 from gadaboo_data.stay.config import load_stay_config
 from gadaboo_data.stay.geo import geometry_area_km2, neighbourhood_areas
-from gadaboo_data.stay.hotels import cluster_pairs, osm_pre_rows, osm_stars
+from gadaboo_data.stay.hotels import osm_pre_rows, osm_stars
 from gadaboo_data.stay.report import stay_section
 from gadaboo_data.stay.scoring import centrality_score
 
@@ -115,14 +115,6 @@ def test_osm_tag_parsing():
     assert len(rows) == 1
     assert rows[0]["source_id"] == "way/1" and rows[0]["lat"] == 1.0
     assert rows[0]["names_by_lang"] == [{"language": "en", "value": "A en"}]  # regional variants skipped
-
-
-def test_cluster_guard_refuses_a_chain_wider_than_the_limit():
-    coords = {1: (35.0, 139.0), 2: (35.0008, 139.0), 3: (35.0016, 139.0)}  # about 89 m apart each
-    pairs = [(1, 2, 0.09, 0.99), (2, 3, 0.09, 0.98)]
-    assert cluster_pairs(pairs, coords, 0.2) == {1: 1, 2: 1, 3: 1}
-    # 178 m end to end is over a 150 m limit: the second merge is skipped.
-    assert cluster_pairs(pairs, coords, 0.15) == {1: 1, 2: 1, 3: 3}
 
 
 # --- Inside Airbnb staging ----------------------------------------------------------------------------

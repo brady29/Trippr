@@ -19,10 +19,11 @@ from ..cities import load_cities, select_cities
 from ..layout import latest_extract_date, latest_raw_date, raw_sources
 from ..registry import Registry
 from ..settings import today
+from ..source_facts import HOTEL_SOURCES, STAY_EXTRACT_SOURCES
 
 log = logging.getLogger("gadaboo_data")
 
-EXTRACT_SOURCES = ("insideairbnb", "osm_lodging")
+EXTRACT_SOURCES = STAY_EXTRACT_SOURCES
 
 
 def _date(args: argparse.Namespace, out: Path) -> str:
@@ -72,10 +73,10 @@ def cmd_stay_stage(args: argparse.Namespace, registry: Registry, out: Path) -> i
 
     date = _date(args, out)
     sources_present = set(raw_sources(out, date))
-    if sources_present & set(hotels.HOTEL_SOURCES):
+    if sources_present & set(HOTEL_SOURCES):
         hotels.stage_hotels(out, date, registry=registry)
     else:
-        log.warning("no overture, foursquare or osm_lodging raw data for %s; hotels not staged", date)
+        log.warning("no %s raw data for %s; hotels not staged", ", ".join(HOTEL_SOURCES), date)
     if "insideairbnb" in sources_present:
         airbnb.stage_airbnb(out, date, registry=registry)
     else:
@@ -119,7 +120,7 @@ def add_commands(add: Callable[[str, Callable, str], argparse.ArgumentParser]) -
     """Register the stay commands on cli.py's parser (add is its local helper)."""
     p = add("stay-extract", cmd_stay_extract, "download Inside Airbnb (and optionally OSM lodging) into raw/")
     p.add_argument(
-        "--source", default="insideairbnb", help="insideairbnb, osm_lodging, a comma list or 'all'"
+        "--source", default="insideairbnb", help=f"{', '.join(STAY_EXTRACT_SOURCES)}, a comma list or 'all'"
     )
     p.add_argument("--cities", default="all", help="'all' or city codes (Inside Airbnb covers only some)")
     p.add_argument(

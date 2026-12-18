@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Literal
 
 from .settings import CONFIG_DIR
+from .source_facts import PLACE_SOURCES, SOURCES, MapStyle
 
 TAGS = ("sport", "tech", "nature", "culture", "food", "other")
 EXCLUDE = "exclude"
@@ -55,7 +56,7 @@ class CategoryMap:
     """
 
     source: str
-    style: Literal["label", "path", "tags", "exact"]
+    style: MapStyle
     rules: dict[str, str]
 
     def _resolve_tags(self, tag_key: str | None) -> tuple[str | None, Status]:
@@ -96,13 +97,8 @@ class CategoryMap:
         return None, "unmapped"
 
 
-MAP_STYLES: dict[str, Literal["label", "path", "tags", "exact"]] = {
-    "overture": "label",
-    "foursquare": "path",
-    "osm": "tags",
-    "wikidata": "exact",
-    "wikivoyage": "exact",
-}
+# Style of each place source's category map (source_facts.py holds the per-source facts).
+MAP_STYLES: dict[str, MapStyle] = {key: SOURCES[key].place_style for key in PLACE_SOURCES}  # type: ignore[misc]
 
 
 def osm_fetch_tags(rules: dict[str, str]) -> dict[str, list[str]]:

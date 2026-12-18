@@ -9,7 +9,7 @@ from gadaboo_data.cities import (
     trip_city_codes,
 )
 from gadaboo_data.duck import connect, rows, run
-from gadaboo_data.stage import assign_cities_sql, load_cities_table
+from gadaboo_data.staging import assign_cities_sql, load_cities_table
 
 
 @pytest.fixture(scope="module")
