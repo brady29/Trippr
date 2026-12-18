@@ -1,5 +1,6 @@
 "use client";
 
+import { revealStop } from "@/lib/reveal-stop";
 import type { RouteView } from "@gadaboo/contracts";
 import { countryTone } from "@/lib/country-tone";
 import { daysBetween, shortDate } from "@gadaboo/rules";
@@ -38,6 +39,7 @@ export function Timeline({ view, variant = "card" }: { view: RouteView; variant?
                 const card = document.getElementById(`stop-${s.id}`);
                 if (!card) return;
                 e.preventDefault();
+                revealStop(s.id);
                 card.scrollIntoView({ behavior: "smooth", block: "start" });
               }}
               className="flex w-full flex-col items-center justify-center hover:brightness-110 focus-visible:outline-offset-[-2px]"
