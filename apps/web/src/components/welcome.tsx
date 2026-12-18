@@ -428,7 +428,7 @@ const NEXT = ["Next", "Next", "Next", "Last: your account"];
  * answers wait on this device; once they are in, Gadaboo makes the first trip from them and starts planning it (or,
  * with too little to plan from, the new-trip form opens with them filled in).
  */
-export function Welcome({ children, signIn }: { children: ReactNode; signIn?: ReactNode }) {
+export function Welcome({ children, signIn, guest }: { children: ReactNode; signIn?: ReactNode; /** A way in without an account, offered under the first question. */ guest?: ReactNode }) {
   usePageTitle("Plan the big trip together");
   const [draft, update] = useSignupDraft();
   const [step, setStep] = useState(0);
@@ -575,6 +575,12 @@ export function Welcome({ children, signIn }: { children: ReactNode; signIn?: Re
                     <span className="text-sm text-[#a3a3a3]">Free. No card needed.</span>
                   )}
                 </div>
+                {step === 0 && guest ? (
+                  <div className="mt-6 max-w-[16rem] space-y-2" data-testid="welcome-guest">
+                    <p className="text-sm text-[#a3a3a3]">Rather not answer anything yet?</p>
+                    {guest}
+                  </div>
+                ) : null}
               </form>
             ) : (
               <div>

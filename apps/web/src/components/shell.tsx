@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useAuth } from "@/lib/auth";
 import { alignBoard, flapSequence } from "@/lib/flaps";
 import { usePageTitle } from "@/lib/title";
+import { PlanATripButton } from "./guest";
 import { JoinCard, JoinGate, SignInLink } from "./join";
 import { Spinner } from "./ui";
 import { Welcome } from "./welcome";
@@ -194,7 +195,7 @@ export function RequireAuth({ children, compact = false, lead }: { children: Rea
   if (status === "signedOut") {
     if (compact) return <JoinCard lead={lead} demo={false} />;
     return path === "/" ? (
-      <Welcome signIn={<SignInLink />}>
+      <Welcome signIn={<SignInLink />} guest={<PlanATripButton variant="secondary" />}>
         <JoinCard starts />
       </Welcome>
     ) : (
