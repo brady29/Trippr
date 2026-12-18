@@ -48,7 +48,16 @@ function departure(startDate: string): { big: string; small: string } {
  * The soonest trip as a night-flight map of its current route, with the countdown on flaps. The map itself opens the
  * route on the 3D globe; the trip's name opens the trip.
  */
-function NextDeparture({ trip }: { trip: TripListItem }) {
+function NextDeparture({
+  trip,
+  onDelete,
+  deleting = false,
+}: {
+  trip: TripListItem;
+  /** Owners can delete it from here: it has no trip card of its own. */
+  onDelete?: (trip: TripListItem) => void;
+  deleting?: boolean;
+}) {
   const router = useRouter();
   const detail = useTrip(trip.id);
   const current = detail.data?.routes.find((r) => r.isCurrent) ?? detail.data?.routes[0];
@@ -81,12 +90,24 @@ function NextDeparture({ trip }: { trip: TripListItem }) {
           <span className="blink mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-accent align-middle" />
           Next departure
         </span>
-        {canFly ? (
-          <span className="flex items-center gap-1.5 rounded-full border border-white/15 bg-board/70 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white/85 backdrop-blur-sm transition group-hover:border-accent/70 group-hover:text-white">
-            <GlobeIcon width={12} height={12} />
-            3D globe
-          </span>
-        ) : null}
+        <div className="flex items-center gap-1.5">
+          {canFly ? (
+            <span className="flex items-center gap-1.5 rounded-full border border-white/15 bg-board/70 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white/85 backdrop-blur-sm transition group-hover:border-accent/70 group-hover:text-white">
+              <GlobeIcon width={12} height={12} />
+              3D globe
+            </span>
+          ) : null}
+          {onDelete ? (
+            // Above the map's button, so opening the menu doesn't open the globe.
+            <div className="pointer-events-auto relative z-[3] -mr-1.5" data-testid="trip-row-menu">
+              <ActionMenu
+                onBoard
+                label={`${trip.name} options`}
+                actions={[{ label: deleting ? "Deleting…" : "Delete trip", danger: true, disabled: deleting, onSelect: () => onDelete(trip) }]}
+              />
+            </div>
+          ) : null}
+        </div>
       </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] flex items-end justify-between gap-3 bg-gradient-to-t from-board via-board/85 to-transparent px-5 pb-4 pt-16">
         <div className="min-w-0">
@@ -418,7 +439,7 @@ function Trips() {
               {!firstVisit ? <UsernamePrompt layout="card" /> : null}
               {/* After signing up: the taste quiz, once (guests get it when they set up their first trip). */}
               {!me?.isDemo && !me?.guest ? <TasteNudge layout="card" /> : null}
-              {next ? <NextDeparture trip={next} /> : null}
+              {next ? <NextDeparture trip={next} onDelete={canDelete(next)} deleting={deleteTrip.deleting.has(next.id)} /> : null}
               {/* The next departure is the map card; every other trip gets a card of its own. */}
               {list
                 .filter((t) => t.id !== next?.id)
