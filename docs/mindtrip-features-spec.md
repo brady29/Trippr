@@ -184,7 +184,7 @@ The existing kinds stay. The cap of 5 per answer stays for cards. A direct chang
 **How the agent writes:**
 
 - Replace `propose_changes` with a tool `change_plan` for editors. It takes the same list of changes. The server decides, by the rules above, whether to apply now or return a card. The tool result tells the model which happened, so it never says "done" when it wasn't.
-- Applying uses the existing `asUser` and `run()` in `changes.ts`, so every change goes through the normal routes, guards, version checks and `afterWrite`. Other members see it live.
+- Applying runs every operation as a Member action, through a Member session from `services/members` (`members.as(member)`), so every change goes through the normal routes, guards, version checks and `afterWrite`. Other members see it live.
 - Each applied change makes a change set (P2) with `via: "agent"`.
 - If the route version moved while the agent was thinking, the server reloads the route, re-checks the changes once, and either applies them or returns a card saying the plan changed.
 - After a direct change, the agent gets the fresh route view back in the tool result, so the rest of the answer is about the new plan (new end date, new checks, new estimate).
