@@ -88,6 +88,15 @@ export function StopCarousel({
     return () => window.removeEventListener(REVEAL_STOP, on);
   }, [stops, onActive]);
 
+  // On a phone the row of cities is wider than the screen: keep the one in front in view.
+  const row = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    const el = row.current;
+    const chip = el?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (!el || !chip) return;
+    el.scrollTo({ left: chip.offsetLeft - (el.clientWidth - chip.offsetWidth) / 2, behavior: reduced() ? "auto" : "smooth" });
+  }, [active]);
+
   const touch = useRef<{ x: number; y: number } | null>(null);
   const motion = reduced() ? "none" : undefined;
 
@@ -117,7 +126,7 @@ export function StopCarousel({
           </svg>
         </button>
         {/* The whole route in a row: where you are on it, and a way to any stop in one press. */}
-        <ol className="flex min-w-0 flex-1 items-center justify-center gap-1.5 overflow-x-auto py-1 [scrollbar-width:none]" aria-label="Go to a stop">
+        <ol ref={row} className="relative flex min-w-0 flex-1 items-center justify-center-safe gap-1.5 overflow-x-auto py-1 [scrollbar-width:none]" aria-label="Go to a stop">
           {stops.map((s, i) => (
             <li key={s.id} className="shrink-0">
               <button
