@@ -7,28 +7,27 @@ import {
   assistantFocusIds,
   hasRefs,
   acceptAttribute,
-  type ApiError as ApiErrorBody,
   type AssistantBookingOffer,
   type AssistantChangeCard,
-  type AssistantEvent,
   type AssistantDiff,
   type AssistantSettings,
   type AssistantProposal,
-  type AssistantProposalResult,
   type AssistantProposalStatus,
   type AssistantRefLabel,
   type AssistantThread,
   type AssistantTurn,
-  type ChangeSetUndoResult,
   type ChatMessage,
   type InboxItem,
 } from "@gadaboo/contracts";
-import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { diffKind, EXPANDED_KEY, keysAfter, keysAfterChange, mapHref, nodeId, targetLink, withChangeUndone, withProposal } from "@/lib/assistant";
+import { diffKind, EXPANDED_KEY, mapHref, nodeId, targetLink } from "@/lib/assistant";
+import { decideProposal, undoChangeSet, useAction } from "@/lib/assistant-actions";
+import { eventStream } from "@/lib/event-stream";
+import { afterEvent, changedThePlan, pendingAnswer, readEvent, withAnswer, type PendingAnswer } from "@/lib/pending-answer";
 import { routeHref } from "@/lib/routes";
-import { api, API_URL, ApiError, authHeaders } from "@/lib/api";
+import { api } from "@/lib/api";
 import { useChatUnread } from "@/lib/chat";
 import { useAuth } from "@/lib/auth";
 import type { Clip } from "@/lib/audio-recorder";
@@ -89,49 +88,6 @@ const DEMO_TURNS: AssistantTurn[] = [
 
 /** Photos the agent takes: one at a time, as JPEG after resizing (Safari turns HEIC into JPEG too). */
 const PHOTO_ACCEPT = acceptAttribute(["jpeg", "png", "webp", "heic"]);
-
-/**
- * Posts a question and reads the server-sent events until the answer is done. A photo or a voice clip goes as
- * multipart/form-data (the browser sets the boundary); a typed question as JSON.
- */
-async function streamAnswer(tripId: string, body: string | FormData, signal: AbortSignal, onEvent: (event: AssistantEvent) => void) {
-  let res: Response;
-  try {
-    res = await fetch(`${API_URL}/trips/${tripId}/assistant`, {
-      method: "POST",
-      headers: { ...(await authHeaders()), ...(typeof body === "string" ? { "content-type": "application/json" } : {}) },
-      body,
-      signal,
-    });
-  } catch (e) {
-    if (signal.aborted) throw e;
-    throw new ApiError(0, "network", "I can't reach the server. Check your connection and try again.");
-  }
-  if (!res.ok || !res.body) {
-    let body: ApiErrorBody | undefined;
-    try {
-      body = (await res.json()) as ApiErrorBody;
-    } catch {
-      body = undefined;
-    }
-    throw new ApiError(res.status, body?.error.code ?? "internal", body?.error.message ?? `Request failed (${res.status})`);
-  }
-  const reader = res.body.getReader();
-  const decoder = new TextDecoder();
-  let buffer = "";
-  for (;;) {
-    const { value, done } = await reader.read();
-    if (done) break;
-    buffer += decoder.decode(value, { stream: true });
-    let cut: number;
-    while ((cut = buffer.indexOf("\n\n")) >= 0) {
-      const block = buffer.slice(0, cut);
-      buffer = buffer.slice(cut + 2);
-      const data = /^data: (.+)$/m.exec(block)?.[1];
-      if (data) onEvent(JSON.parse(data) as AssistantEvent);
-    }
-  }
-}
 
 function ToolLines({ tools }: { tools: string[] }) {
   if (!tools.length) return null;
@@ -226,42 +182,15 @@ function DiffView({ diff, split }: { diff: AssistantDiff; split: boolean }) {
   );
 }
 
-/** Refreshes what a suggestion changed; live updates skip your own changes, so the panel does it. */
-function invalidateAfter(qc: QueryClient, tripId: string, proposal: AssistantProposal) {
-  for (const queryKey of keysAfter(tripId, proposal)) void qc.invalidateQueries({ queryKey });
-}
-
 /** One suggested change: what it does, Apply and Dismiss, and what happened. Editors and owners only. */
 function ProposalCard({ proposal, tripId, onNavigate, split }: { proposal: AssistantProposal; tripId: string; onNavigate: () => void; split: boolean }) {
   const qc = useQueryClient();
-  const [busy, setBusy] = useState<"apply" | "dismiss" | null>(null);
-  const [error, setError] = useState<unknown>(null);
+  const { busy, error, run } = useAction<"apply" | "dismiss">();
   // Open suggestions always show the change, so it is seen before it is approved; done ones only on request,
   // also when a card on screen goes stale, as its view no longer matches the plan.
   const [showDiff, setShowDiff] = useState(false);
 
-  const store = (next: AssistantProposal) => qc.setQueryData<AssistantThread>(keys.assistantThread(tripId), (old) => withProposal(old, next));
-
-  const act = async (action: "apply" | "dismiss") => {
-    setBusy(action);
-    setError(null);
-    try {
-      const res = await api<AssistantProposalResult>(`/trips/${tripId}/assistant/proposals/${encodeURIComponent(proposal.id)}/${action}`, { method: "POST" });
-      store(res.proposal);
-      if (action === "apply" && res.proposal.status === "applied") {
-        invalidateAfter(qc, tripId, res.proposal);
-        // Other open suggestions on that route, or ideas for that city, now show the plan as it is after this one.
-        void qc.invalidateQueries({ queryKey: keys.assistantThread(tripId) });
-      }
-    } catch (e) {
-      const stale = (e instanceof ApiError && e.code === "version_conflict" ? (e.details as { proposal?: AssistantProposal } | undefined)?.proposal : undefined) ?? null;
-      if (stale) store(stale);
-      else setError(e);
-      void qc.invalidateQueries({ queryKey: keys.assistantThread(tripId) });
-    } finally {
-      setBusy(null);
-    }
-  };
+  const act = (action: "apply" | "dismiss") => run(action, () => decideProposal(qc, { in: "assistant", tripId }, proposal, action));
 
   const link = proposal.status === "applied" && proposal.target ? targetLink(tripId, proposal.target) : null;
   const done = proposal.status !== "open";
@@ -333,25 +262,11 @@ function ProposalCard({ proposal, tripId, onNavigate, split }: { proposal: Assis
 /** A change the agent made: what changed, the before and after on request, and Undo. Editors and owners only. */
 function ChangeCard({ change, tripId, actorName, onNavigate, split }: { change: AssistantChangeCard; tripId: string; actorName: string; onNavigate: () => void; split: boolean }) {
   const qc = useQueryClient();
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<unknown>(null);
+  const { busy, error, run } = useAction<"undo">();
   const [showDiff, setShowDiff] = useState(false);
   const undone = change.status === "undone";
 
-  const undo = async () => {
-    setBusy(true);
-    setError(null);
-    try {
-      const res = await api<ChangeSetUndoResult>(`/changesets/${encodeURIComponent(change.changeSetId)}/undo`, { method: "POST" });
-      qc.setQueryData<AssistantThread>(keys.assistantThread(tripId), (old) => withChangeUndone(old, change.changeSetId, res.changeSet.undoneAt ?? new Date().toISOString()));
-      for (const queryKey of keysAfterChange(tripId)) void qc.invalidateQueries({ queryKey });
-    } catch (e) {
-      setError(e);
-      void qc.invalidateQueries({ queryKey: keys.assistantThread(tripId) });
-    } finally {
-      setBusy(false);
-    }
-  };
+  const undo = () => run("undo", () => undoChangeSet(qc, tripId, change.changeSetId));
 
   return (
     <li className="rounded-xl border border-ok/40 bg-ok/5 px-3 py-2.5" data-testid="assistant-change" data-status={change.status}>
@@ -393,7 +308,7 @@ function ChangeCard({ change, tripId, actorName, onNavigate, split }: { change: 
       {change.note ? <p className="mt-1 text-xs text-ink-soft">{change.note}</p> : null}
       <div className="mt-2 flex items-center gap-3">
         {!undone ? (
-          <Button size="sm" variant="ghost" onClick={() => void undo()} disabled={busy} data-testid="assistant-undo">
+          <Button size="sm" variant="ghost" onClick={() => void undo()} disabled={busy !== null} data-testid="assistant-undo">
             {busy ? "Undoing…" : "Undo"}
           </Button>
         ) : null}
@@ -424,7 +339,7 @@ function BookingOfferCard({ offer, tripId }: { offer: AssistantBookingOffer; tri
     try {
       const item = await api<InboxItem>(`/inbox/${encodeURIComponent(offer.inboxItemId)}/${action === "save" ? "accept" : "dismiss"}`, { method: "POST" });
       setState((s) => ({ ...s, status: item.status === "applied" ? "saved" : item.status === "dismissed" ? "dismissed" : item.status === "failed" ? "failed" : "open", note: item.note }));
-      for (const queryKey of keysAfterChange(tripId)) void qc.invalidateQueries({ queryKey });
+      refreshAfter(qc, { kind: "changeSet", tripId });
       refreshAfter(qc, { kind: "inbox", tripId });
     } catch (e) {
       setError(e);
@@ -674,17 +589,6 @@ function Conversation({
   );
 }
 
-interface Pending {
-  question: string;
-  text: string;
-  tools: string[];
-  input?: AssistantTurn["input"];
-  /** A voice message whose words haven't come back yet. */
-  listening?: boolean;
-  /** The photo sent, shown in the bubble while the answer streams. */
-  photo?: string | null;
-}
-
 /** Wide enough for the expand button (Tailwind's sm) and for Before and After side by side. */
 const WIDE = "(min-width: 640px)";
 
@@ -712,7 +616,7 @@ export default function AssistantPanel({ tripId, onClose, initialDraft }: { trip
     enabled: ready,
   });
   const [draft, setDraft] = useState(initialDraft ?? "");
-  const [pending, setPending] = useState<Pending | null>(null);
+  const [pending, setPending] = useState<PendingAnswer | null>(null);
   // A photo waiting to go with the next question (resized), and its preview.
   const [photo, setPhoto] = useState<{ file: File; url: string } | null>(null);
   const photoInput = useRef<HTMLInputElement>(null);
@@ -769,36 +673,25 @@ export default function AssistantPanel({ tripId, onClose, initialDraft }: { trip
       setError(null);
       setDraft("");
       setPhoto(null);
-      const how: AssistantTurn["input"] = clip ? "voice" : attached ? "photo" : undefined;
-      setPending({ question: clip ? "" : question, text: "", tools: [], input: how, listening: Boolean(clip), photo: attached?.url ?? null });
+      let answer = pendingAnswer(question, { voice: Boolean(clip), photo: attached?.url });
+      setPending(answer);
       const controller = new AbortController();
       abort.current = controller;
-      // A voice message stands for what was heard.
-      let asked = question;
-      let ok = false;
       try {
-        const body = clip || attached ? questionForm(question, { photo: attached?.file, clip }) : JSON.stringify({ message: question });
-        await streamAnswer(tripId, body, controller.signal, (event) => {
-          if (event.type === "transcript") {
-            asked = event.text;
-            setPending((p) => (p ? { ...p, question: event.text, listening: false } : p));
-          } else if (event.type === "text") setPending((p) => (p ? { ...p, text: p.text + event.text } : p));
-          else if (event.type === "tool") setPending((p) => (p ? { ...p, tools: [...p.tools, event.label] } : p));
-          else if (event.type === "error") setError(new Error(event.message));
-          else if (event.type === "done") {
-            ok = true;
-            // Live updates skip your own changes: refresh what the agent changed.
-            if (event.turn.changes?.length) for (const queryKey of keysAfterChange(tripId, { holdsThread: true })) void qc.invalidateQueries({ queryKey });
-            qc.setQueryData<AssistantThread>(keys.assistantThread(tripId), (old) =>
-              old
-                ? {
-                    ...old,
-                    usedToday: event.usedToday,
-                    turns: [...old.turns, { role: "user", text: asked, at: event.turn.at, ...(how ? { input: how } : {}) }, event.turn],
-                  }
-                : old,
-            );
-          }
+        await eventStream(`/trips/${tripId}/assistant`, {
+          method: "POST",
+          body: clip || attached ? questionForm(question, { photo: attached?.file, clip }) : JSON.stringify({ message: question }),
+          signal: controller.signal,
+          onFrame: ({ data }) => {
+            const event = readEvent(data);
+            answer = afterEvent(answer, event);
+            setPending(answer);
+            if (event.type === "error") setError(new Error(event.message));
+            if (event.type !== "done") return;
+            // Live updates skip your own changes: refresh what the agent changed. The conversation is written here.
+            if (changedThePlan(answer)) refreshAfter(qc, { kind: "changeSet", tripId }, { holds: [keys.assistantThread(tripId)] });
+            qc.setQueryData<AssistantThread>(keys.assistantThread(tripId), (old) => withAnswer(old, answer));
+          },
         });
       } catch (e) {
         if (!controller.signal.aborted) {
@@ -811,7 +704,7 @@ export default function AssistantPanel({ tripId, onClose, initialDraft }: { trip
       } finally {
         abort.current = null;
         setPending(null);
-        if (ok && attached) URL.revokeObjectURL(attached.url);
+        if (answer.done && attached) URL.revokeObjectURL(attached.url);
         input.current?.focus();
       }
     },

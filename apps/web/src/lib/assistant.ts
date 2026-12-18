@@ -7,7 +7,7 @@ import type {
   AssistantThread,
   ChangeSetView,
 } from "@gadaboo/contracts";
-import { keys, staleAfter, type QueryKey } from "./query-keys";
+import { keys, staleAfter, type Change, type QueryKey } from "./query-keys";
 import { routeHref } from "./routes";
 
 /** The Gadaboo agent's pure helpers, shared by the panel and its tests. */
@@ -42,8 +42,13 @@ export function withProposal(thread: AssistantThread | undefined, next: Assistan
 
 /** The cached answers an applied suggestion can change (live updates skip your own changes, so the panel refreshes them). */
 export function keysAfter(tripId: string, proposal: Pick<AssistantProposal, "kind">): QueryKey[] {
+  return staleAfter(proposalChange(tripId, proposal));
+}
+
+/** What applying a suggestion changed, in the terms the cache goes by. */
+export function proposalChange(tripId: string, proposal: Pick<AssistantProposal, "kind">): Change {
   // A suggestion doesn't say which Route it changed, so every cached Route is refreshed.
-  return staleAfter(proposal.kind === "add_activity" ? { kind: "idea", tripId } : { kind: "route", tripId });
+  return proposal.kind === "add_activity" ? { kind: "idea", tripId } : { kind: "route", tripId };
 }
 
 /** The thread with one change card marked undone (after its Undo). */

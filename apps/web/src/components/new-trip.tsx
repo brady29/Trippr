@@ -1,36 +1,45 @@
 "use client";
 
-import type { City, SeedResult, TripSetupInput } from "@gadaboo/contracts";
-import {
-  DEFAULT_BUDGET_STYLE,
-  INTERESTS,
-  INTEREST_LABEL,
-  PACES,
-  PACE_LABEL,
-  PACE_NIGHTS,
-  STYLE_LABELS,
-  STYLE_MAX_FOR,
-  STYLE_MIN,
-  budgetPerPerson,
-  dailyEstimateCad,
-  daysBetween,
-  flightClassFactor,
-  guessTripShape,
-  shortDate,
-  type BudgetMode,
-  type BudgetStyle,
-  type Interest,
-  type StyleKey,
-  type TripPace,
-} from "@gadaboo/rules";
+import type { City, SeedResult } from "@gadaboo/contracts";
+import { INTERESTS, INTEREST_LABEL, PACES, PACE_LABEL, STYLE_LABELS, STYLE_MAX_FOR, STYLE_MIN, flightClassFactor, shortDate, type BudgetMode, type StyleKey } from "@gadaboo/rules";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { answeredTaste, useMyTaste } from "@/lib/taste-quiz";
+import {
+  MAX_MUST_DOS,
+  addMustDo,
+  addPlace,
+  budgetRange,
+  hasPlace,
+  homeByTooEarly,
+  isDayTrip,
+  newDraft,
+  perPersonBudget as budgetEach,
+  readyMustDos,
+  removeMustDo,
+  removePlace,
+  roughEstimate,
+  setBudgetPer,
+  stepOpen,
+  toggleInterest,
+  tripBody,
+  tripNights,
+  tripStepOk,
+  typedAmount,
+  updateMustDo,
+  withSeed,
+  withSignup,
+  withTaste,
+  withoutSignup,
+  type Country,
+  type NewTripDraft,
+  type Place,
+} from "@/lib/new-trip";
 import { addSeedIdeas, clearSeed, ideasFrom, savePendingIdeas, seedPlacesLine, seedPrefill } from "@/lib/seed";
-import { clearDraft, draftTripName, type SignupDraft } from "@/lib/signup-draft";
+import { clearDraft, type SignupDraft } from "@/lib/signup-draft";
 import { TasteQuizDialog } from "./taste-quiz";
 import { keys } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
@@ -39,10 +48,6 @@ import { CityField } from "./city-field";
 import { Button, ErrorNote, Input, Label } from "./ui";
 import { CityGuideBadge } from "./city-guide";
 import { refreshAfter } from "@/lib/query-keys";
-
-type MustDoRow = { key: number; city: City | null; title: string; from: string; to: string };
-type Country = { iso: string; name: string; cities: number };
-type Place = { kind: "city"; city: City } | { kind: "country"; country: Country };
 
 const STEPS = [
   { key: "trip", title: "The trip" },
@@ -64,10 +69,6 @@ const BUDGET_MODES: { mode: BudgetMode; title: string; detail: string }[] = [
   { mode: "flexible", title: "Flexible", detail: "I'll plan to your comfort levels and show you what it costs" },
   { mode: "unknown", title: "Not sure yet", detail: "I'll show you what a trip like this usually costs" },
 ];
-
-/** Budget slider steps: per person, or for the whole group. */
-const PERSON_STEP = 250;
-const PERSON_MAX = 25_000;
 
 const SECTION = "text-xs font-semibold text-ink-soft";
 
@@ -250,7 +251,7 @@ export const START_TRIP_EVENT = "gadaboo:start-trip";
 export function NewTripWizard({
   startOpen,
   seed = null,
-  draft = null,
+  draft: signup = null,
   launcher = true,
 }: {
   startOpen: boolean;
@@ -284,28 +285,11 @@ export function NewTripWizard({
     nameField.current?.scrollIntoView({ behavior: "smooth", block: "center" });
     nameField.current?.focus({ preventScroll: true });
   }, [startAsked]);
-  // The trip
-  const [name, setName] = useState("");
-  const [startDate, setStartDate] = useState("");
-  const [latestReturn, setLatestReturn] = useState("");
-  const [home, setHome] = useState<City | null>(null);
-  // Where
-  const [places, setPlaces] = useState<Place[]>([]);
-  const [notes, setNotes] = useState("");
-  const [interests, setInterests] = useState<Interest[]>([]);
-  const [pace, setPace] = useState<TripPace>("balanced");
-  const [mustDos, setMustDos] = useState<MustDoRow[]>([]);
+  // Everything the five steps hold; what it means and what it becomes is in lib/new-trip.
+  const [draft, setDraft] = useState<NewTripDraft>(newDraft);
+  const set = (patch: Partial<NewTripDraft>) => setDraft((d) => ({ ...d, ...patch }));
+  const { name, startDate, latestReturn, home, places, notes, interests, pace, mustDos, travellers, budgetMode, budgetPer, amount, style, plan } = draft;
   const [showMustDos, setShowMustDos] = useState(false);
-  const nextKey = useRef(1);
-  // Group and budget
-  const [travellers, setTravellers] = useState(2);
-  const [budgetMode, setBudgetMode] = useState<BudgetMode>("unknown");
-  const [budgetPer, setBudgetPer] = useState<"person" | "group">("person");
-  const [amount, setAmount] = useState(4000);
-  // Comfort
-  const [style, setStyle] = useState<BudgetStyle>(DEFAULT_BUDGET_STYLE);
-  // Review
-  const [plan, setPlan] = useState(true);
   // A guest who hasn't taken the taste quiz gets it between creating the trip and setting it up (spec feature 6).
   const { isGuest } = useAuth();
   const mine = useMyTaste();
@@ -316,8 +300,7 @@ export function NewTripWizard({
     const taste = answeredTaste(mine.data);
     if (prefilled.current || !taste) return;
     prefilled.current = true;
-    if (taste.tags.length) setInterests((list) => (list.length ? list : taste.tags));
-    if (taste.pace) setPace(taste.pace);
+    setDraft((d) => withTaste(d, taste));
   }, [mine.data]);
 
   // Started from a link or a screenshot (spec feature 5): its cities, places and notes, filled in once.
@@ -325,14 +308,9 @@ export function NewTripWizard({
   useEffect(() => {
     if (!seed || seeded.current === seed) return;
     seeded.current = seed;
-    const p = seedPrefill(seed);
-    setName((was) => was || p.name);
-    setPlaces(p.cities.map((city) => ({ kind: "city" as const, city })));
-    setNotes((was) => was || p.notes);
-    if (p.mustDos.length) {
-      setMustDos(p.mustDos.map((m) => ({ key: nextKey.current++, city: m.city, title: m.title, from: "", to: "" })));
-      setShowMustDos(true);
-    }
+    setDraft((d) => withSeed(d, seed));
+    // The seed's places come in as must-do rows; show them.
+    if (seedPrefill(seed).mustDos.length) setShowMustDos(true);
     setOpen(true);
     // Below a list of trips the form opens out of sight; bring it up.
     requestAnimationFrame(() => document.querySelector('form[aria-label="Plan a new trip"]')?.scrollIntoView({ behavior: "smooth", block: "start" }));
@@ -344,68 +322,28 @@ export function NewTripWizard({
   const drafted = useRef<SignupDraft | null>(null);
   const [fromDraft, setFromDraft] = useState(false);
   useEffect(() => {
-    if (!draft || drafted.current === draft) return;
-    drafted.current = draft;
-    setName((was) => was || draftTripName(draft));
-    if (draft.home) setHome((was) => was ?? draft.home!.city);
-    if (draft.places.length) setPlaces((was) => (was.length ? was : draft.places));
-    if (draft.startDate) setStartDate((was) => was || draft.startDate);
-    if (draft.latestReturn) setLatestReturn((was) => was || draft.latestReturn);
-    if (draft.travellers) setTravellers(draft.travellers);
+    if (!signup || drafted.current === signup) return;
+    drafted.current = signup;
+    setDraft((d) => withSignup(d, signup));
     setFromDraft(true);
     setOpen(true);
-  }, [draft]);
+  }, [signup]);
 
-  const ready = mustDos.filter((m) => m.city && m.title.trim() && m.from);
-  const nights = startDate && latestReturn && latestReturn > startDate ? daysBetween(startDate, latestReturn) : null;
+  const ready = readyMustDos(draft);
+  const nights = tripNights(draft);
   // Today where the person is, as the date boxes write it.
   const todayLocal = new Date().toLocaleDateString("en-CA");
-  const cityPlaces = places.flatMap((p) => (p.kind === "city" ? [p.city] : []));
-  const countryPlaces = places.flatMap((p) => (p.kind === "country" ? [p.country] : []));
-  const budget = { mode: budgetMode, amountCad: budgetMode === "set" ? amount : null, per: budgetPer };
-  const perPersonBudget = budgetPerPerson(budget, travellers);
+  const perPersonBudget = budgetEach(draft);
   // Home the same day is a day trip.
-  const tripOk = Boolean(name.trim() && startDate && (!latestReturn || latestReturn >= startDate));
-  const sameDay = Boolean(startDate && latestReturn === startDate);
-
+  const tripOk = tripStepOk(draft);
+  const sameDay = isDayTrip(draft);
   // A rough figure for the review: days on the ground at these comfort levels, before flights.
-  const previewIso = cityPlaces[0]?.countryIso ?? countryPlaces[0]?.iso ?? ready[0]?.city?.countryIso ?? null;
-  const day = previewIso ? dailyEstimateCad(previewIso, style) : null;
-  const dayTotal = day ? day.stay + day.food + day.activities + day.local : null;
-  const guessNights = nights ?? Math.max(7, PACE_NIGHTS[pace] * Math.max(1, cityPlaces.length + countryPlaces.length * 2));
-  // A day trip is one day out: food, getting around and things to do, with no stay.
-  const groundPerPerson = day && dayTotal ? (sameDay ? day.food + day.activities + day.local : dayTotal * guessNights) : null;
-  // The places named so far, must-do cities included, for guessing the kind of trip.
-  const namedPlaces = new Set([...cityPlaces.map((c) => c.code), ...ready.map((m) => m.city!.code)]).size + countryPlaces.length * 2;
+  const rough = roughEstimate(draft);
+  const budgetSlider = budgetRange(draft);
 
   const create = useMutation({
     mutationFn: async () => {
-      const setup: TripSetupInput = {
-        cityCodes: cityPlaces.map((c) => c.code),
-        countries: countryPlaces.map((c) => c.iso),
-        notes: notes.trim(),
-        interests,
-        pace,
-        budget,
-        plan,
-      };
-      const made = await api<{ id: string; routeId: string; setup?: string }>("/trips", {
-        method: "POST",
-        body: {
-          name: name.trim(),
-          startDate,
-          shape: guessTripShape({ startDate, latestReturn, places: namedPlaces }),
-          travellers,
-          ...(home ? { homeCity: home.name, homeCityCode: home.code } : {}),
-          ...(latestReturn ? { latestReturn } : {}),
-          ...(ready.length ? { mustDos: ready.map((m) => ({ cityCode: m.city!.code, title: m.title.trim(), from: m.from, to: m.to && m.to >= m.from ? m.to : m.from })) } : {}),
-          styleStay: style.stay,
-          styleFood: style.food,
-          styleActivities: style.activities,
-          styleFlight: style.flight,
-          setup,
-        },
-      });
+      const made = await api<{ id: string; routeId: string; setup?: string }>("/trips", { method: "POST", body: tripBody(draft) });
       // The places from the link become ideas: after setup when Gadaboo plans the trip, otherwise now.
       if (seedIdeas) {
         if (plan) savePendingIdeas(made.id, seedIdeas);
@@ -413,7 +351,7 @@ export function NewTripWizard({
       }
       if (seed) clearSeed();
       // The welcome page's answers have done their job.
-      if (draft) clearDraft();
+      if (signup) clearDraft();
       return made;
     },
     onSuccess: ({ id, routeId }) => {
@@ -424,8 +362,6 @@ export function NewTripWizard({
     },
   });
 
-  const updateMustDo = (key: number, patch: Partial<MustDoRow>) => setMustDos((list) => list.map((m) => (m.key === key ? { ...m, ...patch } : m)));
-  const samePlace = (a: Place, b: Place) => (a.kind === "city" && b.kind === "city" ? a.city.code === b.city.code : a.kind === "country" && b.kind === "country" ? a.country.iso === b.country.iso : false);
   const last = STEPS.length - 1;
   const go = (n: number) => setStep(Math.max(0, Math.min(last, n)));
 
@@ -462,7 +398,7 @@ export function NewTripWizard({
         value={level}
         min={STYLE_MIN}
         max={STYLE_MAX_FOR[key]}
-        onChange={(n) => setStyle((s) => ({ ...s, [key]: n }))}
+        onChange={(n) => setDraft((d) => ({ ...d, style: { ...d.style, [key]: n } }))}
         valueText={labels[level - 1] ?? ""}
         ends={[labels[0]!, labels.at(-1)!]}
       />
@@ -485,8 +421,8 @@ export function NewTripWizard({
           <li key={s.key}>
             <button
               type="button"
-              onClick={() => (i === 0 || tripOk ? go(i) : undefined)}
-              disabled={i > 0 && !tripOk}
+              onClick={() => (stepOpen(draft, i) ? go(i) : undefined)}
+              disabled={!stepOpen(draft, i)}
               aria-current={i === step ? "step" : undefined}
               className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-40 ${i === step ? "bg-ink text-paper" : i < step ? "text-ink hover:bg-paper-2" : "text-ink-soft hover:bg-paper-2"}`}
             >
@@ -513,12 +449,7 @@ export function NewTripWizard({
               onClick={() => {
                 clearDraft();
                 setFromDraft(false);
-                setName("");
-                setHome(null);
-                setPlaces([]);
-                setStartDate("");
-                setLatestReturn("");
-                setTravellers(2);
+                setDraft(withoutSignup);
               }}
             >
               Start empty
@@ -529,7 +460,7 @@ export function NewTripWizard({
           <>
             <div>
               <Label htmlFor="trip-name">Trip name</Label>
-              <Input ref={nameField} id="trip-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Japan in the spring" required autoFocus={!startOpen} />
+              <Input ref={nameField} id="trip-name" value={name} onChange={(e) => set({ name: e.target.value })} placeholder="Japan in the spring" required autoFocus={!startOpen} />
             </div>
             <fieldset className="space-y-2">
               <legend className={SECTION}>When</legend>
@@ -537,11 +468,11 @@ export function NewTripWizard({
                 <div>
                   <Label htmlFor="trip-start">Starts</Label>
                   {/* The calendar opens on today and greys out the past: a new trip starts today or later. */}
-                  <Input id="trip-start" type="date" value={startDate} min={todayLocal} onChange={(e) => setStartDate(e.target.value)} required />
+                  <Input id="trip-start" type="date" value={startDate} min={todayLocal} onChange={(e) => set({ startDate: e.target.value })} required />
                 </div>
                 <div>
                   <Label htmlFor="trip-latest">Home by (optional)</Label>
-                  <Input id="trip-latest" type="date" value={latestReturn} min={startDate || undefined} onChange={(e) => setLatestReturn(e.target.value)} />
+                  <Input id="trip-latest" type="date" value={latestReturn} min={startDate || undefined} onChange={(e) => set({ latestReturn: e.target.value })} />
                 </div>
               </div>
               <p className="text-xs text-ink-faint">
@@ -555,19 +486,19 @@ export function NewTripWizard({
                   ? "A day trip: out and back the same day."
                   : nights
                   ? `Up to ${nights} nights. I'll plan to fit, and if a route runs past ${shortDate(latestReturn)}, I'll flag it with ways to fix it.`
-                  : latestReturn && startDate && latestReturn < startDate
+                  : homeByTooEarly(draft)
                     ? "Home by can't be before the start."
                     : "If you need to be home by a certain day, set it here. Otherwise I'll suggest a length."}
               </p>
             </fieldset>
-            <CityField id="trip-home" label="Home city (optional)" value={home} onChange={setHome} placeholder="Toronto" hint="I'll use this to estimate getting there and back." />
+            <CityField id="trip-home" label="Home city (optional)" value={home} onChange={(city) => set({ home: city })} placeholder="Toronto" hint="I'll use this to estimate getting there and back." />
           </>
         ) : null}
 
         {step === 1 ? (
           <>
             <div className="space-y-2">
-              <PlaceSearch onPick={(p) => setPlaces((list) => (list.some((x) => samePlace(x, p)) || list.length >= 12 ? list : [...list, p]))} taken={(p) => places.some((x) => samePlace(x, p))} />
+              <PlaceSearch onPick={(p) => setDraft((d) => addPlace(d, p))} taken={(p) => hasPlace(draft, p)} />
               {places.length ? (
                 <ul className="flex flex-wrap gap-1.5" aria-label="Places picked">
                   {places.map((p) => {
@@ -575,7 +506,7 @@ export function NewTripWizard({
                     return (
                       <li key={p.kind === "city" ? p.city.code : p.country.iso} className="inline-flex h-8 items-center gap-1 rounded-full bg-paper-2 pl-3 pr-1 text-sm">
                         {label}
-                        <button type="button" className="grid h-6 w-6 place-items-center rounded-full text-ink-soft hover:bg-card hover:text-ink" aria-label={`Remove ${label}`} onClick={() => setPlaces((list) => list.filter((x) => !samePlace(x, p)))}>
+                        <button type="button" className="grid h-6 w-6 place-items-center rounded-full text-ink-soft hover:bg-card hover:text-ink" aria-label={`Remove ${label}`} onClick={() => setDraft((d) => removePlace(d, p))}>
                           ×
                         </button>
                       </li>
@@ -593,7 +524,7 @@ export function NewTripWizard({
                 id="trip-notes"
                 value={notes}
                 maxLength={500}
-                onChange={(e) => setNotes(e.target.value)}
+                onChange={(e) => set({ notes: e.target.value })}
                 rows={2}
                 placeholder="A few beach days at the end, no early starts, one of us is vegetarian…"
                 className="w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-ink placeholder:text-ink-faint focus:border-ink-soft focus:outline-none"
@@ -604,7 +535,7 @@ export function NewTripWizard({
               <legend className={SECTION}>What you&apos;re into</legend>
               <div className="flex flex-wrap gap-1.5">
                 {INTERESTS.map((i) => (
-                  <Chip key={i} on={interests.includes(i)} onClick={() => setInterests((list) => (list.includes(i) ? list.filter((x) => x !== i) : [...list, i]))}>
+                  <Chip key={i} on={interests.includes(i)} onClick={() => setDraft((d) => toggleInterest(d, i))}>
                     {INTEREST_LABEL[i]}
                   </Chip>
                 ))}
@@ -620,7 +551,7 @@ export function NewTripWizard({
                     type="button"
                     role="radio"
                     aria-checked={pace === p}
-                    onClick={() => setPace(p)}
+                    onClick={() => set({ pace: p })}
                     className={`rounded-xl border px-3 py-2 text-left transition-colors ${pace === p ? "border-ink bg-paper ring-1 ring-ink" : "border-line hover:border-ink-faint"}`}
                   >
                     <span className="block text-sm font-semibold">{PACE_LABEL[p].title}</span>
@@ -637,7 +568,7 @@ export function NewTripWizard({
                   size="sm"
                   onClick={() => {
                     setShowMustDos(true);
-                    setMustDos([{ key: nextKey.current++, city: null, title: "", from: "", to: "" }]);
+                    setDraft((d) => addMustDo({ ...d, mustDos: [] }));
                   }}
                 >
                   Add a must-do
@@ -653,26 +584,26 @@ export function NewTripWizard({
                   <ul className="space-y-2" data-testid="must-dos">
                     {mustDos.map((m, i) => (
                       <li key={m.key} className="grid gap-2 rounded-xl bg-paper p-2.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_8.5rem_8.5rem_auto] sm:items-end">
-                        <CityField id={`must-city-${m.key}`} label="City" value={m.city} onChange={(city) => updateMustDo(m.key, { city })} placeholder="Kyoto" />
+                        <CityField id={`must-city-${m.key}`} label="City" value={m.city} onChange={(city) => setDraft((d) => updateMustDo(d, m.key, { city }))} placeholder="Kyoto" />
                         <div>
                           <Label htmlFor={`must-title-${m.key}`}>What</Label>
-                          <Input id={`must-title-${m.key}`} value={m.title} onChange={(e) => updateMustDo(m.key, { title: e.target.value })} placeholder="Aoi Matsuri" />
+                          <Input id={`must-title-${m.key}`} value={m.title} onChange={(e) => setDraft((d) => updateMustDo(d, m.key, { title: e.target.value }))} placeholder="Aoi Matsuri" />
                         </div>
                         <div>
                           <Label htmlFor={`must-from-${m.key}`}>On</Label>
-                          <Input id={`must-from-${m.key}`} type="date" value={m.from} min={startDate || undefined} onChange={(e) => updateMustDo(m.key, { from: e.target.value })} />
+                          <Input id={`must-from-${m.key}`} type="date" value={m.from} min={startDate || undefined} onChange={(e) => setDraft((d) => updateMustDo(d, m.key, { from: e.target.value }))} />
                         </div>
                         <div>
                           <Label htmlFor={`must-to-${m.key}`}>Until (optional)</Label>
-                          <Input id={`must-to-${m.key}`} type="date" value={m.to} min={m.from || undefined} onChange={(e) => updateMustDo(m.key, { to: e.target.value })} />
+                          <Input id={`must-to-${m.key}`} type="date" value={m.to} min={m.from || undefined} onChange={(e) => setDraft((d) => updateMustDo(d, m.key, { to: e.target.value }))} />
                         </div>
-                        <Button variant="ghost" size="sm" onClick={() => setMustDos((list) => list.filter((x) => x.key !== m.key))} aria-label={`Remove must-do ${i + 1}`}>
+                        <Button variant="ghost" size="sm" onClick={() => setDraft((d) => removeMustDo(d, m.key))} aria-label={`Remove must-do ${i + 1}`}>
                           Remove
                         </Button>
                       </li>
                     ))}
                   </ul>
-                  <Button size="sm" onClick={() => setMustDos((list) => [...list, { key: nextKey.current++, city: null, title: "", from: "", to: "" }])} disabled={mustDos.length >= 12}>
+                  <Button size="sm" onClick={() => setDraft(addMustDo)} disabled={mustDos.length >= MAX_MUST_DOS}>
                     Add another must-do
                   </Button>
                 </>
@@ -689,7 +620,7 @@ export function NewTripWizard({
               value={travellers}
               min={1}
               max={20}
-              onChange={setTravellers}
+              onChange={(n) => set({ travellers: n })}
               valueText={travellers === 1 ? "Just me" : `${travellers} people`}
               ends={["Solo", "20"]}
             />
@@ -702,7 +633,7 @@ export function NewTripWizard({
                     type="button"
                     role="radio"
                     aria-checked={budgetMode === b.mode}
-                    onClick={() => setBudgetMode(b.mode)}
+                    onClick={() => set({ budgetMode: b.mode })}
                     className={`rounded-xl border px-3 py-2 text-left transition-colors ${budgetMode === b.mode ? "border-ink bg-paper ring-1 ring-ink" : "border-line hover:border-ink-faint"}`}
                   >
                     <span className="block text-sm font-semibold">{b.title}</span>
@@ -718,12 +649,8 @@ export function NewTripWizard({
                       <Chip
                         key={p}
                         on={budgetPer === p}
-                        onClick={() => {
-                          if (p === budgetPer) return;
-                          // Keep the same money when switching: a group figure is the per-person one times the group.
-                          setAmount((a) => Math.max(PERSON_STEP, Math.round((p === "group" ? a * travellers : a / travellers) / PERSON_STEP) * PERSON_STEP));
-                          setBudgetPer(p);
-                        }}
+                        // Keeps the same money when switching: a group figure is the per-person one times the group.
+                        onClick={() => setDraft((d) => setBudgetPer(d, p))}
                       >
                         {p === "person" ? "per person" : "for the whole group"}
                       </Chip>
@@ -733,16 +660,16 @@ export function NewTripWizard({
                     id="quiz-budget"
                     label={budgetPer === "person" ? "Budget per person" : "Budget for the group"}
                     value={amount}
-                    min={PERSON_STEP}
-                    max={budgetPer === "person" ? PERSON_MAX : PERSON_MAX * Math.max(2, travellers)}
-                    step={budgetPer === "person" ? PERSON_STEP : PERSON_STEP * 2}
-                    onChange={setAmount}
+                    min={budgetSlider.min}
+                    max={budgetSlider.max}
+                    step={budgetSlider.step}
+                    onChange={(n) => set({ amount: n })}
                     valueText={cad(amount)}
                   />
                   <div className="flex flex-wrap items-end gap-3">
                     <div className="w-40">
                       <Label htmlFor="quiz-budget-amount">Or type it (CAD)</Label>
-                      <Input id="quiz-budget-amount" type="number" inputMode="numeric" min={1} step="any" value={amount} onChange={(e) => setAmount(Math.max(1, Number(e.target.value) || 1))} />
+                      <Input id="quiz-budget-amount" type="number" inputMode="numeric" min={1} step="any" value={amount} onChange={(e) => set({ amount: typedAmount(e.target.value) })} />
                     </div>
                     {travellers > 1 && perPersonBudget ? (
                       <p className="pb-2 text-xs text-ink-soft">
@@ -762,10 +689,10 @@ export function NewTripWizard({
             <p className="text-sm text-ink-soft">How comfortable do you want the trip to be? I use these for the cost estimate and for what I suggest. Anyone can change them later on the route.</p>
             <div className="space-y-4">{COMFORT.map(({ key, label }) => sliderFor(key, label))}</div>
             <div className="rounded-xl bg-paper px-3 py-2.5 text-sm" data-testid="quiz-daily">
-              {dayTotal ? (
+              {rough.dayTotal ? (
                 <>
-                  About <span className="font-mono font-semibold">{cad(dayTotal)}</span> a day per person on the ground
-                  {previewIso ? ` in ${cityPlaces[0]?.countryName ?? countryPlaces[0]?.name ?? ready[0]?.city?.countryName ?? previewIso}` : ""}
+                  About <span className="font-mono font-semibold">{cad(rough.dayTotal)}</span> a day per person on the ground
+                  {rough.countryName ? ` in ${rough.countryName}` : ""}
                   {style.flight > 1 ? `, and flights at roughly ${flightClassFactor(style.flight).toFixed(1)}× economy fares` : ""}.
                 </>
               ) : (
@@ -784,7 +711,7 @@ export function NewTripWizard({
                 ["Where", places.length ? places.map((p) => (p.kind === "city" ? p.city.name : p.country.name)).join(", ") : "Not chosen yet", 1],
                 ["Into", interests.length ? interests.map((i) => INTEREST_LABEL[i]).join(", ") : "Anything", 1],
                 ["Pace", PACE_LABEL[pace].title, 1],
-                ...(ready.length ? [["Must-dos", ready.map((m) => `${m.title.trim()} (${m.city!.name}, ${shortDate(m.from)})`).join("; "), 1] as const] : []),
+                ...(ready.length ? [["Must-dos", ready.map((m) => `${m.title.trim()} (${m.city.name}, ${shortDate(m.from)})`).join("; "), 1] as const] : []),
                 ["Group", travellers === 1 ? "Just me" : `${travellers} people`, 2],
                 ["Budget", budgetMode === "set" ? `${cad(amount)} ${budgetPer === "person" ? "per person" : "for the group"}` : budgetMode === "flexible" ? "Flexible" : "Not sure yet", 2],
                 // All four choices from the comfort step: the fourth (what you do there) was left out of the summary.
@@ -803,15 +730,15 @@ export function NewTripWizard({
                 </div>
               ))}
             </dl>
-            {groundPerPerson ? (
+            {rough.groundPerPerson ? (
               <p className="text-xs text-ink-soft">
-                Rough guide: about {cad(Math.round(groundPerPerson / (sameDay ? 10 : 50)) * (sameDay ? 10 : 50))} per person for{" "}
-                {sameDay ? "the day out" : `${guessNights} nights on the ground`}, before getting there.
-                {perPersonBudget && perPersonBudget < groundPerPerson ? " That's over your budget, so I'll look for cheaper options." : ""}
+                Rough guide: about {cad(Math.round(rough.groundPerPerson / (rough.dayTrip ? 10 : 50)) * (rough.dayTrip ? 10 : 50))} per person for{" "}
+                {rough.dayTrip ? "the day out" : `${rough.nights} nights on the ground`}, before getting there.
+                {rough.overBudget ? " That's over your budget, so I'll look for cheaper options." : ""}
               </p>
             ) : null}
             <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-line p-3">
-              <input type="checkbox" className="mt-1 h-4 w-4 accent-[var(--color-accent)]" checked={plan} onChange={(e) => setPlan(e.target.checked)} />
+              <input type="checkbox" className="mt-1 h-4 w-4 accent-[var(--color-accent)]" checked={plan} onChange={(e) => set({ plan: e.target.checked })} />
               <span>
                 <span className="block text-sm font-semibold">Let Gadaboo set it up</span>
                 <span className="block text-xs text-ink-soft">
