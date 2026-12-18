@@ -5,7 +5,7 @@ import { hasRole, type ActivityPage, type LibraryActivity, type MediaItem, type 
 import { isFixedDate, shortDate, whenLabel } from "@gadaboo/rules";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MutableRefObject, type PointerEvent as ReactPointerEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, type MutableRefObject, type PointerEvent as ReactPointerEvent } from "react";
 import { createPortal } from "react-dom";
 import { GroupTaste } from "@/components/group-taste";
 import { StarIcon, XIcon } from "@/components/icons";
@@ -17,7 +17,7 @@ import { useAuth } from "@/lib/auth";
 import { useDialogFocus } from "@/lib/focus";
 import { dragMedia, swipeMedia, useMedia } from "@/lib/media";
 import { usePlanToggle, useRoute, useTrip, useVote } from "@/lib/queries";
-import { resumeOffset, tally, toggleVote, type Vote } from "@/lib/taste-feed";
+import { emptyFeed, feedStep, noVotes, tally, toggleVote, voteOn, votedSince, voteStep, wantsMore, type FeedEvent, type FeedState, type Vote, type VoteEvent } from "@/lib/taste-feed";
 import { usePageTitle } from "@/lib/title";
 
 /** Room at the bottom of a card for the status line laid over it. */
@@ -422,17 +422,14 @@ function Feed({ tripId, route }: { tripId: string; route: RouteView | undefined 
   /** null is the whole trip, the default; a city code narrows the feed to that city. */
   const [city, setCity] = useState<string | null>(null);
   const cityName = cities.find((c) => c.code === city)?.name;
-  const [items, setItems] = useState<LibraryActivity[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<unknown>(null);
-  const [exhausted, setExhausted] = useState(false);
-  /** This member's votes as they are on screen, by idea. Kept across filters, so a vote still on its way shows. */
-  const [votes, setVotes] = useState<Record<string, Vote>>({});
+  // Which ideas are showing and which page to ask for next: see feedStep.
+  const [feed, tell] = useReducer(feedStep<LibraryActivity> as (s: FeedState<LibraryActivity>, e: FeedEvent<LibraryActivity>) => FeedState<LibraryActivity>, undefined, emptyFeed<LibraryActivity>);
+  const { items, loading, error, exhausted } = feed;
+  /** This member's votes as they are on screen and on their way to the server: see voteStep. */
+  const [votes, setVotes] = useState(noVotes);
   const [active, setActive] = useState(0);
   const [said, setSaid] = useState<string | null>(null);
   const [sheet, setSheet] = useState(false);
-  const seen = useRef(new Set<string>());
-  const land = useRef<number | null>(null);
   const activeRef = useRef(active);
   activeRef.current = active;
   const feedRef = useRef<HTMLDivElement>(null);
@@ -444,72 +441,41 @@ function Feed({ tripId, route }: { tripId: string; route: RouteView | undefined 
   const canPlan = Boolean(route && hasRole(route.role, "editor")) && !demo;
   const reduce = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-  // Ideas in the feed voted on since they loaded have left the server's list of ones this member hasn't voted on.
   const votesRef = useRef(votes);
-  votesRef.current = votes;
-  const votedSince = () => (demo ? 0 : [...seen.current].filter((id) => (votesRef.current[id] ?? 0) !== 0).length);
 
-  // Only the latest request may fill the feed: switching city mid-load must not mix feeds.
-  const request = useRef(0);
-  const load = useCallback(
-    async (reset: boolean) => {
-      const mine = ++request.current;
-      if (reset) seen.current = new Set();
-      setLoading(true);
-      setError(null);
-      try {
-        let offset = reset ? 0 : resumeOffset(seen.current.size, votedSince());
-        let fresh: LibraryActivity[] = [];
-        let end = false;
-        // A page can come back holding only ideas already in the feed; then ask for the one after it.
-        for (let tries = 0; tries < 5 && !fresh.length && !end; tries++) {
-          const page = await fetchPage(tripId, city, offset);
-          if (mine !== request.current) return;
-          fresh = page.items.filter((a) => !seen.current.has(a.id));
-          end = page.nextOffset === null;
-          if (page.nextOffset !== null) offset = page.nextOffset;
-        }
-        for (const a of fresh) seen.current.add(a.id);
-        // A new filter starts at its first idea. Ideas that arrive while the closing card is showing take its place:
-        // the first of them is shown, where the spinner was.
-        if (reset) land.current = 0;
-        else if (fresh.length && activeRef.current >= seen.current.size - fresh.length) land.current = seen.current.size - fresh.length;
-        setItems((q) => (reset ? fresh : [...q, ...fresh]));
-        // Pages that only repeat ideas already shown end the feed too, rather than asking again and again.
-        setExhausted(end || !fresh.length);
-      } catch (e) {
-        if (mine === request.current) setError(e);
-      } finally {
-        if (mine === request.current) setLoading(false);
-      }
-    },
-    // votedSince reads refs only.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [tripId, city],
-  );
-
+  // A new filter starts the feed again from its first idea.
   useEffect(() => {
-    setItems([]);
+    tell({ type: "cityChanged", city });
     setActive(0);
-    setExhausted(false);
     feedRef.current?.scrollTo({ top: 0 });
-    void load(true);
-  }, [load]);
+  }, [tripId, city]);
+
+  // Ask for the page the feed wants. An answer to anything but its latest request is ignored there.
+  const want = feed.fetch;
+  useEffect(() => {
+    if (!want) return;
+    fetchPage(tripId, want.city, want.offset).then(
+      (page) => tell({ type: "pageArrived", request: want.request, page, active: activeRef.current }),
+      (error: unknown) => tell({ type: "pageFailed", request: want.request, error }),
+    );
+  }, [want, tripId]);
 
   // Where the feed should be once new ideas are on the page. A browser keeps a scroller snapped to the card it was
   // on when cards are added above it, which would leave the feed on the closing card; this puts it on the idea meant.
   useLayoutEffect(() => {
     const el = feedRef.current;
-    if (land.current === null || !el) return;
-    el.scrollTop = land.current * el.clientHeight;
-    setActive(land.current);
-    land.current = null;
+    if (feed.land === null || !el) return;
+    el.scrollTop = feed.land * el.clientHeight;
+    setActive(feed.land);
+    // Only when the ideas change: feed.land belongs to the page that just arrived.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items]);
 
-  // Keep a few ideas ready below the one showing.
+  // Keep a few ideas ready below the one showing. Ideas in the feed voted on since they loaded have left the
+  // server's list of ones this member hasn't voted on.
   useEffect(() => {
-    if (!loading && !exhausted && !error && items.length > 0 && active >= items.length - 5) void load(false);
-  }, [active, items.length, loading, exhausted, error, load]);
+    if (wantsMore(feed, active)) tell({ type: "moreWanted", votedSince: demo ? 0 : votedSince(feed.items, votesRef.current.shown) });
+  }, [feed, active, demo]);
 
   // This screen takes the whole display, so the page behind it must not move; only the feed scrolls.
   useEffect(() => {
@@ -543,39 +509,20 @@ function Feed({ tripId, route }: { tripId: string; route: RouteView | undefined 
     return stop ? `${shortDate(stop.arrive)}–${shortDate(stop.depart).replace(/^[A-Za-z]+ /, (m) => (shortDate(stop.arrive).startsWith(m) ? "" : m))}` : undefined;
   };
   const isPlanned = (a: LibraryActivity) => Boolean(stopFor(a.cityCode)?.planned.some((p) => p.id === a.id));
-  const myVote = (a: LibraryActivity): Vote => votes[a.id] ?? a.myVote;
+  const myVote = (a: LibraryActivity): Vote => voteOn(votes, a);
 
-  // One vote at a time per idea, so two quick presses can't reach the server in the wrong order: while one is on its
-  // way, only the latest press waits behind it. If the server refuses, the screen goes back to what it last accepted.
-  const sending = useRef(new Map<string, { busy: boolean; next: Vote | null; saved: Vote }>());
-  const send = (id: string, value: Vote) => {
-    const q = sending.current.get(id)!;
-    if (q.busy) {
-      q.next = value;
-      return;
-    }
-    q.busy = true;
-    vote
-      .mutateAsync({ activityId: id, value })
-      .then(() => {
-        q.saved = value;
-      })
-      .catch(() => {
-        if (q.next === null) setVotes((v) => ({ ...v, [id]: q.saved }));
-      })
-      .finally(() => {
-        q.busy = false;
-        const next = q.next;
-        q.next = null;
-        if (next !== null && next !== q.saved) send(id, next);
-      });
+  // The queue decides what shows and what is sent; this sends it and reports back how it went.
+  const onVotes = (e: VoteEvent) => {
+    const [next, send] = voteStep(votesRef.current, e);
+    votesRef.current = next;
+    setVotes(next);
+    if (!send) return;
+    vote.mutateAsync({ activityId: send.id, value: send.value }).then(
+      () => onVotes({ type: "settled", id: send.id }),
+      () => onVotes({ type: "failed", id: send.id }),
+    );
   };
-  const castVote = (a: LibraryActivity, value: Vote) => {
-    setVotes((v) => ({ ...v, [a.id]: value }));
-    if (demo) return;
-    if (!sending.current.has(a.id)) sending.current.set(a.id, { busy: false, next: null, saved: a.myVote });
-    send(a.id, value);
-  };
+  const castVote = (a: LibraryActivity, value: Vote) => onVotes({ type: "voted", id: a.id, value, saved: a.myVote, send: !demo });
   const onVote = (a: LibraryActivity, pressed: 1 | -1) => {
     const value = toggleVote(myVote(a), pressed);
     castVote(a, value);
