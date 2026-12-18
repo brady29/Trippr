@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import Any
 
 from ..cities import City
+from ..layout import wikivoyage_downloads_dir
 from . import wikivoyage as wv
 
 SECTIONS: dict[str, str] = {"see": "See", "eat": "Eat", "get_around": "Get around"}
@@ -195,7 +196,7 @@ def extract_sections(cities: list[City], dump: Path, *, dump_date: str) -> dict[
 
 def latest_dump(out: Path) -> tuple[Path, str] | None:
     """The newest dump `extract --source wikivoyage` downloaded, and its date folder."""
-    folder = out / "downloads" / "wikivoyage"
+    folder = wikivoyage_downloads_dir(out)
     found = sorted(p for p in folder.glob(f"*/{wv.DUMP_FILE}") if p.is_file()) if folder.is_dir() else []
     return (found[-1], found[-1].parent.name) if found else None
 

@@ -7,7 +7,7 @@ import logging
 from pathlib import Path
 from typing import Any
 
-from ..layout import latest_curated_date, write_json
+from ..layout import enrich_eval_root, enrich_root, enriched_file, latest_curated_date, write_json
 from ..registry import Registry
 from ..settings import today
 from . import client as client_mod
@@ -28,9 +28,6 @@ from .settings import (
     DEFAULT_EFFORT,
     budget_usd,
     default_model,
-    enrich_root,
-    enriched_file,
-    eval_root,
     resolve_model,
 )
 
@@ -145,7 +142,7 @@ def cmd_eval(args: argparse.Namespace, registry: Registry, out: Path) -> int:
     client = _client(args)
     reports: list[EvalReport] = []
     for model in models:
-        root = eval_root(out, model)
+        root = enrich_eval_root(out, model)
         rep = run_eval(
             client,
             items,

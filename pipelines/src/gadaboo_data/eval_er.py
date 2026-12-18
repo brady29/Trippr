@@ -18,7 +18,7 @@ from typing import Any
 import duckdb
 
 from .duck import rows, run
-from .layout import eval_file, staged_sources, write_json
+from .layout import duckdb_temp_dir, eval_file, staged_sources, write_json
 from .match import (
     MatchConfig,
     accepted_edges,
@@ -85,7 +85,7 @@ def sample_pairs(
 ) -> int:
     """Write a labelling CSV of candidate pairs; returns the number of pairs."""
     cfg = cfg or MatchConfig()
-    con = open_match_connection(out, date, staged_sources(out, date), temp_dir=out / "tmp" / "duckdb")
+    con = open_match_connection(out, date, staged_sources(out, date), temp_dir=duckdb_temp_dir(out))
     load_families(con, config_dir)
     written: list[dict[str, Any]] = []
     for city in cities:
@@ -196,7 +196,7 @@ def evaluate(
     by_city: dict[str, list[dict[str, str]]] = {}
     for r in labelled:
         by_city.setdefault(r["city_code"], []).append(r)
-    con = open_match_connection(out, date, staged_sources(out, date), temp_dir=out / "tmp" / "duckdb")
+    con = open_match_connection(out, date, staged_sources(out, date), temp_dir=duckdb_temp_dir(out))
     load_families(con, config_dir)
     counts = {t: {"tp": 0, "fp": 0, "fn": 0, "tn": 0} for t in thresholds}
     per_city: dict[str, dict[float, dict[str, int]]] = {}

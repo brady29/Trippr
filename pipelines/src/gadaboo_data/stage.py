@@ -17,7 +17,16 @@ import duckdb
 
 from .cities import City, Country, load_cities, load_countries
 from .duck import connect, rows, run, scalar, sql_str
-from .layout import raw_dir, raw_sources, read_json, stage_stats_file, staged_file, write_json
+from .layout import (
+    raw_dir,
+    raw_root,
+    raw_sources,
+    read_json,
+    stage_stats_file,
+    staged_file,
+    wikidata_qids_file,
+    write_json,
+)
 from .registry import Registry, SourceEntry
 from .schema import SIGNALS_TYPE, STAGED_COLUMNS
 from .settings import CONFIG_DIR
@@ -366,7 +375,7 @@ def stage_source(out: Path, date: str, source: str, entry: SourceEntry, ctx: Sta
     if source == "wikidata":
         # Every fetched item, including those whose class has no category: the match stage uses it to
         # attach sitelink counts to places that only name the QID (OpenStreetMap, Wikivoyage).
-        aux = staged_file(out, date, source).parent / "aux" / "wikidata_qids.parquet"
+        aux = wikidata_qids_file(out, date)
         aux.parent.mkdir(parents=True, exist_ok=True)
         run(
             con,
@@ -498,9 +507,9 @@ def stage(
     chosen = sources or [s for s in available if s in PRE_SQL]
     missing = [s for s in chosen if s not in available]
     if missing:
-        raise FileNotFoundError(f"No raw data for {missing} on {date} under {out / 'raw'}")
+        raise FileNotFoundError(f"No raw data for {missing} on {date} under {raw_root(out)}")
     if not chosen:
-        raise FileNotFoundError(f"No raw data for {date} under {out / 'raw'}; run extract first")
+        raise FileNotFoundError(f"No raw data for {date} under {raw_root(out)}; run extract first")
     results = {}
     for source in chosen:
         if source not in PRE_SQL:

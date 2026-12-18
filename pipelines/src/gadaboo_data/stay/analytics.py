@@ -23,12 +23,11 @@ import duckdb
 
 from ..cities import City, load_cities
 from ..duck import connect, rows, run, sql_str
-from ..layout import staging_dir, write_json
+from ..layout import golden_file, staging_dir, stay_summary_file, stay_table, write_json
 from ..settings import CONFIG_DIR, SEED_DIR
 from .areas import load_areas
 from .config import StayConfig, load_stay_config
 from .geo import circle_area_km2, h3_area_km2, h3_centre
-from .layout import stay_summary_file, stay_table
 from .unit_scores import build_summary, score_units, write_units
 
 log = logging.getLogger(__name__)
@@ -299,7 +298,7 @@ def _places_files(out: Path, date: str, places: Path | None) -> list[Path]:
     only the curated places."""
     if places is not None:
         return [places] if places.is_file() else sorted(places.glob("*.parquet"))
-    golden = out / "matched" / date / "golden.parquet"
+    golden = golden_file(out, date)
     if golden.is_file():
         return [golden]
     return sorted(p for p in staging_dir(out, date).glob("*.parquet") if p.is_file())

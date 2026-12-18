@@ -24,12 +24,21 @@ from ..cities import City, load_cities
 from ..duck import connect, rows, run, scalar, sql_str
 from ..extract.boc_fx import load_rates, rate_on
 from ..extract.insideairbnb import AirbnbCity, load_city_map
-from ..layout import dated_dirs, raw_dir, read_json, write_json
+from ..layout import (
+    fx_rates_file,
+    latest_fx_date,
+    raw_dir,
+    raw_source_dir,
+    read_json,
+    stay_staging_dir,
+    stay_stats_file,
+    stay_table,
+    write_json,
+)
 from ..registry import Registry
 from ..settings import CONFIG_DIR
 from .config import StayConfig, load_stay_config
 from .geo import h3_cell, neighbourhood_areas
-from .layout import stay_staging_dir, stay_stats_file, stay_table
 
 log = logging.getLogger(__name__)
 
@@ -113,14 +122,12 @@ def _column_getter(con: duckdb.DuckDBPyConnection, path: Path):
 
 def find_fx_rates(out: Path, date: str) -> tuple[dict[str, dict[str, float]], str]:
     """The newest Bank of Canada response at or before `date`."""
-    candidates = [
-        d
-        for d in dated_dirs(out / "raw" / "boc_fx")
-        if d <= date and (out / "raw" / "boc_fx" / d / "rates.json").is_file()
-    ]
-    if not candidates:
-        raise FileNotFoundError(f"No Bank of Canada rates under {out / 'raw' / 'boc_fx'}; run stay-extract")
-    return load_rates(out / "raw" / "boc_fx" / candidates[-1] / "rates.json"), candidates[-1]
+    found = latest_fx_date(out, date)
+    if not found:
+        raise FileNotFoundError(
+            f"No Bank of Canada rates under {raw_source_dir(out, 'boc_fx')}; run stay-extract"
+        )
+    return load_rates(fx_rates_file(out, found)), found
 
 
 def _listing_select(

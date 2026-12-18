@@ -8,8 +8,7 @@ import duckdb
 import pytest
 
 from gadaboo_data.cli import main
-from gadaboo_data.embed.run import embeddings_dir
-from gadaboo_data.layout import read_json
+from gadaboo_data.layout import embeddings_dir, read_json
 
 
 def write_bundle(root: Path, date: str, rows: int) -> None:

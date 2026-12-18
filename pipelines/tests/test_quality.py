@@ -12,7 +12,7 @@ from gadaboo_data import quality
 from gadaboo_data.checks import CheckContext, check_duplicate_golden, check_golden_licences
 from gadaboo_data.cities import load_cities, load_countries
 from gadaboo_data.duck import connect, rows, run, scalar
-from gadaboo_data.layout import read_json, write_json
+from gadaboo_data.layout import read_json, stay_checks_file, stay_stats_file, write_json
 from gadaboo_data.quality import (
     CheckReport,
     CheckResult,
@@ -33,7 +33,6 @@ from gadaboo_data.quality import (
     with_name_key_sql,
 )
 from gadaboo_data.stay import checks as stay_checks
-from gadaboo_data.stay.layout import stay_checks_file, stay_stats_file
 
 from .conftest import FIXTURE_DATE
 

@@ -54,6 +54,7 @@ from .duck import connect, rows, sql_str
 from .files import read_jsonl_gz, sha256_file
 from .layout import (
     bundle_dir,
+    bundles_root,
     checks_file,
     curate_stats_file,
     curated_file,
@@ -325,7 +326,7 @@ def source_infos(
 def previous_manifest(out: Path, date: str) -> dict[str, Any] | None:
     """The newest earlier bundle's manifest that passed its checks."""
     return latest_passed(
-        ((d, bundle_dir(out, d) / MANIFEST_FILE) for d in dated_dirs(out / "bundles")),
+        ((d, bundle_dir(out, d) / MANIFEST_FILE) for d in dated_dirs(bundles_root(out))),
         date,
         passed=lambda manifest: bool(manifest.get("checks", {}).get("passed")),
     )

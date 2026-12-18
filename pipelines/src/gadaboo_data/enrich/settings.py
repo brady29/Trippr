@@ -1,9 +1,8 @@
-"""Enrichment settings (environment) and where its files live under the output root."""
+"""Enrichment settings (environment). Where its files live is in layout.py."""
 
 from __future__ import annotations
 
 import os
-from pathlib import Path
 
 DEFAULT_MODEL = "gemini-3.1-flash-lite"
 DEFAULT_BUDGET_USD = 25.0
@@ -25,17 +24,3 @@ def budget_usd() -> float:
 
 def default_model() -> str:
     return resolve_model(os.environ.get("ENRICH_MODEL") or DEFAULT_MODEL)
-
-
-def enrich_root(out: Path) -> Path:
-    """State and cache of the production enrichment (cached across dates; not a dated folder)."""
-    return out / "enrich"
-
-
-def eval_root(out: Path, model: str) -> Path:
-    """State and cache of eval runs, kept apart from production, one folder per model."""
-    return out / "enrich-eval" / model
-
-
-def enriched_file(out: Path, date: str) -> Path:
-    return out / "enriched" / date / "enrichment.parquet"

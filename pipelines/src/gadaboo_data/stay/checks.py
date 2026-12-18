@@ -19,7 +19,7 @@ import duckdb
 from ..cities import City, Country, load_cities, load_countries
 from ..duck import connect, rows, run, scalar, sql_str
 from ..extract.common import sha256_file
-from ..layout import DATE_RE, raw_dir, read_json, reports_dir
+from ..layout import raw_dir, read_json, stay_checks_file, stay_checks_files, stay_stats_file, stay_table
 from ..quality import (
     DUPLICATE_RADIUS_M,
     MAX_OUTSIDE_COUNTRY_SHARE,
@@ -44,7 +44,6 @@ from ..settings import CONFIG_DIR
 from .airbnb import LISTING_COLUMNS
 from .config import StayConfig, load_stay_config
 from .hotels import HOTEL_COLUMNS, KINDS
-from .layout import stay_checks_file, stay_stats_file, stay_table
 from .unit_scores import LISTING_STAT_COLUMNS, UNIT_COLUMNS
 
 log = logging.getLogger(__name__)
@@ -571,8 +570,7 @@ def _units_missing() -> list[CheckResult]:
 
 def find_stay_baseline(out: Path, date: str) -> dict[str, Any] | None:
     """The most recent earlier stay checks file that passed."""
-    files = reports_dir(out).glob("*.stay.checks.json")
-    return latest_passed(((p.name[:10], p) for p in files if DATE_RE.match(p.name[:10])), date)
+    return latest_passed(stay_checks_files(out), date)
 
 
 def check(

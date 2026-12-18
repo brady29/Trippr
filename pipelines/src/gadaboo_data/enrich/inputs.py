@@ -32,7 +32,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from ..cities import City, load_cities
 from ..duck import connect, rows
-from ..layout import curated_file, latest_curated_date
+from ..layout import curated_file, curated_root, latest_curated_date
 from ..taxonomy import Category, load_taxonomy
 
 # Our column name -> the column name in the input file. Edit here when the curated schema differs.
@@ -67,7 +67,7 @@ def default_input(out: Path, date: str | None = None) -> Path:
     chosen = date or latest_curated_date(out)
     if not chosen:
         raise FileNotFoundError(
-            f"No curated places under {out / 'curated'}; run curate first or pass --input"
+            f"No curated places under {curated_root(out)}; run curate first or pass --input"
         )
     return curated_file(out, chosen)
 

@@ -25,14 +25,22 @@ import duckdb
 
 from ..cities import City, Country, haversine_km, load_cities, load_countries
 from ..duck import connect, rows, run, scalar, sql_str
-from ..layout import raw_dir, raw_sources, read_json, write_json
+from ..layout import (
+    raw_dir,
+    raw_root,
+    raw_sources,
+    read_json,
+    stay_staging_dir,
+    stay_stats_file,
+    stay_table,
+    write_json,
+)
 from ..registry import Registry
 from ..settings import CONFIG_DIR
 from ..stage import PRE_SQL, assign_cities_sql, load_cities_table
 from ..taxonomy import EXCLUDE, CategoryMap
 from .areas import Area, load_areas
 from .config import StayConfig, load_stay_config
-from .layout import stay_staging_dir, stay_stats_file, stay_table
 
 log = logging.getLogger(__name__)
 
@@ -532,7 +540,9 @@ def stage_hotels(
     available = [s for s in raw_sources(out, date) if s in HOTEL_SOURCES]
     chosen = [s for s in (sources or available) if s in available]
     if not chosen:
-        raise FileNotFoundError(f"No raw lodging data for {date} under {out / 'raw'}; run the extract first")
+        raise FileNotFoundError(
+            f"No raw lodging data for {date} under {raw_root(out)}; run the extract first"
+        )
     precedence = [s for s in ctx.cfg.hotels.source_precedence if s in chosen] + [
         s for s in chosen if s not in ctx.cfg.hotels.source_precedence
     ]

@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from ..duck import connect, sql_str
-from ..layout import bundle_dir, dated_dirs
+from ..layout import bundle_places_file, enriched_file, latest_enriched_date
 
 log = logging.getLogger(__name__)
 
@@ -52,20 +52,13 @@ class PlaceRow:
 
 def bundle_places_path(out: Path, date: str) -> Path:
     """Default input: the places of a bundle."""
-    return bundle_dir(out, date) / "places.parquet"
-
-
-def latest_bundle_date(out: Path) -> str | None:
-    dates = [d for d in dated_dirs(out / "bundles") if bundle_places_path(out, d).is_file()]
-    return dates[-1] if dates else None
+    return bundle_places_file(out, date)
 
 
 def latest_enriched_path(out: Path) -> Path | None:
     """The newest `enriched/<date>/enrichment.parquet` (the enrich stage's output), if any."""
-    dates = [
-        d for d in dated_dirs(out / "enriched") if (out / "enriched" / d / "enrichment.parquet").is_file()
-    ]
-    return out / "enriched" / dates[-1] / "enrichment.parquet" if dates else None
+    found = latest_enriched_date(out)
+    return enriched_file(out, found) if found else None
 
 
 def read_summaries(path: str | Path) -> dict[str, str]:

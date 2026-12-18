@@ -11,31 +11,15 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from .layout import (
-    bundle_dir,
-    curated_dir,
-    latest_json,
-    matched_dir,
-    raw_dir,
-    raw_sources,
-    report_json,
-    report_md,
-    staging_dir,
-)
-from .stay.layout import stay_checks_file, stay_report_md
+from .layout import upload_paths
 
 log = logging.getLogger(__name__)
 
 
 def run_paths(out: Path, date: str) -> list[Path]:
-    """Everything one run wrote: raw/<source>/<date>/, staging/, matched/, curated/ and bundles/<date>/ and its reports."""
-    paths = [raw_dir(out, s, date) for s in raw_sources(out, date)]
-    paths += [staging_dir(out, date), matched_dir(out, date), curated_dir(out, date), bundle_dir(out, date)]
-    paths += [report_md(out, date), report_json(out, date)]
-    paths += [stay_report_md(out, date), stay_checks_file(out, date)]  # stay stages' own report and checks
-    if latest_json(out).is_file():
-        paths.append(latest_json(out))
-    return [p for p in paths if p.exists()]
+    """What is uploaded for one run: the folders and reports layout.run_artefacts marks as uploaded (it also
+    says what is left out, and why), of those that exist."""
+    return upload_paths(out, date)
 
 
 def upload(out: Path, date: str, bucket: str) -> list[str]:
