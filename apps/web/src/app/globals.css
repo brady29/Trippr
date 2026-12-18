@@ -952,3 +952,14 @@ main[tabindex="-1"]:focus {
     transition: none;
   }
 }
+
+/* iOS Safari zooms the page in when a field with text under 16px takes focus, and leaves it zoomed after the
+   field is done (signup's "Based out of" was 15px). On a touch screen every text field is at least 16px.
+   Unlayered, so it wins over the size utilities on each field; desktop keeps the smaller type. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]),
+  textarea,
+  select {
+    font-size: max(16px, 1em);
+  }
+}
