@@ -1,4 +1,5 @@
 import type { City } from "@gadaboo/contracts";
+import { addDays } from "@gadaboo/rules";
 import { storage } from "./api";
 import type { HomePlace } from "./home-airports";
 
@@ -96,14 +97,38 @@ export async function claimDraft(): Promise<SignupDraft | null> {
   return locks.request(`${KEY}.claim`, take);
 }
 
+/** With no start date given, the first trip starts this many days out: far enough to plan, near enough to feel real. */
+export const PENCILLED_LEAD_DAYS = 56;
+/** With only "home by" given, the pencilled start is this many days before it (or today, when that is sooner). */
+const PENCILLED_LENGTH_DAYS = 14;
+
+/**
+ * The dates the first trip is made with: the ones given, or, when the start was left empty, a start Gadaboo pencils
+ * in (PENCILLED_LEAD_DAYS out, or two weeks before "home by" when that comes first, never before today). `pencilled`
+ * says the start was picked here, so the page can say so; the group changes it on the trip. `today` is the person's
+ * own date as an ISO string.
+ */
+export function autoPlanDates(draft: Pick<SignupDraft, "startDate" | "latestReturn">, today: string): { startDate: string; latestReturn: string; pencilled: boolean } {
+  if (draft.startDate) return { startDate: draft.startDate, latestReturn: draft.latestReturn, pencilled: false };
+  let start = addDays(today, PENCILLED_LEAD_DAYS);
+  if (draft.latestReturn && draft.latestReturn < start) {
+    const before = addDays(draft.latestReturn, -PENCILLED_LENGTH_DAYS);
+    start = before > today ? before : today;
+  }
+  return { startDate: start, latestReturn: draft.latestReturn, pencilled: true };
+}
+
 /**
  * Whether the welcome page's answers are enough for Gadaboo to make the first trip and start planning it straight
  * after sign-up, without the new-trip form: somewhere to go, and a start date that hasn't passed (with "home by", if
- * given, on or after it). `today` is the person's own date as an ISO string. Anything less opens the form instead.
+ * given, on or after it). Dates left empty are pencilled in (autoPlanDates). `today` is the person's own date as an
+ * ISO string. Anything less opens the form instead.
  */
 export function canAutoPlan(draft: SignupDraft | null, today: string): draft is SignupDraft {
-  if (!draft || !draft.places.length || !draft.startDate || draft.startDate < today) return false;
-  return !draft.latestReturn || draft.latestReturn >= draft.startDate;
+  if (!draft || !draft.places.length) return false;
+  const { startDate, latestReturn } = autoPlanDates(draft, today);
+  if (startDate < today) return false;
+  return !latestReturn || latestReturn >= startDate;
 }
 
 /** "Japan and Lisbon trip": a name for the trip from where it goes, for the new-trip form to start with. */
@@ -119,6 +144,9 @@ export function draftSummary(draft: SignupDraft, formatDate: (iso: string) => st
   if (draft.home) parts.push(`From ${draft.home.city.name}`);
   if (draft.places.length) parts.push(draft.places.map((p) => (p.kind === "city" ? p.city.name : p.country.name)).join(", "));
   if (draft.startDate) parts.push(draft.latestReturn && draft.latestReturn > draft.startDate ? `${formatDate(draft.startDate)} to ${formatDate(draft.latestReturn)}` : `From ${formatDate(draft.startDate)}`);
+  else if (draft.latestReturn) parts.push(`Home by ${formatDate(draft.latestReturn)}`);
+  // No dates: the first trip gets a start pencilled in (autoPlanDates), so the summary says that rather than nothing.
+  else if (draft.places.length) parts.push("Dates pencilled in for now");
   if (draft.travellers) parts.push(draft.travellers === 1 ? "Just you" : `${draft.travellers} people`);
   return parts;
 }

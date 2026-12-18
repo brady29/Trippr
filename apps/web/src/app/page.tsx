@@ -358,14 +358,15 @@ function Trips() {
   // waits on this device, and the trip form opens with it.
   const [draft, setDraft] = useState<SignupDraft | null>(null);
   useEffect(() => setDraft(loadDraft()), []);
-  // When those answers are enough to plan from (somewhere to go and a start date still ahead), a brand-new account
-  // doesn't get the form at all: the first trip is made from them and the planner agent starts on it. Only on a
-  // first visit the API itself confirmed (not an offline copy of an empty list), and never for the demo or a guest.
+  // When those answers are enough to plan from (somewhere to go, and a start still ahead or none given, which is
+  // pencilled in), a brand-new account doesn't get the form at all: the first trip is made from them and the planner
+  // agent starts on it. Guests too ("Plan a trip" after answering): the banner offers them an account to keep it.
+  // Only on a first visit the API itself confirmed (not an offline copy of an empty list), and never for the demo.
   // Once it starts, the answers move from `draft` to `autoPlan`: the form below never gets them while the trip is
   // being made, even after the refreshed list (now with that trip) arrives before the setup page opens.
   const [autoPlan, setAutoPlan] = useState<SignupDraft | null>(null);
   const [autoFailed, setAutoFailed] = useState(false);
-  const autoPlanNow = firstVisit && !me?.guest && !seed && !autoFailed && !autoPlan && canAutoPlan(draft, today());
+  const autoPlanNow = firstVisit && !seed && !autoFailed && !autoPlan && canAutoPlan(draft, today());
   useEffect(() => {
     if (!autoPlanNow || !draft) return;
     setAutoPlan(draft);

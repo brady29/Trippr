@@ -334,7 +334,7 @@ export function WhenFields({ id, startDate, latestReturn, onChange }: { id: stri
         </div>
       </div>
       <p className={`mt-2 text-xs ${backwards ? "text-warn" : "text-ink-faint"}`} role={backwards ? "alert" : undefined}>
-        {backwards ? "Home by has to be after the day you leave." : "A rough guess is fine, and you can leave either one empty. Gadaboo suggests a length if you do."}
+        {backwards ? "Home by has to be after the day you leave." : "A rough guess is fine, and you can leave either one empty: Gadaboo pencils in a start about two months out and suggests a length. You can change both on the trip."}
       </p>
     </div>
   );
