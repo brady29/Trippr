@@ -12,6 +12,7 @@ from __future__ import annotations
 import re
 import unicodedata
 
+from ..wire import utf16_len
 from .inputs import EnrichInput, cities_by_code, taxonomy
 from .schema import MAX_SUMMARY_CHARS, URL_RE
 
@@ -212,7 +213,7 @@ def unsupported_terms(summary: str, place: EnrichInput, *, is_name: bool = False
 
 def format_problems(summary: str) -> list[str]:
     problems = []
-    if len(summary) > MAX_SUMMARY_CHARS:
+    if utf16_len(summary) > MAX_SUMMARY_CHARS:
         problems.append("too long")
     if "\n" in summary or "\r" in summary:
         problems.append("line break")

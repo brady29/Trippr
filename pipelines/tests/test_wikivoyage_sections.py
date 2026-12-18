@@ -3,6 +3,9 @@ import json
 from pathlib import Path
 from xml.sax.saxutils import escape
 
+import pytest
+from pydantic import ValidationError
+
 from gadaboo_data import cli
 from gadaboo_data.cities import load_cities, select_cities
 from gadaboo_data.extract import wikivoyage_sections as ws
@@ -97,3 +100,30 @@ def test_the_command_reads_a_local_dump_and_never_downloads(tmp_path, monkeypatc
     )
     data = json.loads(target.read_text(encoding="utf-8"))
     assert data["dump_date"] == "20261201" and list(data["cities"]) == ["OSA"]
+
+
+def test_the_file_is_checked_against_its_model(tmp_path):
+    """The file's format is WikivoyageSectionsFile (exported to contract.json for the API's zod schema): what
+    does not fit it is never written."""
+    good = {
+        "source": "wikivoyage", "licence": ws.LICENCE, "licence_url": ws.LICENCE_URL, "dump_date": "20261201",
+        "generated_at": "2026-12-01T00:00:00+00:00",
+        "cities": {"OSA": {"article": "Osaka", "url": ws.article_url("Osaka"), "revision": None, "sections": [
+            {"key": "see", "title": "See", "truncated": False, "blocks": [
+                {"kind": "heading", "text": "Temples"}, {"kind": "text", "text": "Many."},
+                {"kind": "item", "name": None, "text": "One."}]}]}},
+    }  # fmt: skip
+    target = tmp_path / "sections.json"
+    ws.write_sections(good, target)
+    assert json.loads(target.read_text(encoding="utf-8")) == good  # the format on the wire is unchanged
+    for bad in (
+        {"licence_url": "creativecommons.org/licenses/by-sa/4.0/"},
+        {"source": "wikipedia"},
+        {"cities": {"OSA": {**good["cities"]["OSA"], "url": "/wiki/Osaka"}}},
+        {"cities": {"OSA": {**good["cities"]["OSA"], "sections": [
+            {"key": "see", "title": "See", "truncated": False, "blocks": [{"kind": "item", "text": "No name."}]}]}}},
+        {"cities": {"OSA": {**good["cities"]["OSA"], "sections": [
+            {"key": "see", "title": "See", "truncated": False, "blocks": [{"kind": "image", "text": "x"}]}]}}},
+    ):  # fmt: skip
+        with pytest.raises(ValidationError):
+            ws.write_sections({**good, **bad}, target)

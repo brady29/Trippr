@@ -1938,6 +1938,186 @@
         "ids_sha256"
       ],
       "type": "object"
+    },
+    "WikivoyageSectionsFile": {
+      "$defs": {
+        "WikivoyageCity": {
+          "properties": {
+            "article": {
+              "type": "string"
+            },
+            "url": {
+              "format": "uri",
+              "type": "string"
+            },
+            "revision": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "sections": {
+              "items": {
+                "$ref": "#/$defs/WikivoyageSection"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "article",
+            "url",
+            "revision",
+            "sections"
+          ],
+          "type": "object"
+        },
+        "WikivoyageHeading": {
+          "properties": {
+            "kind": {
+              "const": "heading",
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "text"
+          ],
+          "type": "object"
+        },
+        "WikivoyageItem": {
+          "properties": {
+            "kind": {
+              "const": "item",
+              "type": "string"
+            },
+            "name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "name",
+            "text"
+          ],
+          "type": "object"
+        },
+        "WikivoyageSection": {
+          "properties": {
+            "key": {
+              "enum": [
+                "see",
+                "eat",
+                "get_around"
+              ],
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "blocks": {
+              "items": {
+                "discriminator": {
+                  "mapping": {
+                    "heading": "#/$defs/WikivoyageHeading",
+                    "item": "#/$defs/WikivoyageItem",
+                    "text": "#/$defs/WikivoyageText"
+                  },
+                  "propertyName": "kind"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/WikivoyageHeading"
+                  },
+                  {
+                    "$ref": "#/$defs/WikivoyageText"
+                  },
+                  {
+                    "$ref": "#/$defs/WikivoyageItem"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            "truncated": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "key",
+            "title",
+            "blocks",
+            "truncated"
+          ],
+          "type": "object"
+        },
+        "WikivoyageText": {
+          "properties": {
+            "kind": {
+              "const": "text",
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "text"
+          ],
+          "type": "object"
+        }
+      },
+      "properties": {
+        "source": {
+          "const": "wikivoyage",
+          "type": "string"
+        },
+        "licence": {
+          "type": "string"
+        },
+        "licence_url": {
+          "format": "uri",
+          "type": "string"
+        },
+        "dump_date": {
+          "type": "string"
+        },
+        "generated_at": {
+          "type": "string"
+        },
+        "cities": {
+          "additionalProperties": {
+            "$ref": "#/$defs/WikivoyageCity"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "source",
+        "licence",
+        "licence_url",
+        "dump_date",
+        "generated_at",
+        "cities"
+      ],
+      "type": "object"
     }
   }
 }

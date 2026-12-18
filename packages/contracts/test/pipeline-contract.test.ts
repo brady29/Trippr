@@ -15,6 +15,7 @@ import {
   bundleSourceInfoSchema,
   bundleStayUnitSchema,
   embeddingsManifestSchema,
+  wikivoyageSectionsFileSchema,
 } from "../src";
 import { fieldAt, fromJsonSchema, fromZod, type Shape } from "./contract-shape";
 
@@ -44,6 +45,8 @@ const SCHEMAS: Record<string, z.ZodTypeAny> = {
   BundleStayUnit: bundleStayUnitSchema,
   BundleHotel: bundleHotelSchema,
   EmbeddingsManifest: embeddingsManifestSchema,
+  /** Not a bundle file: seed/wikivoyage-sections.json (pipelines/src/gadaboo_data/extract/wikivoyage_sections.py). */
+  WikivoyageSectionsFile: wikivoyageSectionsFileSchema,
 };
 
 /**
@@ -123,11 +126,53 @@ describe("the comparison itself", () => {
     }
   });
 
+  it("sees a changed URL check and a changed discriminated union", async () => {
+    const { z } = await import("zod");
+    const option = (kind: string, extra: Record<string, unknown> = {}) => ({
+      type: "object",
+      required: ["kind", "text"],
+      properties: { kind: { const: kind, type: "string" }, text: { type: "string" }, ...extra },
+    });
+    const schema = {
+      type: "object",
+      required: ["url", "blocks"],
+      properties: {
+        url: { type: "string", format: "uri" },
+        blocks: {
+          type: "array",
+          items: {
+            oneOf: [{ $ref: "#/$defs/A" }, { $ref: "#/$defs/B" }],
+            discriminator: { propertyName: "kind", mapping: { a: "#/$defs/A", b: "#/$defs/B" } },
+          },
+        },
+      },
+      $defs: { A: option("a"), B: option("b", { n: { type: "integer" } }) },
+    };
+    const a = z.object({ kind: z.literal("a"), text: z.string() });
+    const b = z.object({ kind: z.literal("b"), text: z.string(), n: z.number().int().optional() });
+    const same = z.object({ url: z.string().url(), blocks: z.array(z.discriminatedUnion("kind", [a, b])) });
+    expect(fromZod(same)).toEqual(fromJsonSchema(schema));
+    for (const other of [
+      z.object({ url: z.string(), blocks: z.array(z.discriminatedUnion("kind", [a, b])) }),
+      z.object({ url: z.string().url(), blocks: z.array(z.discriminatedUnion("kind", [a])) }),
+      z.object({ url: z.string().url(), blocks: z.array(z.discriminatedUnion("kind", [a, b.extend({ n: z.number().int() })])) }),
+      z.object({ url: z.string().url(), blocks: z.array(z.discriminatedUnion("kind", [a, b.extend({ kind: z.literal("c") })])) }),
+    ]) {
+      expect(fromZod(other)).not.toEqual(fromJsonSchema(schema));
+    }
+    // A mapping that sends a value to the wrong option is refused.
+    const crossed = structuredClone(schema);
+    crossed.properties.blocks.items.discriminator.mapping = { a: "#/$defs/B", b: "#/$defs/A" };
+    expect(() => fromJsonSchema(crossed)).toThrow(/does not match/);
+  });
+
   it("refuses to compare what it does not understand", async () => {
     const { z } = await import("zod");
     expect(() => fromZod(z.object({ at: z.string().datetime() }))).toThrow(/not compared/);
     expect(() => fromZod(z.object({ n: z.number().positive() }))).toThrow(/not compared/);
-    expect(() => fromJsonSchema({ type: "string", format: "uri" })).toThrow(/not compared/);
+    expect(() => fromJsonSchema({ type: "string", format: "date-time" })).toThrow(/not compared/);
+    expect(() => fromJsonSchema({ oneOf: [{ type: "string" }, { type: "integer" }] })).toThrow(/only discriminated/);
+    expect(() => fromZod(z.union([z.string(), z.number()]))).toThrow(/not compared/);
     expect(() => fromJsonSchema({ type: "integer", exclusiveMinimum: 0 })).toThrow(/not compared/);
   });
 });

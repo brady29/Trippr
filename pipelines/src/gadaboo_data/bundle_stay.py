@@ -21,7 +21,7 @@ from collections import Counter
 from dataclasses import dataclass
 from datetime import date as date_type
 from pathlib import Path
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
 import h3
 from pydantic import Field
@@ -49,6 +49,7 @@ from .wire import (
     UtcTimestamp,
     WireModel,
     accept,
+    utf16_max,
 )
 
 log = logging.getLogger(__name__)
@@ -119,7 +120,7 @@ class BundleHotelSource(WireModel):
 
 
 class BundleHotel(WireModel):
-    id: str = Field(min_length=1, max_length=80)
+    id: Annotated[str, utf16_max(80)] = Field(min_length=1, max_length=80)
     city_code: CityCode
     area_id: NonEmpty
     area_dist_km: float | None

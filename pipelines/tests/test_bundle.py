@@ -17,6 +17,7 @@ from pathlib import Path
 
 import duckdb
 import pytest
+from pydantic import ValidationError
 
 from gadaboo_data.bundle import (
     MANIFEST_FILE,
@@ -63,6 +64,7 @@ from gadaboo_data.quality import run_checks
 from gadaboo_data.stay import checks as stay_checks
 from gadaboo_data.stay.config import load_stay_config
 from gadaboo_data.taxonomy import load_taxonomy
+from gadaboo_data.wire import utf16_len
 
 from .conftest import FIXTURE_DATE, FIXTURES
 from .enrichment_fixture import MODEL, write_fixture_enrichment, write_fixture_eval
@@ -471,6 +473,45 @@ def test_a_row_the_load_job_would_refuse_fails_the_bundle(staged_out, stay_out, 
     assert wordy not in {e.id for e in read_jsonl_gz(path / ENRICHMENT_FILE, BundleEnrichment)}
     assert grand not in {h.id for h in read_jsonl_gz(path / HOTELS_FILE, BundleHotel)}
     assert verify_bundle(path).checks.passed is False
+
+
+def test_a_summary_zod_counts_as_too_long_fails_the_bundle(staged_out, tmp_path, registry):
+    """zod's `.max(140)` counts UTF-16 code units, so an emoji counts twice. This summary is 71 characters
+    (code points) but 142 units: the pipeline used to pass it and the load job refused it. Now the pipeline
+    counts as zod does, and the row fails `contract.rows` instead of reaching the loader."""
+    summary = "\N{MOUNT FUJI}" * 71
+    assert len(summary) == 71 and utf16_len(summary) == 142
+    out = matched_copy(staged_out, tmp_path, registry)
+    cfg = golden_config()
+    curate(out, FIXTURE_DATE, config=cfg)
+    write_fixture_enrichment(out, FIXTURE_DATE)
+    build_bundle(out, FIXTURE_DATE, registry=registry, config=cfg, parquet=False)
+    places = read_places(bundle_dir(out, FIXTURE_DATE) / PLACES_FILE)
+    wordy = load_enrichment(out, FIXTURE_DATE, [p.id for p in places]).rows[0].id
+    rewrite_parquet(
+        out / "enriched" / FIXTURE_DATE / "enrichment.parquet",
+        f"SELECT * REPLACE (CASE WHEN place_id = '{wordy}' THEN '{summary}' ELSE summary END AS summary) "
+        "FROM {src}",
+    )
+
+    path, manifest = build_bundle(out, FIXTURE_DATE, registry=registry, config=cfg, parquet=False)
+    contract = next(r for r in manifest.checks.results if r.name == "contract.rows")
+    assert contract.status == "fail" and not manifest.checks.passed
+    assert contract.data["examples"] == [
+        f"{ENRICHMENT_FILE} {wordy}: summary: Value error, 142 UTF-16 code units; at most 140 "
+        "(the reader counts as JavaScript does)"
+    ]
+    assert wordy not in {e.id for e in read_jsonl_gz(path / ENRICHMENT_FILE, BundleEnrichment)}
+
+
+def test_string_limits_count_utf16_units_as_zod_does():
+    """Every `.max()` zod applies to a bundle string, the pipeline applies in UTF-16 units: an astral character
+    counts twice, a CJK one once (so CJK text keeps the same room as English)."""
+    enriched(1, summary="\N{CJK UNIFIED IDEOGRAPH-5BFA}" * 140)  # 140 units: accepted
+    with pytest.raises(ValidationError, match="UTF-16"):
+        enriched(1, summary="\N{GRINNING FACE}" * 70 + "x")
+    with pytest.raises(ValidationError, match="UTF-16"):
+        place(1, name="\N{GRINNING FACE}" * 151)
 
 
 def test_the_models_are_as_strict_as_the_load_job():

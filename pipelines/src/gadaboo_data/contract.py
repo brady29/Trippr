@@ -21,6 +21,7 @@ from . import bundle, bundle_enrichment, bundle_stay
 from .covers import BundleCityCover
 from .embed.run import MANIFEST_FILE as EMBEDDINGS_MANIFEST_FILE
 from .embed.run import EmbeddingsManifest
+from .extract.wikivoyage_sections import WikivoyageSectionsFile
 
 #: The models a reader parses a file (or a line of a file) with.
 MODELS: tuple[type[BaseModel], ...] = (
@@ -32,6 +33,7 @@ MODELS: tuple[type[BaseModel], ...] = (
     bundle_stay.BundleStayUnit,
     bundle_stay.BundleHotel,
     EmbeddingsManifest,
+    WikivoyageSectionsFile,  # not a bundle file: seed/wikivoyage-sections.json, which the API reads the same way
 )
 
 #: Every file name both sides know, under the name of the constant that holds it here.

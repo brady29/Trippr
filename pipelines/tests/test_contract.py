@@ -56,15 +56,23 @@ def test_an_absent_section_is_optional_and_never_null():
     assert set(place["required"]) == set(place["properties"]) - {"cover"}
 
 
-def test_no_model_accepts_unknown_fields_except_the_embeddings_manifest():
+#: Models whose readers ignore unknown keys, so the exported schema does too.
+LOOSE = {"EmbeddingsManifest", "WikivoyageSectionsFile"}
+
+
+def test_no_model_accepts_unknown_fields_except_the_loose_ones():
     for model in MODELS:
         schema = contract()["schemas"][model.__name__]
         loose = [
             name
             for name, s in {model.__name__: schema, **schema.get("$defs", {})}.items()
             if s.get("additionalProperties") is not False
+            and "properties" in s  # a dict[str, X] has typed values, not unknown fields
         ]
-        assert loose == (["EmbeddingsManifest"] if model.__name__ == "EmbeddingsManifest" else [])
+        if model.__name__ in LOOSE:
+            assert model.__name__ in loose
+        else:
+            assert loose == []
 
 
 def test_the_vocabularies_are_the_pipelines_own():
