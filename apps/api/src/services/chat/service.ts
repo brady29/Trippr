@@ -97,6 +97,15 @@ export function createChat(ctx: ChatContext, deps: ChatDeps) {
     if (!enabled) throw notFound("Trip chat");
   }
 
+  // Work started after a reply goes out (notices, the Telegram mirror, change lines). Each part catches its own
+  // errors; the promises are kept so tests (and shutdown) can wait for them.
+  const pending = new Set<Promise<unknown>>();
+  function track<T>(work: Promise<T>): Promise<T> {
+    const job = work.finally(() => pending.delete(job));
+    pending.add(job);
+    return work;
+  }
+
   /** Change cards as they stand now: one undone since (from History, or its Undo) shows as undone. */
   async function withStates(messages: ChatMessage[]): Promise<ChatMessage[]> {
     const ids = messages.flatMap((m) => m.changes.map((c) => c.changeSetId));
@@ -138,7 +147,11 @@ export function createChat(ctx: ChatContext, deps: ChatDeps) {
   }
 
   /** Sends a line to each linked Telegram group with "Mirror chat" on. Never throws. */
-  async function mirror(tripId: string, line: string) {
+  function mirror(tripId: string, line: string): Promise<void> {
+    return track(mirrorNow(tripId, line));
+  }
+
+  async function mirrorNow(tripId: string, line: string) {
     if (!deps.telegram || !enabled) return;
     try {
       const chats = await repos.telegram.mirrored(tripId);
@@ -153,7 +166,11 @@ export function createChat(ctx: ChatContext, deps: ChatDeps) {
   }
 
   /** Notices: a mention to each member named, and "new message" to the others who asked for them. */
-  async function tell(message: ChatMessage, from: string) {
+  function tell(message: ChatMessage, from: string): Promise<void> {
+    return track(tellNow(message, from));
+  }
+
+  async function tellNow(message: ChatMessage, from: string) {
     try {
       const trip = await repos.trips.get(message.tripId);
       const tripName = trip?.name ?? "your trip";
@@ -175,6 +192,14 @@ export function createChat(ctx: ChatContext, deps: ChatDeps) {
       );
     } catch (err) {
       ctx.log.warn({ err }, "chat: notices failed");
+    }
+  }
+
+  async function changeLineNow(tripId: string, live: ChangeSetLive, by: string) {
+    try {
+      await add({ tripId, kind: "system", text: `Gadaboo changed the plan for ${live.actorName}: ${live.summary}`, aboutJson: JSON.stringify({ kind: "change", changeSetId: live.changeSetId }) }, by);
+    } catch (err) {
+      ctx.log.warn({ err }, "chat: change line failed");
     }
   }
 
@@ -346,13 +371,14 @@ export function createChat(ctx: ChatContext, deps: ChatDeps) {
     },
 
     /** "Gadaboo changed the plan for Sam: …": changes made through the agent panel (chat's own show as cards). */
-    async changeLine(tripId: string, live: ChangeSetLive, by: string) {
-      if (!enabled || live.undone || live.via === "chat") return;
-      try {
-        await add({ tripId, kind: "system", text: `Gadaboo changed the plan for ${live.actorName}: ${live.summary}`, aboutJson: JSON.stringify({ kind: "change", changeSetId: live.changeSetId }) }, by);
-      } catch (err) {
-        ctx.log.warn({ err }, "chat: change line failed");
-      }
+    changeLine(tripId: string, live: ChangeSetLive, by: string): Promise<void> {
+      if (!enabled || live.undone || live.via === "chat") return Promise.resolve();
+      return track(changeLineNow(tripId, live, by));
+    },
+
+    /** Waits for every notice, mirrored line and change line started so far. */
+    async idle() {
+      while (pending.size) await Promise.all([...pending]);
     },
 
     /** A message from the linked Telegram group that mentioned the bot ("Mirror chat"). Not copied back. */

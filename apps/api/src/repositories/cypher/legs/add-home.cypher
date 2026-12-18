@@ -1,5 +1,9 @@
 // A ticket home after the last stop. A route-structure write: guarded by the route version, which it bumps.
 MATCH (r:Route {id: $routeId})
+// Neo4j reads without locks: writing first locks r, so two writers at once see each other in the check below.
+SET r._lock = true
+REMOVE r._lock
+WITH *
 WHERE r.version = $version
 MATCH (a:Hub {hubId: $from}), (b:Hub {hubId: $to})
 SET r.version = r.version + 1
