@@ -16,13 +16,12 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./api";
 import { useAuth } from "./auth";
 import { enqueue, isNetworkError } from "./outbox";
-
-export const ledgerKey = (tripId: string) => ["expenses", tripId] as const;
+import { keys, refreshAfter } from "./query-keys";
 
 /** The day's exchange rates (Bank of Canada, or the built-in table): what the form's rate starts at. */
 export function useFxRates() {
   const ready = useAuth().status === "signedIn";
-  return useQuery({ queryKey: ["fx"], queryFn: () => api<FxRatesView>("/fx"), enabled: ready, staleTime: 60 * 60 * 1000 });
+  return useQuery({ queryKey: keys.fx, queryFn: () => api<FxRatesView>("/fx"), enabled: ready, staleTime: 60 * 60 * 1000 });
 }
 
 /** How many `to` one `from` buys at the day's rates, else the rough table. */
@@ -35,14 +34,14 @@ export function startingRate(from: string, to: string, rates?: Pick<FxRatesView,
 
 export function useLedger(tripId: string) {
   const ready = useAuth().status === "signedIn";
-  return useQuery({ queryKey: ledgerKey(tripId), queryFn: () => api<LedgerView>(`/trips/${tripId}/expenses`), enabled: ready && Boolean(tripId) });
+  return useQuery({ queryKey: keys.expenses(tripId), queryFn: () => api<LedgerView>(`/trips/${tripId}/expenses`), enabled: ready && Boolean(tripId) });
 }
 
 /** Every ledger write refetches the ledger: balances depend on all of it. */
 export function useLedgerWrite(tripId: string) {
   const qc = useQueryClient();
   const userId = useAuth().me?.id;
-  const done = () => qc.invalidateQueries({ queryKey: ledgerKey(tripId) });
+  const done = () => refreshAfter(qc, { kind: "expenses", tripId });
   return {
     /**
      * A new expense. Without a connection it goes to this device's outbox and is sent when the API answers again

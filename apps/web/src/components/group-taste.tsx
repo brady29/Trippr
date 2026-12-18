@@ -8,6 +8,7 @@ import { useAuth } from "@/lib/auth";
 import { TAG_COLOR, TAG_LABEL } from "@/lib/graph-palette";
 import { consensusHighlights, consensusPoints, tasteProfile, type ConsensusPoint } from "@/lib/taste";
 import { Spinner } from "./ui";
+import { keys } from "@/lib/query-keys";
 
 const W = 360;
 const H = 250;
@@ -166,7 +167,7 @@ export function GroupTaste({ tripId }: { tripId: string }) {
   const q = useQuery({
     // A key of its own ("taste-votes", not the old "taste"): the answer is now a list, and a copy of the old
     // answer saved on a device for offline use is a page object, which would be read back in its place.
-    queryKey: ["trip-activities", tripId, "taste-votes"],
+    queryKey: keys.tasteVotes(tripId),
     // Every idea anyone has voted on. It used to take the first hundred of the group's ideas, best-liked first:
     // on a trip with more than that, everything the group said no to fell off the end and "Everyone passes"
     // stayed empty.

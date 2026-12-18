@@ -8,6 +8,7 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { BookingLinks } from "./booking-links";
 import { BusIcon, ModeIcon } from "./icons";
+import { keys } from "@/lib/query-keys";
 
 /** The fields the booking-link builders need from a stop. */
 export const linkCity = (s: StopView) => ({ code: s.city.code, name: s.city.name, countryIso: s.city.countryIso });
@@ -68,7 +69,7 @@ export function TravelOptions({
   const ready = useAuth().status === "signedIn";
   const from = prev?.city.code;
   const query = useQuery({
-    queryKey: ["travel-options", from, stop.city.code, travellers, priority, cabin, prev?.depart],
+    queryKey: keys.travelOptions(from, stop.city.code, travellers, priority, cabin, prev?.depart),
     queryFn: () =>
       api<TravelOptionsResult>(
         `/travel-options?from=${from}&to=${stop.city.code}&travellers=${travellers}&priority=${priority}&cabin=${cabin}${prev?.depart ? `&date=${prev.depart}` : ""}`,

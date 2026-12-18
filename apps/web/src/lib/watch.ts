@@ -4,19 +4,15 @@ import type { WatchBody, WatchState } from "@gadaboo/contracts";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./api";
 import { useAuth } from "./auth";
-import { flightKeys } from "./flights";
+import { keys } from "./query-keys";
 
 /** What a watch is on: a flight leg, or an area's typical stay price. */
 export type WatchKind = "legs" | "areas";
 
-export const watchKeys = {
-  one: (kind: WatchKind, id: string) => ["watch", kind, id] as const,
-};
-
 export function useWatch(kind: WatchKind, id: string, enabled = true) {
   const ready = useAuth().status === "signedIn";
   return useQuery({
-    queryKey: watchKeys.one(kind, id),
+    queryKey: keys.watch(kind, id),
     queryFn: () => api<WatchState>(`/${kind}/${id}/watch`),
     enabled: ready && enabled,
     staleTime: 60_000,
@@ -30,8 +26,8 @@ export function useChangeWatch(kind: WatchKind, id: string) {
     mutationFn: (change: { on: true; body: WatchBody } | { on: false }) =>
       api<WatchState>(`/${kind}/${id}/watch`, change.on ? { method: "PUT", body: change.body } : { method: "DELETE" }),
     onSuccess: (data) => {
-      qc.setQueryData(watchKeys.one(kind, id), data);
-      if (kind === "legs") void qc.invalidateQueries({ queryKey: flightKeys.trips });
+      qc.setQueryData(keys.watch(kind, id), data);
+      if (kind === "legs") void qc.invalidateQueries({ queryKey: keys.flightPrices.trips });
     },
   });
 }

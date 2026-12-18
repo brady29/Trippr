@@ -7,6 +7,7 @@ import { useAuth } from "@/lib/auth";
 import { loadMedia } from "@/lib/media";
 import { coverAsMedia, coverFromMedia, photoSources } from "@/lib/photo";
 import { MediaCredit } from "./swipe-media";
+import { keys } from "@/lib/query-keys";
 
 /**
  * A cover photo inside a ticket frame (docs/mindtrip-features-spec.md, feature 4). A plain <img> (Commons and Flickr
@@ -131,7 +132,7 @@ export function useIdeaCover(tripId: string, activity: Pick<Activity | ActivityR
   const ready = useAuth().status === "signedIn";
   const own = activity.cover ?? null;
   const media = useQuery({
-    queryKey: ["media", tripId, activity.id],
+    queryKey: keys.media(tripId, activity.id),
     queryFn: () => loadMedia(tripId, activity.id),
     enabled: ready && near && !own,
     staleTime: 60 * 60 * 1000,

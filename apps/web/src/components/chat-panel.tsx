@@ -24,19 +24,20 @@ import { api, upload } from "@/lib/api";
 import { keysAfterChange } from "@/lib/assistant";
 import type { Clip } from "@/lib/audio-recorder";
 import { useAuth } from "@/lib/auth";
-import { CHAT_OPEN, chatKey, chatUnreadKey, mergeMessage, messageTime, refHref, refsInText, refText } from "@/lib/chat";
+import { CHAT_OPEN, mergeMessage, messageTime, refHref, refsInText, refText } from "@/lib/chat";
 import { prepareUploads } from "@/lib/image-resize";
 import { useRoute, useTrip } from "@/lib/queries";
 import { CameraIcon, XIcon } from "./icons";
 import { Button, ErrorNote, Spinner } from "./ui";
 import { VoiceButton } from "./voice-button";
+import { keys } from "@/lib/query-keys";
 
 const PHOTO_ACCEPT = acceptAttribute(["jpeg", "png", "webp", "heic"]);
 
 /** A chat photo: asks for a short-lived address to show it from. */
 function Photo({ fileId }: { fileId: string }) {
   const { data } = useQuery({
-    queryKey: ["file", fileId],
+    queryKey: keys.file(fileId),
     queryFn: () => api<FileUrl>(`/files/${fileId}`),
     staleTime: 10 * 60_000,
   });
@@ -76,7 +77,7 @@ function Cards({ message, canApply, onMessage }: { message: ChatMessage; canAppl
     setError(null);
     try {
       await fn();
-      for (const queryKey of keysAfterChange(message.tripId)) if (queryKey[0] !== "assistant") void qc.invalidateQueries({ queryKey });
+      for (const queryKey of keysAfterChange(message.tripId, { holdsThread: true })) void qc.invalidateQueries({ queryKey });
     } catch (e) {
       setError(e);
     } finally {
@@ -306,7 +307,7 @@ export function ChatPanel({ tripId, onClose }: { tripId: string; onClose?: () =>
   const { me, status } = useAuth();
   const ready = status === "signedIn";
   const query = useQuery({
-    queryKey: chatKey(tripId),
+    queryKey: keys.chat(tripId),
     queryFn: () => api<ChatPage>(`/trips/${tripId}/chat`),
     enabled: ready,
   });
@@ -341,7 +342,7 @@ export function ChatPanel({ tripId, onClose }: { tripId: string; onClose?: () =>
   }, [tripId]);
   useEffect(() => {
     if (!ready || !lastId) return;
-    qc.setQueryData<ChatUnread>(chatUnreadKey(tripId), (u) => (u ? { ...u, unread: 0 } : u));
+    qc.setQueryData<ChatUnread>(keys.chatUnread(tripId), (u) => (u ? { ...u, unread: 0 } : u));
     void api(`/trips/${tripId}/chat/read`, { method: "PUT" }).catch(() => undefined);
   }, [lastId, ready, tripId, qc]);
   useEffect(() => {
@@ -349,7 +350,7 @@ export function ChatPanel({ tripId, onClose }: { tripId: string; onClose?: () =>
   }, [lastId, lastText]);
 
   const onMessage = useCallback(
-    (m: ChatMessage) => qc.setQueryData<ChatPage>(chatKey(tripId), (page) => (page ? { ...page, messages: mergeMessage(page.messages, m) } : page)),
+    (m: ChatMessage) => qc.setQueryData<ChatPage>(keys.chat(tripId), (page) => (page ? { ...page, messages: mergeMessage(page.messages, m) } : page)),
     [qc, tripId],
   );
 
@@ -359,7 +360,7 @@ export function ChatPanel({ tripId, onClose }: { tripId: string; onClose?: () =>
     setLoadingOlder(true);
     try {
       const page = await api<ChatPage>(`/trips/${tripId}/chat?before=${encodeURIComponent(first.id)}`);
-      qc.setQueryData<ChatPage>(chatKey(tripId), (old) =>
+      qc.setQueryData<ChatPage>(keys.chat(tripId), (old) =>
         old
           ? {
               ...old,

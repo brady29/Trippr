@@ -12,7 +12,7 @@ import { ActionMenu, Button, ErrorNote, Spinner, Tag } from "@/components/ui";
 import { api, storage } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { fetchedThisVisit } from "@/lib/persist";
-import { forgetTrip, keys, useRoute, useTrip, useTrips } from "@/lib/queries";
+import { forgetTrip, useRoute, useTrip, useTrips } from "@/lib/queries";
 import { mapStops } from "@/lib/geo/stops";
 import { NightMap } from "@/components/night-map";
 import { NewTripWizard, START_TRIP_EVENT } from "@/components/new-trip";
@@ -22,6 +22,7 @@ import { TasteNudge } from "@/components/taste-quiz";
 import { FirstTripWelcome } from "@/components/first-trip";
 import { tripTile } from "@/lib/routes";
 import { loadSeed } from "@/lib/seed";
+import { refreshAfter } from "@/lib/query-keys";
 
 const today = () => new Date().toLocaleDateString("en-CA");
 /** Set on this device once an account has had a trip, so an empty list later says "welcome back", not "first trip". */
@@ -296,7 +297,7 @@ function useDeleteTrip() {
     onSettled: (_data, _error, trip) => mark(trip.id, false),
     onSuccess: (_data, trip) => {
       forgetTrip(qc, trip.id);
-      void qc.invalidateQueries({ queryKey: keys.trips });
+      refreshAfter(qc, { kind: "tripList" });
       toast(`${trip.name} is deleted.`, "ok");
     },
     onError: (e: unknown) => toast(e instanceof Error ? e.message : "That trip wasn't deleted", "error"),

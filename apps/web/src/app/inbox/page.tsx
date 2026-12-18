@@ -10,12 +10,13 @@ import { UsernameForm } from "@/components/username";
 import { Button, ErrorNote, Select, Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
+import { keys, refreshAfter } from "@/lib/query-keys";
 
 const when = (iso: string) => new Date(iso).toLocaleString("en-CA", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 
 function useMyInbox() {
   const ready = useAuth().status === "signedIn";
-  return useQuery({ queryKey: ["my-inbox"], queryFn: () => api<UserInboxResult>("/me/inbox"), enabled: ready });
+  return useQuery({ queryKey: keys.myInbox, queryFn: () => api<UserInboxResult>("/me/inbox"), enabled: ready });
 }
 
 /** One email waiting for its trip: what was found in it, and a picker to send it to a trip. */
@@ -23,13 +24,14 @@ function HeldCard({ message, trips }: { message: HeldMessage; trips: UserInboxRe
   const qc = useQueryClient();
   const toast = useToast();
   const [tripId, setTripId] = useState(trips.length === 1 ? trips[0]!.id : "");
-  const done = () => void qc.invalidateQueries({ queryKey: ["my-inbox"] });
+  const done = () => void qc.invalidateQueries({ queryKey: keys.myInbox });
   const assign = useMutation({
     mutationFn: () => api<InboxItem[]>(`/me/inbox/${message.id}/assign`, { method: "POST", body: { tripId } }),
     onSuccess: (items) => {
       done();
-      void qc.invalidateQueries({ queryKey: ["inbox", tripId] });
       const added = items.filter((i) => i.status === "applied").length;
+      // Anything applied is already on the trip: its routes, ideas and stays are stale, not just its inbox.
+      refreshAfter(qc, { kind: added ? "inboxApplied" : "inbox", tripId });
       const name = trips.find((t) => t.id === tripId)?.name ?? "the trip";
       toast(added ? `Added ${added} to ${name}` : `Sent to ${name}'s inbox`, "ok");
     },

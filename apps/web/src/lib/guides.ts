@@ -16,15 +16,9 @@ import { useToast } from "@/components/toast";
 import { api, ApiError } from "./api";
 import { useAuth } from "./auth";
 import { useRoute, useTrip } from "./queries";
+import { keys } from "./query-keys";
 
 /** Guides written by people (spec feature 10): member guides, Wikivoyage's own words, and Write it up. */
-
-export const guideKeys = {
-  trip: (tripId: string, city?: string) => ["guides", "trip", tripId, city ?? ""] as const,
-  one: (id: string) => ["guides", "one", id] as const,
-  admin: ["guides", "admin"] as const,
-  wikivoyage: (code: string) => ["wikivoyage", code] as const,
-};
 
 const errorText = (e: unknown) => (e instanceof Error ? e.message : "Something went wrong");
 
@@ -32,7 +26,7 @@ const errorText = (e: unknown) => (e instanceof Error ? e.message : "Something w
 export function useTripGuides(tripId: string, city?: string) {
   const ready = useAuth().status === "signedIn";
   return useQuery({
-    queryKey: guideKeys.trip(tripId, city),
+    queryKey: keys.guides.trip(tripId, city),
     queryFn: () => api<TripGuidesView>(`/trips/${tripId}/guides${city ? `?city=${encodeURIComponent(city)}` : ""}`),
     enabled: ready && Boolean(tripId),
     staleTime: 60_000,
@@ -42,14 +36,14 @@ export function useTripGuides(tripId: string, city?: string) {
 /** One guide. Works signed out too, for public guides. */
 export function useGuide(id: string) {
   const { status } = useAuth();
-  return useQuery({ queryKey: guideKeys.one(id), queryFn: () => api<GuideView>(`/guides/${id}`), enabled: Boolean(id) && status !== "loading" });
+  return useQuery({ queryKey: keys.guides.one(id), queryFn: () => api<GuideView>(`/guides/${id}`), enabled: Boolean(id) && status !== "loading" });
 }
 
 /** A city's See, Eat and Get around from Wikivoyage; null when Gadaboo has none for it. */
 export function useWikivoyage(cityCode: string) {
   const ready = useAuth().status === "signedIn";
   return useQuery({
-    queryKey: guideKeys.wikivoyage(cityCode),
+    queryKey: keys.guides.wikivoyage(cityCode),
     queryFn: async () => {
       try {
         return await api<WikivoyageCity>(`/cities/${encodeURIComponent(cityCode)}/wikivoyage`);
@@ -66,24 +60,24 @@ export function useWikivoyage(cityCode: string) {
 
 export function useAdminGuides() {
   const ready = useAuth().status === "signedIn";
-  return useQuery({ queryKey: guideKeys.admin, queryFn: () => api<AdminGuidesView>("/admin/guides"), enabled: ready, retry: false });
+  return useQuery({ queryKey: keys.guides.admin, queryFn: () => api<AdminGuidesView>("/admin/guides"), enabled: ready, retry: false });
 }
 
 export function useGuideActions() {
   const qc = useQueryClient();
   const toast = useToast();
   const onError = (e: unknown) => toast(errorText(e), "error");
-  const refresh = () => qc.invalidateQueries({ queryKey: ["guides"] });
+  const refresh = () => qc.invalidateQueries({ queryKey: keys.all.guides });
   return {
     create: useMutation({
       mutationFn: ({ tripId, body }: { tripId: string; body: GuideBody }) => api<GuideView>(`/trips/${tripId}/guides`, { method: "POST", body }),
-      onSuccess: (g) => qc.setQueryData(guideKeys.one(g.id), g),
+      onSuccess: (g) => qc.setQueryData(keys.guides.one(g.id), g),
       onSettled: refresh,
       onError,
     }),
     patch: useMutation({
       mutationFn: ({ id, body }: { id: string; body: GuidePatchBody }) => api<GuideView>(`/guides/${id}`, { method: "PATCH", body }),
-      onSuccess: (g) => qc.setQueryData(guideKeys.one(g.id), g),
+      onSuccess: (g) => qc.setQueryData(keys.guides.one(g.id), g),
       onSettled: refresh,
       onError,
     }),

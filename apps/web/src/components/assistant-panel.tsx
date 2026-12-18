@@ -26,7 +26,7 @@ import {
 import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { diffKind, EXPANDED_KEY, keysAfter, keysAfterChange, mapHref, nodeId, targetLink, threadKey, withChangeUndone, withProposal } from "@/lib/assistant";
+import { diffKind, EXPANDED_KEY, keysAfter, keysAfterChange, mapHref, nodeId, targetLink, withChangeUndone, withProposal } from "@/lib/assistant";
 import { routeHref } from "@/lib/routes";
 import { api, API_URL, ApiError, authHeaders } from "@/lib/api";
 import { useChatUnread } from "@/lib/chat";
@@ -37,6 +37,7 @@ import { questionForm } from "@/lib/voice";
 import { CameraIcon, CollapseIcon, ExpandIcon, MicIcon, XIcon } from "./icons";
 import { Button, ErrorNote, Spinner } from "./ui";
 import { VoiceButton } from "./voice-button";
+import { keys, refreshAfter } from "@/lib/query-keys";
 
 /**
  * The Gadaboo agent: a sidebar (or, expanded, the whole screen) where members
@@ -239,7 +240,7 @@ function ProposalCard({ proposal, tripId, onNavigate, split }: { proposal: Assis
   // also when a card on screen goes stale, as its view no longer matches the plan.
   const [showDiff, setShowDiff] = useState(false);
 
-  const store = (next: AssistantProposal) => qc.setQueryData<AssistantThread>(threadKey(tripId), (old) => withProposal(old, next));
+  const store = (next: AssistantProposal) => qc.setQueryData<AssistantThread>(keys.assistantThread(tripId), (old) => withProposal(old, next));
 
   const act = async (action: "apply" | "dismiss") => {
     setBusy(action);
@@ -250,13 +251,13 @@ function ProposalCard({ proposal, tripId, onNavigate, split }: { proposal: Assis
       if (action === "apply" && res.proposal.status === "applied") {
         invalidateAfter(qc, tripId, res.proposal);
         // Other open suggestions on that route, or ideas for that city, now show the plan as it is after this one.
-        void qc.invalidateQueries({ queryKey: threadKey(tripId) });
+        void qc.invalidateQueries({ queryKey: keys.assistantThread(tripId) });
       }
     } catch (e) {
       const stale = (e instanceof ApiError && e.code === "version_conflict" ? (e.details as { proposal?: AssistantProposal } | undefined)?.proposal : undefined) ?? null;
       if (stale) store(stale);
       else setError(e);
-      void qc.invalidateQueries({ queryKey: threadKey(tripId) });
+      void qc.invalidateQueries({ queryKey: keys.assistantThread(tripId) });
     } finally {
       setBusy(null);
     }
@@ -342,11 +343,11 @@ function ChangeCard({ change, tripId, actorName, onNavigate, split }: { change: 
     setError(null);
     try {
       const res = await api<ChangeSetUndoResult>(`/changesets/${encodeURIComponent(change.changeSetId)}/undo`, { method: "POST" });
-      qc.setQueryData<AssistantThread>(threadKey(tripId), (old) => withChangeUndone(old, change.changeSetId, res.changeSet.undoneAt ?? new Date().toISOString()));
+      qc.setQueryData<AssistantThread>(keys.assistantThread(tripId), (old) => withChangeUndone(old, change.changeSetId, res.changeSet.undoneAt ?? new Date().toISOString()));
       for (const queryKey of keysAfterChange(tripId)) void qc.invalidateQueries({ queryKey });
     } catch (e) {
       setError(e);
-      void qc.invalidateQueries({ queryKey: threadKey(tripId) });
+      void qc.invalidateQueries({ queryKey: keys.assistantThread(tripId) });
     } finally {
       setBusy(false);
     }
@@ -424,7 +425,7 @@ function BookingOfferCard({ offer, tripId }: { offer: AssistantBookingOffer; tri
       const item = await api<InboxItem>(`/inbox/${encodeURIComponent(offer.inboxItemId)}/${action === "save" ? "accept" : "dismiss"}`, { method: "POST" });
       setState((s) => ({ ...s, status: item.status === "applied" ? "saved" : item.status === "dismissed" ? "dismissed" : item.status === "failed" ? "failed" : "open", note: item.note }));
       for (const queryKey of keysAfterChange(tripId)) void qc.invalidateQueries({ queryKey });
-      void qc.invalidateQueries({ queryKey: ["inbox", tripId] });
+      refreshAfter(qc, { kind: "inbox", tripId });
     } catch (e) {
       setError(e);
     } finally {
@@ -465,7 +466,7 @@ function SuggestionsForEditors({ turn, tripId, onNavigate, chat }: { turn: Assis
     setError(null);
     try {
       const message = await api<ChatMessage>(`/trips/${tripId}/chat/suggestions`, { method: "POST", body: { proposalIds: suggestions.map((p) => p.id) } });
-      qc.setQueryData<AssistantThread>(threadKey(tripId), (old) =>
+      qc.setQueryData<AssistantThread>(keys.assistantThread(tripId), (old) =>
         old ? { ...old, turns: old.turns.map((t) => (t.suggestions?.some((p) => p.id === suggestions[0]!.id) ? { ...t, suggestionsPosted: message.id } : t)) } : old,
       );
     } catch (e) {
@@ -595,7 +596,7 @@ function AskFirstToggle({ tripId, askFirst }: { tripId: string; askFirst: boolea
     setError(null);
     try {
       const res = await api<AssistantSettings>(`/trips/${tripId}/assistant/settings`, { method: "PUT", body: { askFirst: !askFirst } });
-      qc.setQueryData<AssistantThread>(threadKey(tripId), (old) => (old ? { ...old, askFirst: res.askFirst, directChanges: res.directChanges } : old));
+      qc.setQueryData<AssistantThread>(keys.assistantThread(tripId), (old) => (old ? { ...old, askFirst: res.askFirst, directChanges: res.directChanges } : old));
     } catch (e) {
       setError(e);
     } finally {
@@ -706,7 +707,7 @@ export default function AssistantPanel({ tripId, onClose, initialDraft }: { trip
   const myName = auth.me?.name ?? "you";
   const qc = useQueryClient();
   const thread = useQuery({
-    queryKey: threadKey(tripId),
+    queryKey: keys.assistantThread(tripId),
     queryFn: () => api<AssistantThread>(`/trips/${tripId}/assistant`),
     enabled: ready,
   });
@@ -787,8 +788,8 @@ export default function AssistantPanel({ tripId, onClose, initialDraft }: { trip
           else if (event.type === "done") {
             ok = true;
             // Live updates skip your own changes: refresh what the agent changed.
-            if (event.turn.changes?.length) for (const queryKey of keysAfterChange(tripId)) if (queryKey[0] !== "assistant") void qc.invalidateQueries({ queryKey });
-            qc.setQueryData<AssistantThread>(threadKey(tripId), (old) =>
+            if (event.turn.changes?.length) for (const queryKey of keysAfterChange(tripId, { holdsThread: true })) void qc.invalidateQueries({ queryKey });
+            qc.setQueryData<AssistantThread>(keys.assistantThread(tripId), (old) =>
               old
                 ? {
                     ...old,
@@ -806,7 +807,7 @@ export default function AssistantPanel({ tripId, onClose, initialDraft }: { trip
           if (attached) setPhoto(attached);
         }
         // A stopped or failed answer may still have been saved; show what the server kept.
-        void qc.invalidateQueries({ queryKey: threadKey(tripId) });
+        void qc.invalidateQueries({ queryKey: keys.assistantThread(tripId) });
       } finally {
         abort.current = null;
         setPending(null);
@@ -840,7 +841,7 @@ export default function AssistantPanel({ tripId, onClose, initialDraft }: { trip
     setError(null);
     try {
       await api(`/trips/${tripId}/assistant`, { method: "DELETE" });
-      qc.setQueryData<AssistantThread>(threadKey(tripId), (old) => (old ? { ...old, turns: [] } : old));
+      qc.setQueryData<AssistantThread>(keys.assistantThread(tripId), (old) => (old ? { ...old, turns: [] } : old));
     } catch (e) {
       setError(e);
     } finally {

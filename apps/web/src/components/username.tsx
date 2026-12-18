@@ -7,6 +7,7 @@ import { useToast } from "@/components/toast";
 import { Button, Input, Label } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
+import { keys } from "@/lib/query-keys";
 
 /** The value after the person stops typing for a moment, so the availability check isn't asked on every key. */
 function useSettled<T>(value: T, ms = 350): T {
@@ -31,7 +32,7 @@ export function UsernameForm({ domain, onDone }: { domain: string; onDone?: () =
   const local = name ? usernameProblem(name) : null;
   const unchanged = name === (me?.username ?? "");
   const check = useQuery({
-    queryKey: ["username", settled],
+    queryKey: keys.username(settled),
     queryFn: () => api<UsernameCheck>(`/usernames/${encodeURIComponent(settled)}`),
     enabled: Boolean(settled) && !usernameProblem(settled) && settled !== me?.username,
     staleTime: 10_000,

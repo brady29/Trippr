@@ -24,6 +24,7 @@ import { FlightPricePanel } from "./flight-prices";
 import { MapsLink } from "./maps-link";
 import { useToast } from "./toast";
 import { Button, Input, Label, Select } from "./ui";
+import { keys } from "@/lib/query-keys";
 
 const MODE_LABEL: Record<LegMode, string> = {
   flight: "Flight",
@@ -608,7 +609,7 @@ function ReturnHomeButton({
     const kind = hubKindFor(mode);
     const params = new URLSearchParams({ q: "", city, limit: "50" });
     if (kind) params.set("kind", kind);
-    const found = await qc.fetchQuery({ queryKey: ["hubs", "return-home", city, kind], queryFn: () => api<Hub[]>(`/hubs?${params}`), staleTime: 10 * 60_000 });
+    const found = await qc.fetchQuery({ queryKey: keys.returnHomeHubs(city, kind), queryFn: () => api<Hub[]>(`/hubs?${params}`), staleTime: 10 * 60_000 });
     return stations.map((k) => found.find((h) => h.stationKind === k)).find(Boolean) ?? found[0];
   };
 
@@ -616,7 +617,7 @@ function ReturnHomeButton({
     setBusy(true);
     try {
       const result = await qc.fetchQuery({
-        queryKey: ["travel-options", lastCityCode, homeCityCode, travellers, "balanced"],
+        queryKey: keys.travelOptions(lastCityCode, homeCityCode, travellers, "balanced"),
         queryFn: () => api<TravelOptionsResult>(`/travel-options?from=${lastCityCode}&to=${homeCityCode}&travellers=${travellers}&priority=balanced`),
         staleTime: 10 * 60_000,
       });

@@ -36,6 +36,7 @@ import { cad, forGroup } from "./budget-panel";
 import { CityField } from "./city-field";
 import { Button, ErrorNote, Input, Label } from "./ui";
 import { CityGuideBadge } from "./city-guide";
+import { refreshAfter } from "@/lib/query-keys";
 
 type MustDoRow = { key: number; city: City | null; title: string; from: string; to: string };
 type Country = { iso: string; name: string; cities: number };
@@ -143,7 +144,7 @@ function PlaceSearch({ onPick, taken }: { onPick: (p: Place) => void; taken: (p:
   const listId = useId();
   const text = q.trim();
   const countries = useQuery({
-    queryKey: ["countries", text.toLowerCase()],
+    queryKey: keys.countries(text.toLowerCase()),
     queryFn: () => api<Country[]>(`/countries?q=${encodeURIComponent(text)}`),
     enabled: text.length >= 2,
     staleTime: 5 * 60_000,
@@ -386,7 +387,7 @@ export function NewTripWizard({
       return made;
     },
     onSuccess: ({ id, routeId }) => {
-      void qc.invalidateQueries({ queryKey: keys.trips });
+      refreshAfter(qc, { kind: "tripList" });
       if (plan && isGuest && mine.data && !mine.data.asked) setQuizThen(`/trips/${id}/setup`);
       else if (plan) router.push(`/trips/${id}/setup`);
       else router.push(ready.length ? routeHref(id, routeId) : `/trips/${id}`);

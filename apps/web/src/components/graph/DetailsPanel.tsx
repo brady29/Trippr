@@ -12,6 +12,7 @@ import { NODE_LABEL, primaryTag, TAG_LABEL } from "@/lib/graph-palette";
 import { NodeGlyph } from "./glyphs";
 import { MapsLink } from "@/components/maps-link";
 import { routeHref } from "@/lib/routes";
+import { refreshAfter } from "@/lib/query-keys";
 
 const MODE: Record<string, string> = { flight: "Flight", hsr: "High-speed train", train: "Train", maglev: "Maglev", boat: "Boat", road: "Road" };
 
@@ -52,11 +53,7 @@ export function DetailsPanel({
   const qc = useQueryClient();
   const vote = useMutation({
     mutationFn: (value: -1 | 0 | 1) => api(`/activities/${node.id.replace(/^act:/, "")}/vote`, { method: "PUT", body: { value } }),
-    onSettled: () => {
-      void qc.invalidateQueries({ queryKey: ["graph", tripId] });
-      void qc.invalidateQueries({ queryKey: ["library"] });
-      void qc.invalidateQueries({ queryKey: ["trip-activities"] });
-    },
+    onSettled: () => refreshAfter(qc, { kind: "ideaTally" }),
   });
 
   const connections = [

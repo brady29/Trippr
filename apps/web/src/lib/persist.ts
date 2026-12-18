@@ -12,13 +12,13 @@ import { keys } from "./query-keys";
  */
 
 /** Answers that are too big, too personal to a moment, or useless offline: by the first part of their key. */
-const SKIP = new Set(["travel-options", "path", "cities", "invite", "graph"]);
+const SKIP = new Set<string>([keys.all.travelOptions, keys.all.paths, keys.all.cities, keys.all.invites, keys.all.graphs].map((prefix) => prefix[0]));
 /**
  * The same, for answers kept under the activities prefix so that votes and edits refresh them (keys.search and
  * keys.suggestions): by the third part of their key, after the trip.
  */
-const ACTIVITIES = keys.tripActivities("")[0];
-const SKIP_ACTIVITIES = new Set(["search", "suggestions"]);
+const ACTIVITIES = keys.all.activities[0];
+const SKIP_ACTIVITIES = new Set<string>([keys.search("", null)[2], keys.suggestions("", "", {})[2]]);
 const MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 const MAX_BYTES = 8 * 1024 * 1024;
 
