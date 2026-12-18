@@ -4,19 +4,15 @@ import type {
   Area,
   CreateAreaBody,
   CreateHotelBody,
-  CreateLegBody,
   Hotel,
   Hub,
   HubKind,
   LegPrivate,
   PatchHotelBody,
-  PatchLegBody,
-  RouteView,
-  StayStatus,
 } from "@gadaboo/contracts";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/components/toast";
-import { api, isConflict } from "./api";
+import { api } from "./api";
 import { useAuth } from "./auth";
 import { keys, refreshAfter } from "./query-keys";
 
@@ -61,72 +57,6 @@ export function useLegPrivate(legId: string, enabled: boolean) {
     queryKey: keys.legPrivate(legId),
     queryFn: () => api<LegPrivate>(`/legs/${legId}/private`),
     enabled: ready && enabled,
-  });
-}
-
-type RouteWrite =
-  | { kind: "addLeg"; stopId: string; body: Omit<CreateLegBody, "version"> }
-  | { kind: "addHomeLeg"; body: Omit<CreateLegBody, "version"> }
-  | { kind: "patchLeg"; legId: string; body: Omit<PatchLegBody, "version"> }
-  | { kind: "deleteLeg"; legId: string }
-  | { kind: "setStay"; stopId: string; hotelId: string; status: StayStatus; rooms?: number | null; arrive?: string; depart?: string; freeCancelUntil?: string | null }
-  | { kind: "removeStay"; stopId: string; hotelId: string };
-
-function sendWrite(routeId: string, version: number, w: RouteWrite): Promise<RouteView> {
-  switch (w.kind) {
-    case "addLeg":
-      return api(`/stops/${w.stopId}/legs`, { method: "POST", body: { ...w.body, version } });
-    case "addHomeLeg":
-      return api(`/routes/${routeId}/home-legs`, { method: "POST", body: { ...w.body, version } });
-    case "patchLeg":
-      return api(`/legs/${w.legId}`, { method: "PATCH", body: { ...w.body, version } });
-    case "deleteLeg":
-      return api(`/legs/${w.legId}?version=${version}`, { method: "DELETE" });
-    case "setStay":
-      return api(`/stops/${w.stopId}/stays/${w.hotelId}`, {
-        method: "PUT",
-        body: {
-          status: w.status,
-          ...(w.rooms != null ? { rooms: w.rooms } : {}),
-          ...(w.arrive && w.depart ? { arrive: w.arrive, depart: w.depart } : {}),
-          ...(w.freeCancelUntil !== undefined ? { freeCancelUntil: w.freeCancelUntil } : {}),
-          version,
-        },
-      });
-    case "removeStay":
-      return api(`/stops/${w.stopId}/stays/${w.hotelId}?version=${version}`, { method: "DELETE" });
-  }
-}
-
-/**
- * Legs and stays change the route's structure, so they share the route's
- * edit queue (mutation scope) and send the version the last write returned.
- */
-export function useRouteWrite(routeId: string) {
-  const qc = useQueryClient();
-  const toast = useToast();
-  return useMutation({
-    scope: { id: `route-${routeId}` },
-    mutationFn: async (w: RouteWrite) => {
-      const current = qc.getQueryData<RouteView>(keys.route(routeId));
-      if (!current) throw new Error("This route hasn't loaded yet. Try again in a moment.");
-      return sendWrite(routeId, current.route.version, w);
-    },
-    onSuccess: (view) => {
-      qc.setQueryData(keys.route(routeId), view);
-      refreshAfter(qc, { kind: "route", tripId: view.route.tripId, routeId }, { holds: [keys.route(routeId)] });
-    },
-    onError: (error) => {
-      void qc.invalidateQueries({ queryKey: keys.route(routeId) });
-      toast(
-        isConflict(error)
-          ? "Someone else just changed this route. I've loaded the latest version. Try your change again."
-          : error instanceof Error
-            ? error.message
-            : "I couldn't save that. Try again.",
-        "error",
-      );
-    },
   });
 }
 

@@ -14,7 +14,6 @@ import type {
   PathResult,
   PlaceBody,
   PlaceLookupResult,
-  PlanBody,
   SearchRequest,
   SearchResponse,
   SuggestionsRequest,
@@ -25,10 +24,9 @@ import type {
   TripListItem,
   ClimateResponse,
 } from "@gadaboo/contracts";
-import { applyEdit, type RouteEdit } from "@gadaboo/contracts";
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient, type Query, type QueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { api, isConflict } from "./api";
+import { api } from "./api";
 import { useToast } from "@/components/toast";
 import { useAuth } from "./auth";
 import { keys, refreshAfter } from "./query-keys";
@@ -252,144 +250,6 @@ export const usePath = (params: { from: string; to: string; by: string; railOnly
     enabled: ready && Boolean(params),
   });
 };
-
-/**
- * A structural Route edit, sent with the route's version. Plans have their own hooks (usePlanToggle, usePlanDay,
- * no version); the comfort sliders are only previewed here and saved with the trip.
- */
-export type SavedEdit = Exclude<RouteEdit, { kind: "plan" | "unplan" | "planDay" | "setStyle" }>;
-
-function send(routeId: string, version: number, edit: SavedEdit): Promise<RouteView> {
-  switch (edit.kind) {
-    case "reorder":
-      return api(`/routes/${routeId}/order`, { method: "PUT", body: { stopIds: edit.stopIds, version } });
-    case "addStop":
-      return api(`/routes/${routeId}/stops`, { method: "POST", body: { ...edit.body, version } });
-    case "patchStop":
-      return api(`/stops/${edit.stopId}`, { method: "PATCH", body: { ...edit.body, version } });
-    case "setNights":
-      return api(`/routes/${routeId}/nights`, { method: "PUT", body: { nights: edit.nights, version } });
-    case "deleteStop":
-      return api(`/stops/${edit.stopId}?version=${version}`, { method: "DELETE" });
-    case "patchRoute":
-      return api(`/routes/${routeId}`, { method: "PATCH", body: { ...edit.body, version } });
-  }
-}
-
-/**
- * Every structural edit to a route: applied to the screen at once, sent with
- * the route's version, and rolled back on a 409 or an error. Edits to one
- * route run one after another (mutation scope), each reading the version the
- * previous one returned.
- */
-export function useRouteEdit(routeId: string) {
-  const qc = useQueryClient();
-  const toast = useToast();
-  return useMutation({
-    scope: { id: `route-${routeId}` },
-    mutationFn: async (edit: SavedEdit) => {
-      const current = qc.getQueryData<RouteView>(keys.route(routeId));
-      if (!current) throw new Error("This route hasn't loaded yet. Try again in a moment.");
-      return send(routeId, current.route.version, edit);
-    },
-    onMutate: async (edit) => {
-      await qc.cancelQueries({ queryKey: keys.route(routeId) });
-      const previous = qc.getQueryData<RouteView>(keys.route(routeId));
-      if (previous) qc.setQueryData(keys.route(routeId), applyEdit(previous, edit));
-      return { previous };
-    },
-    onError: (error, _edit, context) => {
-      if (context?.previous) qc.setQueryData(keys.route(routeId), context.previous);
-      void qc.invalidateQueries({ queryKey: keys.route(routeId) });
-      toast(
-        isConflict(error)
-          ? "Someone in your group just changed this route. I've loaded the latest version, so try that again."
-          : error instanceof Error
-            ? error.message
-            : "I couldn't save that. Try again.",
-        "error",
-      );
-    },
-    onSuccess: (view) => {
-      qc.setQueryData(keys.route(routeId), view);
-      refreshAfter(qc, { kind: "route", tripId: view.route.tripId, routeId }, { holds: [keys.route(routeId)] });
-    },
-  });
-}
-
-/** Plan or unplan an activity at a stop (idempotent, so no version). */
-export function usePlanToggle(routeId: string) {
-  const qc = useQueryClient();
-  const toast = useToast();
-  return useMutation({
-    mutationFn: ({ stopId, activityId, planned }: { stopId: string; activityId: string; planned: boolean; title: string }) =>
-      api<RouteView>(`/stops/${stopId}/plans/${activityId}`, { method: planned ? "PUT" : "DELETE" }),
-    onMutate: async ({ stopId, activityId, planned, title }) => {
-      await qc.cancelQueries({ queryKey: keys.library(routeId) });
-      const previousLib = qc.getQueryData<StopLibrary[]>(keys.library(routeId));
-      const previousRoute = qc.getQueryData<RouteView>(keys.route(routeId));
-      if (previousLib) {
-        qc.setQueryData<StopLibrary[]>(
-          keys.library(routeId),
-          previousLib.map((l) =>
-            l.stopId === stopId
-              ? { ...l, activities: l.activities.map((a) => (a.id === activityId ? { ...a, planned } : a)) }
-              : l,
-          ),
-        );
-      }
-      if (previousRoute) {
-        const activity = previousLib?.flatMap((l) => l.activities).find((a) => a.id === activityId);
-        qc.setQueryData(
-          keys.route(routeId),
-          applyEdit(
-            previousRoute,
-            planned
-              ? { kind: "plan", stopId, activity: { id: activityId, title, when: activity?.when ?? null, costCad: activity?.costCad ?? null } }
-              : { kind: "unplan", stopId, activityId },
-          ),
-        );
-      }
-      return { previousLib, previousRoute };
-    },
-    onError: (error, _v, context) => {
-      if (context?.previousLib) qc.setQueryData(keys.library(routeId), context.previousLib);
-      if (context?.previousRoute) qc.setQueryData(keys.route(routeId), context.previousRoute);
-      toast(error instanceof Error ? error.message : "I couldn't save that. Try again.", "error");
-    },
-    onSuccess: (view) => {
-      qc.setQueryData(keys.route(routeId), view);
-      // Among the rest, the stop's library: a catalogue place only shows there once the group has engaged with it, so
-      // planning one (from the suggestions, say) adds a row the cached library does not have yet; unplanning one can
-      // remove it.
-      refreshAfter(qc, { kind: "plans", tripId: view.route.tripId, routeId }, { holds: [keys.route(routeId)] });
-    },
-  });
-}
-
-/** Put a planned activity on a day of its stop, with an optional start time and length. */
-export function usePlanDay(routeId: string) {
-  const qc = useQueryClient();
-  const toast = useToast();
-  return useMutation({
-    mutationFn: ({ stopId, activityId, body }: { stopId: string; activityId: string; body: PlanBody }) =>
-      api<RouteView>(`/stops/${stopId}/plans/${activityId}`, { method: "PUT", body }),
-    onMutate: async ({ stopId, activityId, body }) => {
-      await qc.cancelQueries({ queryKey: keys.route(routeId) });
-      const previous = qc.getQueryData<RouteView>(keys.route(routeId));
-      if (previous) qc.setQueryData(keys.route(routeId), applyEdit(previous, { kind: "planDay", stopId, activityId, body }));
-      return { previous };
-    },
-    onError: (error, _v, context) => {
-      if (context?.previous) qc.setQueryData(keys.route(routeId), context.previous);
-      toast(error instanceof Error ? error.message : "I couldn't save that. Try again.", "error");
-    },
-    onSuccess: (view) => {
-      qc.setQueryData(keys.route(routeId), view);
-      refreshAfter(qc, { kind: "plans", tripId: view.route.tripId, routeId }, { holds: [keys.route(routeId)] });
-    },
-  });
-}
 
 /** Vote an activity up or down (or clear), updating every list that shows it. */
 export function useVote() {

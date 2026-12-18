@@ -3,7 +3,8 @@
 import type { Suggestion, SuggestionsRequest, SuggestionsResponse } from "@gadaboo/contracts";
 import { useState } from "react";
 import { BEST_TIME_LABEL } from "@/lib/enrichment";
-import { useActivityFacets, usePlanToggle, useSuggestions, useVote } from "@/lib/queries";
+import { useActivityFacets, useSuggestions, useVote } from "@/lib/queries";
+import { usePlanToggle } from "@/lib/route-save";
 import { ActivityItem } from "./activity";
 import { CatalogueFooter } from "./catalogue-footer";
 import { Button, ErrorNote, Select, Spinner, Tag } from "./ui";

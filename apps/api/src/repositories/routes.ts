@@ -69,9 +69,8 @@ export const toHub = (h: RawHub): Hub => ({
   cityName: str(h.cityName) ?? "",
 });
 
-/** Stop.arriveMode only knows these modes; a maglev leg counts as a train. */
-export const arriveModeFor = (mode: string): ArriveModeName =>
-  (["flight", "hsr", "train", "road", "boat"].includes(mode) ? mode : "train") as ArriveModeName;
+/** Stop.arriveMode only knows some modes: the one rule for it is shared with the browser's Preview. */
+export { arriveModeFor } from "@gadaboo/contracts";
 
 export interface StoredRoute {
   route: RouteRef;

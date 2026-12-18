@@ -16,7 +16,7 @@ import {
   roundCoord,
   type NearPoint,
 } from "@/lib/nearby";
-import { usePlanDay } from "@/lib/queries";
+import { usePlanDay } from "@/lib/route-save";
 import type { TodayPlan } from "@/lib/today";
 import { ChatIcon, PinIcon } from "./icons";
 import { Photo } from "./photo";

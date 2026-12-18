@@ -12,7 +12,8 @@ import { IdeaPhoto } from "@/components/photo";
 import { BoardHeader, BoardStat, Flaps, RequireAuth } from "@/components/shell";
 import { useToast } from "@/components/toast";
 import { Button, ButtonLink, ErrorNote, Select, Spinner } from "@/components/ui";
-import { usePlanDay, useRoute, useTrip } from "@/lib/queries";
+import { useRoute, useTrip } from "@/lib/queries";
+import { usePlanDay } from "@/lib/route-save";
 import { routeHref } from "@/lib/routes";
 
 const KIND_LABEL: Record<DayKind, string> = { travel: "Travel day", full: "Full", light: "Light", free: "Free day" };

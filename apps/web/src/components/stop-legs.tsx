@@ -15,9 +15,9 @@ import {
   splitDateTime,
   useHubSearch,
   useLegPrivate,
-  useRouteWrite,
   UTC_OFFSETS,
 } from "@/lib/explorer";
+import { useRouteEdit } from "@/lib/route-save";
 import { useConfirm } from "./confirm";
 import { ModeIcon, PlusIcon, XIcon } from "./icons";
 import { FlightPricePanel } from "./flight-prices";
@@ -223,8 +223,9 @@ function LegForm({
   pending: boolean;
   onSave: (body: {
     mode: LegMode;
-    from: { kind: HubKind; id: string };
-    to: { kind: HubKind; id: string };
+    /** The whole Hub at each end: the request names it by kind and id, the Preview shows its name. */
+    from: Hub;
+    to: Hub;
     operator: string | null;
     number: string | null;
     departAt: string | null;
@@ -263,8 +264,8 @@ function LegForm({
         if (!from || !to) return;
         onSave({
           mode,
-          from: { kind: from.kind, id: from.id },
-          to: { kind: to.kind, id: to.id },
+          from,
+          to,
           operator: operator.trim() || null,
           number: number.trim() || null,
           departAt,
@@ -405,7 +406,7 @@ function LegList({
   /** The modelled per-person cost of the whole journey, shown as "about $X" on a lone ticket with no price. */
   estimateCad?: number | null;
 }) {
-  const write = useRouteWrite(routeId);
+  const write = useRouteEdit(routeId);
   const confirm = useConfirm();
   const [editing, setEditing] = useState<string | "new" | null>(null);
   const [pricesFor, setPricesFor] = useState<string | null>(null);
@@ -558,7 +559,7 @@ export function StopLegs({
   lead?: ReactNode;
   openNew?: number;
 }) {
-  const write = useRouteWrite(routeId);
+  const write = useRouteEdit(routeId);
   return (
     <LegList
       routeId={routeId}
@@ -602,7 +603,7 @@ function ReturnHomeButton({
 }) {
   const qc = useQueryClient();
   const toast = useToast();
-  const write = useRouteWrite(routeId);
+  const write = useRouteEdit(routeId);
   const [busy, setBusy] = useState(false);
 
   const hubFor = async (city: string, mode: LegMode, stations: string[]) => {
@@ -684,7 +685,7 @@ export function HomeLegs({
   /** The Estimate's modelled per-person cost of getting home, when it isn't known money. */
   estimateCad?: number | null;
 }) {
-  const write = useRouteWrite(routeId);
+  const write = useRouteEdit(routeId);
   const driving = mode === "road";
   const canReturn = !driving && Boolean(lastCityCode && homeCityCode && lastCityCode !== homeCityCode && legs.length === 0);
   return (

@@ -16,7 +16,8 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useDialogFocus } from "@/lib/focus";
 import { dragMedia, swipeMedia, useMedia } from "@/lib/media";
-import { usePlanToggle, useRoute, useTrip, useVote } from "@/lib/queries";
+import { useRoute, useTrip, useVote } from "@/lib/queries";
+import { usePlanToggle } from "@/lib/route-save";
 import { emptyFeed, feedStep, noVotes, tally, toggleVote, voteOn, votedSince, voteStep, wantsMore, type FeedEvent, type FeedState, type Vote, type VoteEvent } from "@/lib/taste-feed";
 import { usePageTitle } from "@/lib/title";
 
