@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { api } from "@/lib/api";
+import { useAuth } from "@/lib/auth";
 import { localToday } from "@/lib/local-date";
 import { signupTripDraft, tripBody } from "@/lib/new-trip";
 import { refreshAfter } from "@/lib/query-keys";
@@ -81,11 +82,12 @@ export function FirstTripWelcome({ name, returning = false }: { name?: string | 
 }
 
 /**
- * Straight after sign-up, when the welcome page's answers are enough to plan from (lib/signup-draft canAutoPlan):
- * makes the first trip from them and opens its setup page, where the planner agent starts on its own. The answers
- * are claimed off this device before the trip is sent (claimDraft), so a reload or a second open tab can't make it
- * twice: a tab that finds them already taken calls `onTaken`. If making it fails, the answers are put back and go to
- * `onFailed`, which opens the new-trip form with them filled in. The card stays up until the setup page opens.
+ * Straight after sign-up (or after "Plan a trip" as a guest), when the welcome page's answers are enough to plan from
+ * (lib/signup-draft canAutoPlan): makes the first trip from them and opens its setup page, where the planner agent
+ * starts on its own. The answers are claimed off this device before the trip is sent (claimDraft), so a reload or a
+ * second open tab can't make it twice: a tab that finds them already taken calls `onTaken`. If making it fails, the
+ * answers are put back and go to `onFailed`, which opens the new-trip form with them filled in. The card stays up
+ * until the setup page opens.
  */
 export function FirstTripAutoPlan({
   draft,
@@ -98,6 +100,7 @@ export function FirstTripAutoPlan({
 }) {
   const router = useRouter();
   const qc = useQueryClient();
+  const { me } = useAuth();
   const started = useRef(false);
   const create = useMutation({
     mutationFn: (claimed: SignupDraft) => api<{ id: string; routeId: string }>("/trips", { method: "POST", body: tripBody(signupTripDraft(claimed, localToday())) }),
@@ -132,6 +135,9 @@ export function FirstTripAutoPlan({
         <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-amber-soft/90" data-testid="first-trip-pencilled">
           You didn&apos;t pick a start date, so I&apos;ve pencilled in {shortDate(dates.startDate)}. Change it on the trip whenever you know.
         </p>
+      ) : null}
+      {me?.guest ? (
+        <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-amber-soft/90">You&apos;re planning as a guest: sign up any time to keep the trip and invite your group.</p>
       ) : null}
       <div className="mt-4">
         <Spinner />

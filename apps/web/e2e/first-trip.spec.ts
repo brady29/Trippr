@@ -6,7 +6,8 @@ const japan = { kind: "country", country: { iso: "JP", name: "Japan", cities: 20
 /*
  * Straight after sign-up: the welcome page's answers wait on the device (lib/signup-draft). With somewhere to go and
  * a start date ahead (or none, which is pencilled in), My trips makes the first trip from them and opens its setup
- * page, where the planner starts on its own; with too little, the new-trip form opens with them filled in.
+ * page, where the planner starts on its own; with too little, the new-trip form opens with them filled in. Guests who
+ * answered and pressed "Plan a trip" get the same.
  */
 
 const DRAFT_KEY = "trippr.signup-draft";
@@ -66,6 +67,23 @@ test("a new account that left the dates empty still gets its first trip planned,
   // About eight weeks out (a day either side for time zones).
   const start = ((await trip.json()) as { trip: { startDate: string } }).trip.startDate;
   expect([isoInDays(55), isoInDays(56), isoInDays(57)]).toContain(start);
+});
+
+test("a guest who answered the welcome page gets the first trip planned too, and is offered an account to keep it", async ({ page }) => {
+  await page.addInitScript(
+    ([key, value]) => {
+      if (window.sessionStorage.getItem("e2e.draft-set")) return;
+      window.sessionStorage.setItem("e2e.draft-set", "1");
+      window.localStorage.setItem(key, value);
+    },
+    [DRAFT_KEY, JSON.stringify({ home: null, places: [japan], startDate: isoInDays(90), latestReturn: "", travellers: 2, savedAt: Date.now() })] as const,
+  );
+  await page.goto("/");
+  await page.getByTestId("plan-a-trip").click();
+  await expect(page).toHaveURL(/\/trips\/[^/]+\/setup$/, { timeout: 20_000 });
+  await expect(page.getByTestId("setup-result")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId("guest-banner")).toContainText("Sign up to keep your trips");
+  expect(await page.evaluate((key) => window.localStorage.getItem(key), DRAFT_KEY)).toBeNull();
 });
 
 test("a new account without somewhere to go gets the trip form with its answers filled in", async ({ page }) => {
