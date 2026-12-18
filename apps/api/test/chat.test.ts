@@ -55,7 +55,6 @@ const latest = async (who = owner) => (await page(who)).messages.at(-1)!;
 const route = async () => (await owner.api.get<RouteView>(`/routes/${MAIN}`)).body;
 const idle = () => h.app.chatAgentIdle?.();
 const used = async (who: typeof owner) => (await who.api.get<AssistantThread>(`/trips/${TRIP}/assistant`)).body.usedToday;
-const tick = () => new Promise((r) => setTimeout(r, 30));
 
 beforeAll(async () => {
   h = await startHarness({
@@ -160,14 +159,14 @@ describe("trip chat", () => {
 
   it("notifies @mentioned members, and others only when they asked for every message", async () => {
     await post(owner, "@Vic can you check the trains?");
-    await tick();
+    await idle();
     expect(pushesTo(3)).toEqual([expect.objectContaining({ kind: "chat_mention", title: "Chat Owner mentioned you in Sample trip: East Asia", url: `/trips/${TRIP}/chat` })]);
     // The editor didn't ask for every message.
     expect(pushesTo(2)).toEqual([]);
 
     await editor.api.patch("/me/notifications", { kinds: { chat_message: ["push"] } });
     await post(viewer, "Trains look fine");
-    await tick();
+    await idle();
     expect(pushesTo(2)).toEqual([expect.objectContaining({ kind: "chat_message", title: "Vic Viewer in Sample trip: East Asia" })]);
   });
 
@@ -288,7 +287,7 @@ describe("@gadaboo in trip chat", () => {
       () => ({ text: "Done." }),
     ];
     await owner.api.post(`/trips/${TRIP}/assistant`, { message: "add a night in Seoul" });
-    await tick();
+    await idle();
     expect(await latest()).toMatchObject({ kind: "system", text: expect.stringMatching(/^Gadaboo changed the plan for Chat Owner: /), about: { kind: "change" } });
   });
 
@@ -320,7 +319,7 @@ describe("Mirror chat with a Telegram group", () => {
     telegramSent.length = 0;
 
     await post(owner, "Not mirrored yet");
-    await tick();
+    await idle();
     expect(telegramSent).toEqual([]);
     expect((await owner.api.get<TelegramStatus>(`/trips/${TRIP}/telegram`)).body.chats[0]).toMatchObject({ chatId: "-2002", mirror: false });
 
@@ -330,7 +329,7 @@ describe("Mirror chat with a Telegram group", () => {
     expect((await owner.api.get<TelegramStatus>(`/trips/${TRIP}/telegram`)).body.chats[0]).toMatchObject({ mirror: true });
 
     await post(editor, "Dinner at 7?");
-    await tick();
+    await idle();
     expect(telegramSent).toEqual([{ chatId: "-2002", text: "Chat Editor: Dinner at 7?" }]);
 
     // Plain talk in the group stays there; a message to the bot comes into trip chat.
@@ -344,7 +343,7 @@ describe("Mirror chat with a Telegram group", () => {
     await owner.api.put(`/trips/${TRIP}/telegram/chats/-2002/mirror`, { on: false });
     telegramSent.length = 0;
     await post(editor, "Quiet again");
-    await tick();
+    await idle();
     expect(telegramSent).toEqual([]);
   });
 });
