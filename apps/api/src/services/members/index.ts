@@ -2,8 +2,8 @@
  * Member actions: changes to a Trip made as one Member, under exactly the rules that Member would face by hand. Every
  * write goes through the same HTTP route a person's browser calls (in-process, with a short-lived token for the
  * Member), so the role guard, the body schema, the demo account's read-only block, the route version check and the
- * live updates all apply. The inbox, the assistant, Trip setup and a new trip's first route change trips only through
- * here.
+ * live updates all apply. The inbox, the assistant, change sets (the assistant's Apply and Undo), Trip setup and a new
+ * trip's first route change trips only through here.
  */
 import {
   addStopBody,
@@ -14,15 +14,19 @@ import {
   createRouteBody,
   expenseBody,
   patchActivityBody,
+  patchLegBody,
   patchStopBody,
   patchTripBody,
   planBody,
+  reorderBody,
+  setNightsBody,
   stayBody,
   type Area,
   type ErrorCode,
   type FoundPlace,
   type Hotel,
   type LedgerView,
+  type LegPrivate,
   type LibraryActivity,
   type RouteView,
   type StopView,
@@ -75,10 +79,13 @@ export type Pin = "placed" | "check" | "not_found" | null;
 /** The body for a new Route. */
 export type NewRoute = Pick<z.input<typeof createRouteBody>, "name" | "tags">;
 /** The body for a new Stop. */
-export type NewStop = Pick<z.input<typeof addStopBody>, "cityCode" | "nights" | "arriveMode"> & {
-  /** The stop it goes after, or "start"; appended when omitted. */
+export type NewStop = Pick<z.input<typeof addStopBody>, "cityCode" | "nights" | "arriveMode" | "position"> & {
+  /** The stop it goes after, or "start" (instead of a position); appended when neither is given. */
   after?: string;
 };
+export type StopPatchDraft = Omit<z.input<typeof patchStopBody>, "version">;
+/** Several stops' nights, written as one change. */
+export type NightsDraft = z.input<typeof setNightsBody>["nights"];
 /** A whole stop list for an empty Route, in order, from the Trip's start date. */
 export interface LayoutDraft {
   /** The Trip's start date the stop list was worked out from: if the Trip now starts on another day, it's a conflict. */
@@ -91,12 +98,24 @@ export interface LayoutDraft {
 }
 export type TripPatchDraft = Omit<z.input<typeof patchTripBody>, "homeCityCode">;
 export type LegDraft = Omit<z.input<typeof createLegBody>, "version">;
+export type LegPatchDraft = Omit<z.input<typeof patchLegBody>, "version">;
+/** Where a leg is: on a stop (its id), or one of a route's legs home. */
+export type LegTarget = string | { home: string };
 export type HotelDraft = Omit<z.input<typeof createHotelBody>, "tripId" | "areaId"> & {
   /** The Area it is found in or added to, by name. */
   areaName: string;
 };
 export type StayDraft = Omit<z.input<typeof stayBody>, "version">;
 export type PlanDraft = z.input<typeof planBody>;
+/** A Stop that was removed, to put back as it was: its fields, then its legs, stays and plans. */
+export interface StopRestoreDraft extends Pick<z.input<typeof addStopBody>, "cityCode" | "arriveMode">, Pick<StopPatchDraft, "stayCadPerNight" | "arriveCostCad"> {
+  nights: number;
+  arriveNote?: string | null;
+  notes?: string | null;
+  legs: LegDraft[];
+  stays: (StayDraft & { hotelId: string })[];
+  plans: (PlanDraft & { activityId: string })[];
+}
 export type AreaDraft = Omit<z.input<typeof createAreaBody>, "tripId">;
 export type IdeaDraft = Omit<z.input<typeof createActivityBody>, "tripId"> & {
   /** The Found place: fills links, the date and the pin. */
@@ -130,6 +149,8 @@ export interface IdeaResult {
   cityName: string;
   /** It was already one of the city's ideas (a Same idea); only its gaps were filled. */
   existed: boolean;
+  /** An empty link or date of that idea was filled in. */
+  filled: boolean;
   /** The pin written from the Found place, if any. */
   pin: Pin;
 }
@@ -142,6 +163,10 @@ export interface MemberSession {
   currentRoute(tripId: string): Promise<RouteView | null>;
   /** A GET as this Member (for the assistant's tools). */
   read<T>(path: string): Promise<T>;
+  /** Every idea in the Trip's library. */
+  ideas(tripId: string): Promise<LibraryActivity[]>;
+  /** A leg's booking reference and seat (editors and the owner only). */
+  legPrivate(legId: string): Promise<LegPrivate>;
   createRoute(tripId: string, draft: NewRoute): Promise<RouteView>;
   addStop(routeId: string, draft: NewStop, at: At): Promise<UpdatedRoute & { stop: StopView }>;
   /**
@@ -152,15 +177,38 @@ export interface MemberSession {
    */
   layOut(routeId: string, layout: LayoutDraft, at: At): Promise<LaidOut>;
   setNights(stopId: string, nights: number, at: At): Promise<UpdatedRoute>;
-  /** existed: the stop (or the trip home) already has a leg with that number on that day; nothing is written. */
-  addLeg(target: string | { home: string }, leg: LegDraft, at: At): Promise<UpdatedRoute & { existed: boolean }>;
+  /** Changes a stop's own fields: nights, how it is reached, notes, its estimates. */
+  patchStop(stopId: string, patch: StopPatchDraft, at: At): Promise<UpdatedRoute>;
+  /** Takes a stop off its route, with its legs, stays and plans. */
+  removeStop(stopId: string, at: At): Promise<UpdatedRoute>;
+  /** Puts the route's stops in this order (every stop, once). */
+  reorder(routeId: string, stopIds: string[], at: At): Promise<UpdatedRoute>;
+  /** Sets several stops' nights in one write, so a trade between stops is one change. */
+  setStopNights(routeId: string, nights: NightsDraft, at: At): Promise<UpdatedRoute>;
+  /**
+   * Puts a removed stop back at `position`: the stop, then its legs, stays, plans and notes. A plan whose idea was
+   * deleted since is left out and listed in `missingIdeas`. Any other refusal part way takes the new stop off again,
+   * so half a stop is never left behind.
+   */
+  restoreStop(routeId: string, position: number, stop: StopRestoreDraft, at: At): Promise<UpdatedRoute & { stopId: string; missingIdeas: string[] }>;
+  /**
+   * existed: the stop (or the trip home) already has a leg with that number on that day; nothing is written. With
+   * `evenIfSame` the leg is always added (putting back one that was removed).
+   */
+  addLeg(target: LegTarget, leg: LegDraft, at: At, options?: { evenIfSame?: boolean }): Promise<UpdatedRoute & { existed: boolean }>;
+  /** Changes a leg's fields. A leg already gone is "not_found". */
+  patchLeg(target: LegTarget, legId: string, patch: LegPatchDraft, at: At): Promise<UpdatedRoute>;
   /**
    * Finds the hotel (or adds it, in the named Area, found or added), then puts it on the stop. existed: the stop
    * already has it booked, or at that status; nothing is changed.
    */
   setStay(stopId: string, hotel: HotelDraft, stay: StayDraft, at: At): Promise<UpdatedRoute & { existed: boolean }>;
+  /** Puts a hotel the Trip already has on a stop at a status (shortlisted, chosen, booked). */
+  putStay(stopId: string, hotelId: string, stay: StayDraft, at: At): Promise<UpdatedRoute>;
   /** Plans an idea at a stop. Planning needs no version; given one, the route must still be at it. */
   plan(stopId: string, activityId: string, when: PlanDraft, at?: At): Promise<UpdatedRoute>;
+  /** Takes an idea off a stop's plan; the idea stays in the library. */
+  unplan(stopId: string, activityId: string): Promise<UpdatedRoute>;
   /** Adds an idea, or fills the gaps of the Same idea already in that city. */
   addIdea(tripId: string, idea: IdeaDraft): Promise<IdeaResult>;
   /** Fills an idea's empty links, date and pin from a Found place (and the link it came from). */
@@ -170,8 +218,8 @@ export interface MemberSession {
   patchTrip(tripId: string, patch: TripPatchDraft): Promise<TripDetail["trip"]>;
   /** A receipt paid by this Member, split equally between everyone on the ledger. */
   addSharedExpense(tripId: string, receipt: ReceiptDraft): Promise<{ expenseId: string }>;
-  /** Takes a leg off a stop (undoing what the inbox added). A leg already gone is "not_found". */
-  removeLeg(stopId: string, legId: string, at: At): Promise<UpdatedRoute>;
+  /** Takes a leg off a stop or off the legs home. A leg already gone is "not_found". */
+  removeLeg(target: LegTarget, legId: string, at: At): Promise<UpdatedRoute>;
   /** Takes a hotel off a stop, or puts it back at an earlier status (shortlisted, chosen). */
   removeStay(stopId: string, hotelId: string, at: At, restore?: "shortlist" | "chosen" | null): Promise<UpdatedRoute>;
   /** Deletes an idea everywhere: unplanned from every route, its votes and comments gone. */
@@ -225,7 +273,7 @@ class Midway {
 }
 
 /** What member actions use of the app. */
-export type MemberActionsContext = Pick<AppContext, "auth" | "inject" | "repos" | "places" | "notify" | "live">;
+export type MemberActionsContext = Pick<AppContext, "auth" | "inject" | "repos" | "places" | "notify" | "live" | "log">;
 
 export function createMemberActions(ctx: MemberActionsContext) {
   const { repos } = ctx;
@@ -294,6 +342,19 @@ export function createMemberActions(ctx: MemberActionsContext) {
 
     const written = (view: RouteView): UpdatedRoute => ({ view, version: view.route.version });
 
+    /** The route a leg target is on. */
+    const routeOfLeg = (target: LegTarget) => (typeof target === "string" ? routeOfStop(target) : Promise.resolve(target.home));
+
+    /** The leg must still be where the caller says it is. */
+    function needLeg(view: RouteView, target: LegTarget, legId: string) {
+      const legs = typeof target === "string" ? view.stops.find((s) => s.id === target)?.legs : view.homeLegs;
+      if (!legs?.some((l) => l.id === legId)) {
+        throw new MemberActionError("not_found", typeof target === "string" ? "That leg is no longer on the stop." : "That leg is no longer on the route.");
+      }
+    }
+
+    const legUrl = (target: LegTarget) => (typeof target === "string" ? `/stops/${enc(target)}/legs` : `/routes/${enc(target.home)}/home-legs`);
+
     /** Whether a Found place should be pinned on this idea: never over a hand-placed pin, and over a pin only when confident. */
     function wantsPin(activity: LibraryActivity, found: FoundPlace | null | undefined): found is FoundPlace {
       if (!found || !(found.placeStatus || found.mapsUrl)) return false;
@@ -327,8 +388,9 @@ export function createMemberActions(ctx: MemberActionsContext) {
       if (!activity.ticketUrl && found?.ticketUrl) patch.ticketUrl = found.ticketUrl;
       if (!activity.reserveUrl && found?.reserveUrl) patch.reserveUrl = found.reserveUrl;
       if (!activity.when && found?.eventDate) patch.when = { on: found.eventDate };
-      const result = { activityId: activity.id, title: activity.title, cityName: activity.cityName, existed: true };
-      if (!Object.keys(patch).length && !wantsPin(activity, found)) return { ...result, pin: null };
+      const filled = Object.keys(patch).length > 0;
+      const result = { activityId: activity.id, title: activity.title, cityName: activity.cityName, existed: true, filled };
+      if (!filled && !wantsPin(activity, found)) return { ...result, pin: null };
       // Even with nothing to fill, the pin waits for this editor-guarded write.
       const updated = await send<LibraryActivity>("PATCH", `/activities/${enc(activity.id)}`, patch);
       return { ...result, pin: await pin(tripId, updated, found) };
@@ -370,6 +432,16 @@ export function createMemberActions(ctx: MemberActionsContext) {
       return act(() => (at ? onRoute(routeId, at, put) : put()));
     };
 
+    const patchStop: MemberSession["patchStop"] = async (stopId, patch, at) => {
+      const routeId = await routeOfStop(stopId);
+      return act(() =>
+        onRoute(routeId, at, async (_view, version) => {
+          const body: z.input<typeof patchStopBody> = { ...patch, version };
+          return written(await send<RouteView>("PATCH", `/stops/${enc(stopId)}`, body));
+        }),
+      );
+    };
+
     const addIdea: MemberSession["addIdea"] = (tripId, idea) =>
       act(async () => {
         const { found, note, ...fields } = idea;
@@ -387,7 +459,7 @@ export function createMemberActions(ctx: MemberActionsContext) {
         const created = await send<LibraryActivity>("POST", "/activities", body);
         const text = note?.trim().slice(0, 280);
         if (text) await send("POST", `/activities/${enc(created.id)}/comments`, { text });
-        return { activityId: created.id, title: created.title, cityName: created.cityName, existed: false, pin: await pin(tripId, created, found) };
+        return { activityId: created.id, title: created.title, cityName: created.cityName, existed: false, filled: false, pin: await pin(tripId, created, found) };
       });
 
     return {
@@ -395,6 +467,8 @@ export function createMemberActions(ctx: MemberActionsContext) {
       read,
       route,
       trip: (tripId) => read<TripDetail>(`/trips/${enc(tripId)}`),
+      ideas: (tripId) => read<LibraryActivity[]>(`/trips/${enc(tripId)}/activities`),
+      legPrivate: (legId) => read<LegPrivate>(`/legs/${enc(legId)}/private`),
 
       async currentRoute(tripId) {
         const id = await repos.trips.currentRouteId(tripId);
@@ -409,7 +483,7 @@ export function createMemberActions(ctx: MemberActionsContext) {
       addStop(routeId, draft, at) {
         return act(() =>
           onRoute(routeId, at, async (view, version) => {
-            let position: number | undefined;
+            let position = draft.position;
             if (draft.after === "start") position = 0;
             else if (draft.after) {
               const index = view.stops.findIndex((s) => s.id === draft.after);
@@ -457,28 +531,110 @@ export function createMemberActions(ctx: MemberActionsContext) {
         });
       },
 
-      async setNights(stopId, nights, at) {
+      setNights: (stopId, nights, at) => patchStop(stopId, { nights }, at),
+      patchStop,
+
+      async removeStop(stopId, at) {
         const routeId = await routeOfStop(stopId);
+        return act(() => onRoute(routeId, at, async (_view, version) => written(await send<RouteView>("DELETE", `/stops/${enc(stopId)}?version=${version}`))));
+      },
+
+      reorder(routeId, stopIds, at) {
         return act(() =>
           onRoute(routeId, at, async (_view, version) => {
-            const body: z.input<typeof patchStopBody> = { nights, version };
-            return written(await send<RouteView>("PATCH", `/stops/${enc(stopId)}`, body));
+            const body: z.input<typeof reorderBody> = { stopIds, version };
+            return written(await send<RouteView>("PUT", `/routes/${enc(routeId)}/order`, body));
           }),
         );
       },
 
-      async addLeg(target, leg, at) {
-        const routeId = typeof target === "string" ? await routeOfStop(target) : target.home;
+      setStopNights(routeId, nights, at) {
+        return act(() =>
+          onRoute(routeId, at, async (_view, version) => {
+            const body: z.input<typeof setNightsBody> = { nights, version };
+            return written(await send<RouteView>("PUT", `/routes/${enc(routeId)}/nights`, body));
+          }),
+        );
+      },
+
+      restoreStop(routeId, position, stop, at) {
+        return act(async () => {
+          const added = await onRoute(routeId, at, async (view, version) => {
+            const body: z.input<typeof addStopBody> = { cityCode: stop.cityCode, nights: stop.nights, position, arriveMode: stop.arriveMode, version };
+            const before = new Set(view.stops.map((s) => s.id));
+            const next = await send<RouteView>("POST", `/routes/${enc(routeId)}/stops`, body);
+            const stopId = next.stops.find((s) => !before.has(s.id))?.id;
+            if (!stopId) throw new MemberActionError("conflict", "The route changed while the stop was put back.", { currentVersion: next.route.version });
+            return { view: next, stopId };
+          });
+          const { stopId } = added;
+          let current = added.view;
+          const missingIdeas: string[] = [];
+          try {
+            for (const leg of stop.legs) {
+              const body: z.input<typeof createLegBody> = { ...leg, version: current.route.version };
+              current = await send<RouteView>("POST", legUrl(stopId), body);
+            }
+            // Shortlisted first: choosing or booking one sends the others back to the shortlist.
+            const stays = [...stop.stays].sort((a, b) => Number((a.status ?? "shortlist") !== "shortlist") - Number((b.status ?? "shortlist") !== "shortlist"));
+            for (const { hotelId, ...stay } of stays) {
+              const body: z.input<typeof stayBody> = { ...stay, version: current.route.version };
+              current = await send<RouteView>("PUT", `/stops/${enc(stopId)}/stays/${enc(hotelId)}`, body);
+            }
+            for (const { activityId, ...when } of stop.plans) {
+              try {
+                current = await send<RouteView>("PUT", `/stops/${enc(stopId)}/plans/${enc(activityId)}`, when);
+              } catch (e) {
+                // An idea deleted since can't be planned again; the rest still goes back.
+                if (e instanceof MemberActionError && e.kind === "not_found") missingIdeas.push(activityId);
+                else throw e;
+              }
+            }
+            const body: z.input<typeof patchStopBody> = {
+              arriveMode: stop.arriveMode,
+              ...(stop.arriveNote ? { arriveNote: stop.arriveNote } : {}),
+              ...(stop.notes ? { notes: stop.notes } : {}),
+              stayCadPerNight: stop.stayCadPerNight,
+              arriveCostCad: stop.arriveCostCad,
+              version: current.route.version,
+            };
+            current = await send<RouteView>("PATCH", `/stops/${enc(stopId)}`, body);
+          } catch (e) {
+            // Never leave half a stop behind.
+            try {
+              const fresh = await route(routeId);
+              await send("DELETE", `/stops/${enc(stopId)}?version=${fresh.route.version}`);
+            } catch (cleanup) {
+              ctx.log.warn({ err: cleanup }, "member action: couldn't remove a half restored stop");
+            }
+            throw e;
+          }
+          return { ...written(current), stopId, missingIdeas };
+        });
+      },
+
+      async addLeg(target, leg, at, options) {
+        const routeId = await routeOfLeg(target);
         return act(() =>
           onRoute(routeId, at, async (view, version) => {
             const legs = typeof target === "string" ? view.stops.find((s) => s.id === target)?.legs : view.homeLegs;
             if (!legs) throw stopGone();
             const day = (leg.departAt ?? "").slice(0, 10);
-            const same = leg.number ? legs.find((l) => l.number === leg.number && (!day || (l.departAt ?? "").startsWith(day))) : undefined;
+            const same = leg.number && !options?.evenIfSame ? legs.find((l) => l.number === leg.number && (!day || (l.departAt ?? "").startsWith(day))) : undefined;
             if (same) return { ...written(view), existed: true };
             const body: z.input<typeof createLegBody> = { ...leg, version };
-            const url = typeof target === "string" ? `/stops/${enc(target)}/legs` : `/routes/${enc(target.home)}/home-legs`;
-            return { ...written(await send<RouteView>("POST", url, body)), existed: false };
+            return { ...written(await send<RouteView>("POST", legUrl(target), body)), existed: false };
+          }),
+        );
+      },
+
+      async patchLeg(target, legId, patch, at) {
+        const routeId = await routeOfLeg(target);
+        return act(() =>
+          onRoute(routeId, at, async (view, version) => {
+            needLeg(view, target, legId);
+            const body: z.input<typeof patchLegBody> = { ...patch, version };
+            return written(await send<RouteView>("PATCH", `/legs/${enc(legId)}`, body));
           }),
         );
       },
@@ -517,7 +673,22 @@ export function createMemberActions(ctx: MemberActionsContext) {
         });
       },
 
+      async putStay(stopId, hotelId, stay, at) {
+        const routeId = await routeOfStop(stopId);
+        return act(() =>
+          onRoute(routeId, at, async (_view, version) => {
+            const body: z.input<typeof stayBody> = { ...stay, version };
+            return written(await send<RouteView>("PUT", `/stops/${enc(stopId)}/stays/${enc(hotelId)}`, body));
+          }),
+        );
+      },
+
       plan,
+
+      unplan(stopId, activityId) {
+        return act(async () => written(await send<RouteView>("DELETE", `/stops/${enc(stopId)}/plans/${enc(activityId)}`)));
+      },
+
       addIdea,
 
       fillIdea(tripId, activityId, found, sourceUrl) {
@@ -547,11 +718,11 @@ export function createMemberActions(ctx: MemberActionsContext) {
         });
       },
 
-      async removeLeg(stopId, legId, at) {
-        const routeId = await routeOfStop(stopId);
+      async removeLeg(target, legId, at) {
+        const routeId = await routeOfLeg(target);
         return act(() =>
           onRoute(routeId, at, async (view, version) => {
-            if (!view.stops.find((s) => s.id === stopId)?.legs.some((l) => l.id === legId)) throw new MemberActionError("not_found", "That leg is no longer on the stop.");
+            needLeg(view, target, legId);
             return written(await send<RouteView>("DELETE", `/legs/${enc(legId)}?version=${version}`));
           }),
         );

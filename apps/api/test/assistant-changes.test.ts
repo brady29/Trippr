@@ -209,6 +209,31 @@ describe("the agent changes the plan", () => {
     expect((again.body as any).error.message).toBe("That change was already undone.");
   });
 
+  it("sends one live route update for a run of several changes, and one for its undo", async () => {
+    const before = await route();
+    const [a, b] = [stopIn(before, "HKG"), stopIn(before, "CAN")];
+    const heard: { kind: string }[] = [];
+    const stop = h.live.connect(TRIP, { id: "listener", name: "Listener" }, {
+      write(chunk) {
+        const event = /^event: (.+)$/m.exec(chunk)?.[1];
+        const data = /^data: (.+)$/m.exec(chunk)?.[1];
+        if (event === "change" && data) heard.push(JSON.parse(data));
+      },
+      end() {},
+    }, { silent: true });
+    const { result } = await change(owner.api, [
+      { kind: "add_note", stopId: a.id, note: "One update" },
+      { kind: "add_note", stopId: b.id, note: "One update" },
+    ]);
+    expect(result.applied).toBe(true);
+    expect(heard.filter((c) => c.kind === "route")).toHaveLength(1);
+    heard.length = 0;
+    expect((await owner.api.post<ChangeSetUndoResult>(`/changesets/${result.changeSetId}/undo`)).status).toBe(200);
+    stop();
+    expect(heard.filter((c) => c.kind === "route")).toHaveLength(1);
+    expect((await route()).stops.map((s) => s.notes || null)).toEqual(before.stops.map((s) => s.notes || null));
+  });
+
   it("runs an undo once when two people press Undo at the same moment", async () => {
     const before = await route();
     const seoul = stopIn(before, "SEL");

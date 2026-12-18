@@ -20,7 +20,7 @@ import type { AuthUser } from "../../auth";
 import { AppError, badRequest, notFound } from "../../errors";
 import { newId, nowIso } from "../../ids";
 import type { AssistantRepository } from "../../repositories/assistant";
-import { changeSummary, createChangeSets, RunFailed, type Call } from "../changesets/service";
+import { changeSummary, createChangeSets, RunFailed } from "../changesets/service";
 import { findPlacesWithin, LOOKUP_BUDGET_MS, type LookupCity, type LookupInput } from "../inbox/lookup";
 import {
   advanceVersions,
@@ -81,7 +81,7 @@ const enc = encodeURIComponent;
 const STATION_KIND: Record<string, string[]> = { hsr: ["hsr", "rail"], train: ["rail", "hsr"], maglev: ["maglev"], boat: ["ferry"], road: [] };
 
 /** What proposals use of the app: change sets write as the member through its own routes. */
-export type ProposalsContext = Pick<AppContext, "repos" | "log" | "lookupModel" | "places" | "members" | "auth" | "inject" | "notify" | "guards">;
+export type ProposalsContext = Pick<AppContext, "repos" | "log" | "lookupModel" | "places" | "members" | "live" | "notify" | "guards">;
 
 /** What the tool says when the route moved on while the agent was working out the change. */
 const PLAN_CHANGED = "Someone changed the plan while you were working on this.";
@@ -322,9 +322,9 @@ export function createProposals(ctx: ProposalsContext, repo: AssistantRepository
 
       const places = await lookUp(found.accepted, found.view, pc.question);
       const changes = checked.map((c) => (c.change.kind === "add_activity" && places.get(c) ? { ...c.change, place: places.get(c)! } : c.change));
-      const call = await changeSets.asUser(pc.user);
+      const session = await changeSets.sessionFor(pc.user);
       try {
-        const run = await changeSets.execute(call, { by: pc.user.id, tripId: pc.tripId, routeId, expectVersion: found.view.route.version, steps: changes.map((change) => ({ change })) });
+        const run = await changeSets.execute(session, { tripId: pc.tripId, routeId, expectVersion: found.view.route.version, steps: changes.map((change) => ({ change })) });
         const lines = checked.map((c) => pastTense(c.summary));
         const summary = changeSummary(lines, run.before, run.after);
         const changeSetId = await changeSets.record(pc.user, { tripId: pc.tripId, routeId, via: pc.via, lines, summary, run, actorName: pc.actorName });
@@ -365,10 +365,10 @@ export function createProposals(ctx: ProposalsContext, repo: AssistantRepository
   type Outcome = { note: string | null; target: AssistantProposalTarget; view?: RouteView; changeSetId: string };
 
   /** Makes one suggestion's change as the member, recorded as a change set (so History can undo it). */
-  async function run(call: Call, user: AuthUser, tripId: string, p: AssistantProposal, via: ChangeSetVia = "agent"): Promise<Outcome> {
+  async function run(session: MemberSession, user: AuthUser, tripId: string, p: AssistantProposal, via: ChangeSetVia = "agent"): Promise<Outcome> {
     let result;
     try {
-      result = await changeSets.execute(call, { by: user.id, tripId, routeId: p.routeId, expectVersion: p.version, steps: [{ change: p.change }] });
+      result = await changeSets.execute(session, { tripId, routeId: p.routeId, expectVersion: p.version, steps: [{ change: p.change }] });
     } catch (e) {
       if (e instanceof RunFailed) throw e.reason;
       throw e;
@@ -407,7 +407,7 @@ export function createProposals(ctx: ProposalsContext, repo: AssistantRepository
    * null when only new ideas are shown again.
    */
   async function rediff(
-    call: Call,
+    session: MemberSession,
     tripId: string,
     view: RouteView | null,
     proposals: AssistantProposal[],
@@ -419,10 +419,10 @@ export function createProposals(ctx: ProposalsContext, repo: AssistantRepository
     const cityCodes = [...new Set(changes.flatMap((c) => (c.kind === "add_stop" || c.kind === "add_activity" ? [c.cityCode] : [])))];
     const hubIds = [...new Set(changes.flatMap((c) => (c.kind === "add_leg" ? [c.from.id, c.to.id] : [])))];
     const [activities, cities, hubs, hotels] = await Promise.all([
-      needsLibrary ? call<LibraryActivity[]>("GET", `/trips/${enc(tripId)}/activities`) : Promise.resolve([] as LibraryActivity[]),
+      needsLibrary ? session.ideas(tripId) : Promise.resolve([] as LibraryActivity[]),
       Promise.all(cityCodes.map(async (code) => [code, await repos.cities.get(code)] as const)),
       hubIds.length ? repos.explorer.getHubs(hubIds) : Promise.resolve(new Map<string, Hub>()),
-      changes.some((c) => c.kind === "choose_stay") ? call<Hotel[]>("GET", `/trips/${enc(tripId)}/hotels`) : Promise.resolve([] as Hotel[]),
+      changes.some((c) => c.kind === "choose_stay") ? session.read<Hotel[]>(`/trips/${enc(tripId)}/hotels`) : Promise.resolve([] as Hotel[]),
     ]);
     const facts: DiffFacts = {
       view,
@@ -443,16 +443,16 @@ export function createProposals(ctx: ProposalsContext, repo: AssistantRepository
     let result: AssistantProposal;
     let outcome: Outcome | null = null;
     try {
-      const call = await changeSets.asUser(user);
+      const session = await changeSets.sessionFor(user);
       if (proposal.routeId) {
         // The route it was made against must still be at that version.
-        const view = await call<RouteView>("GET", `/routes/${enc(proposal.routeId)}`).catch((e: unknown) => {
+        const view = await session.route(proposal.routeId).catch((e: unknown) => {
           if (e instanceof AppError && e.status === 404) throw new AppError(409, "version_conflict", "That route was deleted.");
           throw e;
         });
         if (view.route.version !== proposal.version) throw new AppError(409, "version_conflict", PROPOSAL_STALE_MESSAGE);
       }
-      outcome = await run(call, user, tripId, proposal, via);
+      outcome = await run(session, user, tripId, proposal, via);
       result = { ...proposal, status: "applied", note: outcome.note, target: outcome.target, appliedAt: nowIso(), changeSetId: outcome.changeSetId };
     } catch (e) {
       if (!(e instanceof AppError) || e.status >= 500 || e.status === 401 || e.status === 403) throw e;
@@ -499,7 +499,7 @@ export function createProposals(ctx: ProposalsContext, repo: AssistantRepository
           .flatMap((t) => t.proposals ?? [])
           .filter((p) => p.id !== proposalId && p.status === "open" && (onSameRoute(p) || sameCityIdea(p)));
         try {
-          diffs = await rediff(await changeSets.asUser(user), tripId, outcome.view ?? null, siblings);
+          diffs = await rediff(await changeSets.sessionFor(user), tripId, outcome.view ?? null, siblings);
         } catch (err) {
           // The change is applied either way; the other cards keep their earlier view.
           ctx.log.warn({ err }, "assistant before/after refresh failed");

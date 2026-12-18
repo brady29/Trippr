@@ -283,6 +283,132 @@ describe("member actions: pins from a Found place", () => {
   });
 });
 
+describe("member actions: route edits for change sets", () => {
+  const leg = (number: string) => ({
+    mode: "hsr" as const,
+    from: { kind: "station" as const, id: "stn-guangzhou-south" },
+    to: { kind: "station" as const, id: "stn-changsha-south" },
+    number,
+    status: "idea" as const,
+  });
+
+  it("patches a stop, sets several stops' nights and reorders, each at the version given", async () => {
+    const before = await route();
+    const [a, b] = [before.stops[0]!, before.stops[1]!];
+    const patched = await asOwner.patchStop(a.id, { notes: "Bring cash", arriveNote: "Night flight" }, { version: before.route.version });
+    expect(patched.view.stops.find((s) => s.id === a.id)).toMatchObject({ notes: "Bring cash", arriveNote: "Night flight", nights: a.nights });
+    expect(patched.version).toBe(before.route.version + 1);
+
+    const traded = await asOwner.setStopNights(MAIN, [{ stopId: a.id, nights: a.nights + 1 }, { stopId: b.id, nights: b.nights + 1 }], "latest");
+    expect(traded.version).toBe(patched.version + 1);
+    expect([a, b].map((s) => traded.view.stops.find((x) => x.id === s.id)!.nights)).toEqual([a.nights + 1, b.nights + 1]);
+
+    const ids = traded.view.stops.map((s) => s.id);
+    const swapped = [ids[1]!, ids[0]!, ...ids.slice(2)];
+    expect((await asOwner.reorder(MAIN, swapped, "latest")).view.stops.map((s) => s.id)).toEqual(swapped);
+    expect((await refusal(asOwner.reorder(MAIN, ids, { version: before.route.version })))?.kind).toBe("conflict");
+    expect((await route()).stops.map((s) => s.id)).toEqual(swapped);
+    await asOwner.reorder(MAIN, ids, "latest");
+    await asOwner.setStopNights(MAIN, [{ stopId: a.id, nights: a.nights }, { stopId: b.id, nights: b.nights }], "latest");
+  });
+
+  it("adds a stop at a position and removes it again", async () => {
+    const before = await route();
+    const added = await asOwner.addStop(MAIN, { cityCode: "OSA", nights: 1, position: 1 }, "latest");
+    expect(added.view.stops[1]!.id).toBe(added.stop.id);
+    const stale = await refusal(asOwner.removeStop(added.stop.id, { version: before.route.version }));
+    expect(stale?.kind).toBe("conflict");
+    const removed = await asOwner.removeStop(added.stop.id, "latest");
+    expect(removed.view.stops.map((s) => s.id)).toEqual(before.stops.map((s) => s.id));
+    expect((await refusal(asOwner.removeStop(added.stop.id, "latest")))?.kind).toBe("gone");
+  });
+
+  it("adds a leg even next to the same one when asked, patches it, reads its private fields and removes it", async () => {
+    const stop = (await route()).stops.find((s) => s.city.code === "CSX")!;
+    const first = await asOwner.addLeg(stop.id, { ...leg("G999"), bookingRef: "REF-1" }, "latest");
+    expect(first.existed).toBe(false);
+    expect((await asOwner.addLeg(stop.id, leg("G999"), "latest")).existed).toBe(true);
+    const twice = await asOwner.addLeg(stop.id, leg("G999"), "latest", { evenIfSame: true });
+    expect(twice.existed).toBe(false);
+    const [one, two] = twice.view.stops.find((s) => s.id === stop.id)!.legs.filter((l) => l.number === "G999");
+    expect(two).toBeDefined();
+    expect(await asOwner.legPrivate(one!.id)).toMatchObject({ bookingRef: "REF-1" });
+
+    const patched = await asOwner.patchLeg(stop.id, one!.id, { operator: "CR", priceCad: 55 }, "latest");
+    expect(patched.view.stops.find((s) => s.id === stop.id)!.legs.find((l) => l.id === one!.id)).toMatchObject({ operator: "CR", priceCad: 55, number: "G999" });
+    // A leg must be where the caller says it is.
+    expect(await refusal(asOwner.patchLeg({ home: MAIN }, one!.id, { operator: "X" }, "latest"))).toMatchObject({ kind: "not_found", message: "That leg is no longer on the route." });
+
+    await asOwner.removeLeg(stop.id, one!.id, "latest");
+    const after = await asOwner.removeLeg(stop.id, two!.id, "latest");
+    expect(after.view.stops.find((s) => s.id === stop.id)!.legs.some((l) => l.number === "G999")).toBe(false);
+    expect((await refusal(asOwner.removeLeg(stop.id, two!.id, "latest")))?.kind).toBe("not_found");
+  });
+
+  it("puts a known hotel on a stop and unplans an idea", async () => {
+    const view = await route();
+    const stop = view.stops.find((s) => s.city.code === "CAN")!;
+    const hotel = (await owner.api.post<{ id: string }>("/hotels", { tripId: TRIP, areaId: "area-can-tianhe", name: "Put Stay Inn", priceCadPerNight: 70 })).body;
+    const put = await asOwner.putStay(stop.id, hotel.id, { status: "chosen", rooms: 2 }, "latest");
+    expect(put.view.stops.find((s) => s.id === stop.id)!.stays.find((s) => s.hotel.id === hotel.id)).toMatchObject({ status: "chosen", rooms: 2 });
+    expect((await refusal(asOwner.putStay(stop.id, hotel.id, { status: "shortlist" }, { version: view.route.version })))?.kind).toBe("conflict");
+    await asOwner.removeStay(stop.id, hotel.id, "latest");
+
+    const added = await asOwner.addIdea(TRIP, { cityCode: "CAN", title: "Unplan me" });
+    const planned = await asOwner.plan(stop.id, added.activityId, { day: 1 });
+    expect(planned.view.stops.find((s) => s.id === stop.id)!.planned.some((a) => a.id === added.activityId)).toBe(true);
+    const unplanned = await asOwner.unplan(stop.id, added.activityId);
+    expect(unplanned.view.stops.find((s) => s.id === stop.id)!.planned.some((a) => a.id === added.activityId)).toBe(false);
+    expect((await asOwner.ideas(TRIP)).some((a) => a.id === added.activityId)).toBe(true);
+    await asOwner.removeIdea(added.activityId);
+  });
+
+  it("restores a stop with its legs, stays and plans as one live update, leaving out plans whose idea is gone", async () => {
+    const before = await route();
+    const hotel = (await owner.api.post<{ id: string }>("/hotels", { tripId: TRIP, areaId: "area-can-tianhe", name: "Restore Inn", priceCadPerNight: 70 })).body;
+    const kept = await asOwner.addIdea(TRIP, { cityCode: "CAN", title: "Restore plan kept" });
+    const heard = listen(TRIP);
+    const restored = await asOwner.restoreStop(
+      MAIN,
+      1,
+      {
+        cityCode: "CAN",
+        nights: 2,
+        arriveMode: "hsr",
+        notes: "Back again",
+        stayCadPerNight: 90,
+        arriveCostCad: null,
+        legs: [leg("G111")],
+        stays: [{ hotelId: hotel.id, status: "chosen", rooms: 1 }],
+        plans: [
+          { activityId: kept.activityId, day: 2, startTime: "10:00", durationMin: 60 },
+          { activityId: "act-never-was", day: 1 },
+        ],
+      },
+      { version: before.route.version },
+    );
+    heard.stop();
+    expect(restored.missingIdeas).toEqual(["act-never-was"]);
+    expect(restored.view.stops[1]!.id).toBe(restored.stopId);
+    expect(restored.view.stops[1]).toMatchObject({ city: { code: "CAN" }, nights: 2, notes: "Back again", stayCadPerNight: 90 });
+    expect(restored.view.stops[1]!.legs.map((l) => l.number)).toEqual(["G111"]);
+    expect(restored.view.stops[1]!.stays).toMatchObject([{ hotel: { id: hotel.id }, status: "chosen" }]);
+    expect(restored.view.stops[1]!.planned).toMatchObject([{ id: kept.activityId, day: 2, startTime: "10:00" }]);
+    expect(heard.changes.filter((c) => c.kind === "route")).toHaveLength(1);
+
+    // A refusal part way (a hotel the trip doesn't have) takes the new stop off again.
+    const now = await route();
+    const failed = await refusal(
+      asOwner.restoreStop(MAIN, 1, { cityCode: "CAN", nights: 1, legs: [leg("G222")], stays: [{ hotelId: "hotel-never-was", status: "shortlist" }], plans: [] }, "latest"),
+    );
+    expect(failed?.kind).toBe("not_found");
+    expect((await route()).stops.map((s) => s.id)).toEqual(now.stops.map((s) => s.id));
+
+    await asOwner.removeStop(restored.stopId, "latest");
+    await asOwner.removeIdea(kept.activityId);
+  });
+});
+
 describe("member actions in-process", () => {
   let limited: Harness;
   beforeAll(async () => {
