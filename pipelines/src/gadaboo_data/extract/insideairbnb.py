@@ -32,7 +32,7 @@ from ..raw_manifest import read_manifest_file, write_raw_manifest
 from ..registry import Registry
 from ..settings import CONFIG_DIR, utc_now
 from .common import sha256_file
-from .polite_http import PoliteClient
+from .http import PoliteClient
 
 log = logging.getLogger(__name__)
 

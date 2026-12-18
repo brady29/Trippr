@@ -20,7 +20,7 @@ from ..raw_manifest import existing_files, write_raw_manifest
 from ..registry import Registry
 from ..settings import utc_now
 from .common import sha256_file
-from .polite_http import PoliteClient
+from .http import PoliteClient
 
 log = logging.getLogger(__name__)
 
@@ -52,7 +52,7 @@ def extract(
     endpoint: str = ENDPOINT,
 ) -> dict[str, Any]:
     entry = registry.require(SOURCE)
-    client = client or PoliteClient(min_interval_s=pause_s, timeout_s=240.0, backoff_s=30.0)
+    client = client or PoliteClient(min_interval=pause_s, timeout=240.0, backoff=30.0)
     directory = raw_dir(out, SOURCE, date)
     directory.mkdir(parents=True, exist_ok=True)
     meta_path = raw_meta_file(out, SOURCE, date)

@@ -40,7 +40,7 @@ def _date(args: argparse.Namespace, out: Path) -> str:
 
 def cmd_stay_extract(args: argparse.Namespace, registry: Registry, out: Path) -> int:
     from ..extract import boc_fx, insideairbnb, osm_lodging
-    from ..extract.polite_http import PoliteClient
+    from ..extract.http import PoliteClient
 
     date = args.date or today()
     cities = select_cities(load_cities(), args.cities)
@@ -49,7 +49,7 @@ def cmd_stay_extract(args: argparse.Namespace, registry: Registry, out: Path) ->
     if unknown:
         raise SystemExit(f"Unknown stay source(s) {unknown}. Known: {', '.join(EXTRACT_SOURCES)}")
     if "insideairbnb" in wanted:
-        client = PoliteClient(min_interval_s=args.pause)
+        client = PoliteClient(min_interval=args.pause)
         meta = insideairbnb.extract(
             cities, out=out, date=date, registry=registry, client=client, force=args.force
         )

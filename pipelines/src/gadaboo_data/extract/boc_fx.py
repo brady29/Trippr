@@ -18,7 +18,7 @@ from ..raw_manifest import write_raw_manifest
 from ..registry import Registry
 from ..settings import utc_now
 from .common import sha256_file
-from .polite_http import PoliteClient
+from .http import PoliteClient
 
 log = logging.getLogger(__name__)
 
@@ -40,13 +40,14 @@ def extract(
     date: str,
     registry: Registry,
     client: PoliteClient | None = None,
+    endpoint: str = VALET,
 ) -> dict[str, Any]:
     """Fetch the daily rates of `currencies` from LOOKBACK_DAYS before `first` through `last`."""
     entry = registry.require(SOURCE)
     client = client or PoliteClient()
     start = (date_cls.fromisoformat(first) - timedelta(days=LOOKBACK_DAYS)).isoformat()
     series = ",".join(series_id(c) for c in sorted(set(currencies)))
-    url = f"{VALET}/{series}/json?start_date={start}&end_date={last}"
+    url = f"{endpoint}/{series}/json?start_date={start}&end_date={last}"
     log.info("bank of canada rates %s..%s for %s", start, last, series)
     body = client.get_bytes(url, accept="application/json")
     target = fx_rates_file(out, date)
@@ -59,7 +60,7 @@ def extract(
         source=SOURCE,
         entry=entry,
         version=last,
-        dataset_path=VALET,
+        dataset_path=endpoint,
         query_template=url,
         run_date=date,
         fetched_at=fetched,

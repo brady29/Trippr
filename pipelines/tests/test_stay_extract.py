@@ -13,7 +13,7 @@ import pytest
 
 from gadaboo_data.cities import load_cities, select_cities
 from gadaboo_data.extract import boc_fx, insideairbnb, osm_lodging
-from gadaboo_data.extract.polite_http import HttpError, PoliteClient, RobotsDisallowedError, quote_url
+from gadaboo_data.extract.http import HttpError, PoliteClient, RobotsDisallowedError, quote_url
 from gadaboo_data.layout import read_json
 
 from .conftest import FIXTURE_DATE, STAY_FIXTURES
@@ -89,8 +89,15 @@ def site() -> Iterator[Site]:
 
 
 def fast_client(**kw) -> PoliteClient:
+    """A client that never really sleeps: its clock moves only when it "sleeps"."""
     slept: list[float] = []
-    client = PoliteClient(min_interval_s=0.0, backoff_s=0.0, sleep=slept.append, **kw)
+    now = [0.0]
+
+    def sleep(seconds: float) -> None:
+        slept.append(seconds)
+        now[0] += seconds
+
+    client = PoliteClient(min_interval=0.0, backoff=0.0, sleep=sleep, clock=lambda: now[0], **kw)
     client.slept = slept  # type: ignore[attr-defined]
     return client
 
@@ -209,7 +216,7 @@ def test_client_spaces_requests(site):
         slept.append(s)
         now[0] += s
 
-    client = PoliteClient(min_interval_s=2.0, sleep=sleep, monotonic=lambda: now[0], check_robots=False)
+    client = PoliteClient(min_interval=2.0, sleep=sleep, clock=lambda: now[0], check_robots=False)
     client.get_bytes(site.base + "/a")
     client.get_bytes(site.base + "/a")
     assert slept == [2.0]
@@ -218,7 +225,7 @@ def test_client_spaces_requests(site):
 def test_download_checks_the_size_and_leaves_no_partial_file(site, tmp_path):
     site.routes["/short"] = (200, {"Content-Length": "100"}, b"x" * 10)
     site.routes["/whole"] = (200, {}, b"hello")
-    client = fast_client(check_robots=False, retries=1)
+    client = fast_client(check_robots=False, attempts=2)
     size, sha = client.download(site.base + "/whole", tmp_path / "d" / "whole.bin")
     assert size == 5 and len(sha) == 64 and (tmp_path / "d" / "whole.bin").read_bytes() == b"hello"
     with pytest.raises(HttpError):
@@ -312,7 +319,9 @@ def test_extract_and_stage_work_together(site, registry, tmp_path):
         date=FIXTURE_DATE,
         registry=registry,
         client=fast_client(check_robots=False),
+        endpoint=site.base + "/valet/observations",  # the local server, not the Bank of Canada
     )
+    assert "/valet/observations/FXJPYCAD,FXSGDCAD/json" in [p for p, _ in site.hits]
     assert meta["currencies"] == ["JPY", "SGD"]
     stats = stage_airbnb(tmp_path, FIXTURE_DATE, registry=registry)
     assert stats["listings"] == 145

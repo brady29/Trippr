@@ -240,7 +240,13 @@ def extract(
     config_dir: Path = CONFIG_DIR,
 ) -> dict[str, Any]:
     entry = registry.require(SOURCE)
-    client = client or PoliteClient(min_interval=MIN_INTERVAL_S, timeout=90, retries=5, backoff=30.0)
+    client = client or PoliteClient(
+        min_interval=MIN_INTERVAL_S,
+        timeout=90,
+        attempts=5,
+        backoff=30.0,
+        check_robots=False,  # a documented API, not pages to crawl (see extract/http.py)
+    )
     classes = class_qids(config_dir)
     countries = load_countries(config_dir)
     job = ExtractRun(

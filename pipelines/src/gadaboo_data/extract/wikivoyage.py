@@ -367,7 +367,15 @@ def extract(
     client: PoliteClient | None = None,
 ) -> dict[str, Any]:
     entry = registry.require(SOURCE)
-    client = client or PoliteClient(min_interval=2.0, timeout=120)
+    client = (
+        client
+        or PoliteClient(
+            min_interval=2.0,
+            timeout=120,
+            backoff=30.0,
+            check_robots=False,  # as before the clients were merged; dumps.wikimedia.org's robots.txt was not checked
+        )
+    )
     facts: dict[str, Any]
     if dump is None:
         dump, facts = fetch_dump(out, client)

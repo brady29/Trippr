@@ -259,7 +259,11 @@ class WikimediaFetcher:
         if client is None:
             from .extract.http import PoliteClient
 
-            client = PoliteClient(min_interval=MIN_INTERVAL_S)
+            client = PoliteClient(
+                min_interval=MIN_INTERVAL_S,
+                backoff=30.0,
+                check_robots=False,  # a documented API, not pages to crawl (see extract/http.py)
+            )
         self.client = client
 
     def sparql(self, query: str) -> list[dict[str, dict[str, str]]]:
