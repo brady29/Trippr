@@ -18,21 +18,14 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/components/toast";
 import { api, isConflict } from "./api";
 import { useAuth } from "./auth";
-import { keys } from "./queries";
+import { keys, refreshAfter } from "./query-keys";
 
 const useReady = () => useAuth().status === "signedIn";
-
-export const explorerKeys = {
-  hubs: (q: string, city?: string, kind?: HubKind) => ["hubs", q, city ?? "", kind ?? ""] as const,
-  areas: (tripId: string, city: string) => ["areas", tripId, city] as const,
-  hotels: (tripId: string, city: string) => ["hotels", tripId, city] as const,
-  legPrivate: (legId: string) => ["leg-private", legId] as const,
-};
 
 export function useHubSearch(q: string, city?: string, kind?: HubKind, enabled = true) {
   const ready = useReady();
   return useQuery({
-    queryKey: explorerKeys.hubs(q, city, kind),
+    queryKey: keys.hubs(q, city, kind),
     queryFn: () => {
       const params = new URLSearchParams({ q, limit: "10" });
       if (city) params.set("city", city);
@@ -47,7 +40,7 @@ export function useHubSearch(q: string, city?: string, kind?: HubKind, enabled =
 export function useAreas(tripId: string, city: string, enabled = true) {
   const ready = useReady();
   return useQuery({
-    queryKey: explorerKeys.areas(tripId, city),
+    queryKey: keys.areas(tripId, city),
     queryFn: () => api<Area[]>(`/cities/${city}/areas?tripId=${encodeURIComponent(tripId)}`),
     enabled: ready && enabled,
   });
@@ -56,7 +49,7 @@ export function useAreas(tripId: string, city: string, enabled = true) {
 export function useHotels(tripId: string, city: string, enabled = true) {
   const ready = useReady();
   return useQuery({
-    queryKey: explorerKeys.hotels(tripId, city),
+    queryKey: keys.hotels(tripId, city),
     queryFn: () => api<Hotel[]>(`/trips/${tripId}/hotels?city=${city}`),
     enabled: ready && enabled,
   });
@@ -65,7 +58,7 @@ export function useHotels(tripId: string, city: string, enabled = true) {
 export function useLegPrivate(legId: string, enabled: boolean) {
   const ready = useReady();
   return useQuery({
-    queryKey: explorerKeys.legPrivate(legId),
+    queryKey: keys.legPrivate(legId),
     queryFn: () => api<LegPrivate>(`/legs/${legId}/private`),
     enabled: ready && enabled,
   });
@@ -119,12 +112,9 @@ export function useRouteWrite(routeId: string) {
       if (!current) throw new Error("This route hasn't loaded yet. Try again in a moment.");
       return sendWrite(routeId, current.route.version, w);
     },
-    onSuccess: (view, w) => {
+    onSuccess: (view) => {
       qc.setQueryData(keys.route(routeId), view);
-      void qc.invalidateQueries({ queryKey: keys.trip(view.route.tripId) });
-      void qc.invalidateQueries({ queryKey: ["graph"] });
-      void qc.invalidateQueries({ queryKey: ["bookings"] });
-      if (w.kind === "setStay" || w.kind === "removeStay") void qc.invalidateQueries({ queryKey: ["hotels"] });
+      refreshAfter(qc, { kind: "route", tripId: view.route.tripId, routeId }, { holds: [keys.route(routeId)] });
     },
     onError: (error) => {
       void qc.invalidateQueries({ queryKey: keys.route(routeId) });
@@ -144,10 +134,7 @@ export function useCreateArea() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (body: CreateAreaBody) => api<Area>("/areas", { method: "POST", body }),
-    onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: ["areas"] });
-      void qc.invalidateQueries({ queryKey: ["graph"] });
-    },
+    onSuccess: () => refreshAfter(qc, { kind: "stayOptions" }),
   });
 }
 
@@ -155,11 +142,7 @@ export function useCreateHotel() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (body: CreateHotelBody) => api<Hotel>("/hotels", { method: "POST", body }),
-    onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: ["hotels"] });
-      void qc.invalidateQueries({ queryKey: ["areas"] });
-      void qc.invalidateQueries({ queryKey: ["graph"] });
-    },
+    onSuccess: () => refreshAfter(qc, { kind: "stayOptions" }),
   });
 }
 
@@ -167,11 +150,7 @@ export function useUpdateHotel() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: ({ id, body }: { id: string; body: PatchHotelBody }) => api<Hotel>(`/hotels/${id}`, { method: "PATCH", body }),
-    onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: ["hotels"] });
-      void qc.invalidateQueries({ queryKey: ["route"] });
-      void qc.invalidateQueries({ queryKey: ["graph"] });
-    },
+    onSuccess: () => refreshAfter(qc, { kind: "stayOptions" }),
   });
 }
 
@@ -180,11 +159,7 @@ export function useDeleteHotel() {
   const toast = useToast();
   return useMutation({
     mutationFn: (id: string) => api<void>(`/hotels/${id}`, { method: "DELETE" }),
-    onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: ["hotels"] });
-      void qc.invalidateQueries({ queryKey: ["route"] });
-      void qc.invalidateQueries({ queryKey: ["graph"] });
-    },
+    onSuccess: () => refreshAfter(qc, { kind: "stayOptions" }),
     onError: (e) => toast(e instanceof Error ? e.message : "I couldn't delete that hotel. Try again.", "error"),
   });
 }
@@ -193,7 +168,7 @@ export function useVoteOn(kind: "hotels" | "areas") {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: ({ id, value }: { id: string; value: -1 | 0 | 1 }) => api(`/${kind}/${id}/vote`, { method: "PUT", body: { value } }),
-    onSettled: () => void qc.invalidateQueries({ queryKey: [kind] }),
+    onSettled: () => refreshAfter(qc, { kind: "stayVote", on: kind }),
   });
 }
 

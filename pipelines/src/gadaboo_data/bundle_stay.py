@@ -29,10 +29,10 @@ from typing import Any, Literal
 import h3
 from pydantic import BaseModel, ConfigDict, Field
 
-from .checks import CheckResult
 from .cities import load_cities
 from .duck import connect, rows, run, sql_str
 from .layout import read_json
+from .quality import CheckResult, licence_missing, unregistered_licences
 from .registry import Registry
 from .settings import CONFIG_DIR, SEED_DIR
 from .stay.areas import load_areas
@@ -428,13 +428,16 @@ def check_stay_bundle(
         "every hotel's Area has a stay unit",
         "hotels in Areas without a stay unit",
     )
-    unlicensed = [h.id for h in hotels if any(not s.licence.strip() for s in h.sources)]
-    unregistered = sorted({s.source for h in hotels for s in h.sources if s.source not in registry.sources})
+    unlicensed = [h.id for h in hotels if any(licence_missing(s.licence) for s in h.sources)]
+    unknown, unlisted = unregistered_licences(
+        registry, {(s.source, s.licence) for h in hotels for s in h.sources}
+    )
+    unregistered = sorted(unknown | unlisted)
     add(
         "stay.hotels.provenance",
         unlicensed + unregistered,
         "every hotel source record has a licence and a registered source",
-        "hotels with a missing licence or an unregistered source",
+        "hotels with a missing licence, or a source or licence that is not in sources.yaml",
     )
     return results
 

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import logging
 import os
 import shutil
 from datetime import UTC, datetime
@@ -29,13 +30,14 @@ from gadaboo_data.bundle import (
 )
 from gadaboo_data.bundle_checks import (
     BundleCheckContext,
+    bundle_checks,
     check_budget,
     check_coordinates,
     check_duplicates,
     check_ids,
     check_mix,
+    check_previous,
     check_provenance,
-    run_bundle_checks,
 )
 from gadaboo_data.bundle_enrichment import (
     ENRICHMENT_FILE,
@@ -57,6 +59,7 @@ from gadaboo_data.cities import load_cities, load_countries
 from gadaboo_data.curation import curate, load_curation_config
 from gadaboo_data.layout import bundle_dir
 from gadaboo_data.match import match
+from gadaboo_data.quality import run_checks
 from gadaboo_data.stay import checks as stay_checks
 from gadaboo_data.stay.config import load_stay_config
 from gadaboo_data.stay.layout import curated_stay_dir, stay_staging_dir
@@ -490,6 +493,11 @@ def test_ids_and_duplicates(bctx):
     assert statuses(check_ids([place(1), place(1)], bctx))["places.unique_ids"] == "fail"
     near = [place(1), place(2, name="PLACE 1", lat=place(1).lat + 0.0002, id="cat-b")]  # 22 m apart
     assert statuses(check_duplicates(near, bctx))["duplicates.name_50m"] == "fail"
+    folded = [
+        place(1, name="Weiße Kirche"),
+        place(2, name="WEISSE KIRCHE", lat=place(1).lat + 0.0002, id="cat-b"),
+    ]
+    assert statuses(check_duplicates(folded, bctx))["duplicates.name_50m"] == "fail"  # equal under casefold
     far = [place(1), place(2, name="Place 1", lat=place(1).lat + 0.01, id="cat-b")]
     assert statuses(check_duplicates(far, bctx))["duplicates.name_50m"] == "pass"
 
@@ -501,6 +509,19 @@ def test_coordinates(bctx):
     }
     osaka_in_tokyo = place(2, lat=34.69, lon=135.50)
     assert statuses(check_coordinates([osaka_in_tokyo], bctx))["coordinates.city_radius"] == "fail"
+    # A stage tolerates a small share outside the country's box; in the bundle one place fails it.
+    many = [place(i, id=f"cat-{i}") for i in range(1, 2001)]
+    beijing = place(1, id="cat-far", lat=39.9042, lon=116.4074)
+    assert statuses(check_coordinates([*many, beijing], bctx))["coordinates.country_bbox"] == "fail"
+
+
+def test_the_count_against_the_last_bundle_only_warns(bctx):
+    places = [place(i, id=f"cat-{i}") for i in range(1, 11)]
+    assert statuses(check_previous(places, bctx))["places.vs_previous"] == "info"
+    bctx.previous = {"counts": {"places": 12}}
+    assert statuses(check_previous(places, bctx))["places.vs_previous"] == "pass"
+    bctx.previous = {"counts": {"places": 1000}}  # a stage fails on a move this large; the bundle warns
+    assert statuses(check_previous(places, bctx))["places.vs_previous"] == "warn"
 
 
 def test_budget_and_mix(bctx):
@@ -514,7 +535,9 @@ def test_budget_and_mix(bctx):
 
 def test_a_crashing_check_is_a_failed_check(bctx):
     bctx.config = None  # type: ignore[assignment]
-    assert statuses(run_bundle_checks([place(1)], bctx))["check_budget"] == "fail"
+    outcome = run_checks(bundle_checks([place(1)], bctx), log=logging.getLogger(__name__))
+    assert not outcome.passed
+    assert statuses(outcome.results)["check_budget"] == "fail"
 
 
 # --- the committed golden bundle -----------------------------------------------------------------

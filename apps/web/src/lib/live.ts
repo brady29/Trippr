@@ -8,7 +8,8 @@ import { useToast } from "@/components/toast";
 import { API_URL, authHeaders } from "./api";
 import { useAuth } from "./auth";
 import { applyChatLive, CHAT_OPEN } from "./chat";
-import { forgetTrip, keys, tripRouteIds } from "./queries";
+import { forgetTrip, tripRouteIds } from "./queries";
+import { keys, refreshAfter } from "./query-keys";
 
 export interface Present {
   id: string;
@@ -94,42 +95,40 @@ export function useTripLive(tripId: string | undefined): { present: Present[]; c
       // An owner deleted the trip (perhaps you, in another tab).
       if (change.kind === "deleted") return leaveTrip(change.by);
       // History changes for everyone, you included (an undo in another tab).
-      if (change.kind === "changeset") void qc.invalidateQueries({ queryKey: ["changesets", tripId] });
+      if (change.kind === "changeset") refreshAfter(qc, { kind: "history", tripId });
       // Chat messages for everyone, you included (your message from another tab, @gadaboo answering you).
       if (change.kind === "chat") return void applyChatLive(qc, tripId, change, myId, CHAT_OPEN.has(tripId));
       if (change.by === myId) return;
       switch (change.kind) {
         case "route":
-          void qc.invalidateQueries({ queryKey: keys.route(change.routeId) });
-          void qc.invalidateQueries({ queryKey: keys.library(change.routeId) });
-          void qc.invalidateQueries({ queryKey: keys.trip(tripId) });
-          void qc.invalidateQueries({ queryKey: ["compare"] });
-          void qc.invalidateQueries({ queryKey: ["bookings"] });
+          // The API sends this for every Route edit, plans included, without saying which. The Idea lists are left
+          // alone (as before): they hold open search answers, and each Stop's library is refreshed anyway.
+          refreshAfter(qc, { kind: "route", tripId, routeId: change.routeId });
           break;
         case "trip":
+          refreshAfter(qc, { kind: "trip", tripId });
+          break;
         case "members":
-          void qc.invalidateQueries({ queryKey: keys.trip(tripId) });
-          void qc.invalidateQueries({ queryKey: ["route"] });
+          refreshAfter(qc, { kind: "members", tripId });
           break;
         case "inbox":
-          void qc.invalidateQueries({ queryKey: ["inbox", tripId] });
-          void qc.invalidateQueries({ queryKey: ["instagram", tripId] });
+          refreshAfter(qc, { kind: "inbox", tripId });
           break;
         case "expenses":
-          void qc.invalidateQueries({ queryKey: ["expenses", tripId] });
+          refreshAfter(qc, { kind: "expenses", tripId });
           break;
         case "todos":
-          void qc.invalidateQueries({ queryKey: ["todos", tripId] });
+          refreshAfter(qc, { kind: "todos", tripId });
           break;
         case "changeset":
           window.dispatchEvent(new CustomEvent(CHANGESET_EVENT, { detail: { ...change, tripId } }));
           break;
         case "activities":
-          void qc.invalidateQueries({ queryKey: ["library"] });
-          void qc.invalidateQueries({ queryKey: ["trip-activities"] });
-          void qc.invalidateQueries({ queryKey: ["route"] });
-          // Bookings made in Gadaboo (feature 3) settle with an "activities" change.
-          void qc.invalidateQueries({ queryKey: ["booking-records", tripId] });
+          // The API sends "activities" for an Idea (votes and comments included), for an Area or a hotel, and when a
+          // booking made in Gadaboo (feature 3) settles, without saying which.
+          refreshAfter(qc, { kind: "idea", tripId });
+          refreshAfter(qc, { kind: "stayOptions" });
+          refreshAfter(qc, { kind: "booking", tripId });
           break;
       }
     };
@@ -203,7 +202,7 @@ export function useTripLive(tripId: string | undefined): { present: Present[]; c
       // haven't changed for being away from this one.
       const routes = tripRouteIds(qc, tripId);
       void qc.invalidateQueries({ queryKey: keys.trip(tripId) });
-      void qc.invalidateQueries({ queryKey: ["route"], predicate: (q) => routes.has(String(q.queryKey[1])) });
+      void qc.invalidateQueries({ queryKey: keys.all.routes, predicate: (q) => routes.has(String(q.queryKey[1])) });
       if (controller) soon = true;
       else void connect();
     };

@@ -7,11 +7,10 @@ import type {
   AssistantThread,
   ChangeSetView,
 } from "@gadaboo/contracts";
+import { keys, staleAfter, type QueryKey } from "./query-keys";
 import { routeHref } from "./routes";
 
 /** The Gadaboo agent's pure helpers, shared by the panel and its tests. */
-
-export const threadKey = (tripId: string) => ["assistant", tripId] as const;
 
 /** The Map tab focused on one or more references (its ?focus= takes map node ids). */
 export const mapHref = (tripId: string, ids: readonly string[]) => `/trips/${tripId}/map?focus=${ids.map(encodeURIComponent).join(",")}`;
@@ -42,9 +41,9 @@ export function withProposal(thread: AssistantThread | undefined, next: Assistan
 }
 
 /** The cached answers an applied suggestion can change (live updates skip your own changes, so the panel refreshes them). */
-export function keysAfter(tripId: string, proposal: Pick<AssistantProposal, "kind">): (readonly string[])[] {
-  const always = [["trip", tripId], ["route"], ["library"], ["graph"]];
-  return proposal.kind === "add_activity" ? [...always, ["trip-activities"]] : [...always, ["compare"], ["bookings"]];
+export function keysAfter(tripId: string, proposal: Pick<AssistantProposal, "kind">): QueryKey[] {
+  // A suggestion doesn't say which Route it changed, so every cached Route is refreshed.
+  return staleAfter(proposal.kind === "add_activity" ? { kind: "idea", tripId } : { kind: "route", tripId });
 }
 
 /** The thread with one change card marked undone (after its Undo). */
@@ -55,11 +54,13 @@ export function withChangeUndone(thread: AssistantThread | undefined, changeSetI
 }
 
 /** The cached answers a change or its undo can change (live updates skip your own changes, so the page refreshes them). */
-export function keysAfterChange(tripId: string): (readonly string[])[] {
-  return [["trip", tripId], ["route"], ["library"], ["graph"], ["trip-activities"], ["compare"], ["bookings"], ["changesets", tripId], ["assistant", tripId]];
+/**
+ * `holdsThread`: the caller is writing the conversation into the cache itself (an answer still streaming in), so it is
+ * not refetched over it.
+ */
+export function keysAfterChange(tripId: string, { holdsThread = false }: { holdsThread?: boolean } = {}): QueryKey[] {
+  return staleAfter({ kind: "changeSet", tripId }, holdsThread ? { holds: [keys.assistantThread(tripId)] } : {});
 }
-
-export const changeSetsKey = (tripId: string) => ["changesets", tripId] as const;
 
 /** "Undone by Sam" or "Undone", for the History sheet. */
 export function undoneLine(cs: Pick<ChangeSetView, "undoneAt" | "undoneBy">): string | null {

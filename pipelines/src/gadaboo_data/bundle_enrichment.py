@@ -24,10 +24,10 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from .checks import CheckResult
 from .duck import connect, rows, run, sql_str
 from .enrich.settings import enriched_file, eval_root
 from .layout import dated_dirs, read_json
+from .quality import CheckResult
 
 ENRICHMENT_FILE = "enrichment.jsonl.gz"
 ENRICHMENT_PARQUET_FILE = "enrichment.parquet"

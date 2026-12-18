@@ -32,7 +32,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from . import __version__
-from .bundle_checks import BundleCheckContext, CheckResult, run_bundle_checks
+from .bundle_checks import BundleCheckContext, bundle_checks
 from .bundle_enrichment import (
     ENRICHMENT_FILE,
     ENRICHMENT_PARQUET_FILE,
@@ -67,6 +67,7 @@ from .layout import (
     stage_stats_file,
     write_json,
 )
+from .quality import CheckResult, latest_passed, licence_missing, named, run_checks
 from .registry import Registry
 from .settings import CONFIG_DIR
 from .taxonomy import load_taxonomy
@@ -351,13 +352,11 @@ def source_infos(
 
 def previous_manifest(out: Path, date: str) -> dict[str, Any] | None:
     """The newest earlier bundle's manifest that passed its checks."""
-    for d in reversed([d for d in dated_dirs(out / "bundles") if d < date]):
-        path = bundle_dir(out, d) / MANIFEST_FILE
-        if path.is_file():
-            data = read_json(path)
-            if data.get("checks", {}).get("passed"):
-                return data
-    return None
+    return latest_passed(
+        ((d, bundle_dir(out, d) / MANIFEST_FILE) for d in dated_dirs(out / "bundles")),
+        date,
+        passed=lambda manifest: bool(manifest.get("checks", {}).get("passed")),
+    )
 
 
 def build_bundle(
@@ -407,13 +406,14 @@ def build_bundle(
         previous=previous_manifest(out, date),
         enrichment=enrichment,
     )
-    results: list[CheckResult] = run_bundle_checks(places, ctx)
     stay_data = build_stay(out, date, registry=registry, config_dir=config_dir) if stay else None
-    if stay_data:
-        results += stay_data.results
+    checks = bundle_checks(places, ctx)
+    if stay_data:  # the stay rows were checked as they loaded (bundle_stay.check_stay_bundle)
+        checks.append(named("stay", lambda: stay_data.results))
     if covers_summary is not None:
-        results.append(covers_check(places, city_covers))
-    passed = not any(r.status == "fail" for r in results)
+        checks.append(named("covers", lambda: [covers_check(places, city_covers)]))
+    outcome = run_checks(checks, log=log)
+    passed, results = outcome.passed, outcome.results
 
     target = bundle_dir(out, date)
     if target.exists():
@@ -462,7 +462,7 @@ def build_bundle(
         by_category=dict(sorted(Counter(p.category for p in places).items())),
         by_tag=dict(sorted(Counter(p.tag for p in places).items())),
         by_source=dict(sorted(by_source.items())),
-        with_licence=sum(1 for p in places if all(s.licence.strip() for s in p.sources)),
+        with_licence=sum(1 for p in places if not any(licence_missing(s.licence) for s in p.sources)),
         with_sources=sum(1 for p in places if p.sources),
     )
     manifest = BundleManifest(
@@ -491,10 +491,6 @@ def build_bundle(
     if document["covers"] is None:
         del document["covers"]  # likewise bundles without covers
     write_json(target / MANIFEST_FILE, document)
-    for r in results:
-        log.log(
-            logging.ERROR if r.status == "fail" else logging.INFO, "[%s] %s: %s", r.status, r.name, r.detail
-        )
     log.info("bundle %s: %s places, checks %s", target, f"{len(places):,}", "passed" if passed else "FAILED")
     return target, manifest
 

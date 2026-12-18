@@ -8,6 +8,7 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { BookingLinks } from "./booking-links";
 import { BusIcon, ModeIcon } from "./icons";
+import { keys } from "@/lib/query-keys";
 
 /** The fields the booking-link builders need from a stop. */
 export const linkCity = (s: StopView) => ({ code: s.city.code, name: s.city.name, countryIso: s.city.countryIso });
@@ -85,7 +86,7 @@ export function TravelOptions({
   // Leave the day before the stop starts, or on its first day from home.
   const date = prev ? prev.depart : stop.arrive;
   const query = useQuery({
-    queryKey: ["travel-options", from, stop.city.code, travellers, priority, cabin, date, ownCar],
+    queryKey: keys.travelOptions(from, stop.city.code, travellers, priority, cabin, date, ownCar),
     queryFn: () =>
       api<TravelOptionsResult>(
         `/travel-options?from=${from}&to=${stop.city.code}&travellers=${travellers}&priority=${priority}&cabin=${cabin}${date ? `&date=${date}` : ""}${ownCar ? "&ownCar=true" : ""}`,

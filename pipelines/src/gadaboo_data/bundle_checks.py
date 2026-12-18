@@ -1,15 +1,31 @@
 """Quality checks on a curated bundle (docs/data-platform-spec.md, Feature 7). Any failure marks the bundle
-`passed: false`, so the load job skips it and the app keeps its last good data."""
+`passed: false`, so the load job skips it and the app keeps its last good data.
+
+The rules shared with the stages are quality.py's. The bundle is stricter where a stage tolerates a small
+share: one place outside its country's box, or one same-name pair within 50 m, fails the bundle. It is
+softer on the count against the last bundle, which only warns (curation's budget moves the total on purpose)."""
 
 from __future__ import annotations
 
-import unicodedata
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from functools import partial
 from typing import TYPE_CHECKING, Any
 
-from .checks import CheckResult
-from .cities import City, Country, haversine_km
+from .cities import City, Country
+from .quality import (
+    DUPLICATE_RADIUS_M,
+    Check,
+    CheckResult,
+    count_status,
+    duplicate_name_key,
+    in_city_radius,
+    in_country_box,
+    licence_missing,
+    same_name_nearby,
+    share_status,
+    unregistered_licences,
+)
 from .registry import Registry
 from .taxonomy import Category
 
@@ -17,11 +33,6 @@ if TYPE_CHECKING:
     from .bundle import BundlePlace
     from .bundle_enrichment import EnrichmentData
     from .curation import CurationConfig
-
-DUPLICATE_RADIUS_M = 50.0
-RADIUS_SLACK_KM = 0.01
-COUNTRY_BBOX_MARGIN_DEG = 0.05
-ROW_COUNT_TOLERANCE = 0.40
 
 
 @dataclass
@@ -35,10 +46,6 @@ class BundleCheckContext:
     upstream_checks: dict[str, Any] | None = None  # reports/<date>.checks.json from the check stage
     previous: dict[str, Any] | None = None  # the last passed bundle's manifest
     enrichment: EnrichmentData | None = None  # the enrich stage's rows for these places, when there are any
-
-
-def _name_key(name: str) -> str:
-    return " ".join(unicodedata.normalize("NFKC", name).casefold().split())
 
 
 def check_not_empty(places: list[BundlePlace], ctx: BundleCheckContext) -> list[CheckResult]:
@@ -63,17 +70,10 @@ def check_ids(places: list[BundlePlace], ctx: BundleCheckContext) -> list[CheckR
 
 def check_provenance(places: list[BundlePlace], ctx: BundleCheckContext) -> list[CheckResult]:
     no_sources = [p.id for p in places if not p.sources]
-    no_licence = [p.id for p in places if any(not s.licence.strip() for s in p.sources)]
-    unknown, unregistered = set(), set()
-    for p in places:
-        for s in p.sources:
-            entry = ctx.registry.sources.get(s.source)
-            if entry is None:
-                unknown.add(s.source)
-            else:
-                for licence in (part.strip() for part in s.licence.split(" AND ")):
-                    if licence and licence not in entry.licence_ids():
-                        unregistered.add(f"{s.source}:{licence}")
+    no_licence = [p.id for p in places if any(licence_missing(s.licence) for s in p.sources)]
+    unknown, unregistered = unregistered_licences(
+        ctx.registry, {(s.source, s.licence) for p in places for s in p.sources}
+    )
     results = []
     bad = len(no_sources) + len(no_licence)
     results.append(
@@ -129,7 +129,7 @@ def check_coordinates(places: list[BundlePlace], ctx: BundleCheckContext) -> lis
         city = ctx.cities.get(p.city_code)
         if city is None:
             unknown.append(p.id)
-        elif haversine_km(p.lat, p.lon, city.lat, city.lon) > city.radius_km + RADIUS_SLACK_KM:
+        elif not in_city_radius(p.lat, p.lon, city.lat, city.lon, city.radius_km):
             outside.append(p.id)
     results = [
         CheckResult(
@@ -141,38 +141,38 @@ def check_coordinates(places: list[BundlePlace], ctx: BundleCheckContext) -> lis
         if outside or unknown
         else CheckResult("coordinates.city_radius", "pass", "all places inside their city's radius")
     ]
-    m = COUNTRY_BBOX_MARGIN_DEG
     out_country = []
     for p in places:
         city = ctx.cities.get(p.city_code)
         box = ctx.countries.get(city.country) if city else None
-        if box and not (
-            box.min_lon - m <= p.lon <= box.max_lon + m and box.min_lat - m <= p.lat <= box.max_lat + m
-        ):
+        if box and not in_country_box(p.lat, p.lon, box):
             out_country.append(p.id)
+    # max_share=0: the stages tolerate a small share outside the box, the bundle none
+    status = share_status(len(out_country), len(places), max_share=0.0)
     results.append(
         CheckResult(
             "coordinates.country_bbox",
-            "fail",
+            status,
             f"{len(out_country)} places outside their country's bounding box",
             {"examples": out_country[:5]},
         )
-        if out_country
+        if status != "pass"
         else CheckResult("coordinates.country_bbox", "pass", "all places inside their country's bounding box")
     )
     return results
 
 
 def check_duplicates(places: list[BundlePlace], ctx: BundleCheckContext) -> list[CheckResult]:
-    """No two places in a city within 50 m with the same name (spec: golden records are not duplicated)."""
+    """No two places in a city within 50 m with the same name (spec: golden records are not duplicated). The
+    same rule curation merges by, so a bundle curation produced cannot fail here."""
     groups: dict[tuple[str, str], list[BundlePlace]] = defaultdict(list)
     for p in places:
-        groups[(p.city_code, _name_key(p.name))].append(p)
+        groups[(p.city_code, duplicate_name_key(p.name) or "")].append(p)
     pairs = []
     for group in groups.values():
         for i, a in enumerate(group):
             for b in group[i + 1 :]:
-                if haversine_km(a.lat, a.lon, b.lat, b.lon) * 1000 <= DUPLICATE_RADIUS_M:
+                if same_name_nearby(a.name, a.lat, a.lon, b.name, b.lat, b.lon):
                     pairs.append((a.id, b.id))
     if pairs:
         return [
@@ -275,12 +275,13 @@ def check_previous(places: list[BundlePlace], ctx: BundleCheckContext) -> list[C
         return [
             CheckResult("places.vs_previous", "info", "no previous bundle; counts recorded as the baseline")
         ]
-    change = (len(places) - prev) / prev
-    if abs(change) > ROW_COUNT_TOLERANCE:
+    # outside="warn": a stage fails on a count that moved this much, the bundle only warns
+    status, change = count_status(len(places), prev, outside="warn", min_rows=0)
+    if status != "pass":
         return [
             CheckResult(
                 "places.vs_previous",
-                "warn",
+                status,
                 f"{len(places):,} places is {change:+.0%} against the last bundle ({prev:,})",
             )
         ]
@@ -317,11 +318,6 @@ CHECKS = [
 ]
 
 
-def run_bundle_checks(places: list[BundlePlace], ctx: BundleCheckContext) -> list[CheckResult]:
-    results: list[CheckResult] = []
-    for check in CHECKS:
-        try:
-            results.extend(check(places, ctx))
-        except Exception as exc:  # a crashing check is a failed check
-            results.append(CheckResult(check.__name__, "fail", f"check crashed: {exc}"))
-    return results
+def bundle_checks(places: list[BundlePlace], ctx: BundleCheckContext) -> list[Check]:
+    """The bundle's checks bound to its rows, for quality.run_checks (which build_bundle calls)."""
+    return [partial(check, places, ctx) for check in CHECKS]

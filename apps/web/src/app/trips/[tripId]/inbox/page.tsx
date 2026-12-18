@@ -18,6 +18,7 @@ import { prepareUploads } from "@/lib/image-resize";
 import { inboxGroups, itemNote, sentBy, suggestionFacts, uploadProblem } from "@/lib/inbox";
 import { keys, useRoute, useTrip } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
+import { refreshAfter } from "@/lib/query-keys";
 
 const KIND_LABEL: Record<InboxItem["kind"], string> = { leg: "Ticket", stay: "Hotel", activity: "Idea", expense: "Expense", unknown: "Message" };
 const STATUS: Record<InboxItem["status"], { label: string; style: string }> = {
@@ -34,7 +35,7 @@ const when = (iso: string) =>
 function useInbox(tripId: string, allowed: boolean) {
   const ready = useAuth().status === "signedIn";
   return useQuery({
-    queryKey: ["inbox", tripId],
+    queryKey: keys.inbox(tripId),
     queryFn: () => api<InboxResult>(`/trips/${tripId}/inbox`),
     enabled: ready && allowed,
   });
@@ -42,11 +43,7 @@ function useInbox(tripId: string, allowed: boolean) {
 
 function useInboxRefresh(tripId: string) {
   const qc = useQueryClient();
-  return () => {
-    for (const key of [["inbox", tripId], ["route"], ["bookings"], ["library"], ["trip-activities"], ["hotels"], ["areas"], ["graph"], keys.trip(tripId)]) {
-      void qc.invalidateQueries({ queryKey: key });
-    }
-  };
+  return () => refreshAfter(qc, { kind: "inboxApplied", tripId });
 }
 
 /** The links the place lookup found for an idea, as the activity will show them. */
@@ -146,7 +143,7 @@ const SOURCE_LABEL: Record<InboxMessageMeta["source"], string> = {
 /** The message an item came from, as it was sent: who from, the subject, the files with it and the text. */
 function MessageView({ tripId, meta }: { tripId: string; meta: InboxMessageMeta }) {
   const q = useQuery({
-    queryKey: ["inbox-message", tripId, meta.id],
+    queryKey: keys.inboxMessage(tripId, meta.id),
     queryFn: () => api<InboxMessage>(`/trips/${tripId}/inbox/messages/${encodeURIComponent(meta.id)}`),
     staleTime: Infinity,
   });
@@ -434,8 +431,8 @@ function InstagramPanel({ tripId }: { tripId: string }) {
   const qc = useQueryClient();
   const toast = useToast();
   const ready = useAuth().status === "signedIn";
-  const q = useQuery({ queryKey: ["instagram", tripId], queryFn: () => api<InstagramStatus>(`/trips/${tripId}/instagram`), enabled: ready });
-  const set = (data: InstagramStatus) => qc.setQueryData(["instagram", tripId], data);
+  const q = useQuery({ queryKey: keys.instagram(tripId), queryFn: () => api<InstagramStatus>(`/trips/${tripId}/instagram`), enabled: ready });
+  const set = (data: InstagramStatus) => qc.setQueryData(keys.instagram(tripId), data);
   const newCode = useMutation({
     mutationFn: () => api<InstagramStatus>(`/trips/${tripId}/instagram/code`, { method: "POST" }),
     onSuccess: (d) => {
@@ -523,8 +520,8 @@ function TelegramPanel({ tripId }: { tripId: string }) {
   const qc = useQueryClient();
   const toast = useToast();
   const ready = useAuth().status === "signedIn";
-  const q = useQuery({ queryKey: ["telegram", tripId], queryFn: () => api<TelegramStatus>(`/trips/${tripId}/telegram`), enabled: ready });
-  const set = (data: TelegramStatus) => qc.setQueryData(["telegram", tripId], data);
+  const q = useQuery({ queryKey: keys.telegram(tripId), queryFn: () => api<TelegramStatus>(`/trips/${tripId}/telegram`), enabled: ready });
+  const set = (data: TelegramStatus) => qc.setQueryData(keys.telegram(tripId), data);
   const newCode = useMutation({
     mutationFn: () => api<TelegramStatus>(`/trips/${tripId}/telegram/code`, { method: "POST" }),
     onSuccess: (d) => {
@@ -545,7 +542,7 @@ function TelegramPanel({ tripId }: { tripId: string }) {
     mutationFn: ({ chatId, on }: { chatId: string; on: boolean }) =>
       api<{ chatId: string; mirror: boolean }>(`/trips/${tripId}/telegram/chats/${encodeURIComponent(chatId)}/mirror`, { method: "PUT", body: { on } }),
     onSuccess: (r) => {
-      qc.setQueryData<TelegramStatus>(["telegram", tripId], (old) => (old ? { ...old, chats: old.chats.map((c) => (c.chatId === r.chatId ? { ...c, mirror: r.mirror } : c)) } : old));
+      qc.setQueryData<TelegramStatus>(keys.telegram(tripId), (old) => (old ? { ...old, chats: old.chats.map((c) => (c.chatId === r.chatId ? { ...c, mirror: r.mirror } : c)) } : old));
       toast(r.mirror ? "Trip chat and this group now copy each other." : "Mirror chat is off for this group.", "ok");
     },
     onError: (e) => toast(e instanceof Error ? e.message : "Something went wrong", "error"),
@@ -629,7 +626,7 @@ function AddressPanel({ tripId, data, isOwner }: { tripId: string; data: InboxRe
   const rotate = useMutation({
     mutationFn: () => api<{ address: string | null }>(`/trips/${tripId}/inbox/address`, { method: "POST" }),
     onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: ["inbox", tripId] });
+      refreshAfter(qc, { kind: "inbox", tripId });
       toast("New address made. The old one no longer works.", "ok");
     },
   });

@@ -3,18 +3,19 @@
 import { changedByLine, type ChangeSetList, type ChangeSetUndoResult, type ChangeSetView } from "@gadaboo/contracts";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
-import { changeSetsKey, changeToastText, keysAfterChange, undoneLine } from "@/lib/assistant";
+import { changeToastText, keysAfterChange, undoneLine } from "@/lib/assistant";
 import { api } from "@/lib/api";
 import { useDialogFocus } from "@/lib/focus";
 import { CHANGESET_EVENT, type ChangeSetEvent } from "@/lib/live";
 import { XIcon } from "./icons";
 import { useSwipeToClose } from "./motion";
 import { Button, ErrorNote, Spinner } from "./ui";
+import { keys } from "@/lib/query-keys";
 
 /** The trip's recent changes by Gadaboo, newest first. Every member can see them; editors can undo. */
 export function useChangeSets(tripId: string, enabled = true) {
   return useQuery({
-    queryKey: changeSetsKey(tripId),
+    queryKey: keys.changeSets(tripId),
     queryFn: () => api<ChangeSetList>(`/trips/${tripId}/changesets?limit=20`),
     enabled,
   });

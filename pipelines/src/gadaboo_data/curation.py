@@ -38,6 +38,7 @@ from .layout import (
     staged_sources,
     write_json,
 )
+from .quality import same_name_nearby_sql, with_name_key_sql
 from .settings import CONFIG_DIR, SEED_DIR
 from .taxonomy import load_taxonomy
 
@@ -307,23 +308,19 @@ def _scored_view_sql(cfg: CurationConfig) -> str:
     """
 
 
-DUPLICATE_RADIUS_M = 50.0
-
-
 def _merge_near_duplicates(con: duckdb.DuckDBPyConnection) -> int:
     """Entity matching can miss a pair (a Wikidata item and an Overture record of the same park under different
-    categories). Among the candidates, a place with the same name (case-folded) as a better-scored one in the same
-    city within 50 m is dropped and its source records move to the survivor, so provenance is kept and the
-    bundle's own duplicate check holds. Returns how many places were folded away."""
+    categories). Among the candidates, a place with the same name as a better-scored one in the same city within
+    50 m is dropped and its source records move to the survivor, so provenance is kept and the bundle's own
+    duplicate check holds: both use quality.py's name key and radius. Returns how many places were folded away."""
     run(
         con,
         f"""CREATE OR REPLACE TEMP TABLE dup AS
             SELECT a.place_id AS drop_id,
                    arg_max(b.place_id, b.score) AS keep_id
-            FROM pool a JOIN pool b
-              ON a.city_code = b.city_code AND lower(a.name) = lower(b.name) AND a.place_id <> b.place_id
-            WHERE hav_km(a.lat, a.lon, b.lat, b.lon) * 1000 <= {DUPLICATE_RADIUS_M}
-              AND (b.score > a.score OR (b.score = a.score AND b.place_id < a.place_id))
+            FROM {with_name_key_sql("pool")} a JOIN {with_name_key_sql("pool")} b
+              ON {same_name_nearby_sql("a", "b")} AND a.place_id <> b.place_id
+            WHERE (b.score > a.score OR (b.score = a.score AND b.place_id < a.place_id))
             GROUP BY a.place_id""",
     )
     n = scalar(con, "SELECT count(*) FROM dup") or 0

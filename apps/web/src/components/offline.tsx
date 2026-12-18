@@ -6,6 +6,7 @@ import { useAuth } from "@/lib/auth";
 import { flushOutbox, listOutbox } from "@/lib/outbox";
 import { restore, startPersisting } from "@/lib/persist";
 import { useToast } from "./toast";
+import { refreshAfter } from "@/lib/query-keys";
 
 const subscribe = (on: () => void) => {
   window.addEventListener("online", on);
@@ -90,7 +91,7 @@ export function OfflineManager() {
         if (!result) return;
         const { sent, refused } = result;
         if (sent.length) {
-          void qc.invalidateQueries({ queryKey: ["expenses"] });
+          refreshAfter(qc, { kind: "expenses" });
           toast(`${sent.length} expense${sent.length === 1 ? "" : "s"} recorded offline ${sent.length === 1 ? "is" : "are"} now saved`, "ok");
         }
         for (const r of refused) toast(`I couldn't save "${r.item.label}": ${r.message}`, "error");

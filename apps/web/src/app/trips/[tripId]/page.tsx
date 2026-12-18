@@ -28,6 +28,7 @@ import { routeHref } from "@/lib/routes";
 import { CityField } from "@/components/city-field";
 import { WriteItUp } from "@/components/guides";
 import { PLANNER_NAME, useTripSetup } from "@/lib/setup";
+import { refreshAfter } from "@/lib/query-keys";
 
 function RouteTags({ route }: { route: RouteSummary }) {
   const tags = route.tags.filter((t) => !(route.isCurrent && t === "current"));
@@ -75,7 +76,9 @@ function RouteRow({
   const [name, setName] = useState(route.name);
   const [tags, setTags] = useState(route.tags.join(", "));
 
-  const refresh = () => qc.invalidateQueries({ queryKey: keys.trip(tripId) });
+  // Everything the Route edit reaches, bar the Route itself: a rename's answer is put in the cache as it arrives, and
+  // a deleted Route must not be asked for again.
+  const refresh = () => refreshAfter(qc, { kind: "route", tripId, routeId: route.id }, { holds: [keys.route(route.id)] });
   const onError = (e: unknown) => toast(e instanceof Error ? e.message : "That didn't save", "error");
 
   const patch = useMutation({
@@ -88,7 +91,7 @@ function RouteRow({
     },
     onError: (e) => {
       onError(e);
-      void refresh();
+      void qc.invalidateQueries({ queryKey: keys.trip(tripId) });
     },
   });
   const duplicate = useCreateRoute(tripId);
@@ -303,9 +306,7 @@ function GroupSize({ tripId, travellers }: { tripId: string; travellers: number 
   const save = useMutation({
     mutationFn: (n: number) => api(`/trips/${tripId}`, { method: "PATCH", body: { travellers: n } }),
     onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: keys.trip(tripId) });
-      void qc.invalidateQueries({ queryKey: ["route"] });
-      void qc.invalidateQueries({ queryKey: ["compare"] });
+      refreshAfter(qc, { kind: "trip", tripId });
       toast("Group size saved", "ok");
     },
     onError: (e) => toast(e instanceof Error ? e.message : "That didn't save", "error"),
@@ -430,18 +431,19 @@ function TravellersPanel({ trip }: { trip: TripDetail }) {
   const setRole = useMutation({
     mutationFn: ({ userId, role }: { userId: string; role: Role }) =>
       api<Member[]>(`/trips/${tripId}/members/${userId}`, { method: "PUT", body: { role } }),
-    onSuccess: () => void qc.invalidateQueries({ queryKey: keys.trip(tripId) }),
+    onSuccess: () => refreshAfter(qc, { kind: "members", tripId }),
     onError,
   });
   const remove = useMutation({
     mutationFn: (userId: string) => api<Member[]>(`/trips/${tripId}/members/${userId}`, { method: "DELETE" }),
     onSuccess: (_data, userId) => {
       if (userId === me?.id) {
-        void qc.invalidateQueries({ queryKey: keys.trips });
+        // You left: only the list is refreshed. Asking for the trip again from this page would just be refused.
+        refreshAfter(qc, { kind: "tripList" });
         router.push("/");
         return;
       }
-      void qc.invalidateQueries({ queryKey: keys.trip(tripId) });
+      refreshAfter(qc, { kind: "members", tripId });
     },
     onError,
   });
@@ -523,10 +525,7 @@ function TripShapePicker({ trip }: { trip: TripDetail }) {
   const shape = tripShape(trip.trip);
   const save = useMutation({
     mutationFn: (next: TripShape) => api(`/trips/${tripId}`, { method: "PATCH", body: { shape: next } }),
-    onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: keys.trip(tripId) });
-      void qc.invalidateQueries({ queryKey: ["route"] });
-    },
+    onSuccess: () => refreshAfter(qc, { kind: "trip", tripId }),
     onError: (e) => toast(e instanceof Error ? e.message : "That didn't save", "error"),
   });
   return (
@@ -584,8 +583,7 @@ function HomeCity({ trip }: { trip: TripDetail }) {
   const save = useMutation({
     mutationFn: (code: string | null) => api(`/trips/${tripId}`, { method: "PATCH", body: { homeCityCode: code } }),
     onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: keys.trip(tripId) });
-      void qc.invalidateQueries({ queryKey: ["route"] });
+      refreshAfter(qc, { kind: "trip", tripId });
       toast("Home city saved", "ok");
     },
     onError: (e) => toast(e instanceof Error ? e.message : "That didn't save", "error"),
@@ -647,8 +645,7 @@ function useArchive(trip: TripDetail) {
   return useMutation({
     mutationFn: (archived: boolean) => api(`/trips/${trip.trip.id}`, { method: "PATCH", body: { archived } }),
     onSuccess: (_data, archived) => {
-      void qc.invalidateQueries({ queryKey: keys.trip(trip.trip.id) });
-      void qc.invalidateQueries({ queryKey: keys.trips });
+      refreshAfter(qc, { kind: "trip", tripId: trip.trip.id });
       toast(archived ? `${trip.trip.name} is archived. It's under Archived on My trips.` : `${trip.trip.name} is back on My trips.`, "ok");
     },
     onError: (e: unknown) => toast(e instanceof Error ? e.message : "That didn't save", "error"),

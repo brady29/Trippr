@@ -8,12 +8,16 @@ import { ButtonLink } from "./ui";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { routeHref } from "@/lib/routes";
+import { keys } from "@/lib/query-keys";
 
-/** What the Booked and To book pages share: one answer from the API, cached once for both. */
+/**
+ * What is booked and what is left to book, for one Route or (null) the Current route: one answer from the API, cached
+ * once for the Booked and To book pages, Today and the printout (and kept in the offline copy).
+ */
 export function useBookings(tripId: string, routeId: string | null) {
   const ready = useAuth().status === "signedIn";
   return useQuery({
-    queryKey: ["bookings", tripId, routeId ?? "current"],
+    queryKey: keys.bookings(tripId, routeId),
     queryFn: () => api<BookingsResult>(`/trips/${tripId}/bookings${routeId ? `?routeId=${encodeURIComponent(routeId)}` : ""}`),
     enabled: ready,
   });

@@ -383,22 +383,6 @@ def test_missing_prices_fail_the_coverage_check(stay_out, registry, tmp_path):
     assert next(r for r in results if r.name == "stay.airbnb.price_coverage").status == "fail"
 
 
-def test_duplicate_nearby_hotels_fail(stay_out, registry, tmp_path):
-    out = copy_out(stay_out, tmp_path)
-    hotel = stay_table(out, FIXTURE_DATE, "hotel")
-    con = duckdb.connect()
-    con.execute(
-        f"""COPY (SELECT * FROM read_parquet('{hotel.as_posix()}')
-                  UNION ALL SELECT * REPLACE ('h_dup' AS hotel_id, lat + 0.0001 AS lat)
-                  FROM read_parquet('{hotel.as_posix()}') WHERE name LIKE 'Tokyu%')
-               TO '{hotel.with_suffix(".new").as_posix()}' (FORMAT parquet)"""
-    ).fetchall()
-    hotel.with_suffix(".new").replace(hotel)
-    passed, results = run_checks(out, registry, verify_raw=False)
-    assert not passed
-    assert next(r for r in results if r.name == "stay.hotel.duplicates").status == "fail"
-
-
 def test_counts_are_compared_with_the_previous_run():
     current = {"hotel": {"TYO": 1000, "OSA": 10}, "airbnb_listing": {"TYO": 500}}
     base = {

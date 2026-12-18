@@ -12,10 +12,11 @@ import { CheckIcon } from "@/components/icons";
 import { BoardHeader, RequireAuth } from "@/components/shell";
 import { Button, ErrorNote, Panel, Spinner, Tag } from "@/components/ui";
 import { api } from "@/lib/api";
-import { keys, useTrip } from "@/lib/queries";
-import { PLANNER_NAME, setupKey, useTripSetup } from "@/lib/setup";
+import { useTrip } from "@/lib/queries";
+import { PLANNER_NAME, useTripSetup } from "@/lib/setup";
 import { routeHref } from "@/lib/routes";
 import { addSeedIdeas, seedIdeasLine, takePendingIdeas, type PendingIdeas } from "@/lib/seed";
+import { keys, refreshAfter } from "@/lib/query-keys";
 
 function StepRow({ step }: { step: SetupStep }) {
   const icon =
@@ -203,10 +204,7 @@ function SeedIdeas({ tripId, ready }: { tripId: string; ready: boolean }) {
   const started = useRef(false);
   const add = useMutation({
     mutationFn: (ideas: PendingIdeas) => addSeedIdeas(tripId, ideas),
-    onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: keys.tripActivities(tripId) });
-      void qc.invalidateQueries({ queryKey: ["route"] });
-    },
+    onSuccess: () => refreshAfter(qc, { kind: "idea", tripId }),
   });
   const { mutate } = add;
   useEffect(() => {
@@ -242,12 +240,9 @@ function Setup({ tripId }: { tripId: string }) {
     mutationFn: () => api<TripSetupResult>(`/trips/${tripId}/setup`, { method: "POST", body: {} }),
     onSuccess: () => {
       // The plan changed the route, its ideas and areas: anything already loaded (the menu loads the route) is stale.
-      void qc.invalidateQueries({ queryKey: keys.trip(tripId) });
-      void qc.invalidateQueries({ queryKey: keys.trips });
-      void qc.invalidateQueries({ queryKey: ["route"] });
-      void qc.invalidateQueries({ queryKey: keys.tripActivities(tripId) });
+      refreshAfter(qc, { kind: "setup", tripId });
     },
-    onSettled: () => void qc.invalidateQueries({ queryKey: setupKey(tripId) }),
+    onSettled: () => void qc.invalidateQueries({ queryKey: keys.tripSetup(tripId) }),
   });
   const status = useTripSetup(tripId, run.isPending);
   const started = useRef(false);

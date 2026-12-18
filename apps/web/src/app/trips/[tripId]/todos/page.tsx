@@ -12,6 +12,7 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { localToday } from "@/lib/local-date";
 import { useTrip } from "@/lib/queries";
+import { keys, refreshAfter } from "@/lib/query-keys";
 
 const DUE_STYLE: Record<ReturnType<typeof dueState>, string> = {
   overdue: "bg-err/15 text-err",
@@ -28,9 +29,9 @@ function useTodos(tripId: string) {
   const me = who?.id;
   const qc = useQueryClient();
   const toast = useToast();
-  const key = ["todos", tripId];
+  const key = keys.todos(tripId);
   const query = useQuery({ queryKey: key, queryFn: () => api<TodosView>(`/trips/${tripId}/todos`), enabled: ready });
-  const done = () => qc.invalidateQueries({ queryKey: key });
+  const done = () => refreshAfter(qc, { kind: "todos", tripId });
   const onError = (e: unknown) => toast(errorText(e), "error");
   return {
     query,

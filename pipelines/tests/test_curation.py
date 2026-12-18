@@ -418,6 +418,37 @@ def test_a_pair_the_match_stage_missed_is_folded_into_the_better_place(tmp_path)
     assert near["n_sources"] == 2
 
 
+def test_curation_and_the_bundle_agree_on_what_a_duplicate_is(tmp_path, registry):
+    """A pair whose names are equal only under case folding (not under lower()) is merged by curation, so the
+    bundle's duplicate check, which uses the same name key and radius, passes on what curation wrote."""
+    from gadaboo_data.bundle import load_places
+    from gadaboo_data.bundle_checks import BundleCheckContext, check_duplicates
+    from gadaboo_data.quality import duplicate_name_key
+
+    a, b = "Café an der Schloßstraße", "CAFÉ AN DER SCHLOSSSTRASSE"
+    assert a.lower() != b.lower() and duplicate_name_key(a) == duplicate_name_key(b)
+    out = tmp_path / "out"
+    base = {"city_code": "TYO", "lat": 35.68, "lon": 139.76, "category": "cafe"}
+    records = [
+        {**base, "golden_id": "g1", "name": a, "sources": ["wikidata"], "sitelinks": 9},
+        {**base, "golden_id": "g2", "name": b, "sources": ["overture"], "lon": 139.7604},  # 36 m east
+        {**base, "golden_id": "g3", "name": b, "sources": ["osm"], "lat": 35.7},  # the same name, 2 km away
+    ]
+    write_golden(out, records)
+    result = curate(out, FIXTURE_DATE, config=small_config(total=10, floor=1, cap=10))
+    assert result.stats["merged_duplicates"] == 1
+    places = load_places(curated_file(out, FIXTURE_DATE))
+    assert len(places) == 2
+    assert {s.source for p in places if p.lat < 35.69 for s in p.sources} == {"wikidata", "overture"}
+    bctx = BundleCheckContext(
+        registry=registry, cities={}, countries={}, taxonomy={}, config=small_config(), curate_stats={}
+    )
+    assert [r.status for r in check_duplicates(places, bctx)] == ["pass"]
+    # and the check does see the pair when it is not merged: the rule itself has not gone soft
+    unmerged = [places[0].model_copy(update={"id": f"cat-{i}", "name": n}) for i, n in enumerate((a, b))]
+    assert [r.status for r in check_duplicates(unmerged, bctx)] == ["fail"]
+
+
 def test_curate_needs_the_match_output(staged_out, tmp_path):
     out = tmp_path / "out"
     shutil.copytree(staged_out, out)

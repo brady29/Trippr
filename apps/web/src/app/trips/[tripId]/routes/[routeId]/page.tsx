@@ -73,6 +73,7 @@ import { useTripFlightPrices } from "@/lib/flights";
 import { likedIdeas } from "@/lib/liked";
 import { useCitySearch, useClimate, usePlanToggle, useRoute, useRouteEdit, useRouteLibrary, type SavedEdit } from "@/lib/queries";
 import { changeBar, dragOrder, moveLabel as describeMove, nightsInverse, pushUndo, stepOrder } from "@/lib/route-edits";
+import { refreshAfter } from "@/lib/query-keys";
 
 // The drawers open on demand, so their code loads then rather than with the page.
 const ActivityDrawer = dynamic(() => import("@/components/activity-drawer").then((m) => m.ActivityDrawer), { ssr: false });
@@ -182,8 +183,7 @@ function Editor({ view }: { view: RouteView }) {
       void api(`/trips/${view.trip.id}`, { method: "PATCH", body: { styleStay: next.stay, styleFood: next.food, styleActivities: next.activities, styleFlight: next.flight } })
         .then(() => {
           styleSave.current = null;
-          void qc.invalidateQueries({ queryKey: ["route", routeId] });
-          void qc.invalidateQueries({ queryKey: ["trip", view.trip.id] });
+          refreshAfter(qc, { kind: "trip", tripId: view.trip.id });
         })
         .catch((e: Error) => {
           styleSave.current = null;
@@ -814,8 +814,7 @@ function Editor({ view }: { view: RouteView }) {
                 onTarget={(budgetPerPerson) =>
                   void api(`/trips/${view.trip.id}`, { method: "PATCH", body: { budgetPerPerson } })
                     .then(() => {
-                      void qc.invalidateQueries({ queryKey: ["route", routeId] });
-                      void qc.invalidateQueries({ queryKey: ["trip", view.trip.id] });
+                      refreshAfter(qc, { kind: "trip", tripId: view.trip.id });
                       toast(budgetPerPerson == null ? "Budget cleared" : `Budget set to $${budgetPerPerson} per person`, "ok");
                     })
                     .catch((e: Error) => toast(e.message, "error"))
