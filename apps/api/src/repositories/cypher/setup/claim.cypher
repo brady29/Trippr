@@ -3,6 +3,10 @@
 // taken over. Sets the new run's id, deadline and fresh steps, and the new answers when given. Returns nothing
 // when another run holds it.
 MATCH (t:Trip {id: $tripId})
+// Neo4j reads without locks: writing first locks t, so two writers at once see each other in the check below.
+SET t._lock = true
+REMOVE t._lock
+WITH *
 WHERE coalesce(t.setupState, 'none') <> 'running' OR coalesce(t.setupDeadline, '') <= $now
 SET t.setupState = 'running',
     t.setupError = null,
