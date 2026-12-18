@@ -8,7 +8,7 @@ import { useEffect, useRef } from "react";
 import { api } from "@/lib/api";
 import { signupTripDraft, tripBody } from "@/lib/new-trip";
 import { refreshAfter } from "@/lib/query-keys";
-import { clearDraft, draftTripName, saveDraft, type SignupDraft } from "@/lib/signup-draft";
+import { claimDraft, draftTripName, saveDraft, type SignupDraft } from "@/lib/signup-draft";
 import { START_TRIP_EVENT } from "./new-trip";
 import { Button, Spinner } from "./ui";
 
@@ -81,32 +81,39 @@ export function FirstTripWelcome({ name, returning = false }: { name?: string | 
 /**
  * Straight after sign-up, when the welcome page's answers are enough to plan from (lib/signup-draft canAutoPlan):
  * makes the first trip from them and opens its setup page, where the planner agent starts on its own. The answers
- * are forgotten on this device before the trip is sent, so a reload can't make it twice; if making it fails, the
- * answers go back to the caller, which opens the new-trip form with them filled in.
+ * are claimed off this device before the trip is sent (claimDraft), so a reload or a second open tab can't make it
+ * twice: a tab that finds them already taken calls `onTaken`. If making it fails, the answers are put back and go to
+ * `onFailed`, which opens the new-trip form with them filled in. The card stays up until the setup page opens.
  */
-export function FirstTripAutoPlan({ draft, onFailed }: { draft: SignupDraft; onFailed: (draft: SignupDraft) => void }) {
+export function FirstTripAutoPlan({
+  draft,
+  onFailed,
+  onTaken,
+}: {
+  draft: SignupDraft;
+  onFailed: (draft: SignupDraft) => void;
+  onTaken: () => void;
+}) {
   const router = useRouter();
   const qc = useQueryClient();
   const started = useRef(false);
   const create = useMutation({
-    mutationFn: () => api<{ id: string; routeId: string }>("/trips", { method: "POST", body: tripBody(signupTripDraft(draft)) }),
+    mutationFn: (claimed: SignupDraft) => api<{ id: string; routeId: string }>("/trips", { method: "POST", body: tripBody(signupTripDraft(claimed)) }),
     onSuccess: ({ id }) => {
-      // Off to the setup page first: with the list refreshed, this page would stop showing this card.
       router.replace(`/trips/${id}/setup`);
       refreshAfter(qc, { kind: "tripList" });
     },
-    onError: () => {
-      saveDraft(draft);
-      onFailed(draft);
+    onError: (_error, claimed) => {
+      saveDraft(claimed);
+      onFailed(claimed);
     },
   });
   const { mutate } = create;
   useEffect(() => {
     if (started.current) return;
     started.current = true;
-    clearDraft();
-    mutate();
-  }, [mutate]);
+    void claimDraft().then((claimed) => (claimed ? mutate(claimed) : onTaken()));
+  }, [mutate, onTaken]);
   const where = draftTripName(draft).replace(/ trip$/, "");
   return (
     <section className="rounded-3xl bg-board px-5 py-6 text-amber-soft shadow-[var(--lift)] sm:px-7" role="status" aria-live="polite" data-testid="first-trip-autoplan">

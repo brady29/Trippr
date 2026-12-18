@@ -1,6 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 import { E2E_API_URL } from "../playwright.config";
 
+const japan = { kind: "country", country: { iso: "JP", name: "Japan", cities: 20 } };
+
 /*
  * Straight after sign-up: the welcome page's answers wait on the device (lib/signup-draft). With somewhere to go and
  * a start date ahead, My trips makes the first trip from them and opens its setup page, where the planner starts on
@@ -15,10 +17,14 @@ function isoInDays(days: number): string {
   return d.toISOString().slice(0, 10);
 }
 
+async function login(page: Page, name: string): Promise<string> {
+  const res = await page.request.post(`${E2E_API_URL}/auth/dev-login`, { data: { name } });
+  expect(res.ok()).toBeTruthy();
+  return (await res.json()).token as string;
+}
+
 async function newAccount(page: Page, name: string, draft: Record<string, unknown>) {
-  const login = await page.request.post(`${E2E_API_URL}/auth/dev-login`, { data: { name } });
-  expect(login.ok()).toBeTruthy();
-  const token = (await login.json()).token as string;
+  const token = await login(page, name);
   // Once per tab: later page loads must see what the app did with the draft, not a fresh copy of it.
   await page.addInitScript(
     ([t, key, value]) => {
@@ -34,7 +40,7 @@ async function newAccount(page: Page, name: string, draft: Record<string, unknow
 test("a new account with enough answers goes straight to Gadaboo planning its first trip", async ({ page }) => {
   await newAccount(page, `First Trip ${Date.now()}`, {
     home: null,
-    places: [{ kind: "country", country: { iso: "JP", name: "Japan", cities: 20 } }],
+    places: [japan],
     startDate: isoInDays(120),
     latestReturn: isoInDays(134),
     travellers: 3,
@@ -55,4 +61,34 @@ test("a new account without somewhere to go gets the trip form with its answers 
   await expect(page.getByTestId("draft-banner")).toBeVisible();
   await expect(page.getByTestId("first-trip-autoplan")).toHaveCount(0);
   await expect(page).toHaveURL(/\/$/);
+});
+
+test("two tabs open on My trips after sign-up make one first trip between them", async ({ browser }) => {
+  const context = await browser.newContext();
+  const first = await context.newPage();
+  const token = await login(first, `Two Tabs ${Date.now()}`);
+  const draft = JSON.stringify({ home: null, places: [japan], startDate: isoInDays(120), latestReturn: "", travellers: 2, savedAt: Date.now() });
+  // Both tabs load with the answers already on the device, as after coming back from making the account.
+  await context.addInitScript(([t]) => window.localStorage.setItem("trippr.token", t), [token] as const);
+  await first.goto("/guide");
+  await first.evaluate(([key, value]) => window.localStorage.setItem(key, value), [DRAFT_KEY, draft] as const);
+  const second = await context.newPage();
+  // Hold both tabs' trip list until both have asked for it: by then each has read the answers off the device, so
+  // without a claim both would go on to make a trip.
+  let waiting = 0;
+  let release: () => void = () => undefined;
+  const bothAsked = new Promise<void>((r) => (release = r));
+  await context.route(`${E2E_API_URL}/trips`, async (route) => {
+    if (route.request().method() !== "GET") return route.continue();
+    if (++waiting === 2) release();
+    await bothAsked;
+    await route.continue();
+  });
+  await Promise.all([first.goto("/"), second.goto("/")]);
+  // One tab goes on to set the trip up; give both time to finish what they started.
+  await expect.poll(() => [first.url(), second.url()].filter((u) => /\/setup$/.test(u)).length, { timeout: 20_000 }).toBe(1);
+  await first.waitForTimeout(1_000);
+  const trips = await first.request.get(`${E2E_API_URL}/trips`, { headers: { authorization: `Bearer ${token}` } });
+  expect((await trips.json()) as unknown[]).toHaveLength(1);
+  await context.close();
 });
