@@ -342,7 +342,10 @@ export function NewTripWizard({ startOpen, seed = null }: { startOpen: boolean; 
   const day = previewIso ? dailyEstimateCad(previewIso, style) : null;
   const dayTotal = day ? day.stay + day.food + day.activities + day.local : null;
   const guessNights = nights ?? Math.max(7, PACE_NIGHTS[pace] * Math.max(1, cityPlaces.length + countryPlaces.length * 2));
-  const groundPerPerson = dayTotal ? dayTotal * guessNights : null;
+  // A day trip is one day out: food, getting around and things to do, with no stay.
+  const groundPerPerson = day && dayTotal ? (sameDay ? day.food + day.activities + day.local : dayTotal * guessNights) : null;
+  // The places named so far, must-do cities included, for guessing the kind of trip.
+  const namedPlaces = new Set([...cityPlaces.map((c) => c.code), ...ready.map((m) => m.city!.code)]).size + countryPlaces.length * 2;
 
   const create = useMutation({
     mutationFn: async () => {
@@ -360,7 +363,7 @@ export function NewTripWizard({ startOpen, seed = null }: { startOpen: boolean; 
         body: {
           name: name.trim(),
           startDate,
-          shape: guessTripShape({ startDate, latestReturn, places: cityPlaces.length + countryPlaces.length * 2 }),
+          shape: guessTripShape({ startDate, latestReturn, places: namedPlaces }),
           travellers,
           ...(home ? { homeCity: home.name, homeCityCode: home.code } : {}),
           ...(latestReturn ? { latestReturn } : {}),
@@ -747,7 +750,8 @@ export function NewTripWizard({ startOpen, seed = null }: { startOpen: boolean; 
             </dl>
             {groundPerPerson ? (
               <p className="text-xs text-ink-soft">
-                Rough guide: about {cad(Math.round(groundPerPerson / 50) * 50)} per person for {guessNights} nights on the ground, before flights.
+                Rough guide: about {cad(Math.round(groundPerPerson / (sameDay ? 10 : 50)) * (sameDay ? 10 : 50))} per person for{" "}
+                {sameDay ? "the day out" : `${guessNights} nights on the ground`}, before getting there.
                 {perPersonBudget && perPersonBudget < groundPerPerson ? " That's over your budget, so I'll look for cheaper options." : ""}
               </p>
             ) : null}

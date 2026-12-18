@@ -71,4 +71,31 @@ describe("road travel outside Asia", () => {
     expect(landmassOf(HNL)).not.toBe(landmassOf(IAG));
     expect(possibleModes(PAR, LON, distanceKm(PAR, LON))).not.toContain("car");
   });
+
+  it("finds islands by where a town is, not only by its code", () => {
+    const ATH = place("ATH", "GR", 37.98, 23.73);
+    const chania = place("XCH", "GR", 35.51, 24.02);
+    const rhodes = place("XRH", "GR", 36.43, 28.22);
+    const mytilene = place("XMY", "GR", 39.11, 26.55);
+    const palermo = place("XPA", "IT", 38.12, 13.36);
+    const ROM = place("ROM", "IT", 41.9, 12.5);
+    const reggio = place("XRC", "IT", 38.11, 15.65);
+    for (const island of [chania, rhodes, mytilene]) expect(possibleModes(ATH, island, distanceKm(ATH, island))).not.toContain("car");
+    // Two East Aegean islands are not one island either.
+    expect(landmassOf(rhodes)).not.toBe(landmassOf(mytilene));
+    expect(landmassOf(palermo)).toBe("sicily");
+    expect(landmassOf(reggio)).toBe(landmassOf(ROM));
+  });
+
+  it("drives Belfast to Dublin but not Belfast to London, and never Helsinki to Tallinn or Stockholm", () => {
+    const belfast = place("BFS", "GB", 54.6, -5.93);
+    const DUB = place("DUB", "IE", 53.35, -6.26);
+    const HEL = place("HEL", "FI", 60.17, 24.94);
+    const TLL = place("TLL", "EE", 59.44, 24.75);
+    const STO = place("STO", "SE", 59.33, 18.07);
+    expect(landmassOf(belfast)).toBe(landmassOf(DUB));
+    expect(landmassOf(belfast)).not.toBe(landmassOf(LON));
+    expect(landmassOf(HEL)).not.toBe(landmassOf(TLL));
+    expect(landmassOf(HEL)).not.toBe(landmassOf(STO));
+  });
 });

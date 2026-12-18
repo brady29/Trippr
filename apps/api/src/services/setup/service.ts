@@ -1,5 +1,5 @@
 import type { SetupFlight, SetupStep, SetupStepKey, TripRef, TripSetupAnswers, TripSetupResult, TripSetupStatus } from "@gadaboo/contracts";
-import { STYLE_LABELS, budgetPerPerson as quizBudget, daysBetween, groupInterests, quoteLeg, tripShape, tripStyle, type ArriveMode, type PlaceFacts } from "@gadaboo/rules";
+import { STYLE_LABELS, budgetPerPerson as quizBudget, daysBetween, groupInterests, homeTheWayItCame, quoteLeg, tripShape, tripStyle, type ArriveMode, type PlaceFacts } from "@gadaboo/rules";
 import { ModelError } from "../../ai";
 import { AppError, badRequest, notFound } from "../../errors";
 import { newId, nowIso } from "../../ids";
@@ -144,6 +144,7 @@ export function createTripSetup(deps: TripSetupDeps) {
       const brief: Brief = {
         startDate: trip.startDate,
         latestReturn: trip.latestReturn ?? null,
+        shape: tripShape(trip),
         travellers,
         pace: answers.pace,
         home,
@@ -251,7 +252,8 @@ export function createTripSetup(deps: TripSetupDeps) {
         }
       });
       const last = view.stops.at(-1);
-      if (home && last && (!local || view.stops[0]?.arriveMode === "flight")) flight("home", factsOf(last.city), homeFacts(home));
+      const sameWayHome = homeTheWayItCame(tripShape(trip), view.stops.length);
+      if (home && last && (!sameWayHome || view.stops[0]?.arriveMode === "flight")) flight("home", factsOf(last.city), homeFacts(home));
       step("budget", "working");
       const estimate = view.estimate;
 

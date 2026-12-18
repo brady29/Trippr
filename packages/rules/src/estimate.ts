@@ -2,7 +2,7 @@ import { CITY_STAY_FACTORS } from "./city-stay-levels";
 import { PRICE_LEVELS, PRICE_LEVELS_YEAR } from "./price-levels";
 import { quoteLeg, ticketTotal, type LegPlace, type LegTicket } from "./leg";
 import { effectiveStopCosts, type StopCostSources } from "./stays";
-import type { TripShape } from "./shape";
+import { homeTheWayItCame, type TripShape } from "./shape";
 import type { ArriveMode } from "./types";
 
 /**
@@ -291,13 +291,14 @@ export function estimateTrip(stops: readonly EstimateStop[], options: EstimateOp
   // The way home: what the tickets say; else, on a stay or a day trip, the way the group came; else a flight.
   const last = stops[stops.length - 1];
   const homeLegs = options.homeLegs ?? [];
-  const fallbackHome: ArriveMode = local ? (stops[0]?.arriveMode ?? "flight") : "flight";
+  const sameWay = homeTheWayItCame(shape, stops.length);
+  const fallbackHome: ArriveMode = sameWay ? (stops[0]?.arriveMode ?? "flight") : "flight";
   const homeMode: ArriveMode = homeLegs.length
     ? homeLegs.some((l) => l.mode === "flight")
       ? "flight"
       : (ARRIVE_FOR_LEG[homeLegs[0]!.mode ?? ""] ?? fallbackHome)
     : fallbackHome;
-  const home = last ? journey(place(last), options.home ?? null, homeMode, { legs: homeLegs, enteredCad: options.homeCostCad }, ownCar) : null;
+  const home = last ? journey(place(last), options.home ?? null, homeMode, { legs: homeLegs, enteredCad: options.homeCostCad }, sameWay ? ownCar : leg) : null;
   if (last && !home) notIncluded.push("to_home");
   const homeTravel = home?.cad ?? 0;
   const homeTravelKnown = home?.known ?? false;

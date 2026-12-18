@@ -14,6 +14,7 @@ import {
   mustDoDay,
   type MustDo,
   type TripPace,
+  type TripShape,
 } from "@gadaboo/rules";
 import type { ModelErrorReason } from "../../ai";
 import type { StepEvent } from "./progress";
@@ -47,6 +48,8 @@ export type Places = ReadonlyMap<string, Place | null>;
 export interface Brief {
   startDate: string;
   latestReturn: string | null;
+  /** A tour, a stay or a day trip: a stay keeps one place and a day trip has no nights. */
+  shape: TripShape;
   travellers: number;
   pace: TripPace;
   home: Place | null;
@@ -261,6 +264,7 @@ function settle(
     })),
     pace: brief.pace,
     home: brief.home ? latLon(brief.home) : null,
+    shape: brief.shape,
   });
 
   let arrive = brief.startDate;

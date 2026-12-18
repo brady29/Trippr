@@ -2,7 +2,7 @@
 
 import { DndContext, PointerSensor, TouchSensor, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
 import { hasRole, type ActivityRef } from "@gadaboo/contracts";
-import { buildItinerary, dayDate, dayPlaceName, tripShape, type DayKind, type Itinerary as TripItinerary, type ItineraryDay, type ItineraryItem, type ItineraryLeg, type ItineraryStop } from "@gadaboo/rules";
+import { buildItinerary, dayDate, dayPlaceName, homeTheWayItCame, tripShape, type DayKind, type Itinerary as TripItinerary, type ItineraryDay, type ItineraryItem, type ItineraryLeg, type ItineraryStop } from "@gadaboo/rules";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { createContext, Suspense, useContext, useMemo, useState } from "react";
@@ -322,18 +322,19 @@ function Itinerary({ tripId }: { tripId: string }) {
   // A travel day whose journey has no ticket at all: the day you arrive somewhere, or the day home. (A day whose
   // ticket left the evening before has one; it just sits on the day before.)
   const missingTicket = (d: ItineraryDay): { text: string; href: string } | null => {
-    if (!route.data || d.kind !== "travel" || d.legs.length) return null;
+    if (!route.data || d.kind !== "travel") return null;
     const href = routeHref(tripId, routeId);
-    // On a stay or a day trip driven from home, there is no ticket there or back to chase.
-    const first = route.data.stops[0];
-    const driven = tripShape(route.data.trip) !== "tour" && first?.arriveMode === "road";
-    if (d.stopId) {
-      const stop = d.stopDay === 1 ? route.data.stops.find((s) => s.id === d.stopId) : undefined;
-      if (driven && stop?.id === first?.id) return null;
-      return stop && !stop.legs.length ? { text: `No ticket to ${stop.city.name} yet.`, href: `${href}#stop-${stop.id}` } : null;
-    }
-    if (driven) return null;
-    return d.date === route.data.checks.returnDate && !(route.data.homeLegs ?? []).length ? { text: "No ticket home yet.", href: `${href}#home-card` } : null;
+    const stops = route.data.stops;
+    const shape = tripShape(route.data.trip);
+    // A stay or a day trip driven from home has no ticket there to chase, nor one back when it goes home the same way.
+    const first = stops[0];
+    const drivenThere = shape !== "tour" && first?.arriveMode === "road";
+    const drivenBack = drivenThere && homeTheWayItCame(shape, stops.length);
+    const stop = d.stopId && d.stopDay === 1 ? stops.find((s) => s.id === d.stopId) : undefined;
+    if (stop && !d.legs.length && !stop.legs.length && !(drivenThere && stop.id === first?.id)) return { text: `No ticket to ${stop.city.name} yet.`, href: `${href}#stop-${stop.id}` };
+    // The day home may also be a day stop's own day, so it is checked whether or not a stop owns the day.
+    if (!drivenBack && d.date === route.data.checks.returnDate && !(route.data.homeLegs ?? []).length) return { text: "No ticket home yet.", href: `${href}#home-card` };
+    return null;
   };
   return (
     <Planned.Provider value={planned}>

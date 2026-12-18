@@ -1,7 +1,7 @@
 "use client";
 
 import type { RouteView } from "@gadaboo/contracts";
-import { dayDate, homeFlightLinks, shortDate, tripShape, type AnchorState } from "@gadaboo/rules";
+import { dayDate, homeFlightLinks, homeTheWayItCame, shortDate, tripShape, type AnchorState } from "@gadaboo/rules";
 import type { ReactNode } from "react";
 import { useCitySearch } from "@/lib/queries";
 import { BookingLinks } from "./booking-links";
@@ -43,7 +43,7 @@ export function HomeCard({
   const { estimate } = view;
   const homeEstimate = !estimate.homeTravelKnown && !estimate.notIncluded.includes("to_home") && estimate.homeTravel > 0 ? estimate.homeTravel : null;
   // On a stay or a day trip the group goes home the way it came; on a tour, by plane unless tickets say otherwise.
-  const backMode = tripShape(view.trip) === "tour" ? "flight" : (view.stops[0]?.arriveMode ?? "flight");
+  const backMode = homeTheWayItCame(tripShape(view.trip), view.stops.length) ? (view.stops[0]?.arriveMode ?? "flight") : "flight";
   const byAir = view.homeLegs.length ? view.homeLegs.some((l) => l.mode === "flight") : backMode === "flight";
   if (!last) return null;
   return (

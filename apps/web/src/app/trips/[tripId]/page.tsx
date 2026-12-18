@@ -3,7 +3,7 @@
 import { TasteNudge } from "@/components/taste-quiz";
 import type { Invite, Member, Role, RouteSummary, RouteView, TripDetail } from "@gadaboo/contracts";
 import { hasRole } from "@gadaboo/contracts";
-import { TRIP_SHAPES, TRIP_SHAPE_LABEL, movesBetweenPlaces, setOffDate, shortDate, tripShape, type TripShape } from "@gadaboo/rules";
+import { TRIP_SHAPES, TRIP_SHAPE_LABEL, homeTheWayItCame, movesBetweenPlaces, setOffDate, shortDate, tripShape, type TripShape } from "@gadaboo/rules";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
@@ -250,9 +250,9 @@ function CurrentRoute({ trip, route }: { trip: TripDetail; route: RouteSummary }
     () =>
       ticketHome ??
       (namedHome
-        ? { code: namedHome.code, name: namedHome.name, lat: namedHome.lat, lon: namedHome.lon, mode: tour ? "flight" : (view.data?.stops[0]?.arriveMode ?? "flight") }
+        ? { code: namedHome.code, name: namedHome.name, lat: namedHome.lat, lon: namedHome.lon, mode: view.data && homeTheWayItCame(shape, view.data.stops.length) ? (view.data.stops[0]?.arriveMode ?? "flight") : "flight" }
         : null),
-    [ticketHome, namedHome, tour, view.data],
+    [ticketHome, namedHome, shape, view.data],
   );
   return (
     <section className="ticket" aria-label="Current route">

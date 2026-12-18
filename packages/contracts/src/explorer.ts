@@ -363,8 +363,9 @@ export interface TravelMatrixResult {
 }
 
 export interface TravelOptionsResult {
-  from: { code: string; name: string };
-  to: { code: string; name: string };
+  /** countryIso is "" when the place's country isn't known. */
+  from: { code: string; name: string; countryIso: string };
+  to: { code: string; name: string; countryIso: string };
   distanceKm: number;
   priority: "balanced" | "fastest" | "cheapest";
   travellers: number;

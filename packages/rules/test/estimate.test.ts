@@ -370,6 +370,13 @@ describe("the estimate for a stay or a day trip", () => {
     expect(tour.stops[0]!.travel).toBeGreaterThan(day.stops[0]!.travel);
   });
 
+  it("flies home from a stay that grew more stops, as a tour does", () => {
+    const far: EstimateStop = { id: "van", nights: 3, countryIso: "CA", cityCode: "YVR", lat: 49.28, lon: -123.12, arriveMode: "flight" };
+    const stay = estimateTrip([{ ...niagara, nights: 3 }, far], { home: TORONTO, shape: "stay", travellers: 4 });
+    const tour = estimateTrip([{ ...niagara, nights: 3 }, far], { home: TORONTO, travellers: 4 });
+    expect(stay.homeTravel).toBe(tour.homeTravel);
+  });
+
   it("goes home by tickets when there are some", () => {
     const e = estimateTrip([{ ...niagara, nights: 3 }], { home: TORONTO, shape: "stay", homeLegs: [{ mode: "train", priceCad: 40, status: "booked" }] });
     expect(e.homeTravel).toBe(40);

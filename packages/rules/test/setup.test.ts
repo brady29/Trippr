@@ -183,4 +183,23 @@ describe("fitRoute for a day trip", () => {
     expect(fit.stops[0]!.mustDos).toEqual([today]);
     expect(fit.missed).toEqual([later]);
   });
+
+  it("goes by the shape, not the dates: a tour home the day it starts is not a day trip", () => {
+    const cities = [place("AAA", 43, -79), place("BBB", 44, -80)];
+    const tour = fitRoute({ startDate: day, latestReturn: day, cities, shape: "tour" });
+    expect(tour.stops.every((s) => s.nights > 0)).toBe(true);
+    const out = fitRoute({ startDate: day, latestReturn: "2027-06-15", cities, shape: "day" });
+    expect(out.stops.every((s) => s.nights === 0)).toBe(true);
+    expect(out.returnDate).toBe(day);
+  });
+});
+
+describe("fitRoute for a stay", () => {
+  const place = (cityCode: string, lat: number, lon: number) => ({ cityCode, lat, lon });
+
+  it("keeps one place and lists the planner's others as dropped", () => {
+    const fit = fitRoute({ startDate: "2027-06-01", latestReturn: "2027-06-08", shape: "stay", cities: [place("CUN", 21.16, -86.85), place("TQO", 20.21, -87.46)] });
+    expect(fit.stops).toEqual([{ cityCode: "CUN", nights: 7, mustDos: [] }]);
+    expect(fit.dropped).toEqual(["TQO"]);
+  });
 });

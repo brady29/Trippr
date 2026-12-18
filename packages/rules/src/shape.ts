@@ -32,3 +32,9 @@ export function guessTripShape(input: { startDate?: string | null; latestReturn?
 
 /** Whether the trip moves between places, so route tools (comparing routes, paths, reordering stops) matter. */
 export const movesBetweenPlaces = (shape: TripShape): boolean => shape === "tour";
+
+/**
+ * Whether the group goes home the way it came (often its own car), with no ticket home to find: a day trip, or a
+ * stay that kept to one place. A stay that grew more stops, or a tour, goes home from somewhere else.
+ */
+export const homeTheWayItCame = (shape: TripShape, stops: number): boolean => shape === "day" || (shape === "stay" && stops <= 1);

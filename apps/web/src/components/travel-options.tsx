@@ -143,7 +143,8 @@ export function TravelOptions({
                 <BookingLinks
                   className="w-full"
                   label="Find tickets on"
-                  links={travelLinks(o.mode, origin, linkCity(stop), date, travellers)}
+                  // The group's own car needs no booking; the home city's country comes from the API when the page lacks it.
+                  links={o.mode === "car" && ownCar ? [] : travelLinks(o.mode, { ...origin, countryIso: origin.countryIso || (query.data?.from.countryIso ?? "") }, linkCity(stop), date, travellers)}
                 />
               </li>
             ))}

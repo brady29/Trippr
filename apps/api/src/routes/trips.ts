@@ -18,7 +18,7 @@ import { z } from "zod";
 import type { AppContext } from "../app";
 import { namesFor } from "../demo";
 import { badRequest, inviteExpired, notFound } from "../errors";
-import { budgetPerPerson, draftRoute } from "@gadaboo/rules";
+import { budgetPerPerson, draftRoute, tripShape } from "@gadaboo/rules";
 import { arriveModes } from "../services/leg-evidence";
 import { newToken } from "../ids";
 import { buildRouteView, summarize } from "../services/route-view";
@@ -58,10 +58,11 @@ export function tripRoutes(app: FastifyInstance, ctx: AppContext) {
     if (body.homeCityCode && !homeCity) throw badRequest(`Unknown city ${body.homeCityCode}`);
     const setup = body.setup ?? null;
     const travellers = body.travellers ?? 1;
+    // A day trip is home the same day unless the group said otherwise.
+    const latestReturn = body.latestReturn ?? (body.shape === "day" ? body.startDate : undefined);
     const { id, routeId } = await repos.trips.create(user.id, {
       ...body,
-      // A day trip is home the same day unless the group said otherwise.
-      latestReturn: body.latestReturn ?? (body.shape === "day" ? body.startDate : undefined),
+      latestReturn,
       homeCity: body.homeCity ?? homeCity?.name,
       home: homeCity ? { code: homeCity.code, lat: homeCity.lat, lon: homeCity.lon } : null,
       budgetPerPerson: setup ? budgetPerPerson(setup.budget, travellers) : null,
@@ -72,7 +73,7 @@ export function tripRoutes(app: FastifyInstance, ctx: AppContext) {
       reply.status(201);
       return { id, routeId, missed: [], setup: "ready" as const };
     }
-    const draft = draftRoute(body.startDate, mustDos, body.latestReturn ?? null);
+    const draft = draftRoute(body.startDate, mustDos, latestReturn ?? null, body.shape ?? null);
     if (draft.stops.length) {
       try {
         const modes = await arriveModes(
@@ -160,6 +161,20 @@ export function tripRoutes(app: FastifyInstance, ctx: AppContext) {
       home = { code: city.code, lat: city.lat, lon: city.lon };
       if (!patch.homeCity) patch.homeCity = city.name;
     }
+    // The dates and the shape must still agree once merged with what is stored, as they must when a trip is made.
+    const stored = await repos.trips.get(id);
+    if (!stored) throw notFound("Trip");
+    const startDate = patch.startDate ?? stored.startDate;
+    const shape = patch.shape ?? tripShape(stored);
+    const wasSameDay = stored.latestReturn != null && stored.latestReturn === stored.startDate;
+    if (patch.latestReturn === undefined && wasSameDay) {
+      // A day trip moved to another day is still home that day; a trip that stops being a day trip has no home-by date.
+      if (shape === "day" && startDate !== stored.startDate) patch.latestReturn = startDate;
+      else if (shape !== "day") patch.latestReturn = null;
+    }
+    const latestReturn = patch.latestReturn !== undefined ? patch.latestReturn : (stored.latestReturn ?? null);
+    if (latestReturn && latestReturn < startDate) throw badRequest("The home-by date can't be before the start.");
+    if (latestReturn && latestReturn === startDate && shape !== "day") throw badRequest("Only a day trip comes home the day it starts.");
     await repos.trips.patch(id, { ...patch, home });
     ctx.notify(id, { kind: "trip" }, user.id);
     return repos.trips.get(id);
