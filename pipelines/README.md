@@ -79,7 +79,7 @@ took about 37 minutes on a home connection for 6.8 million rows (560 MB of raw P
 | `config/city_radius.csv` | Per-city radius overrides (small towns and islands at 10 km, Macau at 10 km) |
 | `config/curation.yaml`, `config/category_weight.csv` | Curation settings: graph budget, per-city floor and cap, score weights, category weights and shares, colour-tag mix |
 | `config/countries.csv` | Country bounding boxes (for the coordinate check) and local languages (for `name_local`) |
-| `src/gadaboo_data/` | `extract/` (one module per source), `stage.py`, `match.py`, `similarity.py`, `eval_er.py`, `checks.py`, `quality.py` (what each shared rule means, and the check runner), `report.py`, `storage.py`, `cli.py` |
+| `src/gadaboo_data/` | `extract/` (one module per source), `stage.py`, `match.py`, `similarity.py`, `eval_er.py`, `checks.py`, `quality.py` (what each shared rule means, and the check runner), `wire.py` and `contract.py` (the bundle format's value types and writer, and its export as JSON Schema for the API's tests), `files.py`, `report.py`, `storage.py`, `cli.py` |
 | `eval/` | The hand-labelled pairs for entity resolution and how they were labelled (`eval/README.md`) |
 | `tests/` | pytest; `tests/fixtures/` holds the two-city fixtures and the golden output |
 
@@ -431,7 +431,9 @@ snapshot dates, "Inside Airbnb covers N of 108 cities", the score weights and th
 bundle checks (`stay.units.*`, `stay.hotels.*`: unique ids, Areas known to `seed/areas.json`, valid H3 cells,
 the privacy minimum, licences and registered sources) and a failed stay check fail the bundle like any other.
 A bundle without these files, and no `stay` key in its manifest, loads exactly as before. The schemas are in
-`bundle_stay.py` (pydantic) and `packages/contracts/src/stay.ts` (zod).
+`bundle_stay.py` (pydantic) and `packages/contracts/src/stay.ts` (zod), held together by the contract test
+(`tests/test_contract.py` here, `packages/contracts/test/pipeline-contract.test.ts` there; see
+[docs/data-platform.md](../docs/data-platform.md#bundle)).
 
 ## Scheduled runs
 
@@ -561,6 +563,6 @@ It writes `covers/<date>/covers.json` and reuses the newest earlier one, so a re
 cities (`--refresh` asks again). `--cities` picks cities as `extract` does. `bundle` then gives each place its
 `cover` (`file`, `width`, `height`, `author`, `licence`, `licence_url`) and writes `city_covers.json`
 (`city_code`, `qid`, `property` P18 or P948, `cover`), with a `covers` section in the manifest. A place without a
-cover has no `cover` key, so a bundle built without the step is byte for byte what it was. The web builds the
+cover has no `cover` key, and a bundle built without the step has no `covers` section. The web builds the
 320, 640 and 1280 px thumbnails from the file name (`covers.commons_thumb_url`). The tests use recorded answers
 (`tests/fixtures/covers/`) and never call Wikidata or Commons.

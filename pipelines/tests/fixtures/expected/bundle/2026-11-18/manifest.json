@@ -290,6 +290,12 @@
         "data": {}
       },
       {
+        "name": "contract.rows",
+        "status": "pass",
+        "detail": "every row satisfies the bundle format",
+        "data": {}
+      },
+      {
         "name": "stay.units.unique_ids",
         "status": "pass",
         "detail": "39 stay units, ids unique per kind",

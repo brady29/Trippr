@@ -95,25 +95,39 @@ describe("the enrichment part of the bundle", () => {
 });
 
 describe("covers in the bundle", () => {
-  const manifest = bundleManifestSchema.parse(JSON.parse(read("manifest.json").toString("utf8")));
-  const first = bundlePlaceSchema.parse(JSON.parse(gunzipSync(read("places.jsonl.gz")).toString("utf8").split("\n")[0]!));
-  const cover = { file: "Tokyo Tower 2023.jpg", width: 4000, height: 3000, author: "Kakidai", licence: "CC BY-SA 4.0", licence_url: "https://creativecommons.org/licenses/by-sa/4.0" };
+  /** A second bundle the pipeline's tests write (pipelines/tests/test_covers.py), with the covers step run: two places and both cities have a photo. */
+  const COVERS_BUNDLE = resolve(import.meta.dirname, "../../../pipelines/tests/fixtures/expected/bundle-covers/2026-11-18");
+  const readCovers = (name: string) => readFileSync(resolve(COVERS_BUNDLE, name));
+  const manifest = bundleManifestSchema.parse(JSON.parse(readCovers("manifest.json").toString("utf8")));
+  const places = gunzipSync(readCovers("places.jsonl.gz")).toString("utf8").split("\n").filter(Boolean).map((l) => bundlePlaceSchema.parse(JSON.parse(l)));
+  const cities = (JSON.parse(readCovers(BUNDLE_FILES.cityCovers).toString("utf8")) as unknown[]).map((c) => bundleCityCoverSchema.parse(c));
+  const withCover = places.filter((p) => p.cover);
+  const cover = withCover[0]!.cover!;
 
-  it("lets a place carry a cover, and a place without one still parses", () => {
-    expect(first.cover).toBeUndefined();
-    expect(bundlePlaceSchema.parse({ ...first, cover }).cover).toEqual(cover);
+  it("parses the places, the city covers and the manifest section the pipeline wrote", () => {
+    expect(manifest.checks.passed).toBe(true);
+    expect(manifest.covers).toEqual({ places: withCover.length, cities: cities.length, source_date: "2026-11-18" });
+    expect(withCover.length).toBeGreaterThan(0);
+    expect(withCover.length).toBeLessThan(places.length);
+    expect(manifest.files.find((f) => f.name === BUNDLE_FILES.cityCovers)?.rows).toBe(cities.length);
+    // Both ways a city gets its photo: the item's image, and the Wikivoyage banner when the image has no licence.
+    expect(cities.map((c) => [c.city_code, c.property])).toEqual([["OSA", "P948"], ["TYO", "P18"]]);
+    for (const c of [...withCover.map((p) => p.cover!), ...cities.map((c) => c.cover)]) expect(c.licence).toBeTruthy();
+  });
+
+  it("writes no cover key for a place without one, and no covers section without the step", () => {
+    const lines = gunzipSync(readCovers("places.jsonl.gz")).toString("utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l) as Record<string, unknown>);
+    expect(lines.filter((l) => "cover" in l)).toHaveLength(withCover.length);
+    const plain = JSON.parse(read("manifest.json").toString("utf8")) as Record<string, unknown>;
+    expect("covers" in plain).toBe(false);
+    expect(bundlePlaceSchema.safeParse({ ...places[0], cover: null }).success).toBe(false);
   });
 
   it("never takes a cover without a licence, or with fields it doesn't know", () => {
+    expect(bundleCoverSchema.safeParse(cover).success).toBe(true);
     expect(bundleCoverSchema.safeParse({ ...cover, licence: "" }).success).toBe(false);
     expect(bundleCoverSchema.safeParse({ ...cover, url: "https://example.com/x.jpg" }).success).toBe(false);
-  });
-
-  it("reads city covers and the manifest's covers section", () => {
-    expect(BUNDLE_FILES.cityCovers).toBe("city_covers.json");
-    expect(bundleCityCoverSchema.parse({ city_code: "TYO", qid: "Q1490", property: "P18", cover }).property).toBe("P18");
-    expect(bundleCityCoverSchema.safeParse({ city_code: "TYO", qid: "Q1490", property: "P31", cover }).success).toBe(false);
-    expect(bundleManifestSchema.safeParse({ ...manifest, covers: { places: 3, cities: 1, source_date: "2026-11-18" } }).success).toBe(true);
+    expect(bundleCityCoverSchema.safeParse({ ...cities[0], property: "P31" }).success).toBe(false);
   });
 });
 

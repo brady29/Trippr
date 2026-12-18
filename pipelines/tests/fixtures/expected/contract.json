@@ -1,0 +1,1943 @@
+{
+  "about": "Written by gadaboo_data.contract from the pipeline's pydantic models. Do not edit: run UPDATE_GOLDEN=1 uv run pytest tests/test_contract.py in pipelines/.",
+  "format": 1,
+  "files": {
+    "PLACES_FILE": "places.jsonl.gz",
+    "PARQUET_FILE": "places.parquet",
+    "SOURCES_FILE": "sources.json",
+    "MANIFEST_FILE": "manifest.json",
+    "CITY_COVERS_FILE": "city_covers.json",
+    "ENRICHMENT_FILE": "enrichment.jsonl.gz",
+    "ENRICHMENT_PARQUET_FILE": "enrichment.parquet",
+    "STAY_UNIT_FILE": "stay_unit.jsonl.gz",
+    "HOTELS_FILE": "hotels.jsonl.gz",
+    "STAY_UNIT_PARQUET": "stay_unit.parquet",
+    "HOTELS_PARQUET": "hotels.parquet",
+    "EMBEDDINGS_MANIFEST_FILE": "manifest.json"
+  },
+  "schemas": {
+    "BundleManifest": {
+      "$defs": {
+        "BundleCheck": {
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "pass",
+                "fail",
+                "warn",
+                "info"
+              ],
+              "type": "string"
+            },
+            "detail": {
+              "type": "string"
+            },
+            "data": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "name",
+            "status",
+            "detail",
+            "data"
+          ],
+          "type": "object"
+        },
+        "BundleChecks": {
+          "additionalProperties": false,
+          "properties": {
+            "passed": {
+              "type": "boolean"
+            },
+            "results": {
+              "items": {
+                "$ref": "#/$defs/BundleCheck"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "passed",
+            "results"
+          ],
+          "type": "object"
+        },
+        "BundleCounts": {
+          "additionalProperties": false,
+          "properties": {
+            "places": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "cities": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "by_city": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            "by_category": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            "by_tag": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            "by_source": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            "with_licence": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "with_sources": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "places",
+            "cities",
+            "by_city",
+            "by_category",
+            "by_tag",
+            "by_source",
+            "with_licence",
+            "with_sources"
+          ],
+          "type": "object"
+        },
+        "BundleCoversSummary": {
+          "additionalProperties": false,
+          "properties": {
+            "places": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "cities": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "source_date": {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "places",
+            "cities",
+            "source_date"
+          ],
+          "type": "object"
+        },
+        "BundleEnrichmentSummary": {
+          "additionalProperties": false,
+          "properties": {
+            "places": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "with_summary": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "models": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "prompt_versions": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "enriched_at": {
+              "anyOf": [
+                {
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "source_date": {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "places",
+            "with_summary",
+            "models",
+            "prompt_versions",
+            "enriched_at",
+            "source_date"
+          ],
+          "type": "object"
+        },
+        "BundleFile": {
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "bytes": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "rows": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "sha256",
+            "bytes",
+            "rows"
+          ],
+          "type": "object"
+        },
+        "BundleStay": {
+          "additionalProperties": false,
+          "properties": {
+            "run_date": {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            "units": {
+              "additionalProperties": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            "hotels": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "hotels_in_areas": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "hotels_per_area_cap": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "cities": {
+              "items": {
+                "$ref": "#/$defs/BundleStayCity"
+              },
+              "type": "array"
+            },
+            "coverage": {
+              "$ref": "#/$defs/BundleStayCoverage"
+            },
+            "weights": {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            "checks": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/BundleStayChecks"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "run_date",
+            "units",
+            "hotels",
+            "hotels_in_areas",
+            "hotels_per_area_cap",
+            "cities",
+            "coverage",
+            "weights",
+            "checks"
+          ],
+          "type": "object"
+        },
+        "BundleStayCheck": {
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "pass",
+                "fail",
+                "warn",
+                "info"
+              ],
+              "type": "string"
+            },
+            "detail": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "status",
+            "detail"
+          ],
+          "type": "object"
+        },
+        "BundleStayChecks": {
+          "additionalProperties": false,
+          "properties": {
+            "passed": {
+              "type": "boolean"
+            },
+            "results": {
+              "items": {
+                "$ref": "#/$defs/BundleStayCheck"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "passed",
+            "results"
+          ],
+          "type": "object"
+        },
+        "BundleStayCity": {
+          "additionalProperties": false,
+          "properties": {
+            "city_code": {
+              "pattern": "^[A-Z]{3}$",
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "snapshot_date": {
+              "anyOf": [
+                {
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "n_listings": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "n_priced": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "median_price_cad": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "median_price_pp_cad": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "city_code",
+            "name",
+            "snapshot_date",
+            "n_listings",
+            "n_priced",
+            "median_price_cad",
+            "median_price_pp_cad"
+          ],
+          "type": "object"
+        },
+        "BundleStayCoverage": {
+          "additionalProperties": false,
+          "properties": {
+            "trippr_cities": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "inside_airbnb_cities": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "cities_with_places": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "trippr_cities",
+            "inside_airbnb_cities",
+            "cities_with_places"
+          ],
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": 1,
+          "type": "integer"
+        },
+        "bundle_date": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "type": "string"
+        },
+        "run_date": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "type": "string"
+        },
+        "created_at": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+          "type": "string"
+        },
+        "pipeline_version": {
+          "type": "string"
+        },
+        "input": {
+          "const": "golden",
+          "type": "string"
+        },
+        "settings": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "files": {
+          "items": {
+            "$ref": "#/$defs/BundleFile"
+          },
+          "type": "array"
+        },
+        "counts": {
+          "$ref": "#/$defs/BundleCounts"
+        },
+        "checks": {
+          "$ref": "#/$defs/BundleChecks"
+        },
+        "evals": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "enrichment": {
+          "$ref": "#/$defs/BundleEnrichmentSummary"
+        },
+        "stay": {
+          "$ref": "#/$defs/BundleStay"
+        },
+        "covers": {
+          "$ref": "#/$defs/BundleCoversSummary"
+        }
+      },
+      "required": [
+        "format",
+        "bundle_date",
+        "run_date",
+        "created_at",
+        "pipeline_version",
+        "input",
+        "settings",
+        "files",
+        "counts",
+        "checks",
+        "evals"
+      ],
+      "type": "object"
+    },
+    "BundlePlace": {
+      "$defs": {
+        "BundleCover": {
+          "additionalProperties": false,
+          "properties": {
+            "file": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "width": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "height": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "author": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "licence": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "licence_url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "file",
+            "width",
+            "height",
+            "author",
+            "licence",
+            "licence_url"
+          ],
+          "type": "object"
+        },
+        "BundlePlaceSource": {
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "licence": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "fetched_at": {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+              "type": "string"
+            },
+            "raw_ref": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "source_id",
+            "licence",
+            "fetched_at",
+            "raw_ref"
+          ],
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^cat-[0-9a-z]{1,32}$",
+          "type": "string"
+        },
+        "golden_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "city_code": {
+          "pattern": "^[A-Z]{3}$",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 300,
+          "minLength": 1,
+          "type": "string"
+        },
+        "name_local": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name_en": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "category": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "tag": {
+          "enum": [
+            "sport",
+            "tech",
+            "nature",
+            "culture",
+            "food",
+            "other"
+          ],
+          "type": "string"
+        },
+        "lat": {
+          "maximum": 90,
+          "minimum": -90,
+          "type": "number"
+        },
+        "lon": {
+          "maximum": 180,
+          "minimum": -180,
+          "type": "number"
+        },
+        "address": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "website": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "phone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "opening_hours": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "wikidata_qid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "score": {
+          "type": "number"
+        },
+        "rank": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "n_sources": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "wikidata_sitelinks": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "wikivoyage_listed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/BundlePlaceSource"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "cover": {
+          "$ref": "#/$defs/BundleCover"
+        }
+      },
+      "required": [
+        "id",
+        "golden_id",
+        "city_code",
+        "name",
+        "name_local",
+        "name_en",
+        "category",
+        "tag",
+        "lat",
+        "lon",
+        "address",
+        "website",
+        "phone",
+        "opening_hours",
+        "wikidata_qid",
+        "description",
+        "score",
+        "rank",
+        "n_sources",
+        "confidence",
+        "wikidata_sitelinks",
+        "wikivoyage_listed",
+        "sources"
+      ],
+      "type": "object"
+    },
+    "BundleSourceInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "licence": {
+          "type": "string"
+        },
+        "licence_detail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "licence_urls": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "attribution": {
+          "type": "string"
+        },
+        "terms_checked_on": {
+          "type": "string"
+        },
+        "allowed_uses": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fetched_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "staged_rows": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "places": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "url",
+        "licence",
+        "licence_detail",
+        "licence_urls",
+        "attribution",
+        "terms_checked_on",
+        "allowed_uses",
+        "enabled",
+        "version",
+        "fetched_at",
+        "staged_rows",
+        "places"
+      ],
+      "type": "object"
+    },
+    "BundleEnrichment": {
+      "$defs": {
+        "BundleEnrichmentProvenance": {
+          "additionalProperties": false,
+          "properties": {
+            "summary_ai": {
+              "type": "boolean"
+            },
+            "model": {
+              "type": "string"
+            },
+            "prompt_version": {
+              "type": "string"
+            },
+            "enriched_at": {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+              "type": "string"
+            },
+            "batch_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "input_sources": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "summary_ai",
+            "model",
+            "prompt_version",
+            "enriched_at",
+            "batch_id",
+            "input_sources"
+          ],
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^cat-[0-9a-z]{1,32}$",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 4,
+          "type": "array"
+        },
+        "summary": {
+          "maxLength": 140,
+          "type": "string"
+        },
+        "duration_min": {
+          "anyOf": [
+            {
+              "maximum": 1440,
+              "minimum": 5,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "best_time": {
+          "anyOf": [
+            {
+              "enum": [
+                "morning",
+                "afternoon",
+                "evening",
+                "night",
+                "any"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "indoor": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "price_level": {
+          "anyOf": [
+            {
+              "enum": [
+                "free",
+                "$",
+                "$$",
+                "$$$"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "good_for": {
+          "items": {
+            "enum": [
+              "rain",
+              "families",
+              "nightlife",
+              "views"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "display_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_generic_name": {
+          "type": "boolean"
+        },
+        "ai": {
+          "type": "boolean"
+        },
+        "ai_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/BundleEnrichmentProvenance"
+        }
+      },
+      "required": [
+        "id",
+        "tags",
+        "summary",
+        "duration_min",
+        "best_time",
+        "indoor",
+        "price_level",
+        "good_for",
+        "display_name",
+        "is_generic_name",
+        "ai",
+        "ai_label",
+        "provenance"
+      ],
+      "type": "object"
+    },
+    "BundleCityCover": {
+      "$defs": {
+        "BundleCover": {
+          "additionalProperties": false,
+          "properties": {
+            "file": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            "width": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "height": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "author": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "licence": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "licence_url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "file",
+            "width",
+            "height",
+            "author",
+            "licence",
+            "licence_url"
+          ],
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "city_code": {
+          "pattern": "^[A-Z]{3}$",
+          "type": "string"
+        },
+        "qid": {
+          "pattern": "^Q[1-9]\\d*$",
+          "type": "string"
+        },
+        "property": {
+          "enum": [
+            "P18",
+            "P948"
+          ],
+          "type": "string"
+        },
+        "cover": {
+          "$ref": "#/$defs/BundleCover"
+        }
+      },
+      "required": [
+        "city_code",
+        "qid",
+        "property",
+        "cover"
+      ],
+      "type": "object"
+    },
+    "BundleStayUnit": {
+      "additionalProperties": false,
+      "properties": {
+        "unit_kind": {
+          "enum": [
+            "city",
+            "area",
+            "neighbourhood",
+            "h3"
+          ],
+          "type": "string"
+        },
+        "unit_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "city_code": {
+          "pattern": "^[A-Z]{3}$",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lat": {
+          "maximum": 90,
+          "minimum": -90,
+          "type": "number"
+        },
+        "lon": {
+          "maximum": 180,
+          "minimum": -180,
+          "type": "number"
+        },
+        "radius_km": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "area_km2": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "centre_km": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "station_km": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "snapshot_date": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "n_listings": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "n_priced": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "n_rated": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "n_reviewed10": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "median_price_cad": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "p25_price_cad": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "p75_price_cad": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "median_price_entire_cad": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "median_price_private_cad": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "median_price_pp_cad": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "entire_home_share": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "private_room_share": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "other_room_share": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "median_rating": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviews_ltm": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviews_per_listing": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unavailable_share": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "median_availability_365": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "est_occupancy_share": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "listing_density_km2": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "licensed_share": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "multi_host_share": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "top_hosts_share": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "n_hotels": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "n_places": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "n_nightlife": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cheaper_than_share": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "score_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "score_reviews": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "score_centrality": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "score_walkability": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "score_quiet": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stay_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "score_parts": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "weight_coverage": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "low_sample": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "explanation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "unit_kind",
+        "unit_id",
+        "city_code",
+        "name",
+        "lat",
+        "lon",
+        "radius_km",
+        "area_km2",
+        "centre_km",
+        "station_km",
+        "snapshot_date",
+        "n_listings",
+        "n_priced",
+        "n_rated",
+        "n_reviewed10",
+        "median_price_cad",
+        "p25_price_cad",
+        "p75_price_cad",
+        "median_price_entire_cad",
+        "median_price_private_cad",
+        "median_price_pp_cad",
+        "entire_home_share",
+        "private_room_share",
+        "other_room_share",
+        "median_rating",
+        "reviews_ltm",
+        "reviews_per_listing",
+        "unavailable_share",
+        "median_availability_365",
+        "est_occupancy_share",
+        "listing_density_km2",
+        "licensed_share",
+        "multi_host_share",
+        "top_hosts_share",
+        "n_hotels",
+        "n_places",
+        "n_nightlife",
+        "cheaper_than_share",
+        "score_value",
+        "score_reviews",
+        "score_centrality",
+        "score_walkability",
+        "score_quiet",
+        "stay_score",
+        "score_parts",
+        "weight_coverage",
+        "low_sample",
+        "explanation"
+      ],
+      "type": "object"
+    },
+    "BundleHotel": {
+      "$defs": {
+        "BundleHotelSource": {
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "licence": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "fetched_at": {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "source_id",
+            "licence",
+            "fetched_at"
+          ],
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "city_code": {
+          "pattern": "^[A-Z]{3}$",
+          "type": "string"
+        },
+        "area_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "area_dist_km": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name": {
+          "maxLength": 300,
+          "minLength": 1,
+          "type": "string"
+        },
+        "name_local": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name_en": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "lat": {
+          "maximum": 90,
+          "minimum": -90,
+          "type": "number"
+        },
+        "lon": {
+          "maximum": 180,
+          "minimum": -180,
+          "type": "number"
+        },
+        "address": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "website": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "phone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stars": {
+          "anyOf": [
+            {
+              "maximum": 5,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "wikidata_qid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "n_sources": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/BundleHotelSource"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "city_code",
+        "area_id",
+        "area_dist_km",
+        "name",
+        "name_local",
+        "name_en",
+        "kind",
+        "lat",
+        "lon",
+        "address",
+        "website",
+        "phone",
+        "stars",
+        "wikidata_qid",
+        "confidence",
+        "n_sources",
+        "sources"
+      ],
+      "type": "object"
+    },
+    "EmbeddingsManifest": {
+      "additionalProperties": true,
+      "properties": {
+        "stage": {
+          "const": "embed",
+          "type": "string"
+        },
+        "model": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "dims": {
+          "maximum": 4096,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "normalized": {
+          "const": true,
+          "type": "boolean"
+        },
+        "similarity": {
+          "const": "cosine",
+          "type": "string"
+        },
+        "text_version": {
+          "type": "string"
+        },
+        "count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "vectors_file": {
+          "type": "string"
+        },
+        "vectors_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "matrix_file": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "matrix_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "ids_file": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "ids_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stage",
+        "model",
+        "version",
+        "dims",
+        "normalized",
+        "similarity",
+        "text_version",
+        "count",
+        "created_at",
+        "vectors_file",
+        "vectors_sha256",
+        "matrix_file",
+        "matrix_sha256",
+        "ids_file",
+        "ids_sha256"
+      ],
+      "type": "object"
+    }
+  }
+}
