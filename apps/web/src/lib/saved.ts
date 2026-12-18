@@ -1,6 +1,6 @@
 "use client";
 
-import type { AddSavedResult, ExploreQuery, ExploreResponse, RouteView, SavedResponse } from "@gadaboo/contracts";
+import type { AddSavedResult, ExploreQuery, ExploreResponse, SavedResponse } from "@gadaboo/contracts";
 import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { useToast } from "@/components/toast";
 import { api } from "./api";
@@ -90,20 +90,5 @@ export function useAddSaved(tripId: string) {
       toast(result.outcome === "copied" ? `Added ${result.activity.title} to the trip's ideas` : `${result.activity.title} is one of the trip's ideas now`, "ok");
     },
     onError: (error) => toast(error instanceof Error ? error.message : "I couldn't add that. Try again.", "error"),
-  });
-}
-
-/** Plan a place at a stop, on one of its days or none, from the map's pin card. */
-export function usePlanFromMap(tripId: string, routeId: string) {
-  const qc = useQueryClient();
-  const toast = useToast();
-  return useMutation({
-    mutationFn: ({ stopId, activityId, day }: { stopId: string; activityId: string; day?: number }) =>
-      api<RouteView>(`/stops/${encodeURIComponent(stopId)}/plans/${encodeURIComponent(activityId)}`, { method: "PUT", body: day ? { day } : {} }),
-    onSuccess: (view) => {
-      qc.setQueryData(keys.route(routeId), view);
-      refreshAfter(qc, { kind: "plans", tripId, routeId }, { holds: [keys.route(routeId)] });
-    },
-    onError: (error) => toast(error instanceof Error ? error.message : "I couldn't plan that. Try again.", "error"),
   });
 }

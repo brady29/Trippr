@@ -4,7 +4,8 @@ import { AREA_VIBES, type Area, type AreaVibe, type Hotel, type PriceBasis, type
 import { dayDate, hotelLinks } from "@gadaboo/rules";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
-import { useAreas, useCreateArea, useCreateHotel, useDeleteHotel, useHotels, useRouteWrite, useVoteOn } from "@/lib/explorer";
+import { useAreas, useCreateArea, useCreateHotel, useDeleteHotel, useHotels, useVoteOn } from "@/lib/explorer";
+import { useRouteEdit } from "@/lib/route-save";
 import { useConfirm } from "@/components/confirm";
 import { useDialogFocus } from "@/lib/focus";
 import { keys } from "@/lib/queries";
@@ -241,7 +242,7 @@ export function HotelDrawer({
 }) {
   const areas = useAreas(tripId, stop.city.code);
   const hotels = useHotels(tripId, stop.city.code);
-  const write = useRouteWrite(routeId);
+  const write = useRouteEdit(routeId);
   const remove = useDeleteHotel();
   const confirm = useConfirm();
   const panel = useRef<HTMLDivElement>(null);
@@ -251,7 +252,7 @@ export function HotelDrawer({
   useDialogFocus(panel, onClose);
   useSwipeToClose(panel, onClose);
 
-  const setStay = (h: Hotel, status: StayStatus) => write.mutate({ kind: "setStay", stopId: stop.id, hotelId: h.id, status });
+  const setStay = (h: Hotel, status: StayStatus) => write.mutate({ kind: "setStay", stopId: stop.id, hotel: h, status });
   const [booking, setBooking] = useState<string | null>(null);
   const bookedDates = (hotelId: string) => stop.stays.find((s) => s.hotel.id === hotelId && s.status === "booked");
 
@@ -422,7 +423,7 @@ export function HotelDrawer({
                         pending={write.isPending}
                         onCancel={() => setBooking(null)}
                         onSave={(arrive, depart, freeCancelUntil) =>
-                          write.mutate({ kind: "setStay", stopId: stop.id, hotelId: h.id, status: "booked", arrive, depart, freeCancelUntil }, { onSuccess: () => setBooking(null) })
+                          write.mutate({ kind: "setStay", stopId: stop.id, hotel: h, status: "booked", dates: { arrive, depart }, freeCancelUntil }, { onSuccess: () => setBooking(null) })
                         }
                       />
                     ) : null}

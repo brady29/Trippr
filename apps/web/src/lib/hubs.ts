@@ -40,11 +40,16 @@ export const OPTION_LEG: Record<TravelMode, { mode: LegMode; stations: string[] 
  * entered, Known money, so saving it would pass a guess off as a figure someone typed. The Estimate already models
  * the way home from the ticket's mode; the price is added when someone enters or books it.
  */
-export function returnHomeLegBody(option: Pick<LegOption, "mode" | "rideMinutes">, from: Pick<Hub, "kind" | "id">, to: Pick<Hub, "kind" | "id">): Omit<CreateLegBody, "version"> {
+export function returnHomeLegBody<H extends Pick<Hub, "kind" | "id">>(
+  option: Pick<LegOption, "mode" | "rideMinutes">,
+  from: H,
+  to: H,
+): Omit<CreateLegBody, "version" | "from" | "to"> & { from: H; to: H } {
   return {
     mode: OPTION_LEG[option.mode].mode,
-    from: { kind: from.kind, id: from.id },
-    to: { kind: to.kind, id: to.id },
+    // The Hubs as given: whole ones make the ticket a Route edit that can be previewed.
+    from,
+    to,
     durationMin: Math.max(0, Math.round(option.rideMinutes - (option.mode === "flight" ? FLIGHT_TAXI_MINUTES : 0))),
     status: "idea",
   };

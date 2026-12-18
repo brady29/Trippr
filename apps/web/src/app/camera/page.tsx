@@ -15,7 +15,8 @@ import { appendNote, browserLanguages, cameraForm, cameraHref, dishLine, photoPr
 import { prepareUploads } from "@/lib/image-resize";
 import { localToday } from "@/lib/local-date";
 import { currentPosition, isNative, takePhoto, tap } from "@/lib/native";
-import { useRoute, useRouteEdit, useTrip, useTrips } from "@/lib/queries";
+import { useRoute, useTrip, useTrips } from "@/lib/queries";
+import { useRouteEdit } from "@/lib/route-save";
 import { todayPlan } from "@/lib/today";
 import { refreshAfter } from "@/lib/query-keys";
 

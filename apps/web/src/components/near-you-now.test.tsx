@@ -9,7 +9,7 @@ const toast = vi.fn();
 const mutate = vi.fn();
 vi.mock("@/lib/api", async (importOriginal) => ({ ...(await importOriginal<object>()), api: (...args: unknown[]) => api(...args) }));
 vi.mock("@/components/toast", () => ({ useToast: () => toast }));
-vi.mock("@/lib/queries", () => ({ usePlanDay: () => ({ mutate, isPending: false }) }));
+vi.mock("@/lib/route-save", () => ({ usePlanDay: () => ({ mutate, isPending: false }) }));
 vi.mock("next/dynamic", () => ({
   default: () =>
     function FakePanel({ initialDraft }: { initialDraft?: string }) {

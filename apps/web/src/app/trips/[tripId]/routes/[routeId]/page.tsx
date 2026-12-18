@@ -71,7 +71,8 @@ import { api, download } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useTripFlightPrices } from "@/lib/flights";
 import { likedIdeas } from "@/lib/liked";
-import { useCitySearch, useClimate, usePlanToggle, useRoute, useRouteEdit, useRouteLibrary, type SavedEdit } from "@/lib/queries";
+import { useCitySearch, useClimate, useRoute, useRouteLibrary } from "@/lib/queries";
+import { usePlanToggle, useRouteEdit, type SavedEdit } from "@/lib/route-save";
 import { changeBar, dragOrder, moveLabel as describeMove, nightsInverse, pushUndo, stepOrder } from "@/lib/route-edits";
 import { refreshAfter } from "@/lib/query-keys";
 
@@ -773,7 +774,7 @@ function Editor({ view }: { view: RouteView }) {
                 latestReturn={view.trip.latestReturn}
                 pending={edit.isPending}
                 plan={planAdd}
-                onAdd={(input, tradeChanges) => edit.mutate({ kind: "addStop", body: { ...input, ...(tradeChanges?.length ? { alsoNights: tradeChanges } : {}) } })}
+                onAdd={(input, tradeChanges, city) => edit.mutate({ kind: "addStop", body: { ...input, ...(tradeChanges?.length ? { alsoNights: tradeChanges } : {}) }, city })}
               />
             ) : null}
             <ChangeBar change={bar} depth={stack.length} onDismiss={() => setNotice(null)} />

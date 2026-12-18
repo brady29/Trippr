@@ -19,7 +19,8 @@ import { useMedia } from "@/lib/media";
 import { coverFromMedia } from "@/lib/photo";
 import { useLookupPlace, useVote } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
-import { refreshTripPlaces, usePlanFromMap, useToggleSave } from "@/lib/saved";
+import { usePlanToggle } from "@/lib/route-save";
+import { refreshTripPlaces, useToggleSave } from "@/lib/saved";
 import { plannedDay, whenText } from "@/lib/when";
 import { useQueryClient } from "@tanstack/react-query";
 import { ShapeGlyph } from "./glyph";
@@ -73,7 +74,7 @@ export function PinCard({ tripId, routeId, item, node, activity, stop, stops, it
   const [moving, setMoving] = useState(false);
   const [pickingDay, setPickingDay] = useState(false);
   const vote = useVote();
-  const plan = usePlanFromMap(tripId, routeId);
+  const plan = usePlanToggle(routeId);
   const save = useToggleSave();
   const lookup = useLookupPlace();
   const upPulse = usePulse();
@@ -247,7 +248,7 @@ export function PinCard({ tripId, routeId, item, node, activity, stop, stops, it
                   size="sm"
                   variant={isExplore ? "secondary" : "primary"}
                   disabled={plan.isPending}
-                  onClick={() => plan.mutate({ stopId: planStop.id, activityId: place.id })}
+                  onClick={() => plan.mutate({ stopId: planStop.id, activityId: place.id, planned: true, title: place.title })}
                   data-testid="pin-plan"
                 >
                   Plan at {planStop.city.name}
@@ -262,7 +263,7 @@ export function PinCard({ tripId, routeId, item, node, activity, stop, stops, it
                       onChange={(e) => {
                         const pick = days[Number(e.target.value)];
                         if (!pick) return;
-                        plan.mutate({ stopId: pick.stopId, activityId: place.id, day: pick.day });
+                        plan.mutate({ stopId: pick.stopId, activityId: place.id, planned: true, title: place.title, day: pick.day });
                         setPickingDay(false);
                       }}
                       onBlur={() => setPickingDay(false)}

@@ -49,7 +49,8 @@ export function AddStop({
   pending: boolean;
   /** What adding this city at this position does to the bookings (from the rules engine). */
   plan: (city: City, nights: number, position: number) => InsertPlan;
-  onAdd: (input: { cityCode: string; nights: number; arriveMode: ArriveMode; position: number }, trade?: NightsChange[]) => void;
+  /** `city` is the city as the search found it, so the new Stop can show before the server answers. */
+  onAdd: (input: { cityCode: string; nights: number; arriveMode: ArriveMode; position: number }, trade: NightsChange[] | undefined, city: City) => void;
 }) {
   const listId = useId();
   const [q, setQ] = useState("");
@@ -99,7 +100,7 @@ export function AddStop({
   const submit = () => {
     if (!city) return;
     const trade = preview?.impact.breaks.length ? preview.trades[choice]?.changes : undefined;
-    onAdd({ cityCode: city.code, nights, arriveMode: mode, position: at }, trade);
+    onAdd({ cityCode: city.code, nights, arriveMode: mode, position: at }, trade, city);
     setCity(null);
     setQ("");
     setPosition(-1);
