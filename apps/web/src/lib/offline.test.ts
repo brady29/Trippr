@@ -1,4 +1,4 @@
-import { QueryClient } from "@tanstack/react-query";
+import { dehydrate, QueryClient } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // A Map in place of IndexedDB.
@@ -18,30 +18,71 @@ vi.mock("./offline-store", () => ({
 const { ApiError } = await import("./api");
 const { enqueue, flushOutbox, listOutbox, discard } = await import("./outbox");
 const { mergeStates, restore, shouldPersist, snapshot, cacheKey } = await import("./persist");
+const { keys } = await import("./query-keys");
 
 beforeEach(() => store.clear());
 
 describe("saved answers", () => {
-  it("keeps recent successful answers, but not searches or failures", () => {
+  // Every answer that must stay off the device, under the key its query really uses.
+  const neverSaved: (readonly unknown[])[] = [
+    keys.search("t1", { q: "ramen" }),
+    keys.suggestions("t1", "s1", {}),
+    keys.suggestions("t1", "s1", { limit: 5 }),
+    keys.cities("tok"),
+    keys.path({ from: "TYO", to: "OSA", by: "2027-04-01", railOnly: true }),
+    ["travel-options", "TYO", "OSA", 2, "balanced"], // stop-legs.tsx
+    ["travel-options", "TYO", "OSA", 2, "cheapest", "economy", "2027-04-01"], // travel-options.tsx
+    ["invite", "token"], // app/invite/[token]/page.tsx
+    ["graph", "t1", "trip", null, null], // graphKey in graph.ts
+  ];
+  // The rest of the activities prefix is the offline library, and is saved.
+  const saved: (readonly unknown[])[] = [
+    keys.trips,
+    keys.trip("t1"),
+    keys.route("r1"),
+    keys.library("r1"),
+    keys.tripActivities("t1"),
+    keys.activityPage("t1", { city: "TYO", offset: 0 }),
+    keys.activityFacets("t1"),
+    keys.comments("a1"),
+  ];
+
+  it("keeps recent successful answers, but not searches, suggestions or failures", () => {
     const now = Date.now();
-    const q = (key: string, status: "success" | "error", age = 0) => ({ queryKey: [key, "x"], state: { status, dataUpdatedAt: now - age } }) as never;
-    expect(shouldPersist(q("route", "success"), now)).toBe(true);
-    expect(shouldPersist(q("search", "success"), now)).toBe(false);
-    expect(shouldPersist(q("route", "error"), now)).toBe(false);
-    expect(shouldPersist(q("route", "success", 40 * 86_400_000), now)).toBe(false);
+    const q = (queryKey: readonly unknown[], status: "success" | "error", age = 0) => ({ queryKey, state: { status, dataUpdatedAt: now - age } }) as never;
+    for (const key of saved) expect(shouldPersist(q(key, "success"), now), JSON.stringify(key)).toBe(true);
+    for (const key of neverSaved) expect(shouldPersist(q(key, "success"), now), JSON.stringify(key)).toBe(false);
+    expect(shouldPersist(q(keys.route("r1"), "error"), now)).toBe(false);
+    expect(shouldPersist(q(keys.route("r1"), "success", 40 * 86_400_000), now)).toBe(false);
   });
 
   it("snapshots a query client and restores it into a fresh one", async () => {
     const a = new QueryClient();
-    a.setQueryData(["route", "r1"], { name: "Main" });
-    a.setQueryData(["search", "ramen"], { hits: [] });
+    a.setQueryData(keys.route("r1"), { name: "Main" });
+    a.setQueryData(keys.tripActivities("t1"), [{ id: "a1" }]);
+    for (const key of neverSaved) a.setQueryData(key, { hits: [] });
     const state = snapshot(a);
-    expect(state.queries.map((q) => q.queryKey[0])).toEqual(["route"]);
+    expect(state.queries.map((q) => q.queryKey)).toEqual([keys.route("r1"), keys.tripActivities("t1")]);
     store.set(cacheKey("u1"), { savedAt: 1, state });
     const b = new QueryClient();
     expect(await restore(b, "u1")).toEqual({ savedAt: 1 });
-    expect(b.getQueryData(["route", "r1"])).toEqual({ name: "Main" });
+    expect(b.getQueryData(keys.route("r1"))).toEqual({ name: "Main" });
     expect(await restore(new QueryClient(), "someone-else")).toBeNull();
+  });
+
+  it("drops searches an older version saved, on restore and on the next save", async () => {
+    const old = new QueryClient();
+    old.setQueryData(keys.route("r1"), { name: "Main" });
+    old.setQueryData(keys.search("t1", { q: "ramen" }), { hits: [] });
+    old.setQueryData(keys.suggestions("t1", "s1", {}), { items: [] });
+    // What the device holds from before: everything, searches included.
+    const state = dehydrate(old);
+    expect(state.queries).toHaveLength(3);
+    store.set(cacheKey("u1"), { savedAt: 1, state });
+    const b = new QueryClient();
+    await restore(b, "u1");
+    expect(b.getQueryCache().getAll().map((q) => q.queryKey)).toEqual([keys.route("r1")]);
+    expect(mergeStates(state, snapshot(b)).queries.map((q) => q.queryKey)).toEqual([keys.route("r1")]);
   });
 
   it("merges what two tabs saved, keeping the newer answer for each query", () => {

@@ -30,6 +30,10 @@ CREATE INDEX FOR (n:Area) ON (n.name);
 // Trip inbox: confirmations and links sent to the trip address.
 GRAPH.CONSTRAINT CREATE UNIQUE NODE InboxItem PROPERTIES 1 id;
 CREATE INDEX FOR (n:Trip) ON (n.inboxToken);
+// The trip's own address, handle@trips.… (one handle per trip; usernames share the same names).
+// Each message sent to it is kept for everyone on the trip to read: (:Trip)-[:HAS_INBOX_MESSAGE]->(:InboxMessage).
+GRAPH.CONSTRAINT CREATE UNIQUE NODE Trip PROPERTIES 1 inboxHandle;
+GRAPH.CONSTRAINT CREATE UNIQUE NODE InboxMessage PROPERTIES 1 id;
 
 // Geocoder answers, shared across trips.
 GRAPH.CONSTRAINT CREATE UNIQUE NODE GeocodeCache PROPERTIES 1 key;

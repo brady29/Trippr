@@ -150,7 +150,7 @@ function PlaceSearch({ onPick, taken }: { onPick: (p: Place) => void; taken: (p:
     staleTime: 5 * 60_000,
   });
   const cities = useQuery({
-    queryKey: ["cities", text],
+    queryKey: keys.cities(text),
     queryFn: () => api<City[]>(`/cities?q=${encodeURIComponent(text)}&limit=8`),
     enabled: text.length >= 1,
     staleTime: 5 * 60_000,
@@ -249,11 +249,14 @@ export function NewTripWizard({
   startOpen,
   seed = null,
   draft = null,
+  launcher = true,
 }: {
   startOpen: boolean;
   seed?: SeedResult | null;
   /** What the person answered on the welcome page before they had an account: the form opens with it filled in. */
   draft?: SignupDraft | null;
+  /** Show the "Plan a new trip" button while closed. Off where something else opens it with START_TRIP_EVENT. */
+  launcher?: boolean;
 }) {
   const router = useRouter();
   const qc = useQueryClient();
@@ -424,6 +427,7 @@ export function NewTripWizard({
   }
 
   if (!open) {
+    if (!launcher) return null;
     return (
       <Button
         variant="primary"

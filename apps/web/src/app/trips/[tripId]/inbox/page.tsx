@@ -1,6 +1,6 @@
 "use client";
 
-import { acceptAttribute, canUndoInbox, hasRole, INBOX_UPLOAD, type City, type InboxItem, type InboxResult, type InboxSuggestion, type InstagramStatus, type StopView, type TelegramStatus } from "@gadaboo/contracts";
+import { acceptAttribute, canUndoInbox, hasRole, INBOX_UPLOAD, type City, type InboxItem, type InboxMessage, type InboxMessageMeta, type InboxResult, type InboxSuggestion, type InstagramStatus, type StopView, type TelegramStatus } from "@gadaboo/contracts";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -15,7 +15,7 @@ import { api, upload } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useChatUnread } from "@/lib/chat";
 import { prepareUploads } from "@/lib/image-resize";
-import { inboxGroups, sentBy, suggestionFacts, uploadProblem } from "@/lib/inbox";
+import { inboxGroups, itemNote, sentBy, suggestionFacts, uploadProblem } from "@/lib/inbox";
 import { keys, useRoute, useTrip } from "@/lib/queries";
 import { routeHref } from "@/lib/routes";
 
@@ -30,7 +30,7 @@ const STATUS: Record<InboxItem["status"], { label: string; style: string }> = {
 const when = (iso: string) =>
   new Date(iso).toLocaleString("en-CA", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 
-/** The inbox is for editors: a viewer's page doesn't ask for it (the answer would only be "no"). */
+/** Everyone on the trip reads the inbox; the page asks once it knows they're on the trip. */
 function useInbox(tripId: string, allowed: boolean) {
   const ready = useAuth().status === "signedIn";
   return useQuery({
@@ -78,7 +78,7 @@ function FoundLinks({ s, cities }: { s: Extract<InboxSuggestion, { kind: "activi
 }
 
 /** "Finding the place…" while the lookup runs; "Couldn't find the place" with a retry when it gave up. */
-function LookupState({ item, tripId }: { item: InboxItem; tripId: string }) {
+function LookupState({ item, tripId, canEdit }: { item: InboxItem; tripId: string; canEdit: boolean }) {
   const refresh = useInboxRefresh(tripId);
   const toast = useToast();
   const retry = useMutation({
@@ -94,9 +94,11 @@ function LookupState({ item, tripId }: { item: InboxItem; tripId: string }) {
   return (
     <p className="flex flex-wrap items-center gap-2 text-xs text-ink-soft" data-testid="inbox-lookup-failed">
       <span>I couldn&apos;t find the place.</span>
-      <button onClick={() => retry.mutate()} className="font-medium text-sky hover:underline">
-        Try again
-      </button>
+      {canEdit ? (
+        <button onClick={() => retry.mutate()} className="font-medium text-sky hover:underline">
+          Try again
+        </button>
+      ) : null}
     </p>
   );
 }
@@ -132,7 +134,80 @@ function Details({ s, canSeePrivate, cities }: { s: InboxSuggestion; canSeePriva
   );
 }
 
-function ItemCard({ item, tripId, stops, canSeePrivate, routeId }: { item: InboxItem; tripId: string; stops: StopView[]; canSeePrivate: boolean; routeId?: string }) {
+const SOURCE_LABEL: Record<InboxMessageMeta["source"], string> = {
+  email: "Email",
+  paste: "Pasted",
+  upload: "Uploaded",
+  telegram: "Telegram",
+  instagram: "Instagram",
+  seed: "Trip setup",
+};
+
+/** The message an item came from, as it was sent: who from, the subject, the files with it and the text. */
+function MessageView({ tripId, meta }: { tripId: string; meta: InboxMessageMeta }) {
+  const q = useQuery({
+    queryKey: ["inbox-message", tripId, meta.id],
+    queryFn: () => api<InboxMessage>(`/trips/${tripId}/inbox/messages/${encodeURIComponent(meta.id)}`),
+    staleTime: Infinity,
+  });
+  return (
+    <div className="rounded-xl border border-line bg-paper p-3 text-sm" data-testid="inbox-message">
+      <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-xs">
+        <dt className="text-ink-faint">From</dt>
+        <dd className="min-w-0 truncate">
+          {meta.fromName && meta.from ? `${meta.fromName} <${meta.from}>` : (meta.fromName ?? meta.from ?? "Someone")}
+          <span className="text-ink-faint"> · {SOURCE_LABEL[meta.source]}</span>
+        </dd>
+        {meta.subject ? (
+          <>
+            <dt className="text-ink-faint">Subject</dt>
+            <dd className="min-w-0 font-medium">{meta.subject}</dd>
+          </>
+        ) : null}
+        <dt className="text-ink-faint">Received</dt>
+        <dd>{when(meta.receivedAt)}</dd>
+        {meta.attachments.length ? (
+          <>
+            <dt className="text-ink-faint">Files</dt>
+            <dd className="min-w-0">{meta.attachments.join(", ")}</dd>
+          </>
+        ) : null}
+      </dl>
+      <div className="mt-2 border-t border-line pt-2">
+        {q.isPending ? <Spinner label="Opening the message…" /> : null}
+        {q.error ? <ErrorNote error={q.error} /> : null}
+        {q.data ? (
+          q.data.text.trim() ? (
+            <p className="max-h-96 overflow-y-auto whitespace-pre-wrap break-words text-ink-soft">{q.data.text}</p>
+          ) : (
+            <p className="text-ink-faint">No text, only the files.</p>
+          )
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+function ItemCard({
+  item,
+  tripId,
+  stops,
+  canSeePrivate,
+  canEdit,
+  message,
+  routeId,
+}: {
+  item: InboxItem;
+  tripId: string;
+  stops: StopView[];
+  canSeePrivate: boolean;
+  canEdit: boolean;
+  /** The message it came from, when it was kept (messages are kept from when the inbox became the trip's). */
+  message?: InboxMessageMeta;
+  routeId?: string;
+}) {
+  const [reading, setReading] = useState(false);
+  const note = itemNote(item, canEdit);
   const refresh = useInboxRefresh(tripId);
   const toast = useToast();
   const [stopId, setStopId] = useState(item.stopId ?? "");
@@ -174,8 +249,8 @@ function ItemCard({ item, tripId, stops, canSeePrivate, routeId }: { item: Inbox
         <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${status.style}`}>{status.label}</span>
       </div>
       {item.suggestion ? <Details s={item.suggestion} canSeePrivate={canSeePrivate} cities={cityMap} /> : null}
-      <LookupState item={item} tripId={tripId} />
-      {item.note ? <p className={`text-xs ${item.status === "failed" ? "text-err" : "text-ink-soft"}`}>{item.note}</p> : null}
+      <LookupState item={item} tripId={tripId} canEdit={canEdit} />
+      {note ? <p className={`text-xs ${item.status === "failed" ? "text-err" : "text-ink-soft"}`}>{note}</p> : null}
       {item.status === "applied" && item.kind === "stay" && item.stopId && routeId && item.note?.includes("The booking is") ? (
         <Link href={routeHref(tripId, routeId, `stop-${item.stopId}`)} className="text-xs font-medium text-sky hover:underline" data-testid="fit-plan-link">
           Fit the plan to this booking
@@ -187,8 +262,19 @@ function ItemCard({ item, tripId, stops, canSeePrivate, routeId }: { item: Inbox
         <span>{when(item.receivedAt)}</span>
         {item.stopLabel && item.status === "applied" ? <span>→ {item.stopLabel}</span> : null}
         {item.appliedBy && item.status === "applied" ? <span>added by {item.appliedBy}</span> : null}
+        {message ? (
+          <button
+            onClick={() => setReading((r) => !r)}
+            aria-expanded={reading}
+            className="font-medium text-sky hover:underline"
+            data-testid="inbox-read-message"
+          >
+            {reading ? "Hide the message" : item.source === "email" ? "Read the email" : "Read the message"}
+          </button>
+        ) : null}
       </div>
-      {open && item.kind !== "unknown" ? (
+      {reading && message ? <MessageView tripId={tripId} meta={message} /> : null}
+      {!canEdit ? null : open && item.kind !== "unknown" ? (
         <div className="mt-1 flex flex-wrap items-center gap-2 border-t border-line pt-3">
           {item.kind === "activity" ? (
             <Select aria-label="City for this idea" value={cityCode} onChange={(e) => setCityCode(e.target.value)} className="h-8 text-xs">
@@ -239,7 +325,7 @@ function ItemCard({ item, tripId, stops, canSeePrivate, routeId }: { item: Inbox
   );
 }
 
-function PasteBox({ tripId, linksOnly }: { tripId: string; linksOnly: boolean }) {
+function PasteBox({ tripId, linksOnly, canEdit }: { tripId: string; linksOnly: boolean; canEdit: boolean }) {
   const [text, setText] = useState("");
   const refresh = useInboxRefresh(tripId);
   const toast = useToast();
@@ -248,7 +334,14 @@ function PasteBox({ tripId, linksOnly }: { tripId: string; linksOnly: boolean })
     setText("");
     refresh();
     const added = items.filter((i) => i.status === "applied").length;
-    toast(added ? `Added ${added} thing${added === 1 ? "" : "s"} to the trip` : "I've read it. Have a look in the inbox below.", "ok");
+    toast(
+      added
+        ? `Added ${added} thing${added === 1 ? "" : "s"} to the trip`
+        : canEdit
+          ? "I've read it. Have a look in the inbox below."
+          : "Sent to the trip's inbox. An editor will add it.",
+      "ok",
+    );
   };
   const paste = useMutation({
     mutationFn: () => api<InboxItem[]>(`/trips/${tripId}/inbox`, { method: "POST", body: { text } }),
@@ -326,6 +419,7 @@ function PasteBox({ tripId, linksOnly }: { tripId: string; linksOnly: boolean })
           {linksOnly
             ? "I'll turn each link into an idea in its city's activities."
             : "I'll put tickets and hotels on the matching stop, and ideas in that city's activities. Upload takes up to 3 photos or PDFs."}
+          {canEdit ? "" : " An editor checks what you send before it goes on the trip."}
         </span>
       </div>
     </form>
@@ -539,10 +633,9 @@ function AddressPanel({ tripId, data, isOwner }: { tripId: string; data: InboxRe
       toast("New address made. The old one no longer works.", "ok");
     },
   });
-  const { me, config } = useAuth();
   return (
     <div className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-4">
-      <div className="text-xs font-semibold text-ink-faint">Forward to the trip</div>
+      <div className="text-xs font-semibold text-ink-faint">The trip&apos;s email address</div>
       {data.address ? (
         <>
           <div className="flex items-center gap-2 rounded-xl border border-line bg-paper p-2 pl-3">
@@ -554,8 +647,8 @@ function AddressPanel({ tripId, data, isOwner }: { tripId: string; data: InboxRe
             </Button>
           </div>
           <p className="text-sm text-ink-soft">
-            Forward your booking confirmations here, or send links to TikToks, Reels and YouTube videos. I add mail from the email address on your Gadaboo
-            account straight away; anything else waits below for an editor to check.
+            Everyone on the trip can forward booking confirmations and receipts here, or send links to TikToks, Reels and YouTube videos, and everyone
+            can read what comes in. Mail from an editor&apos;s Gadaboo email is added straight away; anything else waits below for an editor to check.
           </p>
           {isOwner ? (
             <button
@@ -576,23 +669,6 @@ function AddressPanel({ tripId, data, isOwner }: { tripId: string; data: InboxRe
       ) : (
         <p className="text-sm text-ink-soft">Forwarding by email isn&apos;t available yet. Paste confirmations and links in the box here instead.</p>
       )}
-      {config?.inboxDomain && me && !me.isDemo ? (
-        <p className="text-sm text-ink-soft" data-testid="my-address-hint">
-          {me.username ? (
-            <>
-              Or use your own address, <span className="font-mono font-medium text-ink">{me.inboxAddress ?? `${me.username}@${config.inboxDomain}`}</span>, for
-              all your trips: I work out which trip each email is for.
-            </>
-          ) : (
-            <>
-              <Link href="/inbox" className="font-medium text-sky hover:underline">
-                Pick a username
-              </Link>{" "}
-              to get your own address for all your trips.
-            </>
-          )}
-        </p>
-      ) : null}
       <p className="mt-auto border-t border-line pt-2 text-xs text-ink-faint">
         {data.reader === "gemini"
           ? data.lookup
@@ -611,37 +687,26 @@ function CurrentStops({ routeId, children }: { routeId: string; children: (stops
 
 function Inbox({ tripId }: { tripId: string }) {
   const trip = useTrip(tripId);
-  const isDemo = Boolean(useAuth().me?.isDemo);
-  const canEdit = trip.data ? hasRole(trip.data.role, "editor") : false;
-  const q = useInbox(tripId, canEdit);
+  const q = useInbox(tripId, Boolean(trip.data));
+  const canEdit = q.data?.canEdit ?? (trip.data ? hasRole(trip.data.role, "editor") : false);
+  const messages = new Map((q.data?.messages ?? []).map((m) => [m.id, m]));
   const items = q.data?.items ?? [];
   const { waiting, done, added } = inboxGroups(items);
   const currentRouteId = trip.data?.routes.find((r) => r.isCurrent)?.id ?? trip.data?.routes[0]?.id;
 
-  if (trip.data && !canEdit) {
-    return (
-      <>
-        <BoardHeader title="Inbox" doc={["Inbox", trip.data.trip.name]} width="max-w-5xl" />
-        <main className="mx-auto max-w-5xl px-4 py-5 sm:px-6">
-          <div className="rounded-2xl border border-dashed border-line bg-card px-5 py-8 text-center">
-            <p className="font-semibold">The inbox is for editors</p>
-            <p className="mx-auto mt-1 max-w-md text-sm text-ink-soft">
-              It holds the booking emails and links people forward to the trip.{" "}
-              {/* Nobody can make the demo visitor an editor: say what the screen is for instead of sending them to ask. */}
-              {isDemo
-                ? "The demo is read-only, so it stays closed here. On your own trip, forwarded tickets and hotel emails land in it, ready to add to the route."
-                : "Ask the trip owner to make you an editor to see it."}
-            </p>
-          </div>
-        </main>
-      </>
-    );
-  }
-
   const list = (stops: StopView[], group: InboxItem[]) => (
     <ol className="space-y-3">
       {group.map((i) => (
-        <ItemCard key={i.id} item={i} tripId={tripId} stops={stops} canSeePrivate={q.data?.canSeePrivate ?? false} routeId={currentRouteId} />
+        <ItemCard
+          key={i.id}
+          item={i}
+          tripId={tripId}
+          stops={stops}
+          canSeePrivate={q.data?.canSeePrivate ?? false}
+          canEdit={canEdit}
+          message={q.data?.canReadMessages ? messages.get(i.messageId) : undefined}
+          routeId={currentRouteId}
+        />
       ))}
     </ol>
   );
@@ -651,9 +716,10 @@ function Inbox({ tripId }: { tripId: string }) {
       {/* Two ways in, side by side. */}
       <section className="grid gap-4 lg:grid-cols-2" aria-label="Send things to the trip">
         {q.data ? <AddressPanel tripId={tripId} data={q.data} isOwner={trip.data?.role === "owner"} /> : null}
-        <PasteBox tripId={tripId} linksOnly={q.data ? q.data.reader !== "gemini" : false} />
-        <InstagramPanel tripId={tripId} />
-        <TelegramPanel tripId={tripId} />
+        <PasteBox tripId={tripId} linksOnly={q.data ? q.data.reader !== "gemini" : false} canEdit={canEdit} />
+        {/* Linking a chat or an Instagram account sends to the trip for good, so it's for editors. */}
+        {canEdit ? <InstagramPanel tripId={tripId} /> : null}
+        {canEdit ? <TelegramPanel tripId={tripId} /> : null}
       </section>
       {q.isPending ? <Spinner /> : null}
       {q.error ? <ErrorNote error={q.error} /> : null}
@@ -664,7 +730,11 @@ function Inbox({ tripId }: { tripId: string }) {
               <h2 id="inbox-waiting" className="text-sm font-semibold">
                 Needs a look · {waiting.length}
               </h2>
-              {waiting.length ? <span className="text-xs text-ink-soft">Check the stop or city, then add it or discard it.</span> : null}
+              {waiting.length ? (
+                <span className="text-xs text-ink-soft">
+                  {canEdit ? "Check the stop or city, then add it or discard it." : "An editor adds these to the trip, or discards them."}
+                </span>
+              ) : null}
             </div>
             {waiting.length ? (
               list(stops, waiting)

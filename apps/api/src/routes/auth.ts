@@ -149,7 +149,8 @@ export function authRoutes(app: FastifyInstance, ctx: AppContext, options: { tur
     const problem = usernameProblem(username);
     if (problem) return { username, available: false, problem };
     const owner = await repos.users.byUsername(username);
-    const available = !owner || owner.id === user.id;
+    // A trip's address uses the same names.
+    const available = (!owner || owner.id === user.id) && !(await repos.inbox.tripByHandle(username));
     return { username, available, problem: available ? null : "Someone already has that one." };
   });
 }

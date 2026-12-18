@@ -5,7 +5,7 @@ import { nowIso } from "../../ids";
 import type { StoredHeldMessage } from "../../repositories/inbox";
 import { buildRouteView } from "../route-view";
 import type { Mailer } from "../reminders/mailer";
-import { isAutomated, personalRecipient, sameEmail, senderVerified } from "./addresses";
+import { isAutomated, recipientsOn, sameEmail, senderVerified, type PersonalRecipient } from "./addresses";
 import { htmlToText } from "./links";
 import { matchTrip, type TripCandidate } from "./match-trip";
 import type { ExtractedItem, ReaderContext, ReaderMessage } from "./reader";
@@ -33,7 +33,7 @@ interface Candidate extends TripCandidate {
 }
 
 /** What the personal inbox uses of the app. */
-export type PersonalInboxContext = Pick<AppContext, "repos" | "inboxReader" | "log" | "config" | "ai">;
+export type PersonalInboxContext = Pick<AppContext, "repos" | "inboxReader" | "log" | "config" | "ai" | "notify">;
 
 const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const stack = "font-family:system-ui,sans-serif";
@@ -51,7 +51,11 @@ function replyHtml(paragraphs: string[], lines: string[], link: { url: string; l
 }
 
 /**
- * Each person's own address, username@INBOX_USER_DOMAIN. Mail to it is read once, matched to one of the person's
+ * Mail to addresses on INBOX_USER_DOMAIN. A trip's own address (handle@…, see tripHandle) goes straight to that trip's
+ * inbox, where everyone on the trip can read it; mail from a member, verified, is added straight away and answered
+ * with what was added. The rest waits there for an editor.
+ *
+ * Each person's own address, username@INBOX_USER_DOMAIN, from before trips had their own. Mail to it is read once, matched to one of the person's
  * trips (see matchTrip) and handed to that trip's inbox, which adds it straight away when the person sent it
  * themselves and their mail service vouches for them (SPF or DKIM aligned with the From address). Mail that can't be
  * matched waits here for them to pick the trip. They get an email saying what happened, unless the mail wasn't
@@ -115,20 +119,25 @@ export function createPersonalInbox(ctx: PersonalInboxContext, inbox: Inbox, mai
     }
   }
 
-  /** "Here's what I added": one line per item, and a link to the trip's inbox where each can be undone. */
-  async function replyAdded(to: string, trip: { id: string; name: string }, subject: string | null, items: InboxItem[]) {
+  /**
+   * "Here's what I added": one line per item, and a link to the trip's inbox where each can be undone. `canAdd` is
+   * false for a sender who can't add things themselves (a viewer): what was found waits for an editor, not for them.
+   */
+  async function replyAdded(to: string, trip: { id: string; name: string }, subject: string | null, items: InboxItem[], canAdd = true) {
     const added = items.filter((i) => i.status === "applied");
     const waiting = items.filter((i) => i.status === "pending" || i.status === "failed");
     const lines = [
       ...added.map((i) => `✓ ${i.summary}${i.note ? `: ${i.note}` : ""}`),
-      ...waiting.filter((i) => i.kind !== "unknown").map((i) => `• ${i.summary}: ${i.note ?? "waiting for you to accept it"}`),
+      ...waiting
+        .filter((i) => i.kind !== "unknown")
+        .map((i) => `• ${i.summary}: ${canAdd ? (i.note ?? "waiting for you to accept it") : "waiting for an editor to add it"}`),
     ];
     const url = `${web}/trips/${encodeURIComponent(trip.id)}/inbox`;
     const about = subject ? ` from “${subject}”` : "";
     const heading = added.length
       ? `Added ${added.length === 1 ? "this" : `these ${added.length}`} to ${trip.name}${about}:`
       : lines.length
-        ? `Found ${lines.length === 1 ? "this" : "these"} for ${trip.name}${about}, waiting for you:`
+        ? `Found ${lines.length === 1 ? "this" : "these"} for ${trip.name}${about}, waiting for ${canAdd ? "you" : "an editor"}:`
         : `Nothing to add to ${trip.name} was found${about}.`;
     const undo = added.some((i) => canUndoInbox(i)) ? "Not right? Undo it from the trip's inbox." : "";
     const text = [heading, ...lines, "", undo, url].filter((l, i, all) => l !== "" || all[i - 1] !== "").join("\n");
@@ -145,23 +154,96 @@ export function createPersonalInbox(ctx: PersonalInboxContext, inbox: Inbox, mai
   }
 
   /**
-   * Handles mail to someone's own address. False when none of its recipients is one (the caller tries the trip
-   * addresses); true once it is dealt with, including when it is dropped (an unknown username, over the daily limit).
+   * Mail to one trip's address, whichever it was (handle@… or the older +token one). Added straight away when a
+   * member sent it and their mail service vouches for them; then they get "here's what I added". Anything else waits
+   * in the trip's inbox for an editor, capped per day.
+   */
+  async function receiveForTrip(trip: { tripId: string; name: string }, mail: InboundMail): Promise<void> {
+    const member = mail.from ? await repos.inbox.memberByEmail(trip.tripId, mail.from) : null;
+    const verified = senderVerified(mail.headers, mail.from);
+    const theirs = member != null && verified;
+    if (!theirs) {
+      const count = await repos.inbox.countTripInbound(trip.tripId, today());
+      const limit = config.INBOX_TRIP_UNVERIFIED_DAILY_LIMIT;
+      if (count > limit) {
+        log.warn({ tripId: trip.tripId }, "dropped an inbound email: over the trip's daily limit for unverified senders");
+        // The first one over leaves a note in the inbox, so the trip knows mail is being skipped (one, not one per email).
+        if (count === limit + 1) {
+          await repos.inbox.create({
+            tripId: trip.tripId,
+            messageId: `limit_${today()}`,
+            source: "email",
+            from: null,
+            fromName: "Gadaboo",
+            subject: null,
+            kind: "unknown",
+            status: "failed",
+            summary: "Some emails weren't read today",
+            suggestion: null,
+            stopId: null,
+            stopLabel: null,
+            note: `More than ${limit} emails came today from addresses that aren't on a member's Gadaboo account, so the rest of today's aren't read. Send from the email on your account, or paste them in here.`,
+          });
+          ctx.notify(trip.tripId, { kind: "inbox" }, "inbox");
+        }
+        return;
+      }
+    }
+    const result = await inbox.receive({
+      tripId: trip.tripId,
+      source: "email",
+      from: mail.from,
+      fromName: mail.fromName,
+      subject: mail.subject,
+      text: mail.text,
+      html: mail.html,
+      pdfs: mail.pdfs,
+      images: mail.images,
+      sender: member,
+      trusted: verified,
+    });
+    if (theirs && mail.from && !isAutomated(mail.headers, mail.from)) {
+      await replyAdded(mail.from, { id: trip.tripId, name: trip.name }, mail.subject, result, hasRole(member.role, "editor"));
+    }
+  }
+
+  /**
+   * Handles mail to an address on INBOX_USER_DOMAIN: a trip's, or someone's own. False when none of its recipients is
+   * one (the caller tries the older +token trip addresses); true once it is dealt with, including when it is dropped
+   * (an unknown name, over the daily limit).
    */
   async function receive(mail: InboundMail): Promise<boolean> {
-    const to = personalRecipient(mail.recipients, config.INBOX_USER_DOMAIN);
-    if (!to) return false;
+    const all = recipientsOn(mail.recipients, config.INBOX_USER_DOMAIN);
+    if (!all.length) return false;
+    // Every trip it was sent to gets it (one email to two trips' addresses, say), each read on its own.
+    const trips = new Set<string>();
+    let personal: PersonalRecipient | null = null;
+    for (const to of all) {
+      const trip = await repos.inbox.tripByHandle(to.username);
+      if (!trip) personal ??= to;
+      else if (!trips.has(trip.tripId)) {
+        trips.add(trip.tripId);
+        await receiveForTrip(trip, mail);
+      }
+    }
+    // A personal address on it too: that person's inbox also gets it (the first such address, as before).
+    if (personal) await receivePersonal(personal, mail);
+    return true;
+  }
+
+  /** Mail to someone's own address: read once, matched to one of their trips, or held for them to pick. */
+  async function receivePersonal(to: PersonalRecipient, mail: InboundMail): Promise<void> {
     const owner = await repos.users.byUsername(to.username);
     if (!owner) {
       log.info("inbound email for an unknown username");
-      return true;
+      return;
     }
     const fromOwner = sameEmail(mail.from, owner.email);
     const verified = senderVerified(mail.headers, mail.from);
     const theirs = fromOwner && verified;
     if (!theirs && (await repos.inbox.countInbound(owner.id, today())) > config.INBOX_UNVERIFIED_DAILY_LIMIT) {
       log.warn({ userId: owner.id }, "dropped an inbound email: over the daily limit for unverified senders");
-      return true;
+      return;
     }
     const answer = theirs && !isAutomated(mail.headers, mail.from) && owner.email ? owner.email : null;
 
@@ -196,7 +278,7 @@ export function createPersonalInbox(ctx: PersonalInboxContext, inbox: Inbox, mai
         note,
       });
       if (answer) await replyHeld(answer, mail.subject, items, note);
-      return true;
+      return;
     }
 
     const member = fromOwner ? { id: owner.id, name: owner.name, role: trip.role } : mail.from ? await repos.inbox.memberByEmail(trip.id, mail.from) : null;
@@ -215,7 +297,6 @@ export function createPersonalInbox(ctx: PersonalInboxContext, inbox: Inbox, mai
       ...(items ? { read: rescale(items, rctx.travellers, trip.travellers) } : {}),
     });
     if (answer) await replyAdded(answer, trip, mail.subject, result);
-    return true;
   }
 
   async function list(me: Me): Promise<UserInboxResult> {
@@ -260,7 +341,7 @@ export function createPersonalInbox(ctx: PersonalInboxContext, inbox: Inbox, mai
     if (held.status === "waiting") await repos.inbox.updateHeld(heldId, { status: "dismissed", tripId: null, note: held.note });
   }
 
-  return { receive, list, assign, dismiss };
+  return { receive, receiveForTrip, list, assign, dismiss };
 }
 
 export type PersonalInbox = ReturnType<typeof createPersonalInbox>;

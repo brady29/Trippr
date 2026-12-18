@@ -46,7 +46,12 @@ export function chatRoutes(app: FastifyInstance, ctx: AppContext, options: ChatR
   const { guards, assistant } = ctx;
   const { chat } = options;
   const agent = createChatAgent(ctx, { assistant, chat, groupTaste: options.groupTaste ?? defaultGroupTaste });
-  app.addHook("onClose", agent.idle);
+  // @gadaboo's answers mirror lines through chat, so wait for the agent first, then for chat's own work.
+  const idle = async () => {
+    await agent.idle();
+    await chat.idle();
+  };
+  app.addHook("onClose", idle);
 
   const need = () => {
     if (!chat.enabled) throw notFound("Trip chat");
@@ -220,8 +225,8 @@ export function chatRoutes(app: FastifyInstance, ctx: AppContext, options: ChatR
     ctx.notify(id, { kind: "inbox" }, user.id);
     return { chatId, mirror: on };
   });
-  // Tests (through app.chatAgentIdle) wait for @gadaboo to finish writing.
-  return { idle: agent.idle };
+  // Tests (through app.chatAgentIdle) wait for @gadaboo to finish writing, and for notices and mirrored lines.
+  return { idle };
 }
 
 declare module "fastify" {
