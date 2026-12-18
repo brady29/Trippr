@@ -7,11 +7,9 @@ import {
   MESSAGE_DELETED,
   type AssistantChangeCard,
   type AssistantProposal,
-  type ChangeSetUndoResult,
   type ChatMessage,
   type ChatPage,
   type ChatPerson,
-  type ChatProposalResult,
   type ChatRef,
   type ChatTranscript,
   type ChatUnread,
@@ -21,7 +19,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, upload } from "@/lib/api";
-import { keysAfterChange } from "@/lib/assistant";
+import { decideProposal, undoChangeSet, useAction } from "@/lib/assistant-actions";
 import type { Clip } from "@/lib/audio-recorder";
 import { useAuth } from "@/lib/auth";
 import { CHAT_OPEN, mergeMessage, messageTime, refHref, refsInText, refText } from "@/lib/chat";
@@ -70,39 +68,14 @@ function Chips({ refs, tripId }: { refs: ChatRef[]; tripId: string }) {
 /** Suggested changes and changes made, with who asked. Editors apply or dismiss suggestions, and undo changes. */
 function Cards({ message, canApply, onMessage }: { message: ChatMessage; canApply: boolean; onMessage: (m: ChatMessage) => void }) {
   const qc = useQueryClient();
-  const [busy, setBusy] = useState<string | null>(null);
-  const [error, setError] = useState<unknown>(null);
-  const run = async (key: string, fn: () => Promise<void>) => {
-    setBusy(key);
-    setError(null);
-    try {
-      await fn();
-      for (const queryKey of keysAfterChange(message.tripId, { holdsThread: true })) void qc.invalidateQueries({ queryKey });
-    } catch (e) {
-      setError(e);
-    } finally {
-      setBusy(null);
-    }
-  };
-  const decide = (p: AssistantProposal, action: "apply" | "dismiss") =>
-    run(`${action}:${p.id}`, async () => {
-      const res = await api<ChatProposalResult>(`/messages/${message.id}/proposals/${encodeURIComponent(p.id)}/${action}`, { method: "POST" });
-      onMessage(res.message);
-    });
+  const { busy, error, run } = useAction();
+  const decide = (p: AssistantProposal, action: "apply" | "dismiss") => run(`${action}:${p.id}`, () => decideProposal(qc, { in: "chat", message, onMessage }, p, action));
   const undo = (c: AssistantChangeCard) =>
     run(`undo:${c.changeSetId}`, async () => {
-      const res = await api<ChangeSetUndoResult>(`/changesets/${encodeURIComponent(c.changeSetId)}/undo`, { method: "POST" });
+      const res = await undoChangeSet(qc, message.tripId, c.changeSetId);
       onMessage({
         ...message,
-        changes: message.changes.map((x) =>
-          x.changeSetId === c.changeSetId
-            ? {
-                ...x,
-                status: "undone",
-                undoneAt: res.changeSet.undoneAt ?? null,
-              }
-            : x,
-        ),
+        changes: message.changes.map((x) => (x.changeSetId === c.changeSetId ? { ...x, status: "undone", undoneAt: res.changeSet.undoneAt ?? null } : x)),
       });
     });
   if (!message.proposals.length && !message.changes.length) return null;
