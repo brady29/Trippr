@@ -388,27 +388,29 @@ function Trips() {
             </p>
           </div>
         ) : null}
-        {trips.data ? (
-          <>
+        {/* The setup cards don't wait for the trips: they still show while the list loads, or if it fails. */}
+        <>
+          {trips.data ? (
             <div className="flex items-baseline justify-between px-1 text-[10px] uppercase tracking-[0.18em] text-ink-faint">
               <span>On the board</span>
               {list.length > 1 ? <span>Soonest first</span> : null}
             </div>
-            <Carousel label="Your trips">
-              {!firstVisit ? <UsernamePrompt layout="card" /> : null}
-              {/* After signing up: the taste quiz, once (guests get it when they set up their first trip). */}
-              {!me?.isDemo && !me?.guest ? <TasteNudge layout="card" /> : null}
-              {next ? <NextDeparture trip={next} onDelete={canDelete(next)} deleting={deleteTrip.deleting.has(next.id)} /> : null}
-              {/* The next departure is the map card; every other trip gets a card of its own. */}
-              {list
-                .filter((t) => t.id !== next?.id)
-                .map((t) => (
-                  <TripCard key={t.id} trip={t} onDelete={canDelete(t)} deleting={deleteTrip.deleting.has(t.id)} />
-                ))}
-              {!me?.isDemo ? <NewTripCard /> : null}
-            </Carousel>
-          </>
-        ) : null}
+          ) : null}
+          <Carousel label="Your trips">
+            {!firstVisit ? <UsernamePrompt layout="card" /> : null}
+            {/* After signing up: the taste quiz, once (guests get it when they set up their first trip). */}
+            {!me?.isDemo && !me?.guest ? <TasteNudge layout="card" /> : null}
+            {next ? <NextDeparture trip={next} onDelete={canDelete(next)} deleting={deleteTrip.deleting.has(next.id)} /> : null}
+            {/* The next departure is the map card; every other trip gets a card of its own. */}
+            {list
+              .filter((t) => t.id !== next?.id)
+              .map((t) => (
+                <TripCard key={t.id} trip={t} onDelete={canDelete(t)} deleting={deleteTrip.deleting.has(t.id)} />
+              ))}
+            {/* The form it opens is only there once the trips are. */}
+            {!me?.isDemo && trips.data ? <NewTripCard /> : null}
+          </Carousel>
+        </>
         {trips.data && !list.length && archived.length ? (
           <p className="rounded-2xl border border-dashed border-line bg-card px-5 py-6 text-center text-sm text-ink-soft">
             Nothing on the go right now. Plan a new trip below, or bring one back from the archive.

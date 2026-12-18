@@ -22,6 +22,7 @@ import {
   type TripPace,
 } from "@gadaboo/rules";
 import { useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { useAuth } from "@/lib/auth";
 import { useDialogFocus } from "@/lib/focus";
 import { answeredTaste, useMyTaste, useSaveTaste, useTastePairs } from "@/lib/taste-quiz";
@@ -113,13 +114,15 @@ export function TasteQuizDialog({ onClose, intro }: { onClose: (saved: boolean) 
   const box = useRef<HTMLDivElement>(null);
   const first = useRef<HTMLButtonElement>(null);
   useDialogFocus(box, () => onClose(false), first);
-  return (
+  // On the body, so a card row it opens from (scrolling, masked at its edges) can't clip it or stack it under the page.
+  return createPortal(
     <div ref={box} className="fixed inset-0 z-[65] grid place-items-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="taste-title" data-testid="taste-quiz">
       <div className="stage-backdrop absolute inset-0 bg-board/50" aria-hidden onClick={() => onClose(false)} />
       <div className="stage-dialog relative max-h-[92svh] w-full max-w-lg overflow-y-auto rounded-2xl border border-line bg-card p-5 shadow-2xl">
         <TasteQuiz onClose={onClose} intro={intro} firstRef={first} />
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
