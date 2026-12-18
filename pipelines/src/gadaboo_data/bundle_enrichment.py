@@ -18,7 +18,7 @@ from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
 from pydantic import Field
 
@@ -26,7 +26,7 @@ from .duck import connect, rows, run, sql_str
 from .layout import enrich_eval_root, enriched_file, latest_enriched_date, read_json
 from .quality import CheckResult
 from .settings import utc_timestamp
-from .wire import Count, IsoDay, PlaceId, Rejected, UtcTimestamp, WireModel, accept
+from .wire import Count, IsoDay, PlaceId, Rejected, UtcTimestamp, WireModel, accept, utf16_max
 
 ENRICHMENT_FILE = "enrichment.jsonl.gz"
 ENRICHMENT_PARQUET_FILE = "enrichment.parquet"
@@ -61,7 +61,7 @@ class BundleEnrichment(WireModel):
     # Taxonomy categories the model chose, at most four (enrich/schema.py).
     tags: list[str] = Field(max_length=4)
     # One line; empty when the model could not say anything the sources support.
-    summary: str = Field(max_length=140)
+    summary: Annotated[str, utf16_max(140)] = Field(max_length=140)
     duration_min: int | None = Field(ge=5, le=1440)
     best_time: Literal["morning", "afternoon", "evening", "night", "any"] | None
     indoor: bool | None

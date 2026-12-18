@@ -14,13 +14,36 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints, ValidationError
 
 from .files import sha256_file, write_jsonl_gz
 from .layout import write_json
 from .quality import CheckResult
 
 # --- value types ----------------------------------------------------------------------------------------
+
+
+def utf16_len(text: str) -> int:
+    """The length of `text` as JavaScript counts it (UTF-16 code units): a character outside the Basic
+    Multilingual Plane, such as most emoji, counts twice."""
+    return len(text.encode("utf-16-le")) // 2
+
+
+def utf16_max(limit: int) -> AfterValidator:
+    """At most `limit` UTF-16 code units, the unit zod's `.max()` counts.
+
+    Pair it with `max_length=limit`: JSON Schema can only say "at most `limit` characters", so that is what the
+    contract exports and what the zod schema is compared with, while this validator applies the count zod
+    actually uses. A string within it is always within `max_length` too (a code point is one or two units).
+    """
+
+    def check(value: str) -> str:
+        if (n := utf16_len(value)) > limit:
+            raise ValueError(f"{n} UTF-16 code units; at most {limit} (the reader counts as JavaScript does)")
+        return value
+
+    return AfterValidator(check)
+
 
 #: "2026-11-22T18:13:26Z": every timestamp in a bundle (settings.utc_timestamp writes it).
 UtcTimestamp = Annotated[str, StringConstraints(pattern=r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")]
@@ -35,7 +58,7 @@ Qid = Annotated[str, StringConstraints(pattern=r"^Q[1-9]\d*$")]
 Sha256Hex = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
 NonEmpty = Annotated[str, StringConstraints(min_length=1)]
 #: A name as the app shows it.
-Name = Annotated[str, StringConstraints(min_length=1, max_length=300)]
+Name = Annotated[str, StringConstraints(min_length=1, max_length=300), utf16_max(300)]
 Count = Annotated[int, Field(ge=0)]
 Latitude = Annotated[float, Field(ge=-90, le=90)]
 Longitude = Annotated[float, Field(ge=-180, le=180)]

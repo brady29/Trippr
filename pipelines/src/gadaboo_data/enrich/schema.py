@@ -8,6 +8,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, field_validator
 
+from ..wire import utf16_len
 from .inputs import taxonomy
 
 BestTime = Literal["morning", "afternoon", "evening", "night", "any"]
@@ -18,7 +19,7 @@ BEST_TIMES: tuple[str, ...] = ("morning", "afternoon", "evening", "night", "any"
 PRICE_LEVELS: tuple[str, ...] = ("free", "$", "$$", "$$$")
 GOOD_FOR: tuple[str, ...] = ("rain", "families", "nightlife", "views")
 
-MAX_SUMMARY_CHARS = 140  # characters (code points), so CJK text gets the same room as English
+MAX_SUMMARY_CHARS = 140  # UTF-16 code units, as the bundle's reader (zod) counts; CJK still counts one each
 MAX_DISPLAY_NAME_CHARS = 80
 MAX_TAGS = 4
 MIN_DURATION_MIN = 5
@@ -87,8 +88,8 @@ class Enrichment(BaseModel):
         if any(unicodedata.category(ch) in ("Cc", "Cs") and ch not in "\n\r\t" for ch in text):
             raise ValueError("summary contains control characters")
         text = strip_urls(text)
-        if len(text) > MAX_SUMMARY_CHARS:
-            raise ValueError(f"summary is {len(text)} characters; the limit is {MAX_SUMMARY_CHARS}")
+        if utf16_len(text) > MAX_SUMMARY_CHARS:
+            raise ValueError(f"summary is {utf16_len(text)} UTF-16 units; the limit is {MAX_SUMMARY_CHARS}")
         return text
 
     @field_validator("duration_min")

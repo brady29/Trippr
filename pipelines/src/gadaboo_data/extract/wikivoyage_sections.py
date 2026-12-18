@@ -7,7 +7,9 @@ link so the app can credit it. Listings become their name and description; image
 templates are dropped. A section longer than the limits is cut at a block boundary and marked `truncated`, so the
 app can point to the rest on Wikivoyage.
 
-The file's shape is mirrored by `wikivoyageSectionsFileSchema` in packages/contracts/src/guide.ts.
+The file's shape is the models below (`WikivoyageSectionsFile`). contract.py exports them with the bundle's, and
+packages/contracts/test/pipeline-contract.test.ts holds `wikivoyageSectionsFileSchema` (packages/contracts/src/guide.ts)
+to them.
 """
 
 from __future__ import annotations
@@ -17,7 +19,9 @@ import re
 import urllib.parse
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Annotated, Any, Literal
+
+from pydantic import AfterValidator, BaseModel, Field, WithJsonSchema
 
 from ..cities import City
 from ..layout import wikivoyage_downloads_dir
@@ -31,6 +35,76 @@ LICENCE_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
 ARTICLE_BASE = "https://en.wikivoyage.org/wiki/"
 MAX_BLOCKS = 40
 MAX_CHARS = 6000
+
+
+# --- the file's format ------------------------------------------------------------------------------------
+
+
+def _absolute_url(value: str) -> str:
+    """What zod's `.url()` accepts, and stricter: an absolute http(s) URL."""
+    parts = urllib.parse.urlsplit(value)
+    if parts.scheme not in ("http", "https") or not parts.netloc:
+        raise ValueError(f"not an absolute http(s) URL: {value!r}")
+    return value
+
+
+#: A link, kept exactly as written (pydantic's URL types would normalise it). Exported as `format: uri`.
+Url = Annotated[str, AfterValidator(_absolute_url), WithJsonSchema({"type": "string", "format": "uri"})]
+
+
+class _Model(BaseModel):
+    """Unknown keys are ignored, as the API's plain zod objects ignore them. Every field is required, so a
+    misspelt key is still caught: the field it was meant for is missing."""
+
+
+class WikivoyageHeading(_Model):
+    kind: Literal["heading"]
+    text: str
+
+
+class WikivoyageText(_Model):
+    kind: Literal["text"]
+    text: str
+
+
+class WikivoyageItem(_Model):
+    """A listing or a bullet: its name (listings) and its text, as written."""
+
+    kind: Literal["item"]
+    name: str | None
+    text: str
+
+
+WikivoyageBlock = Annotated[WikivoyageHeading | WikivoyageText | WikivoyageItem, Field(discriminator="kind")]
+
+
+class WikivoyageSection(_Model):
+    key: Literal["see", "eat", "get_around"]
+    title: str
+    blocks: list[WikivoyageBlock]
+    #: More of the section is on Wikivoyage than was kept.
+    truncated: bool
+
+
+class WikivoyageCity(_Model):
+    article: str
+    url: Url
+    revision: str | None
+    sections: list[WikivoyageSection]
+
+
+class WikivoyageSectionsFile(_Model):
+    """The whole file (seed/wikivoyage-sections.json)."""
+
+    source: Literal["wikivoyage"]
+    licence: str
+    licence_url: Url
+    dump_date: str
+    generated_at: str
+    cities: dict[str, WikivoyageCity]
+
+
+# --- reading the dump ---------------------------------------------------------------------------------------
 
 _HEADING = re.compile(r"^(={2,6})\s*(.*?)\s*\1\s*$")
 _FILE_LINK = re.compile(r"\[\[(?:File|Image):(?:[^\[\]]|\[\[[^\]]*\]\])*\]\]", re.I)
@@ -164,8 +238,9 @@ def article_url(title: str) -> str:
 
 
 def extract_sections(cities: list[City], dump: Path, *, dump_date: str) -> dict[str, Any]:
-    """Every city's sections from a local dump. A city's own article (not its districts) is the one used; when
-    several titles stand for a city, the one that is exactly its name wins."""
+    """Every city's sections from a local dump, as the file holds them (checked against WikivoyageSectionsFile).
+    A city's own article (not its districts) is the one used; when several titles stand for a city, the one that
+    is exactly its name wins."""
     keys = wv.city_keys(cities)
     names = {c.code: c.name.lower() for c in cities}
     chosen: dict[str, tuple[bool, str, str | None, list[dict[str, Any]]]] = {}
@@ -181,7 +256,7 @@ def extract_sections(cities: list[City], dump: Path, *, dump_date: str) -> dict[
         sections = city_sections(text)
         if sections:
             chosen[code] = (exact, title, revision, sections)
-    return {
+    data = {
         "source": "wikivoyage",
         "licence": LICENCE,
         "licence_url": LICENCE_URL,
@@ -192,6 +267,7 @@ def extract_sections(cities: list[City], dump: Path, *, dump_date: str) -> dict[
             for code, (_exact, title, revision, sections) in sorted(chosen.items())
         },
     }
+    return WikivoyageSectionsFile.model_validate(data).model_dump(mode="json")
 
 
 def latest_dump(out: Path) -> tuple[Path, str] | None:
@@ -202,5 +278,6 @@ def latest_dump(out: Path) -> tuple[Path, str] | None:
 
 
 def write_sections(data: dict[str, Any], path: Path) -> None:
+    data = WikivoyageSectionsFile.model_validate(data).model_dump(mode="json")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")

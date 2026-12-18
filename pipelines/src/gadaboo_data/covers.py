@@ -30,14 +30,14 @@ import urllib.parse
 from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Literal, Protocol
+from typing import Annotated, Any, Literal, Protocol
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from .cities import City
 from .layout import covers_file, curated_file, latest_covers_date, read_json, write_json
 from .settings import utc_now, utc_timestamp
-from .wire import CityCode, Count, IsoDay, NonEmpty, Qid, WireModel
+from .wire import CityCode, Count, IsoDay, NonEmpty, Qid, WireModel, utf16_max
 
 log = logging.getLogger(__name__)
 
@@ -80,7 +80,7 @@ LIMIT 5"""
 class BundleCover(WireModel):
     """A Commons file with the credit it needs (bundleCoverSchema)."""
 
-    file: str = Field(min_length=1, max_length=255)
+    file: Annotated[str, utf16_max(255)] = Field(min_length=1, max_length=255)
     width: int | None = Field(default=None, ge=1)
     height: int | None = Field(default=None, ge=1)
     author: str | None

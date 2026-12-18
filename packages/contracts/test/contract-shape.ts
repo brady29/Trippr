@@ -6,7 +6,7 @@ import { z } from "zod";
  * either side uses that is not understood here throws, so a constraint is never skipped in silence.
  */
 export type Shape = { nullable?: true } & (
-  | { kind: "string"; min?: number; max?: number; pattern?: string }
+  | { kind: "string"; min?: number; max?: number; pattern?: string; format?: "url" }
   | { kind: "number"; int: boolean; min?: number; max?: number }
   | { kind: "boolean" }
   | { kind: "any" }
@@ -14,6 +14,8 @@ export type Shape = { nullable?: true } & (
   | { kind: "array"; items: Shape; min?: number; max?: number }
   | { kind: "record"; values: Shape }
   | { kind: "object"; unknownKeys: "strict" | "strip" | "passthrough"; fields: Record<string, Field> }
+  /** One of several objects, told apart by the value of one field: each option under that value. */
+  | { kind: "union"; discriminator: string; options: Record<string, Shape> }
 );
 export interface Field {
   required: boolean;
@@ -48,7 +50,8 @@ export function fromZod(schema: z.ZodTypeAny, at = "$"): Shape {
         else if (check.kind === "regex") {
           if (out.pattern !== undefined || check.regex!.flags) throw new Error(`${at}: one flagless regex per string, please`);
           out.pattern = check.regex!.source;
-        } else if (!STRING_TRANSFORMS.has(check.kind)) throw new Error(`${at}: string check "${check.kind}" is not compared`);
+        } else if (check.kind === "url") out.format = "url";
+        else if (!STRING_TRANSFORMS.has(check.kind)) throw new Error(`${at}: string check "${check.kind}" is not compared`);
       }
       return out;
     }
@@ -78,6 +81,10 @@ export function fromZod(schema: z.ZodTypeAny, at = "$"): Shape {
     case "ZodRecord":
       if (def.keyType._def.typeName !== "ZodString" || def.keyType._def.checks.length) throw new Error(`${at}: record keys must be plain strings`);
       return { kind: "record", values: fromZod(def.valueType, `${at}{}`) };
+    case "ZodDiscriminatedUnion": {
+      const discriminator = def.discriminator as string;
+      return union(discriminator, (def.options as z.ZodTypeAny[]).map((option, i) => fromZod(option, `${at}|${i}`)), at);
+    }
     case "ZodObject": {
       const catchall = def.catchall._def.typeName as string;
       if (catchall !== "ZodNever") throw new Error(`${at}: catchall is not compared`);
@@ -90,12 +97,27 @@ export function fromZod(schema: z.ZodTypeAny, at = "$"): Shape {
   }
 }
 
+/** The options of a discriminated union, each under the one value its discriminator field takes. */
+function union(discriminator: string, options: Shape[], at: string): Shape {
+  const byValue: Record<string, Shape> = {};
+  for (const option of options) {
+    const tag = option.kind === "object" ? option.fields[discriminator] : undefined;
+    if (!tag?.required || tag.shape.kind !== "enum" || tag.shape.values.length !== 1 || tag.shape.nullable) {
+      throw new Error(`${at}: every option of the union needs "${discriminator}" as one required value`);
+    }
+    const value = String(tag.shape.values[0]);
+    if (value in byValue) throw new Error(`${at}: two options of the union share "${discriminator}": ${value}`);
+    byValue[value] = option;
+  }
+  return { kind: "union", discriminator, options: byValue };
+}
+
 // --- from JSON Schema ---------------------------------------------------------------------------------
 
 type Json = Record<string, unknown>;
 
 const KEYWORDS: Record<string, string[]> = {
-  string: ["type", "minLength", "maxLength", "pattern", "enum", "const"],
+  string: ["type", "minLength", "maxLength", "pattern", "format", "enum", "const"],
   integer: ["type", "minimum", "maximum", "enum", "const"],
   number: ["type", "minimum", "maximum", "enum", "const"],
   boolean: ["type", "enum", "const"],
@@ -109,6 +131,20 @@ export function fromJsonSchema(node: Json, root: Json = node, at = "$"): Shape {
     const target = (root.$defs as Record<string, Json> | undefined)?.[name];
     if (!target || Object.keys(node).length !== 1) throw new Error(`${at}: cannot follow ${node.$ref}`);
     return fromJsonSchema(target, root, at);
+  }
+  if (Array.isArray(node.oneOf)) {
+    // A discriminated union as pydantic writes it: oneOf the options, and which value of which field picks each.
+    const disc = node.discriminator as { propertyName?: string; mapping?: Record<string, string> } | undefined;
+    const keys = Object.keys(node).sort().join(",");
+    if (!disc?.propertyName || !disc.mapping || keys !== "discriminator,oneOf") throw new Error(`${at}: only discriminated oneOf unions are compared`);
+    const refs = (node.oneOf as Json[]).map((o) => o.$ref);
+    if (JSON.stringify([...refs].sort()) !== JSON.stringify(Object.values(disc.mapping).sort())) throw new Error(`${at}: the discriminator's mapping is not the oneOf`);
+    const options = (node.oneOf as Json[]).map((o, i) => fromJsonSchema(o, root, `${at}|${i}`));
+    const shape = union(disc.propertyName, options, at);
+    for (const [value, ref] of Object.entries(disc.mapping)) {
+      if (shape.kind !== "union" || shape.options[value] !== options[refs.indexOf(ref)]) throw new Error(`${at}: mapping ${value} -> ${ref} does not match the option's value`);
+    }
+    return shape;
   }
   if (Array.isArray(node.anyOf)) {
     const options = (node.anyOf as Json[]).filter((o) => o.type !== "null");
@@ -124,8 +160,17 @@ export function fromJsonSchema(node: Json, root: Json = node, at = "$"): Shape {
   if ("const" in node) return { kind: "enum", values: [node.const as string] };
   if (Array.isArray(node.enum)) return { kind: "enum", values: sorted(node.enum as string[]) };
   switch (type) {
-    case "string":
-      return defined({ kind: "string", min: node.minLength as number | undefined, max: node.maxLength as number | undefined, pattern: node.pattern as string | undefined });
+    case "string": {
+      // "uri" is the URL check on both sides (zod's .url(); the pipeline's Url type, which is stricter still).
+      if (node.format !== undefined && node.format !== "uri") throw new Error(`${at}: string format ${JSON.stringify(node.format)} is not compared`);
+      return defined({
+        kind: "string",
+        min: node.minLength as number | undefined,
+        max: node.maxLength as number | undefined,
+        pattern: node.pattern as string | undefined,
+        format: node.format === "uri" ? ("url" as const) : undefined,
+      });
+    }
     case "integer":
     case "number":
       return defined({ kind: "number", int: type === "integer", min: node.minimum as number | undefined, max: node.maximum as number | undefined });
