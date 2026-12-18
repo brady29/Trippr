@@ -149,7 +149,7 @@ function PlaceSearch({ onPick, taken }: { onPick: (p: Place) => void; taken: (p:
     staleTime: 5 * 60_000,
   });
   const cities = useQuery({
-    queryKey: ["cities", text],
+    queryKey: keys.cities(text),
     queryFn: () => api<City[]>(`/cities?q=${encodeURIComponent(text)}&limit=8`),
     enabled: text.length >= 1,
     staleTime: 5 * 60_000,
