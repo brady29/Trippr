@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import shutil
 from pathlib import Path
 
 from gadaboo_data import layout
@@ -133,9 +134,12 @@ def test_the_upload_list_comes_from_the_layout(tmp_path):
         "staging/2026-02-05",
         "matched/2026-02-05",
         "curated/2026-02-05",
+        "covers/2026-02-05",
+        "enriched/2026-02-05",
         "bundles/2026-02-05",
         "reports/2026-02-05.md",
         "reports/2026-02-05.json",
+        "reports/2026-02-05.checks.json",
         "reports/2026-02-05.stay.md",
         "reports/2026-02-05.stay.checks.json",
     ]
@@ -144,19 +148,28 @@ def test_the_upload_list_comes_from_the_layout(tmp_path):
     assert run_paths(tmp_path, D3) == [layout.latest_json(tmp_path)]  # nothing ran on that date
 
 
+def test_the_enrichment_covers_and_checks_are_uploaded_only_when_the_run_made_them(tmp_path):
+    make_run(tmp_path, D1)
+    made = {p.relative_to(tmp_path).as_posix() for p in run_paths(tmp_path, D1)}
+    assert {"enriched/2026-01-05", "covers/2026-01-05", "reports/2026-01-05.checks.json"} <= made
+    assert "embeddings/2026-01-05" not in made
+
+    # A run without enrichment, covers or a checks file (the stages are optional) uploads the rest.
+    shutil.rmtree(layout.enriched_file(tmp_path, D1).parent)
+    shutil.rmtree(layout.covers_file(tmp_path, D1).parent)
+    layout.checks_file(tmp_path, D1).unlink()
+    left = {p.relative_to(tmp_path).as_posix() for p in run_paths(tmp_path, D1)}
+    assert left == made - {"enriched/2026-01-05", "covers/2026-01-05", "reports/2026-01-05.checks.json"}
+    assert all(p.exists() for p in run_paths(tmp_path, D1))
+
+
 def test_what_is_not_uploaded_is_listed_with_its_reason(tmp_path):
     left_out = {
         a.path.relative_to(tmp_path).as_posix(): a.note
         for a in layout.run_artefacts(tmp_path, D1)
         if not a.uploaded
     }
-    assert set(left_out) == {
-        "reports/2026-01-05.checks.json",
-        "covers/2026-01-05",
-        "enriched/2026-01-05",
-        "embeddings/2026-01-05",
-    }
-    assert all(left_out.values())
+    assert set(left_out) == {"embeddings/2026-01-05"}
     assert left_out["embeddings/2026-01-05"].startswith("deliberate")
     # Every dated folder and report a run leaves on disk is in the list, uploaded or not, so a new one
     # cannot be forgotten without this test saying so.

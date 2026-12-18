@@ -53,6 +53,8 @@ After `enrich` has run (a laptop job, see [pipelines/README.md](../pipelines/REA
 
 `python -m gadaboo_data run` now ends with curate and bundle after a passing check, adds a bundle section to the run report and uploads `bundles/` with the rest.
 
+**What a run uploads.** `upload` (and `run`, when `DATA_BUCKET` is set) copies the run's `raw/`, `staging/`, `matched/`, `curated/`, `covers/`, `enriched/` and `bundles/` folders for the date, and its reports (`<date>.md`, `.json`, `.checks.json`, `.stay.md`, `.stay.checks.json`, and `latest.json` on a passed run). `enriched/` is kept because it is a paid LLM batch run whose text a re-run would not repeat, `covers/` because Wikidata and Commons answers change, and the checks file because it records why the bundle passed or failed; together they come to a few megabytes a run. `embeddings/<date>/` is not uploaded: it is made on the owner's laptop and uploaded by hand (Semantic search, below). The list is `run_artefacts` in `pipelines/src/gadaboo_data/layout.py`. The load job reads only `bundles/` and `embeddings/`, so the other folders are a record, not an input.
+
 ## Load job
 
 The job reads the newest bundle that passed its checks and verifies (checksums, schema, counts), skipping and logging any it cannot use, then merges it into the graph.

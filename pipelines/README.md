@@ -22,9 +22,9 @@ bundle  ─► bundles/<date>/{places.jsonl.gz, places.parquet, sources.json, ma
 upload  ─► gs://$DATA_BUCKET/...             (same layout)
 ```
 
-`upload` copies the run's `raw/`, `staging/`, `matched/`, `curated/` and `bundles/` folders and its reports. It does not copy
-`embeddings/<date>/` (uploaded by hand, see docs/data-platform.md), `enriched/<date>/`, `covers/<date>/` or
-`reports/<date>.checks.json`; the list and the reason for each is `run_artefacts` in `layout.py`.
+`upload` copies the run's `raw/`, `staging/`, `matched/`, `curated/`, `covers/`, `enriched/` and `bundles/` folders and its
+reports, `<date>.checks.json` included. It does not copy `embeddings/<date>/` (uploaded by hand, see docs/data-platform.md);
+the list, and why, is `run_artefacts` in `layout.py`.
 
 ## Running it locally
 
