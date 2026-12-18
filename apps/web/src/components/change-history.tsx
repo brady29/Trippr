@@ -1,9 +1,10 @@
 "use client";
 
-import { changedByLine, type ChangeSetList, type ChangeSetUndoResult, type ChangeSetView } from "@gadaboo/contracts";
+import { changedByLine, type ChangeSetList, type ChangeSetView } from "@gadaboo/contracts";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
-import { changeToastText, keysAfterChange, undoneLine } from "@/lib/assistant";
+import { changeToastText, undoneLine } from "@/lib/assistant";
+import { undoChangeSet, useAction } from "@/lib/assistant-actions";
 import { api } from "@/lib/api";
 import { useDialogFocus } from "@/lib/focus";
 import { CHANGESET_EVENT, type ChangeSetEvent } from "@/lib/live";
@@ -21,25 +22,14 @@ export function useChangeSets(tripId: string, enabled = true) {
   });
 }
 
-/** Undo one change set, then refresh what it touched (live updates skip your own changes). */
-function useUndo(tripId: string) {
-  const qc = useQueryClient();
-  return async (id: string) => {
-    const res = await api<ChangeSetUndoResult>(`/changesets/${encodeURIComponent(id)}/undo`, { method: "POST" });
-    for (const queryKey of keysAfterChange(tripId)) void qc.invalidateQueries({ queryKey });
-    return res;
-  };
-}
-
 const when = (iso: string) => {
   const d = new Date(iso);
   return Number.isNaN(d.getTime()) ? "" : d.toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 };
 
 function HistoryItem({ cs, tripId }: { cs: ChangeSetView; tripId: string }) {
-  const undo = useUndo(tripId);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<unknown>(null);
+  const qc = useQueryClient();
+  const { busy, error, run } = useAction<"undo">();
   const undone = undoneLine(cs);
   return (
     <li className="rounded-xl border border-line bg-card px-3 py-2.5 text-sm" data-testid="change-history-item">
@@ -55,18 +45,8 @@ function HistoryItem({ cs, tripId }: { cs: ChangeSetView; tripId: string }) {
           <Button
             size="sm"
             variant="ghost"
-            disabled={busy}
-            onClick={async () => {
-              setBusy(true);
-              setError(null);
-              try {
-                await undo(cs.id);
-              } catch (e) {
-                setError(e);
-              } finally {
-                setBusy(false);
-              }
-            }}
+            disabled={busy !== null}
+            onClick={() => void run("undo", () => undoChangeSet(qc, tripId, cs.id))}
           >
             {busy ? "Undoing…" : "Undo"}
           </Button>
@@ -132,8 +112,8 @@ interface Notice {
  */
 export function ChangeNotices({ tripId, canUndo, onSee }: { tripId: string; canUndo: boolean; onSee: () => void }) {
   const [notices, setNotices] = useState<Notice[]>([]);
-  const undo = useUndo(tripId);
-  const [error, setError] = useState<unknown>(null);
+  const qc = useQueryClient();
+  const { error, run } = useAction<"undo">();
 
   useEffect(() => {
     const timers: ReturnType<typeof setTimeout>[] = [];
@@ -162,15 +142,10 @@ export function ChangeNotices({ tripId, canUndo, onSee }: { tripId: string; canU
             <button
               className="min-h-[2.75rem] font-medium text-amber underline-offset-2 hover:underline"
               onClick={async () => {
-                setError(null);
-                try {
-                  await undo(n.id);
-                  dismiss(n.id);
-                } catch (e) {
-                  setError(e);
-                  dismiss(n.id);
-                  onSee();
-                }
+                const undone = await run("undo", () => undoChangeSet(qc, tripId, n.id));
+                dismiss(n.id);
+                // It couldn't be undone: the History sheet says why.
+                if (!undone) onSee();
               }}
             >
               Undo

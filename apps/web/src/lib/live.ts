@@ -5,9 +5,11 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useToast } from "@/components/toast";
-import { API_URL, authHeaders } from "./api";
+import { ApiError } from "./api";
 import { useAuth } from "./auth";
 import { applyChatLive, CHAT_OPEN } from "./chat";
+import { eventStream } from "./event-stream";
+import { FIRST_RETRY_MS, IDLE_MS, mayConnect, nextRetry, retriesAfterEnd } from "./live-policy";
 import { forgetTrip, tripRouteIds } from "./queries";
 import { keys, refreshAfter } from "./query-keys";
 
@@ -35,9 +37,6 @@ type Change = (
 export const CHANGESET_EVENT = "gadaboo:changeset";
 export type ChangeSetEvent = CustomEvent<ChangeSetLive & { tripId: string; by: string }>;
 
-/** Stop listening after this long without any interaction, so idle tabs don't keep the API busy. */
-const IDLE_MS = 15 * 60_000;
-
 /**
  * Listens to the trip's server-sent events while the tab is visible and in
  * use. Other people's changes refetch the affected queries; your own are
@@ -62,7 +61,7 @@ export function useTripLive(tripId: string | undefined): { present: Present[]; c
     let controller: AbortController | null = null;
     let retry: ReturnType<typeof setTimeout> | undefined;
     let idle: ReturnType<typeof setTimeout> | undefined;
-    let backoff = 2000;
+    let backoff = FIRST_RETRY_MS;
     let stopped = false;
     // The trip is gone: once this page has gone too, its cached answers are forgotten (see the cleanup below).
     let gone = false;
@@ -133,49 +132,38 @@ export function useTripLive(tripId: string | undefined): { present: Present[]; c
       }
     };
 
+    const visible = () => document.visibilityState === "visible";
+
     const connect = async () => {
-      if (stopped || controller || document.visibilityState !== "visible") return;
+      if (controller || !mayConnect({ stopped, visible: visible() })) return;
       controller = new AbortController();
       try {
-        const res = await fetch(`${API_URL}/trips/${tripId}/live`, {
-          headers: await authHeaders(),
+        await eventStream(`/trips/${tripId}/live`, {
           signal: controller.signal,
+          onOpen: () => {
+            setConnected(true);
+            backoff = FIRST_RETRY_MS;
+          },
+          onFrame: ({ event, data }) => {
+            if (event === "presence") setPresent(JSON.parse(data) as Present[]);
+            if (event === "change") onChange(JSON.parse(data) as Change);
+          },
         });
+      } catch (e) {
         // Not there for you any more. Only for a trip on your list: a link to someone else's trip just shows its error.
-        if (res.status === 404 && qc.getQueryData<TripListItem[]>(keys.trips)?.some((t) => t.id === tripId)) {
+        if (e instanceof ApiError && e.status === 404 && qc.getQueryData<TripListItem[]>(keys.trips)?.some((t) => t.id === tripId)) {
           controller = null;
           return leaveTrip(null);
         }
-        if (!res.ok || !res.body) throw new Error(`live ${res.status}`);
-        setConnected(true);
-        backoff = 2000;
-        const reader = res.body.getReader();
-        const decoder = new TextDecoder();
-        let buffer = "";
-        for (;;) {
-          const { value, done } = await reader.read();
-          if (done) break;
-          buffer += decoder.decode(value, { stream: true });
-          let cut: number;
-          while ((cut = buffer.indexOf("\n\n")) >= 0) {
-            const block = buffer.slice(0, cut);
-            buffer = buffer.slice(cut + 2);
-            const event = /^event: (.+)$/m.exec(block)?.[1];
-            const data = /^data: (.+)$/m.exec(block)?.[1];
-            if (!event || !data) continue;
-            if (event === "presence") setPresent(JSON.parse(data) as Present[]);
-            if (event === "change") onChange(JSON.parse(data) as Change);
-          }
-        }
-      } catch {
-        /* aborted or network error: reconnect below */
+        /* aborted, turned down or a network error: reconnect below */
       }
       controller = null;
       setConnected(false);
       setPresent([]);
-      if (!stopped && !away && document.visibilityState === "visible") {
-        retry = setTimeout(() => void connect(), soon ? 0 : backoff);
-        if (!soon) backoff = Math.min(backoff * 2, 30_000);
+      if (retriesAfterEnd({ stopped, away, visible: visible() })) {
+        const next = nextRetry(backoff, soon);
+        retry = setTimeout(() => void connect(), next.wait);
+        backoff = next.backoff;
         soon = false;
       }
     };

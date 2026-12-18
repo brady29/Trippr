@@ -28,13 +28,12 @@ export function setTokenGetter(getter: TokenGetter) {
   tokenGetter = getter;
 }
 
-/** The Authorization header for the current user, for requests made outside api(). */
-export async function authHeaders(): Promise<Record<string, string>> {
-  const token = await tokenGetter();
-  return token ? { authorization: `Bearer ${token}` } : {};
-}
-
-async function request(path: string, init: RequestInit = {}, explicitToken?: string): Promise<Response> {
+/**
+ * One request to the API as the current user, answered with the raw response. Anything but a 2xx is thrown as an
+ * ApiError read from the error body. Every request goes through here: api(), upload(), download() and the event
+ * streams (event-stream.ts), so they all carry the same sign-in and fail the same way.
+ */
+export async function request(path: string, init: RequestInit = {}, explicitToken?: string): Promise<Response> {
   const token = explicitToken ?? (await tokenGetter());
   const headers = new Headers(init.headers);
   if (token) headers.set("authorization", `Bearer ${token}`);
@@ -46,13 +45,14 @@ async function request(path: string, init: RequestInit = {}, explicitToken?: str
     throw new ApiError(0, "network", "I can't reach the server. Check your connection and try again.");
   }
   if (!res.ok) {
-    let body: ApiErrorBody | undefined;
+    // Not every refusal is the API's own (a proxy's page, an empty body): then only the status is known.
+    let body: Partial<ApiErrorBody> | undefined;
     try {
-      body = (await res.json()) as ApiErrorBody;
+      body = (await res.json()) as Partial<ApiErrorBody>;
     } catch {
       body = undefined;
     }
-    const error = new ApiError(res.status, body?.error.code ?? "internal", body?.error.message ?? `Request failed (${res.status})`, body?.error.details);
+    const error = new ApiError(res.status, body?.error?.code ?? "internal", body?.error?.message ?? `Request failed (${res.status})`, body?.error?.details);
     // A guest tried something that needs an account: the app shell opens the sign-up sheet.
     if (error.code === "sign_up_needed" && typeof window !== "undefined") window.dispatchEvent(new CustomEvent(SIGN_UP_NEEDED_EVENT, { detail: error.message }));
     throw error;
