@@ -839,6 +839,12 @@ main[tabindex="-1"]:focus {
 .bg-black :focus-visible {
   outline-color: var(--color-mark-glow);
 }
+/* A field drawn as a single rule (the welcome page's questions) shows focus by its rule turning white, not a box.
+   The question itself takes focus on a phone, to keep the keyboard down: no ring round it either. */
+.line-field:focus-visible,
+[data-step-panel]:focus {
+  outline: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
   * {
