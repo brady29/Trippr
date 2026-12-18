@@ -1,7 +1,9 @@
 import { hasRole, type Role } from "@trippr/contracts";
-import type { AuthUser } from "../auth";
 import { forbidden, notFound } from "../errors";
 import type { Repositories } from "../repositories";
+
+/** Whoever is asking: only their id matters here. */
+type Caller = { id: string };
 
 type Found = { tripId: string; routeId?: string; role: Role | null } | null;
 
@@ -19,27 +21,27 @@ function check<T extends NonNullable<Found>>(row: T | null, minimum: Role, what:
  */
 export function createGuards(repos: Repositories) {
   return {
-    async trip(user: AuthUser, tripId: string, minimum: Role) {
+    async trip(user: Caller, tripId: string, minimum: Role) {
       return check(await repos.access.tripRole(tripId, user.id), minimum, "Trip");
     },
-    async route(user: AuthUser, routeId: string, minimum: Role) {
+    async route(user: Caller, routeId: string, minimum: Role) {
       return check(await repos.access.routeRole(routeId, user.id), minimum, "Route") as {
         tripId: string;
         routeId: string;
         role: Role;
       };
     },
-    async stop(user: AuthUser, stopId: string, minimum: Role) {
+    async stop(user: Caller, stopId: string, minimum: Role) {
       return check(await repos.access.stopRole(stopId, user.id), minimum, "Stop") as {
         tripId: string;
         routeId: string;
         role: Role;
       };
     },
-    async activity(user: AuthUser, activityId: string, minimum: Role) {
+    async activity(user: Caller, activityId: string, minimum: Role) {
       return check(await repos.access.activityRole(activityId, user.id), minimum, "Activity");
     },
-    async leg(user: AuthUser, legId: string, minimum: Role) {
+    async leg(user: Caller, legId: string, minimum: Role) {
       return check(await repos.explorer.legRole(legId, user.id), minimum, "Leg") as {
         tripId: string;
         routeId: string;
@@ -48,10 +50,10 @@ export function createGuards(repos: Repositories) {
         role: Role;
       };
     },
-    async area(user: AuthUser, areaId: string, minimum: Role) {
+    async area(user: Caller, areaId: string, minimum: Role) {
       return check(await repos.explorer.areaRole(areaId, user.id), minimum, "Area");
     },
-    async hotel(user: AuthUser, hotelId: string, minimum: Role) {
+    async hotel(user: Caller, hotelId: string, minimum: Role) {
       return check(await repos.explorer.hotelRole(hotelId, user.id), minimum, "Hotel");
     },
   };

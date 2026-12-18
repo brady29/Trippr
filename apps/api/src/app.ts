@@ -5,7 +5,8 @@ import { ZodError, type ZodTypeAny, type z } from "zod";
 import { createAuth, type Auth, type AuthUser } from "./auth";
 import type { Config } from "./config";
 import type { GraphClient } from "./db/graph";
-import { AppError, badRequest, forbidden, unauthorized } from "./errors";
+import { AppError, forbidden, unauthorized } from "./errors";
+import { parse } from "./parse";
 import { createRedisBus, LiveHub, type LiveBus, type LiveChange } from "./live";
 import { publicRules, RateLimiter } from "./services/rate-limit";
 import { createRepositories, type Repositories } from "./repositories";
@@ -45,6 +46,7 @@ import { searchRoutes } from "./routes/search";
 import { stayRoutes } from "./routes/stay";
 import { tripRoutes } from "./routes/trips";
 import { createGuards, type Guards } from "./services/guards";
+import { createTripOps, type TripOps } from "./services/trip-ops";
 import { createFlightPrices, type FlightPrices, type FlightPricesOptions } from "./services/flights/service";
 import { createFx, type Fx } from "./services/fx/service";
 import { createIdeas, type Ideas } from "./services/ideas/service";
@@ -75,6 +77,8 @@ export interface AppContext {
   repos: Repositories;
   auth: Auth;
   guards: Guards;
+  /** Everything that can be done to a trip, as whoever is doing it; the handlers, the inbox and the assistant all go through it. */
+  ops: TripOps;
   /** Flight price history and booking signal; off unless FLIGHT_PRICES_ENABLED and a provider is configured. */
   flights: FlightPrices;
   /** Exchange rates for expenses (Bank of Canada, else the built-in table). */
@@ -98,8 +102,10 @@ export interface AppContext {
   /** Finds and sets activity pins. */
   places: Places;
   log: FastifyBaseLogger;
-  /** Calls this API in-process, e.g. to apply an inbox item as the person who sent it. */
+  /** Calls this API in-process: the assistant's read-only tools look at the trip this way, as the member asking. */
   inject(opts: InjectOptions): Promise<{ statusCode: number; json(): unknown; body: string }>;
+  /** An unexpected failure that was dealt with where it happened: logged, and sent to error monitoring. */
+  report(error: unknown, where: string): void;
   /** The signed-in caller; throws 401 when there is none. */
   user(req: FastifyRequest): AuthUser;
   parse<S extends ZodTypeAny>(schema: S, data: unknown): z.output<S>;
@@ -261,24 +267,36 @@ export async function buildApp({
   // On by default when Gemini is set up; INBOX_LOOKUP=off turns it off.
   const lookupOn = config.INBOX_LOOKUP ? config.INBOX_LOOKUP === "on" : Boolean(gemini);
   const lookup = !lookupOn ? null : (placeLookup ?? (gemini ? createGeminiLookup(gemini, { model: config.INBOX_MODEL }) : null));
+  const guards = createGuards(repos);
+  const places = createPlaces({
+    repos,
+    geocoder: geocoder ?? (config.GEOCODER === "nominatim" ? createNominatim({ userAgent: config.GEOCODER_USER_AGENT }) : noGeocoder),
+    resolveShortLink,
+  });
+  const ideas = createIdeas({
+    repos,
+    enabled: (config.IDEAS ?? (config.NODE_ENV === "test" ? "off" : "on")) === "on",
+    wikidata: { fetchImpl: ideasFetch ?? fetch, userAgent: config.GEOCODER_USER_AGENT },
+    log: app.log,
+    notify: (tripId) => live.publish(tripId, { kind: "activities" }, "system"),
+  });
+  const fx = createFx({ repos, enabled: (config.FX_RATES ?? (config.NODE_ENV === "test" ? "off" : "boc")) === "boc", ...(fxFetch ? { fetchImpl: fxFetch } : {}), log: app.log });
+  const notify: AppContext["notify"] = (tripId, change, by) => live.publish(tripId, change, by);
   const ctx: AppContext = {
     gemini,
     inboxReader: reader,
     placeLookup: lookup,
     inbox: undefined as unknown as Inbox,
     setup: undefined as unknown as TripSetup,
-    places: createPlaces({
-      repos,
-      geocoder: geocoder ?? (config.GEOCODER === "nominatim" ? createNominatim({ userAgent: config.GEOCODER_USER_AGENT }) : noGeocoder),
-      resolveShortLink,
-    }),
+    places,
     log: app.log,
     inject: (opts) => app.inject(opts),
     config,
     db,
     repos,
     auth,
-    guards: createGuards(repos),
+    guards,
+    ops: createTripOps({ repos, guards, places, fx, ideas, notify }),
     flights: createFlightPrices({ config, repos, ...flightPrices }),
     media: createMedia({
       repos,
@@ -297,27 +315,19 @@ export async function buildApp({
       source: { fetchImpl: climateFetch ?? fetch, userAgent: config.GEOCODER_USER_AGENT },
       log: app.log,
     }),
-    ideas: createIdeas({
-      repos,
-      enabled: (config.IDEAS ?? (config.NODE_ENV === "test" ? "off" : "on")) === "on",
-      wikidata: { fetchImpl: ideasFetch ?? fetch, userAgent: config.GEOCODER_USER_AGENT },
-      log: app.log,
-      notify: (tripId) => live.publish(tripId, { kind: "activities" }, "system"),
-    }),
-    fx: createFx({ repos, enabled: (config.FX_RATES ?? (config.NODE_ENV === "test" ? "off" : "boc")) === "boc", ...(fxFetch ? { fetchImpl: fxFetch } : {}), log: app.log }),
+    ideas,
+    fx,
     live,
-    notify(tripId, change, by) {
-      live.publish(tripId, change, by);
+    notify,
+    report(error, where) {
+      app.log.error({ err: error, where }, "unhandled error");
+      onError?.(error, { method: "INTERNAL", route: where });
     },
     user(req) {
       if (!req.authUser) throw unauthorized();
       return req.authUser;
     },
-    parse(schema, data) {
-      const result = schema.safeParse(data ?? {});
-      if (!result.success) throw badRequest("Invalid request", result.error.flatten());
-      return result.data;
-    },
+    parse,
   };
 
   ctx.inbox = createInbox(ctx);

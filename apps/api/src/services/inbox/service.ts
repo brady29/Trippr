@@ -8,9 +8,8 @@ import {
   type InboxSource,
   type FoundPlace,
   type InboxSuggestion,
-  type LedgerView,
   type LegSuggestion,
-  type LibraryActivity,
+  type PatchActivityBody,
   type Role,
   type RouteView,
   type StaySuggestion,
@@ -22,6 +21,7 @@ import { AppError, badRequest } from "../../errors";
 import { nowIso } from "../../ids";
 import type { StoredRoute } from "../../repositories";
 import { buildRouteView } from "../route-view";
+import { pinNote, type Actor } from "../trip-ops";
 import { findLinks, htmlToText, previewLinks, type LinkPreview } from "./links";
 import { findPlace, LOOKUP_BUDGET_MS, MAX_LOOKUPS_PER_MESSAGE, type FindOutcome, type LookupCity, type LookupInput } from "./lookup";
 import { MAX_BODY_CHARS, type ExtractedItem, type ReaderContext } from "./reader";
@@ -86,7 +86,7 @@ export const stopLabel = (s: StopView) => `${s.city.name} (stop ${s.order + 1})`
 
 /**
  * Reads inbox messages into suggestions and applies them. Applying goes
- * through the API's own endpoints as the person responsible, so the same
+ * through the trip operations as the person responsible, so the same
  * validation, role checks, version locking and live updates apply as when
  * someone adds the ticket by hand.
  */
@@ -98,7 +98,7 @@ interface Found {
 }
 
 export function createInbox(ctx: AppContext) {
-  const { repos, config } = ctx;
+  const { repos, config, ops } = ctx;
 
   async function currentRoute(tripId: string): Promise<StoredRoute | null> {
     const ids = await repos.trips.routeIds(tripId);
@@ -211,24 +211,6 @@ export function createInbox(ctx: AppContext) {
     return `${city ?? "This place"} isn't on the current route. Pick a stop to add it to.`;
   }
 
-  /** Calls the API as `actor` with a short-lived token. */
-  async function actingAs(actor: { id: string; name: string | null }) {
-    const token = await ctx.auth.issue({ id: actor.id, name: actor.name }, "5m");
-    return async <T = unknown>(method: "GET" | "POST" | "PUT" | "PATCH", url: string, payload?: object): Promise<T> => {
-      const res = await ctx.inject({ method, url, ...(payload ? { payload } : {}), headers: { authorization: `Bearer ${token}` } });
-      let body: { error?: { message?: string } } | undefined;
-      try {
-        body = res.json() as typeof body;
-      } catch {
-        body = undefined;
-      }
-      if (res.statusCode >= 400) throw new AppError(res.statusCode, "bad_request", body?.error?.message ?? `Request failed (${res.statusCode})`);
-      return body as T;
-    };
-  }
-
-  type Call = Awaited<ReturnType<typeof actingAs>>;
-
   /** A route-structure write with the route's current version, retried once if someone else wrote first. */
   async function withVersion<T>(routeId: string, write: (version: number) => Promise<T>): Promise<T> {
     for (let attempt = 0; ; attempt++) {
@@ -284,14 +266,14 @@ export function createInbox(ctx: AppContext) {
     return { kind: hub.kind, id: hub.hubId };
   }
 
-  async function addLeg(call: Call, routeId: string, stop: StopView, s: LegSuggestion): Promise<string> {
+  async function addLeg(actor: Actor, routeId: string, stop: StopView, s: LegSuggestion): Promise<string> {
     const day = (s.departAt ?? "").slice(0, 10);
     const dup = stop.legs.find((l) => s.number && l.number === s.number && (!day || (l.departAt ?? "").startsWith(day)));
     if (dup) return `${s.number} is already on ${stopLabel(stop)}.`;
     const from = await hubFor("from", s);
     const to = await hubFor("to", s);
     await withVersion(routeId, (version) =>
-      call("POST", `/stops/${stop.id}/legs`, {
+      ops.routes.addLeg(actor, stop.id, {
         mode: s.mode,
         from,
         to,
@@ -309,20 +291,20 @@ export function createInbox(ctx: AppContext) {
     return `Added to ${stopLabel(stop)} as ${s.status}.`;
   }
 
-  async function addStay(call: Call, tripId: string, actorId: string, routeId: string, stop: StopView, s: StaySuggestion): Promise<string> {
+  async function addStay(actor: Actor, tripId: string, routeId: string, stop: StopView, s: StaySuggestion): Promise<string> {
     const city = stop.city.code;
-    const hotels = await repos.explorer.listHotels(tripId, actorId, { city });
+    const hotels = await repos.explorer.listHotels(tripId, actor.id, { city });
     let hotel = hotels.find((h) => norm(h.name) === norm(s.hotelName));
     if (!hotel) {
-      const areas = await repos.explorer.listAreas(tripId, actorId, { city });
+      const areas = await repos.explorer.listAreas(tripId, actor.id, { city });
       const areaName = s.areaName ?? "Booked hotels";
       let area = areas.find((a) => norm(a.name) === norm(areaName));
-      if (!area) area = await call("POST", "/areas", { tripId, cityCode: city, name: areaName });
+      if (!area) area = await ops.lodging.createArea(actor, { tripId, cityCode: city, name: areaName });
       // A pin from the place lookup only when it was confident; otherwise the hotel waits for one.
       const pinned = s.place?.placeStatus === "placed" && s.place.lat != null && s.place.lon != null;
-      hotel = await call("POST", "/hotels", {
+      hotel = await ops.lodging.createHotel(actor, {
         tripId,
-        areaId: area!.id,
+        areaId: area.id,
         name: s.hotelName,
         url: s.url ?? s.place?.website ?? null,
         ...(pinned ? { lat: s.place!.lat, lon: s.place!.lon } : {}),
@@ -331,10 +313,11 @@ export function createInbox(ctx: AppContext) {
         sleeps: 2,
       });
     }
-    const existing = stop.stays.find((st) => st.hotel.id === hotel!.id);
+    const hotelId = hotel.id;
+    const existing = stop.stays.find((st) => st.hotel.id === hotelId);
     if (existing?.status === "booked") return `${s.hotelName} is already booked for ${stopLabel(stop)}.`;
     await withVersion(routeId, (version) =>
-      call("PUT", `/stops/${stop.id}/stays/${hotel!.id}`, {
+      ops.routes.setStay(actor, stop.id, hotelId, {
         status: s.status,
         ...(s.rooms ? { rooms: s.rooms } : {}),
         // A booking keeps the dates on the confirmation, so the route builder can work around them.
@@ -356,102 +339,53 @@ export function createInbox(ctx: AppContext) {
    * it by hand, or it already has one and the new find isn't confident.
    * Returns a short note about the pin.
    */
-  async function enrichActivity(
-    call: Call,
-    tripId: string,
-    actorId: string,
-    activityId: string,
-    place: FoundPlace | null | undefined,
-    sourceUrl: string | null,
-  ): Promise<string> {
+  async function enrichActivity(actor: Actor, tripId: string, activityId: string, place: FoundPlace | null | undefined, sourceUrl: string | null): Promise<string> {
     if (!place && !sourceUrl) return "";
-    const activity = await repos.activities.get(tripId, actorId, activityId);
+    const activity = await repos.activities.get(tripId, actor.id, activityId);
     if (!activity) return "";
-    const patch: Record<string, unknown> = {};
+    const patch: PatchActivityBody = {};
     if (!activity.url && sourceUrl) patch.url = sourceUrl;
     if (!activity.website && place?.website) patch.website = place.website;
     if (!activity.ticketUrl && place?.ticketUrl) patch.ticketUrl = place.ticketUrl;
     if (!activity.reserveUrl && place?.reserveUrl) patch.reserveUrl = place.reserveUrl;
     if (!activity.when && place?.eventDate) patch.when = { on: place.eventDate };
-    let changed = false;
-    let pinNote = "";
     try {
-      if (Object.keys(patch).length) {
-        await call("PATCH", `/activities/${activity.id}`, patch);
-        changed = true;
-      }
-      const hasPin = activity.lat != null && activity.lon != null;
-      const better = !hasPin || place?.placeStatus === "placed";
-      if (place && (place.placeStatus || place.mapsUrl) && activity.placeStatus !== "manual" && better) {
-        await ctx.places.pinFound(activity, {
-          point: place.lat != null && place.lon != null ? { lat: place.lat, lon: place.lon } : null,
-          address: place.address ?? null,
-          status: place.placeStatus ?? null,
-          mapsUrl: activity.mapsUrl ? null : (place.mapsUrl ?? null),
-        });
-        changed = true;
-        if (place.placeStatus === "check") pinNote = " Check the pin on the map.";
-        if (place.placeStatus === "not_found") pinNote = " Couldn't find it on the map.";
-      }
+      if (Object.keys(patch).length) await ops.activities.patch(actor, activity.id, patch);
+      if (place && (await ops.activities.pinFound(actor, activity, place))) return pinNote(place);
     } catch (e) {
-      if (!(e instanceof AppError)) throw e;
-      ctx.log.warn({ err: e }, "couldn't update the activity after a lookup");
+      // The idea itself is there either way; what the lookup found is a bonus.
+      if (e instanceof AppError) ctx.log.warn({ err: e }, "couldn't update the activity after a lookup");
+      else ctx.report(e, "inbox: updating an activity after a lookup");
     }
-    if (changed) ctx.notify(tripId, { kind: "activities" }, actorId);
-    return pinNote;
+    return "";
   }
 
-  async function addActivity(call: Call, tripId: string, actorId: string, s: ActivitySuggestion): Promise<{ note: string; activityId: string }> {
+  async function addActivity(actor: Actor, tripId: string, s: ActivitySuggestion): Promise<{ note: string; activityId: string }> {
     const code = s.cityCode!;
-    const existing = await call<{ id: string; title: string; url?: string | null }[]>("GET", `/cities/${code}/activities?tripId=${encodeURIComponent(tripId)}`);
+    const existing = await ops.activities.inCity(actor, tripId, code);
     const city = await repos.cities.get(code);
     const dup = existing.find((a) => (s.url && a.url === s.url) || norm(a.title) === norm(s.title));
     if (dup) {
       // Already an idea: it still gets the links and pin the lookup found, where it has none.
-      const pinNote = s.place ? await enrichActivity(call, tripId, actorId, dup.id, s.place, s.url) : "";
+      const pinned = s.place ? await enrichActivity(actor, tripId, dup.id, s.place, s.url) : "";
       const filled = s.place ? " Added the links that were missing." : "";
-      return { note: `${dup.title} is already in ${city?.name ?? code}'s ideas.${filled}${pinNote}`, activityId: dup.id };
+      return { note: `${dup.title} is already in ${city?.name ?? code}'s ideas.${filled}${pinned}`, activityId: dup.id };
     }
-    const place = s.place ?? null;
-    const created = await call<{ id: string; placeStatus?: LibraryActivity["placeStatus"] }>("POST", "/activities", {
-      tripId,
-      cityCode: code,
-      title: s.title,
-      tags: s.tags,
-      url: s.url,
-      costCad: s.costCad,
-      // What the place lookup found; absent when it didn't run.
-      ...(place?.website ? { website: place.website } : {}),
-      ...(place?.ticketUrl ? { ticketUrl: place.ticketUrl } : {}),
-      ...(place?.reserveUrl ? { reserveUrl: place.reserveUrl } : {}),
-      ...(place?.eventDate ? { when: { on: place.eventDate } } : {}),
-    });
-    if (s.note) await call("POST", `/activities/${created.id}/comments`, { text: `From the inbox: ${s.note}`.slice(0, 280) });
-    let pinNote = "";
-    if (place && (place.placeStatus || place.mapsUrl)) {
-      await ctx.places.pinFound(
-        { id: created.id, placeStatus: created.placeStatus },
-        {
-          point: place.lat != null && place.lon != null ? { lat: place.lat, lon: place.lon } : null,
-          address: place.address ?? null,
-          status: place.placeStatus ?? null,
-          mapsUrl: place.mapsUrl ?? null,
-        },
-      );
-      ctx.notify(tripId, { kind: "activities" }, actorId);
-      if (place.placeStatus === "check") pinNote = " Check the pin on the map.";
-      if (place.placeStatus === "not_found") pinNote = " Couldn't find it on the map.";
-    }
-    return { note: `Added to ${city?.name ?? code}'s ideas.${pinNote}`, activityId: created.id };
+    const created = await ops.activities.createFound(
+      actor,
+      { tripId, cityCode: code, title: s.title, tags: s.tags, url: s.url, costCad: s.costCad },
+      { place: s.place, comment: s.note ? `From the inbox: ${s.note}` : null },
+    );
+    return { note: `Added to ${city?.name ?? code}'s ideas.${created.pinNote}`, activityId: created.activity.id };
   }
 
   /** Adds an item's suggestion to the trip as `actor`. Failures are recorded on the item, not thrown. */
   /** A receipt becomes a shared expense: paid by whoever sent it (or accepts it), split equally between everyone on the ledger. */
-  async function addExpense(call: Call, tripId: string, actor: { id: string; name: string | null }, s: ExpenseSuggestion): Promise<{ note: string; expenseId: string }> {
+  async function addExpense(actor: Actor, tripId: string, s: ExpenseSuggestion): Promise<{ note: string; expenseId: string }> {
     if (!(s.currency in CURRENCIES)) throw new ApplyError(`Trippr doesn't know the currency ${s.currency}. Record it on the Expenses page.`);
-    const ledger = await call<LedgerView>("GET", `/trips/${tripId}/expenses`);
+    const ledger = await ops.expenses.ledger(actor, tripId);
     if (!ledger.people.some((p) => p.id === actor.id)) throw new ApplyError("Only someone on the trip's ledger can add an expense.");
-    const created = await call<{ id: string }>("POST", `/trips/${tripId}/expenses`, {
+    const { expense } = await ops.expenses.create(actor, tripId, {
       title: s.title,
       amount: s.amount,
       currency: s.currency,
@@ -462,12 +396,12 @@ export function createInbox(ctx: AppContext) {
       notes: ["From the trip inbox.", s.note].filter(Boolean).join(" "),
     });
     return {
-      expenseId: created.id,
+      expenseId: expense.id,
       note: `Added to the expenses: ${formatMoney(s.amount, s.currency)} paid by ${actor.name ?? "the sender"}, split between everyone. Change who paid or the split there.`,
     };
   }
 
-  async function apply(itemId: string, actor: { id: string; name: string | null }, override?: AcceptBody): Promise<InboxItem> {
+  async function apply(itemId: string, actor: Actor, override?: AcceptBody): Promise<InboxItem> {
     const item = await repos.inbox.get(itemId);
     if (!item) throw badRequest("That inbox item is gone");
     if (item.status === "applied") return item;
@@ -489,28 +423,29 @@ export function createInbox(ctx: AppContext) {
       });
 
     try {
-      const call = await actingAs(actor);
       let note: string;
       if (suggestion.kind === "expense") {
-        const added = await addExpense(call, item.tripId, actor, suggestion);
+        const added = await addExpense(actor, item.tripId, suggestion);
         suggestion = { ...suggestion, expenseId: added.expenseId };
         note = added.note;
       } else if (suggestion.kind === "activity") {
         if (!suggestion.cityCode) throw new ApplyError("Pick the city this is in first.");
-        const added = await addActivity(call, item.tripId, actor.id, suggestion);
+        const added = await addActivity(actor, item.tripId, suggestion);
         suggestion = { ...suggestion, activityId: added.activityId };
         note = added.note;
       } else {
         if (!stored || !target) throw new ApplyError("Pick a stop on the current route first.");
         note =
           suggestion.kind === "leg"
-            ? await addLeg(call, stored.route.id, target, suggestion)
-            : await addStay(call, item.tripId, actor.id, stored.route.id, target, suggestion);
+            ? await addLeg(actor, stored.route.id, target, suggestion)
+            : await addStay(actor, item.tripId, stored.route.id, target, suggestion);
       }
       await record("applied", note, { appliedBy: actor.name ?? "Someone", appliedAt: nowIso() });
     } catch (e) {
-      if (!(e instanceof ApplyError || e instanceof AppError)) throw e;
-      await record("failed", e.message);
+      // Anything unexpected is reported and shown on the item, so one bad item doesn't stop the rest of a message.
+      const expected = e instanceof ApplyError || e instanceof AppError;
+      if (!expected) ctx.report(e, "inbox: applying an item");
+      await record("failed", expected ? e.message : "Something went wrong");
     }
     ctx.notify(item.tripId, { kind: "inbox" }, actor.id);
     return (await repos.inbox.get(itemId))!;
@@ -729,7 +664,7 @@ export function createInbox(ctx: AppContext) {
    * An idea that was already added gets the links it is missing and, unless a
    * person placed it by hand, the new pin.
    */
-  async function lookupAgain(itemId: string, actor: { id: string; name: string | null }): Promise<InboxItem> {
+  async function lookupAgain(itemId: string, actor: Actor): Promise<InboxItem> {
     const item = await repos.inbox.get(itemId);
     if (!item) throw badRequest("That inbox item is gone");
     if (!ctx.placeLookup) throw new AppError(503, "unavailable", "Finding places is turned off on this server");
@@ -756,8 +691,7 @@ export function createInbox(ctx: AppContext) {
 
     const place = updated.kind === "activity" ? updated.place : null;
     if (outcome.state === "done" && updated.kind === "activity" && updated.activityId && place && item.status === "applied") {
-      const call = await actingAs(actor);
-      await enrichActivity(call, item.tripId, actor.id, updated.activityId, place, updated.url);
+      await enrichActivity(actor, item.tripId, updated.activityId, place, updated.url);
     }
     ctx.notify(item.tripId, { kind: "inbox" }, actor.id);
     return (await repos.inbox.get(itemId))!;

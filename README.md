@@ -128,12 +128,14 @@ The browser never talks to the database. Every read and write goes through the A
 | Auth | Clerk session tokens verified against JWKS; the API also signs its own tokens for local sign-in and the demo |
 | AI | Gemini through `@google/genai`: Vertex AI with the service account's credentials in production, the Gemini Developer API with `GEMINI_API_KEY` locally. Optional request features a model turns down (grounding next to function calls, a schema next to tools, thinking levels, Maps) are dropped and retried, so a model swap degrades instead of failing |
 | Trip setup | A planner agent: Gemini with four functions over the graph (search places, cities in a country, city details, travel between), Google Maps and Search grounding, and a JSON answer checked with zod; the rules fit the route to the dates. Falls back to the built-in rules when no model is set up or the model fails |
-| Inbox | Postmark inbound webhook; Gemini (JSON output, PDFs and photos read natively) turns emails and links into legs, stays and activities, with links looked up through Google Search, Maps and URL context grounding, applied through the API's own routes as the sender |
+| Inbox | Postmark inbound webhook; Gemini (JSON output, PDFs and photos read natively) turns emails and links into legs, stays and activities, with links looked up through Google Search, Maps and URL context grounding, applied through the same trip operations the API's handlers call, as the sender |
 | Errors | Sentry on the web app and API (optional; off unless a DSN is set), with request bodies, tokens and query strings scrubbed |
 | CI/CD | GitHub Actions: lint, typecheck, unit, integration (both databases), e2e, Docker build; deploy on merge to main |
 
 ```
 apps/api            Fastify service: routes, auth, repositories, Cypher files
+  src/services/trip-ops   what can be done to a trip, as whoever is doing it: role check, input check, the write,
+                          live update. The HTTP handlers, the inbox and the assistant's Apply all call it
   src/repositories/cypher/<aggregate>/*.cypher   every query, with optional *.neo4j / *.falkordb overrides
 apps/web            Next.js app: screens, components, Playwright smoke tests
 packages/rules      dates, China entries, fixed-date checks (+ Vitest)

@@ -55,12 +55,12 @@ const STATION_KIND: Record<string, string[]> = { hsr: ["hsr", "rail"], train: ["
 /**
  * Suggested changes, the part that talks to the API: checking suggestions as
  * the editor sees the trip (and finding the place behind new ideas), then
- * Apply and Dismiss. Apply sends the normal API requests in-process as the
- * editor, so role checks, validation, version locking and live updates
+ * Apply and Dismiss. Apply makes the change through the trip operations as
+ * the editor, so role checks, validation, version locking and live updates
  * behave exactly as if they had made the change by hand.
  */
 export function createProposals(ctx: AppContext, repo: AssistantRepository) {
-  const { repos } = ctx;
+  const { repos, ops } = ctx;
 
   async function hubsFor(items: ProposalInput[]): Promise<Map<string, Hub>> {
     const hubs = new Map<string, Hub>();
@@ -198,25 +198,6 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
 
   // --- apply and dismiss --------------------------------------------------------
 
-  /** A request against this API as `user`, returning the status and body instead of throwing. */
-  async function asUser(user: AuthUser) {
-    const token = await ctx.auth.issue({ id: user.id, name: user.name ?? null }, "5m");
-    return async <T = unknown>(method: "GET" | "POST" | "PUT" | "PATCH", url: string, payload?: object): Promise<T> => {
-      const res = await ctx.inject({ method, url, ...(payload ? { payload } : {}), headers: { authorization: `Bearer ${token}` } });
-      let body: { error?: { code?: string; message?: string } } | undefined;
-      try {
-        body = res.json() as typeof body;
-      } catch {
-        body = undefined;
-      }
-      if (res.statusCode >= 400) {
-        const code = res.statusCode === 409 ? "version_conflict" : res.statusCode === 403 ? "forbidden" : res.statusCode === 404 ? "not_found" : "bad_request";
-        throw new AppError(res.statusCode, code, body?.error?.message ?? `Request failed (${res.statusCode})`);
-      }
-      return body as T;
-    };
-  }
-
   /** Saves a change to the member's thread, on top of whatever is stored now. */
   async function save(user: AuthUser, tripId: string, change: (turns: AssistantTurn[]) => AssistantTurn[]): Promise<AssistantTurn[]> {
     const next = change(await repo.turns(user.id, tripId));
@@ -226,50 +207,26 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
 
   type Outcome = { note: string | null; target: AssistantProposalTarget; view?: RouteView };
 
-  async function run(call: Awaited<ReturnType<typeof asUser>>, user: AuthUser, tripId: string, p: AssistantProposal): Promise<Outcome> {
+  async function run(user: AuthUser, tripId: string, p: AssistantProposal): Promise<Outcome> {
     const change = p.change;
     const routeId = p.routeId!;
     const version = p.version!;
     switch (change.kind) {
       case "add_activity": {
-        const existing = await call<LibraryActivity[]>("GET", `/cities/${enc(change.cityCode)}/activities?tripId=${enc(tripId)}`);
+        const existing = await ops.activities.inCity(user, tripId, change.cityCode);
         const dup = existing.find((a) => norm(a.title) === norm(change.title));
         if (dup) throw badRequest(`"${dup.title}" is already one of ${dup.cityName}'s ideas.`);
-        const place = change.place ?? null;
-        const created = await call<LibraryActivity>("POST", "/activities", {
-          tripId,
-          cityCode: change.cityCode,
-          title: change.title,
-          tags: change.tags,
-          url: change.url,
-          // What the place lookup found; absent when it didn't run.
-          ...(place?.website ? { website: place.website } : {}),
-          ...(place?.ticketUrl ? { ticketUrl: place.ticketUrl } : {}),
-          ...(place?.reserveUrl ? { reserveUrl: place.reserveUrl } : {}),
-          ...(place?.eventDate ? { when: { on: place.eventDate } } : {}),
-        });
-        if (change.note) await call("POST", `/activities/${enc(created.id)}/comments`, { text: change.note.slice(0, 280) });
-        let note = `Added to ${created.cityName}'s ideas.`;
         // The pin follows the inbox's rules: the geocoder's point, "placed" only when the lookup was confident.
-        if (place && (place.placeStatus || place.mapsUrl)) {
-          await ctx.places.pinFound(
-            { id: created.id, placeStatus: created.placeStatus },
-            {
-              point: place.lat != null && place.lon != null ? { lat: place.lat, lon: place.lon } : null,
-              address: place.address ?? null,
-              status: place.placeStatus ?? null,
-              mapsUrl: place.mapsUrl ?? null,
-            },
-          );
-          ctx.notify(tripId, { kind: "activities" }, user.id);
-          if (place.placeStatus === "check") note += " Check the pin on the map.";
-          if (place.placeStatus === "not_found") note += " Couldn't find it on the map.";
-        }
-        return { note, target: { kind: "map", focus: [`act:${created.id}`] } };
+        const { activity, pinNote } = await ops.activities.createFound(
+          user,
+          { tripId, cityCode: change.cityCode, title: change.title, tags: change.tags, url: change.url },
+          { place: change.place, comment: change.note },
+        );
+        return { note: `Added to ${activity.cityName}'s ideas.${pinNote}`, target: { kind: "map", focus: [`act:${activity.id}`] } };
       }
       case "plan_activity": {
-        // Planning needs no version in the API; apply() checked it just before.
-        const view = await call<RouteView>("PUT", `/stops/${enc(change.stopId)}/plans/${enc(change.activityId)}`, {
+        // Planning needs no version; apply() checked it just before.
+        const view = await ops.routes.plan(user, change.stopId, change.activityId, {
           ...(change.day !== undefined ? { day: change.day } : {}),
           ...(change.startTime !== undefined ? { startTime: change.startTime } : {}),
           ...(change.durationMin !== undefined ? { durationMin: change.durationMin } : {}),
@@ -277,14 +234,14 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
         return { note: null, target: { kind: "itinerary", routeId }, view };
       }
       case "set_nights": {
-        const view = await call<RouteView>("PATCH", `/stops/${enc(change.stopId)}`, { nights: change.nights, version });
+        const view = await ops.routes.patchStop(user, change.stopId, { nights: change.nights, version });
         return { note: null, target: { kind: "route", routeId }, view };
       }
       case "add_stop": {
-        const current = await call<RouteView>("GET", `/routes/${enc(routeId)}`);
+        const current = await ops.routes.get(user, routeId);
         const after = change.afterStopId ? current.stops.findIndex((s) => s.id === change.afterStopId) : -1;
         if (change.afterStopId && after < 0) throw new AppError(409, "version_conflict", PROPOSAL_STALE_MESSAGE);
-        const view = await call<RouteView>("POST", `/routes/${enc(routeId)}/stops`, {
+        const view = await ops.routes.addStop(user, routeId, {
           cityCode: change.cityCode,
           nights: change.nights,
           ...(change.afterStopId ? { position: after + 1 } : {}),
@@ -293,7 +250,7 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
         return { note: null, target: { kind: "route", routeId }, view };
       }
       case "add_leg": {
-        const view = await call<RouteView>("POST", `/stops/${enc(change.stopId)}/legs`, {
+        const view = await ops.routes.addLeg(user, change.stopId, {
           mode: change.mode,
           from: change.from,
           to: change.to,
@@ -326,16 +283,15 @@ export function createProposals(ctx: AppContext, repo: AssistantRepository) {
       let result: AssistantProposal;
       let outcome: Outcome | null = null;
       try {
-        const call = await asUser(user);
         if (proposal.routeId) {
           // The route it was made against must still be at that version.
-          const view = await call<RouteView>("GET", `/routes/${enc(proposal.routeId)}`).catch((e: unknown) => {
+          const view = await ops.routes.get(user, proposal.routeId).catch((e: unknown) => {
             if (e instanceof AppError && e.status === 404) throw new AppError(409, "version_conflict", "That route was deleted.");
             throw e;
           });
           if (view.route.version !== proposal.version) throw new AppError(409, "version_conflict", PROPOSAL_STALE_MESSAGE);
         }
-        outcome = await run(call, user, tripId, proposal);
+        outcome = await run(user, tripId, proposal);
         result = { ...proposal, status: "applied", note: outcome.note, target: outcome.target, appliedAt: nowIso() };
       } catch (e) {
         if (!(e instanceof AppError) || e.status >= 500 || e.status === 401 || e.status === 403) throw e;
