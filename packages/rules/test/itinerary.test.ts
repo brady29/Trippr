@@ -162,3 +162,21 @@ describe("itinerary: dated plans and the way out", () => {
     expect(dayPlaceName(trip, trip.days[1]!)).toBe("Tokyo");
   });
 });
+
+describe("itinerary: day stops", () => {
+  it("gives a day trip's only stop its own day, with its plans on it", () => {
+    const it0 = buildItinerary([stop({ id: "nia", arrive: "2027-06-12", depart: "2027-06-12", nights: 0, planned: [{ id: "falls", title: "Boat to the falls", day: 1 }] })]);
+    expect(it0.days).toHaveLength(1);
+    expect(it0.days[0]).toMatchObject({ date: "2027-06-12", stopId: "nia", stopDay: 1 });
+    expect(it0.days[0]!.items.map((i) => i.activityId)).toEqual(["falls"]);
+  });
+
+  it("leaves the day to the stop that sleeps there", () => {
+    const it0 = buildItinerary([
+      stop({ id: "a", arrive: "2027-06-10", depart: "2027-06-12", nights: 2 }),
+      stop({ id: "b", arrive: "2027-06-12", depart: "2027-06-12", nights: 0 }),
+      stop({ id: "c", arrive: "2027-06-12", depart: "2027-06-14", nights: 2 }),
+    ]);
+    expect(it0.days.find((d) => d.date === "2027-06-12")!.stopId).toBe("c");
+  });
+});

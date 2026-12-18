@@ -9,6 +9,8 @@ import {
   budgetRange,
   draftBudget,
   homeByTooEarly,
+  isDayTrip,
+  namedPlaces,
   newDraft,
   perPersonBudget,
   readyMustDos,
@@ -70,13 +72,21 @@ describe("the trip step", () => {
     expect(tripStepOk(draft())).toBe(true);
   });
 
-  it("needs home-by to be after the start, when it is set", () => {
-    expect(tripStepOk(draft({ latestReturn: "2027-04-01" }))).toBe(false);
+  it("needs home-by to be on or after the start, when it is set", () => {
     expect(tripStepOk(draft({ latestReturn: "2027-03-20" }))).toBe(false);
+    expect(tripStepOk(draft({ latestReturn: "2027-04-01" }))).toBe(true);
     expect(tripStepOk(draft({ latestReturn: "2027-04-15" }))).toBe(true);
-    expect(homeByTooEarly(draft({ latestReturn: "2027-04-01" }))).toBe(true);
-    expect(homeByTooEarly(draft({ latestReturn: "2027-04-15" }))).toBe(false);
+    expect(homeByTooEarly(draft({ latestReturn: "2027-03-20" }))).toBe(true);
+    expect(homeByTooEarly(draft({ latestReturn: "2027-04-01" }))).toBe(false);
     expect(homeByTooEarly(draft({ startDate: "", latestReturn: "2027-04-15" }))).toBe(false);
+  });
+
+  it("reads home the same day as a day trip", () => {
+    expect(isDayTrip(draft({ latestReturn: "2027-04-01" }))).toBe(true);
+    expect(isDayTrip(draft({ latestReturn: "2027-04-02" }))).toBe(false);
+    expect(isDayTrip(draft())).toBe(false);
+    expect(isDayTrip(draft({ startDate: "", latestReturn: "" }))).toBe(false);
+    expect(tripNights(draft({ latestReturn: "2027-04-01" }))).toBeNull();
   });
 
   it("counts the nights between the two dates", () => {
@@ -221,6 +231,13 @@ describe("the rough estimate", () => {
     expect(roughEstimate(draft({ pace: "packed", places: [inCity(kyoto), inCity(tokyo)] })).nights).toBe(7);
   });
 
+  it("prices a day trip as one day out, with no stay", () => {
+    const d = draft({ latestReturn: "2027-04-01", places: [inCity(kyoto)] });
+    const day = dailyEstimateCad("JP", d.style);
+    expect(roughEstimate(d)).toMatchObject({ dayTrip: true, groundPerPerson: day.food + day.activities + day.local });
+    expect(roughEstimate(draft({ places: [inCity(kyoto)] })).dayTrip).toBe(false);
+  });
+
   it("follows the comfort levels", () => {
     const plain = roughEstimate(draft({ places: [inCity(kyoto)] }));
     const plush = roughEstimate(draft({ places: [inCity(kyoto)], style: { ...DEFAULT_BUDGET_STYLE, stay: 5, food: 5 } }));
@@ -273,6 +290,7 @@ describe("what is sent", () => {
     expect(tripBody(draft({ name: "  Japan  ", notes: "  quiet  " }))).toEqual({
       name: "Japan",
       startDate: "2027-04-01",
+      shape: "tour",
       travellers: 2,
       styleStay: 3,
       styleFood: 3,
@@ -303,6 +321,7 @@ describe("what is sent", () => {
     expect(body).toEqual({
       name: "Japan in the spring",
       startDate: "2027-04-01",
+      shape: "tour",
       travellers: 4,
       homeCity: "Toronto",
       homeCityCode: "YTO",
@@ -317,8 +336,21 @@ describe("what is sent", () => {
     expect(setupAnswers(d)).toEqual(body.setup);
   });
 
+  it("guesses the kind of trip: a day out, a stay in one place, or a tour", () => {
+    expect(tripBody(draft({ latestReturn: "2027-04-01", places: [inCity(kyoto), inCity(tokyo)] })).shape).toBe("day");
+    expect(tripBody(draft({ places: [inCity(kyoto)] })).shape).toBe("stay");
+    // A Must-do in the same city doesn't make it a tour; one elsewhere does.
+    expect(tripBody(withMustDo(draft({ places: [inCity(kyoto)] }), {})).shape).toBe("stay");
+    expect(tripBody(withMustDo(draft({ places: [inCity(kyoto)] }), { city: tokyo })).shape).toBe("tour");
+    // A country counts as two places.
+    expect(namedPlaces(draft({ places: [vietnam] }))).toBe(2);
+    expect(tripBody(draft({ places: [vietnam] })).shape).toBe("tour");
+    expect(tripBody(draft()).shape).toBe("tour");
+  });
+
   it("is a body the API accepts", () => {
     expect(createTripBody.safeParse(tripBody(draft())).success).toBe(true);
+    expect(createTripBody.safeParse(tripBody(draft({ latestReturn: "2027-04-01" }))).success).toBe(true);
     const full = withMustDo(draft({ latestReturn: "2027-06-01", places: [inCity(kyoto), vietnam], budgetMode: "set", amount: 3000 }), { to: "2027-05-10" });
     expect(createTripBody.safeParse(tripBody(full)).success).toBe(true);
     expect(tripSetupBody.safeParse(setupAnswers(full)).success).toBe(true);

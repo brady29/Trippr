@@ -5,11 +5,13 @@ import {
   budgetPerPerson,
   dailyEstimateCad,
   daysBetween,
+  guessTripShape,
   type BudgetMode,
   type BudgetStyle,
   type Interest,
   type QuizBudget,
   type TripPace,
+  type TripShape,
 } from "@gadaboo/rules";
 import { seedPrefill } from "./seed";
 
@@ -187,12 +189,15 @@ export function tripNights(draft: Pick<NewTripDraft, "startDate" | "latestReturn
   return draft.startDate && draft.latestReturn && draft.latestReturn > draft.startDate ? daysBetween(draft.startDate, draft.latestReturn) : null;
 }
 
-/** "Home by" is set and is not after the start. */
-export const homeByTooEarly = (draft: Pick<NewTripDraft, "startDate" | "latestReturn">) => Boolean(draft.latestReturn && draft.startDate && draft.latestReturn <= draft.startDate);
+/** Home the same day as the start: a day trip. */
+export const isDayTrip = (draft: Pick<NewTripDraft, "startDate" | "latestReturn">) => Boolean(draft.startDate && draft.latestReturn === draft.startDate);
 
-/** The first step is complete: a name, a start date, and a "home by" after it when there is one. */
+/** "Home by" is set and is before the start. */
+export const homeByTooEarly = (draft: Pick<NewTripDraft, "startDate" | "latestReturn">) => Boolean(draft.latestReturn && draft.startDate && draft.latestReturn < draft.startDate);
+
+/** The first step is complete: a name, a start date, and a "home by" on or after it when there is one. */
 export function tripStepOk(draft: Pick<NewTripDraft, "name" | "startDate" | "latestReturn">): boolean {
-  return Boolean(draft.name.trim() && draft.startDate && (!draft.latestReturn || draft.latestReturn > draft.startDate));
+  return Boolean(draft.name.trim() && draft.startDate && (!draft.latestReturn || draft.latestReturn >= draft.startDate));
 }
 
 /**
@@ -217,7 +222,9 @@ export interface RoughEstimate {
   dayTotal: number | null;
   /** The trip's nights, or a guess from the pace and the places when there is no "home by". */
   nights: number;
-  /** One person's days on the ground for those nights, before flights. */
+  /** Home the same day: the figure is one day out, with no stay. */
+  dayTrip: boolean;
+  /** One person's days on the ground for those nights (or the day out), before getting there. */
   groundPerPerson: number | null;
   /** The group's budget is below the ground cost alone. */
   overBudget: boolean;
@@ -232,13 +239,16 @@ export function roughEstimate(draft: NewTripDraft): RoughEstimate {
   const day = countryIso ? dailyEstimateCad(countryIso, draft.style) : null;
   const dayTotal = day ? day.stay + day.food + day.activities + day.local : null;
   const nights = tripNights(draft) ?? Math.max(7, PACE_NIGHTS[draft.pace] * Math.max(1, cities.length + countries.length * 2));
-  const groundPerPerson = dayTotal ? dayTotal * nights : null;
+  const dayTrip = isDayTrip(draft);
+  // A day trip is one day out: food, getting around and things to do, with no stay.
+  const groundPerPerson = day && dayTotal ? (dayTrip ? day.food + day.activities + day.local : dayTotal * nights) : null;
   const each = perPersonBudget(draft);
   return {
     countryIso,
     countryName: countryIso ? (cities[0]?.countryName ?? countries[0]?.name ?? ready[0]?.city.countryName ?? countryIso) : null,
     dayTotal,
     nights,
+    dayTrip,
     groundPerPerson,
     overBudget: Boolean(groundPerPerson && each && each < groundPerPerson),
   };
@@ -250,6 +260,7 @@ export function roughEstimate(draft: NewTripDraft): RoughEstimate {
 export interface NewTripBody {
   name: string;
   startDate: string;
+  shape: TripShape;
   travellers: number;
   homeCity?: string;
   homeCityCode?: string;
@@ -280,11 +291,17 @@ export function mustDoBody(row: ReadyMustDo): { cityCode: string; title: string;
   return { cityCode: row.city.code, title: row.title.trim(), from: row.from, to: row.to && row.to >= row.from ? row.to : row.from };
 }
 
+/** The places named so far for guessing the kind of trip: cities and Must-do cities once each, a country as two. */
+export function namedPlaces(draft: NewTripDraft): number {
+  return new Set([...cityPlaces(draft).map((c) => c.code), ...readyMustDos(draft).map((m) => m.city.code)]).size + countryPlaces(draft).length * 2;
+}
+
 export function tripBody(draft: NewTripDraft): NewTripBody {
   const ready = readyMustDos(draft);
   return {
     name: draft.name.trim(),
     startDate: draft.startDate,
+    shape: guessTripShape({ startDate: draft.startDate, latestReturn: draft.latestReturn, places: namedPlaces(draft) }),
     travellers: draft.travellers,
     ...(draft.home ? { homeCity: draft.home.name, homeCityCode: draft.home.code } : {}),
     ...(draft.latestReturn ? { latestReturn: draft.latestReturn } : {}),

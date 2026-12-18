@@ -73,7 +73,7 @@ export interface ItineraryDay {
   /** 1-based across the whole trip. */
   index: number;
   date: string;
-  /** The stop you sleep at that night (the last stop's departure day has none). */
+  /** The stop you sleep at that night, or a day stop's own day (the last stop's departure day has none). */
   stopId: string | null;
   cityCode: string | null;
   cityName: string | null;
@@ -221,6 +221,18 @@ export function buildItinerary(stops: ItineraryStopInput[]): Itinerary {
       const stay = s.stays.find((x) => x.status === "booked") ?? s.stays.find((x) => x.status === "chosen");
       d.stay = stay ? { name: stay.hotel.name, status: stay.status } : null;
     }
+  }
+  // A day stop (0 nights) owns its day when no stop sleeps there, so it can be planned on and shown as its own day
+  // rather than as the way home.
+  for (const s of stops) {
+    if (s.nights > 0) continue;
+    const d = day(s.arrive);
+    if (d.stopId) continue;
+    d.stopId = s.id;
+    d.cityCode = s.city.code;
+    d.cityName = s.city.name;
+    d.tz = s.city.tz ?? null;
+    d.stopDay = 1;
   }
   // The last stop's departure day, so the trip home has somewhere to go.
   const last = stops.at(-1);
