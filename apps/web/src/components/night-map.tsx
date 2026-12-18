@@ -361,7 +361,7 @@ export function NightMapKey({ modes }: { modes: string[] }) {
   if (shown.length < 2) return null;
   const name: Record<string, string> = { flight: "Flight", train: "Rail", road: "Road", boat: "Boat" };
   return (
-    <div className="flex flex-wrap justify-end gap-x-2.5 gap-y-1 font-mono text-[10px] uppercase tracking-[0.12em] text-amber-soft/70">
+    <div className="flex flex-wrap justify-end gap-x-2.5 gap-y-1 text-xs text-amber-soft/70">
       {shown.map((m) => (
         <span key={m} className="flex items-center gap-1 whitespace-nowrap">
           {/* The key draws each line as the map does: its colour, its thickness, and the boats' dots. */}

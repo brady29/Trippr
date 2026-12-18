@@ -52,7 +52,7 @@ function ToBook({ tripId }: { tripId: string }) {
             <section className="ticket p-4 sm:p-5" aria-label="Booking progress" data-testid="booking-progress">
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                  <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-faint">{b.route.name}</div>
+                  <div className="text-xs text-ink-faint">{b.route.name}</div>
                   <p className="mt-1 text-lg font-semibold">
                     {stopCount === 0
                       ? "No stops on this route yet"
@@ -65,12 +65,12 @@ function ToBook({ tripId }: { tripId: string }) {
                 </div>
                 <dl className="flex gap-5 font-mono text-sm">
                   <div>
-                    <dt className="text-[10px] uppercase tracking-[0.16em] text-ink-faint">Booked, per person</dt>
+                    <dt className="text-xs text-ink-faint">Booked, per person</dt>
                     <dd className="font-semibold">{money(b.totals.bookedPerPersonCad)}</dd>
                   </div>
                   {b.pending.length ? (
                     <div>
-                      <dt className="text-[10px] uppercase tracking-[0.16em] text-ink-faint">Picked pp</dt>
+                      <dt className="text-xs text-ink-faint">Picked pp</dt>
                       <dd className="font-semibold">{money(b.totals.pendingPerPersonCad)}</dd>
                     </div>
                   ) : null}
@@ -148,7 +148,7 @@ function ToBook({ tripId }: { tripId: string }) {
                         <div className="mt-3 grid gap-3 sm:grid-cols-2">
                           {t.needsTransport ? (
                             <div className="rounded-xl bg-paper p-3">
-                              <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-faint">
+                              <div className="text-xs font-semibold text-ink-faint">
                                 Getting there{t.fromCity ? ` from ${t.fromCity.name}` : ""}
                               </div>
                               {fare ? (
@@ -170,7 +170,7 @@ function ToBook({ tripId }: { tripId: string }) {
                           ) : null}
                           {t.needsStay ? (
                             <div className="rounded-xl bg-paper p-3">
-                              <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-faint">Where to sleep in {t.cityName}</div>
+                              <div className="text-xs font-semibold text-ink-faint">Where to sleep in {t.cityName}</div>
                               <BookingLinks
                                 className="mt-1.5"
                                 label="Hotels:"

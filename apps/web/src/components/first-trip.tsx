@@ -37,7 +37,7 @@ export function FirstTripWelcome({ name, returning = false }: { name?: string | 
   return (
     <section className="stagger overflow-hidden rounded-3xl bg-board text-amber-soft shadow-[var(--lift)]" aria-labelledby="first-trip-heading" data-testid="first-trip-welcome">
       <div className="px-5 pb-5 pt-5 sm:px-7 sm:pt-6">
-        <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-amber-soft/75">
+        <div className="text-xs text-amber-soft/75">
           <span className="blink mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-accent align-middle" />
           {returning ? "Welcome back" : "Welcome aboard"}
         </div>

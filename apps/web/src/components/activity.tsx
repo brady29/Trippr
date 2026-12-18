@@ -318,7 +318,7 @@ export function ActivityForm({
         });
       }}
     >
-      <div className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
+      <div className="text-xs font-semibold text-ink-soft">
         {mode === "edit" ? `Edit activity in ${cityName}` : `Add an activity in ${cityName}`}
       </div>
       <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="What is it?" aria-label="Activity title" required />

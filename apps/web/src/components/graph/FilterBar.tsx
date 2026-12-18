@@ -27,7 +27,7 @@ export function FilterBar({
     <div className="flex flex-col gap-3 text-sm lg:flex-row lg:flex-wrap lg:items-end lg:gap-x-6" aria-label="Filters">
       {graph.meta.routes.length > 1 ? (
         <fieldset className="flex flex-wrap items-center gap-1.5">
-          <legend className="mb-1 w-full text-[11px] font-medium uppercase tracking-wide text-ink-faint lg:mb-0 lg:mr-1 lg:w-auto">Routes</legend>
+          <legend className="mb-1 w-full text-xs font-medium text-ink-faint lg:mb-0 lg:mr-1 lg:w-auto">Routes</legend>
           {graph.meta.routes.map((r) => (
             <button key={r.id} type="button" aria-pressed={state.routes.includes(r.id)} className={chip(state.routes.includes(r.id))} onClick={() => update({ routes: toggle(state.routes, r.id) })}>
               {r.name}
@@ -38,7 +38,7 @@ export function FilterBar({
       ) : null}
       {countries.length > 1 ? (
         <fieldset className="flex flex-wrap items-center gap-1.5">
-          <legend className="mb-1 w-full text-[11px] font-medium uppercase tracking-wide text-ink-faint lg:mb-0 lg:mr-1 lg:w-auto">Countries</legend>
+          <legend className="mb-1 w-full text-xs font-medium text-ink-faint lg:mb-0 lg:mr-1 lg:w-auto">Countries</legend>
           {countries.map((c) => (
             <button key={c.id} type="button" aria-pressed={state.countries.includes(c.id)} className={chip(state.countries.includes(c.id))} onClick={() => update({ countries: toggle(state.countries, c.id) })}>
               <span className="mr-1 inline-block h-2 w-2 rounded-full align-middle" style={{ background: c.style.color ?? "#5B616B" }} aria-hidden="true" />
@@ -49,7 +49,7 @@ export function FilterBar({
       ) : null}
       {hasLegs ? (
         <fieldset className="flex flex-wrap items-center gap-1.5">
-          <legend className="mb-1 w-full text-[11px] font-medium uppercase tracking-wide text-ink-faint lg:mb-0 lg:mr-1 lg:w-auto">Leg status</legend>
+          <legend className="mb-1 w-full text-xs font-medium text-ink-faint lg:mb-0 lg:mr-1 lg:w-auto">Leg status</legend>
           {(["idea", "held", "booked"] as LegStatus[]).map((s) => (
             <button key={s} type="button" aria-pressed={state.legStatus.includes(s)} className={chip(state.legStatus.includes(s))} onClick={() => update({ legStatus: toggle(state.legStatus, s) })}>
               {s}

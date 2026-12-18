@@ -178,8 +178,8 @@ function DiffView({ diff, split }: { diff: AssistantDiff; split: boolean }) {
       <div className="mt-2 overflow-hidden rounded-lg border border-line text-xs" data-testid="assistant-diff" data-layout="split">
         <div className="border-b border-line bg-paper-2 px-2.5 py-1 font-medium text-ink-soft">{diff.title}</div>
         <div className="grid grid-cols-2 divide-x divide-line">
-          <div className="px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide text-ink-faint">Before</div>
-          <div className="px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide text-ink-faint">After</div>
+          <div className="px-2.5 py-1 text-xs text-ink-faint">Before</div>
+          <div className="px-2.5 py-1 text-xs text-ink-faint">After</div>
           {diff.rows.map((row, i) => {
             const kind = diffKind(row);
             return (
@@ -202,7 +202,7 @@ function DiffView({ diff, split }: { diff: AssistantDiff; split: boolean }) {
     <div className="mt-2 overflow-hidden rounded-lg border border-line text-xs" data-testid="assistant-diff" data-layout="stacked">
       <div className="flex items-center justify-between border-b border-line bg-paper-2 px-2.5 py-1">
         <span className="font-medium text-ink-soft">{diff.title}</span>
-        <span className="font-mono text-[10px] uppercase tracking-wide text-ink-faint">Before → after</span>
+        <span className="text-xs text-ink-faint">Before → after</span>
       </div>
       <ul>
         {diff.rows.flatMap((row, i) => {
@@ -277,7 +277,7 @@ function ProposalCard({ proposal, tripId, onNavigate, split }: { proposal: Assis
           <div className={`font-medium leading-snug ${proposal.status === "dismissed" ? "text-ink-faint line-through" : ""}`}>{proposal.summary}</div>
           {proposal.detail ? <div className="mt-0.5 text-xs text-ink-soft">{proposal.detail}</div> : null}
         </div>
-        <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide ${STATUS_STYLE[proposal.status]}`}>
+        <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${STATUS_STYLE[proposal.status]}`}>
           {STATUS_LABEL[proposal.status]}
         </span>
       </div>
@@ -362,7 +362,7 @@ function ChangeCard({ change, tripId, actorName, onNavigate, split }: { change: 
             {change.via === "voice" ? " from a voice message. If it heard you wrong, Undo puts it back." : ""}
           </div>
         </div>
-        <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide ${undone ? "bg-board-3 text-ink-faint" : "bg-ok/15 text-ok"}`}>
+        <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${undone ? "bg-board-3 text-ink-faint" : "bg-ok/15 text-ok"}`}>
           {undone ? "Undone" : "Changed"}
         </span>
       </div>
@@ -433,7 +433,7 @@ function BookingOfferCard({ offer, tripId }: { offer: AssistantBookingOffer; tri
   };
   return (
     <li className="rounded-xl border border-sky/40 bg-sky/5 px-3 py-2.5" data-testid="assistant-booking" data-status={state.status}>
-      <div className="text-[10px] font-medium uppercase tracking-wide text-ink-faint">{state.kind === "leg" ? "Ticket in your photo" : "Hotel booking in your photo"}</div>
+      <div className="text-xs font-medium text-ink-faint">{state.kind === "leg" ? "Ticket in your photo" : "Hotel booking in your photo"}</div>
       <div className="font-medium leading-snug">{state.summary}</div>
       {state.note ? <p className="mt-0.5 text-xs text-ink-soft">{state.note}</p> : null}
       {state.status === "open" ? (
@@ -554,7 +554,7 @@ function Answer({
               className={`inline-flex max-w-full items-center gap-1 truncate rounded-full border px-2 py-0.5 text-xs hover:border-ink-faint ${CHIP_STYLE[l.kind]}`}
               title={`${CHIP_KIND[l.kind]}: show on the map`}
             >
-              <span className="text-[10px] uppercase tracking-wide text-ink-faint">{CHIP_KIND[l.kind]}</span>
+              <span className="text-xs text-ink-faint">{CHIP_KIND[l.kind]}</span>
               <span className="truncate">{l.label}</span>
             </Link>
           ))}
@@ -622,7 +622,7 @@ function Question({ text, input, onEdit, photo }: { text: string; input?: Assist
     <>
       {photo ? <img src={photo} alt="Your photo" className="mb-1.5 max-h-40 rounded-lg object-cover" /> : null}
       {input === "voice" || input === "photo" ? (
-        <span className="mb-0.5 flex items-center gap-1 text-[10px] uppercase tracking-wide text-amber-soft/70">
+        <span className="mb-0.5 flex items-center gap-1 text-xs text-amber-soft/70">
           {input === "voice" ? <MicIcon className="h-3 w-3" /> : <CameraIcon className="h-3 w-3" />}
           {input === "voice" ? (onEdit ? "Heard. Tap to edit" : "Heard") : "With a photo"}
         </span>
@@ -865,7 +865,7 @@ export default function AssistantPanel({ tripId, onClose, initialDraft }: { trip
         <div className="bg-board px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] text-amber-soft">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-amber-soft/70">Ask, plan, change</div>
+              <div className="text-xs text-amber-soft/70">Ask, plan, change</div>
               <h2 className="mt-1 text-xl font-semibold text-amber">Gadaboo agent</h2>
             </div>
             <div className="flex shrink-0 items-center gap-1">
@@ -914,7 +914,7 @@ export default function AssistantPanel({ tripId, onClose, initialDraft }: { trip
               <div className="rounded-xl border border-line bg-card px-3.5 py-3 text-sm" data-testid="assistant-off">
                 I&apos;m switched off for the demo account, so public visitors don&apos;t run up a bill. Here&apos;s a recorded example of how I help.
               </div>
-              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-faint">Example conversation</div>
+              <div className="text-xs text-ink-faint">Example conversation</div>
               <Conversation turns={DEMO_TURNS} tripId={tripId} onNavigate={onClose} />
             </>
           ) : null}

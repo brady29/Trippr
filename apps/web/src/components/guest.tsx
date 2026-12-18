@@ -98,7 +98,7 @@ export function SignUpOptions({ onDone }: { onDone?: () => void }) {
             }
           }}
         >
-          <label htmlFor="sign-up-name" className="block text-xs font-medium uppercase tracking-wide text-ink-soft">
+          <label htmlFor="sign-up-name" className="block text-xs font-medium text-ink-soft">
             Your name (local sign-in)
           </label>
           <div className="flex gap-2">

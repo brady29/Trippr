@@ -210,7 +210,7 @@ function TasteQuiz({ onClose, intro, firstRef }: { onClose: (saved: boolean) => 
     <div className="space-y-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-faint">
+          <div className="text-xs text-ink-faint">
             Your taste · {index + 1} of {STEPS.length}
           </div>
           <h2 id="taste-title" className="mt-1 text-lg font-semibold">

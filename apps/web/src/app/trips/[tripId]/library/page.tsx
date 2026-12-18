@@ -99,7 +99,7 @@ const TOP_PICKS = [
 function FilterGroup({ label, children }: { label: string; children: ReactNode }) {
   return (
     <fieldset className="space-y-1.5">
-      <legend className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-faint">{label}</legend>
+      <legend className="mb-1.5 text-xs font-semibold text-ink-faint">{label}</legend>
       {children}
     </fieldset>
   );

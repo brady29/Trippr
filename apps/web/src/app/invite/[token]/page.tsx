@@ -78,7 +78,7 @@ export default function InvitePage() {
           <section className="ticket grid grid-cols-[minmax(0,1fr)_auto]" aria-label="Your invite">
             <div className="space-y-3 p-4 sm:p-5">
               <div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-faint">Trip</div>
+                <div className="text-xs text-ink-faint">Trip</div>
                 <div className="text-lg font-semibold">{preview.data.trip.name}</div>
               </div>
               <p className="text-sm text-ink-soft">
@@ -91,7 +91,7 @@ export default function InvitePage() {
               </p>
             </div>
             <div className="flex flex-col items-center justify-center border-l-2 border-dashed border-line px-4 text-center">
-              <div className="text-[10px] uppercase tracking-[0.16em] text-ink-faint">Departs</div>
+              <div className="text-xs text-ink-faint">Departs</div>
               <div className="font-mono text-lg font-semibold">{shortDate(preview.data.trip.startDate)}</div>
             </div>
           </section>

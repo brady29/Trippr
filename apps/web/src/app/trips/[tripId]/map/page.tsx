@@ -349,7 +349,7 @@ function MapTab({ tripId }: { tripId: string }) {
             type="button"
             onClick={() => setLayersOpen((o) => !o)}
             aria-expanded={layersOpen}
-            className="flex w-full items-center justify-between text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-faint hover:text-ink"
+            className="flex w-full items-center justify-between text-xs font-semibold text-ink-faint hover:text-ink"
           >
             Layers and key
             <DownIcon className={`h-3.5 w-3.5 transition-transform ${layersOpen ? "rotate-180" : ""}`} />
@@ -550,7 +550,7 @@ function MapTab({ tripId }: { tripId: string }) {
               ) : null}
               <section className="rounded-2xl border border-line bg-card" aria-labelledby="map-list-title">
                 <div className="flex flex-wrap items-center gap-2 border-b border-line px-3 py-2">
-                  <h2 id="map-list-title" className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
+                  <h2 id="map-list-title" className="text-xs font-semibold text-ink-soft">
                     On the map
                   </h2>
                   <span className="text-xs text-ink-faint" data-testid="map-list-count">
@@ -604,7 +604,7 @@ function MapTab({ tripId }: { tripId: string }) {
               </section>
               {exploreAt && visibleExplore.length ? (
                 <section className="rounded-2xl border border-line bg-card" aria-labelledby="map-explore-title">
-                  <h2 id="map-explore-title" className="border-b border-line px-3 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
+                  <h2 id="map-explore-title" className="border-b border-line px-3 py-2 text-xs font-semibold text-ink-soft">
                     Not in the trip yet
                   </h2>
                   <ul className="divide-y divide-line" aria-label="Places to explore" data-testid="explore-list">

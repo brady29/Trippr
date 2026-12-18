@@ -192,7 +192,7 @@ function MediaSlide({ item, active, tap, onBroken }: { item: MediaItem; active: 
         <Photo src={item.poster} />
       ) : (
         <div className="grid h-full w-full place-items-center bg-board text-amber-soft/70">
-          <span className="font-mono text-xs uppercase tracking-[0.2em]">{item.provider}</span>
+          <span className="text-xs">{item.provider}</span>
         </div>
       )}
       {active && playing ? (

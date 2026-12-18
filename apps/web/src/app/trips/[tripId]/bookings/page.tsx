@@ -37,7 +37,7 @@ function LegCard({ item, travellers, extra }: { item: LegBooking; travellers: nu
           <span className="text-ink-faint">→</span>
           <span className="font-semibold">{item.to.name}</span>
           <MapsLink name={item.to.name} label="" />
-          <span className={`ml-auto rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${STATUS_STYLE[item.status] ?? ""}`}>{item.status}</span>
+          <span className={`ml-auto rounded-full px-2 py-0.5 text-xs font-semibold ${STATUS_STYLE[item.status] ?? ""}`}>{item.status}</span>
         </div>
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-soft">
           {item.operator || item.number ? <span>{[item.operator, item.number].filter(Boolean).join(" ")}</span> : null}
@@ -91,7 +91,7 @@ function StayCard({ item, travellers, extra }: { item: StayBooking; travellers: 
           <span className="text-ink-soft">
             {item.areaName}, {item.cityName}
           </span>
-          <span className={`ml-auto rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${STATUS_STYLE[item.status] ?? ""}`}>{item.status}</span>
+          <span className={`ml-auto rounded-full px-2 py-0.5 text-xs font-semibold ${STATUS_STYLE[item.status] ?? ""}`}>{item.status}</span>
         </div>
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-soft">
           <span>

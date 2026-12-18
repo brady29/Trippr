@@ -7,7 +7,7 @@ import { useAuth } from "@/lib/auth";
 import { ClerkSignIn, ClerkSignUp } from "@/lib/clerk";
 import { tripContext } from "@/lib/routes";
 import { usePageTitle } from "@/lib/title";
-import { BrandMark } from "./brand";
+import { Wordmark } from "./brand";
 import { PlanATripButton } from "./guest";
 import { StartFromLinkButton } from "./seed-start";
 import { CardsIcon, InfoIcon, MapIcon, WalletIcon } from "./icons";
@@ -78,10 +78,7 @@ export function JoinPass({
   return (
     <div className="ticket overflow-hidden" data-testid="boarding-pass">
       <div className="flex items-center justify-between bg-board px-5 py-3 text-amber">
-        <span className="flex items-center gap-2 text-[15px] font-bold tracking-tight">
-          <BrandMark className="h-6 w-6" />
-          Gadaboo
-        </span>
+        <Wordmark className="text-lg" />
         <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-soft">Boarding pass</span>
       </div>
       <div className="px-5 pb-1 pt-4">

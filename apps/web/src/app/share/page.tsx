@@ -85,7 +85,7 @@ function ShareForm({ shared }: { shared: Shared }) {
 
   const shareBox = (
     <div className="space-y-3">
-      <label htmlFor="share-text" className="block text-xs font-medium uppercase tracking-wide text-ink-soft">
+      <label htmlFor="share-text" className="block text-xs font-medium text-ink-soft">
         What you shared
       </label>
       <textarea

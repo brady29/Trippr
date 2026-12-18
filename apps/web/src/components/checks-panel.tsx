@@ -14,19 +14,19 @@ export function ChecksPanel({ view, estimate = view.estimate }: { view: RouteVie
     <Panel title="Checks" action={<ChecksBadge level={checks.level} />}>
       <dl className="mb-4 grid grid-cols-3 gap-2 text-center">
         <div className="rounded-lg bg-paper px-2 py-2">
-          <dt className="text-[10px] uppercase tracking-[0.15em] text-ink-faint">Nights</dt>
+          <dt className="text-xs text-ink-faint">Nights</dt>
           <dd className="font-mono text-lg font-semibold" data-testid="total-nights">
             {checks.totalNights}
           </dd>
         </div>
         <div className="rounded-lg bg-paper px-2 py-2">
-          <dt className="text-[10px] uppercase tracking-[0.15em] text-ink-faint">Home</dt>
+          <dt className="text-xs text-ink-faint">Home</dt>
           <dd className="font-mono text-lg font-semibold" data-testid="return-date">
             {shortDate(checks.returnDate)}
           </dd>
         </div>
         <div className="rounded-lg bg-paper px-2 py-2">
-          <dt className="text-[10px] uppercase tracking-[0.15em] text-ink-faint">Per person, about</dt>
+          <dt className="text-xs text-ink-faint">Per person, about</dt>
           <dd className="font-mono text-lg font-semibold" data-testid="checks-per-person">
             {roughCad(estimate.perPerson.total)}
           </dd>
@@ -35,7 +35,7 @@ export function ChecksPanel({ view, estimate = view.estimate }: { view: RouteVie
 
       {checks.visa.length ? (
         <div className="mb-4 space-y-3" data-testid="entry-rules">
-          <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-faint">
+          <div className="text-xs font-semibold text-ink-faint">
             Getting in{checks.visa.some((c) => c.passport === "CA") ? " · Canadian passports" : ""}
           </div>
           {checks.visa.map((country) => {

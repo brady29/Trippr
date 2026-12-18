@@ -93,25 +93,25 @@ function SourceCard({ source }: { source: DataSourceView }) {
       </p>
       <dl className="mt-3 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
         <div>
-          <dt className="text-xs uppercase tracking-wide text-ink-faint">In the graph</dt>
+          <dt className="text-xs text-ink-faint">In the graph</dt>
           <dd data-testid="source-activities">
             {source.activities.toLocaleString("en-CA")} activities
             {source.hotels ? <span data-testid="source-hotels"> · {source.hotels.toLocaleString("en-CA")} hotels</span> : null}
           </dd>
         </div>
         <div>
-          <dt className="text-xs uppercase tracking-wide text-ink-faint">Rows after staging</dt>
+          <dt className="text-xs text-ink-faint">Rows after staging</dt>
           <dd>{source.stagedRows != null ? source.stagedRows.toLocaleString("en-CA") : "not recorded"}</dd>
         </div>
         <div>
-          <dt className="text-xs uppercase tracking-wide text-ink-faint">Data fetched</dt>
+          <dt className="text-xs text-ink-faint">Data fetched</dt>
           <dd>
             {day(source.fetchedAt)} <span className="text-ink-faint">({ago(source.fetchedAt)})</span>
             {source.version ? <span className="text-ink-faint"> · release {source.version}</span> : null}
           </dd>
         </div>
         <div>
-          <dt className="text-xs uppercase tracking-wide text-ink-faint">Terms checked</dt>
+          <dt className="text-xs text-ink-faint">Terms checked</dt>
           <dd>{source.termsCheckedOn}</dd>
         </div>
       </dl>
@@ -187,7 +187,7 @@ function Evals({ load }: { load: DataLoadView }) {
         <dl className="grid gap-2 text-sm sm:grid-cols-2">
           {entries.map(([name, value]) => (
             <div key={name}>
-              <dt className="text-xs uppercase tracking-wide text-ink-faint">{name.replace(/_/g, " ")}</dt>
+              <dt className="text-xs text-ink-faint">{name.replace(/_/g, " ")}</dt>
               <dd>
                 <code className="font-mono text-xs">{JSON.stringify(value)}</code>
               </dd>
@@ -250,25 +250,25 @@ export default async function DataPage() {
               <Panel title="Latest load">
                 <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-5" data-testid="latest-load">
                   <div>
-                    <dt className="text-xs uppercase tracking-wide text-ink-faint">Bundle</dt>
+                    <dt className="text-xs text-ink-faint">Bundle</dt>
                     <dd>{load.bundleDate}</dd>
                   </div>
                   <div>
-                    <dt className="text-xs uppercase tracking-wide text-ink-faint">Places in the bundle</dt>
+                    <dt className="text-xs text-ink-faint">Places in the bundle</dt>
                     <dd>{load.counts.places.toLocaleString("en-CA")}</dd>
                   </div>
                   <div>
-                    <dt className="text-xs uppercase tracking-wide text-ink-faint">Matching</dt>
+                    <dt className="text-xs text-ink-faint">Matching</dt>
                     <dd>entity-matched records</dd>
                   </div>
                   <div>
-                    <dt className="text-xs uppercase tracking-wide text-ink-faint">Last run: added / updated</dt>
+                    <dt className="text-xs text-ink-faint">Last run: added / updated</dt>
                     <dd>
                       {load.counts.created} / {load.counts.updated}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs uppercase tracking-wide text-ink-faint">Last run: matched to our ideas</dt>
+                    <dt className="text-xs text-ink-faint">Last run: matched to our ideas</dt>
                     <dd>{load.counts.adopted}</dd>
                   </div>
                 </dl>
@@ -285,7 +285,7 @@ export default async function DataPage() {
             )}
 
             <section aria-labelledby="sources-heading" className="space-y-3">
-              <h2 id="sources-heading" className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
+              <h2 id="sources-heading" className="text-xs font-semibold text-ink-soft">
                 Sources and licences
               </h2>
               {sources.sources.length ? (

@@ -378,9 +378,9 @@ export default function TripGlobe({ view, onClose, onShowStop }: { view: RouteVi
 
   const point = points[sel] ?? points[0];
   const ctrl =
-    "grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-[#27355c]/90 text-white transition hover:bg-[#34446f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#f7941d] disabled:cursor-not-allowed disabled:opacity-40";
+    "grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-[#1c1c1c]/90 text-white transition hover:bg-[#2e2e2e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#f7941d] disabled:cursor-not-allowed disabled:opacity-40";
   const cardClass =
-    "absolute inset-x-3 bottom-[5.25rem] max-h-[42svh] overflow-y-auto rounded-2xl bg-white text-[#1f2b4d] shadow-[0_18px_40px_-18px_rgb(0_0_0/0.7)] lg:inset-x-auto lg:bottom-auto lg:left-6 lg:top-32 lg:max-h-[calc(100svh-15rem)] lg:w-[24rem]";
+    "absolute inset-x-3 bottom-[5.25rem] max-h-[42svh] overflow-y-auto rounded-2xl bg-white text-[#0a0a0a] shadow-[0_18px_40px_-18px_rgb(0_0_0/0.7)] lg:inset-x-auto lg:bottom-auto lg:left-6 lg:top-32 lg:max-h-[calc(100svh-15rem)] lg:w-[24rem]";
 
   return createPortal(
     <div
@@ -389,7 +389,7 @@ export default function TripGlobe({ view, onClose, onShowStop }: { view: RouteVi
       aria-modal="true"
       aria-label={`3D globe of ${view.route.name}`}
       tabIndex={-1}
-      className="fixed inset-0 z-[100] overflow-hidden bg-[#18223f] text-[#b4bdd4] outline-none"
+      className="fixed inset-0 z-[100] overflow-hidden bg-[#000000] text-[#a3a3a3] outline-none"
       data-testid="trip-globe"
     >
       <div className="absolute inset-0 cursor-grab touch-none select-none active:cursor-grabbing">
@@ -398,14 +398,13 @@ export default function TripGlobe({ view, onClose, onShowStop }: { view: RouteVi
         <canvas ref={front} className="absolute inset-0 h-full w-full" aria-hidden />
       </div>
 
-      <header className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-4 bg-gradient-to-b from-[#18223f]/90 via-[#18223f]/50 to-transparent p-4 pb-10 sm:p-6 sm:pb-12">
+      <header className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-4 bg-gradient-to-b from-[#000000]/90 via-[#000000]/50 to-transparent p-4 pb-10 sm:p-6 sm:pb-12">
         <div className="min-w-0">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#b4bdd4]">
-            <span className="mr-2 inline-block h-0.5 w-3 align-middle bg-[#f7941d]" />
+          <p className="text-xs text-[#a3a3a3]">
             {view.trip.name} · 3D
           </p>
           <h2 className="mt-1 truncate text-2xl font-bold tracking-tight text-white sm:text-3xl">{view.route.name}</h2>
-          <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.16em]">
+          <p className="mt-1 text-xs">
             {view.stops.length} stops · {nights} nights · {km(totalKm)}
           </p>
         </div>
@@ -432,17 +431,17 @@ export default function TripGlobe({ view, onClose, onShowStop }: { view: RouteVi
         </aside>
       )}
 
-      <div className="pointer-events-none absolute bottom-24 right-6 hidden text-right font-mono uppercase lg:block">
+      <div className="pointer-events-none absolute bottom-24 right-6 hidden text-right lg:block">
         <span ref={legText} className="block text-xs font-semibold tracking-[0.14em] text-white" />
         <span className="mt-1 block text-[11px] tracking-[0.16em]">
           <span ref={kmText} className="text-2xl font-bold normal-case tracking-tight text-white" /> / {km(totalKm)}
         </span>
       </div>
 
-      <nav className="absolute inset-x-0 bottom-0 flex items-center gap-2 border-t border-white/10 bg-[#18223f]/90 p-3 backdrop-blur" aria-label="Stops">
+      <nav className="absolute inset-x-0 bottom-0 flex items-center gap-2 border-t border-white/10 bg-[#000000]/90 p-3 backdrop-blur" aria-label="Stops">
         <button
           type="button"
-          className={`${ctrl} shrink-0 bg-[#f7941d] text-[#1f2b4d] hover:bg-[#ffa63d]`}
+          className={`${ctrl} shrink-0 bg-[#f7941d] text-[#0a0a0a] hover:bg-[#ffa63d]`}
           onClick={playing ? pause : play}
           disabled={!canPlay}
           aria-label={playing ? "Pause the flight" : "Fly the trip"}
@@ -458,11 +457,11 @@ export default function TripGlobe({ view, onClose, onShowStop }: { view: RouteVi
                 onClick={() => select(i)}
                 aria-current={i === sel ? "step" : undefined}
                 className={`flex flex-col items-start whitespace-nowrap rounded-lg border px-2.5 py-1 text-left font-mono transition ${
-                  i === sel ? "border-[#f7941d] bg-[#f7941d]/15 text-white" : "border-white/10 text-[#b4bdd4] hover:border-white/30 hover:text-white"
+                  i === sel ? "border-[#f7941d] bg-[#f7941d]/15 text-white" : "border-white/10 text-[#a3a3a3] hover:border-white/30 hover:text-white"
                 }`}
               >
                 <span className="text-xs font-semibold tracking-[0.12em]">{p.code}</span>
-                <span className="text-[10px] uppercase tracking-[0.1em] opacity-80">
+                <span className="text-xs opacity-80">
                   {p.kind === "stop" ? day(p.stop.arrive) : p.at === "start" ? "Home" : "Home again"}
                 </span>
               </button>
@@ -493,7 +492,7 @@ function PauseGlyph() {
 const LEG_STATUS: Record<string, { text: string; cls: string }> = {
   booked: { text: "Booked", cls: "bg-[#5cc28e]/20 text-[#1d7a4b]" },
   held: { text: "Held", cls: "bg-[#e9c46a]/30 text-[#8a6410]" },
-  idea: { text: "Not booked", cls: "bg-[#1f2b4d]/8 text-[#5b6687]" },
+  idea: { text: "Not booked", cls: "bg-[#0a0a0a]/8 text-[#5c5c5c]" },
 };
 const STAY_STATUS: Record<string, string> = {
   booked: "Booked",
@@ -503,15 +502,15 @@ const STAY_STATUS: Record<string, string> = {
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="border-t border-dashed border-[#1f2b4d]/15 px-5 py-3.5">
-      <h4 className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#5b6687]">{title}</h4>
+    <section className="border-t border-dashed border-[#0a0a0a]/15 px-5 py-3.5">
+      <h4 className="mb-2 text-xs font-semibold text-[#5c5c5c]">{title}</h4>
       {children}
     </section>
   );
 }
 
 function Legs({ legs, fallback }: { legs: Leg[]; fallback: ReactNode }) {
-  if (!legs.length) return <p className="text-sm text-[#5b6687]">{fallback}</p>;
+  if (!legs.length) return <p className="text-sm text-[#5c5c5c]">{fallback}</p>;
   return (
     <ul className="space-y-2">
       {legs.map((l) => {
@@ -519,18 +518,18 @@ function Legs({ legs, fallback }: { legs: Leg[]; fallback: ReactNode }) {
         const when = [day(l.departAt), time(l.departAt)].filter(Boolean).join(" · ");
         return (
           <li key={l.id} className="flex items-start gap-2.5 text-sm">
-            <ModeIcon mode={l.mode} className="mt-0.5 shrink-0 text-[#1f2b4d]" />
+            <ModeIcon mode={l.mode} className="mt-0.5 shrink-0 text-[#0a0a0a]" />
             <span className="min-w-0 flex-1">
               <span className="block font-semibold">
                 {l.from.code ?? l.from.name} → {l.to.code ?? l.to.name}
               </span>
-              <span className="block text-xs text-[#5b6687]">
+              <span className="block text-xs text-[#5c5c5c]">
                 {[l.operator, l.number].filter(Boolean).join(" ") || modeName(l.mode)}
                 {when ? ` · ${when}` : ""}
                 {l.priceCad != null ? ` · $${Math.round(l.priceCad).toLocaleString("en-CA")}` : ""}
               </span>
             </span>
-            <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] ${status.cls}`}>{status.text}</span>
+            <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${status.cls}`}>{status.text}</span>
           </li>
         );
       })}
@@ -541,13 +540,13 @@ function Legs({ legs, fallback }: { legs: Leg[]; fallback: ReactNode }) {
 function Stays({ stays }: { stays: StopStay[] }) {
   const order = { booked: 0, chosen: 1, shortlist: 2 } as Record<string, number>;
   const shown = [...stays].sort((a, b) => (order[a.status] ?? 3) - (order[b.status] ?? 3)).slice(0, 2);
-  if (!shown.length) return <p className="text-sm text-[#5b6687]">No hotel picked yet.</p>;
+  if (!shown.length) return <p className="text-sm text-[#5c5c5c]">No hotel picked yet.</p>;
   return (
     <ul className="space-y-1.5">
       {shown.map((s) => (
         <li key={s.hotel.id} className="flex items-baseline justify-between gap-3 text-sm">
           <span className="min-w-0 truncate font-semibold">{s.hotel.name}</span>
-          <span className="shrink-0 text-xs text-[#5b6687]">
+          <span className="shrink-0 text-xs text-[#5c5c5c]">
             {STAY_STATUS[s.status] ?? s.status}
             {s.perPersonCadPerNight != null ? ` · $${Math.round(s.perPersonCadPerNight)}/night` : ""}
           </span>
@@ -564,12 +563,11 @@ function PointCard({ point, total, next, onShowStop }: { point: PathPoint; total
     return (
       <>
         <div className="px-5 pb-4 pt-5">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#5b6687]">
-            <span className="mr-2 inline-block h-0.5 w-3 align-middle bg-[#f7941d]" />
+          <p className="text-xs text-[#5c5c5c]">
             {leaving ? "Setting off" : "Home again"}
           </p>
           <h3 className="mt-1.5 text-3xl font-bold tracking-tight">{point.name}</h3>
-          <p className="mt-1 text-sm text-[#5b6687]">{point.date ? `${leaving ? "Leaving" : "Back"} ${day(point.date)}` : "Dates still open"}</p>
+          <p className="mt-1 text-sm text-[#5c5c5c]">{point.date ? `${leaving ? "Leaving" : "Back"} ${day(point.date)}` : "Dates still open"}</p>
         </div>
         <Section title={leaving ? "First leg" : "Getting home"}>
           <Legs legs={leaving ? (next?.legs ?? []) : point.legs} fallback={leaving ? "No ticket out yet." : "No ticket home yet."} />
@@ -582,15 +580,14 @@ function PointCard({ point, total, next, onShowStop }: { point: PathPoint; total
   return (
     <>
       <div className="px-5 pb-4 pt-5">
-        <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.18em] text-[#5b6687]">
+        <div className="flex items-center justify-between text-xs text-[#5c5c5c]">
           <span>
-            <span className="mr-2 inline-block h-0.5 w-3 align-middle bg-[#f7941d]" />
             Stop {pad(point.number)}/{pad(total)}
           </span>
           <span>{stop.country.name}</span>
         </div>
         <h3 className="mt-1.5 text-3xl font-bold tracking-tight">{stop.city.name}</h3>
-        <p className="mt-1 text-sm text-[#5b6687]">
+        <p className="mt-1 text-sm text-[#5c5c5c]">
           {day(stop.arrive)} → {day(stop.depart)} · {stop.nights} {stop.nights === 1 ? "night" : "nights"}
         </p>
       </div>
@@ -608,17 +605,17 @@ function PointCard({ point, total, next, onShowStop }: { point: PathPoint; total
                 {a.title}
               </li>
             ))}
-            {plans.length > 4 ? <li className="text-xs text-[#5b6687]">and {plans.length - 4} more</li> : null}
+            {plans.length > 4 ? <li className="text-xs text-[#5c5c5c]">and {plans.length - 4} more</li> : null}
           </ul>
         ) : (
-          <p className="text-sm text-[#5b6687]">Nothing planned here yet.</p>
+          <p className="text-sm text-[#5c5c5c]">Nothing planned here yet.</p>
         )}
       </Section>
-      <div className="border-t border-dashed border-[#1f2b4d]/15 px-5 py-3.5">
+      <div className="border-t border-dashed border-[#0a0a0a]/15 px-5 py-3.5">
         <button
           type="button"
           onClick={() => onShowStop(stop.id)}
-          className="w-full rounded-lg bg-[#1f2b4d] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#27355c]"
+          className="w-full rounded-lg bg-[#0a0a0a] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#1c1c1c]"
         >
           Show {stop.city.name} in the route
         </button>

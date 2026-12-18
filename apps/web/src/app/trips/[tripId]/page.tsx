@@ -47,7 +47,7 @@ function RouteTags({ route }: { route: RouteSummary }) {
 function Cell({ label, children, testId }: { label: string; children: ReactNode; testId?: string }) {
   return (
     <div className="flex items-baseline gap-1.5 @[36rem]:block">
-      <span className="text-[10px] uppercase tracking-[0.16em] text-ink-faint @[36rem]:hidden">{label}</span>
+      <span className="text-xs text-ink-faint @[36rem]:hidden">{label}</span>
       <span className="font-mono text-sm" data-testid={testId}>
         {children}
       </span>
@@ -245,7 +245,7 @@ function CurrentRoute({ trip, route }: { trip: TripDetail; route: RouteSummary }
       {view.data?.stops.length ? (
         <NightMap stops={mapStops(view.data.stops)} home={home} className="h-60 rounded-t-[13px] sm:h-72" label={`Map of ${route.name}`} insetBottom={28}>
           <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-black/70 to-transparent px-4 pb-3 pt-8">
-            <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.14em] text-amber-soft/80">
+            <span className="whitespace-nowrap text-xs text-amber-soft/80">
               {route.totalNights} nights · {route.stopCount} stops
             </span>
             <NightMapKey modes={view.data.stops.slice(1).map((s) => s.legs.at(-1)?.mode ?? s.arriveMode)} />
@@ -256,7 +256,7 @@ function CurrentRoute({ trip, route }: { trip: TripDetail; route: RouteSummary }
       ) : null}
       <div className="flex flex-wrap items-start justify-between gap-3 p-4 sm:p-5">
         <div className="min-w-0">
-          <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-faint">Current route</div>
+          <div className="text-xs text-ink-faint">Current route</div>
           <h2 className="mt-1 text-xl font-semibold">
             <Link href={href} className="hover:underline">
               {route.name}
@@ -281,7 +281,7 @@ function CurrentRoute({ trip, route }: { trip: TripDetail; route: RouteSummary }
             ["Per person, about", roughCad(route.estimatePerPersonCad ?? route.perPersonCad)],
           ].map(([label, value]) => (
             <div key={label} className="rounded-lg bg-paper px-3 py-2">
-              <dt className="text-[10px] uppercase tracking-[0.16em] text-ink-faint">{label}</dt>
+              <dt className="text-xs text-ink-faint">{label}</dt>
               <dd className="font-mono text-lg font-semibold">{value}</dd>
             </div>
           ))}
@@ -586,7 +586,7 @@ function SetupCard({ tripId, isOwner }: { tripId: string; isOwner: boolean }) {
   return (
     <section className="rounded-2xl border border-line bg-card p-4" data-testid="setup-card">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
+        <h2 className="text-xs font-semibold text-ink-soft">
           {s.state === "done" && s.result ? `Set up by ${PLANNER_NAME[s.result.planner]}` : "Trip setup"}
         </h2>
         <Link href={href} className="text-sm font-medium text-accent-text hover:underline">
@@ -783,7 +783,7 @@ function TripHome({ tripId }: { tripId: string }) {
                 </Button>
               </div>
               <div
-                className="hidden grid-cols-[auto_minmax(0,1fr)_3.5rem_4.25rem_5rem_7.25rem_2rem] gap-x-3 border-b border-line px-4 py-2 text-[10px] uppercase tracking-[0.16em] text-ink-faint @[36rem]:grid"
+                className="hidden grid-cols-[auto_minmax(0,1fr)_3.5rem_4.25rem_5rem_7.25rem_2rem] gap-x-3 border-b border-line px-4 py-2 text-xs text-ink-faint @[36rem]:grid"
                 aria-hidden
               >
                 <span className="w-4" />

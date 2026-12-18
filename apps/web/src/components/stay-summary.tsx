@@ -16,13 +16,13 @@ export function StaySummary({ stop, onOpen }: { stop: StopView; onOpen: () => vo
   const shortlisted = stays.filter((s) => s.status === "shortlist").length;
   return (
     <div className="flex flex-wrap items-center gap-2 text-xs" data-testid="stay-summary">
-      <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-faint">Stay</span>
+      <span className="text-xs font-semibold text-ink-faint">Stay</span>
       {picked ? (
         <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-2 py-0.5">
           <span className="font-medium">{picked.hotel.name}</span>
           <span className="text-ink-faint">· {picked.hotel.areaName}</span>
           {picked.perPersonCadPerNight != null ? <span className="font-mono">· ${picked.perPersonCadPerNight} pp/night</span> : null}
-          <span className={`rounded-full px-1.5 py-px text-[10px] font-semibold uppercase ${STATUS_STYLE[picked.status]}`}>{STATUS_LABEL[picked.status]}</span>
+          <span className={`rounded-full px-1.5 py-px text-xs font-semibold ${STATUS_STYLE[picked.status]}`}>{STATUS_LABEL[picked.status]}</span>
         </span>
       ) : (
         <span className="text-ink-faint">{shortlisted ? `${shortlisted} shortlisted` : "Not picked yet"}</span>

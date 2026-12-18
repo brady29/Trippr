@@ -74,7 +74,7 @@ export function DetailsPanel({
       <div className="flex items-start gap-3 border-b border-line p-4">
         <NodeGlyph node={node} size={22} />
         <div className="min-w-0 flex-1">
-          <div className="text-[11px] font-medium uppercase tracking-wide text-ink-faint">{NODE_LABEL[node.type]}</div>
+          <div className="text-xs font-medium text-ink-faint">{NODE_LABEL[node.type]}</div>
           <h2 className="text-lg font-semibold leading-snug">{node.label}</h2>
         </div>
         <button type="button" onClick={onClose} className="grid h-11 w-11 place-items-center rounded-lg text-ink-soft hover:bg-paper-2" aria-label="Close details">
@@ -199,7 +199,7 @@ export function DetailsPanel({
           </button>
         </div>
 
-        <h3 className="mb-2 text-[11px] font-medium uppercase tracking-wide text-ink-faint">Connected to ({connections.length})</h3>
+        <h3 className="mb-2 text-xs font-medium text-ink-faint">Connected to ({connections.length})</h3>
         <ul className="space-y-1">
           {connections.slice(0, 40).map(({ edge, other }) => (
             <li key={`${edge}-${other.id}`}>

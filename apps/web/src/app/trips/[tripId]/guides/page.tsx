@@ -79,7 +79,7 @@ function Guides({ tripId }: { tripId: string }) {
             ) : null}
             {cities.length ? (
               <section aria-label="Cities on the route" className="text-sm">
-                <h2 className="mb-1 text-xs font-semibold uppercase tracking-wide text-ink-soft">Cities on the route</h2>
+                <h2 className="mb-1 text-xs font-semibold text-ink-soft">Cities on the route</h2>
                 <div className="flex flex-wrap gap-1.5">
                   {cities.map((c) => (
                     <Link key={c.code} href={`/trips/${tripId}/guides?city=${encodeURIComponent(c.code)}`} className="rounded-full border border-line px-2.5 py-0.5 text-xs hover:bg-paper-2">

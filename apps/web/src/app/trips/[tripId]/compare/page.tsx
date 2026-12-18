@@ -75,7 +75,7 @@ function CompareView({ data }: { data: CompareResult }) {
         <table className="w-full min-w-[30rem] text-sm" data-testid="compare-budget">
           <thead>
             <tr className="border-b border-line text-left">
-              <th scope="col" className="px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.16em] text-ink-faint">
+              <th scope="col" className="px-4 py-2.5 text-xs font-medium text-ink-faint">
                 <span className="sr-only">Measure</span>
               </th>
               <th scope="col" className="px-4 py-2.5 text-right">

@@ -178,7 +178,7 @@ export function TripStrip({
               return (
                 <div
                   key={b.name + b.from}
-                  className="absolute top-0 flex h-4 items-center overflow-hidden rounded-sm bg-mark/25 px-1 text-[9px] font-semibold uppercase tracking-[0.1em] text-amber"
+                  className="absolute top-0 flex h-4 items-center overflow-hidden rounded-sm bg-mark/25 px-1 text-xs font-semibold text-amber"
                   style={{ left: x(from), width: x(to) - x(from) }}
                   title={`${b.name}, ${shortDate(b.from)} to ${shortDate(b.to)}: ${b.note} (typical dates)`}
                   data-testid="busy-period"

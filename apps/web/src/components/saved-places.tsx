@@ -113,7 +113,7 @@ export function SavedOnMap({ tripId, onShow, isOnMap }: { tripId: string; onShow
       <button
         type="button"
         id="map-saved-title"
-        className="flex w-full items-center justify-between px-3 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft hover:text-ink"
+        className="flex w-full items-center justify-between px-3 py-2 text-xs font-semibold text-ink-soft hover:text-ink"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
       >

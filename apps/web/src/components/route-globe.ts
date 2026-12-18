@@ -72,7 +72,7 @@ const MODE_COLOR: Record<string, string> = {
 };
 const colorOf = (mode?: string) => MODE_COLOR[mode ?? "flight"] ?? "#8cb8ff";
 /** The pass's colours: navy board, sunrise orange. */
-const NAVY = "#1f2b4d";
+const INK = "#0a0a0a";
 const ORANGE = "#f7941d";
 const DIST = 3.4;
 
@@ -261,13 +261,38 @@ function handheld(): boolean {
   return /Android|iPhone|iPad|iPod|Mobi/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
 }
 
-/** A few hundred stars, placed once. */
-const STARS = Array.from({ length: 220 }, (_, i) => {
+/**
+ * The starfield, placed once: near stars drift faster than far ones as the camera turns and dives, so the sky has
+ * depth. A third of them crowd a faint diagonal band like the Milky Way. Mostly dim white points, a few brighter,
+ * and some faintly blue or warm as real stars are.
+ */
+const STARS = Array.from({ length: 760 }, (_, i) => {
   const r = (n: number) => {
     const x = Math.sin(i * 127.1 + n * 311.7) * 43758.5453;
     return x - Math.floor(x);
   };
-  return { x: r(1), y: r(2), size: r(3) < 0.9 ? 0.8 : 1.4, a: 0.12 + r(4) * 0.3, phase: r(5) * 6.28 };
+  const depth = r(6) < 0.6 ? 0.35 : r(6) < 0.9 ? 0.7 : 1;
+  let x = r(1);
+  let y = r(2);
+  if (r(7) < 0.33) {
+    // In the band: along a line across the sky, scattered either side of it.
+    const along = r(1);
+    const off = (r(8) + r(9) + r(10) - 1.5) * 0.12;
+    x = along;
+    y = (0.85 - along * 0.7 + off + 1) % 1;
+  }
+  const bright = r(3) > 0.97;
+  const tint = r(11);
+  const color = tint < 0.12 ? "#cfe0ff" : tint > 0.93 ? "#ffe6c7" : "#ffffff";
+  return {
+    x,
+    y,
+    depth,
+    size: bright ? 1.7 : depth === 1 ? 1.2 : 0.8,
+    a: bright ? 0.85 : (0.18 + r(4) * 0.45) * (0.55 + depth * 0.45),
+    phase: r(5) * 6.28,
+    color,
+  };
 });
 
 export class RouteGlobe {
@@ -320,7 +345,7 @@ export class RouteGlobe {
     glCanvas.addEventListener("webglcontextlost", this.onLost);
     glCanvas.addEventListener("webglcontextrestored", this.onRestored);
     this.setStops(stops);
-    const family = getComputedStyle(document.documentElement).getPropertyValue("--font-plex-mono").trim();
+    const family = getComputedStyle(document.documentElement).getPropertyValue("--font-chivo-mono").trim();
     if (family) this.mono = `${family}, monospace`;
   }
 
@@ -483,18 +508,33 @@ export class RouteGlobe {
     this.drawFront(f, lens, m);
   }
 
-  /** A few faint stars, a thin rim of sky, the navy body, and the far half of the flight ring. */
+  /** The starfield, a thin rim of sky, the body, and the far half of the flight ring. */
   private drawBack(f: GlobeFrame, lens: Lens) {
     const c = this.back;
     const { w, h } = this;
     c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     c.clearRect(0, 0, w, h);
-    // Stars drift a little against the turn of the globe.
+    // The Milky Way: a soft, wide glow along the band, under the stars.
+    c.save();
+    c.translate(w / 2, h / 2);
+    c.rotate(-Math.atan2(0.7 * h, w));
+    const band = c.createLinearGradient(0, -h * 0.22, 0, h * 0.22);
+    band.addColorStop(0, "rgba(200,210,255,0)");
+    band.addColorStop(0.5, "rgba(200,210,255,0.045)");
+    band.addColorStop(1, "rgba(200,210,255,0)");
+    c.fillStyle = band;
+    c.fillRect(-w, -h * 0.22, w * 2, h * 0.44);
+    c.restore();
+    // Stars drift against the turn of the globe, the near ones most; the dive spreads them out a little.
+    const zoom = 1 + Math.min(1.2, Math.max(0, lens.radius / Math.min(w, h) - 0.3)) * 0.12;
     for (const s of STARS) {
-      const x = (((s.x * w - f.lon * 1.4) % w) + w) % w;
-      const y = (((s.y * h + f.lat * 1.2) % h) + h) % h;
-      c.globalAlpha = s.a * (0.75 + 0.25 * Math.sin(f.time * 1.3 + s.phase));
-      c.fillStyle = "#ffffff";
+      const px = (((s.x * w - f.lon * 2.2 * s.depth) % w) + w) % w;
+      const py = (((s.y * h + f.lat * 1.8 * s.depth) % h) + h) % h;
+      const k = 1 + (zoom - 1) * s.depth;
+      const x = w / 2 + (px - w / 2) * k;
+      const y = h / 2 + (py - h / 2) * k;
+      c.globalAlpha = s.a * (0.8 + 0.2 * Math.sin(f.time * 1.1 + s.phase));
+      c.fillStyle = s.color;
       c.fillRect(x, y, s.size, s.size);
     }
     c.globalAlpha = 1;
@@ -511,11 +551,11 @@ export class RouteGlobe {
     g.addColorStop(1, "rgba(247,148,29,0)");
     c.fillStyle = g;
     c.fillRect(cx - r * 1.2, cy - r * 0.8, r * 3, r * 3);
-    // The body: the pass's navy, lit from the upper left.
+    // The body, under the photo of the Earth (and all there is of it without one): deep grey, lit from the upper left.
     g = c.createRadialGradient(cx - r * 0.35, cy - r * 0.4, r * 0.1, cx, cy, r);
-    g.addColorStop(0, "#33457a");
-    g.addColorStop(0.65, "#22305a");
-    g.addColorStop(1, "#18223f");
+    g.addColorStop(0, "#2c2f36");
+    g.addColorStop(0.65, "#17191d");
+    g.addColorStop(1, "#0b0c0e");
     c.fillStyle = g;
     c.beginPath();
     c.arc(cx, cy, r, 0, Math.PI * 2);
@@ -705,7 +745,7 @@ export class RouteGlobe {
         c.globalAlpha = a;
       }
       c.fillStyle = i === 0 ? ORANGE : "#ffffff";
-      c.strokeStyle = NAVY;
+      c.strokeStyle = INK;
       c.lineWidth = 2;
       c.beginPath();
       c.arc(s.x, s.y, lit > 0.5 ? 4 : 2.6, 0, Math.PI * 2);
@@ -714,7 +754,7 @@ export class RouteGlobe {
       if (lit > 0.2) {
         c.font = `600 11px ${this.mono}`;
         c.lineWidth = 3.5;
-        c.strokeStyle = NAVY;
+        c.strokeStyle = INK;
         const label = this.stops[i]!.code;
         const crowded = spots.some((o, j) => j !== i && !o.hid && o.x - s.x > 0 && o.x - s.x < 44 && Math.abs(o.y - s.y) < 16);
         c.textAlign = crowded ? "right" : "left";
