@@ -11,6 +11,7 @@ import { useToast } from "@/components/toast";
 import { ActionMenu, Button, ErrorNote, Spinner, Tag } from "@/components/ui";
 import { api, storage } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
+import { localToday } from "@/lib/local-date";
 import { fetchedThisVisit } from "@/lib/persist";
 import { forgetTrip, keys, useRoute, useTrip, useTrips } from "@/lib/queries";
 import { mapStops } from "@/lib/geo/stops";
@@ -24,7 +25,7 @@ import { tripTile } from "@/lib/routes";
 import { loadSeed } from "@/lib/seed";
 import { loadDraft, type SignupDraft } from "@/lib/signup-draft";
 
-const today = () => new Date().toLocaleDateString("en-CA");
+const today = () => localToday();
 /** Set on this device once an account has had a trip, so an empty list later says "welcome back", not "first trip". */
 const hadTripsKey = (userId: string) => `trippr.had-trips:${userId}`;
 
