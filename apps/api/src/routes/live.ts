@@ -2,6 +2,7 @@ import { PLACEHOLDER_NAME } from "@gadaboo/contracts";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";
+import { parseWebOrigins } from "../origins";
 
 const HEARTBEAT_MS = 25_000;
 /** Streams end after this long; the browser reconnects if the tab is still in use. */
@@ -9,7 +10,7 @@ const MAX_STREAM_MS = 10 * 60_000;
 
 export function liveRoutes(app: FastifyInstance, ctx: AppContext) {
   const { guards, repos, live, config } = ctx;
-  const allowed = new Set(config.WEB_ORIGIN.split(",").map((o) => o.trim()));
+  const allowed = parseWebOrigins(config.WEB_ORIGIN);
 
   /**
    * Server-sent events for one trip: `presence` (who is here) and `change`
@@ -31,7 +32,7 @@ export function liveRoutes(app: FastifyInstance, ctx: AppContext) {
       "cache-control": "no-cache, no-transform",
       connection: "keep-alive",
       "x-accel-buffering": "no",
-      ...(origin && allowed.has(origin) ? { "access-control-allow-origin": origin, vary: "Origin" } : {}),
+      ...(origin && allowed.allows(origin) ? { "access-control-allow-origin": origin, vary: "Origin" } : {}),
     });
     res.write(`retry: 5000\n\n`);
 

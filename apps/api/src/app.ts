@@ -87,6 +87,7 @@ import type { TripSetup } from "./services/setup/service";
 import type { TelegramBot } from "./services/telegram/bot";
 import type { InstagramBot } from "./services/instagram/bot";
 import { traceRequests } from "./telemetry/http";
+import { parseWebOrigins } from "./origins";
 
 declare module "fastify" {
   interface FastifyRequest {
@@ -220,7 +221,7 @@ export async function buildApp({
   traceRequests(app);
 
   await app.register(cors, {
-    origin: config.WEB_ORIGIN.split(",").map((o) => o.trim()),
+    origin: parseWebOrigins(config.WEB_ORIGIN).cors,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
   });
 
