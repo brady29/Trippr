@@ -20,6 +20,7 @@ import { namesFor } from "../demo";
 import { badRequest, inviteExpired, notFound } from "../errors";
 import { budgetPerPerson, draftRoute, tripShape } from "@gadaboo/rules";
 import { arriveModes } from "../services/leg-evidence";
+import { AiLimitError } from "../services/ai-budget";
 import { newToken } from "../ids";
 import { buildRouteView, summarize } from "../services/route-view";
 import { checkGuestTripLimit } from "../services/guests/access";
@@ -118,11 +119,20 @@ export function tripRoutes(app: FastifyInstance, ctx: AppContext) {
     const { id } = ctx.parse(idParams, req.params);
     await guards.trip(user, id, "owner");
     const body = ctx.parse(z.object({ answers: tripSetupBody.optional() }), req.body);
-    // A plan by the Model is one setup from today's allowance (taken before the claim); the rules planner is free.
-    if (ctx.setup.usesModel) await ctx.ai.charge(user, "setup");
+    // A plan by the Model is one setup from today's allowance (taken before the claim); the rules planner is free, so
+    // once the allowance is used (or guests are paused) the trip is planned by the rules rather than not at all.
+    let rulesBecause: string | null = null;
+    if (ctx.setup.usesModel) {
+      try {
+        await ctx.ai.charge(user, "setup");
+      } catch (error) {
+        if (!(error instanceof AiLimitError)) throw error;
+        rulesBecause = error.message;
+      }
+    }
     // New answers are saved by the run's claim, so a run already going keeps its answers (and this one gets a 409).
-    const prepared = await ctx.setup.prepare(id, user.id, body.answers);
-    return ctx.ai.run(user, "setup", () => ctx.setup.run(prepared));
+    const prepared = await ctx.setup.prepare(id, user.id, body.answers, { rulesBecause });
+    return rulesBecause ? ctx.setup.run(prepared) : ctx.ai.run(user, "setup", () => ctx.setup.run(prepared));
   });
 
   /** Countries by name, for the trip setup "where" box. */

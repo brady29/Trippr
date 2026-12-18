@@ -502,6 +502,50 @@ function heldModel() {
   };
 }
 
+describe("trip setup once the AI allowance is used", () => {
+  let h: Harness;
+  let owner: Awaited<ReturnType<typeof signIn>>;
+  const fake = createScriptedAdapter();
+
+  beforeAll(async () => {
+    h = await startHarness({ modelAdapter: fake, env: { PLANNER_MODEL: "gemini-test", AI_MEMBER_SETUPS: "1" } });
+    owner = await signIn(h.app, "Allowance Owner");
+  });
+  afterAll(async () => {
+    await h?.close();
+  });
+
+  it("plans with the rules instead of refusing, and says why", async () => {
+    const plan = {
+      summary: "Tokyo, then Osaka.",
+      cities: [
+        { cityCode: "TYO", nights: 7, why: "The big city first." },
+        { cityCode: "OSA", nights: 7, why: "Street food." },
+      ],
+      stays: [],
+      ideas: [],
+      tips: [],
+    };
+    fake.script("planner", [{ answer: plan }]);
+    const tripId = (await owner.api.post<{ id: string }>("/trips", quiz)).body.id;
+    const first = await owner.api.post<TripSetupResult>(`/trips/${tripId}/setup`);
+    expect(first.status).toBe(200);
+    expect(first.body.planner).toBe("gemini");
+    const asked = fake.requests("planner").length;
+
+    // Today's one AI setup is used: the next plan is the rules', not a 429, and the model isn't asked.
+    const again = await owner.api.post<TripSetupResult & { error?: unknown }>(`/trips/${tripId}/setup`, { answers: { ...quiz.setup, cityCodes: ["OSA"], countries: [] } });
+    expect(again.status).toBe(200);
+    expect(again.body).toMatchObject({ planner: "rules", model: null });
+    expect(again.body.fellBack).toMatch(/daily limit/);
+    expect(again.body.stops.map((s) => s.cityCode)).toContain("OSA");
+    expect(fake.requests("planner")).toHaveLength(asked);
+    // No draft either: the rules' plan is the plan.
+    const [row] = await h.db.query<{ draft: string | null }>("MATCH (t:Trip {id: $tripId}) RETURN t.setupDraft AS draft", { tripId });
+    expect(row!.draft ?? null).toBeNull();
+  });
+});
+
 describe("trip setup across API instances", () => {
   let h: Harness;
   let b: Awaited<ReturnType<typeof startInstance>>;

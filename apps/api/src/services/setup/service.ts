@@ -66,6 +66,8 @@ export interface PreparedSetup {
   answers: SavedAnswers;
   /** The planners' deadline (epoch ms, the real clock): the Model times its requests by it. */
   planBy: number;
+  /** Why only the rules plan this run though an AI planner is set up (the caller's AI allowance is used); null: it may. */
+  rulesBecause?: string | null;
 }
 
 /** Detail-only progress (the planner's running commentary) is written at most this often. */
@@ -173,7 +175,7 @@ export function createTripSetup(deps: TripSetupDeps) {
    * Claims the trip for a run, from its saved answers or `newAnswers` (saved by the claim, keeping the must-dos). One
    * statement claims it, so two instances can't both start a run: a 409 while another run is going.
    */
-  async function prepare(tripId: string, userId: string, newAnswers?: TripSetupAnswers): Promise<PreparedSetup> {
+  async function prepare(tripId: string, userId: string, newAnswers?: TripSetupAnswers, options: { rulesBecause?: string | null } = {}): Promise<PreparedSetup> {
     const [trip, stored] = await Promise.all([repos.trips.get(tripId), repos.setup.get(tripId)]);
     if (!trip || !stored) throw notFound("Trip");
     const previous = stored.answers ? (JSON.parse(stored.answers) as SavedAnswers) : null;
@@ -190,14 +192,14 @@ export function createTripSetup(deps: TripSetupDeps) {
       now: startedAt.toISOString(),
     });
     if (!claimed) throw new AppError(409, "conflict", "Trip setup is already running");
-    return { tripId, userId, runId, trip, answers, planBy };
+    return { tripId, userId, runId, trip, answers, planBy, rulesBecause: options.rulesBecause ?? null };
   }
 
   /**
    * Plans the claimed trip and writes the plan: stops (on the current route when it's empty, otherwise a new route),
    * must-dos planned on their day, neighbourhoods to stay in, ideas, the flight estimates and the budget check.
    */
-  async function run({ tripId, userId, runId, trip, answers, planBy }: PreparedSetup): Promise<TripSetupResult> {
+  async function run({ tripId, userId, runId, trip, answers, planBy, rulesBecause = null }: PreparedSetup): Promise<TripSetupResult> {
     const progress = stepWriter(
       (steps) => repos.setup.progress(tripId, runId, JSON.stringify(steps)),
       (err) => deps.log.warn({ err, tripId }, "trip setup: couldn't save progress"),
@@ -248,7 +250,7 @@ export function createTripSetup(deps: TripSetupDeps) {
         tripHasBudget: trip.budgetPerPerson != null,
         currentRoute: current ? { id: current.route.id, stops: current.stops.length } : null,
         knownAreas: deps.knownAreas,
-        hasModel: deps.planner != null,
+        hasModel: deps.planner != null && !rulesBecause,
       };
       const input: PlannerInput = {
         tripName: trip.name,
@@ -352,6 +354,8 @@ export function createTripSetup(deps: TripSetupDeps) {
           attempts.push({ planner: "gemini", model: planner.model ?? "", failed, message: error instanceof Error ? error.message : String(error) });
         }
       }
+      // Planned by the rules alone because the AI allowance is used: the result says so, as it does when the AI fails.
+      if (rulesBecause && !settled.fellBack) settled = { ...settled, fellBack: { reason: "error", message: rulesBecause } };
       const drafted = drafting ? await drafting : null;
       if (drafted?.takenOver) throw new TakenOver();
 
