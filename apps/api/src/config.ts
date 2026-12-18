@@ -191,8 +191,13 @@ const envSchema = z.object({
    * depth on every round can run past the time limit; low keeps a plan to about a minute.
    */
   PLANNER_THINKING: z.preprocess((v) => (v === "" ? undefined : v), z.enum(["minimal", "low", "medium", "high"]).default("low")),
-  /** How long the planner may take before the rules take over, in milliseconds. */
-  PLANNER_TIMEOUT_MS: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(5_000).default(240_000)),
+  /**
+   * How long the planner may take before its draft (the rules' plan) stands, in milliseconds. The group already sees
+   * that draft while the planner works, so a slow plan costs a better route, not a blank page.
+   */
+  PLANNER_TIMEOUT_MS: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(5_000).default(90_000)),
+  /** Model requests per plan: its lookup rounds plus the answer. Fewer rounds is a faster plan with fewer lookups. */
+  PLANNER_MAX_ROUNDS: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(2).max(20).default(6)),
   /** Old name for AI_MEMBER_AGENT_TURNS, still read when that isn't set. */
   ASSISTANT_DAILY_LIMIT: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().min(0).optional()),
 

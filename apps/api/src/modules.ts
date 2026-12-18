@@ -145,7 +145,7 @@ export function chooseAdapter({ config, ai, log }: Pick<AppBase, "config" | "ai"
 /** The trip setup planner the settings ask for; null means the rules planner alone. */
 export function choosePlanner(config: Config, model: Model | null): Planner | null {
   const provider = config.PLANNER_PROVIDER ?? (model ? "gemini" : "rules");
-  if (provider === "gemini" && model) return createModelPlanner(model, { name: config.PLANNER_MODEL, thinking: config.PLANNER_THINKING });
+  if (provider === "gemini" && model) return createModelPlanner(model, { name: config.PLANNER_MODEL, thinking: config.PLANNER_THINKING, rounds: config.PLANNER_MAX_ROUNDS });
   return null;
 }
 
