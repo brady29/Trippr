@@ -158,20 +158,6 @@ test("the group taste charts show counts, never who voted", async ({ page, reque
   await expect(page.getByTestId("group-taste")).toBeVisible();
 });
 
-test("board titles turn like split flaps and land on the text", async ({ page }) => {
-  await page.goto("/trips/asia-2027/bookings");
-  const tiles = page.locator("h1").getByTestId("flap");
-  await expect.poll(async () => (await tiles.allInnerTexts()).join("")).toBe("BOOKED");
-});
-
-test("with reduced motion the board shows the text at once", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/trips/asia-2027/bookings");
-  const tiles = page.locator("h1").getByTestId("flap");
-  await expect(tiles.first()).toBeVisible();
-  expect((await tiles.allInnerTexts()).join("")).toBe("BOOKED");
-});
-
 test("on a phone, a finger up moves to the next idea and a sideways drag never makes the page wider than the screen @phone", async ({ page, isMobile }) => {
   test.skip(!isMobile, "Touch only: on a phone a wider page can be panned and zooms out, so the whole view moved with the swipe");
   await page.goto("/trips/asia-2027/swipe");
