@@ -79,6 +79,16 @@ export function saveDraft(draft: SignupDraft, now = Date.now()) {
 
 export const clearDraft = () => storage.set(KEY, null);
 
+/**
+ * Whether the welcome page's answers are enough for Gadaboo to make the first trip and start planning it straight
+ * after sign-up, without the new-trip form: somewhere to go, and a start date that hasn't passed (with "home by", if
+ * given, on or after it). `today` is the person's own date as an ISO string. Anything less opens the form instead.
+ */
+export function canAutoPlan(draft: SignupDraft | null, today: string): draft is SignupDraft {
+  if (!draft || !draft.places.length || !draft.startDate || draft.startDate < today) return false;
+  return !draft.latestReturn || draft.latestReturn >= draft.startDate;
+}
+
 /** "Japan and Lisbon trip": a name for the trip from where it goes, for the new-trip form to start with. */
 export function draftTripName(draft: Pick<SignupDraft, "places">): string {
   const names = draft.places.map((p) => (p.kind === "city" ? p.city.name : p.country.name));

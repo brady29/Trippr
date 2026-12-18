@@ -18,7 +18,8 @@ import {
   angleBetween,
   type Vec3,
 } from "@/lib/geo/globe";
-import { draftSummary, EMPTY_DRAFT, loadDraft, saveDraft, type SignupDraft } from "@/lib/signup-draft";
+import { canAutoPlan, draftSummary, EMPTY_DRAFT, loadDraft, saveDraft, type SignupDraft } from "@/lib/signup-draft";
+import { localToday } from "@/lib/local-date";
 import { PassportCover, PassportPage } from "./passport";
 import { STAMPS } from "./passport-stamps";
 import { RouteGlobe, type GlobeStop } from "./route-globe";
@@ -539,7 +540,8 @@ function StepCard({
  * round the world and back, the camera riding the plane, while the next steps ask where the group wants to go, when
  * and how many are going, each stamped with the countries its flights land in. At the end the camera pulls back, the
  * globe turns to show the whole loop, and the last step makes the account (the card passed in as `children`). The
- * answers wait on this device and fill in the new-trip form once they are in.
+ * answers wait on this device; once they are in, Gadaboo makes the first trip from them and starts planning it (or,
+ * with too little to plan from, the new-trip form opens with them filled in).
  */
 export function Welcome({ children, signIn }: { children: ReactNode; signIn?: ReactNode }) {
   usePageTitle("Plan the big trip together");
@@ -704,7 +706,11 @@ export function Welcome({ children, signIn }: { children: ReactNode; signIn?: Re
               <StepLabel step={5} />
               <h2 className="title mt-3 text-3xl leading-[1.05] text-white sm:text-[2.6rem]">Last step: make it yours.</h2>
               <p className="mt-3 text-[15px] leading-relaxed text-[#d4d4d4] [text-shadow:0_1px_12px_rgb(0_0_0)]">
-                {summary.length ? "Create your account and your first trip opens with this filled in:" : "Create your account and Gadaboo starts on your first trip. Routes, ideas, bookings and the budget stay together, and everyone sees the same plan."}
+                {canAutoPlan(draft, localToday())
+                  ? "Create your account and Gadaboo makes your first trip from this and starts drafting the route:"
+                  : summary.length
+                    ? "Create your account and your first trip opens with this filled in:"
+                    : "Create your account and Gadaboo starts on your first trip. Routes, ideas, bookings and the budget stay together, and everyone sees the same plan."}
               </p>
               {summary.length ? (
                 <ul className="mt-3 flex flex-wrap gap-1.5" data-testid="signup-summary">
