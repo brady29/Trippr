@@ -2,7 +2,7 @@ import type { RouteView } from "@gadaboo/contracts";
 import { describe, expect, it } from "vitest";
 import { z } from "zod/v4";
 import { askFirstReason, changePlanInput, CHANGE_TOOL_NAME, checkProposal, parseChangeInput, pastTense, type ProposalFacts } from "../src/services/assistant/proposals";
-import { bookedLosses, httpFor, inverseOf, opsFor, StaleChange, type Op } from "../src/services/changesets/ops";
+import { bookedLosses, inverseOf, legDraft, opsFor, stayDraft, StaleChange, type Op } from "../src/services/changesets/ops";
 import { changeSummary, homeShift, undoVersion } from "../src/services/changesets/service";
 import type { StoredChangeSet } from "../src/repositories/changesets";
 
@@ -228,12 +228,21 @@ describe("always ask first", () => {
 describe("operations and their inverses", () => {
   const view = makeView({ hotel: "chosen" });
 
-  it("turns changes into API calls against the route's version", () => {
-    const [op] = opsFor({ kind: "set_nights", stopId: "stop-kyo", nights: 3 }, view, "asia-2027");
-    expect(httpFor(op!, 7)).toMatchObject({ method: "PATCH", url: "/stops/stop-kyo", body: { nights: 3, version: 7 } });
-    const [del] = opsFor({ kind: "remove_leg", legId: "leg-1" }, view, "asia-2027");
-    expect(httpFor(del!, 7)).toMatchObject({ method: "DELETE", url: "/legs/leg-1?version=7" });
+  it("turns changes into operations for the route as it stands", () => {
+    expect(opsFor({ kind: "set_nights", stopId: "stop-kyo", nights: 3 }, view, "asia-2027")).toEqual([{ op: "patch_stop", stopId: "stop-kyo", fields: { nights: 3 } }]);
+    expect(opsFor({ kind: "remove_leg", legId: "leg-1" }, view, "asia-2027")).toEqual([{ op: "delete_leg", legId: "leg-1" }]);
     expect(() => opsFor({ kind: "remove_stop", stopId: "gone" }, view, "asia-2027")).toThrow(StaleChange);
+  });
+
+  it("shapes a leg and a stay as Member actions take them", () => {
+    const leg = { mode: "train" as const, from: { kind: "station" as const, id: "a" }, to: { kind: "station" as const, id: "b" }, operator: null, number: "G1", departAt: null, arriveAt: null, durationMin: null, priceCad: null, status: "booked" as const, freeCancelUntil: null };
+    // Booking details only when there are some; a place among the legs only on a stop.
+    expect(legDraft({ op: "add_leg", routeId: "r", stopId: "s", leg: { ...leg, bookingRef: "ABC", seat: null }, seq: 1 })).toEqual({ ...leg, bookingRef: "ABC", seq: 1 });
+    expect(legDraft({ op: "add_leg", routeId: "r", stopId: null, leg, seq: 1 })).toEqual(leg);
+    // A booking's dates only when it is booked.
+    const stay = { rooms: 2, arrive: "2027-05-01", depart: "2027-05-03", freeCancelUntil: null };
+    expect(stayDraft({ ...stay, status: "chosen" })).toEqual({ status: "chosen", rooms: 2 });
+    expect(stayDraft({ ...stay, status: "booked" })).toEqual({ status: "booked", ...stay });
   });
 
   it("puts nights, notes, order and plans back as they were", () => {

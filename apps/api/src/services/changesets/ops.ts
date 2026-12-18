@@ -4,8 +4,7 @@ import { joinNote } from "../assistant/proposals";
 
 /**
  * Change sets, the pure part. A change the agent makes runs as a list of
- * operations, each one a normal API request (or a few, for putting a stop
- * back). Before each runs, the route as it stands says what undoes it; the
+ * operations, each one a Member action (services/members). Before each runs, the route as it stands says what undoes it; the
  * undo list is those inverses in reverse order. Nothing here writes.
  */
 
@@ -99,15 +98,6 @@ export type Op =
   | { op: "create_activity"; tripId: string; cityCode: string; title: string; tags: string[]; url: string | null; note: string | null; place?: FoundPlace | null }
   /** Undoes a new idea, but only while no one has voted on, commented on or planned it since. */
   | { op: "remove_activity"; tripId: string; activityId: string; title: string; comments: number };
-
-export type HttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
-export interface HttpCall {
-  method: HttpMethod;
-  url: string;
-  body?: object;
-}
-
-const enc = encodeURIComponent;
 
 /** A change that no longer fits the route as it is now. */
 export class StaleChange extends Error {}
@@ -228,58 +218,19 @@ export function opsFor(change: AssistantChange, view: RouteView | null, tripId: 
   }
 }
 
-const withVersion = (body: object, version: number) => ({ ...body, version });
+/** A leg operation's ticket as a Member action takes it: booking details only when there are some, its place among the stop's legs only on a stop. */
+export function legDraft(op: Extract<Op, { op: "add_leg" }>) {
+  const { bookingRef, seat, ...leg } = op.leg;
+  return { ...leg, ...(bookingRef ? { bookingRef } : {}), ...(seat ? { seat } : {}), ...(op.seq !== undefined && op.stopId ? { seq: op.seq } : {}) };
+}
 
-/** The API request for a simple operation; null for those that take a few requests (see the service). */
-export function httpFor(op: Op, version: number): HttpCall | null {
-  switch (op.op) {
-    case "patch_stop":
-      return { method: "PATCH", url: `/stops/${enc(op.stopId)}`, body: withVersion(op.fields, version) };
-    case "add_stop":
-      return { method: "POST", url: `/routes/${enc(op.routeId)}/stops`, body: { cityCode: op.cityCode, nights: op.nights, position: op.position, version } };
-    case "delete_stop":
-      return { method: "DELETE", url: `/stops/${enc(op.stopId)}?version=${version}` };
-    case "order":
-      return { method: "PUT", url: `/routes/${enc(op.routeId)}/order`, body: { stopIds: op.stopIds, version } };
-    case "nights":
-      return { method: "PUT", url: `/routes/${enc(op.routeId)}/nights`, body: { nights: op.nights, version } };
-    case "plan":
-      return { method: "PUT", url: `/stops/${enc(op.stopId)}/plans/${enc(op.activityId)}`, body: op.when };
-    case "unplan":
-      return { method: "DELETE", url: `/stops/${enc(op.stopId)}/plans/${enc(op.activityId)}` };
-    case "add_leg": {
-      const { bookingRef, seat, ...leg } = op.leg;
-      const body = withVersion({ ...leg, ...(bookingRef ? { bookingRef } : {}), ...(seat ? { seat } : {}), ...(op.seq !== undefined && op.stopId ? { seq: op.seq } : {}) }, version);
-      return op.stopId
-        ? { method: "POST", url: `/stops/${enc(op.stopId)}/legs`, body }
-        : { method: "POST", url: `/routes/${enc(op.routeId)}/home-legs`, body };
-    }
-    case "patch_leg":
-      return { method: "PATCH", url: `/legs/${enc(op.legId)}`, body: withVersion(op.fields, version) };
-    case "delete_leg":
-      return { method: "DELETE", url: `/legs/${enc(op.legId)}?version=${version}` };
-    case "set_stay": {
-      const booked = op.stay.status === "booked";
-      return {
-        method: "PUT",
-        url: `/stops/${enc(op.stopId)}/stays/${enc(op.hotelId)}`,
-        body: withVersion(
-          {
-            status: op.stay.status,
-            rooms: op.stay.rooms,
-            ...(booked ? { arrive: op.stay.arrive, depart: op.stay.depart, freeCancelUntil: op.stay.freeCancelUntil } : {}),
-          },
-          version,
-        ),
-      };
-    }
-    case "delete_stay":
-      return { method: "DELETE", url: `/stops/${enc(op.stopId)}/stays/${enc(op.hotelId)}?version=${version}` };
-    case "restore_stop":
-    case "create_activity":
-    case "remove_activity":
-      return null;
-  }
+/** A stay as a Member action takes it: the booking's dates only when it is booked. */
+export function stayDraft(stay: Omit<StaySnapshot, "hotelId">) {
+  return {
+    status: stay.status,
+    rooms: stay.rooms,
+    ...(stay.status === "booked" ? { arrive: stay.arrive, depart: stay.depart, freeCancelUntil: stay.freeCancelUntil } : {}),
+  };
 }
 
 // --- inverses --------------------------------------------------------------------
@@ -327,7 +278,7 @@ export function snapshotStop(stop: StopView, privates: Map<string, { bookingRef?
   };
 }
 
-function findLeg(view: RouteView | null, legId: string): { leg: Leg; stopId: string | null } | null {
+export function findLeg(view: RouteView | null, legId: string): { leg: Leg; stopId: string | null } | null {
   for (const s of view?.stops ?? []) {
     const leg = s.legs.find((l) => l.id === legId);
     if (leg) return { leg, stopId: s.id };

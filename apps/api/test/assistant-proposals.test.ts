@@ -389,6 +389,16 @@ describe("assistant suggested changes", () => {
     expect(all).toMatchObject([{ id: mine.id, url: "https://www.goldengai.jp/" }]);
   });
 
+  it("treats a title that differs only in punctuation as the Same idea when the change runs", async () => {
+    const { turn } = await propose(editor.api, [{ kind: "add_activity", cityCode: "OSA", title: "kinkakuji", url: "https://www.shokoku-ji.jp/kinkakuji/" }]);
+    const p = turn.proposals![0]!;
+    const mine = (await owner.api.post<LibraryActivity>("/activities", { tripId: TRIP, cityCode: "OSA", title: "Kinkaku-ji" })).body;
+    const res = await apply(editor.api, p.id);
+    expect(res.body.proposal).toMatchObject({ status: "applied", note: `"Kinkaku-ji" is already one of Osaka's ideas; filled in missing links.`, target: { focus: [`act:${mine.id}`] } });
+    const all = (await owner.api.get<LibraryActivity[]>(`/trips/${TRIP}/activities`)).body.filter((a) => a.cityCode === "OSA" && /kinkaku/i.test(a.title));
+    expect(all).toMatchObject([{ id: mine.id, title: "Kinkaku-ji", url: "https://www.shokoku-ji.jp/kinkakuji/" }]);
+  });
+
   it("adds a new idea with just the given fields when the lookup finds nothing", async () => {
     const { turn } = await propose(editor.api, [{ kind: "add_activity", cityCode: "OSA", title: "Unknown little bar" }]);
     const p = turn.proposals![0]!;

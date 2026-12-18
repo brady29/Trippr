@@ -6,13 +6,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiError } from "./api";
 import { keys } from "./queries";
 
-// Leaving a trip that has gone: the router, sign-in, toasts and auth headers are faked; the cache and hooks are real.
+// Leaving a trip that has gone: the router, sign-in and toasts are faked; the cache and hooks are real.
 const replace = vi.fn();
 const toast = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ replace, push: vi.fn() }) }));
 vi.mock("@/lib/auth", () => ({ useAuth: () => ({ status: "signedIn", me: { id: "ana", name: "Ana" }, offline: false }) }));
 vi.mock("@/components/toast", () => ({ useToast: () => toast }));
-vi.mock("@/lib/api", async (importOriginal) => ({ ...(await importOriginal<object>()), authHeaders: async () => ({}) }));
 
 const { ScreenError } = await import("@/components/screen-error");
 const { useTripLive } = await import("./live");
