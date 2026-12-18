@@ -7,6 +7,7 @@ import { SIGN_UP_NEEDED_EVENT } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { ClerkSignUp } from "@/lib/clerk";
 import { useDialogFocus } from "@/lib/focus";
+import { localToday } from "@/lib/local-date";
 import { turnstileToken } from "@/lib/turnstile";
 import { Button, Input } from "./ui";
 
@@ -165,7 +166,7 @@ export const openSignUp = () => window.dispatchEvent(new Event("gadaboo:sign-up"
 export function GuestBanner() {
   const { me, isGuest, claimError, retryClaim } = useAuth();
   if (!isGuest || !me) return null;
-  const today = new Date().toLocaleDateString("en-CA");
+  const today = localToday();
   const since = me.guestSince ? me.guestSince.slice(0, 10) : today;
   const age = Math.max(0, daysBetween(since, today));
   const left = Math.max(1, GUEST_LIFETIME_DAYS - age);

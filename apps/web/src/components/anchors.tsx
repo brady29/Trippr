@@ -21,12 +21,13 @@ import {
 } from "@gadaboo/rules";
 import { useEffect, useRef, type ReactNode } from "react";
 import { useDialogFocus } from "@/lib/focus";
+import { localToday } from "@/lib/local-date";
 import { LockIcon, UndoIcon, XIcon } from "./icons";
 import { Button, LevelIcon } from "./ui";
 
 const nightsWord = (n: number) => `${n} night${n === 1 ? "" : "s"}`;
 /** Today in the traveller's time zone, YYYY-MM-DD. */
-export const today = () => new Date().toLocaleDateString("en-CA");
+export const today = () => localToday();
 /** The soonest free-cancellation deadline among some anchors. */
 const freeUntil = (anchors: readonly AnchorState[]) => anchors.map((a) => a.refundableUntil).filter((d): d is string => Boolean(d)).sort()[0];
 const range = (from: string, to: string) => (from === to ? shortDate(from) : `${shortDate(from)} to ${shortDate(to)}`);

@@ -13,6 +13,7 @@ import { useAuth } from "@/lib/auth";
 import { useChatUnread } from "@/lib/chat";
 import { unreadLabel } from "@gadaboo/contracts";
 import { useTripLive } from "@/lib/live";
+import { localToday } from "@/lib/local-date";
 import { useTrip, useTrips } from "@/lib/queries";
 import { routeHref, tripContext, tripTile } from "@/lib/routes";
 import { applyTheme, readTheme, type ThemeChoice } from "@/lib/theme";
@@ -378,8 +379,7 @@ function TripLinks({ tripId, routeId, path, open }: { tripId: string; routeId?: 
   };
   const sections = [overview, bookings, explore];
   // The camera (feature 8) sits in the menu while the trip is on: from its start to the current route's return.
-  const d = new Date();
-  const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const today = localToday();
   const onTrip = tripIsOn(trip.data?.trip.startDate, route?.returnDate, today);
   const { shown, toggle } = useSections(sections.find((s) => s.items.some((i) => i.active))?.id);
   const group = (s: NavSection) => <NavGroup section={s} open={open} shown={Boolean(shown[s.id])} onToggle={() => toggle(s.id)} />;

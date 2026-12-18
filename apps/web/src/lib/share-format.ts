@@ -1,4 +1,5 @@
 import type { GalleryLength, PublicSharePlan } from "@gadaboo/contracts";
+import { localToday } from "./local-date";
 
 /**
  * Words and numbers for shared trips (feature 13): the public page at /t/<slug>, its link preview and the gallery.
@@ -66,7 +67,7 @@ export function galleryFilter(params: { country?: string | string[]; length?: st
 /** Today in the visitor's time zone plus `days`, as YYYY-MM-DD: the date a copy starts on unless they pick one. */
 export function defaultStart(today: Date = new Date(), days = 60): string {
   const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + days);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  return localToday(d);
 }
 
 /** Tones for countries on a shared trip's strip, in the order they first appear (the public page has no stored colours). */
