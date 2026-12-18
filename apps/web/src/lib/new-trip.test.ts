@@ -28,6 +28,7 @@ import {
   typedAmount,
   updateMustDo,
   withSeed,
+  signupTripDraft,
   withSignup,
   withTaste,
   withoutSignup,
@@ -325,6 +326,14 @@ describe("prefill from the welcome page", () => {
   it("starts empty again on request, keeping the other steps' answers", () => {
     const filled = { ...withSignup(newDraft(), signup()), notes: "No early starts", pace: "packed" as const };
     expect(withoutSignup(filled)).toMatchObject({ name: "", home: null, places: [], startDate: "", latestReturn: "", travellers: 2, notes: "No early starts", pace: "packed" });
+  });
+
+  it("makes a first trip Gadaboo plans, that the API takes, straight from the answers", () => {
+    const made = signupTripDraft(signup());
+    expect(made).toMatchObject({ name: "Kyoto and Vietnam trip", home: toronto, places: [inCity(kyoto), vietnam], startDate: "2027-05-03", latestReturn: "2027-05-17", travellers: 4, plan: true });
+    const body = tripBody(made);
+    expect(body.setup).toMatchObject({ cityCodes: [kyoto.code], countries: ["VN"], plan: true });
+    expect(createTripBody.safeParse(body).success).toBe(true);
   });
 });
 

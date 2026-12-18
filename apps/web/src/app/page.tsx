@@ -20,11 +20,11 @@ import { NewTripWizard, START_TRIP_EVENT } from "@/components/new-trip";
 import { Carousel } from "@/components/carousel";
 import { PlusIcon } from "@/components/icons";
 import { TasteNudge } from "@/components/taste-quiz";
-import { FirstTripWelcome } from "@/components/first-trip";
+import { FirstTripAutoPlan, FirstTripWelcome } from "@/components/first-trip";
 import { tripTile } from "@/lib/routes";
 import { loadSeed } from "@/lib/seed";
 import { refreshAfter } from "@/lib/query-keys";
-import { loadDraft, type SignupDraft } from "@/lib/signup-draft";
+import { canAutoPlan, loadDraft, type SignupDraft } from "@/lib/signup-draft";
 
 const today = () => localToday();
 /** Set on this device once an account has had a trip, so an empty list later says "welcome back", not "first trip". */
@@ -357,6 +357,11 @@ function Trips() {
   // waits on this device, and the trip form opens with it.
   const [draft, setDraft] = useState<SignupDraft | null>(null);
   useEffect(() => setDraft(loadDraft()), []);
+  // When those answers are enough to plan from (somewhere to go and a start date still ahead), a brand-new account
+  // doesn't get the form at all: the first trip is made from them and the planner agent starts on it. Only on a
+  // first visit the API itself confirmed (not an offline copy of an empty list), and never for the demo or a guest.
+  const [autoFailed, setAutoFailed] = useState(false);
+  const autoPlan = firstVisit && !me?.guest && !seed && !autoFailed && canAutoPlan(draft, today());
   return (
     <>
       <BoardHeader title="My trips" width="max-w-6xl" meta={<span className="text-amber-soft/80">Signed in as {me?.name}</span>} />
@@ -381,7 +386,21 @@ function Trips() {
             ) : null}
           </div>
         ) : null}
-        {firstVisit ? <FirstTripWelcome name={me?.name} returning={returning} /> : null}
+        {autoPlan ? (
+          <FirstTripAutoPlan
+            draft={draft}
+            onFailed={(kept) => {
+              setDraft(kept);
+              setAutoFailed(true);
+            }}
+          />
+        ) : null}
+        {firstVisit && !autoPlan ? <FirstTripWelcome name={me?.name} returning={returning} /> : null}
+        {autoFailed ? (
+          <p className="rounded-2xl border border-warn/40 bg-card px-4 py-3 text-sm" role="alert" data-testid="first-trip-autoplan-failed">
+            I couldn&apos;t make your trip just now. Your answers are filled in below: check them and make the trip from the last step.
+          </p>
+        ) : null}
         {empty && !firstVisit ? (
           <div className="rounded-2xl border border-dashed border-line bg-card px-5 py-8 text-center">
             <p className="font-semibold">No trips yet</p>
@@ -433,7 +452,7 @@ function Trips() {
             </ul>
           </details>
         ) : null}
-        {!me?.isDemo && trips.data ? (
+        {!me?.isDemo && trips.data && !autoPlan ? (
           <div className="mx-auto max-w-3xl empty:hidden">
             <NewTripWizard startOpen={empty || Boolean(seed)} seed={seed} draft={draft} launcher={false} />
           </div>

@@ -1,9 +1,16 @@
 "use client";
 
 import { PLACEHOLDER_NAME } from "@gadaboo/contracts";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef } from "react";
+import { api } from "@/lib/api";
+import { signupTripDraft, tripBody } from "@/lib/new-trip";
+import { refreshAfter } from "@/lib/query-keys";
+import { clearDraft, draftTripName, saveDraft, type SignupDraft } from "@/lib/signup-draft";
 import { START_TRIP_EVENT } from "./new-trip";
-import { Button } from "./ui";
+import { Button, Spinner } from "./ui";
 
 /** The name to greet someone by: their first name, or nothing when the account has only a placeholder. */
 export function greetingName(name: string | null | undefined): string | null {
@@ -66,6 +73,53 @@ export function FirstTripWelcome({ name, returning = false }: { name?: string | 
           </Link>
           .
         </p>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Straight after sign-up, when the welcome page's answers are enough to plan from (lib/signup-draft canAutoPlan):
+ * makes the first trip from them and opens its setup page, where the planner agent starts on its own. The answers
+ * are forgotten on this device before the trip is sent, so a reload can't make it twice; if making it fails, the
+ * answers go back to the caller, which opens the new-trip form with them filled in.
+ */
+export function FirstTripAutoPlan({ draft, onFailed }: { draft: SignupDraft; onFailed: (draft: SignupDraft) => void }) {
+  const router = useRouter();
+  const qc = useQueryClient();
+  const started = useRef(false);
+  const create = useMutation({
+    mutationFn: () => api<{ id: string; routeId: string }>("/trips", { method: "POST", body: tripBody(signupTripDraft(draft)) }),
+    onSuccess: ({ id }) => {
+      // Off to the setup page first: with the list refreshed, this page would stop showing this card.
+      router.replace(`/trips/${id}/setup`);
+      refreshAfter(qc, { kind: "tripList" });
+    },
+    onError: () => {
+      saveDraft(draft);
+      onFailed(draft);
+    },
+  });
+  const { mutate } = create;
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    clearDraft();
+    mutate();
+  }, [mutate]);
+  const where = draftTripName(draft).replace(/ trip$/, "");
+  return (
+    <section className="rounded-3xl bg-board px-5 py-6 text-amber-soft shadow-[var(--lift)] sm:px-7" role="status" aria-live="polite" data-testid="first-trip-autoplan">
+      <div className="text-xs text-amber-soft/75">
+        <span className="blink mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-accent align-middle" />
+        Welcome aboard
+      </div>
+      <h2 className="title mt-2 text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl">Starting on your first trip{where ? ` to ${where}` : ""}</h2>
+      <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-amber-soft/90">
+        I&apos;m making the trip from what you told me on the way in, then drafting a route: cities, nights, areas to stay in and ideas to vote on. You can change all of it after.
+      </p>
+      <div className="mt-4">
+        <Spinner />
       </div>
     </section>
   );

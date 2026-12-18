@@ -20,7 +20,8 @@ import { Input, Label } from "./ui";
 /*
  * The questions the welcome page asks on the way to an account, one to a step: where you are based, where the group
  * wants to go, when, and how many are going. Each is a plain field that reports its answer; the page keeps them
- * (lib/signup-draft) and the new-trip form opens with them once there is an account.
+ * (lib/signup-draft), and once there is an account Gadaboo plans the first trip from them (or opens the new-trip
+ * form with them filled in, when they are too few to plan from).
  */
 
 export const SIGNUP_STEPS = 5;

@@ -137,6 +137,16 @@ export function withSignup(draft: NewTripDraft, signup: SignupDraft): NewTripDra
   };
 }
 
+/**
+ * The first trip made straight from the welcome page's answers, for Gadaboo to plan without the form: the answers on
+ * an empty draft, with planning on. Interests, pace, budget and comfort start at their defaults; the planner works
+ * from those, and the group changes the plan afterwards.
+ */
+export function signupTripDraft(signup: SignupDraft): NewTripDraft {
+  const draft = withSignup(newDraft(), signup);
+  return { ...draft, name: draft.name || "My first trip", plan: true };
+}
+
 /** "Start empty" after a welcome-page prefill: the answers it fills in go back to their start. The rest is kept. */
 export function withoutSignup(draft: NewTripDraft): NewTripDraft {
   const empty = newDraft();
