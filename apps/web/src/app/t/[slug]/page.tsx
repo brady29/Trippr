@@ -37,10 +37,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function Gone({ title, body }: { title: string; body: string }) {
   return (
     <>
-      <BoardHeader eyebrow="Shared trip" title="Not shared" doc="Shared trip" width="max-w-xl" />
+      <BoardHeader title="Not shared" doc="Shared trip" width="max-w-xl" />
       <main className="mx-auto max-w-xl px-4 py-8 sm:px-6">
         <section className="rounded-2xl border border-line bg-card p-5" data-testid="share-gone">
-          <h1 className="font-semibold">{title}</h1>
+          <h1 className="">{title}</h1>
           <p className="mt-1 text-sm text-ink-soft">{body}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             <Link href="/trips/popular" className="inline-flex h-10 items-center rounded-lg bg-accent px-4 text-sm font-medium text-on-accent hover:bg-accent-hover">
@@ -68,7 +68,6 @@ export default async function SharedTripPage({ params }: Props) {
   return (
     <>
       <BoardHeader
-        eyebrow="Shared trip"
         title={share.title}
         doc={[share.title, "Shared trip"]}
         width="max-w-4xl"
@@ -93,7 +92,7 @@ export default async function SharedTripPage({ params }: Props) {
         <SharedStops share={share} />
         {share.guides?.length ? (
           <section className="space-y-4" aria-label="Guides" data-testid="shared-guides">
-            <h2 className="text-lg font-semibold">Guides from travellers</h2>
+            <h2 className="title text-lg font-semibold">Guides from travellers</h2>
             {share.guides.map((g) => (
               <article key={g.id} className="rounded-2xl border border-line bg-card p-4">
                 <h3 className="font-semibold">{g.title}</h3>

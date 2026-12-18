@@ -172,7 +172,7 @@ export function FlightNotices({ tripId }: { tripId: string }) {
   if (!q.data?.enabled || notices.length === 0) return null;
   return (
     <section className="rounded-xl border border-ok/40 bg-ok/10 px-3 py-2 text-sm" aria-label="Flight price drops" data-testid="flight-notices">
-      <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-ok">Flight price drops{q.data.sample ? " (sample data)" : ""}</h2>
+      <h2 className="text-xs font-semibold text-ok">Flight price drops{q.data.sample ? " (sample data)" : ""}</h2>
       <ul className="mt-1 space-y-0.5">
         {notices.map((n: TripFlightItem) => (
           <li key={n.legId} data-testid="flight-notice">
@@ -202,7 +202,7 @@ export function FlightLines({ tripId }: { tripId: string }) {
   if (!data?.enabled || data.items.length === 0) return null;
   return (
     <div className="mt-3 border-t border-line pt-3" data-testid="cost-flight-lines">
-      <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-faint">Flight prices{data.sample ? " (sample data)" : ""}</h3>
+      <h3 className="text-xs font-semibold text-ink-faint">Flight prices{data.sample ? " (sample data)" : ""}</h3>
       <ul className="mt-1.5 space-y-1.5">
         {data.items.map((i) => (
           <li key={i.legId} className="text-xs" data-testid="cost-flight-line">

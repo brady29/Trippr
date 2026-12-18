@@ -102,7 +102,7 @@ export function UsernamePrompt({ layout = "row" }: { layout?: "row" | "card" }) 
     return (
       <div className="home-card home-card-lift flex flex-col overflow-hidden" data-testid="username-prompt">
         <div className="home-dots relative grid h-36 shrink-0 place-items-center rounded-t-[19px] bg-sky/10 text-sky" aria-hidden>
-          <span className="absolute left-4 top-3 font-mono text-[10px] uppercase tracking-[0.25em] text-ink-faint">Set up · email</span>
+          <span className="absolute left-4 top-3 text-xs text-ink-faint">Set up · email</span>
           <span className="grid h-16 w-16 place-items-center rounded-2xl border border-sky/30 bg-card shadow-[var(--lift)]">
             <InboxIcon width={30} height={30} />
           </span>

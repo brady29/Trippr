@@ -73,7 +73,7 @@ function NextDeparture({
         data-testid="open-trip"
       />
       <div className="pointer-events-none absolute inset-x-4 top-3.5 z-[2] flex items-center justify-between">
-        <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-amber-soft/75">
+        <span className="text-xs text-amber-soft/75">
           <span className="blink mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-accent align-middle" />
           Next departure
         </span>
@@ -104,7 +104,7 @@ function NextDeparture({
           <div className="text-xl leading-none sm:text-2xl">
             <Flaps text={d.big} />
           </div>
-          <div className="mt-1 font-mono text-[9px] uppercase tracking-[0.2em] text-amber-soft/70">{d.small}</div>
+          <div className="mt-1 text-xs text-amber-soft/70">{d.small}</div>
         </div>
       </div>
     </div>
@@ -126,7 +126,7 @@ function TripCard({
     <article className="home-card home-card-lift group flex flex-col overflow-hidden" data-testid="trip-row">
       <div className="home-dots relative flex h-36 shrink-0 flex-col justify-between rounded-t-[19px] bg-board px-4 pb-4 pt-3">
         <div className="flex items-center justify-between gap-2">
-          <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-amber-soft/75">{trip.role === "owner" ? "Your trip" : trip.role}</span>
+          <span className="text-xs text-amber-soft/75">{trip.role === "owner" ? "Your trip" : trip.role}</span>
           {onDelete ? (
             <div className="relative z-10 -mr-1.5" data-testid="trip-row-menu">
               <ActionMenu
@@ -169,7 +169,7 @@ function TripCard({
         <div className="mt-auto flex items-end justify-between">
           <div>
             <div className="font-mono text-3xl font-semibold leading-none">{d.big}</div>
-            <div className="mt-1.5 text-[10px] uppercase tracking-[0.16em] text-ink-faint">{d.small}</div>
+            <div className="mt-1.5 text-xs text-ink-faint">{d.small}</div>
           </div>
           <span className="text-lg text-ink-faint transition group-hover:translate-x-0.5 group-hover:text-accent-text" aria-hidden>
             →
@@ -249,11 +249,11 @@ function TripRow({
         </div>
         <div className="flex flex-col items-end justify-center border-l-2 border-dashed border-line px-4 py-3 text-right">
           {archived ? (
-            <span className="text-[10px] uppercase tracking-[0.16em] text-ink-faint">Archived</span>
+            <span className="text-xs text-ink-faint">Archived</span>
           ) : (
             <>
               <span className="font-mono text-2xl font-semibold leading-none">{d.big}</span>
-              <span className="mt-1 text-[10px] uppercase tracking-[0.16em] text-ink-faint">{d.small}</span>
+              <span className="mt-1 text-xs text-ink-faint">{d.small}</span>
             </>
           )}
         </div>
@@ -353,7 +353,7 @@ function Trips() {
   }, []);
   return (
     <>
-      <BoardHeader eyebrow="Departures" title="My trips" width="max-w-6xl" meta={<span className="text-amber-soft/80">Signed in as {me?.name}</span>} />
+      <BoardHeader title="My trips" width="max-w-6xl" meta={<span className="text-amber-soft/80">Signed in as {me?.name}</span>} />
       <main className="mx-auto max-w-6xl space-y-5 px-4 py-6 sm:px-6">
         {trips.isPending ? <Spinner /> : null}
         {trips.error ? <ErrorNote error={trips.error} /> : null}
@@ -391,7 +391,7 @@ function Trips() {
         {/* The setup cards don't wait for the trips: they still show while the list loads, or if it fails. */}
         <>
           {trips.data ? (
-            <div className="flex items-baseline justify-between px-1 text-[10px] uppercase tracking-[0.18em] text-ink-faint">
+            <div className="flex items-baseline justify-between px-1 text-xs text-ink-faint">
               <span>On the board</span>
               {list.length > 1 ? <span>Soonest first</span> : null}
             </div>
@@ -418,7 +418,7 @@ function Trips() {
         ) : null}
         {archived.length ? (
           <details className="group" data-testid="archived-trips">
-            <summary className="cursor-pointer px-1 text-[10px] uppercase tracking-[0.18em] text-ink-faint hover:text-ink">
+            <summary className="cursor-pointer px-1 text-xs text-ink-faint hover:text-ink">
               Archived · {archived.length}
             </summary>
             <ul className="mt-2.5 space-y-2.5">

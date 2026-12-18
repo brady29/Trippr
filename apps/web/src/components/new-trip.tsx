@@ -66,7 +66,7 @@ const BUDGET_MODES: { mode: BudgetMode; title: string; detail: string }[] = [
 const PERSON_STEP = 250;
 const PERSON_MAX = 25_000;
 
-const SECTION = "text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft";
+const SECTION = "text-xs font-semibold text-ink-soft";
 
 function Chip({ on, onClick, children, label }: { on: boolean; onClick: () => void; children: ReactNode; label?: string }) {
   return (

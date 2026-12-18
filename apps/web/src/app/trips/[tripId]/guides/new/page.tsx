@@ -19,7 +19,7 @@ function NewGuide({ tripId }: { tripId: string }) {
   const ready = trip.data && (cities.length || !trip.data.routes.some((r) => r.isCurrent));
   return (
     <>
-      <BoardHeader eyebrow={`${trip.data?.trip.name ?? "Trip"} · guides`} title="New guide" doc={["New guide", trip.data?.trip.name]} width="max-w-3xl" />
+      <BoardHeader title="New guide" doc={["New guide", trip.data?.trip.name]} width="max-w-3xl" />
       <main className="mx-auto max-w-3xl px-4 py-5 sm:px-6">
         <section className="ticket p-4 sm:p-5">
           {ready ? (

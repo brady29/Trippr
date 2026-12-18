@@ -67,13 +67,13 @@ function ConsensusChart({ points }: { points: ConsensusPoint[] }) {
         <rect x={x(0.2)} y={y(1)} width={x(1) - x(0.2)} height={y(0.7) - y(1)} rx="10" fill="var(--color-ok)" opacity="0.08" />
         <rect x={x(-1)} y={y(1)} width={x(-0.2) - x(-1)} height={y(0.7) - y(1)} rx="10" fill="var(--color-err)" opacity="0.07" />
         <rect x={x(-0.6)} y={y(0.45)} width={x(0.6) - x(-0.6)} height={y(0) - y(0.45)} rx="10" fill="var(--color-mark)" opacity="0.12" />
-        <text x={x(1) - 6} y={y(1) + 14} textAnchor="end" className="fill-ok text-[10px] font-semibold uppercase tracking-[0.14em]">
+        <text x={x(1) - 6} y={y(1) + 14} textAnchor="end" className="fill-ok text-xs font-semibold">
           Everyone loves
         </text>
-        <text x={x(-1) + 6} y={y(1) + 14} className="fill-err text-[10px] font-semibold uppercase tracking-[0.14em]">
+        <text x={x(-1) + 6} y={y(1) + 14} className="fill-err text-xs font-semibold">
           Everyone passes
         </text>
-        <text x={W / 2} y={y(0) - 8} textAnchor="middle" className="fill-ink-soft text-[10px] font-semibold uppercase tracking-[0.14em]">
+        <text x={W / 2} y={y(0) - 8} textAnchor="middle" className="fill-ink-soft text-xs font-semibold">
           Splits the group
         </text>
         <line x1={x(0)} x2={x(0)} y1={y(1)} y2={y(0)} stroke="var(--color-line)" strokeDasharray="3 4" />
@@ -200,7 +200,7 @@ export function GroupTaste({ tripId }: { tripId: string }) {
       ) : null}
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <h3 className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-ok">Everyone loves</h3>
+          <h3 className="mb-1.5 text-xs font-semibold text-ok">Everyone loves</h3>
           <ol className="space-y-1 text-sm" data-testid="loved">
             {loved.slice(0, 5).map((p) => (
               <li key={p.id} className="flex justify-between gap-2">
@@ -212,7 +212,7 @@ export function GroupTaste({ tripId }: { tripId: string }) {
           </ol>
         </div>
         <div>
-          <h3 className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-warn">Splits the group</h3>
+          <h3 className="mb-1.5 text-xs font-semibold text-warn">Splits the group</h3>
           <ol className="space-y-1 text-sm" data-testid="split">
             {split.slice(0, 5).map((p) => (
               <li key={p.id} className="flex justify-between gap-2">

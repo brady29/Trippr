@@ -469,7 +469,7 @@ export function ChatPanel({ tripId, onClose }: { tripId: string; onClose?: () =>
   return (
     <section className="flex h-full min-h-0 flex-col bg-card" aria-label="Trip chat" data-testid="chat-panel">
       <header className="flex items-center gap-2 border-b border-line px-4 py-3">
-        <h1 className="flex-1 text-base font-semibold">Chat</h1>
+        <h1 className="flex-1 text-base">Chat</h1>
         {query.data?.agent ? <span className="hidden text-xs text-ink-soft sm:inline">Write @gadaboo to ask the agent here.</span> : null}
         {onClose ? (
           <button

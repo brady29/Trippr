@@ -184,7 +184,7 @@ function TasteQuiz({ onClose, intro, firstRef }: { onClose: (saved: boolean) => 
   if (step === "done" && result) {
     return (
       <div className="space-y-4">
-        <h2 id="taste-title" className="text-lg font-semibold">
+        <h2 id="taste-title" className="title text-lg font-semibold">
           This is you
         </h2>
         <p className="text-sm text-ink-soft">Your group sees this line and your interests. Change the line if it isn&apos;t you.</p>
@@ -214,10 +214,10 @@ function TasteQuiz({ onClose, intro, firstRef }: { onClose: (saved: boolean) => 
     <div className="space-y-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-faint">
+          <div className="text-xs text-ink-faint">
             Your taste · {index + 1} of {STEPS.length}
           </div>
-          <h2 id="taste-title" className="mt-1 text-lg font-semibold">
+          <h2 id="taste-title" className="title mt-1 text-lg font-semibold">
             {TITLES[current]}
           </h2>
           {intro && index === 0 ? <p className="mt-1 text-sm text-ink-soft">{intro}</p> : null}
@@ -367,7 +367,7 @@ export function TasteNudge({ intro, layout = "row" }: { intro?: string; layout?:
       <>
         <div className="home-card home-card-lift flex flex-col overflow-hidden" data-testid="taste-nudge">
           <div className="home-dots relative grid h-36 shrink-0 place-items-center rounded-t-[19px] bg-accent/10 text-accent-text" aria-hidden>
-            <span className="absolute left-4 top-3 font-mono text-[10px] uppercase tracking-[0.25em] text-ink-faint">Set up · one minute</span>
+            <span className="absolute left-4 top-3 text-xs text-ink-faint">Set up · one minute</span>
             <span className="grid h-16 w-16 place-items-center rounded-2xl border border-accent/40 bg-card shadow-[var(--lift)]">
               <HeartIcon width={30} height={30} />
             </span>

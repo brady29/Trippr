@@ -73,7 +73,7 @@ export function TownRows({ q, lookup, onPick }: { q: string; lookup: Lookup; onP
                   if (city) onPick(city);
                 }}
               >
-                <span className="w-10 font-mono text-[10px] uppercase text-ink-faint">{t.cityCode ?? "new"}</span>
+                <span className="w-10 text-xs text-ink-faint">{t.cityCode ?? "new"}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate">{t.name}</span>
                   <span className="block truncate text-xs text-ink-faint">{[t.region, t.countryName ?? t.countryIso].filter(Boolean).join(", ")}</span>

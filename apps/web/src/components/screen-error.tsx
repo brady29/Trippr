@@ -37,7 +37,7 @@ export function ScreenError({
   useGoneTrip(missing && what === "trip" ? tripId : undefined);
   return (
     <main className="mx-auto max-w-md px-4 py-16 text-center" data-testid="screen-error">
-      <h1 className="text-xl font-semibold">{missing ? `That ${what} isn't here` : `The ${what} didn't load`}</h1>
+      <h1 className="text-xl">{missing ? `That ${what} isn't here` : `The ${what} didn't load`}</h1>
       <p className="mt-2 text-sm text-ink-soft" role="alert">
         {missing
           ? what === "trip"

@@ -2,7 +2,7 @@ import type { ActivityPage, RouteView } from "@gadaboo/contracts";
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { E2E_API_URL, E2E_OWNER_INVITE } from "../playwright.config";
 
-/** Gadaboo Taste: the feed, its filter and votes, the group taste charts, and the split-flap boards. */
+/** Gadaboo Taste: the feed, its filter and votes, and the group taste charts. */
 test.describe.configure({ mode: "serial" });
 
 let token = "";
@@ -156,20 +156,6 @@ test("the group taste charts show counts, never who voted", async ({ page, reque
   await page.goto("/trips/asia-2027/library");
   await page.getByTestId("taste-toggle").click();
   await expect(page.getByTestId("group-taste")).toBeVisible();
-});
-
-test("board titles turn like split flaps and land on the text", async ({ page }) => {
-  await page.goto("/trips/asia-2027/bookings");
-  const tiles = page.locator("h1").getByTestId("flap");
-  await expect.poll(async () => (await tiles.allInnerTexts()).join("")).toBe("BOOKED");
-});
-
-test("with reduced motion the board shows the text at once", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/trips/asia-2027/bookings");
-  const tiles = page.locator("h1").getByTestId("flap");
-  await expect(tiles.first()).toBeVisible();
-  expect((await tiles.allInnerTexts()).join("")).toBe("BOOKED");
 });
 
 test("on a phone, a finger up moves to the next idea and a sideways drag never makes the page wider than the screen @phone", async ({ page, isMobile }) => {

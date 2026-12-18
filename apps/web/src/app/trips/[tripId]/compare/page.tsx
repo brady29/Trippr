@@ -75,7 +75,7 @@ function CompareView({ data }: { data: CompareResult }) {
         <table className="w-full min-w-[30rem] text-sm" data-testid="compare-budget">
           <thead>
             <tr className="border-b border-line text-left">
-              <th scope="col" className="px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.16em] text-ink-faint">
+              <th scope="col" className="px-4 py-2.5 text-xs font-medium text-ink-faint">
                 <span className="sr-only">Measure</span>
               </th>
               <th scope="col" className="px-4 py-2.5 text-right">
@@ -204,7 +204,7 @@ function Compare({ tripId }: { tripId: string }) {
   const byId = new Map(routes.map((r) => [r.id, r]));
   return (
     <>
-      <BoardHeader eyebrow={`${trip.data?.trip.name ?? "Trip"} · compare`} title="Compare routes" doc={["Compare routes", trip.data?.trip.name]} width="max-w-5xl" />
+      <BoardHeader title="Compare routes" doc={["Compare routes", trip.data?.trip.name]} width="max-w-5xl" />
       <main className="mx-auto max-w-5xl space-y-5 px-4 py-5 sm:px-6">
         {trip.data && routes.length < 2 ? (
           <section className="rounded-2xl border border-dashed border-line bg-card px-5 py-8 text-center" data-testid="compare-one-route">

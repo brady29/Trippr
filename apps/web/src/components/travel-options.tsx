@@ -112,11 +112,11 @@ export function TravelOptions({
               >
                 <OptionIcon option={o} />
                 <span className="font-medium">{TRAVEL_LABEL[o.mode]}</span>
-                {o.recommended ? <span className="rounded-full bg-ok px-1.5 py-px text-[10px] font-semibold uppercase tracking-wide text-on-ok">Recommended</span> : null}
+                {o.recommended ? <span className="rounded-full bg-ok px-1.5 py-px text-xs font-semibold text-on-ok">Recommended</span> : null}
                 <span className="font-mono">{formatDuration(o.minutes)}</span>
                 <span className="font-mono">${o.perPersonCad} pp</span>
                 {o.mode === "car" ? <span className="text-ink-faint">(${o.groupCad} for the group)</span> : null}
-                <span className={`rounded px-1 text-[10px] uppercase tracking-wide ${PRICED[o.cost.source].tone}`}>{PRICED[o.cost.source].label}</span>
+                <span className={`rounded px-1 text-xs ${PRICED[o.cost.source].tone}`}>{PRICED[o.cost.source].label}</span>
                 {canEdit ? (
                   <button onClick={() => onUse(o)} className="ml-auto font-medium text-sky hover:underline" aria-label={`Use ${TRAVEL_LABEL[o.mode]} to reach ${stop.city.name}`}>
                     Use

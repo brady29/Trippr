@@ -7,26 +7,12 @@ import { AppShell } from "@/components/app-shell";
 import { THEME_BOOT_SCRIPT } from "@/lib/theme";
 import { Providers } from "./providers";
 
-// IBM Plex (SIL Open Font License, see fonts/OFL.txt), bundled so builds never download fonts.
-const sans = localFont({
-  src: [
-    { path: "./fonts/ibm-plex-sans-latin-400-normal.woff2", weight: "400" },
-    { path: "./fonts/ibm-plex-sans-latin-500-normal.woff2", weight: "500" },
-    { path: "./fonts/ibm-plex-sans-latin-600-normal.woff2", weight: "600" },
-    { path: "./fonts/ibm-plex-sans-latin-700-normal.woff2", weight: "700" },
-  ],
-  variable: "--font-plex-sans",
-  display: "swap",
-});
-const mono = localFont({
-  src: [
-    { path: "./fonts/ibm-plex-mono-latin-400-normal.woff2", weight: "400" },
-    { path: "./fonts/ibm-plex-mono-latin-500-normal.woff2", weight: "500" },
-    { path: "./fonts/ibm-plex-mono-latin-600-normal.woff2", weight: "600" },
-  ],
-  variable: "--font-plex-mono",
-  display: "swap",
-});
+// Newsreader for titles and the logo, Public Sans for text, Chivo Mono for codes and times; all SIL Open Font License
+// (see fonts/OFL.txt) and bundled, so builds never download fonts.
+const newsreader = localFont({ src: "./fonts/newsreader-latin-standard-normal.woff2", weight: "200 800", variable: "--font-newsreader", display: "swap" });
+const publicSans = localFont({ src: "./fonts/public-sans-latin-wght-normal.woff2", weight: "100 900", variable: "--font-public-sans", display: "swap" });
+const chivoMono = localFont({ src: "./fonts/chivo-mono-latin-wght-normal.woff2", weight: "100 900", variable: "--font-chivo-mono", display: "swap" });
+const FONT_VARS = [newsreader, publicSans, chivoMono].map((f) => f.variable).join(" ");
 
 const DESCRIPTION = "Plan the big trip together. Gadaboo drafts a route for your group, checks it for visa days and fixed dates, and keeps ideas, bookings and the budget in one place.";
 /** Where the site lives, so a link pasted into the group chat gets its preview. Vercel names its own production address. */
@@ -48,17 +34,14 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  // The top of every screen is the navy board, which is darker at night.
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#1f2b4d" },
-    { media: "(prefers-color-scheme: dark)", color: "#070b15" },
-  ],
+  // The top of every screen is the black board.
+  themeColor: "#000000",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     // data-theme is set before paint by the boot script, so React must not warn about it.
-    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={FONT_VARS} suppressHydrationWarning>
       <head>
         <title>Gadaboo</title>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />

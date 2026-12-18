@@ -25,19 +25,19 @@ export async function DataMedia() {
             </p>
             <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-3">
               <div>
-                <dt className="text-xs uppercase tracking-wide text-ink-faint">With a photo</dt>
+                <dt className="text-xs text-ink-faint">With a photo</dt>
                 <dd>
                   {m.withPhoto.toLocaleString("en-CA")} ({pct(m.withPhoto, m.lookedUp)})
                 </dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-wide text-ink-faint">With a clip</dt>
+                <dt className="text-xs text-ink-faint">With a clip</dt>
                 <dd>
                   {m.withClip.toLocaleString("en-CA")} ({pct(m.withClip, m.lookedUp)})
                 </dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-wide text-ink-faint">With a Flickr photo</dt>
+                <dt className="text-xs text-ink-faint">With a Flickr photo</dt>
                 <dd>
                   {m.withFlickr.toLocaleString("en-CA")} ({pct(m.withFlickr, m.lookedUp)})
                 </dd>

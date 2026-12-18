@@ -182,7 +182,6 @@ function Todos({ tripId }: { tripId: string }) {
   return (
     <>
       <BoardHeader
-        eyebrow={`${trip.data?.trip.name ?? "Trip"} · before we go`}
         title="To-dos"
         doc={["To-dos", trip.data?.trip.name]}
         width="max-w-3xl"

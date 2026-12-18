@@ -266,7 +266,7 @@ function Setup({ tripId }: { tripId: string }) {
   const name = trip.data?.trip.name ?? "Trip";
   return (
     <>
-      <BoardHeader eyebrow={`${name} · trip setup`} title={s?.state === "done" ? "Your first plan" : "Setting it up"} doc={["Trip setup", name]} width="max-w-3xl" />
+      <BoardHeader title={s?.state === "done" ? "Your first plan" : "Setting it up"} doc={["Trip setup", name]} width="max-w-3xl" />
       <main className="mx-auto max-w-3xl space-y-4 px-4 py-6 sm:px-6">
         {status.isPending || trip.isPending ? <Spinner /> : null}
         {status.error ? <ErrorNote error={status.error} /> : null}

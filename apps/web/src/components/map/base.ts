@@ -40,10 +40,10 @@ export function mapInk(night: boolean): MapInk {
     rail: token("--color-rail", night ? "#5cc28e" : "#1a7052"),
     flight: token("--color-sky", night ? "#8cb8ff" : "#1f5fbf"),
     other: night ? "#e9c46a" : "#8f5200",
-    label: night ? "#eef0f5" : "#1f2b4d",
+    label: night ? "#eef0f5" : "#0a0a0a",
     halo: night ? "#0d1220" : "#ffffff",
     // White at night: no route line is white, so the ring round the chosen stop stands out on a sky flight arc.
-    selected: night ? "#ffffff" : "#1f2b4d",
+    selected: night ? "#ffffff" : "#0a0a0a",
     focus: night ? "#f7941d" : "#e8820a",
   };
 }
@@ -120,7 +120,7 @@ export function stopMarker(
 ): maplibregl.Marker {
   const el = document.createElement("button");
   el.type = "button";
-  el.className = `grid h-5 w-5 place-items-center rounded-full bg-[#1f2b4d] font-mono text-[10px] font-semibold text-white shadow ring-2 ${
+  el.className = `grid h-5 w-5 place-items-center rounded-full bg-[#0a0a0a] font-mono text-[10px] font-semibold text-white shadow ring-2 ${
     highlighted ? "ring-[#f7941d]" : "ring-white"
   }`;
   el.textContent = String(stop.n);

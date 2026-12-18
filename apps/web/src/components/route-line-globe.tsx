@@ -74,7 +74,7 @@ export function RouteLineGlobe({
         className="absolute inset-0 z-[1] cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky"
         data-testid="open-globe"
       />
-      <span className="pointer-events-none absolute right-3 top-3 z-[2] flex items-center gap-1.5 rounded-full border border-line bg-card/85 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-soft backdrop-blur-sm transition group-hover:border-accent group-hover:text-ink">
+      <span className="pointer-events-none absolute right-3 top-3 z-[2] flex items-center gap-1.5 rounded-full border border-line bg-card/85 px-2.5 py-1 text-xs text-ink-soft backdrop-blur-sm transition group-hover:border-accent group-hover:text-ink">
         <GlobeIcon width={12} height={12} />
         3D globe
       </span>

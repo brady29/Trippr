@@ -382,7 +382,6 @@ function Editor({ view }: { view: RouteView }) {
   return (
     <>
       <BoardHeader
-        eyebrow={`${view.trip.name} · route`}
         title={view.route.name}
         doc={[`${view.route.name} route`, view.trip.name]}
         below={

@@ -85,7 +85,7 @@ export function PlaceCards({ places }: { places: GuidePlace[] }) {
   if (!places.length) return null;
   return (
     <section aria-label="Places in this guide">
-      <h2 className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-faint">Places in this guide</h2>
+      <h2 className="mb-2 text-xs text-ink-faint">Places in this guide</h2>
       <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2" data-testid="guide-places">
         {places.map((p) => (
           <li key={p.id} className="flex gap-3 overflow-hidden rounded-xl border border-line bg-card">
@@ -126,7 +126,7 @@ export function WikivoyageText({ city, compact = false }: { city: WikivoyageCity
             <div className="mt-1 space-y-1.5 text-sm leading-relaxed">
               {s.blocks.map((b, i) =>
                 b.kind === "heading" ? (
-                  <h3 key={i} className="pt-1 text-xs font-semibold uppercase tracking-wide text-ink-soft">
+                  <h3 key={i} className="pt-1 text-xs font-semibold text-ink-soft">
                     {b.text}
                   </h3>
                 ) : b.kind === "item" ? (

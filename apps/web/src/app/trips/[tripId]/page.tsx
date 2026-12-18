@@ -46,7 +46,7 @@ function RouteTags({ route }: { route: RouteSummary }) {
 function Cell({ label, children, testId }: { label: string; children: ReactNode; testId?: string }) {
   return (
     <div className="flex items-baseline gap-1.5 @[36rem]:block">
-      <span className="text-[10px] uppercase tracking-[0.16em] text-ink-faint @[36rem]:hidden">{label}</span>
+      <span className="text-xs text-ink-faint @[36rem]:hidden">{label}</span>
       <span className="font-mono text-sm" data-testid={testId}>
         {children}
       </span>
@@ -237,7 +237,7 @@ function CurrentRoute({ trip, route }: { trip: TripDetail; route: RouteSummary }
         // The route's line view; clicking it opens the route on the 3D globe.
         <RouteLineGlobe view={view.data} className="h-[26rem] rounded-t-[13px]" onShowStop={(stopId) => router.push(`${href}#stop-${stopId}`)}>
           <div className="px-4 pb-2.5">
-            <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">
+            <span className="whitespace-nowrap text-xs text-ink-faint">
               {route.totalNights} nights · {route.stopCount} stops
             </span>
           </div>
@@ -247,8 +247,8 @@ function CurrentRoute({ trip, route }: { trip: TripDetail; route: RouteSummary }
       ) : null}
       <div className="flex flex-wrap items-start justify-between gap-3 p-4 sm:p-5">
         <div className="min-w-0">
-          <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-faint">Current route</div>
-          <h2 className="mt-1 text-xl font-semibold">
+          <div className="text-xs text-ink-faint">Current route</div>
+          <h2 className="title mt-1 text-xl font-semibold">
             <Link href={href} className="hover:underline">
               {route.name}
             </Link>
@@ -272,7 +272,7 @@ function CurrentRoute({ trip, route }: { trip: TripDetail; route: RouteSummary }
             ["Per person, about", roughCad(route.estimatePerPersonCad ?? route.perPersonCad)],
           ].map(([label, value]) => (
             <div key={label} className="rounded-lg bg-paper px-3 py-2">
-              <dt className="text-[10px] uppercase tracking-[0.16em] text-ink-faint">{label}</dt>
+              <dt className="text-xs text-ink-faint">{label}</dt>
               <dd className="font-mono text-lg font-semibold">{value}</dd>
             </div>
           ))}
@@ -577,7 +577,7 @@ function SetupCard({ tripId, isOwner }: { tripId: string; isOwner: boolean }) {
   return (
     <section className="rounded-2xl border border-line bg-card p-4" data-testid="setup-card">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
+        <h2 className="text-xs font-semibold text-ink-soft">
           {s.state === "done" && s.result ? `Set up by ${PLANNER_NAME[s.result.planner]}` : "Trip setup"}
         </h2>
         <Link href={href} className="text-sm font-medium text-accent-text hover:underline">
@@ -731,7 +731,6 @@ function TripHome({ tripId }: { tripId: string }) {
   return (
     <>
       <BoardHeader
-        eyebrow={`Home · ${t.role}`}
         title={t.trip.name}
         backdrop={covers.length ? <CoverStrip covers={covers} /> : undefined}
         meta={
@@ -774,7 +773,7 @@ function TripHome({ tripId }: { tripId: string }) {
                 </Button>
               </div>
               <div
-                className="hidden grid-cols-[auto_minmax(0,1fr)_3.5rem_4.25rem_5rem_7.25rem_2rem] gap-x-3 border-b border-line px-4 py-2 text-[10px] uppercase tracking-[0.16em] text-ink-faint @[36rem]:grid"
+                className="hidden grid-cols-[auto_minmax(0,1fr)_3.5rem_4.25rem_5rem_7.25rem_2rem] gap-x-3 border-b border-line px-4 py-2 text-xs text-ink-faint @[36rem]:grid"
                 aria-hidden
               >
                 <span className="w-4" />

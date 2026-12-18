@@ -92,7 +92,7 @@ export function Timeline({ view, variant = "card" }: { view: RouteView; variant?
     <div className="rounded-2xl border border-line bg-card p-4">
       <div className="mb-2 flex items-center justify-between text-xs text-ink-soft">
         <span className="font-mono">{shortDate(view.trip.startDate)}</span>
-        <span className="font-semibold uppercase tracking-[0.14em]">Timeline</span>
+        <span className="font-semibold">Timeline</span>
         <span className="font-mono">{shortDate(view.checks.returnDate)}</span>
       </div>
       {strip}

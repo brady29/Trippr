@@ -163,7 +163,7 @@ export function NotificationSettings() {
       {channels.length ? (
         <table className="w-full text-sm" data-testid="notification-kinds">
           <thead>
-            <tr className="text-left font-mono text-[10px] uppercase tracking-[0.18em] text-ink-faint">
+            <tr className="text-left text-xs text-ink-faint">
               <th className="pb-2 font-normal">
                 <span className="sr-only">Notice</span>
               </th>

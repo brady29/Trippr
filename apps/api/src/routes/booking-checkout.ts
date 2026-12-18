@@ -19,6 +19,7 @@ import { bookingWebhookSecret, providerInfo, resolveBookingProvider, type Bookin
 import { bookingRecordView, bookingUrl, createBookingSettler } from "../services/booking/service";
 import { requireAccount } from "../services/guests/access";
 import { buildRouteView } from "../services/route-view";
+import { parseWebOrigins } from "../origins";
 
 const idParams = z.object({ id: z.string().min(1) });
 const stayParams = z.object({ id: z.string().min(1), hotelId: z.string().min(1) });
@@ -38,7 +39,8 @@ export function bookingCheckoutRoutes(app: FastifyInstance, ctx: AppContext) {
   const provider = resolveBookingProvider(config);
   const info = providerInfo(provider);
   const settler = createBookingSettler(ctx, provider);
-  const webOrigins = config.WEB_ORIGIN.split(",").map((o) => o.trim()).filter(Boolean);
+  // Exact origins only: frame-ancestors can't take a "*" in the middle of a host, so previews can't frame this page.
+  const webOrigins = parseWebOrigins(config.WEB_ORIGIN).exact;
   const publicBase = (req: FastifyRequest) => (config.PUBLIC_API_URL ?? `${req.protocol}://${req.host}`).replace(/\/+$/, "");
 
   async function travellers(tripId: string): Promise<number> {
