@@ -166,9 +166,8 @@ export async function checkStayWatches(options: {
 
 /** The trip's current route, opened at the first stop in the city with its Where to stay drawer. */
 async function stayLink(repos: Repositories, tripId: string, cityCode: string): Promise<string | null> {
-  const ids = await repos.trips.routeIds(tripId);
-  const stored = (await Promise.all(ids.map((id) => repos.routes.load(id)))).filter((r) => r !== null);
-  const chosen = stored.find((r) => r.route.isCurrent) ?? stored[0];
+  const currentId = await repos.trips.currentRouteId(tripId);
+  const chosen = currentId ? await repos.routes.load(currentId) : null;
   if (!chosen) return null;
   const view = buildRouteView(chosen, "viewer");
   const stop = view.stops.find((s) => s.city.code === cityCode);
