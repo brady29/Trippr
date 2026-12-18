@@ -156,7 +156,7 @@ function DateTimeField({
   };
   return (
     <fieldset>
-      <legend className="mb-1 block text-xs font-medium uppercase tracking-wide text-ink-soft">{label}</legend>
+      <legend className="mb-1 block text-xs font-medium text-ink-soft">{label}</legend>
       <div className="flex flex-wrap gap-1.5">
         <input id={id} type="date" aria-label={`${label}: date`} value={date} onChange={(e) => change(e.target.value, time)} className={`${FIELD} min-w-[8.75rem] flex-1`} />
         <input type="time" aria-label={`${label}: time`} value={time} onChange={(e) => change(date, e.target.value)} className={`${FIELD} w-[7rem] flex-none`} />
@@ -475,7 +475,7 @@ function LegList({
                   about ${Math.round(estimateCad)}
                 </span>
               ) : null}
-              <span className={`rounded-full px-1.5 py-px text-[10px] font-semibold uppercase tracking-wide ${STATUS_STYLE[leg.status]}`}>{STATUS_LABEL[leg.status]}</span>
+              <span className={`rounded-full px-1.5 py-px text-xs font-semibold ${STATUS_STYLE[leg.status]}`}>{STATUS_LABEL[leg.status]}</span>
               {pricesOn && leg.mode === "flight" && leg.from.kind === "airport" && leg.to.kind === "airport" ? (
                 <button
                   onClick={() => setPricesFor(pricesFor === leg.id ? null : leg.id)}
@@ -532,7 +532,7 @@ function LegList({
   );
 }
 
-const sectionLabel = (text: string) => <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-faint">{text}</span>;
+const sectionLabel = (text: string) => <span className="text-xs font-semibold text-ink-faint">{text}</span>;
 
 /** "Getting here": the ticket segments into this stop, between real stations and airports. */
 export function StopLegs({

@@ -94,7 +94,7 @@ export function ChangeHistory({ tripId, onClose }: { tripId: string; onClose: ()
         <div className="bg-board px-4 py-4 text-amber-soft">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-amber-soft/70">History</div>
+              <div className="text-xs text-amber-soft/70">History</div>
               <div className="mt-1 text-xl font-semibold text-amber">Changes by Gadaboo</div>
             </div>
             <button onClick={onClose} className="-m-1.5 grid h-11 w-11 shrink-0 place-items-center rounded-lg hover:bg-board-3" aria-label="Close">

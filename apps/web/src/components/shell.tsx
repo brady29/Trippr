@@ -102,7 +102,6 @@ function useFlapBoard(target: string): { ch: string; turn: number }[] {
  * split-flap title and its actions, one for the stats.
  */
 export function BoardHeader({
-  eyebrow,
   title,
   doc,
   badges,
@@ -112,7 +111,6 @@ export function BoardHeader({
   backdrop,
   width = "max-w-6xl",
 }: {
-  eyebrow: string;
   title: string;
   /** The browser tab's words, when the board's title alone doesn't say which page and trip this is. */
   doc?: string | (string | null | undefined)[];
@@ -124,7 +122,7 @@ export function BoardHeader({
   actions?: ReactNode;
   /** A full-width strip under the header, e.g. the route timeline. */
   below?: ReactNode;
-  /** Laid behind the title and stats, e.g. the trip's city photos; a navy wash keeps the lettering readable. */
+  /** Laid behind the title and stats, e.g. the trip's city photos; a dark wash keeps the lettering readable. */
   backdrop?: ReactNode;
 }) {
   usePageTitle(...(Array.isArray(doc) ? doc : [doc ?? title]));
@@ -141,12 +139,8 @@ export function BoardHeader({
       <div className={`mx-auto ${width} px-4 py-3 sm:px-6 ${backdrop ? "relative" : ""}`}>
         <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
           <div className="min-w-0">
-            <div className="hud-eyebrow font-mono text-[10px] uppercase tracking-[0.25em] text-amber-soft/70">{eyebrow}</div>
-            <div className="mt-1.5 flex flex-wrap items-center gap-2.5">
-              {/* Written in from the left behind a soft mask, like a new line on a departure board. */}
-              <h1 className="mask-reveal text-xl sm:text-2xl">
-                <Flaps text={title} />
-              </h1>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="text-2xl leading-tight text-amber sm:text-[1.75rem]">{title}</h1>
               {badges}
             </div>
           </div>
@@ -174,8 +168,8 @@ export function BoardStat({
 }) {
   return (
     <div className={`flex items-baseline gap-1.5 ${className}`} title={hint}>
-      <span className="text-[10px] uppercase tracking-[0.18em] text-amber-soft/70">{label}</span>
-      <span className="text-amber">{typeof value === "string" || typeof value === "number" ? <Flaps text={String(value)} size="sm" /> : value}</span>
+      <span className="text-xs text-amber-soft">{label}</span>
+      <span className="text-sm font-semibold tabular-nums text-amber">{value}</span>
     </div>
   );
 }

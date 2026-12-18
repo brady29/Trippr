@@ -78,7 +78,7 @@ export function SeedStartForm({ initial, onCancel, onRead }: { initial?: SeedSou
         if (!empty && !busy) void go();
       }}
     >
-      <label htmlFor="seed-text" className="block text-xs font-medium uppercase tracking-wide text-ink-soft">
+      <label htmlFor="seed-text" className="block text-xs font-medium text-ink-soft">
         A link, or the caption
       </label>
       <textarea

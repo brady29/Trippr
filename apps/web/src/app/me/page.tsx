@@ -14,7 +14,7 @@ export default function MePage() {
   const { status, me } = useAuth();
   return (
     <>
-      <BoardHeader eyebrow="Account" title={me?.name ?? "Your account"} doc="Your account" width="max-w-3xl" />
+      <BoardHeader title={me?.name ?? "Your account"} doc="Your account" width="max-w-3xl" />
       <main className="mx-auto max-w-3xl space-y-6 px-4 py-6 sm:px-6">
         {status === "loading" ? (
           <Spinner />

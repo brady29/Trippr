@@ -59,7 +59,6 @@ function AdminGuides() {
   return (
     <>
       <BoardHeader
-        eyebrow="Admin"
         title="Guide review"
         doc="Guide review"
         width="max-w-3xl"

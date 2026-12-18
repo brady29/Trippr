@@ -40,21 +40,21 @@ export function SharedFacts({ share }: { share: PublicShare }) {
   return (
     <dl className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-4" data-testid="share-facts">
       <div className="ticket px-3 py-2.5">
-        <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-faint">Days</dt>
+        <dt className="text-xs text-ink-faint">Days</dt>
         <dd className="text-lg font-semibold">{share.days}</dd>
       </div>
       <div className="ticket px-3 py-2.5">
-        <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-faint">Cities</dt>
+        <dt className="text-xs text-ink-faint">Cities</dt>
         <dd className="text-lg font-semibold">{share.cityCount}</dd>
       </div>
       <div className="ticket px-3 py-2.5">
-        <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-faint">Countries</dt>
+        <dt className="text-xs text-ink-faint">Countries</dt>
         <dd className="truncate text-lg font-semibold" title={share.countries.map((c) => c.name).join(", ")}>
           {share.countries.length}
         </dd>
       </div>
       <div className="ticket px-3 py-2.5">
-        <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-faint">Rough cost</dt>
+        <dt className="text-xs text-ink-faint">Rough cost</dt>
         <dd className="text-lg font-semibold" data-testid="share-estimate">
           {roughDollars(share.estimate.perPersonCad)}
           <span className="block text-[11px] font-normal text-ink-soft">per person, before flights from home</span>

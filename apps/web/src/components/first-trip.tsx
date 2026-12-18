@@ -37,11 +37,11 @@ export function FirstTripWelcome({ name, returning = false }: { name?: string | 
   return (
     <section className="stagger overflow-hidden rounded-3xl bg-board text-amber-soft shadow-[var(--lift)]" aria-labelledby="first-trip-heading" data-testid="first-trip-welcome">
       <div className="px-5 pb-5 pt-5 sm:px-7 sm:pt-6">
-        <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-amber-soft/75">
+        <div className="text-xs text-amber-soft/75">
           <span className="blink mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-accent align-middle" />
           {returning ? "Welcome back" : "Welcome aboard"}
         </div>
-        <h2 id="first-trip-heading" className="mt-2 text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl">
+        <h2 id="first-trip-heading" className="title mt-2 text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl">
           {heading}
         </h2>
         <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-amber-soft/90">Here&apos;s how it goes. It takes about five minutes, and only the first step needs an answer.</p>

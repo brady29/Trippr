@@ -33,7 +33,7 @@ export const ListFallback = forwardRef<HTMLTableElement, {
           {graph.nodes.length} nodes and {graph.edges.length} connections in this view
         </caption>
         <thead>
-          <tr className="text-left text-[11px] uppercase tracking-wide text-ink-faint">
+          <tr className="text-left text-xs text-ink-faint">
             <th scope="col" className="border-b border-line px-2 py-2">Type</th>
             <th scope="col" className="border-b border-line px-2 py-2">Name</th>
             <th scope="col" className="border-b border-line px-2 py-2">City</th>

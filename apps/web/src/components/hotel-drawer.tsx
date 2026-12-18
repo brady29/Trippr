@@ -108,7 +108,7 @@ function AddAreaForm({ tripId, cityCode, cityName }: { tripId: string; cityCode:
         create.mutate({ tripId, cityCode, name: name.trim(), vibes }, { onSuccess: () => { setName(""); setVibes([]); } });
       }}
     >
-      <div className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">Suggest an area in {cityName}</div>
+      <div className="text-xs font-semibold text-ink-soft">Suggest an area in {cityName}</div>
       <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Neighbourhood, e.g. Sheung Wan" aria-label="Area name" required />
       <div className="flex flex-wrap gap-1">
         {AREA_VIBES.map((v) => (
@@ -175,7 +175,7 @@ function AddHotelForm({ tripId, areas, cityCode, cityName }: { tripId: string; a
         );
       }}
     >
-      <div className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">Add a hotel in {cityName}</div>
+      <div className="text-xs font-semibold text-ink-soft">Add a hotel in {cityName}</div>
       <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Hotel name" aria-label="Hotel name" required />
       {areas.length ? (
         <Select value={naming ? NEW_AREA : areaId} onChange={(e) => setAreaId(e.target.value)} aria-label="Area" className="w-full">
@@ -262,7 +262,7 @@ export function HotelDrawer({
         <div className="bg-board px-4 py-4 text-amber-soft">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-amber-soft/70">Where to stay</div>
+              <div className="text-xs text-amber-soft/70">Where to stay</div>
               <div className="mt-1 text-xl font-semibold text-amber">
                 {stop.city.name} <span className="font-mono text-sm text-amber-soft/70">{stop.city.code}</span>
               </div>
@@ -289,7 +289,7 @@ export function HotelDrawer({
           {hotels.error ? <ErrorNote error={hotels.error} /> : null}
 
           <section className="space-y-2">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">Areas</h3>
+            <h3 className="text-xs font-semibold text-ink-soft">Areas</h3>
             {areas.data?.length === 0 ? <p className="text-sm text-ink-soft">No areas suggested yet.{canEdit ? " Suggest a neighbourhood below." : ""}</p> : null}
             <ul className="space-y-2">
               {areas.data?.map((a, areaIndex) => (
@@ -325,7 +325,7 @@ export function HotelDrawer({
           </section>
 
           <section className="space-y-2">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">Hotels</h3>
+            <h3 className="text-xs font-semibold text-ink-soft">Hotels</h3>
             {hotels.data?.length === 0 ? <p className="text-sm text-ink-soft">No hotels yet. Search the sites above for these dates{canEdit ? ", then add the ones you like below." : "."}</p> : null}
             <ul className="space-y-2">
               {hotels.data?.map((h) => {
@@ -354,7 +354,7 @@ export function HotelDrawer({
                             </span>
                           ) : null}
                           {stay ? (
-                            <span className={`rounded-full px-1.5 py-px text-[10px] font-semibold uppercase tracking-wide ${STATUS_STYLE[stay.status]}`}>{STATUS_LABEL[stay.status]}</span>
+                            <span className={`rounded-full px-1.5 py-px text-xs font-semibold ${STATUS_STYLE[stay.status]}`}>{STATUS_LABEL[stay.status]}</span>
                           ) : null}
                         </div>
                       </div>

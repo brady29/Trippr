@@ -67,7 +67,7 @@ export function ExpenseForm({
       <button className="stage-backdrop absolute inset-0 bg-board/40" aria-label="Close" onClick={onClose} type="button" />
       <form ref={panel} tabIndex={-1} onSubmit={submit} className="stage-drawer relative flex h-full w-full max-w-md flex-col bg-paper shadow-2xl focus:outline-none" data-testid="expense-form">
         <div className="bg-board px-4 py-4">
-          <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-amber-soft/70">{settlement ? "Payment" : "Expense"}</div>
+          <div className="text-xs text-amber-soft/70">{settlement ? "Payment" : "Expense"}</div>
           <div className="mt-1 text-xl font-semibold text-amber">{expense ? expense.title : "Add an expense"}</div>
         </div>
         <div className="flex-1 space-y-4 overflow-y-auto p-4">
@@ -140,7 +140,7 @@ export function ExpenseForm({
               </div>
               <fieldset>
                 {/* The same look as the other field labels in the form (it was the one label not in capitals). */}
-                <legend className="mb-1.5 text-xs font-medium uppercase tracking-wide text-ink-soft">Split</legend>
+                <legend className="mb-1.5 text-xs font-medium text-ink-soft">Split</legend>
                 <div className="mb-2 grid grid-cols-3 gap-1 rounded-lg bg-paper-2 p-1" role="radiogroup" aria-label="How to split">
                   {MODES.map((m) => (
                     <button

@@ -75,10 +75,14 @@ function ItemRow({
             ⋮⋮
           </button>
         ) : null}
-        <span className="w-12 shrink-0 font-mono text-xs text-ink-soft">{item.startTime ?? "Any time"}</span>
+        {/* The time has its own column on wider screens; on a phone it sits over the title, so the title gets the width. */}
+        <span className="hidden w-12 shrink-0 font-mono text-xs text-ink-soft sm:block">{item.startTime ?? "Any time"}</span>
         <Thumb activityId={item.activityId} />
         <div className="min-w-0 flex-1">
-          <div className="font-medium leading-snug">{item.title}</div>
+          <div className="font-mono text-xs text-ink-soft sm:hidden">
+            {item.startTime ?? "Any time"}
+          </div>
+          <div className="font-medium leading-snug break-words">{item.title}</div>
           {item.durationMin ? <div className="text-xs text-ink-faint">{hours(item.durationMin)}</div> : null}
           {item.fixedDay ? (
             <div className="text-xs text-ink-soft" data-testid="fixed-day">
@@ -188,7 +192,7 @@ function DayCard({
     >
       {/* Date column, like the date on a ticket. */}
       <div className="border-r-2 border-dashed border-line pr-2 text-center">
-        <div className="text-[9px] uppercase tracking-[0.18em] text-ink-faint">Day</div>
+        <div className="text-xs text-ink-faint">Day</div>
         <div className="font-mono text-2xl font-semibold leading-tight">{day.index}</div>
         <h2 className="mt-0.5 text-[11px] leading-tight text-ink-soft">
           <span className="block font-semibold text-ink">{weekday}</span>
@@ -241,7 +245,7 @@ function DayCard({
         ) : null}
         {firstDayOfStop && (stop.unscheduled.length || stop.needsNewDay.length) ? (
           <div className="mt-3 rounded-xl border border-dashed border-line bg-paper p-2.5" data-testid="unscheduled">
-            <div className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft">
+            <div className="mb-1.5 text-xs font-semibold text-ink-soft">
               Planned in {stop.cityName}, not on a day yet
             </div>
             <ul className="space-y-1.5">
@@ -329,7 +333,6 @@ function Itinerary({ tripId }: { tripId: string }) {
   return (
     <Planned.Provider value={planned}>
       <BoardHeader
-        eyebrow={`${trip.data?.trip.name ?? "Trip"}${route.data ? ` · ${route.data.route.name}` : ""}`}
         title="Itinerary"
         doc={["Itinerary", trip.data?.trip.name]}
         meta={

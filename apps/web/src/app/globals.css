@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 /*
- * Boarding Pass: airline navy on white card stock, sunrise orange for the one thing to press, sky blue for links
- * and highlights. The board (the menu, page headers, the route map) is the navy cover of the pass in both themes;
- * Night lowers the paper to a deep navy and keeps the same hues. Night mode redefines the same tokens below, so
- * components never name a colour directly.
+ * Black and white, like the night sky round the globe: black ink on white by day, sunrise orange as the one thing to
+ * press, sky blue for links and highlights. The board (the menu, page headers, the route map) is black in both
+ * themes; Night lowers the paper to near-black and keeps the same hues. Night mode redefines the same tokens below,
+ * so components never name a colour directly.
  *
- * board / board-2 / board-3   the navy board and its raised tiles (navy in both themes)
+ * board / board-2 / board-3   the black board and its raised grey tiles (black in both themes)
  * amber                       lettering on the board: white (the name the components already use)
  * amber-soft                  quieter text on the board
- * accent                      sunrise orange: primary actions, the current item. A fill, with navy lettering on it
+ * accent                      sunrise orange: primary actions, the current item. A fill, with black lettering on it
  * accent-text                 the same orange as lettering, deepened by day so it reads on white
  * mark                        sky highlight for notices, chips and the second route
  * mark-glow                   the same highlight at full strength, for surfaces that are always dark
@@ -22,24 +22,24 @@
  * Check a new value before changing one.
  */
 @theme {
-  --color-paper: #f4f4f2;
-  --color-paper-2: #e9e9e5;
+  --color-paper: #f5f5f5;
+  --color-paper-2: #ebebeb;
   --color-card: #ffffff;
-  --color-ink: #1f2b4d;
-  --color-ink-soft: #4f5872;
-  --color-ink-faint: #5f6880;
-  --color-line: #dfe1e6;
-  --color-board: #1f2b4d;
-  --color-board-2: #27355c;
-  --color-board-3: #34446f;
+  --color-ink: #0a0a0a;
+  --color-ink-soft: #474747;
+  --color-ink-faint: #5c5c5c;
+  --color-line: #e2e2e2;
+  --color-board: #000000;
+  --color-board-2: #161616;
+  --color-board-3: #2a2a2a;
   --color-amber: #ffffff;
-  --color-amber-soft: #b4bdd4;
+  --color-amber-soft: #a8a8a8;
   --color-accent: #f7941d;
   --color-accent-hover: #e8820a;
-  --color-on-accent: #1f2b4d;
+  --color-on-accent: #0a0a0a;
   --color-accent-text: #a34f00;
-  --color-mark: #0a6f9c;
-  --color-mark-glow: #7dd3fc;
+  --color-mark: #525252;
+  --color-mark-glow: #d4d4d4;
   --color-on-mark: #ffffff;
   --color-stamp: #a34f00;
   --color-rail: #1a7052;
@@ -56,10 +56,10 @@
   --color-glow: #1f5fbf;
   --color-glow-2: #f7941d;
 
-  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
-  /* One family: titles are IBM Plex Sans set tighter, codes and times are Plex Mono. */
-  --font-display: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  /* Public Sans for text, Newsreader for titles, Chivo Mono for codes and times. */
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-chivo-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
 
   /* Card stock: soft corners on cards and buttons, round pills. */
   --radius-sm: 4px;
@@ -103,30 +103,30 @@
   --tag-food: #e69f00;
   --tag-other: #8c939c;
   /* A soft lift for cards and tickets. */
-  --lift: 0 1px 2px rgb(31 43 77 / 0.06), 0 12px 28px -18px rgb(31 43 77 / 0.35);
+  --lift: 0 1px 2px rgb(0 0 0 / 0.06), 0 12px 28px -18px rgb(0 0 0 / 0.3);
 }
 
 /* Night: the same pass under cabin lights. The system setting, unless the person chose Day or Night in the menu. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --color-paper: #0d1220;
-    --color-paper-2: #151c2e;
-    --color-card: #131a2b;
-    --color-ink: #eef0f5;
-    --color-ink-soft: #aab2c5;
-    --color-ink-faint: #8f98ae;
-    --color-line: #263049;
-    --color-board: #070b15;
-    --color-board-2: #111827;
-    --color-board-3: #1e2840;
+    --color-paper: #050505;
+    --color-paper-2: #121212;
+    --color-card: #0e0e0e;
+    --color-ink: #f2f2f2;
+    --color-ink-soft: #b0b0b0;
+    --color-ink-faint: #949494;
+    --color-line: #262626;
+    --color-board: #000000;
+    --color-board-2: #121212;
+    --color-board-3: #232323;
     --color-amber: #ffffff;
-    --color-amber-soft: #a3acc2;
+    --color-amber-soft: #a3a3a3;
     --color-accent: #f7941d;
     --color-accent-hover: #ffa940;
     --color-on-accent: #1a1104;
     --color-accent-text: #f7a94a;
-    --color-mark: #7dd3fc;
-    --color-on-mark: #0b1a33;
+    --color-mark: #e5e5e5;
+    --color-on-mark: #000000;
     --color-stamp: #f7a94a;
     --color-rail: #5cc28e;
     --color-sky: #8cb8ff;
@@ -137,32 +137,33 @@
     --color-on-ok: #04140c;
     --color-on-warn: #1a1202;
     --color-on-err: #1d0404;
-    --color-on-sky: #0b1a33;
+    --color-on-sky: #000000;
     --color-glow: #8cb8ff;
     --color-glow-2: #f7941d;
     --lift: 0 1px 2px rgb(0 0 0 / 0.3), 0 14px 30px -18px rgb(0 0 0 / 0.8);
     color-scheme: dark;
   }
 }
-:root[data-theme="dark"] {
-  --color-paper: #0d1220;
-  --color-paper-2: #151c2e;
-  --color-card: #131a2b;
-  --color-ink: #eef0f5;
-  --color-ink-soft: #aab2c5;
-  --color-ink-faint: #8f98ae;
-  --color-line: #263049;
-  --color-board: #070b15;
-  --color-board-2: #111827;
-  --color-board-3: #1e2840;
+:root[data-theme="dark"],
+.night {
+  --color-paper: #050505;
+  --color-paper-2: #121212;
+  --color-card: #0e0e0e;
+  --color-ink: #f2f2f2;
+  --color-ink-soft: #b0b0b0;
+  --color-ink-faint: #949494;
+  --color-line: #262626;
+  --color-board: #000000;
+  --color-board-2: #121212;
+  --color-board-3: #232323;
   --color-amber: #ffffff;
-  --color-amber-soft: #a3acc2;
+  --color-amber-soft: #a3a3a3;
   --color-accent: #f7941d;
   --color-accent-hover: #ffa940;
   --color-on-accent: #1a1104;
   --color-accent-text: #f7a94a;
-  --color-mark: #7dd3fc;
-  --color-on-mark: #0b1a33;
+  --color-mark: #e5e5e5;
+  --color-on-mark: #000000;
   --color-stamp: #f7a94a;
   --color-rail: #5cc28e;
   --color-sky: #8cb8ff;
@@ -173,7 +174,7 @@
   --color-on-ok: #04140c;
   --color-on-warn: #1a1202;
   --color-on-err: #1d0404;
-  --color-on-sky: #0b1a33;
+  --color-on-sky: #000000;
   --color-glow: #8cb8ff;
   --color-glow-2: #f7941d;
   --lift: 0 1px 2px rgb(0 0 0 / 0.3), 0 14px 30px -18px rgb(0 0 0 / 0.8);
@@ -184,23 +185,46 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* A block that is always the night theme, whatever the page's (the welcome page: the sky goes on past the globe). */
+.night {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
 body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   background-color: var(--color-paper);
 }
 
-/* Titles: Plex Sans, a little tighter than the text. Utilities on the element still win. */
+/* Titles and the logo in Newsreader, a serif made for reading on screens, over Public Sans text. */
+:root {
+  --ff-display-weight: 500;
+  --ff-display-tracking: -0.01em;
+}
+/* The name as the logo: the title face, set like a title. */
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: var(--ff-display-weight);
+  letter-spacing: var(--ff-display-tracking);
+  font-synthesis: none;
+  line-height: 1;
+}
+/*
+ * The title face on page titles (every h1) and on big section titles, which carry .title. In the base layer, so a
+ * heading's own utilities still win; small headings used as labels stay in the text face at their own weight.
+ */
 @layer base {
   h1,
-  h2,
-  h3 {
+  .title {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
+    font-weight: var(--ff-display-weight);
+    letter-spacing: var(--ff-display-tracking);
+    font-synthesis: none;
   }
 }
 
-/* Sky highlight with navy lettering, so selected text stays AA. */
+/* Sky highlight with dark lettering, so selected text stays AA. */
 ::selection {
   background: color-mix(in srgb, var(--color-mark-glow) 55%, transparent);
   color: var(--color-ink);
@@ -217,7 +241,7 @@ html {
     position: relative;
   }
   .hud-board::after {
-    content: "";
+    content: none;
     position: absolute;
     left: 0;
     bottom: 0;
@@ -229,7 +253,7 @@ html {
 }
 /* An eyebrow label: a short orange bar before the words, like the tab on a pass. */
 .hud-eyebrow::before {
-  content: "";
+  content: none;
   display: inline-block;
   width: 0.9em;
   height: 2px;
@@ -239,7 +263,7 @@ html {
   background: var(--color-accent);
 }
 
-/* Split-flap tile used in the departure-board header: white lettering on navy tiles, a hairline at the fold. */
+/* Split-flap tile used in the departure-board header: white lettering on dark grey tiles, a hairline at the fold. */
 .flap {
   display: inline-flex;
   align-items: center;
@@ -427,13 +451,13 @@ html {
   }
 }
 
-/* The welcome page's departures board, in the pass's colours: white lettering on navy tiles, no glow. */
+/* The welcome page's departures board, white lettering on dark grey tiles, no glow. */
 .flaps-pass .flap {
   font-family: var(--font-mono);
   color: #ffffff;
   text-shadow: none;
   border-radius: 3px;
-  background: linear-gradient(to bottom, #34446f 0 49%, #1f2b4d 49% 51%, #27355c 51% 100%);
+  background: linear-gradient(to bottom, #2e2e2e 0 49%, #0a0a0a 49% 51%, #1c1c1c 51% 100%);
   box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.35);
 }
 
@@ -768,7 +792,7 @@ main[tabindex="-1"]:focus {
   scrollbar-color: var(--color-board-3) transparent;
 }
 
-/* On the navy board (the menu, a page's header) the blue ring all but disappears; the light sky shows. */
+/* On the black board (the menu, a page's header) the blue ring all but disappears; the light sky shows. */
 .bg-board :focus-visible,
 .bg-board-2 :focus-visible,
 .bg-black :focus-visible {
@@ -809,7 +833,7 @@ main[tabindex="-1"]:focus {
   }
 }
 
-/* Cover photos (components/photo.tsx): a blurred navy until the photo arrives, then a 200 ms fade. At night the
+/* Cover photos (components/photo.tsx): a blurred dark grey until the photo arrives, then a 200 ms fade. At night the
    photo is dimmed a little so it doesn't glare off the dark page. */
 .photo-placeholder {
   background: radial-gradient(120% 90% at 30% 20%, var(--color-board-3), var(--color-board) 70%);

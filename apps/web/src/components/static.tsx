@@ -20,7 +20,7 @@ export function Panel({ title, children, action }: { title: string; children: Re
   return (
     <section className="rounded-2xl border border-line bg-card p-4">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <h2 className="hud-eyebrow text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">{title}</h2>
+        <h2 className="text-sm font-semibold text-ink">{title}</h2>
         {action}
       </div>
       {children}

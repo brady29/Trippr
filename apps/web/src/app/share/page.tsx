@@ -40,7 +40,7 @@ export default function SharePage() {
 
   return (
     <>
-      <BoardHeader eyebrow="Share to Gadaboo" title="Add to a trip" doc="Share to Gadaboo" width="max-w-2xl" />
+      <BoardHeader title="Add to a trip" doc="Share to Gadaboo" width="max-w-2xl" />
       <main className="mx-auto max-w-2xl space-y-4 px-4 py-6 sm:px-6">
         {failed ? <p className="text-sm text-err">That share didn&apos;t come through. Paste the link or choose the file below.</p> : null}
         {shared ? <ShareForm shared={shared} /> : <Spinner />}
@@ -85,7 +85,7 @@ function ShareForm({ shared }: { shared: Shared }) {
 
   const shareBox = (
     <div className="space-y-3">
-      <label htmlFor="share-text" className="block text-xs font-medium uppercase tracking-wide text-ink-soft">
+      <label htmlFor="share-text" className="block text-xs font-medium text-ink-soft">
         What you shared
       </label>
       <textarea

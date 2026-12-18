@@ -7,7 +7,7 @@ import { useAuth } from "@/lib/auth";
 import { ClerkSignIn, ClerkSignUp } from "@/lib/clerk";
 import { tripContext } from "@/lib/routes";
 import { usePageTitle } from "@/lib/title";
-import { BrandMark } from "./brand";
+import { Wordmark } from "./brand";
 import { PlanATripButton } from "./guest";
 import { StartFromLinkButton } from "./seed-start";
 import { CardsIcon, InfoIcon, MapIcon, WalletIcon } from "./icons";
@@ -78,10 +78,7 @@ export function JoinPass({
   return (
     <div className="ticket overflow-hidden" data-testid="boarding-pass">
       <div className="flex items-center justify-between bg-board px-5 py-3 text-amber">
-        <span className="flex items-center gap-2 text-[15px] font-bold tracking-tight">
-          <BrandMark className="h-6 w-6" />
-          Gadaboo
-        </span>
+        <Wordmark className="text-lg" />
         <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-soft">Boarding pass</span>
       </div>
       <div className="px-5 pb-1 pt-4">
@@ -244,7 +241,7 @@ export function JoinGate() {
           <span className="mr-2.5 inline-block h-[2px] w-[0.9em] rounded-full bg-accent align-[0.32em]" aria-hidden />
           Welcome to Gadaboo
         </div>
-        <h1 className="max-w-xl text-3xl font-bold leading-[1.08] tracking-tight sm:text-[2.6rem]">
+        <h1 className="max-w-xl text-3xl leading-[1.08] sm:text-[2.6rem]">
           {demoOnly ? `This link opens ${what} on Gadaboo.` : `Sign in to see ${what}.`}
         </h1>
         <p className="max-w-lg text-[15px] leading-relaxed text-ink-soft" data-testid="join-gate-pitch">

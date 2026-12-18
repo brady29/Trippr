@@ -20,7 +20,7 @@ export function Switch({ on, onChange, label, disabled, testId }: { on: boolean;
       data-testid={testId}
       className={`relative h-6 w-11 shrink-0 rounded-full transition-colors disabled:opacity-50 ${on ? "bg-ok" : "bg-paper-2 ring-1 ring-line"}`}
     >
-      <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-card shadow transition-all ${on ? "left-[1.375rem]" : "left-0.5"}`} />
+      <span className={`absolute top-0.5 h-5 w-5 rounded-full shadow transition-all ${on ? "left-[1.375rem] bg-white" : "left-0.5 bg-ink-faint"}`} />
     </button>
   );
 }
@@ -92,7 +92,7 @@ export function RemindersCard({ tripId }: { tripId: string }) {
           />
         </div>
         <div className="rounded-xl bg-paper p-3" data-testid="reminders-today">
-          <div className="mb-1 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-faint">Today</div>
+          <div className="mb-1 text-xs text-ink-faint">Today</div>
           {r.reminders.length === 0 ? (
             <p className="text-xs text-ink-soft">Nothing to nudge about today, so I won&apos;t send anything.</p>
           ) : (

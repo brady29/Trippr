@@ -97,7 +97,7 @@ export function BudgetPanel({
 
       <table className="mt-3 w-full border-t border-line text-sm" data-testid="budget-table">
         <thead>
-          <tr className="text-[10px] uppercase tracking-[0.15em] text-ink-faint">
+          <tr className="text-xs text-ink-faint">
             <th className="pb-1 pt-3 text-left font-medium" scope="col">
               <span className="sr-only">Kind of spending</span>
             </th>

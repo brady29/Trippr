@@ -92,7 +92,7 @@ function CopyForm({ slug, title }: { slug: string; title: string }) {
         );
       }}
     >
-      <label htmlFor="copy-start" className="block text-xs font-medium uppercase tracking-wide text-ink-soft">
+      <label htmlFor="copy-start" className="block text-xs font-medium text-ink-soft">
         When do you leave?
       </label>
       <div className="flex flex-wrap gap-2">

@@ -49,7 +49,7 @@ export function DataStay({ stay }: { stay: DataStayView | null | undefined }) {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[32rem] text-left text-sm" data-testid="stay-cities">
             <caption className="sr-only">Inside Airbnb snapshots by city</caption>
-            <thead className="text-xs uppercase tracking-wide text-ink-faint">
+            <thead className="text-xs text-ink-faint">
               <tr>
                 <th className="py-1 pr-3 font-medium">City</th>
                 <th className="py-1 pr-3 font-medium">Snapshot</th>
@@ -76,7 +76,7 @@ export function DataStay({ stay }: { stay: DataStayView | null | undefined }) {
 
         <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-3">
           <div>
-            <dt className="text-xs uppercase tracking-wide text-ink-faint">Units</dt>
+            <dt className="text-xs text-ink-faint">Units</dt>
             <dd data-testid="stay-units">
               {Object.entries(stay.units)
                 .map(([kind, n]) => `${n.toLocaleString("en-CA")} ${kind === "h3" ? "map cells" : kind === "neighbourhood" ? "neighbourhoods" : kind === "area" ? "areas" : "cities"}`)
@@ -84,14 +84,14 @@ export function DataStay({ stay }: { stay: DataStayView | null | undefined }) {
             </dd>
           </div>
           <div>
-            <dt className="text-xs uppercase tracking-wide text-ink-faint">Open-data hotels</dt>
+            <dt className="text-xs text-ink-faint">Open-data hotels</dt>
             <dd data-testid="stay-hotels">
               {stay.hotels.inGraph.toLocaleString("en-CA")} in the graph
               <span className="block text-xs text-ink-faint">At most {stay.hotels.perAreaCap} per area; {stay.hotels.inAreas.toLocaleString("en-CA")} fall inside an area.</span>
             </dd>
           </div>
           <div>
-            <dt className="text-xs uppercase tracking-wide text-ink-faint">Score weights</dt>
+            <dt className="text-xs text-ink-faint">Score weights</dt>
             <dd data-testid="stay-weights">
               {STAY_PART_KEYS.filter((k) => stay.weights[k] != null)
                 .map((k) => `${STAY_PART_LABELS[k]} ${Math.round(stay.weights[k]! * 100)}%`)

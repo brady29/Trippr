@@ -45,7 +45,7 @@ export default async function PopularTripsPage({ searchParams }: Props) {
 
   return (
     <>
-      <BoardHeader eyebrow="Gallery" title="Popular trips" doc="Popular trips" width="max-w-5xl" meta={<span className="text-amber-soft/80">Shared by the people who planned them. Copy one and make it yours.</span>} />
+      <BoardHeader title="Popular trips" doc="Popular trips" width="max-w-5xl" meta={<span className="text-amber-soft/80">Shared by the people who planned them. Copy one and make it yours.</span>} />
       <main className="mx-auto max-w-5xl space-y-5 px-4 py-6 sm:px-6" data-testid="gallery">
         <nav className="space-y-2" aria-label="Filter trips">
           <div className="flex flex-wrap gap-1.5">
