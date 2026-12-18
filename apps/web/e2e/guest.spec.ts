@@ -41,8 +41,8 @@ test("a guest plans a trip, gets a draft, and keeps it by signing up", async ({ 
   await expect(page.getByTestId("guest-banner")).toHaveCount(0);
 
   await page.goto("/");
-  await expect(page.getByTestId("trip-row").filter({ hasText: "Guest weekend" })).toBeVisible();
-  await expect(page.getByTestId("trip-row").filter({ hasText: "Guest weekend" })).toContainText("owner");
+  await expect(page.getByTestId("next-departure").filter({ hasText: "Guest weekend" })).toBeVisible();
+  await expect(page.getByTestId("next-departure").filter({ hasText: "Guest weekend" })).toContainText("owner");
 });
 
 test("a guest is asked to sign up before inviting anyone", async ({ page }) => {
