@@ -31,23 +31,13 @@ import { useRouter } from "next/navigation";
 import { api, isConflict } from "./api";
 import { useToast } from "@/components/toast";
 import { useAuth } from "./auth";
+import { keys } from "./query-keys";
 import { routeHref } from "./routes";
 
 /** Queries wait for sign-in so they never fire without a token. */
 const useReady = () => useAuth().status === "signedIn";
 
-export const keys = {
-  trips: ["trips"] as const,
-  trip: (id: string) => ["trip", id] as const,
-  route: (id: string) => ["route", id] as const,
-  library: (routeId: string) => ["library", routeId] as const,
-  tripActivities: (tripId: string) => ["trip-activities", tripId] as const,
-  // Under the same prefix, so every change that refreshes the activity lists refreshes these too.
-  activityPage: (tripId: string, filters: ActivityPageQuery) => ["trip-activities", tripId, "page", filters] as const,
-  activityFacets: (tripId: string) => ["trip-activities", tripId, "facets"] as const,
-  comments: (activityId: string) => ["comments", activityId] as const,
-  compare: (a: string, b: string) => ["compare", a, b] as const,
-};
+export { keys };
 
 /**
  * The trip's routes this device knows of: from the trip's details, and from any cached route that says it belongs to
@@ -191,7 +181,7 @@ export const useSearch = (tripId: string, request: SearchRequest | null) => {
   const ready = useReady();
   return useQuery({
     // Under the activities prefix, so a vote or an edit refreshes the open results.
-    queryKey: ["trip-activities", tripId, "search", request] as const,
+    queryKey: keys.search(tripId, request),
     queryFn: ({ signal }) => api<SearchResponse>(`/trips/${tripId}/search${queryString({ ...request! })}`, { signal }),
     enabled: ready && Boolean(tripId) && request !== null,
     staleTime: 60_000,
@@ -206,7 +196,7 @@ export const useSearch = (tripId: string, request: SearchRequest | null) => {
 export const useSuggestions = (tripId: string, stopId: string, request: SuggestionsRequest = {}) => {
   const ready = useReady();
   return useQuery({
-    queryKey: ["trip-activities", tripId, "suggestions", stopId, request] as const,
+    queryKey: keys.suggestions(tripId, stopId, request),
     queryFn: ({ signal }) => api<SuggestionsResponse>(`/stops/${stopId}/suggestions${queryString({ ...request })}`, { signal }),
     enabled: ready && Boolean(tripId) && Boolean(stopId),
     staleTime: 30_000,
@@ -244,7 +234,7 @@ export const useCompare = (a: string, b: string) => {
 export const useCitySearch = (q: string) => {
   const ready = useReady();
   return useQuery({
-    queryKey: ["cities", q],
+    queryKey: keys.cities(q),
     queryFn: () => api<City[]>(`/cities?q=${encodeURIComponent(q)}&limit=8`),
     staleTime: 5 * 60_000,
     enabled: ready,
@@ -254,7 +244,7 @@ export const useCitySearch = (q: string) => {
 export const usePath = (params: { from: string; to: string; by: string; railOnly: boolean } | null) => {
   const ready = useReady();
   return useQuery({
-    queryKey: ["path", params],
+    queryKey: keys.path(params),
     queryFn: () =>
       api<PathResult>(
         `/paths?from=${params!.from}&to=${params!.to}&by=${params!.by}&railOnly=${params!.railOnly ? "true" : "false"}`,
