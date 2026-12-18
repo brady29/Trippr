@@ -19,6 +19,7 @@ import {
   shortDate,
   stopPace,
   TRAVEL_LABEL,
+  tripShape,
   type Check,
   type EditImpact,
   type Fix,
@@ -218,6 +219,15 @@ function Editor({ view }: { view: RouteView }) {
   const homeSearch = useCitySearch(view.trip.homeCity ?? "");
   const homeName = view.trip.homeCity?.trim().toLowerCase() ?? "";
   const homeCity = homeSearch.data?.find((c) => c.code.toLowerCase() === homeName || c.name.toLowerCase() === homeName);
+  const shape = tripShape(view.trip);
+  // Where the first stop is reached from: the home city picked from the list.
+  const homeOrigin = view.trip.homeCityCode
+    ? {
+        code: view.trip.homeCityCode,
+        name: homeCity?.code === view.trip.homeCityCode ? homeCity.name : (view.trip.homeCity ?? view.trip.homeCityCode),
+        countryIso: homeCity?.code === view.trip.homeCityCode ? homeCity.countryIso : "",
+      }
+    : null;
   const prompt = useBookedPrompt();
   const [openLeg, setOpenLeg] = useState<{ stopId: string; n: number } | null>(null);
   const [compact, setCompact] = useState(false);
@@ -488,12 +498,16 @@ function Editor({ view }: { view: RouteView }) {
               <Link href={`/trips/${view.trip.id}/itinerary?route=${routeId}`} className={BOARD_LINK}>
                 Day by day
               </Link>
-              <Link href={`/trips/${view.trip.id}/compare?a=${routeId}`} className={BOARD_LINK}>
-                Compare
-              </Link>
-              <Link href={`/trips/${view.trip.id}/graph?scope=route&route=${routeId}`} className={BOARD_LINK}>
-                View as graph
-              </Link>
+              {shape === "tour" ? (
+                <>
+                  <Link href={`/trips/${view.trip.id}/compare?a=${routeId}`} className={BOARD_LINK}>
+                    Compare
+                  </Link>
+                  <Link href={`/trips/${view.trip.id}/graph?scope=route&route=${routeId}`} className={BOARD_LINK}>
+                    View as graph
+                  </Link>
+                </>
+              ) : null}
               <button type="button" className={BOARD_LINK} onClick={() => setHistory(true)} data-testid="open-history">
                 History
               </button>
@@ -506,8 +520,12 @@ function Editor({ view }: { view: RouteView }) {
                 onBoard
                 actions={[
                   { label: "Day by day", onSelect: () => router.push(`/trips/${view.trip.id}/itinerary?route=${routeId}`) },
-                  { label: "Compare with another route", onSelect: () => router.push(`/trips/${view.trip.id}/compare?a=${routeId}`) },
-                  { label: "View as a graph", onSelect: () => router.push(`/trips/${view.trip.id}/graph?scope=route&route=${routeId}`) },
+                  ...(shape === "tour"
+                    ? [
+                        { label: "Compare with another route", onSelect: () => router.push(`/trips/${view.trip.id}/compare?a=${routeId}`) },
+                        { label: "View as a graph", onSelect: () => router.push(`/trips/${view.trip.id}/graph?scope=route&route=${routeId}`) },
+                      ]
+                    : []),
                   { label: "History of changes by Gadaboo", onSelect: () => setHistory(true) },
                   ...exports.map((e) => ({ ...e, label: `Export ${e.label.charAt(0).toLowerCase()}${e.label.slice(1)}` })),
                 ]}
@@ -628,6 +646,8 @@ function Editor({ view }: { view: RouteView }) {
                           <TravelOptions
                             stop={stop}
                             prev={view.stops[i - 1]}
+                            home={i === 0 ? homeOrigin : null}
+                            ownCar={i === 0 && shape !== "tour"}
                             travellers={view.trip.travellers ?? 1}
                             cabin={view.trip.styleFlight ?? 1}
                             canEdit={canEdit}

@@ -27,6 +27,9 @@ export async function copyRouteToNewTrip(
   const { id: tripId, routeId } = await repos.trips.create(input.userId, {
     name: input.name,
     startDate: input.startDate,
+    // The kind of trip, so the copy is laid out and priced as the shared page was; a day trip is home that day.
+    ...(t.shape ? { shape: t.shape } : {}),
+    ...(t.shape === "day" ? { latestReturn: input.startDate } : {}),
     // The group's style, so the copy's estimate starts where the shared page's did. Not their home, size or budget.
     ...(t.styleStay != null ? { styleStay: t.styleStay } : {}),
     ...(t.styleFood != null ? { styleFood: t.styleFood } : {}),

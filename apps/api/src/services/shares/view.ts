@@ -97,6 +97,7 @@ function publicEstimate(stored: StoredRoute): PublicShare["estimate"] {
         styleFood: stored.trip.styleFood ?? null,
         styleActivities: stored.trip.styleActivities ?? null,
         styleFlight: stored.trip.styleFlight ?? null,
+        shape: stored.trip.shape ?? null,
         homeLat: null,
         homeLon: null,
       },

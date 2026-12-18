@@ -2,7 +2,7 @@
 // Trip setup's answers (the quiz) are kept as JSON for the planner; null when the trip was made without them.
 MATCH (u:User {id: $userId})
 CREATE (t:Trip {id: $id, name: $name, startDate: $startDate, createdAt: $now})
-SET t.homeCity = $homeCity, t.travellers = $travellers, t.latestReturn = $latestReturn,
+SET t.shape = $shape, t.homeCity = $homeCity, t.travellers = $travellers, t.latestReturn = $latestReturn,
     t.homeCityCode = $homeCityCode, t.homeLat = $homeLat, t.homeLon = $homeLon,
     t.styleStay = $styleStay, t.styleFood = $styleFood, t.styleActivities = $styleActivities, t.styleFlight = $styleFlight,
     t.budgetPerPerson = $budgetPerPerson, t.budgetMode = $budgetMode,

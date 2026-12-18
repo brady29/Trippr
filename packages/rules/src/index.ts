@@ -33,6 +33,7 @@ export * from "./price-levels";
 export * from "./city-stay-levels";
 export * from "./estimate";
 export * from "./setup";
+export * from "./shape";
 export * from "./covers";
 export * from "./price-watch";
 export * from "./guide-markdown";
