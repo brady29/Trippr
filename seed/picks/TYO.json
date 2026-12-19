@@ -1,0 +1,676 @@
+{
+  "city": "TYO",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-tyo-senso-ji",
+      "title": "Senso-ji",
+      "nameLocal": "浅草寺",
+      "category": "temple_shrine",
+      "summary": "Tokyo's oldest temple, reached through Kaminarimon gate and the snack stalls of Nakamise; early morning or after dark is far calmer.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Senso-ji, Tokyo",
+      "lat": 35.71476,
+      "lon": 139.79665,
+      "verified": {
+        "source": "overture",
+        "id": "57ea627c-0bcc-441b-9cba-5f861183d592",
+        "name": "Sensō-ji Temple",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.715,
+        "authorLon": 139.797
+      }
+    },
+    {
+      "id": "pick-tyo-meiji-jingu",
+      "title": "Meiji Jingu",
+      "nameLocal": "明治神宮",
+      "category": "temple_shrine",
+      "summary": "A Shinto shrine to Emperor Meiji set in a planted forest of 100,000 trees, a quiet walk from the crowds of Harajuku.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Meiji Jingu, Tokyo",
+      "lat": 35.67611,
+      "lon": 139.70053,
+      "verified": {
+        "source": "overture",
+        "id": "d984bb17-c42a-40ed-a8da-f87c79b0e32a",
+        "name": "明治神宮",
+        "distanceM": 139,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.676,
+        "authorLon": 139.699
+      }
+    },
+    {
+      "id": "pick-tyo-tokyo-national-museum",
+      "title": "Tokyo National Museum",
+      "nameLocal": "東京国立博物館",
+      "category": "museum",
+      "summary": "Japan's largest collection of samurai armour, swords, scrolls and Buddhist sculpture, spread over several buildings in Ueno Park.",
+      "durationMin": 150,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Tokyo National Museum, Tokyo",
+      "lat": 35.71891,
+      "lon": 139.7765,
+      "verified": {
+        "source": "overture",
+        "id": "77d3828d-b7b3-4d4f-8df1-7eb3512c21c8",
+        "name": "東京国立博物館",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.719,
+        "authorLon": 139.777
+      }
+    },
+    {
+      "id": "pick-tyo-teamlab-planets",
+      "title": "teamLab Planets",
+      "nameLocal": "チームラボプラネッツ TOKYO DMM",
+      "category": "gallery",
+      "summary": "Barefoot walk through immersive digital-art rooms, including knee-deep water and a mirrored garden of floating orchids; book a time slot ahead.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "teamLab Planets, Tokyo",
+      "lat": 35.64904,
+      "lon": 139.78987,
+      "verified": {
+        "source": "overture",
+        "id": "926c276e-b659-48e6-a160-08134c644c42",
+        "name": "teamLab Planets",
+        "distanceM": 13,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.649,
+        "authorLon": 139.79
+      }
+    },
+    {
+      "id": "pick-tyo-shibuya-crossing",
+      "title": "Shibuya Crossing",
+      "nameLocal": "渋谷スクランブル交差点",
+      "category": "landmark",
+      "summary": "The world's busiest pedestrian scramble; watch a few light changes from the station bridge, then walk it yourself.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Shibuya Crossing, Tokyo",
+      "lat": 35.6595,
+      "lon": 139.7005,
+      "verified": null
+    },
+    {
+      "id": "pick-tyo-shibuya-sky",
+      "title": "Shibuya Sky",
+      "nameLocal": "SHIBUYA SKY",
+      "category": "viewpoint",
+      "summary": "Open-air rooftop deck on Shibuya Scramble Square with a 360-degree view to Mount Fuji on clear days; sunset slots sell out first.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Shibuya Sky, Tokyo",
+      "lat": 35.65836,
+      "lon": 139.70221,
+      "verified": {
+        "source": "overture",
+        "id": "dfbf1611-e803-4f39-b904-e4a380fe4c9e",
+        "name": "THE ROOF SHIBUYA SKY",
+        "distanceM": 45,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 35.658,
+        "authorLon": 139.702
+      }
+    },
+    {
+      "id": "pick-tyo-tsukiji-outer-market",
+      "title": "Tsukiji Outer Market",
+      "nameLocal": "築地場外市場",
+      "category": "market",
+      "summary": "Lanes of seafood stalls, knife shops and tamagoyaki stands that survived the wholesale market's move; come hungry for breakfast.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Tsukiji Outer Market, Tokyo",
+      "lat": 35.66559,
+      "lon": 139.77028,
+      "verified": {
+        "source": "overture",
+        "id": "1130076b-6cf9-46a2-90af-a3034672e2af",
+        "name": "築地場外市場",
+        "distanceM": 70,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.665,
+        "authorLon": 139.77
+      }
+    },
+    {
+      "id": "pick-tyo-toyosu-market",
+      "title": "Toyosu Market",
+      "nameLocal": "豊洲市場",
+      "category": "market",
+      "summary": "Tokyo's wholesale fish market, where the tuna auction can be watched from upstairs galleries and sushi counters open at dawn.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Toyosu Market, Tokyo",
+      "lat": 35.64422,
+      "lon": 139.78424,
+      "verified": {
+        "source": "overture",
+        "id": "f841b667-e5ba-4774-9cde-1dcbd3432d40",
+        "name": "Toyosu Market",
+        "distanceM": 111,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.645,
+        "authorLon": 139.785
+      }
+    },
+    {
+      "id": "pick-tyo-shinjuku-gyoen",
+      "title": "Shinjuku Gyoen",
+      "nameLocal": "新宿御苑",
+      "category": "park_garden",
+      "summary": "A large national garden mixing French, English and Japanese styles, with some of the city's best cherry blossom and autumn colour.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Shinjuku Gyoen, Tokyo",
+      "lat": 35.68507,
+      "lon": 139.70952,
+      "verified": {
+        "source": "overture",
+        "id": "f10fd27f-6a98-4d16-aa12-cbb4a90bdc61",
+        "name": "Shinjuku Gyoen",
+        "distanceM": 44,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.685,
+        "authorLon": 139.71
+      }
+    },
+    {
+      "id": "pick-tyo-omoide-yokocho",
+      "title": "Omoide Yokocho",
+      "nameLocal": "思い出横丁",
+      "category": "street_food",
+      "summary": "Smoky postwar alley beside Shinjuku Station packed with tiny yakitori counters seating six or eight people each.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Omoide Yokocho, Tokyo",
+      "lat": 35.693,
+      "lon": 139.69939,
+      "verified": {
+        "source": "overture",
+        "id": "2e928d27-b6b0-4cc0-9789-72a8efc54a8e",
+        "name": "思い出横丁",
+        "distanceM": 35,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.693,
+        "authorLon": 139.699
+      }
+    },
+    {
+      "id": "pick-tyo-golden-gai",
+      "title": "Shinjuku Golden Gai",
+      "nameLocal": "新宿ゴールデン街",
+      "category": "bar",
+      "summary": "Six narrow lanes holding around 200 tiny bars, each with its own theme and a handful of stools; some charge a seat fee.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Shinjuku Golden Gai, Tokyo",
+      "lat": 35.6944,
+      "lon": 139.70322,
+      "verified": {
+        "source": "overture",
+        "id": "72fb4ea3-9a22-4c35-a968-1b3bdee6482e",
+        "name": "三坪 新宿ゴールデン街",
+        "distanceM": 84,
+        "score": 0.933,
+        "release": "2026-12-16.0",
+        "authorLat": 35.694,
+        "authorLon": 139.704
+      }
+    },
+    {
+      "id": "pick-tyo-akihabara",
+      "title": "Akihabara Electric Town",
+      "nameLocal": "秋葉原電気街",
+      "category": "electronics",
+      "summary": "Multi-storey electronics, retro game and anime shops along Chuo-dori, with crane-game arcades on every corner.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Akihabara Electric Town, Tokyo",
+      "lat": 35.69893,
+      "lon": 139.77132,
+      "verified": {
+        "source": "overture",
+        "id": "c354a83a-dbc4-425c-aa3e-6207768be383",
+        "name": "秋葉原電気街",
+        "distanceM": 122,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.7,
+        "authorLon": 139.771
+      }
+    },
+    {
+      "id": "pick-tyo-ueno-park",
+      "title": "Ueno Park",
+      "nameLocal": "上野恩賜公園",
+      "category": "park_garden",
+      "summary": "A big public park holding museums, a zoo, Shinobazu Pond and shrines; the cherry-blossom picnics here are famous.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ueno Park, Tokyo",
+      "lat": 35.71405,
+      "lon": 139.77408,
+      "verified": {
+        "source": "overture",
+        "id": "abf9a6a8-9006-42ef-acde-6addb798294d",
+        "name": "上野恩賜公園",
+        "distanceM": 144,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.715,
+        "authorLon": 139.773
+      }
+    },
+    {
+      "id": "pick-tyo-ameyoko",
+      "title": "Ameya-Yokocho",
+      "nameLocal": "アメ横商店街",
+      "category": "market",
+      "summary": "Bustling market street under the train tracks between Ueno and Okachimachi, selling dried fish, snacks, fruit skewers and cheap clothes.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Ameya-Yokocho, Tokyo",
+      "lat": 35.71,
+      "lon": 139.774,
+      "verified": null
+    },
+    {
+      "id": "pick-tyo-yanaka-ginza",
+      "title": "Yanaka Ginza",
+      "nameLocal": "谷中銀座商店街",
+      "category": "shopping",
+      "summary": "An old-fashioned shopping street of croquette stands and craft shops in Yanaka, one of the few areas to survive wartime bombing.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Yanaka Ginza, Tokyo",
+      "lat": 35.72768,
+      "lon": 139.76578,
+      "verified": {
+        "source": "overture",
+        "id": "ee670663-b8eb-4e6b-80a7-bbf98cd5aa24",
+        "name": "Yanaka Ginza",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.727,
+        "authorLon": 139.766
+      }
+    },
+    {
+      "id": "pick-tyo-tocho-observatory",
+      "title": "Tokyo Metropolitan Government Building Observatories",
+      "nameLocal": "東京都庁展望室",
+      "category": "viewpoint",
+      "summary": "Free observation decks 202 metres up in the city hall towers, looking west to Mount Fuji on clear winter mornings.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tokyo Metropolitan Government Building Observatories, Tokyo",
+      "lat": 35.69011,
+      "lon": 139.69168,
+      "verified": {
+        "source": "overture",
+        "id": "5824e584-f29d-441d-99d9-e54eb798ab7d",
+        "name": "東京都庁舎展望室",
+        "distanceM": 57,
+        "score": 0.917,
+        "release": "2026-12-16.0",
+        "authorLat": 35.6896,
+        "authorLon": 139.6917
+      }
+    },
+    {
+      "id": "pick-tyo-imperial-palace-east-gardens",
+      "title": "Imperial Palace East Gardens",
+      "nameLocal": "皇居東御苑",
+      "category": "park_garden",
+      "summary": "The open part of the palace grounds, with the massive stone base of Edo Castle's keep and seasonal gardens.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Imperial Palace East Gardens, Tokyo",
+      "lat": 35.68581,
+      "lon": 139.75665,
+      "verified": {
+        "source": "overture",
+        "id": "c2626f59-0ac9-46ac-ab5d-24715d82695d",
+        "name": "皇居東御苑",
+        "distanceM": 144,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.687,
+        "authorLon": 139.756
+      }
+    },
+    {
+      "id": "pick-tyo-ghibli-museum",
+      "title": "Ghibli Museum",
+      "nameLocal": "三鷹の森ジブリ美術館",
+      "category": "museum",
+      "summary": "Whimsical museum in Mitaka devoted to Studio Ghibli's animation, with a rooftop robot soldier; tickets are sold only in advance.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Ghibli Museum, Tokyo",
+      "lat": 35.69617,
+      "lon": 139.57036,
+      "verified": {
+        "source": "overture",
+        "id": "11d99801-0373-4376-ad2b-e9530ea99b88",
+        "name": "Ghibli Museum",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.696,
+        "authorLon": 139.57
+      }
+    },
+    {
+      "id": "pick-tyo-ryogoku-kokugikan",
+      "title": "Ryogoku Kokugikan",
+      "nameLocal": "両国国技館",
+      "category": "sports_venue",
+      "summary": "The national sumo arena, hosting three of the year's six grand tournaments; outside those weeks, eat chanko stew in the neighbourhood.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Ryogoku Kokugikan, Tokyo",
+      "lat": 35.69704,
+      "lon": 139.79276,
+      "verified": {
+        "source": "overture",
+        "id": "dbdf2fbf-82fb-4b9e-ab29-41d545f10a48",
+        "name": "Ryogoku Kokugikan",
+        "distanceM": 22,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.697,
+        "authorLon": 139.793
+      }
+    },
+    {
+      "id": "pick-tyo-takeshita-street",
+      "title": "Takeshita Street",
+      "nameLocal": "竹下通り",
+      "category": "shopping",
+      "summary": "Harajuku's crowded lane of youth fashion, crepe stands and candy shops, leading to the quieter boutiques of Ura-Harajuku.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Takeshita Street, Tokyo",
+      "lat": 35.67126,
+      "lon": 139.70467,
+      "verified": {
+        "source": "overture",
+        "id": "7405657f-b6c8-4f89-bb85-84000f3e4b46",
+        "name": "Takeshita Street",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.671,
+        "authorLon": 139.705
+      }
+    },
+    {
+      "id": "pick-tyo-kappabashi",
+      "title": "Kappabashi Dougu Street",
+      "nameLocal": "かっぱ橋道具街",
+      "category": "shopping",
+      "summary": "Kitchenware street between Ueno and Asakusa, good for Japanese knives, ceramics and the plastic food samples seen in restaurant windows.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Kappabashi Dougu Street, Tokyo",
+      "lat": 35.7146,
+      "lon": 139.78877,
+      "verified": {
+        "source": "overture",
+        "id": "baa91931-4197-44c1-ac8f-d58ccad8f4bd",
+        "name": "かっぱ橋道具街",
+        "distanceM": 191,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.713,
+        "authorLon": 139.788
+      }
+    },
+    {
+      "id": "pick-tyo-spa-laqua",
+      "title": "Spa LaQua",
+      "nameLocal": "スパ ラクーア",
+      "category": "onsen_spa",
+      "summary": "Hot-spring spa in Tokyo Dome City, drawing natural onsen water from 1,700 metres down, with saunas and relaxation lounges.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Spa LaQua, Tokyo",
+      "lat": 35.70713,
+      "lon": 139.75319,
+      "verified": {
+        "source": "overture",
+        "id": "7e1d5594-34af-48af-858e-8d69f4e19417",
+        "name": "Spa LaQua",
+        "distanceM": 22,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.707,
+        "authorLon": 139.753
+      }
+    },
+    {
+      "id": "pick-tyo-mount-takao",
+      "title": "Mount Takao",
+      "nameLocal": "高尾山",
+      "category": "hike",
+      "summary": "Wooded mountain an hour west of Shinjuku with trails, a cable car and Yakuo-in temple near the top; Fuji shows on clear days.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Mount Takao, Tokyo",
+      "lat": 35.62504,
+      "lon": 139.24385,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "6a6478b0-3da0-434e-99cb-4b1810028561",
+        "name": "高尾山",
+        "distanceM": 14,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.625,
+        "authorLon": 139.244
+      }
+    },
+    {
+      "id": "pick-tyo-kamakura-daibutsu",
+      "title": "Kamakura Great Buddha",
+      "nameLocal": "鎌倉大仏 高徳院",
+      "category": "monument",
+      "summary": "A 13-metre bronze Buddha sitting outdoors at Kotoku-in, best combined with Hase-dera and the Kamakura temple trails.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Kamakura Great Buddha, Tokyo",
+      "lat": 35.34635,
+      "lon": 139.53175,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "df6d5b0f-e287-4aee-945d-a7b691daa93f",
+        "name": "Kamakura Great Budha",
+        "distanceM": 3286,
+        "score": 0.968,
+        "release": "2026-12-16.0",
+        "authorLat": 35.317,
+        "authorLon": 139.536
+      }
+    },
+    {
+      "id": "pick-tyo-nikko-toshogu",
+      "title": "Nikko Toshogu",
+      "nameLocal": "日光東照宮",
+      "category": "temple_shrine",
+      "summary": "Lavishly carved and gilded mausoleum of shogun Tokugawa Ieyasu in the mountains north of Tokyo, near Kegon Falls.",
+      "durationMin": 660,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Nikko Toshogu, Tokyo",
+      "lat": 36.74717,
+      "lon": 139.62189,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "d5b3d36f-5a93-4746-a9e3-7629210e9445",
+        "name": "Nikko Toshogu Shrine",
+        "distanceM": 2368,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.758,
+        "authorLon": 139.599
+      }
+    }
+  ]
+}

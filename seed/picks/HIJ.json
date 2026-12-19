@@ -1,0 +1,521 @@
+{
+  "city": "HIJ",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-hij-peace-memorial-park",
+      "title": "Peace Memorial Park",
+      "nameLocal": "平和記念公園",
+      "category": "monument",
+      "summary": "Riverside park at the hypocentre with the Cenotaph, Children's Peace Monument and its strings of paper cranes, and the eternal flame.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Peace Memorial Park, Hiroshima",
+      "lat": 34.393,
+      "lon": 132.452,
+      "verified": null
+    },
+    {
+      "id": "pick-hij-peace-memorial-museum",
+      "title": "Hiroshima Peace Memorial Museum",
+      "nameLocal": "広島平和記念資料館",
+      "category": "museum",
+      "summary": "Sobering museum of the 1945 atomic bombing told through victims' belongings and survivors' testimony; allow at least two hours.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Hiroshima Peace Memorial Museum, Hiroshima",
+      "lat": 34.39265,
+      "lon": 132.45226,
+      "verified": {
+        "source": "overture",
+        "id": "e876c62a-0d64-4302-b82c-5bd8428bf7eb",
+        "name": "Hiroshima Peace Memorial Park",
+        "distanceM": 99,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.392,
+        "authorLon": 132.453
+      }
+    },
+    {
+      "id": "pick-hij-atomic-bomb-dome",
+      "title": "Atomic Bomb Dome",
+      "nameLocal": "原爆ドーム",
+      "category": "historic_site",
+      "summary": "Skeletal ruin of the prefectural industry hall, left as it stood after the bombing and now a World Heritage Site.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Atomic Bomb Dome, Hiroshima",
+      "lat": 34.39549,
+      "lon": 132.45352,
+      "verified": {
+        "source": "overture",
+        "id": "72506706-321a-4e3c-bbd8-6eabce91a8c1",
+        "name": "Atomic Bomb Dome",
+        "distanceM": 7,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.3955,
+        "authorLon": 132.4536
+      }
+    },
+    {
+      "id": "pick-hij-shukkeien",
+      "title": "Shukkeien Garden",
+      "nameLocal": "縮景園",
+      "category": "park_garden",
+      "summary": "A 1620 strolling garden that shrinks lakes, valleys and mountains into miniature around a central pond with arched bridges.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 3,
+      "mapsQuery": "Shukkeien Garden, Hiroshima",
+      "lat": 34.39943,
+      "lon": 132.46727,
+      "verified": {
+        "source": "overture",
+        "id": "d1b4ec68-a4c2-4dde-a236-e75cfe57d83f",
+        "name": "縮景園",
+        "distanceM": 69,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.4,
+        "authorLon": 132.467
+      }
+    },
+    {
+      "id": "pick-hij-okonomimura",
+      "title": "Okonomimura",
+      "nameLocal": "お好み村",
+      "category": "street_food",
+      "summary": "Three floors of small okonomiyaki counters in one building, each cooking Hiroshima's layered noodle-and-cabbage pancakes.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Okonomimura, Hiroshima",
+      "lat": 34.39496,
+      "lon": 132.45871,
+      "verified": {
+        "source": "overture",
+        "id": "8ab92213-c1ac-4d49-a7b4-8fe0de014665",
+        "name": "お好み村祿",
+        "distanceM": 391,
+        "score": 0.867,
+        "release": "2026-12-16.0",
+        "authorLat": 34.392,
+        "authorLon": 132.461
+      }
+    },
+    {
+      "id": "pick-hij-itsukushima-shrine",
+      "title": "Itsukushima Shrine",
+      "nameLocal": "厳島神社",
+      "category": "temple_shrine",
+      "summary": "The shrine on Miyajima built over the tide, with its great torii gate standing in the sea; high tide makes it appear to float.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Itsukushima Shrine, Hiroshima",
+      "lat": 34.29585,
+      "lon": 132.31999,
+      "verified": {
+        "source": "overture",
+        "id": "87f47db6-046c-4712-a149-c85e4af6b74a",
+        "name": "Itsukushima Shrine",
+        "distanceM": 17,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.296,
+        "authorLon": 132.32
+      }
+    },
+    {
+      "id": "pick-hij-mount-misen",
+      "title": "Mount Misen",
+      "nameLocal": "弥山",
+      "category": "hike",
+      "summary": "Miyajima's sacred peak, reached by ropeway or a forest trail, with sweeping views over the Seto Inland Sea islands.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Mount Misen, Hiroshima",
+      "lat": 34.27969,
+      "lon": 132.31966,
+      "verified": {
+        "source": "overture",
+        "id": "eb29073a-500f-48e2-a258-59d040e3896f",
+        "name": "弥山",
+        "distanceM": 98,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.279,
+        "authorLon": 132.319
+      }
+    },
+    {
+      "id": "pick-hij-miyajima-omotesando",
+      "title": "Miyajima Omotesando",
+      "nameLocal": "宮島表参道商店街",
+      "category": "street_food",
+      "summary": "The main shopping street on Miyajima, for grilled oysters, momiji manju cakes and a giant wooden rice scoop.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Miyajima Omotesando, Hiroshima",
+      "lat": 34.29893,
+      "lon": 132.32179,
+      "verified": {
+        "source": "overture",
+        "id": "838267da-9328-449b-b37c-4d39bfdc20bb",
+        "name": "表参道商店街",
+        "distanceM": 120,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 34.3,
+        "authorLon": 132.322
+      }
+    },
+    {
+      "id": "pick-hij-mazda-stadium",
+      "title": "Mazda Stadium",
+      "nameLocal": "MAZDA Zoom-Zoom スタジアム広島",
+      "category": "sports_venue",
+      "summary": "Home of the Hiroshima Carp baseball team, whose red-clad fans make one of Japan's loudest crowds from spring to autumn.",
+      "durationMin": 210,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Mazda Stadium, Hiroshima",
+      "lat": 34.39184,
+      "lon": 132.48457,
+      "verified": {
+        "source": "overture",
+        "id": "5d7719fd-6400-4387-8d65-a2f17b4cf172",
+        "name": "Mazda Zoom-Zoom Stadium",
+        "distanceM": 43,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 34.392,
+        "authorLon": 132.485
+      }
+    },
+    {
+      "id": "pick-hij-hondori",
+      "title": "Hondori Shopping Street",
+      "nameLocal": "本通商店街",
+      "category": "shopping",
+      "summary": "Covered pedestrian arcade running from Peace Park toward Hatchobori, with Andersen bakery and local shops along the way.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Hondori Shopping Street, Hiroshima",
+      "lat": 34.39287,
+      "lon": 132.46034,
+      "verified": {
+        "source": "overture",
+        "id": "952f42d3-03c3-4be1-b89a-bea2eed7d82f",
+        "name": "広島本通商店街",
+        "distanceM": 176,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 34.394,
+        "authorLon": 132.459
+      }
+    },
+    {
+      "id": "pick-hij-hiroshima-museum-of-art",
+      "title": "Hiroshima Museum of Art",
+      "nameLocal": "ひろしま美術館",
+      "category": "museum",
+      "summary": "A domed gallery near the castle with French Impressionist works by Monet, Renoir and Van Gogh alongside Japanese painting.",
+      "durationMin": 75,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Hiroshima Museum of Art, Hiroshima",
+      "lat": 34.39884,
+      "lon": 132.4581,
+      "verified": {
+        "source": "overture",
+        "id": "8b586bab-d6f5-430c-ad7e-b1fe07a809cf",
+        "name": "ひろしま美術館",
+        "distanceM": 331,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.396,
+        "authorLon": 132.457
+      }
+    },
+    {
+      "id": "pick-hij-mitaki-dera",
+      "title": "Mitaki-dera",
+      "nameLocal": "三瀧寺",
+      "category": "temple_shrine",
+      "summary": "Mossy hillside temple with three waterfalls and hundreds of stone Buddhas, a short train ride but far from the crowds.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Mitaki-dera, Hiroshima",
+      "lat": 34.42014,
+      "lon": 132.43839,
+      "verified": {
+        "source": "overture",
+        "id": "d837050f-4708-4b5f-832a-8b4f90f2efc8",
+        "name": "Mitaki-dera",
+        "distanceM": 962,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.414,
+        "authorLon": 132.431
+      }
+    },
+    {
+      "id": "pick-hij-orizuru-tower",
+      "title": "Orizuru Tower",
+      "nameLocal": "おりづるタワー",
+      "category": "viewpoint",
+      "summary": "Rooftop deck beside the Atomic Bomb Dome looking over Peace Park, with a glass wall where visitors drop their own paper cranes.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Orizuru Tower, Hiroshima",
+      "lat": 34.39565,
+      "lon": 132.45461,
+      "verified": {
+        "source": "overture",
+        "id": "cdfcfcf0-8266-4661-a65e-45a50cf20858",
+        "name": "おりづるタワー",
+        "distanceM": 68,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.396,
+        "authorLon": 132.454
+      }
+    },
+    {
+      "id": "pick-hij-nagarekawa",
+      "title": "Nagarekawa",
+      "nameLocal": "流川",
+      "category": "nightlife",
+      "summary": "Hiroshima's main bar and izakaya district east of Hatchobori, busiest after Carp home games.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Nagarekawa, Hiroshima",
+      "lat": 34.39291,
+      "lon": 132.46466,
+      "verified": {
+        "source": "overture",
+        "id": "c4bc932d-1b64-4110-9136-05e9fb201cce",
+        "name": "流川チャンスセンター",
+        "distanceM": 33,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 34.393,
+        "authorLon": 132.465
+      }
+    },
+    {
+      "id": "pick-hij-hijiyama-park",
+      "title": "Hijiyama Park",
+      "nameLocal": "比治山公園",
+      "category": "park_garden",
+      "summary": "Hilltop park with city views, cherry trees and the Hiroshima City Museum of Contemporary Art at its summit.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hijiyama Park, Hiroshima",
+      "lat": 34.37799,
+      "lon": 132.47568,
+      "verified": {
+        "source": "overture",
+        "id": "4de95fd0-3d55-4b20-bdca-a118ec3fb51f",
+        "name": "比治山公園",
+        "distanceM": 560,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.383,
+        "authorLon": 132.475
+      }
+    },
+    {
+      "id": "pick-hij-kintaikyo",
+      "title": "Kintaikyo Bridge",
+      "nameLocal": "錦帯橋",
+      "category": "landmark",
+      "summary": "Five wooden arches spanning the Nishiki River in Iwakuni, with a ropeway up to a hilltop castle above.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Kintaikyo Bridge, Hiroshima",
+      "lat": 34.16767,
+      "lon": 132.17827,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "3b1dedae-f1c8-42b8-8263-211a2113267d",
+        "name": "錦帯橋",
+        "distanceM": 44,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.168,
+        "authorLon": 132.178
+      }
+    },
+    {
+      "id": "pick-hij-onomichi-senko-ji",
+      "title": "Onomichi Temple Walk",
+      "nameLocal": "千光寺",
+      "category": "hike",
+      "summary": "Hillside temple path in the port town of Onomichi, starting at Senko-ji, with cat alleys and views over the Inland Sea.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Onomichi Temple Walk, Hiroshima",
+      "lat": 34.41085,
+      "lon": 133.19875,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "1675aef3-51a3-4a63-9aea-e4adb8d30b1a",
+        "name": "千光寺",
+        "distanceM": 186,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.41,
+        "authorLon": 133.197
+      }
+    },
+    {
+      "id": "pick-hij-okunoshima",
+      "title": "Okunoshima",
+      "nameLocal": "大久野島",
+      "category": "nature_spot",
+      "summary": "Small island overrun by friendly wild rabbits, with ruins of a wartime poison-gas factory and a museum on its history.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Okunoshima, Hiroshima",
+      "lat": 34.30483,
+      "lon": 132.99429,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "efdee886-a923-4f8a-953f-5956bfb4d3ba",
+        "name": "大久野島神社",
+        "distanceM": 479,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 34.309,
+        "authorLon": 132.993
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-hij-hatchobori",
+      "name": "Hatchobori and Hondori",
+      "vibes": [
+        "central",
+        "food",
+        "nightlife"
+      ],
+      "lat": 34.394,
+      "lon": 132.462
+    },
+    {
+      "id": "area-hij-hiroshima-station",
+      "name": "Around Hiroshima Station",
+      "vibes": [
+        "transit"
+      ],
+      "lat": 34.397,
+      "lon": 132.475
+    },
+    {
+      "id": "area-hij-peace-park",
+      "name": "Peace Park and Nakajima",
+      "vibes": [
+        "culture",
+        "quiet"
+      ],
+      "lat": 34.391,
+      "lon": 132.452
+    }
+  ]
+}

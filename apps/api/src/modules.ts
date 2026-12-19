@@ -12,6 +12,7 @@ import { createModelOrderer, type GuideOrderer } from "./services/guides/write-u
 import { createClimate } from "./services/climate/service";
 import { createFlightPrices, type FlightPricesOptions } from "./services/flights/service";
 import { createFx } from "./services/fx/service";
+import { loadPicks } from "./services/ideas/picks";
 import { createIdeas } from "./services/ideas/service";
 import { basicReader, createModelReader, type InboxReader } from "./services/inbox/reader";
 import { createPersonalInbox } from "./services/inbox/personal";
@@ -179,7 +180,16 @@ export function createModules(base: AppBase, options: ModuleOptions = {}): AppMo
     notify: (tripId) => live.publish(tripId, { kind: "trip" }, "system"),
   });
   const climate = createClimate({ repos, fetch: fetches.climate, userAgent, log });
-  const ideas = createIdeas({ repos, fetch: fetches.ideas, userAgent, log, notify: (tripId) => live.publish(tripId, { kind: "activities" }, "system") });
+  const seedDir = config.SEED_DIR ?? fileURLToPath(new URL("../../../seed", import.meta.url));
+  const ideas = createIdeas({
+    repos,
+    fetch: fetches.ideas,
+    userAgent,
+    log,
+    // PICKS=off leaves them out (the test harness does, so tests count only the seed's own ideas).
+    ...((config.PICKS ?? "on") === "on" ? { picks: loadPicks(seedDir) } : {}),
+    notify: (tripId) => live.publish(tripId, { kind: "activities" }, "system"),
+  });
   const flights = createFlightPrices({ config, repos, ...options.flightPrices });
 
   const inboxReader = options.inboxReader ?? (model ? createModelReader(model) : basicReader);
@@ -194,7 +204,7 @@ export function createModules(base: AppBase, options: ModuleOptions = {}): AppMo
         : null;
   const personalInbox = createPersonalInbox({ ...base, inboxReader }, inbox, mailer);
 
-  const knownAreas = loadKnownAreas(config.SEED_DIR ?? fileURLToPath(new URL("../../../seed", import.meta.url)));
+  const knownAreas = loadKnownAreas(seedDir);
   const setup = createTripSetup({
     repos,
     members,

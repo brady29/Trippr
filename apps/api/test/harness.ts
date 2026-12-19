@@ -114,6 +114,7 @@ export async function startHarness(
     GOOGLE_CLOUD_PROJECT: "",
     PLANNER_PROVIDER: options.modelAdapter ? "gemini" : "rules",
     INSTAGRAM_ACCESS_TOKEN: "",
+    PICKS: "off",
     ...options.env,
   });
   const db = await createGraphClient(config);

@@ -1,0 +1,551 @@
+{
+  "city": "NGO",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-ngo-nagoya-castle",
+      "title": "Nagoya Castle",
+      "nameLocal": "名古屋城",
+      "category": "castle_palace",
+      "summary": "Golden-dolphin castle whose concrete keep is closed for rebuilding, but the lavishly painted Hommaru Palace is open.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 5,
+      "mapsQuery": "Nagoya Castle, Nagoya",
+      "lat": 35.18476,
+      "lon": 136.89967,
+      "verified": {
+        "source": "overture",
+        "id": "66c81164-a1b8-4ec6-9d76-217b8c7e8bc6",
+        "name": "Nagoya Castle",
+        "distanceM": 40,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.185,
+        "authorLon": 136.9
+      }
+    },
+    {
+      "id": "pick-ngo-atsuta-jingu",
+      "title": "Atsuta Jingu",
+      "nameLocal": "熱田神宮",
+      "category": "temple_shrine",
+      "summary": "One of Japan's most revered shrines, said to hold the sacred Kusanagi sword, in a forest of camphor trees.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Atsuta Jingu, Nagoya",
+      "lat": 35.1249,
+      "lon": 136.90948,
+      "verified": {
+        "source": "overture",
+        "id": "8decab3c-efa9-41bc-adcc-cdcec8b62cff",
+        "name": "熱田神宮",
+        "distanceM": 371,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.128,
+        "authorLon": 136.908
+      }
+    },
+    {
+      "id": "pick-ngo-osu-kannon",
+      "title": "Osu Kannon",
+      "nameLocal": "大須観音",
+      "category": "temple_shrine",
+      "summary": "Vermilion temple at the head of Osu's shopping streets, holding a flea market on the 18th and 28th of each month.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Osu Kannon, Nagoya",
+      "lat": 35.15959,
+      "lon": 136.89943,
+      "verified": {
+        "source": "overture",
+        "id": "11466b2e-83d9-4cf4-ae7e-46a0dddc14f6",
+        "name": "Osu Kannon",
+        "distanceM": 157,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.159,
+        "authorLon": 136.901
+      }
+    },
+    {
+      "id": "pick-ngo-osu-shopping",
+      "title": "Osu Shopping District",
+      "nameLocal": "大須商店街",
+      "category": "shopping",
+      "summary": "Covered arcades of vintage clothes, electronics, anime shops and street snacks like Brazilian and Taiwanese food.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Osu Shopping District, Nagoya",
+      "lat": 35.15873,
+      "lon": 136.90442,
+      "verified": {
+        "source": "overture",
+        "id": "01ff71e0-9452-4902-9241-d81a6f1f73a5",
+        "name": "大須商店街",
+        "distanceM": 151,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.16,
+        "authorLon": 136.905
+      }
+    },
+    {
+      "id": "pick-ngo-tokugawa-art-museum",
+      "title": "Tokugawa Art Museum",
+      "nameLocal": "徳川美術館",
+      "category": "museum",
+      "summary": "Treasures of the Owari Tokugawa lords: armour, Noh costumes, tea utensils and scrolls from The Tale of Genji.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Tokugawa Art Museum, Nagoya",
+      "lat": 35.18395,
+      "lon": 136.93298,
+      "verified": {
+        "source": "overture",
+        "id": "fd666b1e-eacd-4363-82af-cb62d3ec1ee3",
+        "name": "徳川美術館",
+        "distanceM": 246,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.186,
+        "authorLon": 136.934
+      }
+    },
+    {
+      "id": "pick-ngo-tokugawa-en",
+      "title": "Tokugawa-en",
+      "nameLocal": "徳川園",
+      "category": "park_garden",
+      "summary": "Daimyo strolling garden beside the Tokugawa Art Museum with a waterfall, peony beds and a carp-filled pond.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 3,
+      "mapsQuery": "Tokugawa-en, Nagoya",
+      "lat": 35.18441,
+      "lon": 136.93237,
+      "verified": {
+        "source": "overture",
+        "id": "d34c227d-120f-43ac-9261-04df2417441f",
+        "name": "徳川園",
+        "distanceM": 87,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.185,
+        "authorLon": 136.933
+      }
+    },
+    {
+      "id": "pick-ngo-toyota-museum-industry",
+      "title": "Toyota Commemorative Museum of Industry and Technology",
+      "nameLocal": "トヨタ産業技術記念館",
+      "category": "museum",
+      "summary": "Old red-brick loom factory showing Toyota's path from automatic looms to cars, with working machinery demonstrations.",
+      "durationMin": 150,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Toyota Commemorative Museum of Industry and Technology, Nagoya",
+      "lat": 35.18235,
+      "lon": 136.8772,
+      "verified": {
+        "source": "overture",
+        "id": "3de73473-0fa4-49b1-bdba-acbb9ac00c01",
+        "name": "トヨタ産業技術記念館 図書室",
+        "distanceM": 42,
+        "score": 0.9,
+        "release": "2026-12-16.0",
+        "authorLat": 35.182,
+        "authorLon": 136.877
+      }
+    },
+    {
+      "id": "pick-ngo-scmaglev",
+      "title": "SCMaglev and Railway Park",
+      "nameLocal": "リニア・鉄道館",
+      "category": "museum",
+      "summary": "JR Central's museum of bullet trains and maglevs at the port, with driving simulators and a huge model railway.",
+      "durationMin": 150,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 11,
+      "mapsQuery": "SCMaglev and Railway Park, Nagoya",
+      "lat": 35.04918,
+      "lon": 136.85098,
+      "verified": {
+        "source": "overture",
+        "id": "1ae6c313-c383-429a-af05-e79001fe19dd",
+        "name": "リニア・鉄道館",
+        "distanceM": 464,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.045,
+        "authorLon": 136.851
+      }
+    },
+    {
+      "id": "pick-ngo-science-museum",
+      "title": "Nagoya City Science Museum",
+      "nameLocal": "名古屋市科学館",
+      "category": "science_tech",
+      "summary": "Science museum with one of the world's largest planetarium domes and a four-storey indoor tornado.",
+      "durationMin": 150,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Nagoya City Science Museum, Nagoya",
+      "lat": 35.16509,
+      "lon": 136.89964,
+      "verified": {
+        "source": "overture",
+        "id": "d2d372b1-a241-4098-bc2d-10228cdd44e0",
+        "name": "名古屋市科学館",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.165,
+        "authorLon": 136.899
+      }
+    },
+    {
+      "id": "pick-ngo-oasis-21",
+      "title": "Oasis 21",
+      "nameLocal": "オアシス21",
+      "category": "landmark",
+      "summary": "Glass-roofed bus terminal in Sakae with a walkable water-covered 'spaceship' deck, lit up after dark.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Oasis 21, Nagoya",
+      "lat": 35.17098,
+      "lon": 136.90953,
+      "verified": {
+        "source": "overture",
+        "id": "8b2cf434-ceb5-4062-829a-b31229ab947f",
+        "name": "オアシス21",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.171,
+        "authorLon": 136.909
+      }
+    },
+    {
+      "id": "pick-ngo-mirai-tower",
+      "title": "Chubu Electric Power MIRAI TOWER",
+      "nameLocal": "中部電力 MIRAI TOWER",
+      "category": "viewpoint",
+      "summary": "Japan's first TV tower, from 1954, now a heritage site with an open-air deck over Hisaya Odori Park.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Chubu Electric Power MIRAI TOWER, Nagoya",
+      "lat": 35.17238,
+      "lon": 136.90833,
+      "verified": {
+        "source": "overture",
+        "id": "daa45a34-6916-415e-9c6a-b7615bf0f27c",
+        "name": "Chubu Electric Power MIRAI TOWER",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.172,
+        "authorLon": 136.908
+      }
+    },
+    {
+      "id": "pick-ngo-yanagibashi-market",
+      "title": "Yanagibashi Central Market",
+      "nameLocal": "柳橋中央市場",
+      "category": "market",
+      "summary": "Wholesale fish and produce market near Nagoya Station whose surrounding diners serve seafood breakfasts.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Yanagibashi Central Market, Nagoya",
+      "lat": 35.16986,
+      "lon": 136.88736,
+      "verified": {
+        "source": "overture",
+        "id": "5b1ab48e-b4ea-43b4-95ab-e95712294f4c",
+        "name": "柳橋中央市場",
+        "distanceM": 209,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.168,
+        "authorLon": 136.887
+      }
+    },
+    {
+      "id": "pick-ngo-atsuta-horaiken",
+      "title": "Atsuta Horaiken",
+      "nameLocal": "あつた蓬莱軒",
+      "category": "restaurant",
+      "summary": "Restaurant from 1873 near Atsuta Jingu that popularised hitsumabushi, grilled eel over rice eaten in three different ways.",
+      "durationMin": 75,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Atsuta Horaiken, Nagoya",
+      "lat": 35.12228,
+      "lon": 136.90849,
+      "verified": {
+        "source": "overture",
+        "id": "8e27b562-e3e5-42ab-b88d-b8463ca8fd51",
+        "name": "Atsuta Horaiken",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.122,
+        "authorLon": 136.908
+      }
+    },
+    {
+      "id": "pick-ngo-yabaton",
+      "title": "Yabaton",
+      "nameLocal": "矢場とん 矢場町本店",
+      "category": "restaurant",
+      "summary": "The best-known home of miso katsu, pork cutlet smothered in Nagoya's dark, sweet hatcho miso sauce, at its Yabacho flagship.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Yabaton, Nagoya",
+      "lat": 35.16181,
+      "lon": 136.90619,
+      "verified": {
+        "source": "overture",
+        "id": "c3d8532b-365e-4ca8-80e6-89e11d5c4422",
+        "name": "Yabaton Shop",
+        "distanceM": 244,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.164,
+        "authorLon": 136.906
+      }
+    },
+    {
+      "id": "pick-ngo-port-aquarium",
+      "title": "Port of Nagoya Public Aquarium",
+      "nameLocal": "名古屋港水族館",
+      "category": "aquarium_zoo",
+      "summary": "Big two-building aquarium with orcas, belugas, dolphin shows and an Antarctic penguin hall.",
+      "durationMin": 180,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Port of Nagoya Public Aquarium, Nagoya",
+      "lat": 35.09055,
+      "lon": 136.87831,
+      "verified": {
+        "source": "overture",
+        "id": "f2b63a68-ad05-4eff-a2b5-7a239fdff382",
+        "name": "Port of Nagoya Public Aquarium",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.091,
+        "authorLon": 136.878
+      }
+    },
+    {
+      "id": "pick-ngo-noritake-garden",
+      "title": "Noritake Garden",
+      "nameLocal": "ノリタケの森",
+      "category": "park_garden",
+      "summary": "Red-brick former porcelain works turned into a garden with a craft centre, museum and shop.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Noritake Garden, Nagoya",
+      "lat": 35.17975,
+      "lon": 136.88155,
+      "verified": {
+        "source": "overture",
+        "id": "9e4f5a21-46ab-4526-8b2f-9a637b71ae01",
+        "name": "ノリタケの森",
+        "distanceM": 143,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.18,
+        "authorLon": 136.88
+      }
+    },
+    {
+      "id": "pick-ngo-shirotori-garden",
+      "title": "Shirotori Garden",
+      "nameLocal": "白鳥庭園",
+      "category": "park_garden",
+      "summary": "Large modern Japanese garden near Atsuta whose stream traces the course of the Kiso River, with a teahouse.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 3,
+      "mapsQuery": "Shirotori Garden, Nagoya",
+      "lat": 35.12619,
+      "lon": 136.90102,
+      "verified": {
+        "source": "overture",
+        "id": "2ae5b7c5-24b2-439a-a559-625a4a6c4e42",
+        "name": "Shirotori Garden",
+        "distanceM": 652,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.132,
+        "authorLon": 136.9
+      }
+    },
+    {
+      "id": "pick-ngo-ghibli-park",
+      "title": "Ghibli Park",
+      "nameLocal": "ジブリパーク",
+      "category": "theme_park",
+      "summary": "Studio Ghibli's park inside Expo 2005 Aichi Commemorative Park, with Totoro's house and a huge Ghibli warehouse; pre-book tickets.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Ghibli Park, Nagoya",
+      "lat": 35.17,
+      "lon": 137.09,
+      "verified": null
+    },
+    {
+      "id": "pick-ngo-inuyama-castle",
+      "title": "Inuyama Castle",
+      "nameLocal": "犬山城",
+      "category": "castle_palace",
+      "summary": "One of Japan's twelve original castle keeps, on a bluff above the Kiso River, with an old castle-town street below.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Inuyama Castle, Nagoya",
+      "lat": 35.38827,
+      "lon": 136.93913,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "f34a629f-7079-4da4-a981-bd7373ce3316",
+        "name": "犬山城",
+        "distanceM": 32,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.388,
+        "authorLon": 136.939
+      }
+    },
+    {
+      "id": "pick-ngo-meiji-mura",
+      "title": "Meiji Mura",
+      "nameLocal": "博物館明治村",
+      "category": "museum",
+      "summary": "Open-air museum of over 60 Meiji-era buildings, including the lobby of Frank Lloyd Wright's Imperial Hotel.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Meiji Mura, Nagoya",
+      "lat": 35.342,
+      "lon": 136.986,
+      "dayTrip": true,
+      "verified": null
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-ngo-osu",
+      "name": "Osu",
+      "vibes": [
+        "budget",
+        "food"
+      ],
+      "lat": 35.159,
+      "lon": 136.902
+    },
+    {
+      "id": "area-ngo-kanayama",
+      "name": "Kanayama",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 35.143,
+      "lon": 136.901
+    }
+  ]
+}

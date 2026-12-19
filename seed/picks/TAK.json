@@ -1,0 +1,464 @@
+{
+  "city": "TAK",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-tak-ritsurin-garden",
+      "title": "Ritsurin Garden",
+      "nameLocal": "栗林公園",
+      "category": "park_garden",
+      "summary": "Large daimyo strolling garden against Mount Shiun, with six ponds, sculpted pines and a teahouse for matcha.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Ritsurin Garden, Takamatsu",
+      "lat": 34.32938,
+      "lon": 134.04355,
+      "verified": {
+        "source": "overture",
+        "id": "a92868f6-401e-48d0-95da-dd60b38c9774",
+        "name": "栗林公園",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.329,
+        "authorLon": 134.044
+      }
+    },
+    {
+      "id": "pick-tak-tamamo-park",
+      "title": "Tamamo Park",
+      "nameLocal": "玉藻公園",
+      "category": "castle_palace",
+      "summary": "Ruins of Takamatsu Castle, one of Japan's few sea castles, where sea bream swim in the seawater moat.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Tamamo Park, Takamatsu",
+      "lat": 34.35,
+      "lon": 134.051,
+      "verified": null
+    },
+    {
+      "id": "pick-tak-chichu-art-museum",
+      "title": "Chichu Art Museum",
+      "nameLocal": "地中美術館",
+      "category": "gallery",
+      "summary": "Tadao Ando's underground museum on Naoshima housing Monet's water lilies and works by Turrell and De Maria; book ahead.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Chichu Art Museum, Takamatsu",
+      "lat": 34.44993,
+      "lon": 133.9859,
+      "verified": {
+        "source": "overture",
+        "id": "ab051bab-e2e3-42a8-8067-2dea3410c6ea",
+        "name": "地中美術館",
+        "distanceM": 659,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.449,
+        "authorLon": 133.993
+      }
+    },
+    {
+      "id": "pick-tak-benesse-house",
+      "title": "Benesse House Museum",
+      "nameLocal": "ベネッセハウス ミュージアム",
+      "category": "gallery",
+      "summary": "Museum-hotel on Naoshima with contemporary art indoors and outdoors, near the yellow pumpkin on the pier.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Benesse House Museum, Takamatsu",
+      "lat": 34.44847,
+      "lon": 133.99396,
+      "verified": {
+        "source": "overture",
+        "id": "754a76ab-c3cf-4675-b25c-066d28e02e80",
+        "name": "Benesse House Park",
+        "distanceM": 769,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.442,
+        "authorLon": 133.991
+      }
+    },
+    {
+      "id": "pick-tak-teshima-art-museum",
+      "title": "Teshima Art Museum",
+      "nameLocal": "豊島美術館",
+      "category": "gallery",
+      "summary": "A single concrete shell open to the sky on Teshima, where droplets of water slowly gather and roll across the floor.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Teshima Art Museum, Takamatsu",
+      "lat": 34.493,
+      "lon": 134.06,
+      "verified": null
+    },
+    {
+      "id": "pick-tak-megijima",
+      "title": "Megijima",
+      "nameLocal": "女木島",
+      "category": "nature_spot",
+      "summary": "Ogre Island, 20 minutes by ferry, with legendary hilltop caves, a small beach and outdoor artworks.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Megijima, Takamatsu",
+      "lat": 34.38934,
+      "lon": 134.05211,
+      "verified": {
+        "source": "overture",
+        "id": "1d75dc06-ec3e-4fea-9d4e-8872b92aba71",
+        "name": "女木島",
+        "distanceM": 443,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.393,
+        "authorLon": 134.054
+      }
+    },
+    {
+      "id": "pick-tak-yashima",
+      "title": "Yashima",
+      "nameLocal": "屋島",
+      "category": "viewpoint",
+      "summary": "Flat-topped mesa east of the city with Yashima-ji temple, the Yashimaru viewpoint and wide Inland Sea views.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Yashima, Takamatsu",
+      "lat": 34.35809,
+      "lon": 134.09863,
+      "verified": {
+        "source": "overture",
+        "id": "58f26346-2dab-42d9-b2f6-a3798215a792",
+        "name": "屋島",
+        "distanceM": 218,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.358,
+        "authorLon": 134.101
+      }
+    },
+    {
+      "id": "pick-tak-shikoku-mura",
+      "title": "Shikoku Mura",
+      "nameLocal": "四国村",
+      "category": "museum",
+      "summary": "Open-air museum of traditional houses from across Shikoku at the foot of Yashima, with a Tadao Ando gallery.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Shikoku Mura, Takamatsu",
+      "lat": 34.34405,
+      "lon": 134.10803,
+      "verified": {
+        "source": "overture",
+        "id": "6db26c72-6143-4e28-b7a6-758dd45f1c2a",
+        "name": "Shikoku Mura",
+        "distanceM": 1151,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.352,
+        "authorLon": 134.1
+      }
+    },
+    {
+      "id": "pick-tak-udon-bakaichidai",
+      "title": "Udon Bakaichidai",
+      "nameLocal": "うどんバカ一代",
+      "category": "restaurant",
+      "summary": "Self-service Sanuki udon shop known for its kama-butter udon, hot noodles with butter, raw egg and black pepper.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Udon Bakaichidai, Takamatsu",
+      "lat": 34.336,
+      "lon": 134.059,
+      "verified": null
+    },
+    {
+      "id": "pick-tak-marugamemachi",
+      "title": "Marugamemachi Shopping Street",
+      "nameLocal": "丸亀町商店街",
+      "category": "shopping",
+      "summary": "Part of Japan's longest covered arcade network, centred on a glass-domed plaza, with Kataharamachi bars nearby.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Marugamemachi Shopping Street, Takamatsu",
+      "lat": 34.34586,
+      "lon": 134.05057,
+      "verified": {
+        "source": "overture",
+        "id": "0f257685-25a6-4165-b122-74b41eea1417",
+        "name": "丸亀町商店街",
+        "distanceM": 653,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.34,
+        "authorLon": 134.05
+      }
+    },
+    {
+      "id": "pick-tak-kitahama-alley",
+      "title": "Kitahama Alley",
+      "nameLocal": "北浜alley",
+      "category": "cafe",
+      "summary": "Old harbour warehouses turned into cafés, shops and galleries facing the sea, good for sunset.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Kitahama Alley, Takamatsu",
+      "lat": 34.35115,
+      "lon": 134.05646,
+      "verified": {
+        "source": "overture",
+        "id": "84b26b24-c792-4090-8825-0c90bd768605",
+        "name": "北浜alley",
+        "distanceM": 514,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.347,
+        "authorLon": 134.054
+      }
+    },
+    {
+      "id": "pick-tak-symbol-tower",
+      "title": "Takamatsu Symbol Tower",
+      "nameLocal": "高松シンボルタワー",
+      "category": "viewpoint",
+      "summary": "The tallest building on Shikoku, with a free observation lounge looking over the port and islands.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Takamatsu Symbol Tower, Takamatsu",
+      "lat": 34.35249,
+      "lon": 134.04692,
+      "verified": {
+        "source": "overture",
+        "id": "09190674-aa37-4ee9-8e4c-d4a1b6412f31",
+        "name": "Takamatsu Symbol Tower",
+        "distanceM": 186,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.351,
+        "authorLon": 134.046
+      }
+    },
+    {
+      "id": "pick-tak-noguchi-garden-museum",
+      "title": "Isamu Noguchi Garden Museum",
+      "nameLocal": "イサム・ノグチ庭園美術館",
+      "category": "gallery",
+      "summary": "The sculptor's studio and stone garden in Mure, kept as he left it; visits are by advance reservation only.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Isamu Noguchi Garden Museum, Takamatsu",
+      "lat": 34.355,
+      "lon": 134.137,
+      "verified": null
+    },
+    {
+      "id": "pick-tak-art-museum",
+      "title": "Takamatsu City Museum of Art",
+      "nameLocal": "高松市美術館",
+      "category": "museum",
+      "summary": "City-centre museum of contemporary art and Kagawa crafts such as lacquerware, near Marugamemachi.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Takamatsu City Museum of Art, Takamatsu",
+      "lat": 34.35,
+      "lon": 134.04999,
+      "verified": {
+        "source": "overture",
+        "id": "1fd317b9-5bb8-4763-b9e7-5f3e5bf2b58f",
+        "name": "高松市美術館",
+        "distanceM": 778,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.343,
+        "authorLon": 134.05
+      }
+    },
+    {
+      "id": "pick-tak-angel-road",
+      "title": "Angel Road",
+      "nameLocal": "エンジェルロード",
+      "category": "nature_spot",
+      "summary": "Sandbar on Shodoshima that appears at low tide to connect small islets; check the tide table before going.",
+      "durationMin": 420,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Angel Road, Takamatsu",
+      "lat": 34.47789,
+      "lon": 134.18872,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "fdba8e5a-3c0b-43f4-9e59-1d89355563a3",
+        "name": "Angel Road",
+        "distanceM": 574,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.48,
+        "authorLon": 134.183
+      }
+    },
+    {
+      "id": "pick-tak-kotohira-gu",
+      "title": "Kotohira-gu",
+      "nameLocal": "金刀比羅宮",
+      "category": "temple_shrine",
+      "summary": "Shrine to seafarers at the top of 785 stone steps up Mount Zozu, with more steps beyond to the inner shrine.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kotohira-gu, Takamatsu",
+      "lat": 34.18397,
+      "lon": 133.8094,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "39785eb4-f284-4822-9409-1dee02cbfd06",
+        "name": "金刀比羅宮",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.184,
+        "authorLon": 133.809
+      }
+    },
+    {
+      "id": "pick-tak-marugame-castle",
+      "title": "Marugame Castle",
+      "nameLocal": "丸亀城",
+      "category": "castle_palace",
+      "summary": "Small original wooden keep on Japan's tallest stone walls, overlooking the Inland Sea and the Seto Ohashi bridge.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Marugame Castle, Takamatsu",
+      "lat": 34.28624,
+      "lon": 133.80013,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "095ba24a-fab9-4835-b8fc-c7ccb75d149f",
+        "name": "丸亀城",
+        "distanceM": 29,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.286,
+        "authorLon": 133.8
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-tak-kawaramachi",
+      "name": "Kawaramachi and Kataharamachi",
+      "vibes": [
+        "central",
+        "food",
+        "nightlife"
+      ],
+      "lat": 34.338,
+      "lon": 134.051
+    },
+    {
+      "id": "area-tak-sunport",
+      "name": "Takamatsu Port and Sunport",
+      "vibes": [
+        "transit"
+      ],
+      "lat": 34.35,
+      "lon": 134.047
+    },
+    {
+      "id": "area-tak-ritsurin",
+      "name": "Ritsurin",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 34.33,
+      "lon": 134.045
+    }
+  ]
+}

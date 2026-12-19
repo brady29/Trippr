@@ -33,7 +33,9 @@
     "eval:inbox": "tsx --env-file-if-exists=.env scripts/eval-inbox.ts",
     "vapid-keys": "tsx scripts/vapid-keys.ts",
     "eval:agent": "tsx --env-file-if-exists=.env scripts/eval-agent.ts",
-    "eval:camera": "tsx --env-file-if-exists=.env scripts/eval-camera.ts"
+    "eval:camera": "tsx --env-file-if-exists=.env scripts/eval-camera.ts",
+    "picks:merge-areas": "node scripts/picks-merge-areas.mjs",
+    "picks:verify": "cd pipelines && uv run python -m gadaboo_data picks-verify"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",

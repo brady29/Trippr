@@ -1,0 +1,437 @@
+{
+  "city": "KMQ",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-kmq-kenroku-en",
+      "title": "Kenroku-en",
+      "nameLocal": "兼六園",
+      "category": "park_garden",
+      "summary": "One of Japan's three great gardens, with stone lanterns, ponds and pines held up by rope supports against winter snow.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Kenroku-en, Kanazawa",
+      "lat": 36.56215,
+      "lon": 136.66264,
+      "verified": {
+        "source": "overture",
+        "id": "b3d3108d-ec90-4793-b038-942d4132c65e",
+        "name": "Kenroku-en",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.562,
+        "authorLon": 136.662
+      }
+    },
+    {
+      "id": "pick-kmq-kanazawa-castle-park",
+      "title": "Kanazawa Castle Park",
+      "nameLocal": "金沢城公園",
+      "category": "castle_palace",
+      "summary": "Reconstructed white gates, turrets and the Gyokuseninmaru garden of the Maeda lords, across a bridge from Kenroku-en.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Kanazawa Castle Park, Kanazawa",
+      "lat": 36.5659,
+      "lon": 136.659,
+      "verified": {
+        "source": "overture",
+        "id": "d3a48fa1-9c5c-4e6c-ab94-774af3df9f37",
+        "name": "Kanazawa Castle Park",
+        "distanceM": 100,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.565,
+        "authorLon": 136.659
+      }
+    },
+    {
+      "id": "pick-kmq-21st-century-museum",
+      "title": "21st Century Museum of Contemporary Art",
+      "nameLocal": "金沢21世紀美術館",
+      "category": "gallery",
+      "summary": "Round glass museum of contemporary art, known for Leandro Erlich's swimming pool you can stand beneath.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "21st Century Museum of Contemporary Art, Kanazawa",
+      "lat": 36.56086,
+      "lon": 136.65843,
+      "verified": {
+        "source": "overture",
+        "id": "20c4d6b2-fec8-486a-8f18-8a2817ea8734",
+        "name": "金沢21世紀美術館",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.561,
+        "authorLon": 136.658
+      }
+    },
+    {
+      "id": "pick-kmq-omicho-market",
+      "title": "Omicho Market",
+      "nameLocal": "近江町市場",
+      "category": "market",
+      "summary": "Kanazawa's covered fish market since the 1700s, where counters serve kaisen-don piled with snow crab and sweet shrimp.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Omicho Market, Kanazawa",
+      "lat": 36.57117,
+      "lon": 136.65662,
+      "verified": {
+        "source": "overture",
+        "id": "8c06a0b0-be70-431b-9b5e-f20ecfa6598f",
+        "name": "omicho market",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.571,
+        "authorLon": 136.656
+      }
+    },
+    {
+      "id": "pick-kmq-higashi-chaya",
+      "title": "Higashi Chaya District",
+      "nameLocal": "ひがし茶屋街",
+      "category": "historic_site",
+      "summary": "Lanes of latticed 19th-century geisha teahouses, some open as cafés and gold-leaf shops; early morning is calmest.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Higashi Chaya District, Kanazawa",
+      "lat": 36.57253,
+      "lon": 136.66661,
+      "verified": {
+        "source": "overture",
+        "id": "e252fb73-e80b-442f-bef9-a76a07aed162",
+        "name": "Higashi Chaya District",
+        "distanceM": 63,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.573,
+        "authorLon": 136.667
+      }
+    },
+    {
+      "id": "pick-kmq-nagamachi",
+      "title": "Nagamachi Samurai District",
+      "nameLocal": "長町武家屋敷跡",
+      "category": "historic_site",
+      "summary": "Earthen-walled lanes and canals of former samurai homes, with straw mats protecting the walls in winter.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Nagamachi Samurai District, Kanazawa",
+      "lat": 36.56374,
+      "lon": 136.651,
+      "verified": {
+        "source": "overture",
+        "id": "3ab3d149-c434-40a0-ad5c-5cda1e9f56ad",
+        "name": "Nagamachi Samurai House District",
+        "distanceM": 82,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.563,
+        "authorLon": 136.651
+      }
+    },
+    {
+      "id": "pick-kmq-nomura-house",
+      "title": "Nomura Samurai House",
+      "nameLocal": "武家屋敷跡 野村家",
+      "category": "museum",
+      "summary": "Restored samurai residence in Nagamachi with painted sliding doors and a small, much-praised garden with a koi pond.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Nomura Samurai House, Kanazawa",
+      "lat": 36.563,
+      "lon": 136.65,
+      "verified": null
+    },
+    {
+      "id": "pick-kmq-myoryu-ji",
+      "title": "Myoryu-ji",
+      "nameLocal": "妙立寺",
+      "category": "temple_shrine",
+      "summary": "The 'ninja temple', full of trapdoors, hidden staircases and escape routes, seen only on a guided tour booked ahead.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Myoryu-ji, Kanazawa",
+      "lat": 36.555,
+      "lon": 136.651,
+      "verified": null
+    },
+    {
+      "id": "pick-kmq-nishi-chaya",
+      "title": "Nishi Chaya District",
+      "nameLocal": "にし茶屋街",
+      "category": "historic_site",
+      "summary": "A short, quieter teahouse street south of the Sai River, with a small museum in a former geisha house.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Nishi Chaya District, Kanazawa",
+      "lat": 36.5569,
+      "lon": 136.64743,
+      "verified": {
+        "source": "overture",
+        "id": "5f1be96f-93e8-4fd5-a629-09fb6a19ef5c",
+        "name": "にし茶屋街",
+        "distanceM": 540,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.555,
+        "authorLon": 136.653
+      }
+    },
+    {
+      "id": "pick-kmq-dt-suzuki-museum",
+      "title": "D.T. Suzuki Museum",
+      "nameLocal": "鈴木大拙館",
+      "category": "museum",
+      "summary": "Minimalist museum by Yoshio Taniguchi honouring the Zen writer, centred on a contemplation space over a still water mirror.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 3,
+      "mapsQuery": "D.T. Suzuki Museum, Kanazawa",
+      "lat": 36.5577,
+      "lon": 136.66093,
+      "verified": {
+        "source": "overture",
+        "id": "b27a4b6f-8de2-42e2-8663-ee79c96ae773",
+        "name": "D.T. Suzuki Museum",
+        "distanceM": 200,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.557,
+        "authorLon": 136.663
+      }
+    },
+    {
+      "id": "pick-kmq-kazuemachi",
+      "title": "Kazuemachi",
+      "nameLocal": "主計町茶屋街",
+      "category": "historic_site",
+      "summary": "Small teahouse district along the Asano River, beautiful at dusk when the lanterns are lit.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Kazuemachi, Kanazawa",
+      "lat": 36.57228,
+      "lon": 136.66348,
+      "verified": {
+        "source": "overture",
+        "id": "bc6e6488-01de-496d-9834-22955c5a2f6b",
+        "name": "主計町茶屋街",
+        "distanceM": 257,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.57,
+        "authorLon": 136.664
+      }
+    },
+    {
+      "id": "pick-kmq-oyama-shrine",
+      "title": "Oyama Shrine",
+      "nameLocal": "尾山神社",
+      "category": "temple_shrine",
+      "summary": "Shrine to the first Maeda lord whose gate mixes Japanese, Chinese and Western styles, with a stained-glass window on top.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Oyama Shrine, Kanazawa",
+      "lat": 36.56608,
+      "lon": 136.65538,
+      "verified": {
+        "source": "overture",
+        "id": "a2406bc0-49da-46df-8fdc-6a33ab9bf132",
+        "name": "Oyama Shrine",
+        "distanceM": 172,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.565,
+        "authorLon": 136.654
+      }
+    },
+    {
+      "id": "pick-kmq-katamachi",
+      "title": "Katamachi",
+      "nameLocal": "片町",
+      "category": "nightlife",
+      "summary": "Kanazawa's main nightlife area of izakaya and bars, with Kigura-machi's alleys for local sake and oden.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Katamachi, Kanazawa",
+      "lat": 36.56042,
+      "lon": 136.65285,
+      "verified": {
+        "source": "overture",
+        "id": "89aa26f7-ae08-4a10-b3b1-ebf837caabfa",
+        "name": "片町",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.56,
+        "authorLon": 136.653
+      }
+    },
+    {
+      "id": "pick-kmq-hakuza",
+      "title": "Hakuza Hikarigura",
+      "nameLocal": "箔座ひかり藏",
+      "category": "shopping",
+      "summary": "Gold-leaf shop in Higashi Chaya with a small storehouse covered entirely in gold; Kanazawa makes nearly all of Japan's gold leaf.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Hakuza Hikarigura, Kanazawa",
+      "lat": 36.572,
+      "lon": 136.667,
+      "verified": null
+    },
+    {
+      "id": "pick-kmq-tsuzumi-gate",
+      "title": "Tsuzumi Gate",
+      "nameLocal": "鼓門",
+      "category": "landmark",
+      "summary": "Giant wooden gate shaped like a pair of hand drums under a glass dome at Kanazawa Station's east exit.",
+      "durationMin": 15,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tsuzumi Gate, Kanazawa",
+      "lat": 36.57779,
+      "lon": 136.64911,
+      "verified": {
+        "source": "overture",
+        "id": "1117fd07-e638-4e6f-aa4e-b8a10a8636f5",
+        "name": "鼓門",
+        "distanceM": 102,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.578,
+        "authorLon": 136.648
+      }
+    },
+    {
+      "id": "pick-kmq-shirakawa-go",
+      "title": "Shirakawa-go",
+      "nameLocal": "白川郷",
+      "category": "historic_site",
+      "summary": "Mountain village of steep thatched gassho-zukuri farmhouses about 75 minutes away by bus; snow-covered scenes draw winter crowds.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Shirakawa-go, Kanazawa",
+      "lat": 36.2565,
+      "lon": 136.90271,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "aefa42ac-53b7-41cc-a435-038da44ddecd",
+        "name": "白川郷",
+        "distanceM": 339,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.258,
+        "authorLon": 136.906
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-kmq-korinbo",
+      "name": "Korinbo and Katamachi",
+      "vibes": [
+        "central",
+        "nightlife",
+        "food"
+      ],
+      "lat": 36.561,
+      "lon": 136.655
+    },
+    {
+      "id": "area-kmq-nagamachi",
+      "name": "Nagamachi",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 36.563,
+      "lon": 136.651
+    }
+  ]
+}

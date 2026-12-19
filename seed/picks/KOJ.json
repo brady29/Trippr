@@ -1,0 +1,430 @@
+{
+  "city": "KOJ",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-koj-sakurajima-ferry",
+      "title": "Sakurajima Ferry",
+      "nameLocal": "桜島フェリー",
+      "category": "tour",
+      "summary": "The 15-minute, round-the-clock ferry across the bay to the volcano; try the udon from the stand on board.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Sakurajima Ferry, Kagoshima",
+      "lat": 31.58916,
+      "lon": 130.55832,
+      "verified": {
+        "source": "overture",
+        "id": "994c0cfe-e18b-4cef-99d5-83d7ac035c80",
+        "name": "桜島",
+        "distanceM": 786,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 31.595,
+        "authorLon": 130.563
+      }
+    },
+    {
+      "id": "pick-koj-sakurajima-visitor-centre",
+      "title": "Sakurajima Visitor Center",
+      "nameLocal": "桜島ビジターセンター",
+      "category": "tour",
+      "summary": "Starting point for exploring the active volcano, near a lava-field trail and a long free foot bath by the sea.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sakurajima Visitor Center, Kagoshima",
+      "lat": 31.59081,
+      "lon": 130.59415,
+      "verified": {
+        "source": "overture",
+        "id": "5adf6e22-af5a-413a-9655-38930a71d7d3",
+        "name": "桜島ビジターセンター",
+        "distanceM": 570,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.592,
+        "authorLon": 130.6
+      }
+    },
+    {
+      "id": "pick-koj-yunohira",
+      "title": "Yunohira Observatory",
+      "nameLocal": "湯之平展望所",
+      "category": "viewpoint",
+      "summary": "The highest point visitors can reach on Sakurajima, 373 metres up, looking at the smoking crater and back to the city.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Yunohira Observatory, Kagoshima",
+      "lat": 31.59154,
+      "lon": 130.62994,
+      "verified": {
+        "source": "overture",
+        "id": "d367cbea-84e1-4154-80d1-a8676d2ad678",
+        "name": "湯之平展望所",
+        "distanceM": 688,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.593,
+        "authorLon": 130.637
+      }
+    },
+    {
+      "id": "pick-koj-sengan-en",
+      "title": "Sengan-en",
+      "nameLocal": "仙巌園",
+      "category": "park_garden",
+      "summary": "Shimadzu clan garden villa with Sakurajima as its borrowed backdrop, plus a museum on Japan's early industrialisation.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Sengan-en, Kagoshima",
+      "lat": 31.61745,
+      "lon": 130.57716,
+      "verified": {
+        "source": "overture",
+        "id": "6cf57c03-257b-4df3-aa98-6be5daa4a9e6",
+        "name": "Sengan-en",
+        "distanceM": 121,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.617,
+        "authorLon": 130.576
+      }
+    },
+    {
+      "id": "pick-koj-shiroyama",
+      "title": "Shiroyama Observatory",
+      "nameLocal": "城山展望台",
+      "category": "viewpoint",
+      "summary": "Wooded hilltop lookout over the city and bay to Sakurajima, at the end of a short forest walk from the centre.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Shiroyama Observatory, Kagoshima",
+      "lat": 31.59659,
+      "lon": 130.55037,
+      "verified": {
+        "source": "overture",
+        "id": "e13a2951-812f-4b11-8377-35d0787ee6ea",
+        "name": "城山展望台",
+        "distanceM": 161,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.597,
+        "authorLon": 130.552
+      }
+    },
+    {
+      "id": "pick-koj-tenmonkan",
+      "title": "Tenmonkan",
+      "nameLocal": "天文館",
+      "category": "shopping",
+      "summary": "Kagoshima's covered arcade district of shops, shochu bars and black-pork restaurants, busy into the night.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "nightlife"
+      ],
+      "mapsQuery": "Tenmonkan, Kagoshima",
+      "lat": 31.59081,
+      "lon": 130.55502,
+      "verified": {
+        "source": "overture",
+        "id": "53513059-c40c-48ba-b0cf-346e665ab983",
+        "name": "天文館",
+        "distanceM": 129,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.59,
+        "authorLon": 130.556
+      }
+    },
+    {
+      "id": "pick-koj-mujyaki",
+      "title": "Tenmonkan Mujyaki",
+      "nameLocal": "天文館むじゃき",
+      "category": "dessert_bakery",
+      "summary": "Birthplace of shirokuma, shaved ice with condensed milk and fruit arranged into a polar bear's face.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Tenmonkan Mujyaki, Kagoshima",
+      "lat": 31.58924,
+      "lon": 130.55591,
+      "verified": {
+        "source": "overture",
+        "id": "96ab07f9-dac2-4391-a56c-9d752bed68e4",
+        "name": "天文館むじゃき",
+        "distanceM": 28,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.589,
+        "authorLon": 130.556
+      }
+    },
+    {
+      "id": "pick-koj-aquarium",
+      "title": "Io World Kagoshima City Aquarium",
+      "nameLocal": "いおワールドかごしま水族館",
+      "category": "aquarium_zoo",
+      "summary": "Bayside aquarium featuring a whale shark and the fish of Kagoshima's southern islands, next to the Sakurajima ferry.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "mapsQuery": "Io World Kagoshima City Aquarium, Kagoshima",
+      "lat": 31.59602,
+      "lon": 130.56454,
+      "verified": {
+        "source": "overture",
+        "id": "8aa2fc86-b1c8-4035-a22d-ae788d405e31",
+        "name": "いおワールドかごしま水族館",
+        "distanceM": 138,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.596,
+        "authorLon": 130.566
+      }
+    },
+    {
+      "id": "pick-koj-reimeikan",
+      "title": "Reimeikan",
+      "nameLocal": "鹿児島県歴史・美術センター黎明館",
+      "category": "museum",
+      "summary": "Prefectural history museum on the site of Kagoshima castle, whose stone walls still bear bullet marks from 1877.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Reimeikan, Kagoshima",
+      "lat": 31.598,
+      "lon": 130.556,
+      "verified": null
+    },
+    {
+      "id": "pick-koj-meiji-restoration-museum",
+      "title": "Museum of the Meiji Restoration",
+      "nameLocal": "維新ふるさと館",
+      "category": "museum",
+      "summary": "Robot dramas and displays on Saigo Takamori and the Satsuma samurai who helped overthrow the shogunate.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Museum of the Meiji Restoration, Kagoshima",
+      "lat": 31.58438,
+      "lon": 130.54787,
+      "verified": {
+        "source": "overture",
+        "id": "5fe9abba-9027-4372-a7d0-55c89996c24e",
+        "name": "維新ふるさと館",
+        "distanceM": 277,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.582,
+        "authorLon": 130.547
+      }
+    },
+    {
+      "id": "pick-koj-ishibashi-park",
+      "title": "Ishibashi Memorial Park",
+      "nameLocal": "石橋記念公園",
+      "category": "park_garden",
+      "summary": "Riverside park displaying three Edo-era stone arch bridges rescued after a 1993 flood.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Ishibashi Memorial Park, Kagoshima",
+      "lat": 31.60402,
+      "lon": 130.56808,
+      "verified": {
+        "source": "overture",
+        "id": "d0bc7586-4178-4390-bd54-71dd74901712",
+        "name": "石橋記念公園",
+        "distanceM": 312,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.605,
+        "authorLon": 130.565
+      }
+    },
+    {
+      "id": "pick-koj-terukuni-shrine",
+      "title": "Terukuni Shrine",
+      "nameLocal": "照国神社",
+      "category": "temple_shrine",
+      "summary": "Large shrine at the foot of Shiroyama dedicated to the progressive feudal lord Shimadzu Nariakira.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Terukuni Shrine, Kagoshima",
+      "lat": 31.594,
+      "lon": 130.553,
+      "verified": null
+    },
+    {
+      "id": "pick-koj-amuran",
+      "title": "Amuran Ferris Wheel",
+      "nameLocal": "アミュラン",
+      "category": "viewpoint",
+      "summary": "Ferris wheel on the roof of Amu Plaza at Kagoshima-Chuo Station with views to Sakurajima, especially at dusk.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Amuran Ferris Wheel, Kagoshima",
+      "lat": 31.58432,
+      "lon": 130.54279,
+      "verified": {
+        "source": "overture",
+        "id": "417c4a3f-f27e-400a-a265-e71cfbe3403d",
+        "name": "アミュラン",
+        "distanceM": 83,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.584,
+        "authorLon": 130.542
+      }
+    },
+    {
+      "id": "pick-koj-chiran",
+      "title": "Chiran Samurai Residences",
+      "nameLocal": "知覧武家屋敷庭園",
+      "category": "historic_site",
+      "summary": "A preserved samurai street with seven small gardens open to visitors, near the moving Chiran Peace Museum for kamikaze pilots.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Chiran Samurai Residences, Kagoshima",
+      "lat": 31.37783,
+      "lon": 130.44249,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "b5c4b32e-6974-4b66-8aa7-d33140857a01",
+        "name": "知覧武家屋敷庭",
+        "distanceM": 539,
+        "score": 0.923,
+        "release": "2026-12-16.0",
+        "authorLat": 31.373,
+        "authorLon": 130.442
+      }
+    },
+    {
+      "id": "pick-koj-ibusuki-sand-bath",
+      "title": "Ibusuki Sand Bath",
+      "nameLocal": "砂むし会館 砂楽",
+      "category": "onsen_spa",
+      "summary": "Lie on the beach and be buried in naturally steam-heated volcanic sand, then soak in the hot spring indoors.",
+      "durationMin": 360,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Ibusuki Sand Bath, Kagoshima",
+      "lat": 31.22972,
+      "lon": 130.65193,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "28089e8e-9e8c-4b91-9fae-b90fc8ac83db",
+        "name": "砂むし会館砂楽",
+        "distanceM": 798,
+        "score": 0.917,
+        "release": "2026-12-16.0",
+        "authorLat": 31.223,
+        "authorLon": 130.649
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-koj-tenmonkan",
+      "name": "Tenmonkan",
+      "vibes": [
+        "central",
+        "nightlife",
+        "food"
+      ],
+      "lat": 31.59,
+      "lon": 130.555
+    },
+    {
+      "id": "area-koj-kagoshima-chuo",
+      "name": "Around Kagoshima-Chuo Station",
+      "vibes": [
+        "transit"
+      ],
+      "lat": 31.584,
+      "lon": 130.542
+    },
+    {
+      "id": "area-koj-shiroyama",
+      "name": "Shiroyama",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 31.597,
+      "lon": 130.552
+    }
+  ]
+}

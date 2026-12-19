@@ -1,0 +1,521 @@
+{
+  "city": "OKA",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-oka-shuri-castle",
+      "title": "Shurijo Castle",
+      "nameLocal": "首里城",
+      "category": "castle_palace",
+      "summary": "Hilltop seat of the Ryukyu kings; the main hall is being rebuilt after the 2019 fire, and the work itself can be watched.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Shurijo Castle, Naha",
+      "lat": 26.21657,
+      "lon": 127.71928,
+      "verified": {
+        "source": "overture",
+        "id": "98b4e95f-e7c7-4448-b261-6fd4becfcc76",
+        "name": "首里城 書院",
+        "distanceM": 56,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 26.217,
+        "authorLon": 127.719
+      }
+    },
+    {
+      "id": "pick-oka-shuri-kinjo-stone-path",
+      "title": "Shuri Kinjo-cho Stone Path",
+      "nameLocal": "首里金城町石畳道",
+      "category": "hike",
+      "summary": "A 16th-century stone-paved lane winding downhill from Shuri Castle past old walls and a giant akagi tree.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Shuri Kinjo-cho Stone Path, Naha",
+      "lat": 26.216,
+      "lon": 127.71535,
+      "verified": {
+        "source": "overture",
+        "id": "589bc97a-d8db-4c35-9bc0-b194731aac90",
+        "name": "首里金城町石畳道",
+        "distanceM": 128,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.215,
+        "authorLon": 127.716
+      }
+    },
+    {
+      "id": "pick-oka-tamaudun",
+      "title": "Tamaudun",
+      "nameLocal": "玉陵",
+      "category": "historic_site",
+      "summary": "Royal mausoleum of the Ryukyu kings carved from stone in 1501, a short walk from Shuri Castle.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 3,
+      "mapsQuery": "Tamaudun, Naha",
+      "lat": 26.21831,
+      "lon": 127.71474,
+      "verified": {
+        "source": "overture",
+        "id": "c0bc1bc7-ef39-465b-8b68-05734d18f3a5",
+        "name": "Tamaudun",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.218,
+        "authorLon": 127.715
+      }
+    },
+    {
+      "id": "pick-oka-kokusai-street",
+      "title": "Kokusai Street",
+      "nameLocal": "国際通り",
+      "category": "shopping",
+      "summary": "Naha's 1.6 km main street of souvenir shops, Okinawan food and bars, closed to cars on Sunday afternoons.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Kokusai Street, Naha",
+      "lat": 26.21425,
+      "lon": 127.68262,
+      "verified": {
+        "source": "overture",
+        "id": "62e76924-fd10-43ba-be91-1ce477e49179",
+        "name": "国際通り",
+        "distanceM": 348,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.215,
+        "authorLon": 127.686
+      }
+    },
+    {
+      "id": "pick-oka-makishi-market",
+      "title": "Makishi Public Market",
+      "nameLocal": "第一牧志公設市場",
+      "category": "market",
+      "summary": "Covered market where you choose fish or Agu pork on the ground floor and have it cooked upstairs.",
+      "durationMin": 75,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Makishi Public Market, Naha",
+      "lat": 26.21473,
+      "lon": 127.68814,
+      "verified": {
+        "source": "overture",
+        "id": "1157d3df-e259-4051-ac4c-885982c68068",
+        "name": "第一牧志公設市場",
+        "distanceM": 118,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.214,
+        "authorLon": 127.689
+      }
+    },
+    {
+      "id": "pick-oka-tsuboya-pottery-street",
+      "title": "Tsuboya Yachimun Street",
+      "nameLocal": "壺屋やちむん通り",
+      "category": "shopping",
+      "summary": "Stone-paved street of Okinawan pottery workshops and shops, with a small museum on local ceramics.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Tsuboya Yachimun Street, Naha",
+      "lat": 26.21309,
+      "lon": 127.69126,
+      "verified": {
+        "source": "overture",
+        "id": "99e89690-8037-4943-b294-e3a1adc2a32f",
+        "name": "Tsuboya Yachimun Street",
+        "distanceM": 124,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.212,
+        "authorLon": 127.691
+      }
+    },
+    {
+      "id": "pick-oka-naminoue-beach",
+      "title": "Naminoue Beach",
+      "nameLocal": "波の上ビーチ",
+      "category": "beach",
+      "summary": "Naha's only city beach, a small sheltered swimming cove below the cliffs of Naminoue Shrine.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Naminoue Beach, Naha",
+      "lat": 26.22121,
+      "lon": 127.67205,
+      "verified": {
+        "source": "overture",
+        "id": "5445db10-86ac-41e0-91aa-abd919160769",
+        "name": "Naminoue Beach",
+        "distanceM": 107,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.221,
+        "authorLon": 127.671
+      }
+    },
+    {
+      "id": "pick-oka-naminoue-shrine",
+      "title": "Naminoue Shrine",
+      "nameLocal": "波上宮",
+      "category": "temple_shrine",
+      "summary": "Okinawa's main shrine perched on a cliff over the sea, a sacred site since long before the Ryukyu kingdom.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Naminoue Shrine, Naha",
+      "lat": 26.22064,
+      "lon": 127.67114,
+      "verified": {
+        "source": "overture",
+        "id": "5b0a4d01-2f2f-48fe-80d4-d38937bdcc23",
+        "name": "Naminoue Shrine",
+        "distanceM": 215,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.219,
+        "authorLon": 127.67
+      }
+    },
+    {
+      "id": "pick-oka-fukushuen",
+      "title": "Fukushuen",
+      "nameLocal": "福州園",
+      "category": "park_garden",
+      "summary": "Chinese-style walled garden built with materials from Naha's sister city Fuzhou, with pagodas and a waterfall.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Fukushuen, Naha",
+      "lat": 26.21801,
+      "lon": 127.6757,
+      "verified": {
+        "source": "overture",
+        "id": "b9e50ced-4708-4cbf-a510-917d24f99436",
+        "name": "Fukushuen Garden",
+        "distanceM": 70,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.218,
+        "authorLon": 127.675
+      }
+    },
+    {
+      "id": "pick-oka-shikinaen",
+      "title": "Shikinaen",
+      "nameLocal": "識名園",
+      "category": "park_garden",
+      "summary": "Royal Ryukyu villa garden with a red-tiled residence, stone bridges and a pond blending Chinese and Japanese styles.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 4,
+      "mapsQuery": "Shikinaen, Naha",
+      "lat": 26.205,
+      "lon": 127.71476,
+      "verified": {
+        "source": "overture",
+        "id": "ea2c19ee-f222-470e-890a-7367b0ba1bd8",
+        "name": "識名園",
+        "distanceM": 283,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.203,
+        "authorLon": 127.713
+      }
+    },
+    {
+      "id": "pick-oka-prefectural-museum",
+      "title": "Okinawa Prefectural Museum and Art Museum",
+      "nameLocal": "沖縄県立博物館・美術館",
+      "category": "museum",
+      "summary": "Fortress-like museum in Shintoshin covering Ryukyu history, nature and crafts, with a modern art wing alongside.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Okinawa Prefectural Museum and Art Museum, Naha",
+      "lat": 26.22717,
+      "lon": 127.69376,
+      "verified": {
+        "source": "overture",
+        "id": "9b536e71-8434-469b-a0b6-3771425b3de8",
+        "name": "Okinawa Prefectural Museum and Art Museum",
+        "distanceM": 125,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.227,
+        "authorLon": 127.695
+      }
+    },
+    {
+      "id": "pick-oka-sakaemachi-market",
+      "title": "Sakaemachi Market",
+      "nameLocal": "栄町市場",
+      "category": "bar",
+      "summary": "Old covered market by Asato station that turns into a warren of tiny bars and izakaya at night.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Sakaemachi Market, Naha",
+      "lat": 26.21673,
+      "lon": 127.69704,
+      "verified": {
+        "source": "overture",
+        "id": "e1955c2c-d51a-40c9-a8c0-fa47757fe7b8",
+        "name": "栄町市場",
+        "distanceM": 559,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.221,
+        "authorLon": 127.7
+      }
+    },
+    {
+      "id": "pick-oka-navy-underground-hq",
+      "title": "Former Japanese Navy Underground Headquarters",
+      "nameLocal": "旧海軍司令部壕",
+      "category": "historic_site",
+      "summary": "Hand-dug tunnels where the Japanese navy command held out in 1945; a sobering look at the Battle of Okinawa.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Former Japanese Navy Underground Headquarters, Naha",
+      "lat": 26.18623,
+      "lon": 127.67651,
+      "verified": {
+        "source": "overture",
+        "id": "35631a91-bb96-43fa-93fd-2c17082671a8",
+        "name": "旧海軍司令部壕",
+        "distanceM": 871,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.188,
+        "authorLon": 127.668
+      }
+    },
+    {
+      "id": "pick-oka-sefa-utaki",
+      "title": "Sefa-utaki",
+      "nameLocal": "斎場御嶽",
+      "category": "temple_shrine",
+      "summary": "The Ryukyu kingdom's most sacred site, a grove where two huge rocks lean into a triangle framing views of Kudaka Island.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 3,
+      "mapsQuery": "Sefa-utaki, Naha",
+      "lat": 26.17206,
+      "lon": 127.82644,
+      "verified": {
+        "source": "overture",
+        "id": "f96e5fb9-1277-49ac-b2a6-9e9c8239c6a3",
+        "name": "Sefa-Utaki",
+        "distanceM": 56,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.172,
+        "authorLon": 127.827
+      }
+    },
+    {
+      "id": "pick-oka-gyokusendo",
+      "title": "Gyokusendo Cave",
+      "nameLocal": "玉泉洞",
+      "category": "nature_spot",
+      "summary": "A 900-metre walk through a stalactite cave inside the Okinawa World park, which also shows Eisa drum dances.",
+      "durationMin": 150,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Gyokusendo Cave, Naha",
+      "lat": 26.14141,
+      "lon": 127.74677,
+      "verified": {
+        "source": "overture",
+        "id": "54d8e6b8-45ad-498b-9fa0-a0a7783b5970",
+        "name": "玉泉洞",
+        "distanceM": 131,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.141,
+        "authorLon": 127.748
+      }
+    },
+    {
+      "id": "pick-oka-american-village",
+      "title": "Mihama American Village",
+      "nameLocal": "美浜アメリカンビレッジ",
+      "category": "shopping",
+      "summary": "Seaside shopping and dining district with a Ferris wheel and Sunset Beach, popular with locals at dusk.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Mihama American Village, Naha",
+      "lat": 26.31651,
+      "lon": 127.75661,
+      "verified": {
+        "source": "overture",
+        "id": "8fc3a2d9-f898-4caa-b287-118f0c223d36",
+        "name": "美浜アメリカンビレッジ",
+        "distanceM": 69,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.316,
+        "authorLon": 127.757
+      }
+    },
+    {
+      "id": "pick-oka-churaumi-aquarium",
+      "title": "Okinawa Churaumi Aquarium",
+      "nameLocal": "沖縄美ら海水族館",
+      "category": "aquarium_zoo",
+      "summary": "Whale sharks and manta rays swim in the giant Kuroshio Sea tank, two hours north on the Motobu Peninsula.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Okinawa Churaumi Aquarium, Naha",
+      "lat": 26.694,
+      "lon": 127.878,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-oka-zamami",
+      "title": "Zamami Island",
+      "nameLocal": "座間味島",
+      "category": "beach",
+      "summary": "Kerama island reached by fast ferry from Tomari port, with clear water, sea turtles off Ama Beach and winter whale watching.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Zamami Island, Naha",
+      "lat": 26.23114,
+      "lon": 127.30623,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "06e090db-c4b4-4053-bd23-c3624f72b529",
+        "name": "座間味島",
+        "distanceM": 401,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.229,
+        "authorLon": 127.303
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-oka-asahibashi",
+      "name": "Asahibashi and Kencho-mae",
+      "vibes": [
+        "transit",
+        "central"
+      ],
+      "lat": 26.214,
+      "lon": 127.676
+    },
+    {
+      "id": "area-oka-tomari",
+      "name": "Tomari and Naminoue",
+      "vibes": [
+        "beach",
+        "transit"
+      ],
+      "lat": 26.222,
+      "lon": 127.674
+    },
+    {
+      "id": "area-oka-shuri",
+      "name": "Shuri",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 26.218,
+      "lon": 127.718
+    }
+  ]
+}

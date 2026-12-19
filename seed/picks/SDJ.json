@@ -1,0 +1,468 @@
+{
+  "city": "SDJ",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-sdj-zuihoden",
+      "title": "Zuihoden",
+      "nameLocal": "瑞鳳殿",
+      "category": "historic_site",
+      "summary": "Richly coloured, gilded mausoleum of the warlord Date Masamune, rebuilt on a cedar-shaded hill above the river.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 6,
+      "mapsQuery": "Zuihoden, Sendai",
+      "lat": 38.25047,
+      "lon": 140.86665,
+      "verified": {
+        "source": "overture",
+        "id": "47828907-5dcd-4dd6-9ac5-b2a1e842aa4f",
+        "name": "Zuihoden",
+        "distanceM": 82,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.251,
+        "authorLon": 140.866
+      }
+    },
+    {
+      "id": "pick-sdj-sendai-castle",
+      "title": "Sendai Castle Ruins",
+      "nameLocal": "仙台城跡",
+      "category": "historic_site",
+      "summary": "Aoba hilltop site of Date Masamune's castle, with his mounted statue and a view over the whole city.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sendai Castle Ruins, Sendai",
+      "lat": 38.25217,
+      "lon": 140.85608,
+      "verified": {
+        "source": "overture",
+        "id": "57174aa1-c64a-49cc-b958-062ae2365b78",
+        "name": "仙台城跡",
+        "distanceM": 92,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.253,
+        "authorLon": 140.856
+      }
+    },
+    {
+      "id": "pick-sdj-osaki-hachimangu",
+      "title": "Osaki Hachimangu",
+      "nameLocal": "大崎八幡宮",
+      "category": "temple_shrine",
+      "summary": "Black-lacquered and gilded shrine from 1607, a national treasure built for Date Masamune in a quiet grove.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Osaki Hachimangu, Sendai",
+      "lat": 38.27253,
+      "lon": 140.84502,
+      "verified": {
+        "source": "overture",
+        "id": "9eb713d5-e6d0-4151-9ed0-2381260195fa",
+        "name": "大崎八幡宮",
+        "distanceM": 353,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.272,
+        "authorLon": 140.849
+      }
+    },
+    {
+      "id": "pick-sdj-jozenji-dori",
+      "title": "Jozenji-dori",
+      "nameLocal": "定禅寺通",
+      "category": "park_garden",
+      "summary": "Zelkova-lined boulevard with a pedestrian strip down the middle, wrapped in lights for the December Pageant of Starlight.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jozenji-dori, Sendai",
+      "lat": 38.26616,
+      "lon": 140.87115,
+      "verified": {
+        "source": "overture",
+        "id": "0da0ef52-0bcd-4255-bf0c-219ac5b2c838",
+        "name": "定禅寺通",
+        "distanceM": 276,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.266,
+        "authorLon": 140.868
+      }
+    },
+    {
+      "id": "pick-sdj-mediatheque",
+      "title": "Sendai Mediatheque",
+      "nameLocal": "せんだいメディアテーク",
+      "category": "landmark",
+      "summary": "Toyo Ito's glass library and gallery held up by twisting steel-tube columns, free to wander.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sendai Mediatheque, Sendai",
+      "lat": 38.2638,
+      "lon": 140.87108,
+      "verified": {
+        "source": "overture",
+        "id": "6b11fca9-aecb-4279-9849-f5d4e7290cb4",
+        "name": "せん",
+        "distanceM": 584,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 38.266,
+        "authorLon": 140.865
+      }
+    },
+    {
+      "id": "pick-sdj-city-museum",
+      "title": "Sendai City Museum",
+      "nameLocal": "仙台市博物館",
+      "category": "museum",
+      "summary": "Museum on the Date clan with Masamune's crescent-moon helmet and armour, beside the castle hill.",
+      "durationMin": 75,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Sendai City Museum, Sendai",
+      "lat": 38.25589,
+      "lon": 140.85663,
+      "verified": {
+        "source": "overture",
+        "id": "f424551c-1cf0-4f67-b109-80546a019703",
+        "name": "仙台市博物館",
+        "distanceM": 382,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.256,
+        "authorLon": 140.861
+      }
+    },
+    {
+      "id": "pick-sdj-asaichi",
+      "title": "Sendai Asaichi",
+      "nameLocal": "仙台朝市",
+      "category": "market",
+      "summary": "A compact street market near the station selling fish, vegetables and croquettes, used by locals since after the war.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Sendai Asaichi, Sendai",
+      "lat": 38.25836,
+      "lon": 140.87737,
+      "verified": {
+        "source": "overture",
+        "id": "c038b661-92b3-4a54-b689-ee008181d3ed",
+        "name": "仙台朝市前",
+        "distanceM": 148,
+        "score": 0.867,
+        "release": "2026-12-16.0",
+        "authorLat": 38.258,
+        "authorLon": 140.879
+      }
+    },
+    {
+      "id": "pick-sdj-gyutan-street",
+      "title": "Gyutan Street",
+      "nameLocal": "牛たん通り",
+      "category": "street_food",
+      "summary": "Row of restaurants inside Sendai Station serving the city's grilled beef tongue with barley rice and oxtail soup.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Gyutan Street, Sendai",
+      "lat": 38.2574,
+      "lon": 140.88547,
+      "verified": {
+        "source": "overture",
+        "id": "ee462b11-b657-466e-9753-7bbfb3730d3c",
+        "name": "牛たん通り・すし通り",
+        "distanceM": 419,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 38.26,
+        "authorLon": 140.882
+      }
+    },
+    {
+      "id": "pick-sdj-kokubuncho",
+      "title": "Kokubuncho",
+      "nameLocal": "国分町",
+      "category": "nightlife",
+      "summary": "The biggest bar and izakaya district in Tohoku, a few blocks of neon off Jozenji-dori.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Kokubuncho, Sendai",
+      "lat": 38.26439,
+      "lon": 140.86983,
+      "verified": {
+        "source": "overture",
+        "id": "aa5ec01b-4b2d-4f2a-9d15-e3c8ac29a7ce",
+        "name": "国分町　黒髙",
+        "distanceM": 99,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 38.265,
+        "authorLon": 140.869
+      }
+    },
+    {
+      "id": "pick-sdj-ichibancho",
+      "title": "Ichibancho Arcade",
+      "nameLocal": "一番町商店街",
+      "category": "shopping",
+      "summary": "Long covered arcade linking the station area to Jozenji-dori, with department stores and Sendai sweets like zunda mochi.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Ichibancho Arcade, Sendai",
+      "lat": 38.26375,
+      "lon": 140.87097,
+      "verified": {
+        "source": "overture",
+        "id": "74befc84-9066-4f87-aeca-5e040ae19a3f",
+        "name": "一番町商店街",
+        "distanceM": 536,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.259,
+        "authorLon": 140.872
+      }
+    },
+    {
+      "id": "pick-sdj-rinno-ji",
+      "title": "Rinno-ji",
+      "nameLocal": "輪王寺",
+      "category": "temple_shrine",
+      "summary": "Zen temple with a three-storey pagoda over a pond garden, particularly lovely for irises in June and autumn leaves.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Rinno-ji, Sendai",
+      "lat": 38.28325,
+      "lon": 140.8588,
+      "verified": {
+        "source": "overture",
+        "id": "b03d8526-7c62-4c30-9d73-1073c8216169",
+        "name": "輪王寺",
+        "distanceM": 1291,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.28,
+        "authorLon": 140.873
+      }
+    },
+    {
+      "id": "pick-sdj-akiu-onsen",
+      "title": "Akiu Onsen",
+      "nameLocal": "秋保温泉",
+      "category": "onsen_spa",
+      "summary": "Hot-spring resort in the hills west of the city with ryokan day baths and the Rairaikyo gorge walk.",
+      "durationMin": 300,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Akiu Onsen, Sendai",
+      "lat": 38.22511,
+      "lon": 140.72691,
+      "verified": {
+        "source": "overture",
+        "id": "4d9fff96-11fe-4401-8800-8b1b98fde9cd",
+        "name": "秋保温泉",
+        "distanceM": 684,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.228,
+        "authorLon": 140.72
+      }
+    },
+    {
+      "id": "pick-sdj-umino-mori-aquarium",
+      "title": "Sendai Umino-Mori Aquarium",
+      "nameLocal": "仙台うみの杜水族館",
+      "category": "aquarium_zoo",
+      "summary": "Aquarium by Sendai port focusing on Sanriku coast sea life, with dolphin and sea lion shows.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "mapsQuery": "Sendai Umino-Mori Aquarium, Sendai",
+      "lat": 38.27119,
+      "lon": 140.98085,
+      "verified": {
+        "source": "overture",
+        "id": "93539c3b-5000-4bca-9e3f-3501f738e0d8",
+        "name": "仙台うみの杜水族館",
+        "distanceM": 2197,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.272,
+        "authorLon": 141.006
+      }
+    },
+    {
+      "id": "pick-sdj-nikka-miyagikyo",
+      "title": "Nikka Miyagikyo Distillery",
+      "nameLocal": "ニッカウヰスキー宮城峡蒸溜所",
+      "category": "bar",
+      "summary": "Red-brick whisky distillery in a river valley northwest of the city, with guided tours and a tasting bar.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Nikka Miyagikyo Distillery, Sendai",
+      "lat": 38.31,
+      "lon": 140.636,
+      "verified": null
+    },
+    {
+      "id": "pick-sdj-matsushima",
+      "title": "Matsushima Bay",
+      "nameLocal": "松島",
+      "category": "nature_spot",
+      "summary": "Bay of over 200 pine-topped islets, one of Japan's three classic views, best seen from a cruise or Saigyo Modoshi no Matsu.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Matsushima Bay, Sendai",
+      "lat": 38.37022,
+      "lon": 141.06746,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "a011dafa-6f3a-4bc4-ac28-e76bf0d506a2",
+        "name": "松島",
+        "distanceM": 331,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.369,
+        "authorLon": 141.064
+      }
+    },
+    {
+      "id": "pick-sdj-zuigan-ji",
+      "title": "Zuigan-ji",
+      "nameLocal": "瑞巌寺",
+      "category": "temple_shrine",
+      "summary": "Date family Zen temple in Matsushima with painted sliding doors and meditation caves cut into the cliffs.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Zuigan-ji, Sendai",
+      "lat": 38.37213,
+      "lon": 141.06006,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "102c3025-13fd-4578-be1f-65438db9dbca",
+        "name": "Zuiganji",
+        "distanceM": 125,
+        "score": 0.926,
+        "release": "2026-12-16.0",
+        "authorLat": 38.371,
+        "authorLon": 141.06
+      }
+    },
+    {
+      "id": "pick-sdj-yamadera",
+      "title": "Yamadera",
+      "nameLocal": "山寺 宝珠山立石寺",
+      "category": "temple_shrine",
+      "summary": "Mountain temple reached by about 1,000 stone steps through cedar forest to halls clinging to the cliffs.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Yamadera, Sendai",
+      "lat": 38.312,
+      "lon": 140.437,
+      "dayTrip": true,
+      "verified": null
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-sdj-kokubuncho",
+      "name": "Kokubuncho and Jozenji-dori",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": 38.265,
+      "lon": 140.869
+    },
+    {
+      "id": "area-sdj-ichibancho",
+      "name": "Ichibancho",
+      "vibes": [
+        "central"
+      ],
+      "lat": 38.259,
+      "lon": 140.872
+    }
+  ]
+}

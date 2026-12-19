@@ -176,8 +176,11 @@ export interface ExplorerMigrationResult {
  * marker, so a leg someone deleted on purpose never comes back. `force`
  * re-runs the one-time steps (tests use it to prove they are idempotent).
  */
-/** Second batch of suggested areas, added with the 50+ city sample-data expansion. */
-const AREAS_EXPANSION_ID = "graph-explorer-areas-2026-11-19";
+/**
+ * Later batches of suggested areas, each added once to the trip: the 50+ city sample-data expansion, then the
+ * neighbourhoods written with the picks (seed/picks/, docs/picks.md) for every city.
+ */
+const AREAS_EXPANSION_IDS = ["graph-explorer-areas-2026-11-19", "graph-explorer-areas-picks-2026-12-19"];
 
 export async function migrateGraphExplorer(
   db: GraphClient,
@@ -252,10 +255,12 @@ export async function migrateGraphExplorer(
   if (flagged.length) await db.query(q("flagged-routes-clear"));
 
   // Once more after the sample-data expansion: areas the trip doesn't have yet (existing ones are left as they are).
-  const [areasMarker] = await db.query<{ id: string }>(q("marker-get"), { id: AREAS_EXPANSION_ID });
-  if (!areasMarker) {
+  for (const id of AREAS_EXPANSION_IDS) {
+    const [areasMarker] = await db.query<{ id: string }>(q("marker-get"), { id });
+    if (areasMarker) continue;
     await seedAreas();
-    await db.query(q("marker-set"), { id: AREAS_EXPANSION_ID, now });
+    for (const done of AREAS_EXPANSION_IDS) await db.query(q("marker-set"), { id: done, now });
+    break;
   }
 
   const base = { ran: false, hubs: hubs.hubs.length, hubLinks: hubLinks.length, areas: 0, legsCreated: flaggedLegs.length };
