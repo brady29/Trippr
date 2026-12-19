@@ -94,9 +94,19 @@
       ],
       "costCad": 14,
       "mapsQuery": "National Museum of Egyptian Civilization, Cairo",
-      "lat": 30.008,
-      "lon": 31.248,
-      "verified": null
+      "lat": 30.00845,
+      "lon": 31.24825,
+      "verified": {
+        "source": "overture",
+        "id": "b4fd94aa-102b-484f-b7cc-79a94d8a2044",
+        "name": "National Museum of Egyptian Civilization NMEC المتحف القومي للحضارة المصرية",
+        "distanceM": 56,
+        "score": 0.689,
+        "release": "2026-12-16.0",
+        "authorLat": 30.008,
+        "authorLon": 31.248,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-cai-khan-el-khalili",
@@ -605,9 +615,19 @@
       "costCad": 8,
       "mapsQuery": "Dahshur, Cairo",
       "dayTrip": true,
-      "lat": 29.809,
-      "lon": 31.206,
-      "verified": null
+      "lat": 29.80241,
+      "lon": 31.2123,
+      "verified": {
+        "source": "overture",
+        "id": "b6115e60-267e-4cce-b334-026865fe4922",
+        "name": "Ahrāmāt Dahshūr",
+        "distanceM": 952,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 29.809,
+        "authorLon": 31.206,
+        "reviewed": true
+      }
     }
   ],
   "areas": [

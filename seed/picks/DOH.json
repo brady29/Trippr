@@ -541,9 +541,19 @@
       "costCad": 0,
       "mapsQuery": "East-West/West-East, Doha",
       "dayTrip": true,
-      "lat": 25.52,
-      "lon": 50.85,
-      "verified": null
+      "lat": 25.51755,
+      "lon": 50.87122,
+      "verified": {
+        "source": "overture",
+        "id": "ca18cc68-6956-4832-91a8-16ca0a712efb",
+        "name": "East West / West East By Richard Serra",
+        "distanceM": 2147,
+        "score": 0.685,
+        "release": "2026-12-16.0",
+        "authorLat": 25.52,
+        "authorLon": 50.85,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-doh-al-zubarah-fort",

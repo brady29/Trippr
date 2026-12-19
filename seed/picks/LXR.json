@@ -446,9 +446,19 @@
       "costCad": 13,
       "mapsQuery": "Dendera Temple, Luxor",
       "dayTrip": true,
-      "lat": 26.142,
-      "lon": 32.67,
-      "verified": null
+      "lat": 26.14203,
+      "lon": 32.67019,
+      "verified": {
+        "source": "overture",
+        "id": "4b7ddea5-a33c-40c2-907e-07464ee53e1d",
+        "name": "Dendera Temple of Hathor",
+        "distanceM": 19,
+        "score": 0.722,
+        "release": "2026-12-16.0",
+        "authorLat": 26.142,
+        "authorLon": 32.67,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-lxr-abydos",

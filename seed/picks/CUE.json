@@ -334,9 +334,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Homero Ortega Sombreros Cuenca",
-      "lat": -2.906,
-      "lon": -78.993,
-      "verified": null
+      "lat": -2.89106,
+      "lon": -78.99294,
+      "verified": {
+        "source": "overture",
+        "id": "4bdcfcb0-99ae-470d-ad53-72011abc39b6",
+        "name": "Homero Ortega Hats",
+        "distanceM": 1661,
+        "score": 0.767,
+        "release": "2026-12-16.0",
+        "authorLat": -2.906,
+        "authorLon": -78.993,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-cue-calle-larga",

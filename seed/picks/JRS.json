@@ -158,6 +158,7 @@
     {
       "id": "pick-jrs-gethsemane",
       "title": "Church of All Nations",
+      "nameLocal": "כנסיית כל העמים",
       "category": "place_of_worship",
       "summary": "Church with a mosaic facade beside the Garden of Gethsemane, whose gnarled olive trees are among the oldest known.",
       "durationMin": 30,
@@ -201,6 +202,7 @@
     {
       "id": "pick-jrs-austrian-hospice",
       "title": "Austrian Hospice",
+      "nameLocal": "Österreichisches Hospiz",
       "category": "cafe",
       "summary": "Pilgrim guesthouse on the Via Dolorosa whose Viennese café serves strudel, with a rooftop view over the Old City domes.",
       "durationMin": 45,

@@ -71,9 +71,19 @@
       ],
       "costCad": 4,
       "mapsQuery": "Basílica de San Francisco La Paz",
-      "lat": -16.496,
-      "lon": -68.137,
-      "verified": null
+      "lat": -16.4964,
+      "lon": -68.13717,
+      "verified": {
+        "source": "overture",
+        "id": "0798c952-f894-47f7-aca7-11bd077abc01",
+        "name": "Basilica of Saint Francis",
+        "distanceM": 48,
+        "score": 0.777,
+        "release": "2026-12-16.0",
+        "authorLat": -16.496,
+        "authorLon": -68.137,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-lpz-plaza-murillo",

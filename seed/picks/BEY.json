@@ -277,9 +277,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Ramlet al-Baida, Beirut",
-      "lat": 33.878,
-      "lon": 35.478,
-      "verified": null
+      "lat": 33.8793,
+      "lon": 35.48107,
+      "verified": {
+        "source": "overture",
+        "id": "06d53115-8839-4c81-b692-df38c8362e36",
+        "name": "Ramlet Al Bayda Public Beach",
+        "distanceM": 318,
+        "score": 0.624,
+        "release": "2026-12-16.0",
+        "authorLat": 33.878,
+        "authorLon": 35.478,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-bey-aub-campus",
@@ -536,9 +546,19 @@
         "views"
       ],
       "mapsQuery": "Our Lady of Lebanon, Beirut",
-      "lat": 33.981,
-      "lon": 35.651,
-      "verified": null
+      "lat": 33.98164,
+      "lon": 35.65144,
+      "verified": {
+        "source": "overture",
+        "id": "01d3240c-3247-4925-95e7-a48bd60c3157",
+        "name": "مزار سيدة لبنان حريصا",
+        "distanceM": 82,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 33.981,
+        "authorLon": 35.651,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-bey-byblos",

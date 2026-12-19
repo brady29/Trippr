@@ -205,9 +205,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Deira Spice Souk, Dubai",
-      "lat": 25.268,
-      "lon": 55.298,
-      "verified": null
+      "lat": 25.26763,
+      "lon": 55.29656,
+      "verified": {
+        "source": "overture",
+        "id": "8442b7bf-825b-479f-a0dd-92c466138d68",
+        "name": "Dubai Spice Souk",
+        "distanceM": 150,
+        "score": 0.679,
+        "release": "2026-12-16.0",
+        "authorLat": 25.268,
+        "authorLon": 55.298,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-dxb-museum-of-the-future",

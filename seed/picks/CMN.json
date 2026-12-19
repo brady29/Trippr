@@ -85,9 +85,19 @@
         "nightlife"
       ],
       "mapsQuery": "Rick's Café, Casablanca",
-      "lat": 33.606,
-      "lon": -7.619,
-      "verified": null
+      "lat": 33.6051,
+      "lon": -7.62026,
+      "verified": {
+        "source": "overture",
+        "id": "1a140d1b-576a-4def-b6b8-e1171db29253",
+        "name": "Rick's Café Casablanca",
+        "distanceM": 154,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 33.606,
+        "authorLon": -7.619,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-cmn-mohammed-v-square",
@@ -212,9 +222,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Sacré-Cœur Cathedral, Casablanca",
-      "lat": 33.588,
-      "lon": -7.624,
-      "verified": null
+      "lat": 33.59111,
+      "lon": -7.62444,
+      "verified": {
+        "source": "overture",
+        "id": "2dee4044-d0bd-45dd-ae15-8840f88a1f77",
+        "name": "Sacré Coeur",
+        "distanceM": 348,
+        "score": 0.69,
+        "release": "2026-12-16.0",
+        "authorLat": 33.588,
+        "authorLon": -7.624,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-cmn-arab-league-park",

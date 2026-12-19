@@ -359,9 +359,19 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Kargeen Caffe, Muscat",
-      "lat": 23.59,
-      "lon": 58.402,
-      "verified": null
+      "lat": 23.60061,
+      "lon": 58.45511,
+      "verified": {
+        "source": "overture",
+        "id": "33f6cc26-6570-4542-ae74-266656411f29",
+        "name": "Kargeen",
+        "distanceM": 5539,
+        "score": 0.737,
+        "release": "2026-12-16.0",
+        "authorLat": 23.59,
+        "authorLon": 58.402,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-mus-daymaniyat-islands",
@@ -396,9 +406,19 @@
       "costCad": 0,
       "mapsQuery": "Bimmah Sinkhole, Muscat",
       "dayTrip": true,
-      "lat": 23.036,
-      "lon": 59.07,
-      "verified": null
+      "lat": 23.03601,
+      "lon": 59.07202,
+      "verified": {
+        "source": "overture",
+        "id": "a3bb2f2f-5287-4261-b856-aa5df606fee4",
+        "name": "Bimmah sink hole, Al Najam Park",
+        "distanceM": 206,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 23.036,
+        "authorLon": 59.07,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-mus-wadi-shab",

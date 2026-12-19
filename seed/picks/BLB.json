@@ -210,9 +210,19 @@
       ],
       "costCad": 21,
       "mapsQuery": "Panamá Viejo, Panama City",
-      "lat": 9.006,
-      "lon": -79.486,
-      "verified": null
+      "lat": 9.00656,
+      "lon": -79.48489,
+      "verified": {
+        "source": "overture",
+        "id": "a44cf936-4026-4671-8159-9c1b3e080403",
+        "name": "Ruinas de Panamá Viejo",
+        "distanceM": 137,
+        "score": 0.786,
+        "release": "2026-12-16.0",
+        "authorLat": 9.006,
+        "authorLon": -79.486,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-blb-amador-causeway",

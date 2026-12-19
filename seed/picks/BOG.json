@@ -417,9 +417,19 @@
         "families"
       ],
       "mapsQuery": "Mercado de las Pulgas de Usaquén, Bogotá",
-      "lat": 4.696,
-      "lon": -74.031,
-      "verified": null
+      "lat": 4.69548,
+      "lon": -74.02864,
+      "verified": {
+        "source": "overture",
+        "id": "ce0de4d5-ec01-48c3-b5b0-9177f3ac7840",
+        "name": "Usaquén Flea Market",
+        "distanceM": 268,
+        "score": 0.722,
+        "release": "2026-12-16.0",
+        "authorLat": 4.696,
+        "authorLon": -74.031,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-bog-andres-dc",

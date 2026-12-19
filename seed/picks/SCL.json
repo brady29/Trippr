@@ -316,9 +316,19 @@
         "rain"
       ],
       "mapsQuery": "Mercado Central, Santiago",
-      "lat": -33.434,
-      "lon": -70.651,
-      "verified": null
+      "lat": -33.43361,
+      "lon": -70.65102,
+      "verified": {
+        "source": "overture",
+        "id": "bc2d7c0e-f558-4cf5-b7b4-e1c53a14b4c7",
+        "name": "Mercado Central de Santiago",
+        "distanceM": 44,
+        "score": 0.778,
+        "release": "2026-12-16.0",
+        "authorLat": -33.434,
+        "authorLon": -70.651,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-scl-la-vega-central",

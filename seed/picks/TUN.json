@@ -84,9 +84,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Tourbet el Bey, Tunis",
-      "lat": 36.793,
-      "lon": 10.169,
-      "verified": null
+      "lat": 36.79364,
+      "lon": 10.17302,
+      "verified": {
+        "source": "overture",
+        "id": "c86ae181-e041-41b2-9301-ac4b75bf6270",
+        "name": "Royal Mausoleum of Tourbet el Bey",
+        "distanceM": 365,
+        "score": 0.632,
+        "release": "2026-12-16.0",
+        "authorLat": 36.793,
+        "authorLon": 10.169,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tun-souk-des-chechias",
@@ -279,9 +289,19 @@
       ],
       "costCad": 5,
       "mapsQuery": "Byrsa Hill, Tunis",
-      "lat": 36.853,
-      "lon": 10.323,
-      "verified": null
+      "lat": 36.85222,
+      "lon": 10.32389,
+      "verified": {
+        "source": "overture",
+        "id": "1df8df7a-9d27-4c1b-8369-f2f3bda6a906",
+        "name": "Byrsa",
+        "distanceM": 117,
+        "score": 0.714,
+        "release": "2026-12-16.0",
+        "authorLat": 36.853,
+        "authorLon": 10.323,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tun-sidi-bou-said",

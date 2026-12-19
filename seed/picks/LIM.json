@@ -224,9 +224,19 @@
       ],
       "costCad": 12,
       "mapsQuery": "MATE Museo Mario Testino, Lima",
-      "lat": -12.148,
-      "lon": -77.022,
-      "verified": null
+      "lat": -12.15403,
+      "lon": -77.02298,
+      "verified": {
+        "source": "overture",
+        "id": "f660aef5-7a04-40a4-80c8-473163726ff3",
+        "name": "Museo MATE",
+        "distanceM": 679,
+        "score": 0.615,
+        "release": "2026-12-16.0",
+        "authorLat": -12.148,
+        "authorLon": -77.022,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-lim-bridge-of-sighs",

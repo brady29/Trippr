@@ -349,9 +349,19 @@
         "rain"
       ],
       "mapsQuery": "Al-Pasha Turkish Bath, Amman",
-      "lat": 31.951,
-      "lon": 35.927,
-      "verified": null
+      "lat": 31.94757,
+      "lon": 35.92884,
+      "verified": {
+        "source": "overture",
+        "id": "c7855268-d1a7-43b2-9cf1-b6d866ec05de",
+        "name": "حمام الباشا التركي",
+        "distanceM": 419,
+        "score": 0.769,
+        "release": "2026-12-16.0",
+        "authorLat": 31.951,
+        "authorLon": 35.927,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-adj-abdali-boulevard",
@@ -394,9 +404,19 @@
       ],
       "costCad": 6,
       "mapsQuery": "Royal Automobile Museum, Amman",
-      "lat": 31.984,
-      "lon": 35.844,
-      "verified": null
+      "lat": 31.98289,
+      "lon": 35.82684,
+      "verified": {
+        "source": "overture",
+        "id": "6cbd0702-57d1-4a1a-be43-ea21072ce0e7",
+        "name": "The Royal Automobile Museum (متحف السيارات الملكي)",
+        "distanceM": 1623,
+        "score": 0.706,
+        "release": "2026-12-16.0",
+        "authorLat": 31.984,
+        "authorLon": 35.844,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-adj-jerash",
