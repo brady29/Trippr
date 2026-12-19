@@ -10,7 +10,7 @@ import { cad, forGroup, roughCad } from "@/components/budget-panel";
 import { useConfirm } from "@/components/confirm";
 import { CheckIcon } from "@/components/icons";
 import { BoardHeader, RequireAuth } from "@/components/shell";
-import { Button, ErrorNote, Panel, Spinner, Tag } from "@/components/ui";
+import { Button, ErrorNote, Panel, Spinner, SpinnerIcon, Tag } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useTrip } from "@/lib/queries";
 import { PLANNER_NAME, useTripSetup } from "@/lib/setup";
@@ -26,7 +26,7 @@ function StepRow({ step }: { step: SetupStep }) {
       </span>
     ) : step.status === "working" ? (
       <span className="grid h-5 w-5 place-items-center">
-        <span className="h-4 w-4 animate-spin rounded-full border-2 border-line border-t-accent" />
+        <SpinnerIcon />
       </span>
     ) : step.status === "skipped" ? (
       <span className="grid h-5 w-5 place-items-center rounded-full bg-paper-2 text-[10px] text-ink-faint">–</span>

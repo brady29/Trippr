@@ -184,6 +184,19 @@ describe("fitRoute for a day trip", () => {
     expect(fit.missed).toEqual([later]);
   });
 
+  it("drops places too far for a day out and goes to the nearest first", () => {
+    const osaka = { lat: 34.69, lon: 135.5 };
+    const fit = fitRoute({
+      startDate: day,
+      latestReturn: day,
+      shape: "day",
+      home: osaka,
+      cities: [place("TYO", 35.68, 139.69), place("NRA", 34.68, 135.8), place("UKY", 35.01, 135.77)],
+    });
+    expect(fit.stops.map((s) => s.cityCode)).toEqual(["NRA", "UKY"]);
+    expect(fit.dropped).toEqual(["TYO"]);
+  });
+
   it("goes by the shape, not the dates: a tour home the day it starts is not a day trip", () => {
     const cities = [place("AAA", 43, -79), place("BBB", 44, -80)];
     const tour = fitRoute({ startDate: day, latestReturn: day, cities, shape: "tour" });

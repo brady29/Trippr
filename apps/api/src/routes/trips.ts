@@ -17,7 +17,7 @@ import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { AppContext } from "../app";
 import { namesFor } from "../demo";
-import { badRequest, inviteExpired, notFound } from "../errors";
+import { badRequest, inviteExpired, notFound, tripChanged } from "../errors";
 import { budgetPerPerson, draftRoute, tripShape } from "@gadaboo/rules";
 import { arriveModes } from "../services/leg-evidence";
 import { AiLimitError } from "../services/ai-budget";
@@ -171,21 +171,27 @@ export function tripRoutes(app: FastifyInstance, ctx: AppContext) {
       home = { code: city.code, lat: city.lat, lon: city.lon };
       if (!patch.homeCity) patch.homeCity = city.name;
     }
-    // The dates and the shape must still agree once merged with what is stored, as they must when a trip is made.
-    const stored = await repos.trips.get(id);
-    if (!stored) throw notFound("Trip");
-    const startDate = patch.startDate ?? stored.startDate;
-    const shape = patch.shape ?? tripShape(stored);
-    const wasSameDay = stored.latestReturn != null && stored.latestReturn === stored.startDate;
-    if (patch.latestReturn === undefined && wasSameDay) {
-      // A day trip moved to another day is still home that day; a trip that stops being a day trip has no home-by date.
-      if (shape === "day" && startDate !== stored.startDate) patch.latestReturn = startDate;
-      else if (shape !== "day") patch.latestReturn = null;
+    // An edit to the dates or the shape must leave them agreeing once merged with what is stored, as they must when
+    // a trip is made. Other edits (the group size, the home city, archiving) never trip over dates saved earlier.
+    let guard: { startDate: string; latestReturn: string | null; shape: string | null } | undefined;
+    if (patch.startDate !== undefined || patch.latestReturn !== undefined || patch.shape !== undefined) {
+      const stored = await repos.trips.get(id);
+      if (!stored) throw notFound("Trip");
+      const startDate = patch.startDate ?? stored.startDate;
+      const shape = patch.shape ?? tripShape(stored);
+      const wasSameDay = stored.latestReturn != null && stored.latestReturn === stored.startDate;
+      if (patch.latestReturn === undefined && wasSameDay) {
+        // A day trip moved to another day is still home that day; a trip that stops being a day trip has no home-by date.
+        if (shape === "day" && startDate !== stored.startDate) patch.latestReturn = startDate;
+        else if (shape !== "day") patch.latestReturn = null;
+      }
+      const latestReturn = patch.latestReturn !== undefined ? patch.latestReturn : (stored.latestReturn ?? null);
+      if (latestReturn && latestReturn < startDate) throw badRequest("The home-by date can't be before the start.");
+      if (latestReturn && latestReturn === startDate && shape !== "day") throw badRequest("Only a day trip comes home the day it starts.");
+      guard = { startDate: stored.startDate, latestReturn: stored.latestReturn ?? null, shape: stored.shape ?? null };
     }
-    const latestReturn = patch.latestReturn !== undefined ? patch.latestReturn : (stored.latestReturn ?? null);
-    if (latestReturn && latestReturn < startDate) throw badRequest("The home-by date can't be before the start.");
-    if (latestReturn && latestReturn === startDate && shape !== "day") throw badRequest("Only a day trip comes home the day it starts.");
-    await repos.trips.patch(id, { ...patch, home });
+    // Checked against the stored dates: if someone changed them meanwhile, nothing is written.
+    if (!(await repos.trips.patch(id, { ...patch, home }, guard)) && guard) throw tripChanged();
     ctx.notify(id, { kind: "trip" }, user.id);
     return repos.trips.get(id);
   });

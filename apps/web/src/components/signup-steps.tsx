@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import {
   airportForTimeZone,
   airportLabel,
@@ -15,7 +15,7 @@ import {
 } from "@/lib/home-airports";
 import { MAX_PLACES, MAX_TRAVELLERS, type DraftHome } from "@/lib/signup-draft";
 import { XIcon } from "./icons";
-import { Input, Label } from "./ui";
+
 
 /*
  * The questions the welcome page asks on the way to an account, one to a step: where you are based, where the group
@@ -26,20 +26,22 @@ import { Input, Label } from "./ui";
 
 export const SIGNUP_STEPS = 5;
 
-/** "Step 2 of 5", with a pip for each step. */
-export function StepLabel({ step, lead = "Sign up" }: { step: number; lead?: string }) {
+/** A field's name over it: small, in the text face. */
+function FieldLabel({ htmlFor, children }: { htmlFor?: string; children: ReactNode }) {
   return (
-    <div className="flex items-center gap-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-soft" data-testid={`step-label-${step}`}>
-      <span className="whitespace-nowrap">
-        {lead} · Step {step} of {SIGNUP_STEPS}
-      </span>
-      <span className="flex gap-1" aria-hidden>
-        {Array.from({ length: SIGNUP_STEPS }, (_, i) => (
-          <span key={i} className={`h-1 w-3 rounded-full sm:w-4 ${i < step ? "bg-accent" : "bg-white/15"}`} />
-        ))}
-      </span>
-    </div>
+    <label htmlFor={htmlFor} className="mb-1 block text-[13px] text-[#a3a3a3]">
+      {children}
+    </label>
   );
+}
+/** A text box drawn as a single rule, the way a form is set in print. */
+const LINE =
+  "line-field h-12 w-full min-w-0 border-0 border-b border-white/25 bg-transparent px-0 text-base text-white placeholder:text-[#737373] focus:border-white focus:shadow-[0_1px_0_0_white] focus:outline-none focus-visible:outline-none";
+
+/** The tail an answer adds to what has been typed, when it starts with it: "Tor" and "Toronto Pearson" give "onto Pearson". */
+export function completionOf(typed: string, answer: string | undefined): string {
+  if (!typed || !answer) return "";
+  return answer.toLowerCase().startsWith(typed.toLowerCase()) ? answer.slice(typed.length) : "";
 }
 
 /**
@@ -102,6 +104,8 @@ function Combo({
   const listId = useId();
   const shown = open && options.length > 0;
   const at = Math.min(active, options.length - 1);
+  // Autofill: the first answer finishes what is typed, greyed after the cursor; Tab, the right arrow or Enter takes it.
+  const tail = open ? completionOf(text, options[0]?.main) : "";
   const pick = (i: number) => {
     onPick(i);
     setOpen(false);
@@ -109,18 +113,25 @@ function Combo({
   };
   return (
     <div className="relative">
-      <Label htmlFor={id}>{label}</Label>
-      <Input
+      <FieldLabel htmlFor={id}>{label}</FieldLabel>
+      <div className="relative">
+      {tail ? (
+        <span aria-hidden className="pointer-events-none absolute inset-0 flex items-center overflow-hidden whitespace-pre text-base" data-testid="autofill">
+          <span className="invisible">{text}</span>
+          <span className="text-[#737373]">{tail}</span>
+        </span>
+      ) : null}
+      <input
         id={id}
         role="combobox"
         aria-expanded={shown}
         aria-controls={shown ? listId : undefined}
         aria-activedescendant={shown ? `${listId}-${at}` : undefined}
-        aria-autocomplete="list"
+        aria-autocomplete="both"
         autoComplete="off"
         value={text}
         placeholder={placeholder}
-        className="h-11 text-[15px]"
+        className={`relative ${LINE}`}
         onChange={(e) => {
           onText(e.target.value);
           setOpen(true);
@@ -133,17 +144,23 @@ function Combo({
             setOpen(true);
             setActive((i) => (e.key === "ArrowDown" ? Math.min(options.length - 1, i + 1) : Math.max(0, i - 1)));
           } else if (e.key === "Enter") {
+            // With nothing to pick, Enter moves on to the next question.
+            if (!shown) return;
             e.preventDefault();
-            if (shown) pick(at);
+            pick(at);
+          } else if ((e.key === "Tab" || e.key === "ArrowRight") && tail && e.currentTarget.selectionStart === text.length) {
+            e.preventDefault();
+            pick(0);
           } else if (e.key === "Escape") setOpen(false);
         }}
         onFocus={() => setOpen(true)}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
       />
+      </div>
       {hint}
-      {open && note && !options.length ? <p className="absolute z-30 mt-1 w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-ink-soft shadow-lg">{note}</p> : null}
+      {open && note && !options.length ? <p className="mt-2 text-sm text-[#a3a3a3]">{note}</p> : null}
       {shown ? (
-        <ul role="listbox" id={listId} className="absolute z-30 mt-1 max-h-72 w-full overflow-auto rounded-lg border border-line bg-card py-1 shadow-[0_18px_40px_-12px_rgb(0_0_0/0.8)]">
+        <ul role="listbox" id={listId} className="absolute z-30 max-h-72 w-full overflow-auto border-x border-b border-white/15 bg-black">
           {options.map((o, i) => (
             <li key={o.key}>
               <button
@@ -152,14 +169,14 @@ function Combo({
                 id={`${listId}-${i}`}
                 aria-selected={i === at}
                 tabIndex={-1}
-                className={`flex w-full items-center gap-3 px-3 py-2 text-left text-sm hover:bg-paper-2 ${i === at ? "bg-paper-2" : ""}`}
+                className={`flex w-full items-baseline gap-3 px-3 py-2.5 text-left text-[15px] hover:bg-white/10 ${i === at ? "bg-white/10" : ""}`}
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => pick(i)}
               >
-                <span className="w-9 shrink-0 font-mono text-xs font-semibold text-accent-text">{o.code}</span>
+                <span className="w-9 shrink-0 text-xs font-semibold text-[#a3a3a3]">{o.code}</span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate font-medium text-ink">{o.main}</span>
-                  <span className="block truncate text-xs text-ink-faint">{o.sub}</span>
+                  <span className="block truncate text-white">{o.main}</span>
+                  <span className="block truncate text-[13px] text-[#a3a3a3]">{o.sub}</span>
                 </span>
               </button>
             </li>
@@ -194,6 +211,14 @@ export function AirportField({ id, value, onChange }: { id: string; value: Draft
   useEffect(() => {
     if (book) setGuess(airportForTimeZone(book, browserTimeZone()));
   }, [book]);
+  // Autofill: with nothing answered, the main airport of the browser's time zone fills the box once. Clearing it
+  // leaves it clear, with the guess offered under it.
+  const filled = useRef(false);
+  useEffect(() => {
+    if (!guess || filled.current) return;
+    filled.current = true;
+    if (!value && !q) onChange(homeFrom(guess));
+  }, [guess, value, q, onChange]);
   const text = q.trim();
   return (
     <div onFocus={() => setTouched(true)}>
@@ -221,9 +246,9 @@ export function AirportField({ id, value, onChange }: { id: string; value: Draft
         note={text ? (book ? `No airport found for “${text}”. Try the nearest big city.` : "Finding airports…") : null}
       />
       {!value && !text && guess ? (
-        <p className="mt-2 text-sm text-ink-soft" data-testid="airport-guess">
+        <p className="mt-2 text-sm text-[#a3a3a3]" data-testid="airport-guess">
           Near {guess.city.name}?{" "}
-          <button type="button" className="font-semibold text-accent-text underline-offset-2 hover:underline" onClick={() => onChange(homeFrom(guess))}>
+          <button type="button" className="text-white underline underline-offset-4" onClick={() => onChange(homeFrom(guess))}>
             Use {airportLabel(guess)}
           </button>
         </p>
@@ -281,31 +306,31 @@ export function PlacesField({ id, value, onChange }: { id: string; value: HomePl
         note={text && !full ? (book ? `Nothing called “${text}” yet. You can add it once you're in.` : "Finding places…") : null}
       />
       {value.length ? (
-        <ul className="mt-2.5 flex flex-wrap gap-1.5" aria-label="Places picked">
+        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1" aria-label="Places picked">
           {value.map((p) => (
             <li key={placeKey(p)}>
               <button
                 type="button"
                 onClick={() => onChange(value.filter((x) => placeKey(x) !== placeKey(p)))}
                 aria-label={`Remove ${placeName(p)}`}
-                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-ink bg-ink pl-3 pr-2 text-sm font-medium text-paper transition-colors hover:bg-ink-soft"
+                className="inline-flex h-8 items-center gap-1.5 border-b border-white/40 text-[15px] text-white hover:border-white"
               >
                 {placeName(p)}
-                <XIcon className="h-3.5 w-3.5" aria-hidden />
+                <XIcon className="h-3 w-3 text-[#a3a3a3]" aria-hidden />
               </button>
             </li>
           ))}
         </ul>
       ) : null}
       {!full && ideas.length ? (
-        <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-          <span className="text-xs text-ink-faint">Popular:</span>
+        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+          <span className="text-[#a3a3a3]">Popular:</span>
           {ideas.slice(0, 5).map((p) => (
             <button
               key={placeKey(p)}
               type="button"
               onClick={() => add(p)}
-              className="inline-flex h-7 items-center rounded-full border border-line px-2.5 text-xs font-medium text-ink-soft transition-colors hover:border-ink-faint hover:text-ink"
+              className="text-[#d4d4d4] underline-offset-4 hover:text-white hover:underline"
             >
               {placeName(p)}
             </button>
@@ -324,24 +349,54 @@ const noChanges = () => () => {};
  */
 const useLocalToday = (): string => useSyncExternalStore(noChanges, () => new Date().toLocaleDateString("en-CA"), () => "");
 
+/** An ISO date `days` after `iso`. */
+const addDays = (iso: string, days: number) => {
+  const d = new Date(`${iso}T12:00:00`);
+  d.setDate(d.getDate() + days);
+  return d.toLocaleDateString("en-CA");
+};
+/** The dates the When step fills in by itself: two weeks away, leaving on the first Saturday two months from today. */
+export function suggestedDates(today: string): { startDate: string; latestReturn: string } {
+  const out = addDays(today, 60);
+  const saturday = addDays(out, (6 - new Date(`${out}T12:00:00`).getDay() + 7) % 7);
+  return { startDate: saturday, latestReturn: addDays(saturday, 14) };
+}
+
 /** "When?": the day the trip starts and the day everyone has to be home. Both can wait. */
 export function WhenFields({ id, startDate, latestReturn, onChange }: { id: string; startDate: string; latestReturn: string; onChange: (dates: { startDate?: string; latestReturn?: string }) => void }) {
   const today = useLocalToday();
   const backwards = Boolean(startDate && latestReturn && latestReturn <= startDate);
+  // Autofill: with neither date answered, the step opens with a guess in both, said to be one. Once, when the step
+  // opens and today's date is known (it isn't while the page hydrates).
+  const [guessed, setGuessed] = useState(false);
+  const asked = useRef(false);
+  useEffect(() => {
+    if (!today || asked.current) return;
+    asked.current = true;
+    if (startDate || latestReturn) return;
+    onChange(suggestedDates(today));
+    setGuessed(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [today]);
+  const field = `${LINE} [color-scheme:dark]`;
   return (
     <div>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-5">
         <div>
-          <Label htmlFor={`${id}-start`}>Leaving on</Label>
-          <Input id={`${id}-start`} type="date" value={startDate} min={today || undefined} onChange={(e) => onChange({ startDate: e.target.value })} className="h-11 [color-scheme:dark]" />
+          <FieldLabel htmlFor={`${id}-start`}>Leaving on</FieldLabel>
+          <input id={`${id}-start`} type="date" value={startDate} min={today || undefined} onChange={(e) => onChange({ startDate: e.target.value })} className={field} />
         </div>
         <div>
-          <Label htmlFor={`${id}-home`}>Home by</Label>
-          <Input id={`${id}-home`} type="date" value={latestReturn} min={startDate || today || undefined} onChange={(e) => onChange({ latestReturn: e.target.value })} className="h-11 [color-scheme:dark]" />
+          <FieldLabel htmlFor={`${id}-home`}>Home by</FieldLabel>
+          <input id={`${id}-home`} type="date" value={latestReturn} min={startDate || today || undefined} onChange={(e) => onChange({ latestReturn: e.target.value })} className={field} />
         </div>
       </div>
-      <p className={`mt-2 text-xs ${backwards ? "text-warn" : "text-ink-faint"}`} role={backwards ? "alert" : undefined}>
-        {backwards ? "Home by has to be after the day you leave." : "A rough guess is fine, and you can leave either one empty: Gadaboo pencils in a start about two months out and suggests a length. You can change both on the trip."}
+      <p className={`mt-3 text-sm ${backwards ? "text-[#ff8a7a]" : "text-[#a3a3a3]"}`} role={backwards ? "alert" : undefined} data-testid="when-note">
+        {backwards
+          ? "Home by has to be after the day you leave."
+          : guessed
+            ? "Filled in with a guess: two weeks, a couple of months out. Change either, or clear them and Gadaboo pencils in a start and a length. You can change both on the trip."
+            : "A rough guess is fine, and you can leave either one empty: Gadaboo pencils in a start about two months out and suggests a length. You can change both on the trip."}
       </p>
     </div>
   );
@@ -351,35 +406,41 @@ export function WhenFields({ id, startDate, latestReturn, onChange }: { id: stri
 export function GroupField({ id, value, onChange }: { id: string; value: number | null; onChange: (n: number) => void }) {
   const n = value ?? 2;
   const set = (next: number) => onChange(Math.max(1, Math.min(MAX_TRAVELLERS, next)));
-  const round = "grid h-11 w-11 place-items-center rounded-lg border border-line text-xl font-semibold text-ink transition-colors hover:border-ink-faint disabled:opacity-40";
+  // Autofill: unanswered, it is two of you, which the step says and keeps.
+  useEffect(() => {
+    if (value === null) onChange(2);
+    // Once, when the step opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const round = "grid h-11 w-11 place-items-center rounded-full border border-white/25 text-xl text-white transition-colors hover:border-white disabled:opacity-30";
   return (
     <div>
-      <Label htmlFor={id}>People going, counting you</Label>
-      <div className="flex flex-wrap items-center gap-2">
+      <FieldLabel htmlFor={id}>People going, counting you</FieldLabel>
+      <div className="flex flex-wrap items-center gap-3">
         <button type="button" className={round} onClick={() => set(n - 1)} disabled={n <= 1} aria-label="One fewer">
           −
         </button>
-        <output id={id} className="w-14 text-center font-mono text-2xl font-semibold tabular-nums text-ink" aria-live="polite" data-testid="group-size">
+        <output id={id} className="title w-14 text-center text-4xl leading-none tabular-nums text-white" aria-live="polite" data-testid="group-size">
           {n}
         </output>
         <button type="button" className={round} onClick={() => set(n + 1)} disabled={n >= MAX_TRAVELLERS} aria-label="One more">
           +
         </button>
-        <span className="ml-1 flex flex-wrap gap-1.5">
+        <span className="ml-2 flex flex-wrap gap-x-3 text-sm">
           {[2, 4, 6, 8].map((k) => (
             <button
               key={k}
               type="button"
               aria-pressed={value === k}
               onClick={() => set(k)}
-              className={`inline-flex h-8 items-center rounded-full border px-3 text-sm transition-colors ${value === k ? "border-ink bg-ink text-paper" : "border-line text-ink-soft hover:border-ink-faint hover:text-ink"}`}
+              className={`underline-offset-4 ${value === k ? "text-white underline" : "text-[#a3a3a3] hover:text-white hover:underline"}`}
             >
               {k}
             </button>
           ))}
         </span>
       </div>
-      <p className="mt-2 text-xs text-ink-faint">Not sure who&apos;s in yet? Pick a guess. Everyone joins later with one invite link.</p>
+      <p className="mt-3 text-sm text-[#a3a3a3]">Not sure who&apos;s in yet? Keep the guess. Everyone joins later with one invite link.</p>
     </div>
   );
 }

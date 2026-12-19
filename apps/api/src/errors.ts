@@ -21,4 +21,6 @@ export const versionConflict = (currentVersion?: number) =>
   new AppError(409, "version_conflict", "This route changed since you loaded it. Refresh to see the latest version.", {
     currentVersion,
   });
+export const tripChanged = () =>
+  new AppError(409, "version_conflict", "This trip's dates changed while you were editing. Refresh and try again.");
 export const inviteExpired = () => new AppError(410, "invite_expired", "This invite link has expired. Ask for a new one.");

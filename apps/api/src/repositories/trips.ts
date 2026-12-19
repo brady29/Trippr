@@ -72,7 +72,10 @@ export function tripsRepository(db: GraphClient) {
       return row?.trip ?? null;
     },
 
-    /** latestReturn, budgetPerPerson and home: undefined leaves them, null clears them. */
+    /**
+     * latestReturn, budgetPerPerson and home: undefined leaves them, null clears them. With `guard`, nothing is
+     * written (and it returns false) if the trip's dates or shape changed since the caller read them.
+     */
     async patch(
       tripId: string,
       input: {
@@ -91,8 +94,9 @@ export function tripsRepository(db: GraphClient) {
         /** true puts the trip away (stamped with the time), false brings it back, undefined leaves it. */
         archived?: boolean;
       },
-    ) {
-      await db.query(q("trips/patch"), {
+      guard?: { startDate: string; latestReturn: string | null; shape: string | null },
+    ): Promise<boolean> {
+      const rows = await db.query<{ id: string }>(q("trips/patch"), {
         tripId,
         name: input.name ?? null,
         startDate: input.startDate ?? null,
@@ -113,7 +117,12 @@ export function tripsRepository(db: GraphClient) {
         homeLon: input.home?.lon ?? null,
         setArchived: input.archived !== undefined,
         archivedAt: input.archived ? nowIso() : null,
+        guard: guard != null,
+        guardStart: guard?.startDate ?? null,
+        guardLatest: guard?.latestReturn ?? null,
+        guardShape: guard?.shape ?? null,
       });
+      return rows.length > 0;
     },
 
     /**

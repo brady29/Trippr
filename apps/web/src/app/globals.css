@@ -851,11 +851,44 @@ main[tabindex="-1"]:focus {
 .bg-black :focus-visible {
   outline-color: var(--color-mark-glow);
 }
+/* A field drawn as a single rule (the welcome page's questions) shows focus by its rule turning white, not a box.
+   The question itself takes focus on a phone, to keep the keyboard down: no ring round it either. */
+.line-field:focus-visible,
+[data-step-panel]:focus {
+  outline: none;
+}
 
+/* With reduced motion asked for, everything finishes at once. A looping animation runs once and stops rather than
+   repeating every 0.01 ms, which made spinners race or look frozen. Loading signals stay, calmly: skeletons keep
+   their slow fade and the spinner breathes in place (both below). */
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .animate-pulse {
+    animation-duration: 2s !important;
+    animation-iteration-count: infinite !important;
+  }
+  .spinner {
+    animation: spinner-breathe 1.6s ease-in-out infinite !important;
+  }
+}
+
+/* The loading spinner (SpinnerIcon in components/ui.tsx): one steady turn every 0.9 s, the same everywhere. */
+.spinner {
+  transform-origin: 50% 50%;
+  animation: spinner-turn 0.9s linear infinite;
+}
+@keyframes spinner-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes spinner-breathe {
+  50% {
+    opacity: 0.35;
   }
 }
 
@@ -962,5 +995,16 @@ main[tabindex="-1"]:focus {
 @media (prefers-reduced-motion: reduce) {
   .stop-ring-slot {
     transition: none;
+  }
+}
+
+/* iOS Safari zooms the page in when a field with text under 16px takes focus, and leaves it zoomed after the
+   field is done (signup's "Based out of" was 15px). On a touch screen every text field is at least 16px.
+   Unlayered, so it wins over the size utilities on each field; desktop keeps the smaller type. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]),
+  textarea,
+  select {
+    font-size: max(16px, 1em);
   }
 }

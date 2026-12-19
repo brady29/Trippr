@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useAuth } from "@/lib/auth";
 import { alignBoard, flapSequence } from "@/lib/flaps";
 import { usePageTitle } from "@/lib/title";
+import { PlanATripButton } from "./guest";
 import { JoinCard, SignInLink } from "./join";
 import { Spinner } from "./ui";
 
@@ -205,7 +206,7 @@ export function RequireAuth({ children, compact = false, lead }: { children: Rea
           <SampleFallback />
         )}
         <div className={checking ? "auth-guess" : undefined}>
-          <Welcome signIn={<SignInLink />}>
+          <Welcome signIn={<SignInLink />} guest={<PlanATripButton variant="secondary" />}>
             <JoinCard starts />
           </Welcome>
         </div>
@@ -221,6 +222,7 @@ export function RequireAuth({ children, compact = false, lead }: { children: Rea
   }
   if (status === "signedOut") {
     if (compact) return <JoinCard lead={lead} demo={false} />;
+    // The home page was drawn above, signed out or not yet known.
     return <JoinGate />;
   }
   return <>{children}</>;
