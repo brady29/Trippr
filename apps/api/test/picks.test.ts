@@ -4,6 +4,7 @@ import { join } from "node:path";
 import type { ActivityPage, DataSourcesResponse, RouteView } from "@gadaboo/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { loadPicks, pickActivityId, pickRows, PICKS_AI_LABEL, samePlace, type Pick } from "../src/services/ideas/picks";
+import { loadKnownAreas } from "../src/services/setup/tools";
 import { SEED_DIR, signIn, startHarness, type Harness } from "./harness";
 
 const TRIP = "asia-2027";
@@ -66,6 +67,19 @@ describe("picks, without a graph", () => {
     expect(picks("BAD")).toEqual([]);
     expect(loadPicks(null)("LIS")).toEqual([]);
     expect(loadPicks("/nowhere")("LIS")).toEqual([]);
+  });
+
+  it("gives the planners the neighbourhoods written with the picks, for cities outside areas.json too", () => {
+    const dir = picksFixture();
+    writeFileSync(
+      join(dir, "picks", "LIM.json"),
+      JSON.stringify({ city: "LIM", writtenOn: "2026-12-19", picks: [], areas: [{ id: "area-lim-miraflores", name: "Miraflores", vibes: ["central", "food"], lat: -12.12, lon: -77.03 }] }),
+    );
+    expect(loadKnownAreas(dir)("LIM")).toEqual([expect.objectContaining({ city: "LIM", name: "Miraflores", vibes: ["central", "food"] })]);
+    // The real seed: areas.json's and the picks' together, each name once.
+    const tokyo = loadKnownAreas(SEED_DIR)("TYO").map((a) => a.name);
+    expect(tokyo).toContain("Shibuya");
+    expect(new Set(tokyo).size).toBe(tokyo.length);
   });
 
   it("knows a place the trip has under another name or id", () => {

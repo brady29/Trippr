@@ -177,19 +177,20 @@ describe("areas and hotels", () => {
 
   it("lists the suggested areas for a city and adds a new one", async () => {
     const hongKong = (await viewer.api.get<Area[]>(`/cities/HKG/areas?tripId=${TRIP}`)).body;
-    expect(hongKong.map((a) => a.name).sort()).toEqual(["Sheung Wan", "Tsim Sha Tsui"]);
+    // The two first suggested, and the neighbourhoods written with the picks (seed/picks/HKG.json).
+    expect(hongKong.map((a) => a.name)).toEqual(expect.arrayContaining(["Sheung Wan", "Tsim Sha Tsui", "Central"]));
     expect((await viewer.api.post("/areas", { tripId: TRIP, cityCode: "HKG", name: "Central" })).status).toBe(403);
     const created = await editor.api.post<Area>("/areas", {
       tripId: TRIP,
       cityCode: "HKG",
-      name: "Mong Kok",
+      name: "Jordan",
       vibes: ["budget", "transit"],
       lat: 22.319,
       lon: 114.169,
     });
     expect(created.status).toBe(201);
     areaId = created.body.id;
-    expect(created.body).toMatchObject({ name: "Mong Kok", vibes: ["budget", "transit"], hotelCount: 0, cityCode: "HKG" });
+    expect(created.body).toMatchObject({ name: "Jordan", vibes: ["budget", "transit"], hotelCount: 0, cityCode: "HKG" });
     const patched = await editor.api.patch<Area>(`/areas/${areaId}`, { note: "Near the markets", lat: null });
     expect(patched.body).toMatchObject({ note: "Near the markets", lat: null, lon: 114.169 });
     const voted = await viewer.api.put<Area>(`/areas/${areaId}/vote`, { value: 1 });
@@ -207,7 +208,7 @@ describe("areas and hotels", () => {
     });
     expect(a.status).toBe(201);
     hotelA = a.body.id;
-    expect(a.body).toMatchObject({ priceBasis: "room", sleeps: 2, areaName: "Mong Kok", cityCode: "HKG", stays: [] });
+    expect(a.body).toMatchObject({ priceBasis: "room", sleeps: 2, areaName: "Jordan", cityCode: "HKG", stays: [] });
     const b = await editor.api.post<Hotel>("/hotels", { tripId: TRIP, areaId, name: "Hostel Mong Kok", priceCadPerNight: 45, priceBasis: "person" });
     hotelB = b.body.id;
     const list = (await viewer.api.get<Hotel[]>(`/trips/${TRIP}/hotels?city=HKG`)).body;

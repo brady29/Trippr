@@ -92,7 +92,8 @@ const radiusKm = new Map(
     .map((l) => l.split(","))
     .map(([code, km]) => [code, Number(km)]),
 );
-const cityByCode = new Map(cities.map((c) => [c.code, c]));
+// Picks may be for a city in seed/cities.json or in the world list (seed/world/cities.json).
+const cityByCode = new Map([...cities, ...read("world/cities.json").cities].map((c) => [c.code, c]));
 const kmBetween = (a, b) => {
   const r = Math.PI / 180;
   const h = Math.sin(((b.lat - a.lat) * r) / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(((b.lon - a.lon) * r) / 2) ** 2;
@@ -104,7 +105,9 @@ const GOOD = new Set(["rain", "families", "nightlife", "views"]);
 const VIBES = new Set(["central", "transit", "food", "nightlife", "culture", "quiet", "beach", "budget"]);
 const BANNED = /\b(must-see|must see|hidden gem|iconic)\b/i;
 const pickIds = new Set();
-const areaIds = new Set(areas.map((a) => a.id));
+// A picks area copied into areas.json by picks:merge-areas has the same id there, for the same city and name.
+const seedAreas = new Map(areas.map((a) => [a.id, a]));
+const areaIds = new Set();
 let pickCount = 0;
 let pickCities = 0;
 const picksDir = join(dir, "picks");
@@ -160,6 +163,8 @@ for (const file of existsSync(picksDir) ? readdirSync(picksDir).filter((f) => f.
     const at = `${where} ${a.id}`;
     if (!new RegExp(`^area-${doc.city.toLowerCase()}-[a-z0-9]+(-[a-z0-9]+)*$`).test(a.id ?? "")) fail(`${at}: area id must be area-${doc.city.toLowerCase()}-<slug>`);
     if (areaIds.has(a.id)) fail(`${at}: duplicate area id`);
+    const copied = seedAreas.get(a.id);
+    if (copied && (copied.city !== doc.city || copied.name !== a.name)) fail(`${at}: id used by another area in areas.json`);
     areaIds.add(a.id);
     if (typeof a.name !== "string" || a.name.length < 2 || a.name.length > 60) fail(`${at}: bad name`);
     if (!Array.isArray(a.vibes) || !a.vibes.length || a.vibes.some((v) => !VIBES.has(v))) fail(`${at}: vibes must be from ${[...VIBES].join(", ")}`);
