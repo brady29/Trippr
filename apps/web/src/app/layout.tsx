@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
 import { AppShell } from "@/components/app-shell";
+import { AUTH_BOOT_SCRIPT } from "@/lib/session-hint";
 import { THEME_BOOT_SCRIPT } from "@/lib/theme";
 import { Providers } from "./providers";
 
@@ -44,7 +45,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={FONT_VARS} suppressHydrationWarning>
       <head>
         <title>Gadaboo</title>
-        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT + AUTH_BOOT_SCRIPT }} />
       </head>
       <body className="min-h-dvh antialiased">
         <Providers>

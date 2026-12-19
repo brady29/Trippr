@@ -7,8 +7,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { api, ApiError, setTokenGetter, storage } from "./api";
 import { forgetDevice } from "./persist";
 import { unsubscribe as unsubscribePush } from "./push";
+import { clerkSessionHint, TOKEN_KEY } from "./session-hint";
 
-const TOKEN_KEY = "trippr.token";
 /** The last account that signed in on this device, so the app can open offline. */
 const ME_KEY = "trippr.me";
 /** How long to wait for Clerk before opening this device's saved copy (Clerk may be unreachable). */
@@ -87,6 +87,9 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export function AuthProvider({ children, clerkEnabled }: { children: ReactNode; clerkEnabled: boolean }) {
   const queryClient = useQueryClient();
   const [localToken, setLocalToken] = useState<string | null | undefined>(undefined);
+  // Whether Clerk's cookies say this device has a Clerk session. Without one there is nothing for Clerk to find, so
+  // someone new sees the welcome at once instead of after Clerk's script has loaded.
+  const [clerkHint, setClerkHint] = useState(false);
   const [clerk, setClerk] = useState<ClerkState>({ loaded: !clerkEnabled, signedIn: false });
   const [me, setMe] = useState<Me | null>(null);
   const [status, setStatus] = useState<AuthContextValue["status"]>("loading");
@@ -121,11 +124,12 @@ export function AuthProvider({ children, clerkEnabled }: { children: ReactNode; 
   });
 
   useEffect(() => {
+    setClerkHint(clerkEnabled && clerkSessionHint(document.cookie));
     setLocalToken(storage.get(TOKEN_KEY));
     const onOnline = () => setAttempt((n) => n + 1);
     window.addEventListener("online", onOnline);
     return () => window.removeEventListener("online", onOnline);
-  }, []);
+  }, [clerkEnabled]);
 
   // Opened from the saved copy: as soon as any request gets an answer again (the network came back, or a VPN was
   // turned on without the browser noticing a change), check the account again so the app leaves offline mode.
@@ -138,7 +142,7 @@ export function AuthProvider({ children, clerkEnabled }: { children: ReactNode; 
 
   // Clerk loads from its own servers. Offline, or where they can't be reached, open the saved copy instead of waiting forever.
   useEffect(() => {
-    if (clerk.loaded || localToken === undefined || localToken) return;
+    if (clerk.loaded || localToken === undefined || localToken || !clerkHint) return;
     const saved = cachedMe();
     if (!saved) return;
     const goOffline = () => {
@@ -152,10 +156,12 @@ export function AuthProvider({ children, clerkEnabled }: { children: ReactNode; 
     }
     const timer = setTimeout(goOffline, CLERK_GRACE_MS);
     return () => clearTimeout(timer);
-  }, [clerk.loaded, localToken]);
+  }, [clerk.loaded, localToken, clerkHint]);
 
   useEffect(() => {
-    if (localToken === undefined || !clerk.loaded) return;
+    if (localToken === undefined) return;
+    // Wait for Clerk only when it may have a session to report, or to keep the token-first order below.
+    if (!clerk.loaded && (clerkHint || localToken)) return;
     if (!localToken && !clerk.signedIn) {
       setMe(null);
       setOffline(false);
@@ -205,7 +211,7 @@ export function AuthProvider({ children, clerkEnabled }: { children: ReactNode; 
     return () => {
       cancelled = true;
     };
-  }, [localToken, clerk.loaded, clerk.signedIn, clerk.profile, attempt]);
+  }, [localToken, clerkHint, clerk.loaded, clerk.signedIn, clerk.profile, attempt]);
 
   const adoptToken = useCallback(
     (auth: AuthToken) => {
