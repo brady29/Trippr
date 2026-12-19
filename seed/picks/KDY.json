@@ -1,0 +1,281 @@
+{
+  "city": "KDY",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-kdy-temple-of-the-tooth",
+      "title": "Temple of the Sacred Tooth Relic",
+      "nameLocal": "ශ්‍රී දළදා මාළිගාව",
+      "category": "temple_shrine",
+      "summary": "The gilded temple housing a tooth of the Buddha, Sri Lanka's holiest Buddhist site; come for the evening drumming puja.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 8,
+      "mapsQuery": "Temple of the Sacred Tooth Relic, Kandy",
+      "lat": 7.294,
+      "lon": 80.641
+    },
+    {
+      "id": "pick-kdy-kandy-lake",
+      "title": "Kandy Lake",
+      "category": "nature_spot",
+      "summary": "An 1807 artificial lake in the town centre with a shaded walking path around it and views of the temple.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kandy Lake, Kandy",
+      "lat": 7.292,
+      "lon": 80.642
+    },
+    {
+      "id": "pick-kdy-garrison-cemetery",
+      "title": "British Garrison Cemetery",
+      "category": "historic_site",
+      "summary": "A small 19th-century hillside cemetery above the lake with weathered graves of colonial soldiers and settlers.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "British Garrison Cemetery, Kandy",
+      "lat": 7.295,
+      "lon": 80.643
+    },
+    {
+      "id": "pick-kdy-udawattakele",
+      "title": "Udawattakele Forest Reserve",
+      "category": "hike",
+      "summary": "A forest reserve right behind the temple with trails, monkeys and birds; the old royal pleasure garden of the Kandyan kings.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Udawattakele Forest Reserve, Kandy",
+      "lat": 7.299,
+      "lon": 80.641
+    },
+    {
+      "id": "pick-kdy-bahirawakanda",
+      "title": "Bahirawakanda Vihara Buddha Statue",
+      "category": "viewpoint",
+      "summary": "A huge white seated Buddha on a hilltop above town, with views across Kandy; a steep walk or short tuk-tuk ride up.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Bahirawakanda Vihara Buddha Statue, Kandy",
+      "lat": 7.296,
+      "lon": 80.629
+    },
+    {
+      "id": "pick-kdy-arthurs-seat",
+      "title": "Arthur's Seat Viewpoint",
+      "category": "viewpoint",
+      "summary": "A lookout on the hillside south of Kandy Lake with a panoramic view of the town, lake and temple.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Arthur's Seat Viewpoint, Kandy",
+      "lat": 7.288,
+      "lon": 80.639
+    },
+    {
+      "id": "pick-kdy-peradeniya",
+      "title": "Royal Botanic Gardens, Peradeniya",
+      "category": "park_garden",
+      "summary": "Sri Lanka's largest botanic garden, with an avenue of royal palms, a giant Javan fig and an orchid house.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Royal Botanic Gardens, Peradeniya, Kandy",
+      "lat": 7.27,
+      "lon": 80.596
+    },
+    {
+      "id": "pick-kdy-ceylon-tea-museum",
+      "title": "Ceylon Tea Museum",
+      "category": "museum",
+      "summary": "A former tea factory on the Hantana hills with vintage machinery, tea history and a top-floor tasting room with views.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "mapsQuery": "Ceylon Tea Museum, Kandy",
+      "lat": 7.262,
+      "lon": 80.634
+    },
+    {
+      "id": "pick-kdy-embekke-devalaya",
+      "title": "Embekke Devalaya",
+      "category": "temple_shrine",
+      "summary": "A 14th-century shrine famous for its wooden pillars carved with dancers, wrestlers and mythical beasts.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Embekke Devalaya, Kandy",
+      "lat": 7.216,
+      "lon": 80.565
+    },
+    {
+      "id": "pick-kdy-kandy-market",
+      "title": "Kandy Municipal Central Market",
+      "category": "market",
+      "summary": "A two-level market of fruit, spices and dried fish around a courtyard, near the clock tower.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Kandy Municipal Central Market, Kandy",
+      "lat": 7.293,
+      "lon": 80.633
+    },
+    {
+      "id": "pick-kdy-empire-cafe",
+      "title": "Empire Cafe",
+      "category": "cafe",
+      "summary": "A café beside the Temple of the Tooth serving rice and curry, juices and cakes in an old colonial building.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Empire Cafe, Kandy",
+      "lat": 7.294,
+      "lon": 80.639
+    },
+    {
+      "id": "pick-kdy-kandy-city-centre",
+      "title": "Kandy City Centre",
+      "category": "shopping",
+      "summary": "The town's main shopping mall, with a supermarket, clothing shops and a rooftop food court overlooking the hills.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Kandy City Centre, Kandy",
+      "lat": 7.293,
+      "lon": 80.637
+    },
+    {
+      "id": "pick-kdy-kandy-lake-club",
+      "title": "Kandy Lake Club Cultural Show",
+      "category": "performance",
+      "summary": "A nightly show of Kandyan drumming, dancing and fire-walking in a hall by the lake; buy tickets at the door.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Kandy Lake Club, Kandy",
+      "lat": 7.296,
+      "lon": 80.646
+    },
+    {
+      "id": "pick-kdy-pinnawala",
+      "title": "Pinnawala Elephant Orphanage",
+      "category": "aquarium_zoo",
+      "summary": "A sanctuary where rescued elephants are fed and walked down to bathe in the river; the bathing times are the best time to go.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Pinnawala Elephant Orphanage, Kandy",
+      "dayTrip": true,
+      "lat": 7.3,
+      "lon": 80.388
+    },
+    {
+      "id": "pick-kdy-sigiriya",
+      "title": "Sigiriya",
+      "category": "historic_site",
+      "summary": "A 5th-century palace on top of a 200-metre rock with frescoes and lion-paw stairs; climb early before the heat.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Sigiriya Rock Fortress",
+      "dayTrip": true,
+      "lat": 7.957,
+      "lon": 80.76
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-kdy-kandy-lake",
+      "name": "Kandy Lake and Town Centre",
+      "vibes": [
+        "central",
+        "culture",
+        "food"
+      ],
+      "lat": 7.293,
+      "lon": 80.639
+    },
+    {
+      "id": "area-kdy-lake-east",
+      "name": "Upper Lake Road",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 7.29,
+      "lon": 80.65
+    },
+    {
+      "id": "area-kdy-peradeniya",
+      "name": "Peradeniya",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": 7.268,
+      "lon": 80.598
+    }
+  ]
+}

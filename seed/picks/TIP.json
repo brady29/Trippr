@@ -1,0 +1,309 @@
+{
+  "city": "TIP",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-tip-buddha-dordenma",
+      "title": "Buddha Dordenma",
+      "category": "temple_shrine",
+      "summary": "A gilded 51-metre seated Buddha on a hill above the city, its base housing 125,000 smaller Buddha figures.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Buddha Dordenma, Thimphu",
+      "lat": 27.443,
+      "lon": 89.645
+    },
+    {
+      "id": "pick-tip-tashichho-dzong",
+      "title": "Tashichho Dzong",
+      "category": "castle_palace",
+      "summary": "The fortress-monastery seat of government and the central monk body; visitors may enter after office hours.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Tashichho Dzong, Thimphu",
+      "lat": 27.49,
+      "lon": 89.634
+    },
+    {
+      "id": "pick-tip-memorial-chorten",
+      "title": "National Memorial Chorten",
+      "category": "temple_shrine",
+      "summary": "A white stupa built in 1974 in memory of the third king, circled all day by elderly locals spinning prayer wheels.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "National Memorial Chorten, Thimphu",
+      "lat": 27.474,
+      "lon": 89.646
+    },
+    {
+      "id": "pick-tip-changangkha-lhakhang",
+      "title": "Changangkha Lhakhang",
+      "category": "temple_shrine",
+      "summary": "A 12th-century temple on a ridge where parents bring newborns to be blessed, with views down over the valley.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Changangkha Lhakhang, Thimphu",
+      "lat": 27.479,
+      "lon": 89.631
+    },
+    {
+      "id": "pick-tip-takin-preserve",
+      "title": "Motithang Takin Preserve",
+      "category": "aquarium_zoo",
+      "summary": "A forested enclosure for the takin, Bhutan's odd-looking national animal, at the top of the Motithang district.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Motithang Takin Preserve, Thimphu",
+      "lat": 27.484,
+      "lon": 89.624
+    },
+    {
+      "id": "pick-tip-folk-heritage-museum",
+      "title": "Folk Heritage Museum",
+      "category": "museum",
+      "summary": "A restored three-storey farmhouse showing how rural Bhutanese families lived, cooked and stored grain.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Folk Heritage Museum, Thimphu",
+      "lat": 27.48,
+      "lon": 89.632
+    },
+    {
+      "id": "pick-tip-textile-museum",
+      "title": "Royal Textile Academy",
+      "category": "museum",
+      "summary": "A museum of Bhutan's woven textiles and royal garments, with weavers at work at their looms.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Royal Textile Academy, Thimphu",
+      "lat": 27.476,
+      "lon": 89.63
+    },
+    {
+      "id": "pick-tip-zorig-chusum",
+      "title": "National Institute for Zorig Chusum",
+      "category": "cultural_centre",
+      "summary": "The painting and arts school where students learn Bhutan's thirteen traditional crafts; watch classes in progress.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "National Institute for Zorig Chusum, Thimphu",
+      "lat": 27.48,
+      "lon": 89.638
+    },
+    {
+      "id": "pick-tip-centenary-farmers-market",
+      "title": "Centenary Farmers Market",
+      "category": "market",
+      "summary": "Two floors of chillies, yak cheese, red rice and betel by the Wang Chhu river; liveliest Friday to Sunday.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Centenary Farmers Market, Thimphu",
+      "lat": 27.474,
+      "lon": 89.638
+    },
+    {
+      "id": "pick-tip-norzin-lam",
+      "title": "Norzin Lam",
+      "category": "shopping",
+      "summary": "Thimphu's main street, with the traffic police box, handicraft shops and cafés; the Clock Tower Square is one block below.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Norzin Lam, Thimphu",
+      "lat": 27.473,
+      "lon": 89.639
+    },
+    {
+      "id": "pick-tip-changlimithang-archery",
+      "title": "Changlimithang Archery Ground",
+      "category": "sports_venue",
+      "summary": "The ground beside the national stadium where teams compete in Bhutan's national sport with singing and dancing.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Changlimithang Archery Ground, Thimphu",
+      "lat": 27.468,
+      "lon": 89.642
+    },
+    {
+      "id": "pick-tip-simtokha-dzong",
+      "title": "Simtokha Dzong",
+      "category": "castle_palace",
+      "summary": "Bhutan's oldest dzong, from 1629, on a ridge south of the city guarding the valley; now a school for Buddhist studies.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Simtokha Dzong, Thimphu",
+      "lat": 27.441,
+      "lon": 89.676
+    },
+    {
+      "id": "pick-tip-tango-monastery",
+      "title": "Tango Monastery",
+      "category": "hike",
+      "summary": "A cliffside monastery north of the city reached by a steep hour's climb through forest from the end of the road.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tango Monastery, Thimphu",
+      "lat": 27.598,
+      "lon": 89.631
+    },
+    {
+      "id": "pick-tip-cheri-monastery",
+      "title": "Cheri Monastery",
+      "category": "hike",
+      "summary": "A 17th-century hilltop monastery across a covered bridge at the head of the valley, an hour's walk up through forest.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cheri Monastery, Thimphu",
+      "lat": 27.593,
+      "lon": 89.637
+    },
+    {
+      "id": "pick-tip-dochula-pass",
+      "title": "Dochula Pass",
+      "category": "viewpoint",
+      "summary": "A pass on the road to Punakha topped by 108 memorial chortens, with Himalayan views on clear winter days.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Dochula Pass, Thimphu",
+      "lat": 27.49,
+      "lon": 89.75
+    },
+    {
+      "id": "pick-tip-punakha-dzong",
+      "title": "Punakha Dzong",
+      "category": "castle_palace",
+      "summary": "A grand 17th-century fortress-monastery where two rivers meet, with jacaranda trees blooming purple in spring.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Punakha Dzong, Punakha",
+      "dayTrip": true,
+      "lat": 27.582,
+      "lon": 89.863
+    },
+    {
+      "id": "pick-tip-tigers-nest",
+      "title": "Tiger's Nest Monastery",
+      "nameLocal": "Paro Taktsang",
+      "category": "hike",
+      "summary": "Paro Taktsang, a monastery clinging to a cliff 900 metres above the Paro valley, reached on a steep half-day hike.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Tiger's Nest Monastery, Thimphu",
+      "dayTrip": true,
+      "lat": 27.492,
+      "lon": 89.363
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-tip-norzin-lam",
+      "name": "Norzin Lam and Clock Tower",
+      "vibes": [
+        "central",
+        "food"
+      ],
+      "lat": 27.473,
+      "lon": 89.639
+    },
+    {
+      "id": "area-tip-motithang",
+      "name": "Motithang",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 27.483,
+      "lon": 89.627
+    },
+    {
+      "id": "area-tip-chubachu",
+      "name": "Chubachu",
+      "vibes": [
+        "central",
+        "quiet"
+      ],
+      "lat": 27.477,
+      "lon": 89.641
+    }
+  ]
+}
