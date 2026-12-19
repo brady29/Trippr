@@ -1,0 +1,436 @@
+{
+  "city": "DOH",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-doh-museum-of-islamic-art",
+      "title": "Museum of Islamic Art",
+      "nameLocal": "متحف الفن الإسلامي",
+      "category": "museum",
+      "summary": "I. M. Pei's limestone museum on its own islet, holding manuscripts, ceramics and metalwork from Spain to India.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 19,
+      "mapsQuery": "Museum of Islamic Art, Doha",
+      "lat": 25.295,
+      "lon": 51.539
+    },
+    {
+      "id": "pick-doh-mia-park",
+      "title": "MIA Park",
+      "nameLocal": "حديقة متحف الفن الإسلامي",
+      "category": "park_garden",
+      "summary": "Waterfront lawns beside the Museum of Islamic Art with a crescent of palm-lined paths and the best view of the West Bay towers.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "MIA Park, Doha",
+      "lat": 25.299,
+      "lon": 51.536
+    },
+    {
+      "id": "pick-doh-national-museum-of-qatar",
+      "title": "National Museum of Qatar",
+      "nameLocal": "متحف قطر الوطني",
+      "category": "museum",
+      "summary": "Jean Nouvel's building of interlocking discs like a desert rose, telling Qatar's story from pearl diving to oil.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 19,
+      "mapsQuery": "National Museum of Qatar, Doha",
+      "lat": 25.288,
+      "lon": 51.548
+    },
+    {
+      "id": "pick-doh-souq-waqif",
+      "title": "Souq Waqif",
+      "nameLocal": "سوق واقف",
+      "category": "market",
+      "summary": "Restored mud-walled souk of spice, textile and perfume shops, busiest after sunset when its cafés and restaurants fill up.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "mapsQuery": "Souq Waqif, Doha",
+      "lat": 25.287,
+      "lon": 51.533
+    },
+    {
+      "id": "pick-doh-falcon-souq",
+      "title": "Falcon Souq",
+      "nameLocal": "سوق الصقور",
+      "category": "market",
+      "summary": "Shops at the edge of Souq Waqif selling falcons, hoods and gear; the falcon hospital next door shows how much the birds are prized.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Falcon Souq, Doha",
+      "lat": 25.288,
+      "lon": 51.53
+    },
+    {
+      "id": "pick-doh-shay-al-shoomoos",
+      "title": "Shay Al Shoomoos",
+      "nameLocal": "شاي الشموس",
+      "category": "restaurant",
+      "summary": "Souq Waqif café run by a Qatari woman, serving home-style breakfasts of balaleet, chebab pancakes and eggs with karak.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Shay Al Shoomoos, Doha",
+      "lat": 25.287,
+      "lon": 51.532
+    },
+    {
+      "id": "pick-doh-msheireb-museums",
+      "title": "Msheireb Museums",
+      "nameLocal": "متاحف مشيرب",
+      "category": "museum",
+      "summary": "Four restored heritage houses in Msheireb Downtown covering slavery in the Gulf, family life and the oil era.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Msheireb Museums, Doha",
+      "lat": 25.286,
+      "lon": 51.527
+    },
+    {
+      "id": "pick-doh-corniche",
+      "title": "Doha Corniche",
+      "nameLocal": "كورنيش الدوحة",
+      "category": "viewpoint",
+      "summary": "Seven-kilometre waterfront promenade around Doha Bay linking the old town to the skyscrapers of West Bay.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Doha Corniche, Doha",
+      "lat": 25.302,
+      "lon": 51.524
+    },
+    {
+      "id": "pick-doh-dhow-harbour",
+      "title": "Dhow Harbour",
+      "category": "tour",
+      "summary": "Wooden dhows moored by the Museum of Islamic Art offer short cruises across the bay for skyline views at dusk.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Dhow Harbour, Doha",
+      "lat": 25.294,
+      "lon": 51.543
+    },
+    {
+      "id": "pick-doh-old-doha-port",
+      "title": "Old Doha Port",
+      "nameLocal": "ميناء الدوحة القديم",
+      "category": "landmark",
+      "summary": "Former port reworked with a district of brightly painted container shops and cafés beside the cruise terminal.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Old Doha Port, Doha",
+      "lat": 25.296,
+      "lon": 51.548
+    },
+    {
+      "id": "pick-doh-katara",
+      "title": "Katara Cultural Village",
+      "nameLocal": "الحي الثقافي كتارا",
+      "category": "cultural_centre",
+      "summary": "Seafront complex of an amphitheatre, galleries, a mosaic mosque and pigeon towers, with a public beach on its edge.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Katara Cultural Village, Doha",
+      "lat": 25.36,
+      "lon": 51.526
+    },
+    {
+      "id": "pick-doh-chapati-karak",
+      "title": "Chapati and Karak",
+      "category": "cafe",
+      "summary": "Katara kiosk known across Doha for sweet cardamom karak tea and folded chapati, a cheap evening ritual.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Chapati and Karak, Doha",
+      "lat": 25.359,
+      "lon": 51.527
+    },
+    {
+      "id": "pick-doh-the-pearl",
+      "title": "The Pearl-Qatar",
+      "nameLocal": "اللؤلؤة قطر",
+      "category": "shopping",
+      "summary": "Artificial island of marinas and Mediterranean-style quarters; the Qanat Quartier canals are the most photographed corner.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "The Pearl-Qatar, Doha",
+      "lat": 25.37,
+      "lon": 51.551
+    },
+    {
+      "id": "pick-doh-qatar-national-library",
+      "title": "Qatar National Library",
+      "nameLocal": "مكتبة قطر الوطنية",
+      "category": "cultural_centre",
+      "summary": "Rem Koolhaas library of tiered white shelves in Education City, with a sunken heritage collection of maps and manuscripts.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Qatar National Library, Doha",
+      "lat": 25.316,
+      "lon": 51.44
+    },
+    {
+      "id": "pick-doh-3-2-1-museum",
+      "title": "3-2-1 Qatar Olympic and Sports Museum",
+      "nameLocal": "متحف 3-2-1 قطر الأولمبي والرياضي",
+      "category": "museum",
+      "summary": "Interactive sports museum built into Khalifa International Stadium, from ancient games to the 2022 World Cup.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 19,
+      "mapsQuery": "3-2-1 Qatar Olympic and Sports Museum, Doha",
+      "lat": 25.264,
+      "lon": 51.449
+    },
+    {
+      "id": "pick-doh-aspire-park",
+      "title": "Aspire Park",
+      "nameLocal": "حديقة أسباير",
+      "category": "park_garden",
+      "summary": "Doha's largest park, with a lake, jogging trails and a view of the torch-shaped Torch tower next door.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Aspire Park, Doha",
+      "lat": 25.262,
+      "lon": 51.444
+    },
+    {
+      "id": "pick-doh-villaggio",
+      "title": "Villaggio Mall",
+      "category": "shopping",
+      "summary": "Venice-themed mall with gondolas on an indoor canal under a painted sky.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Villaggio Mall, Doha",
+      "lat": 25.26,
+      "lon": 51.444
+    },
+    {
+      "id": "pick-doh-lusail-stadium",
+      "title": "Lusail Stadium",
+      "nameLocal": "استاد لوسيل",
+      "category": "sports_venue",
+      "summary": "Gold-clad stadium that hosted the 2022 World Cup final, now hosting events and guided tours.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Lusail Stadium, Doha",
+      "lat": 25.421,
+      "lon": 51.49
+    },
+    {
+      "id": "pick-doh-al-wakrah-souq",
+      "title": "Al Wakrah Souq",
+      "nameLocal": "سوق الوكرة",
+      "category": "market",
+      "summary": "Seaside heritage souk south of Doha with restaurants on a sandy beach and views of moored dhows at sunset.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Al Wakrah Souq, Doha",
+      "lat": 25.172,
+      "lon": 51.607
+    },
+    {
+      "id": "pick-doh-inland-sea",
+      "title": "Inland Sea",
+      "nameLocal": "خور العديد",
+      "category": "nature_spot",
+      "summary": "UNESCO-listed inlet where tall dunes run into the sea at the Saudi border, reached by 4x4 tours with dune bashing.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Inland Sea, Doha",
+      "dayTrip": true,
+      "lat": 24.62,
+      "lon": 51.33
+    },
+    {
+      "id": "pick-doh-east-west-west-east",
+      "title": "East-West/West-East",
+      "category": "landmark",
+      "summary": "Richard Serra's four steel plates stretching a kilometre across the Brouq desert; a 4x4 is the easiest way in.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "East-West/West-East, Doha",
+      "dayTrip": true,
+      "lat": 25.52,
+      "lon": 50.85
+    },
+    {
+      "id": "pick-doh-al-zubarah-fort",
+      "title": "Al Zubarah Fort",
+      "nameLocal": "قلعة الزبارة",
+      "category": "historic_site",
+      "summary": "Restored 1938 fort beside the UNESCO-listed ruins of an 18th-century pearling town on the north-west coast.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Al Zubarah Fort, Doha",
+      "dayTrip": true,
+      "lat": 25.978,
+      "lon": 51.03
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-doh-west-bay",
+      "name": "West Bay",
+      "vibes": [
+        "central",
+        "nightlife",
+        "transit"
+      ],
+      "lat": 25.322,
+      "lon": 51.528
+    },
+    {
+      "id": "area-doh-souq-waqif-msheireb",
+      "name": "Souq Waqif and Msheireb",
+      "vibes": [
+        "culture",
+        "food",
+        "transit"
+      ],
+      "lat": 25.287,
+      "lon": 51.53
+    },
+    {
+      "id": "area-doh-the-pearl",
+      "name": "The Pearl",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 25.37,
+      "lon": 51.55
+    },
+    {
+      "id": "area-doh-al-sadd",
+      "name": "Al Sadd",
+      "vibes": [
+        "budget",
+        "transit"
+      ],
+      "lat": 25.284,
+      "lon": 51.5
+    }
+  ]
+}

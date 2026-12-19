@@ -1,0 +1,340 @@
+{
+  "city": "FES",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-fes-bab-bou-jeloud",
+      "title": "Bab Bou Jeloud",
+      "nameLocal": "باب بوجلود",
+      "category": "landmark",
+      "summary": "Blue-tiled gateway into Fes el-Bali, framing a minaret through its arches; the usual starting point for the medina.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Bab Bou Jeloud, Fes",
+      "lat": 34.062,
+      "lon": -4.983
+    },
+    {
+      "id": "pick-fes-talaa-kebira",
+      "title": "Talaa Kebira",
+      "nameLocal": "الطالعة الكبيرة",
+      "category": "shopping",
+      "summary": "Main lane running downhill through the medina from Bab Bou Jeloud past food stalls, crafts and fountains.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Talaa Kebira, Fes",
+      "lat": 34.063,
+      "lon": -4.979
+    },
+    {
+      "id": "pick-fes-bou-inania",
+      "title": "Bou Inania Madrasa",
+      "nameLocal": "المدرسة البوعنانية",
+      "category": "historic_site",
+      "summary": "14th-century Marinid madrasa with carved cedar and stucco around a courtyard, still used as a mosque.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 3,
+      "mapsQuery": "Bou Inania Madrasa, Fes",
+      "lat": 34.062,
+      "lon": -4.982
+    },
+    {
+      "id": "pick-fes-al-attarine",
+      "title": "Al-Attarine Madrasa",
+      "nameLocal": "مدرسة العطارين",
+      "category": "historic_site",
+      "summary": "Small, finely decorated 14th-century madrasa next to the Qarawiyyin; its roof gives a glimpse into the mosque.",
+      "durationMin": 40,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 3,
+      "mapsQuery": "Al-Attarine Madrasa, Fes",
+      "lat": 34.065,
+      "lon": -4.974
+    },
+    {
+      "id": "pick-fes-qarawiyyin",
+      "title": "Al Quaraouiyine Mosque",
+      "nameLocal": "جامع القرويين",
+      "category": "place_of_worship",
+      "summary": "Mosque and university founded in 859; non-Muslims can only look through the doors into its courtyard.",
+      "durationMin": 15,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Al Quaraouiyine Mosque, Fes",
+      "lat": 34.065,
+      "lon": -4.973
+    },
+    {
+      "id": "pick-fes-nejjarine",
+      "title": "Nejjarine Museum of Wooden Arts",
+      "nameLocal": "متحف النجارين",
+      "category": "museum",
+      "summary": "Restored caravanserai showing carved cedar crafts, with a rooftop café over the medina.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Nejjarine Museum of Wooden Arts, Fes",
+      "lat": 34.064,
+      "lon": -4.975
+    },
+    {
+      "id": "pick-fes-chouara-tannery",
+      "title": "Chouara Tannery",
+      "nameLocal": "دار الدباغة شوارة",
+      "category": "historic_site",
+      "summary": "Honeycomb of dye pits where hides are tanned as for centuries, watched from leather-shop terraces; mornings are most active.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Chouara Tannery, Fes",
+      "lat": 34.066,
+      "lon": -4.971
+    },
+    {
+      "id": "pick-fes-place-seffarine",
+      "title": "Place Seffarine",
+      "nameLocal": "ساحة الصفارين",
+      "category": "market",
+      "summary": "Small square ringing with hammering as metalworkers beat copper and brass pots under a fig tree.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Place Seffarine, Fes",
+      "lat": 34.064,
+      "lon": -4.972
+    },
+    {
+      "id": "pick-fes-dar-batha",
+      "title": "Dar Batha",
+      "nameLocal": "دار البطحاء",
+      "category": "museum",
+      "summary": "Hispano-Moorish palace near Bab Bou Jeloud with an Andalusian garden, now a museum of Islamic art.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Dar Batha, Fes",
+      "lat": 34.061,
+      "lon": -4.986
+    },
+    {
+      "id": "pick-fes-cafe-clock",
+      "title": "Café Clock",
+      "category": "cafe",
+      "summary": "Medina café in an old house known for its camel burger, roof terrace and cultural evenings with storytellers and music.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Café Clock, Fes",
+      "lat": 34.062,
+      "lon": -4.982
+    },
+    {
+      "id": "pick-fes-ruined-garden",
+      "title": "The Ruined Garden",
+      "category": "restaurant",
+      "summary": "Garden restaurant in a half-ruined riad serving Fassi dishes and street-food classics such as bissara and pastilla.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "The Ruined Garden, Fes",
+      "lat": 34.063,
+      "lon": -4.976
+    },
+    {
+      "id": "pick-fes-jnan-sbil",
+      "title": "Jnan Sbil Garden",
+      "nameLocal": "حديقة جنان السبيل",
+      "category": "park_garden",
+      "summary": "Restored royal garden between the medina and Fes el-Jdid, with palm alleys, fountains and a lake.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jnan Sbil Garden, Fes",
+      "lat": 34.059,
+      "lon": -4.989
+    },
+    {
+      "id": "pick-fes-royal-palace-gates",
+      "title": "Royal Palace of Fes",
+      "nameLocal": "دار المخزن",
+      "category": "castle_palace",
+      "summary": "Seven golden bronze doors framed by zellige tiles; the palace is closed, but its facade is the photo.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Royal Palace of Fes, Fes",
+      "lat": 34.055,
+      "lon": -4.991
+    },
+    {
+      "id": "pick-fes-mellah",
+      "title": "Mellah",
+      "nameLocal": "الملاح",
+      "category": "historic_site",
+      "summary": "Old Jewish quarter of balconied houses beside the palace, with the restored Ibn Danan synagogue and Jewish cemetery.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Mellah, Fes",
+      "lat": 34.054,
+      "lon": -4.988
+    },
+    {
+      "id": "pick-fes-marinid-tombs",
+      "title": "Marinid Tombs",
+      "nameLocal": "قبور المرينيين",
+      "category": "viewpoint",
+      "summary": "Crumbling 14th-century tombs on the hill north of the medina, with the classic sunset view across Fes el-Bali.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Marinid Tombs, Fes",
+      "lat": 34.068,
+      "lon": -4.981
+    },
+    {
+      "id": "pick-fes-volubilis",
+      "title": "Volubilis",
+      "nameLocal": "وليلي",
+      "category": "historic_site",
+      "summary": "Roman city ruins with mosaics still in place on the floors, an hour west of Fes; often paired with Meknes.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Volubilis, Fes",
+      "dayTrip": true,
+      "lat": 34.074,
+      "lon": -5.554
+    },
+    {
+      "id": "pick-fes-meknes",
+      "title": "Bab Mansour",
+      "nameLocal": "باب المنصور",
+      "category": "historic_site",
+      "summary": "Monumental gate to Meknes's imperial city, start of a walk to the Moulay Ismail mausoleum and the royal granaries.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Bab Mansour, Fes",
+      "dayTrip": true,
+      "lat": 33.894,
+      "lon": -5.564
+    },
+    {
+      "id": "pick-fes-ifrane",
+      "title": "Ifrane",
+      "nameLocal": "إفران",
+      "category": "park_garden",
+      "summary": "Alpine-style mountain town of pitched roofs and cedar forests, with Barbary macaques in the woods nearby.",
+      "durationMin": 360,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ifrane, Fes",
+      "dayTrip": true,
+      "lat": 33.533,
+      "lon": -5.11
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-fes-fes-el-bali",
+      "name": "Fes el-Bali (Medina)",
+      "vibes": [
+        "culture",
+        "budget",
+        "food"
+      ],
+      "lat": 34.063,
+      "lon": -4.978
+    },
+    {
+      "id": "area-fes-ville-nouvelle",
+      "name": "Ville Nouvelle",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 34.036,
+      "lon": -5.0
+    },
+    {
+      "id": "area-fes-fes-el-jdid",
+      "name": "Fes el-Jdid",
+      "vibes": [
+        "culture",
+        "quiet",
+        "budget"
+      ],
+      "lat": 34.055,
+      "lon": -4.991
+    }
+  ]
+}

@@ -1,0 +1,491 @@
+{
+  "city": "DXB",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-dxb-burj-khalifa",
+      "title": "Burj Khalifa",
+      "nameLocal": "برج خليفة",
+      "category": "landmark",
+      "summary": "The world's tallest building; the At the Top decks on levels 124 and 125 are best booked for the slot just before sunset.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 63,
+      "mapsQuery": "Burj Khalifa, Dubai",
+      "lat": 25.197,
+      "lon": 55.274
+    },
+    {
+      "id": "pick-dxb-dubai-fountain",
+      "title": "Dubai Fountain",
+      "category": "landmark",
+      "summary": "Choreographed water and light shows on Burj Khalifa Lake every half hour after dark; the bridge by Souk Al Bahar has the best angle.",
+      "durationMin": 30,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Dubai Fountain, Dubai",
+      "lat": 25.195,
+      "lon": 55.275
+    },
+    {
+      "id": "pick-dxb-dubai-mall",
+      "title": "Dubai Mall",
+      "category": "shopping",
+      "summary": "Enormous mall at the foot of Burj Khalifa with an aquarium tank, ice rink and gold souk; a good escape from the midday heat.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Dubai Mall, Dubai",
+      "lat": 25.198,
+      "lon": 55.279
+    },
+    {
+      "id": "pick-dxb-al-fahidi",
+      "title": "Al Fahidi Historical Neighbourhood",
+      "nameLocal": "حي الفهيدي التاريخي",
+      "category": "historic_site",
+      "summary": "Restored lanes of coral-stone houses with wind towers, small galleries and cafés from Dubai's pre-oil trading days.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Al Fahidi Historical Neighbourhood, Dubai",
+      "lat": 25.263,
+      "lon": 55.3
+    },
+    {
+      "id": "pick-dxb-al-shindagha-museum",
+      "title": "Al Shindagha Museum",
+      "nameLocal": "متحف الشندغة",
+      "category": "museum",
+      "summary": "Restored houses at the mouth of Dubai Creek telling the city's story, with a standout perfume house about oud and attar.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Al Shindagha Museum, Dubai",
+      "lat": 25.268,
+      "lon": 55.289
+    },
+    {
+      "id": "pick-dxb-abra-crossing",
+      "title": "Bur Dubai Abra Station",
+      "category": "tour",
+      "summary": "Wooden water taxis cross Dubai Creek to the Deira souks for a coin or two; the five-minute ride is the city's oldest commute.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Bur Dubai Abra Station, Dubai",
+      "lat": 25.263,
+      "lon": 55.297
+    },
+    {
+      "id": "pick-dxb-gold-souk",
+      "title": "Dubai Gold Souk",
+      "nameLocal": "سوق الذهب",
+      "category": "market",
+      "summary": "Hundreds of jewellers under a timber roof in Deira, window displays heavy with gold; prices are set by weight plus workmanship.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Dubai Gold Souk, Dubai",
+      "lat": 25.27,
+      "lon": 55.297
+    },
+    {
+      "id": "pick-dxb-spice-souk",
+      "title": "Deira Spice Souk",
+      "nameLocal": "سوق التوابل",
+      "category": "market",
+      "summary": "Sacks of saffron, frankincense, dried limes and rose petals along narrow lanes a short walk from the creek.",
+      "durationMin": 40,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Deira Spice Souk, Dubai",
+      "lat": 25.268,
+      "lon": 55.298
+    },
+    {
+      "id": "pick-dxb-museum-of-the-future",
+      "title": "Museum of the Future",
+      "nameLocal": "متحف المستقبل",
+      "category": "science_tech",
+      "summary": "Torus-shaped building wrapped in Arabic calligraphy, with immersive floors imagining space travel, ecology and wellbeing.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 56,
+      "mapsQuery": "Museum of the Future, Dubai",
+      "lat": 25.219,
+      "lon": 55.282
+    },
+    {
+      "id": "pick-dxb-dubai-frame",
+      "title": "Dubai Frame",
+      "nameLocal": "برواز دبي",
+      "category": "viewpoint",
+      "summary": "A 150-metre gilded picture frame in Zabeel Park; the glass-floored bridge looks at old Dubai on one side and the new city on the other.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 19,
+      "mapsQuery": "Dubai Frame, Dubai",
+      "lat": 25.235,
+      "lon": 55.3
+    },
+    {
+      "id": "pick-dxb-etihad-museum",
+      "title": "Etihad Museum",
+      "nameLocal": "متحف الاتحاد",
+      "category": "museum",
+      "summary": "Tells how the seven emirates united in 1971, beside the round Union House where the agreement was signed.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Etihad Museum, Dubai",
+      "lat": 25.239,
+      "lon": 55.255
+    },
+    {
+      "id": "pick-dxb-alserkal-avenue",
+      "title": "Alserkal Avenue",
+      "category": "gallery",
+      "summary": "Converted warehouses in Al Quoz filled with contemporary galleries, a cinema, coffee roasters and design shops.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Alserkal Avenue, Dubai",
+      "lat": 25.141,
+      "lon": 55.226
+    },
+    {
+      "id": "pick-dxb-ras-al-khor",
+      "title": "Ras Al Khor Wildlife Sanctuary",
+      "nameLocal": "محمية رأس الخور",
+      "category": "nature_spot",
+      "summary": "Wetland at the head of Dubai Creek where flocks of flamingos feed in winter, watched from free hides beside the skyline.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ras Al Khor Wildlife Sanctuary, Dubai",
+      "lat": 25.193,
+      "lon": 55.33
+    },
+    {
+      "id": "pick-dxb-kite-beach",
+      "title": "Kite Beach",
+      "category": "beach",
+      "summary": "Long public beach in Umm Suqeim with a running track, food trucks and kitesurfers, looking along the coast to the Burj Al Arab.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kite Beach, Dubai",
+      "lat": 25.159,
+      "lon": 55.199
+    },
+    {
+      "id": "pick-dxb-jbr-beach",
+      "title": "JBR Beach",
+      "category": "beach",
+      "summary": "Wide sandy beach below the Jumeirah Beach Residence towers, backed by The Walk's cafés and restaurants.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "JBR Beach, Dubai",
+      "lat": 25.078,
+      "lon": 55.133
+    },
+    {
+      "id": "pick-dxb-souk-madinat-jumeirah",
+      "title": "Souk Madinat Jumeirah",
+      "nameLocal": "سوق مدينة جميرا",
+      "category": "shopping",
+      "summary": "Arabian-style souk on canals with abra rides and terrace bars facing the Burj Al Arab.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Souk Madinat Jumeirah, Dubai",
+      "lat": 25.133,
+      "lon": 55.185
+    },
+    {
+      "id": "pick-dxb-ski-dubai",
+      "title": "Ski Dubai",
+      "category": "sport_activity",
+      "summary": "Indoor ski slope inside Mall of the Emirates, with a snow park and resident penguins; gear is included.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "mapsQuery": "Ski Dubai, Dubai",
+      "lat": 25.118,
+      "lon": 55.199
+    },
+    {
+      "id": "pick-dxb-dubai-opera",
+      "title": "Dubai Opera",
+      "nameLocal": "دبي أوبرا",
+      "category": "performance",
+      "summary": "Dhow-shaped hall in Downtown staging opera, ballet, musicals and concerts, a few steps from the fountain.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Dubai Opera, Dubai",
+      "lat": 25.196,
+      "lon": 55.272
+    },
+    {
+      "id": "pick-dxb-global-village",
+      "title": "Global Village",
+      "nameLocal": "القرية العالمية",
+      "category": "theme_park",
+      "summary": "Seasonal open-air fair from about October to April, with pavilions selling food and crafts from dozens of countries.",
+      "durationMin": 240,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Global Village, Dubai",
+      "lat": 25.071,
+      "lon": 55.309
+    },
+    {
+      "id": "pick-dxb-ravi-restaurant",
+      "title": "Ravi Restaurant",
+      "category": "restaurant",
+      "summary": "Satwa Pakistani canteen running since 1978, known for mutton curries, daal and fresh naan until late.",
+      "durationMin": 60,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Ravi Restaurant, Dubai",
+      "lat": 25.232,
+      "lon": 55.278
+    },
+    {
+      "id": "pick-dxb-al-ustad-special-kebab",
+      "title": "Al Ustad Special Kebab",
+      "category": "restaurant",
+      "summary": "Family-run Iranian kebab house in Bur Dubai since 1978, its walls covered in photos of regulars.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Al Ustad Special Kebab, Dubai",
+      "lat": 25.254,
+      "lon": 55.298
+    },
+    {
+      "id": "pick-dxb-arabian-tea-house",
+      "title": "Arabian Tea House",
+      "category": "cafe",
+      "summary": "Courtyard café in Al Fahidi with white benches under a tree, serving Emirati breakfast, karak and mint lemonade.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Arabian Tea House, Dubai",
+      "lat": 25.264,
+      "lon": 55.301
+    },
+    {
+      "id": "pick-dxb-barasti",
+      "title": "Barasti Beach Bar",
+      "category": "bar",
+      "summary": "Long-running beachfront bar at Dubai Marina with sunset views of the Palm and live music most nights.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Barasti Beach Bar, Dubai",
+      "lat": 25.091,
+      "lon": 55.148
+    },
+    {
+      "id": "pick-dxb-hatta-dam",
+      "title": "Hatta Dam",
+      "nameLocal": "سد حتا",
+      "category": "nature_spot",
+      "summary": "Turquoise reservoir in the Hajar Mountains with kayaking, hiking trails and a heritage village nearby.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Hatta Dam, Dubai",
+      "dayTrip": true,
+      "lat": 24.818,
+      "lon": 56.135
+    },
+    {
+      "id": "pick-dxb-al-qudra-lakes",
+      "title": "Al Qudra Lakes",
+      "nameLocal": "بحيرات القدرة",
+      "category": "nature_spot",
+      "summary": "Man-made desert lakes among the dunes with birdlife and camping spots; arrive for sunset and stay for the stars.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Al Qudra Lakes, Dubai",
+      "dayTrip": true,
+      "lat": 24.836,
+      "lon": 55.37
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-dxb-downtown",
+      "name": "Downtown Dubai",
+      "vibes": [
+        "central",
+        "transit",
+        "nightlife"
+      ],
+      "lat": 25.195,
+      "lon": 55.276
+    },
+    {
+      "id": "area-dxb-marina-jbr",
+      "name": "Dubai Marina and JBR",
+      "vibes": [
+        "beach",
+        "nightlife",
+        "food"
+      ],
+      "lat": 25.08,
+      "lon": 55.139
+    },
+    {
+      "id": "area-dxb-bur-dubai",
+      "name": "Bur Dubai and Al Fahidi",
+      "vibes": [
+        "culture",
+        "budget",
+        "food"
+      ],
+      "lat": 25.258,
+      "lon": 55.298
+    },
+    {
+      "id": "area-dxb-deira",
+      "name": "Deira",
+      "vibes": [
+        "budget",
+        "food",
+        "transit"
+      ],
+      "lat": 25.267,
+      "lon": 55.311
+    },
+    {
+      "id": "area-dxb-jumeirah",
+      "name": "Jumeirah",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 25.205,
+      "lon": 55.245
+    }
+  ]
+}

@@ -1,0 +1,386 @@
+{
+  "city": "ADJ",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-adj-citadel",
+      "title": "Amman Citadel",
+      "nameLocal": "جبل القلعة",
+      "category": "historic_site",
+      "summary": "Hilltop ruins of the Temple of Hercules and an Umayyad palace, looking down on downtown and the Roman Theatre; go near sunset.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Amman Citadel, Amman",
+      "lat": 31.954,
+      "lon": 35.935
+    },
+    {
+      "id": "pick-adj-roman-theatre",
+      "title": "Roman Theatre",
+      "nameLocal": "المدرج الروماني",
+      "category": "historic_site",
+      "summary": "Steep 2nd-century theatre for 6,000 cut into the hillside, with two small folklore museums under its wings.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 4,
+      "mapsQuery": "Roman Theatre, Amman",
+      "lat": 31.951,
+      "lon": 35.94
+    },
+    {
+      "id": "pick-adj-grand-husseini-mosque",
+      "title": "Grand Husseini Mosque",
+      "nameLocal": "المسجد الحسيني الكبير",
+      "category": "place_of_worship",
+      "summary": "Pink-and-white stone mosque at the heart of downtown, its plaza the meeting point for the surrounding souks.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Grand Husseini Mosque, Amman",
+      "lat": 31.951,
+      "lon": 35.934
+    },
+    {
+      "id": "pick-adj-king-abdullah-mosque",
+      "title": "King Abdullah I Mosque",
+      "nameLocal": "مسجد الملك عبدالله الأول",
+      "category": "place_of_worship",
+      "summary": "Mosque under a blue mosaic dome that welcomes non-Muslim visitors outside prayer times, with a small Islamic museum.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "King Abdullah I Mosque, Amman",
+      "lat": 31.961,
+      "lon": 35.915
+    },
+    {
+      "id": "pick-adj-jordan-museum",
+      "title": "Jordan Museum",
+      "nameLocal": "متحف الأردن",
+      "category": "museum",
+      "summary": "National museum holding the 9,000-year-old Ain Ghazal statues and fragments of the Dead Sea Scrolls.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Jordan Museum, Amman",
+      "lat": 31.948,
+      "lon": 35.93
+    },
+    {
+      "id": "pick-adj-darat-al-funun",
+      "title": "Darat al Funun",
+      "nameLocal": "دارة الفنون",
+      "category": "gallery",
+      "summary": "Contemporary Arab art in restored 1920s houses on a terraced hillside in Jabal Luweibdeh, with Byzantine church ruins in the garden.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Darat al Funun, Amman",
+      "lat": 31.958,
+      "lon": 35.929
+    },
+    {
+      "id": "pick-adj-rainbow-street",
+      "title": "Rainbow Street",
+      "nameLocal": "شارع الرينبو",
+      "category": "shopping",
+      "summary": "Jabal Amman's lively street of cafés, craft shops and rooftop terraces, busiest on summer evenings.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Rainbow Street, Amman",
+      "lat": 31.951,
+      "lon": 35.924
+    },
+    {
+      "id": "pick-adj-souk-jara",
+      "title": "Souk Jara",
+      "nameLocal": "سوق جارا",
+      "category": "market",
+      "summary": "Friday market off Rainbow Street in the warm months, with handicrafts, street food and live music.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Souk Jara, Amman",
+      "lat": 31.952,
+      "lon": 35.928
+    },
+    {
+      "id": "pick-adj-wild-jordan-center",
+      "title": "Wild Jordan Center",
+      "category": "cafe",
+      "summary": "Nature reserve centre with a café terrace facing the Citadel across the valley, and crafts made by reserve communities.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Wild Jordan Center, Amman",
+      "lat": 31.953,
+      "lon": 35.931
+    },
+    {
+      "id": "pick-adj-hashem",
+      "title": "Hashem Restaurant",
+      "nameLocal": "مطعم هاشم",
+      "category": "street_food",
+      "summary": "Downtown alley institution since the 1950s serving falafel, hummus and fuul with bread and mint tea, open very late.",
+      "durationMin": 45,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Hashem Restaurant, Amman",
+      "lat": 31.953,
+      "lon": 35.933
+    },
+    {
+      "id": "pick-adj-habibah",
+      "title": "Habibah Sweets",
+      "nameLocal": "حلويات حبيبة",
+      "category": "dessert_bakery",
+      "summary": "Queue at the downtown counter for hot knafeh, cheese pastry under orange semolina and syrup, eaten standing.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Habibah Sweets, Amman",
+      "lat": 31.953,
+      "lon": 35.932
+    },
+    {
+      "id": "pick-adj-al-quds-restaurant",
+      "title": "Al Quds Restaurant",
+      "nameLocal": "مطعم القدس",
+      "category": "restaurant",
+      "summary": "Old-school downtown restaurant known for mansaf, lamb cooked in fermented yoghurt sauce and served on rice with pine nuts.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Al Quds Restaurant, Amman",
+      "lat": 31.953,
+      "lon": 35.931
+    },
+    {
+      "id": "pick-adj-sufra",
+      "title": "Sufra",
+      "nameLocal": "سفرة",
+      "category": "restaurant",
+      "summary": "Jordanian home cooking in a 1920s house on Rainbow Street, known for mansaf, maqluba and a garden terrace.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Sufra, Amman",
+      "lat": 31.951,
+      "lon": 35.925
+    },
+    {
+      "id": "pick-adj-al-pasha-turkish-bath",
+      "title": "Al-Pasha Turkish Bath",
+      "nameLocal": "حمام الباشا",
+      "category": "onsen_spa",
+      "summary": "Traditional hammam in Jabal Amman with steam room, scrub, massage and a mud wrap; book ahead.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Al-Pasha Turkish Bath, Amman",
+      "lat": 31.951,
+      "lon": 35.927
+    },
+    {
+      "id": "pick-adj-abdali-boulevard",
+      "title": "Abdali Boulevard",
+      "nameLocal": "بوليفارد العبدلي",
+      "category": "shopping",
+      "summary": "Pedestrian street of shops and restaurants in the new Abdali district, popular for evening strolls.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Abdali Boulevard, Amman",
+      "lat": 31.964,
+      "lon": 35.91
+    },
+    {
+      "id": "pick-adj-royal-automobile-museum",
+      "title": "Royal Automobile Museum",
+      "nameLocal": "متحف السيارات الملكي",
+      "category": "museum",
+      "summary": "King Hussein's cars and motorbikes, from rally cars to state vehicles, in King Hussein Park.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Royal Automobile Museum, Amman",
+      "lat": 31.984,
+      "lon": 35.844
+    },
+    {
+      "id": "pick-adj-jerash",
+      "title": "Jerash",
+      "nameLocal": "جرش",
+      "category": "historic_site",
+      "summary": "Well-preserved Roman city with an oval forum, colonnaded street and two theatres, an hour north of Amman.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Jerash, Amman",
+      "dayTrip": true,
+      "lat": 32.281,
+      "lon": 35.891
+    },
+    {
+      "id": "pick-adj-madaba",
+      "title": "St George's Church",
+      "nameLocal": "كنيسة القديس جاورجيوس",
+      "category": "place_of_worship",
+      "summary": "Greek Orthodox church in Madaba whose floor holds the 6th-century mosaic map of the Holy Land; pair it with Mount Nebo.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "St George's Church, Amman",
+      "dayTrip": true,
+      "lat": 31.718,
+      "lon": 35.794
+    },
+    {
+      "id": "pick-adj-mount-nebo",
+      "title": "Mount Nebo",
+      "nameLocal": "جبل نيبو",
+      "category": "viewpoint",
+      "summary": "Hilltop where Moses is said to have seen the Promised Land, with Byzantine mosaics in its church and a view to the Dead Sea.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Mount Nebo, Amman",
+      "dayTrip": true,
+      "lat": 31.768,
+      "lon": 35.726
+    },
+    {
+      "id": "pick-adj-dead-sea-amman-beach",
+      "title": "Amman Beach",
+      "category": "beach",
+      "summary": "Public beach resort on the Dead Sea for a float in the salty water and a mud rub, cheaper than the hotels next door.",
+      "durationMin": 480,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Amman Beach, Amman",
+      "dayTrip": true,
+      "lat": 31.712,
+      "lon": 35.585
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-adj-downtown",
+      "name": "Downtown (Al Balad)",
+      "vibes": [
+        "culture",
+        "budget",
+        "food"
+      ],
+      "lat": 31.952,
+      "lon": 35.935
+    },
+    {
+      "id": "area-adj-jabal-amman",
+      "name": "Jabal Amman and Rainbow Street",
+      "vibes": [
+        "central",
+        "food",
+        "nightlife"
+      ],
+      "lat": 31.951,
+      "lon": 35.922
+    },
+    {
+      "id": "area-adj-weibdeh",
+      "name": "Jabal Al Weibdeh",
+      "vibes": [
+        "culture",
+        "quiet",
+        "food"
+      ],
+      "lat": 31.96,
+      "lon": 35.925
+    },
+    {
+      "id": "area-adj-abdali-shmeisani",
+      "name": "Abdali and Shmeisani",
+      "vibes": [
+        "transit",
+        "central"
+      ],
+      "lat": 31.968,
+      "lon": 35.905
+    }
+  ]
+}

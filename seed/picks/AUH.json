@@ -1,0 +1,434 @@
+{
+  "city": "AUH",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-auh-sheikh-zayed-grand-mosque",
+      "title": "Sheikh Zayed Grand Mosque",
+      "nameLocal": "جامع الشيخ زايد الكبير",
+      "category": "place_of_worship",
+      "summary": "White marble mosque with 82 domes and one of the world's largest hand-knotted carpets; book a free slot and come for late-afternoon light.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sheikh Zayed Grand Mosque, Abu Dhabi",
+      "lat": 24.413,
+      "lon": 54.475
+    },
+    {
+      "id": "pick-auh-wahat-al-karama",
+      "title": "Wahat Al Karama",
+      "nameLocal": "واحة الكرامة",
+      "category": "monument",
+      "summary": "Memorial of leaning stone tablets and a reflecting pool across the road from the Grand Mosque; pairs easily with a mosque visit.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Wahat Al Karama, Abu Dhabi",
+      "lat": 24.418,
+      "lon": 54.48
+    },
+    {
+      "id": "pick-auh-louvre-abu-dhabi",
+      "title": "Louvre Abu Dhabi",
+      "nameLocal": "متحف اللوفر أبوظبي",
+      "category": "museum",
+      "summary": "World art arranged by era under a vast perforated dome that throws a rain of light onto the galleries and the sea.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 24,
+      "mapsQuery": "Louvre Abu Dhabi, Abu Dhabi",
+      "lat": 24.534,
+      "lon": 54.398
+    },
+    {
+      "id": "pick-auh-manarat-al-saadiyat",
+      "title": "Manarat Al Saadiyat",
+      "nameLocal": "منارة السعديات",
+      "category": "cultural_centre",
+      "summary": "Arts centre in the Saadiyat Cultural District hosting temporary exhibitions and the annual Abu Dhabi Art fair.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Manarat Al Saadiyat, Abu Dhabi",
+      "lat": 24.538,
+      "lon": 54.415
+    },
+    {
+      "id": "pick-auh-abrahamic-family-house",
+      "title": "Abrahamic Family House",
+      "nameLocal": "بيت العائلة الإبراهيمية",
+      "category": "place_of_worship",
+      "summary": "A mosque, a church and a synagogue of matching pale geometry on Saadiyat, open to visitors outside prayer times.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Abrahamic Family House, Abu Dhabi",
+      "lat": 24.539,
+      "lon": 54.412
+    },
+    {
+      "id": "pick-auh-qasr-al-watan",
+      "title": "Qasr Al Watan",
+      "nameLocal": "قصر الوطن",
+      "category": "castle_palace",
+      "summary": "Working presidential palace with a great domed hall and a library of manuscripts; the evening light show plays on its facade.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 24,
+      "mapsQuery": "Qasr Al Watan, Abu Dhabi",
+      "lat": 24.462,
+      "lon": 54.306
+    },
+    {
+      "id": "pick-auh-emirates-palace",
+      "title": "Emirates Palace",
+      "nameLocal": "قصر الإمارات",
+      "category": "landmark",
+      "summary": "Gilded domed hotel on its own beach; walk-in visitors come for the lobby and its café's gold-flaked cappuccino.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Emirates Palace, Abu Dhabi",
+      "lat": 24.462,
+      "lon": 54.317
+    },
+    {
+      "id": "pick-auh-qasr-al-hosn",
+      "title": "Qasr Al Hosn",
+      "nameLocal": "قصر الحصن",
+      "category": "historic_site",
+      "summary": "The city's oldest stone building, a whitewashed fort that grew from an 18th-century watchtower, now a museum of its history.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 11,
+      "mapsQuery": "Qasr Al Hosn, Abu Dhabi",
+      "lat": 24.482,
+      "lon": 54.355
+    },
+    {
+      "id": "pick-auh-heritage-village",
+      "title": "Heritage Village",
+      "nameLocal": "القرية التراثية",
+      "category": "historic_site",
+      "summary": "Reconstructed pre-oil village on the Breakwater with a souk, workshops and a view back across the water to the Corniche.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Heritage Village, Abu Dhabi",
+      "lat": 24.479,
+      "lon": 54.321
+    },
+    {
+      "id": "pick-auh-corniche-beach",
+      "title": "Corniche Beach",
+      "nameLocal": "شاطئ الكورنيش",
+      "category": "beach",
+      "summary": "Lifeguarded city beach along the Corniche with calm water, shaded sections and an eight-kilometre promenade for walking or cycling.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Corniche Beach, Abu Dhabi",
+      "lat": 24.477,
+      "lon": 54.338
+    },
+    {
+      "id": "pick-auh-saadiyat-public-beach",
+      "title": "Saadiyat Public Beach",
+      "category": "beach",
+      "summary": "Soft white sand on the open Gulf where hawksbill turtles nest; quieter than the city beaches, with sunbeds for hire.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Saadiyat Public Beach, Abu Dhabi",
+      "lat": 24.545,
+      "lon": 54.427
+    },
+    {
+      "id": "pick-auh-jubail-mangrove-park",
+      "title": "Jubail Mangrove Park",
+      "nameLocal": "منتزه القرم في الجبيل",
+      "category": "nature_spot",
+      "summary": "Boardwalks through a mangrove forest where crabs and herons are easy to spot; kayak tours paddle the channels at high tide.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jubail Mangrove Park, Abu Dhabi",
+      "lat": 24.546,
+      "lon": 54.487
+    },
+    {
+      "id": "pick-auh-umm-al-emarat-park",
+      "title": "Umm Al Emarat Park",
+      "nameLocal": "حديقة أم الإمارات",
+      "category": "park_garden",
+      "summary": "Landscaped city park with a shade house, an animal barn for children and an open-air amphitheatre for winter events.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Umm Al Emarat Park, Abu Dhabi",
+      "lat": 24.451,
+      "lon": 54.388
+    },
+    {
+      "id": "pick-auh-ferrari-world",
+      "title": "Ferrari World",
+      "nameLocal": "عالم فيراري",
+      "category": "theme_park",
+      "summary": "Indoor theme park under a red roof on Yas Island, home to Formula Rossa, one of the world's fastest roller coasters.",
+      "durationMin": 300,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 130,
+      "mapsQuery": "Ferrari World, Abu Dhabi",
+      "lat": 24.484,
+      "lon": 54.607
+    },
+    {
+      "id": "pick-auh-yas-waterworld",
+      "title": "Yas Waterworld",
+      "category": "theme_park",
+      "summary": "Large waterpark with slides themed on pearl diving, a surf wave and a lazy river beside Ferrari World.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 130,
+      "mapsQuery": "Yas Waterworld, Abu Dhabi",
+      "lat": 24.488,
+      "lon": 54.599
+    },
+    {
+      "id": "pick-auh-seaworld-yas",
+      "title": "SeaWorld Yas Island",
+      "category": "aquarium_zoo",
+      "summary": "Indoor marine-life park built around themed realms, with one of the largest aquariums in the world.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 140,
+      "mapsQuery": "SeaWorld Yas Island, Abu Dhabi",
+      "lat": 24.49,
+      "lon": 54.594
+    },
+    {
+      "id": "pick-auh-yas-marina-circuit",
+      "title": "Yas Marina Circuit",
+      "nameLocal": "حلبة مرسي ياس",
+      "category": "sports_venue",
+      "summary": "Formula 1 track that runs behind-the-scenes tours, driving experiences and open cycling and running nights on the circuit.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Yas Marina Circuit, Abu Dhabi",
+      "lat": 24.467,
+      "lon": 54.603
+    },
+    {
+      "id": "pick-auh-yas-bay",
+      "title": "Yas Bay Waterfront",
+      "category": "nightlife",
+      "summary": "Waterfront strip of restaurants, bars and terraces beside Etihad Arena, busiest on concert and race nights.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Yas Bay Waterfront, Abu Dhabi",
+      "lat": 24.465,
+      "lon": 54.61
+    },
+    {
+      "id": "pick-auh-mina-zayed-fish-market",
+      "title": "Mina Zayed Fish Market",
+      "nameLocal": "سوق السمك ميناء زايد",
+      "category": "market",
+      "summary": "Port fish market where stalls sell the morning catch and neighbouring counters will clean and cook your choice.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mina Zayed Fish Market, Abu Dhabi",
+      "lat": 24.523,
+      "lon": 54.38
+    },
+    {
+      "id": "pick-auh-galleria-al-maryah",
+      "title": "The Galleria Al Maryah Island",
+      "category": "shopping",
+      "summary": "Upmarket mall on Al Maryah Island whose waterfront restaurants and promenade look across to Al Reem.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "The Galleria Al Maryah Island, Abu Dhabi",
+      "lat": 24.501,
+      "lon": 54.39
+    },
+    {
+      "id": "pick-auh-al-ain-oasis",
+      "title": "Al Ain Oasis",
+      "nameLocal": "واحة العين",
+      "category": "nature_spot",
+      "summary": "UNESCO-listed date palm oasis watered by ancient falaj channels, close to Al Jahili Fort and the Al Ain National Museum.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Al Ain Oasis, Abu Dhabi",
+      "dayTrip": true,
+      "lat": 24.215,
+      "lon": 55.767
+    },
+    {
+      "id": "pick-auh-jebel-hafeet",
+      "title": "Jebel Hafeet",
+      "nameLocal": "جبل حفيت",
+      "category": "viewpoint",
+      "summary": "Al Ain's mountain on the Omani border, climbed by a road of sweeping bends to a summit viewpoint for sunset.",
+      "durationMin": 240,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jebel Hafeet, Abu Dhabi",
+      "dayTrip": true,
+      "lat": 24.059,
+      "lon": 55.777
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-auh-corniche",
+      "name": "Corniche and Al Khalidiyah",
+      "vibes": [
+        "central",
+        "beach",
+        "food"
+      ],
+      "lat": 24.473,
+      "lon": 54.34
+    },
+    {
+      "id": "area-auh-saadiyat",
+      "name": "Saadiyat Island",
+      "vibes": [
+        "beach",
+        "culture",
+        "quiet"
+      ],
+      "lat": 24.54,
+      "lon": 54.43
+    },
+    {
+      "id": "area-auh-yas",
+      "name": "Yas Island",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": 24.49,
+      "lon": 54.605
+    },
+    {
+      "id": "area-auh-al-maryah-reem",
+      "name": "Al Maryah and Al Reem Islands",
+      "vibes": [
+        "central",
+        "food"
+      ],
+      "lat": 24.499,
+      "lon": 54.398
+    }
+  ]
+}

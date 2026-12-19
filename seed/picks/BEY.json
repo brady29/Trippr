@@ -1,0 +1,423 @@
+{
+  "city": "BEY",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-bey-national-museum",
+      "title": "National Museum of Beirut",
+      "nameLocal": "المتحف الوطني في بيروت",
+      "category": "museum",
+      "summary": "Phoenician sarcophagi, Roman mosaics and a film on how curators encased the collection in concrete during the civil war.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "National Museum of Beirut, Beirut",
+      "lat": 33.878,
+      "lon": 35.515
+    },
+    {
+      "id": "pick-bey-sursock-museum",
+      "title": "Sursock Museum",
+      "nameLocal": "متحف سرسق",
+      "category": "gallery",
+      "summary": "White 1912 villa in Achrafieh holding modern Lebanese art, restored and reopened after the 2020 port explosion.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sursock Museum, Beirut",
+      "lat": 33.892,
+      "lon": 35.517
+    },
+    {
+      "id": "pick-bey-beit-beirut",
+      "title": "Beit Beirut",
+      "nameLocal": "بيت بيروت",
+      "category": "museum",
+      "summary": "Bullet-scarred Ottoman-era building on the former Green Line, kept as a museum and memorial of the civil war.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Beit Beirut, Beirut",
+      "lat": 33.886,
+      "lon": 35.507
+    },
+    {
+      "id": "pick-bey-mohammad-al-amin-mosque",
+      "title": "Mohammad Al-Amin Mosque",
+      "nameLocal": "مسجد محمد الأمين",
+      "category": "place_of_worship",
+      "summary": "Blue-domed Ottoman-revival mosque on Martyrs' Square, beside St George's Maronite Cathedral.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Mohammad Al-Amin Mosque, Beirut",
+      "lat": 33.896,
+      "lon": 35.506
+    },
+    {
+      "id": "pick-bey-martyrs-square",
+      "title": "Martyrs' Square",
+      "nameLocal": "ساحة الشهداء",
+      "category": "monument",
+      "summary": "Bullet-pocked bronze statue of the 1916 martyrs on the downtown square that has held the city's mass protests.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Martyrs' Square, Beirut",
+      "lat": 33.896,
+      "lon": 35.508
+    },
+    {
+      "id": "pick-bey-roman-baths",
+      "title": "Roman Baths",
+      "nameLocal": "الحمامات الرومانية",
+      "category": "historic_site",
+      "summary": "Excavated Roman bathhouse foundations set below the Grand Serail hill, with steps and lawns around them.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Roman Baths, Beirut",
+      "lat": 33.897,
+      "lon": 35.503
+    },
+    {
+      "id": "pick-bey-beirut-souks",
+      "title": "Beirut Souks",
+      "nameLocal": "أسواق بيروت",
+      "category": "shopping",
+      "summary": "Rafael Moneo's modern souk on the old market streets downtown, with shops, cinemas and Roman ruins along the way.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Beirut Souks, Beirut",
+      "lat": 33.9,
+      "lon": 35.503
+    },
+    {
+      "id": "pick-bey-zaitunay-bay",
+      "title": "Zaitunay Bay",
+      "nameLocal": "زيتونة باي",
+      "category": "landmark",
+      "summary": "Yacht marina promenade lined with restaurant terraces, good for a sunset stroll from the Corniche.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Zaitunay Bay, Beirut",
+      "lat": 33.902,
+      "lon": 35.494
+    },
+    {
+      "id": "pick-bey-corniche",
+      "title": "Corniche Beirut",
+      "nameLocal": "كورنيش بيروت",
+      "category": "viewpoint",
+      "summary": "Seafront promenade where Beirutis jog, fish and sell corn and coffee, running from Ain el-Mreisseh to Raouché.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Corniche Beirut, Beirut",
+      "lat": 33.9,
+      "lon": 35.48
+    },
+    {
+      "id": "pick-bey-pigeon-rocks",
+      "title": "Raouché Rocks",
+      "nameLocal": "صخرة الروشة",
+      "category": "nature_spot",
+      "summary": "Two sea arches off the Raouché cliffs; take a small boat through them from the harbour below or watch sunset from above.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Raouché Rocks, Beirut",
+      "lat": 33.89,
+      "lon": 35.471
+    },
+    {
+      "id": "pick-bey-ramlet-al-baida",
+      "title": "Ramlet al-Baida",
+      "nameLocal": "الرملة البيضاء",
+      "category": "beach",
+      "summary": "Beirut's only large free public sand beach, below the cliffs south of Raouché.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Ramlet al-Baida, Beirut",
+      "lat": 33.878,
+      "lon": 35.478
+    },
+    {
+      "id": "pick-bey-aub-campus",
+      "title": "American University of Beirut Campus",
+      "category": "park_garden",
+      "summary": "Leafy hillside campus of 19th-century stone halls dropping to the sea, with an archaeological museum open to visitors.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "American University of Beirut Campus, Beirut",
+      "lat": 33.9,
+      "lon": 35.481
+    },
+    {
+      "id": "pick-bey-horsh-beirut",
+      "title": "Horsh Beirut",
+      "nameLocal": "حرش بيروت",
+      "category": "park_garden",
+      "summary": "The city's largest pine forest park, reopened to the public after years behind fences.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Horsh Beirut, Beirut",
+      "lat": 33.87,
+      "lon": 35.508
+    },
+    {
+      "id": "pick-bey-hamra-street",
+      "title": "Hamra Street",
+      "nameLocal": "شارع الحمراء",
+      "category": "shopping",
+      "summary": "Busy commercial street of bookshops, cafés and bars near the American University, lively until late.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Hamra Street, Beirut",
+      "lat": 33.896,
+      "lon": 35.483
+    },
+    {
+      "id": "pick-bey-cafe-younes",
+      "title": "Café Younes",
+      "nameLocal": "مقهى يونس",
+      "category": "cafe",
+      "summary": "Coffee roaster in Hamra since 1935, serving its own beans in a small café much loved by students and writers.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Café Younes, Beirut",
+      "lat": 33.896,
+      "lon": 35.486
+    },
+    {
+      "id": "pick-bey-barbar",
+      "title": "Barbar",
+      "nameLocal": "بربر",
+      "category": "street_food",
+      "summary": "Round-the-clock Hamra snack bar for shawarma, falafel, manakish and fresh juice, a late-night staple.",
+      "durationMin": 30,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Barbar, Beirut",
+      "lat": 33.894,
+      "lon": 35.486
+    },
+    {
+      "id": "pick-bey-bourj-hammoud",
+      "title": "Bourj Hammoud",
+      "nameLocal": "برج حمود",
+      "category": "street_food",
+      "summary": "Armenian district of jewellers, spice shops and bakeries; try lahmajoun, soujouk and basturma from the small grills.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Bourj Hammoud, Beirut",
+      "lat": 33.892,
+      "lon": 35.539
+    },
+    {
+      "id": "pick-bey-mar-mikhael",
+      "title": "Mar Mikhael",
+      "nameLocal": "مار مخايل",
+      "category": "nightlife",
+      "summary": "Armenia Street's string of small bars, pubs and restaurants in old houses, the centre of Beirut's nightlife.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Mar Mikhael, Beirut",
+      "lat": 33.898,
+      "lon": 35.525
+    },
+    {
+      "id": "pick-bey-gemmayze",
+      "title": "Gemmayze",
+      "nameLocal": "الجميزة",
+      "category": "bar",
+      "summary": "Rue Gouraud's bars and cafés in restored Ottoman and French-era houses, near the colourful Saint Nicolas stairs.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Gemmayze, Beirut",
+      "lat": 33.896,
+      "lon": 35.516
+    },
+    {
+      "id": "pick-bey-jeita-grotto",
+      "title": "Jeita Grotto",
+      "nameLocal": "مغارة جعيتا",
+      "category": "nature_spot",
+      "summary": "Two limestone caves: walk through the upper gallery of chandelier formations and ride a boat through the lower one.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "mapsQuery": "Jeita Grotto, Beirut",
+      "lat": 33.944,
+      "lon": 35.641
+    },
+    {
+      "id": "pick-bey-harissa",
+      "title": "Our Lady of Lebanon",
+      "nameLocal": "سيدة لبنان",
+      "category": "viewpoint",
+      "summary": "Bronze Virgin on a hilltop above Jounieh Bay, reached by a cable car from the coast for wide sea views.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Our Lady of Lebanon, Beirut",
+      "lat": 33.981,
+      "lon": 35.651
+    },
+    {
+      "id": "pick-bey-byblos",
+      "title": "Byblos",
+      "nameLocal": "جبيل",
+      "category": "historic_site",
+      "summary": "Ancient port town with a Crusader castle, layers of Phoenician and Roman ruins, and a fishing harbour of seafood restaurants.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Byblos, Beirut",
+      "dayTrip": true,
+      "lat": 34.121,
+      "lon": 35.647
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-bey-hamra",
+      "name": "Hamra",
+      "vibes": [
+        "central",
+        "food",
+        "budget"
+      ],
+      "lat": 33.896,
+      "lon": 35.483
+    },
+    {
+      "id": "area-bey-achrafieh",
+      "name": "Achrafieh",
+      "vibes": [
+        "culture",
+        "quiet",
+        "food"
+      ],
+      "lat": 33.888,
+      "lon": 35.52
+    },
+    {
+      "id": "area-bey-gemmayze-mar-mikhael",
+      "name": "Gemmayze and Mar Mikhael",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": 33.897,
+      "lon": 35.52
+    },
+    {
+      "id": "area-bey-downtown",
+      "name": "Downtown",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 33.898,
+      "lon": 35.505
+    }
+  ]
+}
