@@ -26,7 +26,7 @@ import { RouteGlobe, type GlobeStop } from "./route-globe";
 import { Flaps } from "./shell";
 import { AirportField, GroupField, PlacesField, SIGNUP_STEPS, StepLabel, WhenFields } from "./signup-steps";
 import { TryIt } from "./try-it";
-import { Button } from "./ui";
+import { Button, buttonClass } from "./ui";
 
 /** A sample trip for the welcome scene: westward round the world, from Tokyo to Mexico City. */
 export const SAMPLE: GlobeStop[] = [
@@ -632,6 +632,18 @@ export function Welcome({ children, signIn }: { children: ReactNode; signIn?: Re
               <p className="max-w-md text-[15px] leading-relaxed text-[#d4d4d4] [text-shadow:0_1px_12px_rgb(0_0_0)]">
                 Tell Gadaboo where the group wants to go and when, and it drafts a route for everyone. Gadaboo takes your taste into account: everyone votes on ideas, and it keeps an eye on visa days, fixed-date events, bookings and the budget.
               </p>
+              {/* A whole trip in one tap, before any question: the sample's shared page, drawn on the server. A plain
+                  link, so it works before the page's script has loaded; not prefetched, so it doesn't count a view
+                  or compete with the first screen for the connection. */}
+              <Link
+                href="/sample"
+                prefetch={false}
+                className={buttonClass({ variant: "board" }, "h-11 gap-2 rounded-full border-white/25 bg-black/55 px-5 text-white backdrop-blur-md hover:border-white/60 hover:text-white")}
+                data-testid="welcome-sample"
+              >
+                Look around a sample trip
+                <span aria-hidden>→</span>
+              </Link>
               {/* Step 1, straight after the pitch at every width, so signing up starts on the first screen. */}
               <form
                 id="signup-step-1"
