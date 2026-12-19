@@ -17,8 +17,18 @@
       ],
       "costCad": 9,
       "mapsQuery": "Amber Fort, Jaipur",
-      "lat": 26.986,
-      "lon": 75.851
+      "lat": 26.98598,
+      "lon": 75.8508,
+      "verified": {
+        "source": "overture",
+        "id": "4fafd693-b73e-483f-844d-3ca1ba339f73",
+        "name": "Amber Fort",
+        "distanceM": 20,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.986,
+        "authorLon": 75.851
+      }
     },
     {
       "id": "pick-jai-panna-meena-ka-kund",
@@ -32,8 +42,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Panna Meena ka Kund, Jaipur",
-      "lat": 26.987,
-      "lon": 75.855
+      "lat": 26.99115,
+      "lon": 75.85122,
+      "verified": {
+        "source": "overture",
+        "id": "ed92e609-8d65-4e0c-b61e-a786800000ca",
+        "name": "Panna Meena Ka Kund",
+        "distanceM": 594,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.987,
+        "authorLon": 75.855
+      }
     },
     {
       "id": "pick-jai-jaigarh-fort",
@@ -49,8 +69,18 @@
       ],
       "costCad": 4,
       "mapsQuery": "Jaigarh Fort, Jaipur",
-      "lat": 26.985,
-      "lon": 75.846
+      "lat": 26.98408,
+      "lon": 75.84521,
+      "verified": {
+        "source": "overture",
+        "id": "ed8848d0-3e59-4cc5-b026-9c18724b0404",
+        "name": "Jaigarh Fort",
+        "distanceM": 129,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.985,
+        "authorLon": 75.846
+      }
     },
     {
       "id": "pick-jai-nahargarh-fort",
@@ -66,8 +96,18 @@
       ],
       "costCad": 4,
       "mapsQuery": "Nahargarh Fort, Jaipur",
-      "lat": 26.937,
-      "lon": 75.815
+      "lat": 26.93733,
+      "lon": 75.81551,
+      "verified": {
+        "source": "overture",
+        "id": "1bb0987f-aeec-422d-bafb-4bf14359efb2",
+        "name": "Nahargarh Fort",
+        "distanceM": 62,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.937,
+        "authorLon": 75.815
+      }
     },
     {
       "id": "pick-jai-hawa-mahal",
@@ -85,7 +125,17 @@
       "costCad": 4,
       "mapsQuery": "Hawa Mahal, Jaipur",
       "lat": 26.924,
-      "lon": 75.827
+      "lon": 75.8267,
+      "verified": {
+        "source": "overture",
+        "id": "4ab32343-125d-4471-9aa6-4212029c328f",
+        "name": "Hawa Mahal",
+        "distanceM": 30,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.924,
+        "authorLon": 75.827
+      }
     },
     {
       "id": "pick-jai-city-palace",
@@ -99,8 +149,18 @@
       "goodFor": [],
       "costCad": 20,
       "mapsQuery": "City Palace, Jaipur",
-      "lat": 26.926,
-      "lon": 75.824
+      "lat": 26.92624,
+      "lon": 75.82383,
+      "verified": {
+        "source": "overture",
+        "id": "17df56f8-bc04-4e93-946e-09f3a8f6ca9c",
+        "name": "City Palace",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.926,
+        "authorLon": 75.824
+      }
     },
     {
       "id": "pick-jai-jantar-mantar",
@@ -114,8 +174,18 @@
       "goodFor": [],
       "costCad": 4,
       "mapsQuery": "Jantar Mantar, Jaipur",
-      "lat": 26.925,
-      "lon": 75.825
+      "lat": 26.92478,
+      "lon": 75.82453,
+      "verified": {
+        "source": "overture",
+        "id": "d66da664-d862-4c21-8f60-4738a6d2963d",
+        "name": "Jantar Mantar",
+        "distanceM": 53,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.925,
+        "authorLon": 75.825
+      }
     },
     {
       "id": "pick-jai-albert-hall",
@@ -132,8 +202,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Albert Hall Museum, Jaipur",
-      "lat": 26.912,
-      "lon": 75.82
+      "lat": 26.91164,
+      "lon": 75.81945,
+      "verified": {
+        "source": "overture",
+        "id": "e5e6e358-148c-4089-9377-235bdba591b0",
+        "name": "Albert Hall Museum",
+        "distanceM": 67,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.912,
+        "authorLon": 75.82
+      }
     },
     {
       "id": "pick-jai-jal-mahal",
@@ -149,8 +229,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Jal Mahal, Jaipur",
-      "lat": 26.954,
-      "lon": 75.846
+      "lat": 26.9461,
+      "lon": 75.83868,
+      "verified": {
+        "source": "overture",
+        "id": "46149185-35c2-4005-9509-247ee37e23db",
+        "name": "Jal Mahal",
+        "distanceM": 1140,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.954,
+        "authorLon": 75.846
+      }
     },
     {
       "id": "pick-jai-galtaji",
@@ -166,8 +256,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Galtaji Temple, Jaipur",
-      "lat": 26.917,
-      "lon": 75.858
+      "lat": 26.9172,
+      "lon": 75.85786,
+      "verified": {
+        "source": "overture",
+        "id": "d8c801f9-fb98-479e-9155-ba8bf457b5eb",
+        "name": "Galtaji Temple",
+        "distanceM": 26,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.917,
+        "authorLon": 75.858
+      }
     },
     {
       "id": "pick-jai-birla-mandir",
@@ -181,8 +281,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Birla Mandir, Jaipur",
-      "lat": 26.892,
-      "lon": 75.815
+      "lat": 26.89218,
+      "lon": 75.81539,
+      "verified": {
+        "source": "overture",
+        "id": "b733787f-205f-4e82-aeb7-f1ec306ee87d",
+        "name": "Birla Mandir",
+        "distanceM": 44,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.892,
+        "authorLon": 75.815
+      }
     },
     {
       "id": "pick-jai-patrika-gate",
@@ -196,8 +306,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Patrika Gate, Jaipur",
-      "lat": 26.842,
-      "lon": 75.805
+      "lat": 26.83969,
+      "lon": 75.80324,
+      "verified": {
+        "source": "overture",
+        "id": "3bb2af47-25cc-4e65-9f75-cee31d8dc0c4",
+        "name": "The Patrika Gate",
+        "distanceM": 311,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.842,
+        "authorLon": 75.805
+      }
     },
     {
       "id": "pick-jai-johari-bazaar",
@@ -210,8 +330,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Johari Bazaar, Jaipur",
-      "lat": 26.922,
-      "lon": 75.827
+      "lat": 26.92117,
+      "lon": 75.82648,
+      "verified": {
+        "source": "overture",
+        "id": "e02a4c8d-4cfb-405b-aad9-26b72dab4ba0",
+        "name": "Johari Bazaar",
+        "distanceM": 106,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.922,
+        "authorLon": 75.827
+      }
     },
     {
       "id": "pick-jai-bapu-bazaar",
@@ -224,8 +354,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Bapu Bazaar, Jaipur",
-      "lat": 26.916,
-      "lon": 75.82
+      "lat": 26.91672,
+      "lon": 75.82205,
+      "verified": {
+        "source": "overture",
+        "id": "32bad325-cebe-4e1c-8660-cdeacdbc8f08",
+        "name": "Bapu Bazaar",
+        "distanceM": 219,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.916,
+        "authorLon": 75.82
+      }
     },
     {
       "id": "pick-jai-lmb",
@@ -240,8 +380,18 @@
         "rain"
       ],
       "mapsQuery": "LMB, Johari Bazaar, Jaipur",
-      "lat": 26.921,
-      "lon": 75.826
+      "lat": 26.92076,
+      "lon": 75.82626,
+      "verified": {
+        "source": "overture",
+        "id": "90832b8f-2b6f-479b-ae27-e7b727ff9a9f",
+        "name": "Laxmi Mishthan Bhandar",
+        "distanceM": 36,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.921,
+        "authorLon": 75.826
+      }
     },
     {
       "id": "pick-jai-rawat-mishthan-bhandar",
@@ -254,8 +404,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Rawat Mishthan Bhandar, Jaipur",
-      "lat": 26.923,
-      "lon": 75.8
+      "lat": 26.92123,
+      "lon": 75.79668,
+      "verified": {
+        "source": "overture",
+        "id": "ff6c4bc7-d96a-47f3-9063-4933e606d04b",
+        "name": "Rawat Misthan Bhandar",
+        "distanceM": 384,
+        "score": 0.859,
+        "release": "2026-12-16.0",
+        "authorLat": 26.923,
+        "authorLon": 75.8
+      }
     },
     {
       "id": "pick-jai-masala-chowk",
@@ -270,8 +430,18 @@
         "families"
       ],
       "mapsQuery": "Masala Chowk, Jaipur",
-      "lat": 26.911,
-      "lon": 75.817
+      "lat": 26.91027,
+      "lon": 75.82029,
+      "verified": {
+        "source": "overture",
+        "id": "c51c8793-c7f7-49cd-a8d1-b6070de61aeb",
+        "name": "Masala Chowk",
+        "distanceM": 336,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.911,
+        "authorLon": 75.817
+      }
     },
     {
       "id": "pick-jai-raj-mandir",
@@ -288,7 +458,8 @@
       ],
       "mapsQuery": "Raj Mandir Cinema, Jaipur",
       "lat": 26.916,
-      "lon": 75.81
+      "lon": 75.81,
+      "verified": null
     },
     {
       "id": "pick-jai-chokhi-dhani",
@@ -304,7 +475,8 @@
       ],
       "mapsQuery": "Chokhi Dhani, Jaipur",
       "lat": 26.767,
-      "lon": 75.837
+      "lon": 75.837,
+      "verified": null
     },
     {
       "id": "pick-jai-chand-baori",
@@ -321,7 +493,8 @@
       "mapsQuery": "Chand Baori, Jaipur",
       "dayTrip": true,
       "lat": 27.007,
-      "lon": 76.607
+      "lon": 76.607,
+      "verified": null
     }
   ],
   "areas": [

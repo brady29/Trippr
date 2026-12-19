@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Galle Fort",
-      "lat": 6.026,
-      "lon": 80.217
+      "lat": 6.02642,
+      "lon": 80.2168,
+      "verified": {
+        "source": "overture",
+        "id": "1347ed1b-90bb-48a3-b0f3-b9774d5d14c9",
+        "name": "Galle Fort",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.026,
+        "authorLon": 80.217
+      }
     },
     {
       "id": "pick-kct-galle-lighthouse",
@@ -34,8 +44,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Galle Lighthouse, Galle",
-      "lat": 6.024,
-      "lon": 80.219
+      "lat": 6.02413,
+      "lon": 80.21931,
+      "verified": {
+        "source": "overture",
+        "id": "c6ce2264-cbe9-44be-81d9-53a66e96eb02",
+        "name": "Galle Fort Lighthouse",
+        "distanceM": 37,
+        "score": 0.882,
+        "release": "2026-12-16.0",
+        "authorLat": 6.024,
+        "authorLon": 80.219
+      }
     },
     {
       "id": "pick-kct-flag-rock",
@@ -52,7 +72,8 @@
       "costCad": 0,
       "mapsQuery": "Flag Rock, Galle",
       "lat": 6.024,
-      "lon": 80.216
+      "lon": 80.216,
+      "verified": null
     },
     {
       "id": "pick-kct-dutch-reformed-church",
@@ -65,8 +86,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Dutch Reformed Church, Galle",
-      "lat": 6.029,
-      "lon": 80.217
+      "lat": 6.02822,
+      "lon": 80.21713,
+      "verified": {
+        "source": "overture",
+        "id": "c260deab-62ad-4efc-a9e7-fe4731038fd7",
+        "name": "Dutch Reformed Church",
+        "distanceM": 88,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.029,
+        "authorLon": 80.217
+      }
     },
     {
       "id": "pick-kct-maritime-museum",
@@ -81,8 +112,18 @@
         "rain"
       ],
       "mapsQuery": "National Maritime Museum, Galle",
-      "lat": 6.028,
-      "lon": 80.219
+      "lat": 6.02805,
+      "lon": 80.21791,
+      "verified": {
+        "source": "overture",
+        "id": "793a43a8-d0b6-46d2-ad20-9ac81d01b96b",
+        "name": "The National Maritime Museum Galle",
+        "distanceM": 121,
+        "score": 0.865,
+        "release": "2026-12-16.0",
+        "authorLat": 6.028,
+        "authorLon": 80.219
+      }
     },
     {
       "id": "pick-kct-pedlar-street",
@@ -96,7 +137,8 @@
       "goodFor": [],
       "mapsQuery": "Pedlar Street, Galle",
       "lat": 6.027,
-      "lon": 80.217
+      "lon": 80.217,
+      "verified": null
     },
     {
       "id": "pick-kct-dutch-market",
@@ -109,8 +151,18 @@
       "priceLevel": "free",
       "goodFor": [],
       "mapsQuery": "Old Dutch Market, Galle",
-      "lat": 6.033,
-      "lon": 80.215
+      "lat": 6.03577,
+      "lon": 80.21972,
+      "verified": {
+        "source": "overture",
+        "id": "4356e195-5883-4d01-9f31-9285173ca012",
+        "name": "Dutch Market",
+        "distanceM": 606,
+        "score": 0.88,
+        "release": "2026-12-16.0",
+        "authorLat": 6.033,
+        "authorLon": 80.215
+      }
     },
     {
       "id": "pick-kct-galle-stadium",
@@ -123,8 +175,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Galle International Stadium, Galle",
-      "lat": 6.032,
-      "lon": 80.214
+      "lat": 6.03155,
+      "lon": 80.21603,
+      "verified": {
+        "source": "overture",
+        "id": "745c8716-1bb2-4c5e-8308-7e6bd7411294",
+        "name": "Galle International Cricket Stadium",
+        "distanceM": 231,
+        "score": 0.877,
+        "release": "2026-12-16.0",
+        "authorLat": 6.032,
+        "authorLon": 80.214
+      }
     },
     {
       "id": "pick-kct-japanese-peace-pagoda",
@@ -140,8 +202,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Japanese Peace Pagoda, Galle",
-      "lat": 6.017,
-      "lon": 80.239
+      "lat": 6.01592,
+      "lon": 80.23802,
+      "verified": {
+        "source": "overture",
+        "id": "beaf0ed4-93d1-4ac2-acaf-db0f592d6db8",
+        "name": "Japanese Peace Pagoda",
+        "distanceM": 162,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.017,
+        "authorLon": 80.239
+      }
     },
     {
       "id": "pick-kct-jungle-beach",
@@ -155,8 +227,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Jungle Beach, Galle",
-      "lat": 6.02,
-      "lon": 80.24
+      "lat": 6.01736,
+      "lon": 80.23759,
+      "verified": {
+        "source": "overture",
+        "id": "9200221d-62f8-42bb-82c1-b4b9ef563703",
+        "name": "Jungle Beach Restaurant",
+        "distanceM": 396,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.02,
+        "authorLon": 80.24
+      }
     },
     {
       "id": "pick-kct-unawatuna-beach",
@@ -173,8 +255,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Unawatuna Beach, Galle",
-      "lat": 6.01,
-      "lon": 80.249
+      "lat": 6.00947,
+      "lon": 80.24738,
+      "verified": {
+        "source": "overture",
+        "id": "59e36d55-2a89-4adf-b853-d291a757c99d",
+        "name": "Unawatuna beach side",
+        "distanceM": 188,
+        "score": 0.875,
+        "release": "2026-12-16.0",
+        "authorLat": 6.01,
+        "authorLon": 80.249
+      }
     },
     {
       "id": "pick-kct-koggala-lake",
@@ -189,8 +281,18 @@
         "families"
       ],
       "mapsQuery": "Koggala Lake, Galle",
-      "lat": 5.995,
-      "lon": 80.327
+      "lat": 6.00071,
+      "lon": 80.33522,
+      "verified": {
+        "source": "overture",
+        "id": "240ff3b8-c7cd-418d-9d55-f8f2a1a2295f",
+        "name": "Koggala Lake",
+        "distanceM": 1109,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.995,
+        "authorLon": 80.327
+      }
     },
     {
       "id": "pick-kct-martin-wickramasinghe-museum",
@@ -205,8 +307,18 @@
         "rain"
       ],
       "mapsQuery": "Martin Wickramasinghe Folk Museum, Galle",
-      "lat": 5.99,
-      "lon": 80.328
+      "lat": 5.98994,
+      "lon": 80.32803,
+      "verified": {
+        "source": "overture",
+        "id": "fbc42c38-9329-4008-80c2-7fb452a1e0b2",
+        "name": "Martin Wickramasinghe Folk Museum",
+        "distanceM": 8,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.99,
+        "authorLon": 80.328
+      }
     },
     {
       "id": "pick-kct-handunugoda-tea-estate",
@@ -221,7 +333,8 @@
       "costCad": 0,
       "mapsQuery": "Handunugoda Tea Estate, Ahangama",
       "lat": 5.987,
-      "lon": 80.351
+      "lon": 80.351,
+      "verified": null
     },
     {
       "id": "pick-kct-hikkaduwa-beach",
@@ -237,8 +350,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Hikkaduwa Beach, Hikkaduwa",
-      "lat": 6.138,
-      "lon": 80.1
+      "lat": 6.13845,
+      "lon": 80.09951,
+      "verified": {
+        "source": "overture",
+        "id": "5c268cb8-b8b4-4db2-abc7-5c79ba744774",
+        "name": "Hikkaduwa Beach Hotel",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.138,
+        "authorLon": 80.1
+      }
     },
     {
       "id": "pick-kct-mirissa-beach",
@@ -255,8 +378,18 @@
       "costCad": 0,
       "mapsQuery": "Mirissa Beach, Mirissa",
       "dayTrip": true,
-      "lat": 5.946,
-      "lon": 80.459
+      "lat": 5.9529,
+      "lon": 80.45447,
+      "verified": {
+        "source": "overture",
+        "id": "cd8295ce-c8e1-4bd1-8747-e414bf11ca6f",
+        "name": "Mirissa Beach",
+        "distanceM": 916,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.946,
+        "authorLon": 80.459
+      }
     }
   ],
   "areas": [

@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Gateway of India, Mumbai",
-      "lat": 18.922,
-      "lon": 72.835
+      "lat": 18.92196,
+      "lon": 72.83463,
+      "verified": {
+        "source": "overture",
+        "id": "9fc1ad66-e178-4b68-8816-23f9068e4524",
+        "name": "Gateway of India",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.922,
+        "authorLon": 72.835
+      }
     },
     {
       "id": "pick-bom-elephanta-caves",
@@ -34,8 +44,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Elephanta Caves, Mumbai",
-      "lat": 18.963,
-      "lon": 72.932
+      "lat": 18.96347,
+      "lon": 72.9315,
+      "verified": {
+        "source": "overture",
+        "id": "cb0d083e-f5d1-4db0-8168-1830ce5fd2cb",
+        "name": "Elephanta Caves",
+        "distanceM": 75,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.963,
+        "authorLon": 72.932
+      }
     },
     {
       "id": "pick-bom-csmt",
@@ -49,8 +69,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Chhatrapati Shivaji Maharaj Terminus, Mumbai",
-      "lat": 18.94,
-      "lon": 72.836
+      "lat": 18.94577,
+      "lon": 72.83514,
+      "verified": {
+        "source": "overture",
+        "id": "6c70542e-4f40-453a-9622-0aeff844dfa4",
+        "name": "Chhatrapati Shivaji Maharaj Terminus",
+        "distanceM": 648,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.94,
+        "authorLon": 72.836
+      }
     },
     {
       "id": "pick-bom-csmvs-museum",
@@ -67,8 +97,18 @@
       ],
       "costCad": 11,
       "mapsQuery": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya, Mumbai",
-      "lat": 18.927,
-      "lon": 72.833
+      "lat": 18.92686,
+      "lon": 72.83256,
+      "verified": {
+        "source": "overture",
+        "id": "f56864f5-3ffc-404a-8361-15e9d8ca7988",
+        "name": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.927,
+        "authorLon": 72.833
+      }
     },
     {
       "id": "pick-bom-jehangir-art-gallery",
@@ -84,8 +124,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Jehangir Art Gallery, Mumbai",
-      "lat": 18.927,
-      "lon": 72.832
+      "lat": 18.92743,
+      "lon": 72.8316,
+      "verified": {
+        "source": "overture",
+        "id": "b7647048-17c2-405e-a276-a644d1ef5a0c",
+        "name": "Jehangir Art Gallery",
+        "distanceM": 64,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.927,
+        "authorLon": 72.832
+      }
     },
     {
       "id": "pick-bom-marine-drive",
@@ -102,8 +152,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Marine Drive, Mumbai",
-      "lat": 18.944,
-      "lon": 72.823
+      "lat": 18.94729,
+      "lon": 72.82116,
+      "verified": {
+        "source": "overture",
+        "id": "9841f38a-3711-43dd-9b1a-a92e79a25946",
+        "name": "Marine Drive",
+        "distanceM": 414,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.944,
+        "authorLon": 72.823
+      }
     },
     {
       "id": "pick-bom-girgaum-chowpatty",
@@ -118,8 +178,18 @@
         "families"
       ],
       "mapsQuery": "Girgaum Chowpatty, Mumbai",
-      "lat": 18.955,
-      "lon": 72.815
+      "lat": 18.95548,
+      "lon": 72.8127,
+      "verified": {
+        "source": "overture",
+        "id": "7f5fcdb3-e755-457c-b8a3-d5b11e229518",
+        "name": "Girgaum Chowpatty Naka",
+        "distanceM": 248,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 18.955,
+        "authorLon": 72.815
+      }
     },
     {
       "id": "pick-bom-banganga-tank",
@@ -133,8 +203,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Banganga Tank, Mumbai",
-      "lat": 18.946,
-      "lon": 72.794
+      "lat": 18.94572,
+      "lon": 72.79369,
+      "verified": {
+        "source": "overture",
+        "id": "fc85092d-8332-425a-b0f5-765af7fc424f",
+        "name": "Banganga Tank",
+        "distanceM": 45,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.946,
+        "authorLon": 72.794
+      }
     },
     {
       "id": "pick-bom-haji-ali-dargah",
@@ -150,8 +230,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Haji Ali Dargah, Mumbai",
-      "lat": 18.983,
-      "lon": 72.809
+      "lat": 18.9788,
+      "lon": 72.81152,
+      "verified": {
+        "source": "overture",
+        "id": "5f068ce5-a2cb-4a3b-9ce1-f77e571ab819",
+        "name": "Haji ali dargah. Dargah road",
+        "distanceM": 537,
+        "score": 0.867,
+        "release": "2026-12-16.0",
+        "authorLat": 18.983,
+        "authorLon": 72.809
+      }
     },
     {
       "id": "pick-bom-dhobi-ghat",
@@ -166,7 +256,8 @@
       "costCad": 0,
       "mapsQuery": "Mahalaxmi Dhobi Ghat, Mumbai",
       "lat": 18.983,
-      "lon": 72.825
+      "lon": 72.825,
+      "verified": null
     },
     {
       "id": "pick-bom-crawford-market",
@@ -179,8 +270,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Crawford Market, Mumbai",
-      "lat": 18.947,
-      "lon": 72.834
+      "lat": 18.9472,
+      "lon": 72.83388,
+      "verified": {
+        "source": "overture",
+        "id": "d61d1b52-46f7-4fad-8569-aef5a6cdf87c",
+        "name": "Crawford market",
+        "distanceM": 26,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.947,
+        "authorLon": 72.834
+      }
     },
     {
       "id": "pick-bom-mohammed-ali-road",
@@ -196,7 +297,8 @@
       ],
       "mapsQuery": "Mohammed Ali Road, Mumbai",
       "lat": 18.956,
-      "lon": 72.834
+      "lon": 72.834,
+      "verified": null
     },
     {
       "id": "pick-bom-chor-bazaar",
@@ -209,8 +311,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Chor Bazaar, Mumbai",
-      "lat": 18.96,
-      "lon": 72.828
+      "lat": 18.96008,
+      "lon": 72.82968,
+      "verified": {
+        "source": "overture",
+        "id": "ff927fbd-297f-4601-a3bb-884c6b132fef",
+        "name": "Chor Bazaar",
+        "distanceM": 177,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.96,
+        "authorLon": 72.828
+      }
     },
     {
       "id": "pick-bom-britannia",
@@ -226,7 +338,8 @@
       ],
       "mapsQuery": "Britannia & Co., Mumbai",
       "lat": 18.934,
-      "lon": 72.84
+      "lon": 72.84,
+      "verified": null
     },
     {
       "id": "pick-bom-kyani",
@@ -241,8 +354,18 @@
         "rain"
       ],
       "mapsQuery": "Kyani & Co., Mumbai",
-      "lat": 18.944,
-      "lon": 72.829
+      "lat": 18.94396,
+      "lon": 72.82877,
+      "verified": {
+        "source": "overture",
+        "id": "433fa439-6b2b-44c3-a0b0-e0032f5ce00c",
+        "name": "Kyani and Co.",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.944,
+        "authorLon": 72.829
+      }
     },
     {
       "id": "pick-bom-leopold-cafe",
@@ -257,8 +380,18 @@
         "nightlife"
       ],
       "mapsQuery": "Leopold Cafe, Mumbai",
-      "lat": 18.923,
-      "lon": 72.832
+      "lat": 18.92259,
+      "lon": 72.83157,
+      "verified": {
+        "source": "overture",
+        "id": "b85eb997-4b57-4286-84e4-44786de03602",
+        "name": "Leopold Cafe",
+        "distanceM": 64,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.923,
+        "authorLon": 72.832
+      }
     },
     {
       "id": "pick-bom-colaba-causeway",
@@ -271,8 +404,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Colaba Causeway, Mumbai",
-      "lat": 18.918,
-      "lon": 72.832
+      "lat": 18.91799,
+      "lon": 72.83089,
+      "verified": {
+        "source": "overture",
+        "id": "b385aadc-0a9a-4716-847a-4057250dd02b",
+        "name": "Colaba Causeway",
+        "distanceM": 116,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.918,
+        "authorLon": 72.832
+      }
     },
     {
       "id": "pick-bom-siddhivinayak",
@@ -286,8 +429,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Shree Siddhivinayak Temple, Mumbai",
-      "lat": 19.017,
-      "lon": 72.83
+      "lat": 19.01714,
+      "lon": 72.83041,
+      "verified": {
+        "source": "overture",
+        "id": "7a8f42b2-b429-4c1c-a753-93d470d40b2c",
+        "name": "Siddhivinayak",
+        "distanceM": 46,
+        "score": 0.839,
+        "release": "2026-12-16.0",
+        "authorLat": 19.017,
+        "authorLon": 72.83
+      }
     },
     {
       "id": "pick-bom-mount-mary",
@@ -304,7 +457,8 @@
       "costCad": 0,
       "mapsQuery": "Mount Mary Basilica, Mumbai",
       "lat": 19.047,
-      "lon": 72.822
+      "lon": 72.822,
+      "verified": null
     },
     {
       "id": "pick-bom-bandstand",
@@ -320,8 +474,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bandstand Promenade, Mumbai",
-      "lat": 19.046,
-      "lon": 72.82
+      "lat": 19.04272,
+      "lon": 72.81913,
+      "verified": {
+        "source": "overture",
+        "id": "d587c3be-7a38-474c-a8af-514eee6b150f",
+        "name": "Bandstand Promenade",
+        "distanceM": 376,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 19.046,
+        "authorLon": 72.82
+      }
     },
     {
       "id": "pick-bom-juhu-beach",
@@ -337,8 +501,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Juhu Beach, Mumbai",
-      "lat": 19.099,
-      "lon": 72.827
+      "lat": 19.09489,
+      "lon": 72.82833,
+      "verified": {
+        "source": "overture",
+        "id": "9830d146-fb46-43b2-b4fc-144007c2219a",
+        "name": "Juhu Beach",
+        "distanceM": 478,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 19.099,
+        "authorLon": 72.827
+      }
     },
     {
       "id": "pick-bom-wankhede-stadium",
@@ -353,8 +527,18 @@
         "nightlife"
       ],
       "mapsQuery": "Wankhede Stadium, Mumbai",
-      "lat": 18.939,
-      "lon": 72.826
+      "lat": 18.93878,
+      "lon": 72.82578,
+      "verified": {
+        "source": "overture",
+        "id": "85db18fa-2c68-4e2f-bf9f-b3aff90d0a4d",
+        "name": "Wankhede Stadium",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.939,
+        "authorLon": 72.826
+      }
     },
     {
       "id": "pick-bom-sanjay-gandhi-national-park",
@@ -369,8 +553,18 @@
         "families"
       ],
       "mapsQuery": "Sanjay Gandhi National Park, Mumbai",
-      "lat": 19.229,
-      "lon": 72.868
+      "lat": 19.23101,
+      "lon": 72.86364,
+      "verified": {
+        "source": "overture",
+        "id": "05a61414-b263-4151-a7b2-733492738887",
+        "name": "Sanjay Gandhi National Park",
+        "distanceM": 509,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 19.229,
+        "authorLon": 72.868
+      }
     },
     {
       "id": "pick-bom-global-vipassana-pagoda",
@@ -386,8 +580,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Global Vipassana Pagoda, Mumbai",
-      "lat": 19.228,
-      "lon": 72.806
+      "lat": 19.22816,
+      "lon": 72.80604,
+      "verified": {
+        "source": "overture",
+        "id": "31c15205-fb8f-43f7-88c3-691268042e4e",
+        "name": "Global Vipassana Pagoda",
+        "distanceM": 18,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 19.228,
+        "authorLon": 72.806
+      }
     }
   ],
   "areas": [

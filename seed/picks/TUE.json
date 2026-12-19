@@ -16,8 +16,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Basilique Saint-Sernin, Toulouse",
-      "lat": 43.609,
-      "lon": 1.442
+      "lat": 43.60831,
+      "lon": 1.44181,
+      "verified": {
+        "source": "overture",
+        "id": "f101408b-2a3c-4123-92a8-a7646308d7dc",
+        "name": "Basilique Saint-Sernin",
+        "distanceM": 79,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.609,
+        "authorLon": 1.442
+      }
     },
     {
       "id": "pick-tue-capitole",
@@ -33,8 +43,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Capitole de Toulouse, Toulouse",
-      "lat": 43.604,
-      "lon": 1.444
+      "lat": 43.60437,
+      "lon": 1.44397,
+      "verified": {
+        "source": "overture",
+        "id": "ef29f9de-7eb8-4034-8761-bec351d67899",
+        "name": "Capitole de Toulouse",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.604,
+        "authorLon": 1.444
+      }
     },
     {
       "id": "pick-tue-couvent-des-jacobins",
@@ -51,8 +71,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Les Jacobins, Toulouse",
-      "lat": 43.604,
-      "lon": 1.44
+      "lat": 43.60342,
+      "lon": 1.4404,
+      "verified": {
+        "source": "overture",
+        "id": "59dd87ed-7e5b-4737-8236-a7fee393697f",
+        "name": "Couvent des Jacobins",
+        "distanceM": 72,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.604,
+        "authorLon": 1.44
+      }
     },
     {
       "id": "pick-tue-musee-saint-raymond",
@@ -68,8 +98,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Musée Saint-Raymond, Toulouse",
-      "lat": 43.608,
-      "lon": 1.441
+      "lat": 43.60785,
+      "lon": 1.44104,
+      "verified": {
+        "source": "overture",
+        "id": "931933d3-d213-49ec-a054-68bf6d44381f",
+        "name": "Musee Saint-Raymond",
+        "distanceM": 17,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.608,
+        "authorLon": 1.441
+      }
     },
     {
       "id": "pick-tue-les-abattoirs",
@@ -85,8 +125,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "Les Abattoirs, Toulouse",
-      "lat": 43.6,
-      "lon": 1.43
+      "lat": 43.60083,
+      "lon": 1.42942,
+      "verified": {
+        "source": "overture",
+        "id": "7c9e749b-e39a-416c-84d8-7d6efb4f48a5",
+        "name": "Les Abattoirs",
+        "distanceM": 104,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.6,
+        "authorLon": 1.43
+      }
     },
     {
       "id": "pick-tue-cite-de-l-espace",
@@ -103,8 +153,18 @@
       ],
       "costCad": 40,
       "mapsQuery": "Cité de l'espace, Toulouse",
-      "lat": 43.587,
-      "lon": 1.493
+      "lat": 43.58624,
+      "lon": 1.4931,
+      "verified": {
+        "source": "overture",
+        "id": "10b4347a-8a76-468c-947d-d2dc89780b55",
+        "name": "Cité de l'Espace",
+        "distanceM": 85,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.587,
+        "authorLon": 1.493
+      }
     },
     {
       "id": "pick-tue-aeroscopia",
@@ -121,8 +181,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Aeroscopia, Toulouse",
-      "lat": 43.66,
-      "lon": 1.365
+      "lat": 43.65968,
+      "lon": 1.35937,
+      "verified": {
+        "source": "overture",
+        "id": "0a2d843c-cb1c-411d-9caa-e52767493d53",
+        "name": "Aeroscopia",
+        "distanceM": 454,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.66,
+        "authorLon": 1.365
+      }
     },
     {
       "id": "pick-tue-halle-de-la-machine",
@@ -139,8 +209,18 @@
       ],
       "costCad": 18,
       "mapsQuery": "Halle de la Machine, Toulouse",
-      "lat": 43.577,
-      "lon": 1.48
+      "lat": 43.57257,
+      "lon": 1.47836,
+      "verified": {
+        "source": "overture",
+        "id": "e3c1ec05-4998-40db-9a0e-49361c9ce3e5",
+        "name": "Halle de la Machine",
+        "distanceM": 510,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.577,
+        "authorLon": 1.48
+      }
     },
     {
       "id": "pick-tue-quai-de-la-daurade",
@@ -156,8 +236,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Quai de la Daurade, Toulouse",
-      "lat": 43.601,
-      "lon": 1.439
+      "lat": 43.60035,
+      "lon": 1.43989,
+      "verified": {
+        "source": "overture",
+        "id": "697bac72-6889-417a-a36c-689918902537",
+        "name": "Quai de la Daurade",
+        "distanceM": 102,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.601,
+        "authorLon": 1.439
+      }
     },
     {
       "id": "pick-tue-prairie-des-filtres",
@@ -174,8 +264,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Prairie des Filtres, Toulouse",
-      "lat": 43.598,
-      "lon": 1.437
+      "lat": 43.59587,
+      "lon": 1.43679,
+      "verified": {
+        "source": "overture",
+        "id": "377c29de-6b6a-4378-9a76-60583f05aa61",
+        "name": "Prairie des Filtres",
+        "distanceM": 237,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.598,
+        "authorLon": 1.437
+      }
     },
     {
       "id": "pick-tue-jardin-japonais",
@@ -191,8 +291,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Jardin japonais Pierre Baudis, Toulouse",
-      "lat": 43.611,
-      "lon": 1.433
+      "lat": 43.61208,
+      "lon": 1.43229,
+      "verified": {
+        "source": "overture",
+        "id": "e432e6ce-85f1-426f-8451-f86f8b83b5db",
+        "name": "Jardin Japonais Pierre Baudis",
+        "distanceM": 133,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.611,
+        "authorLon": 1.433
+      }
     },
     {
       "id": "pick-tue-canal-du-midi",
@@ -206,8 +316,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Port Saint-Sauveur, Toulouse",
-      "lat": 43.595,
-      "lon": 1.455
+      "lat": 43.5955,
+      "lon": 1.45619,
+      "verified": {
+        "source": "overture",
+        "id": "32770470-b806-4a47-aefc-13e47fe9bab6",
+        "name": "Port Saint-Sauveur",
+        "distanceM": 111,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.595,
+        "authorLon": 1.455
+      }
     },
     {
       "id": "pick-tue-cite-de-carcassonne",
@@ -225,8 +345,18 @@
       "costCad": 18,
       "mapsQuery": "Cité de Carcassonne, Toulouse",
       "dayTrip": true,
-      "lat": 43.206,
-      "lon": 2.364
+      "lat": 43.20686,
+      "lon": 2.36967,
+      "verified": {
+        "source": "overture",
+        "id": "007b8c47-dd42-46b1-8beb-3826952d0441",
+        "name": "Carcassonne La Cité",
+        "distanceM": 469,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.206,
+        "authorLon": 2.364
+      }
     },
     {
       "id": "pick-tue-albi-cathedral",
@@ -245,7 +375,8 @@
       "mapsQuery": "Cathédrale Sainte-Cécile d'Albi, Toulouse",
       "dayTrip": true,
       "lat": 43.929,
-      "lon": 2.143
+      "lon": 2.143,
+      "verified": null
     },
     {
       "id": "pick-tue-marche-victor-hugo",
@@ -260,8 +391,18 @@
         "rain"
       ],
       "mapsQuery": "Marché Victor Hugo, Toulouse",
-      "lat": 43.605,
-      "lon": 1.448
+      "lat": 43.60686,
+      "lon": 1.44643,
+      "verified": {
+        "source": "overture",
+        "id": "31bd2e92-1d92-4deb-96f5-fe82a510a4fc",
+        "name": "Marché Victor Hugo",
+        "distanceM": 243,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.605,
+        "authorLon": 1.448
+      }
     },
     {
       "id": "pick-tue-marche-des-carmes",
@@ -276,8 +417,18 @@
         "rain"
       ],
       "mapsQuery": "Marché des Carmes, Toulouse",
-      "lat": 43.598,
-      "lon": 1.445
+      "lat": 43.59768,
+      "lon": 1.44482,
+      "verified": {
+        "source": "overture",
+        "id": "377e118f-77fd-4078-824f-c38ca3941fed",
+        "name": "Marché couvert des Carmes",
+        "distanceM": 38,
+        "score": 0.811,
+        "release": "2026-12-16.0",
+        "authorLat": 43.598,
+        "authorLon": 1.445
+      }
     },
     {
       "id": "pick-tue-le-colombier",
@@ -292,8 +443,18 @@
         "rain"
       ],
       "mapsQuery": "Le Colombier, Toulouse",
-      "lat": 43.609,
-      "lon": 1.451
+      "lat": 43.60866,
+      "lon": 1.44759,
+      "verified": {
+        "source": "overture",
+        "id": "f3a57591-f80d-47fc-bba2-20dbef1890d6",
+        "name": "Le Colombier",
+        "distanceM": 277,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.609,
+        "authorLon": 1.451
+      }
     },
     {
       "id": "pick-tue-maison-de-la-violette",
@@ -306,8 +467,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "La Maison de la Violette, Toulouse",
-      "lat": 43.61,
-      "lon": 1.45
+      "lat": 43.60976,
+      "lon": 1.45351,
+      "verified": {
+        "source": "overture",
+        "id": "fc123b97-38a3-4321-a29a-1e7e1a128283",
+        "name": "La Maison de la Violette",
+        "distanceM": 284,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.61,
+        "authorLon": 1.45
+      }
     },
     {
       "id": "pick-tue-place-saint-pierre",
@@ -322,8 +493,18 @@
         "nightlife"
       ],
       "mapsQuery": "Place Saint-Pierre, Toulouse",
-      "lat": 43.603,
-      "lon": 1.438
+      "lat": 43.60393,
+      "lon": 1.43553,
+      "verified": {
+        "source": "overture",
+        "id": "89f3b360-1db0-494f-ad57-053843948fc2",
+        "name": "Pub Saint Pierre",
+        "distanceM": 224,
+        "score": 0.815,
+        "release": "2026-12-16.0",
+        "authorLat": 43.603,
+        "authorLon": 1.438
+      }
     },
     {
       "id": "pick-tue-stade-ernest-wallon",
@@ -336,8 +517,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Stade Ernest-Wallon, Toulouse",
-      "lat": 43.621,
-      "lon": 1.415
+      "lat": 43.62138,
+      "lon": 1.41502,
+      "verified": {
+        "source": "overture",
+        "id": "6ff999ff-1153-498c-a60b-3dff4d5a29f1",
+        "name": "Stade Ernest-Wallon",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.621,
+        "authorLon": 1.415
+      }
     }
   ],
   "areas": [

@@ -18,8 +18,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "Cathédrale Notre-Dame de Strasbourg, Strasbourg",
-      "lat": 48.582,
-      "lon": 7.751
+      "lat": 48.58194,
+      "lon": 7.75101,
+      "verified": {
+        "source": "overture",
+        "id": "af860eea-7b65-4505-b640-65d045d2cccd",
+        "name": "Cathédrale Notre Dame de Strasbourg",
+        "distanceM": 7,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.582,
+        "authorLon": 7.751
+      }
     },
     {
       "id": "pick-sxb-petite-france",
@@ -35,8 +45,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Petite France, Strasbourg",
-      "lat": 48.581,
-      "lon": 7.741
+      "lat": 48.58036,
+      "lon": 7.74204,
+      "verified": {
+        "source": "overture",
+        "id": "0336aca3-9618-4998-aa76-980fc6ade0b0",
+        "name": "La Petite France",
+        "distanceM": 104,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.581,
+        "authorLon": 7.741
+      }
     },
     {
       "id": "pick-sxb-barrage-vauban",
@@ -52,8 +72,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Barrage Vauban, Strasbourg",
-      "lat": 48.579,
-      "lon": 7.737
+      "lat": 48.57955,
+      "lon": 7.73811,
+      "verified": {
+        "source": "overture",
+        "id": "52cae946-915c-4cf9-9c86-abfb65ea794e",
+        "name": "Barrage Vauban",
+        "distanceM": 102,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.579,
+        "authorLon": 7.737
+      }
     },
     {
       "id": "pick-sxb-ponts-couverts",
@@ -69,8 +99,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Ponts Couverts, Strasbourg",
-      "lat": 48.58,
-      "lon": 7.739
+      "lat": 48.58008,
+      "lon": 7.73934,
+      "verified": {
+        "source": "overture",
+        "id": "736460ad-e815-4e49-9b2e-254e8f839612",
+        "name": "Ponts-Couverts",
+        "distanceM": 26,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.58,
+        "authorLon": 7.739
+      }
     },
     {
       "id": "pick-sxb-palais-rohan",
@@ -86,8 +126,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "Palais Rohan, Strasbourg",
-      "lat": 48.581,
-      "lon": 7.752
+      "lat": 48.58084,
+      "lon": 7.75253,
+      "verified": {
+        "source": "overture",
+        "id": "adf46b84-12c9-47e4-957f-de0c2f9075ca",
+        "name": "Palais Rohan",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.581,
+        "authorLon": 7.752
+      }
     },
     {
       "id": "pick-sxb-musee-alsacien",
@@ -105,7 +155,8 @@
       "costCad": 12,
       "mapsQuery": "Musée Alsacien, Strasbourg",
       "lat": 48.58,
-      "lon": 7.75
+      "lon": 7.75,
+      "verified": null
     },
     {
       "id": "pick-sxb-mamcs",
@@ -122,8 +173,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "Musée d'Art moderne et contemporain, Strasbourg",
-      "lat": 48.58,
-      "lon": 7.736
+      "lat": 48.57954,
+      "lon": 7.73579,
+      "verified": {
+        "source": "overture",
+        "id": "11f5854d-0800-42a4-b02a-1f017c2fbee6",
+        "name": "Strasbourg Museum of Modern and Contemporary Art",
+        "distanceM": 53,
+        "score": 0.808,
+        "release": "2026-12-16.0",
+        "authorLat": 48.58,
+        "authorLon": 7.736
+      }
     },
     {
       "id": "pick-sxb-european-parliament",
@@ -140,8 +201,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Parlement européen, Strasbourg",
-      "lat": 48.597,
-      "lon": 7.769
+      "lat": 48.59758,
+      "lon": 7.7686,
+      "verified": {
+        "source": "overture",
+        "id": "1fcee6c1-4750-40d5-ba0b-1d7a55240afe",
+        "name": "Parlement Européen",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.597,
+        "authorLon": 7.769
+      }
     },
     {
       "id": "pick-sxb-eglise-saint-thomas",
@@ -157,8 +228,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Église Saint-Thomas, Strasbourg",
-      "lat": 48.58,
-      "lon": 7.745
+      "lat": 48.57986,
+      "lon": 7.74529,
+      "verified": {
+        "source": "overture",
+        "id": "ed80e1d0-07d9-4ffd-8d5d-989e127b89b7",
+        "name": "Eglise Saint Thomas",
+        "distanceM": 26,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.58,
+        "authorLon": 7.745
+      }
     },
     {
       "id": "pick-sxb-parc-de-l-orangerie",
@@ -174,8 +255,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Parc de l'Orangerie, Strasbourg",
-      "lat": 48.592,
-      "lon": 7.775
+      "lat": 48.59048,
+      "lon": 7.76847,
+      "verified": {
+        "source": "overture",
+        "id": "4d428994-4f55-4d54-b1a5-4d09881d4843",
+        "name": "Hôtel De L'orangerie",
+        "distanceM": 509,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 48.592,
+        "authorLon": 7.775
+      }
     },
     {
       "id": "pick-sxb-jardin-des-deux-rives",
@@ -192,8 +283,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Jardin des Deux Rives, Strasbourg",
-      "lat": 48.568,
-      "lon": 7.799
+      "lat": 48.56778,
+      "lon": 7.80057,
+      "verified": {
+        "source": "overture",
+        "id": "f8bc591f-3c31-4ef0-a0d9-79d7843ff4c6",
+        "name": "Jardin des Deux Rives",
+        "distanceM": 118,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.568,
+        "authorLon": 7.799
+      }
     },
     {
       "id": "pick-sxb-batorama",
@@ -210,8 +311,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Batorama, Strasbourg",
-      "lat": 48.581,
-      "lon": 7.752
+      "lat": 48.58061,
+      "lon": 7.75185,
+      "verified": {
+        "source": "overture",
+        "id": "cc4c931e-ae8f-418d-ba7e-c897aa02f6f9",
+        "name": "Batorama",
+        "distanceM": 44,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.581,
+        "authorLon": 7.752
+      }
     },
     {
       "id": "pick-sxb-maison-kammerzell",
@@ -226,8 +337,18 @@
         "rain"
       ],
       "mapsQuery": "Maison Kammerzell, Strasbourg",
-      "lat": 48.582,
-      "lon": 7.75
+      "lat": 48.58192,
+      "lon": 7.74982,
+      "verified": {
+        "source": "overture",
+        "id": "b67637cb-9053-4b41-aa07-c0e9187451ff",
+        "name": "Maison Kammerzell",
+        "distanceM": 16,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.582,
+        "authorLon": 7.75
+      }
     },
     {
       "id": "pick-sxb-chez-yvonne",
@@ -242,8 +363,18 @@
         "rain"
       ],
       "mapsQuery": "Chez Yvonne, Strasbourg",
-      "lat": 48.583,
-      "lon": 7.749
+      "lat": 48.58302,
+      "lon": 7.74939,
+      "verified": {
+        "source": "overture",
+        "id": "c2a89789-97bf-4403-be68-ab416bf70f14",
+        "name": "Chez Yvonne",
+        "distanceM": 29,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.583,
+        "authorLon": 7.749
+      }
     },
     {
       "id": "pick-sxb-cave-des-hospices",
@@ -259,8 +390,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cave Historique des Hospices de Strasbourg, Strasbourg",
-      "lat": 48.578,
-      "lon": 7.747
+      "lat": 48.57679,
+      "lon": 7.7485,
+      "verified": {
+        "source": "overture",
+        "id": "13b7abf3-39bf-46ce-84b0-662bc9aa1f23",
+        "name": "Cave Historique des Hospices de Strasbourg",
+        "distanceM": 174,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.578,
+        "authorLon": 7.747
+      }
     },
     {
       "id": "pick-sxb-mireille-oster",
@@ -274,7 +415,8 @@
       "goodFor": [],
       "mapsQuery": "Mireille Oster, Strasbourg",
       "lat": 48.581,
-      "lon": 7.744
+      "lon": 7.744,
+      "verified": null
     },
     {
       "id": "pick-sxb-krutenau",
@@ -290,7 +432,8 @@
       ],
       "mapsQuery": "Krutenau, Strasbourg",
       "lat": 48.579,
-      "lon": 7.759
+      "lon": 7.759,
+      "verified": null
     },
     {
       "id": "pick-sxb-colmar-petite-venise",
@@ -306,8 +449,18 @@
       ],
       "mapsQuery": "La Petite Venise, Colmar",
       "dayTrip": true,
-      "lat": 48.074,
-      "lon": 7.36
+      "lat": 48.07403,
+      "lon": 7.35759,
+      "verified": {
+        "source": "overture",
+        "id": "347087ed-441b-4ee7-86a9-f2ad1edbe2b8",
+        "name": "La Petite Venise",
+        "distanceM": 179,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.074,
+        "authorLon": 7.36
+      }
     },
     {
       "id": "pick-sxb-haut-koenigsbourg",
@@ -325,8 +478,18 @@
       "costCad": 15,
       "mapsQuery": "Château du Haut-Kœnigsbourg, Strasbourg",
       "dayTrip": true,
-      "lat": 48.249,
-      "lon": 7.345
+      "lat": 48.24947,
+      "lon": 7.34562,
+      "verified": {
+        "source": "overture",
+        "id": "e62e08a9-68a6-4d81-856b-41fad2202c5b",
+        "name": "Château du Haut-Koenigsbourg",
+        "distanceM": 70,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.249,
+        "authorLon": 7.345
+      }
     }
   ],
   "areas": [

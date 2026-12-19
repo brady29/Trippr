@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Kelvingrove Art Gallery and Museum, Glasgow",
-      "lat": 55.869,
-      "lon": -4.291
+      "lat": 55.86858,
+      "lon": -4.2906,
+      "verified": {
+        "source": "overture",
+        "id": "cd5a7b95-dd78-4ac0-b752-1ee52bb4304a",
+        "name": "Kelvingrove Art Gallery and Museum",
+        "distanceM": 53,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.869,
+        "authorLon": -4.291
+      }
     },
     {
       "id": "pick-gla-riverside-museum",
@@ -35,8 +45,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Riverside Museum, Glasgow",
-      "lat": 55.865,
-      "lon": -4.306
+      "lat": 55.86512,
+      "lon": -4.30616,
+      "verified": {
+        "source": "overture",
+        "id": "cd8bb5cb-cd6f-4327-ac61-1311b56324b2",
+        "name": "Riverside Museum",
+        "distanceM": 16,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.865,
+        "authorLon": -4.306
+      }
     },
     {
       "id": "pick-gla-burrell-collection",
@@ -52,8 +72,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Burrell Collection, Glasgow",
-      "lat": 55.831,
-      "lon": -4.312
+      "lat": 55.8309,
+      "lon": -4.30763,
+      "verified": {
+        "source": "overture",
+        "id": "bcb5a857-b489-4db2-9500-e335b677699d",
+        "name": "The Burrell Collection",
+        "distanceM": 273,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.831,
+        "authorLon": -4.312
+      }
     },
     {
       "id": "pick-gla-hunterian",
@@ -70,7 +100,8 @@
       "costCad": 0,
       "mapsQuery": "Hunterian Museum, Glasgow",
       "lat": 55.872,
-      "lon": -4.288
+      "lon": -4.288,
+      "verified": null
     },
     {
       "id": "pick-gla-glasgow-cathedral",
@@ -86,8 +117,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Glasgow Cathedral, Glasgow",
-      "lat": 55.863,
-      "lon": -4.234
+      "lat": 55.86297,
+      "lon": -4.23459,
+      "verified": {
+        "source": "overture",
+        "id": "5691e988-ecdc-4693-824a-2b99d70ee1e6",
+        "name": "Glasgow Cathedral",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.863,
+        "authorLon": -4.234
+      }
     },
     {
       "id": "pick-gla-necropolis",
@@ -103,8 +144,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Glasgow Necropolis, Glasgow",
-      "lat": 55.862,
-      "lon": -4.232
+      "lat": 55.86271,
+      "lon": -4.23112,
+      "verified": {
+        "source": "overture",
+        "id": "4e48062c-1240-4cd0-8c8f-6cf5b7fc164f",
+        "name": "The Glasgow Necropolis",
+        "distanceM": 96,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.862,
+        "authorLon": -4.232
+      }
     },
     {
       "id": "pick-gla-provands-lordship",
@@ -120,8 +171,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Provand's Lordship, Glasgow",
-      "lat": 55.863,
-      "lon": -4.235
+      "lat": 55.86235,
+      "lon": -4.23685,
+      "verified": {
+        "source": "overture",
+        "id": "54644aa5-069f-4670-84c2-3a5de2785692",
+        "name": "Provand's Lordship",
+        "distanceM": 136,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.863,
+        "authorLon": -4.235
+      }
     },
     {
       "id": "pick-gla-goma",
@@ -137,8 +198,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Gallery of Modern Art, Glasgow",
-      "lat": 55.86,
-      "lon": -4.253
+      "lat": 55.86019,
+      "lon": -4.25235,
+      "verified": {
+        "source": "overture",
+        "id": "70d70b8f-d910-439a-adef-a19c9bd3695e",
+        "name": "Gallery of Modern Art",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.86,
+        "authorLon": -4.253
+      }
     },
     {
       "id": "pick-gla-tenement-house",
@@ -154,8 +225,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Tenement House, Glasgow",
-      "lat": 55.868,
-      "lon": -4.266
+      "lat": 55.87413,
+      "lon": -4.26021,
+      "verified": {
+        "source": "overture",
+        "id": "b6abdd6e-a6ea-4f7f-b15f-da8d81761e3c",
+        "name": "Tenement",
+        "distanceM": 771,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.868,
+        "authorLon": -4.266
+      }
     },
     {
       "id": "pick-gla-botanic-gardens",
@@ -172,8 +253,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Glasgow Botanic Gardens, Glasgow",
-      "lat": 55.879,
-      "lon": -4.29
+      "lat": 55.87971,
+      "lon": -4.29117,
+      "verified": {
+        "source": "overture",
+        "id": "e6a812cd-0e47-409f-bf4e-5a45bb64da9e",
+        "name": "Glasgow Botanic Gardens",
+        "distanceM": 108,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.879,
+        "authorLon": -4.29
+      }
     },
     {
       "id": "pick-gla-kelvingrove-park",
@@ -189,8 +280,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Kelvingrove Park, Glasgow",
-      "lat": 55.869,
-      "lon": -4.284
+      "lat": 55.86909,
+      "lon": -4.28305,
+      "verified": {
+        "source": "overture",
+        "id": "494e94f4-0d5e-489a-9674-d96da487a9e0",
+        "name": "Kelvingrove Park",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.869,
+        "authorLon": -4.284
+      }
     },
     {
       "id": "pick-gla-glasgow-green",
@@ -206,8 +307,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Glasgow Green, Glasgow",
-      "lat": 55.851,
-      "lon": -4.237
+      "lat": 55.85197,
+      "lon": -4.23586,
+      "verified": {
+        "source": "overture",
+        "id": "67c656c7-ed39-43a6-a69a-c6f3e4dda15f",
+        "name": "Glasgow Green",
+        "distanceM": 129,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.851,
+        "authorLon": -4.237
+      }
     },
     {
       "id": "pick-gla-barras-market",
@@ -220,8 +331,18 @@
       "priceLevel": "free",
       "goodFor": [],
       "mapsQuery": "Barras Market, Glasgow",
-      "lat": 55.855,
-      "lon": -4.236
+      "lat": 55.85514,
+      "lon": -4.2371,
+      "verified": {
+        "source": "overture",
+        "id": "ce72e275-88b9-4571-bf27-347696c604e3",
+        "name": "Barras Market",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.855,
+        "authorLon": -4.236
+      }
     },
     {
       "id": "pick-gla-finnieston",
@@ -236,8 +357,18 @@
         "nightlife"
       ],
       "mapsQuery": "Finnieston, Glasgow",
-      "lat": 55.865,
-      "lon": -4.285
+      "lat": 55.86469,
+      "lon": -4.28436,
+      "verified": {
+        "source": "overture",
+        "id": "1a71f81c-88f4-43c7-bef0-3efdbf936cc3",
+        "name": "The Finnieston",
+        "distanceM": 53,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.865,
+        "authorLon": -4.285
+      }
     },
     {
       "id": "pick-gla-university-cafe",
@@ -253,8 +384,18 @@
         "families"
       ],
       "mapsQuery": "University Café, Glasgow",
-      "lat": 55.874,
-      "lon": -4.293
+      "lat": 55.872,
+      "lon": -4.29763,
+      "verified": {
+        "source": "overture",
+        "id": "d80f4311-1a00-4dd2-a8a1-aca7fcfe13f5",
+        "name": "University Cafe",
+        "distanceM": 364,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.874,
+        "authorLon": -4.293
+      }
     },
     {
       "id": "pick-gla-ashton-lane",
@@ -269,8 +410,18 @@
         "nightlife"
       ],
       "mapsQuery": "Ashton Lane, Glasgow",
-      "lat": 55.875,
-      "lon": -4.293
+      "lat": 55.87481,
+      "lon": -4.2928,
+      "verified": {
+        "source": "overture",
+        "id": "fab785d5-df89-4f0c-bf72-4804453a8f61",
+        "name": "33 Ashton Lane",
+        "distanceM": 25,
+        "score": 0.909,
+        "release": "2026-12-16.0",
+        "authorLat": 55.875,
+        "authorLon": -4.293
+      }
     },
     {
       "id": "pick-gla-horseshoe-bar",
@@ -287,7 +438,8 @@
       ],
       "mapsQuery": "Horseshoe Bar, Glasgow",
       "lat": 55.861,
-      "lon": -4.257
+      "lon": -4.257,
+      "verified": null
     },
     {
       "id": "pick-gla-barrowland-ballroom",
@@ -303,8 +455,18 @@
         "rain"
       ],
       "mapsQuery": "Barrowland Ballroom, Glasgow",
-      "lat": 55.855,
-      "lon": -4.237
+      "lat": 55.85532,
+      "lon": -4.23678,
+      "verified": {
+        "source": "overture",
+        "id": "528edbb2-7266-42cc-82dc-30282761b520",
+        "name": "Barrowland Ballroom",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.855,
+        "authorLon": -4.237
+      }
     },
     {
       "id": "pick-gla-buchanan-street",
@@ -317,8 +479,18 @@
       "priceLevel": "free",
       "goodFor": [],
       "mapsQuery": "Buchanan Street, Glasgow",
-      "lat": 55.862,
-      "lon": -4.254
+      "lat": 55.8606,
+      "lon": -4.2541,
+      "verified": {
+        "source": "overture",
+        "id": "e775db8b-3c73-4c3f-a668-7507beaa078f",
+        "name": "The Ivy Buchanan Street",
+        "distanceM": 156,
+        "score": 0.903,
+        "release": "2026-12-16.0",
+        "authorLat": 55.862,
+        "authorLon": -4.254
+      }
     },
     {
       "id": "pick-gla-celtic-park",
@@ -332,8 +504,18 @@
       "goodFor": [],
       "costCad": 30,
       "mapsQuery": "Celtic Park, Glasgow",
-      "lat": 55.85,
-      "lon": -4.206
+      "lat": 55.84968,
+      "lon": -4.20554,
+      "verified": {
+        "source": "overture",
+        "id": "b6bd359d-ff7b-4569-8a0e-cbc1aa870c19",
+        "name": "Celtic Park",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.85,
+        "authorLon": -4.206
+      }
     },
     {
       "id": "pick-gla-loch-lomond",
@@ -352,7 +534,8 @@
       "mapsQuery": "Loch Lomond at Balloch, Glasgow",
       "lat": 56.003,
       "lon": -4.583,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-gla-stirling-castle",
@@ -369,9 +552,19 @@
       ],
       "costCad": 35,
       "mapsQuery": "Stirling Castle, Glasgow",
-      "lat": 56.124,
-      "lon": -3.948,
-      "dayTrip": true
+      "lat": 56.12291,
+      "lon": -3.94556,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "9b5fee08-d7b3-4aca-ac2a-e67441a8ac38",
+        "name": "Stirling Castle",
+        "distanceM": 194,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.124,
+        "authorLon": -3.948
+      }
     }
   ],
   "areas": [

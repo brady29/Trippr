@@ -18,8 +18,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Belgrade Fortress, Belgrade",
-      "lat": 44.823,
-      "lon": 20.45
+      "lat": 44.81886,
+      "lon": 20.45512,
+      "verified": {
+        "source": "overture",
+        "id": "584e287d-b175-4b95-a5b3-84a6f0908733",
+        "name": "Belgrade Fortress, Serbia.",
+        "distanceM": 613,
+        "score": 0.842,
+        "release": "2026-12-16.0",
+        "authorLat": 44.823,
+        "authorLon": 20.45
+      }
     },
     {
       "id": "pick-beg-knez-mihailova",
@@ -34,8 +44,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Knez Mihailova Street, Belgrade",
-      "lat": 44.817,
-      "lon": 20.457
+      "lat": 44.81809,
+      "lon": 20.45654,
+      "verified": {
+        "source": "overture",
+        "id": "44246858-6092-4992-a64f-ba9014131f16",
+        "name": "Knez Mihailova",
+        "distanceM": 126,
+        "score": 0.812,
+        "release": "2026-12-16.0",
+        "authorLat": 44.817,
+        "authorLon": 20.457
+      }
     },
     {
       "id": "pick-beg-skadarlija",
@@ -51,8 +71,18 @@
         "nightlife"
       ],
       "mapsQuery": "Skadarlija, Belgrade",
-      "lat": 44.818,
-      "lon": 20.465
+      "lat": 44.81939,
+      "lon": 20.46663,
+      "verified": {
+        "source": "overture",
+        "id": "88c0417f-3dc5-4c90-a8e4-bce85ceac1f8",
+        "name": "Скадарлија",
+        "distanceM": 201,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.818,
+        "authorLon": 20.465
+      }
     },
     {
       "id": "pick-beg-st-sava",
@@ -70,7 +100,8 @@
       "costCad": 0,
       "mapsQuery": "Church of Saint Sava, Belgrade",
       "lat": 44.798,
-      "lon": 20.469
+      "lon": 20.469,
+      "verified": null
     },
     {
       "id": "pick-beg-tesla-museum",
@@ -88,8 +119,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "Nikola Tesla Museum, Belgrade",
-      "lat": 44.805,
-      "lon": 20.471
+      "lat": 44.80508,
+      "lon": 20.47067,
+      "verified": {
+        "source": "overture",
+        "id": "d04a45da-72ec-4930-8062-020e174cff5f",
+        "name": "Nikola Tesla Museum",
+        "distanceM": 27,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.805,
+        "authorLon": 20.471
+      }
     },
     {
       "id": "pick-beg-museum-of-yugoslavia",
@@ -106,8 +147,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Museum of Yugoslavia, Belgrade",
-      "lat": 44.786,
-      "lon": 20.45
+      "lat": 44.78787,
+      "lon": 20.45197,
+      "verified": {
+        "source": "overture",
+        "id": "c8020e2a-ff20-4094-8117-73a19db3d7a9",
+        "name": "Museum of Yugoslavia",
+        "distanceM": 260,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.786,
+        "authorLon": 20.45
+      }
     },
     {
       "id": "pick-beg-national-museum",
@@ -124,8 +175,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "National Museum of Serbia, Belgrade",
-      "lat": 44.817,
-      "lon": 20.46
+      "lat": 44.81683,
+      "lon": 20.45974,
+      "verified": {
+        "source": "overture",
+        "id": "dbded474-28d5-47d5-a760-1501b0c1c318",
+        "name": "Народни Музеј",
+        "distanceM": 28,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 44.817,
+        "authorLon": 20.46
+      }
     },
     {
       "id": "pick-beg-contemporary-art",
@@ -144,7 +205,8 @@
       "costCad": 5,
       "mapsQuery": "Museum of Contemporary Art, Belgrade",
       "lat": 44.817,
-      "lon": 20.44
+      "lon": 20.44,
+      "verified": null
     },
     {
       "id": "pick-beg-gardos",
@@ -161,8 +223,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Gardoš Tower, Belgrade",
-      "lat": 44.848,
-      "lon": 20.41
+      "lat": 44.84834,
+      "lon": 20.40979,
+      "verified": {
+        "source": "overture",
+        "id": "1efb635f-0b29-4417-a60a-78ab4d0b2058",
+        "name": "Gardos Tower",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.848,
+        "authorLon": 20.41
+      }
     },
     {
       "id": "pick-beg-zemun-quay",
@@ -179,7 +251,8 @@
       ],
       "mapsQuery": "Zemun Quay, Belgrade",
       "lat": 44.846,
-      "lon": 20.414
+      "lon": 20.414,
+      "verified": null
     },
     {
       "id": "pick-beg-ada-ciganlija",
@@ -196,8 +269,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Ada Ciganlija, Belgrade",
-      "lat": 44.786,
-      "lon": 20.41
+      "lat": 44.79074,
+      "lon": 20.41775,
+      "verified": {
+        "source": "overture",
+        "id": "fcdcba3e-aab3-4491-97bb-173c9805e2a9",
+        "name": "Ada Ciganlija",
+        "distanceM": 807,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.786,
+        "authorLon": 20.41
+      }
     },
     {
       "id": "pick-beg-kalenic-market",
@@ -212,7 +295,8 @@
       "goodFor": [],
       "mapsQuery": "Kalenić Market, Belgrade",
       "lat": 44.799,
-      "lon": 20.478
+      "lon": 20.478,
+      "verified": null
     },
     {
       "id": "pick-beg-zeleni-venac",
@@ -227,7 +311,8 @@
       "goodFor": [],
       "mapsQuery": "Zeleni Venac Market, Belgrade",
       "lat": 44.813,
-      "lon": 20.458
+      "lon": 20.458,
+      "verified": null
     },
     {
       "id": "pick-beg-znak-pitanja",
@@ -244,7 +329,8 @@
       ],
       "mapsQuery": "Znak Pitanja Kafana, Belgrade",
       "lat": 44.818,
-      "lon": 20.453
+      "lon": 20.453,
+      "verified": null
     },
     {
       "id": "pick-beg-cetinjska",
@@ -261,7 +347,8 @@
       ],
       "mapsQuery": "Cetinjska 15, Belgrade",
       "lat": 44.816,
-      "lon": 20.469
+      "lon": 20.469,
+      "verified": null
     },
     {
       "id": "pick-beg-beton-hala",
@@ -278,8 +365,18 @@
         "views"
       ],
       "mapsQuery": "Beton Hala, Belgrade",
-      "lat": 44.821,
-      "lon": 20.447
+      "lat": 44.81906,
+      "lon": 20.44859,
+      "verified": {
+        "source": "overture",
+        "id": "5c417a08-1da0-4d3e-8dbb-688fd6197bcc",
+        "name": "Beton Hala",
+        "distanceM": 249,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.821,
+        "authorLon": 20.447
+      }
     },
     {
       "id": "pick-beg-usce-park",
@@ -297,8 +394,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Ušće Park, Belgrade",
-      "lat": 44.818,
-      "lon": 20.44
+      "lat": 44.81314,
+      "lon": 20.46338,
+      "verified": {
+        "source": "overture",
+        "id": "dd61ae1b-a07a-4b9a-bad5-1047db5b93c5",
+        "name": "Ušće Park",
+        "distanceM": 1922,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.818,
+        "authorLon": 20.44
+      }
     },
     {
       "id": "pick-beg-avala-tower",
@@ -315,8 +422,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Avala Tower, Belgrade",
-      "lat": 44.696,
-      "lon": 20.515
+      "lat": 44.69609,
+      "lon": 20.51449,
+      "verified": {
+        "source": "overture",
+        "id": "7a976e2d-ad17-4f04-8d37-9edfe50a16ad",
+        "name": "Avala Tower",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.696,
+        "authorLon": 20.515
+      }
     },
     {
       "id": "pick-beg-petrovaradin",
@@ -334,8 +451,18 @@
       "costCad": 0,
       "mapsQuery": "Petrovaradin Fortress, Novi Sad",
       "dayTrip": true,
-      "lat": 45.252,
-      "lon": 19.862
+      "lat": 45.24853,
+      "lon": 19.86975,
+      "verified": {
+        "source": "overture",
+        "id": "512af1ce-9580-411e-b7dc-2781e73c93d2",
+        "name": "Save The Petrovaradin Fortress",
+        "distanceM": 719,
+        "score": 0.909,
+        "release": "2026-12-16.0",
+        "authorLat": 45.252,
+        "authorLon": 19.862
+      }
     }
   ],
   "areas": [

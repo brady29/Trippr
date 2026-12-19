@@ -16,8 +16,18 @@
       ],
       "costCad": 1,
       "mapsQuery": "Lalbagh Botanical Garden, Bengaluru",
-      "lat": 12.951,
-      "lon": 77.585
+      "lat": 12.94942,
+      "lon": 77.58469,
+      "verified": {
+        "source": "overture",
+        "id": "b07c8149-d5d2-4cb3-9468-a8395c6400bb",
+        "name": "Lalbagh Botanical Garden",
+        "distanceM": 179,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.951,
+        "authorLon": 77.585
+      }
     },
     {
       "id": "pick-blr-cubbon-park",
@@ -33,8 +43,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cubbon Park, Bengaluru",
-      "lat": 12.976,
-      "lon": 77.593
+      "lat": 12.9746,
+      "lon": 77.59246,
+      "verified": {
+        "source": "overture",
+        "id": "871ee190-d97d-488d-b8ed-dd30dd22c97e",
+        "name": "Cubbon Park",
+        "distanceM": 166,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.976,
+        "authorLon": 77.593
+      }
     },
     {
       "id": "pick-blr-vidhana-soudha",
@@ -48,8 +68,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Vidhana Soudha, Bengaluru",
-      "lat": 12.98,
-      "lon": 77.591
+      "lat": 12.97034,
+      "lon": 77.58126,
+      "verified": {
+        "source": "overture",
+        "id": "7af2425d-a9d9-4e71-8ca9-f25a15998982",
+        "name": "Vidhana Soudha",
+        "distanceM": 1506,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.98,
+        "authorLon": 77.591
+      }
     },
     {
       "id": "pick-blr-bangalore-palace",
@@ -65,8 +95,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Bangalore Palace, Bengaluru",
-      "lat": 12.999,
-      "lon": 77.592
+      "lat": 12.99859,
+      "lon": 77.59202,
+      "verified": {
+        "source": "overture",
+        "id": "04378549-131e-46bc-9649-4092ce0f6a4f",
+        "name": "Bangalore Palace Museum",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.999,
+        "authorLon": 77.592
+      }
     },
     {
       "id": "pick-blr-tipu-sultans-summer-palace",
@@ -80,8 +120,18 @@
       "goodFor": [],
       "costCad": 5,
       "mapsQuery": "Tipu Sultan's Summer Palace, Bengaluru",
-      "lat": 12.959,
-      "lon": 77.574
+      "lat": 12.9594,
+      "lon": 77.57365,
+      "verified": {
+        "source": "overture",
+        "id": "feefbcb7-3a90-4a01-99f2-0d36b9ffb04f",
+        "name": "Tipu Sultan's Summer Palace",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.959,
+        "authorLon": 77.574
+      }
     },
     {
       "id": "pick-blr-bull-temple",
@@ -96,7 +146,8 @@
       "costCad": 0,
       "mapsQuery": "Bull Temple, Bengaluru",
       "lat": 12.943,
-      "lon": 77.568
+      "lon": 77.568,
+      "verified": null
     },
     {
       "id": "pick-blr-iskcon",
@@ -110,8 +161,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "ISKCON Temple, Bengaluru",
-      "lat": 13.01,
-      "lon": 77.551
+      "lat": 13.00077,
+      "lon": 77.54983,
+      "verified": {
+        "source": "overture",
+        "id": "23bdff81-d429-40c7-8352-eedcd3b641a2",
+        "name": "Iskcon Temple",
+        "distanceM": 1034,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.01,
+        "authorLon": 77.551
+      }
     },
     {
       "id": "pick-blr-visvesvaraya-museum",
@@ -128,8 +189,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Visvesvaraya Industrial and Technological Museum, Bengaluru",
-      "lat": 12.975,
-      "lon": 77.596
+      "lat": 12.97511,
+      "lon": 77.59644,
+      "verified": {
+        "source": "overture",
+        "id": "8c960b70-cc98-4b25-a354-f3865a1d595f",
+        "name": "Visvesvaraya Industrial and Technological Museum",
+        "distanceM": 50,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.975,
+        "authorLon": 77.596
+      }
     },
     {
       "id": "pick-blr-ngma",
@@ -144,8 +215,18 @@
         "rain"
       ],
       "mapsQuery": "National Gallery of Modern Art, Bengaluru",
-      "lat": 12.989,
-      "lon": 77.587
+      "lat": 12.98979,
+      "lon": 77.58839,
+      "verified": {
+        "source": "overture",
+        "id": "1399d31b-d233-4555-8a46-c237fb6f3832",
+        "name": "National Gallery of Modern Arts",
+        "distanceM": 174,
+        "score": 0.978,
+        "release": "2026-12-16.0",
+        "authorLat": 12.989,
+        "authorLon": 77.587
+      }
     },
     {
       "id": "pick-blr-mtr",
@@ -160,8 +241,18 @@
         "rain"
       ],
       "mapsQuery": "MTR, Lalbagh Road, Bengaluru",
-      "lat": 12.955,
-      "lon": 77.586
+      "lat": 12.95516,
+      "lon": 77.58559,
+      "verified": {
+        "source": "overture",
+        "id": "e9a0bc7a-1846-4f26-baac-447558035406",
+        "name": "MTR",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.955,
+        "authorLon": 77.586
+      }
     },
     {
       "id": "pick-blr-vidyarthi-bhavan",
@@ -176,8 +267,18 @@
         "rain"
       ],
       "mapsQuery": "Vidyarthi Bhavan, Bengaluru",
-      "lat": 12.945,
-      "lon": 77.571
+      "lat": 12.94513,
+      "lon": 77.57143,
+      "verified": {
+        "source": "overture",
+        "id": "9d337d8f-f2cf-46d9-91b4-76728a33a242",
+        "name": "Vidyarthi Bhavan",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.945,
+        "authorLon": 77.571
+      }
     },
     {
       "id": "pick-blr-vv-puram-food-street",
@@ -192,8 +293,18 @@
         "families"
       ],
       "mapsQuery": "VV Puram Food Street, Bengaluru",
-      "lat": 12.949,
-      "lon": 77.573
+      "lat": 12.95093,
+      "lon": 77.57774,
+      "verified": {
+        "source": "overture",
+        "id": "f35d1c6d-a717-42dd-8171-fff39f14a3ba",
+        "name": "VV Puram Food Street",
+        "distanceM": 557,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.949,
+        "authorLon": 77.573
+      }
     },
     {
       "id": "pick-blr-kr-market",
@@ -207,7 +318,17 @@
       "goodFor": [],
       "mapsQuery": "KR Market, Bengaluru",
       "lat": 12.965,
-      "lon": 77.577
+      "lon": 77.57594,
+      "verified": {
+        "source": "overture",
+        "id": "dec5876e-437a-428f-8a78-b6261d4dc66e",
+        "name": "KR Market",
+        "distanceM": 115,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.965,
+        "authorLon": 77.577
+      }
     },
     {
       "id": "pick-blr-commercial-street",
@@ -220,8 +341,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Commercial Street, Bengaluru",
-      "lat": 12.983,
-      "lon": 77.608
+      "lat": 12.98217,
+      "lon": 77.60853,
+      "verified": {
+        "source": "overture",
+        "id": "ed011678-8d12-46de-9dd6-9b20c2f76305",
+        "name": "Commercial Street",
+        "distanceM": 109,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.983,
+        "authorLon": 77.608
+      }
     },
     {
       "id": "pick-blr-church-street",
@@ -236,8 +367,18 @@
         "nightlife"
       ],
       "mapsQuery": "Church Street, Bengaluru",
-      "lat": 12.975,
-      "lon": 77.605
+      "lat": 12.97514,
+      "lon": 77.60456,
+      "verified": {
+        "source": "overture",
+        "id": "c443fccc-270c-41c7-b927-36ca2d1aec57",
+        "name": "The Pizza Bakery - Church Street",
+        "distanceM": 50,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.975,
+        "authorLon": 77.605
+      }
     },
     {
       "id": "pick-blr-toit",
@@ -253,8 +394,18 @@
         "rain"
       ],
       "mapsQuery": "Toit, Bengaluru",
-      "lat": 12.979,
-      "lon": 77.641
+      "lat": 12.97193,
+      "lon": 77.64108,
+      "verified": {
+        "source": "overture",
+        "id": "22bceaa6-2d54-4678-8012-aa27cb81ffa6",
+        "name": "Toit",
+        "distanceM": 786,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.979,
+        "authorLon": 77.641
+      }
     },
     {
       "id": "pick-blr-chinnaswamy-stadium",
@@ -269,8 +420,18 @@
         "nightlife"
       ],
       "mapsQuery": "M. Chinnaswamy Stadium, Bengaluru",
-      "lat": 12.979,
-      "lon": 77.6
+      "lat": 12.9788,
+      "lon": 77.59963,
+      "verified": {
+        "source": "overture",
+        "id": "a433f0df-d92a-4184-b559-cc0746f63494",
+        "name": "M. Chinnaswamy Stadium",
+        "distanceM": 45,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.979,
+        "authorLon": 77.6
+      }
     },
     {
       "id": "pick-blr-bannerghatta",
@@ -285,8 +446,18 @@
         "families"
       ],
       "mapsQuery": "Bannerghatta Biological Park, Bengaluru",
-      "lat": 12.8,
-      "lon": 77.577
+      "lat": 12.80071,
+      "lon": 77.57652,
+      "verified": {
+        "source": "overture",
+        "id": "f510db23-12ed-4e8c-848a-aaa74e54ae2c",
+        "name": "Bannerghatta Biological Park",
+        "distanceM": 94,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.8,
+        "authorLon": 77.577
+      }
     },
     {
       "id": "pick-blr-nandi-hills",
@@ -302,8 +473,18 @@
       ],
       "mapsQuery": "Nandi Hills, Bengaluru",
       "dayTrip": true,
-      "lat": 13.37,
-      "lon": 77.684
+      "lat": 13.36855,
+      "lon": 77.68401,
+      "verified": {
+        "source": "overture",
+        "id": "612965f3-e893-49cc-a7d9-daa2947f71f3",
+        "name": "Nandi Hills",
+        "distanceM": 161,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.37,
+        "authorLon": 77.684
+      }
     },
     {
       "id": "pick-blr-mysore-palace",
@@ -321,8 +502,18 @@
       "costCad": 4,
       "mapsQuery": "Mysore Palace, Mysuru",
       "dayTrip": true,
-      "lat": 12.305,
-      "lon": 76.655
+      "lat": 12.30516,
+      "lon": 76.65517,
+      "verified": {
+        "source": "overture",
+        "id": "9d29a533-7b06-43fb-b4ac-3a3dd67d3f68",
+        "name": "Mysore Palace",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.305,
+        "authorLon": 76.655
+      }
     }
   ],
   "areas": [

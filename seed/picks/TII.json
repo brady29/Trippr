@@ -18,8 +18,18 @@
       ],
       "costCad": 28,
       "mapsQuery": "Museo Egizio, Turin",
-      "lat": 45.068,
-      "lon": 7.684
+      "lat": 45.06844,
+      "lon": 7.68441,
+      "verified": {
+        "source": "overture",
+        "id": "abd991ad-59d3-402e-9c28-5b1d1ad682f8",
+        "name": "Museo Egizio",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.068,
+        "authorLon": 7.684
+      }
     },
     {
       "id": "pick-tii-mole-antonelliana",
@@ -38,8 +48,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Museo Nazionale del Cinema, Turin",
-      "lat": 45.069,
-      "lon": 7.693
+      "lat": 45.06907,
+      "lon": 7.69316,
+      "verified": {
+        "source": "overture",
+        "id": "18471fc0-7bca-4866-bb80-b5ac90f89313",
+        "name": "Mole Antonelliana",
+        "distanceM": 15,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.069,
+        "authorLon": 7.693
+      }
     },
     {
       "id": "pick-tii-musei-reali",
@@ -57,7 +77,8 @@
       "costCad": 23,
       "mapsQuery": "Musei Reali Torino, Turin",
       "lat": 45.073,
-      "lon": 7.686
+      "lon": 7.686,
+      "verified": null
     },
     {
       "id": "pick-tii-palazzo-madama",
@@ -74,8 +95,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Palazzo Madama, Turin",
-      "lat": 45.071,
-      "lon": 7.686
+      "lat": 45.07107,
+      "lon": 7.68548,
+      "verified": {
+        "source": "overture",
+        "id": "a7412504-399a-48bb-846b-20b811210814",
+        "name": "Palazzo Madama",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.071,
+        "authorLon": 7.686
+      }
     },
     {
       "id": "pick-tii-duomo",
@@ -92,8 +123,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Duomo di Torino, Turin",
-      "lat": 45.073,
-      "lon": 7.685
+      "lat": 45.07338,
+      "lon": 7.68512,
+      "verified": {
+        "source": "overture",
+        "id": "986a667d-a503-4c15-814f-ffe9635d89d7",
+        "name": "Duomo di Torino",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.073,
+        "authorLon": 7.685
+      }
     },
     {
       "id": "pick-tii-venaria-reale",
@@ -111,8 +152,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "Reggia di Venaria, Turin",
-      "lat": 45.137,
-      "lon": 7.623
+      "lat": 45.13581,
+      "lon": 7.62341,
+      "verified": {
+        "source": "overture",
+        "id": "fb8c818d-9553-4c91-ba36-0267c63419ec",
+        "name": "Reggia di Venaria",
+        "distanceM": 136,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.137,
+        "authorLon": 7.623
+      }
     },
     {
       "id": "pick-tii-pinacoteca-agnelli",
@@ -130,7 +181,8 @@
       "costCad": 15,
       "mapsQuery": "Pinacoteca Agnelli, Turin",
       "lat": 45.033,
-      "lon": 7.667
+      "lon": 7.667,
+      "verified": null
     },
     {
       "id": "pick-tii-mauto",
@@ -148,8 +200,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Museo Nazionale dell'Automobile, Turin",
-      "lat": 45.032,
-      "lon": 7.673
+      "lat": 45.03175,
+      "lon": 7.67382,
+      "verified": {
+        "source": "overture",
+        "id": "587cc989-69f5-49a5-ba2a-2f536cebf572",
+        "name": "Museo Nazionale dell'Automobile",
+        "distanceM": 70,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.032,
+        "authorLon": 7.673
+      }
     },
     {
       "id": "pick-tii-superga",
@@ -166,8 +228,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Basilica di Superga, Turin",
-      "lat": 45.08,
-      "lon": 7.767
+      "lat": 45.08028,
+      "lon": 7.76711,
+      "verified": {
+        "source": "overture",
+        "id": "12296ff0-e7fb-4d64-adba-e4cd8ceff2e1",
+        "name": "Basilica Di Superga Cap",
+        "distanceM": 32,
+        "score": 0.909,
+        "release": "2026-12-16.0",
+        "authorLat": 45.08,
+        "authorLon": 7.767
+      }
     },
     {
       "id": "pick-tii-monte-dei-cappuccini",
@@ -183,8 +255,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Monte dei Cappuccini, Turin",
-      "lat": 45.06,
-      "lon": 7.698
+      "lat": 45.06007,
+      "lon": 7.69738,
+      "verified": {
+        "source": "overture",
+        "id": "9afe2bc1-d352-44b2-a9bd-c1db5dc469c5",
+        "name": "Al Monte Dei Cappuccini",
+        "distanceM": 49,
+        "score": 0.947,
+        "release": "2026-12-16.0",
+        "authorLat": 45.06,
+        "authorLon": 7.698
+      }
     },
     {
       "id": "pick-tii-parco-del-valentino",
@@ -200,8 +282,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Parco del Valentino, Turin",
-      "lat": 45.054,
-      "lon": 7.686
+      "lat": 45.05143,
+      "lon": 7.68512,
+      "verified": {
+        "source": "overture",
+        "id": "b5630190-c70b-45f0-99bc-c520c4273086",
+        "name": "Parco del Valentino",
+        "distanceM": 294,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.054,
+        "authorLon": 7.686
+      }
     },
     {
       "id": "pick-tii-piazza-vittorio-veneto",
@@ -218,8 +310,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Piazza Vittorio Veneto, Turin",
-      "lat": 45.065,
-      "lon": 7.695
+      "lat": 45.06534,
+      "lon": 7.69564,
+      "verified": {
+        "source": "overture",
+        "id": "b0cfb721-8919-4c3e-9082-76409cb3caf7",
+        "name": "Piazza Vittorio",
+        "distanceM": 63,
+        "score": 0.824,
+        "release": "2026-12-16.0",
+        "authorLat": 45.065,
+        "authorLon": 7.695
+      }
     },
     {
       "id": "pick-tii-porta-palazzo",
@@ -233,8 +335,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Mercato di Porta Palazzo, Turin",
-      "lat": 45.077,
-      "lon": 7.683
+      "lat": 45.07683,
+      "lon": 7.68387,
+      "verified": {
+        "source": "overture",
+        "id": "bf525559-e679-41d8-b1f2-58812fe6776e",
+        "name": "Mercato di Porta Palazzo",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.077,
+        "authorLon": 7.683
+      }
     },
     {
       "id": "pick-tii-eataly-lingotto",
@@ -249,8 +361,18 @@
         "rain"
       ],
       "mapsQuery": "Eataly Lingotto, Turin",
-      "lat": 45.035,
-      "lon": 7.667
+      "lat": 45.03515,
+      "lon": 7.66727,
+      "verified": {
+        "source": "overture",
+        "id": "dd5c20dd-087b-4db0-bdf4-6e1a48bd6e9c",
+        "name": "EATALY - Lingotto - VINERIA",
+        "distanceM": 27,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 45.035,
+        "authorLon": 7.667
+      }
     },
     {
       "id": "pick-tii-al-bicerin",
@@ -266,7 +388,8 @@
       ],
       "mapsQuery": "Caffè Al Bicerin, Turin",
       "lat": 45.077,
-      "lon": 7.68
+      "lon": 7.68,
+      "verified": null
     },
     {
       "id": "pick-tii-caffe-mulassano",
@@ -281,8 +404,18 @@
         "rain"
       ],
       "mapsQuery": "Caffè Mulassano, Turin",
-      "lat": 45.071,
-      "lon": 7.684
+      "lat": 45.06992,
+      "lon": 7.68674,
+      "verified": {
+        "source": "overture",
+        "id": "f01b7066-f053-48da-be3f-edfc79d56022",
+        "name": "Caffè Mulassano",
+        "distanceM": 247,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.071,
+        "authorLon": 7.684
+      }
     },
     {
       "id": "pick-tii-quadrilatero-romano",
@@ -297,8 +430,18 @@
         "nightlife"
       ],
       "mapsQuery": "Quadrilatero Romano, Turin",
-      "lat": 45.075,
-      "lon": 7.681
+      "lat": 45.07691,
+      "lon": 7.68023,
+      "verified": {
+        "source": "overture",
+        "id": "b7b65f6e-52fc-4166-bf32-0ab54bc2593c",
+        "name": "Quadrilatero Romano",
+        "distanceM": 221,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.075,
+        "authorLon": 7.681
+      }
     },
     {
       "id": "pick-tii-murazzi",
@@ -314,7 +457,8 @@
       ],
       "mapsQuery": "Murazzi del Po, Turin",
       "lat": 45.064,
-      "lon": 7.694
+      "lon": 7.694,
+      "verified": null
     },
     {
       "id": "pick-tii-via-garibaldi",
@@ -327,8 +471,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Via Garibaldi, Turin",
-      "lat": 45.073,
-      "lon": 7.68
+      "lat": 45.07531,
+      "lon": 7.67314,
+      "verified": {
+        "source": "overture",
+        "id": "3a2eced7-e127-4582-a1fa-b56434e99616",
+        "name": "Coffee Club Via Garibaldi",
+        "distanceM": 597,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 45.073,
+        "authorLon": 7.68
+      }
     },
     {
       "id": "pick-tii-allianz-stadium",
@@ -343,8 +497,18 @@
         "families"
       ],
       "mapsQuery": "Allianz Stadium, Turin",
-      "lat": 45.11,
-      "lon": 7.641
+      "lat": 45.10955,
+      "lon": 7.64126,
+      "verified": {
+        "source": "overture",
+        "id": "e038246b-2123-4bd5-b910-617034eefd5d",
+        "name": "Allianz Stadium",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.11,
+        "authorLon": 7.641
+      }
     },
     {
       "id": "pick-tii-sacra-di-san-michele",
@@ -361,8 +525,18 @@
       "costCad": 12,
       "mapsQuery": "Sacra di San Michele, Turin",
       "dayTrip": true,
-      "lat": 45.098,
-      "lon": 7.344
+      "lat": 45.0977,
+      "lon": 7.34309,
+      "verified": {
+        "source": "overture",
+        "id": "f94a85ce-8f9d-4c8f-8133-85bdd6c43e6a",
+        "name": "Sacra di San Michele",
+        "distanceM": 79,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.098,
+        "authorLon": 7.344
+      }
     },
     {
       "id": "pick-tii-wimu-barolo",
@@ -380,8 +554,18 @@
       "costCad": 15,
       "mapsQuery": "WiMu, Castello Falletti, Barolo",
       "dayTrip": true,
-      "lat": 44.611,
-      "lon": 7.943
+      "lat": 44.61112,
+      "lon": 7.94422,
+      "verified": {
+        "source": "overture",
+        "id": "bf7e6f12-67d1-428f-9ee4-bb1a266ca387",
+        "name": "Wi.Mu. Museo del Vino a Barolo",
+        "distanceM": 98,
+        "score": 0.818,
+        "release": "2026-12-16.0",
+        "authorLat": 44.611,
+        "authorLon": 7.943
+      }
     }
   ],
   "areas": [

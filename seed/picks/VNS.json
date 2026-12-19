@@ -16,8 +16,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Dashashwamedh Ghat, Varanasi",
-      "lat": 25.307,
-      "lon": 83.011
+      "lat": 25.30652,
+      "lon": 83.01003,
+      "verified": {
+        "source": "overture",
+        "id": "e8601682-2d44-4f25-9e0a-f2b387e4a80e",
+        "name": "Aarti At Dashashwamedh Ghat",
+        "distanceM": 112,
+        "score": 0.872,
+        "release": "2026-12-16.0",
+        "authorLat": 25.307,
+        "authorLon": 83.011
+      }
     },
     {
       "id": "pick-vns-sunrise-boat-ride",
@@ -32,8 +42,18 @@
         "views"
       ],
       "mapsQuery": "Dashashwamedh Ghat, Varanasi",
-      "lat": 25.306,
-      "lon": 83.011
+      "lat": 25.30652,
+      "lon": 83.01003,
+      "verified": {
+        "source": "overture",
+        "id": "e8601682-2d44-4f25-9e0a-f2b387e4a80e",
+        "name": "Aarti At Dashashwamedh Ghat",
+        "distanceM": 114,
+        "score": 0.872,
+        "release": "2026-12-16.0",
+        "authorLat": 25.306,
+        "authorLon": 83.011
+      }
     },
     {
       "id": "pick-vns-assi-ghat",
@@ -47,8 +67,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Assi Ghat, Varanasi",
-      "lat": 25.289,
-      "lon": 83.007
+      "lat": 25.28929,
+      "lon": 83.00647,
+      "verified": {
+        "source": "overture",
+        "id": "3b66831d-e1b2-47d2-85a9-e6bd7742a02f",
+        "name": "Assi Ghat",
+        "distanceM": 62,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.289,
+        "authorLon": 83.007
+      }
     },
     {
       "id": "pick-vns-manikarnika-ghat",
@@ -62,8 +92,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Manikarnika Ghat, Varanasi",
-      "lat": 25.311,
-      "lon": 83.014
+      "lat": 25.31096,
+      "lon": 83.01408,
+      "verified": {
+        "source": "overture",
+        "id": "37d6d91c-952a-454b-bd18-d802160aa1a4",
+        "name": "Manikarnika Ghat",
+        "distanceM": 10,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.311,
+        "authorLon": 83.014
+      }
     },
     {
       "id": "pick-vns-kashi-vishwanath",
@@ -77,8 +117,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Kashi Vishwanath Temple, Varanasi",
-      "lat": 25.311,
-      "lon": 83.011
+      "lat": 25.31,
+      "lon": 83.0098,
+      "verified": {
+        "source": "overture",
+        "id": "f3b757b3-81cb-4a5a-ab43-94ed54b5b126",
+        "name": "Kashi Vishwanath Temple",
+        "distanceM": 164,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.311,
+        "authorLon": 83.011
+      }
     },
     {
       "id": "pick-vns-vishwanath-gali",
@@ -92,7 +142,8 @@
       "goodFor": [],
       "mapsQuery": "Vishwanath Gali, Varanasi",
       "lat": 25.31,
-      "lon": 83.01
+      "lon": 83.01,
+      "verified": null
     },
     {
       "id": "pick-vns-godowlia",
@@ -105,8 +156,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Godowlia Market, Varanasi",
-      "lat": 25.309,
-      "lon": 83.006
+      "lat": 25.3091,
+      "lon": 83.0069,
+      "verified": {
+        "source": "overture",
+        "id": "7ef14bd1-4296-4659-b04b-9aeff03ecb68",
+        "name": "Godowlia Market",
+        "distanceM": 92,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.309,
+        "authorLon": 83.006
+      }
     },
     {
       "id": "pick-vns-kashi-chat-bhandar",
@@ -119,8 +180,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Kashi Chat Bhandar, Varanasi",
-      "lat": 25.31,
-      "lon": 83.005
+      "lat": 25.30941,
+      "lon": 83.00598,
+      "verified": {
+        "source": "overture",
+        "id": "74d14d18-64ec-47f9-acb3-e1e8f4f1c5d3",
+        "name": "Kashi Chat Bhandar",
+        "distanceM": 119,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.31,
+        "authorLon": 83.005
+      }
     },
     {
       "id": "pick-vns-blue-lassi",
@@ -135,8 +206,18 @@
         "rain"
       ],
       "mapsQuery": "Blue Lassi, Varanasi",
-      "lat": 25.311,
-      "lon": 83.013
+      "lat": 25.31234,
+      "lon": 83.01138,
+      "verified": {
+        "source": "overture",
+        "id": "0fcc0c3a-346b-4f40-8598-3a340b647921",
+        "name": "Blue Lassi Shop",
+        "distanceM": 221,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.311,
+        "authorLon": 83.013
+      }
     },
     {
       "id": "pick-vns-sankat-mochan",
@@ -150,8 +231,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Sankat Mochan Hanuman Temple, Varanasi",
-      "lat": 25.283,
-      "lon": 82.999
+      "lat": 25.28278,
+      "lon": 83.00018,
+      "verified": {
+        "source": "overture",
+        "id": "ee171802-af17-4703-a409-6bf39a4f74b4",
+        "name": "Sankat Mochan Hanuman Mandir",
+        "distanceM": 121,
+        "score": 0.864,
+        "release": "2026-12-16.0",
+        "authorLat": 25.283,
+        "authorLon": 82.999
+      }
     },
     {
       "id": "pick-vns-durga-temple",
@@ -165,8 +256,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Durga Kund Temple, Varanasi",
-      "lat": 25.289,
-      "lon": 83.002
+      "lat": 25.28918,
+      "lon": 83.002,
+      "verified": {
+        "source": "overture",
+        "id": "a1314165-d797-426e-ad67-0dd78948d087",
+        "name": "Durgakund Temple",
+        "distanceM": 20,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 25.289,
+        "authorLon": 83.002
+      }
     },
     {
       "id": "pick-vns-bharat-kala-bhavan",
@@ -181,8 +282,18 @@
         "rain"
       ],
       "mapsQuery": "Bharat Kala Bhavan, Varanasi",
-      "lat": 25.269,
-      "lon": 82.991
+      "lat": 25.27159,
+      "lon": 82.99583,
+      "verified": {
+        "source": "overture",
+        "id": "6ada47c9-0e02-488e-8ce3-892de08e1797",
+        "name": "Bharat Kala Bhavan",
+        "distanceM": 565,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.269,
+        "authorLon": 82.991
+      }
     },
     {
       "id": "pick-vns-new-vishwanath-temple",
@@ -197,7 +308,8 @@
       "costCad": 0,
       "mapsQuery": "Shri Vishwanath Mandir, BHU, Varanasi",
       "lat": 25.266,
-      "lon": 82.988
+      "lon": 82.988,
+      "verified": null
     },
     {
       "id": "pick-vns-ramnagar-fort",
@@ -212,8 +324,18 @@
         "views"
       ],
       "mapsQuery": "Ramnagar Fort, Varanasi",
-      "lat": 25.27,
-      "lon": 83.026
+      "lat": 25.27011,
+      "lon": 83.02525,
+      "verified": {
+        "source": "overture",
+        "id": "5ea167bd-1de8-4c76-9d42-5221559edee3",
+        "name": "Ramnagar Fort",
+        "distanceM": 76,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.27,
+        "authorLon": 83.026
+      }
     },
     {
       "id": "pick-vns-dhamek-stupa",
@@ -227,8 +349,18 @@
       "goodFor": [],
       "costCad": 5,
       "mapsQuery": "Dhamek Stupa, Varanasi",
-      "lat": 25.381,
-      "lon": 83.024
+      "lat": 25.38093,
+      "lon": 83.02454,
+      "verified": {
+        "source": "overture",
+        "id": "af8f82a9-c614-463a-8111-c6829131c46d",
+        "name": "Dhamekh Stupa",
+        "distanceM": 55,
+        "score": 0.949,
+        "release": "2026-12-16.0",
+        "authorLat": 25.381,
+        "authorLon": 83.024
+      }
     },
     {
       "id": "pick-vns-sarnath-museum",
@@ -243,8 +375,18 @@
         "rain"
       ],
       "mapsQuery": "Sarnath Museum, Varanasi",
-      "lat": 25.377,
-      "lon": 83.023
+      "lat": 25.37606,
+      "lon": 83.03257,
+      "verified": {
+        "source": "overture",
+        "id": "32aa2751-06c9-4bde-ba76-c134c3d5e352",
+        "name": "Sarnath",
+        "distanceM": 967,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.377,
+        "authorLon": 83.023
+      }
     },
     {
       "id": "pick-vns-chunar-fort",
@@ -260,8 +402,18 @@
       ],
       "mapsQuery": "Chunar Fort, Varanasi",
       "dayTrip": true,
-      "lat": 25.126,
-      "lon": 82.874
+      "lat": 25.12572,
+      "lon": 82.87459,
+      "verified": {
+        "source": "overture",
+        "id": "9c4a32ef-0619-4299-8d28-7de365937db9",
+        "name": "Chunar Fort",
+        "distanceM": 67,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.126,
+        "authorLon": 82.874
+      }
     }
   ],
   "areas": [

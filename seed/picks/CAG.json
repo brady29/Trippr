@@ -17,7 +17,8 @@
       "costCad": 0,
       "mapsQuery": "Bastione di Saint Remy, Cagliari",
       "lat": 39.216,
-      "lon": 9.115
+      "lon": 9.115,
+      "verified": null
     },
     {
       "id": "pick-cag-castello",
@@ -33,8 +34,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Castello, Cagliari",
-      "lat": 39.219,
-      "lon": 9.115
+      "lat": 39.21677,
+      "lon": 9.11546,
+      "verified": {
+        "source": "overture",
+        "id": "492c73a8-8ade-4e2c-9cba-f8c261e66723",
+        "name": "Castello House",
+        "distanceM": 252,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.219,
+        "authorLon": 9.115
+      }
     },
     {
       "id": "pick-cag-cattedrale",
@@ -51,8 +62,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cattedrale di Santa Maria, Cagliari",
-      "lat": 39.219,
-      "lon": 9.116
+      "lat": 39.21873,
+      "lon": 9.11683,
+      "verified": {
+        "source": "overture",
+        "id": "6cbabbf0-c99d-4841-98b7-7938c7d7457c",
+        "name": "Cattedrale di Santa Maria",
+        "distanceM": 77,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.219,
+        "authorLon": 9.116
+      }
     },
     {
       "id": "pick-cag-museo-archeologico",
@@ -69,8 +90,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Museo Archeologico Nazionale di Cagliari, Cagliari",
-      "lat": 39.222,
-      "lon": 9.114
+      "lat": 39.22234,
+      "lon": 9.11669,
+      "verified": {
+        "source": "overture",
+        "id": "e6bdb413-2dac-4084-a9e5-1faf117cbd6f",
+        "name": "Museo Archeologico Nazionale di Cagliari",
+        "distanceM": 234,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.222,
+        "authorLon": 9.114
+      }
     },
     {
       "id": "pick-cag-bonaria",
@@ -87,8 +118,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Santuario e Basilica di Nostra Signora di Bonaria, Cagliari",
-      "lat": 39.21,
-      "lon": 9.127
+      "lat": 39.20844,
+      "lon": 9.12507,
+      "verified": {
+        "source": "overture",
+        "id": "6c0cf450-43d9-4549-84bd-96da179769cc",
+        "name": "Santuario di Nostra Signora di Bonaria",
+        "distanceM": 240,
+        "score": 0.866,
+        "release": "2026-12-16.0",
+        "authorLat": 39.21,
+        "authorLon": 9.127
+      }
     },
     {
       "id": "pick-cag-poetto",
@@ -106,8 +147,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Spiaggia del Poetto, Cagliari",
-      "lat": 39.205,
-      "lon": 9.165
+      "lat": 39.20362,
+      "lon": 9.16361,
+      "verified": {
+        "source": "overture",
+        "id": "e8305f6d-4b3e-4c30-a8d7-2f0b6bdc6809",
+        "name": "Spiaggia del Poetto",
+        "distanceM": 194,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.205,
+        "authorLon": 9.165
+      }
     },
     {
       "id": "pick-cag-sella-del-diavolo",
@@ -123,8 +174,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Sella del Diavolo, Cagliari",
-      "lat": 39.193,
-      "lon": 9.155
+      "lat": 39.19616,
+      "lon": 9.15855,
+      "verified": {
+        "source": "overture",
+        "id": "80aecdc5-1adb-436b-9768-720372b7db3b",
+        "name": "La Sella Del Diavolo",
+        "distanceM": 466,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.193,
+        "authorLon": 9.155
+      }
     },
     {
       "id": "pick-cag-molentargius",
@@ -141,8 +202,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Parco Naturale Molentargius-Saline, Cagliari",
-      "lat": 39.225,
-      "lon": 9.15
+      "lat": 39.23032,
+      "lon": 9.17653,
+      "verified": {
+        "source": "overture",
+        "id": "16aadd47-ecad-41df-a27f-4a3e53528174",
+        "name": "Parco naturale Molentargius-Saline",
+        "distanceM": 2360,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.225,
+        "authorLon": 9.15
+      }
     },
     {
       "id": "pick-cag-monte-urpinu",
@@ -160,8 +231,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Parco di Monte Urpinu, Cagliari",
-      "lat": 39.224,
-      "lon": 9.134
+      "lat": 39.21625,
+      "lon": 9.13477,
+      "verified": {
+        "source": "overture",
+        "id": "4ab062a1-ac52-4a50-b157-c8a01ebcacc0",
+        "name": "Parco di Monte Urpinu",
+        "distanceM": 864,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.224,
+        "authorLon": 9.134
+      }
     },
     {
       "id": "pick-cag-orto-botanico",
@@ -178,8 +259,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Orto Botanico di Cagliari, Cagliari",
-      "lat": 39.222,
-      "lon": 9.107
+      "lat": 39.22271,
+      "lon": 9.11142,
+      "verified": {
+        "source": "overture",
+        "id": "a1d60b8c-2a17-491d-a7d3-c7cf6921967a",
+        "name": "Orto Botanico",
+        "distanceM": 389,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.222,
+        "authorLon": 9.107
+      }
     },
     {
       "id": "pick-cag-nora",
@@ -197,8 +288,18 @@
       "costCad": 15,
       "mapsQuery": "Area archeologica di Nora, Cagliari",
       "dayTrip": true,
-      "lat": 38.985,
-      "lon": 9.016
+      "lat": 39.00113,
+      "lon": 9.00769,
+      "verified": {
+        "source": "overture",
+        "id": "a9556692-e3d5-4bd3-8ce7-1150a995f851",
+        "name": "Nora",
+        "distanceM": 1932,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.985,
+        "authorLon": 9.016
+      }
     },
     {
       "id": "pick-cag-su-nuraxi",
@@ -213,8 +314,18 @@
       "costCad": 22,
       "mapsQuery": "Su Nuraxi di Barumini, Cagliari",
       "dayTrip": true,
-      "lat": 39.706,
-      "lon": 8.991
+      "lat": 39.70601,
+      "lon": 8.99091,
+      "verified": {
+        "source": "overture",
+        "id": "3180896f-cbc5-4516-b3ca-66ba6711b267",
+        "name": "Su Nuraxi di Barumini",
+        "distanceM": 7,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.706,
+        "authorLon": 8.991
+      }
     },
     {
       "id": "pick-cag-mercato-san-benedetto",
@@ -229,8 +340,18 @@
         "rain"
       ],
       "mapsQuery": "Mercato di San Benedetto, Cagliari",
-      "lat": 39.224,
-      "lon": 9.123
+      "lat": 39.22332,
+      "lon": 9.12336,
+      "verified": {
+        "source": "overture",
+        "id": "a57ea036-46f8-4c88-b25a-8d03a199be83",
+        "name": "Mercato di San Benedetto",
+        "distanceM": 82,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.224,
+        "authorLon": 9.123
+      }
     },
     {
       "id": "pick-cag-antico-caffe",
@@ -245,8 +366,18 @@
         "rain"
       ],
       "mapsQuery": "Antico Caffè, Cagliari",
-      "lat": 39.217,
-      "lon": 9.117
+      "lat": 39.21575,
+      "lon": 9.11707,
+      "verified": {
+        "source": "overture",
+        "id": "62f670f3-ee8e-419b-9896-473e9fa440ad",
+        "name": "Antico Caffe",
+        "distanceM": 139,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.217,
+        "authorLon": 9.117
+      }
     },
     {
       "id": "pick-cag-via-manno",
@@ -260,7 +391,8 @@
       "goodFor": [],
       "mapsQuery": "Via Manno, Cagliari",
       "lat": 39.217,
-      "lon": 9.114
+      "lon": 9.114,
+      "verified": null
     }
   ],
   "areas": [

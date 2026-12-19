@@ -17,8 +17,18 @@
         "rain"
       ],
       "mapsQuery": "Auditorio de Tenerife Adán Martín, Santa Cruz de Tenerife",
-      "lat": 28.456,
-      "lon": -16.252
+      "lat": 28.45611,
+      "lon": -16.25137,
+      "verified": {
+        "source": "overture",
+        "id": "ae1255c5-73c9-45e4-be0c-e6343751f851",
+        "name": "Auditorio de Tenerife",
+        "distanceM": 63,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.456,
+        "authorLon": -16.252
+      }
     },
     {
       "id": "pick-stf-plaza-de-espana",
@@ -34,8 +44,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Plaza de España, Santa Cruz de Tenerife",
-      "lat": 28.468,
-      "lon": -16.248
+      "lat": 28.46762,
+      "lon": -16.24739,
+      "verified": {
+        "source": "overture",
+        "id": "9c08d10a-3ed7-4a52-9292-e05cd1a905e3",
+        "name": "Plaza de España",
+        "distanceM": 73,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.468,
+        "authorLon": -16.248
+      }
     },
     {
       "id": "pick-stf-iglesia-concepcion",
@@ -52,7 +72,8 @@
       "costCad": 0,
       "mapsQuery": "Iglesia de la Concepción, Santa Cruz de Tenerife",
       "lat": 28.466,
-      "lon": -16.25
+      "lon": -16.25,
+      "verified": null
     },
     {
       "id": "pick-stf-muna",
@@ -70,7 +91,8 @@
       "costCad": 8,
       "mapsQuery": "Museo de la Naturaleza y Arqueología, Santa Cruz de Tenerife",
       "lat": 28.465,
-      "lon": -16.249
+      "lon": -16.249,
+      "verified": null
     },
     {
       "id": "pick-stf-tea",
@@ -86,8 +108,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "TEA Tenerife Espacio de las Artes, Santa Cruz de Tenerife",
-      "lat": 28.463,
-      "lon": -16.253
+      "lat": 28.46387,
+      "lon": -16.25105,
+      "verified": {
+        "source": "overture",
+        "id": "8388ffcd-3ffb-4c7f-9b43-11fd3e2b7793",
+        "name": "TEA Tenerife Espacio de las Artes",
+        "distanceM": 213,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.463,
+        "authorLon": -16.253
+      }
     },
     {
       "id": "pick-stf-garcia-sanabria",
@@ -103,8 +135,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Parque García Sanabria, Santa Cruz de Tenerife",
-      "lat": 28.473,
-      "lon": -16.251
+      "lat": 28.47208,
+      "lon": -16.25356,
+      "verified": {
+        "source": "overture",
+        "id": "cb1dfd89-5408-4147-bd53-4f6f2d39a70d",
+        "name": "Parque García Sanabria",
+        "distanceM": 271,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.473,
+        "authorLon": -16.251
+      }
     },
     {
       "id": "pick-stf-palmetum",
@@ -121,8 +163,18 @@
       ],
       "costCad": 9,
       "mapsQuery": "Palmetum, Santa Cruz de Tenerife",
-      "lat": 28.456,
-      "lon": -16.256
+      "lat": 28.4522,
+      "lon": -16.25623,
+      "verified": {
+        "source": "overture",
+        "id": "bbd62d3f-9592-453f-8a51-b853a02ae861",
+        "name": "Palmetum",
+        "distanceM": 423,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.456,
+        "authorLon": -16.256
+      }
     },
     {
       "id": "pick-stf-la-laguna",
@@ -136,8 +188,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Plaza del Adelantado, La Laguna",
-      "lat": 28.487,
-      "lon": -16.315
+      "lat": 28.48749,
+      "lon": -16.31347,
+      "verified": {
+        "source": "overture",
+        "id": "16718cd4-57f8-43a4-b531-af6223cab3d7",
+        "name": "Plaza del Adelantado",
+        "distanceM": 159,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.487,
+        "authorLon": -16.315
+      }
     },
     {
       "id": "pick-stf-las-teresitas",
@@ -154,8 +216,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Playa de Las Teresitas, Santa Cruz de Tenerife",
-      "lat": 28.509,
-      "lon": -16.186
+      "lat": 28.50824,
+      "lon": -16.1864,
+      "verified": {
+        "source": "overture",
+        "id": "aae496e0-046e-438c-8951-8d6470139c26",
+        "name": "Playa de las Teresitas",
+        "distanceM": 93,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.509,
+        "authorLon": -16.186
+      }
     },
     {
       "id": "pick-stf-anaga-cruz-del-carmen",
@@ -173,8 +245,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Mirador Cruz del Carmen, Santa Cruz de Tenerife",
-      "lat": 28.531,
-      "lon": -16.28
+      "lat": 28.53041,
+      "lon": -16.28029,
+      "verified": {
+        "source": "overture",
+        "id": "a3c3213d-432a-47a4-8a5e-eaf5657b5f90",
+        "name": "Mirador Cruz del Carmen",
+        "distanceM": 72,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.531,
+        "authorLon": -16.28
+      }
     },
     {
       "id": "pick-stf-playa-de-benijo",
@@ -190,8 +272,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Playa de Benijo, Santa Cruz de Tenerife",
-      "lat": 28.573,
-      "lon": -16.187
+      "lat": 28.5721,
+      "lon": -16.19252,
+      "verified": {
+        "source": "overture",
+        "id": "4706c344-9f5a-4bb8-84a5-9ab2f8453574",
+        "name": "Playa de Benijo",
+        "distanceM": 548,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.573,
+        "authorLon": -16.187
+      }
     },
     {
       "id": "pick-stf-teide-cable-car",
@@ -210,8 +302,18 @@
       "costCad": 60,
       "mapsQuery": "Teleférico del Teide, Santa Cruz de Tenerife",
       "dayTrip": true,
-      "lat": 28.255,
-      "lon": -16.623
+      "lat": 28.25446,
+      "lon": -16.62581,
+      "verified": {
+        "source": "overture",
+        "id": "27173529-01ab-4bce-a1cd-53b77d3fc7bb",
+        "name": "Teleférico del Teide",
+        "distanceM": 282,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.255,
+        "authorLon": -16.623
+      }
     },
     {
       "id": "pick-stf-loro-parque",
@@ -227,8 +329,18 @@
       ],
       "mapsQuery": "Loro Parque, Santa Cruz de Tenerife",
       "dayTrip": true,
-      "lat": 28.409,
-      "lon": -16.564
+      "lat": 28.40839,
+      "lon": -16.56469,
+      "verified": {
+        "source": "overture",
+        "id": "5efce404-27ad-45ba-b548-25f00593b6a1",
+        "name": "Loro Parque",
+        "distanceM": 96,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.409,
+        "authorLon": -16.564
+      }
     },
     {
       "id": "pick-stf-mercado-nuestra-senora-de-africa",
@@ -241,8 +353,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Mercado de Nuestra Señora de África, Santa Cruz de Tenerife",
-      "lat": 28.464,
-      "lon": -16.257
+      "lat": 28.46337,
+      "lon": -16.25191,
+      "verified": {
+        "source": "overture",
+        "id": "091c2e1c-520c-4e29-adc3-8be081f2c9aa",
+        "name": "Mercado Nuestra Señora de África",
+        "distanceM": 502,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.464,
+        "authorLon": -16.257
+      }
     },
     {
       "id": "pick-stf-calle-la-noria",
@@ -257,8 +379,18 @@
         "nightlife"
       ],
       "mapsQuery": "Calle La Noria, Santa Cruz de Tenerife",
-      "lat": 28.465,
-      "lon": -16.251
+      "lat": 28.46495,
+      "lon": -16.25093,
+      "verified": {
+        "source": "overture",
+        "id": "6ec0b0a7-1209-44dd-8773-a92ce31e211f",
+        "name": "Calle De La Noria",
+        "distanceM": 9,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.465,
+        "authorLon": -16.251
+      }
     },
     {
       "id": "pick-stf-calle-del-castillo",
@@ -271,8 +403,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Calle del Castillo, Santa Cruz de Tenerife",
-      "lat": 28.469,
-      "lon": -16.252
+      "lat": 28.46749,
+      "lon": -16.25512,
+      "verified": {
+        "source": "overture",
+        "id": "e0075a34-7db3-4f33-a323-e007106a962d",
+        "name": "Tenerife - Calle del Castillo",
+        "distanceM": 348,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 28.469,
+        "authorLon": -16.252
+      }
     }
   ],
   "areas": [

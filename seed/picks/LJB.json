@@ -18,8 +18,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Ljubljana Castle, Ljubljana",
-      "lat": 46.049,
-      "lon": 14.509
+      "lat": 46.04883,
+      "lon": 14.50852,
+      "verified": {
+        "source": "overture",
+        "id": "1f5545b2-6c30-4c09-9e62-adb0c192bb27",
+        "name": "Ljubljana Castle",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.049,
+        "authorLon": 14.509
+      }
     },
     {
       "id": "pick-ljb-preseren-square",
@@ -34,8 +44,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Prešeren Square and Triple Bridge, Ljubljana",
-      "lat": 46.051,
-      "lon": 14.506
+      "lat": 46.05147,
+      "lon": 14.50607,
+      "verified": {
+        "source": "overture",
+        "id": "dbd3b0bf-897f-4ac2-8a51-c2c874201b3d",
+        "name": "Prešernov trg",
+        "distanceM": 53,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.051,
+        "authorLon": 14.506
+      }
     },
     {
       "id": "pick-ljb-central-market",
@@ -49,8 +69,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Ljubljana Central Market, Ljubljana",
-      "lat": 46.051,
-      "lon": 14.509
+      "lat": 46.05155,
+      "lon": 14.50968,
+      "verified": {
+        "source": "overture",
+        "id": "81c814b0-2ebe-4499-8c38-5704654b0bca",
+        "name": "Ljubljana Central Market",
+        "distanceM": 80,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.051,
+        "authorLon": 14.509
+      }
     },
     {
       "id": "pick-ljb-open-kitchen",
@@ -64,8 +94,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Open Kitchen, Ljubljana",
-      "lat": 46.051,
-      "lon": 14.509
+      "lat": 46.05113,
+      "lon": 14.5081,
+      "verified": {
+        "source": "overture",
+        "id": "9fee15bd-08ee-4532-a80f-c7e0a5a8996b",
+        "name": "Odprta Kuhna",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.051,
+        "authorLon": 14.509
+      }
     },
     {
       "id": "pick-ljb-dragon-bridge",
@@ -81,7 +121,8 @@
       "costCad": 0,
       "mapsQuery": "Dragon Bridge, Ljubljana",
       "lat": 46.052,
-      "lon": 14.51
+      "lon": 14.51,
+      "verified": null
     },
     {
       "id": "pick-ljb-cathedral",
@@ -96,8 +137,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Ljubljana Cathedral, Ljubljana",
-      "lat": 46.051,
-      "lon": 14.508
+      "lat": 46.0508,
+      "lon": 14.5081,
+      "verified": {
+        "source": "overture",
+        "id": "546e3aaf-0fd4-45c5-a32a-b42104ebe48d",
+        "name": "Ljubljana katedralja",
+        "distanceM": 23,
+        "score": 0.83,
+        "release": "2026-12-16.0",
+        "authorLat": 46.051,
+        "authorLon": 14.508
+      }
     },
     {
       "id": "pick-ljb-old-town",
@@ -113,7 +164,8 @@
       "costCad": 0,
       "mapsQuery": "Old Town, Ljubljana",
       "lat": 46.048,
-      "lon": 14.506
+      "lon": 14.506,
+      "verified": null
     },
     {
       "id": "pick-ljb-riverside",
@@ -130,7 +182,17 @@
       ],
       "mapsQuery": "Ljubljanica Riverside, Ljubljana",
       "lat": 46.05,
-      "lon": 14.505
+      "lon": 14.50565,
+      "verified": {
+        "source": "overture",
+        "id": "a9600956-0200-43bd-b96f-804b0e65326e",
+        "name": "Cankarjevo nabrežje",
+        "distanceM": 50,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.05,
+        "authorLon": 14.505
+      }
     },
     {
       "id": "pick-ljb-gostilna-sokol",
@@ -146,8 +208,18 @@
         "rain"
       ],
       "mapsQuery": "Gostilna Sokol, Ljubljana",
-      "lat": 46.051,
-      "lon": 14.508
+      "lat": 46.05028,
+      "lon": 14.50744,
+      "verified": {
+        "source": "overture",
+        "id": "eaca4bc4-e674-4dbd-93b1-7fc3bd1e125e",
+        "name": "Gostilna Sokol",
+        "distanceM": 91,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.051,
+        "authorLon": 14.508
+      }
     },
     {
       "id": "pick-ljb-neboticnik",
@@ -164,7 +236,8 @@
       ],
       "mapsQuery": "Nebotičnik, Ljubljana",
       "lat": 46.053,
-      "lon": 14.503
+      "lon": 14.503,
+      "verified": null
     },
     {
       "id": "pick-ljb-tivoli",
@@ -181,8 +254,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Tivoli Park, Ljubljana",
-      "lat": 46.055,
-      "lon": 14.497
+      "lat": 46.05375,
+      "lon": 14.49491,
+      "verified": {
+        "source": "overture",
+        "id": "fb5d20b7-189e-470a-ba81-5937bf80f76b",
+        "name": "Tivoli Park",
+        "distanceM": 213,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.055,
+        "authorLon": 14.497
+      }
     },
     {
       "id": "pick-ljb-roznik",
@@ -200,7 +283,8 @@
       "costCad": 0,
       "mapsQuery": "Rožnik Hill, Ljubljana",
       "lat": 46.055,
-      "lon": 14.482
+      "lon": 14.482,
+      "verified": null
     },
     {
       "id": "pick-ljb-national-gallery",
@@ -218,7 +302,8 @@
       "costCad": 8,
       "mapsQuery": "National Gallery of Slovenia, Ljubljana",
       "lat": 46.053,
-      "lon": 14.501
+      "lon": 14.501,
+      "verified": null
     },
     {
       "id": "pick-ljb-national-museum",
@@ -236,7 +321,8 @@
       "costCad": 8,
       "mapsQuery": "National Museum of Slovenia, Ljubljana",
       "lat": 46.052,
-      "lon": 14.5
+      "lon": 14.5,
+      "verified": null
     },
     {
       "id": "pick-ljb-plecnik-house",
@@ -253,8 +339,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Plečnik House, Ljubljana",
-      "lat": 46.044,
-      "lon": 14.501
+      "lat": 46.04245,
+      "lon": 14.50231,
+      "verified": {
+        "source": "overture",
+        "id": "b16d808d-3986-4ea4-86af-3373506e774a",
+        "name": "Plečnik House",
+        "distanceM": 200,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.044,
+        "authorLon": 14.501
+      }
     },
     {
       "id": "pick-ljb-metelkova",
@@ -270,8 +366,18 @@
         "nightlife"
       ],
       "mapsQuery": "Metelkova, Ljubljana",
-      "lat": 46.057,
-      "lon": 14.516
+      "lat": 46.05639,
+      "lon": 14.51667,
+      "verified": {
+        "source": "overture",
+        "id": "ca165809-5ba0-4c9e-b00f-797417cf9b1f",
+        "name": "Metelkova Mesto",
+        "distanceM": 85,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.057,
+        "authorLon": 14.516
+      }
     },
     {
       "id": "pick-ljb-botanical-garden",
@@ -288,8 +394,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Ljubljana Botanical Garden, Ljubljana",
-      "lat": 46.041,
-      "lon": 14.512
+      "lat": 46.04025,
+      "lon": 14.51417,
+      "verified": {
+        "source": "overture",
+        "id": "b898888d-af1e-4239-9cee-0c8aeaf624c4",
+        "name": "Botanični vrt Univerze v Ljubljani",
+        "distanceM": 187,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.041,
+        "authorLon": 14.512
+      }
     },
     {
       "id": "pick-ljb-lake-bled",
@@ -307,8 +423,18 @@
       ],
       "mapsQuery": "Lake Bled, Slovenia",
       "dayTrip": true,
-      "lat": 46.363,
-      "lon": 14.094
+      "lat": 46.36359,
+      "lon": 14.0938,
+      "verified": {
+        "source": "overture",
+        "id": "d735aa39-216c-402e-9dde-47ddcfb344d2",
+        "name": "Lake Bled",
+        "distanceM": 67,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.363,
+        "authorLon": 14.094
+      }
     },
     {
       "id": "pick-ljb-postojna-cave",
@@ -327,8 +453,18 @@
       "costCad": 50,
       "mapsQuery": "Postojna Cave, Slovenia",
       "dayTrip": true,
-      "lat": 45.783,
-      "lon": 14.204
+      "lat": 45.78302,
+      "lon": 14.20384,
+      "verified": {
+        "source": "overture",
+        "id": "7f92cff4-9b49-4ccc-99cf-1d4d988d733b",
+        "name": "Postojnska jama",
+        "distanceM": 13,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.783,
+        "authorLon": 14.204
+      }
     },
     {
       "id": "pick-ljb-skocjan-caves",
@@ -346,8 +482,18 @@
       "costCad": 40,
       "mapsQuery": "Škocjan Caves, Slovenia",
       "dayTrip": true,
-      "lat": 45.663,
-      "lon": 13.99
+      "lat": 45.66315,
+      "lon": 13.9893,
+      "verified": {
+        "source": "overture",
+        "id": "ffc0780a-85c7-4227-9507-6f6ba29fb69b",
+        "name": "Škocjanske Jame",
+        "distanceM": 57,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.663,
+        "authorLon": 13.99
+      }
     }
   ],
   "areas": [

@@ -18,8 +18,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "Torre di Pisa, Pisa",
-      "lat": 43.723,
-      "lon": 10.397
+      "lat": 43.71834,
+      "lon": 10.40208,
+      "verified": {
+        "source": "overture",
+        "id": "6619e3c9-0d47-4dcb-a062-188ddc68d69d",
+        "name": "Torre Di Pisa",
+        "distanceM": 660,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.723,
+        "authorLon": 10.397
+      }
     },
     {
       "id": "pick-pbi-duomo",
@@ -36,8 +46,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Duomo di Pisa, Pisa",
-      "lat": 43.723,
-      "lon": 10.396
+      "lat": 43.7233,
+      "lon": 10.39589,
+      "verified": {
+        "source": "overture",
+        "id": "6d65b368-40be-446d-952d-b9b5e73b2df5",
+        "name": "Pisa Cathedral",
+        "distanceM": 35,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.723,
+        "authorLon": 10.396
+      }
     },
     {
       "id": "pick-pbi-battistero",
@@ -54,8 +74,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Battistero di San Giovanni, Pisa",
-      "lat": 43.723,
-      "lon": 10.394
+      "lat": 43.72324,
+      "lon": 10.39416,
+      "verified": {
+        "source": "overture",
+        "id": "8c8cfe3f-6628-4216-873c-45d71af8e0c9",
+        "name": "Battistero di San Giovanni",
+        "distanceM": 30,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.723,
+        "authorLon": 10.394
+      }
     },
     {
       "id": "pick-pbi-camposanto",
@@ -72,7 +102,8 @@
       "costCad": 10,
       "mapsQuery": "Camposanto Monumentale, Pisa",
       "lat": 43.724,
-      "lon": 10.395
+      "lon": 10.395,
+      "verified": null
     },
     {
       "id": "pick-pbi-piazza-dei-cavalieri",
@@ -86,8 +117,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Piazza dei Cavalieri, Pisa",
-      "lat": 43.719,
-      "lon": 10.401
+      "lat": 43.71944,
+      "lon": 10.40011,
+      "verified": {
+        "source": "overture",
+        "id": "807e25ac-fbf4-478e-90af-83909cf6bb58",
+        "name": "Piazza dei Cavalieri",
+        "distanceM": 87,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.719,
+        "authorLon": 10.401
+      }
     },
     {
       "id": "pick-pbi-santa-maria-della-spina",
@@ -103,8 +144,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Santa Maria della Spina, Pisa",
-      "lat": 43.714,
-      "lon": 10.4
+      "lat": 43.71521,
+      "lon": 10.3966,
+      "verified": {
+        "source": "overture",
+        "id": "ce7fb919-d5e9-4094-9eb6-a24a70e73550",
+        "name": "Chiesa di Santa Maria della Spina",
+        "distanceM": 304,
+        "score": 0.87,
+        "release": "2026-12-16.0",
+        "authorLat": 43.714,
+        "authorLon": 10.4
+      }
     },
     {
       "id": "pick-pbi-museo-san-matteo",
@@ -120,8 +171,18 @@
       ],
       "costCad": 9,
       "mapsQuery": "Museo Nazionale di San Matteo, Pisa",
-      "lat": 43.716,
-      "lon": 10.409
+      "lat": 43.71457,
+      "lon": 10.40739,
+      "verified": {
+        "source": "overture",
+        "id": "eb8cf3be-759e-4351-acbc-559bd83c09fc",
+        "name": "Museo Nazionale di San Matteo Pisa",
+        "distanceM": 205,
+        "score": 0.92,
+        "release": "2026-12-16.0",
+        "authorLat": 43.716,
+        "authorLon": 10.409
+      }
     },
     {
       "id": "pick-pbi-palazzo-blu",
@@ -136,8 +197,18 @@
         "rain"
       ],
       "mapsQuery": "Palazzo Blu, Pisa",
-      "lat": 43.716,
-      "lon": 10.399
+      "lat": 43.71572,
+      "lon": 10.39973,
+      "verified": {
+        "source": "overture",
+        "id": "f60487ad-088a-4721-ac74-216d7a0b9200",
+        "name": "Palazzo Blu",
+        "distanceM": 66,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.716,
+        "authorLon": 10.399
+      }
     },
     {
       "id": "pick-pbi-certosa-di-calci",
@@ -155,7 +226,8 @@
       "costCad": 10,
       "mapsQuery": "Certosa di Calci, Pisa",
       "lat": 43.724,
-      "lon": 10.518
+      "lon": 10.518,
+      "verified": null
     },
     {
       "id": "pick-pbi-orto-botanico",
@@ -172,7 +244,8 @@
       "costCad": 6,
       "mapsQuery": "Orto Botanico di Pisa, Pisa",
       "lat": 43.719,
-      "lon": 10.396
+      "lon": 10.396,
+      "verified": null
     },
     {
       "id": "pick-pbi-ponte-di-mezzo",
@@ -188,8 +261,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Ponte di Mezzo, Pisa",
-      "lat": 43.716,
-      "lon": 10.402
+      "lat": 43.71589,
+      "lon": 10.4019,
+      "verified": {
+        "source": "overture",
+        "id": "88b8cb95-6ba3-433d-b57a-b273e226181e",
+        "name": "Ponte di Mezzo",
+        "distanceM": 14,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.716,
+        "authorLon": 10.402
+      }
     },
     {
       "id": "pick-pbi-san-rossore",
@@ -206,8 +289,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Tenuta di San Rossore, Pisa",
-      "lat": 43.716,
-      "lon": 10.315
+      "lat": 43.7235,
+      "lon": 10.33069,
+      "verified": {
+        "source": "overture",
+        "id": "e0d4c7c7-17c0-48a1-8bab-a44186540e7b",
+        "name": "Tenuta San Rossore",
+        "distanceM": 1511,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.716,
+        "authorLon": 10.315
+      }
     },
     {
       "id": "pick-pbi-marina-di-pisa",
@@ -223,8 +316,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Marina di Pisa, Pisa",
-      "lat": 43.673,
-      "lon": 10.275
+      "lat": 43.67301,
+      "lon": 10.27681,
+      "verified": {
+        "source": "overture",
+        "id": "73d74645-02d3-44c8-9e99-d7786e3dc285",
+        "name": "Marina di pisa",
+        "distanceM": 145,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.673,
+        "authorLon": 10.275
+      }
     },
     {
       "id": "pick-pbi-mura-di-lucca",
@@ -243,8 +346,18 @@
       "costCad": 0,
       "mapsQuery": "Mura di Lucca, Pisa",
       "dayTrip": true,
-      "lat": 43.843,
-      "lon": 10.505
+      "lat": 43.83882,
+      "lon": 10.50167,
+      "verified": {
+        "source": "overture",
+        "id": "1f4491b3-362e-4217-af92-98fd275e3b92",
+        "name": "Mura di Lucca",
+        "distanceM": 536,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.843,
+        "authorLon": 10.505
+      }
     },
     {
       "id": "pick-pbi-borgo-stretto",
@@ -257,8 +370,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Borgo Stretto, Pisa",
-      "lat": 43.718,
-      "lon": 10.404
+      "lat": 43.71742,
+      "lon": 10.40226,
+      "verified": {
+        "source": "overture",
+        "id": "e99d8668-9543-48fb-a304-4338baef344b",
+        "name": "Borgo Stretto",
+        "distanceM": 154,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.718,
+        "authorLon": 10.404
+      }
     },
     {
       "id": "pick-pbi-piazza-delle-vettovaglie",
@@ -273,8 +396,18 @@
         "nightlife"
       ],
       "mapsQuery": "Piazza delle Vettovaglie, Pisa",
-      "lat": 43.717,
-      "lon": 10.403
+      "lat": 43.71696,
+      "lon": 10.40181,
+      "verified": {
+        "source": "overture",
+        "id": "322b081f-1444-445c-b8d4-9b1e23fac31b",
+        "name": "Piazza delle Vettovaglie",
+        "distanceM": 96,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.717,
+        "authorLon": 10.403
+      }
     },
     {
       "id": "pick-pbi-il-montino",
@@ -288,7 +421,8 @@
       "goodFor": [],
       "mapsQuery": "Il Montino, Pisa",
       "lat": 43.718,
-      "lon": 10.401
+      "lon": 10.401,
+      "verified": null
     }
   ],
   "areas": [

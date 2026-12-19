@@ -17,8 +17,18 @@
         "families"
       ],
       "mapsQuery": "Phewa Lake, Pokhara",
-      "lat": 28.211,
-      "lon": 83.95
+      "lat": 28.21417,
+      "lon": 83.94722,
+      "verified": {
+        "source": "overture",
+        "id": "d3102a79-ab43-48d4-8312-607ee4384da9",
+        "name": "Phewa Lake",
+        "distanceM": 445,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.211,
+        "authorLon": 83.95
+      }
     },
     {
       "id": "pick-phh-tal-barahi",
@@ -33,8 +43,18 @@
         "views"
       ],
       "mapsQuery": "Tal Barahi Temple, Pokhara",
-      "lat": 28.208,
-      "lon": 83.949
+      "lat": 28.2074,
+      "lon": 83.9536,
+      "verified": {
+        "source": "overture",
+        "id": "44abd080-1493-48b6-9462-ae5209239df3",
+        "name": "Tal Barahi Temple",
+        "distanceM": 455,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.208,
+        "authorLon": 83.949
+      }
     },
     {
       "id": "pick-phh-world-peace-pagoda",
@@ -50,8 +70,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "World Peace Pagoda, Pokhara",
-      "lat": 28.201,
-      "lon": 83.945
+      "lat": 28.20114,
+      "lon": 83.94489,
+      "verified": {
+        "source": "overture",
+        "id": "946d6f7e-eca5-4db2-a98f-d12bb285af52",
+        "name": "World Peace Pagoda, Pokhara",
+        "distanceM": 18,
+        "score": 0.821,
+        "release": "2026-12-16.0",
+        "authorLat": 28.201,
+        "authorLon": 83.945
+      }
     },
     {
       "id": "pick-phh-sarangkot",
@@ -66,8 +96,18 @@
         "views"
       ],
       "mapsQuery": "Sarangkot, Pokhara",
-      "lat": 28.244,
-      "lon": 83.948
+      "lat": 28.24609,
+      "lon": 83.94873,
+      "verified": {
+        "source": "overture",
+        "id": "f8d17400-23ae-48d3-b60d-cc659d7b3f13",
+        "name": "Sarangkot",
+        "distanceM": 243,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.244,
+        "authorLon": 83.948
+      }
     },
     {
       "id": "pick-phh-paragliding",
@@ -83,7 +123,8 @@
       ],
       "mapsQuery": "Sarangkot Paragliding, Pokhara",
       "lat": 28.243,
-      "lon": 83.947
+      "lon": 83.947,
+      "verified": null
     },
     {
       "id": "pick-phh-davis-falls",
@@ -101,7 +142,8 @@
       "costCad": 1,
       "mapsQuery": "Davis Falls, Pokhara",
       "lat": 28.19,
-      "lon": 83.959
+      "lon": 83.959,
+      "verified": null
     },
     {
       "id": "pick-phh-gupteshwor-cave",
@@ -118,8 +160,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Gupteshwor Mahadev Cave, Pokhara",
-      "lat": 28.189,
-      "lon": 83.959
+      "lat": 28.18924,
+      "lon": 83.95773,
+      "verified": {
+        "source": "overture",
+        "id": "35b1703a-3c40-4686-9b5e-5572bb7a5a7f",
+        "name": "Gupteshwor Mahadev Cave",
+        "distanceM": 127,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.189,
+        "authorLon": 83.959
+      }
     },
     {
       "id": "pick-phh-bat-cave",
@@ -135,7 +187,8 @@
       ],
       "mapsQuery": "Bat Cave (Chamero Gufa), Pokhara",
       "lat": 28.263,
-      "lon": 83.977
+      "lon": 83.977,
+      "verified": null
     },
     {
       "id": "pick-phh-mountain-museum",
@@ -152,8 +205,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "International Mountain Museum, Pokhara",
-      "lat": 28.194,
-      "lon": 83.979
+      "lat": 28.18921,
+      "lon": 83.97991,
+      "verified": {
+        "source": "overture",
+        "id": "c2a68b54-bd57-43ab-9fde-50fbf7659734",
+        "name": "International Mountain Museum",
+        "distanceM": 540,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.194,
+        "authorLon": 83.979
+      }
     },
     {
       "id": "pick-phh-gurkha-museum",
@@ -168,8 +231,18 @@
         "rain"
       ],
       "mapsQuery": "Gurkha Memorial Museum, Pokhara",
-      "lat": 28.23,
-      "lon": 83.987
+      "lat": 28.24613,
+      "lon": 83.98856,
+      "verified": {
+        "source": "overture",
+        "id": "79eb5e04-bfe7-458c-bc5f-f44f7adfb0e9",
+        "name": "Gurkha Memorial Museum",
+        "distanceM": 1800,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.23,
+        "authorLon": 83.987
+      }
     },
     {
       "id": "pick-phh-bindhyabasini",
@@ -185,8 +258,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bindhyabasini Temple, Pokhara",
-      "lat": 28.239,
-      "lon": 83.98
+      "lat": 28.23699,
+      "lon": 83.98347,
+      "verified": {
+        "source": "overture",
+        "id": "c68d819e-47d1-42e0-83db-1459fa861979",
+        "name": "Bindabasini Temple",
+        "distanceM": 407,
+        "score": 0.933,
+        "release": "2026-12-16.0",
+        "authorLat": 28.239,
+        "authorLon": 83.98
+      }
     },
     {
       "id": "pick-phh-old-bazaar",
@@ -200,7 +283,8 @@
       "goodFor": [],
       "mapsQuery": "Old Bazaar, Pokhara",
       "lat": 28.238,
-      "lon": 83.983
+      "lon": 83.983,
+      "verified": null
     },
     {
       "id": "pick-phh-seti-gorge",
@@ -216,8 +300,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "KI Singh Bridge, Pokhara",
-      "lat": 28.235,
-      "lon": 83.988
+      "lat": 28.24572,
+      "lon": 83.98919,
+      "verified": {
+        "source": "overture",
+        "id": "c223559a-ee87-4217-9d78-d9a45eb2218d",
+        "name": "Seti River Gorge",
+        "distanceM": 1197,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.235,
+        "authorLon": 83.988
+      }
     },
     {
       "id": "pick-phh-lakeside",
@@ -232,8 +326,18 @@
         "nightlife"
       ],
       "mapsQuery": "Lakeside, Pokhara",
-      "lat": 28.214,
-      "lon": 83.959
+      "lat": 28.21185,
+      "lon": 83.95732,
+      "verified": {
+        "source": "overture",
+        "id": "2fb50ea5-62f8-49d3-a504-6449ea69165b",
+        "name": "Hotel Lakeside inn",
+        "distanceM": 290,
+        "score": 0.842,
+        "release": "2026-12-16.0",
+        "authorLat": 28.214,
+        "authorLon": 83.959
+      }
     },
     {
       "id": "pick-phh-begnas-lake",
@@ -248,8 +352,18 @@
         "views"
       ],
       "mapsQuery": "Begnas Lake, Pokhara",
-      "lat": 28.17,
-      "lon": 84.097
+      "lat": 28.17394,
+      "lon": 84.09732,
+      "verified": {
+        "source": "overture",
+        "id": "96d03109-be01-414e-9e4c-cd3f3cb06a2f",
+        "name": "Begnas Lake",
+        "distanceM": 439,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.17,
+        "authorLon": 84.097
+      }
     },
     {
       "id": "pick-phh-australian-camp",
@@ -264,8 +378,18 @@
         "views"
       ],
       "mapsQuery": "Australian Camp, Pokhara",
-      "lat": 28.301,
-      "lon": 83.83
+      "lat": 28.30456,
+      "lon": 83.82835,
+      "verified": {
+        "source": "overture",
+        "id": "df035921-dcab-46aa-9d30-eb93bfe145f7",
+        "name": "Australian Base Camp",
+        "distanceM": 427,
+        "score": 0.875,
+        "release": "2026-12-16.0",
+        "authorLat": 28.301,
+        "authorLon": 83.83
+      }
     }
   ],
   "areas": [

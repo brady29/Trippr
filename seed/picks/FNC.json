@@ -16,7 +16,8 @@
       ],
       "mapsQuery": "Mercado dos Lavradores, Funchal",
       "lat": 32.648,
-      "lon": -16.905
+      "lon": -16.905,
+      "verified": null
     },
     {
       "id": "pick-fnc-rua-de-santa-maria",
@@ -32,8 +33,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Rua de Santa Maria, Funchal",
-      "lat": 32.648,
-      "lon": -16.902
+      "lat": 32.64788,
+      "lon": -16.90123,
+      "verified": {
+        "source": "overture",
+        "id": "b9c854de-10e8-4a7b-86dc-24f44b1a39d4",
+        "name": "Bar Santa Maria",
+        "distanceM": 73,
+        "score": 0.87,
+        "release": "2026-12-16.0",
+        "authorLat": 32.648,
+        "authorLon": -16.902
+      }
     },
     {
       "id": "pick-fnc-se-do-funchal",
@@ -50,8 +61,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Sé do Funchal, Funchal",
-      "lat": 32.648,
-      "lon": -16.908
+      "lat": 32.64826,
+      "lon": -16.90832,
+      "verified": {
+        "source": "overture",
+        "id": "e6ec1b0e-b36c-47f1-9295-eb22376bccaf",
+        "name": "Sé do Funchal",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.648,
+        "authorLon": -16.908
+      }
     },
     {
       "id": "pick-fnc-teleferico",
@@ -69,8 +90,18 @@
       ],
       "costCad": 21,
       "mapsQuery": "Teleférico do Funchal, Funchal",
-      "lat": 32.648,
-      "lon": -16.902
+      "lat": 32.64712,
+      "lon": -16.90253,
+      "verified": {
+        "source": "overture",
+        "id": "ececeee0-1bea-4bbb-b43b-d1c52ae75129",
+        "name": "Funchal Cable Car",
+        "distanceM": 110,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.648,
+        "authorLon": -16.902
+      }
     },
     {
       "id": "pick-fnc-monte-palace",
@@ -88,8 +119,18 @@
       ],
       "costCad": 22,
       "mapsQuery": "Monte Palace Madeira, Funchal",
-      "lat": 32.676,
-      "lon": -16.902
+      "lat": 32.67557,
+      "lon": -16.90057,
+      "verified": {
+        "source": "overture",
+        "id": "d3463850-0c97-4610-bc76-6e76025a6b87",
+        "name": "Monte Palace Madeira Museum",
+        "distanceM": 142,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.676,
+        "authorLon": -16.902
+      }
     },
     {
       "id": "pick-fnc-nossa-senhora-do-monte",
@@ -105,8 +146,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Igreja de Nossa Senhora do Monte, Funchal",
-      "lat": 32.676,
-      "lon": -16.903
+      "lat": 32.67604,
+      "lon": -16.90253,
+      "verified": {
+        "source": "overture",
+        "id": "a6baff46-e7a1-494b-b2c0-1552f67def80",
+        "name": "Igreja de Nossa Senhora do Monte",
+        "distanceM": 44,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.676,
+        "authorLon": -16.903
+      }
     },
     {
       "id": "pick-fnc-carros-de-cesto",
@@ -122,8 +173,18 @@
         "families"
       ],
       "mapsQuery": "Carreiros do Monte, Funchal",
-      "lat": 32.676,
-      "lon": -16.904
+      "lat": 32.67542,
+      "lon": -16.9026,
+      "verified": {
+        "source": "overture",
+        "id": "4987d90f-e4cd-4332-9071-355960e1e193",
+        "name": "Carreiros Monte",
+        "distanceM": 146,
+        "score": 0.933,
+        "release": "2026-12-16.0",
+        "authorLat": 32.676,
+        "authorLon": -16.904
+      }
     },
     {
       "id": "pick-fnc-jardim-botanico",
@@ -141,8 +202,18 @@
       ],
       "costCad": 9,
       "mapsQuery": "Jardim Botânico da Madeira, Funchal",
-      "lat": 32.662,
-      "lon": -16.896
+      "lat": 32.66201,
+      "lon": -16.89573,
+      "verified": {
+        "source": "overture",
+        "id": "7fb135ca-073c-4bc4-936d-4d2aa83685ee",
+        "name": "Jardim Botânico de Madeira",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.662,
+        "authorLon": -16.896
+      }
     },
     {
       "id": "pick-fnc-museu-cr7",
@@ -160,8 +231,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Museu CR7, Funchal",
-      "lat": 32.647,
-      "lon": -16.911
+      "lat": 32.6441,
+      "lon": -16.91395,
+      "verified": {
+        "source": "overture",
+        "id": "99709c40-2059-4653-9e15-512e30b96bd8",
+        "name": "Museu CR7",
+        "distanceM": 425,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.647,
+        "authorLon": -16.911
+      }
     },
     {
       "id": "pick-fnc-blandys",
@@ -176,8 +257,18 @@
         "rain"
       ],
       "mapsQuery": "Blandy's Wine Lodge, Funchal",
-      "lat": 32.648,
-      "lon": -16.91
+      "lat": 32.64784,
+      "lon": -16.91061,
+      "verified": {
+        "source": "overture",
+        "id": "9d217b0b-53ca-4ccf-9ed7-6ad29a3b0e47",
+        "name": "Blandy's Wine Lodge",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.648,
+        "authorLon": -16.91
+      }
     },
     {
       "id": "pick-fnc-fabrica-santo-antonio",
@@ -190,8 +281,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Fábrica de Santo António, Funchal",
-      "lat": 32.65,
-      "lon": -16.91
+      "lat": 32.64963,
+      "lon": -16.90743,
+      "verified": {
+        "source": "overture",
+        "id": "40c5ffdb-10df-4123-ae4c-83dddaf3f99b",
+        "name": "Fábrica Santo Antonio",
+        "distanceM": 244,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.65,
+        "authorLon": -16.91
+      }
     },
     {
       "id": "pick-fnc-cabo-girao",
@@ -207,8 +308,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Cabo Girão, Funchal",
-      "lat": 32.656,
-      "lon": -17.005
+      "lat": 32.65726,
+      "lon": -17.00478,
+      "verified": {
+        "source": "overture",
+        "id": "70cc41b2-54ff-4727-a6ae-ed50e657378b",
+        "name": "Cabo Girão Cafe",
+        "distanceM": 142,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.656,
+        "authorLon": -17.005
+      }
     },
     {
       "id": "pick-fnc-pico-do-arieiro",
@@ -224,8 +335,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Pico do Arieiro, Funchal",
-      "lat": 32.736,
-      "lon": -16.929
+      "lat": 32.73556,
+      "lon": -16.92889,
+      "verified": {
+        "source": "overture",
+        "id": "8242247d-d7c3-4e27-90b3-f334c643b2d2",
+        "name": "Pico do Arieiro",
+        "distanceM": 50,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.736,
+        "authorLon": -16.929
+      }
     },
     {
       "id": "pick-fnc-levada-25-fontes",
@@ -241,8 +362,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Levada das 25 Fontes, Rabaçal",
-      "lat": 32.755,
-      "lon": -17.133
+      "lat": 32.75478,
+      "lon": -17.13375,
+      "verified": {
+        "source": "overture",
+        "id": "8e84ea54-074d-4c4b-994a-945cfda39016",
+        "name": "Levada das 25 Fontes",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.755,
+        "authorLon": -17.133
+      }
     },
     {
       "id": "pick-fnc-ponta-de-sao-lourenco",
@@ -258,8 +389,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Ponta de São Lourenço, Funchal",
-      "lat": 32.744,
-      "lon": -16.704
+      "lat": 32.74337,
+      "lon": -16.70094,
+      "verified": {
+        "source": "overture",
+        "id": "82108c41-7e45-4e2d-b6a4-c7f854ca3fe2",
+        "name": "Ponta de São Lourenço",
+        "distanceM": 295,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.744,
+        "authorLon": -16.704
+      }
     },
     {
       "id": "pick-fnc-praia-formosa",
@@ -275,8 +416,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Praia Formosa, Funchal",
-      "lat": 32.64,
-      "lon": -16.95
+      "lat": 32.64249,
+      "lon": -16.95511,
+      "verified": {
+        "source": "overture",
+        "id": "5de1dc16-2cd9-45f7-9b89-f89d32af84bf",
+        "name": "Praia Formosa",
+        "distanceM": 553,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.64,
+        "authorLon": -16.95
+      }
     },
     {
       "id": "pick-fnc-porto-moniz",
@@ -295,8 +446,18 @@
       "costCad": 3,
       "mapsQuery": "Piscinas Naturais de Porto Moniz, Funchal",
       "dayTrip": true,
-      "lat": 32.867,
-      "lon": -17.168
+      "lat": 32.86792,
+      "lon": -17.16925,
+      "verified": {
+        "source": "overture",
+        "id": "8ca3c555-8b0b-4bc5-a757-d3326115a0f1",
+        "name": "Piscinas Naturais do Porto Moniz",
+        "distanceM": 155,
+        "score": 0.963,
+        "release": "2026-12-16.0",
+        "authorLat": 32.867,
+        "authorLon": -17.168
+      }
     }
   ],
   "areas": [

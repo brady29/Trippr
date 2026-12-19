@@ -15,8 +15,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Kaleiçi, Antalya",
-      "lat": 36.884,
-      "lon": 30.706
+      "lat": 36.88531,
+      "lon": 30.70028,
+      "verified": {
+        "source": "overture",
+        "id": "7aee4120-168f-4a3b-a6e7-cd71c4ae303a",
+        "name": "Kaleiçi Restaurant",
+        "distanceM": 529,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.884,
+        "authorLon": 30.706
+      }
     },
     {
       "id": "pick-ayt-hadrians-gate",
@@ -31,8 +41,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Hadrian's Gate, Antalya",
-      "lat": 36.885,
-      "lon": 30.709
+      "lat": 36.88475,
+      "lon": 30.70785,
+      "verified": {
+        "source": "overture",
+        "id": "41843760-2179-43f0-b402-0d2d8eae104b",
+        "name": "Hadrian Gate Hotel",
+        "distanceM": 106,
+        "score": 0.957,
+        "release": "2026-12-16.0",
+        "authorLat": 36.885,
+        "authorLon": 30.709
+      }
     },
     {
       "id": "pick-ayt-yivli-minaret",
@@ -48,7 +68,8 @@
       "costCad": 0,
       "mapsQuery": "Yivli Minaret, Antalya",
       "lat": 36.887,
-      "lon": 30.705
+      "lon": 30.705,
+      "verified": null
     },
     {
       "id": "pick-ayt-old-harbour",
@@ -65,8 +86,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Kaleiçi Old Harbour, Antalya",
-      "lat": 36.884,
-      "lon": 30.703
+      "lat": 36.88525,
+      "lon": 30.70211,
+      "verified": {
+        "source": "overture",
+        "id": "bffa9889-6ce6-4538-bcbf-a4c9ee623024",
+        "name": "Kaleiçi Yat Limanı",
+        "distanceM": 160,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.884,
+        "authorLon": 30.703
+      }
     },
     {
       "id": "pick-ayt-hidirlik-tower",
@@ -84,7 +115,8 @@
       "costCad": 0,
       "mapsQuery": "Hıdırlık Tower, Antalya",
       "lat": 36.882,
-      "lon": 30.704
+      "lon": 30.704,
+      "verified": null
     },
     {
       "id": "pick-ayt-karaalioglu-park",
@@ -102,8 +134,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Karaalioğlu Park, Antalya",
-      "lat": 36.88,
-      "lon": 30.709
+      "lat": 36.87964,
+      "lon": 30.70488,
+      "verified": {
+        "source": "overture",
+        "id": "10b90481-4fea-4e8f-bb3a-cf3340597b4c",
+        "name": "Karaalioglu Park",
+        "distanceM": 368,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.88,
+        "authorLon": 30.709
+      }
     },
     {
       "id": "pick-ayt-mermerli-beach",
@@ -117,8 +159,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Mermerli Beach, Antalya",
-      "lat": 36.884,
-      "lon": 30.707
+      "lat": 36.88317,
+      "lon": 30.70283,
+      "verified": {
+        "source": "overture",
+        "id": "4d091601-6fdb-4a8b-a100-00f2ec57d4ec",
+        "name": "Mermerli Plajı",
+        "distanceM": 382,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.884,
+        "authorLon": 30.707
+      }
     },
     {
       "id": "pick-ayt-sefa-hamami",
@@ -134,8 +186,18 @@
         "rain"
       ],
       "mapsQuery": "Sefa Hamam, Antalya",
-      "lat": 36.883,
-      "lon": 30.706
+      "lat": 36.89257,
+      "lon": 30.69609,
+      "verified": {
+        "source": "overture",
+        "id": "b76da153-c22a-4743-b81e-8445b92f407b",
+        "name": "Sefa hamam",
+        "distanceM": 1382,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.883,
+        "authorLon": 30.706
+      }
     },
     {
       "id": "pick-ayt-konyaalti-beach",
@@ -153,8 +215,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Konyaaltı Beach, Antalya",
-      "lat": 36.87,
-      "lon": 30.655
+      "lat": 36.87328,
+      "lon": 30.65654,
+      "verified": {
+        "source": "overture",
+        "id": "6dd8f0c4-db5f-491d-b38e-e7926e59fbf1",
+        "name": "Konyaaltı plajı",
+        "distanceM": 390,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.87,
+        "authorLon": 30.655
+      }
     },
     {
       "id": "pick-ayt-lara-beach",
@@ -171,8 +243,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Lara Beach, Antalya",
-      "lat": 36.852,
-      "lon": 30.833
+      "lat": 36.84743,
+      "lon": 30.81611,
+      "verified": {
+        "source": "overture",
+        "id": "9a89f035-683b-41e3-bee0-e17a8677ede8",
+        "name": "Lara Beach",
+        "distanceM": 1587,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.852,
+        "authorLon": 30.833
+      }
     },
     {
       "id": "pick-ayt-lower-duden",
@@ -190,8 +272,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Lower Düden Waterfall, Antalya",
-      "lat": 36.852,
-      "lon": 30.784
+      "lat": 36.85073,
+      "lon": 30.78261,
+      "verified": {
+        "source": "overture",
+        "id": "baaa930c-2f76-4edf-bdcd-da93cad14673",
+        "name": "Karpuzkaldıran Selalesi",
+        "distanceM": 187,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.852,
+        "authorLon": 30.784
+      }
     },
     {
       "id": "pick-ayt-upper-duden",
@@ -208,8 +300,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Upper Düden Waterfall, Antalya",
-      "lat": 36.961,
-      "lon": 30.731
+      "lat": 36.96374,
+      "lon": 30.72674,
+      "verified": {
+        "source": "overture",
+        "id": "2eac6d69-adac-4320-8244-39346604ca8b",
+        "name": "Duden Waterfall",
+        "distanceM": 486,
+        "score": 0.848,
+        "release": "2026-12-16.0",
+        "authorLat": 36.961,
+        "authorLon": 30.731
+      }
     },
     {
       "id": "pick-ayt-aquarium",
@@ -227,8 +329,18 @@
       ],
       "costCad": 60,
       "mapsQuery": "Antalya Aquarium, Antalya",
-      "lat": 36.873,
-      "lon": 30.66
+      "lat": 36.87855,
+      "lon": 30.66025,
+      "verified": {
+        "source": "overture",
+        "id": "b18db102-4b68-49a3-8b22-664ba19f33ae",
+        "name": "ANTALYA AKVARYUM",
+        "distanceM": 617,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.873,
+        "authorLon": 30.66
+      }
     },
     {
       "id": "pick-ayt-tunektepe",
@@ -245,8 +357,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Tünektepe Cable Car, Antalya",
-      "lat": 36.861,
-      "lon": 30.601
+      "lat": 36.85483,
+      "lon": 30.59949,
+      "verified": {
+        "source": "overture",
+        "id": "337dbff8-78ae-4045-b7e1-3bfea02dfbb5",
+        "name": "Tünektepe Teleferik",
+        "distanceM": 699,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.861,
+        "authorLon": 30.601
+      }
     },
     {
       "id": "pick-ayt-perge",
@@ -261,8 +383,18 @@
       "goodFor": [],
       "costCad": 20,
       "mapsQuery": "Perge Ancient City, Aksu",
-      "lat": 36.961,
-      "lon": 30.854
+      "lat": 36.94836,
+      "lon": 30.85335,
+      "verified": {
+        "source": "overture",
+        "id": "fd81dd95-6620-4dc7-9d09-4daff52bf41b",
+        "name": "Perge Ancient City",
+        "distanceM": 1407,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.961,
+        "authorLon": 30.854
+      }
     },
     {
       "id": "pick-ayt-termessos",
@@ -280,7 +412,8 @@
       "costCad": 8,
       "mapsQuery": "Termessos, Antalya",
       "lat": 36.983,
-      "lon": 30.465
+      "lon": 30.465,
+      "verified": null
     },
     {
       "id": "pick-ayt-kursunlu",
@@ -298,7 +431,8 @@
       "costCad": 3,
       "mapsQuery": "Kurşunlu Waterfall, Aksu",
       "lat": 37.075,
-      "lon": 30.844
+      "lon": 30.844,
+      "verified": null
     },
     {
       "id": "pick-ayt-aspendos",
@@ -314,8 +448,18 @@
       "costCad": 30,
       "mapsQuery": "Aspendos, Serik",
       "dayTrip": true,
-      "lat": 36.939,
-      "lon": 31.172
+      "lat": 36.93918,
+      "lon": 31.17267,
+      "verified": {
+        "source": "overture",
+        "id": "5cce7c21-8efd-47a8-9b1b-43453638b6e1",
+        "name": "Aspendos Antik Tiyatrosu",
+        "distanceM": 63,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.939,
+        "authorLon": 31.172
+      }
     },
     {
       "id": "pick-ayt-olympos",
@@ -333,8 +477,18 @@
       "costCad": 8,
       "mapsQuery": "Olympos Ancient City, Kumluca",
       "dayTrip": true,
-      "lat": 36.398,
-      "lon": 30.472
+      "lat": 36.39551,
+      "lon": 30.47228,
+      "verified": {
+        "source": "overture",
+        "id": "e4d7d671-643b-4852-a076-2a427b815371",
+        "name": "Olympos Ancient City",
+        "distanceM": 278,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.398,
+        "authorLon": 30.472
+      }
     },
     {
       "id": "pick-ayt-land-of-legends",
@@ -352,7 +506,8 @@
       "mapsQuery": "The Land of Legends, Belek",
       "dayTrip": true,
       "lat": 36.86,
-      "lon": 31.057
+      "lon": 31.057,
+      "verified": null
     }
   ],
   "areas": [

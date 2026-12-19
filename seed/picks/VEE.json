@@ -18,8 +18,18 @@
       ],
       "costCad": 18,
       "mapsQuery": "Arena di Verona, Verona",
-      "lat": 45.439,
-      "lon": 10.994
+      "lat": 45.43901,
+      "lon": 10.99438,
+      "verified": {
+        "source": "overture",
+        "id": "8faa4d15-3fec-4b63-8594-38ec2b6e68a3",
+        "name": "Arena di Verona",
+        "distanceM": 29,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.439,
+        "authorLon": 10.994
+      }
     },
     {
       "id": "pick-vee-casa-di-giulietta",
@@ -34,8 +44,18 @@
       "goodFor": [],
       "costCad": 18,
       "mapsQuery": "Casa di Giulietta, Verona",
-      "lat": 45.442,
-      "lon": 10.999
+      "lat": 45.44188,
+      "lon": 10.99843,
+      "verified": {
+        "source": "overture",
+        "id": "8f5b5f64-1db3-4415-8c2f-15d8b13b9c65",
+        "name": "Casa di Giulietta",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.442,
+        "authorLon": 10.999
+      }
     },
     {
       "id": "pick-vee-piazza-delle-erbe",
@@ -49,8 +69,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Piazza delle Erbe, Verona",
-      "lat": 45.443,
-      "lon": 10.998
+      "lat": 45.44296,
+      "lon": 10.99731,
+      "verified": {
+        "source": "overture",
+        "id": "72d5ab83-a765-44da-bdd3-01524f761838",
+        "name": "Piazza delle Erbe",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.443,
+        "authorLon": 10.998
+      }
     },
     {
       "id": "pick-vee-torre-dei-lamberti",
@@ -66,8 +96,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Torre dei Lamberti, Verona",
-      "lat": 45.443,
-      "lon": 10.998
+      "lat": 45.44299,
+      "lon": 10.99777,
+      "verified": {
+        "source": "overture",
+        "id": "0c659e2b-ba7f-4a68-8ff7-e7a2f69617cf",
+        "name": "Torre dei Lamberti",
+        "distanceM": 18,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.443,
+        "authorLon": 10.998
+      }
     },
     {
       "id": "pick-vee-arche-scaligere",
@@ -82,8 +122,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Arche Scaligere, Verona",
-      "lat": 45.444,
-      "lon": 10.999
+      "lat": 45.44357,
+      "lon": 10.99896,
+      "verified": {
+        "source": "overture",
+        "id": "7c52940a-4665-41af-b1b8-f4b31b5f2cb0",
+        "name": "Arche Scaligere",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.444,
+        "authorLon": 10.999
+      }
     },
     {
       "id": "pick-vee-castelvecchio",
@@ -101,7 +151,17 @@
       "costCad": 15,
       "mapsQuery": "Museo di Castelvecchio, Verona",
       "lat": 45.44,
-      "lon": 10.988
+      "lon": 10.98778,
+      "verified": {
+        "source": "overture",
+        "id": "e656e5f9-7112-4f21-9fe7-82c53a802a56",
+        "name": "Museo di Castelvecchio",
+        "distanceM": 17,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.44,
+        "authorLon": 10.988
+      }
     },
     {
       "id": "pick-vee-ponte-pietra",
@@ -117,8 +177,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Ponte Pietra, Verona",
-      "lat": 45.448,
-      "lon": 11.0
+      "lat": 45.44899,
+      "lon": 10.99914,
+      "verified": {
+        "source": "overture",
+        "id": "d9d044b1-ec79-430c-ad82-e7d1c22f825b",
+        "name": "Eden Ponte Pietra",
+        "distanceM": 129,
+        "score": 0.846,
+        "release": "2026-12-16.0",
+        "authorLat": 45.448,
+        "authorLon": 11.0
+      }
     },
     {
       "id": "pick-vee-san-zeno",
@@ -135,8 +205,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Basilica di San Zeno Maggiore, Verona",
-      "lat": 45.443,
-      "lon": 10.979
+      "lat": 45.4333,
+      "lon": 10.9833,
+      "verified": {
+        "source": "overture",
+        "id": "bd5a8a7e-086b-489f-b2db-49918ff5c7ac",
+        "name": "Basilica di San Zeno Maggiore",
+        "distanceM": 1130,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.443,
+        "authorLon": 10.979
+      }
     },
     {
       "id": "pick-vee-sant-anastasia",
@@ -153,8 +233,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Basilica di Santa Anastasia, Verona",
-      "lat": 45.445,
-      "lon": 11.0
+      "lat": 45.44514,
+      "lon": 10.99967,
+      "verified": {
+        "source": "overture",
+        "id": "8413a21e-396b-411d-b3af-d658cdd9399e",
+        "name": "Basilica of Santa Anastasia",
+        "distanceM": 30,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.445,
+        "authorLon": 11.0
+      }
     },
     {
       "id": "pick-vee-teatro-romano",
@@ -171,8 +261,18 @@
       ],
       "costCad": 7,
       "mapsQuery": "Teatro Romano e Museo Archeologico, Verona",
-      "lat": 45.448,
-      "lon": 11.002
+      "lat": 45.44717,
+      "lon": 11.00176,
+      "verified": {
+        "source": "overture",
+        "id": "63033eff-fbd6-45b9-94cb-9f9eee9288c1",
+        "name": "Museo Archeologico al Teatro Romano",
+        "distanceM": 94,
+        "score": 0.951,
+        "release": "2026-12-16.0",
+        "authorLat": 45.448,
+        "authorLon": 11.002
+      }
     },
     {
       "id": "pick-vee-castel-san-pietro",
@@ -188,8 +288,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Castel San Pietro, Verona",
-      "lat": 45.449,
-      "lon": 11.003
+      "lat": 45.44809,
+      "lon": 11.00255,
+      "verified": {
+        "source": "overture",
+        "id": "4c34a3f7-3722-4124-bcde-7946ef8da56a",
+        "name": "Verona Castel San Pietro",
+        "distanceM": 107,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 45.449,
+        "authorLon": 11.003
+      }
     },
     {
       "id": "pick-vee-giardino-giusti",
@@ -205,8 +315,18 @@
       ],
       "costCad": 18,
       "mapsQuery": "Giardino Giusti, Verona",
-      "lat": 45.443,
-      "lon": 11.006
+      "lat": 45.44313,
+      "lon": 11.00656,
+      "verified": {
+        "source": "overture",
+        "id": "064cd6f0-11ed-4220-88e8-45db63c8da5e",
+        "name": "Giardino Giusti",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.443,
+        "authorLon": 11.006
+      }
     },
     {
       "id": "pick-vee-via-mazzini",
@@ -219,8 +339,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Via Mazzini, Verona",
-      "lat": 45.441,
-      "lon": 10.997
+      "lat": 45.44181,
+      "lon": 10.99717,
+      "verified": {
+        "source": "overture",
+        "id": "e99f45b4-620c-499d-888e-6f2398a269bf",
+        "name": "Ver-via mazzini",
+        "distanceM": 91,
+        "score": 0.87,
+        "release": "2026-12-16.0",
+        "authorLat": 45.441,
+        "authorLon": 10.997
+      }
     },
     {
       "id": "pick-vee-antica-bottega-del-vino",
@@ -235,8 +365,18 @@
         "rain"
       ],
       "mapsQuery": "Antica Bottega del Vino, Verona",
-      "lat": 45.442,
-      "lon": 10.997
+      "lat": 45.44162,
+      "lon": 10.99711,
+      "verified": {
+        "source": "overture",
+        "id": "78d7e968-1b97-4f46-8105-506a95c4666a",
+        "name": "Antica Bottega del Vino",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.442,
+        "authorLon": 10.997
+      }
     },
     {
       "id": "pick-vee-borghetto",
@@ -253,7 +393,8 @@
       "costCad": 0,
       "mapsQuery": "Borghetto sul Mincio, Verona",
       "lat": 45.351,
-      "lon": 10.721
+      "lon": 10.721,
+      "verified": null
     },
     {
       "id": "pick-vee-gardaland",
@@ -269,7 +410,8 @@
       ],
       "mapsQuery": "Gardaland, Verona",
       "lat": 45.455,
-      "lon": 10.714
+      "lon": 10.714,
+      "verified": null
     },
     {
       "id": "pick-vee-sirmione",
@@ -288,8 +430,18 @@
       "costCad": 12,
       "mapsQuery": "Castello Scaligero, Sirmione",
       "dayTrip": true,
-      "lat": 45.492,
-      "lon": 10.608
+      "lat": 45.49239,
+      "lon": 10.60845,
+      "verified": {
+        "source": "overture",
+        "id": "eb1923fd-3d5e-443a-b1e7-60121fd30ee1",
+        "name": "Castello Scaligero di Sirmione",
+        "distanceM": 56,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.492,
+        "authorLon": 10.608
+      }
     }
   ],
   "areas": [

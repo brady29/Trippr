@@ -15,8 +15,18 @@
       "goodFor": [],
       "costCad": 3,
       "mapsQuery": "Lalbagh Fort, Dhaka",
-      "lat": 23.719,
-      "lon": 90.388
+      "lat": 23.71886,
+      "lon": 90.38816,
+      "verified": {
+        "source": "overture",
+        "id": "d4282556-b55f-430f-910e-498b5956cda9",
+        "name": "Lalbagh Fort",
+        "distanceM": 23,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.719,
+        "authorLon": 90.388
+      }
     },
     {
       "id": "pick-dac-ahsan-manzil",
@@ -33,8 +43,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Ahsan Manzil, Dhaka",
-      "lat": 23.709,
-      "lon": 90.406
+      "lat": 23.70854,
+      "lon": 90.40604,
+      "verified": {
+        "source": "overture",
+        "id": "27daa384-42c3-4143-af9b-b0d249fc155e",
+        "name": "Ahsan Manzil Museum",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.709,
+        "authorLon": 90.406
+      }
     },
     {
       "id": "pick-dac-star-mosque",
@@ -49,8 +69,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Star Mosque, Dhaka",
-      "lat": 23.715,
-      "lon": 90.401
+      "lat": 23.71563,
+      "lon": 90.40173,
+      "verified": {
+        "source": "overture",
+        "id": "67580462-3d7c-4dbc-9d32-8d63cab2f788",
+        "name": "Star Mosque",
+        "distanceM": 101,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.715,
+        "authorLon": 90.401
+      }
     },
     {
       "id": "pick-dac-armenian-church",
@@ -65,7 +95,8 @@
       "costCad": 0,
       "mapsQuery": "Armenian Church of the Holy Resurrection, Dhaka",
       "lat": 23.715,
-      "lon": 90.405
+      "lon": 90.405,
+      "verified": null
     },
     {
       "id": "pick-dac-dhakeshwari",
@@ -80,8 +111,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Dhakeshwari Temple, Dhaka",
-      "lat": 23.723,
-      "lon": 90.388
+      "lat": 23.71563,
+      "lon": 90.39576,
+      "verified": {
+        "source": "overture",
+        "id": "887ec2ea-4be3-4baa-8acb-c7a6d83ee2b6",
+        "name": "Dhakeshwari Temple",
+        "distanceM": 1138,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.723,
+        "authorLon": 90.388
+      }
     },
     {
       "id": "pick-dac-sadarghat",
@@ -97,8 +138,18 @@
         "views"
       ],
       "mapsQuery": "Sadarghat, Dhaka",
-      "lat": 23.705,
-      "lon": 90.411
+      "lat": 23.70346,
+      "lon": 90.41291,
+      "verified": {
+        "source": "overture",
+        "id": "eaa79e40-93d0-4efa-8edc-c411707757ab",
+        "name": "Sadar Ghat",
+        "distanceM": 259,
+        "score": 0.933,
+        "release": "2026-12-16.0",
+        "authorLat": 23.705,
+        "authorLon": 90.411
+      }
     },
     {
       "id": "pick-dac-shankhari-bazar",
@@ -111,8 +162,18 @@
       "priceLevel": "free",
       "goodFor": [],
       "mapsQuery": "Shankhari Bazar, Dhaka",
-      "lat": 23.709,
-      "lon": 90.41
+      "lat": 23.70997,
+      "lon": 90.40968,
+      "verified": {
+        "source": "overture",
+        "id": "328b55e2-8240-426f-99aa-3cfa02e1e407",
+        "name": "Shakhari Bazar",
+        "distanceM": 113,
+        "score": 0.948,
+        "release": "2026-12-16.0",
+        "authorLat": 23.709,
+        "authorLon": 90.41
+      }
     },
     {
       "id": "pick-dac-haji-biryani",
@@ -126,7 +187,8 @@
       "goodFor": [],
       "mapsQuery": "Haji Biryani, Dhaka",
       "lat": 23.719,
-      "lon": 90.407
+      "lon": 90.407,
+      "verified": null
     },
     {
       "id": "pick-dac-beauty-lassi",
@@ -139,8 +201,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Beauty Lacchi, Johnson Road, Dhaka",
-      "lat": 23.711,
-      "lon": 90.412
+      "lat": 23.70848,
+      "lon": 90.41543,
+      "verified": {
+        "source": "overture",
+        "id": "1f3867d4-60ed-4c7a-bd34-70775949ea84",
+        "name": "Beauty Lacchi",
+        "distanceM": 448,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.711,
+        "authorLon": 90.412
+      }
     },
     {
       "id": "pick-dac-curzon-hall",
@@ -154,8 +226,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Curzon Hall, Dhaka",
-      "lat": 23.727,
-      "lon": 90.401
+      "lat": 23.72743,
+      "lon": 90.40188,
+      "verified": {
+        "source": "overture",
+        "id": "a58a4d61-1331-48eb-9ef2-99ebcc0d04ac",
+        "name": "Curzon Hall",
+        "distanceM": 101,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.727,
+        "authorLon": 90.401
+      }
     },
     {
       "id": "pick-dac-national-museum",
@@ -171,8 +253,18 @@
         "families"
       ],
       "mapsQuery": "Bangladesh National Museum, Dhaka",
-      "lat": 23.738,
-      "lon": 90.395
+      "lat": 23.7375,
+      "lon": 90.3947,
+      "verified": {
+        "source": "overture",
+        "id": "97075561-5017-459f-ac31-949fd392ae9e",
+        "name": "Bangladesh National Museum",
+        "distanceM": 64,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.738,
+        "authorLon": 90.395
+      }
     },
     {
       "id": "pick-dac-liberation-war-museum",
@@ -188,7 +280,8 @@
       ],
       "mapsQuery": "Liberation War Museum, Dhaka",
       "lat": 23.779,
-      "lon": 90.377
+      "lon": 90.377,
+      "verified": null
     },
     {
       "id": "pick-dac-parliament",
@@ -205,7 +298,8 @@
       "costCad": 0,
       "mapsQuery": "Jatiya Sangsad Bhaban, Dhaka",
       "lat": 23.762,
-      "lon": 90.378
+      "lon": 90.378,
+      "verified": null
     },
     {
       "id": "pick-dac-baitul-mukarram",
@@ -219,8 +313,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Baitul Mukarram, Dhaka",
-      "lat": 23.729,
-      "lon": 90.413
+      "lat": 23.7298,
+      "lon": 90.41161,
+      "verified": {
+        "source": "overture",
+        "id": "f4670c25-4da9-445c-ba39-fc0b0d22ba9e",
+        "name": "Baitul Mukarram Market",
+        "distanceM": 168,
+        "score": 0.824,
+        "release": "2026-12-16.0",
+        "authorLat": 23.729,
+        "authorLon": 90.413
+      }
     },
     {
       "id": "pick-dac-ramna-park",
@@ -236,8 +340,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Ramna Park, Dhaka",
-      "lat": 23.738,
-      "lon": 90.401
+      "lat": 23.73758,
+      "lon": 90.40129,
+      "verified": {
+        "source": "overture",
+        "id": "f32b1846-e6f7-471e-af8f-d7e599ccc820",
+        "name": "Ramna Park",
+        "distanceM": 56,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.738,
+        "authorLon": 90.401
+      }
     },
     {
       "id": "pick-dac-suhrawardy-udyan",
@@ -251,8 +365,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Suhrawardy Udyan, Dhaka",
-      "lat": 23.733,
-      "lon": 90.398
+      "lat": 23.7331,
+      "lon": 90.3984,
+      "verified": {
+        "source": "overture",
+        "id": "18feb502-f2e5-44ce-aedd-9c8b1cb55ecf",
+        "name": "Suhrawardi Udyan",
+        "distanceM": 42,
+        "score": 0.828,
+        "release": "2026-12-16.0",
+        "authorLat": 23.733,
+        "authorLon": 90.398
+      }
     },
     {
       "id": "pick-dac-hatirjheel",
@@ -269,8 +393,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Hatirjheel, Dhaka",
-      "lat": 23.758,
-      "lon": 90.409
+      "lat": 23.76222,
+      "lon": 90.41122,
+      "verified": {
+        "source": "overture",
+        "id": "a4768e05-5c69-40be-99e0-611c178ec234",
+        "name": "Hatir_Jheel",
+        "distanceM": 521,
+        "score": 0.939,
+        "release": "2026-12-16.0",
+        "authorLat": 23.758,
+        "authorLon": 90.409
+      }
     },
     {
       "id": "pick-dac-new-market",
@@ -283,8 +417,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "New Market, Dhaka",
-      "lat": 23.733,
-      "lon": 90.385
+      "lat": 23.7336,
+      "lon": 90.38439,
+      "verified": {
+        "source": "overture",
+        "id": "cd0c0c61-046a-4493-aa15-7c41d32b032c",
+        "name": "New Market",
+        "distanceM": 91,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.733,
+        "authorLon": 90.385
+      }
     },
     {
       "id": "pick-dac-panam-nagar",
@@ -299,7 +443,8 @@
       "mapsQuery": "Panam Nagar, Dhaka",
       "dayTrip": true,
       "lat": 23.649,
-      "lon": 90.598
+      "lon": 90.598,
+      "verified": null
     }
   ],
   "areas": [

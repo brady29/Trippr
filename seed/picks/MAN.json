@@ -16,8 +16,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "John Rylands Library, Manchester",
-      "lat": 53.48,
-      "lon": -2.249
+      "lat": 53.4804,
+      "lon": -2.24882,
+      "verified": {
+        "source": "overture",
+        "id": "fb125ba5-1408-4dce-93c5-f26691df28de",
+        "name": "The John Rylands Library",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.48,
+        "authorLon": -2.249
+      }
     },
     {
       "id": "pick-man-manchester-museum",
@@ -34,8 +44,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Manchester Museum, Manchester",
-      "lat": 53.466,
-      "lon": -2.234
+      "lat": 53.46646,
+      "lon": -2.23425,
+      "verified": {
+        "source": "overture",
+        "id": "a56f37bc-c18f-4abe-b9d5-f22296446433",
+        "name": "Manchester Museum",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.466,
+        "authorLon": -2.234
+      }
     },
     {
       "id": "pick-man-science-and-industry-museum",
@@ -52,8 +72,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Science and Industry Museum, Manchester",
-      "lat": 53.477,
-      "lon": -2.255
+      "lat": 53.47713,
+      "lon": -2.25459,
+      "verified": {
+        "source": "overture",
+        "id": "cbb2d72b-aa9c-4124-afae-c9d79520d4a7",
+        "name": "Science and Industry Museum",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.477,
+        "authorLon": -2.255
+      }
     },
     {
       "id": "pick-man-manchester-art-gallery",
@@ -69,8 +99,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Manchester Art Gallery, Manchester",
-      "lat": 53.479,
-      "lon": -2.242
+      "lat": 53.47859,
+      "lon": -2.24166,
+      "verified": {
+        "source": "overture",
+        "id": "37787ecd-687d-4d37-ad5f-b7357ad1d49b",
+        "name": "Manchester Art Gallery",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.479,
+        "authorLon": -2.242
+      }
     },
     {
       "id": "pick-man-whitworth",
@@ -86,8 +126,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "The Whitworth, Manchester",
-      "lat": 53.46,
-      "lon": -2.23
+      "lat": 53.46003,
+      "lon": -2.22934,
+      "verified": {
+        "source": "overture",
+        "id": "bf9b0309-c0f3-4a13-a282-68d710b61b4b",
+        "name": "Whitworth Cafe",
+        "distanceM": 44,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.46,
+        "authorLon": -2.23
+      }
     },
     {
       "id": "pick-man-peoples-history-museum",
@@ -103,8 +153,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "People's History Museum, Manchester",
-      "lat": 53.481,
-      "lon": -2.253
+      "lat": 53.48141,
+      "lon": -2.25287,
+      "verified": {
+        "source": "overture",
+        "id": "2ed9979c-92bc-4b35-ad87-52b9c52d1152",
+        "name": "People's History Museum",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.481,
+        "authorLon": -2.253
+      }
     },
     {
       "id": "pick-man-castlefield",
@@ -118,8 +178,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Castlefield, Manchester",
-      "lat": 53.475,
-      "lon": -2.254
+      "lat": 53.47635,
+      "lon": -2.25659,
+      "verified": {
+        "source": "overture",
+        "id": "6d8af755-7061-4abd-be50-b4f8b82e00e6",
+        "name": "Castlefield Hotel",
+        "distanceM": 228,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.475,
+        "authorLon": -2.254
+      }
     },
     {
       "id": "pick-man-the-lowry",
@@ -134,8 +204,18 @@
         "rain"
       ],
       "mapsQuery": "The Lowry, Manchester",
-      "lat": 53.471,
-      "lon": -2.296
+      "lat": 53.47052,
+      "lon": -2.29465,
+      "verified": {
+        "source": "overture",
+        "id": "494cb268-9e03-4511-a4fc-7f962b50259f",
+        "name": "The Lowry",
+        "distanceM": 104,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.471,
+        "authorLon": -2.296
+      }
     },
     {
       "id": "pick-man-iwm-north",
@@ -151,8 +231,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "IWM North, Manchester",
-      "lat": 53.47,
-      "lon": -2.299
+      "lat": 53.46984,
+      "lon": -2.29986,
+      "verified": {
+        "source": "overture",
+        "id": "91ad3405-839c-498f-97a5-b84988a74314",
+        "name": "IWM North Car Park",
+        "distanceM": 60,
+        "score": 0.842,
+        "release": "2026-12-16.0",
+        "authorLat": 53.47,
+        "authorLon": -2.299
+      }
     },
     {
       "id": "pick-man-band-on-the-wall",
@@ -168,8 +258,18 @@
         "rain"
       ],
       "mapsQuery": "Band on the Wall, Manchester",
-      "lat": 53.486,
-      "lon": -2.233
+      "lat": 53.48531,
+      "lon": -2.23427,
+      "verified": {
+        "source": "overture",
+        "id": "371b17cc-b1b9-4d71-8dd8-98cddbba7260",
+        "name": "Band on the Wall",
+        "distanceM": 114,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.486,
+        "authorLon": -2.233
+      }
     },
     {
       "id": "pick-man-old-trafford",
@@ -183,8 +283,18 @@
       "goodFor": [],
       "costCad": 55,
       "mapsQuery": "Old Trafford, Manchester",
-      "lat": 53.463,
-      "lon": -2.291
+      "lat": 53.46305,
+      "lon": -2.29135,
+      "verified": {
+        "source": "overture",
+        "id": "a08aa223-b382-4929-a718-2325ca5bd56b",
+        "name": "Old Trafford",
+        "distanceM": 24,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.463,
+        "authorLon": -2.291
+      }
     },
     {
       "id": "pick-man-heaton-park",
@@ -200,8 +310,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Heaton Park, Manchester",
-      "lat": 53.535,
-      "lon": -2.255
+      "lat": 53.53497,
+      "lon": -2.25626,
+      "verified": {
+        "source": "overture",
+        "id": "6cd89759-ca1a-47fa-99e1-c3439cc1c0af",
+        "name": "Heaton Park",
+        "distanceM": 83,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.535,
+        "authorLon": -2.255
+      }
     },
     {
       "id": "pick-man-dunham-massey",
@@ -217,8 +337,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "Dunham Massey, Manchester",
-      "lat": 53.381,
-      "lon": -2.399
+      "lat": 53.38319,
+      "lon": -2.4045,
+      "verified": {
+        "source": "overture",
+        "id": "0d782448-8a2e-4cb5-a6ac-bc48c13d3b5c",
+        "name": "Dunham Massey",
+        "distanceM": 439,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.381,
+        "authorLon": -2.399
+      }
     },
     {
       "id": "pick-man-mam-tor",
@@ -234,9 +364,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Mam Tor, Manchester",
-      "lat": 53.349,
-      "lon": -1.81,
-      "dayTrip": true
+      "lat": 53.34922,
+      "lon": -1.80964,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "4b3f9831-0a15-4e8d-a012-aeaed9d3a468",
+        "name": "Mam Tor",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.349,
+        "authorLon": -1.81
+      }
     },
     {
       "id": "pick-man-northern-quarter",
@@ -251,8 +391,18 @@
         "nightlife"
       ],
       "mapsQuery": "Northern Quarter, Manchester",
-      "lat": 53.484,
-      "lon": -2.236
+      "lat": 53.48481,
+      "lon": -2.23623,
+      "verified": {
+        "source": "overture",
+        "id": "afdb4fb8-4dc7-4fe6-830c-9d2ea24e8b50",
+        "name": "Tnq - The Northern Quarter Restaurant & Bar",
+        "distanceM": 91,
+        "score": 0.909,
+        "release": "2026-12-16.0",
+        "authorLat": 53.484,
+        "authorLon": -2.236
+      }
     },
     {
       "id": "pick-man-afflecks",
@@ -267,8 +417,18 @@
         "rain"
       ],
       "mapsQuery": "Afflecks, Manchester",
-      "lat": 53.483,
-      "lon": -2.236
+      "lat": 53.48264,
+      "lon": -2.2362,
+      "verified": {
+        "source": "overture",
+        "id": "106acaca-6e9c-4abc-b520-b3ddbdef25ee",
+        "name": "Afflecks",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.483,
+        "authorLon": -2.236
+      }
     },
     {
       "id": "pick-man-mackie-mayor",
@@ -283,8 +443,18 @@
         "rain"
       ],
       "mapsQuery": "Mackie Mayor, Manchester",
-      "lat": 53.487,
-      "lon": -2.237
+      "lat": 53.48552,
+      "lon": -2.23488,
+      "verified": {
+        "source": "overture",
+        "id": "33469dc0-fda4-49ce-ad7b-c3e0a975ba07",
+        "name": "Mackie Mayor",
+        "distanceM": 216,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.487,
+        "authorLon": -2.237
+      }
     },
     {
       "id": "pick-man-altrincham-market",
@@ -299,8 +469,18 @@
         "rain"
       ],
       "mapsQuery": "Altrincham Market, Manchester",
-      "lat": 53.388,
-      "lon": -2.349
+      "lat": 53.38703,
+      "lon": -2.35309,
+      "verified": {
+        "source": "overture",
+        "id": "ec123558-c05b-47fb-ab89-3f92c898b6b5",
+        "name": "Altrincham Market & Market House",
+        "distanceM": 292,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.388,
+        "authorLon": -2.349
+      }
     },
     {
       "id": "pick-man-curry-mile",
@@ -314,8 +494,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Curry Mile, Manchester",
-      "lat": 53.455,
-      "lon": -2.224
+      "lat": 53.4568,
+      "lon": -2.22578,
+      "verified": {
+        "source": "overture",
+        "id": "e8e6c6b5-1aa3-43f0-8d23-76601e346eb6",
+        "name": "Rusholme Wilmslow Road",
+        "distanceM": 232,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.455,
+        "authorLon": -2.224
+      }
     },
     {
       "id": "pick-man-chinatown",
@@ -329,7 +519,8 @@
       "goodFor": [],
       "mapsQuery": "Chinatown, Manchester",
       "lat": 53.479,
-      "lon": -2.239
+      "lon": -2.239,
+      "verified": null
     },
     {
       "id": "pick-man-sams-chop-house",
@@ -344,8 +535,18 @@
         "rain"
       ],
       "mapsQuery": "Sam's Chop House, Manchester",
-      "lat": 53.482,
-      "lon": -2.244
+      "lat": 53.48169,
+      "lon": -2.24344,
+      "verified": {
+        "source": "overture",
+        "id": "bc959443-7fa9-4371-bea2-4021a143d4dd",
+        "name": "Sam's Chop House",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.482,
+        "authorLon": -2.244
+      }
     },
     {
       "id": "pick-man-peveril-of-the-peak",
@@ -361,8 +562,18 @@
         "rain"
       ],
       "mapsQuery": "Peveril of the Peak, Manchester",
-      "lat": 53.476,
-      "lon": -2.245
+      "lat": 53.47496,
+      "lon": -2.2447,
+      "verified": {
+        "source": "overture",
+        "id": "ea0dfb17-6462-4f8f-ae69-2f36c3817b15",
+        "name": "The Peveril of the Peak",
+        "distanceM": 118,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.476,
+        "authorLon": -2.245
+      }
     },
     {
       "id": "pick-man-marble-arch",
@@ -378,8 +589,18 @@
         "rain"
       ],
       "mapsQuery": "Marble Arch, Manchester",
-      "lat": 53.49,
-      "lon": -2.234
+      "lat": 53.48819,
+      "lon": -2.23239,
+      "verified": {
+        "source": "overture",
+        "id": "e5c77bdc-1fa4-4b0f-9923-cb903ef30db8",
+        "name": "Marble Arch",
+        "distanceM": 228,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.49,
+        "authorLon": -2.234
+      }
     },
     {
       "id": "pick-man-canal-street",
@@ -394,8 +615,18 @@
         "nightlife"
       ],
       "mapsQuery": "Canal Street, Manchester",
-      "lat": 53.477,
-      "lon": -2.236
+      "lat": 53.47743,
+      "lon": -2.23629,
+      "verified": {
+        "source": "overture",
+        "id": "6cd35c0b-e65b-4198-a8ca-7c14a0f1faae",
+        "name": "Canal street",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.477,
+        "authorLon": -2.236
+      }
     }
   ],
   "areas": [

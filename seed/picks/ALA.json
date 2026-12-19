@@ -15,8 +15,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Ascension Cathedral, Almaty",
-      "lat": 43.259,
-      "lon": 76.953
+      "lat": 43.25873,
+      "lon": 76.95297,
+      "verified": {
+        "source": "overture",
+        "id": "d540fdb0-9679-4283-a1f3-8d3721d4f4e8",
+        "name": "Ascension Cathedral",
+        "distanceM": 30,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.259,
+        "authorLon": 76.953
+      }
     },
     {
       "id": "pick-ala-panfilov-park",
@@ -34,7 +44,8 @@
       "costCad": 0,
       "mapsQuery": "Panfilov Park, Almaty",
       "lat": 43.258,
-      "lon": 76.955
+      "lon": 76.955,
+      "verified": null
     },
     {
       "id": "pick-ala-green-bazaar",
@@ -50,8 +61,18 @@
         "rain"
       ],
       "mapsQuery": "Green Bazaar, Almaty",
-      "lat": 43.264,
-      "lon": 76.947
+      "lat": 43.26395,
+      "lon": 76.95456,
+      "verified": {
+        "source": "overture",
+        "id": "4ce0aa11-eebf-4bc6-89cd-8e82841a64b9",
+        "name": "Green Bazaar",
+        "distanceM": 612,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.264,
+        "authorLon": 76.947
+      }
     },
     {
       "id": "pick-ala-folk-instruments",
@@ -69,8 +90,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Museum of Kazakh Folk Musical Instruments, Almaty",
-      "lat": 43.26,
-      "lon": 76.956
+      "lat": 43.25941,
+      "lon": 76.9566,
+      "verified": {
+        "source": "overture",
+        "id": "8ab798c8-84f8-4d92-95b5-215b8daa4358",
+        "name": "Музей Казахских Народных Музыкальных Инструментов",
+        "distanceM": 82,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.26,
+        "authorLon": 76.956
+      }
     },
     {
       "id": "pick-ala-kok-tobe",
@@ -89,7 +120,8 @@
       "costCad": 15,
       "mapsQuery": "Kok-Tobe, Almaty",
       "lat": 43.232,
-      "lon": 76.976
+      "lon": 76.976,
+      "verified": null
     },
     {
       "id": "pick-ala-medeu",
@@ -108,7 +140,8 @@
       "costCad": 10,
       "mapsQuery": "Medeu, Almaty",
       "lat": 43.157,
-      "lon": 77.059
+      "lon": 77.059,
+      "verified": null
     },
     {
       "id": "pick-ala-shymbulak",
@@ -126,7 +159,8 @@
       "costCad": 40,
       "mapsQuery": "Shymbulak, Almaty",
       "lat": 43.128,
-      "lon": 77.081
+      "lon": 77.081,
+      "verified": null
     },
     {
       "id": "pick-ala-big-almaty-lake",
@@ -142,8 +176,18 @@
         "views"
       ],
       "mapsQuery": "Big Almaty Lake, Almaty",
-      "lat": 43.051,
-      "lon": 76.985
+      "lat": 43.05156,
+      "lon": 76.98405,
+      "verified": {
+        "source": "overture",
+        "id": "ded9a390-b8e9-4e43-a49c-6bc920b8991f",
+        "name": "Big Almaty Lake",
+        "distanceM": 99,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.051,
+        "authorLon": 76.985
+      }
     },
     {
       "id": "pick-ala-central-museum",
@@ -160,8 +204,18 @@
       ],
       "costCad": 4,
       "mapsQuery": "Central State Museum of Kazakhstan, Almaty",
-      "lat": 43.237,
-      "lon": 76.95
+      "lat": 43.23574,
+      "lon": 76.95083,
+      "verified": {
+        "source": "overture",
+        "id": "4b50021a-1f27-46d4-8282-225e80597617",
+        "name": "Central State Museum of the Republic of Kazakhstan",
+        "distanceM": 155,
+        "score": 0.846,
+        "release": "2026-12-16.0",
+        "authorLat": 43.237,
+        "authorLon": 76.95
+      }
     },
     {
       "id": "pick-ala-kasteyev-museum",
@@ -178,8 +232,18 @@
       ],
       "costCad": 4,
       "mapsQuery": "Kasteyev State Museum of Arts, Almaty",
-      "lat": 43.234,
-      "lon": 76.921
+      "lat": 43.23573,
+      "lon": 76.91939,
+      "verified": {
+        "source": "overture",
+        "id": "d8564136-458b-4324-bf1a-232e7afbe33c",
+        "name": "A. Kasteyev Museum of Arts",
+        "distanceM": 233,
+        "score": 0.828,
+        "release": "2026-12-16.0",
+        "authorLat": 43.234,
+        "authorLon": 76.921
+      }
     },
     {
       "id": "pick-ala-arbat",
@@ -195,7 +259,8 @@
       "costCad": 0,
       "mapsQuery": "Zhibek Zholy Pedestrian Street (Arbat), Almaty",
       "lat": 43.262,
-      "lon": 76.94
+      "lon": 76.94,
+      "verified": null
     },
     {
       "id": "pick-ala-republic-square",
@@ -213,7 +278,8 @@
       "costCad": 0,
       "mapsQuery": "Republic Square, Almaty",
       "lat": 43.238,
-      "lon": 76.946
+      "lon": 76.946,
+      "verified": null
     },
     {
       "id": "pick-ala-arasan",
@@ -230,7 +296,8 @@
       ],
       "mapsQuery": "Arasan Baths, Almaty",
       "lat": 43.26,
-      "lon": 76.951
+      "lon": 76.951,
+      "verified": null
     },
     {
       "id": "pick-ala-central-mosque",
@@ -245,8 +312,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Almaty Central Mosque, Almaty",
-      "lat": 43.268,
-      "lon": 76.946
+      "lat": 43.26811,
+      "lon": 76.95306,
+      "verified": {
+        "source": "overture",
+        "id": "d39decb0-f4d0-42fd-aba3-4dc723fb4238",
+        "name": "Almaty Central Mosque",
+        "distanceM": 571,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.268,
+        "authorLon": 76.946
+      }
     },
     {
       "id": "pick-ala-abai-opera",
@@ -262,8 +339,18 @@
         "rain"
       ],
       "mapsQuery": "Abai Opera and Ballet Theatre, Almaty",
-      "lat": 43.248,
-      "lon": 76.947
+      "lat": 43.2486,
+      "lon": 76.94569,
+      "verified": {
+        "source": "overture",
+        "id": "c5d7efd5-8518-4a23-9c1f-1bf2b226745a",
+        "name": "Абай атындағы Қазақ ұлттық опера және балет театры",
+        "distanceM": 125,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.248,
+        "authorLon": 76.947
+      }
     },
     {
       "id": "pick-ala-botanical-garden",
@@ -281,7 +368,8 @@
       "costCad": 2,
       "mapsQuery": "Main Botanical Garden, Almaty",
       "lat": 43.222,
-      "lon": 76.915
+      "lon": 76.915,
+      "verified": null
     },
     {
       "id": "pick-ala-first-president-park",
@@ -299,8 +387,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "First President's Park, Almaty",
-      "lat": 43.188,
-      "lon": 76.886
+      "lat": 43.19366,
+      "lon": 76.88678,
+      "verified": {
+        "source": "overture",
+        "id": "af4649db-19e7-471e-a8f6-edea80c9c11f",
+        "name": "First President’s Park",
+        "distanceM": 633,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.188,
+        "authorLon": 76.886
+      }
     },
     {
       "id": "pick-ala-central-park",
@@ -318,7 +416,8 @@
       "costCad": 0,
       "mapsQuery": "Gorky Central Park, Almaty",
       "lat": 43.262,
-      "lon": 76.968
+      "lon": 76.968,
+      "verified": null
     },
     {
       "id": "pick-ala-esentai-mall",
@@ -334,8 +433,18 @@
         "rain"
       ],
       "mapsQuery": "Esentai Mall, Almaty",
-      "lat": 43.218,
-      "lon": 76.928
+      "lat": 43.21848,
+      "lon": 76.9276,
+      "verified": {
+        "source": "overture",
+        "id": "785b8891-177a-4909-9f19-b68306ed5517",
+        "name": "Esentai Mall",
+        "distanceM": 62,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.218,
+        "authorLon": 76.928
+      }
     },
     {
       "id": "pick-ala-charyn-canyon",
@@ -353,7 +462,8 @@
       "mapsQuery": "Charyn Canyon, Almaty Region",
       "dayTrip": true,
       "lat": 43.353,
-      "lon": 79.08
+      "lon": 79.08,
+      "verified": null
     },
     {
       "id": "pick-ala-tamgaly",
@@ -370,7 +480,8 @@
       "mapsQuery": "Tamgaly Petroglyphs, Almaty Region",
       "dayTrip": true,
       "lat": 43.803,
-      "lon": 75.534
+      "lon": 75.534,
+      "verified": null
     }
   ],
   "areas": [

@@ -17,8 +17,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "House of the Blackheads, Riga",
-      "lat": 56.947,
-      "lon": 24.107
+      "lat": 56.94733,
+      "lon": 24.10678,
+      "verified": {
+        "source": "overture",
+        "id": "be0eb130-e56f-451c-9675-710d858f90d2",
+        "name": "Melngalvju nams",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.947,
+        "authorLon": 24.107
+      }
     },
     {
       "id": "pick-rix-riga-cathedral",
@@ -35,8 +45,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Riga Cathedral, Riga",
-      "lat": 56.949,
-      "lon": 24.104
+      "lat": 56.94917,
+      "lon": 24.10444,
+      "verified": {
+        "source": "overture",
+        "id": "f55d2165-2c8b-4168-83d0-a31fcf5b23ff",
+        "name": "RĪGAS DOMS",
+        "distanceM": 32,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.949,
+        "authorLon": 24.104
+      }
     },
     {
       "id": "pick-rix-st-peters-church",
@@ -53,8 +73,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "St. Peter's Church, Riga",
-      "lat": 56.948,
-      "lon": 24.109
+      "lat": 56.94749,
+      "lon": 24.10896,
+      "verified": {
+        "source": "overture",
+        "id": "d573d389-63f6-4dca-aed3-14eb4537605b",
+        "name": "St. Peter's Church",
+        "distanceM": 56,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.948,
+        "authorLon": 24.109
+      }
     },
     {
       "id": "pick-rix-three-brothers",
@@ -69,8 +99,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Three Brothers, Riga",
-      "lat": 56.951,
-      "lon": 24.104
+      "lat": 56.95041,
+      "lon": 24.10434,
+      "verified": {
+        "source": "overture",
+        "id": "5af74f9a-4dcf-41f0-9ab6-f4c02b89640d",
+        "name": "Three Brothers",
+        "distanceM": 69,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.951,
+        "authorLon": 24.104
+      }
     },
     {
       "id": "pick-rix-freedom-monument",
@@ -85,8 +125,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Freedom Monument, Riga",
-      "lat": 56.952,
-      "lon": 24.113
+      "lat": 56.9515,
+      "lon": 24.11328,
+      "verified": {
+        "source": "overture",
+        "id": "b1b9688d-aa5f-41be-9a24-eafea1f89585",
+        "name": "The Freedom Monument",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.952,
+        "authorLon": 24.113
+      }
     },
     {
       "id": "pick-rix-bastejkalns",
@@ -103,8 +153,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bastejkalns Park, Riga",
-      "lat": 56.952,
-      "lon": 24.11
+      "lat": 56.95195,
+      "lon": 24.11049,
+      "verified": {
+        "source": "overture",
+        "id": "efbc000a-c26b-4677-a2e2-5fbb789e67d9",
+        "name": "Bastejkalna Park",
+        "distanceM": 30,
+        "score": 0.85,
+        "release": "2026-12-16.0",
+        "authorLat": 56.952,
+        "authorLon": 24.11
+      }
     },
     {
       "id": "pick-rix-alberta-iela",
@@ -119,8 +179,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Alberta iela Art Nouveau Street, Riga",
-      "lat": 56.959,
-      "lon": 24.107
+      "lat": 56.95858,
+      "lon": 24.11003,
+      "verified": {
+        "source": "overture",
+        "id": "d925a11a-c646-4d74-8a03-9907b26e3c9d",
+        "name": "alberta iela 5",
+        "distanceM": 189,
+        "score": 0.957,
+        "release": "2026-12-16.0",
+        "authorLat": 56.959,
+        "authorLon": 24.107
+      }
     },
     {
       "id": "pick-rix-national-museum-of-art",
@@ -137,8 +207,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "Latvian National Museum of Art, Riga",
-      "lat": 56.956,
-      "lon": 24.115
+      "lat": 56.9558,
+      "lon": 24.11329,
+      "verified": {
+        "source": "overture",
+        "id": "029885cf-e168-42bd-b34f-8021b89a363b",
+        "name": "Latvijas Nacionālais mākslas muzejs",
+        "distanceM": 106,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.956,
+        "authorLon": 24.115
+      }
     },
     {
       "id": "pick-rix-latvian-national-opera",
@@ -154,8 +234,18 @@
         "rain"
       ],
       "mapsQuery": "Latvian National Opera, Riga",
-      "lat": 56.95,
-      "lon": 24.115
+      "lat": 56.9491,
+      "lon": 24.11414,
+      "verified": {
+        "source": "overture",
+        "id": "7dce2671-85ea-4eef-802e-1d43439aaabb",
+        "name": "Latvian National Opera",
+        "distanceM": 113,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.95,
+        "authorLon": 24.115
+      }
     },
     {
       "id": "pick-rix-academy-of-sciences",
@@ -172,8 +262,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Latvian Academy of Sciences Viewing Platform, Riga",
-      "lat": 56.941,
-      "lon": 24.121
+      "lat": 56.94337,
+      "lon": 24.12186,
+      "verified": {
+        "source": "overture",
+        "id": "fc33f6d6-cb46-4d76-85bc-fde82ccb4535",
+        "name": "Latvijas Zinātņu akadēmija",
+        "distanceM": 269,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.941,
+        "authorLon": 24.121
+      }
     },
     {
       "id": "pick-rix-ethnographic-open-air-museum",
@@ -190,8 +290,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Latvian Ethnographic Open-Air Museum, Riga",
-      "lat": 56.993,
-      "lon": 24.237
+      "lat": 56.99486,
+      "lon": 24.27004,
+      "verified": {
+        "source": "overture",
+        "id": "c2dd6de1-b1e7-49aa-a9c8-2ab07897a19d",
+        "name": "Latvijas Etnogrāfiskais brīvdabas muzejs",
+        "distanceM": 2012,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.993,
+        "authorLon": 24.237
+      }
     },
     {
       "id": "pick-rix-riga-central-market",
@@ -207,8 +317,18 @@
         "rain"
       ],
       "mapsQuery": "Riga Central Market, Riga",
-      "lat": 56.944,
-      "lon": 24.115
+      "lat": 56.94516,
+      "lon": 24.11978,
+      "verified": {
+        "source": "overture",
+        "id": "2838d987-6d84-43e1-8c6e-509db78c0691",
+        "name": "Centrāltirgus",
+        "distanceM": 317,
+        "score": 0.839,
+        "release": "2026-12-16.0",
+        "authorLat": 56.944,
+        "authorLon": 24.115
+      }
     },
     {
       "id": "pick-rix-agenskalns-market",
@@ -224,8 +344,18 @@
         "rain"
       ],
       "mapsQuery": "Āgenskalns Market, Riga",
-      "lat": 56.941,
-      "lon": 24.075
+      "lat": 56.93571,
+      "lon": 24.07144,
+      "verified": {
+        "source": "overture",
+        "id": "9e6037a6-b7e2-4655-b466-87bf01673919",
+        "name": "Āgenskalns Market",
+        "distanceM": 627,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.941,
+        "authorLon": 24.075
+      }
     },
     {
       "id": "pick-rix-kalnciema-quarter",
@@ -242,7 +372,8 @@
       ],
       "mapsQuery": "Kalnciema Quarter, Riga",
       "lat": 56.952,
-      "lon": 24.077
+      "lon": 24.077,
+      "verified": null
     },
     {
       "id": "pick-rix-lido-atputas-centrs",
@@ -260,7 +391,8 @@
       ],
       "mapsQuery": "Lido Recreation Centre, Riga",
       "lat": 56.928,
-      "lon": 24.163
+      "lon": 24.163,
+      "verified": null
     },
     {
       "id": "pick-rix-spikeri",
@@ -276,7 +408,8 @@
       "costCad": 0,
       "mapsQuery": "Spīķeri Quarter, Riga",
       "lat": 56.943,
-      "lon": 24.118
+      "lon": 24.118,
+      "verified": null
     },
     {
       "id": "pick-rix-folkklubs-ala-pagrabs",
@@ -292,8 +425,18 @@
         "rain"
       ],
       "mapsQuery": "Folkklubs Ala Pagrabs, Riga",
-      "lat": 56.947,
-      "lon": 24.111
+      "lat": 56.94609,
+      "lon": 24.10781,
+      "verified": {
+        "source": "overture",
+        "id": "ba54c2a7-dd98-4a15-8606-6dc622fe800b",
+        "name": "Folkklubs Ala Pagrabs",
+        "distanceM": 218,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.947,
+        "authorLon": 24.111
+      }
     },
     {
       "id": "pick-rix-skyline-bar",
@@ -310,7 +453,8 @@
       ],
       "mapsQuery": "Skyline Bar, Riga",
       "lat": 56.954,
-      "lon": 24.118
+      "lon": 24.118,
+      "verified": null
     },
     {
       "id": "pick-rix-mezaparks",
@@ -326,8 +470,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Mežaparks, Riga",
-      "lat": 57.0,
-      "lon": 24.15
+      "lat": 57.00079,
+      "lon": 24.15979,
+      "verified": {
+        "source": "overture",
+        "id": "50fd9312-aa72-4336-aa6e-4d374f0cd3c6",
+        "name": "Mežaparks",
+        "distanceM": 599,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 57.0,
+        "authorLon": 24.15
+      }
     },
     {
       "id": "pick-rix-riga-zoo",
@@ -345,7 +499,8 @@
       "costCad": 15,
       "mapsQuery": "Riga Zoo, Riga",
       "lat": 57.008,
-      "lon": 24.16
+      "lon": 24.16,
+      "verified": null
     },
     {
       "id": "pick-rix-jurmala-majori",
@@ -361,8 +516,18 @@
         "families"
       ],
       "mapsQuery": "Jūrmala Beach at Majori, Riga",
-      "lat": 56.972,
-      "lon": 23.799
+      "lat": 56.97803,
+      "lon": 23.80561,
+      "verified": {
+        "source": "overture",
+        "id": "bea429b8-f882-48a7-8971-7d45a39f221c",
+        "name": "Jurmala Majori Beach",
+        "distanceM": 781,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.972,
+        "authorLon": 23.799
+      }
     },
     {
       "id": "pick-rix-kemeri-bog-boardwalk",
@@ -380,9 +545,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Great Ķemeri Bog Boardwalk, Riga",
-      "lat": 56.913,
-      "lon": 23.49,
-      "dayTrip": true
+      "lat": 56.90904,
+      "lon": 23.45931,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "b752d6ed-f483-4043-9dd9-9e6696800909",
+        "name": "Lielā Ķemeru Tīreļa Laipa",
+        "distanceM": 1914,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.913,
+        "authorLon": 23.49
+      }
     },
     {
       "id": "pick-rix-rundale-palace",
@@ -399,9 +574,19 @@
       ],
       "costCad": 25,
       "mapsQuery": "Rundāle Palace, Riga",
-      "lat": 56.414,
-      "lon": 24.025,
-      "dayTrip": true
+      "lat": 56.4138,
+      "lon": 24.0248,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "c984ed9b-67cf-4508-b884-268f1f50a049",
+        "name": "Rundāles Pils",
+        "distanceM": 26,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.414,
+        "authorLon": 24.025
+      }
     },
     {
       "id": "pick-rix-turaida-castle",
@@ -419,9 +604,19 @@
       ],
       "costCad": 12,
       "mapsQuery": "Turaida Castle, Riga",
-      "lat": 57.183,
-      "lon": 24.849,
-      "dayTrip": true
+      "lat": 57.18225,
+      "lon": 24.85039,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "8e5de405-fdf9-465d-bce2-9513d2c1cb42",
+        "name": "Turaida Castle",
+        "distanceM": 118,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 57.183,
+        "authorLon": 24.849
+      }
     }
   ],
   "areas": [

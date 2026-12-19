@@ -16,7 +16,8 @@
       "costCad": 8,
       "mapsQuery": "Temple of the Sacred Tooth Relic, Kandy",
       "lat": 7.294,
-      "lon": 80.641
+      "lon": 80.641,
+      "verified": null
     },
     {
       "id": "pick-kdy-kandy-lake",
@@ -33,8 +34,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Kandy Lake, Kandy",
-      "lat": 7.292,
-      "lon": 80.642
+      "lat": 7.29109,
+      "lon": 80.64207,
+      "verified": {
+        "source": "overture",
+        "id": "92987f40-d6c2-45d9-abd4-efdee092952c",
+        "name": "Kandy Lake",
+        "distanceM": 101,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.292,
+        "authorLon": 80.642
+      }
     },
     {
       "id": "pick-kdy-garrison-cemetery",
@@ -47,8 +58,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "British Garrison Cemetery, Kandy",
-      "lat": 7.295,
-      "lon": 80.643
+      "lat": 7.29291,
+      "lon": 80.64295,
+      "verified": {
+        "source": "overture",
+        "id": "c39aa059-0f30-485a-9847-a727fd2871f3",
+        "name": "British Garrison Cemetery",
+        "distanceM": 232,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.295,
+        "authorLon": 80.643
+      }
     },
     {
       "id": "pick-kdy-udawattakele",
@@ -64,7 +85,8 @@
       ],
       "mapsQuery": "Udawattakele Forest Reserve, Kandy",
       "lat": 7.299,
-      "lon": 80.641
+      "lon": 80.641,
+      "verified": null
     },
     {
       "id": "pick-kdy-bahirawakanda",
@@ -79,8 +101,18 @@
         "views"
       ],
       "mapsQuery": "Bahirawakanda Vihara Buddha Statue, Kandy",
-      "lat": 7.296,
-      "lon": 80.629
+      "lat": 7.2956,
+      "lon": 80.63079,
+      "verified": {
+        "source": "overture",
+        "id": "3b7fd3c6-66d2-4db1-bf83-5f94b3d71fbc",
+        "name": "Bahirawakanda Vihara Buddha Statue",
+        "distanceM": 202,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.296,
+        "authorLon": 80.629
+      }
     },
     {
       "id": "pick-kdy-arthurs-seat",
@@ -96,8 +128,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Arthur's Seat Viewpoint, Kandy",
-      "lat": 7.288,
-      "lon": 80.639
+      "lat": 7.28884,
+      "lon": 80.63982,
+      "verified": {
+        "source": "overture",
+        "id": "20f44c63-f8e0-44e6-a5ea-ccaa68ac436a",
+        "name": "Arthur's Seat View Point",
+        "distanceM": 129,
+        "score": 0.972,
+        "release": "2026-12-16.0",
+        "authorLat": 7.288,
+        "authorLon": 80.639
+      }
     },
     {
       "id": "pick-kdy-peradeniya",
@@ -113,8 +155,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Royal Botanic Gardens, Peradeniya, Kandy",
-      "lat": 7.27,
-      "lon": 80.596
+      "lat": 7.26818,
+      "lon": 80.59662,
+      "verified": {
+        "source": "overture",
+        "id": "7066bd3d-df2f-4680-84f1-1fabcef2ca49",
+        "name": "Royal Botanic Gardens Green House",
+        "distanceM": 213,
+        "score": 0.884,
+        "release": "2026-12-16.0",
+        "authorLat": 7.27,
+        "authorLon": 80.596
+      }
     },
     {
       "id": "pick-kdy-ceylon-tea-museum",
@@ -130,8 +182,18 @@
         "views"
       ],
       "mapsQuery": "Ceylon Tea Museum, Kandy",
-      "lat": 7.262,
-      "lon": 80.634
+      "lat": 7.26864,
+      "lon": 80.6325,
+      "verified": {
+        "source": "overture",
+        "id": "844c2bbd-b602-4331-b779-453e5f618dd8",
+        "name": "Ceylon Tea Museum",
+        "distanceM": 757,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.262,
+        "authorLon": 80.634
+      }
     },
     {
       "id": "pick-kdy-embekke-devalaya",
@@ -145,7 +207,8 @@
       "goodFor": [],
       "mapsQuery": "Embekke Devalaya, Kandy",
       "lat": 7.216,
-      "lon": 80.565
+      "lon": 80.565,
+      "verified": null
     },
     {
       "id": "pick-kdy-kandy-market",
@@ -158,8 +221,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Kandy Municipal Central Market, Kandy",
-      "lat": 7.293,
-      "lon": 80.633
+      "lat": 7.29222,
+      "lon": 80.6345,
+      "verified": {
+        "source": "overture",
+        "id": "3376d4cb-cb2c-4ebc-bdfc-747f4cd1a220",
+        "name": "Kandy Municipal Central Market",
+        "distanceM": 187,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.293,
+        "authorLon": 80.633
+      }
     },
     {
       "id": "pick-kdy-empire-cafe",
@@ -174,8 +247,18 @@
         "rain"
       ],
       "mapsQuery": "Empire Cafe, Kandy",
-      "lat": 7.294,
-      "lon": 80.639
+      "lat": 7.29361,
+      "lon": 80.63884,
+      "verified": {
+        "source": "overture",
+        "id": "20e10ed2-3735-4a19-b19d-5b4a7e0525fb",
+        "name": "The Empire Cafe",
+        "distanceM": 47,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.294,
+        "authorLon": 80.639
+      }
     },
     {
       "id": "pick-kdy-kandy-city-centre",
@@ -190,8 +273,18 @@
         "rain"
       ],
       "mapsQuery": "Kandy City Centre, Kandy",
-      "lat": 7.293,
-      "lon": 80.637
+      "lat": 7.29235,
+      "lon": 80.63672,
+      "verified": {
+        "source": "overture",
+        "id": "8f54d04e-57e1-4ffe-b74c-ac9d1fab5392",
+        "name": "Embark Kandy City Centre",
+        "distanceM": 79,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 7.293,
+        "authorLon": 80.637
+      }
     },
     {
       "id": "pick-kdy-kandy-lake-club",
@@ -207,8 +300,18 @@
         "families"
       ],
       "mapsQuery": "Kandy Lake Club, Kandy",
-      "lat": 7.296,
-      "lon": 80.646
+      "lat": 7.29053,
+      "lon": 80.64503,
+      "verified": {
+        "source": "overture",
+        "id": "b36e05ed-7997-4c75-a4bc-1bf3e1d70be2",
+        "name": "The Kandy Club",
+        "distanceM": 617,
+        "score": 0.818,
+        "release": "2026-12-16.0",
+        "authorLat": 7.296,
+        "authorLon": 80.646
+      }
     },
     {
       "id": "pick-kdy-pinnawala",
@@ -224,8 +327,18 @@
       ],
       "mapsQuery": "Pinnawala Elephant Orphanage, Kandy",
       "dayTrip": true,
-      "lat": 7.3,
-      "lon": 80.388
+      "lat": 7.30086,
+      "lon": 80.38885,
+      "verified": {
+        "source": "overture",
+        "id": "903ecf43-604d-4885-81e4-091ad6f399f7",
+        "name": "Pinnawala Elephant Orphanage",
+        "distanceM": 133,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.3,
+        "authorLon": 80.388
+      }
     },
     {
       "id": "pick-kdy-sigiriya",
@@ -242,8 +355,18 @@
       "costCad": 45,
       "mapsQuery": "Sigiriya Rock Fortress",
       "dayTrip": true,
-      "lat": 7.957,
-      "lon": 80.76
+      "lat": 7.95034,
+      "lon": 80.76302,
+      "verified": {
+        "source": "overture",
+        "id": "ffbe6174-a768-419c-9a49-cdb5beeb860a",
+        "name": "Hotel Sigiriya",
+        "distanceM": 811,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.957,
+        "authorLon": 80.76
+      }
     }
   ],
   "areas": [

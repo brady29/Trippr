@@ -17,7 +17,8 @@
       "costCad": 0,
       "mapsQuery": "Royal Albert Dock, Liverpool",
       "lat": 53.4,
-      "lon": -2.992
+      "lon": -2.992,
+      "verified": null
     },
     {
       "id": "pick-lpl-merseyside-maritime-museum",
@@ -35,7 +36,8 @@
       "costCad": 0,
       "mapsQuery": "Merseyside Maritime Museum, Liverpool",
       "lat": 53.401,
-      "lon": -2.994
+      "lon": -2.994,
+      "verified": null
     },
     {
       "id": "pick-lpl-beatles-story",
@@ -51,8 +53,18 @@
       ],
       "costCad": 45,
       "mapsQuery": "The Beatles Story, Liverpool",
-      "lat": 53.399,
-      "lon": -2.992
+      "lat": 53.39925,
+      "lon": -2.99197,
+      "verified": {
+        "source": "overture",
+        "id": "de0b3e07-610c-4084-8eb5-15fcd473e710",
+        "name": "The Beatles Story",
+        "distanceM": 27,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.399,
+        "authorLon": -2.992
+      }
     },
     {
       "id": "pick-lpl-museum-of-liverpool",
@@ -69,8 +81,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Museum of Liverpool, Liverpool",
-      "lat": 53.404,
-      "lon": -2.995
+      "lat": 53.40324,
+      "lon": -2.9953,
+      "verified": {
+        "source": "overture",
+        "id": "893a0d35-8eab-44d4-8833-9686271c5587",
+        "name": "Museum of Liverpool",
+        "distanceM": 86,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.404,
+        "authorLon": -2.995
+      }
     },
     {
       "id": "pick-lpl-liverpool-cathedral",
@@ -87,8 +109,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Liverpool Cathedral, Liverpool",
-      "lat": 53.397,
-      "lon": -2.973
+      "lat": 53.39764,
+      "lon": -2.97312,
+      "verified": {
+        "source": "overture",
+        "id": "5624506a-0118-4fd4-9e24-fe20b803b712",
+        "name": "Liverpool Cathedral",
+        "distanceM": 72,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.397,
+        "authorLon": -2.973
+      }
     },
     {
       "id": "pick-lpl-metropolitan-cathedral",
@@ -104,8 +136,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Metropolitan Cathedral, Liverpool",
-      "lat": 53.405,
-      "lon": -2.969
+      "lat": 53.40387,
+      "lon": -2.96891,
+      "verified": {
+        "source": "overture",
+        "id": "d9aa4343-343c-4afa-8855-0169ae3047ae",
+        "name": "Metropolitan Cathedral Cafe",
+        "distanceM": 125,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.405,
+        "authorLon": -2.969
+      }
     },
     {
       "id": "pick-lpl-walker-art-gallery",
@@ -121,8 +163,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Walker Art Gallery, Liverpool",
-      "lat": 53.41,
-      "lon": -2.98
+      "lat": 53.41001,
+      "lon": -2.97962,
+      "verified": {
+        "source": "overture",
+        "id": "ccf0cf57-ef9d-461c-9ad2-5d6cd3375828",
+        "name": "Walker Art Gallery",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.41,
+        "authorLon": -2.98
+      }
     },
     {
       "id": "pick-lpl-world-museum",
@@ -139,8 +191,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "World Museum, Liverpool",
-      "lat": 53.41,
-      "lon": -2.982
+      "lat": 53.40999,
+      "lon": -2.982,
+      "verified": {
+        "source": "overture",
+        "id": "3e126e84-c7d1-422d-8e75-6ebd20b02e91",
+        "name": "World Museum",
+        "distanceM": 1,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.41,
+        "authorLon": -2.982
+      }
     },
     {
       "id": "pick-lpl-st-georges-hall",
@@ -157,7 +219,8 @@
       "costCad": 0,
       "mapsQuery": "St George's Hall, Liverpool",
       "lat": 53.409,
-      "lon": -2.98
+      "lon": -2.98,
+      "verified": null
     },
     {
       "id": "pick-lpl-cavern-club",
@@ -173,8 +236,18 @@
         "rain"
       ],
       "mapsQuery": "The Cavern Club, Liverpool",
-      "lat": 53.406,
-      "lon": -2.988
+      "lat": 53.39917,
+      "lon": -2.9914,
+      "verified": {
+        "source": "overture",
+        "id": "0af11f8f-466d-42cf-bb2d-cd684e6a4ea3",
+        "name": "Cavern club",
+        "distanceM": 792,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.406,
+        "authorLon": -2.988
+      }
     },
     {
       "id": "pick-lpl-anfield",
@@ -188,8 +261,18 @@
       "goodFor": [],
       "costCad": 55,
       "mapsQuery": "Anfield, Liverpool",
-      "lat": 53.431,
-      "lon": -2.961
+      "lat": 53.43083,
+      "lon": -2.96083,
+      "verified": {
+        "source": "overture",
+        "id": "b17a8d59-6332-4bbb-9212-b947309f3cdb",
+        "name": "Anfield",
+        "distanceM": 22,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.431,
+        "authorLon": -2.961
+      }
     },
     {
       "id": "pick-lpl-mersey-ferry",
@@ -207,8 +290,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Mersey Ferry, Liverpool",
-      "lat": 53.404,
-      "lon": -2.996
+      "lat": 53.40461,
+      "lon": -2.9972,
+      "verified": {
+        "source": "overture",
+        "id": "727c881a-2003-4686-a230-385c1a9630fd",
+        "name": "Mersey Ferries",
+        "distanceM": 104,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.404,
+        "authorLon": -2.996
+      }
     },
     {
       "id": "pick-lpl-royal-liver-building",
@@ -223,8 +316,18 @@
         "views"
       ],
       "mapsQuery": "Royal Liver Building, Liverpool",
-      "lat": 53.406,
-      "lon": -2.996
+      "lat": 53.40597,
+      "lon": -2.99597,
+      "verified": {
+        "source": "overture",
+        "id": "1f92dc76-4ce5-4206-a3de-3d580e45798c",
+        "name": "Royal Liver Building",
+        "distanceM": 4,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.406,
+        "authorLon": -2.996
+      }
     },
     {
       "id": "pick-lpl-sefton-park",
@@ -240,8 +343,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Sefton Park and Palm House, Liverpool",
-      "lat": 53.382,
-      "lon": -2.937
+      "lat": 53.38129,
+      "lon": -2.93527,
+      "verified": {
+        "source": "overture",
+        "id": "d4f8dc93-8fe9-4742-9521-7f7fde686aa5",
+        "name": "Sefton Park Palm House",
+        "distanceM": 139,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.382,
+        "authorLon": -2.937
+      }
     },
     {
       "id": "pick-lpl-crosby-beach",
@@ -259,7 +372,8 @@
       "costCad": 0,
       "mapsQuery": "Crosby Beach and Another Place, Liverpool",
       "lat": 53.483,
-      "lon": -3.046
+      "lon": -3.046,
+      "verified": null
     },
     {
       "id": "pick-lpl-formby",
@@ -275,7 +389,8 @@
       ],
       "mapsQuery": "Formby Beach and Red Squirrel Reserve, Liverpool",
       "lat": 53.553,
-      "lon": -3.091
+      "lon": -3.091,
+      "verified": null
     },
     {
       "id": "pick-lpl-port-sunlight",
@@ -289,8 +404,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Port Sunlight, Liverpool",
-      "lat": 53.354,
-      "lon": -2.998
+      "lat": 53.35493,
+      "lon": -2.99827,
+      "verified": {
+        "source": "overture",
+        "id": "c5967ddc-0602-44b7-a593-80304e24a65c",
+        "name": "Port Sunlight Museum",
+        "distanceM": 105,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.354,
+        "authorLon": -2.998
+      }
     },
     {
       "id": "pick-lpl-speke-hall",
@@ -306,8 +431,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "Speke Hall, Liverpool",
-      "lat": 53.339,
-      "lon": -2.873
+      "lat": 53.3359,
+      "lon": -2.87097,
+      "verified": {
+        "source": "overture",
+        "id": "d0ff054f-b2dd-469b-a330-0c935a6a8c27",
+        "name": "Speke Hall Maze",
+        "distanceM": 371,
+        "score": 0.818,
+        "release": "2026-12-16.0",
+        "authorLat": 53.339,
+        "authorLon": -2.873
+      }
     },
     {
       "id": "pick-lpl-baltic-market",
@@ -323,8 +458,18 @@
         "rain"
       ],
       "mapsQuery": "Baltic Market, Liverpool",
-      "lat": 53.393,
-      "lon": -2.979
+      "lat": 53.39324,
+      "lon": -2.978,
+      "verified": {
+        "source": "overture",
+        "id": "ed29ba0b-4ae2-4260-8a3f-68ee446552a0",
+        "name": "Baltic Market",
+        "distanceM": 72,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.393,
+        "authorLon": -2.979
+      }
     },
     {
       "id": "pick-lpl-philharmonic-dining-rooms",
@@ -340,8 +485,18 @@
         "rain"
       ],
       "mapsQuery": "Philharmonic Dining Rooms, Liverpool",
-      "lat": 53.401,
-      "lon": -2.97
+      "lat": 53.40174,
+      "lon": -2.97044,
+      "verified": {
+        "source": "overture",
+        "id": "825dba00-65c1-4844-9044-658361a7442d",
+        "name": "The Philharmonic Dining Rooms",
+        "distanceM": 87,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.401,
+        "authorLon": -2.97
+      }
     },
     {
       "id": "pick-lpl-bold-street",
@@ -354,8 +509,18 @@
       "priceLevel": "free",
       "goodFor": [],
       "mapsQuery": "Bold Street, Liverpool",
-      "lat": 53.402,
-      "lon": -2.979
+      "lat": 53.40246,
+      "lon": -2.97686,
+      "verified": {
+        "source": "overture",
+        "id": "1d762053-ba18-44b7-a37b-b1c7657367df",
+        "name": "Bold Street Coffee",
+        "distanceM": 151,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.402,
+        "authorLon": -2.979
+      }
     },
     {
       "id": "pick-lpl-lark-lane",
@@ -370,8 +535,18 @@
         "nightlife"
       ],
       "mapsQuery": "Lark Lane, Liverpool",
-      "lat": 53.381,
-      "lon": -2.933
+      "lat": 53.37971,
+      "lon": -2.94803,
+      "verified": {
+        "source": "overture",
+        "id": "c607be4f-58a8-45c3-b7f4-7733dff3dbf9",
+        "name": "No 1 Lark Lane",
+        "distanceM": 1007,
+        "score": 0.941,
+        "release": "2026-12-16.0",
+        "authorLat": 53.381,
+        "authorLon": -2.933
+      }
     },
     {
       "id": "pick-lpl-seel-street",
@@ -386,8 +561,18 @@
         "nightlife"
       ],
       "mapsQuery": "Seel Street, Liverpool",
-      "lat": 53.402,
-      "lon": -2.983
+      "lat": 53.4026,
+      "lon": -2.98089,
+      "verified": {
+        "source": "overture",
+        "id": "04f9f920-bf29-4d6e-b83a-707f896c2b65",
+        "name": "The Seel Street Hotel",
+        "distanceM": 155,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.402,
+        "authorLon": -2.983
+      }
     },
     {
       "id": "pick-lpl-chester",
@@ -402,9 +587,19 @@
         "families"
       ],
       "mapsQuery": "Chester, Liverpool",
-      "lat": 53.191,
-      "lon": -2.891,
-      "dayTrip": true
+      "lat": 53.18993,
+      "lon": -2.89171,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "b7a3265a-b1e7-48d1-99c6-c79c481897c6",
+        "name": "Chester",
+        "distanceM": 128,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.191,
+        "authorLon": -2.891
+      }
     }
   ],
   "areas": [

@@ -16,7 +16,8 @@
       "costCad": 0,
       "mapsQuery": "Ledra Street, Nicosia",
       "lat": 35.172,
-      "lon": 33.361
+      "lon": 33.361,
+      "verified": null
     },
     {
       "id": "pick-nii-laiki-geitonia",
@@ -32,7 +33,8 @@
       "costCad": 0,
       "mapsQuery": "Laiki Geitonia, Nicosia",
       "lat": 35.17,
-      "lon": 33.363
+      "lon": 33.363,
+      "verified": null
     },
     {
       "id": "pick-nii-eleftheria-square",
@@ -47,8 +49,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Eleftheria Square, Nicosia",
-      "lat": 35.17,
-      "lon": 33.36
+      "lat": 35.1701,
+      "lon": 33.36106,
+      "verified": {
+        "source": "overture",
+        "id": "9807e4dc-e386-47ce-9a3c-320f07013b8a",
+        "name": "Eleftherias Square",
+        "distanceM": 97,
+        "score": 0.924,
+        "release": "2026-12-16.0",
+        "authorLat": 35.17,
+        "authorLon": 33.36
+      }
     },
     {
       "id": "pick-nii-cyprus-museum",
@@ -65,8 +77,18 @@
       ],
       "costCad": 7,
       "mapsQuery": "Cyprus Museum, Nicosia",
-      "lat": 35.172,
-      "lon": 33.356
+      "lat": 35.17177,
+      "lon": 33.35571,
+      "verified": {
+        "source": "overture",
+        "id": "8fe6a678-10e2-4f91-b6b7-2441ebcb2e47",
+        "name": "The Cyprus Museum",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.172,
+        "authorLon": 33.356
+      }
     },
     {
       "id": "pick-nii-leventis-museum",
@@ -83,8 +105,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Leventis Municipal Museum, Nicosia",
-      "lat": 35.17,
-      "lon": 33.363
+      "lat": 35.17049,
+      "lon": 33.36184,
+      "verified": {
+        "source": "overture",
+        "id": "7877e3c0-fa00-449a-8a66-99b8672a915f",
+        "name": "Leventis Municipal Museum of Nicosia",
+        "distanceM": 119,
+        "score": 0.829,
+        "release": "2026-12-16.0",
+        "authorLat": 35.17,
+        "authorLon": 33.363
+      }
     },
     {
       "id": "pick-nii-byzantine-museum",
@@ -101,8 +133,18 @@
       ],
       "costCad": 7,
       "mapsQuery": "Byzantine Museum, Nicosia",
-      "lat": 35.172,
-      "lon": 33.368
+      "lat": 35.17341,
+      "lon": 33.36737,
+      "verified": {
+        "source": "overture",
+        "id": "fe8c1438-8544-4ae5-bc96-bdd5572ef9bf",
+        "name": "Byzantine Museum",
+        "distanceM": 167,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.172,
+        "authorLon": 33.368
+      }
     },
     {
       "id": "pick-nii-phaneromeni",
@@ -118,7 +160,8 @@
       "costCad": 0,
       "mapsQuery": "Phaneromeni Church, Nicosia",
       "lat": 35.172,
-      "lon": 33.361
+      "lon": 33.361,
+      "verified": null
     },
     {
       "id": "pick-nii-omeriye-hamam",
@@ -135,7 +178,8 @@
       ],
       "mapsQuery": "Omeriye Hamam, Nicosia",
       "lat": 35.171,
-      "lon": 33.368
+      "lon": 33.368,
+      "verified": null
     },
     {
       "id": "pick-nii-famagusta-gate",
@@ -150,8 +194,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Famagusta Gate, Nicosia",
-      "lat": 35.17,
-      "lon": 33.371
+      "lat": 35.17273,
+      "lon": 33.37078,
+      "verified": {
+        "source": "overture",
+        "id": "5fe8fdd1-c3fb-49ef-974d-6eff0b4dd1b4",
+        "name": "Πύλη Αμμοχώστου",
+        "distanceM": 304,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.17,
+        "authorLon": 33.371
+      }
     },
     {
       "id": "pick-nii-onasagorou",
@@ -168,7 +222,8 @@
       ],
       "mapsQuery": "Onasagorou Street, Nicosia",
       "lat": 35.172,
-      "lon": 33.364
+      "lon": 33.364,
+      "verified": null
     },
     {
       "id": "pick-nii-zanettos",
@@ -182,8 +237,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Zanettos Taverna, Nicosia",
-      "lat": 35.17,
-      "lon": 33.368
+      "lat": 35.17033,
+      "lon": 33.35859,
+      "verified": {
+        "source": "overture",
+        "id": "c4007d87-1ac4-49f4-a91a-95eaefc17e56",
+        "name": "Zanettos Tavern",
+        "distanceM": 856,
+        "score": 0.958,
+        "release": "2026-12-16.0",
+        "authorLat": 35.17,
+        "authorLon": 33.368
+      }
     },
     {
       "id": "pick-nii-selimiye",
@@ -198,8 +263,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Selimiye Mosque, Nicosia",
-      "lat": 35.176,
-      "lon": 33.365
+      "lat": 35.17649,
+      "lon": 33.36438,
+      "verified": {
+        "source": "overture",
+        "id": "e9633be6-d224-469d-8d19-20f739ac324d",
+        "name": "Selimiye Camii",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.176,
+        "authorLon": 33.365
+      }
     },
     {
       "id": "pick-nii-buyuk-han",
@@ -214,8 +289,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Büyük Han, Nicosia",
-      "lat": 35.175,
-      "lon": 33.361
+      "lat": 35.1763,
+      "lon": 33.36266,
+      "verified": {
+        "source": "overture",
+        "id": "98f829c9-b5bd-4e42-96b9-78321df32c8e",
+        "name": "Büyük Han",
+        "distanceM": 209,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.175,
+        "authorLon": 33.361
+      }
     },
     {
       "id": "pick-nii-bandabuliya",
@@ -231,8 +316,18 @@
         "rain"
       ],
       "mapsQuery": "Bandabuliya, Nicosia",
-      "lat": 35.176,
-      "lon": 33.363
+      "lat": 35.17568,
+      "lon": 33.36447,
+      "verified": {
+        "source": "overture",
+        "id": "8ee60478-cdb6-449b-b3d4-004766714a3b",
+        "name": "Belediye Pazarı",
+        "distanceM": 138,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.176,
+        "authorLon": 33.363
+      }
     },
     {
       "id": "pick-nii-mevlevi-tekke",
@@ -249,8 +344,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Mevlevi Tekke Museum, Nicosia",
-      "lat": 35.181,
-      "lon": 33.361
+      "lat": 35.18074,
+      "lon": 33.3618,
+      "verified": {
+        "source": "overture",
+        "id": "4ad7c830-7229-4a7b-b35d-2e5c0e30e2ce",
+        "name": "Mevlevi Tekke Museum",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.181,
+        "authorLon": 33.361
+      }
     },
     {
       "id": "pick-nii-athalassa",
@@ -267,8 +372,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Athalassa National Forest Park, Nicosia",
-      "lat": 35.133,
-      "lon": 33.392
+      "lat": 35.12446,
+      "lon": 33.38269,
+      "verified": {
+        "source": "overture",
+        "id": "5c960447-3b32-4de2-96a1-bd17410d1dfd",
+        "name": "Athalassa National Forest Park",
+        "distanceM": 1273,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.133,
+        "authorLon": 33.392
+      }
     },
     {
       "id": "pick-nii-kyrenia-harbour",
@@ -286,8 +401,18 @@
       "costCad": 0,
       "mapsQuery": "Kyrenia Harbour, Kyrenia",
       "dayTrip": true,
-      "lat": 35.342,
-      "lon": 33.32
+      "lat": 35.33292,
+      "lon": 33.32387,
+      "verified": {
+        "source": "overture",
+        "id": "f35be6a2-2391-4eb8-a654-16e5393a60c9",
+        "name": "Girne Limanı",
+        "distanceM": 1069,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.342,
+        "authorLon": 33.32
+      }
     },
     {
       "id": "pick-nii-st-hilarion",
@@ -305,8 +430,18 @@
       "costCad": 8,
       "mapsQuery": "St Hilarion Castle, Kyrenia",
       "dayTrip": true,
-      "lat": 35.312,
-      "lon": 33.281
+      "lat": 35.31264,
+      "lon": 33.27961,
+      "verified": {
+        "source": "overture",
+        "id": "7559a4fe-13bc-40b9-9cfe-d631481c8500",
+        "name": "St. Hilarion Castle",
+        "distanceM": 145,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.312,
+        "authorLon": 33.281
+      }
     },
     {
       "id": "pick-nii-bellapais",
@@ -324,8 +459,18 @@
       "costCad": 8,
       "mapsQuery": "Bellapais Abbey, Kyrenia",
       "dayTrip": true,
-      "lat": 35.307,
-      "lon": 33.355
+      "lat": 35.30707,
+      "lon": 33.35524,
+      "verified": {
+        "source": "overture",
+        "id": "7b9b75e7-60c1-4fbf-92c3-bb662701eddc",
+        "name": "Bellapais Abbey",
+        "distanceM": 24,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.307,
+        "authorLon": 33.355
+      }
     }
   ],
   "areas": [

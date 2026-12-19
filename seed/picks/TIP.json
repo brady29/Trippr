@@ -16,8 +16,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Buddha Dordenma, Thimphu",
-      "lat": 27.443,
-      "lon": 89.645
+      "lat": 27.44818,
+      "lon": 89.64664,
+      "verified": {
+        "source": "overture",
+        "id": "2005c935-591f-4a1a-83d7-e554850e3cdf",
+        "name": "Buddha Dordenma",
+        "distanceM": 599,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.443,
+        "authorLon": 89.645
+      }
     },
     {
       "id": "pick-tip-tashichho-dzong",
@@ -31,7 +41,8 @@
       "goodFor": [],
       "mapsQuery": "Tashichho Dzong, Thimphu",
       "lat": 27.49,
-      "lon": 89.634
+      "lon": 89.634,
+      "verified": null
     },
     {
       "id": "pick-tip-memorial-chorten",
@@ -44,8 +55,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "National Memorial Chorten, Thimphu",
-      "lat": 27.474,
-      "lon": 89.646
+      "lat": 27.46659,
+      "lon": 89.63781,
+      "verified": {
+        "source": "overture",
+        "id": "4f4be9d7-5735-47a1-89eb-3ddc3134b4ac",
+        "name": "National Memorial Chhorten",
+        "distanceM": 1154,
+        "score": 0.974,
+        "release": "2026-12-16.0",
+        "authorLat": 27.474,
+        "authorLon": 89.646
+      }
     },
     {
       "id": "pick-tip-changangkha-lhakhang",
@@ -61,8 +82,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Changangkha Lhakhang, Thimphu",
-      "lat": 27.479,
-      "lon": 89.631
+      "lat": 27.47361,
+      "lon": 89.6284,
+      "verified": {
+        "source": "overture",
+        "id": "55371ea6-47bf-4b35-b694-8d8ec5eecce7",
+        "name": "Changangkha Lhakhang",
+        "distanceM": 652,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.479,
+        "authorLon": 89.631
+      }
     },
     {
       "id": "pick-tip-takin-preserve",
@@ -78,7 +109,8 @@
       ],
       "mapsQuery": "Motithang Takin Preserve, Thimphu",
       "lat": 27.484,
-      "lon": 89.624
+      "lon": 89.624,
+      "verified": null
     },
     {
       "id": "pick-tip-folk-heritage-museum",
@@ -94,8 +126,18 @@
         "families"
       ],
       "mapsQuery": "Folk Heritage Museum, Thimphu",
-      "lat": 27.48,
-      "lon": 89.632
+      "lat": 27.4823,
+      "lon": 89.63184,
+      "verified": {
+        "source": "overture",
+        "id": "cd00ccfb-e8f8-4a01-93ae-9919324e8db3",
+        "name": "Folk Heritage Museum Restaurant",
+        "distanceM": 256,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.48,
+        "authorLon": 89.632
+      }
     },
     {
       "id": "pick-tip-textile-museum",
@@ -110,8 +152,18 @@
         "rain"
       ],
       "mapsQuery": "Royal Textile Academy, Thimphu",
-      "lat": 27.476,
-      "lon": 89.63
+      "lat": 27.47905,
+      "lon": 89.6358,
+      "verified": {
+        "source": "overture",
+        "id": "d7425a3c-39c1-42b8-8133-6b2810e4d35f",
+        "name": "Royal Textile Academy",
+        "distanceM": 665,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.476,
+        "authorLon": 89.63
+      }
     },
     {
       "id": "pick-tip-zorig-chusum",
@@ -126,8 +178,18 @@
         "rain"
       ],
       "mapsQuery": "National Institute for Zorig Chusum, Thimphu",
-      "lat": 27.48,
-      "lon": 89.638
+      "lat": 27.48283,
+      "lon": 89.63147,
+      "verified": {
+        "source": "overture",
+        "id": "646ea597-ea1e-42bd-8bc1-f3ca24425705",
+        "name": "National Institute for Zorig Chusum",
+        "distanceM": 717,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.48,
+        "authorLon": 89.638
+      }
     },
     {
       "id": "pick-tip-centenary-farmers-market",
@@ -142,8 +204,18 @@
         "rain"
       ],
       "mapsQuery": "Centenary Farmers Market, Thimphu",
-      "lat": 27.474,
-      "lon": 89.638
+      "lat": 27.47567,
+      "lon": 89.6413,
+      "verified": {
+        "source": "overture",
+        "id": "947c2bf0-3dab-46c4-8308-d7b35cb6ea65",
+        "name": "Centenary Farmers Market",
+        "distanceM": 375,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.474,
+        "authorLon": 89.638
+      }
     },
     {
       "id": "pick-tip-norzin-lam",
@@ -157,7 +229,8 @@
       "goodFor": [],
       "mapsQuery": "Norzin Lam, Thimphu",
       "lat": 27.473,
-      "lon": 89.639
+      "lon": 89.639,
+      "verified": null
     },
     {
       "id": "pick-tip-changlimithang-archery",
@@ -171,8 +244,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Changlimithang Archery Ground, Thimphu",
-      "lat": 27.468,
-      "lon": 89.642
+      "lat": 27.47054,
+      "lon": 89.64124,
+      "verified": {
+        "source": "overture",
+        "id": "53d84c3d-1d89-445d-baf7-a5e4d951d62e",
+        "name": "Changlimithang Archery Ground, Thimphu, Bhutan.",
+        "distanceM": 292,
+        "score": 0.806,
+        "release": "2026-12-16.0",
+        "authorLat": 27.468,
+        "authorLon": 89.642
+      }
     },
     {
       "id": "pick-tip-simtokha-dzong",
@@ -185,8 +268,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Simtokha Dzong, Thimphu",
-      "lat": 27.441,
-      "lon": 89.676
+      "lat": 27.43789,
+      "lon": 89.66956,
+      "verified": {
+        "source": "overture",
+        "id": "07389391-4bc5-4cb8-bdf4-1a8386b17c68",
+        "name": "Simtokha Dzong",
+        "distanceM": 724,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.441,
+        "authorLon": 89.676
+      }
     },
     {
       "id": "pick-tip-tango-monastery",
@@ -203,7 +296,8 @@
       "costCad": 0,
       "mapsQuery": "Tango Monastery, Thimphu",
       "lat": 27.598,
-      "lon": 89.631
+      "lon": 89.631,
+      "verified": null
     },
     {
       "id": "pick-tip-cheri-monastery",
@@ -220,7 +314,8 @@
       "costCad": 0,
       "mapsQuery": "Cheri Monastery, Thimphu",
       "lat": 27.593,
-      "lon": 89.637
+      "lon": 89.637,
+      "verified": null
     },
     {
       "id": "pick-tip-dochula-pass",
@@ -236,8 +331,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Dochula Pass, Thimphu",
-      "lat": 27.49,
-      "lon": 89.75
+      "lat": 27.48999,
+      "lon": 89.75028,
+      "verified": {
+        "source": "overture",
+        "id": "0c715ac6-1b14-479f-82c7-ffb0067fbabc",
+        "name": "Dochula Pass",
+        "distanceM": 28,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.49,
+        "authorLon": 89.75
+      }
     },
     {
       "id": "pick-tip-punakha-dzong",
@@ -253,8 +358,18 @@
       ],
       "mapsQuery": "Punakha Dzong, Punakha",
       "dayTrip": true,
-      "lat": 27.582,
-      "lon": 89.863
+      "lat": 27.5822,
+      "lon": 89.86308,
+      "verified": {
+        "source": "overture",
+        "id": "e0afa5b3-ba32-4ee9-9ac4-94c4a7e19c1f",
+        "name": "Punakha Dzong",
+        "distanceM": 24,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.582,
+        "authorLon": 89.863
+      }
     },
     {
       "id": "pick-tip-tigers-nest",
@@ -271,8 +386,18 @@
       ],
       "mapsQuery": "Tiger's Nest Monastery, Thimphu",
       "dayTrip": true,
-      "lat": 27.492,
-      "lon": 89.363
+      "lat": 27.49248,
+      "lon": 89.3622,
+      "verified": {
+        "source": "overture",
+        "id": "e7089776-1a9b-4830-9bff-57fafda216b0",
+        "name": "Paro Taktsang",
+        "distanceM": 95,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.492,
+        "authorLon": 89.363
+      }
     }
   ],
   "areas": [

@@ -16,8 +16,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "City Palace, Udaipur",
-      "lat": 24.576,
-      "lon": 73.684
+      "lat": 24.57667,
+      "lon": 73.68368,
+      "verified": {
+        "source": "overture",
+        "id": "d60e981d-204a-43eb-919f-541fe00e11c6",
+        "name": "City palace museum",
+        "distanceM": 82,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.576,
+        "authorLon": 73.684
+      }
     },
     {
       "id": "pick-udr-lake-pichola",
@@ -33,8 +43,18 @@
         "families"
       ],
       "mapsQuery": "Lake Pichola, Udaipur",
-      "lat": 24.572,
-      "lon": 73.68
+      "lat": 24.57939,
+      "lon": 73.68024,
+      "verified": {
+        "source": "overture",
+        "id": "51c8451c-8eae-4cb6-8593-a8d9474f37bf",
+        "name": "Lake Pichola Hotel",
+        "distanceM": 822,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.572,
+        "authorLon": 73.68
+      }
     },
     {
       "id": "pick-udr-jag-mandir",
@@ -49,8 +69,18 @@
         "views"
       ],
       "mapsQuery": "Jag Mandir, Udaipur",
-      "lat": 24.568,
-      "lon": 73.68
+      "lat": 24.56969,
+      "lon": 73.68526,
+      "verified": {
+        "source": "overture",
+        "id": "e962c218-c228-45ba-b462-ab9ad1493d3c",
+        "name": "Jal Mandir",
+        "distanceM": 564,
+        "score": 0.822,
+        "release": "2026-12-16.0",
+        "authorLat": 24.568,
+        "authorLon": 73.68
+      }
     },
     {
       "id": "pick-udr-jagdish-temple",
@@ -64,8 +94,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Jagdish Temple, Udaipur",
-      "lat": 24.58,
-      "lon": 73.684
+      "lat": 24.57965,
+      "lon": 73.68373,
+      "verified": {
+        "source": "overture",
+        "id": "dc896d10-2571-49ca-b7d6-3dbd6eec4f18",
+        "name": "Jagdish Temple",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.58,
+        "authorLon": 73.684
+      }
     },
     {
       "id": "pick-udr-bagore-ki-haveli",
@@ -81,8 +121,18 @@
         "families"
       ],
       "mapsQuery": "Bagore ki Haveli, Udaipur",
-      "lat": 24.58,
-      "lon": 73.682
+      "lat": 24.57977,
+      "lon": 73.68224,
+      "verified": {
+        "source": "overture",
+        "id": "e7350a41-05d0-4e8f-8643-8db968837382",
+        "name": "Bagore Ki Haveli",
+        "distanceM": 35,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.58,
+        "authorLon": 73.682
+      }
     },
     {
       "id": "pick-udr-gangaur-ghat",
@@ -98,8 +148,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Gangaur Ghat, Udaipur",
-      "lat": 24.58,
-      "lon": 73.682
+      "lat": 24.57992,
+      "lon": 73.68192,
+      "verified": {
+        "source": "overture",
+        "id": "5ca3496f-774e-4b9e-938b-67534a48479b",
+        "name": "Gangaur Ghat",
+        "distanceM": 12,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.58,
+        "authorLon": 73.682
+      }
     },
     {
       "id": "pick-udr-ambrai-ghat",
@@ -115,8 +175,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Ambrai Ghat, Udaipur",
-      "lat": 24.577,
-      "lon": 73.679
+      "lat": 24.57756,
+      "lon": 73.6799,
+      "verified": {
+        "source": "overture",
+        "id": "b04b2460-a86f-4f62-9dfb-b5a00e478cf8",
+        "name": "Ambrai Ghat",
+        "distanceM": 110,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.577,
+        "authorLon": 73.679
+      }
     },
     {
       "id": "pick-udr-karni-mata-ropeway",
@@ -132,8 +202,18 @@
         "families"
       ],
       "mapsQuery": "Mansapurna Karni Mata Ropeway, Udaipur",
-      "lat": 24.574,
-      "lon": 73.688
+      "lat": 24.56625,
+      "lon": 73.68517,
+      "verified": {
+        "source": "overture",
+        "id": "d3605df8-acc2-4da3-a5fe-18aaa1101306",
+        "name": "Mansapurna Karni Mata Ropeway",
+        "distanceM": 909,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.574,
+        "authorLon": 73.688
+      }
     },
     {
       "id": "pick-udr-monsoon-palace",
@@ -149,8 +229,18 @@
         "views"
       ],
       "mapsQuery": "Monsoon Palace, Udaipur",
-      "lat": 24.594,
-      "lon": 73.638
+      "lat": 24.59322,
+      "lon": 73.63956,
+      "verified": {
+        "source": "overture",
+        "id": "bc15d373-62f7-4b18-b4c6-7672472bcde4",
+        "name": "Monsoon Palace",
+        "distanceM": 180,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.594,
+        "authorLon": 73.638
+      }
     },
     {
       "id": "pick-udr-fateh-sagar",
@@ -167,8 +257,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Fateh Sagar Lake, Udaipur",
-      "lat": 24.6,
-      "lon": 73.675
+      "lat": 24.59861,
+      "lon": 73.67638,
+      "verified": {
+        "source": "overture",
+        "id": "9a50997f-a7c3-4931-9810-f2f495286da8",
+        "name": "Fateh Sagar Lake",
+        "distanceM": 208,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.6,
+        "authorLon": 73.675
+      }
     },
     {
       "id": "pick-udr-saheliyon-ki-bari",
@@ -184,8 +284,18 @@
       ],
       "costCad": 1,
       "mapsQuery": "Saheliyon ki Bari, Udaipur",
-      "lat": 24.604,
-      "lon": 73.689
+      "lat": 24.603,
+      "lon": 73.6856,
+      "verified": {
+        "source": "overture",
+        "id": "e8de57bd-e8c7-42fb-82be-1c4cef8b41b9",
+        "name": "Saheliyon-Ki-Bari",
+        "distanceM": 361,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.604,
+        "authorLon": 73.689
+      }
     },
     {
       "id": "pick-udr-shilpgram",
@@ -201,7 +311,8 @@
       ],
       "mapsQuery": "Shilpgram, Udaipur",
       "lat": 24.602,
-      "lon": 73.646
+      "lon": 73.646,
+      "verified": null
     },
     {
       "id": "pick-udr-bada-bazaar",
@@ -214,8 +325,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Bada Bazaar, Udaipur",
-      "lat": 24.581,
-      "lon": 73.686
+      "lat": 24.58174,
+      "lon": 73.68645,
+      "verified": {
+        "source": "overture",
+        "id": "e79ba4c8-2881-448d-a19d-e52eb8502d11",
+        "name": "Bada Bazaar",
+        "distanceM": 94,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.581,
+        "authorLon": 73.686
+      }
     },
     {
       "id": "pick-udr-hathi-pol-bazaar",
@@ -229,7 +350,8 @@
       "goodFor": [],
       "mapsQuery": "Hathi Pol Bazaar, Udaipur",
       "lat": 24.585,
-      "lon": 73.688
+      "lon": 73.688,
+      "verified": null
     },
     {
       "id": "pick-udr-kumbhalgarh-fort",
@@ -246,8 +368,18 @@
       "costCad": 4,
       "mapsQuery": "Kumbhalgarh Fort, Udaipur",
       "dayTrip": true,
-      "lat": 25.148,
-      "lon": 73.586
+      "lat": 25.15282,
+      "lon": 73.58699,
+      "verified": {
+        "source": "overture",
+        "id": "684a6284-b97c-4278-a9a9-443ed9c986cb",
+        "name": "Kumbhalgarh Fort",
+        "distanceM": 546,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.148,
+        "authorLon": 73.586
+      }
     },
     {
       "id": "pick-udr-ranakpur-temple",
@@ -261,8 +393,18 @@
       "goodFor": [],
       "mapsQuery": "Ranakpur Jain Temple, Udaipur",
       "dayTrip": true,
-      "lat": 25.116,
-      "lon": 73.473
+      "lat": 25.11565,
+      "lon": 73.47275,
+      "verified": {
+        "source": "overture",
+        "id": "caa07f98-873a-4c1e-b06e-df7d8e7029bb",
+        "name": "Ranakpur Jain Temple",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.116,
+        "authorLon": 73.473
+      }
     }
   ],
   "areas": [

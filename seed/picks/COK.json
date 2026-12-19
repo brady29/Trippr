@@ -16,8 +16,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Chinese Fishing Nets, Kochi",
-      "lat": 9.968,
-      "lon": 76.242
+      "lat": 9.96807,
+      "lon": 76.24145,
+      "verified": {
+        "source": "overture",
+        "id": "d4366b53-3902-491f-9774-9b0ace9e0ee5",
+        "name": "Chinese Fishing Nets",
+        "distanceM": 61,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.968,
+        "authorLon": 76.242
+      }
     },
     {
       "id": "pick-cok-fort-kochi-beach",
@@ -34,8 +44,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Fort Kochi Beach, Kochi",
-      "lat": 9.964,
-      "lon": 76.238
+      "lat": 9.96475,
+      "lon": 76.23901,
+      "verified": {
+        "source": "overture",
+        "id": "f5c38f32-2c20-4a3d-ac83-07bc26c68178",
+        "name": "Fort Kochi Beach",
+        "distanceM": 138,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.964,
+        "authorLon": 76.238
+      }
     },
     {
       "id": "pick-cok-st-francis-church",
@@ -49,8 +69,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "St. Francis Church, Kochi",
-      "lat": 9.966,
-      "lon": 76.242
+      "lat": 9.96599,
+      "lon": 76.24098,
+      "verified": {
+        "source": "overture",
+        "id": "786670d5-1514-4171-8642-709fdcf3765e",
+        "name": "St. Francis Church",
+        "distanceM": 111,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.966,
+        "authorLon": 76.242
+      }
     },
     {
       "id": "pick-cok-santa-cruz-basilica",
@@ -64,8 +94,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Santa Cruz Cathedral Basilica, Kochi",
-      "lat": 9.964,
-      "lon": 76.243
+      "lat": 9.96482,
+      "lon": 76.24281,
+      "verified": {
+        "source": "overture",
+        "id": "11b01985-444a-4867-aed5-475472d1410d",
+        "name": "Santa Cruz Cathedral Basilica, Kochi",
+        "distanceM": 94,
+        "score": 0.912,
+        "release": "2026-12-16.0",
+        "authorLat": 9.964,
+        "authorLon": 76.243
+      }
     },
     {
       "id": "pick-cok-mattancherry-palace",
@@ -81,8 +121,18 @@
       ],
       "costCad": 1,
       "mapsQuery": "Mattancherry Palace, Kochi",
-      "lat": 9.958,
-      "lon": 76.259
+      "lat": 9.95827,
+      "lon": 76.25936,
+      "verified": {
+        "source": "overture",
+        "id": "b792e781-0999-4693-89d9-ddc2dfdee012",
+        "name": "Mattancherry Palace",
+        "distanceM": 50,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.958,
+        "authorLon": 76.259
+      }
     },
     {
       "id": "pick-cok-paradesi-synagogue",
@@ -96,8 +146,18 @@
       "goodFor": [],
       "costCad": 1,
       "mapsQuery": "Paradesi Synagogue, Kochi",
-      "lat": 9.957,
-      "lon": 76.259
+      "lat": 9.95747,
+      "lon": 76.25935,
+      "verified": {
+        "source": "overture",
+        "id": "8bd1e6ab-3ea2-496e-93f1-4a0fdffd296b",
+        "name": "Paradesi Synagogue",
+        "distanceM": 64,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.957,
+        "authorLon": 76.259
+      }
     },
     {
       "id": "pick-cok-jew-town",
@@ -110,8 +170,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Jew Town, Kochi",
-      "lat": 9.957,
-      "lon": 76.26
+      "lat": 9.95749,
+      "lon": 76.26007,
+      "verified": {
+        "source": "overture",
+        "id": "313a305c-3131-45e6-aad1-34b0a6ce6f13",
+        "name": "Cafe Jew Town",
+        "distanceM": 55,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.957,
+        "authorLon": 76.26
+      }
     },
     {
       "id": "pick-cok-bazaar-road",
@@ -125,7 +195,8 @@
       "goodFor": [],
       "mapsQuery": "Bazaar Road, Kochi",
       "lat": 9.962,
-      "lon": 76.256
+      "lon": 76.256,
+      "verified": null
     },
     {
       "id": "pick-cok-kashi-art-cafe",
@@ -140,8 +211,18 @@
         "rain"
       ],
       "mapsQuery": "Kashi Art Cafe, Kochi",
-      "lat": 9.966,
-      "lon": 76.244
+      "lat": 9.96693,
+      "lon": 76.24312,
+      "verified": {
+        "source": "overture",
+        "id": "6dc490c9-43b1-490c-82ec-4453921db52d",
+        "name": "Kashi Art Cafe",
+        "distanceM": 141,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.966,
+        "authorLon": 76.244
+      }
     },
     {
       "id": "pick-cok-dhobi-khana",
@@ -156,7 +237,8 @@
       "costCad": 0,
       "mapsQuery": "Dhobi Khana, Kochi",
       "lat": 9.962,
-      "lon": 76.247
+      "lon": 76.247,
+      "verified": null
     },
     {
       "id": "pick-cok-kerala-kathakali-centre",
@@ -173,7 +255,17 @@
       "costCad": 8,
       "mapsQuery": "Kerala Kathakali Centre, Kochi",
       "lat": 9.964,
-      "lon": 76.244
+      "lon": 76.24291,
+      "verified": {
+        "source": "overture",
+        "id": "536ee999-9691-4991-b8fa-03295b7f1066",
+        "name": "Kerala Kathakali Center",
+        "distanceM": 119,
+        "score": 0.971,
+        "release": "2026-12-16.0",
+        "authorLat": 9.964,
+        "authorLon": 76.244
+      }
     },
     {
       "id": "pick-cok-kerala-folklore-museum",
@@ -188,8 +280,18 @@
         "rain"
       ],
       "mapsQuery": "Kerala Folklore Museum, Kochi",
-      "lat": 9.939,
-      "lon": 76.3
+      "lat": 9.93297,
+      "lon": 76.29897,
+      "verified": {
+        "source": "overture",
+        "id": "04d9b263-f908-41fc-aad6-7cff1095aefc",
+        "name": "Kerala Folklore Museum",
+        "distanceM": 680,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.939,
+        "authorLon": 76.3
+      }
     },
     {
       "id": "pick-cok-hill-palace",
@@ -205,8 +307,18 @@
         "families"
       ],
       "mapsQuery": "Hill Palace Museum, Kochi",
-      "lat": 9.952,
-      "lon": 76.364
+      "lat": 9.95419,
+      "lon": 76.36509,
+      "verified": {
+        "source": "overture",
+        "id": "bb42911c-29ec-468c-9073-eafb985a9f26",
+        "name": "Hill Palace",
+        "distanceM": 272,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.952,
+        "authorLon": 76.364
+      }
     },
     {
       "id": "pick-cok-marine-drive",
@@ -223,8 +335,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Marine Drive, Kochi",
-      "lat": 9.981,
-      "lon": 76.276
+      "lat": 9.97521,
+      "lon": 76.27728,
+      "verified": {
+        "source": "overture",
+        "id": "a6aaa402-dfe6-4f35-9e72-6784ac19c300",
+        "name": "Marine drive kochi",
+        "distanceM": 659,
+        "score": 0.815,
+        "release": "2026-12-16.0",
+        "authorLat": 9.981,
+        "authorLon": 76.276
+      }
     },
     {
       "id": "pick-cok-mangalavanam",
@@ -239,7 +361,8 @@
       "costCad": 0,
       "mapsQuery": "Mangalavanam Bird Sanctuary, Kochi",
       "lat": 9.989,
-      "lon": 76.273
+      "lon": 76.273,
+      "verified": null
     },
     {
       "id": "pick-cok-lulu-mall",
@@ -255,8 +378,18 @@
         "families"
       ],
       "mapsQuery": "Lulu Mall, Kochi",
-      "lat": 10.027,
-      "lon": 76.308
+      "lat": 10.02716,
+      "lon": 76.30791,
+      "verified": {
+        "source": "overture",
+        "id": "e7cf14ac-1316-4828-8e1e-98f2cb80ea53",
+        "name": "LuLu Mall",
+        "distanceM": 21,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.027,
+        "authorLon": 76.308
+      }
     },
     {
       "id": "pick-cok-cherai-beach",
@@ -273,8 +406,18 @@
       "costCad": 0,
       "mapsQuery": "Cherai Beach, Kochi",
       "dayTrip": true,
-      "lat": 10.142,
-      "lon": 76.178
+      "lat": 10.13905,
+      "lon": 76.17908,
+      "verified": {
+        "source": "overture",
+        "id": "50a9074d-47f7-4b79-a848-864a4f71144d",
+        "name": "Cherai Beach",
+        "distanceM": 349,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.142,
+        "authorLon": 76.178
+      }
     },
     {
       "id": "pick-cok-alappuzha-backwaters",
@@ -290,8 +433,18 @@
       ],
       "mapsQuery": "Alappuzha Backwaters, Kochi",
       "dayTrip": true,
-      "lat": 9.498,
-      "lon": 76.338
+      "lat": 9.5013,
+      "lon": 76.33241,
+      "verified": {
+        "source": "overture",
+        "id": "30049279-fc54-4f42-9371-065b913b5eb6",
+        "name": "Alappuzha Back Waters",
+        "distanceM": 715,
+        "score": 0.968,
+        "release": "2026-12-16.0",
+        "authorLat": 9.498,
+        "authorLon": 76.338
+      }
     }
   ],
   "areas": [

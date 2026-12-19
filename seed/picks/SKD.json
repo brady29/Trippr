@@ -17,8 +17,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Registan, Samarkand",
-      "lat": 39.655,
-      "lon": 66.976
+      "lat": 39.65415,
+      "lon": 66.97583,
+      "verified": {
+        "source": "overture",
+        "id": "aeedae28-9628-4ff0-88e7-d0333a7eab1a",
+        "name": "Registon",
+        "distanceM": 96,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.655,
+        "authorLon": 66.976
+      }
     },
     {
       "id": "pick-skd-gur-e-amir",
@@ -36,7 +46,8 @@
       "costCad": 5,
       "mapsQuery": "Gur-e-Amir Mausoleum, Samarkand",
       "lat": 39.649,
-      "lon": 66.969
+      "lon": 66.969,
+      "verified": null
     },
     {
       "id": "pick-skd-bibi-khanym",
@@ -51,8 +62,18 @@
       "goodFor": [],
       "costCad": 5,
       "mapsQuery": "Bibi-Khanym Mosque, Samarkand",
-      "lat": 39.661,
-      "lon": 66.979
+      "lat": 39.6607,
+      "lon": 66.98013,
+      "verified": {
+        "source": "overture",
+        "id": "bd1fa569-05bc-44e2-9f22-51be783aa3a7",
+        "name": "Bibi-Khanym Mosque",
+        "distanceM": 103,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.661,
+        "authorLon": 66.979
+      }
     },
     {
       "id": "pick-skd-siab-bazaar",
@@ -66,8 +87,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Siab Bazaar, Samarkand",
-      "lat": 39.662,
-      "lon": 66.982
+      "lat": 39.66201,
+      "lon": 66.97983,
+      "verified": {
+        "source": "overture",
+        "id": "b7f39fd2-75c3-4671-9dbb-84454253ba38",
+        "name": "Siyob Bozori",
+        "distanceM": 186,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.662,
+        "authorLon": 66.982
+      }
     },
     {
       "id": "pick-skd-shah-i-zinda",
@@ -84,8 +115,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Shah-i-Zinda, Samarkand",
-      "lat": 39.663,
-      "lon": 66.988
+      "lat": 39.66175,
+      "lon": 66.98798,
+      "verified": {
+        "source": "overture",
+        "id": "b91b56dc-da42-499d-9246-86bdff5a9061",
+        "name": "Shoxi Zinda",
+        "distanceM": 139,
+        "score": 0.859,
+        "release": "2026-12-16.0",
+        "authorLat": 39.663,
+        "authorLon": 66.988
+      }
     },
     {
       "id": "pick-skd-ulugh-beg-observatory",
@@ -100,8 +141,18 @@
       "goodFor": [],
       "costCad": 4,
       "mapsQuery": "Ulugh Beg Observatory, Samarkand",
-      "lat": 39.675,
-      "lon": 67.006
+      "lat": 39.67481,
+      "lon": 67.00567,
+      "verified": {
+        "source": "overture",
+        "id": "d2b0c0c9-53f5-44d6-a96b-a44a2be37311",
+        "name": "Ulugh Beg Observatory",
+        "distanceM": 35,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.675,
+        "authorLon": 67.006
+      }
     },
     {
       "id": "pick-skd-afrasiyab-museum",
@@ -118,8 +169,18 @@
       ],
       "costCad": 4,
       "mapsQuery": "Afrasiyab Museum, Samarkand",
-      "lat": 39.669,
-      "lon": 66.993
+      "lat": 39.66936,
+      "lon": 66.99335,
+      "verified": {
+        "source": "overture",
+        "id": "66616745-2074-4061-b70a-d38479500b17",
+        "name": "Afrasiyab Museum",
+        "distanceM": 50,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.669,
+        "authorLon": 66.993
+      }
     },
     {
       "id": "pick-skd-hazrat-khizr",
@@ -136,8 +197,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Hazrat Khizr Mosque, Samarkand",
-      "lat": 39.662,
-      "lon": 66.986
+      "lat": 39.66342,
+      "lon": 66.98323,
+      "verified": {
+        "source": "overture",
+        "id": "5a7a31de-5245-4efa-9525-2fd2ce373635",
+        "name": "Hazrat Khizr Mosque",
+        "distanceM": 285,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.662,
+        "authorLon": 66.986
+      }
     },
     {
       "id": "pick-skd-st-daniel",
@@ -153,7 +224,8 @@
       "costCad": 0,
       "mapsQuery": "Mausoleum of Saint Daniel, Samarkand",
       "lat": 39.676,
-      "lon": 66.998
+      "lon": 66.998,
+      "verified": null
     },
     {
       "id": "pick-skd-tashkent-street",
@@ -169,7 +241,8 @@
       "costCad": 0,
       "mapsQuery": "Tashkent Street, Samarkand",
       "lat": 39.658,
-      "lon": 66.979
+      "lon": 66.979,
+      "verified": null
     },
     {
       "id": "pick-skd-timur-statue",
@@ -184,8 +257,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Amir Timur Monument, Samarkand",
-      "lat": 39.651,
-      "lon": 66.97
+      "lat": 39.6508,
+      "lon": 66.96512,
+      "verified": {
+        "source": "overture",
+        "id": "10d82898-343c-4ba2-b9ac-163256a3aa99",
+        "name": "Amir Temur haykali",
+        "distanceM": 419,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.651,
+        "authorLon": 66.97
+      }
     },
     {
       "id": "pick-skd-university-boulevard",
@@ -200,8 +283,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "University Boulevard, Samarkand",
-      "lat": 39.652,
-      "lon": 66.958
+      "lat": 39.64804,
+      "lon": 66.96237,
+      "verified": {
+        "source": "overture",
+        "id": "a40f2993-6246-47d5-b77d-2b84d2e4bedd",
+        "name": "University Boulevard",
+        "distanceM": 578,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.652,
+        "authorLon": 66.958
+      }
     },
     {
       "id": "pick-skd-konigil-paper",
@@ -219,7 +312,8 @@
       "costCad": 5,
       "mapsQuery": "Meros Paper Mill, Konigil, Samarkand",
       "lat": 39.63,
-      "lon": 67.048
+      "lon": 67.048,
+      "verified": null
     },
     {
       "id": "pick-skd-winery",
@@ -235,8 +329,18 @@
         "rain"
       ],
       "mapsQuery": "Khovrenko Winery, Samarkand",
-      "lat": 39.649,
-      "lon": 66.955
+      "lat": 39.65293,
+      "lon": 66.95094,
+      "verified": {
+        "source": "overture",
+        "id": "02e3cc88-df12-41f2-94ae-d44569b69059",
+        "name": "Khovrenko Wine Factory",
+        "distanceM": 558,
+        "score": 0.818,
+        "release": "2026-12-16.0",
+        "authorLat": 39.649,
+        "authorLon": 66.955
+      }
     },
     {
       "id": "pick-skd-imam-bukhari",
@@ -252,7 +356,8 @@
       "costCad": 0,
       "mapsQuery": "Imam al-Bukhari Memorial Complex, Samarkand",
       "lat": 39.796,
-      "lon": 66.913
+      "lon": 66.913,
+      "verified": null
     },
     {
       "id": "pick-skd-urgut-bazaar",
@@ -268,7 +373,8 @@
       "mapsQuery": "Urgut Bazaar, Samarkand Region",
       "dayTrip": true,
       "lat": 39.402,
-      "lon": 67.243
+      "lon": 67.243,
+      "verified": null
     },
     {
       "id": "pick-skd-ak-saray",
@@ -286,8 +392,18 @@
       "costCad": 4,
       "mapsQuery": "Ak-Saray Palace, Shahrisabz",
       "dayTrip": true,
-      "lat": 39.06,
-      "lon": 66.833
+      "lat": 39.0608,
+      "lon": 66.82955,
+      "verified": {
+        "source": "overture",
+        "id": "2cf4d198-44b6-401c-bd6d-4138efa68ceb",
+        "name": "Ak-Saray Palace",
+        "distanceM": 311,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.06,
+        "authorLon": 66.833
+      }
     }
   ],
   "areas": [

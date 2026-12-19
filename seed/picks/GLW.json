@@ -14,8 +14,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Eyre Square, Galway",
-      "lat": 53.274,
-      "lon": -9.049
+      "lat": 53.27431,
+      "lon": -9.0475,
+      "verified": {
+        "source": "overture",
+        "id": "f9dbda91-fa68-4f2e-af7a-6a9529eec17c",
+        "name": "Eyre Square Hotel",
+        "distanceM": 106,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.274,
+        "authorLon": -9.049
+      }
     },
     {
       "id": "pick-glw-shop-street",
@@ -28,8 +38,18 @@
       "priceLevel": "free",
       "goodFor": [],
       "mapsQuery": "Shop Street, Galway",
-      "lat": 53.272,
-      "lon": -9.053
+      "lat": 53.27118,
+      "lon": -9.05414,
+      "verified": {
+        "source": "overture",
+        "id": "1f08fdd2-f76d-484b-9655-883886eb9756",
+        "name": "Xi'an Street Food",
+        "distanceM": 118,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 53.272,
+        "authorLon": -9.053
+      }
     },
     {
       "id": "pick-glw-spanish-arch",
@@ -44,7 +64,8 @@
       "costCad": 0,
       "mapsQuery": "Spanish Arch, Galway",
       "lat": 53.27,
-      "lon": -9.054
+      "lon": -9.054,
+      "verified": null
     },
     {
       "id": "pick-glw-galway-city-museum",
@@ -61,8 +82,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Galway City Museum, Galway",
-      "lat": 53.27,
-      "lon": -9.054
+      "lat": 53.26967,
+      "lon": -9.0536,
+      "verified": {
+        "source": "overture",
+        "id": "65b06bb4-5500-455e-b7c7-25619459a0c6",
+        "name": "Galway City Museum",
+        "distanceM": 45,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.27,
+        "authorLon": -9.054
+      }
     },
     {
       "id": "pick-glw-galway-cathedral",
@@ -78,8 +109,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Galway Cathedral, Galway",
-      "lat": 53.275,
-      "lon": -9.058
+      "lat": 53.2753,
+      "lon": -9.05767,
+      "verified": {
+        "source": "overture",
+        "id": "addd2e85-a613-4a29-8cf0-95b16aa6dab2",
+        "name": "Galway Cathedral",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.275,
+        "authorLon": -9.058
+      }
     },
     {
       "id": "pick-glw-st-nicholas-church",
@@ -95,8 +136,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "St Nicholas' Collegiate Church, Galway",
-      "lat": 53.273,
-      "lon": -9.054
+      "lat": 53.27273,
+      "lon": -9.05382,
+      "verified": {
+        "source": "overture",
+        "id": "df08ca62-697f-46f0-9759-3c54ac668976",
+        "name": "Saint Nicholas' Collegiate Church",
+        "distanceM": 33,
+        "score": 0.873,
+        "release": "2026-12-16.0",
+        "authorLat": 53.273,
+        "authorLon": -9.054
+      }
     },
     {
       "id": "pick-glw-long-walk",
@@ -112,8 +163,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "The Long Walk, Galway",
-      "lat": 53.269,
-      "lon": -9.052
+      "lat": 53.26889,
+      "lon": -9.05223,
+      "verified": {
+        "source": "overture",
+        "id": "47ded266-fca8-4723-a4f5-698aa474ed0d",
+        "name": "The Long Walk",
+        "distanceM": 20,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.269,
+        "authorLon": -9.052
+      }
     },
     {
       "id": "pick-glw-claddagh",
@@ -130,7 +191,8 @@
       "costCad": 0,
       "mapsQuery": "The Claddagh, Galway",
       "lat": 53.268,
-      "lon": -9.057
+      "lon": -9.057,
+      "verified": null
     },
     {
       "id": "pick-glw-salthill-promenade",
@@ -147,8 +209,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Salthill Promenade, Galway",
-      "lat": 53.259,
-      "lon": -9.077
+      "lat": 53.25845,
+      "lon": -9.08717,
+      "verified": {
+        "source": "overture",
+        "id": "b12fd552-4f3b-47b6-83ba-9d825b56afaa",
+        "name": "The Promenade Salthill",
+        "distanceM": 679,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.259,
+        "authorLon": -9.077
+      }
     },
     {
       "id": "pick-glw-galway-atlantaquaria",
@@ -165,8 +237,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Galway Atlantaquaria, Galway",
-      "lat": 53.26,
-      "lon": -9.069
+      "lat": 53.25988,
+      "lon": -9.07404,
+      "verified": {
+        "source": "overture",
+        "id": "edf6fb04-b4d3-429d-8a44-fd7439bfcf65",
+        "name": "Galway Atlantaquaria",
+        "distanceM": 335,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.26,
+        "authorLon": -9.069
+      }
     },
     {
       "id": "pick-glw-galway-market",
@@ -179,8 +261,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Galway Market, Galway",
-      "lat": 53.273,
-      "lon": -9.054
+      "lat": 53.2733,
+      "lon": -9.05351,
+      "verified": {
+        "source": "overture",
+        "id": "e96838ae-6e6c-4fb4-b537-496a6285bc42",
+        "name": "Galway Market",
+        "distanceM": 47,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.273,
+        "authorLon": -9.054
+      }
     },
     {
       "id": "pick-glw-mcdonaghs",
@@ -195,8 +287,18 @@
         "rain"
       ],
       "mapsQuery": "McDonagh's, Galway",
-      "lat": 53.271,
-      "lon": -9.054
+      "lat": 53.27091,
+      "lon": -9.05439,
+      "verified": {
+        "source": "overture",
+        "id": "ede4fc3b-a1bc-4cab-979d-926837127062",
+        "name": "McDonaghs",
+        "distanceM": 28,
+        "score": 0.933,
+        "release": "2026-12-16.0",
+        "authorLat": 53.271,
+        "authorLon": -9.054
+      }
     },
     {
       "id": "pick-glw-tig-coili",
@@ -212,8 +314,18 @@
         "rain"
       ],
       "mapsQuery": "Tig Cóilí, Galway",
-      "lat": 53.273,
-      "lon": -9.054
+      "lat": 53.27233,
+      "lon": -9.05357,
+      "verified": {
+        "source": "overture",
+        "id": "405d26d1-7696-4b38-9481-6a9d1b38bb4d",
+        "name": "Tig Choili",
+        "distanceM": 80,
+        "score": 0.933,
+        "release": "2026-12-16.0",
+        "authorLat": 53.273,
+        "authorLon": -9.054
+      }
     },
     {
       "id": "pick-glw-crane-bar",
@@ -229,8 +341,18 @@
         "rain"
       ],
       "mapsQuery": "The Crane Bar, Galway",
-      "lat": 53.27,
-      "lon": -9.061
+      "lat": 53.26984,
+      "lon": -9.06051,
+      "verified": {
+        "source": "overture",
+        "id": "c44a87ec-3610-4b82-84e5-e73b365521f6",
+        "name": "The Crane Bar",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.27,
+        "authorLon": -9.061
+      }
     },
     {
       "id": "pick-glw-quays-bar",
@@ -246,8 +368,18 @@
         "rain"
       ],
       "mapsQuery": "The Quays, Galway",
-      "lat": 53.271,
-      "lon": -9.054
+      "lat": 53.27106,
+      "lon": -9.05404,
+      "verified": {
+        "source": "overture",
+        "id": "3313f3c2-db48-419e-971c-d6afc6ccc7bd",
+        "name": "The Quays Bar and Restaurant",
+        "distanceM": 7,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.271,
+        "authorLon": -9.054
+      }
     },
     {
       "id": "pick-glw-druid-theatre",
@@ -263,7 +395,8 @@
       ],
       "mapsQuery": "Druid Theatre, Galway",
       "lat": 53.271,
-      "lon": -9.055
+      "lon": -9.055,
+      "verified": null
     },
     {
       "id": "pick-glw-charlie-byrnes",
@@ -278,8 +411,18 @@
         "rain"
       ],
       "mapsQuery": "Charlie Byrne's Bookshop, Galway",
-      "lat": 53.272,
-      "lon": -9.056
+      "lat": 53.27151,
+      "lon": -9.05304,
+      "verified": {
+        "source": "overture",
+        "id": "ab6fea84-393a-4906-b8a2-fc2f330d2a14",
+        "name": "Charlie Byrne's Bookshop",
+        "distanceM": 204,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.272,
+        "authorLon": -9.056
+      }
     },
     {
       "id": "pick-glw-cliffs-of-moher",
@@ -295,9 +438,19 @@
       ],
       "costCad": 15,
       "mapsQuery": "Cliffs of Moher, Galway",
-      "lat": 52.972,
-      "lon": -9.426,
-      "dayTrip": true
+      "lat": 52.97243,
+      "lon": -9.42244,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "c715c979-0e39-4c1f-8bba-c20628af362f",
+        "name": "Cliffs of Moher",
+        "distanceM": 243,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.972,
+        "authorLon": -9.426
+      }
     },
     {
       "id": "pick-glw-dun-aonghasa",
@@ -313,9 +466,19 @@
         "views"
       ],
       "mapsQuery": "Dún Aonghasa, Galway",
-      "lat": 53.125,
-      "lon": -9.767,
-      "dayTrip": true
+      "lat": 53.12553,
+      "lon": -9.76679,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "a591d4f8-4a0e-4a74-986c-179707fa7e92",
+        "name": "Dún Aonghasa",
+        "distanceM": 61,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.125,
+        "authorLon": -9.767
+      }
     },
     {
       "id": "pick-glw-kylemore-abbey",
@@ -332,9 +495,19 @@
       ],
       "costCad": 30,
       "mapsQuery": "Kylemore Abbey, Galway",
-      "lat": 53.562,
-      "lon": -9.889,
-      "dayTrip": true
+      "lat": 53.56163,
+      "lon": -9.88932,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "9fb8f2cf-4fa1-40b6-901f-49e1a0cc3c3b",
+        "name": "Kylemore Abbey",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.562,
+        "authorLon": -9.889
+      }
     }
   ],
   "areas": [

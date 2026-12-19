@@ -18,7 +18,8 @@
       "costCad": 0,
       "mapsQuery": "Alexander Nevsky Cathedral, Sofia",
       "lat": 42.696,
-      "lon": 23.333
+      "lon": 23.333,
+      "verified": null
     },
     {
       "id": "pick-sof-boyana-church",
@@ -33,8 +34,18 @@
       "goodFor": [],
       "costCad": 10,
       "mapsQuery": "Boyana Church, Sofia",
-      "lat": 42.645,
-      "lon": 23.267
+      "lat": 42.64492,
+      "lon": 23.26571,
+      "verified": {
+        "source": "overture",
+        "id": "7fa4ceda-6eb7-41dd-b3fd-1141a71b0e21",
+        "name": "Боянска църква",
+        "distanceM": 106,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.645,
+        "authorLon": 23.267
+      }
     },
     {
       "id": "pick-sof-rotunda",
@@ -50,7 +61,8 @@
       "costCad": 0,
       "mapsQuery": "Rotunda of St George, Sofia",
       "lat": 42.697,
-      "lon": 23.323
+      "lon": 23.323,
+      "verified": null
     },
     {
       "id": "pick-sof-serdica",
@@ -66,7 +78,8 @@
       "costCad": 0,
       "mapsQuery": "Serdica Archaeological Complex, Sofia",
       "lat": 42.698,
-      "lon": 23.322
+      "lon": 23.322,
+      "verified": null
     },
     {
       "id": "pick-sof-banya-bashi",
@@ -82,7 +95,8 @@
       "costCad": 0,
       "mapsQuery": "Banya Bashi Mosque, Sofia",
       "lat": 42.7,
-      "lon": 23.323
+      "lon": 23.323,
+      "verified": null
     },
     {
       "id": "pick-sof-history-museum",
@@ -99,8 +113,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Sofia Regional History Museum, Sofia",
-      "lat": 42.7,
-      "lon": 23.325
+      "lat": 42.69931,
+      "lon": 23.32361,
+      "verified": {
+        "source": "overture",
+        "id": "f290c89a-ac0a-4164-a282-579cf71c4d6d",
+        "name": "Regional History Museum of Sofia",
+        "distanceM": 137,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.7,
+        "authorLon": 23.325
+      }
     },
     {
       "id": "pick-sof-synagogue",
@@ -116,7 +140,8 @@
       "costCad": 3,
       "mapsQuery": "Sofia Synagogue, Sofia",
       "lat": 42.699,
-      "lon": 23.321
+      "lon": 23.321,
+      "verified": null
     },
     {
       "id": "pick-sof-archaeological-museum",
@@ -134,7 +159,8 @@
       "costCad": 8,
       "mapsQuery": "National Archaeological Museum, Sofia",
       "lat": 42.697,
-      "lon": 23.324
+      "lon": 23.324,
+      "verified": null
     },
     {
       "id": "pick-sof-sveta-nedelya",
@@ -149,8 +175,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Sveta Nedelya Church, Sofia",
-      "lat": 42.697,
-      "lon": 23.321
+      "lat": 42.69324,
+      "lon": 23.32027,
+      "verified": {
+        "source": "overture",
+        "id": "16cf48d8-8244-41b3-9f07-849f5406d4fb",
+        "name": "Cathedral Church Sveta Nedelya",
+        "distanceM": 422,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 42.697,
+        "authorLon": 23.321
+      }
     },
     {
       "id": "pick-sof-russian-church",
@@ -166,7 +202,8 @@
       "costCad": 0,
       "mapsQuery": "Russian Church, Sofia",
       "lat": 42.696,
-      "lon": 23.328
+      "lon": 23.328,
+      "verified": null
     },
     {
       "id": "pick-sof-national-theatre",
@@ -182,8 +219,18 @@
         "rain"
       ],
       "mapsQuery": "Ivan Vazov National Theatre, Sofia",
-      "lat": 42.694,
-      "lon": 23.326
+      "lat": 42.69432,
+      "lon": 23.3263,
+      "verified": {
+        "source": "overture",
+        "id": "8c2680f7-319f-47b9-a9f3-4601a01a25e7",
+        "name": "Ivan Vazov National Theater",
+        "distanceM": 44,
+        "score": 0.975,
+        "release": "2026-12-16.0",
+        "authorLat": 42.694,
+        "authorLon": 23.326
+      }
     },
     {
       "id": "pick-sof-square-500",
@@ -200,8 +247,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "National Gallery – Square 500, Sofia",
-      "lat": 42.695,
-      "lon": 23.334
+      "lat": 42.69609,
+      "lon": 23.33395,
+      "verified": {
+        "source": "overture",
+        "id": "e93ae773-297f-4989-8dc6-ffe079de92ba",
+        "name": "Sofia, National Gallery Square 500",
+        "distanceM": 121,
+        "score": 0.906,
+        "release": "2026-12-16.0",
+        "authorLat": 42.695,
+        "authorLon": 23.334
+      }
     },
     {
       "id": "pick-sof-socialist-art",
@@ -216,8 +273,18 @@
       "goodFor": [],
       "costCad": 5,
       "mapsQuery": "Museum of Socialist Art, Sofia",
-      "lat": 42.664,
-      "lon": 23.351
+      "lat": 42.66622,
+      "lon": 23.35735,
+      "verified": {
+        "source": "overture",
+        "id": "264504d2-7bef-42cd-a162-f172355ecefc",
+        "name": "Museum of Socialist Art - Entrance",
+        "distanceM": 575,
+        "score": 0.812,
+        "release": "2026-12-16.0",
+        "authorLat": 42.664,
+        "authorLon": 23.351
+      }
     },
     {
       "id": "pick-sof-ndk",
@@ -232,8 +299,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "National Palace of Culture, Sofia",
-      "lat": 42.685,
-      "lon": 23.319
+      "lat": 42.68496,
+      "lon": 23.31894,
+      "verified": {
+        "source": "overture",
+        "id": "432ca8ff-df35-4520-a2fb-5b700eff9764",
+        "name": "Национален Дворец на Културата",
+        "distanceM": 6,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.685,
+        "authorLon": 23.319
+      }
     },
     {
       "id": "pick-sof-vitosha-boulevard",
@@ -250,8 +327,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Vitosha Boulevard, Sofia",
-      "lat": 42.691,
-      "lon": 23.319
+      "lat": 42.69237,
+      "lon": 23.32006,
+      "verified": {
+        "source": "overture",
+        "id": "c976d6dc-585b-4b02-bca9-2d31989d588f",
+        "name": "Бул. Витоша",
+        "distanceM": 175,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.691,
+        "authorLon": 23.319
+      }
     },
     {
       "id": "pick-sof-shishman-street",
@@ -268,7 +355,8 @@
       ],
       "mapsQuery": "Tsar Shishman Street, Sofia",
       "lat": 42.692,
-      "lon": 23.328
+      "lon": 23.328,
+      "verified": null
     },
     {
       "id": "pick-sof-zhenski-pazar",
@@ -282,8 +370,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Zhenski Pazar, Sofia",
-      "lat": 42.703,
-      "lon": 23.319
+      "lat": 42.705,
+      "lon": 23.31845,
+      "verified": {
+        "source": "overture",
+        "id": "e677e09a-834f-4a66-b070-18e87989d9b4",
+        "name": "Нощ на Женски ПАЗАР",
+        "distanceM": 227,
+        "score": 0.815,
+        "release": "2026-12-16.0",
+        "authorLat": 42.703,
+        "authorLon": 23.319
+      }
     },
     {
       "id": "pick-sof-borisova-gradina",
@@ -300,8 +398,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Borisova Gradina, Sofia",
-      "lat": 42.682,
-      "lon": 23.34
+      "lat": 42.68731,
+      "lon": 23.33915,
+      "verified": {
+        "source": "overture",
+        "id": "fd5e5f36-54af-4689-9017-51cf8337dbc9",
+        "name": "Борисова градина",
+        "distanceM": 594,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.682,
+        "authorLon": 23.34
+      }
     },
     {
       "id": "pick-sof-golden-bridges",
@@ -318,8 +426,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Golden Bridges, Sofia",
-      "lat": 42.611,
-      "lon": 23.241
+      "lat": 42.62963,
+      "lon": 23.25467,
+      "verified": {
+        "source": "overture",
+        "id": "8c88d284-6d12-4470-b0f6-ff86cae14d28",
+        "name": "Златните Мостове",
+        "distanceM": 2354,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.611,
+        "authorLon": 23.241
+      }
     },
     {
       "id": "pick-sof-aleko",
@@ -336,7 +454,8 @@
       ],
       "mapsQuery": "Aleko and Cherni Vrah, Sofia",
       "lat": 42.582,
-      "lon": 23.293
+      "lon": 23.293,
+      "verified": null
     },
     {
       "id": "pick-sof-rila-monastery",
@@ -354,8 +473,18 @@
       "costCad": 0,
       "mapsQuery": "Rila Monastery, Bulgaria",
       "dayTrip": true,
-      "lat": 42.133,
-      "lon": 23.34
+      "lat": 42.12159,
+      "lon": 23.32011,
+      "verified": {
+        "source": "overture",
+        "id": "df5459a1-0d47-4609-8e74-4508d2edb233",
+        "name": "Рилски Манастир",
+        "distanceM": 2074,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.133,
+        "authorLon": 23.34
+      }
     },
     {
       "id": "pick-sof-seven-rila-lakes",
@@ -372,8 +501,18 @@
       ],
       "mapsQuery": "Seven Rila Lakes, Bulgaria",
       "dayTrip": true,
-      "lat": 42.213,
-      "lon": 23.319
+      "lat": 42.20278,
+      "lon": 23.32,
+      "verified": {
+        "source": "overture",
+        "id": "bb0252dc-fc73-4676-b59f-b923e9f6dd55",
+        "name": "Seven Rila Lakes",
+        "distanceM": 1140,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.213,
+        "authorLon": 23.319
+      }
     },
     {
       "id": "pick-sof-plovdiv-old-town",
@@ -388,8 +527,18 @@
       "goodFor": [],
       "mapsQuery": "Plovdiv Old Town",
       "dayTrip": true,
-      "lat": 42.149,
-      "lon": 24.753
+      "lat": 42.14888,
+      "lon": 24.75213,
+      "verified": {
+        "source": "overture",
+        "id": "c53dbaed-0448-414b-bea1-58e59719fce3",
+        "name": "Старият Пловдив",
+        "distanceM": 73,
+        "score": 0.875,
+        "release": "2026-12-16.0",
+        "authorLat": 42.149,
+        "authorLon": 24.753
+      }
     }
   ],
   "areas": [

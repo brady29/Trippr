@@ -18,8 +18,18 @@
       ],
       "costCad": 14,
       "mapsQuery": "Schloss Heidelberg, Heidelberg",
-      "lat": 49.411,
-      "lon": 8.715
+      "lat": 49.40944,
+      "lon": 8.71369,
+      "verified": {
+        "source": "overture",
+        "id": "995b0b80-3f34-4a8b-8c12-94f7a77fef83",
+        "name": "Schloss Heidelberg",
+        "distanceM": 198,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.411,
+        "authorLon": 8.715
+      }
     },
     {
       "id": "pick-hdl-alte-bruecke",
@@ -36,8 +46,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Alte Brücke, Heidelberg",
-      "lat": 49.414,
-      "lon": 8.71
+      "lat": 49.41248,
+      "lon": 8.70954,
+      "verified": {
+        "source": "overture",
+        "id": "6a5718c6-dc0f-4a49-8c51-f91e99ab714b",
+        "name": "Old Bridge Store",
+        "distanceM": 172,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.414,
+        "authorLon": 8.71
+      }
     },
     {
       "id": "pick-hdl-philosophenweg",
@@ -53,8 +73,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Philosophenweg, Heidelberg",
-      "lat": 49.417,
-      "lon": 8.705
+      "lat": 49.41711,
+      "lon": 8.70712,
+      "verified": {
+        "source": "overture",
+        "id": "e0e66ff0-157e-4b08-a510-df344465e835",
+        "name": "Philosophenweg",
+        "distanceM": 154,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.417,
+        "authorLon": 8.705
+      }
     },
     {
       "id": "pick-hdl-koenigstuhl",
@@ -72,7 +102,8 @@
       "costCad": 14,
       "mapsQuery": "Bergbahn Königstuhl, Heidelberg",
       "lat": 49.399,
-      "lon": 8.725
+      "lon": 8.725,
+      "verified": null
     },
     {
       "id": "pick-hdl-heiliggeistkirche",
@@ -90,8 +121,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Heiliggeistkirche, Heidelberg",
-      "lat": 49.412,
-      "lon": 8.71
+      "lat": 49.41212,
+      "lon": 8.70986,
+      "verified": {
+        "source": "overture",
+        "id": "6f970f47-6bc0-4de1-810b-faf28942f8ff",
+        "name": "Heiliggeistkirche",
+        "distanceM": 17,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.412,
+        "authorLon": 8.71
+      }
     },
     {
       "id": "pick-hdl-studentenkarzer",
@@ -108,8 +149,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Studentenkarzer, Heidelberg",
-      "lat": 49.41,
-      "lon": 8.706
+      "lat": 49.41133,
+      "lon": 8.70673,
+      "verified": {
+        "source": "overture",
+        "id": "a8dc56ed-c4a7-4500-ab23-44b34cf9405b",
+        "name": "Studentenkarzer",
+        "distanceM": 157,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.41,
+        "authorLon": 8.706
+      }
     },
     {
       "id": "pick-hdl-kurpfaelzisches-museum",
@@ -125,8 +176,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Kurpfälzisches Museum, Heidelberg",
-      "lat": 49.411,
-      "lon": 8.699
+      "lat": 49.41134,
+      "lon": 8.70295,
+      "verified": {
+        "source": "overture",
+        "id": "8d5ab35e-0b41-4343-bc82-b047b1ecebb2",
+        "name": "Kurpfälzisches Museum",
+        "distanceM": 288,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.411,
+        "authorLon": 8.699
+      }
     },
     {
       "id": "pick-hdl-thingstaette",
@@ -142,8 +203,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Thingstätte, Heidelberg",
-      "lat": 49.422,
-      "lon": 8.705
+      "lat": 49.42329,
+      "lon": 8.70639,
+      "verified": {
+        "source": "overture",
+        "id": "4b18d586-ba84-4fa3-9c64-64a742b53755",
+        "name": "Thingstätte",
+        "distanceM": 176,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.422,
+        "authorLon": 8.705
+      }
     },
     {
       "id": "pick-hdl-neckarwiese",
@@ -160,8 +231,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Neckarwiese, Heidelberg",
-      "lat": 49.416,
-      "lon": 8.696
+      "lat": 49.41253,
+      "lon": 8.68744,
+      "verified": {
+        "source": "overture",
+        "id": "a2bacbba-ae7b-4094-91ff-4183ed51c8f5",
+        "name": "Neckarwiese",
+        "distanceM": 730,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.416,
+        "authorLon": 8.696
+      }
     },
     {
       "id": "pick-hdl-schwetzingen",
@@ -178,8 +259,18 @@
       ],
       "costCad": 20,
       "mapsQuery": "Schloss Schwetzingen, Heidelberg",
-      "lat": 49.384,
-      "lon": 8.569
+      "lat": 49.38397,
+      "lon": 8.57081,
+      "verified": {
+        "source": "overture",
+        "id": "806dc5ec-28a8-42a8-8169-0df18364926f",
+        "name": "Schloss Schwetzingen",
+        "distanceM": 131,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.384,
+        "authorLon": 8.569
+      }
     },
     {
       "id": "pick-hdl-speyer-cathedral",
@@ -197,7 +288,8 @@
       "costCad": 0,
       "mapsQuery": "Speyerer Dom, Heidelberg",
       "lat": 49.317,
-      "lon": 8.442
+      "lon": 8.442,
+      "verified": null
     },
     {
       "id": "pick-hdl-hauptstrasse",
@@ -210,8 +302,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Hauptstraße, Heidelberg",
-      "lat": 49.41,
-      "lon": 8.7
+      "lat": 49.41027,
+      "lon": 8.69735,
+      "verified": {
+        "source": "overture",
+        "id": "1118379a-8e35-4cbe-9d65-a0d6a47f4833",
+        "name": "Hei-hauptstrasse",
+        "distanceM": 194,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 49.41,
+        "authorLon": 8.7
+      }
     },
     {
       "id": "pick-hdl-cafe-knoesel",
@@ -226,8 +328,18 @@
         "rain"
       ],
       "mapsQuery": "Café Knösel, Heidelberg",
-      "lat": 49.412,
-      "lon": 8.711
+      "lat": 49.41237,
+      "lon": 8.70902,
+      "verified": {
+        "source": "overture",
+        "id": "ed748a89-0cfb-485e-bffe-8462b4b0dc48",
+        "name": "Café und Hotel Knösel",
+        "distanceM": 149,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 49.412,
+        "authorLon": 8.711
+      }
     },
     {
       "id": "pick-hdl-zum-roten-ochsen",
@@ -243,7 +355,8 @@
       ],
       "mapsQuery": "Zum Roten Ochsen, Heidelberg",
       "lat": 49.411,
-      "lon": 8.712
+      "lon": 8.712,
+      "verified": null
     },
     {
       "id": "pick-hdl-vetters",
@@ -259,8 +372,18 @@
         "rain"
       ],
       "mapsQuery": "Vetter's Alt Heidelberger Brauhaus, Heidelberg",
-      "lat": 49.412,
-      "lon": 8.71
+      "lat": 49.41259,
+      "lon": 8.70966,
+      "verified": {
+        "source": "overture",
+        "id": "963f5c21-0deb-4feb-a84a-eedb2964224b",
+        "name": "Vetter's Alt-Heidelberger Brauhaus",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.412,
+        "authorLon": 8.71
+      }
     },
     {
       "id": "pick-hdl-untere-strasse",
@@ -275,8 +398,18 @@
         "nightlife"
       ],
       "mapsQuery": "Untere Straße, Heidelberg",
-      "lat": 49.412,
-      "lon": 8.708
+      "lat": 49.41221,
+      "lon": 8.7086,
+      "verified": {
+        "source": "overture",
+        "id": "b02d9dbd-be35-47cf-be9f-4b2f06620f8c",
+        "name": "Kaiser Untere Straße",
+        "distanceM": 49,
+        "score": 0.812,
+        "release": "2026-12-16.0",
+        "authorLat": 49.412,
+        "authorLon": 8.708
+      }
     }
   ],
   "areas": [

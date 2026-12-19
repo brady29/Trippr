@@ -15,8 +15,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Lyabi-Hauz, Bukhara",
-      "lat": 39.774,
-      "lon": 64.421
+      "lat": 39.77335,
+      "lon": 64.42026,
+      "verified": {
+        "source": "overture",
+        "id": "98df1181-661b-420d-ba43-acbb54511dd1",
+        "name": "Labi Hovuz",
+        "distanceM": 96,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.774,
+        "authorLon": 64.421
+      }
     },
     {
       "id": "pick-bhk-ark",
@@ -33,8 +43,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Ark of Bukhara, Bukhara",
-      "lat": 39.778,
-      "lon": 64.411
+      "lat": 39.77792,
+      "lon": 64.40859,
+      "verified": {
+        "source": "overture",
+        "id": "8ed474f2-867c-40cd-82d2-af3c01699781",
+        "name": "Ark of Bukhara",
+        "distanceM": 206,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.778,
+        "authorLon": 64.411
+      }
     },
     {
       "id": "pick-bhk-poi-kalyan",
@@ -52,7 +72,8 @@
       "costCad": 3,
       "mapsQuery": "Po-i-Kalyan Ensemble, Bukhara",
       "lat": 39.776,
-      "lon": 64.415
+      "lon": 64.415,
+      "verified": null
     },
     {
       "id": "pick-bhk-samanid-mausoleum",
@@ -68,7 +89,8 @@
       "costCad": 2,
       "mapsQuery": "Samanid Mausoleum, Bukhara",
       "lat": 39.777,
-      "lon": 64.403
+      "lon": 64.403,
+      "verified": null
     },
     {
       "id": "pick-bhk-samanid-park",
@@ -86,7 +108,8 @@
       "costCad": 0,
       "mapsQuery": "Samanid Park, Bukhara",
       "lat": 39.776,
-      "lon": 64.4
+      "lon": 64.4,
+      "verified": null
     },
     {
       "id": "pick-bhk-chashma-ayub",
@@ -103,8 +126,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Chashma-Ayub Mausoleum, Bukhara",
-      "lat": 39.779,
-      "lon": 64.404
+      "lat": 39.77829,
+      "lon": 64.40246,
+      "verified": {
+        "source": "overture",
+        "id": "90ab39c4-0b40-418d-bf44-e59ca4ac1aea",
+        "name": "Chashmai Ayub Mausoleum",
+        "distanceM": 154,
+        "score": 0.971,
+        "release": "2026-12-16.0",
+        "authorLat": 39.779,
+        "authorLon": 64.404
+      }
     },
     {
       "id": "pick-bhk-bolo-hauz",
@@ -121,8 +154,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bolo Hauz Mosque, Bukhara",
-      "lat": 39.779,
-      "lon": 64.409
+      "lat": 39.7777,
+      "lon": 64.40736,
+      "verified": {
+        "source": "overture",
+        "id": "10459797-0c6c-4233-b1da-e6c456c2f459",
+        "name": "Bolo Hauz Mosque",
+        "distanceM": 201,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.779,
+        "authorLon": 64.409
+      }
     },
     {
       "id": "pick-bhk-chor-minor",
@@ -138,7 +181,8 @@
       "costCad": 2,
       "mapsQuery": "Chor Minor, Bukhara",
       "lat": 39.775,
-      "lon": 64.426
+      "lon": 64.426,
+      "verified": null
     },
     {
       "id": "pick-bhk-toki-zargaron",
@@ -154,8 +198,18 @@
         "rain"
       ],
       "mapsQuery": "Toki Zargaron Trading Dome, Bukhara",
-      "lat": 39.776,
-      "lon": 64.416
+      "lat": 39.77214,
+      "lon": 64.42079,
+      "verified": {
+        "source": "overture",
+        "id": "3d807aed-26fa-4ace-b34c-c6fae89fa099",
+        "name": "Toki Zargaron Trading Dome",
+        "distanceM": 593,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.776,
+        "authorLon": 64.416
+      }
     },
     {
       "id": "pick-bhk-magoki-attori",
@@ -171,7 +225,8 @@
       "costCad": 2,
       "mapsQuery": "Magoki Attori Mosque, Bukhara",
       "lat": 39.774,
-      "lon": 64.418
+      "lon": 64.418,
+      "verified": null
     },
     {
       "id": "pick-bhk-nadir-divan-begi",
@@ -185,8 +240,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Nadir Divan-Begi Madrasah, Bukhara",
-      "lat": 39.774,
-      "lon": 64.422
+      "lat": 39.77316,
+      "lon": 64.42138,
+      "verified": {
+        "source": "overture",
+        "id": "ef9d678e-225d-4b14-9ea8-9582b30f870d",
+        "name": "Nodir Devonbegi Madrasah",
+        "distanceM": 107,
+        "score": 0.919,
+        "release": "2026-12-16.0",
+        "authorLat": 39.774,
+        "authorLon": 64.422
+      }
     },
     {
       "id": "pick-bhk-ulugbek-madrasah",
@@ -202,7 +267,8 @@
       "costCad": 2,
       "mapsQuery": "Ulugbek Madrasah, Bukhara",
       "lat": 39.776,
-      "lon": 64.417
+      "lon": 64.417,
+      "verified": null
     },
     {
       "id": "pick-bhk-bozori-kord-hammam",
@@ -218,8 +284,18 @@
         "rain"
       ],
       "mapsQuery": "Bozori Kord Hammam, Bukhara",
-      "lat": 39.775,
-      "lon": 64.416
+      "lat": 39.77445,
+      "lon": 64.41723,
+      "verified": {
+        "source": "overture",
+        "id": "3649ccbf-758d-4c1d-9b6f-dfbed43a4e23",
+        "name": "Bozori Kord Hammam",
+        "distanceM": 121,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.775,
+        "authorLon": 64.416
+      }
     },
     {
       "id": "pick-bhk-sitorai-mokhi-khosa",
@@ -234,8 +310,18 @@
       "goodFor": [],
       "costCad": 5,
       "mapsQuery": "Sitorai Mohi-Hosa Palace, Bukhara",
-      "lat": 39.81,
-      "lon": 64.437
+      "lat": 39.81409,
+      "lon": 64.44119,
+      "verified": {
+        "source": "overture",
+        "id": "3cd59be4-359c-4860-97f3-4a259775e6fa",
+        "name": "Sitorai-Mokhi-Khosa Palace",
+        "distanceM": 579,
+        "score": 0.949,
+        "release": "2026-12-16.0",
+        "authorLat": 39.81,
+        "authorLon": 64.437
+      }
     },
     {
       "id": "pick-bhk-bahouddin",
@@ -251,7 +337,8 @@
       "costCad": 0,
       "mapsQuery": "Bahouddin Naqshband Complex, Bukhara",
       "lat": 39.802,
-      "lon": 64.53
+      "lon": 64.53,
+      "verified": null
     },
     {
       "id": "pick-bhk-chor-bakr",
@@ -267,7 +354,8 @@
       "costCad": 2,
       "mapsQuery": "Chor-Bakr Necropolis, Bukhara",
       "lat": 39.766,
-      "lon": 64.356
+      "lon": 64.356,
+      "verified": null
     }
   ],
   "areas": [

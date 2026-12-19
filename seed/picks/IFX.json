@@ -16,8 +16,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Piazza del Campo, Siena",
-      "lat": 43.319,
-      "lon": 11.332
+      "lat": 43.31839,
+      "lon": 11.33166,
+      "verified": {
+        "source": "overture",
+        "id": "75636960-b3cc-4e89-8d98-15a787da0b1b",
+        "name": "Piazza del Campo",
+        "distanceM": 73,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.319,
+        "authorLon": 11.332
+      }
     },
     {
       "id": "pick-ifx-torre-del-mangia",
@@ -33,8 +43,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Torre del Mangia, Siena",
-      "lat": 43.318,
-      "lon": 11.332
+      "lat": 43.31842,
+      "lon": 11.33222,
+      "verified": {
+        "source": "overture",
+        "id": "113762dd-61b1-4f44-a195-a2cf3d4bdc8e",
+        "name": "Torre del Mangia",
+        "distanceM": 50,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.318,
+        "authorLon": 11.332
+      }
     },
     {
       "id": "pick-ifx-museo-civico",
@@ -50,8 +70,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Museo Civico, Siena",
-      "lat": 43.318,
-      "lon": 11.332
+      "lat": 43.31827,
+      "lon": 11.33201,
+      "verified": {
+        "source": "overture",
+        "id": "c6b823d1-22d1-467c-9954-bdcfe33f2c60",
+        "name": "Museo Civico di Siena",
+        "distanceM": 30,
+        "score": 0.815,
+        "release": "2026-12-16.0",
+        "authorLat": 43.318,
+        "authorLon": 11.332
+      }
     },
     {
       "id": "pick-ifx-duomo",
@@ -68,8 +98,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Duomo di Siena, Siena",
-      "lat": 43.318,
-      "lon": 11.329
+      "lat": 43.31767,
+      "lon": 11.32892,
+      "verified": {
+        "source": "overture",
+        "id": "13cd14f3-764c-46b0-bb12-e67ea3a60219",
+        "name": "Siena Cathedral",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.318,
+        "authorLon": 11.329
+      }
     },
     {
       "id": "pick-ifx-museo-opera-duomo",
@@ -87,8 +127,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Museo dell'Opera Metropolitana, Siena",
-      "lat": 43.317,
-      "lon": 11.33
+      "lat": 43.31761,
+      "lon": 11.32958,
+      "verified": {
+        "source": "overture",
+        "id": "9d95d6ca-f3d6-42df-9dbc-af006611f7f2",
+        "name": "Museo dell'Opera del Duomo",
+        "distanceM": 76,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.317,
+        "authorLon": 11.33
+      }
     },
     {
       "id": "pick-ifx-santa-maria-della-scala",
@@ -104,8 +154,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Santa Maria della Scala, Siena",
-      "lat": 43.317,
-      "lon": 11.328
+      "lat": 43.31694,
+      "lon": 11.32877,
+      "verified": {
+        "source": "overture",
+        "id": "fc04d67d-507d-4dee-82d2-1f8eaee405d3",
+        "name": "Santa Maria della Scala",
+        "distanceM": 63,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.317,
+        "authorLon": 11.328
+      }
     },
     {
       "id": "pick-ifx-san-domenico",
@@ -121,8 +181,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Basilica di San Domenico, Siena",
-      "lat": 43.32,
-      "lon": 11.327
+      "lat": 43.32036,
+      "lon": 11.32704,
+      "verified": {
+        "source": "overture",
+        "id": "b303708b-265a-4588-9121-688341a688cd",
+        "name": "Basilica di San Domenico",
+        "distanceM": 40,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.32,
+        "authorLon": 11.327
+      }
     },
     {
       "id": "pick-ifx-fortezza-medicea",
@@ -139,8 +209,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Fortezza Medicea, Siena",
-      "lat": 43.322,
-      "lon": 11.323
+      "lat": 43.32264,
+      "lon": 11.32379,
+      "verified": {
+        "source": "overture",
+        "id": "dcc5d609-284e-4d15-a58a-6ee9f8fa0dca",
+        "name": "Fortezza Medicea",
+        "distanceM": 96,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.322,
+        "authorLon": 11.323
+      }
     },
     {
       "id": "pick-ifx-via-banchi-di-sopra",
@@ -153,8 +233,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Via Banchi di Sopra, Siena",
-      "lat": 43.321,
-      "lon": 11.331
+      "lat": 43.31951,
+      "lon": 11.33131,
+      "verified": {
+        "source": "overture",
+        "id": "483fd46e-e043-4e86-ac71-dfefb7bf66e3",
+        "name": "SIENA VIA BANCHI DI SOPRA, 19",
+        "distanceM": 168,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 43.321,
+        "authorLon": 11.331
+      }
     },
     {
       "id": "pick-ifx-nannini",
@@ -167,8 +257,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Pasticceria Nannini, Siena",
-      "lat": 43.32,
-      "lon": 11.332
+      "lat": 43.32146,
+      "lon": 11.32835,
+      "verified": {
+        "source": "overture",
+        "id": "b39f5b90-6e60-4965-8463-14c25e184a05",
+        "name": "Bar Pasticceria Nannini Posta",
+        "distanceM": 337,
+        "score": 0.878,
+        "release": "2026-12-16.0",
+        "authorLat": 43.32,
+        "authorLon": 11.332
+      }
     },
     {
       "id": "pick-ifx-antica-drogheria-manganelli",
@@ -181,8 +281,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Antica Drogheria Manganelli, Siena",
-      "lat": 43.318,
-      "lon": 11.33
+      "lat": 43.31761,
+      "lon": 11.33082,
+      "verified": {
+        "source": "overture",
+        "id": "59be2865-7b8c-4aec-aa97-7710e0439b1a",
+        "name": "Antica Drogheria Manganelli",
+        "distanceM": 79,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.318,
+        "authorLon": 11.33
+      }
     },
     {
       "id": "pick-ifx-monteriggioni",
@@ -198,8 +308,18 @@
       ],
       "costCad": 7,
       "mapsQuery": "Monteriggioni, Siena",
-      "lat": 43.39,
-      "lon": 11.223
+      "lat": 43.39029,
+      "lon": 11.22313,
+      "verified": {
+        "source": "overture",
+        "id": "b7cbd8e9-1c06-4bd8-a7fc-713192068611",
+        "name": "Hotel Monteriggioni",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.39,
+        "authorLon": 11.223
+      }
     },
     {
       "id": "pick-ifx-san-galgano",
@@ -215,8 +335,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Abbazia di San Galgano, Siena",
-      "lat": 43.151,
-      "lon": 11.153
+      "lat": 43.14944,
+      "lon": 11.15501,
+      "verified": {
+        "source": "overture",
+        "id": "f9827579-ff67-4a79-81d9-3a9bc048e52c",
+        "name": "Abbazia di San Galgano",
+        "distanceM": 237,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.151,
+        "authorLon": 11.153
+      }
     },
     {
       "id": "pick-ifx-san-gimignano",
@@ -232,8 +362,18 @@
       ],
       "mapsQuery": "Piazza della Cisterna, San Gimignano",
       "dayTrip": true,
-      "lat": 43.468,
-      "lon": 11.043
+      "lat": 43.46743,
+      "lon": 11.04378,
+      "verified": {
+        "source": "overture",
+        "id": "0fff2a19-1c3c-47c4-b756-742065bf9541",
+        "name": "Piazza della Cisterna",
+        "distanceM": 89,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.468,
+        "authorLon": 11.043
+      }
     },
     {
       "id": "pick-ifx-pienza",
@@ -249,8 +389,18 @@
       ],
       "mapsQuery": "Piazza Pio II, Pienza",
       "dayTrip": true,
-      "lat": 43.077,
-      "lon": 11.679
+      "lat": 43.07652,
+      "lon": 11.67891,
+      "verified": {
+        "source": "overture",
+        "id": "c5bf8d3b-4022-4fd8-8e7b-eb4b50192b38",
+        "name": "Piazza Pio II",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.077,
+        "authorLon": 11.679
+      }
     }
   ],
   "areas": [

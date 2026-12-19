@@ -17,8 +17,18 @@
       ],
       "costCad": 32,
       "mapsQuery": "York Minster, York",
-      "lat": 53.962,
-      "lon": -1.082
+      "lat": 53.96233,
+      "lon": -1.08193,
+      "verified": {
+        "source": "overture",
+        "id": "2fe48431-1b7a-4dfb-a621-75eac643f011",
+        "name": "York Minster",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.962,
+        "authorLon": -1.082
+      }
     },
     {
       "id": "pick-yor-the-shambles",
@@ -32,8 +42,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "The Shambles, York",
-      "lat": 53.959,
-      "lon": -1.08
+      "lat": 53.95898,
+      "lon": -1.07982,
+      "verified": {
+        "source": "overture",
+        "id": "39f96fcd-d645-4431-b99a-9e47d3ee5670",
+        "name": "Shambles Kitchen",
+        "distanceM": 12,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.959,
+        "authorLon": -1.08
+      }
     },
     {
       "id": "pick-yor-city-walls",
@@ -50,8 +70,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "York City Walls, York",
-      "lat": 53.962,
-      "lon": -1.085
+      "lat": 53.96114,
+      "lon": -1.08554,
+      "verified": {
+        "source": "overture",
+        "id": "242a733f-99fb-425f-b645-c0e9f80d7eb7",
+        "name": "City of York Walls",
+        "distanceM": 102,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.962,
+        "authorLon": -1.085
+      }
     },
     {
       "id": "pick-yor-jorvik",
@@ -68,8 +98,18 @@
       ],
       "costCad": 32,
       "mapsQuery": "Jorvik Viking Centre, York",
-      "lat": 53.958,
-      "lon": -1.081
+      "lat": 53.95754,
+      "lon": -1.0804,
+      "verified": {
+        "source": "overture",
+        "id": "a57b6a8b-f92e-4aac-b04f-73899d42e8bd",
+        "name": "Jorvik Viking Centre",
+        "distanceM": 64,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.958,
+        "authorLon": -1.081
+      }
     },
     {
       "id": "pick-yor-york-castle-museum",
@@ -86,8 +126,18 @@
       ],
       "costCad": 32,
       "mapsQuery": "York Castle Museum, York",
-      "lat": 53.956,
-      "lon": -1.08
+      "lat": 53.9553,
+      "lon": -1.07845,
+      "verified": {
+        "source": "overture",
+        "id": "01efd2c8-cb4e-4368-b451-34223f57a16a",
+        "name": "York Castle Museum",
+        "distanceM": 128,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.956,
+        "authorLon": -1.08
+      }
     },
     {
       "id": "pick-yor-cliffords-tower",
@@ -103,8 +153,18 @@
       ],
       "costCad": 22,
       "mapsQuery": "Clifford's Tower, York",
-      "lat": 53.956,
-      "lon": -1.08
+      "lat": 53.9559,
+      "lon": -1.08,
+      "verified": {
+        "source": "overture",
+        "id": "c4682a80-23b8-4df6-b1b4-931052436de9",
+        "name": "Clifford's Tower",
+        "distanceM": 11,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.956,
+        "authorLon": -1.08
+      }
     },
     {
       "id": "pick-yor-national-railway-museum",
@@ -121,8 +181,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "National Railway Museum, York",
-      "lat": 53.96,
-      "lon": -1.097
+      "lat": 53.96043,
+      "lon": -1.09614,
+      "verified": {
+        "source": "overture",
+        "id": "4e690b18-eb70-4511-9d63-9740c9b83305",
+        "name": "National Railway Museum",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.96,
+        "authorLon": -1.097
+      }
     },
     {
       "id": "pick-yor-yorkshire-museum",
@@ -140,7 +210,8 @@
       "costCad": 18,
       "mapsQuery": "Yorkshire Museum and Museum Gardens, York",
       "lat": 53.961,
-      "lon": -1.088
+      "lon": -1.088,
+      "verified": null
     },
     {
       "id": "pick-yor-york-art-gallery",
@@ -156,8 +227,18 @@
       ],
       "costCad": 18,
       "mapsQuery": "York Art Gallery, York",
-      "lat": 53.962,
-      "lon": -1.087
+      "lat": 53.96288,
+      "lon": -1.08605,
+      "verified": {
+        "source": "overture",
+        "id": "d35489b5-1af5-4532-b5a6-2f50b15aedd0",
+        "name": "York Art Gallery",
+        "distanceM": 116,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.962,
+        "authorLon": -1.087
+      }
     },
     {
       "id": "pick-yor-merchant-adventurers-hall",
@@ -173,8 +254,18 @@
       ],
       "costCad": 20,
       "mapsQuery": "Merchant Adventurers' Hall, York",
-      "lat": 53.957,
-      "lon": -1.08
+      "lat": 53.95792,
+      "lon": -1.07872,
+      "verified": {
+        "source": "overture",
+        "id": "53f0507b-db34-4a97-96b3-5b870ff04884",
+        "name": "Merchant Adventurers' Hall",
+        "distanceM": 132,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.957,
+        "authorLon": -1.08
+      }
     },
     {
       "id": "pick-yor-treasurers-house",
@@ -190,8 +281,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Treasurer's House, York",
-      "lat": 53.963,
-      "lon": -1.08
+      "lat": 53.96296,
+      "lon": -1.08084,
+      "verified": {
+        "source": "overture",
+        "id": "bfc0f8a9-3c11-448e-aafb-3efbe677d162",
+        "name": "Treasurer's House",
+        "distanceM": 55,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.963,
+        "authorLon": -1.08
+      }
     },
     {
       "id": "pick-yor-chocolate-story",
@@ -208,8 +309,18 @@
       ],
       "costCad": 35,
       "mapsQuery": "York's Chocolate Story, York",
-      "lat": 53.96,
-      "lon": -1.084
+      "lat": 53.9601,
+      "lon": -1.08036,
+      "verified": {
+        "source": "overture",
+        "id": "f4667e08-3399-417b-8e68-4afb00d5f711",
+        "name": "York's Chocolate Story",
+        "distanceM": 239,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.96,
+        "authorLon": -1.084
+      }
     },
     {
       "id": "pick-yor-bettys",
@@ -224,8 +335,18 @@
         "rain"
       ],
       "mapsQuery": "Bettys Café Tea Rooms, York",
-      "lat": 53.96,
-      "lon": -1.085
+      "lat": 53.96116,
+      "lon": -1.08292,
+      "verified": {
+        "source": "overture",
+        "id": "5040cc4d-69d2-4e2e-9eb5-22626c9104dd",
+        "name": "Bettys Café Tea Rooms",
+        "distanceM": 188,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.96,
+        "authorLon": -1.085
+      }
     },
     {
       "id": "pick-yor-shambles-market",
@@ -238,8 +359,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Shambles Market, York",
-      "lat": 53.959,
-      "lon": -1.08
+      "lat": 53.95925,
+      "lon": -1.08052,
+      "verified": {
+        "source": "overture",
+        "id": "357dfbae-228a-4667-90a6-def8d06e1014",
+        "name": "Shambles Market",
+        "distanceM": 44,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.959,
+        "authorLon": -1.08
+      }
     },
     {
       "id": "pick-yor-ye-olde-starre-inne",
@@ -255,8 +386,18 @@
         "rain"
       ],
       "mapsQuery": "Ye Olde Starre Inne, York",
-      "lat": 53.961,
-      "lon": -1.083
+      "lat": 53.9612,
+      "lon": -1.08344,
+      "verified": {
+        "source": "overture",
+        "id": "bf282e85-e658-4d4f-b581-7223f40c447f",
+        "name": "Ye Olde Starre Inne",
+        "distanceM": 36,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.961,
+        "authorLon": -1.083
+      }
     },
     {
       "id": "pick-yor-micklegate",
@@ -271,8 +412,18 @@
         "nightlife"
       ],
       "mapsQuery": "Micklegate, York",
-      "lat": 53.957,
-      "lon": -1.088
+      "lat": 53.95686,
+      "lon": -1.08971,
+      "verified": {
+        "source": "overture",
+        "id": "55972d98-732a-46f8-9a40-6e7b491491e5",
+        "name": "Cads Of Micklegate",
+        "distanceM": 113,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 53.957,
+        "authorLon": -1.088
+      }
     },
     {
       "id": "pick-yor-rowntree-park",
@@ -288,8 +439,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Rowntree Park, York",
-      "lat": 53.948,
-      "lon": -1.081
+      "lat": 53.94863,
+      "lon": -1.08141,
+      "verified": {
+        "source": "overture",
+        "id": "572b13ac-7e7a-4848-98a1-c921a984f6af",
+        "name": "Rowntree Park",
+        "distanceM": 75,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.948,
+        "authorLon": -1.081
+      }
     },
     {
       "id": "pick-yor-york-racecourse",
@@ -302,8 +463,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "York Racecourse, York",
-      "lat": 53.942,
-      "lon": -1.092
+      "lat": 53.94066,
+      "lon": -1.09217,
+      "verified": {
+        "source": "overture",
+        "id": "26f22ae7-37ce-4929-9d38-f3099c5fdd78",
+        "name": "York Racecourse",
+        "distanceM": 150,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.942,
+        "authorLon": -1.092
+      }
     },
     {
       "id": "pick-yor-castle-howard",
@@ -319,9 +490,19 @@
       ],
       "costCad": 45,
       "mapsQuery": "Castle Howard, York",
-      "lat": 54.121,
-      "lon": -0.907,
-      "dayTrip": true
+      "lat": 54.12181,
+      "lon": -0.90612,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "62d19fb2-e8d0-44f8-816a-384efd60ff77",
+        "name": "Castle Howard",
+        "distanceM": 106,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 54.121,
+        "authorLon": -0.907
+      }
     },
     {
       "id": "pick-yor-whitby",
@@ -337,9 +518,19 @@
         "families"
       ],
       "mapsQuery": "Whitby, York",
-      "lat": 54.486,
-      "lon": -0.615,
-      "dayTrip": true
+      "lat": 54.48803,
+      "lon": -0.61213,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "435369e3-1c7f-4d28-911b-c7297c3d9447",
+        "name": "The Whitby Shop",
+        "distanceM": 292,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 54.486,
+        "authorLon": -0.615
+      }
     }
   ],
   "areas": [

@@ -17,8 +17,18 @@
       ],
       "costCad": 22,
       "mapsQuery": "Taj Mahal, Agra",
-      "lat": 27.175,
-      "lon": 78.042
+      "lat": 27.17108,
+      "lon": 78.04355,
+      "verified": {
+        "source": "overture",
+        "id": "f113857a-a231-48c3-9378-9fc796dc65cf",
+        "name": "Taj Mahal",
+        "distanceM": 462,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.175,
+        "authorLon": 78.042
+      }
     },
     {
       "id": "pick-agr-agra-fort",
@@ -34,8 +44,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "Agra Fort, Agra",
-      "lat": 27.18,
-      "lon": 78.021
+      "lat": 27.17761,
+      "lon": 78.02306,
+      "verified": {
+        "source": "overture",
+        "id": "bc29e8bf-06ad-45f8-9ded-ea6f564c7881",
+        "name": "Agra Fort",
+        "distanceM": 335,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.18,
+        "authorLon": 78.021
+      }
     },
     {
       "id": "pick-agr-mehtab-bagh",
@@ -51,8 +71,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Mehtab Bagh, Agra",
-      "lat": 27.18,
-      "lon": 78.043
+      "lat": 27.17974,
+      "lon": 78.04195,
+      "verified": {
+        "source": "overture",
+        "id": "5fb71c05-c8ae-40a8-a96e-6165eec21f05",
+        "name": "Mehtab Bagh",
+        "distanceM": 107,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.18,
+        "authorLon": 78.043
+      }
     },
     {
       "id": "pick-agr-itimad-ud-daulah",
@@ -66,8 +96,18 @@
       "goodFor": [],
       "costCad": 5,
       "mapsQuery": "Itimad-ud-Daulah's Tomb, Agra",
-      "lat": 27.193,
-      "lon": 78.031
+      "lat": 27.19288,
+      "lon": 78.03102,
+      "verified": {
+        "source": "overture",
+        "id": "887e5863-fca2-4d47-aad9-106392a5fa9b",
+        "name": "Itmad Ud Daula Tomb",
+        "distanceM": 13,
+        "score": 0.845,
+        "release": "2026-12-16.0",
+        "authorLat": 27.193,
+        "authorLon": 78.031
+      }
     },
     {
       "id": "pick-agr-chini-ka-rauza",
@@ -81,8 +121,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Chini ka Rauza, Agra",
-      "lat": 27.196,
-      "lon": 78.033
+      "lat": 27.2008,
+      "lon": 78.03426,
+      "verified": {
+        "source": "overture",
+        "id": "0dff5719-e275-4a97-8452-8716025378f6",
+        "name": "Chini Ka Rauza",
+        "distanceM": 549,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.196,
+        "authorLon": 78.033
+      }
     },
     {
       "id": "pick-agr-akbars-tomb",
@@ -96,8 +146,18 @@
       "goodFor": [],
       "costCad": 5,
       "mapsQuery": "Akbar's Tomb, Agra",
-      "lat": 27.22,
-      "lon": 77.951
+      "lat": 27.2206,
+      "lon": 77.95044,
+      "verified": {
+        "source": "overture",
+        "id": "e3d339ab-e903-4261-8ae4-4754320c662c",
+        "name": "Akbar's tomb",
+        "distanceM": 87,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.22,
+        "authorLon": 77.951
+      }
     },
     {
       "id": "pick-agr-jama-masjid",
@@ -111,8 +171,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Jama Masjid, Agra",
-      "lat": 27.183,
-      "lon": 78.015
+      "lat": 27.18213,
+      "lon": 78.01607,
+      "verified": {
+        "source": "overture",
+        "id": "dbcdabfa-1f68-4130-8ce3-84eeca57cb43",
+        "name": "Shahi Jama Masjid",
+        "distanceM": 143,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 27.183,
+        "authorLon": 78.015
+      }
     },
     {
       "id": "pick-agr-kinari-bazaar",
@@ -125,8 +195,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Kinari Bazaar, Agra",
-      "lat": 27.185,
-      "lon": 78.015
+      "lat": 27.18593,
+      "lon": 78.01537,
+      "verified": {
+        "source": "overture",
+        "id": "4de540ac-3209-47a4-839b-dd12b8a123d1",
+        "name": "The Kinari Bazaar",
+        "distanceM": 109,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.185,
+        "authorLon": 78.015
+      }
     },
     {
       "id": "pick-agr-sadar-bazaar",
@@ -139,8 +219,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Sadar Bazaar, Agra",
-      "lat": 27.16,
-      "lon": 78.012
+      "lat": 27.15963,
+      "lon": 78.0108,
+      "verified": {
+        "source": "overture",
+        "id": "fdaf77ed-443d-4a96-b6ba-61e61a5eb4b7",
+        "name": "Sadar Bazaar",
+        "distanceM": 125,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.16,
+        "authorLon": 78.012
+      }
     },
     {
       "id": "pick-agr-panchhi-petha",
@@ -153,8 +243,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Panchhi Petha, Agra",
-      "lat": 27.199,
-      "lon": 78.006
+      "lat": 27.19635,
+      "lon": 78.00153,
+      "verified": {
+        "source": "overture",
+        "id": "1f7aeb88-b269-45ba-aedd-04ae7975923c",
+        "name": "Panchhi petha Store",
+        "distanceM": 532,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.199,
+        "authorLon": 78.006
+      }
     },
     {
       "id": "pick-agr-taj-nature-walk",
@@ -169,8 +269,18 @@
         "views"
       ],
       "mapsQuery": "Taj Nature Walk, Agra",
-      "lat": 27.17,
-      "lon": 78.049
+      "lat": 27.17014,
+      "lon": 78.04834,
+      "verified": {
+        "source": "overture",
+        "id": "6c6d2000-08b0-4a38-af57-01197b37f10c",
+        "name": "Taj Nature Walk",
+        "distanceM": 67,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.17,
+        "authorLon": 78.049
+      }
     },
     {
       "id": "pick-agr-mohabbat-the-taj",
@@ -186,8 +296,18 @@
         "families"
       ],
       "mapsQuery": "Kalakriti Cultural and Convention Centre, Agra",
-      "lat": 27.164,
-      "lon": 78.053
+      "lat": 27.16233,
+      "lon": 78.05932,
+      "verified": {
+        "source": "overture",
+        "id": "99069929-98ec-4e80-b0d7-f5b255b11f13",
+        "name": "Mohabbat The Taj",
+        "distanceM": 652,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.164,
+        "authorLon": 78.053
+      }
     },
     {
       "id": "pick-agr-sur-sarovar",
@@ -203,7 +323,8 @@
       ],
       "mapsQuery": "Sur Sarovar Bird Sanctuary, Agra",
       "lat": 27.238,
-      "lon": 77.853
+      "lon": 77.853,
+      "verified": null
     },
     {
       "id": "pick-agr-fatehpur-sikri",
@@ -220,8 +341,18 @@
       "costCad": 12,
       "mapsQuery": "Fatehpur Sikri, Agra",
       "dayTrip": true,
-      "lat": 27.095,
-      "lon": 77.668
+      "lat": 27.09693,
+      "lon": 77.66618,
+      "verified": {
+        "source": "overture",
+        "id": "3ed0238a-ebbe-4238-a93a-d3840793eb57",
+        "name": "Fatehpur Sikri Fort",
+        "distanceM": 280,
+        "score": 0.867,
+        "release": "2026-12-16.0",
+        "authorLat": 27.095,
+        "authorLon": 77.668
+      }
     },
     {
       "id": "pick-agr-keoladeo-national-park",
@@ -238,8 +369,18 @@
       "costCad": 10,
       "mapsQuery": "Keoladeo National Park, Agra",
       "dayTrip": true,
-      "lat": 27.16,
-      "lon": 77.523
+      "lat": 27.1652,
+      "lon": 77.51843,
+      "verified": {
+        "source": "overture",
+        "id": "2bd6585b-1798-410c-9596-fb541b5c1a5e",
+        "name": "Keoladeo National Park",
+        "distanceM": 734,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.16,
+        "authorLon": 77.523
+      }
     }
   ],
   "areas": [

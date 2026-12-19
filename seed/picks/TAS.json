@@ -17,7 +17,8 @@
       ],
       "mapsQuery": "Chorsu Bazaar, Tashkent",
       "lat": 41.327,
-      "lon": 69.235
+      "lon": 69.235,
+      "verified": null
     },
     {
       "id": "pick-tas-khast-imam",
@@ -32,8 +33,18 @@
       "goodFor": [],
       "costCad": 5,
       "mapsQuery": "Hazrati Imam Complex, Tashkent",
-      "lat": 41.338,
-      "lon": 69.241
+      "lat": 41.33727,
+      "lon": 69.23973,
+      "verified": {
+        "source": "overture",
+        "id": "0afc5fce-ce83-44c4-af00-e540449f7057",
+        "name": "Hazrati Imam complex",
+        "distanceM": 134,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.338,
+        "authorLon": 69.241
+      }
     },
     {
       "id": "pick-tas-kukeldash",
@@ -49,7 +60,8 @@
       "costCad": 2,
       "mapsQuery": "Kukeldash Madrasah, Tashkent",
       "lat": 41.325,
-      "lon": 69.238
+      "lon": 69.238,
+      "verified": null
     },
     {
       "id": "pick-tas-kosmonavtlar",
@@ -66,8 +78,18 @@
       ],
       "costCad": 1,
       "mapsQuery": "Kosmonavtlar Metro Station, Tashkent",
-      "lat": 41.302,
-      "lon": 69.282
+      "lat": 41.3052,
+      "lon": 69.26478,
+      "verified": {
+        "source": "overture",
+        "id": "e6d55ed7-15b3-46c8-a393-593c5fede713",
+        "name": "Kosmonavtlar",
+        "distanceM": 1482,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.302,
+        "authorLon": 69.282
+      }
     },
     {
       "id": "pick-tas-amir-timur-museum",
@@ -84,8 +106,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "State Museum of Timurid History, Tashkent",
-      "lat": 41.313,
-      "lon": 69.281
+      "lat": 41.31364,
+      "lon": 69.27897,
+      "verified": {
+        "source": "overture",
+        "id": "e194c6d1-fb8f-454b-8d66-0dafb5b4289c",
+        "name": "Temuriylar tarixi muzeyi",
+        "distanceM": 184,
+        "score": 0.88,
+        "release": "2026-12-16.0",
+        "authorLat": 41.313,
+        "authorLon": 69.281
+      }
     },
     {
       "id": "pick-tas-amir-timur-square",
@@ -100,8 +132,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Amir Timur Square, Tashkent",
-      "lat": 41.311,
-      "lon": 69.279
+      "lat": 41.31216,
+      "lon": 69.28145,
+      "verified": {
+        "source": "overture",
+        "id": "a6cc02c6-1bf2-4493-a5f3-8d400a51def9",
+        "name": "Amir Temur Xiyoboni",
+        "distanceM": 242,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.311,
+        "authorLon": 69.279
+      }
     },
     {
       "id": "pick-tas-navoi-theatre",
@@ -118,7 +160,8 @@
       ],
       "mapsQuery": "Alisher Navoi Opera and Ballet Theatre, Tashkent",
       "lat": 41.309,
-      "lon": 69.271
+      "lon": 69.271,
+      "verified": null
     },
     {
       "id": "pick-tas-applied-arts-museum",
@@ -136,7 +179,8 @@
       "costCad": 5,
       "mapsQuery": "State Museum of Applied Arts, Tashkent",
       "lat": 41.297,
-      "lon": 69.256
+      "lon": 69.256,
+      "verified": null
     },
     {
       "id": "pick-tas-minor-mosque",
@@ -151,8 +195,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Minor Mosque, Tashkent",
-      "lat": 41.324,
-      "lon": 69.27
+      "lat": 41.3355,
+      "lon": 69.27538,
+      "verified": {
+        "source": "overture",
+        "id": "df08fb67-6a32-4ceb-a4dc-c8151be4f24d",
+        "name": "Minor Masjidi",
+        "distanceM": 1355,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.324,
+        "authorLon": 69.27
+      }
     },
     {
       "id": "pick-tas-history-museum",
@@ -169,8 +223,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "State Museum of History of Uzbekistan, Tashkent",
-      "lat": 41.315,
-      "lon": 69.276
+      "lat": 41.31169,
+      "lon": 69.26936,
+      "verified": {
+        "source": "overture",
+        "id": "574d5fc6-d5a8-4619-bd06-1238510da924",
+        "name": "State Museum of the History of Uzbekistan",
+        "distanceM": 666,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.315,
+        "authorLon": 69.276
+      }
     },
     {
       "id": "pick-tas-independence-square",
@@ -187,8 +251,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Independence Square, Tashkent",
-      "lat": 41.316,
-      "lon": 69.274
+      "lat": 41.31726,
+      "lon": 69.28004,
+      "verified": {
+        "source": "overture",
+        "id": "7ba62d24-a078-44bf-9a62-4439b40c9473",
+        "name": "Independence Square",
+        "distanceM": 523,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.316,
+        "authorLon": 69.274
+      }
     },
     {
       "id": "pick-tas-tv-tower",
@@ -207,7 +281,8 @@
       "costCad": 8,
       "mapsQuery": "Tashkent TV Tower, Tashkent",
       "lat": 41.345,
-      "lon": 69.285
+      "lon": 69.285,
+      "verified": null
     },
     {
       "id": "pick-tas-plov-centre",
@@ -222,7 +297,8 @@
       "goodFor": [],
       "mapsQuery": "Central Asian Plov Centre, Tashkent",
       "lat": 41.341,
-      "lon": 69.287
+      "lon": 69.287,
+      "verified": null
     },
     {
       "id": "pick-tas-alay-bazaar",
@@ -239,7 +315,8 @@
       ],
       "mapsQuery": "Alay Bazaar, Tashkent",
       "lat": 41.322,
-      "lon": 69.282
+      "lon": 69.282,
+      "verified": null
     },
     {
       "id": "pick-tas-broadway",
@@ -254,8 +331,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Sayilgoh Street (Broadway), Tashkent",
-      "lat": 41.311,
-      "lon": 69.275
+      "lat": 41.31247,
+      "lon": 69.27437,
+      "verified": {
+        "source": "overture",
+        "id": "586d6335-c5f2-486e-9b2f-1e3e022611af",
+        "name": "Sayilgoh (Broadway)",
+        "distanceM": 172,
+        "score": 0.842,
+        "release": "2026-12-16.0",
+        "authorLat": 41.311,
+        "authorLon": 69.275
+      }
     },
     {
       "id": "pick-tas-tashkent-city-park",
@@ -272,8 +359,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Tashkent City Park, Tashkent",
-      "lat": 41.316,
-      "lon": 69.248
+      "lat": 41.31611,
+      "lon": 69.24854,
+      "verified": {
+        "source": "overture",
+        "id": "34086513-fe9a-458b-83f8-b31ad0a54019",
+        "name": "Tashkent City Park",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.316,
+        "authorLon": 69.248
+      }
     },
     {
       "id": "pick-tas-magic-city",
@@ -290,8 +387,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Magic City, Tashkent",
-      "lat": 41.302,
-      "lon": 69.246
+      "lat": 41.30405,
+      "lon": 69.24464,
+      "verified": {
+        "source": "overture",
+        "id": "f08f2bb4-2331-42b3-9207-d73de1e975cc",
+        "name": "Magic City Park",
+        "distanceM": 255,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.302,
+        "authorLon": 69.246
+      }
     },
     {
       "id": "pick-tas-railway-museum",
@@ -309,7 +416,8 @@
       "costCad": 3,
       "mapsQuery": "Tashkent Museum of Railway Techniques, Tashkent",
       "lat": 41.293,
-      "lon": 69.288
+      "lon": 69.288,
+      "verified": null
     },
     {
       "id": "pick-tas-hotel-uzbekistan",
@@ -324,8 +432,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Hotel Uzbekistan, Tashkent",
-      "lat": 41.312,
-      "lon": 69.284
+      "lat": 41.31134,
+      "lon": 69.28236,
+      "verified": {
+        "source": "overture",
+        "id": "5064cdf2-e4fc-4cc1-8954-00f94deafbc5",
+        "name": "Uzbekistan Hotel",
+        "distanceM": 156,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.312,
+        "authorLon": 69.284
+      }
     },
     {
       "id": "pick-tas-charvak",
@@ -344,7 +462,8 @@
       "mapsQuery": "Charvak Reservoir, Tashkent Region",
       "dayTrip": true,
       "lat": 41.625,
-      "lon": 69.985
+      "lon": 69.985,
+      "verified": null
     },
     {
       "id": "pick-tas-chimgan",
@@ -362,7 +481,8 @@
       "mapsQuery": "Chimgan, Tashkent Region",
       "dayTrip": true,
       "lat": 41.55,
-      "lon": 70.02
+      "lon": 70.02,
+      "verified": null
     }
   ],
   "areas": [

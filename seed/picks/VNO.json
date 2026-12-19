@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Vilnius Cathedral, Vilnius",
-      "lat": 54.686,
-      "lon": 25.288
+      "lat": 54.68588,
+      "lon": 25.28775,
+      "verified": {
+        "source": "overture",
+        "id": "a95c5db7-505c-4ce1-874f-7e3ee6b259ed",
+        "name": "Vilnius Cathedral",
+        "distanceM": 21,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 54.686,
+        "authorLon": 25.288
+      }
     },
     {
       "id": "pick-vno-gediminas-castle-tower",
@@ -35,8 +45,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Gediminas Castle Tower, Vilnius",
-      "lat": 54.687,
-      "lon": 25.291
+      "lat": 54.6868,
+      "lon": 25.29073,
+      "verified": {
+        "source": "overture",
+        "id": "ef487e58-95d0-4e0d-b347-3cafafa0ba52",
+        "name": "Gediminas Castle Tower",
+        "distanceM": 28,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 54.687,
+        "authorLon": 25.291
+      }
     },
     {
       "id": "pick-vno-palace-of-the-grand-dukes",
@@ -53,8 +73,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "Palace of the Grand Dukes of Lithuania, Vilnius",
-      "lat": 54.686,
-      "lon": 25.289
+      "lat": 54.68616,
+      "lon": 25.28897,
+      "verified": {
+        "source": "overture",
+        "id": "d865f093-4a38-4fea-bfd0-212180b78bba",
+        "name": "Palace of the Grand Dukes of Lithuania",
+        "distanceM": 18,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 54.686,
+        "authorLon": 25.289
+      }
     },
     {
       "id": "pick-vno-gate-of-dawn",
@@ -69,8 +99,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Gate of Dawn, Vilnius",
-      "lat": 54.674,
-      "lon": 25.29
+      "lat": 54.67435,
+      "lon": 25.28966,
+      "verified": {
+        "source": "overture",
+        "id": "42947c7d-5e01-4123-bc36-2bc6efb87a3b",
+        "name": "Gate of Dawn",
+        "distanceM": 45,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 54.674,
+        "authorLon": 25.29
+      }
     },
     {
       "id": "pick-vno-st-annes-church",
@@ -85,8 +125,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "St. Anne's Church, Vilnius",
-      "lat": 54.683,
-      "lon": 25.293
+      "lat": 54.68318,
+      "lon": 25.29302,
+      "verified": {
+        "source": "overture",
+        "id": "fbf430c3-2995-4ca0-a919-c4b821dead68",
+        "name": "Šv. Onos bažnyčia",
+        "distanceM": 20,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 54.683,
+        "authorLon": 25.293
+      }
     },
     {
       "id": "pick-vno-vilnius-university",
@@ -103,8 +153,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Vilnius University, Vilnius",
-      "lat": 54.683,
-      "lon": 25.288
+      "lat": 54.67936,
+      "lon": 25.29063,
+      "verified": {
+        "source": "overture",
+        "id": "b6494e78-aed7-4052-ad98-7757711585ac",
+        "name": "EHU - University in Vilnius",
+        "distanceM": 438,
+        "score": 0.872,
+        "release": "2026-12-16.0",
+        "authorLat": 54.683,
+        "authorLon": 25.288
+      }
     },
     {
       "id": "pick-vno-uzupis",
@@ -118,8 +178,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Užupis, Vilnius",
-      "lat": 54.681,
-      "lon": 25.296
+      "lat": 54.68066,
+      "lon": 25.29554,
+      "verified": {
+        "source": "overture",
+        "id": "94b82136-b1e4-4451-b8dd-263cf2c0059f",
+        "name": "Uzupis pig",
+        "distanceM": 48,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 54.681,
+        "authorLon": 25.296
+      }
     },
     {
       "id": "pick-vno-church-of-st-peter-and-st-paul",
@@ -137,7 +207,8 @@
       "costCad": 0,
       "mapsQuery": "Church of St. Peter and St. Paul, Vilnius",
       "lat": 54.694,
-      "lon": 25.315
+      "lon": 25.315,
+      "verified": null
     },
     {
       "id": "pick-vno-three-crosses",
@@ -154,8 +225,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Hill of Three Crosses, Vilnius",
-      "lat": 54.687,
-      "lon": 25.299
+      "lat": 54.68672,
+      "lon": 25.29762,
+      "verified": {
+        "source": "overture",
+        "id": "f8a9d20e-fb53-448c-80ea-8be2d867276a",
+        "name": "Trys kryžiai",
+        "distanceM": 94,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 54.687,
+        "authorLon": 25.299
+      }
     },
     {
       "id": "pick-vno-museum-of-occupations",
@@ -172,8 +253,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Museum of Occupations and Freedom Fights, Vilnius",
-      "lat": 54.688,
-      "lon": 25.27
+      "lat": 54.68796,
+      "lon": 25.27044,
+      "verified": {
+        "source": "overture",
+        "id": "461b3ee7-e11a-4d2a-9b8e-0edc54ad319e",
+        "name": "Okupacijų ir laisvės kovų muziejus",
+        "distanceM": 29,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 54.688,
+        "authorLon": 25.27
+      }
     },
     {
       "id": "pick-vno-mo-museum",
@@ -190,8 +281,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "MO Museum, Vilnius",
-      "lat": 54.68,
-      "lon": 25.28
+      "lat": 54.67944,
+      "lon": 25.27783,
+      "verified": {
+        "source": "overture",
+        "id": "a518c72a-8c19-470f-a430-f45023c3bbaf",
+        "name": "MO muziejus",
+        "distanceM": 153,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 54.68,
+        "authorLon": 25.28
+      }
     },
     {
       "id": "pick-vno-national-gallery-of-art",
@@ -208,8 +309,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "National Gallery of Art, Vilnius",
-      "lat": 54.696,
-      "lon": 25.273
+      "lat": 54.69677,
+      "lon": 25.27119,
+      "verified": {
+        "source": "overture",
+        "id": "671dfc7f-5e40-444f-bea1-1bdeabba9ace",
+        "name": "Nacionalinė dailės galerija",
+        "distanceM": 144,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 54.696,
+        "authorLon": 25.273
+      }
     },
     {
       "id": "pick-vno-bernardine-garden",
@@ -226,8 +337,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bernardine Garden, Vilnius",
-      "lat": 54.685,
-      "lon": 25.295
+      "lat": 54.68448,
+      "lon": 25.29556,
+      "verified": {
+        "source": "overture",
+        "id": "6a0c1839-f362-46d1-b845-2937c47b83db",
+        "name": "Bernardine Garden",
+        "distanceM": 68,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 54.685,
+        "authorLon": 25.295
+      }
     },
     {
       "id": "pick-vno-vingis-park",
@@ -244,8 +365,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Vingis Park, Vilnius",
-      "lat": 54.684,
-      "lon": 25.238
+      "lat": 54.68328,
+      "lon": 25.23934,
+      "verified": {
+        "source": "overture",
+        "id": "ad67fb58-aaec-43f1-81af-a4f12d5fd000",
+        "name": "Vingis Park",
+        "distanceM": 117,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 54.684,
+        "authorLon": 25.238
+      }
     },
     {
       "id": "pick-vno-vilnius-tv-tower",
@@ -263,8 +394,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Vilnius TV Tower, Vilnius",
-      "lat": 54.687,
-      "lon": 25.215
+      "lat": 54.68715,
+      "lon": 25.21471,
+      "verified": {
+        "source": "overture",
+        "id": "17c6deb9-d998-4445-ae77-e2b0279e6383",
+        "name": "Vilnius TV Tower",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 54.687,
+        "authorLon": 25.215
+      }
     },
     {
       "id": "pick-vno-hales-turgus",
@@ -281,7 +422,8 @@
       ],
       "mapsQuery": "Halės Market, Vilnius",
       "lat": 54.674,
-      "lon": 25.287
+      "lon": 25.287,
+      "verified": null
     },
     {
       "id": "pick-vno-kalvariju-turgus",
@@ -295,8 +437,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Kalvarijų Market, Vilnius",
-      "lat": 54.7,
-      "lon": 25.283
+      "lat": 54.70033,
+      "lon": 25.28341,
+      "verified": {
+        "source": "overture",
+        "id": "223ed5d3-b494-4448-8dd5-ef4c1727c506",
+        "name": "Kalvarijų Market",
+        "distanceM": 45,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 54.7,
+        "authorLon": 25.283
+      }
     },
     {
       "id": "pick-vno-uzupio-kavine",
@@ -309,8 +461,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Užupio kavinė, Vilnius",
-      "lat": 54.681,
-      "lon": 25.294
+      "lat": 54.68046,
+      "lon": 25.29294,
+      "verified": {
+        "source": "overture",
+        "id": "35f97279-0651-436d-8ce6-2774191af766",
+        "name": "Užupio kavinė",
+        "distanceM": 91,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 54.681,
+        "authorLon": 25.294
+      }
     },
     {
       "id": "pick-vno-snekutis",
@@ -326,8 +488,18 @@
         "rain"
       ],
       "mapsQuery": "Šnekutis, Vilnius",
-      "lat": 54.68,
-      "lon": 25.297
+      "lat": 54.67786,
+      "lon": 25.28257,
+      "verified": {
+        "source": "overture",
+        "id": "11a55137-1e95-4ce3-be73-69097a0dfd9a",
+        "name": "Šnekutis",
+        "distanceM": 958,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 54.68,
+        "authorLon": 25.297
+      }
     },
     {
       "id": "pick-vno-vokieciu-gatve",
@@ -344,7 +516,8 @@
       ],
       "mapsQuery": "Vokiečių Street, Vilnius",
       "lat": 54.679,
-      "lon": 25.284
+      "lon": 25.284,
+      "verified": null
     },
     {
       "id": "pick-vno-gedimino-prospektas",
@@ -359,7 +532,8 @@
       "goodFor": [],
       "mapsQuery": "Gediminas Avenue, Vilnius",
       "lat": 54.688,
-      "lon": 25.276
+      "lon": 25.276,
+      "verified": null
     },
     {
       "id": "pick-vno-trakai-island-castle",
@@ -377,9 +551,19 @@
       ],
       "costCad": 18,
       "mapsQuery": "Trakai Island Castle, Vilnius",
-      "lat": 54.652,
-      "lon": 24.934,
-      "dayTrip": true
+      "lat": 54.6524,
+      "lon": 24.93369,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "c3e8e9eb-4e3b-4341-91e3-40cd6247eee6",
+        "name": "Trakai Island Castle",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 54.652,
+        "authorLon": 24.934
+      }
     },
     {
       "id": "pick-vno-kybynlar",
@@ -392,9 +576,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Kybynlar, Vilnius",
-      "lat": 54.644,
-      "lon": 24.932,
-      "dayTrip": true
+      "lat": 54.64762,
+      "lon": 24.93346,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "ba415577-705f-4d8b-98b8-23df4701612c",
+        "name": "Kybynlar",
+        "distanceM": 413,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 54.644,
+        "authorLon": 24.932
+      }
     },
     {
       "id": "pick-vno-kernave",
@@ -411,9 +605,19 @@
       ],
       "costCad": 8,
       "mapsQuery": "Kernavė Archaeological Site, Vilnius",
-      "lat": 54.887,
-      "lon": 24.851,
-      "dayTrip": true
+      "lat": 54.88567,
+      "lon": 24.85382,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "66fbd0c7-ee1b-4e6f-999a-500d5489ab68",
+        "name": "Kernavė Archaeological Site Museum",
+        "distanceM": 233,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 54.887,
+        "authorLon": 24.851
+      }
     }
   ],
   "areas": [

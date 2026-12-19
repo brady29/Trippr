@@ -17,8 +17,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Arctic Cathedral, Tromsø",
-      "lat": 69.648,
-      "lon": 18.988
+      "lat": 69.64803,
+      "lon": 18.98755,
+      "verified": {
+        "source": "overture",
+        "id": "e18864b5-9cf8-4bd5-b005-b9142e5f847e",
+        "name": "Arctic Cathedral",
+        "distanceM": 18,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 69.648,
+        "authorLon": 18.988
+      }
     },
     {
       "id": "pick-tos-fjellheisen",
@@ -35,8 +45,18 @@
       ],
       "costCad": 50,
       "mapsQuery": "Fjellheisen Cable Car, Tromsø",
-      "lat": 69.644,
-      "lon": 18.996
+      "lat": 69.64106,
+      "lon": 18.98617,
+      "verified": {
+        "source": "overture",
+        "id": "eb0a2b21-19ed-4249-b604-6fa43f460c61",
+        "name": "Fjellheisen",
+        "distanceM": 502,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 69.644,
+        "authorLon": 18.996
+      }
     },
     {
       "id": "pick-tos-sherpa-steps",
@@ -54,7 +74,8 @@
       "costCad": 0,
       "mapsQuery": "Sherpa Steps, Tromsø",
       "lat": 69.643,
-      "lon": 18.998
+      "lon": 18.998,
+      "verified": null
     },
     {
       "id": "pick-tos-tromso-bridge",
@@ -72,7 +93,8 @@
       "costCad": 0,
       "mapsQuery": "Tromsø Bridge, Tromsø",
       "lat": 69.647,
-      "lon": 18.972
+      "lon": 18.972,
+      "verified": null
     },
     {
       "id": "pick-tos-polaria",
@@ -89,8 +111,18 @@
       ],
       "costCad": 50,
       "mapsQuery": "Polaria, Tromsø",
-      "lat": 69.643,
-      "lon": 18.948
+      "lat": 69.64389,
+      "lon": 18.94939,
+      "verified": {
+        "source": "overture",
+        "id": "abfb90bc-c0c4-480f-904b-a3eb645e2089",
+        "name": "Polaria",
+        "distanceM": 113,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 69.643,
+        "authorLon": 18.948
+      }
     },
     {
       "id": "pick-tos-polar-museum",
@@ -107,8 +139,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Polar Museum, Tromsø",
-      "lat": 69.652,
-      "lon": 18.964
+      "lat": 69.65227,
+      "lon": 18.96329,
+      "verified": {
+        "source": "overture",
+        "id": "9ae4a6eb-7c51-4803-aa5d-5c9ba162ce87",
+        "name": "The Polar Museum",
+        "distanceM": 40,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 69.652,
+        "authorLon": 18.964
+      }
     },
     {
       "id": "pick-tos-tromso-museum",
@@ -126,8 +168,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Arctic University Museum of Norway, Tromsø",
-      "lat": 69.632,
-      "lon": 18.913
+      "lat": 69.63482,
+      "lon": 18.91198,
+      "verified": {
+        "source": "overture",
+        "id": "c78c824a-0efc-4466-8ea8-18d01bbdc101",
+        "name": "The Arctic University Museum of Norway",
+        "distanceM": 316,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 69.632,
+        "authorLon": 18.913
+      }
     },
     {
       "id": "pick-tos-nordnorsk-kunstmuseum",
@@ -144,8 +196,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Northern Norway Art Museum, Tromsø",
-      "lat": 69.648,
-      "lon": 18.956
+      "lat": 69.64824,
+      "lon": 18.95948,
+      "verified": {
+        "source": "overture",
+        "id": "5543969f-5c82-4e3b-9a96-8f61aff23a63",
+        "name": "Nordnorsk Kunstmuseum",
+        "distanceM": 137,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 69.648,
+        "authorLon": 18.956
+      }
     },
     {
       "id": "pick-tos-tromso-cathedral",
@@ -160,8 +222,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Tromsø Cathedral, Tromsø",
-      "lat": 69.648,
-      "lon": 18.955
+      "lat": 69.64877,
+      "lon": 18.95667,
+      "verified": {
+        "source": "overture",
+        "id": "b10bd807-fd76-498b-830c-ebb2c13a21c6",
+        "name": "Tromsø Cathedral",
+        "distanceM": 108,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 69.648,
+        "authorLon": 18.955
+      }
     },
     {
       "id": "pick-tos-arctic-alpine-botanic-garden",
@@ -178,8 +250,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Arctic-Alpine Botanic Garden, Tromsø",
-      "lat": 69.682,
-      "lon": 18.975
+      "lat": 69.6768,
+      "lon": 18.97684,
+      "verified": {
+        "source": "overture",
+        "id": "f23a5983-415e-4d1e-9e3e-6ad6dcc4ed5c",
+        "name": "Arctic Alpine Botanic Garden",
+        "distanceM": 583,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 69.682,
+        "authorLon": 18.975
+      }
     },
     {
       "id": "pick-tos-prestvannet",
@@ -195,8 +277,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Prestvannet, Tromsø",
-      "lat": 69.661,
-      "lon": 18.938
+      "lat": 69.66088,
+      "lon": 18.9272,
+      "verified": {
+        "source": "overture",
+        "id": "6fcdddc6-12fc-4b12-aec2-ac2ed1ec478c",
+        "name": "Prestvannet",
+        "distanceM": 418,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 69.661,
+        "authorLon": 18.938
+      }
     },
     {
       "id": "pick-tos-telegrafbukta",
@@ -214,7 +306,8 @@
       "costCad": 0,
       "mapsQuery": "Telegrafbukta, Tromsø",
       "lat": 69.629,
-      "lon": 18.928
+      "lon": 18.928,
+      "verified": null
     },
     {
       "id": "pick-tos-storgata",
@@ -227,8 +320,18 @@
       "priceLevel": "free",
       "goodFor": [],
       "mapsQuery": "Storgata, Tromsø",
-      "lat": 69.649,
-      "lon": 18.955
+      "lat": 69.64921,
+      "lon": 18.95514,
+      "verified": {
+        "source": "overture",
+        "id": "d40d0a40-19dc-4e6f-a164-f9f989c354e2",
+        "name": "Storgata 64",
+        "distanceM": 24,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 69.649,
+        "authorLon": 18.955
+      }
     },
     {
       "id": "pick-tos-olhallen",
@@ -244,8 +347,18 @@
         "rain"
       ],
       "mapsQuery": "Ølhallen, Tromsø",
-      "lat": 69.646,
-      "lon": 18.951
+      "lat": 69.64584,
+      "lon": 18.95054,
+      "verified": {
+        "source": "overture",
+        "id": "a76dfff0-320b-4b2c-a031-73d15eadd2fc",
+        "name": "Ølhallen",
+        "distanceM": 26,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 69.646,
+        "authorLon": 18.951
+      }
     },
     {
       "id": "pick-tos-skarven",
@@ -261,7 +374,8 @@
       ],
       "mapsQuery": "Skarven, Tromsø",
       "lat": 69.65,
-      "lon": 18.959
+      "lon": 18.959,
+      "verified": null
     },
     {
       "id": "pick-tos-raketten",
@@ -275,7 +389,8 @@
       "goodFor": [],
       "mapsQuery": "Raketten, Tromsø",
       "lat": 69.649,
-      "lon": 18.957
+      "lon": 18.957,
+      "verified": null
     },
     {
       "id": "pick-tos-ersfjordbotn",
@@ -292,7 +407,8 @@
       "costCad": 0,
       "mapsQuery": "Ersfjordbotn, Tromsø",
       "lat": 69.704,
-      "lon": 18.637
+      "lon": 18.637,
+      "verified": null
     },
     {
       "id": "pick-tos-sommaroy",
@@ -309,9 +425,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Sommarøy, Tromsø",
-      "lat": 69.636,
-      "lon": 18.012,
-      "dayTrip": true
+      "lat": 69.63368,
+      "lon": 18.00399,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "e940b5da-34af-4eac-93f7-d1d72f4890e7",
+        "name": "Sommarøy",
+        "distanceM": 403,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 69.636,
+        "authorLon": 18.012
+      }
     }
   ],
   "areas": [

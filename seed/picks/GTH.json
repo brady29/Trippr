@@ -16,7 +16,8 @@
       ],
       "mapsQuery": "Liseberg, Gothenburg",
       "lat": 57.695,
-      "lon": 11.992
+      "lon": 11.992,
+      "verified": null
     },
     {
       "id": "pick-gth-universeum",
@@ -33,8 +34,18 @@
       ],
       "costCad": 45,
       "mapsQuery": "Universeum, Gothenburg",
-      "lat": 57.696,
-      "lon": 11.989
+      "lat": 57.69572,
+      "lon": 11.9886,
+      "verified": {
+        "source": "overture",
+        "id": "ec464f22-a5d5-420c-a333-077751966608",
+        "name": "Universeum",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 57.696,
+        "authorLon": 11.989
+      }
     },
     {
       "id": "pick-gth-gothenburg-museum-of-art",
@@ -51,8 +62,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Gothenburg Museum of Art, Gothenburg",
-      "lat": 57.697,
-      "lon": 11.981
+      "lat": 57.6966,
+      "lon": 11.98074,
+      "verified": {
+        "source": "overture",
+        "id": "d657ec03-91ed-468d-a05b-bcb321bbe87e",
+        "name": "Gothenburg Museum of Art",
+        "distanceM": 47,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 57.697,
+        "authorLon": 11.981
+      }
     },
     {
       "id": "pick-gth-rohsska",
@@ -69,8 +90,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Röhsska Museum, Gothenburg",
-      "lat": 57.699,
-      "lon": 11.974
+      "lat": 57.69996,
+      "lon": 11.97337,
+      "verified": {
+        "source": "overture",
+        "id": "6e5d992b-954b-4e4e-a73c-792c43c821fd",
+        "name": "Röhsska museet",
+        "distanceM": 113,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 57.699,
+        "authorLon": 11.974
+      }
     },
     {
       "id": "pick-gth-varldskulturmuseet",
@@ -87,8 +118,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Museum of World Culture, Gothenburg",
-      "lat": 57.695,
-      "lon": 11.99
+      "lat": 57.69445,
+      "lon": 11.98927,
+      "verified": {
+        "source": "overture",
+        "id": "f1d6361a-31b6-4c10-87f0-0e38c6d0e659",
+        "name": "Världskulturmuseet",
+        "distanceM": 75,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 57.695,
+        "authorLon": 11.99
+      }
     },
     {
       "id": "pick-gth-gothenburg-opera",
@@ -103,8 +144,18 @@
         "rain"
       ],
       "mapsQuery": "GöteborgsOperan, Gothenburg",
-      "lat": 57.711,
-      "lon": 11.966
+      "lat": 57.71054,
+      "lon": 11.96281,
+      "verified": {
+        "source": "overture",
+        "id": "cc30998b-b26e-4d48-a643-2138986d0396",
+        "name": "Göteborgsoperan",
+        "distanceM": 196,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 57.711,
+        "authorLon": 11.966
+      }
     },
     {
       "id": "pick-gth-skansen-kronan",
@@ -120,8 +171,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Skansen Kronan, Gothenburg",
-      "lat": 57.696,
-      "lon": 11.953
+      "lat": 57.69606,
+      "lon": 11.95527,
+      "verified": {
+        "source": "overture",
+        "id": "da82a057-3569-44b7-84d3-cfcbf936895b",
+        "name": "Skansen Kronan",
+        "distanceM": 135,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 57.696,
+        "authorLon": 11.953
+      }
     },
     {
       "id": "pick-gth-masthuggskyrkan",
@@ -138,8 +199,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Masthugget Church, Gothenburg",
-      "lat": 57.698,
-      "lon": 11.94
+      "lat": 57.69702,
+      "lon": 11.93692,
+      "verified": {
+        "source": "overture",
+        "id": "75a888fb-5f91-4693-95ab-68609d3ab143",
+        "name": "Masthuggskyrkan",
+        "distanceM": 213,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 57.698,
+        "authorLon": 11.94
+      }
     },
     {
       "id": "pick-gth-ramberget",
@@ -155,8 +226,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Ramberget, Gothenburg",
-      "lat": 57.719,
-      "lon": 11.934
+      "lat": 57.71667,
+      "lon": 11.93334,
+      "verified": {
+        "source": "overture",
+        "id": "b241508b-4b44-48d1-bf9c-9dbab9879e25",
+        "name": "Ramberget",
+        "distanceM": 262,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 57.719,
+        "authorLon": 11.934
+      }
     },
     {
       "id": "pick-gth-nya-alvsborg",
@@ -173,8 +254,18 @@
         "views"
       ],
       "mapsQuery": "New Älvsborg Fortress, Gothenburg",
-      "lat": 57.689,
-      "lon": 11.861
+      "lat": 57.68528,
+      "lon": 11.83829,
+      "verified": {
+        "source": "overture",
+        "id": "65f30344-a62a-4ebb-ad45-83cd1aeb46b1",
+        "name": "Nya Älvsborgs Fästning",
+        "distanceM": 1412,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 57.689,
+        "authorLon": 11.861
+      }
     },
     {
       "id": "pick-gth-gunnebo-house",
@@ -190,8 +281,18 @@
         "families"
       ],
       "mapsQuery": "Gunnebo House and Gardens, Gothenburg",
-      "lat": 57.659,
-      "lon": 12.061
+      "lat": 57.65809,
+      "lon": 12.05839,
+      "verified": {
+        "source": "overture",
+        "id": "8028fc8b-79eb-4e2d-9213-76830e311b1c",
+        "name": "Gunnebo Slott",
+        "distanceM": 185,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 57.659,
+        "authorLon": 12.061
+      }
     },
     {
       "id": "pick-gth-paddan",
@@ -209,7 +310,8 @@
       "costCad": 30,
       "mapsQuery": "Paddan Canal Tour, Gothenburg",
       "lat": 57.705,
-      "lon": 11.971
+      "lon": 11.971,
+      "verified": null
     },
     {
       "id": "pick-gth-slottsskogen",
@@ -225,8 +327,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Slottsskogen, Gothenburg",
-      "lat": 57.686,
-      "lon": 11.943
+      "lat": 57.6868,
+      "lon": 11.94038,
+      "verified": {
+        "source": "overture",
+        "id": "b1668951-92e1-4941-a0ff-59bd1d65eed7",
+        "name": "Slottsskogen",
+        "distanceM": 179,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 57.686,
+        "authorLon": 11.943
+      }
     },
     {
       "id": "pick-gth-botanical-garden",
@@ -244,7 +356,8 @@
       "costCad": 0,
       "mapsQuery": "Gothenburg Botanical Garden, Gothenburg",
       "lat": 57.682,
-      "lon": 11.952
+      "lon": 11.952,
+      "verified": null
     },
     {
       "id": "pick-gth-delsjon",
@@ -261,8 +374,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Delsjön Lakes, Gothenburg",
-      "lat": 57.688,
-      "lon": 12.04
+      "lat": 57.67858,
+      "lon": 12.04985,
+      "verified": {
+        "source": "overture",
+        "id": "ec15a475-fa1c-49ef-ba78-4ef934b9671d",
+        "name": "Stora Delsjön",
+        "distanceM": 1200,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 57.688,
+        "authorLon": 12.04
+      }
     },
     {
       "id": "pick-gth-vrango",
@@ -279,7 +402,8 @@
       ],
       "mapsQuery": "Vrångö, Gothenburg",
       "lat": 57.57,
-      "lon": 11.78
+      "lon": 11.78,
+      "verified": null
     },
     {
       "id": "pick-gth-feskekorka",
@@ -294,8 +418,18 @@
         "rain"
       ],
       "mapsQuery": "Feskekôrka, Gothenburg",
-      "lat": 57.701,
-      "lon": 11.958
+      "lat": 57.70105,
+      "lon": 11.95747,
+      "verified": {
+        "source": "overture",
+        "id": "478908aa-3b39-42d9-ae5b-206d720ea5c9",
+        "name": "Feskekörka",
+        "distanceM": 32,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 57.701,
+        "authorLon": 11.958
+      }
     },
     {
       "id": "pick-gth-stora-saluhallen",
@@ -311,7 +445,8 @@
       ],
       "mapsQuery": "Stora Saluhallen, Gothenburg",
       "lat": 57.705,
-      "lon": 11.968
+      "lon": 11.968,
+      "verified": null
     },
     {
       "id": "pick-gth-haga-nygata",
@@ -325,7 +460,8 @@
       "goodFor": [],
       "mapsQuery": "Haga Nygata, Gothenburg",
       "lat": 57.699,
-      "lon": 11.955
+      "lon": 11.955,
+      "verified": null
     },
     {
       "id": "pick-gth-cafe-husaren",
@@ -340,8 +476,18 @@
         "rain"
       ],
       "mapsQuery": "Café Husaren, Gothenburg",
-      "lat": 57.699,
-      "lon": 11.954
+      "lat": 57.69839,
+      "lon": 11.95983,
+      "verified": {
+        "source": "overture",
+        "id": "3a3aed89-d586-4b34-ba81-a360c09c322a",
+        "name": "Café Husaren",
+        "distanceM": 353,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 57.699,
+        "authorLon": 11.954
+      }
     },
     {
       "id": "pick-gth-avenyn",
@@ -356,8 +502,18 @@
         "nightlife"
       ],
       "mapsQuery": "Kungsportsavenyn, Gothenburg",
-      "lat": 57.701,
-      "lon": 11.976
+      "lat": 57.69876,
+      "lon": 11.97675,
+      "verified": {
+        "source": "overture",
+        "id": "b9654379-a129-484e-a327-046de5334a14",
+        "name": "Kungsportsavenyn",
+        "distanceM": 253,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 57.701,
+        "authorLon": 11.976
+      }
     },
     {
       "id": "pick-gth-andra-langgatan",
@@ -372,8 +528,18 @@
         "nightlife"
       ],
       "mapsQuery": "Andra Långgatan, Gothenburg",
-      "lat": 57.699,
-      "lon": 11.947
+      "lat": 57.69942,
+      "lon": 11.95073,
+      "verified": {
+        "source": "overture",
+        "id": "2ca680ff-6050-489a-b53b-c1a521b15c99",
+        "name": "Andra Långgatan",
+        "distanceM": 227,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 57.699,
+        "authorLon": 11.947
+      }
     },
     {
       "id": "pick-gth-ullevi",
@@ -386,8 +552,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Ullevi, Gothenburg",
-      "lat": 57.706,
-      "lon": 11.987
+      "lat": 57.70594,
+      "lon": 11.98744,
+      "verified": {
+        "source": "overture",
+        "id": "50f92391-6848-4147-8abc-4c4c00351cc0",
+        "name": "Ullevi",
+        "distanceM": 27,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 57.706,
+        "authorLon": 11.987
+      }
     },
     {
       "id": "pick-gth-marstrand",
@@ -407,7 +583,8 @@
       "mapsQuery": "Marstrand and Carlsten Fortress, Gothenburg",
       "lat": 57.887,
       "lon": 11.585,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     }
   ],
   "areas": [

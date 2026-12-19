@@ -17,8 +17,18 @@
       ],
       "costCad": 55,
       "mapsQuery": "Roman Baths, Bath",
-      "lat": 51.381,
-      "lon": -2.359
+      "lat": 51.38107,
+      "lon": -2.35962,
+      "verified": {
+        "source": "overture",
+        "id": "36e9ce5f-8c3b-4d4f-9e95-65d5c599f471",
+        "name": "The Roman Baths",
+        "distanceM": 44,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.381,
+        "authorLon": -2.359
+      }
     },
     {
       "id": "pick-bjy-bath-abbey",
@@ -35,8 +45,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Bath Abbey, Bath",
-      "lat": 51.381,
-      "lon": -2.359
+      "lat": 51.3815,
+      "lon": -2.35875,
+      "verified": {
+        "source": "overture",
+        "id": "371440c3-ed47-44c1-a2c3-886f16c0af48",
+        "name": "Bath Abbey",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.381,
+        "authorLon": -2.359
+      }
     },
     {
       "id": "pick-bjy-royal-crescent",
@@ -52,8 +72,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Royal Crescent, Bath",
-      "lat": 51.387,
-      "lon": -2.368
+      "lat": 51.38673,
+      "lon": -2.36771,
+      "verified": {
+        "source": "overture",
+        "id": "f74f342b-cdf8-40a5-b2b7-756917f139ac",
+        "name": "Royal Crescent",
+        "distanceM": 36,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.387,
+        "authorLon": -2.368
+      }
     },
     {
       "id": "pick-bjy-the-circus",
@@ -67,8 +97,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "The Circus, Bath",
-      "lat": 51.386,
-      "lon": -2.363
+      "lat": 51.38626,
+      "lon": -2.36495,
+      "verified": {
+        "source": "overture",
+        "id": "84e1a791-b985-47b2-af93-0c8ca2189655",
+        "name": "The Circus Restaurant",
+        "distanceM": 138,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.386,
+        "authorLon": -2.363
+      }
     },
     {
       "id": "pick-bjy-pulteney-bridge",
@@ -84,8 +124,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Pulteney Bridge, Bath",
-      "lat": 51.383,
-      "lon": -2.357
+      "lat": 51.38299,
+      "lon": -2.35787,
+      "verified": {
+        "source": "overture",
+        "id": "97aa7e18-8a57-4ad0-8856-c8ab21d0e953",
+        "name": "Pulteney Bridge Flowers",
+        "distanceM": 61,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 51.383,
+        "authorLon": -2.357
+      }
     },
     {
       "id": "pick-bjy-thermae-bath-spa",
@@ -102,8 +152,18 @@
       ],
       "costCad": 80,
       "mapsQuery": "Thermae Bath Spa, Bath",
-      "lat": 51.381,
-      "lon": -2.361
+      "lat": 51.38041,
+      "lon": -2.36151,
+      "verified": {
+        "source": "overture",
+        "id": "769bb724-6528-4af8-8ba5-d5a5976ac51b",
+        "name": "Thermae Bath Spa",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.381,
+        "authorLon": -2.361
+      }
     },
     {
       "id": "pick-bjy-jane-austen-centre",
@@ -119,8 +179,18 @@
       ],
       "costCad": 35,
       "mapsQuery": "Jane Austen Centre, Bath",
-      "lat": 51.385,
-      "lon": -2.364
+      "lat": 51.38412,
+      "lon": -2.36324,
+      "verified": {
+        "source": "overture",
+        "id": "fc5a97b7-4d35-4e48-a527-0f2c05895125",
+        "name": "The Jane Austen Centre",
+        "distanceM": 111,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.385,
+        "authorLon": -2.364
+      }
     },
     {
       "id": "pick-bjy-holburne-museum",
@@ -136,8 +206,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "Holburne Museum, Bath",
-      "lat": 51.385,
-      "lon": -2.346
+      "lat": 51.38574,
+      "lon": -2.35089,
+      "verified": {
+        "source": "overture",
+        "id": "fae25d03-2c0a-4435-9401-e780369e300c",
+        "name": "The Holburne Museum",
+        "distanceM": 349,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.385,
+        "authorLon": -2.346
+      }
     },
     {
       "id": "pick-bjy-sally-lunns",
@@ -153,7 +233,8 @@
       ],
       "mapsQuery": "Sally Lunn's, Bath",
       "lat": 51.381,
-      "lon": -2.358
+      "lon": -2.358,
+      "verified": null
     },
     {
       "id": "pick-bjy-guildhall-market",
@@ -168,8 +249,18 @@
         "rain"
       ],
       "mapsQuery": "Guildhall Market, Bath",
-      "lat": 51.382,
-      "lon": -2.359
+      "lat": 51.38231,
+      "lon": -2.35874,
+      "verified": {
+        "source": "overture",
+        "id": "761d5735-9d46-4993-9412-172c3d68b3e5",
+        "name": "Guildhall Market Cafe",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.382,
+        "authorLon": -2.359
+      }
     },
     {
       "id": "pick-bjy-star-inn",
@@ -185,8 +276,18 @@
         "rain"
       ],
       "mapsQuery": "The Star Inn, Bath",
-      "lat": 51.388,
-      "lon": -2.36
+      "lat": 51.3878,
+      "lon": -2.36018,
+      "verified": {
+        "source": "overture",
+        "id": "03d3bbce-b05d-4ee6-9e41-1f1c5bd85d5d",
+        "name": "The Star Inn",
+        "distanceM": 26,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.388,
+        "authorLon": -2.36
+      }
     },
     {
       "id": "pick-bjy-milsom-street",
@@ -200,7 +301,8 @@
       "goodFor": [],
       "mapsQuery": "Milsom Street, Bath",
       "lat": 51.384,
-      "lon": -2.361
+      "lon": -2.361,
+      "verified": null
     },
     {
       "id": "pick-bjy-royal-victoria-park",
@@ -216,8 +318,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Royal Victoria Park, Bath",
-      "lat": 51.386,
-      "lon": -2.371
+      "lat": 51.38484,
+      "lon": -2.36896,
+      "verified": {
+        "source": "overture",
+        "id": "ebaf6a26-497f-4d5b-9cce-955089f3c536",
+        "name": "Royal Victoria Park",
+        "distanceM": 192,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.386,
+        "authorLon": -2.371
+      }
     },
     {
       "id": "pick-bjy-prior-park",
@@ -234,8 +346,18 @@
       ],
       "costCad": 20,
       "mapsQuery": "Prior Park Landscape Garden, Bath",
-      "lat": 51.367,
-      "lon": -2.348
+      "lat": 51.36584,
+      "lon": -2.34575,
+      "verified": {
+        "source": "overture",
+        "id": "452c9242-1a50-4cd0-afa1-629ec4262b32",
+        "name": "Prior Park Landscape Garden",
+        "distanceM": 202,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.367,
+        "authorLon": -2.348
+      }
     },
     {
       "id": "pick-bjy-bath-skyline",
@@ -251,8 +373,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bath Skyline Walk, Bath",
-      "lat": 51.376,
-      "lon": -2.341
+      "lat": 51.38087,
+      "lon": -2.34569,
+      "verified": {
+        "source": "overture",
+        "id": "e123e05e-f79e-48fb-b3d1-1bb2abc4960a",
+        "name": "Bath Skyline",
+        "distanceM": 632,
+        "score": 0.846,
+        "release": "2026-12-16.0",
+        "authorLat": 51.376,
+        "authorLon": -2.341
+      }
     },
     {
       "id": "pick-bjy-lacock",
@@ -268,9 +400,19 @@
       ],
       "costCad": 30,
       "mapsQuery": "Lacock, Bath",
-      "lat": 51.415,
-      "lon": -2.118,
-      "dayTrip": true
+      "lat": 51.4148,
+      "lon": -2.11941,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "cd958fef-85cf-4216-9dd9-8c661114d2ac",
+        "name": "Lacock",
+        "distanceM": 100,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.415,
+        "authorLon": -2.118
+      }
     },
     {
       "id": "pick-bjy-wells-cathedral",
@@ -285,9 +427,19 @@
         "rain"
       ],
       "mapsQuery": "Wells Cathedral, Bath",
-      "lat": 51.21,
-      "lon": -2.644,
-      "dayTrip": true
+      "lat": 51.21043,
+      "lon": -2.64346,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "4b5c527f-b5d3-4824-b0ff-094c3e0b41c5",
+        "name": "Wells Cathedral",
+        "distanceM": 61,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.21,
+        "authorLon": -2.644
+      }
     },
     {
       "id": "pick-bjy-stonehenge",
@@ -303,9 +455,19 @@
       ],
       "costCad": 60,
       "mapsQuery": "Stonehenge, Bath",
-      "lat": 51.179,
-      "lon": -1.826,
-      "dayTrip": true
+      "lat": 51.17887,
+      "lon": -1.82622,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "cb044f95-4b19-4677-b278-0e2aa3e47050",
+        "name": "Stonehenge",
+        "distanceM": 21,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.179,
+        "authorLon": -1.826
+      }
     }
   ],
   "areas": [

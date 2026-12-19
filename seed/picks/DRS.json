@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Frauenkirche, Dresden",
-      "lat": 51.052,
-      "lon": 13.742
+      "lat": 51.0525,
+      "lon": 13.74107,
+      "verified": {
+        "source": "overture",
+        "id": "6b3bebfd-d323-42da-8567-28b77dc1932c",
+        "name": "Café zur Frauenkirche",
+        "distanceM": 85,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 51.052,
+        "authorLon": 13.742
+      }
     },
     {
       "id": "pick-drs-zwinger",
@@ -35,7 +45,8 @@
       "costCad": 22,
       "mapsQuery": "Zwinger, Dresden",
       "lat": 51.053,
-      "lon": 13.734
+      "lon": 13.734,
+      "verified": null
     },
     {
       "id": "pick-drs-semperoper",
@@ -51,7 +62,8 @@
       ],
       "mapsQuery": "Semperoper, Dresden",
       "lat": 51.054,
-      "lon": 13.735
+      "lon": 13.735,
+      "verified": null
     },
     {
       "id": "pick-drs-green-vault",
@@ -68,8 +80,18 @@
       ],
       "costCad": 35,
       "mapsQuery": "Historisches Grünes Gewölbe, Dresden",
-      "lat": 51.053,
-      "lon": 13.737
+      "lat": 51.05252,
+      "lon": 13.73624,
+      "verified": {
+        "source": "overture",
+        "id": "9b0af1d1-293f-465e-8c43-524b259370b2",
+        "name": "Historisches Grünes Gewölbe",
+        "distanceM": 75,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.053,
+        "authorLon": 13.737
+      }
     },
     {
       "id": "pick-drs-fuerstenzug",
@@ -83,8 +105,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Fürstenzug, Dresden",
-      "lat": 51.053,
-      "lon": 13.739
+      "lat": 51.05279,
+      "lon": 13.73891,
+      "verified": {
+        "source": "overture",
+        "id": "e5976eac-7e07-410f-bf8e-6ca4741642c6",
+        "name": "Fürstenzug",
+        "distanceM": 24,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.053,
+        "authorLon": 13.739
+      }
     },
     {
       "id": "pick-drs-albertinum",
@@ -101,7 +133,8 @@
       "costCad": 18,
       "mapsQuery": "Albertinum, Dresden",
       "lat": 51.051,
-      "lon": 13.745
+      "lon": 13.745,
+      "verified": null
     },
     {
       "id": "pick-drs-hofkirche",
@@ -118,8 +151,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Kathedrale Sanctissimae Trinitatis, Dresden",
-      "lat": 51.054,
-      "lon": 13.737
+      "lat": 51.05356,
+      "lon": 13.73748,
+      "verified": {
+        "source": "overture",
+        "id": "bdcacf90-a261-4af7-bbed-67a92fc5db3c",
+        "name": "Kathedrale Sanctissimae Trinitatis",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.054,
+        "authorLon": 13.737
+      }
     },
     {
       "id": "pick-drs-military-history-museum",
@@ -136,8 +179,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Militärhistorisches Museum der Bundeswehr, Dresden",
-      "lat": 51.081,
-      "lon": 13.765
+      "lat": 51.07833,
+      "lon": 13.76,
+      "verified": {
+        "source": "overture",
+        "id": "e9da5360-5a3c-45f1-b01a-432fa2255eca",
+        "name": "Militärhistorisches Museum der Bundeswehr - MHM Dresden",
+        "distanceM": 459,
+        "score": 0.865,
+        "release": "2026-12-16.0",
+        "authorLat": 51.081,
+        "authorLon": 13.765
+      }
     },
     {
       "id": "pick-drs-kunsthofpassage",
@@ -151,8 +204,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Kunsthofpassage, Dresden",
-      "lat": 51.068,
-      "lon": 13.754
+      "lat": 51.06754,
+      "lon": 13.75445,
+      "verified": {
+        "source": "overture",
+        "id": "da14d87a-54ec-4395-9ee1-de6259dc6ea1",
+        "name": "Kunsthofpassage Dresden",
+        "distanceM": 60,
+        "score": 0.811,
+        "release": "2026-12-16.0",
+        "authorLat": 51.068,
+        "authorLon": 13.754
+      }
     },
     {
       "id": "pick-drs-bruehlsche-terrasse",
@@ -169,8 +232,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Brühlsche Terrasse, Dresden",
-      "lat": 51.053,
-      "lon": 13.743
+      "lat": 51.05322,
+      "lon": 13.74356,
+      "verified": {
+        "source": "overture",
+        "id": "336793bf-c15a-47b8-bae9-74721dc73e62",
+        "name": "Brühlsche Terrasse",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.053,
+        "authorLon": 13.743
+      }
     },
     {
       "id": "pick-drs-grosser-garten",
@@ -186,8 +259,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Großer Garten, Dresden",
-      "lat": 51.038,
-      "lon": 13.763
+      "lat": 51.03711,
+      "lon": 13.76312,
+      "verified": {
+        "source": "overture",
+        "id": "b942cb85-cd81-4d64-9097-a025abb8bb96",
+        "name": "Großer Garten",
+        "distanceM": 99,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.038,
+        "authorLon": 13.763
+      }
     },
     {
       "id": "pick-drs-blaues-wunder",
@@ -204,8 +287,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Blaues Wunder, Dresden",
-      "lat": 51.053,
-      "lon": 13.809
+      "lat": 51.05111,
+      "lon": 13.81051,
+      "verified": {
+        "source": "overture",
+        "id": "c1af4ee0-3a3e-4ea2-9fe0-6c2abfb175a4",
+        "name": "Blaues Wunder",
+        "distanceM": 235,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.053,
+        "authorLon": 13.809
+      }
     },
     {
       "id": "pick-drs-pillnitz",
@@ -223,7 +316,8 @@
       "costCad": 15,
       "mapsQuery": "Schloss & Park Pillnitz, Dresden",
       "lat": 51.009,
-      "lon": 13.87
+      "lon": 13.87,
+      "verified": null
     },
     {
       "id": "pick-drs-moritzburg",
@@ -240,8 +334,18 @@
       ],
       "costCad": 18,
       "mapsQuery": "Schloss Moritzburg, Dresden",
-      "lat": 51.165,
-      "lon": 13.68
+      "lat": 51.16596,
+      "lon": 13.67939,
+      "verified": {
+        "source": "overture",
+        "id": "134ad26a-8d07-4254-8c2f-4bf753cfb41b",
+        "name": "Schloss Moritzburg",
+        "distanceM": 115,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.165,
+        "authorLon": 13.68
+      }
     },
     {
       "id": "pick-drs-meissen-albrechtsburg",
@@ -258,8 +362,18 @@
       "costCad": 18,
       "mapsQuery": "Albrechtsburg, Meissen",
       "dayTrip": true,
-      "lat": 51.166,
-      "lon": 13.471
+      "lat": 51.1665,
+      "lon": 13.47124,
+      "verified": {
+        "source": "overture",
+        "id": "03f7c407-9b05-4ba9-b386-28c08e51d1ac",
+        "name": "Albrechtsburg",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.166,
+        "authorLon": 13.471
+      }
     },
     {
       "id": "pick-drs-bastei",
@@ -277,8 +391,18 @@
       "costCad": 0,
       "mapsQuery": "Basteibrücke, Lohmen",
       "dayTrip": true,
-      "lat": 50.962,
-      "lon": 14.073
+      "lat": 50.96194,
+      "lon": 14.07281,
+      "verified": {
+        "source": "overture",
+        "id": "2a29d0f0-6c01-488f-bdba-c05a4f8d67a3",
+        "name": "Bastei Bridge",
+        "distanceM": 15,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.962,
+        "authorLon": 14.073
+      }
     },
     {
       "id": "pick-drs-pfunds-molkerei",
@@ -293,8 +417,18 @@
         "rain"
       ],
       "mapsQuery": "Pfunds Molkerei, Dresden",
-      "lat": 51.065,
-      "lon": 13.756
+      "lat": 51.06382,
+      "lon": 13.75974,
+      "verified": {
+        "source": "overture",
+        "id": "5d420c02-e7a8-4cb0-9ee4-e081de6c296f",
+        "name": "Pfunds Molkerei",
+        "distanceM": 293,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.065,
+        "authorLon": 13.756
+      }
     },
     {
       "id": "pick-drs-neustaedter-markthalle",
@@ -309,8 +443,18 @@
         "rain"
       ],
       "mapsQuery": "Neustädter Markthalle, Dresden",
-      "lat": 51.062,
-      "lon": 13.747
+      "lat": 51.05825,
+      "lon": 13.74149,
+      "verified": {
+        "source": "overture",
+        "id": "2852d9ed-c6e9-42ac-b6b7-fc27201d4684",
+        "name": "Neustädter Markt",
+        "distanceM": 567,
+        "score": 0.841,
+        "release": "2026-12-16.0",
+        "authorLat": 51.062,
+        "authorLon": 13.747
+      }
     },
     {
       "id": "pick-drs-waldschloesschen",
@@ -325,8 +469,18 @@
         "views"
       ],
       "mapsQuery": "Brauhaus am Waldschlösschen, Dresden",
-      "lat": 51.064,
-      "lon": 13.77
+      "lat": 51.06789,
+      "lon": 13.77828,
+      "verified": {
+        "source": "overture",
+        "id": "47583e58-33ae-479f-840a-8111bd34097b",
+        "name": "Brauhaus am Waldschlösschen",
+        "distanceM": 722,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.064,
+        "authorLon": 13.77
+      }
     },
     {
       "id": "pick-drs-aeussere-neustadt",
@@ -341,8 +495,18 @@
         "nightlife"
       ],
       "mapsQuery": "Alaunstraße, Dresden",
-      "lat": 51.066,
-      "lon": 13.754
+      "lat": 51.06563,
+      "lon": 13.75042,
+      "verified": {
+        "source": "overture",
+        "id": "ec18bde0-c985-494c-ad6c-c979450470e8",
+        "name": "Alaunstraße",
+        "distanceM": 253,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.066,
+        "authorLon": 13.754
+      }
     }
   ],
   "areas": [

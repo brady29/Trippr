@@ -18,8 +18,18 @@
       ],
       "costCad": 9,
       "mapsQuery": "Victoria Memorial, Kolkata",
-      "lat": 22.545,
-      "lon": 88.343
+      "lat": 22.5448,
+      "lon": 88.34255,
+      "verified": {
+        "source": "overture",
+        "id": "c187e6c5-06fd-46e1-9d21-ed5fd425ef9c",
+        "name": "Victoria Memorial",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.545,
+        "authorLon": 88.343
+      }
     },
     {
       "id": "pick-ccu-maidan",
@@ -35,8 +45,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Maidan, Kolkata",
-      "lat": 22.554,
-      "lon": 88.343
+      "lat": 22.55131,
+      "lon": 88.34727,
+      "verified": {
+        "source": "overture",
+        "id": "34dc39fb-b59d-4b51-bf20-d17cd92e17e8",
+        "name": "Maidan",
+        "distanceM": 531,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.554,
+        "authorLon": 88.343
+      }
     },
     {
       "id": "pick-ccu-st-pauls-cathedral",
@@ -50,8 +70,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "St. Paul's Cathedral, Kolkata",
-      "lat": 22.544,
-      "lon": 88.347
+      "lat": 22.54428,
+      "lon": 88.34665,
+      "verified": {
+        "source": "overture",
+        "id": "b794a1e9-1e7c-4a87-8861-842a6f7ef5ee",
+        "name": "St Paul Cathedral Church",
+        "distanceM": 48,
+        "score": 0.811,
+        "release": "2026-12-16.0",
+        "authorLat": 22.544,
+        "authorLon": 88.347
+      }
     },
     {
       "id": "pick-ccu-indian-museum",
@@ -68,8 +98,18 @@
       ],
       "costCad": 9,
       "mapsQuery": "Indian Museum, Kolkata",
-      "lat": 22.558,
-      "lon": 88.351
+      "lat": 22.56711,
+      "lon": 88.35307,
+      "verified": {
+        "source": "overture",
+        "id": "35e23a28-7282-43c0-ac00-f12866e14f0d",
+        "name": "Indian Coffee House",
+        "distanceM": 1035,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.558,
+        "authorLon": 88.351
+      }
     },
     {
       "id": "pick-ccu-howrah-bridge",
@@ -86,8 +126,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Howrah Bridge, Kolkata",
-      "lat": 22.585,
-      "lon": 88.347
+      "lat": 22.58513,
+      "lon": 88.34678,
+      "verified": {
+        "source": "overture",
+        "id": "11b7d735-c791-4a79-8d51-417c455df5da",
+        "name": "Howrah Bridge",
+        "distanceM": 27,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.585,
+        "authorLon": 88.347
+      }
     },
     {
       "id": "pick-ccu-mullick-ghat-flower-market",
@@ -100,8 +150,18 @@
       "priceLevel": "free",
       "goodFor": [],
       "mapsQuery": "Mullick Ghat Flower Market, Kolkata",
-      "lat": 22.584,
-      "lon": 88.349
+      "lat": 22.58192,
+      "lon": 88.34924,
+      "verified": {
+        "source": "overture",
+        "id": "8b977d4e-ab40-4354-9a6f-a7ac5b91ab6c",
+        "name": "Mullick Ghat Flower Market",
+        "distanceM": 233,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.584,
+        "authorLon": 88.349
+      }
     },
     {
       "id": "pick-ccu-princep-ghat",
@@ -117,8 +177,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Princep Ghat, Kolkata",
-      "lat": 22.555,
-      "lon": 88.331
+      "lat": 22.55637,
+      "lon": 88.33092,
+      "verified": {
+        "source": "overture",
+        "id": "fe65060b-6ce5-4d9f-b23f-27e55f0bc928",
+        "name": "Princep Ghat",
+        "distanceM": 153,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.555,
+        "authorLon": 88.331
+      }
     },
     {
       "id": "pick-ccu-kumartuli",
@@ -132,8 +202,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Kumartuli, Kolkata",
-      "lat": 22.601,
-      "lon": 88.36
+      "lat": 22.59904,
+      "lon": 88.36148,
+      "verified": {
+        "source": "overture",
+        "id": "aaf24b37-0480-4874-bc48-ab4732eabaca",
+        "name": "Kumartuli Park",
+        "distanceM": 266,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.601,
+        "authorLon": 88.36
+      }
     },
     {
       "id": "pick-ccu-dakshineswar",
@@ -147,8 +227,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Dakshineswar Kali Temple, Kolkata",
-      "lat": 22.655,
-      "lon": 88.358
+      "lat": 22.65508,
+      "lon": 88.35909,
+      "verified": {
+        "source": "overture",
+        "id": "a1ea7818-98e9-4247-a3f0-ff9fb8696aba",
+        "name": "Dakshineswar Temple",
+        "distanceM": 112,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 22.655,
+        "authorLon": 88.358
+      }
     },
     {
       "id": "pick-ccu-belur-math",
@@ -162,8 +252,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Belur Math, Kolkata",
-      "lat": 22.632,
-      "lon": 88.356
+      "lat": 22.63221,
+      "lon": 88.35647,
+      "verified": {
+        "source": "overture",
+        "id": "ccc9a7cb-374f-499d-806f-b74a39300b47",
+        "name": "Belur Math",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.632,
+        "authorLon": 88.356
+      }
     },
     {
       "id": "pick-ccu-kalighat",
@@ -177,8 +277,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Kalighat Temple, Kolkata",
-      "lat": 22.52,
-      "lon": 88.342
+      "lat": 22.51911,
+      "lon": 88.34688,
+      "verified": {
+        "source": "overture",
+        "id": "9af65714-fec0-445d-b93a-489204aa16e8",
+        "name": "Kalighat Park",
+        "distanceM": 511,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.52,
+        "authorLon": 88.342
+      }
     },
     {
       "id": "pick-ccu-marble-palace",
@@ -194,8 +304,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Marble Palace, Kolkata",
-      "lat": 22.581,
-      "lon": 88.362
+      "lat": 22.58253,
+      "lon": 88.36021,
+      "verified": {
+        "source": "overture",
+        "id": "585df4f4-c502-413e-bad8-439d38b211e4",
+        "name": "Marble Palace",
+        "distanceM": 250,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.581,
+        "authorLon": 88.362
+      }
     },
     {
       "id": "pick-ccu-jorasanko-thakur-bari",
@@ -210,8 +330,18 @@
         "rain"
       ],
       "mapsQuery": "Jorasanko Thakur Bari, Kolkata",
-      "lat": 22.586,
-      "lon": 88.36
+      "lat": 22.58439,
+      "lon": 88.35941,
+      "verified": {
+        "source": "overture",
+        "id": "76910fca-172b-42c1-af0c-84faf836c61a",
+        "name": "Jorasanko Thakur Bari",
+        "distanceM": 189,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.586,
+        "authorLon": 88.36
+      }
     },
     {
       "id": "pick-ccu-college-street",
@@ -224,8 +354,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "College Street, Kolkata",
-      "lat": 22.575,
-      "lon": 88.363
+      "lat": 22.57682,
+      "lon": 88.36427,
+      "verified": {
+        "source": "overture",
+        "id": "6065678e-f40f-4ab1-a8d6-7e3998ffe750",
+        "name": "College Street",
+        "distanceM": 241,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.575,
+        "authorLon": 88.363
+      }
     },
     {
       "id": "pick-ccu-indian-coffee-house",
@@ -240,8 +380,18 @@
         "rain"
       ],
       "mapsQuery": "Indian Coffee House, Kolkata",
-      "lat": 22.576,
-      "lon": 88.363
+      "lat": 22.57614,
+      "lon": 88.36401,
+      "verified": {
+        "source": "overture",
+        "id": "485d74ce-4381-4e1e-aab7-aa20f7d96acb",
+        "name": "The Indian Coffee House",
+        "distanceM": 105,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.576,
+        "authorLon": 88.363
+      }
     },
     {
       "id": "pick-ccu-new-market",
@@ -256,8 +406,18 @@
         "rain"
       ],
       "mapsQuery": "New Market, Kolkata",
-      "lat": 22.56,
-      "lon": 88.352
+      "lat": 22.56663,
+      "lon": 88.36663,
+      "verified": {
+        "source": "overture",
+        "id": "9db85a34-2683-48dd-9ad9-ad48e03ba1d6",
+        "name": "New Market",
+        "distanceM": 1674,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.56,
+        "authorLon": 88.352
+      }
     },
     {
       "id": "pick-ccu-flurys",
@@ -272,8 +432,18 @@
         "rain"
       ],
       "mapsQuery": "Flurys, Kolkata",
-      "lat": 22.553,
-      "lon": 88.352
+      "lat": 22.5528,
+      "lon": 88.35254,
+      "verified": {
+        "source": "overture",
+        "id": "52febe69-ef83-4bd5-b209-4f3856fb0a37",
+        "name": "Flurys",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.553,
+        "authorLon": 88.352
+      }
     },
     {
       "id": "pick-ccu-peter-cat",
@@ -288,8 +458,18 @@
         "rain"
       ],
       "mapsQuery": "Peter Cat, Kolkata",
-      "lat": 22.553,
-      "lon": 88.353
+      "lat": 22.55266,
+      "lon": 88.35257,
+      "verified": {
+        "source": "overture",
+        "id": "4bf5c268-41c6-49c5-80b7-750211c5635c",
+        "name": "Peter Cat",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.553,
+        "authorLon": 88.353
+      }
     },
     {
       "id": "pick-ccu-balaram-mullick",
@@ -302,8 +482,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Balaram Mullick & Radharaman Mullick, Kolkata",
-      "lat": 22.532,
-      "lon": 88.346
+      "lat": 22.53313,
+      "lon": 88.347,
+      "verified": {
+        "source": "overture",
+        "id": "4d70be96-6484-4c6a-9a24-75ee51fae540",
+        "name": "Balaram Mullick and Radharaman Mullick",
+        "distanceM": 162,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.532,
+        "authorLon": 88.346
+      }
     },
     {
       "id": "pick-ccu-park-street",
@@ -318,8 +508,18 @@
         "nightlife"
       ],
       "mapsQuery": "Park Street, Kolkata",
-      "lat": 22.553,
-      "lon": 88.355
+      "lat": 22.55402,
+      "lon": 88.35165,
+      "verified": {
+        "source": "overture",
+        "id": "fbc38b99-cc7e-449c-8cbd-690ca7309c23",
+        "name": "The Street",
+        "distanceM": 362,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.553,
+        "authorLon": 88.355
+      }
     },
     {
       "id": "pick-ccu-eden-gardens",
@@ -332,8 +532,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Eden Gardens, Kolkata",
-      "lat": 22.565,
-      "lon": 88.343
+      "lat": 22.56458,
+      "lon": 88.34383,
+      "verified": {
+        "source": "overture",
+        "id": "b43427d6-f2e2-4321-b029-c40f886a97d4",
+        "name": "Eden Gardens-Eden Gardens",
+        "distanceM": 97,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.565,
+        "authorLon": 88.343
+      }
     },
     {
       "id": "pick-ccu-botanic-garden",
@@ -348,8 +558,18 @@
         "families"
       ],
       "mapsQuery": "Acharya Jagadish Chandra Bose Indian Botanic Garden, Kolkata",
-      "lat": 22.559,
-      "lon": 88.287
+      "lat": 22.55818,
+      "lon": 88.28922,
+      "verified": {
+        "source": "overture",
+        "id": "170223ad-7545-4a2e-bff1-51a6cb65f51d",
+        "name": "Acharya Jagadish Chandra Bose Indian Botanic Garden",
+        "distanceM": 245,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.559,
+        "authorLon": 88.287
+      }
     }
   ],
   "areas": [

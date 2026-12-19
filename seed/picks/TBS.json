@@ -18,7 +18,8 @@
       "costCad": 0,
       "mapsQuery": "Narikala Fortress, Tbilisi",
       "lat": 41.688,
-      "lon": 44.808
+      "lon": 44.808,
+      "verified": null
     },
     {
       "id": "pick-tbs-sulfur-baths",
@@ -35,7 +36,8 @@
       ],
       "mapsQuery": "Abanotubani Sulphur Baths, Tbilisi",
       "lat": 41.688,
-      "lon": 44.811
+      "lon": 44.811,
+      "verified": null
     },
     {
       "id": "pick-tbs-bridge-of-peace",
@@ -53,7 +55,17 @@
       "costCad": 0,
       "mapsQuery": "Bridge of Peace, Tbilisi",
       "lat": 41.693,
-      "lon": 44.809
+      "lon": 44.80828,
+      "verified": {
+        "source": "overture",
+        "id": "17754179-db86-4ce5-87d6-de41b398e3ab",
+        "name": "Bridge of Peace",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.693,
+        "authorLon": 44.809
+      }
     },
     {
       "id": "pick-tbs-sameba",
@@ -70,8 +82,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Holy Trinity Cathedral, Tbilisi",
-      "lat": 41.698,
-      "lon": 44.817
+      "lat": 41.69763,
+      "lon": 44.81647,
+      "verified": {
+        "source": "overture",
+        "id": "dc2de9d7-54e2-4854-9caa-02204f067127",
+        "name": "Holy Trinity Cathedral of Tbilisi",
+        "distanceM": 60,
+        "score": 0.851,
+        "release": "2026-12-16.0",
+        "authorLat": 41.698,
+        "authorLon": 44.817
+      }
     },
     {
       "id": "pick-tbs-national-museum",
@@ -88,8 +110,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Georgian National Museum, Tbilisi",
-      "lat": 41.696,
-      "lon": 44.8
+      "lat": 41.6987,
+      "lon": 44.79926,
+      "verified": {
+        "source": "overture",
+        "id": "7f162779-d4e6-4386-966d-d4f6df9cde8b",
+        "name": "Georgian National Museum Shops",
+        "distanceM": 307,
+        "score": 0.867,
+        "release": "2026-12-16.0",
+        "authorLat": 41.696,
+        "authorLon": 44.8
+      }
     },
     {
       "id": "pick-tbs-rustaveli",
@@ -104,8 +136,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Rustaveli Avenue, Tbilisi",
-      "lat": 41.698,
-      "lon": 44.797
+      "lat": 41.69959,
+      "lon": 44.79653,
+      "verified": {
+        "source": "overture",
+        "id": "50e10a36-35b6-4989-a1d4-c3a49d777e08",
+        "name": "რუსთაველის გამზირი",
+        "distanceM": 181,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.698,
+        "authorLon": 44.797
+      }
     },
     {
       "id": "pick-tbs-dry-bridge",
@@ -119,8 +161,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Dry Bridge Market, Tbilisi",
-      "lat": 41.696,
-      "lon": 44.806
+      "lat": 41.701,
+      "lon": 44.80311,
+      "verified": {
+        "source": "overture",
+        "id": "37f01ba9-2746-42d1-a456-4f6539efd7fc",
+        "name": "Dry Bridge Market",
+        "distanceM": 606,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.696,
+        "authorLon": 44.806
+      }
     },
     {
       "id": "pick-tbs-fabrika",
@@ -137,7 +189,8 @@
       ],
       "mapsQuery": "Fabrika, Tbilisi",
       "lat": 41.709,
-      "lon": 44.803
+      "lon": 44.803,
+      "verified": null
     },
     {
       "id": "pick-tbs-dezerter-bazaar",
@@ -151,8 +204,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Dezerter Bazaar, Tbilisi",
-      "lat": 41.72,
-      "lon": 44.798
+      "lat": 41.72126,
+      "lon": 44.79393,
+      "verified": {
+        "source": "overture",
+        "id": "2fe65910-3ee3-428b-9ab7-e95db65fbd2c",
+        "name": "Dezerter Bazaar",
+        "distanceM": 365,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.72,
+        "authorLon": 44.798
+      }
     },
     {
       "id": "pick-tbs-mtatsminda-park",
@@ -169,8 +232,18 @@
         "families"
       ],
       "mapsQuery": "Mtatsminda Park, Tbilisi",
-      "lat": 41.695,
-      "lon": 44.786
+      "lat": 41.69634,
+      "lon": 44.79211,
+      "verified": {
+        "source": "overture",
+        "id": "c9db3e83-4c94-432c-b69d-d881e212ad77",
+        "name": "Hotel Mtatsminda",
+        "distanceM": 529,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.695,
+        "authorLon": 44.786
+      }
     },
     {
       "id": "pick-tbs-mother-of-georgia",
@@ -188,7 +261,8 @@
       "costCad": 0,
       "mapsQuery": "Kartlis Deda, Tbilisi",
       "lat": 41.688,
-      "lon": 44.805
+      "lon": 44.805,
+      "verified": null
     },
     {
       "id": "pick-tbs-botanical-garden",
@@ -206,7 +280,8 @@
       "costCad": 3,
       "mapsQuery": "National Botanical Garden of Georgia, Tbilisi",
       "lat": 41.686,
-      "lon": 44.803
+      "lon": 44.803,
+      "verified": null
     },
     {
       "id": "pick-tbs-anchiskhati",
@@ -222,7 +297,8 @@
       "costCad": 0,
       "mapsQuery": "Anchiskhati Basilica, Tbilisi",
       "lat": 41.696,
-      "lon": 44.807
+      "lon": 44.807,
+      "verified": null
     },
     {
       "id": "pick-tbs-gabriadze",
@@ -239,7 +315,8 @@
       ],
       "mapsQuery": "Gabriadze Theatre and Clock Tower, Tbilisi",
       "lat": 41.696,
-      "lon": 44.807
+      "lon": 44.807,
+      "verified": null
     },
     {
       "id": "pick-tbs-shardeni",
@@ -256,7 +333,8 @@
       ],
       "mapsQuery": "Shardeni Street, Tbilisi",
       "lat": 41.692,
-      "lon": 44.808
+      "lon": 44.808,
+      "verified": null
     },
     {
       "id": "pick-tbs-vino-underground",
@@ -273,8 +351,18 @@
         "rain"
       ],
       "mapsQuery": "Vino Underground, Tbilisi",
-      "lat": 41.693,
-      "lon": 44.803
+      "lat": 41.69096,
+      "lon": 44.80132,
+      "verified": {
+        "source": "overture",
+        "id": "ec048fcb-2d2a-4d4b-8520-428f3d9f3f4a",
+        "name": "ღVino Underground",
+        "distanceM": 267,
+        "score": 0.935,
+        "release": "2026-12-16.0",
+        "authorLat": 41.693,
+        "authorLon": 44.803
+      }
     },
     {
       "id": "pick-tbs-aghmashenebeli",
@@ -289,8 +377,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Aghmashenebeli Avenue, Tbilisi",
-      "lat": 41.711,
-      "lon": 44.797
+      "lat": 41.71077,
+      "lon": 44.79623,
+      "verified": {
+        "source": "overture",
+        "id": "87858ab4-b864-4104-8e99-63c10f4c5e5f",
+        "name": "Mini Hotel on Aghmashenebeli Avenue",
+        "distanceM": 69,
+        "score": 0.87,
+        "release": "2026-12-16.0",
+        "authorLat": 41.711,
+        "authorLon": 44.797
+      }
     },
     {
       "id": "pick-tbs-bassiani",
@@ -306,8 +404,18 @@
         "nightlife"
       ],
       "mapsQuery": "Bassiani, Tbilisi",
-      "lat": 41.723,
-      "lon": 44.79
+      "lat": 41.72313,
+      "lon": 44.79104,
+      "verified": {
+        "source": "overture",
+        "id": "0886d631-dab7-4735-810e-feca7e89d2b0",
+        "name": "Bassiani",
+        "distanceM": 88,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.723,
+        "authorLon": 44.79
+      }
     },
     {
       "id": "pick-tbs-ethnographic-museum",
@@ -326,7 +434,8 @@
       "costCad": 3,
       "mapsQuery": "Open Air Museum of Ethnography, Tbilisi",
       "lat": 41.707,
-      "lon": 44.761
+      "lon": 44.761,
+      "verified": null
     },
     {
       "id": "pick-tbs-turtle-lake",
@@ -343,8 +452,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Turtle Lake, Tbilisi",
-      "lat": 41.705,
-      "lon": 44.755
+      "lat": 41.70049,
+      "lon": 44.75423,
+      "verified": {
+        "source": "overture",
+        "id": "6a350d6a-78e1-41ec-9f85-c53da933bcbb",
+        "name": "Turtle Lake",
+        "distanceM": 506,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.705,
+        "authorLon": 44.755
+      }
     },
     {
       "id": "pick-tbs-chronicle",
@@ -362,7 +481,8 @@
       "costCad": 0,
       "mapsQuery": "Chronicle of Georgia, Tbilisi",
       "lat": 41.771,
-      "lon": 44.808
+      "lon": 44.808,
+      "verified": null
     },
     {
       "id": "pick-tbs-svetitskhoveli",
@@ -377,8 +497,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Svetitskhoveli Cathedral, Mtskheta",
-      "lat": 41.842,
-      "lon": 44.721
+      "lat": 41.84223,
+      "lon": 44.72087,
+      "verified": {
+        "source": "overture",
+        "id": "c0c94cef-f2a3-4ef5-813d-9d45c0e258ce",
+        "name": "Svetitskhoveli Cathedral",
+        "distanceM": 28,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.842,
+        "authorLon": 44.721
+      }
     },
     {
       "id": "pick-tbs-jvari",
@@ -396,7 +526,8 @@
       "costCad": 0,
       "mapsQuery": "Jvari Monastery, Mtskheta",
       "lat": 41.838,
-      "lon": 44.734
+      "lon": 44.734,
+      "verified": null
     },
     {
       "id": "pick-tbs-gergeti",
@@ -414,7 +545,8 @@
       "mapsQuery": "Gergeti Trinity Church, Stepantsminda",
       "dayTrip": true,
       "lat": 42.662,
-      "lon": 44.62
+      "lon": 44.62,
+      "verified": null
     },
     {
       "id": "pick-tbs-sighnaghi",
@@ -431,8 +563,18 @@
       ],
       "mapsQuery": "Sighnaghi, Kakheti",
       "dayTrip": true,
-      "lat": 41.619,
-      "lon": 45.922
+      "lat": 41.62227,
+      "lon": 45.9189,
+      "verified": {
+        "source": "overture",
+        "id": "64739ccc-30b1-47d0-ade5-e64d78e50344",
+        "name": "Sighnaghi Art Hotel",
+        "distanceM": 446,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 41.619,
+        "authorLon": 45.922
+      }
     }
   ],
   "areas": [

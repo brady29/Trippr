@@ -17,8 +17,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Palace of the Parliament, Bucharest",
-      "lat": 44.427,
-      "lon": 26.088
+      "lat": 44.42807,
+      "lon": 26.08838,
+      "verified": {
+        "source": "overture",
+        "id": "6871a2d5-8984-4959-bc79-aca872b46022",
+        "name": "Palatul Parlamentului",
+        "distanceM": 123,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.427,
+        "authorLon": 26.088
+      }
     },
     {
       "id": "pick-buh-old-town",
@@ -34,8 +44,18 @@
         "nightlife"
       ],
       "mapsQuery": "Old Town (Lipscani), Bucharest",
-      "lat": 44.431,
-      "lon": 26.101
+      "lat": 44.43203,
+      "lon": 26.09973,
+      "verified": {
+        "source": "overture",
+        "id": "0bc2274a-9a6f-4e49-9e82-5c131e04e387",
+        "name": "Centrul Vechi",
+        "distanceM": 153,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.431,
+        "authorLon": 26.101
+      }
     },
     {
       "id": "pick-buh-stavropoleos",
@@ -51,7 +71,8 @@
       "costCad": 0,
       "mapsQuery": "Stavropoleos Monastery, Bucharest",
       "lat": 44.432,
-      "lon": 26.098
+      "lon": 26.098,
+      "verified": null
     },
     {
       "id": "pick-buh-caru-cu-bere",
@@ -68,7 +89,17 @@
       ],
       "mapsQuery": "Caru' cu Bere, Bucharest",
       "lat": 44.432,
-      "lon": 26.099
+      "lon": 26.09772,
+      "verified": {
+        "source": "overture",
+        "id": "7e26da05-45fd-4519-b2cc-b34f0574944b",
+        "name": "Caru cu Bere",
+        "distanceM": 101,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.432,
+        "authorLon": 26.099
+      }
     },
     {
       "id": "pick-buh-hanul-lui-manuc",
@@ -82,8 +113,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Hanul lui Manuc, Bucharest",
-      "lat": 44.43,
-      "lon": 26.102
+      "lat": 44.42959,
+      "lon": 26.1019,
+      "verified": {
+        "source": "overture",
+        "id": "e833e74f-c849-4173-a323-88d80bea7a32",
+        "name": "Hanul lui Manuc",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.43,
+        "authorLon": 26.102
+      }
     },
     {
       "id": "pick-buh-carturesti-carusel",
@@ -100,8 +141,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cărturești Carusel, Bucharest",
-      "lat": 44.432,
-      "lon": 26.101
+      "lat": 44.43197,
+      "lon": 26.10175,
+      "verified": {
+        "source": "overture",
+        "id": "719be24e-3ecb-4dad-83e8-3f5fabb3b2b1",
+        "name": "Cărturești Carusel",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.432,
+        "authorLon": 26.101
+      }
     },
     {
       "id": "pick-buh-athenaeum",
@@ -117,8 +168,18 @@
         "rain"
       ],
       "mapsQuery": "Romanian Athenaeum, Bucharest",
-      "lat": 44.441,
-      "lon": 26.097
+      "lat": 44.4416,
+      "lon": 26.09715,
+      "verified": {
+        "source": "overture",
+        "id": "78e72bb8-7f3b-4d2f-8887-ca51f8206d50",
+        "name": "Ateneul Român",
+        "distanceM": 68,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.441,
+        "authorLon": 26.097
+      }
     },
     {
       "id": "pick-buh-revolution-square",
@@ -133,8 +194,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Revolution Square, Bucharest",
-      "lat": 44.44,
-      "lon": 26.097
+      "lat": 44.43849,
+      "lon": 26.09753,
+      "verified": {
+        "source": "overture",
+        "id": "2ac4db76-2067-4df7-8eea-c9b5248516f2",
+        "name": "Piața Revoluției",
+        "distanceM": 173,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.44,
+        "authorLon": 26.097
+      }
     },
     {
       "id": "pick-buh-national-art-museum",
@@ -151,8 +222,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "National Museum of Art of Romania, Bucharest",
-      "lat": 44.439,
-      "lon": 26.096
+      "lat": 44.43932,
+      "lon": 26.09604,
+      "verified": {
+        "source": "overture",
+        "id": "1e843558-5a5b-4fea-9cec-425c4289087a",
+        "name": "Muzeul Național de Artă al României",
+        "distanceM": 36,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.439,
+        "authorLon": 26.096
+      }
     },
     {
       "id": "pick-buh-calea-victoriei",
@@ -167,8 +248,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Calea Victoriei, Bucharest",
-      "lat": 44.437,
-      "lon": 26.097
+      "lat": 44.4374,
+      "lon": 26.0981,
+      "verified": {
+        "source": "overture",
+        "id": "a69ca174-353e-4903-80c8-91f2e26cf051",
+        "name": "Calea Victoriei",
+        "distanceM": 98,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.437,
+        "authorLon": 26.097
+      }
     },
     {
       "id": "pick-buh-cismigiu",
@@ -185,8 +276,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cișmigiu Gardens, Bucharest",
-      "lat": 44.437,
-      "lon": 26.091
+      "lat": 44.43603,
+      "lon": 26.09102,
+      "verified": {
+        "source": "overture",
+        "id": "e6c2f74d-c0c5-4a39-9948-c3dc6c0303f7",
+        "name": "Grădina Cișmigiu",
+        "distanceM": 108,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.437,
+        "authorLon": 26.091
+      }
     },
     {
       "id": "pick-buh-herastrau",
@@ -203,8 +304,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "King Michael I Park, Bucharest",
-      "lat": 44.47,
-      "lon": 26.081
+      "lat": 44.46797,
+      "lon": 26.08455,
+      "verified": {
+        "source": "overture",
+        "id": "726969a6-19ee-44e1-bcef-5ce549228681",
+        "name": "Parcul Regele Mihai I",
+        "distanceM": 361,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.47,
+        "authorLon": 26.081
+      }
     },
     {
       "id": "pick-buh-village-museum",
@@ -222,7 +333,8 @@
       "costCad": 6,
       "mapsQuery": "National Village Museum, Bucharest",
       "lat": 44.473,
-      "lon": 26.077
+      "lon": 26.077,
+      "verified": null
     },
     {
       "id": "pick-buh-arc-de-triomphe",
@@ -237,8 +349,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Arcul de Triumf, Bucharest",
-      "lat": 44.467,
-      "lon": 26.078
+      "lat": 44.46724,
+      "lon": 26.07814,
+      "verified": {
+        "source": "overture",
+        "id": "0bb07297-1889-4aa1-b2ab-e64bbc1fb617",
+        "name": "Arcul de Triumf",
+        "distanceM": 29,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.467,
+        "authorLon": 26.078
+      }
     },
     {
       "id": "pick-buh-peasant-museum",
@@ -255,8 +377,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Museum of the Romanian Peasant, Bucharest",
-      "lat": 44.454,
-      "lon": 26.085
+      "lat": 44.45445,
+      "lon": 26.08361,
+      "verified": {
+        "source": "overture",
+        "id": "725ecc51-42ad-4bb6-8ad1-1b5d7bfc7b65",
+        "name": "Muzeul Taranului Roman",
+        "distanceM": 121,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.454,
+        "authorLon": 26.085
+      }
     },
     {
       "id": "pick-buh-antipa-museum",
@@ -274,8 +406,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Grigore Antipa Natural History Museum, Bucharest",
-      "lat": 44.453,
-      "lon": 26.084
+      "lat": 44.45314,
+      "lon": 26.0847,
+      "verified": {
+        "source": "overture",
+        "id": "85e0eda3-b7b2-417e-a950-39a91d8f8429",
+        "name": "Muzeul Național de Istorie Naturală „Grigore Antipa”",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.453,
+        "authorLon": 26.084
+      }
     },
     {
       "id": "pick-buh-botanical-garden",
@@ -292,8 +434,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Bucharest Botanical Garden, Bucharest",
-      "lat": 44.437,
-      "lon": 26.064
+      "lat": 44.43678,
+      "lon": 26.06566,
+      "verified": {
+        "source": "overture",
+        "id": "779a79f9-a974-425a-9937-8812bab8a66b",
+        "name": "Museum Botanical Garden of Bucharest",
+        "distanceM": 134,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.437,
+        "authorLon": 26.064
+      }
     },
     {
       "id": "pick-buh-obor-market",
@@ -309,8 +461,18 @@
         "rain"
       ],
       "mapsQuery": "Obor Market, Bucharest",
-      "lat": 44.45,
-      "lon": 26.126
+      "lat": 44.44916,
+      "lon": 26.13058,
+      "verified": {
+        "source": "overture",
+        "id": "ef846392-3d76-4be7-b9c4-c8dee9ef2cd4",
+        "name": "Piața Obor",
+        "distanceM": 376,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.45,
+        "authorLon": 26.126
+      }
     },
     {
       "id": "pick-buh-therme",
@@ -328,7 +490,8 @@
       ],
       "mapsQuery": "Therme București, Bucharest",
       "lat": 44.539,
-      "lon": 26.043
+      "lon": 26.043,
+      "verified": null
     },
     {
       "id": "pick-buh-mogosoaia",
@@ -345,8 +508,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Mogoșoaia Palace, Bucharest",
-      "lat": 44.529,
-      "lon": 25.997
+      "lat": 44.52768,
+      "lon": 25.99277,
+      "verified": {
+        "source": "overture",
+        "id": "a28b4e7f-2d87-4e73-9d26-fd78b81f280f",
+        "name": "Palatul Mogoșoaia",
+        "distanceM": 366,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.529,
+        "authorLon": 25.997
+      }
     },
     {
       "id": "pick-buh-peles-castle",
@@ -364,8 +537,18 @@
       "costCad": 20,
       "mapsQuery": "Peleș Castle, Sinaia",
       "dayTrip": true,
-      "lat": 45.36,
-      "lon": 25.543
+      "lat": 45.35984,
+      "lon": 25.54255,
+      "verified": {
+        "source": "overture",
+        "id": "da462359-1d02-4ab0-a914-d904a4bf0876",
+        "name": "Peleș Castle",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.36,
+        "authorLon": 25.543
+      }
     }
   ],
   "areas": [

@@ -16,8 +16,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Marina Beach, Chennai",
-      "lat": 13.05,
-      "lon": 80.283
+      "lat": 13.04716,
+      "lon": 80.28279,
+      "verified": {
+        "source": "overture",
+        "id": "fc9ed3a7-3d38-4e6f-af56-aca665735493",
+        "name": "Marina Beach",
+        "distanceM": 317,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.05,
+        "authorLon": 80.283
+      }
     },
     {
       "id": "pick-maa-elliots-beach",
@@ -33,8 +43,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Elliot's Beach, Chennai",
-      "lat": 12.999,
-      "lon": 80.273
+      "lat": 12.9994,
+      "lon": 80.27213,
+      "verified": {
+        "source": "overture",
+        "id": "d0db63b7-d125-4c06-bd4b-db09644f25f9",
+        "name": "Elliot's Beach",
+        "distanceM": 104,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.999,
+        "authorLon": 80.273
+      }
     },
     {
       "id": "pick-maa-kapaleeshwarar",
@@ -48,8 +68,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Kapaleeshwarar Temple, Chennai",
-      "lat": 13.034,
-      "lon": 80.27
+      "lat": 13.03375,
+      "lon": 80.26962,
+      "verified": {
+        "source": "overture",
+        "id": "dea00885-bbf1-4e89-9b72-c111c0278565",
+        "name": "Kapaleeswarar Temple",
+        "distanceM": 50,
+        "score": 0.968,
+        "release": "2026-12-16.0",
+        "authorLat": 13.034,
+        "authorLon": 80.27
+      }
     },
     {
       "id": "pick-maa-santhome",
@@ -64,7 +94,8 @@
       "costCad": 0,
       "mapsQuery": "San Thome Basilica, Chennai",
       "lat": 13.033,
-      "lon": 80.278
+      "lon": 80.278,
+      "verified": null
     },
     {
       "id": "pick-maa-parthasarathy",
@@ -78,8 +109,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Parthasarathy Temple, Chennai",
-      "lat": 13.054,
-      "lon": 80.277
+      "lat": 13.05402,
+      "lon": 80.27599,
+      "verified": {
+        "source": "overture",
+        "id": "d9cab3ef-1985-415e-83ad-f23001e4c8cd",
+        "name": "Parthasarathy Temple",
+        "distanceM": 109,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.054,
+        "authorLon": 80.277
+      }
     },
     {
       "id": "pick-maa-government-museum",
@@ -97,7 +138,8 @@
       "costCad": 5,
       "mapsQuery": "Government Museum, Chennai",
       "lat": 13.07,
-      "lon": 80.256
+      "lon": 80.256,
+      "verified": null
     },
     {
       "id": "pick-maa-fort-st-george",
@@ -110,8 +152,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Fort St. George, Chennai",
-      "lat": 13.08,
-      "lon": 80.287
+      "lat": 13.07964,
+      "lon": 80.28744,
+      "verified": {
+        "source": "overture",
+        "id": "aa3a95db-7a3e-491a-8f0a-7f4cf424bda4",
+        "name": "Fort St. George",
+        "distanceM": 62,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.08,
+        "authorLon": 80.287
+      }
     },
     {
       "id": "pick-maa-valluvar-kottam",
@@ -125,7 +177,8 @@
       "goodFor": [],
       "mapsQuery": "Valluvar Kottam, Chennai",
       "lat": 13.05,
-      "lon": 80.24
+      "lon": 80.24,
+      "verified": null
     },
     {
       "id": "pick-maa-semmozhi-poonga",
@@ -140,8 +193,18 @@
         "families"
       ],
       "mapsQuery": "Semmozhi Poonga, Chennai",
-      "lat": 13.052,
-      "lon": 80.251
+      "lat": 13.05047,
+      "lon": 80.2514,
+      "verified": {
+        "source": "overture",
+        "id": "5f85ea40-a223-495a-b00b-c1b4d8549ac7",
+        "name": "Semmozhi Poonga",
+        "distanceM": 176,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.052,
+        "authorLon": 80.251
+      }
     },
     {
       "id": "pick-maa-theosophical-society",
@@ -155,8 +218,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Theosophical Society, Chennai",
-      "lat": 13.011,
-      "lon": 80.268
+      "lat": 13.00995,
+      "lon": 80.26983,
+      "verified": {
+        "source": "overture",
+        "id": "3c6136f3-eb2c-4580-a551-d3ef7ae5eead",
+        "name": "Theosophical Society - Adyar ",
+        "distanceM": 230,
+        "score": 0.884,
+        "release": "2026-12-16.0",
+        "authorLat": 13.011,
+        "authorLon": 80.268
+      }
     },
     {
       "id": "pick-maa-kalakshetra",
@@ -169,8 +242,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Kalakshetra Foundation, Chennai",
-      "lat": 12.986,
-      "lon": 80.258
+      "lat": 12.9887,
+      "lon": 80.26234,
+      "verified": {
+        "source": "overture",
+        "id": "d004143f-94bb-4427-bb0b-e7d19746ee13",
+        "name": "Kalakshetra Foundation",
+        "distanceM": 557,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.986,
+        "authorLon": 80.258
+      }
     },
     {
       "id": "pick-maa-ratna-cafe",
@@ -185,8 +268,18 @@
         "rain"
       ],
       "mapsQuery": "Ratna Cafe, Chennai",
-      "lat": 13.057,
-      "lon": 80.276
+      "lat": 13.05872,
+      "lon": 80.27409,
+      "verified": {
+        "source": "overture",
+        "id": "d0540a4c-48a3-4f41-99d6-ad85f9bbd169",
+        "name": "Ratna Cafe",
+        "distanceM": 282,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.057,
+        "authorLon": 80.276
+      }
     },
     {
       "id": "pick-maa-karpagambal-mess",
@@ -201,8 +294,18 @@
         "rain"
       ],
       "mapsQuery": "Karpagambal Mess, Chennai",
-      "lat": 13.034,
-      "lon": 80.269
+      "lat": 13.03285,
+      "lon": 80.27116,
+      "verified": {
+        "source": "overture",
+        "id": "3fa850af-da08-4b7e-9ab4-fca952b24f75",
+        "name": "Mylai Karpagambal Mess",
+        "distanceM": 267,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 13.034,
+        "authorLon": 80.269
+      }
     },
     {
       "id": "pick-maa-sowcarpet",
@@ -215,8 +318,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Sowcarpet, Chennai",
-      "lat": 13.092,
-      "lon": 80.279
+      "lat": 13.09441,
+      "lon": 80.28045,
+      "verified": {
+        "source": "overture",
+        "id": "d890b4bc-6787-4c51-ad0a-1dec94ef86f3",
+        "name": "Sowcarpet",
+        "distanceM": 310,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.092,
+        "authorLon": 80.279
+      }
     },
     {
       "id": "pick-maa-kasimedu-fishing-harbour",
@@ -230,7 +343,8 @@
       "goodFor": [],
       "mapsQuery": "Kasimedu Fishing Harbour, Chennai",
       "lat": 13.124,
-      "lon": 80.296
+      "lon": 80.296,
+      "verified": null
     },
     {
       "id": "pick-maa-t-nagar",
@@ -243,8 +357,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "T. Nagar, Chennai",
-      "lat": 13.04,
-      "lon": 80.234
+      "lat": 13.039,
+      "lon": 80.23049,
+      "verified": {
+        "source": "overture",
+        "id": "980c0bf0-bee1-4dfe-8c79-82d5f7dff041",
+        "name": "T. Nagar",
+        "distanceM": 396,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.04,
+        "authorLon": 80.234
+      }
     },
     {
       "id": "pick-maa-chepauk-stadium",
@@ -259,8 +383,18 @@
         "nightlife"
       ],
       "mapsQuery": "M. A. Chidambaram Stadium, Chennai",
-      "lat": 13.063,
-      "lon": 80.279
+      "lat": 13.06277,
+      "lon": 80.2793,
+      "verified": {
+        "source": "overture",
+        "id": "e7b6e734-9773-434e-9eb0-c9dd4533401a",
+        "name": "MA Chidambaram Stadium",
+        "distanceM": 41,
+        "score": 0.923,
+        "release": "2026-12-16.0",
+        "authorLat": 13.063,
+        "authorLon": 80.279
+      }
     },
     {
       "id": "pick-maa-vandalur-zoo",
@@ -276,8 +410,18 @@
       ],
       "mapsQuery": "Arignar Anna Zoological Park, Chennai",
       "dayTrip": true,
-      "lat": 12.879,
-      "lon": 80.082
+      "lat": 12.87977,
+      "lon": 80.08082,
+      "verified": {
+        "source": "overture",
+        "id": "f122dc73-17e1-4b61-939c-544cc8370122",
+        "name": "Arignar Anna Zoological Park",
+        "distanceM": 154,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.879,
+        "authorLon": 80.082
+      }
     },
     {
       "id": "pick-maa-dakshinachitra",
@@ -293,8 +437,18 @@
       ],
       "mapsQuery": "DakshinaChitra, Chennai",
       "dayTrip": true,
-      "lat": 12.823,
-      "lon": 80.241
+      "lat": 12.82254,
+      "lon": 80.24288,
+      "verified": {
+        "source": "overture",
+        "id": "30d65fc7-805d-46e8-b560-54bbbe64330f",
+        "name": "DakshinaChitra Museum",
+        "distanceM": 210,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.823,
+        "authorLon": 80.241
+      }
     },
     {
       "id": "pick-maa-shore-temple",
@@ -311,8 +465,18 @@
       "costCad": 10,
       "mapsQuery": "Shore Temple, Mamallapuram",
       "dayTrip": true,
-      "lat": 12.617,
-      "lon": 80.199
+      "lat": 12.61641,
+      "lon": 80.19938,
+      "verified": {
+        "source": "overture",
+        "id": "94cf60dc-32aa-4e2b-9088-f9fe929ad62d",
+        "name": "Shore Temple",
+        "distanceM": 77,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.617,
+        "authorLon": 80.199
+      }
     }
   ],
   "areas": [
