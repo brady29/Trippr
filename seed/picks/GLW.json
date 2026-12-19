@@ -1,0 +1,384 @@
+{
+  "city": "GLW",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-glw-eyre-square",
+      "title": "Eyre Square",
+      "category": "park_garden",
+      "summary": "The green central square with the Quincentennial Fountain, ringed by hotels and pubs and next to the station.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Eyre Square, Galway",
+      "lat": 53.274,
+      "lon": -9.049
+    },
+    {
+      "id": "pick-glw-shop-street",
+      "title": "Shop Street",
+      "category": "shopping",
+      "summary": "The pedestrian spine of the Latin Quarter, lively with buskers, painted shopfronts and medieval Lynch's Castle.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "mapsQuery": "Shop Street, Galway",
+      "lat": 53.272,
+      "lon": -9.053
+    },
+    {
+      "id": "pick-glw-spanish-arch",
+      "title": "Spanish Arch",
+      "category": "historic_site",
+      "summary": "A 16th-century remnant of the city walls on the Corrib estuary, where people gather on sunny evenings.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Spanish Arch, Galway",
+      "lat": 53.27,
+      "lon": -9.054
+    },
+    {
+      "id": "pick-glw-galway-city-museum",
+      "title": "Galway City Museum",
+      "category": "museum",
+      "summary": "Local history, a Galway hooker boat and a gallery on the sea, in a modern building by the Spanish Arch.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Galway City Museum, Galway",
+      "lat": 53.27,
+      "lon": -9.054
+    },
+    {
+      "id": "pick-glw-galway-cathedral",
+      "title": "Galway Cathedral",
+      "category": "place_of_worship",
+      "summary": "A 1960s limestone cathedral with a green copper dome and colourful mosaics, beside the Salmon Weir Bridge.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Galway Cathedral, Galway",
+      "lat": 53.275,
+      "lon": -9.058
+    },
+    {
+      "id": "pick-glw-st-nicholas-church",
+      "title": "St Nicholas' Collegiate Church",
+      "category": "place_of_worship",
+      "summary": "Ireland's largest medieval parish church in continuous use, where Columbus is said to have prayed.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "St Nicholas' Collegiate Church, Galway",
+      "lat": 53.273,
+      "lon": -9.054
+    },
+    {
+      "id": "pick-glw-long-walk",
+      "title": "The Long Walk",
+      "category": "landmark",
+      "summary": "A row of brightly painted houses along the quay, best seen from across the river at the Claddagh.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "The Long Walk, Galway",
+      "lat": 53.269,
+      "lon": -9.052
+    },
+    {
+      "id": "pick-glw-claddagh",
+      "title": "The Claddagh",
+      "category": "historic_site",
+      "summary": "The old fishing village across the river, home of the Claddagh ring, with swans on the water at Nimmo's Pier.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "The Claddagh, Galway",
+      "lat": 53.268,
+      "lon": -9.057
+    },
+    {
+      "id": "pick-glw-salthill-promenade",
+      "title": "Salthill Promenade",
+      "category": "beach",
+      "summary": "A 3 km seafront walk with views across Galway Bay to the Burren; walkers traditionally kick the wall at the end.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Salthill Promenade, Galway",
+      "lat": 53.259,
+      "lon": -9.077
+    },
+    {
+      "id": "pick-glw-galway-atlantaquaria",
+      "title": "Galway Atlantaquaria",
+      "category": "aquarium_zoo",
+      "summary": "Ireland's National Aquarium on the Salthill seafront, with native fish, rays and a touch pool.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Galway Atlantaquaria, Galway",
+      "lat": 53.26,
+      "lon": -9.069
+    },
+    {
+      "id": "pick-glw-galway-market",
+      "title": "Galway Market",
+      "category": "market",
+      "summary": "A market around St Nicholas' Church with crafts, produce and hot food stalls, busiest on Saturdays.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Galway Market, Galway",
+      "lat": 53.273,
+      "lon": -9.054
+    },
+    {
+      "id": "pick-glw-mcdonaghs",
+      "title": "McDonagh's",
+      "category": "restaurant",
+      "summary": "A family-run fish and chip shop and seafood restaurant on Quay Street, serving the city since 1902.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "McDonagh's, Galway",
+      "lat": 53.271,
+      "lon": -9.054
+    },
+    {
+      "id": "pick-glw-tig-coili",
+      "title": "Tig Cóilí",
+      "category": "bar",
+      "summary": "A small pub where traditional music sessions run twice a day and local musicians drop in to play.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Tig Cóilí, Galway",
+      "lat": 53.273,
+      "lon": -9.054
+    },
+    {
+      "id": "pick-glw-crane-bar",
+      "title": "The Crane Bar",
+      "category": "bar",
+      "summary": "A pub across the river whose upstairs room hosts some of the city's best traditional music sessions.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "The Crane Bar, Galway",
+      "lat": 53.27,
+      "lon": -9.061
+    },
+    {
+      "id": "pick-glw-quays-bar",
+      "title": "The Quays",
+      "category": "bar",
+      "summary": "A sprawling Latin Quarter pub fitted with church interiors, with live bands most nights.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "The Quays, Galway",
+      "lat": 53.271,
+      "lon": -9.054
+    },
+    {
+      "id": "pick-glw-druid-theatre",
+      "title": "Druid Theatre",
+      "category": "performance",
+      "summary": "A small, internationally known theatre company staging Irish plays in a converted warehouse in the Latin Quarter.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Druid Theatre, Galway",
+      "lat": 53.271,
+      "lon": -9.055
+    },
+    {
+      "id": "pick-glw-charlie-byrnes",
+      "title": "Charlie Byrne's Bookshop",
+      "category": "shopping",
+      "summary": "A maze of rooms crammed with new, second-hand and bargain books, a browsing stop off Middle Street.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Charlie Byrne's Bookshop, Galway",
+      "lat": 53.272,
+      "lon": -9.056
+    },
+    {
+      "id": "pick-glw-cliffs-of-moher",
+      "title": "Cliffs of Moher",
+      "category": "viewpoint",
+      "summary": "Sheer cliffs rising 200 metres above the Atlantic in County Clare, reached on a drive through the Burren.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Cliffs of Moher, Galway",
+      "lat": 52.972,
+      "lon": -9.426,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-glw-dun-aonghasa",
+      "title": "Dún Aonghasa",
+      "nameLocal": "Inis Mór",
+      "category": "historic_site",
+      "summary": "A prehistoric stone fort on the cliff edge of Inis Mór, the largest Aran Island, reached by ferry from Rossaveal.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Dún Aonghasa, Galway",
+      "lat": 53.125,
+      "lon": -9.767,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-glw-kylemore-abbey",
+      "title": "Kylemore Abbey",
+      "category": "castle_palace",
+      "summary": "A neo-Gothic castle on a Connemara lake, with a Victorian walled garden; the drive crosses wild bog and mountains.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Kylemore Abbey, Galway",
+      "lat": 53.562,
+      "lon": -9.889,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-glw-latin-quarter",
+      "name": "Latin Quarter",
+      "vibes": [
+        "central",
+        "nightlife",
+        "food"
+      ],
+      "lat": 53.272,
+      "lon": -9.053
+    },
+    {
+      "id": "area-glw-eyre-square",
+      "name": "Eyre Square",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 53.274,
+      "lon": -9.049
+    },
+    {
+      "id": "area-glw-west-end",
+      "name": "West End and the Claddagh",
+      "vibes": [
+        "food",
+        "nightlife",
+        "budget"
+      ],
+      "lat": 53.269,
+      "lon": -9.06
+    },
+    {
+      "id": "area-glw-salthill",
+      "name": "Salthill",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 53.259,
+      "lon": -9.08
+    }
+  ]
+}

@@ -1,0 +1,463 @@
+{
+  "city": "VNO",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-vno-vilnius-cathedral",
+      "title": "Vilnius Cathedral",
+      "nameLocal": "Vilniaus arkikatedra bazilika",
+      "category": "place_of_worship",
+      "summary": "A white neoclassical cathedral with a free-standing bell tower, its crypt and Baroque St Casimir's Chapel open to visitors.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Vilnius Cathedral, Vilnius",
+      "lat": 54.686,
+      "lon": 25.288
+    },
+    {
+      "id": "pick-vno-gediminas-castle-tower",
+      "title": "Gediminas Castle Tower",
+      "nameLocal": "Gedimino pilies bokštas",
+      "category": "viewpoint",
+      "summary": "The last tower of the Upper Castle, reached by a short funicular or a steep path, with views over the Old Town's red roofs.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Gediminas Castle Tower, Vilnius",
+      "lat": 54.687,
+      "lon": 25.291
+    },
+    {
+      "id": "pick-vno-palace-of-the-grand-dukes",
+      "title": "Palace of the Grand Dukes of Lithuania",
+      "nameLocal": "Valdovų rūmai",
+      "category": "castle_palace",
+      "summary": "A rebuilt Renaissance royal palace beside the cathedral, displaying excavated ruins, armour and lavish period rooms.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Palace of the Grand Dukes of Lithuania, Vilnius",
+      "lat": 54.686,
+      "lon": 25.289
+    },
+    {
+      "id": "pick-vno-gate-of-dawn",
+      "title": "Gate of Dawn",
+      "nameLocal": "Aušros vartai",
+      "category": "place_of_worship",
+      "summary": "The last surviving city gate, with a chapel holding a revered icon of the Virgin Mary above the street.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Gate of Dawn, Vilnius",
+      "lat": 54.674,
+      "lon": 25.29
+    },
+    {
+      "id": "pick-vno-st-annes-church",
+      "title": "St. Anne's Church",
+      "nameLocal": "Šv. Onos bažnyčia",
+      "category": "place_of_worship",
+      "summary": "A small Gothic church with a flamboyant red-brick facade of 33 kinds of brick, next to the larger Bernardine church.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "St. Anne's Church, Vilnius",
+      "lat": 54.683,
+      "lon": 25.293
+    },
+    {
+      "id": "pick-vno-vilnius-university",
+      "title": "Vilnius University",
+      "nameLocal": "Vilniaus universitetas",
+      "category": "historic_site",
+      "summary": "One of Eastern Europe's oldest universities, with 13 linked courtyards, frescoed halls and St John's bell tower to climb.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Vilnius University, Vilnius",
+      "lat": 54.683,
+      "lon": 25.288
+    },
+    {
+      "id": "pick-vno-uzupis",
+      "title": "Užupis",
+      "category": "landmark",
+      "summary": "A bohemian riverside district that declared itself a republic, its constitution posted on a wall in dozens of languages.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Užupis, Vilnius",
+      "lat": 54.681,
+      "lon": 25.296
+    },
+    {
+      "id": "pick-vno-church-of-st-peter-and-st-paul",
+      "title": "Church of St. Peter and St. Paul",
+      "nameLocal": "Šv. apaštalų Petro ir Povilo bažnyčia",
+      "category": "place_of_worship",
+      "summary": "A plain-fronted church hiding a dazzling interior of over 2,000 white stucco figures, a short walk east of the Old Town.",
+      "durationMin": 40,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Church of St. Peter and St. Paul, Vilnius",
+      "lat": 54.694,
+      "lon": 25.315
+    },
+    {
+      "id": "pick-vno-three-crosses",
+      "title": "Hill of Three Crosses",
+      "nameLocal": "Trys kryžiai",
+      "category": "viewpoint",
+      "summary": "White crosses on a wooded hill in Kalnai Park, a climb that pays off with the best panorama of the Old Town.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hill of Three Crosses, Vilnius",
+      "lat": 54.687,
+      "lon": 25.299
+    },
+    {
+      "id": "pick-vno-museum-of-occupations",
+      "title": "Museum of Occupations and Freedom Fights",
+      "nameLocal": "Okupacijų ir laisvės kovų muziejus",
+      "category": "museum",
+      "summary": "The former KGB headquarters, with Soviet-era prison cells and an execution chamber in the basement.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Museum of Occupations and Freedom Fights, Vilnius",
+      "lat": 54.688,
+      "lon": 25.27
+    },
+    {
+      "id": "pick-vno-mo-museum",
+      "title": "MO Museum",
+      "nameLocal": "MO muziejus",
+      "category": "gallery",
+      "summary": "Lithuanian art from the 1960s to today in a white Daniel Libeskind building with a roof terrace.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "MO Museum, Vilnius",
+      "lat": 54.68,
+      "lon": 25.28
+    },
+    {
+      "id": "pick-vno-national-gallery-of-art",
+      "title": "National Gallery of Art",
+      "nameLocal": "Nacionalinė dailės galerija",
+      "category": "gallery",
+      "summary": "Lithuanian 20th-century and contemporary art in a large modernist building across the Neris from the Old Town.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "National Gallery of Art, Vilnius",
+      "lat": 54.696,
+      "lon": 25.273
+    },
+    {
+      "id": "pick-vno-bernardine-garden",
+      "title": "Bernardine Garden",
+      "nameLocal": "Bernardinų sodas",
+      "category": "park_garden",
+      "summary": "A restored park on the Vilnia river below the castle hill with a musical fountain, rose beds and shady benches.",
+      "durationMin": 40,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bernardine Garden, Vilnius",
+      "lat": 54.685,
+      "lon": 25.295
+    },
+    {
+      "id": "pick-vno-vingis-park",
+      "title": "Vingis Park",
+      "nameLocal": "Vingio parkas",
+      "category": "park_garden",
+      "summary": "The city's largest park, a forested river bend with trails, a concert bowl and long cycling loops.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Vingis Park, Vilnius",
+      "lat": 54.684,
+      "lon": 25.238
+    },
+    {
+      "id": "pick-vno-vilnius-tv-tower",
+      "title": "Vilnius TV Tower",
+      "nameLocal": "Vilniaus televizijos bokštas",
+      "category": "viewpoint",
+      "summary": "A 326-metre tower where 14 people died defending it in January 1991; the observation deck looks across the whole city.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Vilnius TV Tower, Vilnius",
+      "lat": 54.687,
+      "lon": 25.215
+    },
+    {
+      "id": "pick-vno-hales-turgus",
+      "title": "Halės Market",
+      "nameLocal": "Halės turgus",
+      "category": "market",
+      "summary": "A 1906 iron-and-glass market hall near the Gate of Dawn, with cured meats, cheeses, honey and small food counters.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Halės Market, Vilnius",
+      "lat": 54.674,
+      "lon": 25.287
+    },
+    {
+      "id": "pick-vno-kalvariju-turgus",
+      "title": "Kalvarijų Market",
+      "nameLocal": "Kalvarijų turgus",
+      "category": "market",
+      "summary": "The city's biggest open-air market, crowded with farmers selling berries, mushrooms, smoked meat and rye bread.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Kalvarijų Market, Vilnius",
+      "lat": 54.7,
+      "lon": 25.283
+    },
+    {
+      "id": "pick-vno-uzupio-kavine",
+      "title": "Užupio kavinė",
+      "category": "cafe",
+      "summary": "A long-running café on the Vilnia riverbank at the entrance to Užupis, with a terrace by the bridge.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Užupio kavinė, Vilnius",
+      "lat": 54.681,
+      "lon": 25.294
+    },
+    {
+      "id": "pick-vno-snekutis",
+      "title": "Šnekutis",
+      "category": "bar",
+      "summary": "A wood-panelled pub serving small-brewery Lithuanian beers alongside fried bread with garlic and cepelinai.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Šnekutis, Vilnius",
+      "lat": 54.68,
+      "lon": 25.297
+    },
+    {
+      "id": "pick-vno-vokieciu-gatve",
+      "title": "Vokiečių Street",
+      "nameLocal": "Vokiečių gatvė",
+      "category": "nightlife",
+      "summary": "A broad Old Town street with a tree-lined centre strip, lined with bars and terraces that fill on summer evenings.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Vokiečių Street, Vilnius",
+      "lat": 54.679,
+      "lon": 25.284
+    },
+    {
+      "id": "pick-vno-gedimino-prospektas",
+      "title": "Gediminas Avenue",
+      "nameLocal": "Gedimino prospektas",
+      "category": "shopping",
+      "summary": "The main boulevard from the cathedral to the parliament, lined with shops, cafés and 19th-century facades.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "mapsQuery": "Gediminas Avenue, Vilnius",
+      "lat": 54.688,
+      "lon": 25.276
+    },
+    {
+      "id": "pick-vno-trakai-island-castle",
+      "title": "Trakai Island Castle",
+      "nameLocal": "Trakų salos pilis",
+      "category": "castle_palace",
+      "summary": "A red-brick castle on an island in Lake Galvė, reached by footbridge, with a museum and boats for hire on the lakes.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 18,
+      "mapsQuery": "Trakai Island Castle, Vilnius",
+      "lat": 54.652,
+      "lon": 24.934,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-vno-kybynlar",
+      "title": "Kybynlar",
+      "category": "restaurant",
+      "summary": "A Karaim restaurant in Trakai serving kibinai, the flaky meat pastries of the Karaim people who settled here in the 14th century.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Kybynlar, Vilnius",
+      "lat": 54.644,
+      "lon": 24.932,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-vno-kernave",
+      "title": "Kernavė Archaeological Site",
+      "nameLocal": "Kernavės archeologinė vietovė",
+      "category": "historic_site",
+      "summary": "Grassy hill-forts above the Neris valley marking Lithuania's medieval capital, with a museum of finds at the foot.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Kernavė Archaeological Site, Vilnius",
+      "lat": 54.887,
+      "lon": 24.851,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-vno-old-town",
+      "name": "Old Town (Senamiestis)",
+      "vibes": [
+        "central",
+        "culture",
+        "food",
+        "nightlife"
+      ],
+      "lat": 54.681,
+      "lon": 25.287
+    },
+    {
+      "id": "area-vno-uzupis",
+      "name": "Užupis",
+      "vibes": [
+        "culture",
+        "quiet"
+      ],
+      "lat": 54.681,
+      "lon": 25.297
+    },
+    {
+      "id": "area-vno-naujamiestis",
+      "name": "Naujamiestis",
+      "vibes": [
+        "transit",
+        "budget",
+        "food"
+      ],
+      "lat": 54.68,
+      "lon": 25.266
+    },
+    {
+      "id": "area-vno-zverynas",
+      "name": "Žvėrynas",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 54.692,
+      "lon": 25.255
+    }
+  ]
+}

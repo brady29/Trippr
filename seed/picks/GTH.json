@@ -1,0 +1,457 @@
+{
+  "city": "GTH",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-gth-liseberg",
+      "title": "Liseberg",
+      "category": "theme_park",
+      "summary": "Scandinavia's largest amusement park, with wooden roller coasters, gardens and a huge Christmas market in winter.",
+      "durationMin": 360,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Liseberg, Gothenburg",
+      "lat": 57.695,
+      "lon": 11.992
+    },
+    {
+      "id": "pick-gth-universeum",
+      "title": "Universeum",
+      "category": "science_tech",
+      "summary": "A science centre with a rainforest under glass, an aquarium of sharks and rays and hands-on technology floors.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Universeum, Gothenburg",
+      "lat": 57.696,
+      "lon": 11.989
+    },
+    {
+      "id": "pick-gth-gothenburg-museum-of-art",
+      "title": "Gothenburg Museum of Art",
+      "nameLocal": "Göteborgs konstmuseum",
+      "category": "gallery",
+      "summary": "Nordic paintings from Larsson to Munch at the top of Götaplatsen, beside the Poseidon fountain.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Gothenburg Museum of Art, Gothenburg",
+      "lat": 57.697,
+      "lon": 11.981
+    },
+    {
+      "id": "pick-gth-rohsska",
+      "title": "Röhsska Museum",
+      "nameLocal": "Röhsska museet",
+      "category": "museum",
+      "summary": "Sweden's museum of design and craft, with Scandinavian furniture, fashion and Asian ceramics.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Röhsska Museum, Gothenburg",
+      "lat": 57.699,
+      "lon": 11.974
+    },
+    {
+      "id": "pick-gth-varldskulturmuseet",
+      "title": "Museum of World Culture",
+      "nameLocal": "Världskulturmuseet",
+      "category": "museum",
+      "summary": "A glass-fronted museum next to Universeum with thought-provoking exhibitions on global cultures and current issues.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Museum of World Culture, Gothenburg",
+      "lat": 57.695,
+      "lon": 11.99
+    },
+    {
+      "id": "pick-gth-gothenburg-opera",
+      "title": "GöteborgsOperan",
+      "category": "performance",
+      "summary": "A ship-like opera house on the harbour front staging opera, ballet and musicals; the foyer windows face the river.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "GöteborgsOperan, Gothenburg",
+      "lat": 57.711,
+      "lon": 11.966
+    },
+    {
+      "id": "pick-gth-skansen-kronan",
+      "title": "Skansen Kronan",
+      "category": "historic_site",
+      "summary": "A 17th-century crowned fortress tower on a rocky hill above Haga, with a wide view over the city's rooftops.",
+      "durationMin": 40,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Skansen Kronan, Gothenburg",
+      "lat": 57.696,
+      "lon": 11.953
+    },
+    {
+      "id": "pick-gth-masthuggskyrkan",
+      "title": "Masthugget Church",
+      "nameLocal": "Masthuggskyrkan",
+      "category": "viewpoint",
+      "summary": "A National Romantic brick church on a hilltop whose terrace looks over the harbour, cranes and the river mouth.",
+      "durationMin": 40,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Masthugget Church, Gothenburg",
+      "lat": 57.698,
+      "lon": 11.94
+    },
+    {
+      "id": "pick-gth-ramberget",
+      "title": "Ramberget",
+      "category": "viewpoint",
+      "summary": "The highest point on Hisingen in Keiller's Park, overlooking the river, the opera house and the whole city.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ramberget, Gothenburg",
+      "lat": 57.719,
+      "lon": 11.934
+    },
+    {
+      "id": "pick-gth-nya-alvsborg",
+      "title": "New Älvsborg Fortress",
+      "nameLocal": "Nya Älvsborgs fästning",
+      "category": "historic_site",
+      "summary": "A 17th-century island fortress at the mouth of the Göta River, reached by a summer boat from the city.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "New Älvsborg Fortress, Gothenburg",
+      "lat": 57.689,
+      "lon": 11.861
+    },
+    {
+      "id": "pick-gth-gunnebo-house",
+      "title": "Gunnebo House and Gardens",
+      "nameLocal": "Gunnebo slott",
+      "category": "castle_palace",
+      "summary": "An 18th-century neoclassical country house in Mölndal with formal gardens, woodland walks and a café.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Gunnebo House and Gardens, Gothenburg",
+      "lat": 57.659,
+      "lon": 12.061
+    },
+    {
+      "id": "pick-gth-paddan",
+      "title": "Paddan Canal Tour",
+      "nameLocal": "Paddan",
+      "category": "tour",
+      "summary": "Flat sightseeing boats that duck under 20 low bridges along the 17th-century moat and out into the harbour.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Paddan Canal Tour, Gothenburg",
+      "lat": 57.705,
+      "lon": 11.971
+    },
+    {
+      "id": "pick-gth-slottsskogen",
+      "title": "Slottsskogen",
+      "category": "park_garden",
+      "summary": "A large hilly park with ponds, seals and penguins in a free animal park, and picnic lawns on summer evenings.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Slottsskogen, Gothenburg",
+      "lat": 57.686,
+      "lon": 11.943
+    },
+    {
+      "id": "pick-gth-botanical-garden",
+      "title": "Gothenburg Botanical Garden",
+      "nameLocal": "Göteborgs botaniska trädgård",
+      "category": "park_garden",
+      "summary": "One of Europe's larger botanic gardens, with a rock garden, Japanese valley, greenhouses and forest trails.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Gothenburg Botanical Garden, Gothenburg",
+      "lat": 57.682,
+      "lon": 11.952
+    },
+    {
+      "id": "pick-gth-delsjon",
+      "title": "Delsjön Lakes",
+      "nameLocal": "Stora Delsjön",
+      "category": "nature_spot",
+      "summary": "Forest lakes on the city's eastern edge with swimming jetties, canoe hire and marked trails, a short bus ride out.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Delsjön Lakes, Gothenburg",
+      "lat": 57.688,
+      "lon": 12.04
+    },
+    {
+      "id": "pick-gth-vrango",
+      "title": "Vrångö",
+      "category": "nature_spot",
+      "summary": "The southernmost car-free island of the archipelago, with sandy coves and a nature reserve, by tram and ferry via Saltholmen.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Vrångö, Gothenburg",
+      "lat": 57.57,
+      "lon": 11.78
+    },
+    {
+      "id": "pick-gth-feskekorka",
+      "title": "Feskekôrka",
+      "category": "market",
+      "summary": "A church-shaped 1874 fish market hall on the canal selling shellfish, smoked fish and ready-made shrimp sandwiches.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Feskekôrka, Gothenburg",
+      "lat": 57.701,
+      "lon": 11.958
+    },
+    {
+      "id": "pick-gth-stora-saluhallen",
+      "title": "Stora Saluhallen",
+      "category": "market",
+      "summary": "An 1889 iron-roofed market hall on Kungstorget with cheese, meat and deli counters and quick lunch stalls.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Stora Saluhallen, Gothenburg",
+      "lat": 57.705,
+      "lon": 11.968
+    },
+    {
+      "id": "pick-gth-haga-nygata",
+      "title": "Haga Nygata",
+      "category": "shopping",
+      "summary": "The cobbled main street of Haga, a district of wooden-and-stone houses lined with cafés, small shops and boutiques.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "mapsQuery": "Haga Nygata, Gothenburg",
+      "lat": 57.699,
+      "lon": 11.955
+    },
+    {
+      "id": "pick-gth-cafe-husaren",
+      "title": "Café Husaren",
+      "category": "dessert_bakery",
+      "summary": "A Haga café famous for its giant hagabullar cinnamon buns, a fika stop since the 1980s.",
+      "durationMin": 40,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Café Husaren, Gothenburg",
+      "lat": 57.699,
+      "lon": 11.954
+    },
+    {
+      "id": "pick-gth-avenyn",
+      "title": "Kungsportsavenyn",
+      "category": "shopping",
+      "summary": "The city's grand boulevard from the canal up to Götaplatsen, lined with restaurants, bars and terraces.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Kungsportsavenyn, Gothenburg",
+      "lat": 57.701,
+      "lon": 11.976
+    },
+    {
+      "id": "pick-gth-andra-langgatan",
+      "title": "Andra Långgatan",
+      "category": "bar",
+      "summary": "A gritty, lively street of dive bars, craft-beer pubs and cheap eats between Linné and the harbour.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Andra Långgatan, Gothenburg",
+      "lat": 57.699,
+      "lon": 11.947
+    },
+    {
+      "id": "pick-gth-ullevi",
+      "title": "Ullevi",
+      "category": "sports_venue",
+      "summary": "Scandinavia's largest stadium, hosting major concerts and athletics next to the smaller football ground Gamla Ullevi.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Ullevi, Gothenburg",
+      "lat": 57.706,
+      "lon": 11.987
+    },
+    {
+      "id": "pick-gth-marstrand",
+      "title": "Marstrand and Carlsten Fortress",
+      "nameLocal": "Carlstens fästning",
+      "category": "historic_site",
+      "summary": "A car-free sailing island with wooden summer houses, crowned by a massive 17th-century fortress with tours.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Marstrand and Carlsten Fortress, Gothenburg",
+      "lat": 57.887,
+      "lon": 11.585,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-gth-inom-vallgraven",
+      "name": "Inom Vallgraven",
+      "vibes": [
+        "central",
+        "transit",
+        "food"
+      ],
+      "lat": 57.705,
+      "lon": 11.965
+    },
+    {
+      "id": "area-gth-haga-linne",
+      "name": "Haga and Linné",
+      "vibes": [
+        "food",
+        "nightlife",
+        "culture"
+      ],
+      "lat": 57.697,
+      "lon": 11.951
+    },
+    {
+      "id": "area-gth-lorensberg",
+      "name": "Lorensberg and the Avenyn",
+      "vibes": [
+        "nightlife",
+        "culture"
+      ],
+      "lat": 57.7,
+      "lon": 11.979
+    },
+    {
+      "id": "area-gth-majorna",
+      "name": "Majorna",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": 57.693,
+      "lon": 11.925
+    }
+  ]
+}

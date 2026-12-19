@@ -1,0 +1,444 @@
+{
+  "city": "MAN",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-man-john-rylands-library",
+      "title": "John Rylands Library",
+      "category": "historic_site",
+      "summary": "A neo-Gothic library like a cathedral of books, with a vaulted reading room and rare manuscripts on display.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "John Rylands Library, Manchester",
+      "lat": 53.48,
+      "lon": -2.249
+    },
+    {
+      "id": "pick-man-manchester-museum",
+      "title": "Manchester Museum",
+      "category": "museum",
+      "summary": "The university's natural history and world cultures museum, with a T. rex cast, a vivarium and a South Asia gallery.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Manchester Museum, Manchester",
+      "lat": 53.466,
+      "lon": -2.234
+    },
+    {
+      "id": "pick-man-science-and-industry-museum",
+      "title": "Science and Industry Museum",
+      "category": "science_tech",
+      "summary": "Working textile machines and steam engines on the site of the world's oldest surviving passenger railway station.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Science and Industry Museum, Manchester",
+      "lat": 53.477,
+      "lon": -2.255
+    },
+    {
+      "id": "pick-man-manchester-art-gallery",
+      "title": "Manchester Art Gallery",
+      "category": "gallery",
+      "summary": "Pre-Raphaelite paintings, Victorian crafts and modern art in a Greek Revival building in the city centre.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Manchester Art Gallery, Manchester",
+      "lat": 53.479,
+      "lon": -2.242
+    },
+    {
+      "id": "pick-man-whitworth",
+      "title": "The Whitworth",
+      "category": "gallery",
+      "summary": "An art gallery set in a park, known for its wallpaper, textile and prints collections and glass-walled extension.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "The Whitworth, Manchester",
+      "lat": 53.46,
+      "lon": -2.23
+    },
+    {
+      "id": "pick-man-peoples-history-museum",
+      "title": "People's History Museum",
+      "category": "museum",
+      "summary": "The national museum of democracy, with protest banners, Peterloo relics and two centuries of working-class politics.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "People's History Museum, Manchester",
+      "lat": 53.481,
+      "lon": -2.253
+    },
+    {
+      "id": "pick-man-castlefield",
+      "title": "Castlefield",
+      "category": "historic_site",
+      "summary": "Canal basins, Victorian rail viaducts and a reconstructed Roman fort gate, with an elevated park on an old viaduct.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Castlefield, Manchester",
+      "lat": 53.475,
+      "lon": -2.254
+    },
+    {
+      "id": "pick-man-the-lowry",
+      "title": "The Lowry",
+      "category": "performance",
+      "summary": "An arts centre at Salford Quays with theatres and galleries showing paintings by L. S. Lowry.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "The Lowry, Manchester",
+      "lat": 53.471,
+      "lon": -2.296
+    },
+    {
+      "id": "pick-man-iwm-north",
+      "title": "IWM North",
+      "category": "museum",
+      "summary": "Imperial War Museum's northern branch in a shattered-globe building by Daniel Libeskind, across the canal from the Lowry.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "IWM North, Manchester",
+      "lat": 53.47,
+      "lon": -2.299
+    },
+    {
+      "id": "pick-man-band-on-the-wall",
+      "title": "Band on the Wall",
+      "category": "performance",
+      "summary": "A Northern Quarter music venue running since the 1930s, booking jazz, world music and new bands.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Band on the Wall, Manchester",
+      "lat": 53.486,
+      "lon": -2.233
+    },
+    {
+      "id": "pick-man-old-trafford",
+      "title": "Old Trafford",
+      "category": "sports_venue",
+      "summary": "Manchester United's stadium, the 'Theatre of Dreams'; a stadium tour and museum run on non-match days.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "costCad": 55,
+      "mapsQuery": "Old Trafford, Manchester",
+      "lat": 53.463,
+      "lon": -2.291
+    },
+    {
+      "id": "pick-man-heaton-park",
+      "title": "Heaton Park",
+      "category": "park_garden",
+      "summary": "One of Europe's largest municipal parks, with a Georgian hall, boating lake, farm animals and long grassy walks.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Heaton Park, Manchester",
+      "lat": 53.535,
+      "lon": -2.255
+    },
+    {
+      "id": "pick-man-dunham-massey",
+      "title": "Dunham Massey",
+      "category": "park_garden",
+      "summary": "A Georgian house in a deer park where fallow deer roam freely, plus a large winter garden; run by the National Trust.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Dunham Massey, Manchester",
+      "lat": 53.381,
+      "lon": -2.399
+    },
+    {
+      "id": "pick-man-mam-tor",
+      "title": "Mam Tor",
+      "category": "hike",
+      "summary": "A ridge walk in the Peak District above Castleton and Edale, with views over the Hope Valley.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mam Tor, Manchester",
+      "lat": 53.349,
+      "lon": -1.81,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-man-northern-quarter",
+      "title": "Northern Quarter",
+      "category": "shopping",
+      "summary": "Former textile warehouses now full of record shops, vintage stores, street art, coffee bars and late-night venues.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Northern Quarter, Manchester",
+      "lat": 53.484,
+      "lon": -2.236
+    },
+    {
+      "id": "pick-man-afflecks",
+      "title": "Afflecks",
+      "category": "shopping",
+      "summary": "A four-floor indoor emporium of independent stalls selling vintage, alternative fashion, records and oddities.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Afflecks, Manchester",
+      "lat": 53.483,
+      "lon": -2.236
+    },
+    {
+      "id": "pick-man-mackie-mayor",
+      "title": "Mackie Mayor",
+      "category": "street_food",
+      "summary": "A restored Victorian meat market hall with communal tables and independent food counters.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mackie Mayor, Manchester",
+      "lat": 53.487,
+      "lon": -2.237
+    },
+    {
+      "id": "pick-man-altrincham-market",
+      "title": "Altrincham Market",
+      "category": "street_food",
+      "summary": "A covered market hall of independent food counters on long shared tables, at the end of the tram line.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Altrincham Market, Manchester",
+      "lat": 53.388,
+      "lon": -2.349
+    },
+    {
+      "id": "pick-man-curry-mile",
+      "title": "Curry Mile",
+      "nameLocal": "Wilmslow Road, Rusholme",
+      "category": "restaurant",
+      "summary": "A stretch of Wilmslow Road in Rusholme packed with curry houses, kebab grills and dessert parlours, busiest late at night.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Curry Mile, Manchester",
+      "lat": 53.455,
+      "lon": -2.224
+    },
+    {
+      "id": "pick-man-chinatown",
+      "title": "Chinatown",
+      "category": "restaurant",
+      "summary": "One of Britain's largest Chinatowns, around a paifang arch off Faulkner Street, with dim sum halls and Asian supermarkets.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Chinatown, Manchester",
+      "lat": 53.479,
+      "lon": -2.239
+    },
+    {
+      "id": "pick-man-sams-chop-house",
+      "title": "Sam's Chop House",
+      "category": "restaurant",
+      "summary": "A Victorian basement dining room serving corned beef hash and steak pies, with a statue of L. S. Lowry at the bar.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Sam's Chop House, Manchester",
+      "lat": 53.482,
+      "lon": -2.244
+    },
+    {
+      "id": "pick-man-peveril-of-the-peak",
+      "title": "Peveril of the Peak",
+      "category": "bar",
+      "summary": "A green-tiled Victorian pub standing alone on a triangle of land, with a tiny snug and a loyal crowd.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Peveril of the Peak, Manchester",
+      "lat": 53.476,
+      "lon": -2.245
+    },
+    {
+      "id": "pick-man-marble-arch",
+      "title": "Marble Arch",
+      "category": "bar",
+      "summary": "A Victorian pub with a sloping mosaic floor and glazed-brick walls, long tied to the Marble brewery's ales.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Marble Arch, Manchester",
+      "lat": 53.49,
+      "lon": -2.234
+    },
+    {
+      "id": "pick-man-canal-street",
+      "title": "Canal Street",
+      "category": "nightlife",
+      "summary": "The heart of Manchester's Gay Village, a canal-side strip of bars and clubs that stays busy into the early hours.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Canal Street, Manchester",
+      "lat": 53.477,
+      "lon": -2.236
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-man-northern-quarter",
+      "name": "Northern Quarter",
+      "vibes": [
+        "nightlife",
+        "food",
+        "central"
+      ],
+      "lat": 53.484,
+      "lon": -2.236
+    },
+    {
+      "id": "area-man-city-centre",
+      "name": "City Centre and Spinningfields",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 53.48,
+      "lon": -2.247
+    },
+    {
+      "id": "area-man-castlefield",
+      "name": "Castlefield",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 53.475,
+      "lon": -2.254
+    },
+    {
+      "id": "area-man-salford-quays",
+      "name": "Salford Quays",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 53.47,
+      "lon": -2.293
+    }
+  ]
+}

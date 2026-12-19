@@ -1,0 +1,420 @@
+{
+  "city": "BGO",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-bgo-bryggen",
+      "title": "Bryggen",
+      "category": "historic_site",
+      "summary": "The row of leaning wooden Hanseatic warehouses on the harbour; wander the narrow passages behind the facades.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Bryggen, Bergen",
+      "lat": 60.397,
+      "lon": 5.324
+    },
+    {
+      "id": "pick-bgo-bergenhus-fortress",
+      "title": "Bergenhus Fortress and Haakon's Hall",
+      "nameLocal": "Håkonshallen",
+      "category": "castle_palace",
+      "summary": "One of Norway's oldest fortresses, guarding the harbour mouth; Haakon's Hall is a 13th-century royal banqueting hall.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 15,
+      "mapsQuery": "Bergenhus Fortress and Haakon's Hall, Bergen",
+      "lat": 60.399,
+      "lon": 5.316
+    },
+    {
+      "id": "pick-bgo-floibanen",
+      "title": "Fløibanen Funicular to Mount Fløyen",
+      "nameLocal": "Fløibanen",
+      "category": "viewpoint",
+      "summary": "A funicular climbs from the centre to Fløyen, with city and fjord views, forest trails and lakes at the top.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Fløibanen Funicular to Mount Fløyen, Bergen",
+      "lat": 60.396,
+      "lon": 5.329
+    },
+    {
+      "id": "pick-bgo-ulriken",
+      "title": "Ulriken Cable Car",
+      "nameLocal": "Ulriksbanen",
+      "category": "hike",
+      "summary": "A cable car to the highest of the city's seven mountains; fit walkers continue on the Vidden ridge trail to Fløyen.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 50,
+      "mapsQuery": "Ulriken Cable Car, Bergen",
+      "lat": 60.378,
+      "lon": 5.375
+    },
+    {
+      "id": "pick-bgo-fish-market",
+      "title": "Fish Market",
+      "nameLocal": "Fisketorget",
+      "category": "market",
+      "summary": "Harbour-side stalls and an indoor hall selling shrimp, salmon, fish cakes and whale; buy a seafood plate and eat by the water.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Fish Market, Bergen",
+      "lat": 60.395,
+      "lon": 5.325
+    },
+    {
+      "id": "pick-bgo-kode",
+      "title": "KODE Art Museums",
+      "nameLocal": "KODE",
+      "category": "gallery",
+      "summary": "Four art museums along Lille Lungegårdsvann, with a large Edvard Munch collection and rooms of Norwegian landscape painting.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "KODE Art Museums, Bergen",
+      "lat": 60.39,
+      "lon": 5.326
+    },
+    {
+      "id": "pick-bgo-troldhaugen",
+      "title": "Troldhaugen",
+      "category": "museum",
+      "summary": "Edvard Grieg's lakeside villa, composer's hut and grave, with lunchtime piano recitals in the concert hall in summer.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "costCad": 25,
+      "mapsQuery": "Troldhaugen, Bergen",
+      "lat": 60.337,
+      "lon": 5.334
+    },
+    {
+      "id": "pick-bgo-fantoft-stave-church",
+      "title": "Fantoft Stave Church",
+      "nameLocal": "Fantoft stavkirke",
+      "category": "place_of_worship",
+      "summary": "A tarred wooden stave church with dragon-head gables, faithfully rebuilt in a pine wood after a 1992 arson attack.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 12,
+      "mapsQuery": "Fantoft Stave Church, Bergen",
+      "lat": 60.34,
+      "lon": 5.354
+    },
+    {
+      "id": "pick-bgo-old-bergen-museum",
+      "title": "Old Bergen Museum",
+      "nameLocal": "Gamle Bergen Museum",
+      "category": "museum",
+      "summary": "An open-air village of some 50 wooden houses from the 18th and 19th centuries, with costumed guides in summer.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Old Bergen Museum, Bergen",
+      "lat": 60.416,
+      "lon": 5.312
+    },
+    {
+      "id": "pick-bgo-bergen-aquarium",
+      "title": "Bergen Aquarium",
+      "nameLocal": "Akvariet i Bergen",
+      "category": "aquarium_zoo",
+      "summary": "Seals, penguins and North Sea fish at the tip of the Nordnes peninsula, a pleasant walk from the harbour.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Bergen Aquarium, Bergen",
+      "lat": 60.4,
+      "lon": 5.304
+    },
+    {
+      "id": "pick-bgo-nordnesparken",
+      "title": "Nordnes Park",
+      "nameLocal": "Nordnesparken",
+      "category": "park_garden",
+      "summary": "A grassy headland park looking out over the fjord entrance, with a seawater swimming pool open in summer.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Nordnes Park, Bergen",
+      "lat": 60.402,
+      "lon": 5.302
+    },
+    {
+      "id": "pick-bgo-vilvite",
+      "title": "VilVite Science Centre",
+      "nameLocal": "VilVite",
+      "category": "science_tech",
+      "summary": "A hands-on science centre for kids and curious adults, with experiments on weather, energy and the ocean.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "VilVite Science Centre, Bergen",
+      "lat": 60.381,
+      "lon": 5.333
+    },
+    {
+      "id": "pick-bgo-st-johns-church",
+      "title": "St. John's Church",
+      "nameLocal": "Johanneskirken",
+      "category": "place_of_worship",
+      "summary": "A red-brick neo-Gothic church on a hill above the centre whose green spire is visible all over town.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "St. John's Church, Bergen",
+      "lat": 60.388,
+      "lon": 5.322
+    },
+    {
+      "id": "pick-bgo-grieghallen",
+      "title": "Grieghallen",
+      "category": "performance",
+      "summary": "The city's main concert hall, home of the Bergen Philharmonic, one of the world's oldest orchestras.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Grieghallen, Bergen",
+      "lat": 60.389,
+      "lon": 5.328
+    },
+    {
+      "id": "pick-bgo-marken",
+      "title": "Marken",
+      "category": "shopping",
+      "summary": "A narrow cobbled pedestrian street of small shops and cafés running from the centre down towards the railway station.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "mapsQuery": "Marken, Bergen",
+      "lat": 60.392,
+      "lon": 5.33
+    },
+    {
+      "id": "pick-bgo-bryggeloftet",
+      "title": "Bryggeloftet & Stuene",
+      "category": "restaurant",
+      "summary": "A long-established Bryggen dining room serving Bergen fish soup, klippfisk and other Norwegian classics.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Bryggeloftet & Stuene, Bergen",
+      "lat": 60.397,
+      "lon": 5.323
+    },
+    {
+      "id": "pick-bgo-pingvinen",
+      "title": "Pingvinen",
+      "category": "bar",
+      "summary": "A cosy local pub serving Norwegian home cooking such as fish cakes, meatballs and raspeballer alongside beer.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "nightlife"
+      ],
+      "mapsQuery": "Pingvinen, Bergen",
+      "lat": 60.391,
+      "lon": 5.321
+    },
+    {
+      "id": "pick-bgo-baker-brun",
+      "title": "Baker Brun",
+      "category": "dessert_bakery",
+      "summary": "An old Bergen bakery chain known for skillingsboller, the city's sugar-dusted cinnamon buns, and other pastries.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Baker Brun, Bergen",
+      "lat": 60.395,
+      "lon": 5.325
+    },
+    {
+      "id": "pick-bgo-altona-vinbar",
+      "title": "Altona Vinbar",
+      "category": "bar",
+      "summary": "A candlelit wine bar in 16th-century vaulted cellars below a hotel at the edge of Nordnes.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Altona Vinbar, Bergen",
+      "lat": 60.398,
+      "lon": 5.315
+    },
+    {
+      "id": "pick-bgo-mostraumen-fjord-cruise",
+      "title": "Mostraumen Fjord Cruise",
+      "category": "tour",
+      "summary": "A three-hour boat trip from the harbour up Osterfjord to the narrow Mostraumen strait, past steep walls and waterfalls.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 110,
+      "mapsQuery": "Mostraumen Fjord Cruise, Bergen",
+      "lat": 60.394,
+      "lon": 5.321
+    },
+    {
+      "id": "pick-bgo-lysoen",
+      "title": "Lysøen",
+      "category": "museum",
+      "summary": "Violinist Ole Bull's fantasy villa with an onion dome on a wooded island south of the city, reached by a short ferry.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Lysøen, Bergen",
+      "lat": 60.222,
+      "lon": 5.4
+    },
+    {
+      "id": "pick-bgo-steinsdalsfossen",
+      "title": "Steinsdalsfossen",
+      "category": "nature_spot",
+      "summary": "A waterfall on the Hardangerfjord you can walk behind without getting wet, near the village of Norheimsund.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Steinsdalsfossen, Bergen",
+      "lat": 60.371,
+      "lon": 6.126,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-bgo-sentrum",
+      "name": "Sentrum and Bryggen",
+      "vibes": [
+        "central",
+        "culture",
+        "food"
+      ],
+      "lat": 60.395,
+      "lon": 5.325
+    },
+    {
+      "id": "area-bgo-nordnes",
+      "name": "Nordnes",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 60.399,
+      "lon": 5.311
+    },
+    {
+      "id": "area-bgo-sandviken",
+      "name": "Sandviken",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 60.408,
+      "lon": 5.32
+    },
+    {
+      "id": "area-bgo-nygardshoyden",
+      "name": "Nygårdshøyden and Møhlenpris",
+      "vibes": [
+        "budget",
+        "culture",
+        "nightlife"
+      ],
+      "lat": 60.386,
+      "lon": 5.32
+    }
+  ]
+}

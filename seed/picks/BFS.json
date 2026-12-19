@@ -1,0 +1,392 @@
+{
+  "city": "BFS",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-bfs-titanic-belfast",
+      "title": "Titanic Belfast",
+      "category": "museum",
+      "summary": "A building shaped like four ship hulls beside the slipways where the Titanic was built, telling the story from shipyard to sinking.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Titanic Belfast, Belfast",
+      "lat": 54.608,
+      "lon": -5.91
+    },
+    {
+      "id": "pick-bfs-belfast-city-hall",
+      "title": "Belfast City Hall",
+      "category": "historic_site",
+      "summary": "An Edwardian Baroque city hall with a copper dome; free guided tours explore the marble halls and council chamber.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Belfast City Hall, Belfast",
+      "lat": 54.597,
+      "lon": -5.93
+    },
+    {
+      "id": "pick-bfs-ulster-museum",
+      "title": "Ulster Museum",
+      "category": "museum",
+      "summary": "Art, natural history and a frank gallery on the Troubles, beside the Botanic Gardens.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ulster Museum, Belfast",
+      "lat": 54.582,
+      "lon": -5.935
+    },
+    {
+      "id": "pick-bfs-botanic-gardens",
+      "title": "Botanic Gardens",
+      "category": "park_garden",
+      "summary": "Victorian gardens near Queen's University with the curvilinear Palm House and a sunken Tropical Ravine.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Botanic Gardens, Belfast",
+      "lat": 54.583,
+      "lon": -5.932
+    },
+    {
+      "id": "pick-bfs-crumlin-road-gaol",
+      "title": "Crumlin Road Gaol",
+      "category": "historic_site",
+      "summary": "A Victorian prison used until 1996, toured through the cells, the tunnel to the courthouse and the execution room.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Crumlin Road Gaol, Belfast",
+      "lat": 54.61,
+      "lon": -5.941
+    },
+    {
+      "id": "pick-bfs-peace-wall",
+      "title": "Cupar Way Peace Wall",
+      "category": "monument",
+      "summary": "The tall barrier dividing the Shankill and Falls, covered in messages and murals; black-taxi tours explain the Troubles.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Cupar Way Peace Wall, Belfast",
+      "lat": 54.604,
+      "lon": -5.945
+    },
+    {
+      "id": "pick-bfs-linen-hall-library",
+      "title": "Linen Hall Library",
+      "category": "historic_site",
+      "summary": "The city's oldest library, from 1788, with a vast collection of political material from the Troubles and a quiet café.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Linen Hall Library, Belfast",
+      "lat": 54.597,
+      "lon": -5.931
+    },
+    {
+      "id": "pick-bfs-grand-opera-house",
+      "title": "Grand Opera House",
+      "category": "performance",
+      "summary": "A Victorian theatre with an ornate gilded auditorium by Frank Matcham, staging musicals, drama and pantomime.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Grand Opera House, Belfast",
+      "lat": 54.595,
+      "lon": -5.934
+    },
+    {
+      "id": "pick-bfs-victoria-square-dome",
+      "title": "Victoria Square Dome",
+      "category": "viewpoint",
+      "summary": "A free viewing gallery in the glass dome on top of the Victoria Square shopping centre, looking over the city.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Victoria Square Dome, Belfast",
+      "lat": 54.599,
+      "lon": -5.927
+    },
+    {
+      "id": "pick-bfs-cave-hill",
+      "title": "Cave Hill Country Park",
+      "category": "hike",
+      "summary": "A basalt hill north of the city whose 'Napoleon's Nose' profile overlooks Belfast Lough; trails start at Belfast Castle.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cave Hill Country Park, Belfast",
+      "lat": 54.646,
+      "lon": -5.95
+    },
+    {
+      "id": "pick-bfs-belfast-castle",
+      "title": "Belfast Castle",
+      "category": "castle_palace",
+      "summary": "A Scottish Baronial mansion on the slopes of Cave Hill with gardens, a café and city views.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Belfast Castle, Belfast",
+      "lat": 54.642,
+      "lon": -5.942
+    },
+    {
+      "id": "pick-bfs-lagan-towpath",
+      "title": "Lagan Towpath",
+      "category": "hike",
+      "summary": "A riverside path through meadows and woods along the Lagan towards Lisburn, popular with walkers and cyclists.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lagan Towpath, Belfast",
+      "lat": 54.574,
+      "lon": -5.932
+    },
+    {
+      "id": "pick-bfs-st-georges-market",
+      "title": "St George's Market",
+      "category": "market",
+      "summary": "A Victorian market hall with food, craft and antique stalls Friday to Sunday; try an Ulster fry or a soda bread bap.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "St George's Market, Belfast",
+      "lat": 54.596,
+      "lon": -5.922
+    },
+    {
+      "id": "pick-bfs-mourne-seafood-bar",
+      "title": "Mourne Seafood Bar",
+      "category": "restaurant",
+      "summary": "A casual seafood restaurant supplied from its own shellfish beds, known for oysters, mussels and fish stew.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mourne Seafood Bar, Belfast",
+      "lat": 54.6,
+      "lon": -5.932
+    },
+    {
+      "id": "pick-bfs-crown-liquor-saloon",
+      "title": "Crown Liquor Saloon",
+      "category": "bar",
+      "summary": "A Victorian gin palace of tiles, stained glass and carved wooden snugs with their own doors; run by the National Trust.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Crown Liquor Saloon, Belfast",
+      "lat": 54.595,
+      "lon": -5.934
+    },
+    {
+      "id": "pick-bfs-duke-of-york",
+      "title": "Duke of York",
+      "category": "bar",
+      "summary": "A Cathedral Quarter pub crammed with old brewery mirrors and signs, on an alley strung with lights and umbrellas.",
+      "durationMin": 75,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Duke of York, Belfast",
+      "lat": 54.601,
+      "lon": -5.927
+    },
+    {
+      "id": "pick-bfs-kellys-cellars",
+      "title": "Kelly's Cellars",
+      "category": "bar",
+      "summary": "A low-beamed pub dating to 1720, with traditional Irish music sessions most evenings.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Kelly's Cellars, Belfast",
+      "lat": 54.6,
+      "lon": -5.932
+    },
+    {
+      "id": "pick-bfs-ulster-folk-museum",
+      "title": "Ulster Folk Museum",
+      "category": "museum",
+      "summary": "Cottages, a farm and a whole early-20th-century town rebuilt on the shore at Cultra, with costumed demonstrators.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Ulster Folk Museum, Belfast",
+      "lat": 54.644,
+      "lon": -5.812
+    },
+    {
+      "id": "pick-bfs-carrickfergus-castle",
+      "title": "Carrickfergus Castle",
+      "category": "castle_palace",
+      "summary": "A Norman castle on the shore of Belfast Lough, built in 1177 and garrisoned for 750 years.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Carrickfergus Castle, Belfast",
+      "lat": 54.713,
+      "lon": -5.806
+    },
+    {
+      "id": "pick-bfs-giants-causeway",
+      "title": "Giant's Causeway",
+      "category": "nature_spot",
+      "summary": "Forty thousand hexagonal basalt columns stepping into the sea on the Antrim coast; pair it with the Causeway Coastal Route.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Giant's Causeway, Belfast",
+      "lat": 55.241,
+      "lon": -6.512,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-bfs-city-centre",
+      "name": "City Centre",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 54.597,
+      "lon": -5.93
+    },
+    {
+      "id": "area-bfs-cathedral-quarter",
+      "name": "Cathedral Quarter",
+      "vibes": [
+        "nightlife",
+        "culture",
+        "food"
+      ],
+      "lat": 54.601,
+      "lon": -5.927
+    },
+    {
+      "id": "area-bfs-queens-quarter",
+      "name": "Queen's Quarter",
+      "vibes": [
+        "culture",
+        "food",
+        "budget"
+      ],
+      "lat": 54.584,
+      "lon": -5.934
+    },
+    {
+      "id": "area-bfs-titanic-quarter",
+      "name": "Titanic Quarter",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 54.606,
+      "lon": -5.912
+    }
+  ]
+}

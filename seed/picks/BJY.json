@@ -1,0 +1,354 @@
+{
+  "city": "BJY",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-bjy-roman-baths",
+      "title": "Roman Baths",
+      "category": "historic_site",
+      "summary": "A steaming Roman bathing complex fed by hot springs, with the Great Bath, temple remains and an excellent audio guide.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 55,
+      "mapsQuery": "Roman Baths, Bath",
+      "lat": 51.381,
+      "lon": -2.359
+    },
+    {
+      "id": "pick-bjy-bath-abbey",
+      "title": "Bath Abbey",
+      "category": "place_of_worship",
+      "summary": "A late-Gothic abbey with fan vaulting and angels climbing ladders on its west front; tower tours run most days.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Bath Abbey, Bath",
+      "lat": 51.381,
+      "lon": -2.359
+    },
+    {
+      "id": "pick-bjy-royal-crescent",
+      "title": "Royal Crescent",
+      "category": "landmark",
+      "summary": "A sweeping arc of 30 Georgian townhouses facing a lawn; No. 1 is a museum furnished as an 18th-century home.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Royal Crescent, Bath",
+      "lat": 51.387,
+      "lon": -2.368
+    },
+    {
+      "id": "pick-bjy-the-circus",
+      "title": "The Circus",
+      "category": "landmark",
+      "summary": "John Wood the Elder's ring of three curved Georgian terraces around a circle of giant plane trees.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "The Circus, Bath",
+      "lat": 51.386,
+      "lon": -2.363
+    },
+    {
+      "id": "pick-bjy-pulteney-bridge",
+      "title": "Pulteney Bridge",
+      "category": "landmark",
+      "summary": "A Palladian bridge lined with tiny shops over the River Avon, best seen from Parade Gardens beside the weir.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Pulteney Bridge, Bath",
+      "lat": 51.383,
+      "lon": -2.357
+    },
+    {
+      "id": "pick-bjy-thermae-bath-spa",
+      "title": "Thermae Bath Spa",
+      "category": "onsen_spa",
+      "summary": "Britain's only natural thermal spa you can bathe in, with a rooftop pool overlooking the abbey; book ahead for the evening.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 80,
+      "mapsQuery": "Thermae Bath Spa, Bath",
+      "lat": 51.381,
+      "lon": -2.361
+    },
+    {
+      "id": "pick-bjy-jane-austen-centre",
+      "title": "Jane Austen Centre",
+      "category": "museum",
+      "summary": "A Georgian townhouse exhibition on Austen's years in Bath, with costumed guides and an upstairs tearoom.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Jane Austen Centre, Bath",
+      "lat": 51.385,
+      "lon": -2.364
+    },
+    {
+      "id": "pick-bjy-holburne-museum",
+      "title": "Holburne Museum",
+      "category": "gallery",
+      "summary": "Gainsborough portraits, silver and porcelain in a Georgian building at the end of Great Pulteney Street.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Holburne Museum, Bath",
+      "lat": 51.385,
+      "lon": -2.346
+    },
+    {
+      "id": "pick-bjy-sally-lunns",
+      "title": "Sally Lunn's",
+      "category": "dessert_bakery",
+      "summary": "One of Bath's oldest houses, serving the large, light Sally Lunn bun with sweet or savoury toppings.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Sally Lunn's, Bath",
+      "lat": 51.381,
+      "lon": -2.358
+    },
+    {
+      "id": "pick-bjy-guildhall-market",
+      "title": "Guildhall Market",
+      "category": "market",
+      "summary": "A covered market trading since the 18th century, with a café, bookstalls, fudge and odds and ends.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Guildhall Market, Bath",
+      "lat": 51.382,
+      "lon": -2.359
+    },
+    {
+      "id": "pick-bjy-star-inn",
+      "title": "The Star Inn",
+      "category": "bar",
+      "summary": "An 18th-century pub with wooden benches and small rooms, serving Bath Ales and beer from the jug.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "The Star Inn, Bath",
+      "lat": 51.388,
+      "lon": -2.36
+    },
+    {
+      "id": "pick-bjy-milsom-street",
+      "title": "Milsom Street",
+      "category": "shopping",
+      "summary": "The city's grand Georgian shopping street, with side lanes such as Milsom Place and Green Street for independents.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "mapsQuery": "Milsom Street, Bath",
+      "lat": 51.384,
+      "lon": -2.361
+    },
+    {
+      "id": "pick-bjy-royal-victoria-park",
+      "title": "Royal Victoria Park",
+      "category": "park_garden",
+      "summary": "A large park below the Royal Crescent with a botanical garden, a big playground and hot-air balloon launches in summer.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Royal Victoria Park, Bath",
+      "lat": 51.386,
+      "lon": -2.371
+    },
+    {
+      "id": "pick-bjy-prior-park",
+      "title": "Prior Park Landscape Garden",
+      "category": "park_garden",
+      "summary": "An 18th-century garden on the hillside with a rare Palladian bridge and views back to the city.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Prior Park Landscape Garden, Bath",
+      "lat": 51.367,
+      "lon": -2.348
+    },
+    {
+      "id": "pick-bjy-bath-skyline",
+      "title": "Bath Skyline Walk",
+      "category": "hike",
+      "summary": "A 10 km National Trust loop around the hills east of the city, through meadows and woods with long views over Bath.",
+      "durationMin": 210,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bath Skyline Walk, Bath",
+      "lat": 51.376,
+      "lon": -2.341
+    },
+    {
+      "id": "pick-bjy-lacock",
+      "title": "Lacock",
+      "category": "historic_site",
+      "summary": "A National Trust village of timbered cottages and an abbey with medieval cloisters used in the Harry Potter films.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Lacock, Bath",
+      "lat": 51.415,
+      "lon": -2.118,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-bjy-wells-cathedral",
+      "title": "Wells Cathedral",
+      "category": "place_of_worship",
+      "summary": "England's smallest cathedral city, with a carved west front, scissor arches and the moated Bishop's Palace next door.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Wells Cathedral, Bath",
+      "lat": 51.21,
+      "lon": -2.644,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-bjy-stonehenge",
+      "title": "Stonehenge",
+      "category": "historic_site",
+      "summary": "The prehistoric stone circle on Salisbury Plain, with a visitor centre and reconstructed Neolithic houses; book timed entry.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 60,
+      "mapsQuery": "Stonehenge, Bath",
+      "lat": 51.179,
+      "lon": -1.826,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-bjy-city-centre",
+      "name": "City Centre",
+      "vibes": [
+        "central",
+        "culture",
+        "food"
+      ],
+      "lat": 51.382,
+      "lon": -2.36
+    },
+    {
+      "id": "area-bjy-bathwick",
+      "name": "Bathwick and Great Pulteney Street",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 51.384,
+      "lon": -2.351
+    },
+    {
+      "id": "area-bjy-widcombe",
+      "name": "Widcombe",
+      "vibes": [
+        "quiet",
+        "transit"
+      ],
+      "lat": 51.376,
+      "lon": -2.354
+    },
+    {
+      "id": "area-bjy-lansdown",
+      "name": "Lansdown and the Royal Crescent",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 51.389,
+      "lon": -2.366
+    }
+  ]
+}
