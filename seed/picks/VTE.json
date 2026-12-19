@@ -277,9 +277,19 @@
         "families"
       ],
       "mapsQuery": "Mekong Riverside Night Market, Vientiane",
-      "lat": 17.963,
-      "lon": 102.603,
-      "verified": null
+      "lat": 17.96308,
+      "lon": 102.60419,
+      "verified": {
+        "source": "overture",
+        "id": "5810608f-68d3-428a-a274-24df85498883",
+        "name": "Mekong River Night Market",
+        "distanceM": 126,
+        "score": 0.748,
+        "release": "2026-12-16.0",
+        "authorLat": 17.963,
+        "authorLon": 102.603,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-vte-talat-sao",
@@ -347,9 +357,19 @@
         "rain"
       ],
       "mapsQuery": "Wat Sok Pa Luang herbal sauna, Vientiane",
-      "lat": 17.937,
-      "lon": 102.63,
-      "verified": null
+      "lat": 17.94272,
+      "lon": 102.62888,
+      "verified": {
+        "source": "overture",
+        "id": "92deb76d-14b2-4db8-966a-d91f78f562a1",
+        "name": "ໍວັດໂສກປ່າຫລວງ (Vat Sokpaluang)",
+        "distanceM": 647,
+        "score": 0.635,
+        "release": "2026-12-16.0",
+        "authorLat": 17.937,
+        "authorLon": 102.63,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-vte-nam-ngum",

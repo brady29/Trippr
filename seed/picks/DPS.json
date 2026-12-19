@@ -609,9 +609,19 @@
         "views"
       ],
       "mapsQuery": "Potato Head Beach Club, Seminyak, Bali",
-      "lat": -8.679,
-      "lon": 115.153,
-      "verified": null
+      "lat": -8.67892,
+      "lon": 115.15067,
+      "verified": {
+        "source": "overture",
+        "id": "feec5212-2c83-475f-bdbc-64edbb3c4d17",
+        "name": "Potato Head",
+        "distanceM": 256,
+        "score": 0.69,
+        "release": "2026-12-16.0",
+        "authorLat": -8.679,
+        "authorLon": 115.153,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-dps-single-fin",

@@ -91,9 +91,19 @@
         "families"
       ],
       "mapsQuery": "Banol Beach, Coron",
-      "lat": 11.955,
-      "lon": 120.213,
-      "verified": null
+      "lat": 11.95027,
+      "lon": 120.19308,
+      "verified": {
+        "source": "overture",
+        "id": "8cb3082e-76e6-4467-8e85-243b99a543b8",
+        "name": "Banul Beach",
+        "distanceM": 2230,
+        "score": 0.859,
+        "release": "2026-12-16.0",
+        "authorLat": 11.955,
+        "authorLon": 120.213,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-usu-siete-pecados",
@@ -177,9 +187,19 @@
       "goodFor": [],
       "costCad": 4,
       "mapsQuery": "Maquinit Hot Spring, Coron",
-      "lat": 12.016,
-      "lon": 120.254,
-      "verified": null
+      "lat": 11.99177,
+      "lon": 120.2281,
+      "verified": {
+        "source": "overture",
+        "id": "d4992c7d-6ac4-49ab-9a20-90e7920697eb",
+        "name": "Maquinit Hot Spring",
+        "distanceM": 3898,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.016,
+        "authorLon": 120.254,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-usu-lualhati-park",

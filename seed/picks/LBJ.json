@@ -155,9 +155,19 @@
       ],
       "costCad": 3,
       "mapsQuery": "Goa Batu Cermin, Labuan Bajo",
-      "lat": -8.481,
-      "lon": 119.903,
-      "verified": null
+      "lat": -8.47939,
+      "lon": 119.89912,
+      "verified": {
+        "source": "overture",
+        "id": "a0039ba9-884a-42e6-86bb-b542bd491a21",
+        "name": "Batu Cermin Cave - Labuan Bajo",
+        "distanceM": 463,
+        "score": 0.737,
+        "release": "2026-12-16.0",
+        "authorLat": -8.481,
+        "authorLon": 119.903,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-lbj-waecicu-beach",

@@ -279,9 +279,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Thiền viện Trúc Lâm Phương Nam, Can Tho",
-      "lat": 10.0,
-      "lon": 105.68,
-      "verified": null
+      "lat": 9.98797,
+      "lon": 105.70846,
+      "verified": {
+        "source": "overture",
+        "id": "3c85c67b-368c-40df-bdaf-f005c6ec7a82",
+        "name": "Thiền Viện Trúc Lâm Phương Lam Phong Điền",
+        "distanceM": 3391,
+        "score": 0.788,
+        "release": "2026-12-16.0",
+        "authorLat": 10.0,
+        "authorLon": 105.68,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-vca-my-khanh",
@@ -297,9 +307,19 @@
         "families"
       ],
       "mapsQuery": "Làng du lịch Mỹ Khánh, Can Tho",
-      "lat": 10.023,
-      "lon": 105.717,
-      "verified": null
+      "lat": 9.99845,
+      "lon": 105.71577,
+      "verified": {
+        "source": "overture",
+        "id": "2ecc1709-9071-45fd-8c64-0baa168375ba",
+        "name": "Làng du lịch Mỹ Khánh",
+        "distanceM": 2733,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.023,
+        "authorLon": 105.717,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-vca-dinner-cruise",

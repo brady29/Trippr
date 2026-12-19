@@ -137,9 +137,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Halifax Public Gardens, Halifax",
-      "lat": 44.643,
-      "lon": -63.582,
-      "verified": null
+      "lat": 44.64292,
+      "lon": -63.58153,
+      "verified": {
+        "source": "overture",
+        "id": "ae9068f2-872d-4b3f-bc83-9f5ada679ef3",
+        "name": "Public Gardens",
+        "distanceM": 38,
+        "score": 0.788,
+        "release": "2026-12-16.0",
+        "authorLat": 44.643,
+        "authorLon": -63.582,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-yhz-point-pleasant-park",
@@ -211,9 +221,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "St. Paul's Church, Halifax",
-      "lat": 44.648,
-      "lon": -63.575,
-      "verified": null
+      "lat": 44.64738,
+      "lon": -63.57463,
+      "verified": {
+        "source": "overture",
+        "id": "dbdeebd6-e974-48cc-8372-b5e3220d3b6b",
+        "name": "St Paul's Anglican Church",
+        "distanceM": 74,
+        "score": 0.765,
+        "release": "2026-12-16.0",
+        "authorLat": 44.648,
+        "authorLon": -63.575,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-yhz-fairview-lawn-cemetery",

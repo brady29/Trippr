@@ -16,9 +16,19 @@
       ],
       "costCad": 35,
       "mapsQuery": "Bob Marley Museum, Kingston",
-      "lat": 18.023,
-      "lon": -76.781,
-      "verified": null
+      "lat": 18.01961,
+      "lon": -76.77984,
+      "verified": {
+        "source": "overture",
+        "id": "d0a2bd36-c8da-4278-9936-e909c5d580e4",
+        "name": "Museo Bob Marley",
+        "distanceM": 396,
+        "score": 0.783,
+        "release": "2026-12-16.0",
+        "authorLat": 18.023,
+        "authorLon": -76.781,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kin-devon-house",
@@ -386,9 +396,19 @@
         "families"
       ],
       "mapsQuery": "Rockfort Mineral Bath, Kingston",
-      "lat": 17.975,
-      "lon": -76.74,
-      "verified": null
+      "lat": 17.96669,
+      "lon": -76.73588,
+      "verified": {
+        "source": "overture",
+        "id": "cc984e68-b4aa-48c8-a7b1-e7be841e3d14",
+        "name": "Rockfort Mineral Bath Complex",
+        "distanceM": 1022,
+        "score": 0.844,
+        "release": "2026-12-16.0",
+        "authorLat": 17.975,
+        "authorLon": -76.74,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kin-dub-club",

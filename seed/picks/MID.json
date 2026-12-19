@@ -475,9 +475,19 @@
       "goodFor": [],
       "mapsQuery": "Cenotes of Cuzamá, Mérida",
       "dayTrip": true,
-      "lat": 20.742,
-      "lon": -89.317,
-      "verified": null
+      "lat": 20.74078,
+      "lon": -89.32063,
+      "verified": {
+        "source": "overture",
+        "id": "a31241e7-76dd-47ab-be5d-818c55aac38f",
+        "name": "Cenotes de Cuzama Yucatán",
+        "distanceM": 401,
+        "score": 0.788,
+        "release": "2026-12-16.0",
+        "authorLat": 20.742,
+        "authorLon": -89.317,
+        "reviewed": true
+      }
     }
   ],
   "areas": [

@@ -155,9 +155,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Santa María Bay, Cabo San Lucas",
-      "lat": 22.932,
-      "lon": -109.825,
-      "verified": null
+      "lat": 22.93044,
+      "lon": -109.81619,
+      "verified": {
+        "source": "overture",
+        "id": "10fee1c7-7d10-4dd2-8d33-dcedf699b4e3",
+        "name": "Santa Maria Beach",
+        "distanceM": 919,
+        "score": 0.838,
+        "release": "2026-12-16.0",
+        "authorLat": 22.932,
+        "authorLon": -109.825,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-csw-playa-monumentos",

@@ -107,9 +107,19 @@
         "families"
       ],
       "mapsQuery": "Mitra's Ranch, Puerto Princesa",
-      "lat": 9.79,
-      "lon": 118.715,
-      "verified": null
+      "lat": 9.81158,
+      "lon": 118.73532,
+      "verified": {
+        "source": "overture",
+        "id": "96d30ac2-9100-4950-be4b-cd6523a7c344",
+        "name": "Mitra's Ranch",
+        "distanceM": 3273,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.79,
+        "authorLon": 118.715,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-pps-bakers-hill",
@@ -124,9 +134,19 @@
         "families"
       ],
       "mapsQuery": "Baker's Hill, Puerto Princesa",
-      "lat": 9.786,
-      "lon": 118.718,
-      "verified": null
+      "lat": 9.8074,
+      "lon": 118.7344,
+      "verified": {
+        "source": "overture",
+        "id": "bc571154-31d9-4875-83d9-882c82f45f85",
+        "name": "Baker's Hill",
+        "distanceM": 2982,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.786,
+        "authorLon": 118.718,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-pps-baywalk",
@@ -170,9 +190,19 @@
       ],
       "costCad": 3,
       "mapsQuery": "Palawan Wildlife Rescue and Conservation Center, Puerto Princesa",
-      "lat": 9.706,
-      "lon": 118.668,
-      "verified": null
+      "lat": 9.79917,
+      "lon": 118.69354,
+      "verified": {
+        "source": "overture",
+        "id": "7def7761-1f70-400f-a7d3-4b897bd22ba1",
+        "name": "Palawan Wildlife Rescue and Conservation Center",
+        "distanceM": 10732,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.706,
+        "authorLon": 118.668,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-pps-iwahig",
@@ -291,9 +321,19 @@
       ],
       "costCad": 2,
       "mapsQuery": "Palawan Heritage Center, Puerto Princesa",
-      "lat": 9.7445,
-      "lon": 118.7365,
-      "verified": null
+      "lat": 9.73871,
+      "lon": 118.74345,
+      "verified": {
+        "source": "overture",
+        "id": "d89618b6-5987-4a90-9b69-1acdfd03e87a",
+        "name": "Palawan Heritage Center2014",
+        "distanceM": 997,
+        "score": 0.901,
+        "release": "2026-12-16.0",
+        "authorLat": 9.7445,
+        "authorLon": 118.7365,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-pps-kalui",

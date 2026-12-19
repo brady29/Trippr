@@ -17,9 +17,19 @@
       ],
       "costCad": 2,
       "mapsQuery": "Islamic Center NTB, Mataram",
-      "lat": -8.5815,
-      "lon": 116.1015,
-      "verified": null
+      "lat": -8.57929,
+      "lon": 116.08395,
+      "verified": {
+        "source": "overture",
+        "id": "68f7039e-8cf2-450d-b05d-cc51d7d877e0",
+        "name": "Islamic Center Hubbul Wathan NTB",
+        "distanceM": 1946,
+        "score": 0.727,
+        "release": "2026-12-16.0",
+        "authorLat": -8.5815,
+        "authorLon": 116.1015,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-lop-mayura-water-palace",
@@ -145,9 +155,19 @@
       ],
       "costCad": 1,
       "mapsQuery": "Museum Negeri NTB, Mataram",
-      "lat": -8.5835,
-      "lon": 116.087,
-      "verified": null
+      "lat": -8.58506,
+      "lon": 116.08601,
+      "verified": {
+        "source": "overture",
+        "id": "de6f8783-ecf7-435d-a283-efdb4e361c04",
+        "name": "Museum Negeri Mataram",
+        "distanceM": 205,
+        "score": 0.731,
+        "release": "2026-12-16.0",
+        "authorLat": -8.5835,
+        "authorLon": 116.087,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-lop-ampenan",
@@ -273,9 +293,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Desa Banyumulek, Lombok",
-      "lat": -8.635,
-      "lon": 116.08,
-      "verified": null
+      "lat": -8.64774,
+      "lon": 116.11092,
+      "verified": {
+        "source": "overture",
+        "id": "78effbc1-ee6e-426c-a580-7bdfe3801470",
+        "name": "Desa Wisata Banyumulek",
+        "distanceM": 3682,
+        "score": 0.824,
+        "release": "2026-12-16.0",
+        "authorLat": -8.635,
+        "authorLon": 116.08,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-lop-sukarara",
@@ -290,9 +320,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Desa Sukarara, Lombok",
-      "lat": -8.73,
-      "lon": 116.25,
-      "verified": null
+      "lat": -8.695,
+      "lon": 116.22561,
+      "verified": {
+        "source": "overture",
+        "id": "a56eb02a-126e-4927-b17e-603e3e4e3ec2",
+        "name": "Desa Sukarara Kampung Tenun",
+        "distanceM": 4726,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": -8.73,
+        "authorLon": 116.25,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-lop-sade-village",
@@ -407,10 +447,20 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Air Terjun Sendang Gile, Senaru",
-      "lat": -8.306,
-      "lon": 116.404,
+      "lat": -8.30596,
+      "lon": 116.40774,
       "dayTrip": true,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "0192a512-a7b9-4b27-a99d-548911c6fa01",
+        "name": "Air Terjun Sindanggila",
+        "distanceM": 411,
+        "score": 0.752,
+        "release": "2026-12-16.0",
+        "authorLat": -8.306,
+        "authorLon": 116.404,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-lop-benang-kelambu",
@@ -499,9 +549,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Pasar Kebon Roek, Ampenan",
-      "lat": -8.576,
-      "lon": 116.078,
-      "verified": null
+      "lat": -8.56563,
+      "lon": 116.07768,
+      "verified": {
+        "source": "overture",
+        "id": "a5fa136e-7d20-486b-86af-b098da52e790",
+        "name": "Kebon Roek Traditional Market",
+        "distanceM": 1153,
+        "score": 0.732,
+        "release": "2026-12-16.0",
+        "authorLat": -8.576,
+        "authorLon": 116.078,
+        "reviewed": true
+      }
     }
   ],
   "areas": [

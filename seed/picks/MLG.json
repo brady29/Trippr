@@ -98,9 +98,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Kampung Heritage Kayutangan, Malang",
-      "lat": -7.9805,
-      "lon": 112.63,
-      "verified": null
+      "lat": -7.97899,
+      "lon": 112.62766,
+      "verified": {
+        "source": "overture",
+        "id": "14ea52ea-d54d-47d6-80f4-157d70ab7fb3",
+        "name": "Kampoeng Heritage Kajoetangan",
+        "distanceM": 308,
+        "score": 0.658,
+        "release": "2026-12-16.0",
+        "authorLat": -7.9805,
+        "authorLon": 112.63,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-mlg-jalan-ijen",
@@ -462,9 +472,19 @@
         "families"
       ],
       "mapsQuery": "Bakso President, Malang",
-      "lat": -7.9905,
-      "lon": 112.6385,
-      "verified": null
+      "lat": -7.96243,
+      "lon": 112.63692,
+      "verified": {
+        "source": "overture",
+        "id": "4cc8476e-4645-4bfb-a5ab-87d040f5b63e",
+        "name": "Bakso President",
+        "distanceM": 3126,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.9905,
+        "authorLon": 112.6385,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-mlg-pos-ketan-legenda",

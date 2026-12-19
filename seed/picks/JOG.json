@@ -377,9 +377,19 @@
       ],
       "costCad": 1,
       "mapsQuery": "Hutan Pinus Mangunan, Bantul",
-      "lat": -7.9265,
-      "lon": 110.431,
-      "verified": null
+      "lat": -7.92588,
+      "lon": 110.43063,
+      "verified": {
+        "source": "overture",
+        "id": "1555cb73-f7dc-414f-8166-fb37e5aebf6f",
+        "name": "Hutan Pinus",
+        "distanceM": 80,
+        "score": 0.714,
+        "release": "2026-12-16.0",
+        "authorLat": -7.9265,
+        "authorLon": 110.431,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-jog-parangtritis",

@@ -73,9 +73,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "BC Parliament Buildings, Victoria",
-      "lat": 48.42,
-      "lon": -123.37,
-      "verified": null
+      "lat": 48.42028,
+      "lon": -123.37042,
+      "verified": {
+        "source": "overture",
+        "id": "fd41784b-208d-4618-b95a-2c71d92c142d",
+        "name": "British Columbia Parliament Buildings",
+        "distanceM": 44,
+        "score": 0.691,
+        "release": "2026-12-16.0",
+        "authorLat": 48.42,
+        "authorLon": -123.37,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-yyj-fairmont-empress",
@@ -456,9 +466,19 @@
       ],
       "costCad": 9,
       "mapsQuery": "Fort Rodd Hill and Fisgard Lighthouse, Victoria",
-      "lat": 48.432,
-      "lon": -123.452,
-      "verified": null
+      "lat": 48.43043,
+      "lon": -123.44756,
+      "verified": {
+        "source": "overture",
+        "id": "b3f76115-ba86-48a1-aa91-105a11c70cb1",
+        "name": "Fort Rodd Hill and Fisgard Lighthouse National Historic Site",
+        "distanceM": 371,
+        "score": 0.744,
+        "release": "2026-12-16.0",
+        "authorLat": 48.432,
+        "authorLon": -123.452,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-yyj-harbour-ferry",

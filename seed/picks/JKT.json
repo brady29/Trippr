@@ -473,9 +473,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Taman Suropati, Jakarta",
-      "lat": -6.1993,
-      "lon": 106.8325,
-      "verified": null
+      "lat": -6.19952,
+      "lon": 106.83263,
+      "verified": {
+        "source": "overture",
+        "id": "b876f6b4-0fe6-4e1f-bf89-b9bc713fe88c",
+        "name": "Suropati Park",
+        "distanceM": 28,
+        "score": 0.762,
+        "release": "2026-12-16.0",
+        "authorLat": -6.1993,
+        "authorLon": 106.8325,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-jkt-taman-mini",

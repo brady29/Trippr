@@ -16,9 +16,19 @@
       ],
       "costCad": 12,
       "mapsQuery": "Doctor's Cave Beach, Montego Bay",
-      "lat": 18.48,
-      "lon": -77.93,
-      "verified": null
+      "lat": 18.4872,
+      "lon": -77.92906,
+      "verified": {
+        "source": "overture",
+        "id": "fd1aa947-8af6-482d-8e64-8f631184f458",
+        "name": "The Beach Doctor's Cave Jamacia ️",
+        "distanceM": 807,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 18.48,
+        "authorLon": -77.93,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-mbj-dead-end-beach",
@@ -177,9 +187,19 @@
       ],
       "costCad": 30,
       "mapsQuery": "Greenwood Great House, Montego Bay",
-      "lat": 18.497,
-      "lon": -77.77,
-      "verified": null
+      "lat": 18.50361,
+      "lon": -77.74268,
+      "verified": {
+        "source": "overture",
+        "id": "21d96e6a-4f20-4a5a-a13e-ed6bad30aabb",
+        "name": "Greenwood Great House",
+        "distanceM": 2973,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.497,
+        "authorLon": -77.77,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-mbj-sam-sharpe-square",
@@ -243,9 +263,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Harbour Street Craft Market, Montego Bay",
-      "lat": 18.472,
-      "lon": -77.921,
-      "verified": null
+      "lat": 18.47257,
+      "lon": -77.92425,
+      "verified": {
+        "source": "overture",
+        "id": "1da2c96c-5ea2-4c0a-bbc3-63ebefd4638c",
+        "name": "Harbour Street Craft and Cultural Village",
+        "distanceM": 348,
+        "score": 0.65,
+        "release": "2026-12-16.0",
+        "authorLat": 18.472,
+        "authorLon": -77.921,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-mbj-white-witch",
@@ -315,9 +345,19 @@
       "costCad": 40,
       "mapsQuery": "Glistening Waters, Falmouth, Jamaica",
       "dayTrip": true,
-      "lat": 18.488,
-      "lon": -77.634,
-      "verified": null
+      "lat": 18.48315,
+      "lon": -77.63081,
+      "verified": {
+        "source": "overture",
+        "id": "d45dfca0-1b22-465a-bd4d-67501ea24fee",
+        "name": "Luminous Lagoon, Falmouth",
+        "distanceM": 635,
+        "score": 0.778,
+        "release": "2026-12-16.0",
+        "authorLat": 18.488,
+        "authorLon": -77.634,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-mbj-dunns-river",

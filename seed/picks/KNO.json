@@ -148,9 +148,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Graha Maria Annai Velangkanni, Medan",
-      "lat": 3.5615,
-      "lon": 98.6185,
-      "verified": null
+      "lat": 3.54796,
+      "lon": 98.60877,
+      "verified": {
+        "source": "overture",
+        "id": "f53ab2f7-41a0-4813-8de5-772e822adcb9",
+        "name": "Graha Bunda Maria Annai Velangkanni",
+        "distanceM": 1852,
+        "score": 0.912,
+        "release": "2026-12-16.0",
+        "authorLat": 3.5615,
+        "authorLon": 98.6185,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kno-museum-sumut",

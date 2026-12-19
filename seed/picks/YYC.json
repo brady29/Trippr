@@ -91,9 +91,19 @@
       ],
       "costCad": 35,
       "mapsQuery": "Heritage Park Historical Village, Calgary",
-      "lat": 50.983,
-      "lon": -114.106,
-      "verified": null
+      "lat": 50.98245,
+      "lon": -114.10097,
+      "verified": {
+        "source": "overture",
+        "id": "91f8ab72-a68e-474c-8ce8-54c5ae19dbeb",
+        "name": "Heritage Park",
+        "distanceM": 358,
+        "score": 0.604,
+        "release": "2026-12-16.0",
+        "authorLat": 50.983,
+        "authorLon": -114.106,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-yyc-calgary-zoo",

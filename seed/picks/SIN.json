@@ -44,9 +44,19 @@
       ],
       "costCad": 34,
       "mapsQuery": "Marina Bay Sands SkyPark Observation Deck, Singapore",
-      "lat": 1.284,
-      "lon": 103.861,
-      "verified": null
+      "lat": 1.28519,
+      "lon": 103.86095,
+      "verified": {
+        "source": "overture",
+        "id": "826d8582-ef0a-4868-897a-75b5ab6e46c3",
+        "name": "SkyPark Observation Deck",
+        "distanceM": 133,
+        "score": 0.759,
+        "release": "2026-12-16.0",
+        "authorLat": 1.284,
+        "authorLon": 103.861,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-sin-merlion-park",
@@ -223,9 +233,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Sultan Mosque, Singapore",
-      "lat": 1.302,
-      "lon": 103.859,
-      "verified": null
+      "lat": 1.30229,
+      "lon": 103.85897,
+      "verified": {
+        "source": "overture",
+        "id": "2342a916-ce75-44ed-bb05-d158fb5398b5",
+        "name": "Masjid Sultan Singapore",
+        "distanceM": 32,
+        "score": 0.727,
+        "release": "2026-12-16.0",
+        "authorLat": 1.302,
+        "authorLon": 103.859,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-sin-haji-lane",
@@ -266,9 +286,19 @@
         "families"
       ],
       "mapsQuery": "Maxwell Food Centre, Singapore",
-      "lat": 1.28,
-      "lon": 103.845,
-      "verified": null
+      "lat": 1.28044,
+      "lon": 103.84466,
+      "verified": {
+        "source": "overture",
+        "id": "1486cc9d-ddaf-4042-87f2-43e671a81803",
+        "name": "Maxwell Road Hawker Centre",
+        "distanceM": 62,
+        "score": 0.722,
+        "release": "2026-12-16.0",
+        "authorLat": 1.28,
+        "authorLon": 103.845,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-sin-lau-pa-sat",
@@ -461,9 +491,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "MacRitchie TreeTop Walk, Singapore",
-      "lat": 1.348,
-      "lon": 103.812,
-      "verified": null
+      "lat": 1.35946,
+      "lon": 103.82035,
+      "verified": {
+        "source": "overture",
+        "id": "24baa8ed-51fa-4494-a42a-c40bb3bb2950",
+        "name": "MacRitchie Tree Top Walk",
+        "distanceM": 1576,
+        "score": 0.914,
+        "release": "2026-12-16.0",
+        "authorLat": 1.348,
+        "authorLon": 103.812,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-sin-henderson-waves",

@@ -95,9 +95,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Zócalo, Oaxaca",
-      "lat": 17.061,
-      "lon": -96.726,
-      "verified": null
+      "lat": 17.06096,
+      "lon": -96.7254,
+      "verified": {
+        "source": "overture",
+        "id": "e7bdb7a6-47b0-4cd2-8560-734cea8dabe7",
+        "name": "Zocalo De Oaxaca",
+        "distanceM": 64,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 17.061,
+        "authorLon": -96.726,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-oax-andador-macedonio-alcala",
@@ -236,9 +246,20 @@
       ],
       "costCad": 0,
       "mapsQuery": "Basílica de la Soledad, Oaxaca",
-      "lat": 17.062,
-      "lon": -96.733,
-      "verified": null
+      "lat": 17.06354,
+      "lon": -96.73006,
+      "verified": {
+        "source": "overture",
+        "id": "dae63970-1347-4a26-a7fc-7dcc85e6f6fe",
+        "name": "Basílica de Nuestra Señora de la Soledad",
+        "distanceM": 356,
+        "score": 0.698,
+        "release": "2026-12-16.0",
+        "authorLat": 17.062,
+        "authorLon": -96.733,
+        "reviewed": true
+      },
+      "nameLocal": "Basílica de Nuestra Señora de la Soledad"
     },
     {
       "id": "pick-oax-jalatlaco",

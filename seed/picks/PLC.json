@@ -271,9 +271,19 @@
       "goodFor": [],
       "mapsQuery": "Cenote Jardín del Edén, Playa del Carmen",
       "dayTrip": true,
-      "lat": 20.554,
-      "lon": -87.208,
-      "verified": null
+      "lat": 20.49172,
+      "lon": -87.25813,
+      "verified": {
+        "source": "overture",
+        "id": "c5073535-e927-4046-a16c-a96ebadfb6a5",
+        "name": "Cenote Jardín del Eden",
+        "distanceM": 8672,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.554,
+        "authorLon": -87.208,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-plc-akumal",

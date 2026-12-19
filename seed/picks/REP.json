@@ -250,10 +250,20 @@
       "goodFor": [],
       "costCad": 7,
       "mapsQuery": "Beng Mealea",
-      "lat": 13.476,
-      "lon": 104.238,
+      "lat": 13.47553,
+      "lon": 104.22909,
       "dayTrip": true,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "4e3a2fc0-d67a-4bb2-bbd0-8d63b4dc8219",
+        "name": "Prasat Beng Mealea",
+        "distanceM": 965,
+        "score": 0.769,
+        "release": "2026-12-16.0",
+        "authorLat": 13.476,
+        "authorLon": 104.238,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-rep-phnom-kulen",
@@ -297,9 +307,19 @@
         "views"
       ],
       "mapsQuery": "Kampong Phluk floating village, Siem Reap",
-      "lat": 13.212,
-      "lon": 103.974,
-      "verified": null
+      "lat": 13.20921,
+      "lon": 103.97378,
+      "verified": {
+        "source": "overture",
+        "id": "72108bf4-7432-4e40-9385-d236ec22111a",
+        "name": "Kampong Phlouk Floating Stilted Villages",
+        "distanceM": 311,
+        "score": 0.689,
+        "release": "2026-12-16.0",
+        "authorLat": 13.212,
+        "authorLon": 103.974,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-rep-angkor-national-museum",
@@ -369,9 +389,19 @@
         "rain"
       ],
       "mapsQuery": "Phare, The Cambodian Circus, Siem Reap",
-      "lat": 13.351,
-      "lon": 103.865,
-      "verified": null
+      "lat": 13.35393,
+      "lon": 103.83919,
+      "verified": {
+        "source": "overture",
+        "id": "6ba7b158-e941-4afc-bf7d-e7dee7d81bea",
+        "name": "Phare, The Cambodian Circus - Siem Reap",
+        "distanceM": 2812,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 13.351,
+        "authorLon": 103.865,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-rep-pub-street",
@@ -413,9 +443,19 @@
         "rain"
       ],
       "mapsQuery": "Old Market, Siem Reap",
-      "lat": 13.353,
-      "lon": 103.856,
-      "verified": null
+      "lat": 13.35392,
+      "lon": 103.85502,
+      "verified": {
+        "source": "overture",
+        "id": "69362ff1-5fad-4cf6-861e-8d68202f6275",
+        "name": "Siem Reap Old Market",
+        "distanceM": 147,
+        "score": 0.692,
+        "release": "2026-12-16.0",
+        "authorLat": 13.353,
+        "authorLon": 103.856,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-rep-psar-leu",
@@ -431,9 +471,19 @@
         "rain"
       ],
       "mapsQuery": "Psar Leu Market, Siem Reap",
-      "lat": 13.35,
-      "lon": 103.874,
-      "verified": null
+      "lat": 13.36039,
+      "lon": 103.87257,
+      "verified": {
+        "source": "overture",
+        "id": "b4483153-fec7-4029-8cd9-9b66618f5954",
+        "name": "Psar Leu",
+        "distanceM": 1165,
+        "score": 0.7,
+        "release": "2026-12-16.0",
+        "authorLat": 13.35,
+        "authorLon": 103.874,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-rep-artisans-angkor",
@@ -450,9 +500,20 @@
       ],
       "costCad": 0,
       "mapsQuery": "Artisans Angkor, Siem Reap",
-      "lat": 13.353,
-      "lon": 103.853,
-      "verified": null
+      "lat": 13.35223,
+      "lon": 103.84856,
+      "verified": {
+        "source": "overture",
+        "id": "d4fa6b0a-ef07-4cb6-84b4-6ce8a2dfdb44",
+        "name": "Artisans Angkor - សិប្បករអង្គរ",
+        "distanceM": 488,
+        "score": 0.69,
+        "release": "2026-12-16.0",
+        "authorLat": 13.353,
+        "authorLon": 103.853,
+        "reviewed": true
+      },
+      "nameLocal": "សិប្បករអង្គរ"
     },
     {
       "id": "pick-rep-wat-preah-prom-rath",

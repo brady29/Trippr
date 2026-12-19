@@ -253,9 +253,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Thiền viện Trúc Lâm Hộ Quốc, Phu Quoc",
-      "lat": 10.107,
-      "lon": 104.047,
-      "verified": null
+      "lat": 10.11045,
+      "lon": 104.02825,
+      "verified": {
+        "source": "overture",
+        "id": "816ab9ff-a640-45c0-8ab8-1aca88dbe771",
+        "name": "Thiền Viện Trúc Lâm Chùa Hộ Quốc",
+        "distanceM": 2088,
+        "score": 0.917,
+        "release": "2026-12-16.0",
+        "authorLat": 10.107,
+        "authorLon": 104.047,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-pqc-suoi-tranh",
@@ -351,9 +361,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Rạch Vẹm, Phu Quoc",
-      "lat": 10.374,
-      "lon": 103.943,
-      "verified": null
+      "lat": 10.37207,
+      "lon": 103.93737,
+      "verified": {
+        "source": "overture",
+        "id": "8973a0af-8478-4945-a748-58c47cf1da8f",
+        "name": "Starfish Beach",
+        "distanceM": 652,
+        "score": 0.788,
+        "release": "2026-12-16.0",
+        "authorLat": 10.374,
+        "authorLon": 103.943,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-pqc-fish-sauce-factory",
@@ -370,9 +390,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Nhà thùng nước mắm Khải Hoàn, Phu Quoc",
-      "lat": 10.22,
-      "lon": 103.966,
-      "verified": null
+      "lat": 10.21968,
+      "lon": 103.97182,
+      "verified": {
+        "source": "overture",
+        "id": "1760d6b3-abe4-4548-b7d9-64d9e533728e",
+        "name": "Doanh Nghiệp Tư Nhân Hải Sản Khải Hoàn Fish Sauce Factory",
+        "distanceM": 638,
+        "score": 0.676,
+        "release": "2026-12-16.0",
+        "authorLat": 10.22,
+        "authorLon": 103.966,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-pqc-vinpearl-safari",

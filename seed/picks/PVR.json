@@ -321,7 +321,8 @@
       "mapsQuery": "Vallarta Botanical Gardens, Puerto Vallarta",
       "lat": 20.465,
       "lon": -105.299,
-      "verified": null
+      "verified": null,
+      "nameLocal": "Jardín Botánico de Vallarta"
     },
     {
       "id": "pick-pvr-bucerias",

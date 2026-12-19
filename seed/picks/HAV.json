@@ -578,9 +578,19 @@
         "rain"
       ],
       "mapsQuery": "Centro Cultural Antiguos Almacenes de Depósito San José, Havana",
-      "lat": 23.131,
-      "lon": -82.346,
-      "verified": null
+      "lat": 23.12988,
+      "lon": -82.34911,
+      "verified": {
+        "source": "overture",
+        "id": "e794490c-d926-4cec-8560-837dbb26e7b9",
+        "name": "Almacenes San José Artisans' Market",
+        "distanceM": 342,
+        "score": 0.696,
+        "release": "2026-12-16.0",
+        "authorLat": 23.131,
+        "authorLon": -82.346,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-hav-tropicana",
@@ -596,9 +606,19 @@
         "nightlife"
       ],
       "mapsQuery": "Cabaret Tropicana, Havana",
-      "lat": 23.104,
-      "lon": -82.418,
-      "verified": null
+      "lat": 23.09459,
+      "lon": -82.41917,
+      "verified": {
+        "source": "overture",
+        "id": "508febb7-1990-469e-bacb-7c1b6c4a235e",
+        "name": "Cabaret Tropicana, Habana",
+        "distanceM": 1053,
+        "score": 0.842,
+        "release": "2026-12-16.0",
+        "authorLat": 23.104,
+        "authorLon": -82.418,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-hav-fac",

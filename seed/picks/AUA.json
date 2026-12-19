@@ -205,9 +205,19 @@
         "views"
       ],
       "mapsQuery": "Conchi, Oranjestad",
-      "lat": 12.538,
-      "lon": -69.936,
-      "verified": null
+      "lat": 12.52446,
+      "lon": -69.9286,
+      "verified": {
+        "source": "overture",
+        "id": "4ff825f2-f2a0-4909-b3eb-4c2f06a2eec1",
+        "name": "Natural Pool (Conchi)",
+        "distanceM": 1707,
+        "score": 0.786,
+        "release": "2026-12-16.0",
+        "authorLat": 12.538,
+        "authorLon": -69.936,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-aua-casibari",
@@ -251,9 +261,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Alto Vista Chapel, Oranjestad",
-      "lat": 12.574,
-      "lon": -69.995,
-      "verified": null
+      "lat": 12.576,
+      "lon": -70.01124,
+      "verified": {
+        "source": "overture",
+        "id": "e8323445-d105-47e0-805f-db8f57b65246",
+        "name": "Chapel of Our Lady of Alto Vista",
+        "distanceM": 1776,
+        "score": 0.811,
+        "release": "2026-12-16.0",
+        "authorLat": 12.574,
+        "authorLon": -69.995,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-aua-fort-zoutman",

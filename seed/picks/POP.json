@@ -90,9 +90,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Catedral San Felipe Apóstol, Puerto Plata",
-      "lat": 19.797,
-      "lon": -70.693,
-      "verified": null
+      "lat": 19.79732,
+      "lon": -70.69359,
+      "verified": {
+        "source": "overture",
+        "id": "d452760f-8351-4b3e-901e-72233784fc9d",
+        "name": "Cathedral of St. Philip the Apostle",
+        "distanceM": 71,
+        "score": 0.666,
+        "release": "2026-12-16.0",
+        "authorLat": 19.797,
+        "authorLon": -70.693,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-pop-calle-sombrillas",
@@ -266,9 +276,19 @@
       ],
       "costCad": 40,
       "mapsQuery": "27 Charcos de Damajagua, Puerto Plata",
-      "lat": 19.703,
-      "lon": -70.858,
-      "verified": null
+      "lat": 19.73172,
+      "lon": -70.8258,
+      "verified": {
+        "source": "overture",
+        "id": "d0c34215-c4b3-496a-a098-61749bfa13ad",
+        "name": "Damajagua Waterfalls",
+        "distanceM": 4643,
+        "score": 0.95,
+        "release": "2026-12-16.0",
+        "authorLat": 19.703,
+        "authorLon": -70.858,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-pop-ocean-world",

@@ -284,9 +284,19 @@
       ],
       "mapsQuery": "Big Major Cay, Exuma",
       "dayTrip": true,
-      "lat": 24.184,
-      "lon": -76.46,
-      "verified": null
+      "lat": 24.17255,
+      "lon": -76.44534,
+      "verified": {
+        "source": "overture",
+        "id": "eb03d240-2662-4c39-95ec-c76e63cc66b9",
+        "name": "Pig Beach, Big Major Cay",
+        "distanceM": 1957,
+        "score": 0.733,
+        "release": "2026-12-16.0",
+        "authorLat": 24.184,
+        "authorLon": -76.46,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-nas-fish-fry",
@@ -433,9 +443,19 @@
         "families"
       ],
       "mapsQuery": "Aquaventure, Atlantis, Paradise Island",
-      "lat": 25.084,
-      "lon": -77.322,
-      "verified": null
+      "lat": 25.08575,
+      "lon": -77.32385,
+      "verified": {
+        "source": "overture",
+        "id": "8b4fb8c7-a3ab-44e6-aa5e-f3acc4e90479",
+        "name": "Aquaventure Water Park at The Atlantis",
+        "distanceM": 270,
+        "score": 0.629,
+        "release": "2026-12-16.0",
+        "authorLat": 25.084,
+        "authorLon": -77.322,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-nas-baha-mar-casino",

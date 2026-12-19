@@ -151,9 +151,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Rotonda de los Jaliscienses Ilustres, Guadalajara",
-      "lat": 20.678,
-      "lon": -103.347,
-      "verified": null
+      "lat": 20.67774,
+      "lon": -103.34716,
+      "verified": {
+        "source": "overture",
+        "id": "0f7ab093-579e-4eed-b2d3-021bf69651dc",
+        "name": "Rotonda de los Hombres Ilustres",
+        "distanceM": 34,
+        "score": 0.655,
+        "release": "2026-12-16.0",
+        "authorLat": 20.678,
+        "authorLon": -103.347,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-gdl-templo-expiatorio",
@@ -246,9 +256,19 @@
         "nightlife"
       ],
       "mapsQuery": "Cantina La Fuente, Guadalajara",
-      "lat": 20.676,
-      "lon": -103.345,
-      "verified": null
+      "lat": 20.67769,
+      "lon": -103.34569,
+      "verified": {
+        "source": "overture",
+        "id": "c3816367-5f89-4a53-a25c-57ff98feecc2",
+        "name": "Cantina La Fuente, Centro GDL",
+        "distanceM": 202,
+        "score": 0.743,
+        "release": "2026-12-16.0",
+        "authorLat": 20.676,
+        "authorLon": -103.345,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-gdl-avenida-chapultepec",

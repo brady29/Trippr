@@ -97,10 +97,20 @@
       ],
       "costCad": 0,
       "mapsQuery": "Pantai WTC Waisai, Raja Ampat",
-      "lat": -0.426,
-      "lon": 130.816,
+      "lat": -0.42791,
+      "lon": 130.82243,
       "dayTrip": true,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "f58b8d58-928f-4c89-bcce-eca3eb2485bc",
+        "name": "Pantai WTC",
+        "distanceM": 746,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": -0.426,
+        "authorLon": 130.816,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-soq-piaynemo",

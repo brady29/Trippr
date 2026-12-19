@@ -97,9 +97,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Hin Ta Hin Yai, Koh Samui",
-      "lat": 9.452,
-      "lon": 100.048,
-      "verified": null
+      "lat": 9.45185,
+      "lon": 100.0395,
+      "verified": {
+        "source": "overture",
+        "id": "c2913fbf-95a8-4d29-9f66-75edb26fc5fb",
+        "name": "หินตา หินยาย เกาะสมุย",
+        "distanceM": 933,
+        "score": 0.683,
+        "release": "2026-12-16.0",
+        "authorLat": 9.452,
+        "authorLon": 100.048,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-usm-chaweng-beach",
@@ -170,9 +180,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Silver Beach (Crystal Bay), Koh Samui",
-      "lat": 9.488,
-      "lon": 100.066,
-      "verified": null
+      "lat": 9.47774,
+      "lon": 100.06624,
+      "verified": {
+        "source": "overture",
+        "id": "a3ae7359-4e00-43d6-9334-44f8faba9278",
+        "name": "Silver Beach",
+        "distanceM": 1141,
+        "score": 0.688,
+        "release": "2026-12-16.0",
+        "authorLat": 9.488,
+        "authorLon": 100.066,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-usm-maenam-beach",
@@ -318,9 +338,19 @@
         "nightlife"
       ],
       "mapsQuery": "Coco Tam's, Koh Samui",
-      "lat": 9.561,
-      "lon": 100.026,
-      "verified": null
+      "lat": 9.56099,
+      "lon": 100.02776,
+      "verified": {
+        "source": "overture",
+        "id": "a3437a48-f6b1-4f16-82bb-387738ab1993",
+        "name": "Coco Tam's X Peppina",
+        "distanceM": 193,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 9.561,
+        "authorLon": 100.026,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-usm-ark-bar",
