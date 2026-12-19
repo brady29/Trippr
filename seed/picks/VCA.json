@@ -399,9 +399,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Chợ Tân An, Cần Thơ",
-      "lat": 10.03,
-      "lon": 105.786,
-      "verified": null
+      "lat": 10.02829,
+      "lon": 105.78706,
+      "verified": {
+        "source": "overture",
+        "id": "178458ed-c55c-4c2f-8e3e-d8d95d2a1b4b",
+        "name": "Chợ Tân An",
+        "distanceM": 223,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.03,
+        "authorLon": 105.786
+      }
     },
     {
       "id": "pick-vca-binh-thuy-communal-house",
@@ -416,9 +425,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Đình Bình Thủy, Cần Thơ",
-      "lat": 10.072,
-      "lon": 105.75,
-      "verified": null
+      "lat": 10.07284,
+      "lon": 105.75276,
+      "verified": {
+        "source": "overture",
+        "id": "d243c001-b060-40d3-a057-a0c2b04adab1",
+        "name": "Đình Bình Thủy",
+        "distanceM": 317,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.072,
+        "authorLon": 105.75
+      }
     }
   ],
   "areas": [
