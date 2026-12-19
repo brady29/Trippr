@@ -153,9 +153,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Billy Graham Library, Charlotte",
-      "lat": 35.199,
-      "lon": -80.942,
-      "verified": null
+      "lat": 35.19065,
+      "lon": -80.90929,
+      "verified": {
+        "source": "overture",
+        "id": "e906c3b8-d7a9-46f5-8aa9-b663f68fbdfb",
+        "name": "Billy Graham Library",
+        "distanceM": 3114,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.199,
+        "authorLon": -80.942,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-clt-romare-bearden-park",

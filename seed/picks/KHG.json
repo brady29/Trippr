@@ -43,9 +43,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Kashgar Old City, Kashgar",
-      "lat": 39.47,
-      "lon": 75.992,
-      "verified": null
+      "lat": 39.47067,
+      "lon": 75.98407,
+      "verified": {
+        "source": "overture",
+        "id": "3e1a9694-60a0-44e6-8b6a-c6fc4d29d5a6",
+        "name": "Kashgar Old Town",
+        "distanceM": 685,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": 39.47,
+        "authorLon": 75.992,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-khg-abakh-khoja-mausoleum",
@@ -59,9 +69,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Abakh Khoja Mausoleum, Kashgar",
-      "lat": 39.49,
-      "lon": 76.02,
-      "verified": null
+      "lat": 39.49076,
+      "lon": 76.02295,
+      "verified": {
+        "source": "overture",
+        "id": "28d523c0-8ebd-4dd6-96dd-300ec79dc593",
+        "name": "Afaq Khoja Mausoleum",
+        "distanceM": 267,
+        "score": 0.757,
+        "release": "2026-12-16.0",
+        "authorLat": 39.49,
+        "authorLon": 76.02,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-khg-grand-bazaar",
@@ -113,9 +133,19 @@
         "nightlife"
       ],
       "mapsQuery": "Kashgar Night Market, Kashgar",
-      "lat": 39.47,
-      "lon": 75.988,
-      "verified": null
+      "lat": 39.473,
+      "lon": 75.98666,
+      "verified": {
+        "source": "overture",
+        "id": "fe87ec37-a2f3-4d35-9cbe-113b3d64e982",
+        "name": "夜市   Night Market",
+        "distanceM": 353,
+        "score": 0.71,
+        "release": "2026-12-16.0",
+        "authorLat": 39.47,
+        "authorLon": 75.988,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-khg-yusuf-khass-hajib-tomb",
@@ -191,10 +221,20 @@
         "views"
       ],
       "mapsQuery": "Karakul Lake, Kashgar",
-      "lat": 38.44,
-      "lon": 75.06,
+      "lat": 38.44555,
+      "lon": 75.0536,
       "dayTrip": true,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "2b3aeb7c-3892-4b2e-acf3-e4c2c8d0d369",
+        "name": "喀拉库勒湖 (中国)",
+        "distanceM": 832,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 38.44,
+        "authorLon": 75.06,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-khg-white-sand-lake",

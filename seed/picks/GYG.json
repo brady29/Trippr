@@ -221,9 +221,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Gyochon Traditional Village, Gyeongju",
-      "lat": 35.83,
-      "lon": 129.215,
-      "verified": null
+      "lat": 35.82983,
+      "lon": 129.21478,
+      "verified": {
+        "source": "overture",
+        "id": "2f9ac3ae-e8af-425a-9454-95db7e1e2178",
+        "name": "Gyochon Village",
+        "distanceM": 27,
+        "score": 0.718,
+        "release": "2026-12-16.0",
+        "authorLat": 35.83,
+        "authorLon": 129.215,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-gyg-woljeonggyo",
@@ -295,8 +305,8 @@
       ],
       "costCad": 0,
       "mapsQuery": "Namsan Samneung Valley Trail, Gyeongju",
-      "lat": 35.808,
-      "lon": 129.207,
+      "lat": 35.798,
+      "lon": 129.209,
       "verified": null
     },
     {
@@ -370,9 +380,19 @@
         "families"
       ],
       "mapsQuery": "Gyeongju World, Gyeongju",
-      "lat": 35.838,
-      "lon": 129.284,
-      "verified": null
+      "lat": 35.83663,
+      "lon": 129.28217,
+      "verified": {
+        "source": "overture",
+        "id": "eec932b2-f978-49b2-9d44-597c76aa7378",
+        "name": "Gyeongju World Amusement Park",
+        "distanceM": 225,
+        "score": 0.743,
+        "release": "2026-12-16.0",
+        "authorLat": 35.838,
+        "authorLon": 129.284,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-gyg-hwangnam-bread",

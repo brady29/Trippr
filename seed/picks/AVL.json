@@ -179,9 +179,19 @@
       ],
       "costCad": 5,
       "mapsQuery": "Thomas Wolfe Memorial, Asheville",
-      "lat": 35.597,
-      "lon": -82.55,
-      "verified": null
+      "lat": 35.59752,
+      "lon": -82.55129,
+      "verified": {
+        "source": "overture",
+        "id": "d0cf6051-2ba5-42ee-bb84-626906a7c39a",
+        "name": "Thomas Wolfe Memorial State Historic Site",
+        "distanceM": 130,
+        "score": 0.691,
+        "release": "2026-12-16.0",
+        "authorLat": 35.597,
+        "authorLon": -82.55,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-avl-basilica-of-st-lawrence",

@@ -260,9 +260,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Ensign Peak, Salt Lake City",
-      "lat": 40.791,
-      "lon": -111.888,
-      "verified": null
+      "lat": 40.79284,
+      "lon": -111.88834,
+      "verified": {
+        "source": "overture",
+        "id": "b7df7091-05b1-456a-ba41-fc8713903458",
+        "name": "Ensign Peak Nature Park",
+        "distanceM": 206,
+        "score": 0.769,
+        "release": "2026-12-16.0",
+        "authorLat": 40.791,
+        "authorLon": -111.888,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-slc-liberty-park",

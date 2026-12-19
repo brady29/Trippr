@@ -347,9 +347,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Danuphyu Daw Saw Yee Myanma Restaurant, Yangon",
-      "lat": 16.777,
-      "lon": 96.155,
-      "verified": null
+      "lat": 16.77829,
+      "lon": 96.15819,
+      "verified": {
+        "source": "overture",
+        "id": "bb78661e-3876-4995-a159-cc359f60df4f",
+        "name": "DANUPHYU Daw Saw Yi",
+        "distanceM": 368,
+        "score": 0.718,
+        "release": "2026-12-16.0",
+        "authorLat": 16.777,
+        "authorLon": 96.155,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-rgn-rangoon-tea-house",

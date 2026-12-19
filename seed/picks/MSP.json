@@ -478,9 +478,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Matt's Bar, Minneapolis",
-      "lat": 44.934,
-      "lon": -93.232,
-      "verified": null
+      "lat": 44.93943,
+      "lon": -93.24756,
+      "verified": {
+        "source": "overture",
+        "id": "f3d61077-319e-44bf-b68b-8105947281f6",
+        "name": "Matt's Bar and Grill",
+        "distanceM": 1365,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 44.934,
+        "authorLon": -93.232,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-msp-hmong-village",
@@ -523,9 +533,19 @@
         "families"
       ],
       "mapsQuery": "Surly Brewing, Minneapolis",
-      "lat": 44.973,
-      "lon": -93.209,
-      "verified": null
+      "lat": 44.97293,
+      "lon": -93.20983,
+      "verified": {
+        "source": "overture",
+        "id": "5bb70036-91ac-460c-b336-9f1f9d2190da",
+        "name": "Surly Brewing Company",
+        "distanceM": 66,
+        "score": 0.774,
+        "release": "2026-12-16.0",
+        "authorLat": 44.973,
+        "authorLon": -93.209,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-msp-first-avenue",

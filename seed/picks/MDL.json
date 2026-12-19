@@ -162,9 +162,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Mandalay Palace Moat",
-      "lat": 21.983,
-      "lon": 96.096,
-      "verified": null
+      "lat": 21.98334,
+      "lon": 96.1059,
+      "verified": {
+        "source": "overture",
+        "id": "39d6a5ab-b184-4f03-87f7-84861a9d0c5e",
+        "name": "Mandalay Moat",
+        "distanceM": 1021,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 21.983,
+        "authorLon": 96.096,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-mdl-zegyo-market",
@@ -180,9 +190,19 @@
         "rain"
       ],
       "mapsQuery": "Zegyo Market, Mandalay",
-      "lat": 21.982,
-      "lon": 96.084,
-      "verified": null
+      "lat": 21.9827,
+      "lon": 96.07819,
+      "verified": {
+        "source": "overture",
+        "id": "7779f82c-16a2-4679-9140-008bc7c3becb",
+        "name": "Zaycho  ဈေးချို",
+        "distanceM": 604,
+        "score": 0.7,
+        "release": "2026-12-16.0",
+        "authorLat": 21.982,
+        "authorLon": 96.084,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-mdl-jade-market",
@@ -267,9 +287,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Mahagandayon Monastery, Mandalay",
-      "lat": 21.898,
-      "lon": 96.063,
-      "verified": null
+      "lat": 21.89691,
+      "lon": 96.05095,
+      "verified": {
+        "source": "overture",
+        "id": "6fed9e8a-e073-481d-ba99-1c9b1f15a054",
+        "name": "mahargandhayon kyaung",
+        "distanceM": 1249,
+        "score": 0.618,
+        "release": "2026-12-16.0",
+        "authorLat": 21.898,
+        "authorLon": 96.063,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-mdl-mingun-pahtodawgyi",
@@ -338,10 +368,21 @@
         "views"
       ],
       "mapsQuery": "National Kandawgyi Gardens, Pyin Oo Lwin",
-      "lat": 22.017,
-      "lon": 96.476,
+      "lat": 21.99404,
+      "lon": 96.46945,
       "dayTrip": true,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "f4fac84e-30ff-493d-ba2b-60b81aa36ae7",
+        "name": "National Kandawgyi Gardens - အမျိုးသားကန်တော်ကြီးဥယျာဉ်",
+        "distanceM": 2641,
+        "score": 0.66,
+        "release": "2026-12-16.0",
+        "authorLat": 22.017,
+        "authorLon": 96.476,
+        "reviewed": true
+      },
+      "nameLocal": "အမျိုးသားကန်တော်ကြီးဥယျာဉ်"
     }
   ],
   "areas": [

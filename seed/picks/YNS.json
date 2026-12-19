@@ -45,9 +45,19 @@
         "views"
       ],
       "mapsQuery": "Impression Liu Sanjie, Yangshuo",
-      "lat": 24.78,
-      "lon": 110.503,
-      "verified": null
+      "lat": 24.77097,
+      "lon": 110.50556,
+      "verified": {
+        "source": "overture",
+        "id": "d70612f2-a0d6-4485-825e-dc54c757b070",
+        "name": "Impression San Jie Liu",
+        "distanceM": 1037,
+        "score": 0.843,
+        "release": "2026-12-16.0",
+        "authorLat": 24.78,
+        "authorLon": 110.503,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-yns-yangshuo-park",
@@ -187,9 +197,19 @@
         "families"
       ],
       "mapsQuery": "Silver Cave, Yangshuo",
-      "lat": 24.613,
-      "lon": 110.444,
-      "verified": null
+      "lat": 24.64473,
+      "lon": 110.43468,
+      "verified": {
+        "source": "overture",
+        "id": "12ca658f-2f52-486f-87b7-5c91ce23bc4a",
+        "name": "Silver Cave",
+        "distanceM": 3652,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.613,
+        "authorLon": 110.444,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-yns-fuli-ancient-town",

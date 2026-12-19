@@ -153,9 +153,19 @@
       ],
       "costCad": 25,
       "mapsQuery": "Key West Lighthouse and Keeper's Quarters, Key West",
-      "lat": 24.551,
-      "lon": -81.801,
-      "verified": null
+      "lat": 24.5506,
+      "lon": -81.80088,
+      "verified": {
+        "source": "overture",
+        "id": "3fbf5683-a956-4446-9595-98a3b2007d4a",
+        "name": "Key West Lighthouse",
+        "distanceM": 46,
+        "score": 0.694,
+        "release": "2026-12-16.0",
+        "authorLat": 24.551,
+        "authorLon": -81.801,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-eyw-truman-little-white-house",
@@ -461,9 +471,19 @@
         "nightlife"
       ],
       "mapsQuery": "Captain Tony's Saloon, Key West",
-      "lat": 24.559,
-      "lon": -81.805,
-      "verified": null
+      "lat": 24.55881,
+      "lon": -81.8055,
+      "verified": {
+        "source": "overture",
+        "id": "35005db7-f8e5-4299-b4b4-362c2f7afb32",
+        "name": "Capt Tony’s Saloon",
+        "distanceM": 55,
+        "score": 0.701,
+        "release": "2026-12-16.0",
+        "authorLat": 24.559,
+        "authorLon": -81.805,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-eyw-dry-tortugas",

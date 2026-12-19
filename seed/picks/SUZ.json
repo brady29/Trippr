@@ -234,9 +234,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "China Kunqu Opera Museum, Suzhou",
-      "lat": 31.318,
-      "lon": 120.632,
-      "verified": null
+      "lat": 31.31528,
+      "lon": 120.63137,
+      "verified": {
+        "source": "overture",
+        "id": "2bf3c295-7605-4a87-9b59-0ca00ac76ae7",
+        "name": "中国昆曲博物馆 Kunqu Opera Museum",
+        "distanceM": 308,
+        "score": 0.706,
+        "release": "2026-12-16.0",
+        "authorLat": 31.318,
+        "authorLon": 120.632,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-suz-north-temple-pagoda",
@@ -542,9 +552,19 @@
         "families"
       ],
       "mapsQuery": "Tongli, Suzhou",
-      "lat": 31.164,
-      "lon": 120.721,
-      "verified": null
+      "lat": 31.15972,
+      "lon": 120.715,
+      "verified": {
+        "source": "overture",
+        "id": "6cdcb62d-9a69-463c-9101-29d1747bb76e",
+        "name": "Tong Li, Suzhou",
+        "distanceM": 743,
+        "score": 0.619,
+        "release": "2026-12-16.0",
+        "authorLat": 31.164,
+        "authorLon": 120.721,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-suz-zhouzhuang",
