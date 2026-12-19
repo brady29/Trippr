@@ -1,0 +1,608 @@
+{
+  "city": "CCU",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-ccu-victoria-memorial",
+      "title": "Victoria Memorial",
+      "nameLocal": "ভিক্টোরিয়া মেমোরিয়াল",
+      "category": "museum",
+      "summary": "A white marble memorial hall of 1921 set in large gardens, with galleries on Calcutta's colonial history and paintings.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Victoria Memorial, Kolkata",
+      "lat": 22.5448,
+      "lon": 88.34255,
+      "verified": {
+        "source": "overture",
+        "id": "c187e6c5-06fd-46e1-9d21-ed5fd425ef9c",
+        "name": "Victoria Memorial",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.545,
+        "authorLon": 88.343
+      }
+    },
+    {
+      "id": "pick-ccu-maidan",
+      "title": "Maidan",
+      "category": "park_garden",
+      "summary": "The vast open ground at the city's centre where cricket games, horse riders and strollers share the grass at dawn.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Maidan, Kolkata",
+      "lat": 22.55131,
+      "lon": 88.34727,
+      "verified": {
+        "source": "overture",
+        "id": "34dc39fb-b59d-4b51-bf20-d17cd92e17e8",
+        "name": "Maidan",
+        "distanceM": 531,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.554,
+        "authorLon": 88.343
+      }
+    },
+    {
+      "id": "pick-ccu-st-pauls-cathedral",
+      "title": "St. Paul's Cathedral",
+      "category": "place_of_worship",
+      "summary": "An Indo-Gothic Anglican cathedral of 1847 beside the Victoria Memorial, with a Burne-Jones stained-glass window.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "St. Paul's Cathedral, Kolkata",
+      "lat": 22.54428,
+      "lon": 88.34665,
+      "verified": {
+        "source": "overture",
+        "id": "b794a1e9-1e7c-4a87-8861-842a6f7ef5ee",
+        "name": "St Paul Cathedral Church",
+        "distanceM": 48,
+        "score": 0.811,
+        "release": "2026-12-16.0",
+        "authorLat": 22.544,
+        "authorLon": 88.347
+      }
+    },
+    {
+      "id": "pick-ccu-indian-museum",
+      "title": "Indian Museum",
+      "category": "museum",
+      "summary": "India's oldest museum, founded in 1814, with Bharhut stupa railings, an Egyptian mummy and huge fossil halls.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Indian Museum, Kolkata",
+      "lat": 22.56711,
+      "lon": 88.35307,
+      "verified": {
+        "source": "overture",
+        "id": "35e23a28-7282-43c0-ac00-f12866e14f0d",
+        "name": "Indian Coffee House",
+        "distanceM": 1035,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.558,
+        "authorLon": 88.351
+      }
+    },
+    {
+      "id": "pick-ccu-howrah-bridge",
+      "title": "Howrah Bridge",
+      "nameLocal": "হাওড়া ব্রিজ",
+      "category": "landmark",
+      "summary": "The cantilever bridge across the Hooghly carrying over 100,000 vehicles a day; best seen from a ferry or from Mullick Ghat.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Howrah Bridge, Kolkata",
+      "lat": 22.58513,
+      "lon": 88.34678,
+      "verified": {
+        "source": "overture",
+        "id": "11b7d735-c791-4a79-8d51-417c455df5da",
+        "name": "Howrah Bridge",
+        "distanceM": 27,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.585,
+        "authorLon": 88.347
+      }
+    },
+    {
+      "id": "pick-ccu-mullick-ghat-flower-market",
+      "title": "Mullick Ghat Flower Market",
+      "category": "market",
+      "summary": "A riverside wholesale market below Howrah Bridge piled with marigold garlands; come at dawn when trading is busiest.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "mapsQuery": "Mullick Ghat Flower Market, Kolkata",
+      "lat": 22.58192,
+      "lon": 88.34924,
+      "verified": {
+        "source": "overture",
+        "id": "8b977d4e-ab40-4354-9a6f-a7ac5b91ab6c",
+        "name": "Mullick Ghat Flower Market",
+        "distanceM": 233,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.584,
+        "authorLon": 88.349
+      }
+    },
+    {
+      "id": "pick-ccu-princep-ghat",
+      "title": "Princep Ghat",
+      "category": "viewpoint",
+      "summary": "A Palladian riverside memorial with views of the Vidyasagar Setu; take a sunset boat ride on the Hooghly from here.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Princep Ghat, Kolkata",
+      "lat": 22.55637,
+      "lon": 88.33092,
+      "verified": {
+        "source": "overture",
+        "id": "fe65060b-6ce5-4d9f-b23f-27e55f0bc928",
+        "name": "Princep Ghat",
+        "distanceM": 153,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.555,
+        "authorLon": 88.331
+      }
+    },
+    {
+      "id": "pick-ccu-kumartuli",
+      "title": "Kumartuli",
+      "category": "cultural_centre",
+      "summary": "The potters' quarter in north Kolkata, where artisans sculpt clay idols for Durga Puja in open workshops.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Kumartuli, Kolkata",
+      "lat": 22.59904,
+      "lon": 88.36148,
+      "verified": {
+        "source": "overture",
+        "id": "aaf24b37-0480-4874-bc48-ab4732eabaca",
+        "name": "Kumartuli Park",
+        "distanceM": 266,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.601,
+        "authorLon": 88.36
+      }
+    },
+    {
+      "id": "pick-ccu-dakshineswar",
+      "title": "Dakshineswar Kali Temple",
+      "category": "temple_shrine",
+      "summary": "A riverside Kali temple of 1855 with nine spires, linked with the mystic Ramakrishna; a ferry crosses to Belur Math.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Dakshineswar Kali Temple, Kolkata",
+      "lat": 22.65508,
+      "lon": 88.35909,
+      "verified": {
+        "source": "overture",
+        "id": "a1ea7818-98e9-4247-a3f0-ff9fb8696aba",
+        "name": "Dakshineswar Temple",
+        "distanceM": 112,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 22.655,
+        "authorLon": 88.358
+      }
+    },
+    {
+      "id": "pick-ccu-belur-math",
+      "title": "Belur Math",
+      "category": "temple_shrine",
+      "summary": "Headquarters of the Ramakrishna Mission, its main temple blending Hindu, Islamic and Christian architecture, on peaceful riverside grounds.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Belur Math, Kolkata",
+      "lat": 22.63221,
+      "lon": 88.35647,
+      "verified": {
+        "source": "overture",
+        "id": "ccc9a7cb-374f-499d-806f-b74a39300b47",
+        "name": "Belur Math",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.632,
+        "authorLon": 88.356
+      }
+    },
+    {
+      "id": "pick-ccu-kalighat",
+      "title": "Kalighat Temple",
+      "category": "temple_shrine",
+      "summary": "The ancient Kali temple that may have given Kolkata its name, crowded with pilgrims; ignore touts at the gate.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Kalighat Temple, Kolkata",
+      "lat": 22.51911,
+      "lon": 88.34688,
+      "verified": {
+        "source": "overture",
+        "id": "9af65714-fec0-445d-b93a-489204aa16e8",
+        "name": "Kalighat Park",
+        "distanceM": 511,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.52,
+        "authorLon": 88.342
+      }
+    },
+    {
+      "id": "pick-ccu-marble-palace",
+      "title": "Marble Palace",
+      "category": "castle_palace",
+      "summary": "An eccentric 1835 merchant's mansion crammed with marble, statues and European paintings; a free permit is needed in advance.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Marble Palace, Kolkata",
+      "lat": 22.58253,
+      "lon": 88.36021,
+      "verified": {
+        "source": "overture",
+        "id": "585df4f4-c502-413e-bad8-439d38b211e4",
+        "name": "Marble Palace",
+        "distanceM": 250,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.581,
+        "authorLon": 88.362
+      }
+    },
+    {
+      "id": "pick-ccu-jorasanko-thakur-bari",
+      "title": "Jorasanko Thakur Bari",
+      "category": "museum",
+      "summary": "The ancestral home of Rabindranath Tagore, now a museum to the poet and his family in north Kolkata.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Jorasanko Thakur Bari, Kolkata",
+      "lat": 22.58439,
+      "lon": 88.35941,
+      "verified": {
+        "source": "overture",
+        "id": "76910fca-172b-42c1-af0c-84faf836c61a",
+        "name": "Jorasanko Thakur Bari",
+        "distanceM": 189,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.586,
+        "authorLon": 88.36
+      }
+    },
+    {
+      "id": "pick-ccu-college-street",
+      "title": "College Street",
+      "category": "shopping",
+      "summary": "Kolkata's book bazaar, a mile of stalls selling new, secondhand and rare books around the university.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "College Street, Kolkata",
+      "lat": 22.57682,
+      "lon": 88.36427,
+      "verified": {
+        "source": "overture",
+        "id": "6065678e-f40f-4ab1-a8d6-7e3998ffe750",
+        "name": "College Street",
+        "distanceM": 241,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.575,
+        "authorLon": 88.363
+      }
+    },
+    {
+      "id": "pick-ccu-indian-coffee-house",
+      "title": "Indian Coffee House",
+      "category": "cafe",
+      "summary": "A high-ceilinged coffee house on College Street since 1942, long a meeting place of writers, students and debaters.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Indian Coffee House, Kolkata",
+      "lat": 22.57614,
+      "lon": 88.36401,
+      "verified": {
+        "source": "overture",
+        "id": "485d74ce-4381-4e1e-aab7-aa20f7d96acb",
+        "name": "The Indian Coffee House",
+        "distanceM": 105,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.576,
+        "authorLon": 88.363
+      }
+    },
+    {
+      "id": "pick-ccu-new-market",
+      "title": "New Market",
+      "category": "market",
+      "summary": "The 1874 Hogg Market, a maze of stalls under a clock tower selling everything from cheese to saris.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "New Market, Kolkata",
+      "lat": 22.56663,
+      "lon": 88.36663,
+      "verified": {
+        "source": "overture",
+        "id": "9db85a34-2683-48dd-9ad9-ad48e03ba1d6",
+        "name": "New Market",
+        "distanceM": 1674,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.56,
+        "authorLon": 88.352
+      }
+    },
+    {
+      "id": "pick-ccu-flurys",
+      "title": "Flurys",
+      "category": "dessert_bakery",
+      "summary": "An art-deco tea room on Park Street since 1927, known for English breakfasts, rum balls and pastries.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Flurys, Kolkata",
+      "lat": 22.5528,
+      "lon": 88.35254,
+      "verified": {
+        "source": "overture",
+        "id": "52febe69-ef83-4bd5-b209-4f3856fb0a37",
+        "name": "Flurys",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.553,
+        "authorLon": 88.352
+      }
+    },
+    {
+      "id": "pick-ccu-peter-cat",
+      "title": "Peter Cat",
+      "category": "restaurant",
+      "summary": "A Park Street restaurant since 1975 famous for its chelo kebab, a Persian-style rice and kebab platter; expect a queue.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Peter Cat, Kolkata",
+      "lat": 22.55266,
+      "lon": 88.35257,
+      "verified": {
+        "source": "overture",
+        "id": "4bf5c268-41c6-49c5-80b7-750211c5635c",
+        "name": "Peter Cat",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.553,
+        "authorLon": 88.353
+      }
+    },
+    {
+      "id": "pick-ccu-balaram-mullick",
+      "title": "Balaram Mullick & Radharaman Mullick",
+      "category": "dessert_bakery",
+      "summary": "A sweet maker since 1885 in Bhowanipore, known for sandesh and nolen gur sweets made with winter date-palm jaggery.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Balaram Mullick & Radharaman Mullick, Kolkata",
+      "lat": 22.53313,
+      "lon": 88.347,
+      "verified": {
+        "source": "overture",
+        "id": "4d70be96-6484-4c6a-9a24-75ee51fae540",
+        "name": "Balaram Mullick and Radharaman Mullick",
+        "distanceM": 162,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.532,
+        "authorLon": 88.346
+      }
+    },
+    {
+      "id": "pick-ccu-park-street",
+      "title": "Park Street",
+      "category": "nightlife",
+      "summary": "The city's dining and nightlife street, with old-school restaurants and live-music bars, brightly lit at Christmas.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Park Street, Kolkata",
+      "lat": 22.55402,
+      "lon": 88.35165,
+      "verified": {
+        "source": "overture",
+        "id": "fbc38b99-cc7e-449c-8cbd-690ca7309c23",
+        "name": "The Street",
+        "distanceM": 362,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.553,
+        "authorLon": 88.355
+      }
+    },
+    {
+      "id": "pick-ccu-eden-gardens",
+      "title": "Eden Gardens",
+      "category": "sports_venue",
+      "summary": "One of the world's largest cricket grounds, founded in 1864 and famous for its roaring crowds.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Eden Gardens, Kolkata",
+      "lat": 22.56458,
+      "lon": 88.34383,
+      "verified": {
+        "source": "overture",
+        "id": "b43427d6-f2e2-4321-b029-c40f886a97d4",
+        "name": "Eden Gardens-Eden Gardens",
+        "distanceM": 97,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.565,
+        "authorLon": 88.343
+      }
+    },
+    {
+      "id": "pick-ccu-botanic-garden",
+      "title": "Acharya Jagadish Chandra Bose Indian Botanic Garden",
+      "category": "park_garden",
+      "summary": "A riverside botanic garden in Shibpur, home of the Great Banyan whose canopy covers over 1.5 hectares.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Acharya Jagadish Chandra Bose Indian Botanic Garden, Kolkata",
+      "lat": 22.55818,
+      "lon": 88.28922,
+      "verified": {
+        "source": "overture",
+        "id": "170223ad-7545-4a2e-bff1-51a6cb65f51d",
+        "name": "Acharya Jagadish Chandra Bose Indian Botanic Garden",
+        "distanceM": 245,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.559,
+        "authorLon": 88.287
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-ccu-park-street",
+      "name": "Park Street",
+      "vibes": [
+        "nightlife",
+        "food",
+        "central"
+      ],
+      "lat": 22.553,
+      "lon": 88.354
+    },
+    {
+      "id": "area-ccu-sudder-street",
+      "name": "Sudder Street",
+      "vibes": [
+        "budget",
+        "central"
+      ],
+      "lat": 22.558,
+      "lon": 88.351
+    },
+    {
+      "id": "area-ccu-ballygunge",
+      "name": "Ballygunge",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 22.528,
+      "lon": 88.365
+    }
+  ]
+}

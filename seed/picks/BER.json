@@ -1,0 +1,696 @@
+{
+  "city": "BER",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-ber-brandenburg-gate",
+      "title": "Brandenburg Gate",
+      "nameLocal": "Brandenburger Tor",
+      "category": "monument",
+      "summary": "The 18th-century sandstone gate on Pariser Platz, once stranded in the death strip; quietest and best lit after dark.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Brandenburg Gate, Berlin",
+      "lat": 52.51628,
+      "lon": 13.37777,
+      "verified": {
+        "source": "overture",
+        "id": "a071ff52-5af8-4317-84f1-29dc88f877d2",
+        "name": "Brandenburger Tor",
+        "distanceM": 35,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.516,
+        "authorLon": 13.378
+      }
+    },
+    {
+      "id": "pick-ber-reichstag-dome",
+      "title": "Reichstag Dome",
+      "nameLocal": "Reichstagsgebäude",
+      "category": "landmark",
+      "summary": "Norman Foster's glass dome above the parliament chamber, climbed by a spiral ramp; book the free slot online days ahead.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Reichstag Dome, Berlin",
+      "lat": 52.5178,
+      "lon": 13.37418,
+      "verified": {
+        "source": "overture",
+        "id": "a61d59c0-7190-4f4d-a2f7-e0333327cc31",
+        "name": "Reichstagsgebäude",
+        "distanceM": 181,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.519,
+        "authorLon": 13.376
+      }
+    },
+    {
+      "id": "pick-ber-neues-museum",
+      "title": "Neues Museum",
+      "category": "museum",
+      "summary": "Nefertiti's bust and Egyptian treasures in a war-scarred building that David Chipperfield rebuilt around its wounds on Museum Island.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 21,
+      "mapsQuery": "Neues Museum, Berlin",
+      "lat": 52.52029,
+      "lon": 13.39796,
+      "verified": {
+        "source": "overture",
+        "id": "d4be20d3-d3ba-4b56-97e2-feaa58889402",
+        "name": "Neues Museum",
+        "distanceM": 33,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.52,
+        "authorLon": 13.398
+      }
+    },
+    {
+      "id": "pick-ber-east-side-gallery",
+      "title": "East Side Gallery",
+      "category": "landmark",
+      "summary": "The longest surviving stretch of the Wall, 1.3 km of murals along the Spree including the Brezhnev-Honecker kiss.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "East Side Gallery, Berlin",
+      "lat": 52.50502,
+      "lon": 13.43969,
+      "verified": {
+        "source": "overture",
+        "id": "93b83b78-e4ee-45da-b8bb-583c1881b6b9",
+        "name": "East Side Gallery",
+        "distanceM": 21,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.505,
+        "authorLon": 13.44
+      }
+    },
+    {
+      "id": "pick-ber-berlin-wall-memorial",
+      "title": "Berlin Wall Memorial",
+      "nameLocal": "Gedenkstätte Berliner Mauer",
+      "category": "monument",
+      "summary": "Bernauer Straße keeps a full section of the border strip with watchtower; climb the documentation centre's tower to see it whole.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Berlin Wall Memorial, Berlin",
+      "lat": 52.5351,
+      "lon": 13.39011,
+      "verified": {
+        "source": "overture",
+        "id": "6aa1e626-8280-4cbf-be53-ae1250ae1b2e",
+        "name": "Berlin Wall Memorial",
+        "distanceM": 13,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.535,
+        "authorLon": 13.39
+      }
+    },
+    {
+      "id": "pick-ber-holocaust-memorial",
+      "title": "Memorial to the Murdered Jews of Europe",
+      "nameLocal": "Denkmal für die ermordeten Juden Europas",
+      "category": "monument",
+      "summary": "A field of 2,711 grey concrete slabs on sloping ground near the Brandenburg Gate, with an underground information centre.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Memorial to the Murdered Jews of Europe, Berlin",
+      "lat": 52.51395,
+      "lon": 13.37978,
+      "verified": {
+        "source": "overture",
+        "id": "d588920b-6ba7-4514-8faf-382f689231d3",
+        "name": "Denkmal für die ermordeten Juden Europas",
+        "distanceM": 53,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.514,
+        "authorLon": 13.379
+      }
+    },
+    {
+      "id": "pick-ber-topography-of-terror",
+      "title": "Topography of Terror",
+      "nameLocal": "Topographie des Terrors",
+      "category": "museum",
+      "summary": "Free documentation centre on the site of the Gestapo and SS headquarters, beside a surviving stretch of the Wall.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Topography of Terror, Berlin",
+      "lat": 52.50691,
+      "lon": 13.38365,
+      "verified": {
+        "source": "overture",
+        "id": "e47488e8-f19c-4e24-b53a-201b55753368",
+        "name": "Topography of Terror",
+        "distanceM": 45,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.507,
+        "authorLon": 13.383
+      }
+    },
+    {
+      "id": "pick-ber-jewish-museum",
+      "title": "Jewish Museum Berlin",
+      "nameLocal": "Jüdisches Museum Berlin",
+      "category": "museum",
+      "summary": "Daniel Libeskind's zigzag building tells 1,700 years of German-Jewish life; the Garden of Exile and voids stay with you.",
+      "durationMin": 150,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Jewish Museum Berlin, Berlin",
+      "lat": 52.50216,
+      "lon": 13.39534,
+      "verified": {
+        "source": "overture",
+        "id": "f087fc47-015d-4db0-b6cd-571e37ea66f4",
+        "name": "Jüdisches Museum Berlin | Jewish Museum Berlin",
+        "distanceM": 29,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 52.502,
+        "authorLon": 13.395
+      }
+    },
+    {
+      "id": "pick-ber-charlottenburg-palace",
+      "title": "Charlottenburg Palace",
+      "nameLocal": "Schloss Charlottenburg",
+      "category": "castle_palace",
+      "summary": "The largest Hohenzollern palace in the city, with baroque apartments, the porcelain cabinet and a free formal garden behind.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Charlottenburg Palace, Berlin",
+      "lat": 52.52079,
+      "lon": 13.29566,
+      "verified": {
+        "source": "overture",
+        "id": "f859b72c-f163-4e7a-918d-09f5575c37f7",
+        "name": "Charlottenburg Palace",
+        "distanceM": 33,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.521,
+        "authorLon": 13.296
+      }
+    },
+    {
+      "id": "pick-ber-philharmonie",
+      "title": "Berlin Philharmonie",
+      "nameLocal": "Philharmonie Berlin",
+      "category": "performance",
+      "summary": "Hans Scharoun's tent-shaped home of the Berlin Philharmonic, where the audience sits around the stage in terraced vineyards.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Berlin Philharmonie, Berlin",
+      "lat": 52.50999,
+      "lon": 13.36938,
+      "verified": {
+        "source": "overture",
+        "id": "9e2a0d85-2618-4aa6-83ac-f3ed6dee3839",
+        "name": "Philharmonie Berlin",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.51,
+        "authorLon": 13.37
+      }
+    },
+    {
+      "id": "pick-ber-tiergarten",
+      "title": "Tiergarten",
+      "nameLocal": "Großer Tiergarten",
+      "category": "park_garden",
+      "summary": "The vast central park between the Brandenburg Gate and Zoo, with lakes, beer gardens and the Victory Column you can climb.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tiergarten, Berlin",
+      "lat": 52.51025,
+      "lon": 13.34855,
+      "verified": {
+        "source": "overture",
+        "id": "543b770f-e437-40f3-aa2c-c1307fec7adc",
+        "name": "Tiergarten Park",
+        "distanceM": 429,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.514,
+        "authorLon": 13.35
+      }
+    },
+    {
+      "id": "pick-ber-tempelhofer-feld",
+      "title": "Tempelhofer Feld",
+      "category": "park_garden",
+      "summary": "A former airport turned public park: cycle or skate the old runways, fly a kite, and see the huge 1930s terminal.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tempelhofer Feld, Berlin",
+      "lat": 52.47485,
+      "lon": 13.40059,
+      "verified": {
+        "source": "overture",
+        "id": "c0ecfcd0-ab4b-4c8c-8759-dce6f1b7ca41",
+        "name": "Tempelhofer Feld",
+        "distanceM": 32,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.475,
+        "authorLon": 13.401
+      }
+    },
+    {
+      "id": "pick-ber-tv-tower",
+      "title": "TV Tower",
+      "nameLocal": "Berliner Fernsehturm",
+      "category": "viewpoint",
+      "summary": "East Berlin's 368 m tower on Alexanderplatz; the sphere's deck shows the whole flat city, and timed tickets skip the queue.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 40,
+      "mapsQuery": "TV Tower, Berlin",
+      "lat": 52.521,
+      "lon": 13.409,
+      "verified": null
+    },
+    {
+      "id": "pick-ber-strandbad-wannsee",
+      "title": "Strandbad Wannsee",
+      "category": "beach",
+      "summary": "A long sandy lido on the Wannsee lake, open since 1907 with wicker beach chairs to rent; reached by S-Bahn from the centre.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Strandbad Wannsee, Berlin",
+      "lat": 52.4381,
+      "lon": 13.17952,
+      "verified": {
+        "source": "overture",
+        "id": "c5232b3e-04c0-48ec-b6c4-322830fe6477",
+        "name": "Strandbad Wannsee",
+        "distanceM": 104,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.438,
+        "authorLon": 13.178
+      }
+    },
+    {
+      "id": "pick-ber-teufelsberg",
+      "title": "Teufelsberg",
+      "category": "viewpoint",
+      "summary": "A rubble hill in the Grunewald topped by the domes of a Cold War listening station, now covered in graffiti and city views.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Teufelsberg, Berlin",
+      "lat": 52.4972,
+      "lon": 13.24068,
+      "verified": {
+        "source": "overture",
+        "id": "72cceb1c-e7b1-41eb-9ff7-01ca3ba505f0",
+        "name": "Teufelsberg",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.497,
+        "authorLon": 13.241
+      }
+    },
+    {
+      "id": "pick-ber-markthalle-neun",
+      "title": "Markthalle Neun",
+      "category": "market",
+      "summary": "An 1891 Kreuzberg market hall with local producers, bakers and coffee; Thursday evening is its Street Food Thursday.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Markthalle Neun, Berlin",
+      "lat": 52.50204,
+      "lon": 13.4318,
+      "verified": {
+        "source": "overture",
+        "id": "9c24e318-0032-4fa6-9ca6-c06f8e693581",
+        "name": "Markthalle Neun",
+        "distanceM": 14,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.502,
+        "authorLon": 13.432
+      }
+    },
+    {
+      "id": "pick-ber-curry-36",
+      "title": "Curry 36",
+      "category": "street_food",
+      "summary": "A Mehringdamm currywurst stand serving the city's signature sausage with curry ketchup and fries since 1981.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Curry 36, Berlin",
+      "lat": 52.49345,
+      "lon": 13.38777,
+      "verified": {
+        "source": "overture",
+        "id": "b536c6bf-2034-486c-8443-ee43e7378e7d",
+        "name": "Curry 36",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.493,
+        "authorLon": 13.388
+      }
+    },
+    {
+      "id": "pick-ber-konnopkes-imbiss",
+      "title": "Konnopke's Imbiss",
+      "category": "street_food",
+      "summary": "Family-run currywurst kiosk under the elevated U2 tracks at Eberswalder Straße, frying sausages since 1930.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Konnopke's Imbiss, Berlin",
+      "lat": 52.54046,
+      "lon": 13.41212,
+      "verified": {
+        "source": "overture",
+        "id": "bb800790-5e32-4ac7-b2e2-599e79facd13",
+        "name": "Konnopke's Imbiss",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.54,
+        "authorLon": 13.412
+      }
+    },
+    {
+      "id": "pick-ber-turkish-market-maybachufer",
+      "title": "Turkish Market on Maybachufer",
+      "nameLocal": "Türkischer Markt am Maybachufer",
+      "category": "market",
+      "summary": "Tuesday and Friday canalside market in Neukölln with cheap produce, olives, flatbreads and fabrics along the Landwehr Canal.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Turkish Market on Maybachufer, Berlin",
+      "lat": 52.495,
+      "lon": 13.427,
+      "verified": null
+    },
+    {
+      "id": "pick-ber-prater-garten",
+      "title": "Prater Garten",
+      "category": "bar",
+      "summary": "Berlin's oldest beer garden, under chestnut trees on Kastanienallee since 1837, with self-service beer and pretzels.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Prater Garten, Berlin",
+      "lat": 52.54011,
+      "lon": 13.40992,
+      "verified": {
+        "source": "overture",
+        "id": "028af8f1-d867-4cfa-be5d-27dc18aa9bba",
+        "name": "Berliner Prater Garten",
+        "distanceM": 13,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": 52.54,
+        "authorLon": 13.41,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-ber-kadewe",
+      "title": "KaDeWe",
+      "nameLocal": "Kaufhaus des Westens",
+      "category": "shopping",
+      "summary": "Continental Europe's best-known department store; its sixth-floor food hall has dozens of counters for oysters, sausages and cakes.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "KaDeWe, Berlin",
+      "lat": 52.50171,
+      "lon": 13.34116,
+      "verified": {
+        "source": "overture",
+        "id": "f5906d0f-91e2-4101-80ad-3ac775091884",
+        "name": "KaDeWe",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.502,
+        "authorLon": 13.341
+      }
+    },
+    {
+      "id": "pick-ber-mauerpark-flea-market",
+      "title": "Mauerpark Flea Market",
+      "nameLocal": "Flohmarkt im Mauerpark",
+      "category": "market",
+      "summary": "A Sunday flea market on the former border strip, followed by open-air karaoke in the park's amphitheatre in summer.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Mauerpark Flea Market, Berlin",
+      "lat": 52.54124,
+      "lon": 13.40284,
+      "verified": {
+        "source": "overture",
+        "id": "0727a158-9c25-48da-8df8-73e67287af2f",
+        "name": "Flohmarkt am Mauerpark",
+        "distanceM": 203,
+        "score": 0.9,
+        "release": "2026-12-16.0",
+        "authorLat": 52.543,
+        "authorLon": 13.402
+      }
+    },
+    {
+      "id": "pick-ber-berghain",
+      "title": "Berghain",
+      "category": "nightlife",
+      "summary": "Techno club in a former power station in Friedrichshain, running nonstop from Saturday night; the door policy is notoriously strict.",
+      "durationMin": 240,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Berghain, Berlin",
+      "lat": 52.511,
+      "lon": 13.443,
+      "verified": null
+    },
+    {
+      "id": "pick-ber-sanssouci",
+      "title": "Sanssouci Palace, Potsdam",
+      "nameLocal": "Schloss Sanssouci",
+      "category": "castle_palace",
+      "summary": "Frederick the Great's rococo summer palace above terraced vineyards, in a park of palaces 40 minutes by S-Bahn or regional train.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Sanssouci Palace, Potsdam, Potsdam",
+      "dayTrip": true,
+      "lat": 52.40408,
+      "lon": 13.03845,
+      "verified": {
+        "source": "overture",
+        "id": "135e33df-ff60-413e-9a5c-a5d784403e4b",
+        "name": "Schloss Sanssouci",
+        "distanceM": 32,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.404,
+        "authorLon": 13.038
+      }
+    },
+    {
+      "id": "pick-ber-sachsenhausen",
+      "title": "Sachsenhausen Memorial",
+      "nameLocal": "Gedenkstätte und Museum Sachsenhausen",
+      "category": "monument",
+      "summary": "The former concentration camp in Oranienburg, now a sober memorial and museum; take the S1 and walk 20 minutes from the station.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Sachsenhausen Memorial, Oranienburg",
+      "dayTrip": true,
+      "lat": 52.76467,
+      "lon": 13.26159,
+      "verified": {
+        "source": "overture",
+        "id": "7d05f983-59e0-447e-ba65-3962cbfd7b2f",
+        "name": "Gedenkstätte und Museum Sachsenhausen",
+        "distanceM": 220,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.766,
+        "authorLon": 13.264
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-ber-mitte",
+      "name": "Mitte",
+      "vibes": [
+        "central",
+        "transit",
+        "culture"
+      ],
+      "lat": 52.524,
+      "lon": 13.402
+    },
+    {
+      "id": "area-ber-kreuzberg",
+      "name": "Kreuzberg",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 52.499,
+      "lon": 13.418
+    },
+    {
+      "id": "area-ber-prenzlauer-berg",
+      "name": "Prenzlauer Berg",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 52.539,
+      "lon": 13.424
+    },
+    {
+      "id": "area-ber-friedrichshain",
+      "name": "Friedrichshain",
+      "vibes": [
+        "nightlife",
+        "budget"
+      ],
+      "lat": 52.512,
+      "lon": 13.454
+    }
+  ]
+}

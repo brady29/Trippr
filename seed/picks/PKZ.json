@@ -1,0 +1,303 @@
+{
+  "city": "PKZ",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-pkz-wat-luang",
+      "title": "Wat Luang",
+      "nameLocal": "ວັດຫຼວງ",
+      "category": "temple_shrine",
+      "summary": "Pakse's main temple on the Xe Don riverbank, with ornate carved gates, a monks' school and a quiet riverside setting.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Wat Luang, Pakse",
+      "lat": 15.1218,
+      "lon": 105.79782,
+      "verified": {
+        "source": "overture",
+        "id": "bf08e9ed-4b15-49d3-889f-c5b0329ec7dc",
+        "name": "Wat Luang",
+        "distanceM": 1423,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 15.116,
+        "authorLon": 105.786
+      }
+    },
+    {
+      "id": "pick-pkz-phou-salao",
+      "title": "Wat Phou Salao",
+      "nameLocal": "ວັດພູສະລາວ",
+      "category": "viewpoint",
+      "summary": "A hilltop temple with a large golden Buddha across the Mekong bridge; climb the stairs for views over the town and river.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Wat Phou Salao, Pakse",
+      "lat": 15.09499,
+      "lon": 105.81356,
+      "verified": {
+        "source": "overture",
+        "id": "50c4db3b-fc62-4ee6-b958-4d9371c0f8be",
+        "name": "Wat Phousalao",
+        "distanceM": 1115,
+        "score": 0.952,
+        "release": "2026-12-16.0",
+        "authorLat": 15.104,
+        "authorLon": 105.809
+      }
+    },
+    {
+      "id": "pick-pkz-dao-heuang-market",
+      "title": "Dao Heuang Market",
+      "nameLocal": "ຕະຫຼາດດາວເຮືອງ",
+      "category": "market",
+      "summary": "One of southern Laos's biggest markets, with Bolaven coffee, fresh produce and stalls of fried snacks and noodles.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Dao Heuang Market, Pakse",
+      "lat": 15.11447,
+      "lon": 105.8142,
+      "verified": {
+        "source": "overture",
+        "id": "05949edc-73ac-4544-9463-35e7207b0d1f",
+        "name": "Daoheuang Market",
+        "distanceM": 961,
+        "score": 0.784,
+        "release": "2026-12-16.0",
+        "authorLat": 15.111,
+        "authorLon": 105.806,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-pkz-lao-nippon-bridge",
+      "title": "Lao-Nippon Bridge",
+      "nameLocal": "ຂົວລາວ-ຍີ່ປຸ່ນ",
+      "category": "landmark",
+      "summary": "The long bridge over the Mekong on the edge of town; cross it for the road up to Wat Phou Salao and sunset views.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lao-Nippon Bridge, Pakse",
+      "lat": 15.10833,
+      "lon": 105.81389,
+      "verified": {
+        "source": "overture",
+        "id": "6c21a83f-6a1e-4f45-b553-4049e1aabfb9",
+        "name": "Lao-Nippon-Brücke",
+        "distanceM": 206,
+        "score": 0.765,
+        "release": "2026-12-16.0",
+        "authorLat": 15.108,
+        "authorLon": 105.812,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-pkz-confluence",
+      "title": "Xe Don and Mekong confluence",
+      "category": "viewpoint",
+      "summary": "The point where the Xe Don meets the Mekong, which gave Pakse its name, with riverside eateries for sunset.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Pakse riverside",
+      "lat": 15.11794,
+      "lon": 105.79799,
+      "verified": {
+        "source": "overture",
+        "id": "19f55276-381f-47cb-a779-8e1daef9c7ea",
+        "name": "Xe Don / Mekong Confluence",
+        "distanceM": 918,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 15.115,
+        "authorLon": 105.79
+      }
+    },
+    {
+      "id": "pick-pkz-wat-phou",
+      "title": "Vat Phou",
+      "nameLocal": "ວັດພູ",
+      "category": "historic_site",
+      "summary": "A UNESCO-listed Khmer temple that predates Angkor Wat, climbing a mountain slope above barays and a sacred spring.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Vat Phou, Champasak",
+      "lat": 14.849,
+      "lon": 105.822,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-pkz-don-daeng",
+      "title": "Don Daeng island",
+      "nameLocal": "ດອນແດງ",
+      "category": "nature_spot",
+      "summary": "A quiet Mekong island across from Champasak town, with village tracks for cycling and a sandy beach in the dry season.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Don Daeng, Champasak",
+      "lat": 14.89,
+      "lon": 105.835,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-pkz-tad-fane",
+      "title": "Tad Fane",
+      "nameLocal": "ຕາດຟານ",
+      "category": "nature_spot",
+      "summary": "Twin waterfalls dropping over 100 m into a forested gorge on the Bolaven Plateau, seen from a viewpoint at the top.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Tad Fane waterfall",
+      "lat": 15.18244,
+      "lon": 106.12675,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "fd1bf25e-e98d-4776-92d5-55a43b68cc20",
+        "name": "ຕາດຟານ",
+        "distanceM": 953,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 15.188,
+        "authorLon": 106.12
+      }
+    },
+    {
+      "id": "pick-pkz-tad-yuang",
+      "title": "Tad Yuang",
+      "nameLocal": "ຕາດເຍືອງ",
+      "category": "nature_spot",
+      "summary": "A wide Bolaven Plateau waterfall among coffee farms, where you can walk down to swim at its base.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Tad Yuang waterfall",
+      "lat": 15.18,
+      "lon": 106.13,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-pkz-bolaven-coffee",
+      "title": "Bolaven Plateau coffee farms",
+      "category": "tour",
+      "summary": "The highland around Paksong grows Laos's coffee; small farms show the beans from tree to cup on a plateau loop.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Paksong, Champasak",
+      "lat": 15.18028,
+      "lon": 106.22263,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "7147eca0-af4a-4ecd-b8c2-16754c54ad28",
+        "name": "JDB Paksong",
+        "distanceM": 792,
+        "score": 0.824,
+        "release": "2026-12-16.0",
+        "authorLat": 15.18,
+        "authorLon": 106.23
+      }
+    },
+    {
+      "id": "pick-pkz-khone-phapheng",
+      "title": "Khone Phapheng Falls",
+      "category": "nature_spot",
+      "summary": "The largest falls on the Mekong by volume, a wide roar of channels near the Cambodian border; a long day or a stop on the way to Si Phan Don.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Khone Phapheng Falls, Champasak",
+      "lat": 13.95,
+      "lon": 105.98,
+      "dayTrip": true,
+      "verified": null
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-pkz-centre",
+      "name": "Town centre by the Xe Don",
+      "vibes": [
+        "central",
+        "food",
+        "budget"
+      ],
+      "lat": 15.12,
+      "lon": 105.785
+    },
+    {
+      "id": "area-pkz-mekong-riverside",
+      "name": "Mekong riverside",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 15.115,
+      "lon": 105.795
+    },
+    {
+      "id": "area-pkz-dao-heuang",
+      "name": "Near Dao Heuang Market",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 15.11,
+      "lon": 105.805
+    }
+  ]
+}

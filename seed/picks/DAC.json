@@ -1,0 +1,517 @@
+{
+  "city": "DAC",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-dac-lalbagh-fort",
+      "title": "Lalbagh Fort",
+      "nameLocal": "লালবাগ কেল্লা",
+      "category": "castle_palace",
+      "summary": "An unfinished 17th-century Mughal fort in Old Dhaka with the tomb of Pari Bibi, a mosque and calm gardens.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 3,
+      "mapsQuery": "Lalbagh Fort, Dhaka",
+      "lat": 23.71886,
+      "lon": 90.38816,
+      "verified": {
+        "source": "overture",
+        "id": "d4282556-b55f-430f-910e-498b5956cda9",
+        "name": "Lalbagh Fort",
+        "distanceM": 23,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.719,
+        "authorLon": 90.388
+      }
+    },
+    {
+      "id": "pick-dac-ahsan-manzil",
+      "title": "Ahsan Manzil",
+      "nameLocal": "আহসান মঞ্জিল",
+      "category": "castle_palace",
+      "summary": "The Pink Palace of the Nawabs of Dhaka on the Buriganga, now a museum of their furniture, portraits and family history.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Ahsan Manzil, Dhaka",
+      "lat": 23.70854,
+      "lon": 90.40604,
+      "verified": {
+        "source": "overture",
+        "id": "27daa384-42c3-4143-af9b-b0d249fc155e",
+        "name": "Ahsan Manzil Museum",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.709,
+        "authorLon": 90.406
+      }
+    },
+    {
+      "id": "pick-dac-star-mosque",
+      "title": "Star Mosque",
+      "nameLocal": "তারা মসজিদ",
+      "category": "place_of_worship",
+      "summary": "An 18th-century mosque in Armanitola covered in a mosaic of blue stars made from Japanese and English china.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Star Mosque, Dhaka",
+      "lat": 23.71563,
+      "lon": 90.40173,
+      "verified": {
+        "source": "overture",
+        "id": "67580462-3d7c-4dbc-9d32-8d63cab2f788",
+        "name": "Star Mosque",
+        "distanceM": 101,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.715,
+        "authorLon": 90.401
+      }
+    },
+    {
+      "id": "pick-dac-armenian-church",
+      "title": "Armenian Church of the Holy Resurrection",
+      "category": "place_of_worship",
+      "summary": "A whitewashed 1781 church in Armanitola, a quiet reminder of Dhaka's old Armenian merchant community.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Armenian Church of the Holy Resurrection, Dhaka",
+      "lat": 23.715,
+      "lon": 90.405,
+      "verified": null
+    },
+    {
+      "id": "pick-dac-dhakeshwari",
+      "title": "Dhakeshwari Temple",
+      "nameLocal": "ঢাকেশ্বরী মন্দির",
+      "category": "temple_shrine",
+      "summary": "Bangladesh's national temple, said to date to the 12th century, with four small Shiva shrines and a busy main hall.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Dhakeshwari Temple, Dhaka",
+      "lat": 23.71563,
+      "lon": 90.39576,
+      "verified": {
+        "source": "overture",
+        "id": "887ec2ea-4be3-4baa-8acb-c7a6d83ee2b6",
+        "name": "Dhakeshwari Temple",
+        "distanceM": 1138,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.723,
+        "authorLon": 90.388
+      }
+    },
+    {
+      "id": "pick-dac-sadarghat",
+      "title": "Sadarghat",
+      "nameLocal": "সদরঘাট",
+      "category": "landmark",
+      "summary": "Dhaka's river port on the Buriganga, a chaotic crush of ferries and launches; hire a small wooden boat for a ride.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Sadarghat, Dhaka",
+      "lat": 23.70346,
+      "lon": 90.41291,
+      "verified": {
+        "source": "overture",
+        "id": "eaa79e40-93d0-4efa-8edc-c411707757ab",
+        "name": "Sadar Ghat",
+        "distanceM": 259,
+        "score": 0.933,
+        "release": "2026-12-16.0",
+        "authorLat": 23.705,
+        "authorLon": 90.411
+      }
+    },
+    {
+      "id": "pick-dac-shankhari-bazar",
+      "title": "Shankhari Bazar",
+      "category": "market",
+      "summary": "A narrow Hindu quarter lane of conch-shell carvers, idol makers and tall slender houses, colourful during Durga Puja.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "mapsQuery": "Shankhari Bazar, Dhaka",
+      "lat": 23.70997,
+      "lon": 90.40968,
+      "verified": {
+        "source": "overture",
+        "id": "328b55e2-8240-426f-99aa-3cfa02e1e407",
+        "name": "Shakhari Bazar",
+        "distanceM": 113,
+        "score": 0.948,
+        "release": "2026-12-16.0",
+        "authorLat": 23.709,
+        "authorLon": 90.41
+      }
+    },
+    {
+      "id": "pick-dac-haji-biryani",
+      "title": "Haji Biryani",
+      "category": "restaurant",
+      "summary": "A Nazira Bazar shop serving one dish since 1939, mutton kacchi biryani cooked in mustard oil and wrapped in leaf.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Haji Biryani, Dhaka",
+      "lat": 23.719,
+      "lon": 90.407,
+      "verified": null
+    },
+    {
+      "id": "pick-dac-beauty-lassi",
+      "title": "Beauty Lassi",
+      "category": "cafe",
+      "summary": "A small old shop in Johnson Road serving lassi and falooda since the 1920s, a sweet stop on an Old Dhaka walk.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Beauty Lacchi, Johnson Road, Dhaka",
+      "lat": 23.70848,
+      "lon": 90.41543,
+      "verified": {
+        "source": "overture",
+        "id": "1f3867d4-60ed-4c7a-bd34-70775949ea84",
+        "name": "Beauty Lacchi",
+        "distanceM": 448,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.711,
+        "authorLon": 90.412
+      }
+    },
+    {
+      "id": "pick-dac-curzon-hall",
+      "title": "Curzon Hall",
+      "category": "historic_site",
+      "summary": "A red-brick 1904 blend of Mughal and European styles on the Dhaka University campus, home of the science faculty.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Curzon Hall, Dhaka",
+      "lat": 23.72743,
+      "lon": 90.40188,
+      "verified": {
+        "source": "overture",
+        "id": "a58a4d61-1331-48eb-9ef2-99ebcc0d04ac",
+        "name": "Curzon Hall",
+        "distanceM": 101,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.727,
+        "authorLon": 90.401
+      }
+    },
+    {
+      "id": "pick-dac-national-museum",
+      "title": "Bangladesh National Museum",
+      "category": "museum",
+      "summary": "The country's main museum at Shahbag, covering Bengali sculpture, crafts, natural history and the 1971 Liberation War.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Bangladesh National Museum, Dhaka",
+      "lat": 23.7375,
+      "lon": 90.3947,
+      "verified": {
+        "source": "overture",
+        "id": "97075561-5017-459f-ac31-949fd392ae9e",
+        "name": "Bangladesh National Museum",
+        "distanceM": 64,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.738,
+        "authorLon": 90.395
+      }
+    },
+    {
+      "id": "pick-dac-liberation-war-museum",
+      "title": "Liberation War Museum",
+      "nameLocal": "মুক্তিযুদ্ধ জাদুঘর",
+      "category": "museum",
+      "summary": "A moving museum at Agargaon telling the story of Bangladesh's 1971 independence war through photographs and artefacts.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Liberation War Museum, Dhaka",
+      "lat": 23.77571,
+      "lon": 90.36969,
+      "verified": {
+        "source": "overture",
+        "id": "7ff46781-5b36-4007-a399-864e43a81946",
+        "name": "Liberation War Museum - মুক্তিযুদ্ধ জাদুঘর",
+        "distanceM": 829,
+        "score": 0.683,
+        "release": "2026-12-16.0",
+        "authorLat": 23.779,
+        "authorLon": 90.377,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-dac-parliament",
+      "title": "Jatiya Sangsad Bhaban",
+      "nameLocal": "জাতীয় সংসদ ভবন",
+      "category": "landmark",
+      "summary": "Louis Kahn's monumental concrete parliament complex surrounded by an artificial lake; see it from the lawns of Manik Mia Avenue.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jatiya Sangsad Bhaban, Dhaka",
+      "lat": 23.7625,
+      "lon": 90.37849,
+      "verified": {
+        "source": "overture",
+        "id": "9361b391-6286-4309-83a2-4e21c378621e",
+        "name": "Jatiyo Sangshad Bhaban",
+        "distanceM": 74,
+        "score": 0.741,
+        "release": "2026-12-16.0",
+        "authorLat": 23.762,
+        "authorLon": 90.378,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-dac-baitul-mukarram",
+      "title": "Baitul Mukarram",
+      "category": "place_of_worship",
+      "summary": "Bangladesh's national mosque, a cube-like modern building near Paltan that holds over 30,000 worshippers.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Baitul Mukarram, Dhaka",
+      "lat": 23.7298,
+      "lon": 90.41161,
+      "verified": {
+        "source": "overture",
+        "id": "f4670c25-4da9-445c-ba39-fc0b0d22ba9e",
+        "name": "Baitul Mukarram Market",
+        "distanceM": 168,
+        "score": 0.824,
+        "release": "2026-12-16.0",
+        "authorLat": 23.729,
+        "authorLon": 90.413
+      }
+    },
+    {
+      "id": "pick-dac-ramna-park",
+      "title": "Ramna Park",
+      "category": "park_garden",
+      "summary": "A lake-filled green space in central Dhaka, busy with walkers at dawn and the stage for Pohela Boishakh celebrations.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ramna Park, Dhaka",
+      "lat": 23.73758,
+      "lon": 90.40129,
+      "verified": {
+        "source": "overture",
+        "id": "f32b1846-e6f7-471e-af8f-d7e599ccc820",
+        "name": "Ramna Park",
+        "distanceM": 56,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.738,
+        "authorLon": 90.401
+      }
+    },
+    {
+      "id": "pick-dac-suhrawardy-udyan",
+      "title": "Suhrawardy Udyan",
+      "category": "park_garden",
+      "summary": "The park where independence was declared in 1971, with the glass Shikha Chirantan monument and a quiet lakeside.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Suhrawardy Udyan, Dhaka",
+      "lat": 23.7331,
+      "lon": 90.3984,
+      "verified": {
+        "source": "overture",
+        "id": "18feb502-f2e5-44ce-aedd-9c8b1cb55ecf",
+        "name": "Suhrawardi Udyan",
+        "distanceM": 42,
+        "score": 0.828,
+        "release": "2026-12-16.0",
+        "authorLat": 23.733,
+        "authorLon": 90.398
+      }
+    },
+    {
+      "id": "pick-dac-hatirjheel",
+      "title": "Hatirjheel",
+      "category": "nature_spot",
+      "summary": "A lake crossed by curving bridges, popular for an evening stroll, a waterbus ride or a snack along its banks.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hatirjheel, Dhaka",
+      "lat": 23.76222,
+      "lon": 90.41122,
+      "verified": {
+        "source": "overture",
+        "id": "a4768e05-5c69-40be-99e0-611c178ec234",
+        "name": "Hatir_Jheel",
+        "distanceM": 521,
+        "score": 0.939,
+        "release": "2026-12-16.0",
+        "authorLat": 23.758,
+        "authorLon": 90.409
+      }
+    },
+    {
+      "id": "pick-dac-new-market",
+      "title": "New Market",
+      "category": "shopping",
+      "summary": "A sprawling 1950s market and the busy streets around it, crowded with stalls selling fabrics, clothes and household goods.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "New Market, Dhaka",
+      "lat": 23.7336,
+      "lon": 90.38439,
+      "verified": {
+        "source": "overture",
+        "id": "cd0c0c61-046a-4493-aa15-7c41d32b032c",
+        "name": "New Market",
+        "distanceM": 91,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.733,
+        "authorLon": 90.385
+      }
+    },
+    {
+      "id": "pick-dac-panam-nagar",
+      "title": "Panam Nagar",
+      "nameLocal": "পানাম নগর",
+      "category": "historic_site",
+      "summary": "A street of crumbling 19th-century merchant mansions at Sonargaon, the old Bengal capital, near the Folk Art Museum.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Panam Nagar, Dhaka",
+      "dayTrip": true,
+      "lat": 23.649,
+      "lon": 90.598,
+      "verified": null
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-dac-gulshan",
+      "name": "Gulshan",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 23.793,
+      "lon": 90.414
+    },
+    {
+      "id": "area-dac-banani",
+      "name": "Banani",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 23.794,
+      "lon": 90.404
+    },
+    {
+      "id": "area-dac-dhanmondi",
+      "name": "Dhanmondi",
+      "vibes": [
+        "food",
+        "culture",
+        "quiet"
+      ],
+      "lat": 23.746,
+      "lon": 90.376
+    },
+    {
+      "id": "area-dac-old-dhaka",
+      "name": "Old Dhaka",
+      "vibes": [
+        "culture",
+        "budget",
+        "food"
+      ],
+      "lat": 23.714,
+      "lon": 90.403
+    }
+  ]
+}

@@ -1,0 +1,612 @@
+{
+  "city": "BUH",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-buh-palace-of-parliament",
+      "title": "Palace of the Parliament",
+      "nameLocal": "Palatul Parlamentului",
+      "category": "castle_palace",
+      "summary": "Ceaușescu's colossal palace, one of the largest buildings in the world; guided tours need booking and an ID.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Palace of the Parliament, Bucharest",
+      "lat": 44.42807,
+      "lon": 26.08838,
+      "verified": {
+        "source": "overture",
+        "id": "6871a2d5-8984-4959-bc79-aca872b46022",
+        "name": "Palatul Parlamentului",
+        "distanceM": 123,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.427,
+        "authorLon": 26.088
+      }
+    },
+    {
+      "id": "pick-buh-old-town",
+      "title": "Old Town (Lipscani)",
+      "nameLocal": "Centrul Vechi",
+      "category": "nightlife",
+      "summary": "Cobbled streets packed with bars, clubs and terraces, the city's busiest nightlife district.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Old Town (Lipscani), Bucharest",
+      "lat": 44.43203,
+      "lon": 26.09973,
+      "verified": {
+        "source": "overture",
+        "id": "0bc2274a-9a6f-4e49-9e82-5c131e04e387",
+        "name": "Centrul Vechi",
+        "distanceM": 153,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.431,
+        "authorLon": 26.101
+      }
+    },
+    {
+      "id": "pick-buh-stavropoleos",
+      "title": "Stavropoleos Monastery",
+      "nameLocal": "Mănăstirea Stavropoleos",
+      "category": "place_of_worship",
+      "summary": "A tiny 18th-century church with carved stone arcades and a courtyard of tombstones in the Old Town.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Stavropoleos Monastery, Bucharest",
+      "lat": 44.432,
+      "lon": 26.098,
+      "verified": null
+    },
+    {
+      "id": "pick-buh-caru-cu-bere",
+      "title": "Caru' cu Bere",
+      "category": "restaurant",
+      "summary": "A Gothic-revival beer hall serving since 1879, with stained glass and Romanian classics like sarmale.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Caru' cu Bere, Bucharest",
+      "lat": 44.432,
+      "lon": 26.09772,
+      "verified": {
+        "source": "overture",
+        "id": "7e26da05-45fd-4519-b2cc-b34f0574944b",
+        "name": "Caru cu Bere",
+        "distanceM": 101,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.432,
+        "authorLon": 26.099
+      }
+    },
+    {
+      "id": "pick-buh-hanul-lui-manuc",
+      "title": "Hanul lui Manuc",
+      "category": "historic_site",
+      "summary": "Bucharest's oldest working inn, from 1808, with wooden galleries around a courtyard restaurant.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Hanul lui Manuc, Bucharest",
+      "lat": 44.42959,
+      "lon": 26.1019,
+      "verified": {
+        "source": "overture",
+        "id": "e833e74f-c849-4173-a323-88d80bea7a32",
+        "name": "Hanul lui Manuc",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.43,
+        "authorLon": 26.102
+      }
+    },
+    {
+      "id": "pick-buh-carturesti-carusel",
+      "title": "Cărturești Carusel",
+      "category": "shopping",
+      "summary": "A bookshop in a restored 19th-century building whose white spiralling balconies rise to a rooftop café.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cărturești Carusel, Bucharest",
+      "lat": 44.43197,
+      "lon": 26.10175,
+      "verified": {
+        "source": "overture",
+        "id": "719be24e-3ecb-4dad-83e8-3f5fabb3b2b1",
+        "name": "Cărturești Carusel",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.432,
+        "authorLon": 26.101
+      }
+    },
+    {
+      "id": "pick-buh-athenaeum",
+      "title": "Romanian Athenaeum",
+      "nameLocal": "Ateneul Român",
+      "category": "performance",
+      "summary": "A domed 1888 concert hall, home of the George Enescu Philharmonic, with a vast frescoed interior.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Romanian Athenaeum, Bucharest",
+      "lat": 44.4416,
+      "lon": 26.09715,
+      "verified": {
+        "source": "overture",
+        "id": "78e72bb8-7f3b-4d2f-8887-ca51f8206d50",
+        "name": "Ateneul Român",
+        "distanceM": 68,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.441,
+        "authorLon": 26.097
+      }
+    },
+    {
+      "id": "pick-buh-revolution-square",
+      "title": "Revolution Square",
+      "nameLocal": "Piața Revoluției",
+      "category": "monument",
+      "summary": "Scene of Ceaușescu's last speech in 1989, with the Rebirth Memorial and the former Communist Party building.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Revolution Square, Bucharest",
+      "lat": 44.43849,
+      "lon": 26.09753,
+      "verified": {
+        "source": "overture",
+        "id": "2ac4db76-2067-4df7-8eea-c9b5248516f2",
+        "name": "Piața Revoluției",
+        "distanceM": 173,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.44,
+        "authorLon": 26.097
+      }
+    },
+    {
+      "id": "pick-buh-national-art-museum",
+      "title": "National Museum of Art of Romania",
+      "nameLocal": "Muzeul Național de Artă al României",
+      "category": "gallery",
+      "summary": "In the former royal palace: Romanian medieval art, Brâncuși sculptures and a European old-masters wing.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "National Museum of Art of Romania, Bucharest",
+      "lat": 44.43932,
+      "lon": 26.09604,
+      "verified": {
+        "source": "overture",
+        "id": "1e843558-5a5b-4fea-9cec-425c4289087a",
+        "name": "Muzeul Național de Artă al României",
+        "distanceM": 36,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.439,
+        "authorLon": 26.096
+      }
+    },
+    {
+      "id": "pick-buh-calea-victoriei",
+      "title": "Calea Victoriei",
+      "category": "shopping",
+      "summary": "The city's grand avenue of palaces, theatres and shops, best walked from the Old Town north to Piața Victoriei.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Calea Victoriei, Bucharest",
+      "lat": 44.4374,
+      "lon": 26.0981,
+      "verified": {
+        "source": "overture",
+        "id": "a69ca174-353e-4903-80c8-91f2e26cf051",
+        "name": "Calea Victoriei",
+        "distanceM": 98,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.437,
+        "authorLon": 26.097
+      }
+    },
+    {
+      "id": "pick-buh-cismigiu",
+      "title": "Cișmigiu Gardens",
+      "nameLocal": "Grădina Cișmigiu",
+      "category": "park_garden",
+      "summary": "The city's oldest park, with a lake for rowing in summer and skating in winter, between Kogălniceanu and the centre.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cișmigiu Gardens, Bucharest",
+      "lat": 44.43603,
+      "lon": 26.09102,
+      "verified": {
+        "source": "overture",
+        "id": "e6c2f74d-c0c5-4a39-9948-c3dc6c0303f7",
+        "name": "Grădina Cișmigiu",
+        "distanceM": 108,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.437,
+        "authorLon": 26.091
+      }
+    },
+    {
+      "id": "pick-buh-herastrau",
+      "title": "King Michael I Park",
+      "nameLocal": "Parcul Regele Mihai I",
+      "category": "park_garden",
+      "summary": "Bucharest's largest park around Herăstrău Lake, with boats, lakeside terraces and long walking loops.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "King Michael I Park, Bucharest",
+      "lat": 44.46797,
+      "lon": 26.08455,
+      "verified": {
+        "source": "overture",
+        "id": "726969a6-19ee-44e1-bcef-5ce549228681",
+        "name": "Parcul Regele Mihai I",
+        "distanceM": 361,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.47,
+        "authorLon": 26.081
+      }
+    },
+    {
+      "id": "pick-buh-village-museum",
+      "title": "National Village Museum",
+      "nameLocal": "Muzeul Național al Satului „Dimitrie Gusti”",
+      "category": "museum",
+      "summary": "An open-air museum of over 300 wooden houses, churches and mills from across rural Romania, by the lake.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 6,
+      "mapsQuery": "National Village Museum, Bucharest",
+      "lat": 44.47234,
+      "lon": 26.07646,
+      "verified": {
+        "source": "overture",
+        "id": "f1050e25-70a9-48eb-be9a-18e8877e30e5",
+        "name": "Dimitrie Gusti National Village Museum",
+        "distanceM": 85,
+        "score": 0.698,
+        "release": "2026-12-16.0",
+        "authorLat": 44.473,
+        "authorLon": 26.077,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-buh-arc-de-triomphe",
+      "title": "Arcul de Triumf",
+      "category": "monument",
+      "summary": "Bucharest's triumphal arch on Kiseleff Avenue, commemorating Romania's independence and World War I.",
+      "durationMin": 15,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Arcul de Triumf, Bucharest",
+      "lat": 44.46724,
+      "lon": 26.07814,
+      "verified": {
+        "source": "overture",
+        "id": "0bb07297-1889-4aa1-b2ab-e64bbc1fb617",
+        "name": "Arcul de Triumf",
+        "distanceM": 29,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.467,
+        "authorLon": 26.078
+      }
+    },
+    {
+      "id": "pick-buh-peasant-museum",
+      "title": "Museum of the Romanian Peasant",
+      "nameLocal": "Muzeul Țăranului Român",
+      "category": "museum",
+      "summary": "Folk textiles, icons on glass and a wooden church, displayed with unusual imagination; good shop too.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Museum of the Romanian Peasant, Bucharest",
+      "lat": 44.45445,
+      "lon": 26.08361,
+      "verified": {
+        "source": "overture",
+        "id": "725ecc51-42ad-4bb6-8ad1-1b5d7bfc7b65",
+        "name": "Muzeul Taranului Roman",
+        "distanceM": 121,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.454,
+        "authorLon": 26.085
+      }
+    },
+    {
+      "id": "pick-buh-antipa-museum",
+      "title": "Grigore Antipa Natural History Museum",
+      "nameLocal": "Muzeul Național de Istorie Naturală „Grigore Antipa”",
+      "category": "museum",
+      "summary": "A modernised natural history museum with dioramas and a dinosaur skeleton, very popular with families.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Grigore Antipa Natural History Museum, Bucharest",
+      "lat": 44.45314,
+      "lon": 26.0847,
+      "verified": {
+        "source": "overture",
+        "id": "85e0eda3-b7b2-417e-a950-39a91d8f8429",
+        "name": "Muzeul Național de Istorie Naturală „Grigore Antipa”",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.453,
+        "authorLon": 26.084
+      }
+    },
+    {
+      "id": "pick-buh-botanical-garden",
+      "title": "Bucharest Botanical Garden",
+      "nameLocal": "Grădina Botanică „Dimitrie Brândză”",
+      "category": "park_garden",
+      "summary": "A large university botanical garden in Cotroceni with greenhouses, a rose garden and quiet lawns.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Bucharest Botanical Garden, Bucharest",
+      "lat": 44.43678,
+      "lon": 26.06566,
+      "verified": {
+        "source": "overture",
+        "id": "779a79f9-a974-425a-9937-8812bab8a66b",
+        "name": "Museum Botanical Garden of Bucharest",
+        "distanceM": 134,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.437,
+        "authorLon": 26.064
+      }
+    },
+    {
+      "id": "pick-buh-obor-market",
+      "title": "Obor Market",
+      "nameLocal": "Piața Obor",
+      "category": "market",
+      "summary": "The city's biggest food market, with farmers' produce, cheeses, and mici grilled meat rolls from stalls outside.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Obor Market, Bucharest",
+      "lat": 44.44916,
+      "lon": 26.13058,
+      "verified": {
+        "source": "overture",
+        "id": "ef846392-3d76-4be7-b9c4-c8dee9ef2cd4",
+        "name": "Piața Obor",
+        "distanceM": 376,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.45,
+        "authorLon": 26.126
+      }
+    },
+    {
+      "id": "pick-buh-therme",
+      "title": "Therme București",
+      "category": "onsen_spa",
+      "summary": "A huge thermal spa just north of the city with palm-filled pools, saunas and slides; plan a full half-day.",
+      "durationMin": 300,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Therme București, Bucharest",
+      "lat": 44.60237,
+      "lon": 26.07104,
+      "verified": {
+        "source": "overture",
+        "id": "feeb6938-9a00-47c2-86d9-64ce3476022d",
+        "name": "Therme Bucuresti",
+        "distanceM": 7388,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.539,
+        "authorLon": 26.043,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-buh-mogosoaia",
+      "title": "Mogoșoaia Palace",
+      "nameLocal": "Palatul Mogoșoaia",
+      "category": "castle_palace",
+      "summary": "A Brâncovenesc-style palace on a lake with gardens and a museum, a calm half-day north-west of the city.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Mogoșoaia Palace, Bucharest",
+      "lat": 44.52768,
+      "lon": 25.99277,
+      "verified": {
+        "source": "overture",
+        "id": "a28b4e7f-2d87-4e73-9d26-fd78b81f280f",
+        "name": "Palatul Mogoșoaia",
+        "distanceM": 366,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.529,
+        "authorLon": 25.997
+      }
+    },
+    {
+      "id": "pick-buh-peles-castle",
+      "title": "Peleș Castle",
+      "nameLocal": "Castelul Peleș",
+      "category": "castle_palace",
+      "summary": "The ornate neo-Renaissance royal castle in Sinaia in the Carpathians, reached by train in about two hours.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Peleș Castle, Sinaia",
+      "dayTrip": true,
+      "lat": 45.35984,
+      "lon": 25.54255,
+      "verified": {
+        "source": "overture",
+        "id": "da462359-1d02-4ab0-a914-d904a4bf0876",
+        "name": "Peleș Castle",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.36,
+        "authorLon": 25.543
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-buh-old-town",
+      "name": "Old Town",
+      "vibes": [
+        "central",
+        "nightlife",
+        "food"
+      ],
+      "lat": 44.431,
+      "lon": 26.101
+    },
+    {
+      "id": "area-buh-piata-romana",
+      "name": "Piața Romană and Calea Victoriei",
+      "vibes": [
+        "central",
+        "transit",
+        "food"
+      ],
+      "lat": 44.446,
+      "lon": 26.097
+    },
+    {
+      "id": "area-buh-dorobanti",
+      "name": "Dorobanți and Floreasca",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 44.458,
+      "lon": 26.098
+    },
+    {
+      "id": "area-buh-cotroceni",
+      "name": "Cotroceni",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 44.433,
+      "lon": 26.073
+    }
+  ]
+}

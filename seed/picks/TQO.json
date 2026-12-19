@@ -1,0 +1,413 @@
+{
+  "city": "TQO",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-tqo-tulum-ruins",
+      "title": "Tulum Archaeological Zone",
+      "nameLocal": "Zona Arqueológica de Tulum",
+      "category": "historic_site",
+      "summary": "Maya walled port on a cliff above the Caribbean; arrive at opening, then swim from the beach below.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Tulum Archaeological Zone, Tulum",
+      "lat": 20.21944,
+      "lon": -87.43587,
+      "verified": {
+        "source": "overture",
+        "id": "b7ad936c-dd1c-4b8c-a833-1a563ba0f984",
+        "name": "Tulum Zona Arqueológica",
+        "distanceM": 871,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.215,
+        "authorLon": -87.429
+      }
+    },
+    {
+      "id": "pick-tqo-playa-paraiso",
+      "title": "Playa Paraíso",
+      "category": "beach",
+      "summary": "Wide white beach with leaning palms just south of the ruins, the closest public beach to them.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Playa Paraíso, Tulum",
+      "lat": 20.2,
+      "lon": -87.431,
+      "verified": null
+    },
+    {
+      "id": "pick-tqo-playa-pescadores",
+      "title": "Playa Pescadores",
+      "category": "beach",
+      "summary": "Small beach where fishing boats are pulled up below the ruins; local snorkel trips to the reef leave from here.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Playa Pescadores, Tulum",
+      "lat": 20.20544,
+      "lon": -87.43095,
+      "verified": {
+        "source": "overture",
+        "id": "d8d9f3c9-b65c-4814-ab03-a02fc4c56add",
+        "name": "Playa Pescadores",
+        "distanceM": 395,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.209,
+        "authorLon": -87.431
+      }
+    },
+    {
+      "id": "pick-tqo-gran-cenote",
+      "title": "Gran Cenote",
+      "category": "nature_spot",
+      "summary": "Semi-open cenote with clear water, small turtles and cave passages for snorkelling; go early before the crowds.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Gran Cenote, Tulum",
+      "lat": 20.24656,
+      "lon": -87.46423,
+      "verified": {
+        "source": "overture",
+        "id": "cf8f1bf9-900f-4c70-993d-52f9e5f6e188",
+        "name": "Gran Cenote",
+        "distanceM": 94,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.247,
+        "authorLon": -87.465
+      }
+    },
+    {
+      "id": "pick-tqo-cenote-calavera",
+      "title": "Cenote Calavera",
+      "category": "nature_spot",
+      "summary": "Skull-shaped sinkhole where you jump through a hole in the rock into the water below, close to town.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Cenote Calavera, Tulum",
+      "lat": 20.247,
+      "lon": -87.472,
+      "verified": null
+    },
+    {
+      "id": "pick-tqo-car-wash-cenote",
+      "title": "Cenote Car Wash",
+      "nameLocal": "Cenote Aktun Ha",
+      "category": "nature_spot",
+      "summary": "Open pond-like cenote on the Cobá road with lily pads and fish, and a cave section popular with divers.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Cenote Car Wash, Tulum",
+      "lat": 20.27826,
+      "lon": -87.48969,
+      "verified": {
+        "source": "overture",
+        "id": "44e2cd1c-891e-4837-9864-01c481c6a421",
+        "name": "Cenote Carwash",
+        "distanceM": 1541,
+        "score": 0.956,
+        "release": "2026-12-16.0",
+        "authorLat": 20.265,
+        "authorLon": -87.494
+      }
+    },
+    {
+      "id": "pick-tqo-dos-ojos",
+      "title": "Dos Ojos Cenote",
+      "nameLocal": "Cenote Dos Ojos",
+      "category": "nature_spot",
+      "summary": "Two linked sinkholes in a vast cave system; snorkel the clear caverns or dive with a certified guide.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Dos Ojos Cenote, Tulum",
+      "dayTrip": true,
+      "lat": 20.32488,
+      "lon": -87.39076,
+      "verified": {
+        "source": "overture",
+        "id": "37de6692-7966-4f0b-807e-d1591e938434",
+        "name": "Cenote Dos Ojos",
+        "distanceM": 127,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.326,
+        "authorLon": -87.391
+      }
+    },
+    {
+      "id": "pick-tqo-casa-cenote",
+      "title": "Casa Cenote",
+      "category": "nature_spot",
+      "summary": "Mangrove-fringed cenote near Tankah Bay with a slight current and fish, easy to snorkel from its banks.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Casa Cenote, Tulum",
+      "dayTrip": true,
+      "lat": 20.26622,
+      "lon": -87.39108,
+      "verified": {
+        "source": "overture",
+        "id": "19aef6c0-1c82-4814-800c-19610e136ae3",
+        "name": "Casa Cenote",
+        "distanceM": 1562,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.271,
+        "authorLon": -87.377
+      }
+    },
+    {
+      "id": "pick-tqo-akumal",
+      "title": "Akumal Bay",
+      "nameLocal": "Bahía de Akumal",
+      "category": "beach",
+      "summary": "Calm bay where green sea turtles feed on seagrass; snorkel the protected area with a licensed guide.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Akumal Bay, Tulum",
+      "dayTrip": true,
+      "lat": 20.39618,
+      "lon": -87.31502,
+      "verified": {
+        "source": "overture",
+        "id": "5157aee8-00d4-4d3f-b484-beeb7f2ae5c2",
+        "name": "Bahía de Akumal",
+        "distanceM": 108,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.396,
+        "authorLon": -87.314
+      }
+    },
+    {
+      "id": "pick-tqo-xel-ha",
+      "title": "Xel-Há",
+      "category": "theme_park",
+      "summary": "All-inclusive eco-park around a natural inlet for snorkelling, floating the river and cliff jumps.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 150,
+      "mapsQuery": "Xel-Há, Tulum",
+      "dayTrip": true,
+      "lat": 20.31949,
+      "lon": -87.35771,
+      "verified": {
+        "source": "overture",
+        "id": "0b566239-934a-4538-a499-9c1fc07a0198",
+        "name": "Xel-Ha",
+        "distanceM": 63,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.319,
+        "authorLon": -87.358
+      }
+    },
+    {
+      "id": "pick-tqo-coba",
+      "title": "Cobá",
+      "nameLocal": "Zona Arqueológica de Cobá",
+      "category": "historic_site",
+      "summary": "Jungle Maya city of long white roads best explored by rented bicycle, around the tall Nohoch Mul pyramid.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Cobá, Tulum",
+      "dayTrip": true,
+      "lat": 20.49072,
+      "lon": -87.73315,
+      "verified": {
+        "source": "overture",
+        "id": "9ba743de-e6df-4458-9aff-ec6b0dfc9be1",
+        "name": "Zona Arqueológica de Cobá",
+        "distanceM": 167,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.492,
+        "authorLon": -87.734
+      }
+    },
+    {
+      "id": "pick-tqo-muyil",
+      "title": "Muyil and Sian Ka'an",
+      "nameLocal": "Zona Arqueológica de Muyil",
+      "category": "nature_spot",
+      "summary": "Small Maya site at the edge of the Sian Ka'an reserve; boat trips cross lagoons to float down ancient Maya canals.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Muyil and Sian Ka'an, Tulum",
+      "dayTrip": true,
+      "lat": 20.077,
+      "lon": -87.611,
+      "verified": null
+    },
+    {
+      "id": "pick-tqo-laguna-kaan-luum",
+      "title": "Laguna Kaan Luum",
+      "category": "nature_spot",
+      "summary": "Shallow turquoise lagoon with a deep blue sinkhole in its centre, south of town toward Sian Ka'an.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Laguna Kaan Luum, Tulum",
+      "dayTrip": true,
+      "lat": 20.124,
+      "lon": -87.522,
+      "verified": null
+    },
+    {
+      "id": "pick-tqo-taqueria-honorio",
+      "title": "Taquería Honorio",
+      "category": "restaurant",
+      "summary": "Town favourite for Yucatecan cochinita pibil and lechón tacos and tortas; it sells out by early afternoon.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Taquería Honorio, Tulum",
+      "lat": 20.21151,
+      "lon": -87.45786,
+      "verified": {
+        "source": "overture",
+        "id": "e7105543-13a8-4d75-941c-60e3a8cbd988",
+        "name": "Taqueria Honorio",
+        "distanceM": 539,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.212,
+        "authorLon": -87.463
+      }
+    },
+    {
+      "id": "pick-tqo-batey",
+      "title": "Batey Mojito and Guarapo Bar",
+      "category": "bar",
+      "summary": "Town-centre bar that presses fresh sugarcane for its mojitos, with live music most nights.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Batey Mojito and Guarapo Bar, Tulum",
+      "lat": 20.21177,
+      "lon": -87.45926,
+      "verified": {
+        "source": "overture",
+        "id": "a203c073-42fa-48fe-a01e-e153c892823b",
+        "name": "Batey Mojito and Guarapo Bar",
+        "distanceM": 709,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.211,
+        "authorLon": -87.466
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-tqo-tulum-centro",
+      "name": "Tulum Centro (town)",
+      "vibes": [
+        "budget",
+        "food",
+        "nightlife"
+      ],
+      "lat": 20.211,
+      "lon": -87.465
+    },
+    {
+      "id": "area-tqo-aldea-zama",
+      "name": "Aldea Zamá",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 20.205,
+      "lon": -87.455
+    },
+    {
+      "id": "area-tqo-hotel-zone",
+      "name": "Beach Hotel Zone",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 20.18,
+      "lon": -87.448
+    },
+    {
+      "id": "area-tqo-la-veleta",
+      "name": "La Veleta",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": 20.2,
+      "lon": -87.475
+    }
+  ]
+}

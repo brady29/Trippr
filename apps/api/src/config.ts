@@ -380,6 +380,8 @@ const envSchema = z.object({
    * doesn't. Defaults to on wherever MEDIA is on.
    */
   OPENVERSE: optional(z.enum(["on", "off"])),
+  /** Picks (seed/picks/, docs/picks.md) added to a trip's ideas when a route first visits a city: "on" (default) or "off". */
+  PICKS: optional(z.enum(["on", "off"])),
   /**
    * A registered Openverse application's id and secret (the secret is a secret): with both, searches count against
    * the app's own limits instead of the anonymous ones shared with whoever else uses the same address.

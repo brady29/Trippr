@@ -1,0 +1,475 @@
+{
+  "city": "KWL",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-kwl-elephant-trunk-hill",
+      "title": "Elephant Trunk Hill",
+      "nameLocal": "象鼻山",
+      "category": "landmark",
+      "summary": "Limestone hill on the Li River whose arch looks like an elephant drinking; the best view is from the riverbank opposite.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Elephant Trunk Hill, Guilin",
+      "lat": 25.27156,
+      "lon": 110.29147,
+      "verified": {
+        "source": "overture",
+        "id": "4c2a96ba-0fcb-4ecf-a528-3bdb128d008b",
+        "name": "象鼻山 The Elephant Trunk Hill",
+        "distanceM": 683,
+        "score": 0.895,
+        "release": "2026-12-16.0",
+        "authorLat": 25.268,
+        "authorLon": 110.297
+      }
+    },
+    {
+      "id": "pick-kwl-reed-flute-cave",
+      "title": "Reed Flute Cave",
+      "nameLocal": "芦笛岩",
+      "category": "nature_spot",
+      "summary": "Limestone cave of stalactites and stone pillars lit in bright colours, seen on a guided walk through its chambers.",
+      "durationMin": 75,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 18,
+      "mapsQuery": "Reed Flute Cave, Guilin",
+      "lat": 25.30737,
+      "lon": 110.26894,
+      "verified": {
+        "source": "overture",
+        "id": "f02e6336-14b4-4eb6-b6e6-23cecb496f1c",
+        "name": "Reed Flute Cave",
+        "distanceM": 598,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.307,
+        "authorLon": 110.263
+      }
+    },
+    {
+      "id": "pick-kwl-seven-star-park",
+      "title": "Seven Star Park",
+      "nameLocal": "七星公园",
+      "category": "park_garden",
+      "summary": "Large park of karst peaks east of the river, with a cave, the Camel Hill rock and monkeys on the hillsides.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Seven Star Park, Guilin",
+      "lat": 25.27359,
+      "lon": 110.30729,
+      "verified": {
+        "source": "overture",
+        "id": "5af170e0-0eec-4695-9f84-ee5aff4b48c7",
+        "name": "七星公园",
+        "distanceM": 766,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.279,
+        "authorLon": 110.312
+      }
+    },
+    {
+      "id": "pick-kwl-fubo-hill",
+      "title": "Fubo Hill",
+      "nameLocal": "伏波山",
+      "category": "viewpoint",
+      "summary": "Riverside peak with Buddhist cliff carvings in Returned Pearl Cave and a short steep climb to Li River views.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Fubo Hill, Guilin",
+      "lat": 25.28625,
+      "lon": 110.29912,
+      "verified": {
+        "source": "overture",
+        "id": "49a49653-221d-40e5-84f7-aee47ced4689",
+        "name": "伏波山 - Fubo Hill",
+        "distanceM": 291,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 25.286,
+        "authorLon": 110.302
+      }
+    },
+    {
+      "id": "pick-kwl-diecai-hill",
+      "title": "Diecai Hill",
+      "nameLocal": "叠彩山",
+      "category": "viewpoint",
+      "summary": "Layered hill north of the centre with the Wind Cave and stone steps up to the best panorama of the city's peaks.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Diecai Hill, Guilin",
+      "lat": 25.2934,
+      "lon": 110.29571,
+      "verified": {
+        "source": "overture",
+        "id": "ba51376d-cc90-457c-bff9-c180f86556e6",
+        "name": "叠彩山 Diecai Hill",
+        "distanceM": 366,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 25.292,
+        "authorLon": 110.299
+      }
+    },
+    {
+      "id": "pick-kwl-sun-and-moon-pagodas",
+      "title": "Sun and Moon Pagodas",
+      "nameLocal": "日月双塔",
+      "category": "landmark",
+      "summary": "Copper and glazed-tile pagodas rising from Shan Lake, most photogenic when lit up at night.",
+      "durationMin": 45,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sun and Moon Pagodas, Guilin",
+      "lat": 25.27446,
+      "lon": 110.29058,
+      "verified": {
+        "source": "overture",
+        "id": "d62f4520-5679-4206-b83d-747c1e20a8c0",
+        "name": "日月塔",
+        "distanceM": 251,
+        "score": 0.778,
+        "release": "2026-12-16.0",
+        "authorLat": 25.275,
+        "authorLon": 110.293,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-kwl-jingjiang-princes-city",
+      "title": "Jingjiang Princes' City and Solitary Beauty Peak",
+      "nameLocal": "靖江王城",
+      "category": "castle_palace",
+      "summary": "Walled Ming palace of the Jingjiang princes, now in the university grounds, with steps up Solitary Beauty Peak.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Jingjiang Princes' City and Solitary Beauty Peak, Guilin",
+      "lat": 25.28465,
+      "lon": 110.29457,
+      "verified": {
+        "source": "overture",
+        "id": "d37e5864-e88e-4abd-8fb0-fe336f640ff6",
+        "name": "靖江王府",
+        "distanceM": 161,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 25.284,
+        "authorLon": 110.296,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-kwl-two-rivers-four-lakes",
+      "title": "Two Rivers and Four Lakes Cruise",
+      "nameLocal": "两江四湖",
+      "category": "tour",
+      "summary": "Evening boat loop through the lakes and rivers that ring the centre, passing lit pagodas and bridges.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Two Rivers and Four Lakes Cruise, Guilin",
+      "lat": 25.27757,
+      "lon": 110.28589,
+      "verified": {
+        "source": "overture",
+        "id": "5bfe78be-dbbf-4c94-8636-bc3d81894160",
+        "name": "榕湖｜两江四湖",
+        "distanceM": 736,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 25.276,
+        "authorLon": 110.293
+      }
+    },
+    {
+      "id": "pick-kwl-dongxi-xiang",
+      "title": "Dongxi Xiang",
+      "nameLocal": "东西巷",
+      "category": "street_food",
+      "summary": "Rebuilt Ming-Qing lanes next to the princes' city with stalls for Guilin rice noodles, snail noodles and sweet rice cakes.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Dongxi Xiang, Guilin",
+      "lat": 25.28128,
+      "lon": 110.2947,
+      "verified": {
+        "source": "overture",
+        "id": "6580674b-41ef-426d-8cea-d056d313bc24",
+        "name": "东西巷",
+        "distanceM": 245,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.282,
+        "authorLon": 110.297
+      }
+    },
+    {
+      "id": "pick-kwl-zhengyang-street",
+      "title": "Zhengyang Pedestrian Street",
+      "nameLocal": "正阳步行街",
+      "category": "shopping",
+      "summary": "Central pedestrian street with snack shops and souvenir stalls, leading down to Shan Lake and the pagodas.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Zhengyang Pedestrian Street, Guilin",
+      "lat": 25.278,
+      "lon": 110.295,
+      "verified": null
+    },
+    {
+      "id": "pick-kwl-daxu-ancient-town",
+      "title": "Daxu Ancient Town",
+      "nameLocal": "大圩古镇",
+      "category": "historic_site",
+      "summary": "Old Li River trading town with a long stone street, wooden shopfronts and an arched Ming bridge.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Daxu Ancient Town, Guilin",
+      "lat": 25.211,
+      "lon": 110.47,
+      "verified": null
+    },
+    {
+      "id": "pick-kwl-li-river-cruise",
+      "title": "Li River Cruise",
+      "nameLocal": "漓江",
+      "category": "tour",
+      "summary": "Boat trip downriver from Guilin to Yangshuo through tall karst peaks, bamboo and water buffalo; book the return bus too.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "dayTrip": true,
+      "mapsQuery": "Li River Cruise Pier, Guilin",
+      "lat": 25.115,
+      "lon": 110.41,
+      "verified": null
+    },
+    {
+      "id": "pick-kwl-xingping",
+      "title": "Xingping Ancient Town",
+      "nameLocal": "兴坪古镇",
+      "category": "historic_site",
+      "summary": "Li River village by the scene on the 20-yuan note; climb Laozhai Hill for the classic river bend view at sunset.",
+      "durationMin": 360,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "dayTrip": true,
+      "mapsQuery": "Xingping Ancient Town, Guilin",
+      "lat": 24.921,
+      "lon": 110.52,
+      "verified": null
+    },
+    {
+      "id": "pick-kwl-yangshuo-west-street",
+      "title": "Yangshuo West Street",
+      "nameLocal": "阳朔西街",
+      "category": "shopping",
+      "summary": "Main street of Yangshuo, busy with bars, cafes and shops under the karst peaks; most lively at night.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "dayTrip": true,
+      "mapsQuery": "Yangshuo West Street, Guilin",
+      "lat": 24.77842,
+      "lon": 110.49081,
+      "verified": {
+        "source": "overture",
+        "id": "54ed2839-4c59-4538-a290-e28e7e78bcb6",
+        "name": "West Street, Yangshuo",
+        "distanceM": 129,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.778,
+        "authorLon": 110.492
+      }
+    },
+    {
+      "id": "pick-kwl-yulong-river",
+      "title": "Yulong River Bamboo Rafting",
+      "nameLocal": "遇龙河",
+      "category": "nature_spot",
+      "summary": "Poled bamboo raft trip down a calm river past karst peaks and rice fields near Yangshuo, quieter than the Li River.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "dayTrip": true,
+      "mapsQuery": "Yulong River Bamboo Rafting, Guilin",
+      "lat": 24.78424,
+      "lon": 110.42287,
+      "verified": {
+        "source": "overture",
+        "id": "5e917e81-2d29-438e-b482-78ffefaabcc4",
+        "name": "遇龙河",
+        "distanceM": 1739,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.77,
+        "authorLon": 110.43
+      }
+    },
+    {
+      "id": "pick-kwl-impression-liu-sanjie",
+      "title": "Impression Liu Sanjie",
+      "nameLocal": "印象刘三姐",
+      "category": "performance",
+      "summary": "Zhang Yimou's open-air light show staged on the Li River at Yangshuo, with hundreds of performers and karst peaks as backdrop.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "families",
+        "nightlife"
+      ],
+      "dayTrip": true,
+      "mapsQuery": "Impression Liu Sanjie, Guilin",
+      "lat": 24.77097,
+      "lon": 110.50556,
+      "verified": {
+        "source": "overture",
+        "id": "d70612f2-a0d6-4485-825e-dc54c757b070",
+        "name": "Impression San Jie Liu",
+        "distanceM": 974,
+        "score": 0.843,
+        "release": "2026-12-16.0",
+        "authorLat": 24.775,
+        "authorLon": 110.497,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-kwl-longji-rice-terraces",
+      "title": "Longji Rice Terraces",
+      "nameLocal": "龙脊梯田",
+      "category": "hike",
+      "summary": "Hillsides carved into rice terraces around Zhuang and Yao villages; walk from Ping'an or Dazhai to the viewpoints.",
+      "durationMin": 660,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "dayTrip": true,
+      "mapsQuery": "Longji Rice Terraces, Guilin",
+      "lat": 25.758,
+      "lon": 110.112,
+      "verified": null
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-kwl-zhengyang",
+      "name": "Zhengyang Street and Shan Lake",
+      "vibes": [
+        "central",
+        "food",
+        "nightlife"
+      ],
+      "lat": 25.279,
+      "lon": 110.296
+    },
+    {
+      "id": "area-kwl-seven-star",
+      "name": "Seven Star District",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": 25.28,
+      "lon": 110.318
+    },
+    {
+      "id": "area-kwl-railway-station",
+      "name": "Guilin Railway Station",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 25.257,
+      "lon": 110.284
+    }
+  ]
+}

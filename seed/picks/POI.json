@@ -1,0 +1,600 @@
+{
+  "city": "POI",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-poi-aapravasi-ghat",
+      "title": "Aapravasi Ghat",
+      "category": "historic_site",
+      "summary": "The immigration depot where half a million indentured labourers landed from India, now a museum and UNESCO site.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Aapravasi Ghat, Port Louis",
+      "lat": -20.15859,
+      "lon": 57.50295,
+      "verified": {
+        "source": "overture",
+        "id": "5ac5bbbf-6bdd-48ce-b785-18ccbe8cad8c",
+        "name": "Aapravasi Ghat",
+        "distanceM": 66,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -20.158,
+        "authorLon": 57.503
+      }
+    },
+    {
+      "id": "pick-poi-central-market",
+      "title": "Port Louis Central Market",
+      "category": "market",
+      "summary": "A covered market of fruit, vegetables and spices; try dholl puri and alouda from the stalls inside.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Port Louis Central Market, Port Louis",
+      "lat": -20.1607,
+      "lon": 57.50296,
+      "verified": {
+        "source": "overture",
+        "id": "f239bd8c-8a70-489c-a308-2c5be15f7bd7",
+        "name": "Central Market Port Louis",
+        "distanceM": 227,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -20.16,
+        "authorLon": 57.505
+      }
+    },
+    {
+      "id": "pick-poi-chinatown",
+      "title": "Chinatown",
+      "category": "street_food",
+      "summary": "A few streets of Chinese shops and canteens around Royal Street, good for boulettes and noodles at lunch.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Chinatown, Port Louis",
+      "lat": -20.15902,
+      "lon": 57.50602,
+      "verified": {
+        "source": "overture",
+        "id": "e14daa5c-6c19-4152-82f9-ef947179d861",
+        "name": "Chinatown Deli",
+        "distanceM": 206,
+        "score": 0.818,
+        "release": "2026-12-16.0",
+        "authorLat": -20.159,
+        "authorLon": 57.508
+      }
+    },
+    {
+      "id": "pick-poi-blue-penny-museum",
+      "title": "Blue Penny Museum",
+      "category": "museum",
+      "summary": "Home of the rare 1847 Mauritius 'Post Office' stamps plus maps and art on the island's history.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Blue Penny Museum, Port Louis",
+      "lat": -20.16092,
+      "lon": 57.49746,
+      "verified": {
+        "source": "overture",
+        "id": "0102bde3-7f55-4438-9e3e-a19afec908f0",
+        "name": "Blue Penny Museum",
+        "distanceM": 57,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -20.161,
+        "authorLon": 57.498
+      }
+    },
+    {
+      "id": "pick-poi-caudan-waterfront",
+      "title": "Caudan Waterfront",
+      "category": "shopping",
+      "summary": "A harbourside complex of shops, a craft market and cafés, with an umbrella-covered walkway.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Caudan Waterfront, Port Louis",
+      "lat": -20.16121,
+      "lon": 57.49809,
+      "verified": {
+        "source": "overture",
+        "id": "b5d62d1e-dab0-42cf-87d3-5d2fc76f0ddc",
+        "name": "MCB | Caudan WaterFront",
+        "distanceM": 143,
+        "score": 0.914,
+        "release": "2026-12-16.0",
+        "authorLat": -20.162,
+        "authorLon": 57.497
+      }
+    },
+    {
+      "id": "pick-poi-natural-history-museum",
+      "title": "Natural History Museum",
+      "category": "museum",
+      "summary": "A small museum best known for its reconstructed dodo skeleton and models of the island's lost birds.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mauritius Institute, Port Louis",
+      "lat": -20.1632,
+      "lon": 57.5023,
+      "verified": {
+        "source": "overture",
+        "id": "ce2d63e1-9f49-43a7-8379-a0ec627267ff",
+        "name": "Natural History Museum",
+        "distanceM": 77,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -20.163,
+        "authorLon": 57.503
+      }
+    },
+    {
+      "id": "pick-poi-jummah-mosque",
+      "title": "Jummah Mosque",
+      "category": "place_of_worship",
+      "summary": "An 1850s mosque with white minarets and carved teak doors, in the old Muslim quarter by Chinatown.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Jummah Mosque, Port Louis",
+      "lat": -20.15983,
+      "lon": 57.50482,
+      "verified": {
+        "source": "overture",
+        "id": "ebb7392c-6a54-4906-b1ed-4e3c90b0cb43",
+        "name": "Jummah Mosque",
+        "distanceM": 245,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -20.159,
+        "authorLon": 57.507
+      }
+    },
+    {
+      "id": "pick-poi-fort-adelaide",
+      "title": "Fort Adelaide",
+      "nameLocal": "La Citadelle",
+      "category": "viewpoint",
+      "summary": "A 19th-century basalt citadel on a hill above the city, with the best views over the harbour and racecourse.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Fort Adelaide, Port Louis",
+      "lat": -20.165,
+      "lon": 57.508,
+      "verified": null
+    },
+    {
+      "id": "pick-poi-champ-de-mars",
+      "title": "Champ de Mars Racecourse",
+      "category": "sports_venue",
+      "summary": "The oldest racecourse in the southern hemisphere, with weekend race meetings from about March to December.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Champ de Mars Racecourse, Port Louis",
+      "lat": -20.16923,
+      "lon": 57.51018,
+      "verified": {
+        "source": "overture",
+        "id": "c03a1981-7c70-4309-af31-c7863d42a4c1",
+        "name": "Champ de Mars",
+        "distanceM": 138,
+        "score": 0.694,
+        "release": "2026-12-16.0",
+        "authorLat": -20.168,
+        "authorLon": 57.51,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-poi-le-pouce",
+      "title": "Le Pouce",
+      "category": "hike",
+      "summary": "The thumb-shaped peak behind Port Louis, a moderate hike from the Moka side with views over half the island.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Le Pouce, Port Louis",
+      "lat": -20.20375,
+      "lon": 57.52557,
+      "verified": {
+        "source": "overture",
+        "id": "05b63f99-af61-49fb-a4f5-9ddb813b418c",
+        "name": "Le Pouce Mountain",
+        "distanceM": 443,
+        "score": 0.647,
+        "release": "2026-12-16.0",
+        "authorLat": -20.2,
+        "authorLon": 57.527,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-poi-eureka",
+      "title": "Eureka House",
+      "category": "historic_site",
+      "summary": "An 1830s creole manor house in Moka with original furniture, a garden table d'hôte and a trail to a waterfall.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Eureka House, Port Louis",
+      "lat": -20.21796,
+      "lon": 57.49741,
+      "verified": {
+        "source": "overture",
+        "id": "fe634f50-f9e7-457c-9955-2752e83e9e03",
+        "name": "Eureka",
+        "distanceM": 4380,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -20.228,
+        "authorLon": 57.538,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-poi-pamplemousses-garden",
+      "title": "Sir Seewoosagur Ramgoolam Botanical Garden",
+      "category": "park_garden",
+      "summary": "Mauritius's oldest botanic garden at Pamplemousses, with giant water lilies, palms and resident tortoises.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Sir Seewoosagur Ramgoolam Botanical Garden, Port Louis",
+      "lat": -20.10457,
+      "lon": 57.58032,
+      "verified": {
+        "source": "overture",
+        "id": "70864019-db70-429f-8937-ee5abcef7435",
+        "name": "Sir Seewoosagur Ramgoolam Botanical Garden",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -20.104,
+        "authorLon": 57.58
+      }
+    },
+    {
+      "id": "pick-poi-aventure-du-sucre",
+      "title": "L'Aventure du Sucre",
+      "category": "museum",
+      "summary": "A sugar museum in an old factory at Beau Plan, telling the island's history through sugar, with tastings of rums and sugars.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "L'Aventure du Sucre, Port Louis",
+      "lat": -20.09803,
+      "lon": 57.57415,
+      "verified": {
+        "source": "overture",
+        "id": "753a2287-c4ec-4bbf-9b30-9bfe2bb0d3f4",
+        "name": "L'Aventure du Sucre",
+        "distanceM": 1285,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -20.09,
+        "authorLon": 57.583
+      }
+    },
+    {
+      "id": "pick-poi-grand-baie",
+      "title": "Grand Baie",
+      "category": "beach",
+      "summary": "A sheltered bay in the north with boat trips, beaches and the island's liveliest bars and restaurants.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Grand Baie, Port Louis",
+      "lat": -20.01293,
+      "lon": 57.58455,
+      "verified": {
+        "source": "overture",
+        "id": "d30bdd41-2e49-4a90-9d35-ef51b423c688",
+        "name": "Grand Baie Store",
+        "distanceM": 522,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -20.011,
+        "authorLon": 57.58
+      }
+    },
+    {
+      "id": "pick-poi-trou-aux-biches",
+      "title": "Trou aux Biches",
+      "category": "beach",
+      "summary": "A long casuarina-shaded beach with calm, clear water for swimming and snorkelling.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Trou aux Biches, Port Louis",
+      "lat": -20.03586,
+      "lon": 57.54574,
+      "verified": {
+        "source": "overture",
+        "id": "1299a7e3-bcf6-4a11-bf11-f376cf5bdc6a",
+        "name": "Trou Aux Biches",
+        "distanceM": 209,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -20.034,
+        "authorLon": 57.546
+      }
+    },
+    {
+      "id": "pick-poi-flic-en-flac",
+      "title": "Flic en Flac",
+      "category": "beach",
+      "summary": "A west-coast beach popular for sunsets, with food trucks and snack stalls along the sand at weekends.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Flic en Flac, Port Louis",
+      "lat": -20.27545,
+      "lon": 57.37073,
+      "verified": {
+        "source": "overture",
+        "id": "724c00f2-fb00-45a1-90cd-3d69748c3f68",
+        "name": "Flic en Flac",
+        "distanceM": 496,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -20.275,
+        "authorLon": 57.366
+      }
+    },
+    {
+      "id": "pick-poi-casela",
+      "title": "Casela Nature Parks",
+      "category": "theme_park",
+      "summary": "A wildlife park in the west with walks among lions, giraffe safaris, zip lines and quad bikes.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Casela Nature Parks, Port Louis",
+      "lat": -20.29081,
+      "lon": 57.40407,
+      "verified": {
+        "source": "overture",
+        "id": "56047960-7b2a-4bbf-91e7-05d4b5d2772c",
+        "name": "Casela Nature Leisure Park",
+        "distanceM": 100,
+        "score": 0.733,
+        "release": "2026-12-16.0",
+        "authorLat": -20.291,
+        "authorLon": 57.405,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-poi-black-river-gorges",
+      "title": "Black River Gorges National Park",
+      "category": "hike",
+      "summary": "Forested gorges in the south-west with viewpoints, waterfalls and endemic birds; trails start at Pétrin and Plaine Champagne.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Black River Gorges National Park, Port Louis",
+      "lat": -20.42311,
+      "lon": 57.42978,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "029ffdc9-1839-42d5-bee9-9a7eec0ee999",
+        "name": "Black River Gorges National Park",
+        "distanceM": 2081,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -20.411,
+        "authorLon": 57.445
+      }
+    },
+    {
+      "id": "pick-poi-grand-bassin",
+      "title": "Grand Bassin",
+      "nameLocal": "Ganga Talao",
+      "category": "temple_shrine",
+      "summary": "A sacred crater lake ringed by Hindu temples and a 33-metre statue of Shiva, the island's main pilgrimage site.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Grand Bassin, Port Louis",
+      "lat": -20.41806,
+      "lon": 57.49194,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "09943fd4-bdd9-44c8-843d-2dae7abbc402",
+        "name": "Ganga Talao",
+        "distanceM": 9,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -20.418,
+        "authorLon": 57.492
+      }
+    },
+    {
+      "id": "pick-poi-chamarel",
+      "title": "Chamarel Seven Coloured Earth",
+      "category": "nature_spot",
+      "summary": "Dunes of red, purple and yellow volcanic soil in the south-west, near the Chamarel waterfall and its viewpoint.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Seven Coloured Earth Geopark, Chamarel",
+      "lat": -20.44008,
+      "lon": 57.37316,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "a56ed227-2db2-4594-afee-d789748331d4",
+        "name": "Chamarel Seven Colored Earth Geopark",
+        "distanceM": 19,
+        "score": 0.829,
+        "release": "2026-12-16.0",
+        "authorLat": -20.44,
+        "authorLon": 57.373
+      }
+    },
+    {
+      "id": "pick-poi-le-morne",
+      "title": "Le Morne Brabant",
+      "category": "hike",
+      "summary": "A UNESCO-listed basalt mountain where escaped slaves sheltered; the guided climb ends with views over the lagoon.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Le Morne Brabant, Port Louis",
+      "lat": -20.45337,
+      "lon": 57.32422,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "6ffb0cbf-237e-4318-b8ec-0887c16a7b55",
+        "name": "Le Morne Brabant",
+        "distanceM": 666,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -20.452,
+        "authorLon": 57.318
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-poi-waterfront",
+      "name": "Port Louis Waterfront",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": -20.161,
+      "lon": 57.499
+    },
+    {
+      "id": "area-poi-grand-baie",
+      "name": "Grand Baie",
+      "vibes": [
+        "nightlife",
+        "food",
+        "beach"
+      ],
+      "lat": -20.012,
+      "lon": 57.581
+    },
+    {
+      "id": "area-poi-trou-aux-biches",
+      "name": "Trou aux Biches",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": -20.035,
+      "lon": 57.546
+    },
+    {
+      "id": "area-poi-flic-en-flac",
+      "name": "Flic en Flac",
+      "vibes": [
+        "beach",
+        "budget"
+      ],
+      "lat": -20.275,
+      "lon": 57.366
+    }
+  ]
+}

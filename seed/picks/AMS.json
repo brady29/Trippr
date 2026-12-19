@@ -1,0 +1,659 @@
+{
+  "city": "AMS",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-ams-rijksmuseum",
+      "title": "Rijksmuseum",
+      "category": "museum",
+      "summary": "The national museum of the Dutch Golden Age, with Rembrandt's Night Watch and Vermeer's Milkmaid in the Gallery of Honour.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Rijksmuseum, Amsterdam",
+      "lat": 52.35999,
+      "lon": 4.88526,
+      "verified": {
+        "source": "overture",
+        "id": "6d7ebca7-44d6-4f6c-9412-565e0ba79efe",
+        "name": "Rijksmuseum Café",
+        "distanceM": 17,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.36,
+        "authorLon": 4.885
+      }
+    },
+    {
+      "id": "pick-ams-van-gogh-museum",
+      "title": "Van Gogh Museum",
+      "category": "museum",
+      "summary": "The largest collection of Van Gogh's paintings and letters, arranged through his life; timed tickets sell out.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Van Gogh Museum, Amsterdam",
+      "lat": 52.35837,
+      "lon": 4.88106,
+      "verified": {
+        "source": "overture",
+        "id": "595fa4d2-c5dc-4214-b193-96854d5eddf0",
+        "name": "Van Gogh Museum",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.358,
+        "authorLon": 4.881
+      }
+    },
+    {
+      "id": "pick-ams-anne-frank-house",
+      "title": "Anne Frank House",
+      "nameLocal": "Anne Frank Huis",
+      "category": "museum",
+      "summary": "The canal house where Anne Frank's family hid behind a bookcase; tickets are released online only.",
+      "durationMin": 75,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Anne Frank Huis, Amsterdam",
+      "lat": 52.3751,
+      "lon": 4.88396,
+      "verified": {
+        "source": "overture",
+        "id": "82a28ec9-e081-430d-9a52-dbc79ed048eb",
+        "name": "Anne Frank House",
+        "distanceM": 12,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.3752,
+        "authorLon": 4.884
+      }
+    },
+    {
+      "id": "pick-ams-rembrandt-house",
+      "title": "Rembrandt House Museum",
+      "nameLocal": "Museum Het Rembrandthuis",
+      "category": "museum",
+      "summary": "Rembrandt's home and studio, furnished as in his day, with etching and paint-making demonstrations.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Museum Het Rembrandthuis, Amsterdam",
+      "lat": 52.36744,
+      "lon": 4.89892,
+      "verified": {
+        "source": "overture",
+        "id": "90161396-e02b-43aa-bb9b-4d6f5908c724",
+        "name": "Rembrandt Café",
+        "distanceM": 267,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.3694,
+        "authorLon": 4.9012
+      }
+    },
+    {
+      "id": "pick-ams-royal-palace",
+      "title": "Royal Palace",
+      "nameLocal": "Koninklijk Paleis Amsterdam",
+      "category": "castle_palace",
+      "summary": "A 17th-century city hall on Dam Square turned royal palace, with a marble citizens' hall and a floor map of the world.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 17,
+      "mapsQuery": "Koninklijk Paleis Amsterdam, Amsterdam",
+      "lat": 52.37321,
+      "lon": 4.89136,
+      "verified": {
+        "source": "overture",
+        "id": "c11226be-1ea2-4239-8c3e-d0c5b7978304",
+        "name": "Koninklijk Paleis Amsterdam",
+        "distanceM": 13,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.3731,
+        "authorLon": 4.8913
+      }
+    },
+    {
+      "id": "pick-ams-ons-lieve-heer",
+      "title": "Our Lord in the Attic",
+      "nameLocal": "Museum Ons' Lieve Heer op Solder",
+      "category": "museum",
+      "summary": "A secret Catholic church hidden in the attic of a canal house, kept from the era when Catholic worship was banned.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Museum Ons' Lieve Heer op Solder, Amsterdam",
+      "lat": 52.37513,
+      "lon": 4.89945,
+      "verified": {
+        "source": "overture",
+        "id": "f7e8fb18-d537-4482-8eab-dc0228add0bb",
+        "name": "Museum Ons' Lieve Heer op Solder",
+        "distanceM": 14,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.375,
+        "authorLon": 4.8995
+      }
+    },
+    {
+      "id": "pick-ams-begijnhof",
+      "title": "Begijnhof",
+      "category": "historic_site",
+      "summary": "A hidden courtyard of almshouses and a chapel behind a door off Spui, home to one of the city's oldest wooden houses.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Begijnhof, Amsterdam",
+      "lat": 52.3693,
+      "lon": 4.8899,
+      "verified": null
+    },
+    {
+      "id": "pick-ams-nemo",
+      "title": "NEMO Science Museum",
+      "category": "science_tech",
+      "summary": "A hands-on science museum in a green ship-shaped building on the harbour; its sloping roof is a free terrace.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 27,
+      "mapsQuery": "NEMO Science Museum, Amsterdam",
+      "lat": 52.37413,
+      "lon": 4.91227,
+      "verified": {
+        "source": "overture",
+        "id": "64d818ea-42a1-494c-af5b-1837892482d3",
+        "name": "NEMO Science Museum",
+        "distanceM": 8,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.3742,
+        "authorLon": 4.9123
+      }
+    },
+    {
+      "id": "pick-ams-adam-lookout",
+      "title": "A'DAM Lookout",
+      "category": "viewpoint",
+      "summary": "An observation deck on a tower across the IJ, with a swing over the edge; reach it by the free ferry from Centraal.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 25,
+      "mapsQuery": "A'DAM Lookout, Amsterdam",
+      "lat": 52.38395,
+      "lon": 4.9023,
+      "verified": {
+        "source": "overture",
+        "id": "5befa01f-4889-4465-9a23-f06c083f0738",
+        "name": "A'DAM Lookout",
+        "distanceM": 21,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.384,
+        "authorLon": 4.902
+      }
+    },
+    {
+      "id": "pick-ams-vondelpark",
+      "title": "Vondelpark",
+      "category": "park_garden",
+      "summary": "The city's main park of lawns, ponds and bike paths, with an open-air theatre in summer.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Vondelpark, Amsterdam",
+      "lat": 52.361,
+      "lon": 4.88101,
+      "verified": {
+        "source": "overture",
+        "id": "f0330ffd-4af0-4f19-adad-629060145c01",
+        "name": "Vondelpark Museum B&B",
+        "distanceM": 945,
+        "score": 0.952,
+        "release": "2026-12-16.0",
+        "authorLat": 52.358,
+        "authorLon": 4.868
+      }
+    },
+    {
+      "id": "pick-ams-artis",
+      "title": "ARTIS Zoo",
+      "nameLocal": "Natura Artis Magistra",
+      "category": "aquarium_zoo",
+      "summary": "A 19th-century zoo with an aquarium, planetarium and a museum of microbes, in the Plantage district.",
+      "durationMin": 210,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Natura Artis Magistra, Amsterdam",
+      "lat": 52.36695,
+      "lon": 4.91594,
+      "verified": {
+        "source": "overture",
+        "id": "127d078c-fec8-45db-8262-33cddce2bcf4",
+        "name": "Natura Artis Magistra",
+        "distanceM": 113,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.366,
+        "authorLon": 4.9165
+      }
+    },
+    {
+      "id": "pick-ams-nine-streets",
+      "title": "De 9 Straatjes",
+      "category": "shopping",
+      "summary": "Nine short canal-crossing streets full of independent boutiques, vintage shops and cafés.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "De 9 Straatjes, Amsterdam",
+      "lat": 52.37022,
+      "lon": 4.88605,
+      "verified": {
+        "source": "overture",
+        "id": "427b33c9-8336-4f6e-bb5c-183023ecbdfc",
+        "name": "De 9 Straatjes",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.37,
+        "authorLon": 4.886
+      }
+    },
+    {
+      "id": "pick-ams-albert-cuyp",
+      "title": "Albert Cuyp Market",
+      "nameLocal": "Albert Cuypmarkt",
+      "category": "market",
+      "summary": "A daily street market in De Pijp; buy fresh stroopwafels, raw herring and cheese between clothes stalls.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Albert Cuypmarkt, Amsterdam",
+      "lat": 52.3553,
+      "lon": 4.89155,
+      "verified": {
+        "source": "overture",
+        "id": "db56ad43-35af-48ee-a817-d73d09c416d5",
+        "name": "Albert Cuyp Markt",
+        "distanceM": 205,
+        "score": 0.963,
+        "release": "2026-12-16.0",
+        "authorLat": 52.3557,
+        "authorLon": 4.8945
+      }
+    },
+    {
+      "id": "pick-ams-noordermarkt",
+      "title": "Noordermarkt",
+      "category": "market",
+      "summary": "A Saturday organic farmers' market and Monday flea market around a church in the Jordaan; try the apple pie nearby.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Noordermarkt, Amsterdam",
+      "lat": 52.37943,
+      "lon": 4.88676,
+      "verified": {
+        "source": "overture",
+        "id": "0c2198c9-1de1-472d-a13f-e3f41434888f",
+        "name": "Noordermarkt",
+        "distanceM": 70,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.379,
+        "authorLon": 4.886
+      }
+    },
+    {
+      "id": "pick-ams-bloemenmarkt",
+      "title": "Bloemenmarkt",
+      "category": "market",
+      "summary": "A row of floating stalls on the Singel selling tulip bulbs and flowers, the last of the city's floating markets.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Bloemenmarkt, Amsterdam",
+      "lat": 52.36692,
+      "lon": 4.89075,
+      "verified": {
+        "source": "overture",
+        "id": "34d7cee0-49b7-446d-bef2-48eeeecefd9c",
+        "name": "Bloemenmarkt",
+        "distanceM": 80,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.3666,
+        "authorLon": 4.8918
+      }
+    },
+    {
+      "id": "pick-ams-foodhallen",
+      "title": "Foodhallen",
+      "category": "street_food",
+      "summary": "A food hall in a converted tram depot in Oud-West, with street-food stalls and a bar under one roof.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Foodhallen, Amsterdam",
+      "lat": 52.36769,
+      "lon": 4.86818,
+      "verified": {
+        "source": "overture",
+        "id": "ebb5fb1a-19e6-4bde-8de3-7a68fdb3ca2e",
+        "name": "Foodhallen Amsterdam",
+        "distanceM": 114,
+        "score": 0.69,
+        "release": "2026-12-16.0",
+        "authorLat": 52.3668,
+        "authorLon": 4.869,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-ams-winkel-43",
+      "title": "Winkel 43",
+      "category": "dessert_bakery",
+      "summary": "A café on the Noordermarkt known for its thick, cinnamon-heavy apple pie with whipped cream.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Winkel 43, Amsterdam",
+      "lat": 52.37909,
+      "lon": 4.8863,
+      "verified": {
+        "source": "overture",
+        "id": "d0cf9321-3b86-4f01-ad48-69130a87389f",
+        "name": "Winkel 43",
+        "distanceM": 123,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.378,
+        "authorLon": 4.886
+      }
+    },
+    {
+      "id": "pick-ams-cafe-hoppe",
+      "title": "Café Hoppe",
+      "category": "bar",
+      "summary": "A brown café on the Spui since 1670, with sand on the floor and a crowd spilling out onto the square.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Café Hoppe, Amsterdam",
+      "lat": 52.3685,
+      "lon": 4.8905,
+      "verified": null
+    },
+    {
+      "id": "pick-ams-wynand-fockink",
+      "title": "Wynand Fockink",
+      "category": "bar",
+      "summary": "A 17th-century tasting room behind Dam Square pouring jenever and liqueurs; the first sip is taken bent over the bar.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Wynand Fockink, Amsterdam",
+      "lat": 52.37223,
+      "lon": 4.89546,
+      "verified": {
+        "source": "overture",
+        "id": "eaf272ce-1ede-41b6-bea5-4877d83e9244",
+        "name": "Wynand Fockink Proeflokaal",
+        "distanceM": 110,
+        "score": 0.703,
+        "release": "2026-12-16.0",
+        "authorLat": 52.373,
+        "authorLon": 4.8965,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-ams-heineken-experience",
+      "title": "Heineken Experience",
+      "category": "tour",
+      "summary": "The old Heineken brewery turned into an interactive tour of brewing and advertising, ending with a beer.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Heineken Experience, Amsterdam",
+      "lat": 52.35789,
+      "lon": 4.89176,
+      "verified": {
+        "source": "overture",
+        "id": "59e1d4fb-40b2-4499-9ebf-f047552127bd",
+        "name": "Heineken Experience",
+        "distanceM": 11,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.3578,
+        "authorLon": 4.8918
+      }
+    },
+    {
+      "id": "pick-ams-leidseplein",
+      "title": "Leidseplein",
+      "category": "nightlife",
+      "summary": "A square of bars, clubs and theatres, with the Stadsschouwburg and comedy venues around it.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Leidseplein, Amsterdam",
+      "lat": 52.36446,
+      "lon": 4.88288,
+      "verified": {
+        "source": "overture",
+        "id": "48fea255-e415-4abe-a088-a0255128416a",
+        "name": "Le Pub Leidseplein",
+        "distanceM": 57,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.364,
+        "authorLon": 4.8825
+      }
+    },
+    {
+      "id": "pick-ams-paradiso",
+      "title": "Paradiso",
+      "category": "performance",
+      "summary": "A former church turned concert hall, hosting rock, pop and club nights under its stained-glass windows.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Paradiso, Amsterdam",
+      "lat": 52.36227,
+      "lon": 4.88394,
+      "verified": {
+        "source": "overture",
+        "id": "4c8ceee2-8322-45dc-b8b1-46ddfd6b27ee",
+        "name": "Paradiso",
+        "distanceM": 12,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.3622,
+        "authorLon": 4.8838
+      }
+    },
+    {
+      "id": "pick-ams-zaanse-schans",
+      "title": "Zaanse Schans",
+      "category": "historic_site",
+      "summary": "A riverside village of working windmills, wooden houses and a clog workshop, 20 minutes by train from Centraal.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Zaanse Schans",
+      "dayTrip": true,
+      "lat": 52.474,
+      "lon": 4.817,
+      "verified": null
+    },
+    {
+      "id": "pick-ams-haarlem",
+      "title": "Haarlem",
+      "category": "historic_site",
+      "summary": "A compact old town with the Grote Markt, the Frans Hals Museum and canal-side cafés, 15 minutes by train.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Haarlem",
+      "dayTrip": true,
+      "lat": 52.38078,
+      "lon": 4.63539,
+      "verified": {
+        "source": "overture",
+        "id": "32c605fd-6a8d-4e9a-8742-252ada759412",
+        "name": "Haarlem",
+        "distanceM": 112,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.381,
+        "authorLon": 4.637
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-ams-jordaan",
+      "name": "Jordaan",
+      "vibes": [
+        "food",
+        "quiet",
+        "culture"
+      ],
+      "lat": 52.375,
+      "lon": 4.881
+    },
+    {
+      "id": "area-ams-canal-ring",
+      "name": "Canal Ring and Centrum",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 52.372,
+      "lon": 4.893
+    },
+    {
+      "id": "area-ams-de-pijp",
+      "name": "De Pijp",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 52.355,
+      "lon": 4.893
+    },
+    {
+      "id": "area-ams-museum-quarter",
+      "name": "Museum Quarter",
+      "vibes": [
+        "culture",
+        "quiet"
+      ],
+      "lat": 52.358,
+      "lon": 4.88
+    }
+  ]
+}

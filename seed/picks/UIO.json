@@ -1,0 +1,618 @@
+{
+  "city": "UIO",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-uio-plaza-grande",
+      "title": "Plaza Grande",
+      "nameLocal": "Plaza de la Independencia",
+      "category": "historic_site",
+      "summary": "The colonial main square with the Carondelet Palace, the cathedral and shoeshine stands around a liberty monument.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Plaza Grande Quito",
+      "lat": -0.22012,
+      "lon": -78.51208,
+      "verified": {
+        "source": "overture",
+        "id": "f799638c-2bcc-452d-bef4-bd48a74cdd9a",
+        "name": "Plaza Grande",
+        "distanceM": 16,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.22,
+        "authorLon": -78.512
+      }
+    },
+    {
+      "id": "pick-uio-la-compania",
+      "title": "La Compañía Church",
+      "nameLocal": "Iglesia de la Compañía de Jesús",
+      "category": "place_of_worship",
+      "summary": "A Jesuit church whose interior is covered in gold leaf, with a carved stone façade facing the old-town lane.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Iglesia de la Compañía de Jesús Quito",
+      "lat": -0.22082,
+      "lon": -78.51383,
+      "verified": {
+        "source": "overture",
+        "id": "a10a20cc-7c26-41b5-8ab2-f1c1a043227e",
+        "name": "Iglesia de la Compañía de Jesús",
+        "distanceM": 95,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.221,
+        "authorLon": -78.513
+      }
+    },
+    {
+      "id": "pick-uio-san-francisco",
+      "title": "San Francisco Church and Plaza",
+      "nameLocal": "Iglesia y Convento de San Francisco",
+      "category": "place_of_worship",
+      "summary": "A vast 16th-century monastery on a sloping cobbled plaza, with a museum of Quito School art in its cloister.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Iglesia de San Francisco Quito",
+      "lat": -0.22028,
+      "lon": -78.51556,
+      "verified": {
+        "source": "overture",
+        "id": "6ab52f7d-043e-4c9c-a916-fa5a171f2bbe",
+        "name": "Iglesia de San francisco",
+        "distanceM": 58,
+        "score": 0.884,
+        "release": "2026-12-16.0",
+        "authorLat": -0.22,
+        "authorLon": -78.516
+      }
+    },
+    {
+      "id": "pick-uio-basilica",
+      "title": "Basilica of the National Vow",
+      "nameLocal": "Basílica del Voto Nacional",
+      "category": "place_of_worship",
+      "summary": "A neo-Gothic basilica with gargoyles of tortoises and iguanas; climb ladders into the towers for the view.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Basílica del Voto Nacional, Quito",
+      "lat": -0.21494,
+      "lon": -78.50752,
+      "verified": {
+        "source": "overture",
+        "id": "ba680a0c-6375-484f-b828-45d296058fc9",
+        "name": "Basílica del Voto Nacional",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.215,
+        "authorLon": -78.507
+      }
+    },
+    {
+      "id": "pick-uio-la-ronda",
+      "title": "La Ronda",
+      "nameLocal": "Calle La Ronda",
+      "category": "historic_site",
+      "summary": "A restored colonial lane of balconied houses with craft workshops, canelazo stands and live music on weekend evenings.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Calle La Ronda Quito",
+      "lat": -0.2241,
+      "lon": -78.51374,
+      "verified": {
+        "source": "overture",
+        "id": "bbfe5496-17d0-4e6b-a273-5e085147addc",
+        "name": "La Ronda",
+        "distanceM": 129,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.225,
+        "authorLon": -78.513
+      }
+    },
+    {
+      "id": "pick-uio-casa-del-alabado",
+      "title": "Casa del Alabado",
+      "nameLocal": "Museo Casa del Alabado",
+      "category": "museum",
+      "summary": "Pre-Columbian art arranged around shamanism and the afterlife, in a small colonial house near San Francisco.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Museo Casa del Alabado, Quito",
+      "lat": -0.22146,
+      "lon": -78.51583,
+      "verified": {
+        "source": "overture",
+        "id": "dc5f99a8-af00-4db9-a2ee-4d56a9815f93",
+        "name": "Casa del Alabado",
+        "distanceM": 106,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.221,
+        "authorLon": -78.515
+      }
+    },
+    {
+      "id": "pick-uio-capilla-del-hombre",
+      "title": "Chapel of Man",
+      "nameLocal": "La Capilla del Hombre",
+      "category": "museum",
+      "summary": "Oswaldo Guayasamín's monumental paintings in a stone chapel, with his house and garden next door on the same visit.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 11,
+      "mapsQuery": "La Capilla del Hombre, Quito",
+      "lat": -0.19047,
+      "lon": -78.46941,
+      "verified": {
+        "source": "overture",
+        "id": "72e5868c-9557-4736-9357-5ee14a0efab1",
+        "name": "Capilla del Hombre",
+        "distanceM": 775,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.184,
+        "authorLon": -78.472
+      }
+    },
+    {
+      "id": "pick-uio-panecillo",
+      "title": "El Panecillo",
+      "category": "viewpoint",
+      "summary": "A hill crowned by a winged aluminium Virgin, looking down on the old town; take a taxi up rather than walking.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 1,
+      "mapsQuery": "El Panecillo Quito",
+      "lat": -0.22882,
+      "lon": -78.51862,
+      "verified": {
+        "source": "overture",
+        "id": "3c31ec17-35d5-4753-a9b9-ff68aa3eed44",
+        "name": "Panecillo Quito",
+        "distanceM": 71,
+        "score": 0.933,
+        "release": "2026-12-16.0",
+        "authorLat": -0.229,
+        "authorLon": -78.518
+      }
+    },
+    {
+      "id": "pick-uio-teleferiqo",
+      "title": "TelefériQo",
+      "category": "viewpoint",
+      "summary": "A cable car up Pichincha's flank to about 4,000 m, with trails beyond the top station and volcano views on clear mornings.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 12,
+      "mapsQuery": "TelefériQo Quito",
+      "lat": -0.19217,
+      "lon": -78.5195,
+      "verified": {
+        "source": "overture",
+        "id": "3d04072d-720f-40fb-a1d2-2796771cc30d",
+        "name": "Telefériqo Quito",
+        "distanceM": 108,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.193,
+        "authorLon": -78.519
+      }
+    },
+    {
+      "id": "pick-uio-itchimbia",
+      "title": "Itchimbía Park",
+      "nameLocal": "Parque Itchimbía",
+      "category": "park_garden",
+      "summary": "A hilltop park with an iron-and-glass cultural centre and wide views over the old town's domes and Panecillo.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parque Itchimbía, Quito",
+      "lat": -0.21965,
+      "lon": -78.50101,
+      "verified": {
+        "source": "overture",
+        "id": "41387969-25bd-4f9b-a7e5-b9f325c76ef2",
+        "name": "Parque Itchimbía",
+        "distanceM": 150,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.221,
+        "authorLon": -78.501
+      }
+    },
+    {
+      "id": "pick-uio-la-carolina",
+      "title": "La Carolina Park",
+      "nameLocal": "Parque La Carolina",
+      "category": "park_garden",
+      "summary": "The city's big central park with paddle boats, sports fields and a botanical garden with an orchid house.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parque La Carolina, Quito",
+      "lat": -0.18446,
+      "lon": -78.48457,
+      "verified": {
+        "source": "overture",
+        "id": "981ebdf3-a63c-4094-bcab-dbae3011a0ef",
+        "name": "Parque La Carolina",
+        "distanceM": 278,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.182,
+        "authorLon": -78.485
+      }
+    },
+    {
+      "id": "pick-uio-parque-metropolitano",
+      "title": "Metropolitan Park",
+      "nameLocal": "Parque Metropolitano Guangüiltagua",
+      "category": "hike",
+      "summary": "A large eucalyptus forest on the ridge above the city, with trails, picnic spots and views to Cotopaxi on clear days.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parque Metropolitano Guangüiltagua, Quito",
+      "lat": -0.178,
+      "lon": -78.468,
+      "verified": null
+    },
+    {
+      "id": "pick-uio-mercado-central",
+      "title": "Mercado Central",
+      "category": "market",
+      "summary": "The old-town market's food floor serves locro de papa, fried corvina and fresh fruit juices at shared tables.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado Central Quito",
+      "lat": -0.2199,
+      "lon": -78.5071,
+      "verified": {
+        "source": "overture",
+        "id": "84d9f8af-067b-4f64-9a67-df46826f90b1",
+        "name": "Mercado Central",
+        "distanceM": 122,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.22,
+        "authorLon": -78.506
+      }
+    },
+    {
+      "id": "pick-uio-santa-clara",
+      "title": "Santa Clara Market",
+      "nameLocal": "Mercado Santa Clara",
+      "category": "market",
+      "summary": "A neighbourhood market near the university with great fruit stalls, herbal remedies and cheap lunch counters.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado Santa Clara Quito",
+      "lat": -0.1998,
+      "lon": -78.49934,
+      "verified": {
+        "source": "overture",
+        "id": "f6bc8d9e-b0d7-4377-b81e-e7b21157f4aa",
+        "name": "Mercado Santa Clara",
+        "distanceM": 579,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.205,
+        "authorLon": -78.499
+      }
+    },
+    {
+      "id": "pick-uio-heladeria-san-agustin",
+      "title": "Heladería San Agustín",
+      "category": "dessert_bakery",
+      "summary": "An old-town ice cream parlour dating from 1858, known for helados de paila stirred in copper pans and traditional sweets.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Heladería San Agustín Quito",
+      "lat": -0.22006,
+      "lon": -78.51052,
+      "verified": {
+        "source": "overture",
+        "id": "92d5b50b-ec8e-445e-a8a9-6364e6d840fb",
+        "name": "Heladeria San Agustin",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.22,
+        "authorLon": -78.511
+      }
+    },
+    {
+      "id": "pick-uio-artisan-market",
+      "title": "La Mariscal Artisan Market",
+      "nameLocal": "Mercado Artesanal La Mariscal",
+      "category": "shopping",
+      "summary": "A block of covered stalls selling Panama hats, alpaca knits, tagua carvings and textiles; bargaining is expected.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado Artesanal La Mariscal, Quito",
+      "lat": -0.20694,
+      "lon": -78.49521,
+      "verified": {
+        "source": "overture",
+        "id": "430d13ee-c84a-40b3-a7d5-b227308b884a",
+        "name": "Mercado Artesanal La Mariscal",
+        "distanceM": 409,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.204,
+        "authorLon": -78.493
+      }
+    },
+    {
+      "id": "pick-uio-plaza-foch",
+      "title": "Plaza Foch",
+      "category": "nightlife",
+      "summary": "The centre of La Mariscal's nightlife, a small square ringed by bars, clubs and late-night food; take taxis home.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Plaza Foch Quito",
+      "lat": -0.20253,
+      "lon": -78.49137,
+      "verified": {
+        "source": "overture",
+        "id": "dcbb2e4e-2aa8-4a07-92c7-626705f6bd0b",
+        "name": "Quito - Plaza Foch",
+        "distanceM": 67,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.203,
+        "authorLon": -78.491
+      }
+    },
+    {
+      "id": "pick-uio-mitad-del-mundo",
+      "title": "Middle of the World City",
+      "nameLocal": "Ciudad Mitad del Mundo",
+      "category": "monument",
+      "summary": "The equator monument and museum park north of the city; the nearby Intiñan museum adds hands-on equator demos.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Ciudad Mitad del Mundo",
+      "lat": -0.00206,
+      "lon": -78.45588,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "f4e7b06c-2ddd-44e4-8627-146cd2263c9b",
+        "name": "Mitad del Mundo",
+        "distanceM": 15,
+        "score": 0.812,
+        "release": "2026-12-16.0",
+        "authorLat": -0.002,
+        "authorLon": -78.456
+      }
+    },
+    {
+      "id": "pick-uio-mindo",
+      "title": "Mindo Cloud Forest",
+      "nameLocal": "Mindo",
+      "category": "nature_spot",
+      "summary": "A cloud-forest village for hummingbirds, waterfall hikes, ziplines and chocolate tours, about two hours from the city.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Mindo Ecuador",
+      "lat": -0.05236,
+      "lon": -78.77577,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "f8f36120-5308-4446-8116-790d42078ae6",
+        "name": "Cafe Mindo",
+        "distanceM": 95,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.052,
+        "authorLon": -78.775
+      }
+    },
+    {
+      "id": "pick-uio-otavalo",
+      "title": "Otavalo Market",
+      "nameLocal": "Plaza de los Ponchos",
+      "category": "market",
+      "summary": "A large Kichwa craft and textile market around Plaza de los Ponchos, biggest on Saturdays when the animal market runs too.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Plaza de los Ponchos Otavalo",
+      "lat": 0.22997,
+      "lon": -78.26212,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "c70bf963-df20-42d5-8597-072289650bbd",
+        "name": "Plaza de Ponchos",
+        "distanceM": 459,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 0.234,
+        "authorLon": -78.263
+      }
+    },
+    {
+      "id": "pick-uio-cotopaxi",
+      "title": "Cotopaxi National Park",
+      "nameLocal": "Parque Nacional Cotopaxi",
+      "category": "nature_spot",
+      "summary": "A snow-capped volcano above a high páramo with Limpiopungo lagoon and a hike to the José Rivas refuge.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Parque Nacional Cotopaxi",
+      "lat": -0.68417,
+      "lon": -78.43723,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "fa7d1ef8-b4cb-44f9-92bc-a59af4bdb7ca",
+        "name": "Cotopaxi National Park",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.684,
+        "authorLon": -78.437
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-uio-centro-historico",
+      "name": "Historic Centre",
+      "vibes": [
+        "culture",
+        "central",
+        "budget"
+      ],
+      "lat": -0.221,
+      "lon": -78.513
+    },
+    {
+      "id": "area-uio-la-mariscal",
+      "name": "La Mariscal",
+      "vibes": [
+        "nightlife",
+        "budget",
+        "food"
+      ],
+      "lat": -0.203,
+      "lon": -78.492
+    },
+    {
+      "id": "area-uio-la-floresta",
+      "name": "La Floresta",
+      "vibes": [
+        "food",
+        "culture",
+        "quiet"
+      ],
+      "lat": -0.209,
+      "lon": -78.486
+    },
+    {
+      "id": "area-uio-la-carolina",
+      "name": "La Carolina",
+      "vibes": [
+        "transit",
+        "quiet"
+      ],
+      "lat": -0.181,
+      "lon": -78.484
+    }
+  ]
+}

@@ -1,0 +1,686 @@
+{
+  "city": "SHA",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-sha-the-bund",
+      "title": "The Bund",
+      "nameLocal": "外滩",
+      "category": "landmark",
+      "summary": "Riverside promenade lined with 1920s banks and hotels facing the Pudong towers; come at dusk as the lights switch on.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families",
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "The Bund, Shanghai",
+      "lat": 31.23958,
+      "lon": 121.48563,
+      "verified": {
+        "source": "overture",
+        "id": "61033ca0-8787-4e8a-bb0a-7acec0c018e1",
+        "name": "Bund Museum",
+        "distanceM": 418,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.24,
+        "authorLon": 121.49
+      }
+    },
+    {
+      "id": "pick-sha-yu-garden",
+      "title": "Yu Garden",
+      "nameLocal": "豫园",
+      "category": "park_garden",
+      "summary": "Ming-dynasty classical garden of rockeries, carp ponds and pavilions, wrapped by the busy Yuyuan bazaar; go at opening.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Yu Garden, Shanghai",
+      "lat": 31.22917,
+      "lon": 121.48749,
+      "verified": {
+        "source": "overture",
+        "id": "e0185012-0777-43c5-8474-f825a24539bf",
+        "name": "Yu Garden",
+        "distanceM": 492,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.227,
+        "authorLon": 121.492
+      }
+    },
+    {
+      "id": "pick-sha-nanxiang-mantou",
+      "title": "Nanxiang Mantou Dian",
+      "nameLocal": "南翔馒头店",
+      "category": "restaurant",
+      "summary": "Xiaolongbao shop by the Yu Garden zigzag bridge since 1900; the upstairs dining rooms have shorter queues than the takeaway window.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Nanxiang Mantou Dian, Shanghai",
+      "lat": 31.23432,
+      "lon": 121.47165,
+      "verified": {
+        "source": "overture",
+        "id": "66d5b9ea-9ac5-4ae5-9bc1-07708e8cf47e",
+        "name": "南翔馒头店",
+        "distanceM": 2012,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.227,
+        "authorLon": 121.491
+      }
+    },
+    {
+      "id": "pick-sha-shanghai-museum",
+      "title": "Shanghai Museum",
+      "nameLocal": "上海博物馆",
+      "category": "museum",
+      "summary": "Free museum on People's Square with superb ancient bronzes, ceramics, calligraphy and Ming furniture.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Shanghai Museum, Shanghai",
+      "lat": 31.23366,
+      "lon": 121.47158,
+      "verified": {
+        "source": "overture",
+        "id": "452808dc-80b3-4230-9ae1-4da50bd92d7d",
+        "name": "Park Hotel Shanghai",
+        "distanceM": 709,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.228,
+        "authorLon": 121.475
+      }
+    },
+    {
+      "id": "pick-sha-shanghai-tower",
+      "title": "Shanghai Tower",
+      "nameLocal": "上海中心大厦",
+      "category": "viewpoint",
+      "summary": "China's tallest building, with a high-speed lift to the 118th-floor observation deck above the Lujiazui skyline.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 36,
+      "mapsQuery": "Shanghai Tower, Shanghai",
+      "lat": 31.2335,
+      "lon": 121.5056,
+      "verified": {
+        "source": "overture",
+        "id": "d57bc132-b09d-4112-a4a7-d27c00268c3e",
+        "name": "J Hotel, Shanghai Tower",
+        "distanceM": 67,
+        "score": 0.963,
+        "release": "2026-12-16.0",
+        "authorLat": 31.234,
+        "authorLon": 121.506
+      }
+    },
+    {
+      "id": "pick-sha-nanjing-road",
+      "title": "Nanjing Road Pedestrian Street",
+      "nameLocal": "南京路步行街",
+      "category": "shopping",
+      "summary": "Neon-lit main shopping street running from People's Square to the Bund, busiest and brightest at night.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Nanjing Road Pedestrian Street, Shanghai",
+      "lat": 31.23696,
+      "lon": 121.47241,
+      "verified": {
+        "source": "overture",
+        "id": "b6a1a77b-5d6b-4f53-a0b5-53862a9a59ef",
+        "name": "上海南京路步行街",
+        "distanceM": 542,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 31.236,
+        "authorLon": 121.478
+      }
+    },
+    {
+      "id": "pick-sha-tianzifang",
+      "title": "Tianzifang",
+      "nameLocal": "田子坊",
+      "category": "shopping",
+      "summary": "Maze of shikumen lane houses off Taikang Road filled with craft shops, studios, cafes and small bars.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Tianzifang, Shanghai",
+      "lat": 31.21012,
+      "lon": 121.46395,
+      "verified": {
+        "source": "overture",
+        "id": "f9aaad1a-5fa8-4668-afd1-e5997ae13bb1",
+        "name": "Tianzifang, Shanghai",
+        "distanceM": 480,
+        "score": 0.714,
+        "release": "2026-12-16.0",
+        "authorLat": 31.21,
+        "authorLon": 121.469,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-sha-xintiandi",
+      "title": "Xintiandi",
+      "nameLocal": "新天地",
+      "category": "nightlife",
+      "summary": "Restored shikumen blocks turned into a district of restaurants, bars and shops, lively late into the evening.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Xintiandi, Shanghai",
+      "lat": 31.2226,
+      "lon": 121.47009,
+      "verified": {
+        "source": "overture",
+        "id": "387a7a75-c02c-43d4-9836-a1eec99d30af",
+        "name": "新天地",
+        "distanceM": 549,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.22,
+        "authorLon": 121.475
+      }
+    },
+    {
+      "id": "pick-sha-cpc-first-congress",
+      "title": "Memorial of the First National Congress of the CPC",
+      "nameLocal": "中共一大纪念馆",
+      "category": "museum",
+      "summary": "Shikumen house where the Communist Party was founded in 1921 and the free memorial hall built beside it.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Memorial of the First National Congress of the CPC, Shanghai",
+      "lat": 31.22195,
+      "lon": 121.47066,
+      "verified": {
+        "source": "overture",
+        "id": "93356fe7-9d2e-4826-b6e6-2a6110d7c861",
+        "name": "Memorial Hall of the Site of the First National Congress of the Communist Party of China",
+        "distanceM": 426,
+        "score": 0.659,
+        "release": "2026-12-16.0",
+        "authorLat": 31.221,
+        "authorLon": 121.475,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-sha-jingan-temple",
+      "title": "Jing'an Temple",
+      "nameLocal": "静安寺",
+      "category": "temple_shrine",
+      "summary": "Gilded Buddhist temple set among the skyscrapers and malls of West Nanjing Road, with a silver Buddha in its main hall.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 10,
+      "mapsQuery": "Jing'an Temple, Shanghai",
+      "lat": 31.22469,
+      "lon": 121.44165,
+      "verified": {
+        "source": "overture",
+        "id": "faf9fd29-9f70-4172-8d5c-07c45818db19",
+        "name": "静安寺",
+        "distanceM": 421,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.224,
+        "authorLon": 121.446
+      }
+    },
+    {
+      "id": "pick-sha-jade-buddha-temple",
+      "title": "Jade Buddha Temple",
+      "nameLocal": "玉佛禅寺",
+      "category": "temple_shrine",
+      "summary": "Working monastery housing two Burmese white-jade Buddhas, one seated and one reclining.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Jade Buddha Temple, Shanghai",
+      "lat": 31.24332,
+      "lon": 121.44042,
+      "verified": {
+        "source": "overture",
+        "id": "d903ba35-2b55-4e03-acc1-fd9de02ef877",
+        "name": "Jade Buddha Temple",
+        "distanceM": 459,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.242,
+        "authorLon": 121.445
+      }
+    },
+    {
+      "id": "pick-sha-wukang-road",
+      "title": "Wukang Road",
+      "nameLocal": "武康路",
+      "category": "landmark",
+      "summary": "Plane-tree-lined street of the former French Concession; start at the wedge-shaped Wukang Mansion and wander north.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Wukang Road, Shanghai",
+      "lat": 31.205,
+      "lon": 121.437,
+      "verified": null
+    },
+    {
+      "id": "pick-sha-fuxing-park",
+      "title": "Fuxing Park",
+      "nameLocal": "复兴公园",
+      "category": "park_garden",
+      "summary": "French-style park in the old concession where locals practise tai chi, ballroom dance and play cards in the mornings.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Fuxing Park, Shanghai",
+      "lat": 31.21792,
+      "lon": 121.46998,
+      "verified": {
+        "source": "overture",
+        "id": "734448b9-4920-4b5f-820f-29255fe9c358",
+        "name": "FuXing Bakery",
+        "distanceM": 285,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.216,
+        "authorLon": 121.468
+      }
+    },
+    {
+      "id": "pick-sha-natural-history-museum",
+      "title": "Shanghai Natural History Museum",
+      "nameLocal": "上海自然博物馆",
+      "category": "museum",
+      "summary": "Shell-shaped museum in Jing'an Sculpture Park with dinosaur skeletons and wildlife dioramas, popular with families.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Shanghai Natural History Museum, Shanghai",
+      "lat": 31.23691,
+      "lon": 121.45818,
+      "verified": {
+        "source": "overture",
+        "id": "dc58b9ab-9855-4e1b-b3fa-8d8b149d2970",
+        "name": "上海自然博物館",
+        "distanceM": 297,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 31.235,
+        "authorLon": 121.456
+      }
+    },
+    {
+      "id": "pick-sha-power-station-of-art",
+      "title": "Power Station of Art",
+      "nameLocal": "上海当代艺术博物馆",
+      "category": "gallery",
+      "summary": "Contemporary art museum in a former riverside power station, home of the Shanghai Biennale.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Power Station of Art, Shanghai",
+      "lat": 31.20287,
+      "lon": 121.49399,
+      "verified": {
+        "source": "overture",
+        "id": "4ab0701d-8b69-4663-aed7-6dbf565ffebe",
+        "name": "Power Station of Art",
+        "distanceM": 126,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.204,
+        "authorLon": 121.494
+      }
+    },
+    {
+      "id": "pick-sha-long-museum-west-bund",
+      "title": "Long Museum West Bund",
+      "nameLocal": "龙美术馆西岸馆",
+      "category": "gallery",
+      "summary": "Private art museum with dramatic concrete vaults on the West Bund riverfront, showing ancient and contemporary Chinese art.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Long Museum West Bund, Shanghai",
+      "lat": 31.18596,
+      "lon": 121.46011,
+      "verified": {
+        "source": "overture",
+        "id": "764c9b3f-2812-4eee-892a-f41441e2a36f",
+        "name": "Long Museum, West Bund",
+        "distanceM": 1017,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.177,
+        "authorLon": 121.458
+      }
+    },
+    {
+      "id": "pick-sha-century-park",
+      "title": "Century Park",
+      "nameLocal": "世纪公园",
+      "category": "park_garden",
+      "summary": "Pudong's largest park, with lakes, lawns and rental bikes and pedal boats, a breather from the towers of Lujiazui.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Century Park, Shanghai",
+      "lat": 31.2167,
+      "lon": 121.54798,
+      "verified": {
+        "source": "overture",
+        "id": "7b2f5391-2f1e-47cc-9058-63112df5cf41",
+        "name": "Century Park",
+        "distanceM": 321,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.218,
+        "authorLon": 121.551
+      }
+    },
+    {
+      "id": "pick-sha-yunnan-road",
+      "title": "Yunnan South Road Food Street",
+      "nameLocal": "云南南路美食街",
+      "category": "street_food",
+      "summary": "Short street of long-running restaurants near People's Square for mutton hotpot, shengjian buns and Shanghainese snacks.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Yunnan South Road Food Street, Shanghai",
+      "lat": 31.23,
+      "lon": 121.481,
+      "verified": null
+    },
+    {
+      "id": "pick-sha-huanghe-road",
+      "title": "Huanghe Road Food Street",
+      "nameLocal": "黄河路美食街",
+      "category": "street_food",
+      "summary": "Old-school restaurant street north of People's Square, with Jiajia Tangbao for soup dumplings and neon after dark.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Huanghe Road Food Street, Shanghai",
+      "lat": 31.237,
+      "lon": 121.473,
+      "verified": null
+    },
+    {
+      "id": "pick-sha-1933-laoyangfang",
+      "title": "1933 Laoyangfang",
+      "nameLocal": "1933老场坊",
+      "category": "historic_site",
+      "summary": "Art Deco former slaughterhouse of concrete ramps and bridges, now a creative space for shops and events.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "1933 Laoyangfang, Shanghai",
+      "lat": 31.258,
+      "lon": 121.494,
+      "verified": null
+    },
+    {
+      "id": "pick-sha-circus-world",
+      "title": "Shanghai Circus World",
+      "nameLocal": "上海马戏城",
+      "category": "performance",
+      "summary": "Home of the long-running ERA acrobatics show, with motorcycles in the steel globe and contortion acts.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "mapsQuery": "Shanghai Circus World, Shanghai",
+      "lat": 31.2808,
+      "lon": 121.448,
+      "verified": {
+        "source": "overture",
+        "id": "bd04708b-2b2e-4a50-90aa-3eea6511d3a1",
+        "name": "Shanghai Circus World Station",
+        "distanceM": 22,
+        "score": 0.844,
+        "release": "2026-12-16.0",
+        "authorLat": 31.281,
+        "authorLon": 121.448
+      }
+    },
+    {
+      "id": "pick-sha-disneyland",
+      "title": "Shanghai Disneyland",
+      "nameLocal": "上海迪士尼乐园",
+      "category": "theme_park",
+      "summary": "Disney park in Pudong with the Enchanted Storybook Castle and Tron coaster; buy tickets online ahead.",
+      "durationMin": 660,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 100,
+      "dayTrip": true,
+      "mapsQuery": "Shanghai Disneyland, Shanghai",
+      "lat": 31.144,
+      "lon": 121.657,
+      "verified": {
+        "source": "overture",
+        "id": "0da53059-7c1c-484e-bd48-64ecaf37099b",
+        "name": "上海迪士尼乐园",
+        "distanceM": 0,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.144,
+        "authorLon": 121.657
+      }
+    },
+    {
+      "id": "pick-sha-zhujiajiao",
+      "title": "Zhujiajiao Water Town",
+      "nameLocal": "朱家角古镇",
+      "category": "historic_site",
+      "summary": "Canal town in the western suburbs with stone bridges, a Ming fan-shaped bridge and snack-lined lanes; take a sampan ride.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "dayTrip": true,
+      "mapsQuery": "Zhujiajiao Water Town, Shanghai",
+      "lat": 31.11028,
+      "lon": 121.0548,
+      "verified": {
+        "source": "overture",
+        "id": "120ed863-e9a8-4210-b518-7545d9e293b7",
+        "name": "朱家角古镇",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.11,
+        "authorLon": 121.055
+      }
+    },
+    {
+      "id": "pick-sha-humble-administrators-garden",
+      "title": "Humble Administrator's Garden",
+      "nameLocal": "拙政园",
+      "category": "park_garden",
+      "summary": "The largest classical garden in Suzhou, a short high-speed train ride away; pair it with the Pingjiang Road canal street.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 16,
+      "dayTrip": true,
+      "mapsQuery": "Humble Administrator's Garden, Shanghai",
+      "lat": 31.32583,
+      "lon": 120.62444,
+      "verified": {
+        "source": "overture",
+        "id": "fc0583a3-4fba-497d-935d-850b476207d2",
+        "name": "Humble Administrator's Garden",
+        "distanceM": 338,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.326,
+        "authorLon": 120.628
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-sha-peoples-square",
+      "name": "People's Square",
+      "vibes": [
+        "central",
+        "transit",
+        "food"
+      ],
+      "lat": 31.232,
+      "lon": 121.475
+    },
+    {
+      "id": "area-sha-french-concession",
+      "name": "Former French Concession",
+      "vibes": [
+        "quiet",
+        "food",
+        "culture",
+        "nightlife"
+      ],
+      "lat": 31.212,
+      "lon": 121.45
+    },
+    {
+      "id": "area-sha-bund",
+      "name": "The Bund and Nanjing Road East",
+      "vibes": [
+        "central",
+        "culture",
+        "nightlife"
+      ],
+      "lat": 31.238,
+      "lon": 121.487
+    },
+    {
+      "id": "area-sha-jingan",
+      "name": "Jing'an",
+      "vibes": [
+        "transit",
+        "food",
+        "central"
+      ],
+      "lat": 31.226,
+      "lon": 121.448
+    }
+  ]
+}

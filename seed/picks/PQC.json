@@ -1,0 +1,505 @@
+{
+  "city": "PQC",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-pqc-night-market",
+      "title": "Phu Quoc Night Market",
+      "nameLocal": "Chợ đêm Phú Quốc",
+      "category": "market",
+      "summary": "Duong Dong's evening market of seafood grills, pearl stalls and coconut ice cream, the busiest place on the island at night.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Chợ đêm Phú Quốc, Phu Quoc",
+      "lat": 10.21671,
+      "lon": 103.96099,
+      "verified": {
+        "source": "overture",
+        "id": "19e0aac8-de56-4ccc-932b-820ea5aefed8",
+        "name": "Phu Quoc Night Market",
+        "distanceM": 33,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.217,
+        "authorLon": 103.961
+      }
+    },
+    {
+      "id": "pick-pqc-duong-dong-market",
+      "title": "Duong Dong Market",
+      "nameLocal": "Chợ Dương Đông",
+      "category": "market",
+      "summary": "The island's main local market by the river, where fishing boats unload and stalls sell bun quay noodles and pepper.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Chợ Dương Đông, Phu Quoc",
+      "lat": 10.21661,
+      "lon": 103.95975,
+      "verified": {
+        "source": "overture",
+        "id": "32175af7-5420-45f1-bf20-47512ecc31b0",
+        "name": "Duong Dong Market",
+        "distanceM": 363,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.219,
+        "authorLon": 103.962
+      }
+    },
+    {
+      "id": "pick-pqc-dinh-cau",
+      "title": "Dinh Cau Temple",
+      "nameLocal": "Dinh Cậu",
+      "category": "temple_shrine",
+      "summary": "A small temple on a rock at the mouth of the Duong Dong River, honoured by fishermen and good for watching the sunset.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Dinh Cậu, Phu Quoc",
+      "lat": 10.21724,
+      "lon": 103.95641,
+      "verified": {
+        "source": "overture",
+        "id": "d2ba66d8-5276-4f27-bb33-a5feb472ce6b",
+        "name": "Dinh Cậu",
+        "distanceM": 145,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.216,
+        "authorLon": 103.956
+      }
+    },
+    {
+      "id": "pick-pqc-long-beach",
+      "title": "Long Beach",
+      "nameLocal": "Bãi Trường",
+      "category": "beach",
+      "summary": "The 20 km west-coast beach south of Duong Dong, lined with resorts and bars, with famous sunsets over the Gulf of Thailand.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bãi Trường, Phu Quoc",
+      "lat": 10.18387,
+      "lon": 103.96858,
+      "verified": {
+        "source": "overture",
+        "id": "9f91cf88-9b57-4d9f-8575-9327dcbcbf29",
+        "name": "Long beach garden",
+        "distanceM": 515,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.18,
+        "authorLon": 103.966
+      }
+    },
+    {
+      "id": "pick-pqc-ong-lang-beach",
+      "title": "Ong Lang Beach",
+      "nameLocal": "Bãi Ông Lang",
+      "category": "beach",
+      "summary": "A quieter beach of rocky coves north of town, with small bungalow resorts and calm water in the dry season.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Bãi Ông Lang, Phu Quoc",
+      "lat": 10.26632,
+      "lon": 103.93571,
+      "verified": {
+        "source": "overture",
+        "id": "777aed53-56fb-46ce-8809-f83fd81392ba",
+        "name": "Bãi ông Lang",
+        "distanceM": 2056,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.268,
+        "authorLon": 103.917
+      }
+    },
+    {
+      "id": "pick-pqc-sao-beach",
+      "title": "Sao Beach",
+      "nameLocal": "Bãi Sao",
+      "category": "beach",
+      "summary": "A curve of powder-white sand and turquoise water on the southeast coast, best reached in the morning before boat groups arrive.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bãi Sao, Phu Quoc",
+      "lat": 10.05725,
+      "lon": 104.03638,
+      "verified": {
+        "source": "overture",
+        "id": "2b58bdcd-d3c8-4b2a-a2a8-44ab98e6abb5",
+        "name": "Sao Beach",
+        "distanceM": 73,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.057,
+        "authorLon": 104.037
+      }
+    },
+    {
+      "id": "pick-pqc-hon-thom-cable-car",
+      "title": "Hon Thom Cable Car",
+      "nameLocal": "Cáp treo Hòn Thơm",
+      "category": "theme_park",
+      "summary": "One of the world's longest sea-crossing cable cars, from An Thoi over the An Thoi islands to a water park on Hon Thom.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Cáp treo Hòn Thơm, Phu Quoc",
+      "lat": 10.025,
+      "lon": 104.012,
+      "verified": null
+    },
+    {
+      "id": "pick-pqc-coconut-tree-prison",
+      "title": "Phu Quoc Prison",
+      "nameLocal": "Nhà tù Phú Quốc",
+      "category": "historic_site",
+      "summary": "The Coconut Tree Prison where up to 40,000 were held during the war, with barbed-wire compounds and stark reconstructions.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Nhà tù Phú Quốc, Phu Quoc",
+      "lat": 10.04321,
+      "lon": 104.01738,
+      "verified": {
+        "source": "overture",
+        "id": "33fa16a8-c4ff-4c9f-9463-8e9040619043",
+        "name": "Cafe nhà tù Phú Quốc",
+        "distanceM": 1762,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.059,
+        "authorLon": 104.016
+      }
+    },
+    {
+      "id": "pick-pqc-ham-ninh",
+      "title": "Ham Ninh Fishing Village",
+      "nameLocal": "Làng chài Hàm Ninh",
+      "category": "street_food",
+      "summary": "An east-coast fishing village with a long jetty and stilt restaurants where you pick crab and squid from tanks.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Làng chài Hàm Ninh, Phu Quoc",
+      "lat": 10.18101,
+      "lon": 104.04957,
+      "verified": {
+        "source": "overture",
+        "id": "2e148172-f717-4f35-bb36-cebd03ae46e7",
+        "name": "Làng Chài Hàm Ninh",
+        "distanceM": 122,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.18,
+        "authorLon": 104.05
+      }
+    },
+    {
+      "id": "pick-pqc-ho-quoc-pagoda",
+      "title": "Ho Quoc Pagoda",
+      "nameLocal": "Thiền viện Trúc Lâm Hộ Quốc",
+      "category": "temple_shrine",
+      "summary": "A large Zen monastery on a hillside above the east coast, with sweeping stairways and a view over the sea.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Thiền viện Trúc Lâm Hộ Quốc, Phu Quoc",
+      "lat": 10.11045,
+      "lon": 104.02825,
+      "verified": {
+        "source": "overture",
+        "id": "816ab9ff-a640-45c0-8ab8-1aca88dbe771",
+        "name": "Thiền Viện Trúc Lâm Chùa Hộ Quốc",
+        "distanceM": 2088,
+        "score": 0.917,
+        "release": "2026-12-16.0",
+        "authorLat": 10.107,
+        "authorLon": 104.047,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-pqc-suoi-tranh",
+      "title": "Suoi Tranh Waterfall",
+      "nameLocal": "Suối Tranh",
+      "category": "nature_spot",
+      "summary": "A forest stream with small cascades and pools, reached by a short jungle path; it only flows in the rainy season.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Suối Tranh, Phu Quoc",
+      "lat": 10.17869,
+      "lon": 104.01335,
+      "verified": {
+        "source": "overture",
+        "id": "a3afaf5c-0462-465c-a666-6e0dae72f555",
+        "name": "Suoi Tranh",
+        "distanceM": 829,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.172,
+        "authorLon": 104.01
+      }
+    },
+    {
+      "id": "pick-pqc-national-park",
+      "title": "Phu Quoc National Park",
+      "nameLocal": "Vườn quốc gia Phú Quốc",
+      "category": "nature_spot",
+      "summary": "Most of the island's north is protected rainforest; ride the road through it or join a guided walk to see hornbills.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Vườn quốc gia Phú Quốc, Phu Quoc",
+      "lat": 10.32736,
+      "lon": 103.97232,
+      "verified": {
+        "source": "overture",
+        "id": "25bc9662-1540-425b-b9bc-f3a294be9129",
+        "name": "Vườn quốc gia Phú Quốc",
+        "distanceM": 1956,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.33,
+        "authorLon": 103.99
+      }
+    },
+    {
+      "id": "pick-pqc-ganh-dau",
+      "title": "Ganh Dau Cape",
+      "nameLocal": "Mũi Gành Dầu",
+      "category": "viewpoint",
+      "summary": "The island's northwest tip, a fishing village with a beach and seafood spots facing the coast of Cambodia across the water.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mũi Gành Dầu, Phu Quoc",
+      "lat": 10.37416,
+      "lon": 103.84048,
+      "verified": {
+        "source": "overture",
+        "id": "106a77e0-bbb2-4845-92c0-7069739b24d0",
+        "name": "mũi Gành Dầu",
+        "distanceM": 450,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.372,
+        "authorLon": 103.837
+      }
+    },
+    {
+      "id": "pick-pqc-rach-vem",
+      "title": "Rach Vem Starfish Beach",
+      "nameLocal": "Rạch Vẹm",
+      "category": "beach",
+      "summary": "Shallow north-coast water where red starfish lie on the sand; look but leave them in the water, then eat at the floating huts.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Rạch Vẹm, Phu Quoc",
+      "lat": 10.37207,
+      "lon": 103.93737,
+      "verified": {
+        "source": "overture",
+        "id": "8973a0af-8478-4945-a748-58c47cf1da8f",
+        "name": "Starfish Beach",
+        "distanceM": 652,
+        "score": 0.788,
+        "release": "2026-12-16.0",
+        "authorLat": 10.374,
+        "authorLon": 103.943,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-pqc-fish-sauce-factory",
+      "title": "Khai Hoan Fish Sauce Factory",
+      "nameLocal": "Nhà thùng nước mắm Khải Hoàn",
+      "category": "tour",
+      "summary": "A working fish sauce house where anchovies ferment in giant wooden vats; short free tours explain the process.",
+      "durationMin": 40,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Nhà thùng nước mắm Khải Hoàn, Phu Quoc",
+      "lat": 10.21968,
+      "lon": 103.97182,
+      "verified": {
+        "source": "overture",
+        "id": "1760d6b3-abe4-4548-b7d9-64d9e533728e",
+        "name": "Doanh Nghiệp Tư Nhân Hải Sản Khải Hoàn Fish Sauce Factory",
+        "distanceM": 638,
+        "score": 0.676,
+        "release": "2026-12-16.0",
+        "authorLat": 10.22,
+        "authorLon": 103.966,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-pqc-vinpearl-safari",
+      "title": "Vinpearl Safari",
+      "nameLocal": "Vinpearl Safari Phú Quốc",
+      "category": "aquarium_zoo",
+      "summary": "An open-range safari park in the north of the island where buses drive through enclosures of giraffes, zebras and rhinos.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Vinpearl Safari Phú Quốc, Phu Quoc",
+      "lat": 10.33708,
+      "lon": 103.89012,
+      "verified": {
+        "source": "overture",
+        "id": "63b50504-9438-4095-b072-c7cb94c898e5",
+        "name": "Vinpearl Safari Phú Quốc",
+        "distanceM": 206,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.337,
+        "authorLon": 103.892
+      }
+    },
+    {
+      "id": "pick-pqc-vinwonders",
+      "title": "VinWonders Phu Quoc",
+      "nameLocal": "VinWonders Phú Quốc",
+      "category": "theme_park",
+      "summary": "A large theme and water park next to the safari, with rides, an aquarium and an evening light and water show.",
+      "durationMin": 360,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "VinWonders Phú Quốc, Phu Quoc",
+      "lat": 10.34073,
+      "lon": 103.85403,
+      "verified": {
+        "source": "overture",
+        "id": "d692b8c7-50f8-4890-a233-3a7098276ffd",
+        "name": "VinWonders Phú Quốc",
+        "distanceM": 919,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.333,
+        "authorLon": 103.857
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-pqc-duong-dong",
+      "name": "Duong Dong town",
+      "vibes": [
+        "central",
+        "food",
+        "budget"
+      ],
+      "lat": 10.217,
+      "lon": 103.962
+    },
+    {
+      "id": "area-pqc-long-beach",
+      "name": "Long Beach",
+      "vibes": [
+        "beach",
+        "nightlife"
+      ],
+      "lat": 10.18,
+      "lon": 103.968
+    },
+    {
+      "id": "area-pqc-ong-lang",
+      "name": "Ong Lang",
+      "vibes": [
+        "quiet",
+        "beach"
+      ],
+      "lat": 10.268,
+      "lon": 103.917
+    },
+    {
+      "id": "area-pqc-an-thoi",
+      "name": "An Thoi and the south",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 10.035,
+      "lon": 104.01
+    }
+  ]
+}

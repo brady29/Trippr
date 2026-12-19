@@ -1,0 +1,453 @@
+{
+  "city": "LBJ",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-lbj-puncak-waringin",
+      "title": "Puncak Waringin",
+      "category": "viewpoint",
+      "summary": "A hilltop park and crafts gallery above the harbour, where the town gathers to watch the sun set behind the islands.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Puncak Waringin, Labuan Bajo",
+      "lat": -8.49491,
+      "lon": 119.87955,
+      "verified": {
+        "source": "overture",
+        "id": "8f545cea-538f-470f-b0bf-8f3b64c4e900",
+        "name": "Puncak Waringin",
+        "distanceM": 642,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.497,
+        "authorLon": 119.885
+      }
+    },
+    {
+      "id": "pick-lbj-bukit-sylvia",
+      "title": "Bukit Sylvia",
+      "category": "viewpoint",
+      "summary": "A grassy hill north of town with a wide view over the bay and the national park islands; best in the last hour of light.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bukit Sylvia, Labuan Bajo",
+      "lat": -8.45768,
+      "lon": 119.8744,
+      "verified": {
+        "source": "overture",
+        "id": "343edc7c-fdb5-49fc-bbb4-7a24c69c314d",
+        "name": "Bukit Sylvia",
+        "distanceM": 2180,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.477,
+        "authorLon": 119.871
+      }
+    },
+    {
+      "id": "pick-lbj-amelia-sea-view",
+      "title": "Amelia Sea View",
+      "nameLocal": "Bukit Amelia",
+      "category": "viewpoint",
+      "summary": "A short scramble up a dry hillside to a lookout over the islands and anchored phinisi boats, close to the town centre.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Amelia Sea View, Labuan Bajo",
+      "lat": -8.46469,
+      "lon": 119.8761,
+      "verified": {
+        "source": "overture",
+        "id": "14b5411e-f486-4e1e-a79e-7bbcbfdc94cc",
+        "name": "Bukit Amelia",
+        "distanceM": 2150,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.484,
+        "authorLon": 119.877
+      }
+    },
+    {
+      "id": "pick-lbj-marina-waterfront",
+      "title": "Marina Waterfront",
+      "nameLocal": "Marina Labuan Bajo",
+      "category": "landmark",
+      "summary": "The rebuilt harbour promenade, with benches, food stalls and a view of the boats coming back to port at dusk.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Marina Waterfront, Labuan Bajo",
+      "lat": -8.49056,
+      "lon": 119.87589,
+      "verified": {
+        "source": "overture",
+        "id": "15fc2fcd-9e8e-4dd8-9ce5-e22a5242e3fc",
+        "name": "Proyek Marina Labuan Bajo",
+        "distanceM": 648,
+        "score": 0.842,
+        "release": "2026-12-16.0",
+        "authorLat": -8.496,
+        "authorLon": 119.878
+      }
+    },
+    {
+      "id": "pick-lbj-kampung-ujung",
+      "title": "Kampung Ujung Seafood Market",
+      "nameLocal": "Kampung Ujung",
+      "category": "street_food",
+      "summary": "A row of night stalls by the harbour where you pick fish, squid and lobster from ice and have it grilled with sambal.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Kampung Ujung, Labuan Bajo",
+      "lat": -8.48899,
+      "lon": 119.87537,
+      "verified": {
+        "source": "overture",
+        "id": "4c7fdc5f-54d4-44e1-a4ca-a8118398d670",
+        "name": "Kampung ujung",
+        "distanceM": 676,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.493,
+        "authorLon": 119.88
+      }
+    },
+    {
+      "id": "pick-lbj-batu-cermin",
+      "title": "Batu Cermin Cave",
+      "nameLocal": "Goa Batu Cermin",
+      "category": "nature_spot",
+      "summary": "A limestone cave on the edge of town where, around midday, sunlight hits a reflecting wall; fossilised coral lines the passages.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Goa Batu Cermin, Labuan Bajo",
+      "lat": -8.47939,
+      "lon": 119.89912,
+      "verified": {
+        "source": "overture",
+        "id": "a0039ba9-884a-42e6-86bb-b542bd491a21",
+        "name": "Batu Cermin Cave - Labuan Bajo",
+        "distanceM": 463,
+        "score": 0.737,
+        "release": "2026-12-16.0",
+        "authorLat": -8.481,
+        "authorLon": 119.903,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-lbj-waecicu-beach",
+      "title": "Waecicu Beach",
+      "nameLocal": "Pantai Waecicu",
+      "category": "beach",
+      "summary": "A quiet beach north of town with snorkelling off Kukusan island and calm water at sunset.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Pantai Waecicu, Labuan Bajo",
+      "lat": -8.473,
+      "lon": 119.866,
+      "verified": null
+    },
+    {
+      "id": "pick-lbj-pede-beach",
+      "title": "Pede Beach",
+      "nameLocal": "Pantai Pede",
+      "category": "beach",
+      "summary": "Labuan Bajo's local beach south of town, lined with simple warung where families swim and picnic on weekends.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Pantai Pede, Labuan Bajo",
+      "lat": -8.50633,
+      "lon": 119.87783,
+      "verified": {
+        "source": "overture",
+        "id": "6bc5c49d-77e6-4e08-b091-69d8e7474f75",
+        "name": "Pantai Pede",
+        "distanceM": 899,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.512,
+        "authorLon": 119.872
+      }
+    },
+    {
+      "id": "pick-lbj-paradise-bar",
+      "title": "Paradise Bar",
+      "category": "bar",
+      "summary": "An open-air hilltop bar with a sunset view over the harbour and live music on weekend nights.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "views"
+      ],
+      "mapsQuery": "Paradise Bar, Labuan Bajo",
+      "lat": -8.48499,
+      "lon": 119.87921,
+      "verified": {
+        "source": "overture",
+        "id": "412f5dba-15e1-4e9c-976b-bdec335174eb",
+        "name": "Paradise BAR",
+        "distanceM": 335,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.488,
+        "authorLon": 119.879
+      }
+    },
+    {
+      "id": "pick-lbj-rangko-cave",
+      "title": "Rangko Cave",
+      "nameLocal": "Goa Rangko",
+      "category": "nature_spot",
+      "summary": "A sea cave with a clear turquoise pool lit by a shaft of sunlight, reached by boat and a short walk from Rangko village.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Goa Rangko, Labuan Bajo",
+      "lat": -8.43267,
+      "lon": 119.96397,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "44250911-58cd-4976-9b0f-41f1f4d82387",
+        "name": "Rangko Cave",
+        "distanceM": 1420,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.444,
+        "authorLon": 119.958
+      }
+    },
+    {
+      "id": "pick-lbj-cunca-wulang",
+      "title": "Cunca Wulang Waterfall",
+      "nameLocal": "Air Terjun Cunca Wulang",
+      "category": "nature_spot",
+      "summary": "A waterfall in a narrow rock canyon in the hills east of town, where locals jump into the deep green pool.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Cunca Wulang, Manggarai Barat",
+      "lat": -8.548,
+      "lon": 120.051,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-lbj-kelor-island",
+      "title": "Kelor Island",
+      "nameLocal": "Pulau Kelor",
+      "category": "hike",
+      "summary": "A tiny island with a steep 15-minute climb to a view of white sand and reef, a usual first stop on day boats.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Pulau Kelor, Labuan Bajo",
+      "lat": -8.529,
+      "lon": 119.834,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-lbj-kanawa-island",
+      "title": "Kanawa Island",
+      "nameLocal": "Pulau Kanawa",
+      "category": "beach",
+      "summary": "A small island with a single resort and a house reef full of fish and turtles just off the jetty.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Pulau Kanawa, Labuan Bajo",
+      "lat": -8.495,
+      "lon": 119.76,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-lbj-padar-island",
+      "title": "Padar Island",
+      "nameLocal": "Pulau Padar",
+      "category": "viewpoint",
+      "summary": "A steep stepped climb to the ridge view of three bays with white, black and pink sand; go on a dawn boat to beat the heat.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Pulau Padar, Komodo National Park",
+      "lat": -8.6465,
+      "lon": 119.58112,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "fd4c7b01-01bc-42eb-938f-1f35586571db",
+        "name": "Pulau Padar",
+        "distanceM": 890,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.652,
+        "authorLon": 119.587
+      }
+    },
+    {
+      "id": "pick-lbj-komodo-island",
+      "title": "Komodo Island",
+      "nameLocal": "Pulau Komodo",
+      "category": "nature_spot",
+      "summary": "Ranger-led walks from Loh Liang to see wild Komodo dragons, usually combined with Pink Beach on a full-day boat trip.",
+      "durationMin": 660,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Loh Liang, Pulau Komodo",
+      "lat": -8.57042,
+      "lon": 119.4976,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "30fdbf83-05f6-4275-a521-8cee3fb25f98",
+        "name": "Komodo Island",
+        "distanceM": 534,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.567,
+        "authorLon": 119.501
+      }
+    },
+    {
+      "id": "pick-lbj-rinca-island",
+      "title": "Rinca Island",
+      "nameLocal": "Pulau Rinca",
+      "category": "nature_spot",
+      "summary": "The closer dragon island to town, where a raised boardwalk at Loh Buaya leads to dragons, buffalo and macaques.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Loh Buaya, Pulau Rinca",
+      "lat": -8.651,
+      "lon": 119.716,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-lbj-manta-point",
+      "title": "Manta Point",
+      "nameLocal": "Karang Makassar",
+      "category": "sport_activity",
+      "summary": "A shallow current-swept reef where reef mantas feed most of the year; snorkellers can see them from the surface.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Manta Point, Komodo National Park",
+      "lat": -8.54,
+      "lon": 119.6,
+      "dayTrip": true,
+      "verified": null
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-lbj-waecicu",
+      "name": "Waecicu",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": -8.474,
+      "lon": 119.868
+    },
+    {
+      "id": "area-lbj-pede",
+      "name": "Pede",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": -8.51,
+      "lon": 119.874
+    },
+    {
+      "id": "area-lbj-town-centre",
+      "name": "Jalan Soekarno-Hatta",
+      "vibes": [
+        "central",
+        "food",
+        "nightlife"
+      ],
+      "lat": -8.49,
+      "lon": 119.88
+    }
+  ]
+}

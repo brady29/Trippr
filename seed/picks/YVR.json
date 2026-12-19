@@ -1,0 +1,679 @@
+{
+  "city": "YVR",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-yvr-stanley-park",
+      "title": "Stanley Park",
+      "category": "park_garden",
+      "summary": "Cycle or walk the 10 km seawall around this forested peninsula, passing totem poles at Brockton Point and beaches.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Stanley Park, Vancouver",
+      "lat": 49.30426,
+      "lon": -123.14426,
+      "verified": {
+        "source": "overture",
+        "id": "f23d66b1-c4ab-4eb1-b474-77c848de5128",
+        "name": "Stanley Park",
+        "distanceM": 433,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.301,
+        "authorLon": -123.141
+      }
+    },
+    {
+      "id": "pick-yvr-granville-island-public-market",
+      "title": "Granville Island Public Market",
+      "category": "market",
+      "summary": "Covered market of fish, produce and bakery stalls under the Granville Bridge; ferries from False Creek stop outside.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Granville Island Public Market, Vancouver",
+      "lat": 49.27265,
+      "lon": -123.13526,
+      "verified": {
+        "source": "overture",
+        "id": "ea9193ae-8589-45cf-a96a-966c905fab5a",
+        "name": "Granville Island Public Market",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.272,
+        "authorLon": -123.135
+      }
+    },
+    {
+      "id": "pick-yvr-capilano-suspension-bridge",
+      "title": "Capilano Suspension Bridge Park",
+      "category": "nature_spot",
+      "summary": "A 137 m swaying bridge high over a canyon, plus treetop walkways and a cliff walk bolted to the granite.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 75,
+      "mapsQuery": "Capilano Suspension Bridge Park, Vancouver",
+      "lat": 49.343,
+      "lon": -123.115,
+      "verified": null
+    },
+    {
+      "id": "pick-yvr-lynn-canyon-park",
+      "title": "Lynn Canyon Park",
+      "category": "nature_spot",
+      "summary": "A free suspension bridge over a rainforest gorge, with trails to the swimming hole at the 30 Foot Pool.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lynn Canyon Park, Vancouver",
+      "lat": 49.3432,
+      "lon": -123.01927,
+      "verified": {
+        "source": "overture",
+        "id": "f1d7198d-7103-410a-88a3-14a4c0ee78af",
+        "name": "Lynn Canyon Park",
+        "distanceM": 30,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.343,
+        "authorLon": -123.019
+      }
+    },
+    {
+      "id": "pick-yvr-grouse-mountain",
+      "title": "Grouse Mountain",
+      "category": "viewpoint",
+      "summary": "The Skyride gondola climbs to city views, a grizzly refuge and winter skiing; fit hikers take the Grouse Grind up.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 80,
+      "mapsQuery": "Grouse Mountain, Vancouver",
+      "lat": 49.38015,
+      "lon": -123.08146,
+      "verified": {
+        "source": "overture",
+        "id": "643fb485-6904-468c-8fb3-48c450be503d",
+        "name": "Grouse Mountain",
+        "distanceM": 1627,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.371,
+        "authorLon": -123.099
+      }
+    },
+    {
+      "id": "pick-yvr-museum-of-anthropology",
+      "title": "Museum of Anthropology at UBC",
+      "category": "museum",
+      "summary": "Arthur Erickson's glass hall frames monumental Northwest Coast totem poles and Bill Reid's carved cedar works.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 27,
+      "mapsQuery": "Museum of Anthropology at UBC, Vancouver",
+      "lat": 49.26941,
+      "lon": -123.25935,
+      "verified": {
+        "source": "overture",
+        "id": "9eaa943a-f24c-406d-980d-d203155c4521",
+        "name": "Museum of Anthropology at UBC",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.27,
+        "authorLon": -123.259
+      }
+    },
+    {
+      "id": "pick-yvr-vancouver-art-gallery",
+      "title": "Vancouver Art Gallery",
+      "category": "gallery",
+      "summary": "Neoclassical old courthouse holding a large Emily Carr collection and rotating contemporary shows.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Vancouver Art Gallery, Vancouver",
+      "lat": 49.28297,
+      "lon": -123.12048,
+      "verified": {
+        "source": "overture",
+        "id": "9160a700-9b6f-4002-a059-295e39450c70",
+        "name": "Vancouver Art Gallery",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.283,
+        "authorLon": -123.121
+      }
+    },
+    {
+      "id": "pick-yvr-gastown",
+      "title": "Gastown",
+      "category": "historic_site",
+      "summary": "Cobbled Water Street, the whistling steam clock and old brick warehouses now full of bars and design shops.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Gastown Steam Clock, Vancouver",
+      "lat": 49.28439,
+      "lon": -123.10896,
+      "verified": {
+        "source": "overture",
+        "id": "2900d22b-85ba-4327-b875-8f7c00f5a76c",
+        "name": "Gastown Steam Clock",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.284,
+        "authorLon": -123.109
+      }
+    },
+    {
+      "id": "pick-yvr-sun-yat-sen-garden",
+      "title": "Dr. Sun Yat-Sen Classical Chinese Garden",
+      "category": "park_garden",
+      "summary": "Ming-style scholar's garden in Chinatown with a jade pond, moon gates and limestone rocks; a free public park adjoins.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 18,
+      "mapsQuery": "Dr. Sun Yat-Sen Classical Chinese Garden, Vancouver",
+      "lat": 49.27979,
+      "lon": -123.10413,
+      "verified": {
+        "source": "overture",
+        "id": "81ae3fec-78a3-46ac-8d4b-bc7348da7b8e",
+        "name": "Dr. Sun Yat-Sen Classical Chinese Garden",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.28,
+        "authorLon": -123.104
+      }
+    },
+    {
+      "id": "pick-yvr-queen-elizabeth-park",
+      "title": "Queen Elizabeth Park",
+      "category": "park_garden",
+      "summary": "The city's highest point has quarry gardens, mountain views and the Bloedel Conservatory's tropical birds under a dome.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Queen Elizabeth Park, Vancouver",
+      "lat": 49.24174,
+      "lon": -123.11267,
+      "verified": {
+        "source": "overture",
+        "id": "829fda97-4958-496d-89cd-329f3a2c1b11",
+        "name": "Queen Elizabeth Park",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.242,
+        "authorLon": -123.113
+      }
+    },
+    {
+      "id": "pick-yvr-vandusen-botanical-garden",
+      "title": "VanDusen Botanical Garden",
+      "category": "park_garden",
+      "summary": "Twenty-two hectares of themed gardens, lakes and a hedge maze; the winter Festival of Lights is a December favourite.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 14,
+      "mapsQuery": "VanDusen Botanical Garden, Vancouver",
+      "lat": 49.239,
+      "lon": -123.129,
+      "verified": null
+    },
+    {
+      "id": "pick-yvr-english-bay-beach",
+      "title": "English Bay Beach",
+      "category": "beach",
+      "summary": "West End beach where locals gather for sunset over the bay, beside the grinning bronze figures of A-maze-ing Laughter.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "English Bay Beach, Vancouver",
+      "lat": 49.28785,
+      "lon": -123.14073,
+      "verified": {
+        "source": "overture",
+        "id": "6e1a3118-31d0-424f-babc-f8a5dcec082b",
+        "name": "English Bay Hotel",
+        "distanceM": 189,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 49.287,
+        "authorLon": -123.143
+      }
+    },
+    {
+      "id": "pick-yvr-kitsilano-beach",
+      "title": "Kitsilano Beach",
+      "category": "beach",
+      "summary": "Sandy beach with volleyball, mountain views and a long saltwater outdoor pool open in summer.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kitsilano Beach, Vancouver",
+      "lat": 49.2739,
+      "lon": -123.15459,
+      "verified": {
+        "source": "overture",
+        "id": "e40b98f0-4322-4b9e-b587-3de40457b063",
+        "name": "Kitsilano Beach Park",
+        "distanceM": 44,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.274,
+        "authorLon": -123.154
+      }
+    },
+    {
+      "id": "pick-yvr-vancouver-aquarium",
+      "title": "Vancouver Aquarium",
+      "category": "aquarium_zoo",
+      "summary": "Inside Stanley Park, with sea otters, sea lions, a jellyfish gallery and an Amazon rainforest room.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Vancouver Aquarium, Vancouver",
+      "lat": 49.30063,
+      "lon": -123.13076,
+      "verified": {
+        "source": "overture",
+        "id": "0a0296a2-0648-4ccb-b0f1-f4563ddc4204",
+        "name": "Vancouver Aquarium",
+        "distanceM": 45,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.301,
+        "authorLon": -123.131
+      }
+    },
+    {
+      "id": "pick-yvr-science-world",
+      "title": "Science World",
+      "category": "science_tech",
+      "summary": "Hands-on science centre inside the geodesic dome on False Creek, with an OMNIMAX theatre and outdoor science park.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 33,
+      "mapsQuery": "Science World, Vancouver",
+      "lat": 49.27335,
+      "lon": -123.1038,
+      "verified": {
+        "source": "overture",
+        "id": "50d2d99a-be02-4866-ab2c-94fa0dc0d26f",
+        "name": "Science World",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.273,
+        "authorLon": -123.104
+      }
+    },
+    {
+      "id": "pick-yvr-richmond-night-market",
+      "title": "Richmond Night Market",
+      "category": "street_food",
+      "summary": "Summer-only night market of hundreds of Asian street food stalls; arrive early on weekends to beat the queues.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "mapsQuery": "Richmond Night Market, Vancouver",
+      "lat": 49.19317,
+      "lon": -123.13298,
+      "verified": {
+        "source": "overture",
+        "id": "6b922680-10bd-45cc-8c3e-751b78995148",
+        "name": "Richmond Night Market",
+        "distanceM": 659,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.194,
+        "authorLon": -123.124
+      }
+    },
+    {
+      "id": "pick-yvr-lonsdale-quay-market",
+      "title": "Lonsdale Quay Market",
+      "category": "market",
+      "summary": "North Shore market hall by the SeaBus terminal; the crossing itself gives a fine harbour view of downtown.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Lonsdale Quay Market, Vancouver",
+      "lat": 49.31093,
+      "lon": -123.08144,
+      "verified": {
+        "source": "overture",
+        "id": "2cc04f68-b2ea-4898-9582-f98971cf9dc8",
+        "name": "Lonsdale Quay Market",
+        "distanceM": 153,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.31,
+        "authorLon": -123.083
+      }
+    },
+    {
+      "id": "pick-yvr-commercial-drive",
+      "title": "Commercial Drive",
+      "category": "restaurant",
+      "summary": "Old Italian and Portuguese cafés sit beside cheap eats, pubs and patios along 'The Drive' in Grandview.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Commercial Drive and Venables Street, Vancouver",
+      "lat": 49.26937,
+      "lon": -123.06988,
+      "verified": {
+        "source": "overture",
+        "id": "a29c2148-b0d4-421d-9de2-f889322caab6",
+        "name": "Commercial Drive \"The Drive\"",
+        "distanceM": 94,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.27,
+        "authorLon": -123.069
+      }
+    },
+    {
+      "id": "pick-yvr-main-street",
+      "title": "Main Street",
+      "category": "shopping",
+      "summary": "Vintage clothing, record stores, craft breweries and cafés line Main between Broadway and 30th Avenue.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Main Street and East 20th Avenue, Vancouver",
+      "lat": 49.25889,
+      "lon": -123.10106,
+      "verified": {
+        "source": "overture",
+        "id": "28004b34-86da-4f4b-8761-cbe884a5af22",
+        "name": "Main Street",
+        "distanceM": 432,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.255,
+        "authorLon": -123.101
+      }
+    },
+    {
+      "id": "pick-yvr-robson-street",
+      "title": "Robson Street",
+      "category": "shopping",
+      "summary": "Downtown's main shopping street of flagship stores, Japanese and Korean cafés and people-watching.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Robson Street, Vancouver",
+      "lat": 49.28337,
+      "lon": -123.12212,
+      "verified": {
+        "source": "overture",
+        "id": "9da446d0-0a9f-4f74-839e-5726fe41081b",
+        "name": "969 Robson Street",
+        "distanceM": 153,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 49.284,
+        "authorLon": -123.124
+      }
+    },
+    {
+      "id": "pick-yvr-granville-entertainment-district",
+      "title": "Granville Street Entertainment District",
+      "category": "nightlife",
+      "summary": "Downtown's late-night strip of clubs, live-music rooms and the Commodore Ballroom, busiest at weekends.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Granville Street and Smithe Street, Vancouver",
+      "lat": 49.28,
+      "lon": -123.122,
+      "verified": null
+    },
+    {
+      "id": "pick-yvr-quarry-rock",
+      "title": "Quarry Rock",
+      "category": "hike",
+      "summary": "Short forest hike from Deep Cove village to a granite lookout over Indian Arm; finish with a Honey Doughnut in the village.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Quarry Rock Trailhead, Deep Cove, North Vancouver",
+      "lat": 49.33376,
+      "lon": -122.93664,
+      "verified": {
+        "source": "overture",
+        "id": "7c436ba8-6623-4f62-b805-8ef351510b0b",
+        "name": "Quarry Rock",
+        "distanceM": 623,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.33,
+        "authorLon": -122.943
+      }
+    },
+    {
+      "id": "pick-yvr-sea-to-sky-gondola",
+      "title": "Sea to Sky Gondola",
+      "category": "viewpoint",
+      "summary": "Gondola above Howe Sound near Squamish with a suspension bridge and summit trails; the highway drive is spectacular.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 75,
+      "mapsQuery": "Sea to Sky Gondola, Vancouver",
+      "dayTrip": true,
+      "lat": 49.67552,
+      "lon": -123.157,
+      "verified": {
+        "source": "overture",
+        "id": "b58bdf3d-b0ac-4011-8ec9-f12958e82259",
+        "name": "Sea to Sky Gondola",
+        "distanceM": 53,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.676,
+        "authorLon": -123.157
+      }
+    },
+    {
+      "id": "pick-yvr-whistler-village",
+      "title": "Whistler",
+      "category": "sport_activity",
+      "summary": "Mountain resort two hours north for skiing in winter and the Peak 2 Peak gondola and alpine hikes in summer.",
+      "durationMin": 660,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Whistler Village, Whistler, BC",
+      "dayTrip": true,
+      "lat": 50.11758,
+      "lon": -122.95699,
+      "verified": {
+        "source": "overture",
+        "id": "a4361e6c-2902-4f41-ae11-64d92e190b14",
+        "name": "Whistler Museum",
+        "distanceM": 176,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.116,
+        "authorLon": -122.957
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-yvr-downtown",
+      "name": "Downtown and Coal Harbour",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 49.287,
+      "lon": -123.119
+    },
+    {
+      "id": "area-yvr-west-end",
+      "name": "West End",
+      "vibes": [
+        "beach",
+        "quiet",
+        "food"
+      ],
+      "lat": 49.285,
+      "lon": -123.135
+    },
+    {
+      "id": "area-yvr-kitsilano",
+      "name": "Kitsilano",
+      "vibes": [
+        "beach",
+        "quiet",
+        "food"
+      ],
+      "lat": 49.268,
+      "lon": -123.16
+    },
+    {
+      "id": "area-yvr-mount-pleasant",
+      "name": "Mount Pleasant",
+      "vibes": [
+        "food",
+        "nightlife",
+        "budget"
+      ],
+      "lat": 49.262,
+      "lon": -123.1
+    },
+    {
+      "id": "area-yvr-yaletown",
+      "name": "Yaletown",
+      "vibes": [
+        "nightlife",
+        "food",
+        "transit"
+      ],
+      "lat": 49.275,
+      "lon": -123.121
+    }
+  ]
+}

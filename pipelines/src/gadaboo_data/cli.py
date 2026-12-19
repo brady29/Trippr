@@ -213,6 +213,24 @@ def cmd_wikivoyage_sections(args: argparse.Namespace, registry: Registry, out: P
     return 0
 
 
+def cmd_picks_verify(args: argparse.Namespace, _registry: Registry, _out: Path) -> int:
+    from .picks_verify import run as verify_picks
+
+    summary = verify_picks(
+        cities=args.cities,
+        reader=args.reader,
+        release=args.release,
+        only_unverified=args.only_unverified,
+        suggest=args.suggest,
+        report=args.report,
+    )
+    missed = [m for r in summary["results"] for m in r["missed"]]
+    print(
+        f"{summary['verified']} of {summary['picks']} picks found in Overture {summary['release']}; {len(missed)} not found"
+    )
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="gadaboo_data", description=__doc__)
     parser.add_argument("--out", type=Path, help="output root (default pipelines/out or $GADABOO_DATA_OUT)")
@@ -295,6 +313,19 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument(
         "--out-file", type=Path, help="where to write the JSON (default: seed/wikivoyage-sections.json)"
+    )
+
+    p = sub.add_parser("picks-verify", help="check seed/picks against Overture Maps and pin what is found")
+    p.set_defaults(fn=cmd_picks_verify)
+    p.add_argument("--cities", default="all", help="'all' or city codes (e.g. LIS,OPO)")
+    p.add_argument("--release", help="Overture release (default: the newest on S3)")
+    p.add_argument("--reader", choices=["duckdb", "pyarrow"], default="duckdb", help="how to read Overture")
+    p.add_argument("--only-unverified", action="store_true", help="leave picks already found alone")
+    p.add_argument("--report", type=Path, help="write the counts and the picks not found to this JSON file")
+    p.add_argument(
+        "--suggest",
+        action="store_true",
+        help="for picks not found, list the closest Overture names within 12 km",
     )
 
     register_enrich(sub)  # enrich, enrich-status, eval-enrich

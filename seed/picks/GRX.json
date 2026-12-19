@@ -1,0 +1,500 @@
+{
+  "city": "GRX",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-grx-alhambra",
+      "title": "Alhambra",
+      "category": "castle_palace",
+      "summary": "The Nasrid palaces, Alcazaba and Generalife gardens of the last Moorish kingdom in Spain; tickets sell out weeks ahead.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Alhambra, Granada",
+      "lat": 37.1722,
+      "lon": -3.5817,
+      "verified": {
+        "source": "overture",
+        "id": "41f5fdf8-accd-439b-86fc-8b237c19df86",
+        "name": "La Alhambra - P3",
+        "distanceM": 700,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 37.176,
+        "authorLon": -3.588
+      }
+    },
+    {
+      "id": "pick-grx-mirador-san-nicolas",
+      "title": "Mirador de San Nicolás",
+      "category": "viewpoint",
+      "summary": "A church square in the Albaicín facing the Alhambra with the Sierra Nevada behind; buskers gather here at sunset.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mirador de San Nicolás, Granada",
+      "lat": 37.18111,
+      "lon": -3.59269,
+      "verified": {
+        "source": "overture",
+        "id": "7128f9ac-ba93-40bf-85b5-2c7734026100",
+        "name": "Mirador de San Nicolas",
+        "distanceM": 30,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.181,
+        "authorLon": -3.593
+      }
+    },
+    {
+      "id": "pick-grx-albaicin",
+      "title": "Albaicín",
+      "category": "historic_site",
+      "summary": "The old Moorish quarter of steep cobbled lanes, whitewashed walls and hidden carmen gardens opposite the Alhambra.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Albaicín, Granada",
+      "lat": 37.181,
+      "lon": -3.592,
+      "verified": null
+    },
+    {
+      "id": "pick-grx-sacromonte-caves",
+      "title": "Sacromonte Caves Museum",
+      "nameLocal": "Museo Cuevas del Sacromonte",
+      "category": "museum",
+      "summary": "Restored cave homes on the Sacromonte hillside, explaining how the Roma community lived and made flamenco here.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Museo Cuevas del Sacromonte, Granada",
+      "lat": 37.18294,
+      "lon": -3.58418,
+      "verified": {
+        "source": "overture",
+        "id": "7ae1f1e1-3d8c-4ed1-8577-2ea043b1c0ab",
+        "name": "Museo Cuevas del Sacromonte",
+        "distanceM": 371,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.183,
+        "authorLon": -3.58
+      }
+    },
+    {
+      "id": "pick-grx-cathedral",
+      "title": "Cathedral of the Incarnation",
+      "nameLocal": "Catedral de Granada",
+      "category": "place_of_worship",
+      "summary": "A huge white Renaissance cathedral with a gilded domed chapel, built on the site of the city's main mosque.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Catedral de Granada, Granada",
+      "lat": 37.17656,
+      "lon": -3.59908,
+      "verified": {
+        "source": "overture",
+        "id": "5b0b2d1d-2252-4ad4-87d0-b99d95765a18",
+        "name": "Catedral de Granada",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.1765,
+        "authorLon": -3.5995
+      }
+    },
+    {
+      "id": "pick-grx-royal-chapel",
+      "title": "Royal Chapel",
+      "nameLocal": "Capilla Real de Granada",
+      "category": "place_of_worship",
+      "summary": "The Gothic chapel where Ferdinand and Isabella are buried, with Isabella's crown and sceptre in the sacristy.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Capilla Real de Granada, Granada",
+      "lat": 37.17639,
+      "lon": -3.59858,
+      "verified": {
+        "source": "overture",
+        "id": "c925cf1f-07c5-4335-baa0-d35a54e382a6",
+        "name": "Capilla Real",
+        "distanceM": 44,
+        "score": 0.759,
+        "release": "2026-12-16.0",
+        "authorLat": 37.176,
+        "authorLon": -3.5985,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-grx-carrera-del-darro",
+      "title": "Carrera del Darro",
+      "category": "historic_site",
+      "summary": "A riverside lane of stone bridges and old houses beneath the Alhambra, ending at Paseo de los Tristes.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Carrera del Darro, Granada",
+      "lat": 37.17833,
+      "lon": -3.59281,
+      "verified": {
+        "source": "overture",
+        "id": "a00c7798-6de4-4166-8c5a-70628b6ba114",
+        "name": "carrera del darro",
+        "distanceM": 81,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.178,
+        "authorLon": -3.592
+      }
+    },
+    {
+      "id": "pick-grx-el-banuelo",
+      "title": "El Bañuelo",
+      "category": "historic_site",
+      "summary": "An 11th-century Arab bathhouse with star-shaped skylights in its vaulted rooms, one of the best preserved in Spain.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "El Bañuelo, Granada",
+      "lat": 37.17834,
+      "lon": -3.59291,
+      "verified": {
+        "source": "overture",
+        "id": "17d9273c-fa70-4a34-957c-685bd1957889",
+        "name": "El Bañuelo",
+        "distanceM": 151,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.1784,
+        "authorLon": -3.5912
+      }
+    },
+    {
+      "id": "pick-grx-hammam-al-andalus",
+      "title": "Hammam Al Ándalus",
+      "category": "onsen_spa",
+      "summary": "Candlelit Arab-style baths with hot, warm and cold pools under brick arches; book a slot and add a massage.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 60,
+      "mapsQuery": "Hammam Al Ándalus, Granada",
+      "lat": 37.17764,
+      "lon": -3.59397,
+      "verified": {
+        "source": "overture",
+        "id": "d14f282c-1c25-4ce1-a1a6-f0e3859b0700",
+        "name": "Hammam Al Ándalus",
+        "distanceM": 132,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.1775,
+        "authorLon": -3.5925
+      }
+    },
+    {
+      "id": "pick-grx-monasterio-cartuja",
+      "title": "Monastery of La Cartuja",
+      "nameLocal": "Monasterio de la Cartuja",
+      "category": "place_of_worship",
+      "summary": "A Carthusian monastery whose sacristy is a riot of baroque marble, stucco and mother-of-pearl.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Monasterio de la Cartuja, Granada",
+      "lat": 37.19202,
+      "lon": -3.59947,
+      "verified": {
+        "source": "overture",
+        "id": "8bbc7123-47c7-4902-a0e2-aeff2d71b73a",
+        "name": "Monasterio de la Cartuja",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.192,
+        "authorLon": -3.599
+      }
+    },
+    {
+      "id": "pick-grx-carmen-de-los-martires",
+      "title": "Carmen de los Mártires",
+      "category": "park_garden",
+      "summary": "A 19th-century hillside garden of ponds, terraces and peacocks near the Alhambra, with views over the city.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Carmen de los Mártires, Granada",
+      "lat": 37.17207,
+      "lon": -3.58709,
+      "verified": {
+        "source": "overture",
+        "id": "9105c622-6208-48e8-badd-bc7166f542cb",
+        "name": "Carmen de los Mártires",
+        "distanceM": 258,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.172,
+        "authorLon": -3.59
+      }
+    },
+    {
+      "id": "pick-grx-alcaiceria",
+      "title": "Alcaicería",
+      "category": "shopping",
+      "summary": "The former silk bazaar beside the cathedral, now narrow alleys of stalls selling lanterns, ceramics and spices.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Alcaicería, Granada",
+      "lat": 37.17542,
+      "lon": -3.59882,
+      "verified": {
+        "source": "overture",
+        "id": "78359d4e-29ee-4ea0-9358-6e085f143796",
+        "name": "Alcaicería",
+        "distanceM": 45,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.1757,
+        "authorLon": -3.5992
+      }
+    },
+    {
+      "id": "pick-grx-caldereria-nueva",
+      "title": "Calle Calderería Nueva",
+      "category": "cafe",
+      "summary": "A stepped street of Moroccan teahouses and shops at the foot of the Albaicín, good for mint tea and pastries.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Calle Calderería Nueva, Granada",
+      "lat": 37.178,
+      "lon": -3.5965,
+      "verified": null
+    },
+    {
+      "id": "pick-grx-mercado-san-agustin",
+      "title": "Mercado de San Agustín",
+      "category": "market",
+      "summary": "A central covered market near the cathedral with produce, jamón and fish stalls plus a few tapas bars.",
+      "durationMin": 40,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado de San Agustín, Granada",
+      "lat": 37.17768,
+      "lon": -3.5994,
+      "verified": {
+        "source": "overture",
+        "id": "1f0a5936-3516-4948-a9ef-742543cd028c",
+        "name": "Mercado de San Agustín",
+        "distanceM": 57,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.1775,
+        "authorLon": -3.6
+      }
+    },
+    {
+      "id": "pick-grx-bodegas-castaneda",
+      "title": "Bodegas Castañeda",
+      "category": "bar",
+      "summary": "A long-running tapas bar hung with hams and barrels, where a free tapa comes with every drink, as across Granada.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Bodegas Castañeda, Granada",
+      "lat": 37.177,
+      "lon": -3.5975,
+      "verified": null
+    },
+    {
+      "id": "pick-grx-calle-navas",
+      "title": "Calle Navas",
+      "category": "street_food",
+      "summary": "A pedestrian street off Plaza del Carmen lined with tapas bars; each drink comes with a free small plate.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Calle Navas, Granada",
+      "lat": 37.17309,
+      "lon": -3.5983,
+      "verified": {
+        "source": "overture",
+        "id": "e4c69d9c-ee84-48ba-9982-f59d5e7463aa",
+        "name": "Calle Navas",
+        "distanceM": 63,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.173,
+        "authorLon": -3.599
+      }
+    },
+    {
+      "id": "pick-grx-sierra-nevada",
+      "title": "Sierra Nevada Ski Resort",
+      "nameLocal": "Estación de Esquí Sierra Nevada",
+      "category": "sport_activity",
+      "summary": "Spain's highest ski resort above Pradollano, about an hour by bus; in summer the slopes become hiking and bike trails.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Estación de Esquí Sierra Nevada",
+      "dayTrip": true,
+      "lat": 37.09424,
+      "lon": -3.39974,
+      "verified": {
+        "source": "overture",
+        "id": "be8eab27-765f-4571-abcc-141502a958e0",
+        "name": "Estación de Esquí de Sierra Nevada",
+        "distanceM": 176,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.095,
+        "authorLon": -3.398
+      }
+    },
+    {
+      "id": "pick-grx-alpujarras",
+      "title": "Pampaneira and the Alpujarras",
+      "nameLocal": "Pampaneira",
+      "category": "historic_site",
+      "summary": "Flat-roofed white villages on the southern slopes of the Sierra Nevada; Pampaneira is the gateway to the Poqueira gorge.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Pampaneira",
+      "dayTrip": true,
+      "lat": 36.93984,
+      "lon": -3.3611,
+      "verified": {
+        "source": "overture",
+        "id": "399beb78-290c-4304-b64a-42526d5b6054",
+        "name": "Pampaneira, Alpujarras",
+        "distanceM": 20,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.94,
+        "authorLon": -3.361
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-grx-albaicin",
+      "name": "Albaicín",
+      "vibes": [
+        "culture",
+        "quiet"
+      ],
+      "lat": 37.181,
+      "lon": -3.592
+    },
+    {
+      "id": "area-grx-centro",
+      "name": "Centro",
+      "vibes": [
+        "central",
+        "transit",
+        "food"
+      ],
+      "lat": 37.176,
+      "lon": -3.6
+    },
+    {
+      "id": "area-grx-realejo",
+      "name": "Realejo",
+      "vibes": [
+        "food",
+        "culture",
+        "nightlife"
+      ],
+      "lat": 37.173,
+      "lon": -3.594
+    }
+  ]
+}

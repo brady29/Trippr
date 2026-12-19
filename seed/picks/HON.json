@@ -1,0 +1,700 @@
+{
+  "city": "HON",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-hon-waikiki-beach",
+      "title": "Waikiki Beach",
+      "category": "beach",
+      "summary": "Curving beach of gentle surf below the hotels, good for first surf lessons, outrigger canoe rides and sunset swims.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Waikiki Beach, Honolulu",
+      "lat": 21.26921,
+      "lon": -157.81718,
+      "verified": {
+        "source": "overture",
+        "id": "e12dc40e-7cc2-41ec-9125-aeee522b2e8f",
+        "name": "Waikiki Beach Park",
+        "distanceM": 1267,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.276,
+        "authorLon": -157.827
+      }
+    },
+    {
+      "id": "pick-hon-diamond-head",
+      "title": "Diamond Head State Monument",
+      "nameLocal": "Lēʻahi",
+      "category": "hike",
+      "summary": "Steep trail up the inside of a volcanic crater to old bunkers and a sweeping Waikiki view; non-residents must reserve ahead.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Diamond Head State Monument, Honolulu",
+      "lat": 21.26378,
+      "lon": -157.80414,
+      "verified": {
+        "source": "overture",
+        "id": "09a3ae98-cccb-4e55-8b6b-7ba8200b08f1",
+        "name": "Diamond Head State Monument",
+        "distanceM": 276,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.262,
+        "authorLon": -157.806
+      }
+    },
+    {
+      "id": "pick-hon-pearl-harbor",
+      "title": "Pearl Harbor National Memorial",
+      "category": "monument",
+      "summary": "Visitor centre and boat to the USS Arizona Memorial over the sunken battleship; reserve timed tickets ahead.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Pearl Harbor National Memorial, Honolulu",
+      "lat": 21.36741,
+      "lon": -157.9386,
+      "verified": {
+        "source": "overture",
+        "id": "f63cce5b-3e90-4799-8019-d87acd70458e",
+        "name": "Pearl Harbor National Memorial",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.368,
+        "authorLon": -157.939
+      }
+    },
+    {
+      "id": "pick-hon-iolani-palace",
+      "title": "Iolani Palace",
+      "nameLocal": "ʻIolani Palace",
+      "category": "castle_palace",
+      "summary": "Royal residence of Hawaii's last monarchs, with koa-wood interiors and the room where Queen Liliuokalani was imprisoned.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Iolani Palace, Honolulu",
+      "lat": 21.30676,
+      "lon": -157.85875,
+      "verified": {
+        "source": "overture",
+        "id": "bc94a906-58a8-4ebf-8faf-a28125624180",
+        "name": "Iolani Palace",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.307,
+        "authorLon": -157.859
+      }
+    },
+    {
+      "id": "pick-hon-bishop-museum",
+      "title": "Bishop Museum",
+      "category": "museum",
+      "summary": "Hawaii's state museum of natural and cultural history, with feather cloaks, canoes and a three-storey Hawaiian Hall.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Bishop Museum, Honolulu",
+      "lat": 21.333,
+      "lon": -157.871,
+      "verified": null
+    },
+    {
+      "id": "pick-hon-honolulu-museum-of-art",
+      "title": "Honolulu Museum of Art",
+      "category": "museum",
+      "summary": "Asian, Pacific and European art arranged around quiet courtyards in a 1927 building that blends Hawaiian and Asian styles.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Honolulu Museum of Art, Honolulu",
+      "lat": 21.30379,
+      "lon": -157.84871,
+      "verified": {
+        "source": "overture",
+        "id": "e43119bd-cbfa-4da4-a079-95482c28b1e6",
+        "name": "Honolulu Museum of Art",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.304,
+        "authorLon": -157.849
+      }
+    },
+    {
+      "id": "pick-hon-kawaiahao-church",
+      "title": "Kawaiahao Church",
+      "nameLocal": "Kawaiahaʻo Church",
+      "category": "place_of_worship",
+      "summary": "Church built in the 1840s from coral blocks cut from the reef, once the royal chapel of the Hawaiian kingdom.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Kawaiahao Church, Honolulu",
+      "lat": 21.30437,
+      "lon": -157.85797,
+      "verified": {
+        "source": "overture",
+        "id": "9d3bbb1c-ea7f-4ccb-a116-a2d393fb8a07",
+        "name": "Kawaiahao Church",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.304,
+        "authorLon": -157.858
+      }
+    },
+    {
+      "id": "pick-hon-chinatown",
+      "title": "Chinatown",
+      "category": "historic_site",
+      "summary": "Old two-storey blocks of lei stands, noodle factories, herbal shops and markets; go in the morning when stalls are busiest.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Chinatown, Honolulu",
+      "lat": 21.31179,
+      "lon": -157.86363,
+      "verified": {
+        "source": "overture",
+        "id": "d8c793ae-78a7-46ae-8a62-c28294e41d98",
+        "name": "Chinatown",
+        "distanceM": 171,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.312,
+        "authorLon": -157.862
+      }
+    },
+    {
+      "id": "pick-hon-foster-botanical-garden",
+      "title": "Foster Botanical Garden",
+      "category": "park_garden",
+      "summary": "Downtown garden of giant tropical trees, palms and orchids, some planted in the 1850s, on the edge of Chinatown.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 10,
+      "mapsQuery": "Foster Botanical Garden, Honolulu",
+      "lat": 21.31682,
+      "lon": -157.85905,
+      "verified": {
+        "source": "overture",
+        "id": "6f59d98a-179e-40f2-aa71-30d89146b959",
+        "name": "Foster Botanical Garden",
+        "distanceM": 20,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.317,
+        "authorLon": -157.859
+      }
+    },
+    {
+      "id": "pick-hon-hanauma-bay",
+      "title": "Hanauma Bay Nature Preserve",
+      "category": "nature_spot",
+      "summary": "Collapsed volcanic crater bay with a protected reef for snorkelling; reservations open two days ahead and sell out.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Hanauma Bay Nature Preserve, Honolulu",
+      "lat": 21.269,
+      "lon": -157.694,
+      "verified": null
+    },
+    {
+      "id": "pick-hon-makapuu-lighthouse-trail",
+      "title": "Makapuu Point Lighthouse Trail",
+      "nameLocal": "Makapuʻu Point Lighthouse Trail",
+      "category": "hike",
+      "summary": "Paved path up to a red-roofed lighthouse over the windward coast; humpback whales pass offshore in winter.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Makapuu Point Lighthouse Trail, Honolulu",
+      "lat": 21.30624,
+      "lon": -157.65588,
+      "verified": {
+        "source": "overture",
+        "id": "b90cede7-7c40-4608-a812-fe7dcc0f7879",
+        "name": "Makapuu Point Lighthouse Trail",
+        "distanceM": 472,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.302,
+        "authorLon": -157.656
+      }
+    },
+    {
+      "id": "pick-hon-kaiwa-ridge",
+      "title": "Lanikai Pillbox Trail",
+      "category": "hike",
+      "summary": "Short steep climb on Kaiwa Ridge to old concrete bunkers above Lanikai, with views of the Mokulua islets at sunrise.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lanikai Pillbox Trail, Honolulu",
+      "lat": 21.38781,
+      "lon": -157.71565,
+      "verified": {
+        "source": "overture",
+        "id": "fdc9bc53-e530-4743-867b-8d9bcb4497f2",
+        "name": "Lanikai Pillbox Trail",
+        "distanceM": 277,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.389,
+        "authorLon": -157.718
+      }
+    },
+    {
+      "id": "pick-hon-kailua-beach",
+      "title": "Kailua Beach Park",
+      "category": "beach",
+      "summary": "Long white-sand beach on the windward side, calmer than Waikiki, where kayakers paddle out to the offshore islets.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kailua Beach Park, Honolulu",
+      "lat": 21.39742,
+      "lon": -157.72722,
+      "verified": {
+        "source": "overture",
+        "id": "c379df48-b8a9-46c1-95b3-fec150829479",
+        "name": "Kailua Beach Park",
+        "distanceM": 104,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.398,
+        "authorLon": -157.728
+      }
+    },
+    {
+      "id": "pick-hon-pali-lookout",
+      "title": "Nuuanu Pali Lookout",
+      "nameLocal": "Nuʻuanu Pali Lookout",
+      "category": "viewpoint",
+      "summary": "Windy cliff-top lookout over the Koolau range and windward coast, site of a decisive 1795 battle for Oahu.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Nuuanu Pali Lookout, Honolulu",
+      "lat": 21.36711,
+      "lon": -157.79306,
+      "verified": {
+        "source": "overture",
+        "id": "d819b2d3-1299-49be-8db6-1aa5940f3447",
+        "name": "Pali Lookout",
+        "distanceM": 13,
+        "score": 0.786,
+        "release": "2026-12-16.0",
+        "authorLat": 21.367,
+        "authorLon": -157.793,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-hon-manoa-falls",
+      "title": "Manoa Falls Trail",
+      "nameLocal": "Mānoa Falls Trail",
+      "category": "hike",
+      "summary": "Muddy rainforest trail up Manoa Valley to a tall, thin waterfall; wear shoes that can get dirty and bring repellent.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Manoa Falls Trail, Honolulu",
+      "lat": 21.33111,
+      "lon": -157.80156,
+      "verified": {
+        "source": "overture",
+        "id": "7a0cf0d0-0e93-4907-a94e-76517b060069",
+        "name": "Oahu Manoa Falls Trail",
+        "distanceM": 218,
+        "score": 0.882,
+        "release": "2026-12-16.0",
+        "authorLat": 21.333,
+        "authorLon": -157.801
+      }
+    },
+    {
+      "id": "pick-hon-kapiolani-park",
+      "title": "Kapiolani Park",
+      "nameLocal": "Kapiʻolani Park",
+      "category": "park_garden",
+      "summary": "Big lawns and banyans at the Diamond Head end of Waikiki, beside the zoo, the bandstand and the Waikiki Aquarium.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kapiolani Park, Honolulu",
+      "lat": 21.26917,
+      "lon": -157.81889,
+      "verified": {
+        "source": "overture",
+        "id": "b6522e25-9fc0-47fb-adc9-3ad13046fe8f",
+        "name": "Kapiolani Park",
+        "distanceM": 347,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.268,
+        "authorLon": -157.822
+      }
+    },
+    {
+      "id": "pick-hon-waikiki-aquarium",
+      "title": "Waikiki Aquarium",
+      "category": "aquarium_zoo",
+      "summary": "Small seaside aquarium focused on Pacific reef life, with Hawaiian monk seals and a living coral exhibit.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Waikiki Aquarium, Honolulu",
+      "lat": 21.26583,
+      "lon": -157.8215,
+      "verified": {
+        "source": "overture",
+        "id": "57193dd5-6aa9-4857-98bc-60e2097c3af0",
+        "name": "Waikiki Aquarium",
+        "distanceM": 55,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.266,
+        "authorLon": -157.822
+      }
+    },
+    {
+      "id": "pick-hon-house-without-a-key",
+      "title": "House Without a Key",
+      "category": "performance",
+      "summary": "Open-air terrace at the Halekulani where Hawaiian musicians play and a hula dancer performs under a kiawe tree at sunset.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "House Without a Key, Honolulu",
+      "lat": 21.27749,
+      "lon": -157.83195,
+      "verified": {
+        "source": "overture",
+        "id": "203d26d9-855f-4722-960a-7a305885229c",
+        "name": "House Without A Key",
+        "distanceM": 122,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.278,
+        "authorLon": -157.833
+      }
+    },
+    {
+      "id": "pick-hon-international-market-place",
+      "title": "International Market Place",
+      "category": "shopping",
+      "summary": "Open-air Waikiki mall built around a huge old banyan, with shops, a food court and free hula shows on some evenings.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "International Market Place, Honolulu",
+      "lat": 21.27823,
+      "lon": -157.82657,
+      "verified": {
+        "source": "overture",
+        "id": "37f93123-bd07-4ff4-ae18-dcb17f07480d",
+        "name": "International Market Place",
+        "distanceM": 64,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.278,
+        "authorLon": -157.826
+      }
+    },
+    {
+      "id": "pick-hon-kcc-farmers-market",
+      "title": "KCC Farmers' Market",
+      "category": "market",
+      "summary": "Saturday morning market at Kapiolani Community College with tropical fruit, poke, abalone and Kona coffee stalls.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "KCC Farmers' Market, Honolulu",
+      "lat": 21.2702,
+      "lon": -157.80254,
+      "verified": {
+        "source": "overture",
+        "id": "4e071939-9d93-4e64-8153-005f2380737a",
+        "name": "KCC Farmers' Market",
+        "distanceM": 161,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.27,
+        "authorLon": -157.801
+      }
+    },
+    {
+      "id": "pick-hon-leonards-bakery",
+      "title": "Leonard's Bakery",
+      "category": "dessert_bakery",
+      "summary": "Kapahulu Avenue bakery frying Portuguese malasadas since 1952; eat them hot from the pink box, sugared or filled.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Leonard's Bakery, Honolulu",
+      "lat": 21.28492,
+      "lon": -157.81339,
+      "verified": {
+        "source": "overture",
+        "id": "dd1c4cbf-c2b1-40b2-9c2d-64309b94c8a5",
+        "name": "Leonard's Bakery",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.285,
+        "authorLon": -157.813
+      }
+    },
+    {
+      "id": "pick-hon-rainbow-drive-in",
+      "title": "Rainbow Drive-In",
+      "category": "restaurant",
+      "summary": "Plate-lunch counter open since 1961, serving loco moco, mixed plates and chili with rice and mac salad.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Rainbow Drive-In, Honolulu",
+      "lat": 21.27594,
+      "lon": -157.81458,
+      "verified": {
+        "source": "overture",
+        "id": "a7ebece5-8276-4b1c-9b25-f276cefc0cfe",
+        "name": "Rainbow Drive-In",
+        "distanceM": 456,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.28,
+        "authorLon": -157.814
+      }
+    },
+    {
+      "id": "pick-hon-helenas-hawaiian-food",
+      "title": "Helena's Hawaiian Food",
+      "category": "restaurant",
+      "summary": "Family-run Kalihi spot since 1946 for kalua pig, laulau, pipikaula short ribs and poi; often busy, so go early.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Helena's Hawaiian Food, Honolulu",
+      "lat": 21.33085,
+      "lon": -157.86516,
+      "verified": {
+        "source": "overture",
+        "id": "a395e673-74ab-4968-95f0-44174db18f8f",
+        "name": "Helena's Hawaiian Food",
+        "distanceM": 409,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.33,
+        "authorLon": -157.869
+      }
+    },
+    {
+      "id": "pick-hon-haleiwa",
+      "title": "Haleiwa",
+      "nameLocal": "Haleʻiwa",
+      "category": "historic_site",
+      "summary": "North Shore surf town of shave ice stands, garlic shrimp trucks and board shops; giant winter waves break at nearby beaches.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Haleiwa, Honolulu",
+      "lat": 21.5813,
+      "lon": -158.10501,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "83552f04-57c0-4efe-ae1e-066930755793",
+        "name": "Cafe Haleiwa",
+        "distanceM": 1208,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.592,
+        "authorLon": -158.103
+      }
+    },
+    {
+      "id": "pick-hon-polynesian-cultural-center",
+      "title": "Polynesian Cultural Center",
+      "category": "cultural_centre",
+      "summary": "Laie park with villages of six Pacific island cultures, canoe pageants and an evening luau and fire-knife show.",
+      "durationMin": 480,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 130,
+      "mapsQuery": "Polynesian Cultural Center, Honolulu",
+      "lat": 21.64057,
+      "lon": -157.92108,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "34c01d35-5bf4-4e64-b4b6-bc0f75259841",
+        "name": "Polynesian Cultural Center",
+        "distanceM": 64,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.64,
+        "authorLon": -157.921
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-hon-waikiki",
+      "name": "Waikiki",
+      "vibes": [
+        "beach",
+        "central",
+        "nightlife"
+      ],
+      "lat": 21.279,
+      "lon": -157.829
+    },
+    {
+      "id": "area-hon-ala-moana-kakaako",
+      "name": "Ala Moana and Kakaako",
+      "vibes": [
+        "food",
+        "transit"
+      ],
+      "lat": 21.293,
+      "lon": -157.849
+    },
+    {
+      "id": "area-hon-downtown-chinatown",
+      "name": "Downtown and Chinatown",
+      "vibes": [
+        "culture",
+        "food",
+        "budget"
+      ],
+      "lat": 21.311,
+      "lon": -157.861
+    },
+    {
+      "id": "area-hon-kailua",
+      "name": "Kailua",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 21.397,
+      "lon": -157.739
+    }
+  ]
+}

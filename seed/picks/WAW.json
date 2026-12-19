@@ -1,0 +1,692 @@
+{
+  "city": "WAW",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-waw-old-town-square",
+      "title": "Old Town Market Square",
+      "nameLocal": "Rynek Starego Miasta",
+      "category": "historic_site",
+      "summary": "The square rebuilt brick by brick after 1945 from paintings and photographs, with the Mermaid statue at its centre.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Old Town Market Square, Warsaw",
+      "lat": 52.24978,
+      "lon": 21.01217,
+      "verified": {
+        "source": "overture",
+        "id": "179c6970-0291-4096-a300-b25eb625a3cd",
+        "name": "Lodowisko Rynek Starego Miasta",
+        "distanceM": 27,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 52.25,
+        "authorLon": 21.012
+      }
+    },
+    {
+      "id": "pick-waw-royal-castle",
+      "title": "Royal Castle",
+      "nameLocal": "Zamek Królewski w Warszawie",
+      "category": "castle_palace",
+      "summary": "The reconstructed residence of Polish kings, with Canaletto's views of Warsaw used to rebuild the city.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Royal Castle, Warsaw",
+      "lat": 52.25027,
+      "lon": 21.01131,
+      "verified": {
+        "source": "overture",
+        "id": "d2282a99-b2fe-4b70-843d-fef8c5c5bde3",
+        "name": "Zamek królewski w Warszawie",
+        "distanceM": 356,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.248,
+        "authorLon": 21.015
+      }
+    },
+    {
+      "id": "pick-waw-warsaw-rising-museum",
+      "title": "Warsaw Rising Museum",
+      "nameLocal": "Muzeum Powstania Warszawskiego",
+      "category": "museum",
+      "summary": "An immersive museum of the 1944 uprising in a former tram power station, with a replica bomber and a sewer passage.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Warsaw Rising Museum, Warsaw",
+      "lat": 52.232,
+      "lon": 20.981,
+      "verified": null
+    },
+    {
+      "id": "pick-waw-polin",
+      "title": "POLIN Museum of the History of Polish Jews",
+      "nameLocal": "Muzeum Historii Żydów Polskich POLIN",
+      "category": "museum",
+      "summary": "A thousand years of Polish Jewish life told in a striking building on the site of the wartime ghetto.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "POLIN Museum of the History of Polish Jews, Warsaw",
+      "lat": 52.24939,
+      "lon": 20.99353,
+      "verified": {
+        "source": "overture",
+        "id": "3cb27120-b61f-44eb-af2a-730f56a4e697",
+        "name": "POLIN Museum of the History of Polish Jews",
+        "distanceM": 56,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.249,
+        "authorLon": 20.993
+      }
+    },
+    {
+      "id": "pick-waw-chopin-museum",
+      "title": "Fryderyk Chopin Museum",
+      "nameLocal": "Muzeum Fryderyka Chopina",
+      "category": "museum",
+      "summary": "An interactive museum in the Ostrogski Palace with Chopin's last piano and listening booths for his works.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Fryderyk Chopin Museum, Warsaw",
+      "lat": 52.23653,
+      "lon": 21.02275,
+      "verified": {
+        "source": "overture",
+        "id": "51fe54af-cd86-4319-b8d5-08789a87446f",
+        "name": "Muzeum Fryderyka Chopina",
+        "distanceM": 55,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.237,
+        "authorLon": 21.023
+      }
+    },
+    {
+      "id": "pick-waw-palace-of-culture",
+      "title": "Palace of Culture and Science",
+      "nameLocal": "Pałac Kultury i Nauki",
+      "category": "viewpoint",
+      "summary": "Stalin's 1955 gift to the city; the 30th-floor terrace gives the best view, since it is the one building not in it.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Palace of Culture and Science, Warsaw",
+      "lat": 52.23199,
+      "lon": 21.00602,
+      "verified": {
+        "source": "overture",
+        "id": "edbc850e-96d5-4a89-abe0-673140cde668",
+        "name": "Palace of Culture and Science",
+        "distanceM": 1,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.232,
+        "authorLon": 21.006
+      }
+    },
+    {
+      "id": "pick-waw-tomb-unknown-soldier",
+      "title": "Tomb of the Unknown Soldier",
+      "nameLocal": "Grób Nieznanego Żołnierza",
+      "category": "monument",
+      "summary": "An eternal flame under the surviving arcade of the Saxon Palace, with the changing of the guard every hour.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Tomb of the Unknown Soldier, Warsaw",
+      "lat": 52.241,
+      "lon": 21.011,
+      "verified": null
+    },
+    {
+      "id": "pick-waw-zacheta",
+      "title": "Zachęta National Gallery of Art",
+      "nameLocal": "Zachęta – Narodowa Galeria Sztuki",
+      "category": "gallery",
+      "summary": "A 19th-century gallery with changing shows of contemporary Polish and international art, near the Saxon Garden.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Zachęta National Gallery of Art, Warsaw",
+      "lat": 52.23938,
+      "lon": 21.01142,
+      "verified": {
+        "source": "overture",
+        "id": "f9880069-284d-4945-88cc-91aec483422c",
+        "name": "Zachęta Narodowa Galeria Sztuki",
+        "distanceM": 105,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.239,
+        "authorLon": 21.01
+      }
+    },
+    {
+      "id": "pick-waw-neon-museum",
+      "title": "Neon Museum",
+      "nameLocal": "Muzeum Neonów",
+      "category": "museum",
+      "summary": "Rescued Cold War neon signs glowing in a factory hall at Soho Factory in Praga.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Neon Museum, Warsaw",
+      "lat": 52.2502,
+      "lon": 21.06226,
+      "verified": {
+        "source": "overture",
+        "id": "551f5607-76b9-4705-b7ec-6ce3022c4a03",
+        "name": "Muzeum Neonów",
+        "distanceM": 480,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.247,
+        "authorLon": 21.067
+      }
+    },
+    {
+      "id": "pick-waw-vodka-museum",
+      "title": "Polish Vodka Museum",
+      "nameLocal": "Muzeum Polskiej Wódki",
+      "category": "museum",
+      "summary": "A guided tour with tasting in the old Koneser distillery in Praga, now a quarter of restaurants and shops.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Polish Vodka Museum, Warsaw",
+      "lat": 52.25517,
+      "lon": 21.04597,
+      "verified": {
+        "source": "overture",
+        "id": "53d10a85-0c68-42b0-972a-91bff72919a4",
+        "name": "Muzeum Polskiej Wódki",
+        "distanceM": 113,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.256,
+        "authorLon": 21.045
+      }
+    },
+    {
+      "id": "pick-waw-copernicus-science-centre",
+      "title": "Copernicus Science Centre",
+      "nameLocal": "Centrum Nauki Kopernik",
+      "category": "science_tech",
+      "summary": "Hundreds of hands-on experiments and a planetarium on the Vistula; weekends are crowded, so book ahead.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Copernicus Science Centre, Warsaw",
+      "lat": 52.2418,
+      "lon": 21.02849,
+      "verified": {
+        "source": "overture",
+        "id": "ff92199e-accf-4a43-9730-87f92c936be7",
+        "name": "Copernicus Science Centre",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.242,
+        "authorLon": 21.029
+      }
+    },
+    {
+      "id": "pick-waw-wilanow",
+      "title": "Wilanów Palace",
+      "nameLocal": "Pałac w Wilanowie",
+      "category": "castle_palace",
+      "summary": "King Jan III Sobieski's baroque summer palace with Italianate gardens, a bus ride south of the centre.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Wilanów Palace, Warsaw",
+      "lat": 52.16513,
+      "lon": 21.08961,
+      "verified": {
+        "source": "overture",
+        "id": "7a75e5ee-1df2-415d-bda8-52e27b0075af",
+        "name": "Pałac w Wilanowie",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.165,
+        "authorLon": 21.09
+      }
+    },
+    {
+      "id": "pick-waw-lazienki",
+      "title": "Łazienki Park",
+      "nameLocal": "Łazienki Królewskie",
+      "category": "park_garden",
+      "summary": "A royal park with the Palace on the Isle and free Sunday Chopin concerts at his monument in summer.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Łazienki Park, Warsaw",
+      "lat": 52.21511,
+      "lon": 21.03514,
+      "verified": {
+        "source": "overture",
+        "id": "94f9be03-80be-4376-bd30-1b67f5ea83e5",
+        "name": "Muzeum Łazienki Królewskie",
+        "distanceM": 16,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 52.215,
+        "authorLon": 21.035
+      }
+    },
+    {
+      "id": "pick-waw-vistula-boulevards",
+      "title": "Vistula Boulevards",
+      "nameLocal": "Bulwary Wiślane",
+      "category": "park_garden",
+      "summary": "A riverside promenade below Powiśle with summer bars and beach spots looking across to the wild east bank.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Vistula Boulevards, Warsaw",
+      "lat": 52.24467,
+      "lon": 21.02531,
+      "verified": {
+        "source": "overture",
+        "id": "7ec86b29-285e-41bb-8cf6-9f3e4c1518d1",
+        "name": "Vistula Boulevards",
+        "distanceM": 192,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.243,
+        "authorLon": 21.026
+      }
+    },
+    {
+      "id": "pick-waw-buw-garden",
+      "title": "University Library Roof Garden",
+      "nameLocal": "Ogród na dachu BUW",
+      "category": "park_garden",
+      "summary": "One of Europe's largest roof gardens, with paths and bridges looking over the Vistula and the library's glass roof.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "University Library Roof Garden, Warsaw",
+      "lat": 52.24169,
+      "lon": 21.02871,
+      "verified": {
+        "source": "overture",
+        "id": "4dcbc8ce-7cbc-49b5-8189-162db5601a1f",
+        "name": "Ogród na dachu CNK",
+        "distanceM": 291,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 52.243,
+        "authorLon": 21.025
+      }
+    },
+    {
+      "id": "pick-waw-kampinos",
+      "title": "Kampinos National Park",
+      "nameLocal": "Kampinoski Park Narodowy",
+      "category": "hike",
+      "summary": "Forest and inland sand dunes on the city's edge, with marked trails from Truskaw and easy cycling.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Kampinos National Park, Warsaw",
+      "lat": 52.30289,
+      "lon": 20.87278,
+      "verified": {
+        "source": "overture",
+        "id": "108fa5f0-b7df-4e60-b3ec-c2c71d3f7433",
+        "name": "Kampinowski Park Narodowy",
+        "distanceM": 1676,
+        "score": 0.973,
+        "release": "2026-12-16.0",
+        "authorLat": 52.311,
+        "authorLon": 20.852
+      }
+    },
+    {
+      "id": "pick-waw-hala-koszyki",
+      "title": "Hala Koszyki",
+      "category": "street_food",
+      "summary": "A restored 1909 market hall turned food hall with dozens of counters and bars, buzzing in the evening.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "nightlife"
+      ],
+      "mapsQuery": "Hala Koszyki, Warsaw",
+      "lat": 52.22257,
+      "lon": 21.0107,
+      "verified": {
+        "source": "overture",
+        "id": "ddb0a2d8-0943-4183-813b-1cd9fa161989",
+        "name": "Hala Koszyki",
+        "distanceM": 101,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.223,
+        "authorLon": 21.012
+      }
+    },
+    {
+      "id": "pick-waw-hala-gwardii",
+      "title": "Hala Gwardii",
+      "category": "street_food",
+      "summary": "A former boxing hall and market near Mirów with produce stalls by day and street-food stands at weekends.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Hala Gwardii, Warsaw",
+      "lat": 52.23933,
+      "lon": 20.99963,
+      "verified": {
+        "source": "overture",
+        "id": "21293bb9-bbb1-4545-a910-b63de216ca75",
+        "name": "Hala Gwardii",
+        "distanceM": 541,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.235,
+        "authorLon": 20.996
+      }
+    },
+    {
+      "id": "pick-waw-bar-bambino",
+      "title": "Bar Mleczny Bambino",
+      "nameLocal": "Bar Bambino",
+      "category": "restaurant",
+      "summary": "A milk bar on Krucza serving cheap pierogi, soups and naleśniki in the style of a communist-era canteen.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Bar Mleczny Bambino, Warsaw",
+      "lat": 52.22681,
+      "lon": 21.01766,
+      "verified": {
+        "source": "overture",
+        "id": "bce3219e-da6c-4750-8d87-640af0a54cb8",
+        "name": "Bar mleczny Bambino",
+        "distanceM": 160,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.228,
+        "authorLon": 21.019
+      }
+    },
+    {
+      "id": "pick-waw-wedel",
+      "title": "E. Wedel Chocolate Lounge",
+      "nameLocal": "Pijalnia Czekolady E. Wedel",
+      "category": "dessert_bakery",
+      "summary": "The historic Wedel chocolate shop on Szpitalna, serving thick drinking chocolate in a pre-war interior.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "E. Wedel Chocolate Lounge, Warsaw",
+      "lat": 52.23328,
+      "lon": 21.01481,
+      "verified": {
+        "source": "overture",
+        "id": "6649a47a-b182-4103-b8c6-603026ec1553",
+        "name": "Pijalnia Czekolady E.Wedel",
+        "distanceM": 98,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.234,
+        "authorLon": 21.014
+      }
+    },
+    {
+      "id": "pick-waw-nowy-swiat",
+      "title": "Nowy Świat and Krakowskie Przedmieście",
+      "nameLocal": "Nowy Świat",
+      "category": "shopping",
+      "summary": "The royal route of palaces, churches and cafés between the Old Town and the Three Crosses Square.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Nowy Świat and Krakowskie Przedmieście, Warsaw",
+      "lat": 52.23681,
+      "lon": 21.01781,
+      "verified": {
+        "source": "overture",
+        "id": "6c839d98-59b3-4d50-8d41-8b6f3a2b68ea",
+        "name": "Nowy Nowy Świat",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.237,
+        "authorLon": 21.018
+      }
+    },
+    {
+      "id": "pick-waw-pawilony",
+      "title": "Pawilony Nowy Świat",
+      "nameLocal": "Pawilony",
+      "category": "nightlife",
+      "summary": "A courtyard maze of tiny bar pavilions behind Nowy Świat, the city centre's late-night drinking den.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Pawilony Nowy Świat, Warsaw",
+      "lat": 52.23289,
+      "lon": 21.01998,
+      "verified": {
+        "source": "overture",
+        "id": "4949831e-5413-427f-8838-4b776ea24585",
+        "name": "Pawilony Nowy Świat",
+        "distanceM": 124,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.234,
+        "authorLon": 21.02
+      }
+    },
+    {
+      "id": "pick-waw-pge-narodowy",
+      "title": "PGE National Stadium",
+      "nameLocal": "PGE Narodowy",
+      "category": "sports_venue",
+      "summary": "The basket-weave national stadium on the Praga riverbank, home to Poland's football team, with stadium tours.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "PGE National Stadium, Warsaw",
+      "lat": 52.23936,
+      "lon": 21.04552,
+      "verified": {
+        "source": "overture",
+        "id": "d0b62ab4-204d-479d-8673-5f0c55723168",
+        "name": "PGE Narodowy",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.24,
+        "authorLon": 21.046
+      }
+    },
+    {
+      "id": "pick-waw-zelazowa-wola",
+      "title": "Żelazowa Wola",
+      "category": "museum",
+      "summary": "Chopin's birthplace, a manor house in a landscaped park west of Warsaw, with piano recitals on summer Sundays.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Żelazowa Wola, Sochaczew",
+      "dayTrip": true,
+      "lat": 52.25839,
+      "lon": 20.30912,
+      "verified": {
+        "source": "overture",
+        "id": "9010ac4b-e55f-4b85-9196-711477e23a48",
+        "name": "Sonata Restaurant at Żelazowa Wola",
+        "distanceM": 300,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 52.261,
+        "authorLon": 20.308
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-waw-srodmiescie",
+      "name": "Śródmieście",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 52.231,
+      "lon": 21.012
+    },
+    {
+      "id": "area-waw-old-town",
+      "name": "Old Town and New Town",
+      "vibes": [
+        "culture",
+        "quiet"
+      ],
+      "lat": 52.25,
+      "lon": 21.01
+    },
+    {
+      "id": "area-waw-praga",
+      "name": "Praga",
+      "vibes": [
+        "nightlife",
+        "budget"
+      ],
+      "lat": 52.252,
+      "lon": 21.04
+    },
+    {
+      "id": "area-waw-mokotow",
+      "name": "Mokotów",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 52.2,
+      "lon": 21.02
+    },
+    {
+      "id": "area-waw-powisle",
+      "name": "Powiśle",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 52.238,
+      "lon": 21.03
+    }
+  ]
+}

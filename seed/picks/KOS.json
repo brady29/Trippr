@@ -1,0 +1,423 @@
+{
+  "city": "KOS",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-kos-otres-beach",
+      "title": "Otres Beach",
+      "nameLocal": "ឆ្នេរអូរត្រេះ",
+      "category": "beach",
+      "summary": "A long, quieter beach south of town with low-key bungalows and casuarina shade, far from the casino strip.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Otres Beach, Sihanoukville",
+      "lat": 10.56939,
+      "lon": 103.55292,
+      "verified": {
+        "source": "overture",
+        "id": "2e5612d3-e63b-4ba7-be63-c05420b9eac2",
+        "name": "Otres Beach",
+        "distanceM": 649,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.565,
+        "authorLon": 103.549
+      }
+    },
+    {
+      "id": "pick-kos-ochheuteal-beach",
+      "title": "Ochheuteal Beach",
+      "nameLocal": "ឆ្នេរអូរឈើទាល",
+      "category": "beach",
+      "summary": "The main town beach, a broad strand with deckchairs and seafood shacks, joined at its northern end by Serendipity Beach.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ochheuteal Beach, Sihanoukville",
+      "lat": 10.60742,
+      "lon": 103.52416,
+      "verified": {
+        "source": "overture",
+        "id": "991a202d-aa15-4cd5-852f-cc6520107bf2",
+        "name": "Ochheuteal Beach",
+        "distanceM": 1820,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.597,
+        "authorLon": 103.537
+      }
+    },
+    {
+      "id": "pick-kos-serendipity-beach",
+      "title": "Serendipity Beach",
+      "nameLocal": "ឆ្នេរសេរីនឌីភីធី",
+      "category": "nightlife",
+      "summary": "A short stretch of beach bars at the north end of Ochheuteal by the pier where island boats depart.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Serendipity Beach, Sihanoukville",
+      "lat": 10.605,
+      "lon": 103.528,
+      "verified": null
+    },
+    {
+      "id": "pick-kos-independence-beach",
+      "title": "Independence Beach",
+      "nameLocal": "ឆ្នេរឯករាជ្យ",
+      "category": "beach",
+      "summary": "A calm beach below the restored 1960s Independence Hotel, good for sunset swims away from the crowds.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Independence Beach, Sihanoukville",
+      "lat": 10.61499,
+      "lon": 103.4977,
+      "verified": {
+        "source": "overture",
+        "id": "a456e101-960e-4bf6-8065-a6f06427202a",
+        "name": "Independence Beach",
+        "distanceM": 1250,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.626,
+        "authorLon": 103.5
+      }
+    },
+    {
+      "id": "pick-kos-sokha-beach",
+      "title": "Sokha Beach",
+      "nameLocal": "ឆ្នេរសុខា",
+      "category": "beach",
+      "summary": "A bright white curve of sand mostly fronted by the Sokha resort, with clear water at its public eastern end.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Sokha Beach, Sihanoukville",
+      "lat": 10.616,
+      "lon": 103.508,
+      "verified": null
+    },
+    {
+      "id": "pick-kos-koh-rong",
+      "title": "Koh Rong",
+      "nameLocal": "កោះរ៉ុង",
+      "category": "nature_spot",
+      "summary": "A jungle island with long white beaches and bioluminescent plankton at night, reached by fast ferry from the pier.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Koh Rong",
+      "lat": 10.68674,
+      "lon": 103.28786,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "9f57c8e5-2bc2-4a77-95c6-d64fd80e549a",
+        "name": "កោះរ៉ុង",
+        "distanceM": 5433,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.7,
+        "authorLon": 103.24,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-kos-koh-rong-samloem",
+      "title": "Koh Rong Samloem",
+      "nameLocal": "កោះរ៉ុងសន្លឹម",
+      "category": "beach",
+      "summary": "A quieter island than Koh Rong; Saracen Bay's calm water and a jungle trail to Lazy Beach fill an easy day.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Koh Rong Samloem",
+      "lat": 10.58139,
+      "lon": 103.30572,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "8c58b7cb-c374-462f-9a12-ff49db9a5755",
+        "name": "កោះរុងសន្លឹម",
+        "distanceM": 644,
+        "score": 0.949,
+        "release": "2026-12-16.0",
+        "authorLat": 10.58,
+        "authorLon": 103.3
+      }
+    },
+    {
+      "id": "pick-kos-koh-ta-kiev",
+      "title": "Koh Ta Kiev",
+      "nameLocal": "កោះតាគៀវ",
+      "category": "nature_spot",
+      "summary": "A small, almost undeveloped island off Otres with simple hideaways, reached by long-tail boat.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Koh Ta Kiev, Sihanoukville",
+      "lat": 10.49459,
+      "lon": 103.58648,
+      "verified": {
+        "source": "overture",
+        "id": "26741351-8837-425f-94d5-3e7a1c95bdae",
+        "name": "Koh Takeav",
+        "distanceM": 1756,
+        "score": 0.812,
+        "release": "2026-12-16.0",
+        "authorLat": 10.51,
+        "authorLon": 103.59,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-kos-ream-national-park",
+      "title": "Ream National Park",
+      "nameLocal": "ឧទ្យានជាតិរាម",
+      "category": "nature_spot",
+      "summary": "Mangroves, a river and empty beaches east of the airport; boat trips with rangers look for dolphins and hornbills.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Ream National Park, Sihanoukville",
+      "lat": 10.50641,
+      "lon": 103.73435,
+      "verified": {
+        "source": "overture",
+        "id": "9b8f580d-3473-48f7-be93-b29412903b3a",
+        "name": "Ream National Park",
+        "distanceM": 9588,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.53,
+        "authorLon": 103.65,
+        "reviewed": true
+      },
+      "dayTrip": true
+    },
+    {
+      "id": "pick-kos-kbal-chhay-falls",
+      "title": "Kbal Chhay Waterfall",
+      "nameLocal": "ទឹកធ្លាក់ក្បាលឆាយ",
+      "category": "nature_spot",
+      "summary": "A series of cascades in the hills north of town, popular with local families for picnics in the rainy season.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Kbal Chhay Waterfall, Sihanoukville",
+      "lat": 10.67517,
+      "lon": 103.60883,
+      "verified": {
+        "source": "overture",
+        "id": "462d9d5a-30b2-4862-9f49-8ece6e779206",
+        "name": "Kbal Chay Waterfall",
+        "distanceM": 3719,
+        "score": 0.967,
+        "release": "2026-12-16.0",
+        "authorLat": 10.687,
+        "authorLon": 103.577,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-kos-wat-leu",
+      "title": "Wat Leu",
+      "nameLocal": "វត្តលើ",
+      "category": "temple_shrine",
+      "summary": "A hilltop pagoda above the town with gilded naga stairs and a view across the port and the bay.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Wat Leu, Sihanoukville",
+      "lat": 10.63502,
+      "lon": 103.52196,
+      "verified": {
+        "source": "overture",
+        "id": "814b2cbc-3743-4c89-9a96-98b62502eab1",
+        "name": "Wat Leu",
+        "distanceM": 802,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.629,
+        "authorLon": 103.526
+      }
+    },
+    {
+      "id": "pick-kos-wat-krom",
+      "title": "Wat Krom",
+      "nameLocal": "វត្តក្រោម",
+      "category": "temple_shrine",
+      "summary": "A seaside pagoda on a slope above Victory Beach, its terrace looking out over the water toward the islands.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Wat Krom, Sihanoukville",
+      "lat": 10.62238,
+      "lon": 103.50291,
+      "verified": {
+        "source": "overture",
+        "id": "91f63e70-1f89-4a3c-9368-9b5727e1e0ac",
+        "name": "Wat Krom",
+        "distanceM": 1028,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.62,
+        "authorLon": 103.512
+      }
+    },
+    {
+      "id": "pick-kos-phsar-leu",
+      "title": "Phsar Leu Market",
+      "nameLocal": "ផ្សារលើ",
+      "category": "market",
+      "summary": "The town's central market for fresh seafood, fruit and household goods, with noodle stalls for breakfast.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Phsar Leu Market, Sihanoukville",
+      "lat": 10.62316,
+      "lon": 103.52927,
+      "verified": {
+        "source": "overture",
+        "id": "c2ce2c73-7df9-4d11-94af-70178e6958cf",
+        "name": "Phsar Leu Market",
+        "distanceM": 715,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.625,
+        "authorLon": 103.523
+      }
+    },
+    {
+      "id": "pick-kos-golden-lions",
+      "title": "Golden Lions Monument",
+      "nameLocal": "រង្វង់មូលតោមាស",
+      "category": "monument",
+      "summary": "The roundabout statue of two golden lions that marks Sihanoukville, a handy landmark between the beaches.",
+      "durationMin": 15,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Golden Lions Monument, Sihanoukville",
+      "lat": 10.61,
+      "lon": 103.526,
+      "verified": null
+    },
+    {
+      "id": "pick-kos-bokor-national-park",
+      "title": "Bokor National Park",
+      "nameLocal": "ឧទ្យានជាតិបូកគោ",
+      "category": "nature_spot",
+      "summary": "A misty plateau above Kampot with a ruined French hill station church and a view down to the sea and Phu Quoc.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Bokor National Park",
+      "lat": 10.64223,
+      "lon": 104.02734,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "bc04be8d-2dbd-474f-b28b-a01684d725e2",
+        "name": "Bokor National Park",
+        "distanceM": 2599,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.62,
+        "authorLon": 104.02
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-kos-otres",
+      "name": "Otres Beach",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 10.567,
+      "lon": 103.55
+    },
+    {
+      "id": "area-kos-serendipity",
+      "name": "Serendipity and Ochheuteal",
+      "vibes": [
+        "beach",
+        "nightlife"
+      ],
+      "lat": 10.603,
+      "lon": 103.53
+    },
+    {
+      "id": "area-kos-independence",
+      "name": "Independence Beach",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 10.625,
+      "lon": 103.502
+    }
+  ]
+}

@@ -1,0 +1,412 @@
+{
+  "city": "MYJ",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-myj-dogo-onsen-honkan",
+      "title": "Dogo Onsen Honkan",
+      "nameLocal": "道後温泉本館",
+      "category": "onsen_spa",
+      "summary": "Wooden bathhouse from 1894, one of Japan's oldest hot springs, newly restored and said to inspire Spirited Away's bathhouse.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Dogo Onsen Honkan, Matsuyama",
+      "lat": 33.85209,
+      "lon": 132.78621,
+      "verified": {
+        "source": "overture",
+        "id": "597acaec-81a5-4c95-8ed5-e3c63b26bb29",
+        "name": "道後温泉本館 又新殿",
+        "distanceM": 22,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 33.852,
+        "authorLon": 132.786
+      }
+    },
+    {
+      "id": "pick-myj-matsuyama-castle",
+      "title": "Matsuyama Castle",
+      "nameLocal": "松山城",
+      "category": "castle_palace",
+      "summary": "One of twelve original castle keeps, on a hilltop in the city centre, reached by ropeway or chairlift.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Matsuyama Castle, Matsuyama",
+      "lat": 33.84523,
+      "lon": 132.76566,
+      "verified": {
+        "source": "overture",
+        "id": "70592495-c8cf-4750-b0cc-6921c244bc15",
+        "name": "松山城",
+        "distanceM": 92,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.846,
+        "authorLon": 132.766
+      }
+    },
+    {
+      "id": "pick-myj-ropeway-street",
+      "title": "Ropeway Street",
+      "nameLocal": "ロープウェイ通り",
+      "category": "shopping",
+      "summary": "Pedestrian-friendly street at the foot of the castle ropeway, with citrus juice stands and small cafés.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Ropeway Street, Matsuyama",
+      "lat": 33.845,
+      "lon": 132.772,
+      "verified": null
+    },
+    {
+      "id": "pick-myj-okaido-gintengai",
+      "title": "Okaido and Gintengai",
+      "nameLocal": "大街道・銀天街",
+      "category": "shopping",
+      "summary": "L-shaped covered shopping arcades through downtown, ringed by Matsuyama's bars and restaurants.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "nightlife"
+      ],
+      "mapsQuery": "Okaido and Gintengai, Matsuyama",
+      "lat": 33.842,
+      "lon": 132.769,
+      "verified": null
+    },
+    {
+      "id": "pick-myj-ishite-ji",
+      "title": "Ishite-ji",
+      "nameLocal": "石手寺",
+      "category": "temple_shrine",
+      "summary": "Temple 51 of the Shikoku pilgrimage, with a national-treasure gate, a three-storey pagoda and an eerie cave passage.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Ishite-ji, Matsuyama",
+      "lat": 33.84791,
+      "lon": 132.79646,
+      "verified": {
+        "source": "overture",
+        "id": "cc904554-48ff-42fb-93a7-73d0f683fcd4",
+        "name": "Ishite-ji",
+        "distanceM": 44,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.848,
+        "authorLon": 132.796
+      }
+    },
+    {
+      "id": "pick-myj-bansuiso",
+      "title": "Bansuiso",
+      "nameLocal": "萬翠荘",
+      "category": "historic_site",
+      "summary": "French Renaissance-style villa built in 1922 for a former lord, set in woods below the castle and used as an art space.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Bansuiso, Matsuyama",
+      "lat": 33.84241,
+      "lon": 132.76817,
+      "verified": {
+        "source": "overture",
+        "id": "52500478-d6a7-4ec6-a3c6-c6fdf05374ed",
+        "name": "Bansuiso",
+        "distanceM": 411,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.845,
+        "authorLon": 132.765
+      }
+    },
+    {
+      "id": "pick-myj-haikara-dori",
+      "title": "Dogo Haikara-dori",
+      "nameLocal": "道後ハイカラ通り",
+      "category": "shopping",
+      "summary": "Covered shopping lane from the Dogo tram station to the bathhouse, selling Botchan dango, towels and mikan juice.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Dogo Haikara-dori, Matsuyama",
+      "lat": 33.85,
+      "lon": 132.787,
+      "verified": null
+    },
+    {
+      "id": "pick-myj-botchan-clock",
+      "title": "Botchan Karakuri Clock",
+      "nameLocal": "坊っちゃんカラクリ時計",
+      "category": "landmark",
+      "summary": "Mechanical clock by Dogo tram station whose figures of Soseki's Botchan characters perform on the hour.",
+      "durationMin": 15,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Botchan Karakuri Clock, Matsuyama",
+      "lat": 33.85075,
+      "lon": 132.7854,
+      "verified": {
+        "source": "overture",
+        "id": "2272a714-9679-451a-8f7c-83848c31489f",
+        "name": "坊っちゃんカラクリ時計",
+        "distanceM": 203,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.849,
+        "authorLon": 132.786
+      }
+    },
+    {
+      "id": "pick-myj-isaniwa-shrine",
+      "title": "Isaniwa Shrine",
+      "nameLocal": "伊佐爾波神社",
+      "category": "temple_shrine",
+      "summary": "Brilliantly lacquered hillside shrine above Dogo at the top of a steep flight of steps.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Isaniwa Shrine, Matsuyama",
+      "lat": 33.85074,
+      "lon": 132.78888,
+      "verified": {
+        "source": "overture",
+        "id": "18574162-f2d6-4c80-ac31-cd6cafd01495",
+        "name": "Isaniwa Shrine",
+        "distanceM": 251,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.853,
+        "authorLon": 132.789
+      }
+    },
+    {
+      "id": "pick-myj-dogo-park",
+      "title": "Dogo Park",
+      "nameLocal": "道後公園",
+      "category": "park_garden",
+      "summary": "Ruins of Yuzuki Castle in a hillside park with cherry trees and a restored samurai house, close to the baths.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Dogo Park, Matsuyama",
+      "lat": 33.84842,
+      "lon": 132.78647,
+      "verified": {
+        "source": "overture",
+        "id": "5fbabd93-6012-4b3a-8184-c7d8045f309f",
+        "name": "Dogo Park",
+        "distanceM": 144,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.848,
+        "authorLon": 132.785
+      }
+    },
+    {
+      "id": "pick-myj-ninomaru-garden",
+      "title": "Ninomaru Historic Garden",
+      "nameLocal": "松山城二之丸史跡庭園",
+      "category": "park_garden",
+      "summary": "Garden laid out on the foundations of the castle's second-bailey residence, with water channels marking the old rooms.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Ninomaru Historic Garden, Matsuyama",
+      "lat": 33.84296,
+      "lon": 132.7644,
+      "verified": {
+        "source": "overture",
+        "id": "c021da59-7357-457c-bd64-65987bfe3005",
+        "name": "松山城二之丸史跡庭園",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.843,
+        "authorLon": 132.764
+      }
+    },
+    {
+      "id": "pick-myj-saka-no-ue",
+      "title": "Saka no Ue no Kumo Museum",
+      "nameLocal": "坂の上の雲ミュージアム",
+      "category": "museum",
+      "summary": "Tadao Ando-designed museum on the novel about three Matsuyama men in the Meiji era, below the castle hill.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Saka no Ue no Kumo Museum, Matsuyama",
+      "lat": 33.84174,
+      "lon": 132.76915,
+      "verified": {
+        "source": "overture",
+        "id": "b3488e03-aef8-4259-8f14-74ed67f45118",
+        "name": "坂の上の雲ミュージアム",
+        "distanceM": 320,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.844,
+        "authorLon": 132.767
+      }
+    },
+    {
+      "id": "pick-myj-shimonada-station",
+      "title": "Shimonada Station",
+      "nameLocal": "下灘駅",
+      "category": "viewpoint",
+      "summary": "Single-platform country station right above the sea on the Yosan Line, famous for its sunsets.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Shimonada Station, Matsuyama",
+      "lat": 33.655,
+      "lon": 132.589,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-myj-uchiko",
+      "title": "Uchiko",
+      "nameLocal": "内子",
+      "category": "historic_site",
+      "summary": "Merchant town of wax-making mansions and the 1916 Uchiko-za kabuki theatre, about 25 minutes by express train.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Uchiko, Matsuyama",
+      "lat": 33.55469,
+      "lon": 132.65791,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "9768a67a-e6f8-4969-8b69-21c3c50a264e",
+        "name": "内子フレッシュパークからり",
+        "distanceM": 188,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 33.553,
+        "authorLon": 132.658
+      }
+    },
+    {
+      "id": "pick-myj-shimanami-kaido",
+      "title": "Shimanami Kaido",
+      "nameLocal": "しまなみ海道",
+      "category": "sport_activity",
+      "summary": "Cycle route over bridges and islands from Imabari to Onomichi; rent a bike near Imabari for a section or the full 70 km.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Shimanami Kaido, Matsuyama",
+      "lat": 34.12753,
+      "lon": 133.0218,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "95cd3789-db9e-432e-9c2c-b76ad9caa700",
+        "name": "しまなみ海道",
+        "distanceM": 2605,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.12,
+        "authorLon": 132.995
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-myj-okaido",
+      "name": "Okaido",
+      "vibes": [
+        "central",
+        "food",
+        "nightlife"
+      ],
+      "lat": 33.842,
+      "lon": 132.766
+    },
+    {
+      "id": "area-myj-dogo",
+      "name": "Dogo Onsen",
+      "vibes": [
+        "culture",
+        "quiet"
+      ],
+      "lat": 33.852,
+      "lon": 132.786
+    },
+    {
+      "id": "area-myj-matsuyama-station",
+      "name": "Around JR Matsuyama Station",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 33.837,
+      "lon": 132.751
+    }
+  ]
+}

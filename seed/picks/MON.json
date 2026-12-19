@@ -1,0 +1,590 @@
+{
+  "city": "MON",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-mon-plaza-independencia",
+      "title": "Plaza Independencia and Palacio Salvo",
+      "nameLocal": "Plaza Independencia",
+      "category": "landmark",
+      "summary": "The main square, with Artigas's mausoleum underneath and the eccentric 1928 Palacio Salvo tower on its east side.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Plaza Independencia, Montevideo",
+      "lat": -34.90623,
+      "lon": -56.19978,
+      "verified": {
+        "source": "overture",
+        "id": "64b1a761-5e4c-4db3-b025-881ab2226323",
+        "name": "Plaza Independencia",
+        "distanceM": 32,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.906,
+        "authorLon": -56.2
+      }
+    },
+    {
+      "id": "pick-mon-teatro-solis",
+      "title": "Teatro Solís",
+      "category": "performance",
+      "summary": "The country's grand 1856 theatre, with guided tours of the horseshoe auditorium and cheap seats for concerts.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Teatro Solís, Montevideo",
+      "lat": -34.90768,
+      "lon": -56.20119,
+      "verified": {
+        "source": "overture",
+        "id": "e1b111db-4adb-415f-b938-7164c8b12890",
+        "name": "Teatro Solís",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.907,
+        "authorLon": -56.201
+      }
+    },
+    {
+      "id": "pick-mon-mercado-del-puerto",
+      "title": "Mercado del Puerto",
+      "category": "restaurant",
+      "summary": "An 1868 iron market hall full of parrillas grilling steaks and sausages; have a medio y medio, half sparkling, half white.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado del Puerto, Montevideo",
+      "lat": -34.9057,
+      "lon": -56.2117,
+      "verified": {
+        "source": "overture",
+        "id": "055afa45-f4cf-44c1-8ac8-7851d6fa40cc",
+        "name": "Mercado del Puerto",
+        "distanceM": 148,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.907,
+        "authorLon": -56.212
+      }
+    },
+    {
+      "id": "pick-mon-torres-garcia",
+      "title": "Torres García Museum",
+      "nameLocal": "Museo Torres García",
+      "category": "museum",
+      "summary": "A small museum on the pedestrian Sarandí street devoted to Joaquín Torres García, father of Uruguayan constructivism.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Museo Torres García, Montevideo",
+      "lat": -34.9065,
+      "lon": -56.20138,
+      "verified": {
+        "source": "overture",
+        "id": "4b348f38-94ee-4928-b841-f38a7b251fcb",
+        "name": "Museo Torres Garcia",
+        "distanceM": 158,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.907,
+        "authorLon": -56.203
+      }
+    },
+    {
+      "id": "pick-mon-museo-andes",
+      "title": "Andes 1972 Museum",
+      "nameLocal": "Museo Andes 1972",
+      "category": "museum",
+      "summary": "The story of the 1972 plane crash in the Andes and the rugby team's survival, told with objects from the survivors.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Museo Andes 1972, Montevideo",
+      "lat": -34.90585,
+      "lon": -56.20287,
+      "verified": {
+        "source": "overture",
+        "id": "e278a537-6f1a-40a6-8ed0-0f250fb0fe16",
+        "name": "Museo Andes 1972",
+        "distanceM": 286,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.906,
+        "authorLon": -56.206
+      }
+    },
+    {
+      "id": "pick-mon-museo-del-carnaval",
+      "title": "Carnival Museum",
+      "nameLocal": "Museo del Carnaval",
+      "category": "museum",
+      "summary": "Costumes, masks and drums from Montevideo's long carnival, with candombe and murga explained, near the port market.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Museo del Carnaval, Montevideo",
+      "lat": -34.90566,
+      "lon": -56.21229,
+      "verified": {
+        "source": "overture",
+        "id": "8e7029f9-ea28-44f4-b031-7bf20c784266",
+        "name": "Museo del Carnaval",
+        "distanceM": 124,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.906,
+        "authorLon": -56.211
+      }
+    },
+    {
+      "id": "pick-mon-cafe-brasilero",
+      "title": "Café Brasilero",
+      "category": "cafe",
+      "summary": "A wood-panelled Ciudad Vieja café from 1877 once frequented by Eduardo Galeano; order a cortado and a pastry.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Café Brasilero, Ituzaingó, Montevideo",
+      "lat": -34.90568,
+      "lon": -56.20462,
+      "verified": {
+        "source": "overture",
+        "id": "562efaa7-8605-4d0b-8ae4-e6215461af41",
+        "name": "Café Brasilero",
+        "distanceM": 209,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.907,
+        "authorLon": -56.203
+      }
+    },
+    {
+      "id": "pick-mon-bar-fun-fun",
+      "title": "Bar Fun Fun",
+      "category": "bar",
+      "summary": "A tango bar founded in 1895, famous for its uvita, a sweet wine drink, and live tango singers at night.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Bar Fun Fun, Montevideo",
+      "lat": -34.90864,
+      "lon": -56.20015,
+      "verified": {
+        "source": "overture",
+        "id": "d31b597d-9665-4020-9f20-f49ebe3ebb96",
+        "name": "Fun Fun",
+        "distanceM": 312,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.906,
+        "authorLon": -56.199
+      }
+    },
+    {
+      "id": "pick-mon-palacio-legislativo",
+      "title": "Legislative Palace",
+      "nameLocal": "Palacio Legislativo",
+      "category": "castle_palace",
+      "summary": "Uruguay's marble parliament building, with guided tours of its gilded halls in Spanish and English.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Palacio Legislativo, Montevideo",
+      "lat": -34.89118,
+      "lon": -56.18716,
+      "verified": {
+        "source": "overture",
+        "id": "a59d6545-5799-455a-b924-040ed0248e43",
+        "name": "Palacio Legislativo",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.891,
+        "authorLon": -56.187
+      }
+    },
+    {
+      "id": "pick-mon-tristan-narvaja",
+      "title": "Tristán Narvaja Fair",
+      "nameLocal": "Feria de Tristán Narvaja",
+      "category": "market",
+      "summary": "A sprawling Sunday street market of books, antiques, produce and pets running along Tristán Narvaja street.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Feria de Tristán Narvaja, Montevideo",
+      "lat": -34.90228,
+      "lon": -56.17735,
+      "verified": {
+        "source": "overture",
+        "id": "e45e7765-a123-426b-898f-408d006a5ba0",
+        "name": "Feria de Tristan Narvaja",
+        "distanceM": 397,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.9,
+        "authorLon": -56.174
+      }
+    },
+    {
+      "id": "pick-mon-mercado-agricola",
+      "title": "Mercado Agrícola de Montevideo",
+      "category": "market",
+      "summary": "A restored early-1900s market hall with produce stalls, cheese counters and restaurants for a relaxed lunch.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Mercado Agrícola de Montevideo",
+      "lat": -34.88695,
+      "lon": -56.18342,
+      "verified": {
+        "source": "overture",
+        "id": "437677af-8c8f-43f5-80a0-8c00f7282578",
+        "name": "Mercado Agrícola de Montevideo",
+        "distanceM": 1304,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.894,
+        "authorLon": -56.172
+      }
+    },
+    {
+      "id": "pick-mon-rambla-pocitos",
+      "title": "Pocitos Beach and Rambla",
+      "nameLocal": "Playa de los Pocitos",
+      "category": "beach",
+      "summary": "A city beach backed by the Rambla, the long seafront promenade where locals walk, jog and drink mate at sunset.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Playa Pocitos, Montevideo",
+      "lat": -34.91516,
+      "lon": -56.14861,
+      "verified": {
+        "source": "overture",
+        "id": "9adcf2ec-5990-4e70-80d0-8abc8303154e",
+        "name": "Playa Pocitos",
+        "distanceM": 241,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.917,
+        "authorLon": -56.15
+      }
+    },
+    {
+      "id": "pick-mon-punta-carretas-lighthouse",
+      "title": "Punta Carretas Lighthouse",
+      "nameLocal": "Faro de Punta Carretas",
+      "category": "viewpoint",
+      "summary": "A small lighthouse on a rocky point at the southern tip of the city, climbable for a view along the Rambla.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Faro de Punta Carretas, Montevideo",
+      "lat": -34.93523,
+      "lon": -56.1606,
+      "verified": {
+        "source": "overture",
+        "id": "007a5ce0-3d1b-461b-ada9-9426839163ee",
+        "name": "Punta Carretas Lighthouse",
+        "distanceM": 254,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.933,
+        "authorLon": -56.16
+      }
+    },
+    {
+      "id": "pick-mon-parque-rodo",
+      "title": "Parque Rodó",
+      "category": "park_garden",
+      "summary": "A park by the Rambla with a lake, a small funfair and the Museo Nacional de Artes Visuales at its edge.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parque Rodó, Montevideo",
+      "lat": -34.916,
+      "lon": -56.16887,
+      "verified": {
+        "source": "overture",
+        "id": "fe893ad4-b741-464b-a84d-18cab2e4b1cc",
+        "name": "PRO - PARQUE RODO",
+        "distanceM": 236,
+        "score": 0.87,
+        "release": "2026-12-16.0",
+        "authorLat": -34.914,
+        "authorLon": -56.168
+      }
+    },
+    {
+      "id": "pick-mon-mnav",
+      "title": "National Museum of Visual Arts",
+      "nameLocal": "Museo Nacional de Artes Visuales",
+      "category": "museum",
+      "summary": "Free galleries of Uruguayan painting, including Blanes and Figari, in Parque Rodó.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Museo Nacional de Artes Visuales, Montevideo",
+      "lat": -34.91392,
+      "lon": -56.16464,
+      "verified": {
+        "source": "overture",
+        "id": "639b1521-a5c7-4931-bb5b-444e3255d634",
+        "name": "National Museum of Visual Arts",
+        "distanceM": 247,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.912,
+        "authorLon": -56.166
+      }
+    },
+    {
+      "id": "pick-mon-jardin-botanico",
+      "title": "Botanical Garden",
+      "nameLocal": "Jardín Botánico de Montevideo",
+      "category": "park_garden",
+      "summary": "A free botanical garden in leafy El Prado, with native trees and greenhouses near the Rosedal del Prado.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jardín Botánico, Prado, Montevideo",
+      "lat": -34.86117,
+      "lon": -56.19788,
+      "verified": {
+        "source": "overture",
+        "id": "cfa77be2-e5e4-4ad1-804c-ae2140419791",
+        "name": "Jardín Botánico de Montevideo",
+        "distanceM": 402,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.858,
+        "authorLon": -56.2
+      }
+    },
+    {
+      "id": "pick-mon-estadio-centenario",
+      "title": "Estadio Centenario and Football Museum",
+      "nameLocal": "Estadio Centenario",
+      "category": "sports_venue",
+      "summary": "The stadium built for the first World Cup in 1930, with a football museum and tours up to the stands.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "mapsQuery": "Estadio Centenario, Montevideo",
+      "lat": -34.90165,
+      "lon": -56.16028,
+      "verified": {
+        "source": "overture",
+        "id": "dc2a4d4f-ccf9-4817-b98f-3b8611322483",
+        "name": "Estadio Centenario",
+        "distanceM": 1079,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.894,
+        "authorLon": -56.153
+      }
+    },
+    {
+      "id": "pick-mon-cerro-de-montevideo",
+      "title": "Cerro de Montevideo Fortress",
+      "nameLocal": "Fortaleza General Artigas",
+      "category": "historic_site",
+      "summary": "A 19th-century fort on the hill across the bay that gave the city its name, with views back to the skyline.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Fortaleza del Cerro, Montevideo",
+      "lat": -34.88845,
+      "lon": -56.25997,
+      "verified": {
+        "source": "overture",
+        "id": "2594ce5f-b3a9-48d1-b896-9dee00916057",
+        "name": "Fortaleza del Cerro",
+        "distanceM": 112,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.889,
+        "authorLon": -56.261
+      }
+    },
+    {
+      "id": "pick-mon-casapueblo",
+      "title": "Casapueblo",
+      "category": "landmark",
+      "summary": "Carlos Páez Vilaró's white, sculpted cliff-top home near Punta del Este, a gallery and hotel known for its sunset ceremony.",
+      "durationMin": 600,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Casapueblo, Punta Ballena",
+      "lat": -34.90886,
+      "lon": -55.04491,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "7e5f4edf-13f5-4dc9-b10c-0c15b2d9d267",
+        "name": "Casapueblo",
+        "distanceM": 207,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.907,
+        "authorLon": -55.045
+      }
+    },
+    {
+      "id": "pick-mon-colonia-del-sacramento",
+      "title": "Colonia del Sacramento",
+      "category": "historic_site",
+      "summary": "A bus ride west to the Portuguese colonial quarter of cobbled lanes and a lighthouse on the River Plate.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Barrio Histórico, Colonia del Sacramento",
+      "lat": -34.47273,
+      "lon": -57.83747,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "e784d43e-7656-4bed-9ea9-b34611a71e66",
+        "name": "Colonia del Sacramento",
+        "distanceM": 1255,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.471,
+        "authorLon": -57.851
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-mon-ciudad-vieja",
+      "name": "Ciudad Vieja",
+      "vibes": [
+        "culture",
+        "central",
+        "budget"
+      ],
+      "lat": -34.907,
+      "lon": -56.205
+    },
+    {
+      "id": "area-mon-centro",
+      "name": "Centro",
+      "vibes": [
+        "central",
+        "transit",
+        "food"
+      ],
+      "lat": -34.905,
+      "lon": -56.189
+    },
+    {
+      "id": "area-mon-pocitos",
+      "name": "Pocitos",
+      "vibes": [
+        "beach",
+        "food",
+        "quiet"
+      ],
+      "lat": -34.912,
+      "lon": -56.152
+    },
+    {
+      "id": "area-mon-punta-carretas",
+      "name": "Punta Carretas",
+      "vibes": [
+        "quiet",
+        "beach"
+      ],
+      "lat": -34.922,
+      "lon": -56.16
+    }
+  ]
+}

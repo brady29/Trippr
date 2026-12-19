@@ -1,0 +1,477 @@
+{
+  "city": "CMN",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-cmn-hassan-ii-mosque",
+      "title": "Hassan II Mosque",
+      "nameLocal": "مسجد الحسن الثاني",
+      "category": "place_of_worship",
+      "summary": "Huge seafront mosque with a 210-metre minaret, one of the few in Morocco that non-Muslims can enter on guided tours.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 19,
+      "mapsQuery": "Hassan II Mosque, Casablanca",
+      "lat": 33.60915,
+      "lon": -7.63408,
+      "verified": {
+        "source": "overture",
+        "id": "c0f1efac-bd4a-4a11-a597-38920590da86",
+        "name": "مطل مسجد الحسن الثاني",
+        "distanceM": 163,
+        "score": 0.909,
+        "release": "2026-12-16.0",
+        "authorLat": 33.608,
+        "authorLon": -7.633
+      }
+    },
+    {
+      "id": "pick-cmn-old-medina",
+      "title": "Old Medina",
+      "nameLocal": "المدينة القديمة",
+      "category": "historic_site",
+      "summary": "Walled old town between the port and the centre, a working market quarter rather than a showpiece.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Old Medina, Casablanca",
+      "lat": 33.601,
+      "lon": -7.618,
+      "verified": null
+    },
+    {
+      "id": "pick-cmn-la-sqala",
+      "title": "La Sqala",
+      "nameLocal": "الصقالة",
+      "category": "restaurant",
+      "summary": "Garden restaurant inside an 18th-century bastion on the medina walls, best known for its big Moroccan breakfasts.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "La Sqala, Casablanca",
+      "lat": 33.60291,
+      "lon": -7.61923,
+      "verified": {
+        "source": "overture",
+        "id": "1bf8533e-2f67-4092-98e9-ba59dea7c521",
+        "name": "La Sqala",
+        "distanceM": 123,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.604,
+        "authorLon": -7.619
+      }
+    },
+    {
+      "id": "pick-cmn-ricks-cafe",
+      "title": "Rick's Café",
+      "category": "bar",
+      "summary": "Re-creation of the bar from the film Casablanca in a courtyard house on the medina walls, with a pianist most nights.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Rick's Café, Casablanca",
+      "lat": 33.6051,
+      "lon": -7.62026,
+      "verified": {
+        "source": "overture",
+        "id": "1a140d1b-576a-4def-b6b8-e1171db29253",
+        "name": "Rick's Café Casablanca",
+        "distanceM": 154,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 33.606,
+        "authorLon": -7.619,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-cmn-mohammed-v-square",
+      "title": "Mohammed V Square",
+      "nameLocal": "ساحة محمد الخامس",
+      "category": "landmark",
+      "summary": "Grand square of 1920s Mauresque administrative buildings, with pigeons, a clock tower and a fountain.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mohammed V Square, Casablanca",
+      "lat": 33.59127,
+      "lon": -7.61849,
+      "verified": {
+        "source": "overture",
+        "id": "0924ed3b-e426-46e8-8b13-bfbd2be7a097",
+        "name": "Mohammed V Square",
+        "distanceM": 160,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.592,
+        "authorLon": -7.617
+      }
+    },
+    {
+      "id": "pick-cmn-boulevard-mohammed-v",
+      "title": "Boulevard Mohammed V",
+      "nameLocal": "شارع محمد الخامس",
+      "category": "historic_site",
+      "summary": "Arcaded avenue of Art Deco apartment blocks and cinemas, the best walk for the city's 1930s architecture.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Boulevard Mohammed V, Casablanca",
+      "lat": 33.596,
+      "lon": -7.613,
+      "verified": null
+    },
+    {
+      "id": "pick-cmn-marche-central",
+      "title": "Marché Central",
+      "nameLocal": "السوق المركزي",
+      "category": "market",
+      "summary": "Covered market of fish, olives and flowers, where small grills will cook the seafood you buy.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Marché Central, Casablanca",
+      "lat": 33.59502,
+      "lon": -7.61189,
+      "verified": {
+        "source": "overture",
+        "id": "f5fcd1d0-8515-4738-8fb7-e6f24f5ee420",
+        "name": "Marché Central",
+        "distanceM": 110,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.596,
+        "authorLon": -7.612
+      }
+    },
+    {
+      "id": "pick-cmn-habous-quarter",
+      "title": "Habous Quarter",
+      "nameLocal": "حي الأحباس",
+      "category": "market",
+      "summary": "French-built 'new medina' of arcaded streets selling olives, books and crafts, calmer than other souks.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Habous Quarter, Casablanca",
+      "lat": 33.575,
+      "lon": -7.605,
+      "verified": null
+    },
+    {
+      "id": "pick-cmn-patisserie-bennis",
+      "title": "Pâtisserie Bennis Habous",
+      "category": "dessert_bakery",
+      "summary": "Long-established family pâtisserie in the Habous, making cornes de gazelle and other Moroccan almond pastries.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Pâtisserie Bennis Habous, Casablanca",
+      "lat": 33.578,
+      "lon": -7.60548,
+      "verified": {
+        "source": "overture",
+        "id": "1af6d62a-ca95-4882-b9a9-667b0afd6b61",
+        "name": "Patisserie Bennis Habous",
+        "distanceM": 360,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.575,
+        "authorLon": -7.604
+      }
+    },
+    {
+      "id": "pick-cmn-sacre-coeur",
+      "title": "Sacré-Cœur Cathedral",
+      "nameLocal": "كاتدرائية القلب المقدس",
+      "category": "landmark",
+      "summary": "White 1930 Art Deco church, deconsecrated and used for cultural events, at the edge of the Arab League Park.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Sacré-Cœur Cathedral, Casablanca",
+      "lat": 33.59111,
+      "lon": -7.62444,
+      "verified": {
+        "source": "overture",
+        "id": "2dee4044-d0bd-45dd-ae15-8840f88a1f77",
+        "name": "Sacré Coeur",
+        "distanceM": 348,
+        "score": 0.69,
+        "release": "2026-12-16.0",
+        "authorLat": 33.588,
+        "authorLon": -7.624,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-cmn-arab-league-park",
+      "title": "Arab League Park",
+      "nameLocal": "حديقة الجامعة العربية",
+      "category": "park_garden",
+      "summary": "The city's central park of palm avenues and lawns, recently renovated, with cafés and play areas.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Arab League Park, Casablanca",
+      "lat": 33.5892,
+      "lon": -7.62371,
+      "verified": {
+        "source": "overture",
+        "id": "f831ae8f-e28a-433d-bded-17f9b8a6b0e9",
+        "name": "Arab League Park",
+        "distanceM": 481,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.585,
+        "authorLon": -7.625
+      }
+    },
+    {
+      "id": "pick-cmn-villa-des-arts",
+      "title": "Villa des Arts",
+      "nameLocal": "فيلا الفنون",
+      "category": "gallery",
+      "summary": "Art Deco villa hosting free exhibitions of modern and contemporary Moroccan art.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Villa des Arts, Casablanca",
+      "lat": 33.58625,
+      "lon": -7.62922,
+      "verified": {
+        "source": "overture",
+        "id": "4c204dc3-2fc1-4f1f-9b34-37117f2dfa4a",
+        "name": "Villa Des Arts",
+        "distanceM": 351,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.586,
+        "authorLon": -7.633
+      }
+    },
+    {
+      "id": "pick-cmn-museum-moroccan-judaism",
+      "title": "Museum of Moroccan Judaism",
+      "nameLocal": "متحف اليهودية المغربية",
+      "category": "museum",
+      "summary": "The Arab world's only Jewish museum, in a villa in the Oasis district, covering 2,000 years of Moroccan Jewish life.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Museum of Moroccan Judaism, Casablanca",
+      "lat": 33.55221,
+      "lon": -7.6392,
+      "verified": {
+        "source": "overture",
+        "id": "1e145eb2-62b4-42f0-8c2f-54437c61c3a0",
+        "name": "Museum of Moroccan Judaism",
+        "distanceM": 482,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.552,
+        "authorLon": -7.634
+      }
+    },
+    {
+      "id": "pick-cmn-ain-diab-corniche",
+      "title": "Ain Diab Corniche",
+      "nameLocal": "كورنيش عين الذئاب",
+      "category": "beach",
+      "summary": "Long Atlantic beach and promenade lined with beach clubs, cafés and nightclubs, the city's place for sunset.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ain Diab Corniche, Casablanca",
+      "lat": 33.593,
+      "lon": -7.67,
+      "verified": null
+    },
+    {
+      "id": "pick-cmn-marabout-sidi-abderrahmane",
+      "title": "Marabout of Sidi Abderrahmane",
+      "nameLocal": "سيدي عبد الرحمن",
+      "category": "landmark",
+      "summary": "White shrine on a rock off the coast at the end of the Corniche, reachable on foot at low tide.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Marabout of Sidi Abderrahmane, Casablanca",
+      "lat": 33.595,
+      "lon": -7.705,
+      "verified": null
+    },
+    {
+      "id": "pick-cmn-morocco-mall",
+      "title": "Morocco Mall",
+      "category": "shopping",
+      "summary": "Large seafront mall with an aquarium, a musical fountain and international brands.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Morocco Mall, Casablanca",
+      "lat": 33.57541,
+      "lon": -7.708,
+      "verified": {
+        "source": "overture",
+        "id": "adc406f6-3eb8-4dc8-af67-d3ee3ab01ed1",
+        "name": "Morocco Mall",
+        "distanceM": 197,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.576,
+        "authorLon": -7.706
+      }
+    },
+    {
+      "id": "pick-cmn-rabat-hassan-tower",
+      "title": "Hassan Tower",
+      "nameLocal": "صومعة حسان",
+      "category": "historic_site",
+      "summary": "Unfinished 12th-century minaret in Rabat beside the Mohammed V Mausoleum, an hour by train from Casablanca.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Hassan Tower, Casablanca",
+      "dayTrip": true,
+      "lat": 34.02416,
+      "lon": -6.82283,
+      "verified": {
+        "source": "overture",
+        "id": "58a7e1d6-4c77-4a0b-babe-9f637836881b",
+        "name": "صومعة حسان",
+        "distanceM": 24,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.024,
+        "authorLon": -6.823
+      }
+    },
+    {
+      "id": "pick-cmn-el-jadida-cistern",
+      "title": "Portuguese Cistern",
+      "nameLocal": "المسقاة البرتغالية",
+      "category": "historic_site",
+      "summary": "Vaulted 16th-century cistern in El Jadida's Portuguese fortress, its columns reflected in a thin layer of water.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Portuguese Cistern, Casablanca",
+      "dayTrip": true,
+      "lat": 33.257,
+      "lon": -8.502,
+      "verified": null
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-cmn-centre-ville",
+      "name": "Centre-ville and Gauthier",
+      "vibes": [
+        "central",
+        "food",
+        "transit"
+      ],
+      "lat": 33.59,
+      "lon": -7.625
+    },
+    {
+      "id": "area-cmn-ain-diab",
+      "name": "Ain Diab",
+      "vibes": [
+        "beach",
+        "nightlife"
+      ],
+      "lat": 33.592,
+      "lon": -7.675
+    },
+    {
+      "id": "area-cmn-maarif",
+      "name": "Maarif",
+      "vibes": [
+        "food",
+        "central"
+      ],
+      "lat": 33.579,
+      "lon": -7.638
+    },
+    {
+      "id": "area-cmn-habous",
+      "name": "Habous",
+      "vibes": [
+        "culture",
+        "quiet",
+        "budget"
+      ],
+      "lat": 33.575,
+      "lon": -7.606
+    }
+  ]
+}

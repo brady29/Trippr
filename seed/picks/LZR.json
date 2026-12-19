@@ -1,0 +1,469 @@
+{
+  "city": "LZR",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-lzr-chapel-bridge",
+      "title": "Chapel Bridge",
+      "nameLocal": "Kapellbrücke",
+      "category": "landmark",
+      "summary": "A 14th-century covered wooden bridge with the octagonal Water Tower, its gables painted with scenes of local history.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Chapel Bridge, Lucerne",
+      "lat": 47.05132,
+      "lon": 8.30731,
+      "verified": {
+        "source": "overture",
+        "id": "d6856712-d24d-4bef-b1f9-95cdef9b0a92",
+        "name": "Kapellbrücke",
+        "distanceM": 93,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.052,
+        "authorLon": 8.308
+      }
+    },
+    {
+      "id": "pick-lzr-spreuer-bridge",
+      "title": "Spreuer Bridge",
+      "nameLocal": "Spreuerbrücke",
+      "category": "landmark",
+      "summary": "The quieter covered bridge downstream, hung with 17th-century Dance of Death panels above a river weir.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Spreuer Bridge, Lucerne",
+      "lat": 47.05181,
+      "lon": 8.30166,
+      "verified": {
+        "source": "overture",
+        "id": "4791c604-db78-48da-8482-f0349e9bd940",
+        "name": "Spreuerbrücke",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.052,
+        "authorLon": 8.301
+      }
+    },
+    {
+      "id": "pick-lzr-lion-monument",
+      "title": "Lion Monument",
+      "nameLocal": "Löwendenkmal",
+      "category": "monument",
+      "summary": "A dying lion carved into a sandstone cliff to honour Swiss Guards killed in Paris in 1792, which Mark Twain called moving.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Lion Monument, Lucerne",
+      "lat": 47.05888,
+      "lon": 8.31026,
+      "verified": {
+        "source": "overture",
+        "id": "3e3c96e8-ce9a-4f7a-9386-4f7498446313",
+        "name": "Löwendenkmal 21",
+        "distanceM": 113,
+        "score": 0.923,
+        "release": "2026-12-16.0",
+        "authorLat": 47.058,
+        "authorLon": 8.311
+      }
+    },
+    {
+      "id": "pick-lzr-glacier-garden",
+      "title": "Glacier Garden",
+      "nameLocal": "Gletschergarten",
+      "category": "museum",
+      "summary": "Ice Age glacial potholes uncovered in 1872, with a museum and a mirror maze beside the Lion Monument.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Glacier Garden, Lucerne",
+      "lat": 47.05895,
+      "lon": 8.30992,
+      "verified": {
+        "source": "overture",
+        "id": "1ed7cb0b-f0a6-4251-90dd-6d567111e736",
+        "name": "Gletschergarten Luzern",
+        "distanceM": 134,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 47.058,
+        "authorLon": 8.311
+      }
+    },
+    {
+      "id": "pick-lzr-musegg-wall",
+      "title": "Musegg Wall",
+      "nameLocal": "Museggmauer",
+      "category": "historic_site",
+      "summary": "Medieval town walls with towers you can climb in summer, including the Zyt tower whose clock chimes first.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Musegg Wall, Lucerne",
+      "lat": 47.05474,
+      "lon": 8.30546,
+      "verified": {
+        "source": "overture",
+        "id": "9196ca85-2d76-4e43-b266-faedb2cc43a4",
+        "name": "Museggmauer",
+        "distanceM": 189,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.055,
+        "authorLon": 8.303
+      }
+    },
+    {
+      "id": "pick-lzr-jesuit-church",
+      "title": "Jesuit Church",
+      "nameLocal": "Jesuitenkirche",
+      "category": "place_of_worship",
+      "summary": "Switzerland's first large baroque church, white and gold inside, right on the Reuss river front.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jesuit Church, Lucerne",
+      "lat": 47.05054,
+      "lon": 8.30514,
+      "verified": {
+        "source": "overture",
+        "id": "a25cd097-6972-4e64-be6b-31fc47f63759",
+        "name": "Jesuitenkirche Hl. Franz Xaver",
+        "distanceM": 61,
+        "score": 0.7,
+        "release": "2026-12-16.0",
+        "authorLat": 47.05,
+        "authorLon": 8.305,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-lzr-transport-museum",
+      "title": "Swiss Museum of Transport",
+      "nameLocal": "Verkehrshaus der Schweiz",
+      "category": "museum",
+      "summary": "Trains, planes, boats and cable cars in a big lakeside museum, with a planetarium and a chocolate adventure ride.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 50,
+      "mapsQuery": "Swiss Museum of Transport, Lucerne",
+      "lat": 47.05318,
+      "lon": 8.33564,
+      "verified": {
+        "source": "overture",
+        "id": "13304ec8-f1f0-4b29-ad0e-bb26510afc4f",
+        "name": "Verkehrshaus der Schweiz",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.053,
+        "authorLon": 8.336
+      }
+    },
+    {
+      "id": "pick-lzr-rosengart",
+      "title": "Rosengart Collection",
+      "nameLocal": "Sammlung Rosengart",
+      "category": "gallery",
+      "summary": "A private collection rich in Picasso and Paul Klee, with photographs of Picasso at work, near the station.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Rosengart Collection, Lucerne",
+      "lat": 47.04959,
+      "lon": 8.30734,
+      "verified": {
+        "source": "overture",
+        "id": "e8bee501-3e9d-4ddd-a0f4-de71cab034e1",
+        "name": "Museum Sammlung Rosengart",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.049,
+        "authorLon": 8.307
+      }
+    },
+    {
+      "id": "pick-lzr-kkl",
+      "title": "KKL Luzern",
+      "category": "performance",
+      "summary": "Jean Nouvel's lakeside culture centre with a concert hall famed for its acoustics and a dramatic flat roof.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "KKL Luzern, Lucerne",
+      "lat": 47.05116,
+      "lon": 8.31051,
+      "verified": {
+        "source": "overture",
+        "id": "7007d8bc-b3b2-4f5f-9a0e-969e2981f461",
+        "name": "Luzern",
+        "distanceM": 114,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 47.051,
+        "authorLon": 8.312
+      }
+    },
+    {
+      "id": "pick-lzr-lake-cruise",
+      "title": "Lake Lucerne Boat Cruise",
+      "nameLocal": "Schifffahrtsgesellschaft des Vierwaldstättersees",
+      "category": "tour",
+      "summary": "Paddle steamers and motor ships leave from the station pier for the fjord-like arms of the lake.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Lake Lucerne Boat Cruise, Lucerne",
+      "lat": 47.051,
+      "lon": 8.31,
+      "verified": null
+    },
+    {
+      "id": "pick-lzr-lido",
+      "title": "Lido Luzern",
+      "category": "beach",
+      "summary": "A lakeside lido beside the Transport Museum with a sandy beach, pools and views of Pilatus and Rigi.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Lido Luzern, Lucerne",
+      "lat": 47.051,
+      "lon": 8.339,
+      "verified": null
+    },
+    {
+      "id": "pick-lzr-weekly-market",
+      "title": "Lucerne Weekly Market",
+      "nameLocal": "Wochenmarkt Luzern",
+      "category": "market",
+      "summary": "Tuesday and Saturday market along the Reuss quays with mountain cheese, bread, flowers and fruit.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Lucerne Weekly Market, Lucerne",
+      "lat": 47.05181,
+      "lon": 8.30643,
+      "verified": {
+        "source": "overture",
+        "id": "f68f4928-64a6-4eaa-9413-33d0182a34ea",
+        "name": "Luzerner Wochenmarkt",
+        "distanceM": 39,
+        "score": 0.611,
+        "release": "2026-12-16.0",
+        "authorLat": 47.052,
+        "authorLon": 8.306,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-lzr-rathaus-brauerei",
+      "title": "Rathaus Brauerei",
+      "category": "bar",
+      "summary": "A brewpub with copper kettles in the old town hall arcade, with a riverside terrace looking at the Chapel Bridge.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Rathaus Brauerei, Lucerne",
+      "lat": 47.05189,
+      "lon": 8.30623,
+      "verified": {
+        "source": "overture",
+        "id": "9fb33c60-4686-4f94-8edd-2694d499bb94",
+        "name": "Rathaus Brauerei",
+        "distanceM": 94,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.052,
+        "authorLon": 8.305
+      }
+    },
+    {
+      "id": "pick-lzr-pilatus",
+      "title": "Mount Pilatus",
+      "nameLocal": "Pilatus",
+      "category": "viewpoint",
+      "summary": "The steepest cogwheel railway in the world climbs from Alpnachstad; return by aerial cableway to Kriens.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Mount Pilatus, Kriens",
+      "dayTrip": true,
+      "lat": 46.97958,
+      "lon": 8.25525,
+      "verified": {
+        "source": "overture",
+        "id": "607be424-ef51-4a95-b886-265d388d0519",
+        "name": "Mount Pilatus",
+        "distanceM": 67,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.979,
+        "authorLon": 8.255
+      }
+    },
+    {
+      "id": "pick-lzr-rigi",
+      "title": "Rigi",
+      "nameLocal": "Rigi Kulm",
+      "category": "hike",
+      "summary": "The queen of mountains, reached by boat and cogwheel railway from Vitznau, with walking trails and lake views from the top.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Rigi, Rigi Kulm",
+      "dayTrip": true,
+      "lat": 47.05579,
+      "lon": 8.48421,
+      "verified": {
+        "source": "overture",
+        "id": "be4e5b93-dcf6-41fa-9cfe-f327202c22f8",
+        "name": "Rigi Kulm-Hotel",
+        "distanceM": 64,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.056,
+        "authorLon": 8.485
+      }
+    },
+    {
+      "id": "pick-lzr-titlis",
+      "title": "Mount Titlis",
+      "nameLocal": "Titlis",
+      "category": "viewpoint",
+      "summary": "A glacier summit above Engelberg with a rotating Rotair cable car, a cliff walk and snow all year.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Mount Titlis, Engelberg",
+      "dayTrip": true,
+      "lat": 46.77068,
+      "lon": 8.42291,
+      "verified": {
+        "source": "overture",
+        "id": "f7895915-b264-4665-8c22-b1cbc6364c9b",
+        "name": "Titlis",
+        "distanceM": 217,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.772,
+        "authorLon": 8.425
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-lzr-old-town",
+      "name": "Old Town",
+      "vibes": [
+        "central",
+        "culture"
+      ],
+      "lat": 47.052,
+      "lon": 8.305
+    },
+    {
+      "id": "area-lzr-neustadt",
+      "name": "Neustadt",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 47.048,
+      "lon": 8.308
+    },
+    {
+      "id": "area-lzr-tribschen",
+      "name": "Tribschen",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 47.043,
+      "lon": 8.318
+    },
+    {
+      "id": "area-lzr-haldenstrasse",
+      "name": "Haldenstrasse Lakefront",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 47.055,
+      "lon": 8.318
+    }
+  ]
+}

@@ -1,0 +1,570 @@
+{
+  "city": "MLA",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-mla-st-johns",
+      "title": "St John's Co-Cathedral",
+      "nameLocal": "Kon-Katidral ta' San Ġwann",
+      "category": "place_of_worship",
+      "summary": "A plain façade hiding a gilded Baroque interior of knights' tombstones and Caravaggio's Beheading of Saint John.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 22,
+      "mapsQuery": "Kon-Katidral ta' San Ġwann, Valletta",
+      "lat": 35.89755,
+      "lon": 14.51244,
+      "verified": {
+        "source": "overture",
+        "id": "61d8e3e7-28bc-4627-8844-4b17c372f0d6",
+        "name": "St. John's Co-Cathedral",
+        "distanceM": 64,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.898,
+        "authorLon": 14.512
+      }
+    },
+    {
+      "id": "pick-mla-grandmasters-palace",
+      "title": "Grandmaster's Palace",
+      "nameLocal": "Il-Palazz tal-Granmastru",
+      "category": "castle_palace",
+      "summary": "Seat of the Knights of St John, with painted state rooms and an armoury of hundreds of suits of armour.",
+      "durationMin": 75,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 18,
+      "mapsQuery": "Il-Palazz tal-Granmastru, Valletta",
+      "lat": 35.89883,
+      "lon": 14.51406,
+      "verified": {
+        "source": "overture",
+        "id": "6632b2a7-5d2c-4028-a17b-bdc378cc18ae",
+        "name": "Grand Master's Palace",
+        "distanceM": 20,
+        "score": 0.818,
+        "release": "2026-12-16.0",
+        "authorLat": 35.899,
+        "authorLon": 14.514
+      }
+    },
+    {
+      "id": "pick-mla-fort-st-elmo",
+      "title": "Fort St Elmo and National War Museum",
+      "nameLocal": "Forti Sant'Iermu",
+      "category": "museum",
+      "summary": "The star-shaped fort at the tip of the peninsula, covering Malta's sieges from the Knights to the Second World War.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Forti Sant'Iermu, Valletta",
+      "lat": 35.902,
+      "lon": 14.519,
+      "verified": null
+    },
+    {
+      "id": "pick-mla-manoel-theatre",
+      "title": "Manoel Theatre",
+      "nameLocal": "Teatru Manoel",
+      "category": "performance",
+      "summary": "One of Europe's oldest working theatres, built in 1732; catch a concert or take the short guided tour of its gilded tiers.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Teatru Manoel, Valletta",
+      "lat": 35.8998,
+      "lon": 14.51252,
+      "verified": {
+        "source": "overture",
+        "id": "da391f50-0a4c-4027-8ade-6012c53cfdfa",
+        "name": "Manoel Theatre",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.9,
+        "authorLon": 14.512
+      }
+    },
+    {
+      "id": "pick-mla-hypogeum",
+      "title": "Ħal Saflieni Hypogeum",
+      "nameLocal": "Ipoġew ta' Ħal Saflieni",
+      "category": "historic_site",
+      "summary": "An underground Neolithic burial complex carved in rock about 5,000 years ago; tickets sell out weeks ahead.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "costCad": 50,
+      "mapsQuery": "Ipoġew ta' Ħal Saflieni, Valletta",
+      "lat": 35.86952,
+      "lon": 14.50688,
+      "verified": {
+        "source": "overture",
+        "id": "ed2aa157-8a49-4a1d-894b-fac5af90c2b9",
+        "name": "Hal Saflieni Hypogeum",
+        "distanceM": 54,
+        "score": 0.894,
+        "release": "2026-12-16.0",
+        "authorLat": 35.87,
+        "authorLon": 14.507
+      }
+    },
+    {
+      "id": "pick-mla-birgu",
+      "title": "Birgu and Fort St Angelo",
+      "nameLocal": "Il-Birgu",
+      "category": "historic_site",
+      "summary": "The Knights' first base across the Grand Harbour, reached by a short ferry; walk its lanes up to the fortress.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Il-Birgu, Valletta",
+      "lat": 35.89219,
+      "lon": 14.51825,
+      "verified": {
+        "source": "overture",
+        "id": "c86346b1-dc0d-40cb-8e77-0eb1b4eddf11",
+        "name": "Fort St Angelo",
+        "distanceM": 417,
+        "score": 0.828,
+        "release": "2026-12-16.0",
+        "authorLat": 35.89,
+        "authorLon": 14.522
+      }
+    },
+    {
+      "id": "pick-mla-mdina",
+      "title": "Mdina",
+      "nameLocal": "L-Imdina",
+      "category": "historic_site",
+      "summary": "The walled former capital on a ridge in the island's centre, quiet medieval lanes with a view over Malta from the bastions.",
+      "durationMin": 480,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "L-Imdina, Valletta",
+      "lat": 35.886,
+      "lon": 14.403,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-mla-upper-barrakka",
+      "title": "Upper Barrakka Gardens",
+      "nameLocal": "Il-Barrakka ta' Fuq",
+      "category": "viewpoint",
+      "summary": "Arcaded gardens on the bastions above the Grand Harbour; the Saluting Battery still fires a ceremonial cannon daily.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Il-Barrakka ta' Fuq, Valletta",
+      "lat": 35.89756,
+      "lon": 14.51446,
+      "verified": {
+        "source": "overture",
+        "id": "0165c1ef-2834-49ac-83f1-e8f4a88fb26f",
+        "name": "Upper Barrakka Gardens",
+        "distanceM": 361,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.895,
+        "authorLon": 14.512
+      }
+    },
+    {
+      "id": "pick-mla-lower-barrakka",
+      "title": "Lower Barrakka Gardens",
+      "nameLocal": "Il-Barrakka t'Isfel",
+      "category": "park_garden",
+      "summary": "A smaller, calmer garden with a Doric temple and a view of the breakwater and harbour mouth.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Il-Barrakka t'Isfel, Valletta",
+      "lat": 35.8997,
+      "lon": 14.5147,
+      "verified": {
+        "source": "overture",
+        "id": "fa17c65d-16af-4665-ba9b-9b077fb4920c",
+        "name": "Lower Barrakka Gardens",
+        "distanceM": 307,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.899,
+        "authorLon": 14.518
+      }
+    },
+    {
+      "id": "pick-mla-sliema-promenade",
+      "title": "Sliema Seafront",
+      "nameLocal": "Ix-Xatt ta' Tas-Sliema",
+      "category": "viewpoint",
+      "summary": "A long seafront promenade with views back to Valletta's skyline and rocky swimming spots along Tower Road.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ix-Xatt ta' Tas-Sliema, Valletta",
+      "lat": 35.90866,
+      "lon": 14.50612,
+      "verified": {
+        "source": "overture",
+        "id": "6b9bd518-3ef7-4dec-b7b2-b256fad4016e",
+        "name": "Sliema Sea Front",
+        "distanceM": 602,
+        "score": 0.958,
+        "release": "2026-12-16.0",
+        "authorLat": 35.914,
+        "authorLon": 14.505
+      }
+    },
+    {
+      "id": "pick-mla-st-peters-pool",
+      "title": "St Peter's Pool",
+      "nameLocal": "Il-Bajja ta' San Pietru",
+      "category": "beach",
+      "summary": "A natural rock pool on the Delimara peninsula with clear deep water and ledges to jump from; no facilities.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Il-Bajja ta' San Pietru, Valletta",
+      "lat": 35.83311,
+      "lon": 14.56211,
+      "verified": {
+        "source": "overture",
+        "id": "aeccc944-0f78-4b1f-bb45-77a9ded1a0fc",
+        "name": "St. Peter's Pool",
+        "distanceM": 16,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.833,
+        "authorLon": 14.562
+      }
+    },
+    {
+      "id": "pick-mla-blue-grotto",
+      "title": "Blue Grotto",
+      "nameLocal": "Il-Blue Grotto",
+      "category": "nature_spot",
+      "summary": "Sea caves on the south coast seen by small boat from Wied iż-Żurrieq; morning light turns the water brightest blue.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Il-Blue Grotto, Valletta",
+      "lat": 35.82143,
+      "lon": 14.4567,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "fee3aeed-4eaf-4f62-992a-aedefc761a4e",
+        "name": "Blue Grotto",
+        "distanceM": 55,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.821,
+        "authorLon": 14.457
+      }
+    },
+    {
+      "id": "pick-mla-gozo",
+      "title": "Gozo",
+      "nameLocal": "Għawdex",
+      "category": "nature_spot",
+      "summary": "Malta's greener sister island, a ferry ride away, with the Citadel in Victoria, Ġgantija temples and Ramla Bay.",
+      "durationMin": 660,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Għawdex, Valletta",
+      "lat": 36.04469,
+      "lon": 14.2388,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "9cde898f-5ce9-4215-b14b-74d2877edbc2",
+        "name": "House of Gozo",
+        "distanceM": 181,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.046,
+        "authorLon": 14.24
+      }
+    },
+    {
+      "id": "pick-mla-comino",
+      "title": "Comino Blue Lagoon",
+      "nameLocal": "Il-Bejta ta' Kemmuna",
+      "category": "beach",
+      "summary": "A shallow turquoise channel between Comino and Cominotto, reached by boat; very busy at midday in summer.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Il-Bejta ta' Kemmuna, Valletta",
+      "lat": 36.01423,
+      "lon": 14.32403,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "74a45ce5-de6c-4f1a-804a-d98e73845fe9",
+        "name": "Comino Blue Lagon",
+        "distanceM": 96,
+        "score": 0.963,
+        "release": "2026-12-16.0",
+        "authorLat": 36.014,
+        "authorLon": 14.323
+      }
+    },
+    {
+      "id": "pick-mla-marsaxlokk",
+      "title": "Marsaxlokk",
+      "category": "market",
+      "summary": "A fishing village of painted luzzu boats whose Sunday market sells the morning's catch; eat fish lunch by the water.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Marsaxlokk, Valletta",
+      "lat": 35.84031,
+      "lon": 14.54472,
+      "verified": {
+        "source": "overture",
+        "id": "cb9e57a5-61c2-4016-80b6-cb114aa6fe20",
+        "name": "Marsaxlokk Bay",
+        "distanceM": 244,
+        "score": 0.87,
+        "release": "2026-12-16.0",
+        "authorLat": 35.842,
+        "authorLon": 14.543
+      }
+    },
+    {
+      "id": "pick-mla-is-suq",
+      "title": "Is-Suq tal-Belt",
+      "category": "street_food",
+      "summary": "Valletta's restored 19th-century market hall, now a food hall with stalls and a supermarket in the basement.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Is-Suq tal-Belt, Valletta",
+      "lat": 35.89803,
+      "lon": 14.51431,
+      "verified": {
+        "source": "overture",
+        "id": "c0f9c2ce-ecf5-4e8e-a981-d923d1f79d83",
+        "name": "Is-Suq Tal-Belt Valletta Food Market",
+        "distanceM": 320,
+        "score": 0.632,
+        "release": "2026-12-16.0",
+        "authorLat": 35.897,
+        "authorLon": 14.511,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-mla-caffe-cordina",
+      "title": "Caffe Cordina",
+      "category": "cafe",
+      "summary": "A grand café open since the 19th century with a painted ceiling; try pastizzi or a cannoli at the counter.",
+      "durationMin": 40,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Caffe Cordina, Valletta",
+      "lat": 35.89872,
+      "lon": 14.51315,
+      "verified": {
+        "source": "overture",
+        "id": "35fcab70-e617-4aa3-bf02-d9c5a739465f",
+        "name": "Caffe Cordina",
+        "distanceM": 81,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.898,
+        "authorLon": 14.513
+      }
+    },
+    {
+      "id": "pick-mla-republic-street",
+      "title": "Republic Street",
+      "nameLocal": "Triq ir-Repubblika",
+      "category": "shopping",
+      "summary": "Valletta's main street from City Gate to Fort St Elmo, lined with shops, cafés and Baroque palaces.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Triq ir-Repubblika, Valletta",
+      "lat": 35.898,
+      "lon": 14.513,
+      "verified": null
+    },
+    {
+      "id": "pick-mla-strait-street",
+      "title": "Strait Street",
+      "nameLocal": "Triq id-Dejqa",
+      "category": "nightlife",
+      "summary": "A narrow lane that was the sailors' red-light quarter, now lined with wine bars and jazz spots.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Triq id-Dejqa, Valletta",
+      "lat": 35.89751,
+      "lon": 14.51017,
+      "verified": {
+        "source": "overture",
+        "id": "67da1d9d-4245-4c57-84b7-ebfd20e5e4ca",
+        "name": "10 Strait Street",
+        "distanceM": 350,
+        "score": 0.923,
+        "release": "2026-12-16.0",
+        "authorLat": 35.898,
+        "authorLon": 14.514
+      }
+    },
+    {
+      "id": "pick-mla-paceville",
+      "title": "Paceville",
+      "category": "nightlife",
+      "summary": "Malta's club district in St Julian's, a dense block of bars and clubs that fills up after midnight.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Paceville, Valletta",
+      "lat": 35.9237,
+      "lon": 14.48953,
+      "verified": {
+        "source": "overture",
+        "id": "ea2f110c-f74a-46cf-89fb-fc52a365051e",
+        "name": "Paceville",
+        "distanceM": 92,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.923,
+        "authorLon": 14.489
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-mla-valletta",
+      "name": "Valletta",
+      "vibes": [
+        "central",
+        "culture"
+      ],
+      "lat": 35.898,
+      "lon": 14.513
+    },
+    {
+      "id": "area-mla-sliema",
+      "name": "Sliema",
+      "vibes": [
+        "transit",
+        "food",
+        "beach"
+      ],
+      "lat": 35.912,
+      "lon": 14.504
+    },
+    {
+      "id": "area-mla-st-julians",
+      "name": "St Julian's",
+      "vibes": [
+        "nightlife",
+        "beach"
+      ],
+      "lat": 35.92,
+      "lon": 14.489
+    },
+    {
+      "id": "area-mla-three-cities",
+      "name": "Birgu (Three Cities)",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 35.888,
+      "lon": 14.522
+    }
+  ]
+}

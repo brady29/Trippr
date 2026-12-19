@@ -1,0 +1,481 @@
+{
+  "city": "NGS",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-ngs-glover-garden",
+      "title": "Glover Garden",
+      "nameLocal": "グラバー園",
+      "category": "historic_site",
+      "summary": "Hillside garden of 19th-century Western merchants' houses, including Japan's oldest wooden Western-style building, above the harbour.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Glover Garden, Nagasaki",
+      "lat": 32.734,
+      "lon": 129.869,
+      "verified": null
+    },
+    {
+      "id": "pick-ngs-oura-cathedral",
+      "title": "Oura Cathedral",
+      "nameLocal": "大浦天主堂",
+      "category": "place_of_worship",
+      "summary": "Japan's oldest standing church, built in 1864, where hidden Christians revealed themselves after centuries in secret.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 10,
+      "mapsQuery": "Oura Cathedral, Nagasaki",
+      "lat": 32.74232,
+      "lon": 129.87582,
+      "verified": {
+        "source": "overture",
+        "id": "4ee980ff-fbf9-4961-8f1c-4d669121a8c2",
+        "name": "大浦天主堂",
+        "distanceM": 1073,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.734,
+        "authorLon": 129.87
+      }
+    },
+    {
+      "id": "pick-ngs-dejima",
+      "title": "Dejima",
+      "nameLocal": "出島",
+      "category": "historic_site",
+      "summary": "Reconstructed fan-shaped island where Dutch traders were confined for two centuries, Japan's only window on Europe.",
+      "durationMin": 75,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Dejima, Nagasaki",
+      "lat": 32.74353,
+      "lon": 129.87292,
+      "verified": {
+        "source": "overture",
+        "id": "cf500eb0-1c0d-4a45-b989-8386a0445a09",
+        "name": "Dejima",
+        "distanceM": 53,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.744,
+        "authorLon": 129.873
+      }
+    },
+    {
+      "id": "pick-ngs-peace-park",
+      "title": "Nagasaki Peace Park",
+      "nameLocal": "平和公園",
+      "category": "monument",
+      "summary": "Park on the hill above the hypocentre with the 10-metre Peace Statue and memorials sent by nations worldwide.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Nagasaki Peace Park, Nagasaki",
+      "lat": 32.77606,
+      "lon": 129.86342,
+      "verified": {
+        "source": "overture",
+        "id": "bb5f93d0-c6fb-4f0a-9140-3b55f9423e12",
+        "name": "平和公園",
+        "distanceM": 40,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.776,
+        "authorLon": 129.863
+      }
+    },
+    {
+      "id": "pick-ngs-atomic-bomb-museum",
+      "title": "Nagasaki Atomic Bomb Museum",
+      "nameLocal": "長崎原爆資料館",
+      "category": "museum",
+      "summary": "Museum on the August 1945 bombing, with a clock stopped at 11:02 and remains of Urakami Cathedral.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Nagasaki Atomic Bomb Museum, Nagasaki",
+      "lat": 32.77298,
+      "lon": 129.86432,
+      "verified": {
+        "source": "overture",
+        "id": "5c9fd9cb-1aa5-421d-ae31-30650412b342",
+        "name": "長崎原爆資料館展望台",
+        "distanceM": 30,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 32.773,
+        "authorLon": 129.864
+      }
+    },
+    {
+      "id": "pick-ngs-mount-inasa",
+      "title": "Mount Inasa",
+      "nameLocal": "稲佐山",
+      "category": "viewpoint",
+      "summary": "Ropeway to a summit deck with one of Japan's most celebrated night views over the harbour's lights.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "nightlife"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Mount Inasa, Nagasaki",
+      "lat": 32.75211,
+      "lon": 129.85455,
+      "verified": {
+        "source": "overture",
+        "id": "5b22d460-ef34-4128-a855-451c64b37e11",
+        "name": "稲佐山",
+        "distanceM": 318,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.754,
+        "authorLon": 129.852
+      }
+    },
+    {
+      "id": "pick-ngs-gunkanjima",
+      "title": "Gunkanjima",
+      "nameLocal": "軍艦島",
+      "category": "tour",
+      "summary": "Boat tour to Hashima, an abandoned coal-mining island of crumbling concrete apartment blocks; landings depend on the sea.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Gunkanjima, Nagasaki",
+      "lat": 32.627,
+      "lon": 129.739,
+      "verified": null
+    },
+    {
+      "id": "pick-ngs-meganebashi",
+      "title": "Meganebashi",
+      "nameLocal": "眼鏡橋",
+      "category": "landmark",
+      "summary": "Stone double-arch bridge from 1634 whose reflection forms a pair of spectacles; look for heart-shaped stones on the river wall.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Meganebashi, Nagasaki",
+      "lat": 32.7471,
+      "lon": 129.88014,
+      "verified": {
+        "source": "overture",
+        "id": "db39eabe-9bd0-4c54-96ba-8ccfeeaf8cb6",
+        "name": "眼鏡橋",
+        "distanceM": 341,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.749,
+        "authorLon": 129.883
+      }
+    },
+    {
+      "id": "pick-ngs-sofuku-ji",
+      "title": "Sofuku-ji",
+      "nameLocal": "崇福寺",
+      "category": "temple_shrine",
+      "summary": "Ming-style Chinese temple built by Fujian merchants in 1629, with a bright red dragon-palace gate.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 3,
+      "mapsQuery": "Sofuku-ji, Nagasaki",
+      "lat": 32.7425,
+      "lon": 129.88356,
+      "verified": {
+        "source": "overture",
+        "id": "69668d52-b1b5-49af-855c-6d23553aaa6a",
+        "name": "崇福寺",
+        "distanceM": 419,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.743,
+        "authorLon": 129.888
+      }
+    },
+    {
+      "id": "pick-ngs-kofuku-ji",
+      "title": "Kofuku-ji",
+      "nameLocal": "興福寺",
+      "category": "temple_shrine",
+      "summary": "Japan's oldest Chinese-style Obaku Zen temple, founded in 1620 near the Teramachi temple street.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 3,
+      "mapsQuery": "Kofuku-ji, Nagasaki",
+      "lat": 32.751,
+      "lon": 129.886,
+      "verified": null
+    },
+    {
+      "id": "pick-ngs-chinatown",
+      "title": "Nagasaki Chinatown",
+      "nameLocal": "長崎新地中華街",
+      "category": "street_food",
+      "summary": "Compact Chinatown of four gates, good for kakuni-manju pork buns and sara udon; lantern-filled during the winter festival.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Nagasaki Chinatown, Nagasaki",
+      "lat": 32.742,
+      "lon": 129.87564,
+      "verified": {
+        "source": "overture",
+        "id": "20fea7ed-bd64-4547-b685-e4036dad0911",
+        "name": "ChinaTown, Nagasaki",
+        "distanceM": 127,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.742,
+        "authorLon": 129.877
+      }
+    },
+    {
+      "id": "pick-ngs-shikairo",
+      "title": "Shikairo",
+      "nameLocal": "四海樓",
+      "category": "restaurant",
+      "summary": "Restaurant credited with inventing champon in 1899, the seafood-and-pork noodle soup, with a free noodle museum and bay views.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Shikairo, Nagasaki",
+      "lat": 32.73649,
+      "lon": 129.86993,
+      "verified": {
+        "source": "overture",
+        "id": "71d08f92-3502-4482-a359-1ab76f06c748",
+        "name": "Shikairou",
+        "distanceM": 55,
+        "score": 0.926,
+        "release": "2026-12-16.0",
+        "authorLat": 32.736,
+        "authorLon": 129.87
+      }
+    },
+    {
+      "id": "pick-ngs-fukusaya",
+      "title": "Fukusaya Castella",
+      "nameLocal": "福砂屋本店",
+      "category": "dessert_bakery",
+      "summary": "Main store of a castella maker founded in 1624, baking the sponge cake introduced by Portuguese traders.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Fukusaya Castella, Nagasaki",
+      "lat": 32.74165,
+      "lon": 129.87941,
+      "verified": {
+        "source": "overture",
+        "id": "da53dfb2-0f84-4114-8c43-910e0729fd69",
+        "name": "Fukusaya",
+        "distanceM": 154,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 32.742,
+        "authorLon": 129.881,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-ngs-hamanomachi",
+      "title": "Hamanomachi Arcade",
+      "nameLocal": "浜町アーケード",
+      "category": "shopping",
+      "summary": "Nagasaki's covered downtown shopping street, beside the Shianbashi bar and restaurant district.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "nightlife"
+      ],
+      "mapsQuery": "Hamanomachi Arcade, Nagasaki",
+      "lat": 32.74477,
+      "lon": 129.87602,
+      "verified": {
+        "source": "overture",
+        "id": "f78ed04b-f855-4b4e-8711-f79083201e2c",
+        "name": "浜町アーケード駅",
+        "distanceM": 560,
+        "score": 0.923,
+        "release": "2026-12-16.0",
+        "authorLat": 32.745,
+        "authorLon": 129.882
+      }
+    },
+    {
+      "id": "pick-ngs-dutch-slope",
+      "title": "Dutch Slope",
+      "nameLocal": "オランダ坂",
+      "category": "historic_site",
+      "summary": "Stone-paved lanes in the old foreign settlement of Higashi-Yamate, lined with wooden Western houses.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Dutch Slope, Nagasaki",
+      "lat": 32.73832,
+      "lon": 129.87288,
+      "verified": {
+        "source": "overture",
+        "id": "cc6538d5-9f66-40d0-b1a5-a3f3b752cca3",
+        "name": "Dutch Slope",
+        "distanceM": 258,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.736,
+        "authorLon": 129.873
+      }
+    },
+    {
+      "id": "pick-ngs-suwa-shrine",
+      "title": "Suwa Shrine",
+      "nameLocal": "鎮西大社 諏訪神社",
+      "category": "temple_shrine",
+      "summary": "Nagasaki's main shrine up a long stone stairway, home to the Kunchi festival each October.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Suwa Shrine, Nagasaki",
+      "lat": 32.754,
+      "lon": 129.882,
+      "verified": null
+    },
+    {
+      "id": "pick-ngs-penguin-aquarium",
+      "title": "Nagasaki Penguin Aquarium",
+      "nameLocal": "長崎ペンギン水族館",
+      "category": "aquarium_zoo",
+      "summary": "Aquarium with more penguin species than almost anywhere, plus a shallow beach where they swim in the open sea.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Nagasaki Penguin Aquarium, Nagasaki",
+      "lat": 32.787,
+      "lon": 129.933,
+      "verified": null
+    },
+    {
+      "id": "pick-ngs-huis-ten-bosch",
+      "title": "Huis Ten Bosch",
+      "nameLocal": "ハウステンボス",
+      "category": "theme_park",
+      "summary": "Dutch-themed resort town of canals, windmills and tulips by Omura Bay, known for its huge winter light shows.",
+      "durationMin": 600,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "mapsQuery": "Huis Ten Bosch, Nagasaki",
+      "lat": 33.0865,
+      "lon": 129.78688,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "95c7094c-47bb-4562-b9eb-df31285c03d9",
+        "name": "Huis Ten Bosch",
+        "distanceM": 197,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.085,
+        "authorLon": 129.788
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-ngs-hamanomachi",
+      "name": "Hamanomachi and Shianbashi",
+      "vibes": [
+        "central",
+        "food",
+        "nightlife"
+      ],
+      "lat": 32.744,
+      "lon": 129.881
+    },
+    {
+      "id": "area-ngs-nagasaki-station",
+      "name": "Around Nagasaki Station",
+      "vibes": [
+        "transit"
+      ],
+      "lat": 32.752,
+      "lon": 129.87
+    },
+    {
+      "id": "area-ngs-minamiyamate",
+      "name": "Oura and Minamiyamate",
+      "vibes": [
+        "culture",
+        "quiet"
+      ],
+      "lat": 32.736,
+      "lon": 129.871
+    }
+  ]
+}

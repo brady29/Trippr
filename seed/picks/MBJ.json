@@ -1,0 +1,452 @@
+{
+  "city": "MBJ",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-mbj-doctors-cave",
+      "title": "Doctor's Cave Beach",
+      "category": "beach",
+      "summary": "A small beach club on the Hip Strip with clear, calm water once praised for healing powers; loungers and changing rooms on site.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Doctor's Cave Beach, Montego Bay",
+      "lat": 18.4872,
+      "lon": -77.92906,
+      "verified": {
+        "source": "overture",
+        "id": "fd1aa947-8af6-482d-8e64-8f631184f458",
+        "name": "The Beach Doctor's Cave Jamacia ️",
+        "distanceM": 807,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 18.48,
+        "authorLon": -77.93,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-mbj-dead-end-beach",
+      "title": "Dead End Beach",
+      "category": "beach",
+      "summary": "A free local beach at the end of Kent Avenue near the airport, where people gather to watch planes come in over the sunset.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Dead End Beach, Montego Bay",
+      "lat": 18.49654,
+      "lon": -77.92521,
+      "verified": {
+        "source": "overture",
+        "id": "10aeb38c-cf67-47e5-aaed-72bf19bb21a3",
+        "name": "Dead End Beach",
+        "distanceM": 634,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.495,
+        "authorLon": -77.931
+      }
+    },
+    {
+      "id": "pick-mbj-hip-strip",
+      "title": "Hip Strip",
+      "category": "shopping",
+      "summary": "Gloucester Avenue's run of beach clubs, bars, souvenir shops and jerk stands along the shore, busiest on weekend nights.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Gloucester Avenue, Montego Bay",
+      "lat": 18.477,
+      "lon": -77.927,
+      "verified": null
+    },
+    {
+      "id": "pick-mbj-pork-pit",
+      "title": "The Pork Pit",
+      "category": "street_food",
+      "summary": "A long-standing jerk joint on the Hip Strip cooking pork and chicken over pimento wood under an old cotton tree.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "The Pork Pit, Montego Bay",
+      "lat": 18.47962,
+      "lon": -77.92824,
+      "verified": {
+        "source": "overture",
+        "id": "7dc2c655-4994-4c85-ad4b-7bb0edba156b",
+        "name": "The Pork Pit",
+        "distanceM": 869,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.486,
+        "authorLon": -77.933
+      }
+    },
+    {
+      "id": "pick-mbj-scotchies",
+      "title": "Scotchies",
+      "category": "street_food",
+      "summary": "An open-air jerk centre east of town with meat smoking under corrugated sheets on pimento logs; order festival and roast breadfruit.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Scotchies, Montego Bay",
+      "lat": 18.52135,
+      "lon": -77.86272,
+      "verified": {
+        "source": "overture",
+        "id": "d0f9bdda-bfc1-446e-86bd-fe0c3b087a42",
+        "name": "Scotchies",
+        "distanceM": 2285,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.502,
+        "authorLon": -77.87
+      }
+    },
+    {
+      "id": "pick-mbj-pier-1",
+      "title": "Pier 1",
+      "category": "bar",
+      "summary": "A waterfront restaurant and bar on a jetty downtown, known for seafood, sunset drinks and its Friday night parties.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "views"
+      ],
+      "mapsQuery": "Pier 1, Montego Bay",
+      "lat": 18.468,
+      "lon": -77.925,
+      "verified": null
+    },
+    {
+      "id": "pick-mbj-rose-hall",
+      "title": "Rose Hall Great House",
+      "category": "historic_site",
+      "summary": "A restored 1770s plantation house with sweeping lawns; guided tours tell the legend of the 'White Witch', with evening ghost tours.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Rose Hall Great House, Montego Bay",
+      "lat": 18.5163,
+      "lon": -77.8191,
+      "verified": {
+        "source": "overture",
+        "id": "80d51c65-0745-41d1-8d36-0aa3baac5fd2",
+        "name": "Rose Hall Great House",
+        "distanceM": 1207,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.507,
+        "authorLon": -77.825
+      }
+    },
+    {
+      "id": "pick-mbj-greenwood",
+      "title": "Greenwood Great House",
+      "category": "historic_site",
+      "summary": "A plantation house once owned by Elizabeth Barrett Browning's family, with original furniture, rare musical instruments and sea views.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Greenwood Great House, Montego Bay",
+      "lat": 18.50361,
+      "lon": -77.74268,
+      "verified": {
+        "source": "overture",
+        "id": "21d96e6a-4f20-4a5a-a13e-ed6bad30aabb",
+        "name": "Greenwood Great House",
+        "distanceM": 2973,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.497,
+        "authorLon": -77.77,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-mbj-sam-sharpe-square",
+      "title": "Sam Sharpe Square",
+      "category": "monument",
+      "summary": "The downtown square named for the leader of the 1831 slave rebellion, with a bronze memorial and the old stone Cage jail.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Sam Sharpe Square, Montego Bay",
+      "lat": 18.47375,
+      "lon": -77.92278,
+      "verified": {
+        "source": "overture",
+        "id": "940768b0-0194-4233-a3bb-847d0babf63a",
+        "name": "Sam Sharpe Square",
+        "distanceM": 424,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.471,
+        "authorLon": -77.92
+      }
+    },
+    {
+      "id": "pick-mbj-st-james-church",
+      "title": "St James Parish Church",
+      "category": "place_of_worship",
+      "summary": "A Georgian stone church from the 1770s with marble memorials inside and a quiet graveyard just south of downtown.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "St James Parish Church, Montego Bay",
+      "lat": 18.47202,
+      "lon": -77.92159,
+      "verified": {
+        "source": "overture",
+        "id": "68b9719c-1334-4887-96ce-540021d03116",
+        "name": "Saint James Parish Church",
+        "distanceM": 589,
+        "score": 0.829,
+        "release": "2026-12-16.0",
+        "authorLat": 18.469,
+        "authorLon": -77.917
+      }
+    },
+    {
+      "id": "pick-mbj-craft-market",
+      "title": "Harbour Street Craft Market",
+      "category": "shopping",
+      "summary": "A long row of stalls downtown for carvings, Rasta caps and straw goods; expect to haggle with the vendors.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Harbour Street Craft Market, Montego Bay",
+      "lat": 18.47257,
+      "lon": -77.92425,
+      "verified": {
+        "source": "overture",
+        "id": "1da2c96c-5ea2-4c0a-bbc3-63ebefd4638c",
+        "name": "Harbour Street Craft and Cultural Village",
+        "distanceM": 348,
+        "score": 0.65,
+        "release": "2026-12-16.0",
+        "authorLat": 18.472,
+        "authorLon": -77.921,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-mbj-white-witch",
+      "title": "White Witch Golf Course",
+      "category": "sport_activity",
+      "summary": "A hilly Robert von Hagge course at Rose Hall with ocean views from most of its holes, open to visitors.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "White Witch Golf Course, Montego Bay",
+      "lat": 18.50785,
+      "lon": -77.82261,
+      "verified": {
+        "source": "overture",
+        "id": "bbeb871a-81e4-4303-b610-3ae677225659",
+        "name": "White Witch Golf Course",
+        "distanceM": 1033,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.502,
+        "authorLon": -77.815
+      }
+    },
+    {
+      "id": "pick-mbj-rocklands",
+      "title": "Rocklands Bird Sanctuary",
+      "category": "nature_spot",
+      "summary": "A hillside garden in Anchovy where doctor-bird hummingbirds feed from sugar water in your hand and other birds come to the feeders.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Rocklands Bird Sanctuary, Montego Bay",
+      "lat": 18.42589,
+      "lon": -77.94131,
+      "verified": {
+        "source": "overture",
+        "id": "3fa16c56-8403-4bb1-901a-b69ef7c79fe4",
+        "name": "Rocklands Bird Sanctuary",
+        "distanceM": 1611,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.433,
+        "authorLon": -77.928
+      }
+    },
+    {
+      "id": "pick-mbj-luminous-lagoon",
+      "title": "Luminous Lagoon",
+      "category": "nature_spot",
+      "summary": "A lagoon near Falmouth where microorganisms make the water glow when stirred; swim off the boat on a moonless night.",
+      "durationMin": 480,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Glistening Waters, Falmouth, Jamaica",
+      "dayTrip": true,
+      "lat": 18.48315,
+      "lon": -77.63081,
+      "verified": {
+        "source": "overture",
+        "id": "d45dfca0-1b22-465a-bd4d-67501ea24fee",
+        "name": "Luminous Lagoon, Falmouth",
+        "distanceM": 635,
+        "score": 0.778,
+        "release": "2026-12-16.0",
+        "authorLat": 18.488,
+        "authorLon": -77.634,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-mbj-dunns-river",
+      "title": "Dunn's River Falls",
+      "category": "nature_spot",
+      "summary": "A terraced waterfall in Ocho Rios that you climb hand in hand with a guide from the beach up to the road; wear water shoes.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Dunn's River Falls, Ocho Rios",
+      "dayTrip": true,
+      "lat": 18.40739,
+      "lon": -77.10314,
+      "verified": {
+        "source": "overture",
+        "id": "62ebbed7-756c-408c-a433-6204c14fb87d",
+        "name": "Dunn's River Falls & Park",
+        "distanceM": 3527,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.417,
+        "authorLon": -77.135
+      }
+    },
+    {
+      "id": "pick-mbj-ricks-cafe",
+      "title": "Rick's Café",
+      "category": "bar",
+      "summary": "A clifftop bar in Negril where divers leap into the sea and crowds gather with a reggae band for the sunset.",
+      "durationMin": 600,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "nightlife"
+      ],
+      "mapsQuery": "Rick's Café, Negril",
+      "dayTrip": true,
+      "lat": 18.25435,
+      "lon": -78.3633,
+      "verified": {
+        "source": "overture",
+        "id": "91276913-31ca-4392-ac4d-3cd91465faef",
+        "name": "Rick's Cafe",
+        "distanceM": 2102,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.263,
+        "authorLon": -78.381
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-mbj-hip-strip",
+      "name": "Hip Strip",
+      "vibes": [
+        "central",
+        "beach",
+        "nightlife"
+      ],
+      "lat": 18.48,
+      "lon": -77.929
+    },
+    {
+      "id": "area-mbj-rose-hall",
+      "name": "Rose Hall",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 18.515,
+      "lon": -77.83
+    },
+    {
+      "id": "area-mbj-ironshore",
+      "name": "Ironshore",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": 18.505,
+      "lon": -77.87
+    }
+  ]
+}

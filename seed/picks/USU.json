@@ -1,0 +1,372 @@
+{
+  "city": "USU",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-usu-kayangan-lake",
+      "title": "Kayangan Lake",
+      "category": "nature_spot",
+      "summary": "A clear lake inside Coron Island's limestone cliffs; the viewpoint on the climb up looks over a cove of karst peaks.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Kayangan Lake, Coron",
+      "lat": 11.95341,
+      "lon": 120.22349,
+      "verified": {
+        "source": "overture",
+        "id": "5343133c-0285-420a-99ff-6989080779af",
+        "name": "Kayangan Lake",
+        "distanceM": 315,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.952,
+        "authorLon": 120.226
+      }
+    },
+    {
+      "id": "pick-usu-barracuda-lake",
+      "title": "Barracuda Lake",
+      "category": "nature_spot",
+      "summary": "A lake with layers of warm and cool water, reached over a short rock scramble; divers and swimmers float above the thermocline.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Barracuda Lake, Coron",
+      "lat": 11.95506,
+      "lon": 120.2167,
+      "verified": {
+        "source": "overture",
+        "id": "cdc47572-d2a9-455f-8430-4334a80dc998",
+        "name": "Barracuda Lake",
+        "distanceM": 1803,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.939,
+        "authorLon": 120.219
+      }
+    },
+    {
+      "id": "pick-usu-twin-lagoon",
+      "title": "Twin Lagoon",
+      "category": "nature_spot",
+      "summary": "Two lagoons joined by a gap under a rock wall that you swim or climb a ladder through at high tide.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Twin Lagoon, Coron",
+      "lat": 11.94761,
+      "lon": 120.20969,
+      "verified": {
+        "source": "overture",
+        "id": "210aa786-e8a4-453e-908c-51aa221d34e0",
+        "name": "Twin Lagoon",
+        "distanceM": 2200,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.928,
+        "authorLon": 120.207
+      }
+    },
+    {
+      "id": "pick-usu-banol-beach",
+      "title": "Banol Beach",
+      "category": "beach",
+      "summary": "A small beach under the cliffs of Coron Island with shaded huts, a common lunch stop on the boat tours.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Banol Beach, Coron",
+      "lat": 11.95027,
+      "lon": 120.19308,
+      "verified": {
+        "source": "overture",
+        "id": "8cb3082e-76e6-4467-8e85-243b99a543b8",
+        "name": "Banul Beach",
+        "distanceM": 2230,
+        "score": 0.859,
+        "release": "2026-12-16.0",
+        "authorLat": 11.955,
+        "authorLon": 120.213,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-usu-siete-pecados",
+      "title": "Siete Pecados Marine Park",
+      "category": "sport_activity",
+      "summary": "Seven small islets close to town with coral and fish right below the boat, often seen on half-day snorkel trips.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Siete Pecados Marine Park, Coron",
+      "lat": 11.98493,
+      "lon": 120.23159,
+      "verified": {
+        "source": "overture",
+        "id": "f85320e2-88f9-4977-994a-59fb1ddb7456",
+        "name": "Siete Pecados Marine Park",
+        "distanceM": 1186,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.99,
+        "authorLon": 120.222
+      }
+    },
+    {
+      "id": "pick-usu-cyc-beach",
+      "title": "CYC Beach",
+      "category": "beach",
+      "summary": "A small island beach near town, with mangroves and a reef for easy snorkeling off the sand.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "CYC Beach, Coron",
+      "lat": 11.981,
+      "lon": 120.191,
+      "verified": null
+    },
+    {
+      "id": "pick-usu-mount-tapyas",
+      "title": "Mount Tapyas",
+      "category": "viewpoint",
+      "summary": "More than 700 steps up to a giant cross above town for sunset over Coron Bay and its islands.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mount Tapyas, Coron",
+      "lat": 12.00463,
+      "lon": 120.20466,
+      "verified": {
+        "source": "overture",
+        "id": "f54b5d44-b4ea-49d3-8d9e-75c0323b2850",
+        "name": "Mount Tapyas Cross",
+        "distanceM": 370,
+        "score": 0.815,
+        "release": "2026-12-16.0",
+        "authorLat": 12.004,
+        "authorLon": 120.208
+      }
+    },
+    {
+      "id": "pick-usu-maquinit",
+      "title": "Maquinit Hot Spring",
+      "category": "onsen_spa",
+      "summary": "A saltwater hot spring in the mangroves by the sea, pleasant after dark when the air cools.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 4,
+      "mapsQuery": "Maquinit Hot Spring, Coron",
+      "lat": 11.99177,
+      "lon": 120.2281,
+      "verified": {
+        "source": "overture",
+        "id": "d4992c7d-6ac4-49ab-9a20-90e7920697eb",
+        "name": "Maquinit Hot Spring",
+        "distanceM": 3898,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.016,
+        "authorLon": 120.254,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-usu-lualhati-park",
+      "title": "Lualhati Park",
+      "category": "park_garden",
+      "summary": "The town's waterfront park, a gathering spot at dusk with food stalls and views of the boats in the bay.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lualhati Park, Coron",
+      "lat": 11.99594,
+      "lon": 120.20176,
+      "verified": {
+        "source": "overture",
+        "id": "983d7629-06af-401a-9dd3-49cf29040471",
+        "name": "Lualhati Park",
+        "distanceM": 231,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.998,
+        "authorLon": 120.202
+      }
+    },
+    {
+      "id": "pick-usu-public-market",
+      "title": "Coron Public Market",
+      "category": "market",
+      "summary": "The market by the town pier, where fishermen sell the morning catch next to stalls of fruit and dried fish.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Coron Public Market, Coron",
+      "lat": 11.99754,
+      "lon": 120.20268,
+      "verified": {
+        "source": "overture",
+        "id": "5236178f-9cba-4749-b34b-18f82c49b88b",
+        "name": "Coron Public Market",
+        "distanceM": 217,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.999,
+        "authorLon": 120.204
+      }
+    },
+    {
+      "id": "pick-usu-st-augustine-church",
+      "title": "St. Augustine Parish Church",
+      "category": "place_of_worship",
+      "summary": "The town's main church on the hill road up to Mount Tapyas, a calm spot in the middle of Poblacion.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "St. Augustine Parish Church, Coron",
+      "lat": 11.999,
+      "lon": 120.205,
+      "verified": null
+    },
+    {
+      "id": "pick-usu-malcapuya",
+      "title": "Malcapuya Island",
+      "category": "beach",
+      "summary": "An island of fine white sand and clear water southeast of Coron Island, visited on full-day boat tours with Banana Island.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Malcapuya Island, Coron",
+      "lat": 11.838,
+      "lon": 120.258,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-usu-banana-island",
+      "title": "Banana Island",
+      "category": "beach",
+      "summary": "A small palm-fringed island with a reef just off the beach, paired on day trips with Malcapuya and Bulog Dos.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Banana Island, Coron",
+      "lat": 11.86,
+      "lon": 120.275,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-usu-calauit-safari",
+      "title": "Calauit Safari Park",
+      "category": "aquarium_zoo",
+      "summary": "A wildlife reserve on the far north of Busuanga where giraffes and zebras introduced in 1977 roam with native Calamian deer.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Calauit Safari Park, Coron",
+      "lat": 12.3,
+      "lon": 119.89999,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "c4e42c47-30ab-4c4b-b9d2-f0222a9640c0",
+        "name": "Calauit Safari Park",
+        "distanceM": 2171,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.3,
+        "authorLon": 119.88
+      }
+    },
+    {
+      "id": "pick-usu-culion-museum",
+      "title": "Culion Museum and Archives",
+      "category": "museum",
+      "summary": "The records of a former leper colony that once housed thousands of patients, beside the old stone church above Culion town.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Culion Museum, Culion, Palawan",
+      "lat": 11.89152,
+      "lon": 120.02307,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "5a3577cd-4efe-48ce-88e9-597d6332ba33",
+        "name": "The Culion Museum and Archives",
+        "distanceM": 436,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.889,
+        "authorLon": 120.02
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-usu-waterfront",
+      "name": "Coron Waterfront (Lualhati Park)",
+      "vibes": [
+        "central",
+        "food"
+      ],
+      "lat": 11.998,
+      "lon": 120.202
+    }
+  ]
+}

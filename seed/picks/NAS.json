@@ -1,0 +1,512 @@
+{
+  "city": "NAS",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-nas-queens-staircase",
+      "title": "Queen's Staircase",
+      "category": "historic_site",
+      "summary": "Sixty-six steps cut into limestone by enslaved people in the 1790s, climbing through a cool gorge to Fort Fincastle on the ridge.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Queen's Staircase, Nassau",
+      "lat": 25.0731,
+      "lon": -77.3377,
+      "verified": {
+        "source": "overture",
+        "id": "ff6f02d5-0a40-4660-8e42-0edc7ff204c5",
+        "name": "Queen's Staircase",
+        "distanceM": 214,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.075,
+        "authorLon": -77.338
+      }
+    },
+    {
+      "id": "pick-nas-fort-charlotte",
+      "title": "Fort Charlotte",
+      "category": "historic_site",
+      "summary": "The largest fort on the island, built by Lord Dunmore in the 1780s, with dungeons, moat and views over the harbour mouth.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Fort Charlotte, Nassau",
+      "lat": 25.07656,
+      "lon": -77.35583,
+      "verified": {
+        "source": "overture",
+        "id": "8714dfb1-c6d0-470d-b0ba-f3f001d5ddd2",
+        "name": "The Fort Charlotte Store",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.077,
+        "authorLon": -77.356
+      }
+    },
+    {
+      "id": "pick-nas-national-art-gallery",
+      "title": "National Art Gallery of the Bahamas",
+      "category": "gallery",
+      "summary": "A gallery in the restored Villa Doyle showing Bahamian art from Amos Ferguson's folk paintings to contemporary installations.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 14,
+      "mapsQuery": "National Art Gallery of the Bahamas, Nassau",
+      "lat": 25.07544,
+      "lon": -77.34732,
+      "verified": {
+        "source": "overture",
+        "id": "d4692c28-da7b-4360-b066-8be647bc131e",
+        "name": "The National Art Gallery of The Bahamas",
+        "distanceM": 340,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.076,
+        "authorLon": -77.344
+      }
+    },
+    {
+      "id": "pick-nas-parliament-square",
+      "title": "Parliament Square",
+      "category": "landmark",
+      "summary": "A cluster of pink colonial government buildings on Bay Street, with a statue of a seated Queen Victoria in front.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Parliament Square, Nassau",
+      "lat": 25.07781,
+      "lon": -77.3405,
+      "verified": {
+        "source": "overture",
+        "id": "6c0b7ce6-c43d-4330-a242-d6a86c51a0e2",
+        "name": "Parliament Square",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.078,
+        "authorLon": -77.341
+      }
+    },
+    {
+      "id": "pick-nas-christ-church",
+      "title": "Christ Church Cathedral",
+      "category": "place_of_worship",
+      "summary": "The Anglican cathedral of the Bahamas, a stone 1840s church on George Street a block from the waterfront.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Christ Church Cathedral, Nassau",
+      "lat": 25.0773,
+      "lon": -77.34178,
+      "verified": {
+        "source": "overture",
+        "id": "8e1a6ca1-c890-4dcf-8958-421a37e70386",
+        "name": "Christ Church Cathedral",
+        "distanceM": 326,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.077,
+        "authorLon": -77.345
+      }
+    },
+    {
+      "id": "pick-nas-clifton-heritage",
+      "title": "Clifton Heritage National Park",
+      "category": "park_garden",
+      "summary": "Plantation ruins, a Lucayan site and the underwater sculpture garden on the island's western tip, with snorkelling off the beach.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 14,
+      "mapsQuery": "Clifton Heritage National Park, Nassau",
+      "lat": 25.00729,
+      "lon": -77.547,
+      "verified": {
+        "source": "overture",
+        "id": "f0208293-f789-4635-8f96-c8e0dd26f237",
+        "name": "Clifton Heritage National Park",
+        "distanceM": 622,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.002,
+        "authorLon": -77.549
+      }
+    },
+    {
+      "id": "pick-nas-ardastra",
+      "title": "Ardastra Gardens",
+      "nameLocal": "Ardastra Gardens, Zoo and Conservation Centre",
+      "category": "aquarium_zoo",
+      "summary": "A small zoo and garden known for its marching flamingos, the national bird, with lemurs and parrots among the tropical plantings.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Ardastra Gardens, Zoo and Conservation Centre, Nassau",
+      "lat": 25.07568,
+      "lon": -77.36176,
+      "verified": {
+        "source": "overture",
+        "id": "7804203a-0f91-4774-894b-bcee66135705",
+        "name": "Ardastra Gardens and Wildlife Conservation Centre",
+        "distanceM": 193,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 25.075,
+        "authorLon": -77.36
+      }
+    },
+    {
+      "id": "pick-nas-junkanoo-beach",
+      "title": "Junkanoo Beach",
+      "category": "beach",
+      "summary": "The closest beach to the cruise port and downtown, with bright beach bars and conch stands; handy for a swim between sights.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Junkanoo Beach, Nassau",
+      "lat": 25.07864,
+      "lon": -77.34939,
+      "verified": {
+        "source": "overture",
+        "id": "4a6b19ad-c95e-47e4-b2c6-cf0deb23e92b",
+        "name": "Junkanoo Beach Resort",
+        "distanceM": 167,
+        "score": 0.812,
+        "release": "2026-12-16.0",
+        "authorLat": 25.079,
+        "authorLon": -77.351
+      }
+    },
+    {
+      "id": "pick-nas-cable-beach",
+      "title": "Cable Beach",
+      "category": "beach",
+      "summary": "A long curve of white sand west of town fronting Baha Mar and other resorts, with calm water and watersports rentals.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cable Beach, Nassau",
+      "lat": 25.07574,
+      "lon": -77.40414,
+      "verified": {
+        "source": "overture",
+        "id": "a421c181-7806-44a9-a814-70e82d7c7a4f",
+        "name": "One Cable Beach",
+        "distanceM": 705,
+        "score": 0.87,
+        "release": "2026-12-16.0",
+        "authorLat": 25.077,
+        "authorLon": -77.411
+      }
+    },
+    {
+      "id": "pick-nas-cabbage-beach",
+      "title": "Cabbage Beach",
+      "category": "beach",
+      "summary": "A long, powdery beach on Paradise Island's north shore beside Atlantis; walk east for space away from the resort crowd.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cabbage Beach, Nassau",
+      "lat": 25.0852,
+      "lon": -77.3153,
+      "verified": {
+        "source": "overture",
+        "id": "3fabef52-f974-4d5b-bc24-d6894b2e4397",
+        "name": "Cabbage Beach",
+        "distanceM": 413,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.088,
+        "authorLon": -77.318
+      }
+    },
+    {
+      "id": "pick-nas-exuma-pigs",
+      "title": "Exuma Swimming Pigs",
+      "category": "tour",
+      "summary": "A boat or seaplane day to Big Major Cay in the Exumas where pigs paddle out to visitors, usually with sandbar and reef stops.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Big Major Cay, Exuma",
+      "dayTrip": true,
+      "lat": 24.17255,
+      "lon": -76.44534,
+      "verified": {
+        "source": "overture",
+        "id": "eb03d240-2662-4c39-95ec-c76e63cc66b9",
+        "name": "Pig Beach, Big Major Cay",
+        "distanceM": 1957,
+        "score": 0.733,
+        "release": "2026-12-16.0",
+        "authorLat": 24.184,
+        "authorLon": -76.46,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-nas-fish-fry",
+      "title": "Arawak Cay Fish Fry",
+      "category": "street_food",
+      "summary": "A row of colourful shacks west of downtown serving conch salad, cracked conch and fried snapper, lively in the evening.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Arawak Cay, Nassau",
+      "lat": 25.08266,
+      "lon": -77.36044,
+      "verified": {
+        "source": "overture",
+        "id": "d4accf9f-4ed3-4cb4-bb9e-1a8539a234a6",
+        "name": "Arawak Cay",
+        "distanceM": 579,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.078,
+        "authorLon": -77.363
+      }
+    },
+    {
+      "id": "pick-nas-potters-cay",
+      "title": "Potter's Cay Dock",
+      "category": "street_food",
+      "summary": "A local market under the Paradise Island bridge where vendors crack and chop fresh conch salad to order beside the fishing boats.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Potter's Cay Dock, Nassau",
+      "lat": 25.07636,
+      "lon": -77.32171,
+      "verified": {
+        "source": "overture",
+        "id": "a2f95e12-6feb-4911-93f6-8d62f9f19c3b",
+        "name": "Potters cay dock",
+        "distanceM": 438,
+        "score": 0.836,
+        "release": "2026-12-16.0",
+        "authorLat": 25.077,
+        "authorLon": -77.326
+      }
+    },
+    {
+      "id": "pick-nas-john-watlings",
+      "title": "John Watling's Distillery",
+      "category": "bar",
+      "summary": "A rum distillery in the 18th-century Buena Vista estate in town, with a free tour, a tasting bar and a shaded veranda.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "John Watling's Distillery, Nassau",
+      "lat": 25.07458,
+      "lon": -77.34856,
+      "verified": {
+        "source": "overture",
+        "id": "997575a5-28b7-4c44-a487-daa155db656c",
+        "name": "John Watling's Distillery",
+        "distanceM": 464,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.074,
+        "authorLon": -77.344
+      }
+    },
+    {
+      "id": "pick-nas-graycliff-chocolatier",
+      "title": "Graycliff Chocolatier",
+      "category": "dessert_bakery",
+      "summary": "A chocolate shop and factory across from the Graycliff hotel offering tastings and hands-on bar-making classes.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Graycliff Chocolatier, Nassau",
+      "lat": 25.07578,
+      "lon": -77.34626,
+      "verified": {
+        "source": "overture",
+        "id": "671e3aad-dc01-4b2a-88be-4eb5f1df8f7d",
+        "name": "Graycliff Chocolatier",
+        "distanceM": 329,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.076,
+        "authorLon": -77.343
+      }
+    },
+    {
+      "id": "pick-nas-straw-market",
+      "title": "Straw Market",
+      "nameLocal": "Nassau Straw Market",
+      "category": "shopping",
+      "summary": "A covered Bay Street market of straw hats, bags, carvings and T-shirts; prices start high, so bargaining is expected.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Nassau Straw Market, Nassau",
+      "lat": 25.07863,
+      "lon": -77.3434,
+      "verified": {
+        "source": "overture",
+        "id": "adb27cb0-3431-4b97-878f-f80492563718",
+        "name": "Straw Market",
+        "distanceM": 92,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.078,
+        "authorLon": -77.344
+      }
+    },
+    {
+      "id": "pick-nas-aquaventure",
+      "title": "Aquaventure",
+      "category": "theme_park",
+      "summary": "The Atlantis water park with slides through a Mayan temple, a lazy river with rapids and large aquariums of rays and sharks.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Aquaventure, Atlantis, Paradise Island",
+      "lat": 25.08575,
+      "lon": -77.32385,
+      "verified": {
+        "source": "overture",
+        "id": "8b4fb8c7-a3ab-44e6-aa5e-f3acc4e90479",
+        "name": "Aquaventure Water Park at The Atlantis",
+        "distanceM": 270,
+        "score": 0.629,
+        "release": "2026-12-16.0",
+        "authorLat": 25.084,
+        "authorLon": -77.322,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-nas-baha-mar-casino",
+      "title": "Baha Mar Casino",
+      "category": "nightlife",
+      "summary": "The largest casino in the Caribbean, at the Baha Mar resort on Cable Beach, surrounded by bars and lounges open late.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Baha Mar Casino, Nassau",
+      "lat": 25.072,
+      "lon": -77.405,
+      "verified": null
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-nas-downtown",
+      "name": "Downtown Nassau",
+      "vibes": [
+        "central",
+        "culture",
+        "transit"
+      ],
+      "lat": 25.077,
+      "lon": -77.343
+    },
+    {
+      "id": "area-nas-cable-beach",
+      "name": "Cable Beach",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 25.077,
+      "lon": -77.41
+    },
+    {
+      "id": "area-nas-paradise-island",
+      "name": "Paradise Island",
+      "vibes": [
+        "beach",
+        "nightlife"
+      ],
+      "lat": 25.085,
+      "lon": -77.32
+    }
+  ]
+}

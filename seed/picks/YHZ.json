@@ -1,0 +1,548 @@
+{
+  "city": "YHZ",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-yhz-halifax-citadel",
+      "title": "Halifax Citadel National Historic Site",
+      "category": "historic_site",
+      "summary": "Star-shaped hilltop fort with kilted 78th Highlanders re-enactors and the noon gun firing daily.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 13,
+      "mapsQuery": "Halifax Citadel National Historic Site, Halifax",
+      "lat": 44.648,
+      "lon": -63.58,
+      "verified": null
+    },
+    {
+      "id": "pick-yhz-waterfront-boardwalk",
+      "title": "Halifax Waterfront",
+      "category": "viewpoint",
+      "summary": "A 4 km harbour boardwalk of food shacks, tugboats, hammocks and the curving Wave sculpture.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Halifax Waterfront Boardwalk, Halifax",
+      "lat": 44.64556,
+      "lon": -63.56917,
+      "verified": {
+        "source": "overture",
+        "id": "b25f295e-b03a-4dcf-be68-e0a2d0953a70",
+        "name": "Halifax Waterfront",
+        "distanceM": 82,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.646,
+        "authorLon": -63.57
+      }
+    },
+    {
+      "id": "pick-yhz-pier-21",
+      "title": "Canadian Museum of Immigration at Pier 21",
+      "category": "museum",
+      "summary": "The shed where a million immigrants landed between 1928 and 1971, told through their stories and records.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Canadian Museum of Immigration at Pier 21, Halifax",
+      "lat": 44.637,
+      "lon": -63.567,
+      "verified": null
+    },
+    {
+      "id": "pick-yhz-maritime-museum",
+      "title": "Maritime Museum of the Atlantic",
+      "category": "museum",
+      "summary": "Titanic artefacts, including a deck chair, and the story of the 1917 Halifax Explosion.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Maritime Museum of the Atlantic, Halifax",
+      "lat": 44.6475,
+      "lon": -63.5708,
+      "verified": {
+        "source": "overture",
+        "id": "c93649d1-e35e-4c3c-b8df-1891cd3470fc",
+        "name": "Maritime Museum of the Atlantic",
+        "distanceM": 84,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.648,
+        "authorLon": -63.57
+      }
+    },
+    {
+      "id": "pick-yhz-art-gallery-of-nova-scotia",
+      "title": "Art Gallery of Nova Scotia",
+      "category": "gallery",
+      "summary": "Holds Maud Lewis's tiny painted house, moved here whole, along with Atlantic Canadian and Inuit art.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Art Gallery of Nova Scotia, Halifax",
+      "lat": 44.64822,
+      "lon": -63.57281,
+      "verified": {
+        "source": "overture",
+        "id": "ada610f8-708a-4418-8c9d-cc4b1fb4bb83",
+        "name": "Art Gallery of Nova Scotia",
+        "distanceM": 128,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.649,
+        "authorLon": -63.574
+      }
+    },
+    {
+      "id": "pick-yhz-public-gardens",
+      "title": "Halifax Public Gardens",
+      "category": "park_garden",
+      "summary": "Victorian formal gardens with a bandstand, duck ponds and flower beds behind wrought-iron gates.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Halifax Public Gardens, Halifax",
+      "lat": 44.64292,
+      "lon": -63.58153,
+      "verified": {
+        "source": "overture",
+        "id": "ae9068f2-872d-4b3f-bc83-9f5ada679ef3",
+        "name": "Public Gardens",
+        "distanceM": 38,
+        "score": 0.788,
+        "release": "2026-12-16.0",
+        "authorLat": 44.643,
+        "authorLon": -63.582,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-yhz-point-pleasant-park",
+      "title": "Point Pleasant Park",
+      "category": "park_garden",
+      "summary": "Wooded park at the tip of the peninsula with fort ruins, a Martello tower and paths along the harbour mouth.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Point Pleasant Park, Halifax",
+      "lat": 44.62292,
+      "lon": -63.56795,
+      "verified": {
+        "source": "overture",
+        "id": "ecd30435-146a-4c02-8744-cb08a01d9924",
+        "name": "Point Pleasant Park",
+        "distanceM": 76,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.623,
+        "authorLon": -63.567
+      }
+    },
+    {
+      "id": "pick-yhz-halifax-central-library",
+      "title": "Halifax Central Library",
+      "category": "landmark",
+      "summary": "Stacked glass boxes on Spring Garden Road with a rooftop café and a terrace looking down to the harbour.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Halifax Central Library, Halifax",
+      "lat": 44.64295,
+      "lon": -63.5752,
+      "verified": {
+        "source": "overture",
+        "id": "8ab2acc7-b454-4697-a25e-53281c968cc1",
+        "name": "Halifax Central Library",
+        "distanceM": 95,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.643,
+        "authorLon": -63.574
+      }
+    },
+    {
+      "id": "pick-yhz-st-pauls-church",
+      "title": "St. Paul's Church",
+      "category": "place_of_worship",
+      "summary": "Canada's oldest Protestant church, built in 1750, where a window bears a profile left by the 1917 explosion.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "St. Paul's Church, Halifax",
+      "lat": 44.64738,
+      "lon": -63.57463,
+      "verified": {
+        "source": "overture",
+        "id": "dbdeebd6-e974-48cc-8372-b5e3220d3b6b",
+        "name": "St Paul's Anglican Church",
+        "distanceM": 74,
+        "score": 0.765,
+        "release": "2026-12-16.0",
+        "authorLat": 44.648,
+        "authorLon": -63.575,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-yhz-fairview-lawn-cemetery",
+      "title": "Fairview Lawn Cemetery",
+      "category": "historic_site",
+      "summary": "Rows of granite markers for 121 Titanic victims, including the grave of the 'Unknown Child'.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Fairview Lawn Cemetery, Halifax",
+      "lat": 44.664,
+      "lon": -63.616,
+      "verified": null
+    },
+    {
+      "id": "pick-yhz-seaport-farmers-market",
+      "title": "Halifax Seaport Farmers' Market",
+      "category": "market",
+      "summary": "Weekend farmers' market on the waterfront by Pier 21, with Nova Scotia cheeses, cider and a rooftop terrace.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Halifax Seaport Farmers' Market, Halifax",
+      "lat": 44.63648,
+      "lon": -63.5659,
+      "verified": {
+        "source": "overture",
+        "id": "f6feff27-e667-49c7-8063-44e33e7a6bcb",
+        "name": "Halifax Seaport Farmers' Market",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.637,
+        "authorLon": -63.566
+      }
+    },
+    {
+      "id": "pick-yhz-alexander-keiths",
+      "title": "Alexander Keith's Brewery",
+      "category": "bar",
+      "summary": "Stone 1820 brewery where costumed actors run tours with songs and beer in the cellar taproom.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Alexander Keith's Brewery, Halifax",
+      "lat": 44.64426,
+      "lon": -63.57008,
+      "verified": {
+        "source": "overture",
+        "id": "9af2c29f-2c3e-4f2b-9b54-f363a778fd80",
+        "name": "Alexander Keith's",
+        "distanceM": 164,
+        "score": 0.811,
+        "release": "2026-12-16.0",
+        "authorLat": 44.643,
+        "authorLon": -63.569
+      }
+    },
+    {
+      "id": "pick-yhz-king-of-donair",
+      "title": "King of Donair",
+      "category": "street_food",
+      "summary": "Halifax's official food, the sweet-sauced donair, was popularised by this Quinpool Road counter.",
+      "durationMin": 30,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "King of Donair, Quinpool Road, Halifax",
+      "lat": 44.64428,
+      "lon": -63.60086,
+      "verified": {
+        "source": "overture",
+        "id": "f1c68fd6-c52c-4e91-81ed-5d1ebd0e38e8",
+        "name": "King of Donair",
+        "distanceM": 744,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.65,
+        "authorLon": -63.596
+      }
+    },
+    {
+      "id": "pick-yhz-argyle-street",
+      "title": "Argyle Street",
+      "category": "nightlife",
+      "summary": "Downtown's strip of bars and patios, with Celtic music pubs nearby; busy with students into the small hours.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Argyle Street, Halifax",
+      "lat": 44.647,
+      "lon": -63.576,
+      "verified": null
+    },
+    {
+      "id": "pick-yhz-spring-garden-road",
+      "title": "Spring Garden Road",
+      "category": "shopping",
+      "summary": "Main shopping street running past the Public Gardens and Central Library, with cafés and bookshops.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Spring Garden Road, Halifax",
+      "lat": 44.64284,
+      "lon": -63.57755,
+      "verified": {
+        "source": "overture",
+        "id": "2f9249d7-0279-48a8-8e50-6940e5cd1e97",
+        "name": "Spring Garden Road",
+        "distanceM": 40,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.643,
+        "authorLon": -63.578
+      }
+    },
+    {
+      "id": "pick-yhz-discovery-centre",
+      "title": "Discovery Centre",
+      "category": "science_tech",
+      "summary": "Hands-on science centre on the waterfront with an ocean gallery, dome theatre and tinkering labs.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 17,
+      "mapsQuery": "Discovery Centre, Halifax",
+      "lat": 44.64183,
+      "lon": -63.56771,
+      "verified": {
+        "source": "overture",
+        "id": "99b1afc1-20a1-47dd-9748-2dc206c43b8d",
+        "name": "Discovery Centre",
+        "distanceM": 366,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.645,
+        "authorLon": -63.569
+      }
+    },
+    {
+      "id": "pick-yhz-dartmouth-ferry",
+      "title": "Halifax–Dartmouth Ferry",
+      "category": "tour",
+      "summary": "North America's oldest saltwater ferry crosses the harbour on a public-transit fare, with a skyline view.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Halifax–Dartmouth Ferry, Halifax",
+      "lat": 44.649,
+      "lon": -63.572,
+      "verified": null
+    },
+    {
+      "id": "pick-yhz-mcnabs-island",
+      "title": "McNabs Island",
+      "category": "nature_spot",
+      "summary": "Harbour-mouth island reached by water taxi, with forest trails, beaches and the old Fort McNab.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "McNabs Island, Halifax",
+      "lat": 44.61131,
+      "lon": -63.52843,
+      "verified": {
+        "source": "overture",
+        "id": "771b8d10-2dc3-4a85-8193-0e4216546909",
+        "name": "McNabs Island",
+        "distanceM": 191,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.61,
+        "authorLon": -63.53
+      }
+    },
+    {
+      "id": "pick-yhz-peggys-cove",
+      "title": "Peggy's Cove",
+      "category": "nature_spot",
+      "summary": "Fishing village on bare granite with a red-capped lighthouse; keep off the black rocks near the surf.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Peggy's Cove, Halifax",
+      "dayTrip": true,
+      "lat": 44.49393,
+      "lon": -63.91405,
+      "verified": {
+        "source": "overture",
+        "id": "dce9b6b3-8eb0-4c8e-b815-53490c32c93d",
+        "name": "Peggys cove",
+        "distanceM": 317,
+        "score": 0.884,
+        "release": "2026-12-16.0",
+        "authorLat": 44.492,
+        "authorLon": -63.917
+      }
+    },
+    {
+      "id": "pick-yhz-lunenburg",
+      "title": "Lunenburg",
+      "category": "historic_site",
+      "summary": "UNESCO-listed colourful harbour town of the Bluenose schooner, with the Fisheries Museum of the Atlantic.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Lunenburg, Halifax",
+      "dayTrip": true,
+      "lat": 44.37719,
+      "lon": -64.31049,
+      "verified": {
+        "source": "overture",
+        "id": "7ac4f8f1-fb4d-4e28-beed-6fae97ce0b8a",
+        "name": "LUNENBURG PO",
+        "distanceM": 121,
+        "score": 0.9,
+        "release": "2026-12-16.0",
+        "authorLat": 44.377,
+        "authorLon": -64.309
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-yhz-downtown",
+      "name": "Downtown and Waterfront",
+      "vibes": [
+        "central",
+        "nightlife",
+        "food"
+      ],
+      "lat": 44.646,
+      "lon": -63.573
+    },
+    {
+      "id": "area-yhz-south-end",
+      "name": "South End",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 44.635,
+      "lon": -63.578
+    },
+    {
+      "id": "area-yhz-north-end",
+      "name": "North End",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 44.66,
+      "lon": -63.592
+    },
+    {
+      "id": "area-yhz-dartmouth",
+      "name": "Downtown Dartmouth",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": 44.666,
+      "lon": -63.567
+    }
+  ]
+}

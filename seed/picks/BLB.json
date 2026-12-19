@@ -1,0 +1,574 @@
+{
+  "city": "BLB",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-blb-miraflores-locks",
+      "title": "Miraflores Locks",
+      "nameLocal": "Esclusas de Miraflores",
+      "category": "tour",
+      "summary": "Watch huge ships rise and fall through the Panama Canal from the visitor centre terraces; check the transit times.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 28,
+      "mapsQuery": "Centro de Visitantes de Miraflores, Panama City",
+      "lat": 8.99714,
+      "lon": -79.59111,
+      "verified": {
+        "source": "overture",
+        "id": "6a2ce3ef-c224-4289-9335-3454ff79334c",
+        "name": "Centro de Visitantes de Miraflores",
+        "distanceM": 2108,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.016,
+        "authorLon": -79.593
+      }
+    },
+    {
+      "id": "pick-blb-casco-viejo",
+      "title": "Casco Viejo",
+      "nameLocal": "Casco Antiguo",
+      "category": "historic_site",
+      "summary": "The restored colonial quarter on a peninsula, with plazas, churches and balconied buildings now full of bars.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Plaza de la Independencia Casco Antiguo, Panama City",
+      "lat": 8.95263,
+      "lon": -79.53725,
+      "verified": {
+        "source": "overture",
+        "id": "e1b3d43a-ce1f-410c-b1e8-378303732acb",
+        "name": "Casco Viejo",
+        "distanceM": 360,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.953,
+        "authorLon": -79.534
+      }
+    },
+    {
+      "id": "pick-blb-iglesia-san-jose",
+      "title": "San José Church",
+      "nameLocal": "Iglesia de San José",
+      "category": "place_of_worship",
+      "summary": "A plain church holding the golden altar said to have been painted black to hide it from the pirate Henry Morgan.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Iglesia San José Casco Viejo, Panama City",
+      "lat": 8.95226,
+      "lon": -79.53324,
+      "verified": {
+        "source": "overture",
+        "id": "c4d59177-c290-422e-8dbc-44181e12b2e6",
+        "name": "Iglesia San José",
+        "distanceM": 88,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.952,
+        "authorLon": -79.534
+      }
+    },
+    {
+      "id": "pick-blb-museo-del-canal",
+      "title": "Panama Canal Museum",
+      "nameLocal": "Museo del Canal Interoceánico",
+      "category": "museum",
+      "summary": "The canal's story from French failure to US handover, in the old canal company building on Plaza Catedral.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 14,
+      "mapsQuery": "Museo del Canal Interoceánico, Panama City",
+      "lat": 8.95193,
+      "lon": -79.53465,
+      "verified": {
+        "source": "overture",
+        "id": "8ad09466-e026-4477-afba-514f525eadff",
+        "name": "Panama Canal Museum",
+        "distanceM": 125,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.953,
+        "authorLon": -79.535
+      }
+    },
+    {
+      "id": "pick-blb-paseo-esteban-huertas",
+      "title": "Paseo Esteban Huertas",
+      "category": "viewpoint",
+      "summary": "A bougainvillea-covered promenade on the sea wall at the tip of Casco Viejo, with views of the skyline and Bridge of the Americas.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Paseo Esteban Huertas, Panama City",
+      "lat": 8.95091,
+      "lon": -79.53192,
+      "verified": {
+        "source": "overture",
+        "id": "503c5435-2ca9-4aaf-9ff9-3188c07adf54",
+        "name": "Paseo Esteban Huertas",
+        "distanceM": 250,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.95,
+        "authorLon": -79.534
+      }
+    },
+    {
+      "id": "pick-blb-teatro-nacional",
+      "title": "National Theatre",
+      "nameLocal": "Teatro Nacional de Panamá",
+      "category": "performance",
+      "summary": "A small, ornate 1908 theatre with ceiling murals by Roberto Lewis, staging concerts, ballet and plays.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Teatro Nacional de Panamá, Panama City",
+      "lat": 8.95289,
+      "lon": -79.53312,
+      "verified": {
+        "source": "overture",
+        "id": "b1ecf584-6894-422b-9ad0-01d2c7cfd809",
+        "name": "National Theatre",
+        "distanceM": 231,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.951,
+        "authorLon": -79.534
+      }
+    },
+    {
+      "id": "pick-blb-biomuseo",
+      "title": "Biomuseo",
+      "category": "museum",
+      "summary": "Frank Gehry's crumpled, multicoloured building on the Amador Causeway about how the isthmus changed life on Earth.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Biomuseo Panamá, Panama City",
+      "lat": 8.93225,
+      "lon": -79.54464,
+      "verified": {
+        "source": "overture",
+        "id": "adcb5668-c4fe-4f15-bdd8-4d661936f4f9",
+        "name": "Biomuseo",
+        "distanceM": 152,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.932,
+        "authorLon": -79.546
+      }
+    },
+    {
+      "id": "pick-blb-panama-viejo",
+      "title": "Panamá Viejo",
+      "category": "historic_site",
+      "summary": "Ruins of the original 1519 city sacked by Henry Morgan, with a climbable cathedral tower and a site museum.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 21,
+      "mapsQuery": "Panamá Viejo, Panama City",
+      "lat": 9.00656,
+      "lon": -79.48489,
+      "verified": {
+        "source": "overture",
+        "id": "a44cf936-4026-4671-8159-9c1b3e080403",
+        "name": "Ruinas de Panamá Viejo",
+        "distanceM": 137,
+        "score": 0.786,
+        "release": "2026-12-16.0",
+        "authorLat": 9.006,
+        "authorLon": -79.486,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-blb-amador-causeway",
+      "title": "Amador Causeway",
+      "nameLocal": "Calzada de Amador",
+      "category": "viewpoint",
+      "summary": "A causeway joining three islands, lined with a bike path and views of ships queuing for the canal; rent bikes at the start.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Calzada de Amador, Panama City",
+      "lat": 8.92522,
+      "lon": -79.54016,
+      "verified": {
+        "source": "overture",
+        "id": "6c7086b5-ffb3-4ea0-b36b-bee38e9980c7",
+        "name": "Amador Causeway",
+        "distanceM": 1443,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.917,
+        "authorLon": -79.53
+      }
+    },
+    {
+      "id": "pick-blb-cinta-costera",
+      "title": "Cinta Costera",
+      "category": "park_garden",
+      "summary": "A long bayfront park and promenade between the skyline and Casco Viejo, good for an evening walk or run.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cinta Costera Panamá, Panama City",
+      "lat": 8.975,
+      "lon": -79.525,
+      "verified": null
+    },
+    {
+      "id": "pick-blb-parque-metropolitano",
+      "title": "Metropolitan Natural Park",
+      "nameLocal": "Parque Natural Metropolitano",
+      "category": "hike",
+      "summary": "A rainforest park inside the city with trails to a lookout over the skyline; sloths, toucans and monkeys are common.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Parque Natural Metropolitano, Panama City",
+      "lat": 8.98878,
+      "lon": -79.54489,
+      "verified": {
+        "source": "overture",
+        "id": "02871cb3-ae13-42a7-b6c9-b5659b5b1d07",
+        "name": "Parque Natural Metropolitano",
+        "distanceM": 513,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.993,
+        "authorLon": -79.543
+      }
+    },
+    {
+      "id": "pick-blb-cerro-ancon",
+      "title": "Ancón Hill",
+      "nameLocal": "Cerro Ancón",
+      "category": "hike",
+      "summary": "A paved road up the city's highest hill to a giant flag and views of the canal and Casco Viejo; go early.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cerro Ancón, Panama City",
+      "lat": 8.95763,
+      "lon": -79.54942,
+      "verified": {
+        "source": "overture",
+        "id": "8a3f7577-2ef8-4b5c-a456-b7e553218e28",
+        "name": "Ancón Hill",
+        "distanceM": 267,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.96,
+        "authorLon": -79.549
+      }
+    },
+    {
+      "id": "pick-blb-punta-culebra",
+      "title": "Punta Culebra Nature Center",
+      "nameLocal": "Centro Natural Punta Culebra",
+      "category": "aquarium_zoo",
+      "summary": "The Smithsonian's small marine nature centre on the causeway, with touch tanks, sloths and a dry-forest trail.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 21,
+      "mapsQuery": "Punta Culebra Nature Center, Panama City",
+      "lat": 8.91189,
+      "lon": -79.52877,
+      "verified": {
+        "source": "overture",
+        "id": "56a27b18-c252-49fe-8e49-d5c577de99a1",
+        "name": "Punta Culebra Nature Center / Centro Natural Punta Culebra",
+        "distanceM": 167,
+        "score": 0.806,
+        "release": "2026-12-16.0",
+        "authorLat": 8.911,
+        "authorLon": -79.53
+      }
+    },
+    {
+      "id": "pick-blb-mercado-de-mariscos",
+      "title": "Fish Market",
+      "nameLocal": "Mercado de Mariscos",
+      "category": "market",
+      "summary": "The waterfront fish market whose upstairs restaurant and outside stalls sell cheap ceviche in plastic cups.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mercado de Mariscos Panamá, Panama City",
+      "lat": 8.95876,
+      "lon": -79.53753,
+      "verified": {
+        "source": "overture",
+        "id": "e93e476d-90fb-4a40-81b4-f85d1f6cd1ca",
+        "name": "Mercado de Marisco",
+        "distanceM": 164,
+        "score": 0.965,
+        "release": "2026-12-16.0",
+        "authorLat": 8.959,
+        "authorLon": -79.539
+      }
+    },
+    {
+      "id": "pick-blb-cafe-unido",
+      "title": "Café Unido",
+      "category": "cafe",
+      "summary": "A Panamanian specialty coffee bar pouring local Geisha and Boquete beans, with a branch in Casco Viejo.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Café Unido Casco Viejo, Panama City",
+      "lat": 8.95244,
+      "lon": -79.5365,
+      "verified": {
+        "source": "overture",
+        "id": "9e51c5dd-ed6e-4b31-b84a-4cc0b38bfc96",
+        "name": "Café Unido Casco Viejo",
+        "distanceM": 325,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.954,
+        "authorLon": -79.534
+      }
+    },
+    {
+      "id": "pick-blb-granclement",
+      "title": "Granclement",
+      "category": "dessert_bakery",
+      "summary": "A French-style artisan gelato shop in Casco Viejo with tropical flavours, a cooling stop on a hot afternoon walk.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Granclement Casco Viejo, Panama City",
+      "lat": 8.95225,
+      "lon": -79.53362,
+      "verified": {
+        "source": "overture",
+        "id": "fd4b689f-8228-4c96-9e86-8ceda7e855df",
+        "name": "Granclément",
+        "distanceM": 93,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.953,
+        "authorLon": -79.534
+      }
+    },
+    {
+      "id": "pick-blb-albrook-mall",
+      "title": "Albrook Mall",
+      "category": "shopping",
+      "summary": "One of the largest malls in the Americas, by the national bus terminal, with cheap clothing and a cinema.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Albrook Mall, Panama City",
+      "lat": 8.97437,
+      "lon": -79.55253,
+      "verified": {
+        "source": "overture",
+        "id": "b67991ee-e316-4c17-b2f1-e0ed34299172",
+        "name": "Albrook Mall",
+        "distanceM": 227,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.973,
+        "authorLon": -79.551
+      }
+    },
+    {
+      "id": "pick-blb-gamboa",
+      "title": "Gatún Lake Boat Tour",
+      "nameLocal": "Lago Gatún (Gamboa)",
+      "category": "nature_spot",
+      "summary": "Boat tours from Gamboa past ships in the canal and to islands where capuchin and howler monkeys live.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Gamboa Panama",
+      "lat": 9.117,
+      "lon": -79.695,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-blb-pipeline-road",
+      "title": "Pipeline Road",
+      "nameLocal": "Camino del Oleoducto",
+      "category": "hike",
+      "summary": "A flat rainforest track in Soberanía National Park, one of the best birding trails anywhere; start at dawn.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Pipeline Road Soberanía",
+      "lat": 9.135,
+      "lon": -79.717,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-blb-taboga",
+      "title": "Taboga Island",
+      "nameLocal": "Isla Taboga",
+      "category": "beach",
+      "summary": "A flower-filled island village with a calm beach, an hour by ferry from the Amador Causeway.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Isla Taboga",
+      "lat": 8.79,
+      "lon": -79.556,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-blb-san-blas",
+      "title": "San Blas Islands",
+      "nameLocal": "Guna Yala",
+      "category": "beach",
+      "summary": "Palm islands in turquoise water governed by the Guna people, reached on a long day tour by 4x4 and boat.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Guna Yala San Blas",
+      "lat": 9.55,
+      "lon": -78.85,
+      "dayTrip": true,
+      "verified": null
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-blb-casco-viejo",
+      "name": "Casco Viejo",
+      "vibes": [
+        "culture",
+        "nightlife",
+        "food"
+      ],
+      "lat": 8.952,
+      "lon": -79.535
+    },
+    {
+      "id": "area-blb-el-cangrejo",
+      "name": "El Cangrejo",
+      "vibes": [
+        "food",
+        "budget",
+        "transit"
+      ],
+      "lat": 8.99,
+      "lon": -79.527
+    },
+    {
+      "id": "area-blb-bella-vista",
+      "name": "Bella Vista",
+      "vibes": [
+        "central",
+        "nightlife"
+      ],
+      "lat": 8.982,
+      "lon": -79.52
+    }
+  ]
+}

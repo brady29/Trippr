@@ -1,0 +1,677 @@
+{
+  "city": "ATN",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-atn-acropolis",
+      "title": "Acropolis",
+      "nameLocal": "Ακρόπολη",
+      "category": "historic_site",
+      "summary": "The Parthenon, Erechtheion and Propylaea on their rock above the city; go at opening to beat the heat and the cruise groups.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Acropolis, Athens",
+      "lat": 37.97142,
+      "lon": 23.72617,
+      "verified": {
+        "source": "overture",
+        "id": "b905e1df-d09b-41da-9ca5-bc3024ee169b",
+        "name": "Acropolis Museum",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.971,
+        "authorLon": 23.726
+      }
+    },
+    {
+      "id": "pick-atn-acropolis-museum",
+      "title": "Acropolis Museum",
+      "nameLocal": "Μουσείο Ακρόπολης",
+      "category": "museum",
+      "summary": "Glass-floored galleries over an excavated neighbourhood, with the Parthenon frieze laid out in sight of the temple itself.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Acropolis Museum, Athens",
+      "lat": 37.96797,
+      "lon": 23.72553,
+      "verified": {
+        "source": "overture",
+        "id": "14269ff3-21cc-414a-8f3c-c223afaedf2e",
+        "name": "The Acropolis House",
+        "distanceM": 304,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.968,
+        "authorLon": 23.729
+      }
+    },
+    {
+      "id": "pick-atn-ancient-agora",
+      "title": "Ancient Agora",
+      "nameLocal": "Αρχαία Αγορά της Αθήνας",
+      "category": "historic_site",
+      "summary": "The old civic heart where Socrates walked, with the intact Temple of Hephaestus and the rebuilt Stoa of Attalos museum.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 30,
+      "mapsQuery": "Ancient Agora, Athens",
+      "lat": 37.97499,
+      "lon": 23.72262,
+      "verified": {
+        "source": "overture",
+        "id": "eaa8d5bc-5f0c-4a7c-83de-7bce17b0e177",
+        "name": "Museum of the Ancient Agora",
+        "distanceM": 55,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.975,
+        "authorLon": 23.722
+      }
+    },
+    {
+      "id": "pick-atn-national-archaeological-museum",
+      "title": "National Archaeological Museum",
+      "nameLocal": "Εθνικό Αρχαιολογικό Μουσείο",
+      "category": "museum",
+      "summary": "Greece's largest antiquities collection: the gold Mask of Agamemnon, the Artemision bronze and the Antikythera mechanism.",
+      "durationMin": 150,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 18,
+      "mapsQuery": "National Archaeological Museum, Athens",
+      "lat": 37.989,
+      "lon": 23.733,
+      "verified": null
+    },
+    {
+      "id": "pick-atn-olympian-zeus",
+      "title": "Temple of Olympian Zeus",
+      "nameLocal": "Ναός του Ολυμπίου Διός",
+      "category": "historic_site",
+      "summary": "Fifteen giant Corinthian columns of what was once Greece's biggest temple, beside Hadrian's Arch and the Acropolis view.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Temple of Olympian Zeus, Athens",
+      "lat": 37.96923,
+      "lon": 23.73316,
+      "verified": {
+        "source": "overture",
+        "id": "99bc1ae8-5d63-425b-b2a4-3caaac1e7218",
+        "name": "Temple of Olympian Zeus",
+        "distanceM": 30,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.969,
+        "authorLon": 23.733
+      }
+    },
+    {
+      "id": "pick-atn-panathenaic-stadium",
+      "title": "Panathenaic Stadium",
+      "nameLocal": "Παναθηναϊκό Στάδιο",
+      "category": "historic_site",
+      "summary": "An all-marble stadium rebuilt for the first modern Olympics in 1896; run a lap of the track and see the torch collection.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 18,
+      "mapsQuery": "Panathenaic Stadium, Athens",
+      "lat": 37.96833,
+      "lon": 23.74112,
+      "verified": {
+        "source": "overture",
+        "id": "513411e1-5f66-4728-b490-80a2be9459de",
+        "name": "Παναθηναϊκό Στάδιο",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.968,
+        "authorLon": 23.741
+      }
+    },
+    {
+      "id": "pick-atn-benaki-museum",
+      "title": "Benaki Museum",
+      "nameLocal": "Μουσείο Μπενάκη",
+      "category": "museum",
+      "summary": "A mansion museum tracing Greek life from prehistory to the 20th century, with a rooftop café facing the National Garden.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 18,
+      "mapsQuery": "Benaki Museum, Athens",
+      "lat": 37.97591,
+      "lon": 23.74048,
+      "verified": {
+        "source": "overture",
+        "id": "37f81839-b6f5-46d2-802c-6ddc41d70185",
+        "name": "Μουσείο Μπενάκη",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.976,
+        "authorLon": 23.74
+      }
+    },
+    {
+      "id": "pick-atn-anafiotika",
+      "title": "Anafiotika",
+      "nameLocal": "Αναφιώτικα",
+      "category": "historic_site",
+      "summary": "Whitewashed island-style houses and stepped lanes tucked under the Acropolis wall above Plaka; best wandered in early light.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Anafiotika, Athens",
+      "lat": 37.9734,
+      "lon": 23.72783,
+      "verified": {
+        "source": "overture",
+        "id": "07e6e220-faf2-4ca9-9428-86a52c396c18",
+        "name": "Αναφιώτικα",
+        "distanceM": 112,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.973,
+        "authorLon": 23.729
+      }
+    },
+    {
+      "id": "pick-atn-herodes-atticus",
+      "title": "Odeon of Herodes Atticus",
+      "nameLocal": "Ωδείο Ηρώδου του Αττικού",
+      "category": "performance",
+      "summary": "A Roman theatre on the Acropolis slope that hosts the Athens Festival's summer concerts and plays under the stars.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Odeon of Herodes Atticus, Athens",
+      "lat": 37.97095,
+      "lon": 23.72456,
+      "verified": {
+        "source": "overture",
+        "id": "7b2c0b16-ae7b-4cad-81fe-330c8bcbae37",
+        "name": "Ωδείο Ηρώδου Αττικού",
+        "distanceM": 50,
+        "score": 0.923,
+        "release": "2026-12-16.0",
+        "authorLat": 37.971,
+        "authorLon": 23.724
+      }
+    },
+    {
+      "id": "pick-atn-snfcc",
+      "title": "Stavros Niarchos Foundation Cultural Center",
+      "nameLocal": "Κέντρο Πολιτισμού Ίδρυμα Σταύρος Νιάρχος",
+      "category": "cultural_centre",
+      "summary": "Renzo Piano's home for the opera and national library, with a sloping park, canal and a lighthouse terrace over the sea.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Stavros Niarchos Foundation Cultural Center, Athens",
+      "lat": 37.94021,
+      "lon": 23.69212,
+      "verified": {
+        "source": "overture",
+        "id": "d3f815ba-5291-4c2b-b6f5-e30015898c84",
+        "name": "Κέντρο Πολιτισμού Ίδρυμα Σταύρος Νιάρχος",
+        "distanceM": 26,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.94,
+        "authorLon": 23.692
+      }
+    },
+    {
+      "id": "pick-atn-changing-guard",
+      "title": "Changing of the Guard at Syntagma",
+      "nameLocal": "Αλλαγή Φρουράς",
+      "category": "monument",
+      "summary": "Evzones in pleated kilts and pom-pom shoes change guard at the Tomb of the Unknown Soldier every hour; the Sunday morning ceremony is the grandest.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Changing of the Guard at Syntagma, Athens",
+      "lat": 37.975,
+      "lon": 23.737,
+      "verified": null
+    },
+    {
+      "id": "pick-atn-lycabettus",
+      "title": "Mount Lycabettus",
+      "nameLocal": "Λόφος Λυκαβηττού",
+      "category": "viewpoint",
+      "summary": "The city's highest hill, reached on foot from Kolonaki or by funicular, with a chapel and a sunset view to the sea.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mount Lycabettus, Athens",
+      "lat": 37.9818,
+      "lon": 23.75166,
+      "verified": {
+        "source": "overture",
+        "id": "4a46087a-174e-44b1-b4cf-953059e2d63d",
+        "name": "Mount Lycabettus",
+        "distanceM": 759,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.982,
+        "authorLon": 23.743
+      }
+    },
+    {
+      "id": "pick-atn-filopappou",
+      "title": "Filopappou Hill",
+      "nameLocal": "Λόφος Φιλοπάππου",
+      "category": "viewpoint",
+      "summary": "A pine-covered hill opposite the Acropolis with paths past ancient ruins; the summit monument gives the best Parthenon photo.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Filopappou Hill, Athens",
+      "lat": 37.96053,
+      "lon": 23.72593,
+      "verified": {
+        "source": "overture",
+        "id": "49642f69-dae9-4e6f-87b6-40c75a066bce",
+        "name": "Filopappou Hill",
+        "distanceM": 1030,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.968,
+        "authorLon": 23.719
+      }
+    },
+    {
+      "id": "pick-atn-national-garden",
+      "title": "National Garden",
+      "nameLocal": "Εθνικός Κήπος",
+      "category": "park_garden",
+      "summary": "Shady paths, ponds and turtles behind Parliament, a cool escape between Syntagma and the Zappeion on hot afternoons.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "National Garden, Athens",
+      "lat": 37.97757,
+      "lon": 23.73018,
+      "verified": {
+        "source": "overture",
+        "id": "b6f62d54-64ad-43a1-97c1-e72350ff640a",
+        "name": "Εθνικός Κήπος",
+        "distanceM": 785,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.973,
+        "authorLon": 23.737
+      }
+    },
+    {
+      "id": "pick-atn-vouliagmeni-lake",
+      "title": "Lake Vouliagmeni",
+      "nameLocal": "Λίμνη Βουλιαγμένης",
+      "category": "nature_spot",
+      "summary": "A brackish lake fed by warm springs under a limestone cliff on the Athens Riviera, warm enough to swim most of the year.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Lake Vouliagmeni, Athens",
+      "lat": 37.8075,
+      "lon": 23.78555,
+      "verified": {
+        "source": "overture",
+        "id": "ae522dc9-2caa-4820-926b-d19cdcaecc7b",
+        "name": "Λίμνη Βουλιαγμένης",
+        "distanceM": 68,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.808,
+        "authorLon": 23.786
+      }
+    },
+    {
+      "id": "pick-atn-sounion",
+      "title": "Temple of Poseidon at Sounion",
+      "nameLocal": "Ναός του Ποσειδώνα",
+      "category": "historic_site",
+      "summary": "A marble temple on a cliff at the tip of Attica above the Aegean; the coast road down and the sunset make the trip.",
+      "durationMin": 480,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Temple of Poseidon at Sounion, Athens",
+      "lat": 37.65039,
+      "lon": 24.02661,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "c6df039e-9116-41bd-8957-bbcf265f442e",
+        "name": "Ναός Ποσειδώνα",
+        "distanceM": 148,
+        "score": 0.897,
+        "release": "2026-12-16.0",
+        "authorLat": 37.65,
+        "authorLon": 24.025
+      }
+    },
+    {
+      "id": "pick-atn-delphi",
+      "title": "Delphi",
+      "nameLocal": "Δελφοί",
+      "category": "historic_site",
+      "summary": "The sanctuary of the oracle on Mount Parnassus slopes, with a theatre, stadium and one of Greece's finest site museums.",
+      "durationMin": 660,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 18,
+      "mapsQuery": "Delphi, Athens",
+      "lat": 38.48042,
+      "lon": 22.50002,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "0dd784a0-e0e3-4f86-9295-7ac973994bea",
+        "name": "Delphi Museum Shop",
+        "distanceM": 195,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.482,
+        "authorLon": 22.501
+      }
+    },
+    {
+      "id": "pick-atn-hydra",
+      "title": "Hydra",
+      "nameLocal": "Ύδρα",
+      "category": "nature_spot",
+      "summary": "A car-free island of stone mansions and donkeys reached by fast ferry from Piraeus; swim off the rocks below the harbour.",
+      "durationMin": 660,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Hydra, Athens",
+      "lat": 37.34878,
+      "lon": 23.46442,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "3960be03-ad52-4d12-a588-9fda12765acf",
+        "name": "Hydra Hotel",
+        "distanceM": 57,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.349,
+        "authorLon": 23.465
+      }
+    },
+    {
+      "id": "pick-atn-varvakios-market",
+      "title": "Central Municipal Market",
+      "nameLocal": "Βαρβάκειος Αγορά",
+      "category": "market",
+      "summary": "A loud 19th-century meat and fish hall on Athinas Street, with the produce market opposite and tavernas serving patsas.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Central Municipal Market, Athens",
+      "lat": 37.98067,
+      "lon": 23.72746,
+      "verified": {
+        "source": "overture",
+        "id": "ee37733f-64c3-410f-9ee4-802638310895",
+        "name": "Βαρβάκειος Αγορά",
+        "distanceM": 85,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.98,
+        "authorLon": 23.727
+      }
+    },
+    {
+      "id": "pick-atn-evripidou-street",
+      "title": "Evripidou Street Spice Shops",
+      "nameLocal": "Οδός Ευριπίδου",
+      "category": "market",
+      "summary": "Old shops selling herbs, spices, olives and cured meats by weight; a good stop for mountain tea and saffron to take home.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Evripidou Street Spice Shops, Athens",
+      "lat": 37.98,
+      "lon": 23.725,
+      "verified": null
+    },
+    {
+      "id": "pick-atn-thanasis",
+      "title": "Thanasis Kebab",
+      "nameLocal": "Ο Θανάσης",
+      "category": "street_food",
+      "summary": "A Monastiraki grill famous for its kebab in pitta with grilled tomato and onion, served fast to locals and visitors alike.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Thanasis Kebab, Athens",
+      "lat": 37.976,
+      "lon": 23.725,
+      "verified": null
+    },
+    {
+      "id": "pick-atn-brettos",
+      "title": "Brettos",
+      "nameLocal": "Μπρέττος",
+      "category": "bar",
+      "summary": "A Plaka distillery-bar dating to 1909 whose back wall of lit-up coloured bottles makes it a classic first ouzo stop.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Brettos, Athens",
+      "lat": 37.97169,
+      "lon": 23.73049,
+      "verified": {
+        "source": "overture",
+        "id": "c59b17bd-be41-4867-a773-1aaac00fb098",
+        "name": "Brettos",
+        "distanceM": 56,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.972,
+        "authorLon": 23.731
+      }
+    },
+    {
+      "id": "pick-atn-monastiraki-flea-market",
+      "title": "Monastiraki Flea Market",
+      "nameLocal": "Παζάρι Μοναστηρακίου",
+      "category": "shopping",
+      "summary": "Lanes off Monastiraki Square full of antiques, records and leather sandals; Avissynias Square has the junk dealers.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Monastiraki Flea Market, Athens",
+      "lat": 37.976,
+      "lon": 23.723,
+      "verified": null
+    },
+    {
+      "id": "pick-atn-ermou-street",
+      "title": "Ermou Street",
+      "nameLocal": "Οδός Ερμού",
+      "category": "shopping",
+      "summary": "The main pedestrian shopping street from Syntagma to Monastiraki, passing the tiny Byzantine church of Kapnikarea mid-street.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Ermou Street, Athens",
+      "lat": 37.976,
+      "lon": 23.731,
+      "verified": null
+    },
+    {
+      "id": "pick-atn-psyrri",
+      "title": "Psyrri",
+      "nameLocal": "Ψυρρή",
+      "category": "nightlife",
+      "summary": "Street-art lanes packed with mezedopoleia, live rebetiko and late bars; busiest after 22:00 at weekends.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Psyrri, Athens",
+      "lat": 37.97728,
+      "lon": 23.72413,
+      "verified": {
+        "source": "overture",
+        "id": "a6f22683-8d85-4ebf-b053-a17d1dc17fd8",
+        "name": "Psyri",
+        "distanceM": 81,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 37.978,
+        "authorLon": 23.724
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-atn-plaka",
+      "name": "Plaka",
+      "vibes": [
+        "central",
+        "culture",
+        "food"
+      ],
+      "lat": 37.972,
+      "lon": 23.73
+    },
+    {
+      "id": "area-atn-koukaki",
+      "name": "Koukaki",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 37.964,
+      "lon": 23.724
+    },
+    {
+      "id": "area-atn-monastiraki-psyrri",
+      "name": "Monastiraki and Psyrri",
+      "vibes": [
+        "nightlife",
+        "transit",
+        "budget"
+      ],
+      "lat": 37.977,
+      "lon": 23.725
+    },
+    {
+      "id": "area-atn-kolonaki",
+      "name": "Kolonaki",
+      "vibes": [
+        "quiet",
+        "food",
+        "culture"
+      ],
+      "lat": 37.978,
+      "lon": 23.742
+    }
+  ]
+}

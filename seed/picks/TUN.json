@@ -1,0 +1,491 @@
+{
+  "city": "TUN",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-tun-bardo",
+      "title": "Bardo National Museum",
+      "nameLocal": "المتحف الوطني بباردو",
+      "category": "museum",
+      "summary": "One of the world's great collections of Roman mosaics, displayed in a former beylical palace.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Bardo National Museum, Tunis",
+      "lat": 36.80936,
+      "lon": 10.13421,
+      "verified": {
+        "source": "overture",
+        "id": "d1c72057-3be0-4c2e-9294-2d8d3e797450",
+        "name": "National Museum of Bardo",
+        "distanceM": 44,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.809,
+        "authorLon": 10.134
+      }
+    },
+    {
+      "id": "pick-tun-medina",
+      "title": "Medina of Tunis",
+      "nameLocal": "مدينة تونس العتيقة",
+      "category": "historic_site",
+      "summary": "UNESCO-listed old town of covered souks, studded doors and palaces; enter through Bab el Bhar.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Medina of Tunis, Tunis",
+      "lat": 36.8116,
+      "lon": 10.18372,
+      "verified": {
+        "source": "overture",
+        "id": "dd441cef-0264-45bb-ac8c-a43a67503c2e",
+        "name": "The Medina of Tunis",
+        "distanceM": 1944,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.798,
+        "authorLon": 10.17
+      }
+    },
+    {
+      "id": "pick-tun-zitouna-mosque",
+      "title": "Zitouna Mosque",
+      "nameLocal": "جامع الزيتونة",
+      "category": "place_of_worship",
+      "summary": "The medina's great mosque, its souks radiating outwards; non-Muslims may view the courtyard from a gallery in the mornings.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Zitouna Mosque, Tunis",
+      "lat": 36.797,
+      "lon": 10.171,
+      "verified": null
+    },
+    {
+      "id": "pick-tun-tourbet-el-bey",
+      "title": "Tourbet el Bey",
+      "nameLocal": "تربة الباي",
+      "category": "historic_site",
+      "summary": "Green-domed 18th-century mausoleum of the Husseinite beys, lined with tiles and carved stucco.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Tourbet el Bey, Tunis",
+      "lat": 36.79364,
+      "lon": 10.17302,
+      "verified": {
+        "source": "overture",
+        "id": "c86ae181-e041-41b2-9301-ac4b75bf6270",
+        "name": "Royal Mausoleum of Tourbet el Bey",
+        "distanceM": 365,
+        "score": 0.632,
+        "release": "2026-12-16.0",
+        "authorLat": 36.793,
+        "authorLon": 10.169,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-tun-souk-des-chechias",
+      "title": "Souk des Chéchias",
+      "nameLocal": "سوق الشواشية",
+      "category": "shopping",
+      "summary": "Arcaded souk where craftsmen still felt and shape the red wool chechia cap by hand.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Souk des Chéchias, Tunis",
+      "lat": 36.797,
+      "lon": 10.169,
+      "verified": null
+    },
+    {
+      "id": "pick-tun-cafe-mrabet",
+      "title": "Café M'rabet",
+      "nameLocal": "مقهى المرابط",
+      "category": "cafe",
+      "summary": "Old café in the souks with tiled columns and raised mats, serving pine-nut mint tea.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Café M'rabet, Tunis",
+      "lat": 36.79756,
+      "lon": 10.17022,
+      "verified": {
+        "source": "overture",
+        "id": "9b986275-8eaa-4cda-b6e7-dc0171ad3c7d",
+        "name": "Café El M'rabet",
+        "distanceM": 85,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 36.798,
+        "authorLon": 10.171
+      }
+    },
+    {
+      "id": "pick-tun-dar-el-jeld",
+      "title": "Dar El Jeld",
+      "nameLocal": "دار الجلد",
+      "category": "restaurant",
+      "summary": "Tunisian cuisine served in a restored medina palace, for couscous, brik and a slow evening.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Dar El Jeld, Tunis",
+      "lat": 36.79855,
+      "lon": 10.16918,
+      "verified": {
+        "source": "overture",
+        "id": "c8a3a38f-475d-4bba-89ac-ea1c4f35c0c5",
+        "name": "دار الجلد",
+        "distanceM": 121,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.798,
+        "authorLon": 10.168
+      }
+    },
+    {
+      "id": "pick-tun-avenue-habib-bourguiba",
+      "title": "Avenue Habib Bourguiba",
+      "nameLocal": "شارع الحبيب بورقيبة",
+      "category": "landmark",
+      "summary": "Tree-lined central boulevard of café terraces and French-era facades, Tunis's main evening promenade.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Avenue Habib Bourguiba, Tunis",
+      "lat": 36.8,
+      "lon": 10.185,
+      "verified": null
+    },
+    {
+      "id": "pick-tun-st-vincent-de-paul",
+      "title": "Cathedral of St Vincent de Paul",
+      "nameLocal": "كاتدرائية القديس فانسون دي بول",
+      "category": "place_of_worship",
+      "summary": "Neo-Romanesque cathedral of 1897 on Avenue Habib Bourguiba, opposite the French embassy.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Cathedral of St Vincent de Paul, Tunis",
+      "lat": 36.8,
+      "lon": 10.182,
+      "verified": null
+    },
+    {
+      "id": "pick-tun-marche-central",
+      "title": "Marché Central",
+      "nameLocal": "السوق المركزي",
+      "category": "market",
+      "summary": "Covered market in the new town with long fish halls, olives, harissa and fruit; busiest in the morning.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Marché Central, Tunis",
+      "lat": 36.79795,
+      "lon": 10.17735,
+      "verified": {
+        "source": "overture",
+        "id": "9c8d266f-1a5b-411e-b2ea-26a2680053d7",
+        "name": "Le Marché Central",
+        "distanceM": 516,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.799,
+        "authorLon": 10.183
+      }
+    },
+    {
+      "id": "pick-tun-belvedere-park",
+      "title": "Belvédère Park",
+      "nameLocal": "حديقة البلفدير",
+      "category": "park_garden",
+      "summary": "Hilly park of pines and olive trees north of the centre, with the city zoo and a tea pavilion.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Belvédère Park, Tunis",
+      "lat": 36.82212,
+      "lon": 10.17166,
+      "verified": {
+        "source": "overture",
+        "id": "cdc5509e-4153-44a4-8bdf-47109f63a65d",
+        "name": "Belvedere Park",
+        "distanceM": 209,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.822,
+        "authorLon": 10.174
+      }
+    },
+    {
+      "id": "pick-tun-antonine-baths",
+      "title": "Antonine Baths",
+      "nameLocal": "حمامات أنطونيوس",
+      "category": "historic_site",
+      "summary": "Seafront ruins of the largest Roman baths in Africa, at Carthage, covered by the site's combined ticket.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Antonine Baths, Tunis",
+      "lat": 36.853,
+      "lon": 10.333,
+      "verified": null
+    },
+    {
+      "id": "pick-tun-byrsa-hill",
+      "title": "Byrsa Hill",
+      "nameLocal": "تلة بيرصا",
+      "category": "historic_site",
+      "summary": "Hilltop heart of Punic Carthage with excavated house foundations, the Carthage Museum and views over the bay.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Byrsa Hill, Tunis",
+      "lat": 36.85222,
+      "lon": 10.32389,
+      "verified": {
+        "source": "overture",
+        "id": "1df8df7a-9d27-4c1b-8369-f2f3bda6a906",
+        "name": "Byrsa",
+        "distanceM": 117,
+        "score": 0.714,
+        "release": "2026-12-16.0",
+        "authorLat": 36.853,
+        "authorLon": 10.323,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-tun-sidi-bou-said",
+      "title": "Sidi Bou Said",
+      "nameLocal": "سيدي بوسعيد",
+      "category": "landmark",
+      "summary": "Clifftop village of whitewash and blue doors above the Gulf of Tunis, reached by the TGM train from the centre.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sidi Bou Said, Tunis",
+      "lat": 36.86979,
+      "lon": 10.34362,
+      "verified": {
+        "source": "overture",
+        "id": "d55882d6-d3f1-415e-a184-1af14e02fecc",
+        "name": "سيدي بوسعيد",
+        "distanceM": 146,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.87,
+        "authorLon": 10.342
+      }
+    },
+    {
+      "id": "pick-tun-cafe-des-delices",
+      "title": "Café des Délices",
+      "category": "cafe",
+      "summary": "Terraced café cascading down the cliff in Sidi Bou Said, for mint tea with the bay below at sunset.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Café des Délices, Tunis",
+      "lat": 36.87007,
+      "lon": 10.34375,
+      "verified": {
+        "source": "overture",
+        "id": "fc1b07f3-ec1c-4ad7-8c96-1ce10821ab11",
+        "name": "café des délices",
+        "distanceM": 121,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.869,
+        "authorLon": 10.344
+      }
+    },
+    {
+      "id": "pick-tun-la-marsa-beach",
+      "title": "La Marsa Beach",
+      "nameLocal": "شاطئ المرسى",
+      "category": "beach",
+      "summary": "Busy town beach at the end of the TGM line, backed by cafés selling bambalouni doughnuts.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "La Marsa Beach, Tunis",
+      "lat": 36.88668,
+      "lon": 10.33165,
+      "verified": {
+        "source": "overture",
+        "id": "c4f2c7df-c2ac-488f-b710-cb76d4fea786",
+        "name": "Marsa Beach",
+        "distanceM": 435,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.883,
+        "authorLon": 10.33
+      }
+    },
+    {
+      "id": "pick-tun-dougga",
+      "title": "Dougga",
+      "nameLocal": "دقة",
+      "category": "historic_site",
+      "summary": "Hillside Roman town with a theatre, capitol and Libyco-Punic mausoleum among olive groves, two hours west.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Dougga, Tunis",
+      "dayTrip": true,
+      "lat": 36.42222,
+      "lon": 9.21833,
+      "verified": {
+        "source": "overture",
+        "id": "a7281f1a-ad9c-4569-899f-6d810f27858c",
+        "name": "دقة",
+        "distanceM": 105,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.423,
+        "authorLon": 9.219
+      }
+    },
+    {
+      "id": "pick-tun-hammamet",
+      "title": "Hammamet",
+      "nameLocal": "الحمامات",
+      "category": "beach",
+      "summary": "Resort town with a walled medina on the sea and long sandy beaches, an hour south of Tunis.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hammamet, Tunis",
+      "dayTrip": true,
+      "lat": 36.39904,
+      "lon": 10.61181,
+      "verified": {
+        "source": "overture",
+        "id": "49b139de-c750-423e-ba56-1a79a2f23889",
+        "name": "JAT Hammamet",
+        "distanceM": 151,
+        "score": 0.842,
+        "release": "2026-12-16.0",
+        "authorLat": 36.4,
+        "authorLon": 10.613
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-tun-ville-nouvelle",
+      "name": "Ville Nouvelle",
+      "vibes": [
+        "central",
+        "transit",
+        "budget"
+      ],
+      "lat": 36.8,
+      "lon": 10.183
+    },
+    {
+      "id": "area-tun-medina",
+      "name": "Medina",
+      "vibes": [
+        "culture",
+        "budget"
+      ],
+      "lat": 36.798,
+      "lon": 10.17
+    },
+    {
+      "id": "area-tun-la-marsa",
+      "name": "La Marsa",
+      "vibes": [
+        "beach",
+        "quiet",
+        "food"
+      ],
+      "lat": 36.879,
+      "lon": 10.325
+    },
+    {
+      "id": "area-tun-sidi-bou-said",
+      "name": "Sidi Bou Said",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 36.87,
+      "lon": 10.342
+    }
+  ]
+}

@@ -1,0 +1,607 @@
+{
+  "city": "VLC",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-vlc-city-of-arts-and-sciences",
+      "title": "City of Arts and Sciences",
+      "nameLocal": "Ciutat de les Arts i les Ciències",
+      "category": "landmark",
+      "summary": "Calatrava's white futuristic complex set in shallow pools at the end of the Turia gardens; best photographed at dusk.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ciutat de les Arts i les Ciències, Valencia",
+      "lat": 39.45981,
+      "lon": -0.3562,
+      "verified": {
+        "source": "overture",
+        "id": "eaaa3742-8350-4209-9374-13a95c155b93",
+        "name": "Ciutat de les Arts i les Ciències.",
+        "distanceM": 755,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.455,
+        "authorLon": -0.35
+      }
+    },
+    {
+      "id": "pick-vlc-oceanografic",
+      "title": "Oceanogràfic",
+      "category": "aquarium_zoo",
+      "summary": "Europe's largest aquarium, with underwater tunnels, beluga whales and Arctic, tropical and Red Sea zones.",
+      "durationMin": 210,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 50,
+      "mapsQuery": "Oceanogràfic, Valencia",
+      "lat": 39.45279,
+      "lon": -0.34812,
+      "verified": {
+        "source": "overture",
+        "id": "e141d4b0-e8ae-4819-aa6e-9f0ad7b70443",
+        "name": "L'Oceanogràfic",
+        "distanceM": 99,
+        "score": 0.96,
+        "release": "2026-12-16.0",
+        "authorLat": 39.453,
+        "authorLon": -0.347
+      }
+    },
+    {
+      "id": "pick-vlc-science-museum",
+      "title": "Príncipe Felipe Science Museum",
+      "nameLocal": "Museu de les Ciències Príncipe Felipe",
+      "category": "science_tech",
+      "summary": "A hands-on science museum inside a vast ribbed hall, aimed at curious kids and adults alike.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 13,
+      "mapsQuery": "Museu de les Ciències Príncipe Felipe, Valencia",
+      "lat": 39.45597,
+      "lon": -0.35178,
+      "verified": {
+        "source": "overture",
+        "id": "bdca094d-97f8-426e-b77c-e611d4620da9",
+        "name": "Science Museum of Prince Felipe",
+        "distanceM": 259,
+        "score": 0.65,
+        "release": "2026-12-16.0",
+        "authorLat": 39.4583,
+        "authorLon": -0.352,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-vlc-turia-gardens",
+      "title": "Turia Gardens",
+      "nameLocal": "Jardí del Túria",
+      "category": "park_garden",
+      "summary": "A 9 km park in the old riverbed, with cycling paths, sports fields and the Gulliver giant playground.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jardí del Túria, Valencia",
+      "lat": 39.46873,
+      "lon": -0.37711,
+      "verified": {
+        "source": "overture",
+        "id": "3f5d537e-a386-4011-8088-2d1c22e61e1f",
+        "name": "Jardin del Turía",
+        "distanceM": 985,
+        "score": 0.958,
+        "release": "2026-12-16.0",
+        "authorLat": 39.475,
+        "authorLon": -0.369
+      }
+    },
+    {
+      "id": "pick-vlc-mercado-central",
+      "title": "Central Market",
+      "nameLocal": "Mercat Central",
+      "category": "market",
+      "summary": "A modernista market hall of tiled domes and stained glass with around 300 stalls; Central Bar inside serves lunch.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercat Central, Valencia",
+      "lat": 39.47341,
+      "lon": -0.37872,
+      "verified": {
+        "source": "overture",
+        "id": "4981b989-cfdc-45eb-b9fd-34369bc398d9",
+        "name": "Mercat Central de València",
+        "distanceM": 70,
+        "score": 0.765,
+        "release": "2026-12-16.0",
+        "authorLat": 39.474,
+        "authorLon": -0.379,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-vlc-mercado-de-colon",
+      "title": "Mercado de Colón",
+      "category": "street_food",
+      "summary": "A modernista market in the Eixample turned into cafés and restaurants; good for a horchata or vermouth under its iron roof.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado de Colón, Valencia",
+      "lat": 39.46895,
+      "lon": -0.36837,
+      "verified": {
+        "source": "overture",
+        "id": "33613f2a-81d4-4f57-b17e-bdd4a0693cda",
+        "name": "Mercado de Colón",
+        "distanceM": 110,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.468,
+        "authorLon": -0.368
+      }
+    },
+    {
+      "id": "pick-vlc-lonja-de-la-seda",
+      "title": "Silk Exchange",
+      "nameLocal": "Llotja de la Seda",
+      "category": "historic_site",
+      "summary": "A Gothic merchants' hall with spiralling columns like palm trees and a courtyard of orange trees; UNESCO-listed.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Llotja de la Seda, Valencia",
+      "lat": 39.47433,
+      "lon": -0.37853,
+      "verified": {
+        "source": "overture",
+        "id": "311a3371-8b55-4a05-a592-bc47a8f87051",
+        "name": "Llotja de la Seda",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.474,
+        "authorLon": -0.378
+      }
+    },
+    {
+      "id": "pick-vlc-cathedral",
+      "title": "Cathedral and Micalet Tower",
+      "nameLocal": "Catedral de València",
+      "category": "place_of_worship",
+      "summary": "A cathedral that claims the Holy Grail; climb the 207 steps of the Micalet bell tower for the old-town roofs.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Catedral de València, Valencia",
+      "lat": 39.46666,
+      "lon": -0.375,
+      "verified": {
+        "source": "overture",
+        "id": "c536e232-9a19-4369-9df9-c84f52d15695",
+        "name": "Catedral De Valencia",
+        "distanceM": 983,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.4755,
+        "authorLon": -0.3753
+      }
+    },
+    {
+      "id": "pick-vlc-torres-de-serranos",
+      "title": "Torres de Serranos",
+      "category": "monument",
+      "summary": "A 14th-century city gate on the Turia; climb its battlements for a view over the old riverbed and the Carmen quarter.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Torres de Serranos, Valencia",
+      "lat": 39.47937,
+      "lon": -0.37595,
+      "verified": {
+        "source": "overture",
+        "id": "da4a4fcd-500f-488d-a77e-ce60e5ff2a89",
+        "name": "Torres dels Serrans",
+        "distanceM": 42,
+        "score": 0.756,
+        "release": "2026-12-16.0",
+        "authorLat": 39.479,
+        "authorLon": -0.376,
+        "reviewed": true
+      },
+      "nameLocal": "Torres de Serrans"
+    },
+    {
+      "id": "pick-vlc-torres-de-quart",
+      "title": "Torres de Quart",
+      "category": "monument",
+      "summary": "A twin-towered medieval gate still pocked by cannonballs from the Napoleonic siege, open to climb.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Torres de Quart, Valencia",
+      "lat": 39.47291,
+      "lon": -0.38415,
+      "verified": {
+        "source": "overture",
+        "id": "301b04c9-f01e-43ab-a51f-ec69ad21a730",
+        "name": "Torres de Quart",
+        "distanceM": 317,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.4757,
+        "authorLon": -0.3834
+      }
+    },
+    {
+      "id": "pick-vlc-ceramics-museum",
+      "title": "National Ceramics Museum",
+      "nameLocal": "Museo Nacional de Cerámica y Artes Suntuarias González Martí",
+      "category": "museum",
+      "summary": "A rococo palace with an alabaster doorway, holding Valencian tiles, porcelain and an 18th-century tiled kitchen.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Museo Nacional de Cerámica y Artes Suntuarias González Martí, Valencia",
+      "lat": 39.47269,
+      "lon": -0.37461,
+      "verified": {
+        "source": "overture",
+        "id": "20b59e86-6a62-47d1-a453-d12a467ccc13",
+        "name": "Museo Nacional de Cerámica y Artes Suntuarias \"González Martí\"",
+        "distanceM": 76,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.4733,
+        "authorLon": -0.375
+      }
+    },
+    {
+      "id": "pick-vlc-ivam",
+      "title": "IVAM",
+      "nameLocal": "Institut Valencià d'Art Modern",
+      "category": "gallery",
+      "summary": "The Valencian Institute of Modern Art, showing 20th-century abstraction, photography and changing contemporary exhibitions.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Institut Valencià d'Art Modern, Valencia",
+      "lat": 39.47972,
+      "lon": -0.38294,
+      "verified": {
+        "source": "overture",
+        "id": "bce26e64-9bf6-4c44-b969-d87aafeb998f",
+        "name": "IVAM. Institut Valencià d'Art Modern.",
+        "distanceM": 80,
+        "score": 0.929,
+        "release": "2026-12-16.0",
+        "authorLat": 39.479,
+        "authorLon": -0.383
+      }
+    },
+    {
+      "id": "pick-vlc-estacion-del-norte",
+      "title": "Estació del Nord",
+      "category": "landmark",
+      "summary": "A modernista railway station decorated with oranges in mosaic and painted tiles, still in use next to the bullring.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Estació del Nord, Valencia",
+      "lat": 39.46694,
+      "lon": -0.37722,
+      "verified": {
+        "source": "overture",
+        "id": "df3d754d-550b-4484-9128-e151c7859929",
+        "name": "Estació del Nord",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.4665,
+        "authorLon": -0.3775
+      }
+    },
+    {
+      "id": "pick-vlc-barrio-del-carmen",
+      "title": "Barrio del Carmen",
+      "nameLocal": "El Carme",
+      "category": "nightlife",
+      "summary": "The old quarter's maze of street-art lanes and plazas, full of bars and terraces late into the night.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "El Carme, Valencia",
+      "lat": 39.47808,
+      "lon": -0.38112,
+      "verified": {
+        "source": "overture",
+        "id": "877c46ff-2bfd-443e-bf49-2c43b5964723",
+        "name": "Barrio Del Carmen",
+        "distanceM": 182,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.478,
+        "authorLon": -0.379
+      }
+    },
+    {
+      "id": "pick-vlc-mercado-de-ruzafa",
+      "title": "Mercado de Ruzafa",
+      "nameLocal": "Mercat de Russafa",
+      "category": "market",
+      "summary": "The neighbourhood market of Ruzafa in a colourful block, surrounded by the cafés and bars of the city's food district.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mercat de Russafa, Valencia",
+      "lat": 39.46187,
+      "lon": -0.37114,
+      "verified": {
+        "source": "overture",
+        "id": "20b41377-5f07-43c4-bf6f-9be88707b3ad",
+        "name": "Mercado de Ruzafa",
+        "distanceM": 256,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.4625,
+        "authorLon": -0.374
+      }
+    },
+    {
+      "id": "pick-vlc-horchateria-santa-catalina",
+      "title": "Horchatería Santa Catalina",
+      "category": "dessert_bakery",
+      "summary": "A tiled horchata parlour serving since 1836; dunk fartons into the cold tiger-nut drink.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Horchatería Santa Catalina, Valencia",
+      "lat": 39.4743,
+      "lon": -0.3765,
+      "verified": null
+    },
+    {
+      "id": "pick-vlc-la-pepica",
+      "title": "La Pepica",
+      "category": "restaurant",
+      "summary": "A seafront paella house open since 1898 on the Malvarrosa promenade, cooking rice dishes in a big open kitchen.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "La Pepica, Valencia",
+      "lat": 39.46335,
+      "lon": -0.32357,
+      "verified": {
+        "source": "overture",
+        "id": "fd74cf69-db0d-4189-819d-832698d5546d",
+        "name": "La Pepica",
+        "distanceM": 351,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.4665,
+        "authorLon": -0.3238
+      }
+    },
+    {
+      "id": "pick-vlc-malvarrosa",
+      "title": "Malvarrosa Beach",
+      "nameLocal": "Platja de la Malva-rosa",
+      "category": "beach",
+      "summary": "A wide city beach of fine sand with a long promenade, reached by tram; paella restaurants line the seafront.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Platja de la Malva-rosa, Valencia",
+      "lat": 39.47784,
+      "lon": -0.32432,
+      "verified": {
+        "source": "overture",
+        "id": "44e5ea12-743f-4819-a33a-2aa6db3bfce8",
+        "name": "Platja de la Malva-rosa",
+        "distanceM": 171,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.479,
+        "authorLon": -0.323
+      }
+    },
+    {
+      "id": "pick-vlc-albufera",
+      "title": "Albufera Natural Park",
+      "nameLocal": "Parc Natural de l'Albufera",
+      "category": "nature_spot",
+      "summary": "A freshwater lagoon among rice fields where paella was born; take a boat from El Palmar at sunset.",
+      "durationMin": 240,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Parc Natural de l'Albufera, Valencia",
+      "lat": 39.32954,
+      "lon": -0.31945,
+      "verified": {
+        "source": "overture",
+        "id": "1607b6c9-c35e-43d9-a2ea-8f3b59a20cf0",
+        "name": "Parc Natural de l'Albufera",
+        "distanceM": 1227,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.333,
+        "authorLon": -0.333
+      }
+    },
+    {
+      "id": "pick-vlc-bioparc",
+      "title": "Bioparc",
+      "category": "aquarium_zoo",
+      "summary": "An immersive zoo that recreates African habitats without visible bars, including a Madagascar zone with lemurs.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Bioparc, Valencia",
+      "lat": 39.478,
+      "lon": -0.41,
+      "verified": null
+    },
+    {
+      "id": "pick-vlc-mestalla",
+      "title": "Mestalla Stadium",
+      "nameLocal": "Estadio de Mestalla",
+      "category": "sports_venue",
+      "summary": "Valencia CF's steep, intimate stadium in use since 1923, one of the oldest in La Liga; matchdays are loud.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Estadio de Mestalla, Valencia",
+      "lat": 39.47454,
+      "lon": -0.35817,
+      "verified": {
+        "source": "overture",
+        "id": "a831199b-9e10-4328-9fcd-945788b43e34",
+        "name": "Mestalla Stadium",
+        "distanceM": 13,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.4746,
+        "authorLon": -0.3583
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-vlc-ciutat-vella",
+      "name": "Ciutat Vella",
+      "vibes": [
+        "central",
+        "culture",
+        "nightlife"
+      ],
+      "lat": 39.475,
+      "lon": -0.377
+    },
+    {
+      "id": "area-vlc-ruzafa",
+      "name": "Ruzafa",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 39.462,
+      "lon": -0.374
+    },
+    {
+      "id": "area-vlc-cabanyal",
+      "name": "El Cabanyal",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 39.468,
+      "lon": -0.33
+    },
+    {
+      "id": "area-vlc-pla-del-remei",
+      "name": "Pla del Remei",
+      "vibes": [
+        "quiet",
+        "central"
+      ],
+      "lat": 39.468,
+      "lon": -0.37
+    }
+  ]
+}

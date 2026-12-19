@@ -1,0 +1,502 @@
+{
+  "city": "CXR",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-cxr-po-nagar",
+      "title": "Po Nagar Cham Towers",
+      "nameLocal": "Tháp Bà Ponagar",
+      "category": "historic_site",
+      "summary": "Brick Cham towers from the 8th to 13th centuries on a hill above the Cai River mouth, still a working place of worship.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Tháp Bà Ponagar, Nha Trang",
+      "lat": 12.26566,
+      "lon": 109.19605,
+      "verified": {
+        "source": "overture",
+        "id": "ac2bbe6b-f3ab-441e-9638-e04cbfca4eee",
+        "name": "Tháp Bà Ponagar",
+        "distanceM": 136,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.265,
+        "authorLon": 109.195
+      }
+    },
+    {
+      "id": "pick-cxr-long-son-pagoda",
+      "title": "Long Son Pagoda",
+      "nameLocal": "Chùa Long Sơn",
+      "category": "temple_shrine",
+      "summary": "A pagoda at the foot of a hill whose stairway climbs to a large white seated Buddha with a view over the city.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Chùa Long Sơn, Nha Trang",
+      "lat": 12.25159,
+      "lon": 109.18069,
+      "verified": {
+        "source": "overture",
+        "id": "b4b05392-449e-452a-a6c0-1f7ad14550cf",
+        "name": "Chùa Long Sơn",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.251,
+        "authorLon": 109.181
+      }
+    },
+    {
+      "id": "pick-cxr-stone-church",
+      "title": "Nha Trang Cathedral",
+      "nameLocal": "Nhà thờ Núi",
+      "category": "place_of_worship",
+      "summary": "A grey stone Gothic-style church from the 1930s on a rise above the railway station, with stained-glass windows.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Nhà thờ Núi, Nha Trang",
+      "lat": 12.24677,
+      "lon": 109.18812,
+      "verified": {
+        "source": "overture",
+        "id": "1f9af551-e29b-4597-9d25-55018e890cdc",
+        "name": "Nhà Thờ Núi Nha Trang",
+        "distanceM": 29,
+        "score": 0.783,
+        "release": "2026-12-16.0",
+        "authorLat": 12.247,
+        "authorLon": 109.188,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-cxr-nha-trang-beach",
+      "title": "Nha Trang Beach",
+      "nameLocal": "Bãi biển Nha Trang",
+      "category": "beach",
+      "summary": "A 6 km city beach behind palm-lined Tran Phu Street; the sea is calmest from spring to late summer.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bãi biển Nha Trang, Nha Trang",
+      "lat": 12.23666,
+      "lon": 109.1965,
+      "verified": {
+        "source": "overture",
+        "id": "7442e3ff-fded-4e11-a2b8-5e50340b8cc4",
+        "name": "Nha Trang Beach",
+        "distanceM": 266,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.239,
+        "authorLon": 109.197
+      }
+    },
+    {
+      "id": "pick-cxr-hon-chong",
+      "title": "Hon Chong Promontory",
+      "nameLocal": "Hòn Chồng",
+      "category": "viewpoint",
+      "summary": "Granite boulders piled on a headland north of the centre, with a view across the bay to the islands.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Hòn Chồng, Nha Trang",
+      "lat": 12.27187,
+      "lon": 109.2061,
+      "verified": {
+        "source": "overture",
+        "id": "9b68ed1f-a936-4995-be30-8cc701553e89",
+        "name": "Hòn Chồng",
+        "distanceM": 173,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.273,
+        "authorLon": 109.205
+      }
+    },
+    {
+      "id": "pick-cxr-oceanographic-museum",
+      "title": "National Oceanographic Museum",
+      "nameLocal": "Viện Hải dương học",
+      "category": "aquarium_zoo",
+      "summary": "A research institute in a 1920s building with tanks of reef fish, turtles and a huge whale skeleton.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Viện Hải dương học, Nha Trang",
+      "lat": 12.20725,
+      "lon": 109.21492,
+      "verified": {
+        "source": "overture",
+        "id": "bf20ba50-07f6-43a3-b5a9-78895d873412",
+        "name": "Viện Hải Dương Học (Museum of Oceanography)",
+        "distanceM": 139,
+        "score": 0.714,
+        "release": "2026-12-16.0",
+        "authorLat": 12.206,
+        "authorLon": 109.215,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-cxr-yersin-museum",
+      "title": "Alexandre Yersin Museum",
+      "nameLocal": "Bảo tàng Alexandre Yersin",
+      "category": "museum",
+      "summary": "A small museum in the Pasteur Institute on the Swiss-French doctor who found the plague bacillus and settled here.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Bảo tàng Alexandre Yersin, Nha Trang",
+      "lat": 12.25893,
+      "lon": 109.19875,
+      "verified": {
+        "source": "overture",
+        "id": "aa4c5d47-25a6-4ac5-961b-a68b3cf57a34",
+        "name": "Alexandre Yersin Park",
+        "distanceM": 902,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.251,
+        "authorLon": 109.197
+      }
+    },
+    {
+      "id": "pick-cxr-thap-ba-hot-spring",
+      "title": "Thap Ba Hot Spring Center",
+      "nameLocal": "Suối khoáng nóng Tháp Bà",
+      "category": "onsen_spa",
+      "summary": "Mud baths and mineral pools a short ride from the centre; a soak in a wooden tub of warm mud is the classic.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Suối khoáng nóng Tháp Bà, Nha Trang",
+      "lat": 12.27071,
+      "lon": 109.19663,
+      "verified": {
+        "source": "overture",
+        "id": "bcce17cf-8943-425c-91d4-700e7c25c1a7",
+        "name": "Thap Ba Hot Spring Center",
+        "distanceM": 1482,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.271,
+        "authorLon": 109.183
+      }
+    },
+    {
+      "id": "pick-cxr-hon-mun",
+      "title": "Hon Mun Marine Protected Area",
+      "nameLocal": "Hòn Mũn",
+      "category": "sport_activity",
+      "summary": "The bay's protected island reef, the main snorkelling and diving site; boats leave from Cau Da port in the morning.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Hòn Mũn, Nha Trang",
+      "lat": 12.16615,
+      "lon": 109.30247,
+      "verified": {
+        "source": "overture",
+        "id": "6a5e3def-a821-4e5e-bfc1-1787b2efb0c3",
+        "name": "Hon Mun",
+        "distanceM": 630,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.168,
+        "authorLon": 109.297
+      }
+    },
+    {
+      "id": "pick-cxr-vinwonders",
+      "title": "VinWonders Nha Trang",
+      "category": "theme_park",
+      "summary": "A theme and water park on Hon Tre island across the bay, with rides, an aquarium and a beach, reached by boat.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "VinWonders Nha Trang, Nha Trang",
+      "lat": 12.21704,
+      "lon": 109.24087,
+      "verified": {
+        "source": "overture",
+        "id": "bd4e6c21-6e31-4134-bd34-455f988090d2",
+        "name": "VinWonders Nha Trang",
+        "distanceM": 404,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.219,
+        "authorLon": 109.244
+      }
+    },
+    {
+      "id": "pick-cxr-cho-dam",
+      "title": "Dam Market",
+      "nameLocal": "Chợ Đầm",
+      "category": "market",
+      "summary": "The round central market in the old town, good for dried seafood, fruit and coffee, with snack stalls outside.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Chợ Đầm, Nha Trang",
+      "lat": 12.25467,
+      "lon": 109.19104,
+      "verified": {
+        "source": "overture",
+        "id": "f4d11e43-c6d1-4247-b68c-670675f70758",
+        "name": "Chợ Đầm",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.255,
+        "authorLon": 109.191
+      }
+    },
+    {
+      "id": "pick-cxr-night-market",
+      "title": "Nha Trang Night Market",
+      "nameLocal": "Chợ đêm Nha Trang",
+      "category": "market",
+      "summary": "A small evening market near the beach on Tran Phu with souvenirs, clothing and seafood stalls.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Chợ đêm Nha Trang, Nha Trang",
+      "lat": 12.23949,
+      "lon": 109.19553,
+      "verified": {
+        "source": "overture",
+        "id": "d221003c-3875-423f-82fa-96fe61d1b716",
+        "name": "Chợ đêm Nha Trang",
+        "distanceM": 176,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.241,
+        "authorLon": 109.196
+      }
+    },
+    {
+      "id": "pick-cxr-nem-nuong-dang-van-quyen",
+      "title": "Nem Nuong Dang Van Quyen",
+      "nameLocal": "Nem nướng Đặng Văn Quyên",
+      "category": "restaurant",
+      "summary": "A long-running family shop for nem nuong, grilled pork sausage rolled in rice paper with greens and a thick dipping sauce.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Nem nướng Đặng Văn Quyên, Nha Trang",
+      "lat": 12.25371,
+      "lon": 109.19375,
+      "verified": {
+        "source": "overture",
+        "id": "cf6aa037-a478-4107-a4e1-278cfc8d721f",
+        "name": "Nem nướng Đặng Văn Quyên",
+        "distanceM": 87,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.254,
+        "authorLon": 109.193
+      }
+    },
+    {
+      "id": "pick-cxr-sailing-club",
+      "title": "Sailing Club",
+      "nameLocal": "Sailing Club Nha Trang",
+      "category": "bar",
+      "summary": "A beachfront bar and restaurant that has hosted Nha Trang's night out since the 1990s, with fire dancers and DJs.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Sailing Club Nha Trang, Nha Trang",
+      "lat": 12.23397,
+      "lon": 109.19785,
+      "verified": {
+        "source": "overture",
+        "id": "f0159216-5509-47c5-bad0-434971530174",
+        "name": "Sailing Club Nha Trang",
+        "distanceM": 459,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.23,
+        "authorLon": 109.199
+      }
+    },
+    {
+      "id": "pick-cxr-ba-ho-falls",
+      "title": "Ba Ho Waterfall",
+      "nameLocal": "Suối Ba Hồ",
+      "category": "hike",
+      "summary": "A rock-scramble up a forest stream to three pools stacked in the hills north of the city, good for a swim.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Suối Ba Hồ, Nha Trang",
+      "lat": 12.39007,
+      "lon": 109.13785,
+      "verified": {
+        "source": "overture",
+        "id": "6dcf3919-4050-40da-9f01-33c0ad8b8147",
+        "name": "Suối Ba Hồ",
+        "distanceM": 6082,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.41,
+        "authorLon": 109.19,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-cxr-bai-dai",
+      "title": "Bai Dai Beach",
+      "nameLocal": "Bãi Dài",
+      "category": "beach",
+      "summary": "A long, less developed beach south of the city toward Cam Ranh, with seafood shacks and clear water.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Bãi Dài, Nha Trang",
+      "lat": 12.07568,
+      "lon": 109.17281,
+      "verified": {
+        "source": "overture",
+        "id": "66d2255e-f7b5-46c0-8d13-f193f56e59f9",
+        "name": "Bãi Dài Beach",
+        "distanceM": 6169,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.03,
+        "authorLon": 109.205,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-cxr-doc-let-beach",
+      "title": "Doc Let Beach",
+      "nameLocal": "Bãi biển Dốc Lết",
+      "category": "beach",
+      "summary": "A broad white-sand beach with gentle water north of the city, a quiet escape from the busy town beach.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bãi biển Dốc Lết, Ninh Hòa",
+      "lat": 12.53613,
+      "lon": 109.22005,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "9584cd18-544c-4946-8a28-cd49d15f2a1e",
+        "name": "Bãi Biển Dốc Lết",
+        "distanceM": 682,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.53,
+        "authorLon": 109.22
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-cxr-old-town",
+      "name": "Old town around Dam Market",
+      "vibes": [
+        "central",
+        "food",
+        "budget"
+      ],
+      "lat": 12.253,
+      "lon": 109.192
+    },
+    {
+      "id": "area-cxr-hon-chong",
+      "name": "Hon Chong / Vinh Phuoc",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 12.275,
+      "lon": 109.203
+    },
+    {
+      "id": "area-cxr-bai-dai",
+      "name": "Bai Dai",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 12.03,
+      "lon": 109.205
+    }
+  ]
+}

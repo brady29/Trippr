@@ -1,0 +1,703 @@
+{
+  "city": "IST",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-ist-hagia-sophia",
+      "title": "Hagia Sophia",
+      "nameLocal": "Ayasofya",
+      "category": "place_of_worship",
+      "summary": "A 6th-century cathedral turned mosque under a vast floating dome; visitors use the upper gallery entrance outside prayer times.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 38,
+      "mapsQuery": "Ayasofya, Istanbul",
+      "lat": 41.00805,
+      "lon": 28.97892,
+      "verified": {
+        "source": "overture",
+        "id": "b59b195d-0368-4337-8362-3fc2af239b7d",
+        "name": "Hagia Sophia",
+        "distanceM": 91,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.008,
+        "authorLon": 28.98
+      }
+    },
+    {
+      "id": "pick-ist-blue-mosque",
+      "title": "Blue Mosque",
+      "nameLocal": "Sultan Ahmet Camii",
+      "category": "place_of_worship",
+      "summary": "A six-minaret mosque lined with blue İznik tiles; dress modestly and avoid prayer times, especially Friday midday.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sultan Ahmet Camii, Istanbul",
+      "lat": 41.0061,
+      "lon": 28.97681,
+      "verified": {
+        "source": "overture",
+        "id": "88c2e611-f340-4072-9c43-6ea56b395d22",
+        "name": "Sultan Ahmet Camii",
+        "distanceM": 123,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.005,
+        "authorLon": 28.977
+      }
+    },
+    {
+      "id": "pick-ist-topkapi",
+      "title": "Topkapı Palace",
+      "nameLocal": "Topkapı Sarayı",
+      "category": "castle_palace",
+      "summary": "The Ottoman sultans' palace of courtyards, the Harem and the Treasury, on the point where the Bosphorus meets the Golden Horn.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Topkapı Sarayı, Istanbul",
+      "lat": 41.0107,
+      "lon": 28.98261,
+      "verified": {
+        "source": "overture",
+        "id": "b5035184-6386-4712-9e7d-ec7114ac8680",
+        "name": "Topkapı Sarayı",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.011,
+        "authorLon": 28.983
+      }
+    },
+    {
+      "id": "pick-ist-basilica-cistern",
+      "title": "Basilica Cistern",
+      "nameLocal": "Yerebatan Sarnıcı",
+      "category": "historic_site",
+      "summary": "A Byzantine underground reservoir of 336 columns lit in the dark water, with two Medusa heads as column bases.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Yerebatan Sarnıcı, Istanbul",
+      "lat": 41.00839,
+      "lon": 28.97795,
+      "verified": {
+        "source": "overture",
+        "id": "2ca6a272-ac23-4069-be36-03501a464ec8",
+        "name": "Yerebatan Sarnıcı",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.008,
+        "authorLon": 28.978
+      }
+    },
+    {
+      "id": "pick-ist-suleymaniye",
+      "title": "Süleymaniye Mosque",
+      "nameLocal": "Süleymaniye Camii",
+      "category": "place_of_worship",
+      "summary": "Sinan's masterpiece on the third hill, calmer than Sultanahmet, with a terrace over the Golden Horn and the architect's tomb.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Süleymaniye Camii, Istanbul",
+      "lat": 41.01611,
+      "lon": 28.96373,
+      "verified": {
+        "source": "overture",
+        "id": "974e65d0-92f7-48dd-a32c-985149898d75",
+        "name": "İstanbul Süleymaniye Camii",
+        "distanceM": 25,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 41.016,
+        "authorLon": 28.964
+      }
+    },
+    {
+      "id": "pick-ist-archaeology-museums",
+      "title": "Istanbul Archaeology Museums",
+      "nameLocal": "İstanbul Arkeoloji Müzeleri",
+      "category": "museum",
+      "summary": "Three museums in the Topkapı grounds, with the Alexander Sarcophagus and the tiled Çinili Köşk pavilion.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "İstanbul Arkeoloji Müzeleri, Istanbul",
+      "lat": 41.01134,
+      "lon": 28.9803,
+      "verified": {
+        "source": "overture",
+        "id": "33649f5d-01fa-43bd-8ce7-7ecb085ba9ad",
+        "name": "İstanbul Arkeoloji Müzesi",
+        "distanceM": 94,
+        "score": 0.899,
+        "release": "2026-12-16.0",
+        "authorLat": 41.012,
+        "authorLon": 28.981
+      }
+    },
+    {
+      "id": "pick-ist-chora",
+      "title": "Chora Church",
+      "nameLocal": "Kariye Camii",
+      "category": "place_of_worship",
+      "summary": "A small Byzantine church near the land walls with some of the finest 14th-century mosaics and frescoes anywhere.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Kariye Camii, Istanbul",
+      "lat": 41.031,
+      "lon": 28.939,
+      "verified": null
+    },
+    {
+      "id": "pick-ist-dolmabahce",
+      "title": "Dolmabahçe Palace",
+      "nameLocal": "Dolmabahçe Sarayı",
+      "category": "castle_palace",
+      "summary": "The 19th-century Ottoman palace on the Bosphorus with crystal staircases and a huge chandelier; visits are by tour.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Dolmabahçe Sarayı, Istanbul",
+      "lat": 41.04044,
+      "lon": 29.00012,
+      "verified": {
+        "source": "overture",
+        "id": "7e8cdc6f-22d3-4502-817a-07cff765e097",
+        "name": "Dolmabahçe Palace",
+        "distanceM": 161,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.039,
+        "authorLon": 29.0
+      }
+    },
+    {
+      "id": "pick-ist-istanbul-modern",
+      "title": "Istanbul Modern",
+      "nameLocal": "İstanbul Modern",
+      "category": "gallery",
+      "summary": "Turkish modern and contemporary art in a Renzo Piano building on the Karaköy waterfront, with a Bosphorus-view café.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "mapsQuery": "İstanbul Modern, Istanbul",
+      "lat": 41.02604,
+      "lon": 28.98274,
+      "verified": {
+        "source": "overture",
+        "id": "ada4e8a6-73d6-4bce-8daa-fd5b21bd05ea",
+        "name": "Istanbul Museum of Modern Art",
+        "distanceM": 109,
+        "score": 0.903,
+        "release": "2026-12-16.0",
+        "authorLat": 41.027,
+        "authorLon": 28.983
+      }
+    },
+    {
+      "id": "pick-ist-galata-tower",
+      "title": "Galata Tower",
+      "nameLocal": "Galata Kulesi",
+      "category": "viewpoint",
+      "summary": "A medieval Genoese tower above Karaköy with a balcony looking across the Golden Horn to the old city's minarets.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Galata Kulesi, Istanbul",
+      "lat": 41.02559,
+      "lon": 28.97416,
+      "verified": {
+        "source": "overture",
+        "id": "226499eb-6604-489e-88f9-c2a372edf29f",
+        "name": "Galata Tower",
+        "distanceM": 47,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.026,
+        "authorLon": 28.974
+      }
+    },
+    {
+      "id": "pick-ist-pierre-loti",
+      "title": "Pierre Loti Hill",
+      "nameLocal": "Pierre Loti Tepesi",
+      "category": "viewpoint",
+      "summary": "A hilltop café terrace above Eyüp reached by cable car, overlooking the full length of the Golden Horn.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Pierre Loti Tepesi, Istanbul",
+      "lat": 41.05373,
+      "lon": 28.93315,
+      "verified": {
+        "source": "overture",
+        "id": "6cb58805-a275-4670-aff7-3d588a770112",
+        "name": "Pierre Loti Tepesi",
+        "distanceM": 77,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.054,
+        "authorLon": 28.934
+      }
+    },
+    {
+      "id": "pick-ist-gulhane-park",
+      "title": "Gülhane Park",
+      "nameLocal": "Gülhane Parkı",
+      "category": "park_garden",
+      "summary": "The old palace gardens below Topkapı, shaded by plane trees, with a tea garden at the far end facing the Bosphorus.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Gülhane Parkı, Istanbul",
+      "lat": 41.01392,
+      "lon": 28.97914,
+      "verified": {
+        "source": "overture",
+        "id": "1b44942c-467f-44f6-899e-8e25efdbc2c2",
+        "name": "Gulhane cafe",
+        "distanceM": 187,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.013,
+        "authorLon": 28.981
+      }
+    },
+    {
+      "id": "pick-ist-moda",
+      "title": "Moda Seafront",
+      "nameLocal": "Moda Sahili",
+      "category": "viewpoint",
+      "summary": "A seaside park on the Asian side where locals picnic on the rocks and watch the sun set behind the old city skyline.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Moda Sahili, Istanbul",
+      "lat": 40.98046,
+      "lon": 29.02421,
+      "verified": {
+        "source": "overture",
+        "id": "8d5251ac-196e-493d-8183-2db8d9330607",
+        "name": "Moda Sahili",
+        "distanceM": 89,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.981,
+        "authorLon": 29.025
+      }
+    },
+    {
+      "id": "pick-ist-buyukada",
+      "title": "Büyükada",
+      "category": "nature_spot",
+      "summary": "The largest Princes' Island, car-free with wooden Ottoman mansions, pine woods and swimming coves; ferries leave from Kabataş.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Büyükada, Istanbul",
+      "lat": 40.87446,
+      "lon": 29.12769,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "dda49721-14ec-4c6d-a262-2a74b09aa36d",
+        "name": "Buyukada",
+        "distanceM": 2046,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.857,
+        "authorLon": 29.12
+      }
+    },
+    {
+      "id": "pick-ist-spice-bazaar",
+      "title": "Spice Bazaar",
+      "nameLocal": "Mısır Çarşısı",
+      "category": "market",
+      "summary": "A vaulted 17th-century bazaar at Eminönü with stalls of spices, lokum and dried fruit; the side streets are cheaper.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mısır Çarşısı, Istanbul",
+      "lat": 41.01653,
+      "lon": 28.97119,
+      "verified": {
+        "source": "overture",
+        "id": "db71211a-fb9f-4b95-aea8-7296fa1f2145",
+        "name": "Mısır Çarşısı",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.017,
+        "authorLon": 28.971
+      }
+    },
+    {
+      "id": "pick-ist-kadikoy-market",
+      "title": "Kadıköy Market",
+      "nameLocal": "Kadıköy Çarşısı",
+      "category": "market",
+      "summary": "A dense grid of fishmongers, pickle shops, delis and meyhanes around Güneşlibahçe Sokak on the Asian side.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Kadıköy Çarşısı, Istanbul",
+      "lat": 40.98936,
+      "lon": 29.02639,
+      "verified": {
+        "source": "overture",
+        "id": "4e950d75-45a2-47dc-bcc0-ab4a43212356",
+        "name": "Kadıköy Art",
+        "distanceM": 78,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 40.99,
+        "authorLon": 29.026
+      }
+    },
+    {
+      "id": "pick-ist-karakoy-gulluoglu",
+      "title": "Karaköy Güllüoğlu",
+      "category": "dessert_bakery",
+      "summary": "A baklava house run by the same family since 1949; order pistachio baklava or su böreği by weight at the counter.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Karaköy Güllüoğlu, Istanbul",
+      "lat": 41.02485,
+      "lon": 28.981,
+      "verified": {
+        "source": "overture",
+        "id": "31473fd1-75f7-4308-b4c4-3d6dd119ace3",
+        "name": "Karakoy Gulluoglu",
+        "distanceM": 394,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.023,
+        "authorLon": 28.977
+      }
+    },
+    {
+      "id": "pick-ist-vefa-bozacisi",
+      "title": "Vefa Bozacısı",
+      "category": "dessert_bakery",
+      "summary": "A shop open since 1876 serving boza, a thick fermented millet drink topped with cinnamon and roasted chickpeas.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Vefa Bozacısı, Istanbul",
+      "lat": 41.01526,
+      "lon": 28.9585,
+      "verified": {
+        "source": "overture",
+        "id": "40a6429b-6874-4e4f-b982-2b5b36a3a7ff",
+        "name": "Vefa Bozacısı",
+        "distanceM": 146,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.014,
+        "authorLon": 28.958
+      }
+    },
+    {
+      "id": "pick-ist-balik-ekmek",
+      "title": "Eminönü Fish Sandwiches",
+      "nameLocal": "Eminönü Balık Ekmek",
+      "category": "street_food",
+      "summary": "Grilled mackerel in bread served on the waterfront by Galata Bridge, with pickle juice from the stalls alongside.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Eminönü Balık Ekmek, Istanbul",
+      "lat": 41.0183,
+      "lon": 28.97126,
+      "verified": {
+        "source": "overture",
+        "id": "d06d62fb-a5d7-439b-bc64-c91ad9122be8",
+        "name": "Tarihi Eminönü Balık Ekmek",
+        "distanceM": 205,
+        "score": 0.85,
+        "release": "2026-12-16.0",
+        "authorLat": 41.017,
+        "authorLon": 28.973
+      }
+    },
+    {
+      "id": "pick-ist-ciya",
+      "title": "Çiya Sofrası",
+      "category": "restaurant",
+      "summary": "A Kadıköy restaurant famous for regional Anatolian dishes rarely found elsewhere; point at what you want at the counter.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Çiya Sofrası, Istanbul",
+      "lat": 40.9893,
+      "lon": 29.0242,
+      "verified": {
+        "source": "overture",
+        "id": "130ce8ee-307c-4b00-a1e2-933c198c627d",
+        "name": "Çiya Sofrası",
+        "distanceM": 155,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.989,
+        "authorLon": 29.026
+      }
+    },
+    {
+      "id": "pick-ist-grand-bazaar",
+      "title": "Grand Bazaar",
+      "nameLocal": "Kapalıçarşı",
+      "category": "shopping",
+      "summary": "One of the world's oldest covered markets, with about 60 streets of carpets, lamps, jewellery and leather; bargaining is expected.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Kapalıçarşı, Istanbul",
+      "lat": 41.00692,
+      "lon": 28.96621,
+      "verified": {
+        "source": "overture",
+        "id": "b565bf27-8270-4315-9956-a1d0cfd7e9b7",
+        "name": "Grand Bazaar Hotel",
+        "distanceM": 478,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.011,
+        "authorLon": 28.968
+      }
+    },
+    {
+      "id": "pick-ist-istiklal",
+      "title": "İstiklal Avenue",
+      "nameLocal": "İstiklal Caddesi",
+      "category": "shopping",
+      "summary": "A pedestrian avenue from Taksim to Tünel with a red heritage tram, old arcades, churches and side-street bars.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "İstiklal Caddesi, Istanbul",
+      "lat": 41.03664,
+      "lon": 28.98559,
+      "verified": {
+        "source": "overture",
+        "id": "c4297c7a-06f2-41a6-b9de-253cd9616137",
+        "name": "İstiklal Caddesi",
+        "distanceM": 701,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.034,
+        "authorLon": 28.978
+      }
+    },
+    {
+      "id": "pick-ist-bosphorus-ferry",
+      "title": "Bosphorus Ferry",
+      "nameLocal": "Boğaz Hattı",
+      "category": "tour",
+      "summary": "A public ferry from Eminönü up the Bosphorus past palaces and wooden mansions, far cheaper than private cruises.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Boğaz Hattı, Istanbul",
+      "lat": 41.017,
+      "lon": 28.976,
+      "verified": null
+    },
+    {
+      "id": "pick-ist-cemberlitas-hamam",
+      "title": "Çemberlitaş Hamamı",
+      "category": "onsen_spa",
+      "summary": "A Turkish bath designed by Sinan in 1584, still in use, with a marble heated platform under a starlit dome.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Çemberlitaş Hamamı, Istanbul",
+      "lat": 41.00853,
+      "lon": 28.97158,
+      "verified": {
+        "source": "overture",
+        "id": "ad7cd038-91f3-4624-8655-34f6e1b315d9",
+        "name": "Cemberlitas Hammam",
+        "distanceM": 69,
+        "score": 0.887,
+        "release": "2026-12-16.0",
+        "authorLat": 41.008,
+        "authorLon": 28.972
+      }
+    },
+    {
+      "id": "pick-ist-asmalimescit",
+      "title": "Asmalımescit",
+      "category": "nightlife",
+      "summary": "Lanes off İstiklal packed with meyhane taverns where tables spill into the street for rakı and meze late into the night.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Asmalımescit, Istanbul",
+      "lat": 41.0288,
+      "lon": 28.97416,
+      "verified": {
+        "source": "overture",
+        "id": "91526b09-cb22-4d2e-bfac-f99067ef9780",
+        "name": "Asmalımescit / Tünel",
+        "distanceM": 134,
+        "score": 0.828,
+        "release": "2026-12-16.0",
+        "authorLat": 41.03,
+        "authorLon": 28.974
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-ist-sultanahmet",
+      "name": "Sultanahmet",
+      "vibes": [
+        "central",
+        "culture"
+      ],
+      "lat": 41.006,
+      "lon": 28.976
+    },
+    {
+      "id": "area-ist-karakoy-beyoglu",
+      "name": "Karaköy and Beyoğlu",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": 41.028,
+      "lon": 28.977
+    },
+    {
+      "id": "area-ist-kadikoy",
+      "name": "Kadıköy",
+      "vibes": [
+        "food",
+        "budget"
+      ],
+      "lat": 40.99,
+      "lon": 29.027
+    },
+    {
+      "id": "area-ist-besiktas",
+      "name": "Beşiktaş",
+      "vibes": [
+        "transit",
+        "nightlife"
+      ],
+      "lat": 41.043,
+      "lon": 29.006
+    }
+  ]
+}

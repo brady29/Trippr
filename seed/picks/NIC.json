@@ -1,0 +1,636 @@
+{
+  "city": "NIC",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-nic-promenade-des-anglais",
+      "title": "Promenade des Anglais",
+      "category": "landmark",
+      "summary": "Seven kilometres of seafront walk along the Baie des Anges, with blue chairs to sit and watch the sunset over the pebble beach.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Promenade des Anglais, Nice",
+      "lat": 43.69493,
+      "lon": 7.26247,
+      "verified": {
+        "source": "overture",
+        "id": "5d573ca5-540d-4b44-ab9c-4ceaaf0cb074",
+        "name": "Promenade des Anglais",
+        "distanceM": 203,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.695,
+        "authorLon": 7.265
+      }
+    },
+    {
+      "id": "pick-nic-castle-hill",
+      "title": "Castle Hill",
+      "nameLocal": "Colline du Château",
+      "category": "viewpoint",
+      "summary": "Wooded hill over the old town with ruins, a waterfall and the classic view of the bay; take the lift by the beach to skip the stairs.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Colline du Château, Nice",
+      "lat": 43.6959,
+      "lon": 7.27967,
+      "verified": {
+        "source": "overture",
+        "id": "eab7a75a-56c3-4e5a-aa3b-8f705f214700",
+        "name": "Colline du Château",
+        "distanceM": 147,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.695,
+        "authorLon": 7.281
+      }
+    },
+    {
+      "id": "pick-nic-vieux-nice",
+      "title": "Old Nice",
+      "nameLocal": "Vieux Nice",
+      "category": "historic_site",
+      "summary": "Lanes of ochre houses, baroque chapels and Ligurian food shops between the castle hill and Cours Saleya; get lost on purpose.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Vieux Nice, Nice",
+      "lat": 43.69644,
+      "lon": 7.2758,
+      "verified": {
+        "source": "overture",
+        "id": "7c8c3e42-07a7-4427-a648-db2cc727fb81",
+        "name": "Vieux Nice",
+        "distanceM": 65,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.697,
+        "authorLon": 7.276
+      }
+    },
+    {
+      "id": "pick-nic-cours-saleya",
+      "title": "Cours Saleya Market",
+      "nameLocal": "Marché du Cours Saleya",
+      "category": "market",
+      "summary": "Long-running flower and produce market in the old town; Monday brings an antiques fair, and the cafés stay busy into the evening.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Marché du Cours Saleya, Nice",
+      "lat": 43.69559,
+      "lon": 7.2758,
+      "verified": {
+        "source": "overture",
+        "id": "bb15f518-344c-40be-9e90-9430187993e0",
+        "name": "Marché Cours Saleya - Nice",
+        "distanceM": 79,
+        "score": 0.895,
+        "release": "2026-12-16.0",
+        "authorLat": 43.696,
+        "authorLon": 7.275
+      }
+    },
+    {
+      "id": "pick-nic-musee-matisse",
+      "title": "Musée Matisse",
+      "category": "museum",
+      "summary": "A red Genoese villa in the Cimiez olive grove holding Matisse's paintings, paper cut-outs and personal objects from his Nice years.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Musée Matisse, Nice",
+      "lat": 43.69918,
+      "lon": 7.27133,
+      "verified": {
+        "source": "overture",
+        "id": "aadfe8d6-a4c4-4d0a-ab1c-da86a0c53b7c",
+        "name": "Le musée Matisse",
+        "distanceM": 2345,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.72,
+        "authorLon": 7.276
+      }
+    },
+    {
+      "id": "pick-nic-musee-chagall",
+      "title": "Musée national Marc Chagall",
+      "category": "museum",
+      "summary": "A museum built around Chagall's Biblical Message cycle, with his own stained glass in the concert hall and a quiet Mediterranean garden.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 16,
+      "mapsQuery": "Musée national Marc Chagall, Nice",
+      "lat": 43.70932,
+      "lon": 7.26976,
+      "verified": {
+        "source": "overture",
+        "id": "9ed6c571-b1cc-4967-87cc-dc8bc677c305",
+        "name": "Marc Chagall National Museum",
+        "distanceM": 71,
+        "score": 0.884,
+        "release": "2026-12-16.0",
+        "authorLat": 43.709,
+        "authorLon": 7.269
+      }
+    },
+    {
+      "id": "pick-nic-russian-cathedral",
+      "title": "St Nicholas Orthodox Cathedral",
+      "nameLocal": "Cathédrale Saint-Nicolas de Nice",
+      "category": "place_of_worship",
+      "summary": "The largest Russian Orthodox cathedral in Western Europe, with green onion domes and an icon-filled interior; dress modestly.",
+      "durationMin": 40,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 8,
+      "mapsQuery": "Cathédrale Saint-Nicolas de Nice, Nice",
+      "lat": 43.70362,
+      "lon": 7.25385,
+      "verified": {
+        "source": "overture",
+        "id": "d142106f-41d8-4975-97cb-c5de5e6c0c6d",
+        "name": "Cathédrale Saint-Nicolas",
+        "distanceM": 80,
+        "score": 0.917,
+        "release": "2026-12-16.0",
+        "authorLat": 43.704,
+        "authorLon": 7.253
+      }
+    },
+    {
+      "id": "pick-nic-place-massena",
+      "title": "Place Masséna",
+      "category": "landmark",
+      "summary": "Nice's main square of red-ochre arcades and checkerboard paving, where statues on tall poles light up in changing colours at night.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Place Masséna, Nice",
+      "lat": 43.69686,
+      "lon": 7.27036,
+      "verified": {
+        "source": "overture",
+        "id": "ff11afde-15d8-4fe7-9d14-28895e862dac",
+        "name": "La Place Masséna",
+        "distanceM": 33,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.697,
+        "authorLon": 7.27
+      }
+    },
+    {
+      "id": "pick-nic-promenade-du-paillon",
+      "title": "Promenade du Paillon",
+      "category": "park_garden",
+      "summary": "A long park over a covered river, with a mirror pool of water jets that children run through on hot days.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Promenade du Paillon, Nice",
+      "lat": 43.69744,
+      "lon": 7.27146,
+      "verified": {
+        "source": "overture",
+        "id": "037e6a80-a5ea-4c0e-a25c-9159473de711",
+        "name": "Promenade du Paillon",
+        "distanceM": 268,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.699,
+        "authorLon": 7.274
+      }
+    },
+    {
+      "id": "pick-nic-cimiez-monastery",
+      "title": "Cimiez Monastery Garden",
+      "nameLocal": "Jardin du Monastère de Cimiez",
+      "category": "park_garden",
+      "summary": "A Franciscan monastery's rose garden and lemon trees overlooking the city; Matisse and Dufy are buried in the cemetery next door.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jardin du Monastère de Cimiez, Nice",
+      "lat": 43.71915,
+      "lon": 7.27886,
+      "verified": {
+        "source": "overture",
+        "id": "8464f910-7ada-4a62-9f7f-9bcf2e1706b3",
+        "name": "Jardin du Monastère de Cimiez",
+        "distanceM": 95,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.72,
+        "authorLon": 7.279
+      }
+    },
+    {
+      "id": "pick-nic-chez-pipo",
+      "title": "Chez Pipo",
+      "category": "restaurant",
+      "summary": "Socca specialist near the port since 1923, baking the thin chickpea pancake in a wood-fired oven; order it with a glass of rosé.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Chez Pipo, Nice",
+      "lat": 43.69992,
+      "lon": 7.28542,
+      "verified": {
+        "source": "overture",
+        "id": "be67d64c-21aa-48b5-99ef-30712b8f8964",
+        "name": "Chez Pipo",
+        "distanceM": 125,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.701,
+        "authorLon": 7.285
+      }
+    },
+    {
+      "id": "pick-nic-lou-pilha-leva",
+      "title": "Lou Pilha Leva",
+      "category": "street_food",
+      "summary": "Old-town counter for Niçois street food: socca, pissaladière, petits farcis and fried courgette flowers, eaten at outdoor benches.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Lou Pilha Leva, Nice",
+      "lat": 43.6981,
+      "lon": 7.27677,
+      "verified": {
+        "source": "overture",
+        "id": "99e97aaf-453e-4a50-a026-9871ba8b4af8",
+        "name": "Lou Pilha Leva",
+        "distanceM": 63,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.698,
+        "authorLon": 7.276
+      }
+    },
+    {
+      "id": "pick-nic-fenocchio",
+      "title": "Fenocchio",
+      "category": "dessert_bakery",
+      "summary": "Ice cream shop on Place Rossetti since 1966 with around a hundred flavours, including lavender, olive and tomato-basil.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Fenocchio, Nice",
+      "lat": 43.69728,
+      "lon": 7.27641,
+      "verified": {
+        "source": "overture",
+        "id": "f53cddbb-5225-410e-8738-f123264b09fa",
+        "name": "Fenocchio",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.697,
+        "authorLon": 7.276
+      }
+    },
+    {
+      "id": "pick-nic-liberation-market",
+      "title": "Marché de la Libération",
+      "category": "market",
+      "summary": "The neighbourhood produce market where locals actually shop, beside the old Gare du Sud food hall; cheaper and calmer than Cours Saleya.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Marché de la Libération, Nice",
+      "lat": 43.70971,
+      "lon": 7.26197,
+      "verified": {
+        "source": "overture",
+        "id": "a14ade2a-603b-4205-b8f4-85520cb80f51",
+        "name": "Marché de la Libération",
+        "distanceM": 143,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.711,
+        "authorLon": 7.262
+      }
+    },
+    {
+      "id": "pick-nic-opera-de-nice",
+      "title": "Opéra de Nice",
+      "category": "performance",
+      "summary": "A gilded 19th-century opera house by the seafront staging opera, ballet and concerts from autumn to spring.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Opéra de Nice, Nice",
+      "lat": 43.69559,
+      "lon": 7.27239,
+      "verified": {
+        "source": "overture",
+        "id": "dff4f8da-8157-4b3a-a93e-a8bdea782887",
+        "name": "Opéra de Nice",
+        "distanceM": 73,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.695,
+        "authorLon": 7.272
+      }
+    },
+    {
+      "id": "pick-nic-castel-plage",
+      "title": "Castel Plage",
+      "category": "beach",
+      "summary": "Beach club under Castle Hill at the old-town end of the bay, with loungers on the pebbles and a calm view back along the Promenade.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Castel Plage, Nice",
+      "lat": 43.69455,
+      "lon": 7.2783,
+      "verified": {
+        "source": "overture",
+        "id": "49fe1387-7150-4cd4-b870-ef3c6aef060a",
+        "name": "Castel Plage",
+        "distanceM": 150,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.694,
+        "authorLon": 7.28
+      }
+    },
+    {
+      "id": "pick-nic-villefranche",
+      "title": "Villefranche-sur-Mer",
+      "category": "beach",
+      "summary": "A pastel harbour village on a deep bay one train stop from Nice, with a sandy beach, a citadel and a vaulted medieval street.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Villefranche-sur-Mer, Villefranche-sur-Mer",
+      "lat": 43.70386,
+      "lon": 7.31214,
+      "verified": {
+        "source": "overture",
+        "id": "8206f840-9a84-440e-8b96-875aaf76791e",
+        "name": "Villefranche Sur Mer",
+        "distanceM": 93,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.704,
+        "authorLon": 7.311
+      }
+    },
+    {
+      "id": "pick-nic-villa-ephrussi",
+      "title": "Villa Ephrussi de Rothschild",
+      "category": "park_garden",
+      "summary": "A pink Belle Époque villa on Cap Ferrat with nine themed gardens and musical fountains above two bays.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Villa Ephrussi de Rothschild, Saint-Jean-Cap-Ferrat",
+      "lat": 43.69654,
+      "lon": 7.3285,
+      "verified": {
+        "source": "overture",
+        "id": "a7bb2c7c-77fc-4f45-a92f-bddf613ee5b7",
+        "name": "Villa Ephrussi de Rothschild",
+        "distanceM": 176,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.695,
+        "authorLon": 7.329
+      }
+    },
+    {
+      "id": "pick-nic-eze-village",
+      "title": "Èze Village",
+      "nameLocal": "Èze",
+      "category": "historic_site",
+      "summary": "Medieval village perched 400 m above the sea; climb to the cactus-filled Jardin Exotique and walk the Nietzsche path back down.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Èze, Èze",
+      "lat": 43.72748,
+      "lon": 7.35499,
+      "verified": {
+        "source": "overture",
+        "id": "771a6df1-87f0-4446-8506-cc1c4ea6c6a5",
+        "name": "Food'Eze",
+        "distanceM": 567,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.728,
+        "authorLon": 7.362
+      }
+    },
+    {
+      "id": "pick-nic-oceanographic-museum",
+      "title": "Oceanographic Museum of Monaco",
+      "nameLocal": "Musée océanographique de Monaco",
+      "category": "aquarium_zoo",
+      "summary": "A palace-like museum on the Monaco cliffs with aquariums of Mediterranean and tropical sea life and a rooftop terrace.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Musée océanographique de Monaco, Monaco",
+      "lat": 43.7313,
+      "lon": 7.42517,
+      "verified": {
+        "source": "overture",
+        "id": "1ab02d74-49a6-4f5e-9499-e9a5586bcfe8",
+        "name": "Gift-shop Musée Océanographique de Monaco",
+        "distanceM": 36,
+        "score": 0.929,
+        "release": "2026-12-16.0",
+        "authorLat": 43.731,
+        "authorLon": 7.425
+      }
+    },
+    {
+      "id": "pick-nic-saint-paul-de-vence",
+      "title": "Saint-Paul-de-Vence",
+      "category": "historic_site",
+      "summary": "Walled hill village of galleries and cobbled lanes where Chagall is buried; pair it with the Fondation Maeght nearby.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Saint-Paul-de-Vence, Saint-Paul-de-Vence",
+      "lat": 43.69723,
+      "lon": 7.12233,
+      "verified": {
+        "source": "overture",
+        "id": "3f2e4ea1-8c41-4794-a918-6a58b9ba7ec1",
+        "name": "Saint Paul de Vence",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.697,
+        "authorLon": 7.122
+      }
+    },
+    {
+      "id": "pick-nic-picasso-antibes",
+      "title": "Picasso Museum",
+      "nameLocal": "Musée Picasso",
+      "category": "museum",
+      "summary": "Picasso's 1946 works shown in Antibes' seafront Château Grimaldi, where he painted that autumn; the ramparts walk is right outside.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Musée Picasso, Antibes",
+      "lat": 43.58078,
+      "lon": 7.12832,
+      "verified": {
+        "source": "overture",
+        "id": "989e2e50-a26d-4e5c-974b-3318294c9c34",
+        "name": "Musée Picasso",
+        "distanceM": 36,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.581,
+        "authorLon": 7.128
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-nic-vieux-nice",
+      "name": "Vieux Nice",
+      "vibes": [
+        "central",
+        "culture",
+        "food",
+        "nightlife"
+      ],
+      "lat": 43.697,
+      "lon": 7.276
+    },
+    {
+      "id": "area-nic-carre-d-or",
+      "name": "Carré d'Or and the Promenade",
+      "vibes": [
+        "central",
+        "beach"
+      ],
+      "lat": 43.696,
+      "lon": 7.262
+    },
+    {
+      "id": "area-nic-jean-medecin",
+      "name": "Jean-Médecin and the station",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 43.704,
+      "lon": 7.264
+    },
+    {
+      "id": "area-nic-le-port",
+      "name": "Le Port",
+      "vibes": [
+        "food",
+        "quiet"
+      ],
+      "lat": 43.699,
+      "lon": 7.284
+    }
+  ]
+}

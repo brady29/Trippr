@@ -1,0 +1,526 @@
+{
+  "city": "MUS",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-mus-sultan-qaboos-grand-mosque",
+      "title": "Sultan Qaboos Grand Mosque",
+      "nameLocal": "جامع السلطان قابوس الأكبر",
+      "category": "place_of_worship",
+      "summary": "Sandstone mosque with a vast hand-woven carpet and Swarovski chandelier; non-Muslims can visit in the mornings, dressed modestly.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Sultan Qaboos Grand Mosque, Muscat",
+      "lat": 23.5838,
+      "lon": 58.38867,
+      "verified": {
+        "source": "overture",
+        "id": "7e8eeddb-861c-47e7-90f9-4432f6f26b4d",
+        "name": "Sultan Qaboos Grand Mosque",
+        "distanceM": 40,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.584,
+        "authorLon": 58.389
+      }
+    },
+    {
+      "id": "pick-mus-royal-opera-house",
+      "title": "Royal Opera House Muscat",
+      "nameLocal": "دار الأوبرا السلطانية مسقط",
+      "category": "performance",
+      "summary": "White stone opera house with carved wooden interiors, staging opera, Arabic music and ballet; daytime guided tours too.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Royal Opera House Muscat, Muscat",
+      "lat": 23.6138,
+      "lon": 58.46853,
+      "verified": {
+        "source": "overture",
+        "id": "cb72f510-5ff2-4f7e-ba12-bae05b5087b8",
+        "name": "Royal Opera House Muscat",
+        "distanceM": 259,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.614,
+        "authorLon": 58.466
+      }
+    },
+    {
+      "id": "pick-mus-mutrah-souq",
+      "title": "Mutrah Souq",
+      "nameLocal": "سوق مطرح",
+      "category": "market",
+      "summary": "Covered souk of frankincense, silver khanjars and Omani halwa behind the Corniche, coolest and busiest in the evening.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mutrah Souq, Muscat",
+      "lat": 23.62003,
+      "lon": 58.56417,
+      "verified": {
+        "source": "overture",
+        "id": "89dbc9a4-bf78-4b01-807a-61201877c3c1",
+        "name": "Muttrah Souq",
+        "distanceM": 240,
+        "score": 0.935,
+        "release": "2026-12-16.0",
+        "authorLat": 23.618,
+        "authorLon": 58.565
+      }
+    },
+    {
+      "id": "pick-mus-mutrah-corniche",
+      "title": "Mutrah Corniche",
+      "nameLocal": "كورنيش مطرح",
+      "category": "viewpoint",
+      "summary": "Seafront promenade curving past old merchant houses and dhows, framed by rocky hills and watchtowers.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mutrah Corniche, Muscat",
+      "lat": 23.62283,
+      "lon": 58.57293,
+      "verified": {
+        "source": "overture",
+        "id": "ab59021a-968a-4a26-86c2-afb1d1c48702",
+        "name": "Mutrah Corniche",
+        "distanceM": 434,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.62,
+        "authorLon": 58.57
+      }
+    },
+    {
+      "id": "pick-mus-mutrah-fish-market",
+      "title": "Mutrah Fish Market",
+      "nameLocal": "سوق السمك مطرح",
+      "category": "market",
+      "summary": "Wave-roofed market at the west end of the Corniche where tuna, kingfish and lobster are sold early in the morning.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mutrah Fish Market, Muscat",
+      "lat": 23.62542,
+      "lon": 58.56264,
+      "verified": {
+        "source": "overture",
+        "id": "fe79af30-403e-49a0-9322-742dc6167b35",
+        "name": "Mutrah Fish Market",
+        "distanceM": 273,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.625,
+        "authorLon": 58.56
+      }
+    },
+    {
+      "id": "pick-mus-bait-al-luban",
+      "title": "Bait Al Luban",
+      "nameLocal": "بيت اللبان",
+      "category": "restaurant",
+      "summary": "Omani restaurant in an old house on the Mutrah Corniche, serving shuwa, mashuai and qabooli with harbour views.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Bait Al Luban, Muscat",
+      "lat": 23.6246,
+      "lon": 58.56136,
+      "verified": {
+        "source": "overture",
+        "id": "a3e82c03-3919-47a0-9275-f060ef261498",
+        "name": "Bait Al Luban",
+        "distanceM": 434,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.621,
+        "authorLon": 58.563
+      }
+    },
+    {
+      "id": "pick-mus-riyam-park",
+      "title": "Riyam Park",
+      "nameLocal": "حديقة ريام",
+      "category": "park_garden",
+      "summary": "Seaside park below a giant incense-burner monument on the hill, between Mutrah and Old Muscat.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Riyam Park, Muscat",
+      "lat": 23.62184,
+      "lon": 58.57769,
+      "verified": {
+        "source": "overture",
+        "id": "8617fb5b-6c3d-44cb-95cb-fcaba49b6262",
+        "name": "Riyam Park",
+        "distanceM": 873,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.614,
+        "authorLon": 58.578
+      }
+    },
+    {
+      "id": "pick-mus-mutrah-riyam-trail",
+      "title": "Mutrah to Riyam Trail",
+      "category": "hike",
+      "summary": "Marked hiking path over the rocky ridge between Mutrah and Riyam, with views of both bays; go early in the cooler hours.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mutrah to Riyam Trail, Muscat",
+      "lat": 23.617,
+      "lon": 58.573,
+      "verified": null
+    },
+    {
+      "id": "pick-mus-al-alam-palace",
+      "title": "Al Alam Palace",
+      "nameLocal": "قصر العلم",
+      "category": "castle_palace",
+      "summary": "Ceremonial palace with blue and gold columns facing a formal square, framed by the forts of Jalali and Mirani; seen from outside.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Al Alam Palace, Muscat",
+      "lat": 23.616,
+      "lon": 58.5947,
+      "verified": {
+        "source": "overture",
+        "id": "e8043c09-cce7-4d43-8ff8-3ee30dbf5a46",
+        "name": "قصر العلم",
+        "distanceM": 115,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.615,
+        "authorLon": 58.595
+      }
+    },
+    {
+      "id": "pick-mus-national-museum-oman",
+      "title": "National Museum of Oman",
+      "nameLocal": "المتحف الوطني",
+      "category": "museum",
+      "summary": "Oman's history from frankincense trade to seafaring, with Arabic-language and Braille-friendly displays, opposite Al Alam Palace.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 19,
+      "mapsQuery": "National Museum of Oman, Muscat",
+      "lat": 23.61163,
+      "lon": 58.59362,
+      "verified": {
+        "source": "overture",
+        "id": "4bf385df-0833-4499-bd48-a346cfee5dba",
+        "name": "Oman National Museum",
+        "distanceM": 311,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.614,
+        "authorLon": 58.592
+      }
+    },
+    {
+      "id": "pick-mus-bait-al-zubair",
+      "title": "Bait Al Zubair",
+      "nameLocal": "بيت الزبير",
+      "category": "museum",
+      "summary": "Family-run museum in Old Muscat with khanjars, jewellery and costume, plus a garden of traditional village buildings.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Bait Al Zubair, Muscat",
+      "lat": 23.61453,
+      "lon": 58.58958,
+      "verified": {
+        "source": "overture",
+        "id": "485f8cd8-21b8-4059-b186-3f5cff42e565",
+        "name": "Bait Al Zubair Museum",
+        "distanceM": 443,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.617,
+        "authorLon": 58.593
+      }
+    },
+    {
+      "id": "pick-mus-qurum-beach",
+      "title": "Qurum Beach",
+      "nameLocal": "شاطئ القرم",
+      "category": "beach",
+      "summary": "Long sandy city beach lined with cafés where families stroll and play football at sunset.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Qurum Beach, Muscat",
+      "lat": 23.62501,
+      "lon": 58.47929,
+      "verified": {
+        "source": "overture",
+        "id": "13ba8d57-faf2-43e9-a061-2f8cf3d9dbaa",
+        "name": "Qurum Beach",
+        "distanceM": 968,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.617,
+        "authorLon": 58.483
+      }
+    },
+    {
+      "id": "pick-mus-qurum-natural-park",
+      "title": "Qurum Natural Park",
+      "nameLocal": "منتزه القرم الطبيعي",
+      "category": "park_garden",
+      "summary": "Large park with a lake, rose garden and paths through protected mangroves next to Qurum Beach.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Qurum Natural Park, Muscat",
+      "lat": 23.62156,
+      "lon": 58.49268,
+      "verified": {
+        "source": "overture",
+        "id": "b7423703-f3fb-4bc3-8ba6-7142306c8c64",
+        "name": "Qurum Natural Park",
+        "distanceM": 2280,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.609,
+        "authorLon": 58.475
+      }
+    },
+    {
+      "id": "pick-mus-kargeen-caffe",
+      "title": "Kargeen Caffe",
+      "category": "cafe",
+      "summary": "Garden café in Madinat Qaboos with lantern-lit majlis seating, Omani dishes, fresh juices and shisha.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Kargeen Caffe, Muscat",
+      "lat": 23.60061,
+      "lon": 58.45511,
+      "verified": {
+        "source": "overture",
+        "id": "33f6cc26-6570-4542-ae74-266656411f29",
+        "name": "Kargeen",
+        "distanceM": 5539,
+        "score": 0.737,
+        "release": "2026-12-16.0",
+        "authorLat": 23.59,
+        "authorLon": 58.402,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-mus-daymaniyat-islands",
+      "title": "Daymaniyat Islands",
+      "nameLocal": "جزر الديمانيات",
+      "category": "nature_spot",
+      "summary": "Protected island chain with coral reefs, turtles and reef sharks, reached by snorkelling and diving boats from Muscat marinas.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Daymaniyat Islands, Muscat",
+      "dayTrip": true,
+      "lat": 23.857,
+      "lon": 58.1,
+      "verified": null
+    },
+    {
+      "id": "pick-mus-bimmah-sinkhole",
+      "title": "Bimmah Sinkhole",
+      "nameLocal": "حوية نجم",
+      "category": "nature_spot",
+      "summary": "Limestone sinkhole of blue-green water in a small coastal park, good for a swim on the drive to Wadi Shab.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bimmah Sinkhole, Muscat",
+      "dayTrip": true,
+      "lat": 23.03601,
+      "lon": 59.07202,
+      "verified": {
+        "source": "overture",
+        "id": "a3bb2f2f-5287-4261-b856-aa5df606fee4",
+        "name": "Bimmah sink hole, Al Najam Park",
+        "distanceM": 206,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 23.036,
+        "authorLon": 59.07,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-mus-wadi-shab",
+      "title": "Wadi Shab",
+      "nameLocal": "وادي شاب",
+      "category": "hike",
+      "summary": "Short boat ride then a hike and swim through emerald pools to a cave with a waterfall inside; bring water shoes.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Wadi Shab, Muscat",
+      "dayTrip": true,
+      "lat": 22.83911,
+      "lon": 59.24604,
+      "verified": {
+        "source": "overture",
+        "id": "67d62798-08a8-4a3a-89a0-7438e5bfce23",
+        "name": "Wadi Shab",
+        "distanceM": 314,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.837,
+        "authorLon": 59.244
+      }
+    },
+    {
+      "id": "pick-mus-nizwa-fort",
+      "title": "Nizwa Fort",
+      "nameLocal": "قلعة نزوى",
+      "category": "historic_site",
+      "summary": "17th-century fort with a massive round tower above the old souk; come on Friday morning for the goat market.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 19,
+      "mapsQuery": "Nizwa Fort, Muscat",
+      "dayTrip": true,
+      "lat": 22.93308,
+      "lon": 57.52988,
+      "verified": {
+        "source": "overture",
+        "id": "4437b342-f64c-45af-a65a-cd75da5fc494",
+        "name": "Nizwa fort cafe",
+        "distanceM": 16,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.933,
+        "authorLon": 57.53
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-mus-mutrah",
+      "name": "Mutrah",
+      "vibes": [
+        "culture",
+        "food",
+        "budget"
+      ],
+      "lat": 23.619,
+      "lon": 58.566
+    },
+    {
+      "id": "area-mus-qurum",
+      "name": "Qurum and Shatti Al Qurum",
+      "vibes": [
+        "beach",
+        "food"
+      ],
+      "lat": 23.614,
+      "lon": 58.475
+    },
+    {
+      "id": "area-mus-al-khuwair",
+      "name": "Al Khuwair",
+      "vibes": [
+        "central",
+        "budget",
+        "transit"
+      ],
+      "lat": 23.597,
+      "lon": 58.432
+    },
+    {
+      "id": "area-mus-al-mouj",
+      "name": "Al Mouj",
+      "vibes": [
+        "quiet",
+        "beach"
+      ],
+      "lat": 23.627,
+      "lon": 58.275
+    }
+  ]
+}

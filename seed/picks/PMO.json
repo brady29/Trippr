@@ -1,0 +1,592 @@
+{
+  "city": "PMO",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-pmo-cattedrale",
+      "title": "Palermo Cathedral",
+      "nameLocal": "Cattedrale di Palermo",
+      "category": "place_of_worship",
+      "summary": "A cathedral layered with Norman, Gothic and baroque styles, with royal tombs inside and a rooftop walk over the city.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cattedrale di Palermo, Palermo",
+      "lat": 38.1143,
+      "lon": 13.35605,
+      "verified": {
+        "source": "overture",
+        "id": "e8c5f466-0a78-4c09-b14d-7682e693a645",
+        "name": "Palermo Cathedral",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.115,
+        "authorLon": 13.356
+      }
+    },
+    {
+      "id": "pick-pmo-palazzo-dei-normanni",
+      "title": "Palazzo dei Normanni",
+      "nameLocal": "Palazzo Reale di Palermo",
+      "category": "castle_palace",
+      "summary": "The Norman royal palace, home of the Cappella Palatina, a chapel shimmering with Byzantine gold mosaics and an Arab-carved ceiling.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 28,
+      "mapsQuery": "Palazzo Reale di Palermo, Palermo",
+      "lat": 38.1111,
+      "lon": 13.35336,
+      "verified": {
+        "source": "overture",
+        "id": "6fec5c25-bf12-46a2-b5ff-9838adacadba",
+        "name": "Palazzo dei Normanni",
+        "distanceM": 33,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.111,
+        "authorLon": 13.353
+      }
+    },
+    {
+      "id": "pick-pmo-monreale",
+      "title": "Monreale Cathedral",
+      "nameLocal": "Duomo di Monreale",
+      "category": "place_of_worship",
+      "summary": "A 12th-century cathedral on the hill above Palermo whose interior is covered in golden mosaics, with a cloister of carved columns.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Duomo di Monreale, Palermo",
+      "lat": 38.08221,
+      "lon": 13.29187,
+      "verified": {
+        "source": "overture",
+        "id": "161d46b5-213c-4719-afc2-f0b292e2eb88",
+        "name": "Duomo di Monreale",
+        "distanceM": 26,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.082,
+        "authorLon": 13.292
+      }
+    },
+    {
+      "id": "pick-pmo-quattro-canti",
+      "title": "Quattro Canti",
+      "category": "landmark",
+      "summary": "The baroque crossroads of Via Maqueda and Corso Vittorio Emanuele; Fontana Pretoria's nude statues stand around the corner.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Quattro Canti, Palermo",
+      "lat": 38.11371,
+      "lon": 13.36089,
+      "verified": {
+        "source": "overture",
+        "id": "b5122da3-bf8c-4dde-bbd4-c1c14b283eeb",
+        "name": "Quattro Canti e 1/2",
+        "distanceM": 272,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 38.116,
+        "authorLon": 13.362
+      }
+    },
+    {
+      "id": "pick-pmo-martorana",
+      "title": "La Martorana",
+      "nameLocal": "Santa Maria dell'Ammiraglio",
+      "category": "place_of_worship",
+      "summary": "A 12th-century church of Byzantine mosaics, including King Roger crowned by Christ, beside the red domes of San Cataldo.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Santa Maria dell'Ammiraglio, Palermo",
+      "lat": 38.11694,
+      "lon": 13.36468,
+      "verified": {
+        "source": "overture",
+        "id": "61d62f3f-63fd-4fdd-8198-54b2c77e9ef6",
+        "name": "La Martorana",
+        "distanceM": 261,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.115,
+        "authorLon": 13.363
+      }
+    },
+    {
+      "id": "pick-pmo-teatro-massimo",
+      "title": "Teatro Massimo",
+      "category": "performance",
+      "summary": "Italy's largest opera house, a neoclassical giant with guided tours by day and opera and ballet by night.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Teatro Massimo, Palermo",
+      "lat": 38.12025,
+      "lon": 13.35914,
+      "verified": {
+        "source": "overture",
+        "id": "9b7767e1-09d4-4cdb-826a-49d1fc04db2c",
+        "name": "B&B Teatro Massimo",
+        "distanceM": 189,
+        "score": 0.963,
+        "release": "2026-12-16.0",
+        "authorLat": 38.12,
+        "authorLon": 13.357
+      }
+    },
+    {
+      "id": "pick-pmo-catacombe-cappuccini",
+      "title": "Capuchin Catacombs",
+      "nameLocal": "Catacombe dei Cappuccini",
+      "category": "historic_site",
+      "summary": "Corridors of clothed mummified bodies, from friars to children, beneath a Capuchin monastery; not for the squeamish.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Catacombe dei Cappuccini, Palermo",
+      "lat": 38.11188,
+      "lon": 13.33948,
+      "verified": {
+        "source": "overture",
+        "id": "423102f9-58bc-450d-97f5-777ac4e7aab6",
+        "name": "Catacombe dei Cappuccini",
+        "distanceM": 47,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.112,
+        "authorLon": 13.34
+      }
+    },
+    {
+      "id": "pick-pmo-segesta",
+      "title": "Segesta",
+      "nameLocal": "Parco Archeologico di Segesta",
+      "category": "historic_site",
+      "summary": "An unfinished Doric temple alone on a hillside, with a Greek theatre higher up looking toward the sea.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Parco Archeologico di Segesta, Palermo",
+      "dayTrip": true,
+      "lat": 37.94139,
+      "lon": 12.83222,
+      "verified": {
+        "source": "overture",
+        "id": "a990215d-ca83-4627-bf1a-c65d19a6c2ed",
+        "name": "Temple of Segesta",
+        "distanceM": 81,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.941,
+        "authorLon": 12.833
+      }
+    },
+    {
+      "id": "pick-pmo-cefalu",
+      "title": "Cefalù Cathedral",
+      "nameLocal": "Duomo di Cefalù",
+      "category": "place_of_worship",
+      "summary": "A Norman cathedral under a rocky headland in a beach town an hour east by train, with a golden apse mosaic of Christ.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Duomo di Cefalù, Palermo",
+      "dayTrip": true,
+      "lat": 38.03965,
+      "lon": 14.02218,
+      "verified": {
+        "source": "overture",
+        "id": "f0a7b9b1-7a25-4e46-83b0-a3144fa5da2d",
+        "name": "Duomo di Cefalù",
+        "distanceM": 102,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.039,
+        "authorLon": 14.023
+      }
+    },
+    {
+      "id": "pick-pmo-orto-botanico",
+      "title": "Orto Botanico",
+      "nameLocal": "Orto Botanico di Palermo",
+      "category": "park_garden",
+      "summary": "The university's botanical garden, with giant ficus trees, palms and tropical greenhouses near the seafront.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Orto Botanico di Palermo, Palermo",
+      "lat": 38.11344,
+      "lon": 13.37278,
+      "verified": {
+        "source": "overture",
+        "id": "bb5f170f-3783-44ac-a282-bc8220e130ee",
+        "name": "Orto Botanico di Palermo",
+        "distanceM": 161,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.112,
+        "authorLon": 13.373
+      }
+    },
+    {
+      "id": "pick-pmo-foro-italico",
+      "title": "Foro Italico",
+      "category": "park_garden",
+      "summary": "A wide seafront lawn by the old Kalsa walls, popular for evening strolls with views across the bay to Monte Pellegrino.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Foro Italico, Palermo",
+      "lat": 38.11723,
+      "lon": 13.37502,
+      "verified": {
+        "source": "overture",
+        "id": "92932fff-c9ca-4b88-9860-9a6310e1f854",
+        "name": "Foro Italico",
+        "distanceM": 330,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.119,
+        "authorLon": 13.372
+      }
+    },
+    {
+      "id": "pick-pmo-mondello",
+      "title": "Mondello Beach",
+      "nameLocal": "Spiaggia di Mondello",
+      "category": "beach",
+      "summary": "A long white-sand bay under Monte Gallo with a Liberty-style pier, Palermo's summer beach a bus ride north.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Spiaggia di Mondello, Palermo",
+      "lat": 38.19446,
+      "lon": 13.33211,
+      "verified": {
+        "source": "overture",
+        "id": "077fbc74-6614-45f8-9f8b-12a4ac423349",
+        "name": "Mondello Beach",
+        "distanceM": 1288,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.205,
+        "authorLon": 13.326
+      }
+    },
+    {
+      "id": "pick-pmo-monte-pellegrino",
+      "title": "Santuario di Santa Rosalia",
+      "category": "viewpoint",
+      "summary": "The cave shrine of the city's patron saint high on Monte Pellegrino, with wide views over Palermo and the Conca d'Oro.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Santuario di Santa Rosalia, Palermo",
+      "lat": 38.16827,
+      "lon": 13.35122,
+      "verified": {
+        "source": "overture",
+        "id": "dfc724e1-5f75-4f19-aa53-2bcc9e9c2080",
+        "name": "Santuario Santa Rosalia",
+        "distanceM": 341,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.171,
+        "authorLon": 13.353
+      }
+    },
+    {
+      "id": "pick-pmo-zingaro",
+      "title": "Zingaro Nature Reserve",
+      "nameLocal": "Riserva naturale dello Zingaro",
+      "category": "hike",
+      "summary": "A protected coast of coves and cliffs with no road, walked on a 7 km path between Scopello and San Vito lo Capo.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Riserva naturale dello Zingaro, Palermo",
+      "dayTrip": true,
+      "lat": 38.09715,
+      "lon": 12.78654,
+      "verified": {
+        "source": "overture",
+        "id": "e6b362e0-a527-4355-ba48-66ffd03c88f6",
+        "name": "Riserva Naturale Orientata dello Zingaro",
+        "distanceM": 335,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 38.096,
+        "authorLon": 12.783
+      }
+    },
+    {
+      "id": "pick-pmo-ballaro",
+      "title": "Ballarò Market",
+      "nameLocal": "Mercato di Ballarò",
+      "category": "market",
+      "summary": "The oldest and busiest street market, a maze of fish, produce and fried snacks like panelle and arancine.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mercato di Ballarò, Palermo",
+      "lat": 38.11122,
+      "lon": 13.3629,
+      "verified": {
+        "source": "overture",
+        "id": "2e51f79e-bc49-47c9-802e-742308a55021",
+        "name": "Mercato Di Ballaro",
+        "distanceM": 188,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.112,
+        "authorLon": 13.361
+      }
+    },
+    {
+      "id": "pick-pmo-vucciria",
+      "title": "Vucciria",
+      "nameLocal": "Mercato della Vucciria",
+      "category": "market",
+      "summary": "A historic market square that has dwindled by day but fills at night with grills and cheap drinks.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Mercato della Vucciria, Palermo",
+      "lat": 38.11739,
+      "lon": 13.36375,
+      "verified": {
+        "source": "overture",
+        "id": "a060f1b2-f16d-41f9-a734-4a2eb3a6d937",
+        "name": "La Vucciria",
+        "distanceM": 180,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.119,
+        "authorLon": 13.364
+      }
+    },
+    {
+      "id": "pick-pmo-mercato-del-capo",
+      "title": "Mercato del Capo",
+      "category": "market",
+      "summary": "A long market street behind the Teatro Massimo for fish, olives, cheeses and street food snacks.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mercato del Capo, Palermo",
+      "lat": 38.11885,
+      "lon": 13.35397,
+      "verified": {
+        "source": "overture",
+        "id": "8db61f49-5e41-4505-b54b-b42f98ad7cea",
+        "name": "Mercato del Capo",
+        "distanceM": 282,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.118,
+        "authorLon": 13.357
+      }
+    },
+    {
+      "id": "pick-pmo-antica-focacceria",
+      "title": "Antica Focacceria San Francesco",
+      "category": "restaurant",
+      "summary": "A trattoria from 1834 beside San Francesco church, serving pani ca' meusa, panelle and arancine.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Antica Focacceria San Francesco, Palermo",
+      "lat": 38.11641,
+      "lon": 13.36625,
+      "verified": {
+        "source": "overture",
+        "id": "6b11ae2b-4a77-4586-b89f-5de50ac92f9d",
+        "name": "Antica Focacceria San Francesco",
+        "distanceM": 69,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.117,
+        "authorLon": 13.366
+      }
+    },
+    {
+      "id": "pick-pmo-pasticceria-cappello",
+      "title": "Pasticceria Cappello",
+      "category": "dessert_bakery",
+      "summary": "A family pastry shop known for setteveli chocolate cake, cassata and cannoli filled to order.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Pasticceria Cappello, Palermo",
+      "lat": 38.11216,
+      "lon": 13.35034,
+      "verified": {
+        "source": "overture",
+        "id": "2503e8a7-8e3b-49ec-b33f-395312b7be84",
+        "name": "Pasticceria Cappello",
+        "distanceM": 242,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.11,
+        "authorLon": 13.35
+      }
+    },
+    {
+      "id": "pick-pmo-via-maqueda",
+      "title": "Via Maqueda",
+      "category": "shopping",
+      "summary": "A pedestrian street of shops, street food and buskers running from the station to the Teatro Massimo.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Via Maqueda, Palermo",
+      "lat": 38.11852,
+      "lon": 13.35963,
+      "verified": {
+        "source": "overture",
+        "id": "d5756cb5-3e30-4bba-84f1-536b89bd02b5",
+        "name": "Via Maqueda",
+        "distanceM": 207,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.117,
+        "authorLon": 13.361
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-pmo-centro-storico",
+      "name": "Centro Storico",
+      "vibes": [
+        "central",
+        "food",
+        "culture"
+      ],
+      "lat": 38.115,
+      "lon": 13.361
+    },
+    {
+      "id": "area-pmo-kalsa",
+      "name": "Kalsa",
+      "vibes": [
+        "culture",
+        "nightlife"
+      ],
+      "lat": 38.116,
+      "lon": 13.369
+    },
+    {
+      "id": "area-pmo-politeama",
+      "name": "Politeama and Libertà",
+      "vibes": [
+        "transit",
+        "food",
+        "quiet"
+      ],
+      "lat": 38.126,
+      "lon": 13.354
+    },
+    {
+      "id": "area-pmo-mondello",
+      "name": "Mondello",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 38.204,
+      "lon": 13.327
+    }
+  ]
+}

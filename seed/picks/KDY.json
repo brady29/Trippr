@@ -1,0 +1,426 @@
+{
+  "city": "KDY",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-kdy-temple-of-the-tooth",
+      "title": "Temple of the Sacred Tooth Relic",
+      "nameLocal": "ශ්‍රී දළදා මාළිගාව",
+      "category": "temple_shrine",
+      "summary": "The gilded temple housing a tooth of the Buddha, Sri Lanka's holiest Buddhist site; come for the evening drumming puja.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 8,
+      "mapsQuery": "Temple of the Sacred Tooth Relic, Kandy",
+      "lat": 7.294,
+      "lon": 80.641,
+      "verified": null
+    },
+    {
+      "id": "pick-kdy-kandy-lake",
+      "title": "Kandy Lake",
+      "category": "nature_spot",
+      "summary": "An 1807 artificial lake in the town centre with a shaded walking path around it and views of the temple.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kandy Lake, Kandy",
+      "lat": 7.29109,
+      "lon": 80.64207,
+      "verified": {
+        "source": "overture",
+        "id": "92987f40-d6c2-45d9-abd4-efdee092952c",
+        "name": "Kandy Lake",
+        "distanceM": 101,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.292,
+        "authorLon": 80.642
+      }
+    },
+    {
+      "id": "pick-kdy-garrison-cemetery",
+      "title": "British Garrison Cemetery",
+      "category": "historic_site",
+      "summary": "A small 19th-century hillside cemetery above the lake with weathered graves of colonial soldiers and settlers.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "British Garrison Cemetery, Kandy",
+      "lat": 7.29291,
+      "lon": 80.64295,
+      "verified": {
+        "source": "overture",
+        "id": "c39aa059-0f30-485a-9847-a727fd2871f3",
+        "name": "British Garrison Cemetery",
+        "distanceM": 232,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.295,
+        "authorLon": 80.643
+      }
+    },
+    {
+      "id": "pick-kdy-udawattakele",
+      "title": "Udawattakele Forest Reserve",
+      "nameLocal": "උඩවත්තකැලේ",
+      "category": "hike",
+      "summary": "A forest reserve right behind the temple with trails, monkeys and birds; the old royal pleasure garden of the Kandyan kings.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Udawattakele Forest Reserve, Kandy",
+      "lat": 7.29954,
+      "lon": 80.6408,
+      "verified": {
+        "source": "overture",
+        "id": "195693d7-6ea9-448e-9420-2b06dd9854c9",
+        "name": "Udawaththa Kelle Forest Reserve",
+        "distanceM": 64,
+        "score": 0.766,
+        "release": "2026-12-16.0",
+        "authorLat": 7.299,
+        "authorLon": 80.641,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-kdy-bahirawakanda",
+      "title": "Bahirawakanda Vihara Buddha Statue",
+      "category": "viewpoint",
+      "summary": "A huge white seated Buddha on a hilltop above town, with views across Kandy; a steep walk or short tuk-tuk ride up.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Bahirawakanda Vihara Buddha Statue, Kandy",
+      "lat": 7.2956,
+      "lon": 80.63079,
+      "verified": {
+        "source": "overture",
+        "id": "3b7fd3c6-66d2-4db1-bf83-5f94b3d71fbc",
+        "name": "Bahirawakanda Vihara Buddha Statue",
+        "distanceM": 202,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.296,
+        "authorLon": 80.629
+      }
+    },
+    {
+      "id": "pick-kdy-arthurs-seat",
+      "title": "Arthur's Seat Viewpoint",
+      "category": "viewpoint",
+      "summary": "A lookout on the hillside south of Kandy Lake with a panoramic view of the town, lake and temple.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Arthur's Seat Viewpoint, Kandy",
+      "lat": 7.28884,
+      "lon": 80.63982,
+      "verified": {
+        "source": "overture",
+        "id": "20f44c63-f8e0-44e6-a5ea-ccaa68ac436a",
+        "name": "Arthur's Seat View Point",
+        "distanceM": 129,
+        "score": 0.972,
+        "release": "2026-12-16.0",
+        "authorLat": 7.288,
+        "authorLon": 80.639
+      }
+    },
+    {
+      "id": "pick-kdy-peradeniya",
+      "title": "Royal Botanic Gardens, Peradeniya",
+      "category": "park_garden",
+      "summary": "Sri Lanka's largest botanic garden, with an avenue of royal palms, a giant Javan fig and an orchid house.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Royal Botanic Gardens, Peradeniya, Kandy",
+      "lat": 7.26818,
+      "lon": 80.59662,
+      "verified": {
+        "source": "overture",
+        "id": "7066bd3d-df2f-4680-84f1-1fabcef2ca49",
+        "name": "Royal Botanic Gardens Green House",
+        "distanceM": 213,
+        "score": 0.884,
+        "release": "2026-12-16.0",
+        "authorLat": 7.27,
+        "authorLon": 80.596
+      }
+    },
+    {
+      "id": "pick-kdy-ceylon-tea-museum",
+      "title": "Ceylon Tea Museum",
+      "category": "museum",
+      "summary": "A former tea factory on the Hantana hills with vintage machinery, tea history and a top-floor tasting room with views.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "mapsQuery": "Ceylon Tea Museum, Kandy",
+      "lat": 7.26864,
+      "lon": 80.6325,
+      "verified": {
+        "source": "overture",
+        "id": "844c2bbd-b602-4331-b779-453e5f618dd8",
+        "name": "Ceylon Tea Museum",
+        "distanceM": 757,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.262,
+        "authorLon": 80.634
+      }
+    },
+    {
+      "id": "pick-kdy-embekke-devalaya",
+      "title": "Embekke Devalaya",
+      "nameLocal": "ඇඹැක්කේ දේවාලය",
+      "category": "temple_shrine",
+      "summary": "A 14th-century shrine famous for its wooden pillars carved with dancers, wrestlers and mythical beasts.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Embekke Devalaya, Kandy",
+      "lat": 7.21796,
+      "lon": 80.56772,
+      "verified": {
+        "source": "overture",
+        "id": "4e06c914-329a-457e-9f0c-e7456e79288c",
+        "name": "Embekka Dewalaya",
+        "distanceM": 371,
+        "score": 0.69,
+        "release": "2026-12-16.0",
+        "authorLat": 7.216,
+        "authorLon": 80.565,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-kdy-kandy-market",
+      "title": "Kandy Municipal Central Market",
+      "category": "market",
+      "summary": "A two-level market of fruit, spices and dried fish around a courtyard, near the clock tower.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Kandy Municipal Central Market, Kandy",
+      "lat": 7.29222,
+      "lon": 80.6345,
+      "verified": {
+        "source": "overture",
+        "id": "3376d4cb-cb2c-4ebc-bdfc-747f4cd1a220",
+        "name": "Kandy Municipal Central Market",
+        "distanceM": 187,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.293,
+        "authorLon": 80.633
+      }
+    },
+    {
+      "id": "pick-kdy-empire-cafe",
+      "title": "Empire Cafe",
+      "category": "cafe",
+      "summary": "A café beside the Temple of the Tooth serving rice and curry, juices and cakes in an old colonial building.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Empire Cafe, Kandy",
+      "lat": 7.29361,
+      "lon": 80.63884,
+      "verified": {
+        "source": "overture",
+        "id": "20e10ed2-3735-4a19-b19d-5b4a7e0525fb",
+        "name": "The Empire Cafe",
+        "distanceM": 47,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.294,
+        "authorLon": 80.639
+      }
+    },
+    {
+      "id": "pick-kdy-kandy-city-centre",
+      "title": "Kandy City Centre",
+      "category": "shopping",
+      "summary": "The town's main shopping mall, with a supermarket, clothing shops and a rooftop food court overlooking the hills.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Kandy City Centre, Kandy",
+      "lat": 7.29235,
+      "lon": 80.63672,
+      "verified": {
+        "source": "overture",
+        "id": "8f54d04e-57e1-4ffe-b74c-ac9d1fab5392",
+        "name": "Embark Kandy City Centre",
+        "distanceM": 79,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 7.293,
+        "authorLon": 80.637
+      }
+    },
+    {
+      "id": "pick-kdy-kandy-lake-club",
+      "title": "Kandy Lake Club Cultural Show",
+      "category": "performance",
+      "summary": "A nightly show of Kandyan drumming, dancing and fire-walking in a hall by the lake; buy tickets at the door.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Kandy Lake Club, Kandy",
+      "lat": 7.29053,
+      "lon": 80.64503,
+      "verified": {
+        "source": "overture",
+        "id": "b36e05ed-7997-4c75-a4bc-1bf3e1d70be2",
+        "name": "The Kandy Club",
+        "distanceM": 617,
+        "score": 0.818,
+        "release": "2026-12-16.0",
+        "authorLat": 7.296,
+        "authorLon": 80.646
+      }
+    },
+    {
+      "id": "pick-kdy-pinnawala",
+      "title": "Pinnawala Elephant Orphanage",
+      "category": "aquarium_zoo",
+      "summary": "A sanctuary where rescued elephants are fed and walked down to bathe in the river; the bathing times are the best time to go.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Pinnawala Elephant Orphanage, Kandy",
+      "dayTrip": true,
+      "lat": 7.30086,
+      "lon": 80.38885,
+      "verified": {
+        "source": "overture",
+        "id": "903ecf43-604d-4885-81e4-091ad6f399f7",
+        "name": "Pinnawala Elephant Orphanage",
+        "distanceM": 133,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.3,
+        "authorLon": 80.388
+      }
+    },
+    {
+      "id": "pick-kdy-sigiriya",
+      "title": "Sigiriya",
+      "category": "historic_site",
+      "summary": "A 5th-century palace on top of a 200-metre rock with frescoes and lion-paw stairs; climb early before the heat.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Sigiriya Rock Fortress",
+      "dayTrip": true,
+      "lat": 7.95034,
+      "lon": 80.76302,
+      "verified": {
+        "source": "overture",
+        "id": "ffbe6174-a768-419c-9a49-cdb5beeb860a",
+        "name": "Hotel Sigiriya",
+        "distanceM": 811,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.957,
+        "authorLon": 80.76
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-kdy-kandy-lake",
+      "name": "Kandy Lake and Town Centre",
+      "vibes": [
+        "central",
+        "culture",
+        "food"
+      ],
+      "lat": 7.293,
+      "lon": 80.639
+    },
+    {
+      "id": "area-kdy-lake-east",
+      "name": "Upper Lake Road",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 7.29,
+      "lon": 80.65
+    },
+    {
+      "id": "area-kdy-peradeniya",
+      "name": "Peradeniya",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": 7.268,
+      "lon": 80.598
+    }
+  ]
+}

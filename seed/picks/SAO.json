@@ -1,0 +1,692 @@
+{
+  "city": "SAO",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-sao-avenida-paulista",
+      "title": "Avenida Paulista",
+      "category": "landmark",
+      "summary": "The city's backbone of banks, museums and cultural centres; on Sundays it closes to cars and fills with buskers and cyclists.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Avenida Paulista, São Paulo",
+      "lat": -23.56507,
+      "lon": -46.65276,
+      "verified": {
+        "source": "overture",
+        "id": "8c358e8a-69bc-4e27-90ae-b2b3dc265f91",
+        "name": "Avenida Paulista",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.565,
+        "authorLon": -46.652
+      }
+    },
+    {
+      "id": "pick-sao-masp",
+      "title": "São Paulo Museum of Art",
+      "nameLocal": "Museu de Arte de São Paulo (MASP)",
+      "category": "museum",
+      "summary": "Lina Bo Bardi's red-framed box floats over Paulista; inside, Western and Brazilian masters hang on glass easels.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "MASP, Avenida Paulista, São Paulo",
+      "lat": -23.56154,
+      "lon": -46.65528,
+      "verified": {
+        "source": "overture",
+        "id": "eaf4ccd0-bb89-4ef8-9243-525738c4a24b",
+        "name": "MASP Café",
+        "distanceM": 95,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.561,
+        "authorLon": -46.656
+      }
+    },
+    {
+      "id": "pick-sao-ibirapuera-park",
+      "title": "Ibirapuera Park",
+      "nameLocal": "Parque Ibirapuera",
+      "category": "park_garden",
+      "summary": "The city's big green lung, with lakes, Niemeyer pavilions, the Afro Brasil museum and endless joggers and cyclists.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parque Ibirapuera, São Paulo",
+      "lat": -23.58579,
+      "lon": -46.65559,
+      "verified": {
+        "source": "overture",
+        "id": "94e6eeaa-fbd6-460b-a3a3-d7bacca4818f",
+        "name": "Parque Ibirapuera",
+        "distanceM": 280,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.587,
+        "authorLon": -46.658
+      }
+    },
+    {
+      "id": "pick-sao-pinacoteca",
+      "title": "Pinacoteca de São Paulo",
+      "category": "museum",
+      "summary": "Brazil's oldest art museum, in a brick building with glass-roofed courtyards and a strong collection of Brazilian painting.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Pinacoteca de São Paulo",
+      "lat": -23.53449,
+      "lon": -46.63385,
+      "verified": {
+        "source": "overture",
+        "id": "16b80ada-abd1-4f31-b91f-ccb3fa5bacd6",
+        "name": "Pinacoteca de São Paulo",
+        "distanceM": 57,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.534,
+        "authorLon": -46.634
+      }
+    },
+    {
+      "id": "pick-sao-mercadao",
+      "title": "Municipal Market",
+      "nameLocal": "Mercado Municipal de São Paulo",
+      "category": "market",
+      "summary": "A 1933 market hall with stained-glass windows; order the overstuffed mortadella sandwich and a pastel de bacalhau upstairs.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Mercado Municipal, São Paulo",
+      "lat": -23.54159,
+      "lon": -46.62939,
+      "verified": {
+        "source": "overture",
+        "id": "7c387532-0e01-4e6a-9f50-3ae040e31057",
+        "name": "Mercado Municipal de São Paulo",
+        "distanceM": 77,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.542,
+        "authorLon": -46.63
+      }
+    },
+    {
+      "id": "pick-sao-beco-do-batman",
+      "title": "Beco do Batman",
+      "category": "gallery",
+      "summary": "A sloping Vila Madalena alley where every wall is covered in graffiti and murals that change constantly.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Beco do Batman, São Paulo",
+      "lat": -23.5566,
+      "lon": -46.68675,
+      "verified": {
+        "source": "overture",
+        "id": "2935c5a0-9080-45f0-bbb8-7c2faa9ebd23",
+        "name": "Beco do Batman",
+        "distanceM": 144,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.556,
+        "authorLon": -46.688
+      }
+    },
+    {
+      "id": "pick-sao-liberdade",
+      "title": "Liberdade Street Fair",
+      "nameLocal": "Feira da Liberdade",
+      "category": "street_food",
+      "summary": "Weekend food and craft stalls by Liberdade metro in the largest Japanese community outside Japan; gyoza, yakisoba and taiyaki.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Feira da Liberdade, Praça da Liberdade, São Paulo",
+      "lat": -23.556,
+      "lon": -46.635,
+      "verified": null
+    },
+    {
+      "id": "pick-sao-theatro-municipal",
+      "title": "Theatro Municipal de São Paulo",
+      "category": "performance",
+      "summary": "A 1911 opera house in the old centre where the 1922 Modern Art Week took place; check for free guided tours and concerts.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Theatro Municipal, São Paulo",
+      "lat": -23.54531,
+      "lon": -46.63867,
+      "verified": {
+        "source": "overture",
+        "id": "485bfd60-d3d9-46a2-a20f-28dfbd379d2f",
+        "name": "Theatro Municipal de São Paulo",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.545,
+        "authorLon": -46.639
+      }
+    },
+    {
+      "id": "pick-sao-se-cathedral",
+      "title": "São Paulo Cathedral",
+      "nameLocal": "Catedral da Sé",
+      "category": "place_of_worship",
+      "summary": "A neo-Gothic cathedral with a huge crypt below Praça da Sé, the square that marks kilometre zero of the city.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Catedral da Sé, São Paulo",
+      "lat": -23.55117,
+      "lon": -46.63432,
+      "verified": {
+        "source": "overture",
+        "id": "b9aa582f-7648-458c-bc1b-3a2669d68f5a",
+        "name": "Catedral da Sé",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.551,
+        "authorLon": -46.634
+      }
+    },
+    {
+      "id": "pick-sao-copan",
+      "title": "Copan Building",
+      "nameLocal": "Edifício Copan",
+      "category": "landmark",
+      "summary": "Niemeyer's wavy 38-storey housing block; the ground-floor gallery of cafés and bars is open to wander.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Edifício Copan, São Paulo",
+      "lat": -23.54659,
+      "lon": -46.64486,
+      "verified": {
+        "source": "overture",
+        "id": "f37d94ea-3f60-4755-b416-4ffa64565346",
+        "name": "Edifício Copan",
+        "distanceM": 109,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.546,
+        "authorLon": -46.644
+      }
+    },
+    {
+      "id": "pick-sao-farol-santander",
+      "title": "Farol Santander",
+      "category": "viewpoint",
+      "summary": "A 1940s skyscraper modelled on the Empire State Building, with art floors and an open-air lookout over the downtown towers.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Farol Santander, São Paulo",
+      "lat": -23.54564,
+      "lon": -46.63402,
+      "verified": {
+        "source": "overture",
+        "id": "73bfd4f9-1d8e-4ad0-ae91-b2035212207f",
+        "name": "Farol Santander",
+        "distanceM": 40,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.546,
+        "authorLon": -46.634
+      }
+    },
+    {
+      "id": "pick-sao-museu-do-ipiranga",
+      "title": "Museu do Ipiranga",
+      "nameLocal": "Museu Paulista",
+      "category": "museum",
+      "summary": "A palace on the spot where Brazil declared independence, reopened in 2022 with new galleries and formal gardens in front.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Museu do Ipiranga, São Paulo",
+      "lat": -23.58558,
+      "lon": -46.60968,
+      "verified": {
+        "source": "overture",
+        "id": "3a3af661-22a5-44a3-b633-1213a006a374",
+        "name": "Museu do Ipiranga",
+        "distanceM": 72,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.585,
+        "authorLon": -46.61
+      }
+    },
+    {
+      "id": "pick-sao-japan-house",
+      "title": "Japan House São Paulo",
+      "category": "cultural_centre",
+      "summary": "Kengo Kuma's cedar-screened building on Paulista hosts free exhibitions on Japanese design, food and craft.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Japan House, Avenida Paulista, São Paulo",
+      "lat": -23.57056,
+      "lon": -46.64476,
+      "verified": {
+        "source": "overture",
+        "id": "432add19-ac55-41cb-95bd-52e595944347",
+        "name": "Japan House",
+        "distanceM": 1262,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.563,
+        "authorLon": -46.654
+      }
+    },
+    {
+      "id": "pick-sao-sesc-pompeia",
+      "title": "Sesc Pompeia",
+      "category": "cultural_centre",
+      "summary": "Lina Bo Bardi's conversion of a drum factory into a free leisure centre with concrete towers, a library, pool and gigs.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sesc Pompeia, São Paulo",
+      "lat": -23.52604,
+      "lon": -46.68325,
+      "verified": {
+        "source": "overture",
+        "id": "07ea4e80-d92b-4ceb-9576-5e7247597e3b",
+        "name": "SESC Pompéia",
+        "distanceM": 76,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.526,
+        "authorLon": -46.684
+      }
+    },
+    {
+      "id": "pick-sao-bar-brahma",
+      "title": "Bar Brahma",
+      "category": "bar",
+      "summary": "A 1948 bar on the corner of Ipiranga and São João, the crossing sung by Caetano Veloso, with live samba most nights.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Bar Brahma, Avenida São João, São Paulo",
+      "lat": -23.5423,
+      "lon": -46.64058,
+      "verified": {
+        "source": "overture",
+        "id": "4aa3327f-46f7-42f6-b999-c2b3f52b21d9",
+        "name": "Bar Brahma",
+        "distanceM": 165,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.543,
+        "authorLon": -46.642
+      }
+    },
+    {
+      "id": "pick-sao-rua-augusta",
+      "title": "Rua Augusta",
+      "category": "nightlife",
+      "summary": "A steep street of bars, clubs and late-night snack counters running down from Paulista; it gets busy after 11 pm.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Rua Augusta, São Paulo",
+      "lat": -23.55432,
+      "lon": -46.65607,
+      "verified": {
+        "source": "overture",
+        "id": "4c4bad84-57cb-4e86-baff-3f7df11eb3c1",
+        "name": "Rua Augusta 1",
+        "distanceM": 37,
+        "score": 0.952,
+        "release": "2026-12-16.0",
+        "authorLat": -23.554,
+        "authorLon": -46.656
+      }
+    },
+    {
+      "id": "pick-sao-oscar-freire",
+      "title": "Rua Oscar Freire",
+      "category": "shopping",
+      "summary": "Jardins' tree-lined shopping street of Brazilian fashion labels such as Havaianas, Osklen and Melissa.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Rua Oscar Freire, São Paulo",
+      "lat": -23.56302,
+      "lon": -46.66896,
+      "verified": {
+        "source": "overture",
+        "id": "74af2d84-cd6f-4e80-9489-5f775ed97216",
+        "name": "Oscar Freire",
+        "distanceM": 152,
+        "score": 0.88,
+        "release": "2026-12-16.0",
+        "authorLat": -23.564,
+        "authorLon": -46.67
+      }
+    },
+    {
+      "id": "pick-sao-pico-do-jaragua",
+      "title": "Pico do Jaraguá",
+      "category": "viewpoint",
+      "summary": "The city's highest point, inside a state park; a trail or road leads to a summit with a view over the endless skyline.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Pico do Jaraguá, São Paulo",
+      "lat": -23.45825,
+      "lon": -46.76687,
+      "verified": {
+        "source": "overture",
+        "id": "804683ac-564c-47a7-810b-17df29f031b9",
+        "name": "Pico do Jaraguá",
+        "distanceM": 139,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.457,
+        "authorLon": -46.767
+      }
+    },
+    {
+      "id": "pick-sao-jardim-botanico",
+      "title": "São Paulo Botanical Garden",
+      "nameLocal": "Jardim Botânico de São Paulo",
+      "category": "park_garden",
+      "summary": "Atlantic Forest trails, an orchid greenhouse and a lake of giant water lilies in the green south of the city.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Jardim Botânico de São Paulo",
+      "lat": -23.63953,
+      "lon": -46.6273,
+      "verified": {
+        "source": "overture",
+        "id": "09f164ac-5a57-4ce5-a325-d103a300c5fc",
+        "name": "Jardim Botânico de São Paulo",
+        "distanceM": 542,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.64,
+        "authorLon": -46.622
+      }
+    },
+    {
+      "id": "pick-sao-estadao",
+      "title": "Estadão",
+      "nameLocal": "Lanchonete Estadão",
+      "category": "restaurant",
+      "summary": "A 24-hour downtown diner next to the Nove de Julho viaduct, famous for its roast pork-leg sandwich since the 1960s.",
+      "durationMin": 45,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Estadão Bar e Lanches, Viaduto Nove de Julho, São Paulo",
+      "lat": -23.5487,
+      "lon": -46.6426,
+      "verified": {
+        "source": "overture",
+        "id": "9af8fe0e-b1d6-490d-84d6-b33f947d41f3",
+        "name": "Bar e Lanches Estadão",
+        "distanceM": 249,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.547,
+        "authorLon": -46.641
+      }
+    },
+    {
+      "id": "pick-sao-ponto-chic",
+      "title": "Ponto Chic",
+      "category": "restaurant",
+      "summary": "The Largo do Paiçandu snack bar where the bauru sandwich of roast beef, tomato and melted cheese was invented in 1934.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Ponto Chic, Largo do Paiçandu, São Paulo",
+      "lat": -23.5429,
+      "lon": -46.63878,
+      "verified": {
+        "source": "overture",
+        "id": "b50de3cc-41f6-4490-8678-58b7f7188800",
+        "name": "Ponto Chic",
+        "distanceM": 103,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.542,
+        "authorLon": -46.639
+      }
+    },
+    {
+      "id": "pick-sao-sao-bento-monastery",
+      "title": "São Bento Monastery",
+      "nameLocal": "Mosteiro de São Bento",
+      "category": "place_of_worship",
+      "summary": "A Benedictine monastery downtown with Gregorian chant at Sunday Mass and a shop selling the monks' cakes and breads.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mosteiro de São Bento, São Paulo",
+      "lat": -23.54367,
+      "lon": -46.63406,
+      "verified": {
+        "source": "overture",
+        "id": "4eec50b9-a5d0-4850-acbd-d7bc15a8506d",
+        "name": "Mosteiro de São Bento",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.543,
+        "authorLon": -46.634
+      }
+    },
+    {
+      "id": "pick-sao-catavento",
+      "title": "Catavento Cultural",
+      "nameLocal": "Museu Catavento",
+      "category": "science_tech",
+      "summary": "A hands-on science museum in the former city hall palace, with hundreds of interactive exhibits that keep children busy.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Museu Catavento, São Paulo",
+      "lat": -23.54438,
+      "lon": -46.62733,
+      "verified": {
+        "source": "overture",
+        "id": "db9b4256-7875-4634-aaea-c2d3c82a4180",
+        "name": "Museu Catavento",
+        "distanceM": 55,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.544,
+        "authorLon": -46.627
+      }
+    },
+    {
+      "id": "pick-sao-santos-coffee-museum",
+      "title": "Coffee Museum, Santos",
+      "nameLocal": "Museu do Café",
+      "category": "museum",
+      "summary": "The ornate 1922 coffee exchange in the port city of Santos; combine it with the Pelé Museum and the long beachfront gardens.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Museu do Café, Santos",
+      "lat": -23.93253,
+      "lon": -46.33014,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "183f7628-5e53-46b3-b779-e91d5b329f27",
+        "name": "Museu do Café",
+        "distanceM": 200,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.934,
+        "authorLon": -46.329
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-sao-jardins",
+      "name": "Jardins",
+      "vibes": [
+        "central",
+        "food",
+        "quiet"
+      ],
+      "lat": -23.566,
+      "lon": -46.663
+    },
+    {
+      "id": "area-sao-paulista",
+      "name": "Avenida Paulista and Bela Vista",
+      "vibes": [
+        "transit",
+        "culture",
+        "central"
+      ],
+      "lat": -23.562,
+      "lon": -46.655
+    },
+    {
+      "id": "area-sao-vila-madalena",
+      "name": "Vila Madalena and Pinheiros",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": -23.556,
+      "lon": -46.69
+    },
+    {
+      "id": "area-sao-liberdade",
+      "name": "Liberdade",
+      "vibes": [
+        "food",
+        "budget",
+        "transit"
+      ],
+      "lat": -23.557,
+      "lon": -46.635
+    }
+  ]
+}

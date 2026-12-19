@@ -1,0 +1,534 @@
+{
+  "city": "GYD",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-gyd-icherisheher",
+      "title": "Old City",
+      "nameLocal": "İçərişəhər",
+      "category": "historic_site",
+      "summary": "The walled UNESCO old town of alleys, caravanserais and mosques; wander its lanes early before the tour groups.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Old City, Baku",
+      "lat": 40.36552,
+      "lon": 49.83194,
+      "verified": {
+        "source": "overture",
+        "id": "964e00d4-fca9-4c24-bab9-ae6d842cdb5e",
+        "name": "İçərişəhər",
+        "distanceM": 183,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.366,
+        "authorLon": 49.834
+      }
+    },
+    {
+      "id": "pick-gyd-maiden-tower",
+      "title": "Maiden Tower",
+      "nameLocal": "Qız qalası",
+      "category": "historic_site",
+      "summary": "A 12th-century stone tower in the old town with a museum inside and a rooftop over the bay.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Maiden Tower, Baku",
+      "lat": 40.36619,
+      "lon": 49.83723,
+      "verified": {
+        "source": "overture",
+        "id": "23a856ae-ddf8-4f0b-bd85-b38fa073deeb",
+        "name": "Maiden Tower",
+        "distanceM": 29,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.366,
+        "authorLon": 49.837
+      }
+    },
+    {
+      "id": "pick-gyd-shirvanshahs",
+      "title": "Palace of the Shirvanshahs",
+      "nameLocal": "Şirvanşahlar sarayı",
+      "category": "castle_palace",
+      "summary": "The 15th-century palace complex of the Shirvan rulers with a mausoleum, bathhouse and divan hall.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 12,
+      "mapsQuery": "Palace of the Shirvanshahs, Baku",
+      "lat": 40.3662,
+      "lon": 49.83347,
+      "verified": {
+        "source": "overture",
+        "id": "a86cb5c3-4048-4ea6-941a-582933fa075a",
+        "name": "Şirvanşahlar sarayı",
+        "distanceM": 98,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.367,
+        "authorLon": 49.833
+      }
+    },
+    {
+      "id": "pick-gyd-flame-towers",
+      "title": "Flame Towers",
+      "nameLocal": "Alov qüllələri",
+      "category": "landmark",
+      "summary": "Three glass skyscrapers shaped like flames, whose LED skins play moving fire at night across the bay.",
+      "durationMin": 15,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Flame Towers, Baku",
+      "lat": 40.3595,
+      "lon": 49.82665,
+      "verified": {
+        "source": "overture",
+        "id": "dd63574e-868a-48cb-8fc3-225ecf0da6b9",
+        "name": "Flame Towers",
+        "distanceM": 79,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.36,
+        "authorLon": 49.826
+      }
+    },
+    {
+      "id": "pick-gyd-highland-park",
+      "title": "Highland Park",
+      "nameLocal": "Dağüstü park",
+      "category": "viewpoint",
+      "summary": "A terrace above the city by the Martyrs' Lane memorial with sweeping views of the bay; the funicular climbs up.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Highland Park, Baku",
+      "lat": 40.35836,
+      "lon": 49.82989,
+      "verified": {
+        "source": "overture",
+        "id": "8806183b-9484-46de-8964-0070bf668220",
+        "name": "Highland Park",
+        "distanceM": 86,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.358,
+        "authorLon": 49.829
+      }
+    },
+    {
+      "id": "pick-gyd-heydar-aliyev-center",
+      "title": "Heydar Aliyev Center",
+      "nameLocal": "Heydər Əliyev Mərkəzi",
+      "category": "cultural_centre",
+      "summary": "Zaha Hadid's flowing white building houses exhibitions; the sweeping exterior and lawns are free to explore.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Heydar Aliyev Center, Baku",
+      "lat": 40.39613,
+      "lon": 49.86704,
+      "verified": {
+        "source": "overture",
+        "id": "6baf0b12-44b7-4b38-875c-f8348a1fa472",
+        "name": "Heydər Əliyev Merkezi",
+        "distanceM": 82,
+        "score": 0.873,
+        "release": "2026-12-16.0",
+        "authorLat": 40.396,
+        "authorLon": 49.868
+      }
+    },
+    {
+      "id": "pick-gyd-boulevard",
+      "title": "Baku Boulevard",
+      "nameLocal": "Dənizkənarı Milli Park",
+      "category": "park_garden",
+      "summary": "A seaside promenade along the Caspian for kilometres, with cafés, fountains and the Carpet Museum.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Baku Boulevard, Baku",
+      "lat": 40.37076,
+      "lon": 49.83768,
+      "verified": {
+        "source": "overture",
+        "id": "4bcab349-31d1-4a3b-988b-dd98db3cb0f0",
+        "name": "Baku Boulevard",
+        "distanceM": 891,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.365,
+        "authorLon": 49.845
+      }
+    },
+    {
+      "id": "pick-gyd-carpet-museum",
+      "title": "Azerbaijan Carpet Museum",
+      "nameLocal": "Azərbaycan Xalça Muzeyi",
+      "category": "museum",
+      "summary": "A rolled-carpet shaped building on the boulevard holding centuries of Azerbaijani rugs and weaving techniques.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Azerbaijan Carpet Museum, Baku",
+      "lat": 40.35992,
+      "lon": 49.8358,
+      "verified": {
+        "source": "overture",
+        "id": "3b86799d-2efd-47fb-8a67-991b466e54b5",
+        "name": "Azerbaijan Carpet Museum",
+        "distanceM": 69,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.36,
+        "authorLon": 49.835
+      }
+    },
+    {
+      "id": "pick-gyd-fountains-square",
+      "title": "Fountains Square and Nizami Street",
+      "nameLocal": "Fəvvarələr meydanı",
+      "category": "shopping",
+      "summary": "The city's social hub just outside the old town walls, with Nizami Street's shops and the evening promenade.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Fountains Square and Nizami Street, Baku",
+      "lat": 40.3709,
+      "lon": 49.83665,
+      "verified": {
+        "source": "overture",
+        "id": "8aa9fbe1-febb-495c-90b9-448ef72b3bdc",
+        "name": "Fountains Square",
+        "distanceM": 104,
+        "score": 0.714,
+        "release": "2026-12-16.0",
+        "authorLat": 40.37,
+        "authorLon": 49.837,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-gyd-taza-bazaar",
+      "title": "Taza Bazaar",
+      "nameLocal": "Təzə Bazar",
+      "category": "market",
+      "summary": "Baku's main fresh market for saffron, pomegranates, sturgeon, cheeses and dried fruit; bargaining expected.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Taza Bazaar, Baku",
+      "lat": 40.38138,
+      "lon": 49.83889,
+      "verified": {
+        "source": "overture",
+        "id": "3038f7cb-013f-4da8-b680-729ea44a9c4a",
+        "name": "Təzə Bazar",
+        "distanceM": 103,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.381,
+        "authorLon": 49.84
+      }
+    },
+    {
+      "id": "pick-gyd-history-museum",
+      "title": "National Museum of History of Azerbaijan",
+      "nameLocal": "Azərbaycan Milli Tarix Muzeyi",
+      "category": "museum",
+      "summary": "Housed in oil baron Taghiyev's mansion, with its gilded Oriental Hall and displays from antiquity onward.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "National Museum of History of Azerbaijan, Baku",
+      "lat": 40.36946,
+      "lon": 49.84011,
+      "verified": {
+        "source": "overture",
+        "id": "e7fce7bf-d61f-4ec3-929a-f3ffcc05c8aa",
+        "name": "National Museum of History of Azerbaijan",
+        "distanceM": 61,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.37,
+        "authorLon": 49.84
+      }
+    },
+    {
+      "id": "pick-gyd-mugham-center",
+      "title": "International Mugham Center",
+      "nameLocal": "Beynəlxalq Muğam Mərkəzi",
+      "category": "performance",
+      "summary": "A seafront concert hall shaped like a tar lute, hosting mugham, the classical modal music of Azerbaijan.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "International Mugham Center, Baku",
+      "lat": 40.363,
+      "lon": 49.842,
+      "verified": null
+    },
+    {
+      "id": "pick-gyd-art-museum",
+      "title": "Azerbaijan National Museum of Art",
+      "nameLocal": "Azərbaycan Milli İncəsənət Muzeyi",
+      "category": "gallery",
+      "summary": "European and Azerbaijani paintings, miniatures and carpets in two mansions near the boulevard.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Azerbaijan National Museum of Art, Baku",
+      "lat": 40.36349,
+      "lon": 49.83198,
+      "verified": {
+        "source": "overture",
+        "id": "5356c825-22a1-495a-b081-00ba7fa6d934",
+        "name": "Azərbaycan Milli İncəsənət Muzeyi - Azerbaijan National Museum of Art",
+        "distanceM": 948,
+        "score": 0.741,
+        "release": "2026-12-16.0",
+        "authorLat": 40.365,
+        "authorLon": 49.843,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-gyd-sehrli-tendir",
+      "title": "Sehrli Tendir",
+      "nameLocal": "Sehrli Təndir",
+      "category": "dessert_bakery",
+      "summary": "A tiny old-town bakery baking flatbread and qutab in a clay tandir oven, with tea at a few tables.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Sehrli Tendir, Baku",
+      "lat": 40.36864,
+      "lon": 49.83551,
+      "verified": {
+        "source": "overture",
+        "id": "e1acb8af-fda7-421f-9206-f2a5f54f8b9e",
+        "name": "Sehrli Təndir",
+        "distanceM": 297,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.366,
+        "authorLon": 49.836
+      }
+    },
+    {
+      "id": "pick-gyd-yanar-dag",
+      "title": "Yanar Dag",
+      "nameLocal": "Yanardağ",
+      "category": "nature_spot",
+      "summary": "A hillside on the Absheron Peninsula where natural gas has burned for decades; go at dusk to see the flames glow.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 12,
+      "mapsQuery": "Yanar Dag, Baku",
+      "lat": 40.5018,
+      "lon": 49.8912,
+      "verified": {
+        "source": "overture",
+        "id": "b9afc854-1a12-4fd6-9dbe-92d9619a5f71",
+        "name": "Yanar dağ",
+        "distanceM": 28,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.502,
+        "authorLon": 49.891
+      }
+    },
+    {
+      "id": "pick-gyd-ateshgah",
+      "title": "Ateshgah Fire Temple",
+      "nameLocal": "Atəşgah",
+      "category": "temple_shrine",
+      "summary": "A pentagonal caravanserai-temple built by Indian traders around an eternal flame, with cells telling its history.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 12,
+      "mapsQuery": "Ateshgah Fire Temple, Baku",
+      "lat": 40.41544,
+      "lon": 50.00861,
+      "verified": {
+        "source": "overture",
+        "id": "eaca3acd-9426-429f-8c4b-fb585f8d9293",
+        "name": "Atəşgah",
+        "distanceM": 81,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.416,
+        "authorLon": 50.008
+      }
+    },
+    {
+      "id": "pick-gyd-bibi-heybat",
+      "title": "Bibi-Heybat Mosque",
+      "nameLocal": "Bibiheybət məscidi",
+      "category": "place_of_worship",
+      "summary": "A rebuilt shrine mosque on the coast south of the city, with three tall domes facing the Caspian.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bibi-Heybat Mosque, Baku",
+      "lat": 40.30857,
+      "lon": 49.82027,
+      "verified": {
+        "source": "overture",
+        "id": "e19172f0-e102-4aa0-89c1-a4b147706056",
+        "name": "Bibi-Heybat Mosque",
+        "distanceM": 361,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.307,
+        "authorLon": 49.824
+      }
+    },
+    {
+      "id": "pick-gyd-gobustan",
+      "title": "Gobustan National Park",
+      "nameLocal": "Qobustan Milli Tarixi-Bədii Qoruğu",
+      "category": "historic_site",
+      "summary": "UNESCO rock art of hunters, boats and dancers south of Baku; usually combined with the nearby bubbling mud volcanoes.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 12,
+      "mapsQuery": "Gobustan National Park, Azerbaijan",
+      "dayTrip": true,
+      "lat": 40.10555,
+      "lon": 49.38888,
+      "verified": {
+        "source": "overture",
+        "id": "6c51717d-7616-45a0-8954-cba4c7ef8385",
+        "name": "Gobustan National Park",
+        "distanceM": 842,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.111,
+        "authorLon": 49.382
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-gyd-old-city",
+      "name": "Old City (Icherisheher)",
+      "vibes": [
+        "central",
+        "culture"
+      ],
+      "lat": 40.366,
+      "lon": 49.835
+    },
+    {
+      "id": "area-gyd-fountains-square",
+      "name": "Fountains Square and Nizami Street",
+      "vibes": [
+        "central",
+        "nightlife",
+        "food"
+      ],
+      "lat": 40.371,
+      "lon": 49.84
+    },
+    {
+      "id": "area-gyd-28-may",
+      "name": "28 May",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 40.379,
+      "lon": 49.849
+    },
+    {
+      "id": "area-gyd-white-city",
+      "name": "White City",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 40.373,
+      "lon": 49.878
+    }
+  ]
+}

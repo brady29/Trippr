@@ -1,0 +1,519 @@
+{
+  "city": "HRB",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-hrb-central-street",
+      "title": "Central Street",
+      "nameLocal": "中央大街",
+      "category": "shopping",
+      "summary": "Cobbled pedestrian street of early-1900s Russian, Baroque and Art Nouveau facades running down to the Songhua River.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Central Street, Harbin",
+      "lat": 45.773,
+      "lon": 126.617,
+      "verified": null
+    },
+    {
+      "id": "pick-hrb-st-sophia",
+      "title": "Saint Sophia Cathedral",
+      "nameLocal": "圣索菲亚教堂",
+      "category": "place_of_worship",
+      "summary": "Green-domed Russian Orthodox church from 1907, now a museum of old Harbin photographs; floodlit and photogenic at night.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Saint Sophia Cathedral, Harbin",
+      "lat": 45.76809,
+      "lon": 126.62152,
+      "verified": {
+        "source": "overture",
+        "id": "bfdcaaf3-aa84-4d14-8b48-5d28ff17ddae",
+        "name": "Saint Sophia Cathedral, Harbin",
+        "distanceM": 343,
+        "score": 0.87,
+        "release": "2026-12-16.0",
+        "authorLat": 45.77,
+        "authorLon": 126.625
+      }
+    },
+    {
+      "id": "pick-hrb-stalin-park",
+      "title": "Stalin Park",
+      "nameLocal": "斯大林公园",
+      "category": "park_garden",
+      "summary": "Riverside promenade along the Songhua, with ice slides and skating on the frozen river in deep winter.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Stalin Park, Harbin",
+      "lat": 45.77907,
+      "lon": 126.61147,
+      "verified": {
+        "source": "overture",
+        "id": "852449bb-ebe8-48a6-b577-480cd1f3e051",
+        "name": "斯大林公园",
+        "distanceM": 662,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.779,
+        "authorLon": 126.62
+      }
+    },
+    {
+      "id": "pick-hrb-flood-control-monument",
+      "title": "Flood Control Monument",
+      "nameLocal": "防洪纪念塔",
+      "category": "monument",
+      "summary": "Column and colonnade at the river end of Central Street commemorating the 1957 flood defence.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Flood Control Monument, Harbin",
+      "lat": 45.779,
+      "lon": 126.618,
+      "verified": null
+    },
+    {
+      "id": "pick-hrb-songhua-cableway",
+      "title": "Songhua River Cableway",
+      "nameLocal": "松花江索道",
+      "category": "tour",
+      "summary": "Cable car from Stalin Park across the river to Sun Island, with a long view of the old city and the bridges.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Songhua River Cableway, Harbin",
+      "lat": 45.77588,
+      "lon": 126.60504,
+      "verified": {
+        "source": "overture",
+        "id": "833b0e56-9859-41b1-880d-57bd2121eca8",
+        "name": "松花江觀光索道",
+        "distanceM": 1505,
+        "score": 0.778,
+        "release": "2026-12-16.0",
+        "authorLat": 45.781,
+        "authorLon": 126.623,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-hrb-binzhou-railway-bridge",
+      "title": "Binzhou Railway Bridge",
+      "nameLocal": "中东铁路桥",
+      "category": "viewpoint",
+      "summary": "Steel railway bridge from 1901 whose old deck is now a glass-floored walkway out over the Songhua River.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Binzhou Railway Bridge, Harbin",
+      "lat": 45.78423,
+      "lon": 126.62593,
+      "verified": {
+        "source": "overture",
+        "id": "5af98210-7257-4197-a76d-9e5fc1b2f11b",
+        "name": "Binzhou Railway Bridge",
+        "distanceM": 711,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.778,
+        "authorLon": 126.628
+      }
+    },
+    {
+      "id": "pick-hrb-sun-island",
+      "title": "Sun Island",
+      "nameLocal": "太阳岛",
+      "category": "park_garden",
+      "summary": "Large park island across the river with lakes and Russian villas in summer and the Snow Sculpture Expo in winter.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Sun Island, Harbin",
+      "lat": 45.795,
+      "lon": 126.605,
+      "verified": null
+    },
+    {
+      "id": "pick-hrb-ice-and-snow-world",
+      "title": "Harbin Ice and Snow World",
+      "nameLocal": "哈尔滨冰雪大世界",
+      "category": "theme_park",
+      "summary": "Winter-only park of full-size palaces and towers cut from river ice and lit in colour; go at dusk and dress for minus 25.",
+      "durationMin": 240,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 65,
+      "mapsQuery": "Harbin Ice and Snow World, Harbin",
+      "lat": 45.77787,
+      "lon": 126.55769,
+      "verified": {
+        "source": "overture",
+        "id": "bdfe3d75-2144-4920-8aa8-d28cc0dc7231",
+        "name": "冰雪大世界   Ice & Snow World",
+        "distanceM": 812,
+        "score": 0.632,
+        "release": "2026-12-16.0",
+        "authorLat": 45.785,
+        "authorLon": 126.56,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-hrb-zhaolin-park",
+      "title": "Zhaolin Park",
+      "nameLocal": "兆麟公园",
+      "category": "park_garden",
+      "summary": "Small central park that has hosted Harbin's ice lantern show every winter since 1963.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Zhaolin Park, Harbin",
+      "lat": 45.77377,
+      "lon": 126.61449,
+      "verified": {
+        "source": "overture",
+        "id": "172430e0-f528-4d56-9e10-073b2305cc87",
+        "name": "Zhaolin Park",
+        "distanceM": 367,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.776,
+        "authorLon": 126.611
+      }
+    },
+    {
+      "id": "pick-hrb-polarland",
+      "title": "Harbin Polarland",
+      "nameLocal": "哈尔滨极地馆",
+      "category": "aquarium_zoo",
+      "summary": "Polar aquarium on Sun Island with beluga whales, penguins and polar bears; the beluga shows are the draw.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "mapsQuery": "Harbin Polarland, Harbin",
+      "lat": 45.78322,
+      "lon": 126.58127,
+      "verified": {
+        "source": "overture",
+        "id": "3aa7c371-c1d9-408c-a088-86689def7a5f",
+        "name": "Harbin Polarland",
+        "distanceM": 1347,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.789,
+        "authorLon": 126.566
+      }
+    },
+    {
+      "id": "pick-hrb-siberian-tiger-park",
+      "title": "Siberian Tiger Park",
+      "nameLocal": "东北虎林园",
+      "category": "aquarium_zoo",
+      "summary": "Breeding centre north of the river where enclosed buses drive through large enclosures of Amur tigers.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Siberian Tiger Park, Harbin",
+      "lat": 45.81612,
+      "lon": 126.5927,
+      "verified": {
+        "source": "overture",
+        "id": "05f4d45a-7918-40e6-86e5-d760e3c0b6f9",
+        "name": "Siberian Tiger Park",
+        "distanceM": 1421,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.817,
+        "authorLon": 126.611
+      }
+    },
+    {
+      "id": "pick-hrb-provincial-museum",
+      "title": "Heilongjiang Provincial Museum",
+      "nameLocal": "黑龙江省博物馆",
+      "category": "museum",
+      "summary": "Russian-era building near Hongbo Square with dinosaur fossils, Jin dynasty finds and northeast wildlife exhibits.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Heilongjiang Provincial Museum, Harbin",
+      "lat": 45.75666,
+      "lon": 126.63513,
+      "verified": {
+        "source": "overture",
+        "id": "9870bb8c-8c22-4c46-8ec8-a5c067407f62",
+        "name": "Heilongjiang Provincial Musuem",
+        "distanceM": 406,
+        "score": 0.978,
+        "release": "2026-12-16.0",
+        "authorLat": 45.758,
+        "authorLon": 126.64
+      }
+    },
+    {
+      "id": "pick-hrb-unit-731-museum",
+      "title": "Unit 731 Museum",
+      "nameLocal": "侵华日军第七三一部队罪证陈列馆",
+      "category": "museum",
+      "summary": "Sobering museum on the site of the Japanese army's germ-warfare base in Pingfang, with ruins of the original buildings.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Unit 731 Museum, Harbin",
+      "lat": 45.60677,
+      "lon": 126.63387,
+      "verified": {
+        "source": "overture",
+        "id": "8111d1cd-6923-4a56-8f9c-44f15e16a970",
+        "name": "731 Museum",
+        "distanceM": 152,
+        "score": 0.6,
+        "release": "2026-12-16.0",
+        "authorLat": 45.608,
+        "authorLon": 126.633,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-hrb-laodaowai",
+      "title": "Laodaowai Chinese Baroque Quarter",
+      "nameLocal": "老道外中华巴洛克",
+      "category": "historic_site",
+      "summary": "Courtyards and shopfronts mixing Baroque facades with Chinese ornament, now full of old-style Harbin snack shops.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Laodaowai Chinese Baroque Quarter, Harbin",
+      "lat": 45.784,
+      "lon": 126.646,
+      "verified": null
+    },
+    {
+      "id": "pick-hrb-jile-temple",
+      "title": "Jile Temple",
+      "nameLocal": "极乐寺",
+      "category": "temple_shrine",
+      "summary": "Largest Buddhist temple in Heilongjiang, built in 1924, with a seven-tiered pagoda next door.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Jile Temple, Harbin",
+      "lat": 45.77639,
+      "lon": 126.66499,
+      "verified": {
+        "source": "overture",
+        "id": "4370756d-d711-41bd-b50b-405c3d61d543",
+        "name": "极乐寺",
+        "distanceM": 280,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.775,
+        "authorLon": 126.668
+      }
+    },
+    {
+      "id": "pick-hrb-grand-theatre",
+      "title": "Harbin Opera House",
+      "nameLocal": "哈尔滨大剧院",
+      "category": "landmark",
+      "summary": "Flowing white building on the north-bank wetlands by MAD Architects; climb the outside ramps for the view.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Harbin Opera House, Harbin",
+      "lat": 45.80744,
+      "lon": 126.57816,
+      "verified": {
+        "source": "overture",
+        "id": "b652f2ae-d700-4d26-b9dc-5569b4a78565",
+        "name": "Harbin Opera House 哈尔滨大剧院",
+        "distanceM": 150,
+        "score": 0.813,
+        "release": "2026-12-16.0",
+        "authorLat": 45.807,
+        "authorLon": 126.58
+      }
+    },
+    {
+      "id": "pick-hrb-modern-ice-cream",
+      "title": "Modern Ice Cream",
+      "nameLocal": "马迭尔冰棍",
+      "category": "dessert_bakery",
+      "summary": "Milky ice lollies from the 1906 Modern Hotel's shop on Central Street, eaten outdoors even in midwinter.",
+      "durationMin": 15,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Modern Ice Cream, Harbin",
+      "lat": 45.774,
+      "lon": 126.617,
+      "verified": null
+    },
+    {
+      "id": "pick-hrb-huamei-restaurant",
+      "title": "Huamei Western Restaurant",
+      "nameLocal": "华梅西餐厅",
+      "category": "restaurant",
+      "summary": "Russian restaurant on Central Street serving borscht, baked fish and stroganoff since 1925.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Huamei Western Restaurant, Harbin",
+      "lat": 45.77116,
+      "lon": 126.61327,
+      "verified": {
+        "source": "overture",
+        "id": "9e313e3d-bda4-4387-960a-1a7b1d67bf82",
+        "name": "华梅西餐厅",
+        "distanceM": 516,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.775,
+        "authorLon": 126.617
+      }
+    },
+    {
+      "id": "pick-hrb-qiulin",
+      "title": "Qiulin Company",
+      "nameLocal": "秋林公司",
+      "category": "dessert_bakery",
+      "summary": "Old department store, founded by Russian merchants, known for dalieba bread loaves and smoked red sausage to take away.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Qiulin Company, Harbin",
+      "lat": 45.7566,
+      "lon": 126.64113,
+      "verified": {
+        "source": "overture",
+        "id": "d3111827-abc3-449c-97c6-122f41c9c358",
+        "name": "秋林公司",
+        "distanceM": 405,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.76,
+        "authorLon": 126.643
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-hrb-central-street",
+      "name": "Central Street (Daoli)",
+      "vibes": [
+        "central",
+        "food",
+        "culture"
+      ],
+      "lat": 45.773,
+      "lon": 126.617
+    },
+    {
+      "id": "area-hrb-nangang",
+      "name": "Nangang near Harbin Station",
+      "vibes": [
+        "transit"
+      ],
+      "lat": 45.759,
+      "lon": 126.636
+    },
+    {
+      "id": "area-hrb-laodaowai",
+      "name": "Laodaowai",
+      "vibes": [
+        "food",
+        "budget"
+      ],
+      "lat": 45.784,
+      "lon": 126.646
+    }
+  ]
+}

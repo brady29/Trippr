@@ -1,0 +1,614 @@
+{
+  "city": "BOS",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-bos-freedom-trail",
+      "title": "Freedom Trail",
+      "category": "historic_site",
+      "summary": "A 2.5-mile red-brick line linking 16 Revolutionary sites; start at Boston Common and finish at Bunker Hill.",
+      "durationMin": 210,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Freedom Trail start, Boston Common Visitor Center, Boston",
+      "lat": 42.35537,
+      "lon": -71.0637,
+      "verified": {
+        "source": "overture",
+        "id": "9a9c8868-f84f-4911-a696-e0121a67fb6e",
+        "name": "Freedom Trail",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.355,
+        "authorLon": -71.064
+      }
+    },
+    {
+      "id": "pick-bos-museum-of-fine-arts",
+      "title": "Museum of Fine Arts, Boston",
+      "category": "museum",
+      "summary": "Encyclopaedic collection with strong Impressionist, Egyptian and Japanese galleries and a large American wing.",
+      "durationMin": 210,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Museum of Fine Arts, Boston, Boston",
+      "lat": 42.33941,
+      "lon": -71.09406,
+      "verified": {
+        "source": "overture",
+        "id": "91321084-b65b-4421-a797-7dc7999cfe43",
+        "name": "Museum of Fine Arts, Boston",
+        "distanceM": 45,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.339,
+        "authorLon": -71.094
+      }
+    },
+    {
+      "id": "pick-bos-isabella-stewart-gardner-museum",
+      "title": "Isabella Stewart Gardner Museum",
+      "category": "museum",
+      "summary": "Venetian-style palazzo around a flowering courtyard, hung as its founder left it, with empty frames from the 1990 heist.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Isabella Stewart Gardner Museum, Boston",
+      "lat": 42.33811,
+      "lon": -71.09902,
+      "verified": {
+        "source": "overture",
+        "id": "4b361acc-6087-417d-be64-b1e05790e6a1",
+        "name": "Isabella Stewart Gardner Museum",
+        "distanceM": 12,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.338,
+        "authorLon": -71.099
+      }
+    },
+    {
+      "id": "pick-bos-boston-tea-party-ships",
+      "title": "Boston Tea Party Ships & Museum",
+      "category": "museum",
+      "summary": "Replica ships on the Fort Point Channel where actors restage the 1773 protest and you get to toss the tea.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Boston Tea Party Ships & Museum, Boston",
+      "lat": 42.35218,
+      "lon": -71.05131,
+      "verified": {
+        "source": "overture",
+        "id": "1c37711f-bed1-4ba2-b073-9a24676dc3a5",
+        "name": "Boston Tea Party Ships & Museum",
+        "distanceM": 32,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.352,
+        "authorLon": -71.051
+      }
+    },
+    {
+      "id": "pick-bos-beacon-hill",
+      "title": "Beacon Hill",
+      "category": "historic_site",
+      "summary": "Gaslit streets of Federal rowhouses; cobbled Acorn Street and the antique shops of Charles Street are the draw.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Acorn Street, Boston",
+      "lat": 42.35761,
+      "lon": -71.06886,
+      "verified": {
+        "source": "overture",
+        "id": "db466880-9792-47a7-a046-7a8f509afd54",
+        "name": "Acorn Street",
+        "distanceM": 83,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.358,
+        "authorLon": -71.068
+      }
+    },
+    {
+      "id": "pick-bos-boston-public-library",
+      "title": "Boston Public Library",
+      "category": "landmark",
+      "summary": "The McKim Building's Bates Hall reading room and arcaded courtyard in Copley Square, free to walk in and look around.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Boston Public Library, Boston",
+      "lat": 42.34933,
+      "lon": -71.07864,
+      "verified": {
+        "source": "overture",
+        "id": "44e623af-3a12-42fe-966e-c685716dd642",
+        "name": "Boston Public Library",
+        "distanceM": 64,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.349,
+        "authorLon": -71.078
+      }
+    },
+    {
+      "id": "pick-bos-harvard-yard",
+      "title": "Harvard Yard",
+      "category": "historic_site",
+      "summary": "Red-brick halls and the John Harvard statue at the university's old heart in Cambridge; student-led tours start nearby.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Harvard Yard, Boston",
+      "lat": 42.37437,
+      "lon": -71.11671,
+      "verified": {
+        "source": "overture",
+        "id": "f4881aea-7e3f-46e7-8275-c66389074dc1",
+        "name": "Harvard Yard",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.374,
+        "authorLon": -71.117
+      }
+    },
+    {
+      "id": "pick-bos-wallys-cafe",
+      "title": "Wally's Café Jazz Club",
+      "category": "performance",
+      "summary": "Small South End jazz club open since 1947, with live sets every night and Berklee students sitting in.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Wally's Café Jazz Club, Boston",
+      "lat": 42.34073,
+      "lon": -71.08217,
+      "verified": {
+        "source": "overture",
+        "id": "72eadfec-3f0a-473a-b137-ade1ab103081",
+        "name": "Wally's Cafe Jazz Club",
+        "distanceM": 171,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.342,
+        "authorLon": -71.081
+      }
+    },
+    {
+      "id": "pick-bos-salem",
+      "title": "Salem",
+      "category": "historic_site",
+      "summary": "The 1692 witch trials town, with the Peabody Essex Museum, the House of the Seven Gables and a busy October.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Salem, Massachusetts",
+      "dayTrip": true,
+      "lat": 42.52137,
+      "lon": -70.89423,
+      "verified": {
+        "source": "overture",
+        "id": "178a76de-9102-4e75-888d-5d54247342c1",
+        "name": "The Hotel Salem",
+        "distanceM": 150,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.521,
+        "authorLon": -70.896
+      }
+    },
+    {
+      "id": "pick-bos-plimoth-patuxet",
+      "title": "Plimoth Patuxet Museums",
+      "category": "museum",
+      "summary": "Living history recreations of a 1627 English village and a Wampanoag homesite, with Mayflower II at Plymouth harbour.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Plimoth Patuxet Museums, Boston",
+      "dayTrip": true,
+      "lat": 41.938,
+      "lon": -70.625,
+      "verified": null
+    },
+    {
+      "id": "pick-bos-boston-public-garden",
+      "title": "Boston Public Garden",
+      "category": "park_garden",
+      "summary": "Swan Boats, the Make Way for Ducklings statues and a willow-lined lagoon beside Boston Common.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Boston Public Garden, Boston",
+      "lat": 42.35156,
+      "lon": -71.07359,
+      "verified": {
+        "source": "overture",
+        "id": "adb438d2-d976-410e-a0f3-0ddf151b1516",
+        "name": "Boston Public",
+        "distanceM": 401,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.354,
+        "authorLon": -71.07
+      }
+    },
+    {
+      "id": "pick-bos-charles-river-esplanade",
+      "title": "Charles River Esplanade",
+      "category": "park_garden",
+      "summary": "Riverside park along the Charles with sailing, running paths and summer concerts at the Hatch Shell.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Charles River Esplanade, Boston",
+      "lat": 42.35632,
+      "lon": -71.07504,
+      "verified": {
+        "source": "overture",
+        "id": "02755f53-2478-437f-acb0-79590c34514f",
+        "name": "Charles River Esplanade",
+        "distanceM": 87,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.356,
+        "authorLon": -71.076
+      }
+    },
+    {
+      "id": "pick-bos-arnold-arboretum",
+      "title": "Arnold Arboretum",
+      "category": "park_garden",
+      "summary": "Harvard's free 281-acre tree collection in Jamaica Plain; Peters Hill has a skyline view and lilacs bloom in May.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Arnold Arboretum, Boston",
+      "lat": 42.29828,
+      "lon": -71.12381,
+      "verified": {
+        "source": "overture",
+        "id": "dc47f7fb-4fbc-4057-8fbd-a34ad02c9714",
+        "name": "Arnold Arboretum",
+        "distanceM": 242,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.3,
+        "authorLon": -71.122
+      }
+    },
+    {
+      "id": "pick-bos-georges-island",
+      "title": "Georges Island",
+      "category": "nature_spot",
+      "summary": "Summer ferries from Long Wharf reach this harbour island and its Civil War-era Fort Warren, good for a picnic.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Georges Island, Boston",
+      "lat": 42.32,
+      "lon": -70.93,
+      "verified": null
+    },
+    {
+      "id": "pick-bos-view-boston",
+      "title": "View Boston",
+      "category": "viewpoint",
+      "summary": "Observation deck on the top floors of the Prudential Tower, with a 360-degree view over Back Bay and the Charles.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 40,
+      "mapsQuery": "View Boston, Boston",
+      "lat": 42.34716,
+      "lon": -71.08252,
+      "verified": {
+        "source": "overture",
+        "id": "f38670f0-36f4-4110-a5b3-1c1259c0079f",
+        "name": "View Boston",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.347,
+        "authorLon": -71.082
+      }
+    },
+    {
+      "id": "pick-bos-new-england-aquarium",
+      "title": "New England Aquarium",
+      "category": "aquarium_zoo",
+      "summary": "A four-storey ocean tank spirals up the middle, with penguins at its base; whale watch boats leave from the wharf outside.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 50,
+      "mapsQuery": "New England Aquarium, Boston",
+      "lat": 42.35917,
+      "lon": -71.04954,
+      "verified": {
+        "source": "overture",
+        "id": "a86ac000-2389-4130-bfcd-61590aa90473",
+        "name": "New England Aquarium",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.359,
+        "authorLon": -71.05
+      }
+    },
+    {
+      "id": "pick-bos-quincy-market",
+      "title": "Quincy Market",
+      "category": "street_food",
+      "summary": "The long food colonnade behind Faneuil Hall, for clam chowder in a bread bowl and lobster rolls in one stop.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Quincy Market, Boston",
+      "lat": 42.36021,
+      "lon": -71.0547,
+      "verified": {
+        "source": "overture",
+        "id": "c3e1d49c-9a1b-42a6-aa0f-87dee87b60fb",
+        "name": "Quincy Market",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.36,
+        "authorLon": -71.055
+      }
+    },
+    {
+      "id": "pick-bos-boston-public-market",
+      "title": "Boston Public Market",
+      "category": "market",
+      "summary": "Indoor market of New England-only producers by Haymarket, with cider donuts, cheeses, oysters and maple syrup.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Boston Public Market, Boston",
+      "lat": 42.36216,
+      "lon": -71.0575,
+      "verified": {
+        "source": "overture",
+        "id": "d5b8ef10-62af-4fe1-9e8b-0873697f0d39",
+        "name": "Boston Public Market",
+        "distanceM": 45,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.362,
+        "authorLon": -71.057
+      }
+    },
+    {
+      "id": "pick-bos-union-oyster-house",
+      "title": "Union Oyster House",
+      "category": "restaurant",
+      "summary": "In business since 1826, it claims to be the oldest restaurant in the US; sit at the semicircular raw bar.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Union Oyster House, Boston",
+      "lat": 42.36133,
+      "lon": -71.05696,
+      "verified": {
+        "source": "overture",
+        "id": "566ae55a-430c-48ff-9890-f3c4a20365cf",
+        "name": "Union Oyster House",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.361,
+        "authorLon": -71.057
+      }
+    },
+    {
+      "id": "pick-bos-mikes-pastry",
+      "title": "Mike's Pastry",
+      "category": "dessert_bakery",
+      "summary": "Hanover Street pastry shop in the Italian North End; take a string-tied box of cannoli down to the waterfront.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mike's Pastry, Boston",
+      "lat": 42.36428,
+      "lon": -71.05439,
+      "verified": {
+        "source": "overture",
+        "id": "9e8af430-0c26-4ce0-bd9e-c89a946c844f",
+        "name": "Mike's Pastry",
+        "distanceM": 44,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.364,
+        "authorLon": -71.054
+      }
+    },
+    {
+      "id": "pick-bos-fenway-park",
+      "title": "Fenway Park",
+      "category": "sports_venue",
+      "summary": "Red Sox home since 1912, with the Green Monster wall in left field; ballpark tours run on non-game days too.",
+      "durationMin": 210,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Fenway Park, Boston",
+      "lat": 42.34678,
+      "lon": -71.09866,
+      "verified": {
+        "source": "overture",
+        "id": "fb6b7468-975d-4955-8471-8018e8a901f2",
+        "name": "Fenway Park",
+        "distanceM": 161,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.346,
+        "authorLon": -71.097
+      }
+    },
+    {
+      "id": "pick-bos-newbury-street",
+      "title": "Newbury Street",
+      "category": "shopping",
+      "summary": "Eight blocks of brownstones with boutiques, galleries and cafés running from the Public Garden to Massachusetts Avenue.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Newbury Street, Boston",
+      "lat": 42.34881,
+      "lon": -71.0855,
+      "verified": {
+        "source": "overture",
+        "id": "82f739b6-552c-41b5-b373-48d264f051e9",
+        "name": "Newbury Street Coffee",
+        "distanceM": 393,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.35,
+        "authorLon": -71.081
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-bos-back-bay",
+      "name": "Back Bay",
+      "vibes": [
+        "central",
+        "transit",
+        "food"
+      ],
+      "lat": 42.35,
+      "lon": -71.08
+    },
+    {
+      "id": "area-bos-north-end",
+      "name": "North End",
+      "vibes": [
+        "food",
+        "central"
+      ],
+      "lat": 42.365,
+      "lon": -71.055
+    },
+    {
+      "id": "area-bos-beacon-hill",
+      "name": "Beacon Hill",
+      "vibes": [
+        "quiet",
+        "central"
+      ],
+      "lat": 42.358,
+      "lon": -71.068
+    },
+    {
+      "id": "area-bos-harvard-square",
+      "name": "Harvard Square",
+      "vibes": [
+        "culture",
+        "budget",
+        "food"
+      ],
+      "lat": 42.373,
+      "lon": -71.119
+    }
+  ]
+}

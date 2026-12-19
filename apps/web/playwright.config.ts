@@ -30,6 +30,8 @@ const apiEnv = {
   INBOX_LINK_PREVIEWS: "false",
   INBOX_LOOKUP: "off",
   GEOCODER: "none",
+  // The starter picks (seed/picks) stay out of the trips here: the catalogue specs count the fixture bundle.
+  PICKS: "off",
   // Trip chat (feature 7), for e2e/chat.spec.ts.
   CHAT: "on",
   // Never call Gemini from end-to-end runs: no project and no key, so the inbox uses the basic reader and the

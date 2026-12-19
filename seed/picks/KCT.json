@@ -1,0 +1,449 @@
+{
+  "city": "KCT",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-kct-galle-fort",
+      "title": "Galle Fort Ramparts",
+      "category": "historic_site",
+      "summary": "A walk along the 17th-century Dutch walls around the old town, best at sunset when locals gather on the bastions.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Galle Fort",
+      "lat": 6.02642,
+      "lon": 80.2168,
+      "verified": {
+        "source": "overture",
+        "id": "1347ed1b-90bb-48a3-b0f3-b9774d5d14c9",
+        "name": "Galle Fort",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.026,
+        "authorLon": 80.217
+      }
+    },
+    {
+      "id": "pick-kct-galle-lighthouse",
+      "title": "Galle Lighthouse",
+      "category": "landmark",
+      "summary": "A white lighthouse on the fort's southeast corner, facing the Indian Ocean beside a small swimming beach.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Galle Lighthouse, Galle",
+      "lat": 6.02413,
+      "lon": 80.21931,
+      "verified": {
+        "source": "overture",
+        "id": "c6ce2264-cbe9-44be-81d9-53a66e96eb02",
+        "name": "Galle Fort Lighthouse",
+        "distanceM": 37,
+        "score": 0.882,
+        "release": "2026-12-16.0",
+        "authorLat": 6.024,
+        "authorLon": 80.219
+      }
+    },
+    {
+      "id": "pick-kct-flag-rock",
+      "title": "Flag Rock",
+      "category": "viewpoint",
+      "summary": "The southernmost bastion of the fort, where cliff jumpers leap into the sea and the sunset views are wide.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Flag Rock, Galle",
+      "lat": 6.0237,
+      "lon": 80.21748,
+      "verified": {
+        "source": "overture",
+        "id": "03a37498-b836-4798-9884-1bd024e8e73a",
+        "name": "Flag Rock Bastion",
+        "distanceM": 167,
+        "score": 0.696,
+        "release": "2026-12-16.0",
+        "authorLat": 6.024,
+        "authorLon": 80.216,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-kct-dutch-reformed-church",
+      "title": "Dutch Reformed Church",
+      "category": "place_of_worship",
+      "summary": "A church of 1755 inside the fort with a floor of old Dutch tombstones and a carved wooden pulpit.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Dutch Reformed Church, Galle",
+      "lat": 6.02822,
+      "lon": 80.21713,
+      "verified": {
+        "source": "overture",
+        "id": "c260deab-62ad-4efc-a9e7-fe4731038fd7",
+        "name": "Dutch Reformed Church",
+        "distanceM": 88,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.029,
+        "authorLon": 80.217
+      }
+    },
+    {
+      "id": "pick-kct-maritime-museum",
+      "title": "National Maritime Museum",
+      "category": "museum",
+      "summary": "Housed in a 1671 Dutch warehouse by the fort's old gate, with ship models, wreck finds and marine life displays.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "National Maritime Museum, Galle",
+      "lat": 6.02805,
+      "lon": 80.21791,
+      "verified": {
+        "source": "overture",
+        "id": "793a43a8-d0b6-46d2-ad20-9ac81d01b96b",
+        "name": "The National Maritime Museum Galle",
+        "distanceM": 121,
+        "score": 0.865,
+        "release": "2026-12-16.0",
+        "authorLat": 6.028,
+        "authorLon": 80.219
+      }
+    },
+    {
+      "id": "pick-kct-pedlar-street",
+      "title": "Pedlar Street",
+      "category": "shopping",
+      "summary": "A lane inside the fort lined with boutiques, gem shops and cafés in old colonial houses.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Pedlar Street, Galle",
+      "lat": 6.02618,
+      "lon": 80.21716,
+      "verified": {
+        "source": "overture",
+        "id": "80f75949-7078-44b2-8e4b-a64cc2beed62",
+        "name": "Pedlar St.",
+        "distanceM": 93,
+        "score": 0.795,
+        "release": "2026-12-16.0",
+        "authorLat": 6.027,
+        "authorLon": 80.217,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-kct-dutch-market",
+      "title": "Old Dutch Market",
+      "category": "market",
+      "summary": "A colonnaded 17th-century market hall just outside the fort selling fruit, vegetables and spices.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "mapsQuery": "Old Dutch Market, Galle",
+      "lat": 6.03577,
+      "lon": 80.21972,
+      "verified": {
+        "source": "overture",
+        "id": "4356e195-5883-4d01-9f31-9285173ca012",
+        "name": "Dutch Market",
+        "distanceM": 606,
+        "score": 0.88,
+        "release": "2026-12-16.0",
+        "authorLat": 6.033,
+        "authorLon": 80.215
+      }
+    },
+    {
+      "id": "pick-kct-galle-stadium",
+      "title": "Galle International Stadium",
+      "category": "sports_venue",
+      "summary": "A Test cricket ground beside the fort walls, where fans watch for free from the ramparts above.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Galle International Stadium, Galle",
+      "lat": 6.03155,
+      "lon": 80.21603,
+      "verified": {
+        "source": "overture",
+        "id": "745c8716-1bb2-4c5e-8308-7e6bd7411294",
+        "name": "Galle International Cricket Stadium",
+        "distanceM": 231,
+        "score": 0.877,
+        "release": "2026-12-16.0",
+        "authorLat": 6.032,
+        "authorLon": 80.214
+      }
+    },
+    {
+      "id": "pick-kct-japanese-peace-pagoda",
+      "title": "Japanese Peace Pagoda",
+      "category": "temple_shrine",
+      "summary": "A white stupa on Rumassala hill above Jungle Beach, with views across the bay to Galle Fort.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Japanese Peace Pagoda, Galle",
+      "lat": 6.01592,
+      "lon": 80.23802,
+      "verified": {
+        "source": "overture",
+        "id": "beaf0ed4-93d1-4ac2-acaf-db0f592d6db8",
+        "name": "Japanese Peace Pagoda",
+        "distanceM": 162,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.017,
+        "authorLon": 80.239
+      }
+    },
+    {
+      "id": "pick-kct-jungle-beach",
+      "title": "Jungle Beach",
+      "category": "beach",
+      "summary": "A small sheltered cove reached through the forest of Rumassala, with calm water for swimming and snorkelling.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Jungle Beach, Galle",
+      "lat": 6.01736,
+      "lon": 80.23759,
+      "verified": {
+        "source": "overture",
+        "id": "9200221d-62f8-42bb-82c1-b4b9ef563703",
+        "name": "Jungle Beach Restaurant",
+        "distanceM": 396,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.02,
+        "authorLon": 80.24
+      }
+    },
+    {
+      "id": "pick-kct-unawatuna-beach",
+      "title": "Unawatuna Beach",
+      "category": "beach",
+      "summary": "A curved bay of golden sand east of Galle with calm water, beach bars and snorkelling off the reef.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Unawatuna Beach, Galle",
+      "lat": 6.00947,
+      "lon": 80.24738,
+      "verified": {
+        "source": "overture",
+        "id": "59e36d55-2a89-4adf-b853-d291a757c99d",
+        "name": "Unawatuna beach side",
+        "distanceM": 188,
+        "score": 0.875,
+        "release": "2026-12-16.0",
+        "authorLat": 6.01,
+        "authorLon": 80.249
+      }
+    },
+    {
+      "id": "pick-kct-koggala-lake",
+      "title": "Koggala Lake",
+      "category": "nature_spot",
+      "summary": "A mangrove-fringed lagoon with small islands, explored by boat to a cinnamon island and island temples.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Koggala Lake, Galle",
+      "lat": 6.00071,
+      "lon": 80.33522,
+      "verified": {
+        "source": "overture",
+        "id": "240ff3b8-c7cd-418d-9d55-f8f2a1a2295f",
+        "name": "Koggala Lake",
+        "distanceM": 1109,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.995,
+        "authorLon": 80.327
+      }
+    },
+    {
+      "id": "pick-kct-martin-wickramasinghe-museum",
+      "title": "Martin Wickramasinghe Folk Museum",
+      "category": "museum",
+      "summary": "The novelist's birthplace at Koggala, now a museum of Sri Lankan folk life with masks, puppets and crafts.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Martin Wickramasinghe Folk Museum, Galle",
+      "lat": 5.98994,
+      "lon": 80.32803,
+      "verified": {
+        "source": "overture",
+        "id": "fbc42c38-9329-4008-80c2-7fb452a1e0b2",
+        "name": "Martin Wickramasinghe Folk Museum",
+        "distanceM": 8,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.99,
+        "authorLon": 80.328
+      }
+    },
+    {
+      "id": "pick-kct-handunugoda-tea-estate",
+      "title": "Handunugoda Tea Estate",
+      "category": "tour",
+      "summary": "A tea estate near Ahangama known for its white Virgin Tea, with free tastings and factory tours.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Handunugoda Tea Estate, Ahangama",
+      "lat": 5.987,
+      "lon": 80.351,
+      "verified": null
+    },
+    {
+      "id": "pick-kct-hikkaduwa-beach",
+      "title": "Hikkaduwa Beach",
+      "category": "beach",
+      "summary": "A lively beach town north of Galle with a coral reef, sea turtles in the shallows and bars along the sand.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hikkaduwa Beach, Hikkaduwa",
+      "lat": 6.13845,
+      "lon": 80.09951,
+      "verified": {
+        "source": "overture",
+        "id": "5c268cb8-b8b4-4db2-abc7-5c79ba744774",
+        "name": "Hikkaduwa Beach Hotel",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.138,
+        "authorLon": 80.1
+      }
+    },
+    {
+      "id": "pick-kct-mirissa-beach",
+      "title": "Mirissa Beach",
+      "category": "beach",
+      "summary": "A palm-backed beach east along the coast, base for blue-whale-watching trips from November to April.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mirissa Beach, Mirissa",
+      "dayTrip": true,
+      "lat": 5.9529,
+      "lon": 80.45447,
+      "verified": {
+        "source": "overture",
+        "id": "cd8295ce-c8e1-4bd1-8747-e414bf11ca6f",
+        "name": "Mirissa Beach",
+        "distanceM": 916,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.946,
+        "authorLon": 80.459
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-kct-galle-fort",
+      "name": "Galle Fort",
+      "vibes": [
+        "culture",
+        "central",
+        "food"
+      ],
+      "lat": 6.027,
+      "lon": 80.217
+    },
+    {
+      "id": "area-kct-unawatuna",
+      "name": "Unawatuna",
+      "vibes": [
+        "beach",
+        "nightlife",
+        "budget"
+      ],
+      "lat": 6.011,
+      "lon": 80.249
+    },
+    {
+      "id": "area-kct-thalpe",
+      "name": "Thalpe",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 5.999,
+      "lon": 80.28
+    }
+  ]
+}

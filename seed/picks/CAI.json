@@ -1,0 +1,677 @@
+{
+  "city": "CAI",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-cai-giza-pyramids",
+      "title": "Pyramids of Giza",
+      "nameLocal": "أهرامات الجيزة",
+      "category": "historic_site",
+      "summary": "The Great Pyramid, Khafre, Menkaure and the Sphinx on the desert edge; arrive at opening before the heat and the tour buses.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Pyramids of Giza, Cairo",
+      "lat": 29.97661,
+      "lon": 31.136,
+      "verified": {
+        "source": "overture",
+        "id": "ac2837c7-9b12-4062-9732-5250677d738a",
+        "name": "أهرامات الجيزة",
+        "distanceM": 329,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.979,
+        "authorLon": 31.134
+      }
+    },
+    {
+      "id": "pick-cai-grand-egyptian-museum",
+      "title": "Grand Egyptian Museum",
+      "nameLocal": "المتحف المصري الكبير",
+      "category": "museum",
+      "summary": "Vast new museum by the pyramids where Tutankhamun's full tomb treasure is shown together, up a grand staircase of statues.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Grand Egyptian Museum, Cairo",
+      "lat": 29.99412,
+      "lon": 31.11977,
+      "verified": {
+        "source": "overture",
+        "id": "f1f37518-9816-4ad8-9a90-38fb3913061e",
+        "name": "The grand Egyptian museum",
+        "distanceM": 75,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.994,
+        "authorLon": 31.119
+      }
+    },
+    {
+      "id": "pick-cai-egyptian-museum",
+      "title": "Egyptian Museum",
+      "nameLocal": "المتحف المصري",
+      "category": "museum",
+      "summary": "The 1902 museum on Tahrir Square, crammed with statues, coffins and papyri; less polished than the new museum and full of character.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Egyptian Museum, Cairo",
+      "lat": 30.048,
+      "lon": 31.234,
+      "verified": null
+    },
+    {
+      "id": "pick-cai-nmec",
+      "title": "National Museum of Egyptian Civilization",
+      "nameLocal": "المتحف القومي للحضارة المصرية",
+      "category": "museum",
+      "summary": "Fustat museum whose dim Royal Mummies Hall holds 20 pharaohs and queens moved here in a 2021 parade.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 14,
+      "mapsQuery": "National Museum of Egyptian Civilization, Cairo",
+      "lat": 30.00845,
+      "lon": 31.24825,
+      "verified": {
+        "source": "overture",
+        "id": "b4fd94aa-102b-484f-b7cc-79a94d8a2044",
+        "name": "National Museum of Egyptian Civilization NMEC المتحف القومي للحضارة المصرية",
+        "distanceM": 56,
+        "score": 0.689,
+        "release": "2026-12-16.0",
+        "authorLat": 30.008,
+        "authorLon": 31.248,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-cai-khan-el-khalili",
+      "title": "Khan el-Khalili",
+      "nameLocal": "خان الخليلي",
+      "category": "market",
+      "summary": "Medieval bazaar of lamps, brass, spices and perfume bottles; liveliest after dark, and haggling is part of the deal.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Khan el-Khalili, Cairo",
+      "lat": 30.04774,
+      "lon": 31.26226,
+      "verified": {
+        "source": "overture",
+        "id": "3b966042-5321-44dd-9094-d47046cb97d8",
+        "name": "Khan el-Khalili",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.048,
+        "authorLon": 31.262
+      }
+    },
+    {
+      "id": "pick-cai-el-fishawy",
+      "title": "El Fishawy",
+      "nameLocal": "مقهى الفيشاوي",
+      "category": "cafe",
+      "summary": "Mirror-lined coffeehouse in a Khan el-Khalili alley, serving mint tea and shisha around the clock for over two centuries.",
+      "durationMin": 45,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "El Fishawy, Cairo",
+      "lat": 30.04743,
+      "lon": 31.26233,
+      "verified": {
+        "source": "overture",
+        "id": "2d7a967a-9dac-4cc4-93db-f74185d5fe22",
+        "name": "El Fishawy Cafe",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.048,
+        "authorLon": 31.262
+      }
+    },
+    {
+      "id": "pick-cai-al-muizz-street",
+      "title": "Al-Muizz Street",
+      "nameLocal": "شارع المعز",
+      "category": "historic_site",
+      "summary": "Pedestrianised street of Mamluk and Fatimid mosques, madrasas and sabils, lit up at night; start at Bab al-Futuh.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Al-Muizz Street, Cairo",
+      "lat": 30.051,
+      "lon": 31.261,
+      "verified": null
+    },
+    {
+      "id": "pick-cai-al-azhar-mosque",
+      "title": "Al-Azhar Mosque",
+      "nameLocal": "الجامع الأزهر",
+      "category": "place_of_worship",
+      "summary": "Founded in 970 and still a seat of Islamic learning, with a marble courtyard ringed by minarets from different eras.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Al-Azhar Mosque, Cairo",
+      "lat": 30.046,
+      "lon": 31.263,
+      "verified": null
+    },
+    {
+      "id": "pick-cai-wekalet-el-ghouri",
+      "title": "Al Tannoura at Wekalet El Ghouri",
+      "nameLocal": "وكالة الغوري",
+      "category": "performance",
+      "summary": "Sufi-inspired tanoura dancers spin in colourful skirts in a 16th-century caravanserai near Al-Azhar.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Al Tannoura at Wekalet El Ghouri, Cairo",
+      "lat": 30.04589,
+      "lon": 31.26071,
+      "verified": {
+        "source": "overture",
+        "id": "6815d5a3-aee2-4f85-a227-1cd10a16f694",
+        "name": "وكالة الغوري",
+        "distanceM": 70,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.046,
+        "authorLon": 31.26
+      }
+    },
+    {
+      "id": "pick-cai-al-azhar-park",
+      "title": "Al-Azhar Park",
+      "nameLocal": "حديقة الأزهر",
+      "category": "park_garden",
+      "summary": "Hilltop garden built on a former rubbish dump, with views of the minarets of Islamic Cairo at sunset.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Al-Azhar Park, Cairo",
+      "lat": 30.0415,
+      "lon": 31.26545,
+      "verified": {
+        "source": "overture",
+        "id": "95e19b80-9588-42ae-8a7f-f3e4b437b101",
+        "name": "Al-Azhar Park",
+        "distanceM": 173,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.04,
+        "authorLon": 31.265
+      }
+    },
+    {
+      "id": "pick-cai-citadel",
+      "title": "Citadel of Saladin",
+      "nameLocal": "قلعة صلاح الدين",
+      "category": "castle_palace",
+      "summary": "Medieval fortress topped by the Ottoman-style Muhammad Ali Mosque, looking across the whole city towards Giza.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Citadel of Saladin, Cairo",
+      "lat": 30.02891,
+      "lon": 31.26123,
+      "verified": {
+        "source": "overture",
+        "id": "dc89805b-e416-4734-a930-d597ea5ec716",
+        "name": "Citadel Of Saladin",
+        "distanceM": 119,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.029,
+        "authorLon": 31.26
+      }
+    },
+    {
+      "id": "pick-cai-sultan-hassan",
+      "title": "Mosque-Madrasa of Sultan Hassan",
+      "nameLocal": "مسجد ومدرسة السلطان حسن",
+      "category": "place_of_worship",
+      "summary": "Massive 14th-century Mamluk mosque with soaring iwans, facing the Al-Rifa'i Mosque below the Citadel.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 7,
+      "mapsQuery": "Mosque-Madrasa of Sultan Hassan, Cairo",
+      "lat": 30.03243,
+      "lon": 31.25644,
+      "verified": {
+        "source": "overture",
+        "id": "2037ecee-c4a2-46a3-b46a-b828f69bff88",
+        "name": "Mosque-Madrassa Sultan Hassan",
+        "distanceM": 64,
+        "score": 0.853,
+        "release": "2026-12-16.0",
+        "authorLat": 30.032,
+        "authorLon": 31.256
+      }
+    },
+    {
+      "id": "pick-cai-ibn-tulun",
+      "title": "Mosque of Ibn Tulun",
+      "nameLocal": "جامع أحمد بن طولون",
+      "category": "place_of_worship",
+      "summary": "Cairo's oldest intact mosque, from 879, with a huge calm courtyard and a spiral minaret you can climb.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mosque of Ibn Tulun, Cairo",
+      "lat": 30.02787,
+      "lon": 31.24822,
+      "verified": {
+        "source": "overture",
+        "id": "ff2280f4-4e63-4d0d-90c6-758a8e2d0241",
+        "name": "جامع احمد ابن طولون",
+        "distanceM": 146,
+        "score": 0.893,
+        "release": "2026-12-16.0",
+        "authorLat": 30.029,
+        "authorLon": 31.249
+      }
+    },
+    {
+      "id": "pick-cai-gayer-anderson",
+      "title": "Gayer-Anderson Museum",
+      "nameLocal": "متحف جاير أندرسون",
+      "category": "museum",
+      "summary": "Two Ottoman houses next to Ibn Tulun filled with a British officer's collection, with carved mashrabiya screens throughout.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Gayer-Anderson Museum, Cairo",
+      "lat": 30.02843,
+      "lon": 31.2508,
+      "verified": {
+        "source": "overture",
+        "id": "ee300cfe-73d1-4343-b187-e0094bc6669e",
+        "name": "Gayer-Anderson Museum",
+        "distanceM": 91,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.028,
+        "authorLon": 31.25
+      }
+    },
+    {
+      "id": "pick-cai-coptic-cairo",
+      "title": "Hanging Church",
+      "nameLocal": "الكنيسة المعلقة",
+      "category": "place_of_worship",
+      "summary": "Coptic church built over a Roman gatehouse, the entry to a compound of old churches, a synagogue and the Coptic Museum.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Hanging Church, Cairo",
+      "lat": 30.00526,
+      "lon": 31.23018,
+      "verified": {
+        "source": "overture",
+        "id": "9a46d1b1-5068-4ac0-aabc-8cf77b1249a4",
+        "name": "Hanging Church",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.005,
+        "authorLon": 31.23
+      }
+    },
+    {
+      "id": "pick-cai-manial-palace",
+      "title": "Manial Palace",
+      "nameLocal": "قصر المنيل",
+      "category": "castle_palace",
+      "summary": "Prince Mohamed Ali's early 20th-century palace on Roda Island mixing Ottoman, Moorish and Persian styles in a banyan garden.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Manial Palace, Cairo",
+      "lat": 30.027,
+      "lon": 31.23,
+      "verified": null
+    },
+    {
+      "id": "pick-cai-baron-empain-palace",
+      "title": "Baron Empain Palace",
+      "nameLocal": "قصر البارون",
+      "category": "castle_palace",
+      "summary": "Hindu-temple-inspired mansion built by a Belgian industrialist in Heliopolis, restored with a small exhibition inside.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Baron Empain Palace, Cairo",
+      "lat": 30.08656,
+      "lon": 31.3304,
+      "verified": {
+        "source": "overture",
+        "id": "a84253f6-4623-4ed1-914d-694a6e5ca0fc",
+        "name": "Baron Empain Palace",
+        "distanceM": 62,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.087,
+        "authorLon": 31.33
+      }
+    },
+    {
+      "id": "pick-cai-cairo-tower",
+      "title": "Cairo Tower",
+      "nameLocal": "برج القاهرة",
+      "category": "viewpoint",
+      "summary": "Lattice concrete tower on Zamalek island whose top deck looks over the Nile and, on clear days, to the pyramids.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Cairo Tower, Cairo",
+      "lat": 30.04652,
+      "lon": 31.2243,
+      "verified": {
+        "source": "overture",
+        "id": "c5343f57-8688-4a22-a206-16deb1cbbd92",
+        "name": "Cairo Tower",
+        "distanceM": 64,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.046,
+        "authorLon": 31.224
+      }
+    },
+    {
+      "id": "pick-cai-cairo-opera-house",
+      "title": "Cairo Opera House",
+      "nameLocal": "دار الأوبرا المصرية",
+      "category": "performance",
+      "summary": "Opera, ballet and Arabic music concerts on Gezira island; check the programme for the Arab Music Ensemble.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Cairo Opera House, Cairo",
+      "lat": 30.04235,
+      "lon": 31.22365,
+      "verified": {
+        "source": "overture",
+        "id": "e824e859-8208-43df-a5de-715d68bbfdea",
+        "name": "Cairo Opera House",
+        "distanceM": 79,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.043,
+        "authorLon": 31.224
+      }
+    },
+    {
+      "id": "pick-cai-abou-tarek",
+      "title": "Abou Tarek",
+      "nameLocal": "أبو طارق",
+      "category": "street_food",
+      "summary": "Multi-storey downtown temple of koshary, rice, lentils and pasta under tomato sauce and fried onions.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Abou Tarek, Cairo",
+      "lat": 30.05,
+      "lon": 31.241,
+      "verified": null
+    },
+    {
+      "id": "pick-cai-felfela",
+      "title": "Felfela",
+      "nameLocal": "فلفلة",
+      "category": "restaurant",
+      "summary": "Downtown restaurant since 1959 serving fuul, ta'ameya and grilled meats in a quirky room of tree trunks and fountains.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Felfela, Cairo",
+      "lat": 30.04663,
+      "lon": 31.23815,
+      "verified": {
+        "source": "overture",
+        "id": "14b4fb0b-4fe2-411f-91e3-9f2b27979e8c",
+        "name": "Felfela",
+        "distanceM": 92,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.047,
+        "authorLon": 31.239
+      }
+    },
+    {
+      "id": "pick-cai-horreya",
+      "title": "Horreya Café",
+      "nameLocal": "مقهى الحرية",
+      "category": "bar",
+      "summary": "Old high-ceilinged café-bar at Bab al-Louk where intellectuals drink local Stella beer under the fans.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Horreya Café, Cairo",
+      "lat": 30.04516,
+      "lon": 31.24036,
+      "verified": {
+        "source": "overture",
+        "id": "16dc97fc-bbfc-4ab4-bab7-d5ca84154ef4",
+        "name": "El Horreya Cafe",
+        "distanceM": 254,
+        "score": 0.875,
+        "release": "2026-12-16.0",
+        "authorLat": 30.045,
+        "authorLon": 31.243
+      }
+    },
+    {
+      "id": "pick-cai-wadi-degla",
+      "title": "Wadi Degla Protectorate",
+      "nameLocal": "محمية وادي دجلة",
+      "category": "hike",
+      "summary": "Limestone desert canyon on Maadi's edge with fossils in the rock, used for hiking, cycling and climbing close to the city.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Wadi Degla Protectorate, Cairo",
+      "lat": 29.95991,
+      "lon": 31.33063,
+      "verified": {
+        "source": "overture",
+        "id": "02b8191c-79a1-49f3-90b3-d637720a630e",
+        "name": "Wadi Degla Protectorate",
+        "distanceM": 220,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.958,
+        "authorLon": 31.33
+      }
+    },
+    {
+      "id": "pick-cai-saqqara",
+      "title": "Saqqara",
+      "nameLocal": "سقارة",
+      "category": "historic_site",
+      "summary": "Necropolis around Djoser's Step Pyramid, the oldest of all, with painted tombs and the Serapeum's bull vaults.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "costCad": 17,
+      "mapsQuery": "Saqqara, Cairo",
+      "lat": 29.8658,
+      "lon": 31.2236,
+      "verified": {
+        "source": "overture",
+        "id": "536984d0-a23b-41bc-9a0b-e48b0eb087c0",
+        "name": "Saqqara",
+        "distanceM": 860,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.871,
+        "authorLon": 31.217
+      }
+    },
+    {
+      "id": "pick-cai-dahshur",
+      "title": "Dahshur",
+      "nameLocal": "دهشور",
+      "category": "historic_site",
+      "summary": "Bent and Red Pyramids in quiet desert south of Saqqara; you can climb down into the Red Pyramid's corbelled chambers.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 8,
+      "mapsQuery": "Dahshur, Cairo",
+      "dayTrip": true,
+      "lat": 29.80241,
+      "lon": 31.2123,
+      "verified": {
+        "source": "overture",
+        "id": "b6115e60-267e-4cce-b334-026865fe4922",
+        "name": "Ahrāmāt Dahshūr",
+        "distanceM": 952,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 29.809,
+        "authorLon": 31.206,
+        "reviewed": true
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-cai-downtown",
+      "name": "Downtown",
+      "vibes": [
+        "central",
+        "budget",
+        "transit"
+      ],
+      "lat": 30.048,
+      "lon": 31.24
+    },
+    {
+      "id": "area-cai-zamalek",
+      "name": "Zamalek",
+      "vibes": [
+        "quiet",
+        "food",
+        "nightlife"
+      ],
+      "lat": 30.062,
+      "lon": 31.22
+    },
+    {
+      "id": "area-cai-garden-city",
+      "name": "Garden City",
+      "vibes": [
+        "central",
+        "quiet"
+      ],
+      "lat": 30.037,
+      "lon": 31.23
+    },
+    {
+      "id": "area-cai-giza-pyramids",
+      "name": "Giza (Pyramids)",
+      "vibes": [
+        "culture",
+        "budget"
+      ],
+      "lat": 29.985,
+      "lon": 31.14
+    }
+  ]
+}

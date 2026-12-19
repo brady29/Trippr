@@ -1,0 +1,475 @@
+{
+  "city": "LXA",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-lxa-potala-palace",
+      "title": "Potala Palace",
+      "nameLocal": "布达拉宫",
+      "category": "castle_palace",
+      "summary": "Thirteen-storey winter palace of the Dalai Lamas on Marpo Ri; tickets are timed and need booking with your passport days ahead.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Potala Palace, Lhasa",
+      "lat": 29.66176,
+      "lon": 91.13071,
+      "verified": {
+        "source": "overture",
+        "id": "faad229b-f212-4b6a-9e05-d229db07e5ab",
+        "name": "Potala Palace",
+        "distanceM": 1389,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.658,
+        "authorLon": 91.117
+      }
+    },
+    {
+      "id": "pick-lxa-potala-square",
+      "title": "Potala Palace Square",
+      "nameLocal": "布达拉宫广场",
+      "category": "viewpoint",
+      "summary": "Plaza facing the palace from the south, where the floodlit Potala is reflected in the fountains after dark.",
+      "durationMin": 30,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Potala Palace Square, Lhasa",
+      "lat": 29.65514,
+      "lon": 91.11819,
+      "verified": {
+        "source": "overture",
+        "id": "9f867750-56ac-484d-bbb9-cdd3cf644db4",
+        "name": "布达拉宫广场",
+        "distanceM": 116,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.655,
+        "authorLon": 91.117
+      }
+    },
+    {
+      "id": "pick-lxa-chakpori-viewpoint",
+      "title": "Chakpori Viewpoint",
+      "nameLocal": "药王山观景台",
+      "category": "viewpoint",
+      "summary": "Hillside platform opposite the Potala giving the view printed on the 50-yuan note, best in morning light.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Chakpori Viewpoint, Lhasa",
+      "lat": 29.653,
+      "lon": 91.112,
+      "verified": null
+    },
+    {
+      "id": "pick-lxa-lukhang-park",
+      "title": "Zongjiao Lukang Park",
+      "nameLocal": "宗角禄康公园",
+      "category": "park_garden",
+      "summary": "Park behind the Potala with a lake temple, where locals walk the kora and play cards under willow trees.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Zongjiao Lukang Park, Lhasa",
+      "lat": 29.6588,
+      "lon": 91.12154,
+      "verified": {
+        "source": "overture",
+        "id": "d26b037f-eec6-4938-9239-c4aa88877bcd",
+        "name": "Zongjiao Lukang Park 宗角禄康公园",
+        "distanceM": 458,
+        "score": 0.827,
+        "release": "2026-12-16.0",
+        "authorLat": 29.66,
+        "authorLon": 91.117
+      }
+    },
+    {
+      "id": "pick-lxa-jokhang-temple",
+      "title": "Jokhang Temple",
+      "nameLocal": "大昭寺",
+      "category": "temple_shrine",
+      "summary": "Tibet's holiest temple, with pilgrims prostrating at its doors; the gilded roof looks down over the Barkhor.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 17,
+      "mapsQuery": "Jokhang Temple, Lhasa",
+      "lat": 29.65306,
+      "lon": 91.13139,
+      "verified": {
+        "source": "overture",
+        "id": "ec9db00a-b0a6-4fd7-942c-603f7f1ef252",
+        "name": "大昭寺",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.653,
+        "authorLon": 91.132
+      }
+    },
+    {
+      "id": "pick-lxa-barkhor-street",
+      "title": "Barkhor Street",
+      "nameLocal": "八廓街",
+      "category": "historic_site",
+      "summary": "Clockwise pilgrim circuit around the Jokhang lined with whitewashed houses, prayer-wheel shops and incense burners.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Barkhor Street, Lhasa",
+      "lat": 29.654,
+      "lon": 91.134,
+      "verified": null
+    },
+    {
+      "id": "pick-lxa-ramoche-temple",
+      "title": "Ramoche Temple",
+      "nameLocal": "小昭寺",
+      "category": "temple_shrine",
+      "summary": "Small temple north of the Barkhor that houses a statue of the young Buddha said to have come with Princess Wencheng.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 4,
+      "mapsQuery": "Ramoche Temple, Lhasa",
+      "lat": 29.65869,
+      "lon": 91.13132,
+      "verified": {
+        "source": "overture",
+        "id": "fcef8d61-6375-42f6-a8aa-4e58eca88d6f",
+        "name": "小昭寺",
+        "distanceM": 166,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.659,
+        "authorLon": 91.133
+      }
+    },
+    {
+      "id": "pick-lxa-tromsikhang-market",
+      "title": "Tromsikhang Market",
+      "nameLocal": "冲赛康市场",
+      "category": "market",
+      "summary": "Local market by the Barkhor for yak butter, dried cheese, tsampa barley flour and Tibetan robes.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Tromsikhang Market, Lhasa",
+      "lat": 29.6537,
+      "lon": 91.1329,
+      "verified": {
+        "source": "overture",
+        "id": "dfe6d18c-069f-4a76-9cd4-4a9ea84c7acf",
+        "name": "Tromzikhang",
+        "distanceM": 367,
+        "score": 0.643,
+        "release": "2026-12-16.0",
+        "authorLat": 29.657,
+        "authorLon": 91.133,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-lxa-gangqiong-tea-house",
+      "title": "Guangming Gangqiong Sweet Tea House",
+      "nameLocal": "光明港琼甜茶馆",
+      "category": "cafe",
+      "summary": "Crowded old tea hall where locals drink milky sweet tea poured by the cup and eat bowls of thukpa noodles.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Guangming Gangqiong Sweet Tea House, Lhasa",
+      "lat": 29.654,
+      "lon": 91.131,
+      "verified": null
+    },
+    {
+      "id": "pick-lxa-makye-ame",
+      "title": "Makye Ame",
+      "nameLocal": "玛吉阿米",
+      "category": "restaurant",
+      "summary": "Yellow-walled restaurant on the Barkhor's corner serving Tibetan and Nepali dishes, with a rooftop over the pilgrim circuit.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Makye Ame, Lhasa",
+      "lat": 29.65172,
+      "lon": 91.13348,
+      "verified": {
+        "source": "overture",
+        "id": "65fb5268-494a-472f-b352-1a95bd37415d",
+        "name": "Makye Ame Tibetan Restaurant",
+        "distanceM": 205,
+        "score": 0.696,
+        "release": "2026-12-16.0",
+        "authorLat": 29.653,
+        "authorLon": 91.135,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-lxa-norbulingka",
+      "title": "Norbulingka",
+      "nameLocal": "罗布林卡",
+      "category": "castle_palace",
+      "summary": "Summer palace gardens of the Dalai Lamas with pavilions, old trees and the Shoton festival in August.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Norbulingka, Lhasa",
+      "lat": 29.65389,
+      "lon": 91.09166,
+      "verified": {
+        "source": "overture",
+        "id": "cbaee381-7b04-47a2-b357-a45250441c49",
+        "name": "Norbulingka",
+        "distanceM": 608,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.651,
+        "authorLon": 91.097
+      }
+    },
+    {
+      "id": "pick-lxa-tibet-museum",
+      "title": "Tibet Museum",
+      "nameLocal": "西藏博物馆",
+      "category": "museum",
+      "summary": "Expanded museum near Norbulingka with thangka paintings, ritual objects and prehistoric finds from the plateau.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tibet Museum, Lhasa",
+      "lat": 29.6514,
+      "lon": 91.09615,
+      "verified": {
+        "source": "overture",
+        "id": "864d20e8-b169-4625-b8d5-32454f7a72ca",
+        "name": "西藏博物馆",
+        "distanceM": 473,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.652,
+        "authorLon": 91.101
+      }
+    },
+    {
+      "id": "pick-lxa-sera-monastery",
+      "title": "Sera Monastery",
+      "nameLocal": "色拉寺",
+      "category": "temple_shrine",
+      "summary": "Gelug monastery north of the city where monks hold lively debates in the courtyard most afternoons.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 10,
+      "mapsQuery": "Sera Monastery, Lhasa",
+      "lat": 29.69819,
+      "lon": 91.13313,
+      "verified": {
+        "source": "overture",
+        "id": "bacc9432-3939-4f6e-a154-6d8a6e52217a",
+        "name": "Sera Monastery",
+        "distanceM": 202,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.7,
+        "authorLon": 91.133
+      }
+    },
+    {
+      "id": "pick-lxa-drepung-monastery",
+      "title": "Drepung Monastery",
+      "nameLocal": "哲蚌寺",
+      "category": "temple_shrine",
+      "summary": "Hillside monastic town that once housed 10,000 monks, with chapels, kitchens and views over the Lhasa valley.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Drepung Monastery, Lhasa",
+      "lat": 29.67639,
+      "lon": 91.04749,
+      "verified": {
+        "source": "overture",
+        "id": "2a078a22-18c3-4c47-bf23-72ace52c9487",
+        "name": "哲蚌寺",
+        "distanceM": 152,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.676,
+        "authorLon": 91.049
+      }
+    },
+    {
+      "id": "pick-lxa-ganden-monastery",
+      "title": "Ganden Monastery",
+      "nameLocal": "甘丹寺",
+      "category": "temple_shrine",
+      "summary": "Ridge-top mother monastery of the Gelug school, with a high kora path and sweeping valley views.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Ganden Monastery, Lhasa",
+      "dayTrip": true,
+      "lat": 29.758,
+      "lon": 91.475,
+      "verified": {
+        "source": "overture",
+        "id": "b312a9cc-d2e0-4d40-8dbf-ee89ca6a58e9",
+        "name": "甘丹寺",
+        "distanceM": 223,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.757,
+        "authorLon": 91.477
+      }
+    },
+    {
+      "id": "pick-lxa-yamdrok-lake",
+      "title": "Yamdrok Lake",
+      "nameLocal": "羊卓雍措",
+      "category": "nature_spot",
+      "summary": "Turquoise sacred lake seen from the Kamba La pass at nearly 4,800 m on the road towards Gyantse.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Kamba La, Yamdrok Lake",
+      "dayTrip": true,
+      "lat": 29.17944,
+      "lon": 90.57953,
+      "verified": {
+        "source": "overture",
+        "id": "91e42ec8-6a86-43ce-81c6-9adf120e0dc1",
+        "name": "羊卓雍措",
+        "distanceM": 10994,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.12,
+        "authorLon": 90.67,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-lxa-namtso",
+      "title": "Namtso Lake",
+      "nameLocal": "纳木错",
+      "category": "nature_spot",
+      "summary": "Vast salt lake at 4,700 m below the Nyenchen Tanglha peaks; a long day out, so acclimatise for several days first.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Namtso Lake, Lhasa",
+      "dayTrip": true,
+      "lat": 30.72,
+      "lon": 90.63,
+      "verified": null
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-lxa-barkhor",
+      "name": "Barkhor Old Town",
+      "vibes": [
+        "culture",
+        "central"
+      ],
+      "lat": 29.654,
+      "lon": 91.133
+    },
+    {
+      "id": "area-lxa-potala",
+      "name": "Potala and Beijing Middle Road",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 29.656,
+      "lon": 91.115
+    },
+    {
+      "id": "area-lxa-norbulingka",
+      "name": "Around Norbulingka",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 29.651,
+      "lon": 91.096
+    }
+  ]
+}

@@ -1,0 +1,578 @@
+{
+  "city": "FUK",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-fuk-nakasu-yatai",
+      "title": "Nakasu Yatai",
+      "nameLocal": "中洲屋台",
+      "category": "street_food",
+      "summary": "Open-air food stalls along the Naka River after dark, each seating eight or so for tonkotsu ramen, yakitori and oden.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Nakasu Yatai, Fukuoka",
+      "lat": 33.59192,
+      "lon": 130.40642,
+      "verified": {
+        "source": "overture",
+        "id": "aee65b5d-3e6f-4275-8d5d-8232a8d8fe38",
+        "name": "中洲屋台",
+        "distanceM": 166,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.591,
+        "authorLon": 130.405
+      }
+    },
+    {
+      "id": "pick-fuk-yanagibashi-market",
+      "title": "Yanagibashi Rengo Market",
+      "nameLocal": "柳橋連合市場",
+      "category": "market",
+      "summary": "A short covered market of fishmongers and fishcake stalls known as Hakata's kitchen, with a few breakfast counters.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Yanagibashi Rengo Market, Fukuoka",
+      "lat": 33.58297,
+      "lon": 130.40845,
+      "verified": {
+        "source": "overture",
+        "id": "9449f767-29af-4ad9-84f7-55521bdc15a5",
+        "name": "Yanagibashi Rengo Market",
+        "distanceM": 553,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.585,
+        "authorLon": 130.403
+      }
+    },
+    {
+      "id": "pick-fuk-ohori-park",
+      "title": "Ohori Park",
+      "nameLocal": "大濠公園",
+      "category": "park_garden",
+      "summary": "Large park built around a lake with a 2 km loop path, swan boats and a traditional Japanese garden at its south end.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ohori Park, Fukuoka",
+      "lat": 33.58402,
+      "lon": 130.37646,
+      "verified": {
+        "source": "overture",
+        "id": "2c6b9a90-d9b6-4c44-a0ce-19a3c980b63c",
+        "name": "大濠公園",
+        "distanceM": 224,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.586,
+        "authorLon": 130.376
+      }
+    },
+    {
+      "id": "pick-fuk-fukuoka-castle-ruins",
+      "title": "Fukuoka Castle Ruins",
+      "nameLocal": "福岡城跡",
+      "category": "historic_site",
+      "summary": "Massive stone walls of Kuroda clan's castle in Maizuru Park, climbable to the old keep base for city views.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Fukuoka Castle Ruins, Fukuoka",
+      "lat": 33.5892,
+      "lon": 130.38132,
+      "verified": {
+        "source": "overture",
+        "id": "16c10b52-7763-4dae-8f4e-ae86074238ad",
+        "name": "福岡城 Fukuoka Castle Ruins",
+        "distanceM": 493,
+        "score": 0.9,
+        "release": "2026-12-16.0",
+        "authorLat": 33.585,
+        "authorLon": 130.383
+      }
+    },
+    {
+      "id": "pick-fuk-fukuoka-tower",
+      "title": "Fukuoka Tower",
+      "nameLocal": "福岡タワー",
+      "category": "viewpoint",
+      "summary": "Seafront tower clad in 8,000 mirrors with a 123-metre deck over Hakata Bay and Momochi beach.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 13,
+      "mapsQuery": "Fukuoka Tower, Fukuoka",
+      "lat": 33.59319,
+      "lon": 130.35164,
+      "verified": {
+        "source": "overture",
+        "id": "869cba9c-6cb4-453a-9cb2-5c3e73ed4293",
+        "name": "Tower Of Fukuoka",
+        "distanceM": 63,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.593,
+        "authorLon": 130.351
+      }
+    },
+    {
+      "id": "pick-fuk-momochi-seaside-park",
+      "title": "Momochi Seaside Park",
+      "nameLocal": "シーサイドももち海浜公園",
+      "category": "beach",
+      "summary": "Man-made city beach below Fukuoka Tower, with Marizon's wedding chapel and restaurants on a pier.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Momochi Seaside Park, Fukuoka",
+      "lat": 33.5946,
+      "lon": 130.35126,
+      "verified": {
+        "source": "overture",
+        "id": "a2fdce11-7943-42df-8384-4922283fa449",
+        "name": "シーサイドももち海浜公園",
+        "distanceM": 82,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.595,
+        "authorLon": 130.352
+      }
+    },
+    {
+      "id": "pick-fuk-kushida-shrine",
+      "title": "Kushida Shrine",
+      "nameLocal": "櫛田神社",
+      "category": "temple_shrine",
+      "summary": "Hakata's guardian shrine, displaying one of the towering decorated floats from the Hakata Gion Yamakasa summer festival.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Kushida Shrine, Fukuoka",
+      "lat": 33.59296,
+      "lon": 130.41049,
+      "verified": {
+        "source": "overture",
+        "id": "8a2a60c4-d360-49d0-9f4b-83349a8fd81a",
+        "name": "Kushida Shrine",
+        "distanceM": 47,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.593,
+        "authorLon": 130.411
+      }
+    },
+    {
+      "id": "pick-fuk-tocho-ji",
+      "title": "Tocho-ji",
+      "nameLocal": "東長寺",
+      "category": "temple_shrine",
+      "summary": "Temple founded by Kukai in 806, holding Japan's largest seated wooden Buddha, painted with scenes of heaven and hell.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Tocho-ji, Fukuoka",
+      "lat": 33.598,
+      "lon": 130.414,
+      "verified": null
+    },
+    {
+      "id": "pick-fuk-canal-city",
+      "title": "Canal City Hakata",
+      "nameLocal": "キャナルシティ博多",
+      "category": "shopping",
+      "summary": "Curving mall built along an artificial canal with fountain shows, a cinema and a floor of ramen shops.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Canal City Hakata, Fukuoka",
+      "lat": 33.58963,
+      "lon": 130.41119,
+      "verified": {
+        "source": "overture",
+        "id": "da48305d-5310-4c79-8f04-ad11f74ec0ed",
+        "name": "Hakata Canal City",
+        "distanceM": 45,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.59,
+        "authorLon": 130.411
+      }
+    },
+    {
+      "id": "pick-fuk-dazaifu-tenmangu",
+      "title": "Dazaifu Tenmangu",
+      "nameLocal": "太宰府天満宮",
+      "category": "temple_shrine",
+      "summary": "Shrine to the god of learning among thousands of plum trees, reached by a street of shops selling warm umegae mochi.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Dazaifu Tenmangu, Fukuoka",
+      "lat": 33.52134,
+      "lon": 130.5347,
+      "verified": {
+        "source": "overture",
+        "id": "6afdb4f2-95c0-45fe-be53-b3d759e527df",
+        "name": "Dazaifu Tenmangu",
+        "distanceM": 47,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.521,
+        "authorLon": 130.535
+      }
+    },
+    {
+      "id": "pick-fuk-kyushu-national-museum",
+      "title": "Kyushu National Museum",
+      "nameLocal": "九州国立博物館",
+      "category": "museum",
+      "summary": "Wave-roofed museum behind Dazaifu Tenmangu tracing Japan's exchange with the rest of Asia, linked by escalator tunnel.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Kyushu National Museum, Fukuoka",
+      "lat": 33.51866,
+      "lon": 130.53755,
+      "verified": {
+        "source": "overture",
+        "id": "b1a00900-5237-4f98-af21-0243ea98eb32",
+        "name": "九州国立博物館 Mカフェ",
+        "distanceM": 84,
+        "score": 0.828,
+        "release": "2026-12-16.0",
+        "authorLat": 33.518,
+        "authorLon": 130.538
+      }
+    },
+    {
+      "id": "pick-fuk-nokonoshima",
+      "title": "Nokonoshima Island",
+      "nameLocal": "能古島",
+      "category": "nature_spot",
+      "summary": "Short ferry ride to an island park with flower fields that change with the seasons and views back over the city.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Nokonoshima Island, Fukuoka",
+      "lat": 33.63341,
+      "lon": 130.30353,
+      "verified": {
+        "source": "overture",
+        "id": "854bba5b-9ba8-466b-9ba2-31f92cfba3c4",
+        "name": "Nokonoshima Island",
+        "distanceM": 403,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.63,
+        "authorLon": 130.305
+      }
+    },
+    {
+      "id": "pick-fuk-uminonakamichi",
+      "title": "Uminonakamichi Seaside Park",
+      "nameLocal": "海の中道海浜公園",
+      "category": "park_garden",
+      "summary": "Huge park on a sand spit across the bay with flower fields, cycling paths, a small zoo and the Marine World aquarium nearby.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Uminonakamichi Seaside Park, Fukuoka",
+      "lat": 33.65977,
+      "lon": 130.35764,
+      "verified": {
+        "source": "overture",
+        "id": "ee80d76e-ca5e-4665-aba4-3b404f3b627b",
+        "name": "海の中道海浜公園",
+        "distanceM": 140,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.661,
+        "authorLon": 130.358
+      }
+    },
+    {
+      "id": "pick-fuk-asian-art-museum",
+      "title": "Fukuoka Asian Art Museum",
+      "nameLocal": "福岡アジア美術館",
+      "category": "museum",
+      "summary": "One of the few museums focused on modern and contemporary Asian art, on the upper floors of Riverain in Kawabata.",
+      "durationMin": 75,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Fukuoka Asian Art Museum, Fukuoka",
+      "lat": 33.59506,
+      "lon": 130.40601,
+      "verified": {
+        "source": "overture",
+        "id": "0a5ed40f-e035-4b55-891c-ee22babd6606",
+        "name": "福岡アジア美術館",
+        "distanceM": 104,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.596,
+        "authorLon": 130.406
+      }
+    },
+    {
+      "id": "pick-fuk-nagahamaya",
+      "title": "Ganso Nagahamaya",
+      "nameLocal": "元祖長浜屋",
+      "category": "restaurant",
+      "summary": "Bare-bones counter shop near the fish market serving one dish since 1952, thin-noodle tonkotsu ramen with cheap refills.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Ganso Nagahamaya, Fukuoka",
+      "lat": 33.59242,
+      "lon": 130.38657,
+      "verified": {
+        "source": "overture",
+        "id": "db289c4e-a5ed-43bf-98d2-610c83da079b",
+        "name": "元祖長浜屋",
+        "distanceM": 511,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.597,
+        "authorLon": 130.387
+      }
+    },
+    {
+      "id": "pick-fuk-kawabata-arcade",
+      "title": "Kawabata Shopping Arcade",
+      "nameLocal": "川端通商店街",
+      "category": "shopping",
+      "summary": "Hakata's oldest covered shopping street, with old-fashioned shops, festival floats on display and zenzai sweets.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Kawabata Shopping Arcade, Fukuoka",
+      "lat": 33.59356,
+      "lon": 130.40834,
+      "verified": {
+        "source": "overture",
+        "id": "d669884d-f1fe-44d2-9ff3-8e5df1ce47f6",
+        "name": "Kawabata Shopping Arcade",
+        "distanceM": 134,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.594,
+        "authorLon": 130.407
+      }
+    },
+    {
+      "id": "pick-fuk-paypay-dome",
+      "title": "Mizuho PayPay Dome Fukuoka",
+      "nameLocal": "みずほPayPayドーム福岡",
+      "category": "sports_venue",
+      "summary": "Retractable-roof stadium of the SoftBank Hawks, whose fans release balloon rockets during the seventh-inning stretch.",
+      "durationMin": 210,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "mapsQuery": "Mizuho PayPay Dome Fukuoka, Fukuoka",
+      "lat": 33.595,
+      "lon": 130.362,
+      "verified": null
+    },
+    {
+      "id": "pick-fuk-fukuoka-city-museum",
+      "title": "Fukuoka City Museum",
+      "nameLocal": "福岡市博物館",
+      "category": "museum",
+      "summary": "City history museum holding the 1st-century gold seal granted by a Chinese emperor, a national treasure.",
+      "durationMin": 75,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Fukuoka City Museum, Fukuoka",
+      "lat": 33.5898,
+      "lon": 130.35309,
+      "verified": {
+        "source": "overture",
+        "id": "3007abfb-eb09-480d-b6b7-3e57440f41ff",
+        "name": "福岡市博物館",
+        "distanceM": 24,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.59,
+        "authorLon": 130.353
+      }
+    },
+    {
+      "id": "pick-fuk-shofuku-ji",
+      "title": "Shofuku-ji",
+      "nameLocal": "聖福寺",
+      "category": "temple_shrine",
+      "summary": "Japan's first Zen temple, founded in 1195, with quiet grounds and old walls along the Hakata lanes of Gokusho-machi.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Shofuku-ji, Fukuoka",
+      "lat": 33.5962,
+      "lon": 130.41371,
+      "verified": {
+        "source": "overture",
+        "id": "fbd7dc06-832a-4da7-82a9-a0467c54e5f2",
+        "name": "Shofukuji Temple",
+        "distanceM": 211,
+        "score": 0.65,
+        "release": "2026-12-16.0",
+        "authorLat": 33.598,
+        "authorLon": 130.413,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-fuk-futamigaura",
+      "title": "Sakurai Futamigaura",
+      "nameLocal": "桜井二見ヶ浦",
+      "category": "viewpoint",
+      "summary": "Two wedded rocks joined by rope with a white torii in the sea on the Itoshima coast; sunset in summer lines up between them.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sakurai Futamigaura, Fukuoka",
+      "lat": 33.64049,
+      "lon": 130.19649,
+      "verified": {
+        "source": "overture",
+        "id": "4d5770a5-fbf0-433e-b8d5-213bff7c7b62",
+        "name": "Sakurai Futamigaura's Couple Stones",
+        "distanceM": 148,
+        "score": 0.735,
+        "release": "2026-12-16.0",
+        "authorLat": 33.64,
+        "authorLon": 130.195,
+        "reviewed": true
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-fuk-tenjin",
+      "name": "Tenjin",
+      "vibes": [
+        "central",
+        "nightlife",
+        "food"
+      ],
+      "lat": 33.591,
+      "lon": 130.399
+    },
+    {
+      "id": "area-fuk-hakata-station",
+      "name": "Around Hakata Station",
+      "vibes": [
+        "transit"
+      ],
+      "lat": 33.59,
+      "lon": 130.42
+    },
+    {
+      "id": "area-fuk-nakasu",
+      "name": "Nakasu and Kawabata",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": 33.594,
+      "lon": 130.406
+    },
+    {
+      "id": "area-fuk-ohori",
+      "name": "Ohori Park and Akasaka",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 33.589,
+      "lon": 130.384
+    }
+  ]
+}

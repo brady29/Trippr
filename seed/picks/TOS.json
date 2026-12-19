@@ -1,0 +1,496 @@
+{
+  "city": "TOS",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-tos-arctic-cathedral",
+      "title": "Arctic Cathedral",
+      "nameLocal": "Ishavskatedralen",
+      "category": "place_of_worship",
+      "summary": "A white triangular church across the bridge in Tromsdalen, with a huge stained-glass east window; evening concerts run year-round.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Arctic Cathedral, Tromsø",
+      "lat": 69.64803,
+      "lon": 18.98755,
+      "verified": {
+        "source": "overture",
+        "id": "e18864b5-9cf8-4bd5-b005-b9142e5f847e",
+        "name": "Arctic Cathedral",
+        "distanceM": 18,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 69.648,
+        "authorLon": 18.988
+      }
+    },
+    {
+      "id": "pick-tos-fjellheisen",
+      "title": "Fjellheisen Cable Car",
+      "nameLocal": "Fjellheisen",
+      "category": "viewpoint",
+      "summary": "A cable car to Storsteinen, 421 metres above the city; go up at dusk for the lights below or for aurora in winter.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 50,
+      "mapsQuery": "Fjellheisen Cable Car, Tromsø",
+      "lat": 69.64106,
+      "lon": 18.98617,
+      "verified": {
+        "source": "overture",
+        "id": "eb0a2b21-19ed-4249-b604-6fa43f460c61",
+        "name": "Fjellheisen",
+        "distanceM": 502,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 69.644,
+        "authorLon": 18.996
+      }
+    },
+    {
+      "id": "pick-tos-sherpa-steps",
+      "title": "Sherpa Steps",
+      "nameLocal": "Sherpatrappa",
+      "category": "hike",
+      "summary": "More than 1,200 stone steps laid by Nepalese sherpas, climbing beside the cable car to the Storsteinen viewpoint.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sherpa Steps, Tromsø",
+      "lat": 69.643,
+      "lon": 18.998,
+      "verified": null
+    },
+    {
+      "id": "pick-tos-tromso-bridge",
+      "title": "Tromsø Bridge",
+      "nameLocal": "Tromsøbrua",
+      "category": "landmark",
+      "summary": "A slender 1960 cantilever bridge between the island and the mainland; walk it for views of the cathedral and harbour.",
+      "durationMin": 40,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tromsø Bridge, Tromsø",
+      "lat": 69.647,
+      "lon": 18.972,
+      "verified": null
+    },
+    {
+      "id": "pick-tos-polaria",
+      "title": "Polaria",
+      "category": "aquarium_zoo",
+      "summary": "An Arctic aquarium shaped like tumbling ice floes, with bearded seals, a panorama film and polar exhibits.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 50,
+      "mapsQuery": "Polaria, Tromsø",
+      "lat": 69.64389,
+      "lon": 18.94939,
+      "verified": {
+        "source": "overture",
+        "id": "abfb90bc-c0c4-480f-904b-a3eb645e2089",
+        "name": "Polaria",
+        "distanceM": 113,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 69.643,
+        "authorLon": 18.948
+      }
+    },
+    {
+      "id": "pick-tos-polar-museum",
+      "title": "Polar Museum",
+      "nameLocal": "Polarmuseet",
+      "category": "museum",
+      "summary": "Trapping, sealing and polar exploration history, including Amundsen and Nansen, in an 1830s harbourside warehouse.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Polar Museum, Tromsø",
+      "lat": 69.65227,
+      "lon": 18.96329,
+      "verified": {
+        "source": "overture",
+        "id": "9ae4a6eb-7c51-4803-aa5d-5c9ba162ce87",
+        "name": "The Polar Museum",
+        "distanceM": 40,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 69.652,
+        "authorLon": 18.964
+      }
+    },
+    {
+      "id": "pick-tos-tromso-museum",
+      "title": "Arctic University Museum of Norway",
+      "nameLocal": "Norges arktiske universitetsmuseum",
+      "category": "museum",
+      "summary": "The Tromsø Museum, with Sámi culture, Arctic geology and an exhibition explaining the northern lights.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Arctic University Museum of Norway, Tromsø",
+      "lat": 69.63482,
+      "lon": 18.91198,
+      "verified": {
+        "source": "overture",
+        "id": "c78c824a-0efc-4466-8ea8-18d01bbdc101",
+        "name": "The Arctic University Museum of Norway",
+        "distanceM": 316,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 69.632,
+        "authorLon": 18.913
+      }
+    },
+    {
+      "id": "pick-tos-nordnorsk-kunstmuseum",
+      "title": "Northern Norway Art Museum",
+      "nameLocal": "Nordnorsk Kunstmuseum",
+      "category": "gallery",
+      "summary": "Art from and about the north, from Sámi craft to romantic landscapes, in a central former bank building.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Northern Norway Art Museum, Tromsø",
+      "lat": 69.64824,
+      "lon": 18.95948,
+      "verified": {
+        "source": "overture",
+        "id": "5543969f-5c82-4e3b-9a96-8f61aff23a63",
+        "name": "Nordnorsk Kunstmuseum",
+        "distanceM": 137,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 69.648,
+        "authorLon": 18.956
+      }
+    },
+    {
+      "id": "pick-tos-tromso-cathedral",
+      "title": "Tromsø Cathedral",
+      "nameLocal": "Tromsø domkirke",
+      "category": "place_of_worship",
+      "summary": "One of Norway's largest wooden churches, a yellow Gothic Revival building in the middle of the town.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Tromsø Cathedral, Tromsø",
+      "lat": 69.64877,
+      "lon": 18.95667,
+      "verified": {
+        "source": "overture",
+        "id": "b10bd807-fd76-498b-830c-ebb2c13a21c6",
+        "name": "Tromsø Cathedral",
+        "distanceM": 108,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 69.648,
+        "authorLon": 18.955
+      }
+    },
+    {
+      "id": "pick-tos-arctic-alpine-botanic-garden",
+      "title": "Arctic-Alpine Botanic Garden",
+      "nameLocal": "Arktisk-alpin botanisk hage",
+      "category": "park_garden",
+      "summary": "The world's northernmost botanic garden, with Himalayan poppies and Arctic plants flowering in the midnight-sun months.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Arctic-Alpine Botanic Garden, Tromsø",
+      "lat": 69.6768,
+      "lon": 18.97684,
+      "verified": {
+        "source": "overture",
+        "id": "f23a5983-415e-4d1e-9e3e-6ad6dcc4ed5c",
+        "name": "Arctic Alpine Botanic Garden",
+        "distanceM": 583,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 69.682,
+        "authorLon": 18.975
+      }
+    },
+    {
+      "id": "pick-tos-prestvannet",
+      "title": "Prestvannet",
+      "category": "nature_spot",
+      "summary": "A lake on the island's high central ridge, ringed by an easy walking loop and dark enough for aurora spotting.",
+      "durationMin": 60,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Prestvannet, Tromsø",
+      "lat": 69.66088,
+      "lon": 18.9272,
+      "verified": {
+        "source": "overture",
+        "id": "6fcdddc6-12fc-4b12-aec2-ac2ed1ec478c",
+        "name": "Prestvannet",
+        "distanceM": 418,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 69.661,
+        "authorLon": 18.938
+      }
+    },
+    {
+      "id": "pick-tos-telegrafbukta",
+      "title": "Telegrafbukta",
+      "category": "beach",
+      "summary": "A small sandy beach on the island's south tip facing the mountains; locals barbecue here on light summer nights.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Telegrafbukta, Tromsø",
+      "lat": 69.63246,
+      "lon": 18.90653,
+      "verified": {
+        "source": "overture",
+        "id": "a0f75465-5679-45c6-b9af-59266a873ed3",
+        "name": "Telegrafbukta (Bukta)",
+        "distanceM": 916,
+        "score": 0.839,
+        "release": "2026-12-16.0",
+        "authorLat": 69.629,
+        "authorLon": 18.928,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-tos-storgata",
+      "title": "Storgata",
+      "category": "shopping",
+      "summary": "The main street of shops, outdoor-gear stores and cafés, partly pedestrianised and lined with old wooden houses.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "mapsQuery": "Storgata, Tromsø",
+      "lat": 69.64921,
+      "lon": 18.95514,
+      "verified": {
+        "source": "overture",
+        "id": "d40d0a40-19dc-4e6f-a164-f9f989c354e2",
+        "name": "Storgata 64",
+        "distanceM": 24,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 69.649,
+        "authorLon": 18.955
+      }
+    },
+    {
+      "id": "pick-tos-olhallen",
+      "title": "Ølhallen",
+      "category": "bar",
+      "summary": "The Mack Brewery's taproom, open since 1928, pouring dozens of Norwegian beers by a polar bear in the corner.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Ølhallen, Tromsø",
+      "lat": 69.64584,
+      "lon": 18.95054,
+      "verified": {
+        "source": "overture",
+        "id": "a76dfff0-320b-4b2c-a031-73d15eadd2fc",
+        "name": "Ølhallen",
+        "distanceM": 26,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 69.646,
+        "authorLon": 18.951
+      }
+    },
+    {
+      "id": "pick-tos-skarven",
+      "title": "Skarven",
+      "category": "restaurant",
+      "summary": "A harbourside restaurant and bar on Strandtorget serving Arctic fish, seafood soup and reindeer in a timbered room.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Skarven, Tromsø",
+      "lat": 69.65,
+      "lon": 18.959,
+      "verified": null
+    },
+    {
+      "id": "pick-tos-raketten",
+      "title": "Raketten",
+      "category": "street_food",
+      "summary": "A tiny kiosk bar on the square selling reindeer hot dogs and drinks, a fixture of the town since 1911.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Raketten, Tromsø",
+      "lat": 69.65139,
+      "lon": 18.95748,
+      "verified": {
+        "source": "overture",
+        "id": "cd609bad-65ac-44c3-acb3-d4009cb3b409",
+        "name": "Raketten Bar & Pølse",
+        "distanceM": 266,
+        "score": 0.762,
+        "release": "2026-12-16.0",
+        "authorLat": 69.649,
+        "authorLon": 18.957,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-tos-ersfjordbotn",
+      "title": "Ersfjordbotn",
+      "category": "nature_spot",
+      "summary": "A village at the head of a steep fjord on Kvaløya, with a beach and mountain reflections half an hour's drive from town.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ersfjordbotn, Tromsø",
+      "lat": 69.704,
+      "lon": 18.637,
+      "verified": null
+    },
+    {
+      "id": "pick-tos-sommaroy",
+      "title": "Sommarøy",
+      "category": "beach",
+      "summary": "Islands of white-sand beaches and turquoise water off Kvaløya, a scenic hour's drive through fjord country.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sommarøy, Tromsø",
+      "lat": 69.63368,
+      "lon": 18.00399,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "e940b5da-34af-4eac-93f7-d1d72f4890e7",
+        "name": "Sommarøy",
+        "distanceM": 403,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 69.636,
+        "authorLon": 18.012
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-tos-sentrum",
+      "name": "Sentrum",
+      "vibes": [
+        "central",
+        "food",
+        "nightlife"
+      ],
+      "lat": 69.649,
+      "lon": 18.955
+    },
+    {
+      "id": "area-tos-tromsdalen",
+      "name": "Tromsdalen",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 69.646,
+      "lon": 18.99
+    },
+    {
+      "id": "area-tos-sydspissen",
+      "name": "Southern Tromsøya (Sydspissen)",
+      "vibes": [
+        "quiet",
+        "beach"
+      ],
+      "lat": 69.634,
+      "lon": 18.925
+    }
+  ]
+}

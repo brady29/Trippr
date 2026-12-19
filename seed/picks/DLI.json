@@ -1,0 +1,531 @@
+{
+  "city": "DLI",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-dli-xuan-huong-lake",
+      "title": "Xuan Huong Lake",
+      "nameLocal": "Hồ Xuân Hương",
+      "category": "park_garden",
+      "summary": "The crescent lake at the centre of town, ringed by a 5 km path under pines; locals rent swan boats and bikes.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hồ Xuân Hương, Da Lat",
+      "lat": 11.94162,
+      "lon": 108.44556,
+      "verified": {
+        "source": "overture",
+        "id": "5d7ba455-d9d8-4ce7-bc23-0318c6cadeb6",
+        "name": "Xuân Hương Lake",
+        "distanceM": 281,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.942,
+        "authorLon": 108.443
+      }
+    },
+    {
+      "id": "pick-dli-crazy-house",
+      "title": "Crazy House",
+      "nameLocal": "Biệt thự Hằng Nga",
+      "category": "landmark",
+      "summary": "A guesthouse built like a melting tree, with spidery stairs, animal-shaped rooms and tunnels to explore.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Biệt thự Hằng Nga, Da Lat",
+      "lat": 11.93473,
+      "lon": 108.43085,
+      "verified": {
+        "source": "overture",
+        "id": "4eeb5670-6626-4584-a349-3dd82aa9f48c",
+        "name": "The Crazy House",
+        "distanceM": 33,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.935,
+        "authorLon": 108.431
+      }
+    },
+    {
+      "id": "pick-dli-railway-station",
+      "title": "Da Lat Railway Station",
+      "nameLocal": "Ga Đà Lạt",
+      "category": "historic_site",
+      "summary": "An art deco station from 1938 with three gabled roofs; a short tourist train runs to Trai Mat village.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ga Đà Lạt, Da Lat",
+      "lat": 11.94163,
+      "lon": 108.45456,
+      "verified": {
+        "source": "overture",
+        "id": "32959149-e391-4eca-977e-d7ec398452d1",
+        "name": "Ga Đà Lạt",
+        "distanceM": 63,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.942,
+        "authorLon": 108.455
+      }
+    },
+    {
+      "id": "pick-dli-linh-phuoc-pagoda",
+      "title": "Linh Phuoc Pagoda",
+      "nameLocal": "Chùa Linh Phước",
+      "category": "temple_shrine",
+      "summary": "A pagoda covered in broken-glass and pottery mosaics, with a dragon made of beer bottles, near the Trai Mat train stop.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Chùa Linh Phước, Da Lat",
+      "lat": 11.94456,
+      "lon": 108.49931,
+      "verified": {
+        "source": "overture",
+        "id": "7fb7c119-1602-4345-b5bc-63881eabf282",
+        "name": "Linh Phuoc Pagoda",
+        "distanceM": 70,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.944,
+        "authorLon": 108.499
+      }
+    },
+    {
+      "id": "pick-dli-truc-lam-monastery",
+      "title": "Truc Lam Monastery",
+      "nameLocal": "Thiền viện Trúc Lâm",
+      "category": "temple_shrine",
+      "summary": "A Zen monastery above Tuyen Lam Lake with flower gardens; get there on the cable car from Robin Hill.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Thiền viện Trúc Lâm, Da Lat",
+      "lat": 11.90353,
+      "lon": 108.43541,
+      "verified": {
+        "source": "overture",
+        "id": "29057b96-3a8f-453e-b06f-81ba055a0c0a",
+        "name": "Thien Vien Truc Lam",
+        "distanceM": 170,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.905,
+        "authorLon": 108.435
+      }
+    },
+    {
+      "id": "pick-dli-cathedral",
+      "title": "Da Lat Cathedral",
+      "nameLocal": "Nhà thờ Chánh tòa Đà Lạt",
+      "category": "place_of_worship",
+      "summary": "The pink-brick Chicken Church, named for the rooster on its spire, with stained glass from the 1930s.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Nhà thờ Chánh tòa Đà Lạt, Da Lat",
+      "lat": 11.93639,
+      "lon": 108.43782,
+      "verified": {
+        "source": "overture",
+        "id": "a9f35500-4df7-42dc-9042-9c8d137bee38",
+        "name": "Nhà thờ Chính Tòa Đà Lạt",
+        "distanceM": 112,
+        "score": 0.771,
+        "release": "2026-12-16.0",
+        "authorLat": 11.937,
+        "authorLon": 108.437,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-dli-domaine-de-marie",
+      "title": "Domaine de Marie Church",
+      "nameLocal": "Nhà thờ Domaine de Marie",
+      "category": "place_of_worship",
+      "summary": "A pink convent church on a pine-covered hill, where the nuns sell handmade crafts and fruit preserves.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Nhà thờ Domaine de Marie, Da Lat",
+      "lat": 11.94956,
+      "lon": 108.43026,
+      "verified": {
+        "source": "overture",
+        "id": "9ecf81ef-13f8-4566-a7cc-1798d9f05801",
+        "name": "Domaine de Marie",
+        "distanceM": 102,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 11.949,
+        "authorLon": 108.431
+      }
+    },
+    {
+      "id": "pick-dli-bao-dai-palace",
+      "title": "Bao Dai Summer Palace",
+      "nameLocal": "Dinh Bảo Đại",
+      "category": "castle_palace",
+      "summary": "The last emperor's 1930s summer villa, kept with its original furniture and pine gardens.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Dinh Bảo Đại, Da Lat",
+      "lat": 11.93093,
+      "lon": 108.42994,
+      "verified": {
+        "source": "overture",
+        "id": "fe1ba7f6-6e60-487e-85d6-925e52bcca87",
+        "name": "Bao Dai Summer Palace",
+        "distanceM": 145,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.93,
+        "authorLon": 108.429
+      }
+    },
+    {
+      "id": "pick-dli-flower-park",
+      "title": "Da Lat Flower Park",
+      "nameLocal": "Vườn hoa Thành phố Đà Lạt",
+      "category": "park_garden",
+      "summary": "A formal garden by the lake showing off the hydrangeas, orchids and roses that the highland town is known for.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Vườn hoa Thành phố Đà Lạt, Da Lat",
+      "lat": 11.94961,
+      "lon": 108.45007,
+      "verified": {
+        "source": "overture",
+        "id": "8a6cf1b8-f7ef-4eb6-9a5a-42ae4ed78457",
+        "name": "Da Lat Flower Park",
+        "distanceM": 229,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.95,
+        "authorLon": 108.448
+      }
+    },
+    {
+      "id": "pick-dli-datanla-falls",
+      "title": "Datanla Falls",
+      "nameLocal": "Thác Datanla",
+      "category": "nature_spot",
+      "summary": "A forest waterfall reached by an alpine coaster, with canyoning and abseiling tours run in the gorge below.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Thác Datanla, Da Lat",
+      "lat": 11.90158,
+      "lon": 108.44874,
+      "verified": {
+        "source": "overture",
+        "id": "acd2dcf4-72da-41a0-9e91-56e98196b7d5",
+        "name": "Thác Datanla",
+        "distanceM": 55,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.902,
+        "authorLon": 108.449
+      }
+    },
+    {
+      "id": "pick-dli-tuyen-lam-lake",
+      "title": "Tuyen Lam Lake",
+      "nameLocal": "Hồ Tuyền Lâm",
+      "category": "nature_spot",
+      "summary": "A reservoir in the pine hills south of town for kayaking and lakeside walks, below the Truc Lam monastery.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hồ Tuyền Lâm, Da Lat",
+      "lat": 11.893,
+      "lon": 108.42499,
+      "verified": {
+        "source": "overture",
+        "id": "5415d2a0-d421-4309-ad0d-fb45cb575cf8",
+        "name": "Hồ Tuyền Lâm",
+        "distanceM": 545,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.893,
+        "authorLon": 108.43
+      }
+    },
+    {
+      "id": "pick-dli-langbiang",
+      "title": "Langbiang Mountain",
+      "nameLocal": "Núi Langbiang",
+      "category": "hike",
+      "summary": "A steep trail or jeep ride to Radar Hill on a 2,100 m peak with views over valleys of greenhouses and pine forest.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Núi Langbiang, Da Lat",
+      "lat": 12.04728,
+      "lon": 108.44076,
+      "verified": {
+        "source": "overture",
+        "id": "24b6534b-3a6c-43d5-8d67-6df7db69711b",
+        "name": "Langbiang Mountain",
+        "distanceM": 88,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.047,
+        "authorLon": 108.44
+      }
+    },
+    {
+      "id": "pick-dli-cau-dat-tea-hills",
+      "title": "Cau Dat Tea Hills",
+      "nameLocal": "Đồi chè Cầu Đất",
+      "category": "viewpoint",
+      "summary": "Rolling tea plantations east of town, prettiest in the morning mist; the old Cau Dat tea factory still operates.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Đồi chè Cầu Đất, Da Lat",
+      "lat": 11.87667,
+      "lon": 108.55512,
+      "verified": {
+        "source": "overture",
+        "id": "b7ca7158-b613-4246-9fa7-d8fc54d9921c",
+        "name": "Đồi Chè Cầu Đất",
+        "distanceM": 4112,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.84,
+        "authorLon": 108.56,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-dli-elephant-falls",
+      "title": "Elephant Falls",
+      "nameLocal": "Thác Voi",
+      "category": "nature_spot",
+      "summary": "A wide, powerful waterfall with slippery steps to the base, beside the colourful Linh An pagoda and its laughing Buddha.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Thác Voi, Da Lat",
+      "lat": 11.82433,
+      "lon": 108.33502,
+      "verified": {
+        "source": "overture",
+        "id": "1d70c4e1-fdfa-48bf-a3a1-60550dff60be",
+        "name": "Elephant Falls",
+        "distanceM": 216,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.826,
+        "authorLon": 108.334
+      }
+    },
+    {
+      "id": "pick-dli-da-lat-market",
+      "title": "Da Lat Market and night market",
+      "nameLocal": "Chợ Đà Lạt",
+      "category": "market",
+      "summary": "The central market of strawberries, artichoke tea and preserves; at night the steps above fill with grilled rice paper stalls.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Chợ Đà Lạt, Da Lat",
+      "lat": 11.94147,
+      "lon": 108.43732,
+      "verified": {
+        "source": "overture",
+        "id": "ea461f7d-83cb-4c84-9fa5-c19d0c4f668f",
+        "name": "Da Lat Night Market",
+        "distanceM": 174,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.943,
+        "authorLon": 108.437
+      }
+    },
+    {
+      "id": "pick-dli-lien-hoa-bakery",
+      "title": "Lien Hoa Bakery",
+      "nameLocal": "Tiệm bánh Liên Hoa",
+      "category": "dessert_bakery",
+      "summary": "A long-established bakery packed from morning to night with locals buying banh mi, pastries and pâté rolls.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Tiệm bánh Liên Hoa, Da Lat",
+      "lat": 11.94278,
+      "lon": 108.43508,
+      "verified": {
+        "source": "overture",
+        "id": "95741a48-1eae-40f5-b4e4-151d1c0690db",
+        "name": "Tiem Banh Lien Hoa",
+        "distanceM": 146,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.942,
+        "authorLon": 108.434
+      }
+    },
+    {
+      "id": "pick-dli-cafe-tung",
+      "title": "Cafe Tung",
+      "nameLocal": "Cà phê Tùng",
+      "category": "cafe",
+      "summary": "A café on Hoa Binh square that has barely changed since the 1950s, with dim lights, old records and strong black coffee.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Cà phê Tùng, Da Lat",
+      "lat": 11.94419,
+      "lon": 108.43587,
+      "verified": {
+        "source": "overture",
+        "id": "35660dcc-5e1c-442e-a3da-53acefe5d78f",
+        "name": "Cafe Tùng",
+        "distanceM": 180,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.943,
+        "authorLon": 108.437
+      }
+    },
+    {
+      "id": "pick-dli-pongour-falls",
+      "title": "Pongour Waterfall",
+      "nameLocal": "Thác Pongour",
+      "category": "nature_spot",
+      "summary": "A broad waterfall that tumbles over terraces of basalt rock, at its fullest in the rainy season, on the road to Ho Chi Minh City.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Thác Pongour, Đức Trọng",
+      "lat": 11.68738,
+      "lon": 108.26537,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "92f1f0b5-cef8-40c0-bfd7-f9c07240b4ef",
+        "name": "Pongour Waterfall",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.687,
+        "authorLon": 108.265
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-dli-market-centre",
+      "name": "Around Da Lat Market",
+      "vibes": [
+        "central",
+        "food",
+        "nightlife"
+      ],
+      "lat": 11.943,
+      "lon": 108.436
+    },
+    {
+      "id": "area-dli-phan-dinh-phung",
+      "name": "Phan Dinh Phung",
+      "vibes": [
+        "budget",
+        "food"
+      ],
+      "lat": 11.948,
+      "lon": 108.432
+    },
+    {
+      "id": "area-dli-tuyen-lam",
+      "name": "Tuyen Lam Lake",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 11.895,
+      "lon": 108.43
+    }
+  ]
+}

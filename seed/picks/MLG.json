@@ -1,0 +1,554 @@
+{
+  "city": "MLG",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-mlg-jodipan",
+      "title": "Jodipan Colourful Village",
+      "nameLocal": "Kampung Warna-Warni Jodipan",
+      "category": "landmark",
+      "summary": "A riverside kampung painted in every colour, joined by a glass-floored footbridge to the blue Kampung Tridi opposite.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Kampung Warna Warni Jodipan, Malang",
+      "lat": -7.98278,
+      "lon": 112.63754,
+      "verified": {
+        "source": "overture",
+        "id": "8fe93910-a172-4609-b8b5-ee452257a6ed",
+        "name": "Kampung Warna Warni Jodipan",
+        "distanceM": 32,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.9825,
+        "authorLon": 112.6375
+      }
+    },
+    {
+      "id": "pick-mlg-alun-alun-tugu",
+      "title": "Tugu Square",
+      "nameLocal": "Alun-Alun Tugu",
+      "category": "park_garden",
+      "summary": "A round lotus-pond square in front of the Dutch-era city hall, with the independence monument at its centre.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Alun-Alun Tugu, Malang",
+      "lat": -7.97719,
+      "lon": 112.63413,
+      "verified": {
+        "source": "overture",
+        "id": "becce820-0e50-4ec9-8bd4-4162a129f505",
+        "name": "Alun-Alun Tugu",
+        "distanceM": 26,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.977,
+        "authorLon": 112.634
+      }
+    },
+    {
+      "id": "pick-mlg-alun-alun-malang",
+      "title": "Alun-Alun Malang",
+      "category": "park_garden",
+      "summary": "The main town square beside the Jami' Mosque and the old Protestant church, full of families and pigeons in the evening.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Alun-Alun Malang",
+      "lat": -7.98253,
+      "lon": 112.63079,
+      "verified": {
+        "source": "overture",
+        "id": "50edb116-5166-4f1f-9830-c0e8847301fe",
+        "name": "Alun-Alun Kota Malang",
+        "distanceM": 23,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": -7.9825,
+        "authorLon": 112.631
+      }
+    },
+    {
+      "id": "pick-mlg-kayutangan",
+      "title": "Kayutangan Heritage",
+      "nameLocal": "Kampung Heritage Kayutangan",
+      "category": "historic_site",
+      "summary": "Narrow lanes of Dutch-era houses behind the Kayutangan corridor, with small museums and coffee stops along the way.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Kampung Heritage Kayutangan, Malang",
+      "lat": -7.97899,
+      "lon": 112.62766,
+      "verified": {
+        "source": "overture",
+        "id": "14ea52ea-d54d-47d6-80f4-157d70ab7fb3",
+        "name": "Kampoeng Heritage Kajoetangan",
+        "distanceM": 308,
+        "score": 0.658,
+        "release": "2026-12-16.0",
+        "authorLat": -7.9805,
+        "authorLon": 112.63,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-mlg-jalan-ijen",
+      "title": "Ijen Boulevard",
+      "nameLocal": "Jalan Ijen",
+      "category": "landmark",
+      "summary": "A palm-lined avenue of colonial villas laid out in the 1920s, closed to cars for a lively Sunday morning market.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Jalan Ijen, Malang",
+      "lat": -7.97238,
+      "lon": 112.62181,
+      "verified": {
+        "source": "overture",
+        "id": "890b8da5-5b7a-433f-b248-b5a0a27f6912",
+        "name": "Idjen Boulevard",
+        "distanceM": 175,
+        "score": 0.933,
+        "release": "2026-12-16.0",
+        "authorLat": -7.9715,
+        "authorLon": 112.6205
+      }
+    },
+    {
+      "id": "pick-mlg-ijen-cathedral",
+      "title": "Ijen Cathedral",
+      "nameLocal": "Gereja Katedral Ijen",
+      "category": "place_of_worship",
+      "summary": "A twin-spired neo-Gothic church of 1934 at the head of Ijen Boulevard.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Gereja Katedral Ijen, Malang",
+      "lat": -7.96881,
+      "lon": 112.62408,
+      "verified": {
+        "source": "overture",
+        "id": "52e0df82-181d-47f9-b9e0-421181c244b0",
+        "name": "Gereja Katedral",
+        "distanceM": 401,
+        "score": 0.875,
+        "release": "2026-12-16.0",
+        "authorLat": -7.9695,
+        "authorLon": 112.6205
+      }
+    },
+    {
+      "id": "pick-mlg-brawijaya-museum",
+      "title": "Brawijaya Museum",
+      "nameLocal": "Museum Brawijaya",
+      "category": "museum",
+      "summary": "An army museum on Jalan Ijen with tanks in the garden and relics of the independence war, including the 'death boat'.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Museum Brawijaya, Malang",
+      "lat": -7.97215,
+      "lon": 112.62122,
+      "verified": {
+        "source": "overture",
+        "id": "fe284d9c-85cd-48d7-acab-d69bc07a43cd",
+        "name": "Brawijaya Museum",
+        "distanceM": 740,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.9655,
+        "authorLon": 112.6215
+      }
+    },
+    {
+      "id": "pick-mlg-candi-singosari",
+      "title": "Singosari Temple",
+      "nameLocal": "Candi Singosari",
+      "category": "temple_shrine",
+      "summary": "A 13th-century stone temple of the Singhasari kingdom north of town, with two giant dvarapala guardians nearby.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Candi Singosari, Malang",
+      "lat": -7.88789,
+      "lon": 112.66351,
+      "verified": {
+        "source": "overture",
+        "id": "11e66339-f042-4565-8d6e-995d01a82613",
+        "name": "Candi Singosari",
+        "distanceM": 69,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.8875,
+        "authorLon": 112.664
+      }
+    },
+    {
+      "id": "pick-mlg-museum-angkut",
+      "title": "Museum Angkut",
+      "category": "museum",
+      "summary": "A large transport museum in Batu, its vintage cars and bikes set in themed streets from Hollywood to old Batavia.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Museum Angkut, Batu",
+      "lat": -7.87849,
+      "lon": 112.51979,
+      "verified": {
+        "source": "overture",
+        "id": "682114c1-4b4e-4b18-8450-d77d7997d610",
+        "name": "Museum Angkut",
+        "distanceM": 65,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.879,
+        "authorLon": 112.5195
+      }
+    },
+    {
+      "id": "pick-mlg-jatim-park-2",
+      "title": "Batu Secret Zoo",
+      "nameLocal": "Jatim Park 2",
+      "category": "aquarium_zoo",
+      "summary": "A well-kept zoo in Batu with a natural history museum next door, a long day out for families.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Jatim Park 2, Batu",
+      "lat": -7.88939,
+      "lon": 112.52821,
+      "verified": {
+        "source": "overture",
+        "id": "7c0c8e8e-a309-4156-89d0-67d8fa46b42b",
+        "name": "Batu Secret Zoo",
+        "distanceM": 132,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.8885,
+        "authorLon": 112.529
+      }
+    },
+    {
+      "id": "pick-mlg-paralayang",
+      "title": "Paralayang Batu Hill",
+      "nameLocal": "Gunung Banyak",
+      "category": "viewpoint",
+      "summary": "The paragliding launch on a hill above Batu, with night views over the lights of the valley and tandem flights by day.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Paralayang Gunung Banyak, Batu",
+      "lat": -7.86773,
+      "lon": 112.50046,
+      "verified": {
+        "source": "overture",
+        "id": "79350660-ff6d-426d-94cf-c8cb1b38f941",
+        "name": "Gunung Banyak",
+        "distanceM": 1247,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.878,
+        "authorLon": 112.505
+      }
+    },
+    {
+      "id": "pick-mlg-coban-rondo",
+      "title": "Coban Rondo Waterfall",
+      "nameLocal": "Air Terjun Coban Rondo",
+      "category": "nature_spot",
+      "summary": "An 84 m waterfall in pine forest on the slopes west of Batu, an easy walk from the parking area.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Coban Rondo, Batu",
+      "lat": -7.86849,
+      "lon": 112.48522,
+      "verified": {
+        "source": "overture",
+        "id": "b259a846-307a-4e05-8dd6-8a2222d946b5",
+        "name": "Coban Rondo",
+        "distanceM": 2047,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.885,
+        "authorLon": 112.477
+      }
+    },
+    {
+      "id": "pick-mlg-cangar-hot-springs",
+      "title": "Cangar Hot Springs",
+      "nameLocal": "Pemandian Air Panas Cangar",
+      "category": "onsen_spa",
+      "summary": "Sulphur-rich hot pools in the forest above Batu, a warm soak in the cool mountain air.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Pemandian Air Panas Cangar, Batu",
+      "lat": -7.74169,
+      "lon": 112.53431,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "c935c0b4-bf7c-457d-8c9a-0f3921413590",
+        "name": "Pemandian Air Panas Alami Cangar",
+        "distanceM": 699,
+        "score": 0.902,
+        "release": "2026-12-16.0",
+        "authorLat": -7.741,
+        "authorLon": 112.528
+      }
+    },
+    {
+      "id": "pick-mlg-bromo",
+      "title": "Mount Bromo",
+      "nameLocal": "Gunung Bromo",
+      "category": "viewpoint",
+      "summary": "An active volcano in a sea of sand, reached by jeep from Tumpang; watch sunrise from Penanjakan, then climb to the crater rim.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Gunung Bromo",
+      "lat": -7.94249,
+      "lon": 112.953,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "78887d80-4730-41ab-ad17-cf6a1d0dbe35",
+        "name": "Gunung Bromo",
+        "distanceM": 1,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.9425,
+        "authorLon": 112.953
+      }
+    },
+    {
+      "id": "pick-mlg-tumpak-sewu",
+      "title": "Tumpak Sewu Waterfall",
+      "nameLocal": "Air Terjun Tumpak Sewu",
+      "category": "nature_spot",
+      "summary": "A semicircular curtain of hundreds of falls; view it from the rim or climb down ladders into the canyon with a guide.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Air Terjun Tumpak Sewu, Lumajang",
+      "lat": -8.23148,
+      "lon": 112.91762,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "5a552c12-a7b4-48cf-925d-e8a3c4cd6e56",
+        "name": "Tumpak Sewu Waterfall",
+        "distanceM": 68,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.231,
+        "authorLon": 112.918
+      }
+    },
+    {
+      "id": "pick-mlg-pasar-besar",
+      "title": "Pasar Besar Malang",
+      "category": "market",
+      "summary": "The city's main market, with fruit from the surrounding hills, spice stalls and simple warung inside.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Pasar Besar Malang",
+      "lat": -7.98638,
+      "lon": 112.63342,
+      "verified": {
+        "source": "overture",
+        "id": "0ac753e2-57b8-4254-80b3-da13b79bf071",
+        "name": "Pasar Besar Malang",
+        "distanceM": 369,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.988,
+        "authorLon": 112.6305
+      }
+    },
+    {
+      "id": "pick-mlg-toko-oen",
+      "title": "Toko Oen",
+      "category": "dessert_bakery",
+      "summary": "A Dutch-era café of 1930 with rattan chairs and old-fashioned ice cream sundaes, on the corner by Alun-Alun.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Toko Oen, Malang",
+      "lat": -7.9814,
+      "lon": 112.6323,
+      "verified": null
+    },
+    {
+      "id": "pick-mlg-bakso-president",
+      "title": "Bakso President",
+      "category": "restaurant",
+      "summary": "A famous meatball-soup house beside the railway line, where trains rumble past a few metres from the tables.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Bakso President, Malang",
+      "lat": -7.96243,
+      "lon": 112.63692,
+      "verified": {
+        "source": "overture",
+        "id": "4cc8476e-4645-4bfb-a5ab-87d040f5b63e",
+        "name": "Bakso President",
+        "distanceM": 3126,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.9905,
+        "authorLon": 112.6385,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-mlg-pos-ketan-legenda",
+      "title": "Pos Ketan Legenda 1967",
+      "category": "dessert_bakery",
+      "summary": "A Batu street stall, open since 1967, serving warm sticky rice with toppings, popular on cool evenings.",
+      "durationMin": 30,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Pos Ketan Legenda, Batu",
+      "lat": -7.87101,
+      "lon": 112.52599,
+      "verified": {
+        "source": "overture",
+        "id": "0cf709be-80c8-4f1e-9f93-d2fa9846c161",
+        "name": "Pos Ketan Legenda",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.871,
+        "authorLon": 112.5255
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-mlg-kayutangan",
+      "name": "Kayutangan and Alun-Alun",
+      "vibes": [
+        "central",
+        "culture"
+      ],
+      "lat": -7.981,
+      "lon": 112.631
+    },
+    {
+      "id": "area-mlg-ijen",
+      "name": "Ijen",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": -7.97,
+      "lon": 112.621
+    },
+    {
+      "id": "area-mlg-batu",
+      "name": "Batu",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": -7.871,
+      "lon": 112.526
+    },
+    {
+      "id": "area-mlg-soekarno-hatta",
+      "name": "Soekarno-Hatta campus area",
+      "vibes": [
+        "food",
+        "budget"
+      ],
+      "lat": -7.942,
+      "lon": 112.622
+    }
+  ]
+}

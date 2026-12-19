@@ -1,0 +1,478 @@
+{
+  "city": "JRO",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-jro-arusha-national-park",
+      "title": "Arusha National Park",
+      "category": "nature_spot",
+      "summary": "Giraffes, colobus monkeys and flamingo lakes beneath Mount Meru, with canoeing and walking safaris possible.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Arusha National Park, Arusha",
+      "lat": -3.25,
+      "lon": 36.83333,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "dabe33b1-f7ea-41bf-aad2-41d674ba5c89",
+        "name": "Arusha-Nationalpark",
+        "distanceM": 4399,
+        "score": 0.967,
+        "release": "2026-12-16.0",
+        "authorLat": -3.265,
+        "authorLon": 36.87
+      }
+    },
+    {
+      "id": "pick-jro-cultural-heritage-centre",
+      "title": "Cultural Heritage Centre",
+      "category": "gallery",
+      "summary": "A large gallery and craft store on the Serengeti road, with Tanzanian sculpture, Makonde carvings and tanzanite.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cultural Heritage Centre, Arusha",
+      "lat": -3.37674,
+      "lon": 36.6581,
+      "verified": {
+        "source": "overture",
+        "id": "f8c2096a-cb79-451f-98d5-3b2929c9db4c",
+        "name": "Cultural Heritage Center",
+        "distanceM": 1391,
+        "score": 0.972,
+        "release": "2026-12-16.0",
+        "authorLat": -3.38,
+        "authorLon": 36.646
+      }
+    },
+    {
+      "id": "pick-jro-arusha-declaration-museum",
+      "title": "Arusha Declaration Museum",
+      "category": "museum",
+      "summary": "A small museum on Tanzania's 1967 socialist manifesto and the independence era, by the Uhuru monument.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Arusha Declaration Museum, Arusha",
+      "lat": -3.36918,
+      "lon": 36.68771,
+      "verified": {
+        "source": "overture",
+        "id": "f9e24383-576a-4cd5-8d6c-3a25f5099e88",
+        "name": "Arusha Declaration Museum",
+        "distanceM": 621,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -3.371,
+        "authorLon": 36.693
+      }
+    },
+    {
+      "id": "pick-jro-natural-history-museum",
+      "title": "Natural History Museum",
+      "category": "museum",
+      "summary": "Housed in the old German boma of 1900, with displays on human evolution and the region's wildlife.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Natural History Museum, Old Boma, Arusha",
+      "lat": -3.366,
+      "lon": 36.695,
+      "verified": null
+    },
+    {
+      "id": "pick-jro-clock-tower",
+      "title": "Arusha Clock Tower",
+      "category": "landmark",
+      "summary": "The roundabout clock tower said to mark the midpoint between Cairo and Cape Town, a handy orientation point.",
+      "durationMin": 15,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Arusha Clock Tower, Arusha",
+      "lat": -3.37214,
+      "lon": 36.69434,
+      "verified": {
+        "source": "overture",
+        "id": "5cb21b2f-ae6f-4219-99de-35cadc90e286",
+        "name": "Clock Tower",
+        "distanceM": 75,
+        "score": 0.769,
+        "release": "2026-12-16.0",
+        "authorLat": -3.372,
+        "authorLon": 36.695,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-jro-central-market",
+      "title": "Arusha Central Market",
+      "category": "market",
+      "summary": "Covered stalls of spices, fruit, dried fish and kitchenware in the town centre; go in the morning.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Arusha Central Market, Arusha",
+      "lat": -3.37714,
+      "lon": 36.70127,
+      "verified": {
+        "source": "overture",
+        "id": "7f06a1b5-2a72-4f20-864e-c687b66af778",
+        "name": "Central Market, Arusha",
+        "distanceM": 1729,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -3.369,
+        "authorLon": 36.688
+      }
+    },
+    {
+      "id": "pick-jro-kilombero-market",
+      "title": "Kilombero Market",
+      "category": "market",
+      "summary": "A large local market of fruit, vegetables and grains on the edge of town, where wholesalers arrive at dawn.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Kilombero Market, Arusha",
+      "lat": -3.37333,
+      "lon": 36.67972,
+      "verified": {
+        "source": "overture",
+        "id": "c1bffffc-2ad4-4afe-b034-20ba24859ecc",
+        "name": "Kilombero Market",
+        "distanceM": 1175,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -3.383,
+        "authorLon": 36.684
+      }
+    },
+    {
+      "id": "pick-jro-lake-duluti",
+      "title": "Lake Duluti",
+      "category": "nature_spot",
+      "summary": "A forested crater lake east of town with a walking path round the shore and canoes for hire, with Meru views.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Lake Duluti, Arusha",
+      "lat": -3.38334,
+      "lon": 36.78334,
+      "verified": {
+        "source": "overture",
+        "id": "8fa9c990-4f4a-4afe-b13a-ae4435a2f4d0",
+        "name": "Lake Duluti",
+        "distanceM": 550,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -3.388,
+        "authorLon": 36.785
+      }
+    },
+    {
+      "id": "pick-jro-meserani-snake-park",
+      "title": "Meserani Snake Park",
+      "category": "aquarium_zoo",
+      "summary": "A long-running reptile park on the Dodoma road with snakes and crocodiles, plus a small Maasai cultural museum.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Meserani Snake Park, Arusha",
+      "lat": -3.40985,
+      "lon": 36.48384,
+      "verified": {
+        "source": "overture",
+        "id": "600bc2da-82bd-48ee-82e1-830855b386e9",
+        "name": "Meserani Snake Park",
+        "distanceM": 1767,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -3.402,
+        "authorLon": 36.47
+      }
+    },
+    {
+      "id": "pick-jro-materuni-waterfalls",
+      "title": "Materuni Waterfalls",
+      "category": "hike",
+      "summary": "A hike through Chagga coffee farms to a tall waterfall above Moshi, usually combined with a coffee-roasting demonstration.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Materuni Waterfalls, Moshi",
+      "lat": -3.25407,
+      "lon": 37.38884,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "1cf8f232-ab0e-425d-8355-6bdaf4a1ff8c",
+        "name": "Materuni Waterfall",
+        "distanceM": 2396,
+        "score": 0.965,
+        "release": "2026-12-16.0",
+        "authorLat": -3.264,
+        "authorLon": 37.408
+      }
+    },
+    {
+      "id": "pick-jro-chemka-hot-springs",
+      "title": "Chemka Hot Springs",
+      "category": "nature_spot",
+      "summary": "A clear, warm spring-fed pool shaded by fig trees between Arusha and Moshi, good for a swim and picnic.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Chemka Hot Springs, Kikuletwa",
+      "lat": -3.438,
+      "lon": 37.168,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-jro-kilimanjaro-marangu-gate",
+      "title": "Mount Kilimanjaro Marangu Gate",
+      "category": "hike",
+      "summary": "A day hike from Marangu Gate through montane rainforest towards Mandara Hut on Africa's highest mountain.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Marangu Gate, Kilimanjaro National Park",
+      "lat": -3.244,
+      "lon": 37.52,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-jro-tarangire",
+      "title": "Tarangire National Park",
+      "category": "nature_spot",
+      "summary": "Baobab-studded savanna with some of Tanzania's largest elephant herds, closest of the northern parks for a day safari.",
+      "durationMin": 660,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Tarangire National Park, Arusha",
+      "lat": -3.83333,
+      "lon": 36.0,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "e8abc238-fbcc-41da-b747-0c3f0a296685",
+        "name": "Tarangire National Park",
+        "distanceM": 446,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -3.836,
+        "authorLon": 36.003
+      }
+    },
+    {
+      "id": "pick-jro-lake-manyara",
+      "title": "Lake Manyara National Park",
+      "category": "nature_spot",
+      "summary": "A compact park of groundwater forest, baboon troops and a soda lake, below the Great Rift Valley escarpment.",
+      "durationMin": 660,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Lake Manyara National Park, Arusha",
+      "lat": -3.37209,
+      "lon": 35.83949,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "97f15b97-4904-41fa-9673-ed37751f7435",
+        "name": "Lake Manyara National Park",
+        "distanceM": 2010,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -3.39,
+        "authorLon": 35.837
+      }
+    },
+    {
+      "id": "pick-jro-via-via",
+      "title": "Via Via Café",
+      "category": "cafe",
+      "summary": "A long-running garden café in the old German boma grounds by the Natural History Museum, with Tanzanian dishes and a relaxed crowd.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Via Via, Boma Road, Arusha",
+      "lat": -3.367,
+      "lon": 36.696,
+      "verified": null
+    },
+    {
+      "id": "pick-jro-mount-meru",
+      "title": "Mount Meru",
+      "category": "hike",
+      "summary": "Tanzania's second-highest mountain rises above Arusha; a guided day hike from Momella Gate climbs through forest past buffalo and giraffe.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Mount Meru, Arusha National Park",
+      "lat": -3.24395,
+      "lon": 36.74987,
+      "verified": {
+        "source": "overture",
+        "id": "3f8383f8-956f-475a-9dc6-c7c0573a13a5",
+        "name": "Mount Meru",
+        "distanceM": 397,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -3.247,
+        "authorLon": 36.748
+      }
+    },
+    {
+      "id": "pick-jro-ngorongoro-crater",
+      "title": "Ngorongoro Crater",
+      "category": "nature_spot",
+      "summary": "A collapsed volcano whose grassland floor holds lions, buffalo and black rhino; a long day from Arusha, best started before dawn.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Ngorongoro Crater, Tanzania",
+      "lat": -3.17401,
+      "lon": 35.56387,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "7859fe14-2886-4b3c-b91f-16b77977cb74",
+        "name": "Ngorongoro Crater",
+        "distanceM": 2262,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -3.167,
+        "authorLon": 35.583
+      }
+    },
+    {
+      "id": "pick-jro-lake-chala",
+      "title": "Lake Chala",
+      "category": "nature_spot",
+      "summary": "A clear blue crater lake on the Kenyan border, ringed by steep forested walls, with Kilimanjaro views from the rim.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Lake Chala, Tanzania",
+      "lat": -3.31667,
+      "lon": 37.68333,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "04817411-8b54-490b-a807-7befd90803a8",
+        "name": "Lake Chala",
+        "distanceM": 1851,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -3.317,
+        "authorLon": 37.7
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-jro-central",
+      "name": "Central Arusha",
+      "vibes": [
+        "central",
+        "budget",
+        "transit"
+      ],
+      "lat": -3.371,
+      "lon": 36.694
+    },
+    {
+      "id": "area-jro-njiro",
+      "name": "Njiro",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": -3.398,
+      "lon": 36.705
+    },
+    {
+      "id": "area-jro-usa-river",
+      "name": "Usa River",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": -3.368,
+      "lon": 36.85
+    }
+  ]
+}

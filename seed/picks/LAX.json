@@ -1,0 +1,709 @@
+{
+  "city": "LAX",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-lax-griffith-observatory",
+      "title": "Griffith Observatory",
+      "category": "science_tech",
+      "summary": "Free hilltop observatory with planetarium shows, public telescopes and a clear line of sight to the Hollywood Sign.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Griffith Observatory, Los Angeles",
+      "lat": 34.11839,
+      "lon": -118.30037,
+      "verified": {
+        "source": "overture",
+        "id": "bf06b83c-9d72-469d-a948-e1df01437bda",
+        "name": "Griffith Observatory",
+        "distanceM": 55,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.118,
+        "authorLon": -118.3
+      }
+    },
+    {
+      "id": "pick-lax-getty-center",
+      "title": "Getty Center",
+      "category": "museum",
+      "summary": "Richard Meier's travertine hilltop campus with Van Gogh's Irises, European masters and a central garden; entry is free.",
+      "durationMin": 210,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Getty Center, Los Angeles",
+      "lat": 34.07786,
+      "lon": -118.47565,
+      "verified": {
+        "source": "overture",
+        "id": "090e0c58-658e-4287-9e0d-bdc1dabddbe0",
+        "name": "Restaurant at The Getty Center",
+        "distanceM": 152,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.078,
+        "authorLon": -118.474
+      }
+    },
+    {
+      "id": "pick-lax-lacma",
+      "title": "Los Angeles County Museum of Art",
+      "category": "museum",
+      "summary": "The county's big art museum, with Chris Burden's Urban Light lamp posts out front and the La Brea Tar Pits next door.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Los Angeles County Museum of Art, Los Angeles",
+      "lat": 34.06345,
+      "lon": -118.35809,
+      "verified": {
+        "source": "overture",
+        "id": "9cf1e8a4-efbe-43c3-b7f1-e7751d729215",
+        "name": "Los Angeles County Museum of Art",
+        "distanceM": 103,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.064,
+        "authorLon": -118.359
+      }
+    },
+    {
+      "id": "pick-lax-la-brea-tar-pits",
+      "title": "La Brea Tar Pits",
+      "category": "museum",
+      "summary": "Bubbling asphalt pits in Hancock Park where Ice Age mammoths and sabre-tooth cats were found; the museum shows the fossils.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "La Brea Tar Pits, Los Angeles",
+      "lat": 34.06372,
+      "lon": -118.35689,
+      "verified": {
+        "source": "overture",
+        "id": "950ee952-c3cc-44fc-a7d7-30f599e0185c",
+        "name": "La Brea Tar Pits And Museum",
+        "distanceM": 115,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.063,
+        "authorLon": -118.356
+      }
+    },
+    {
+      "id": "pick-lax-the-broad",
+      "title": "The Broad",
+      "category": "museum",
+      "summary": "Free contemporary art museum downtown with Koons, Basquiat and Kusama's Infinity Mirror Rooms; reserve a timed slot.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "The Broad, Los Angeles",
+      "lat": 34.05444,
+      "lon": -118.25031,
+      "verified": {
+        "source": "overture",
+        "id": "2b77bd7b-807b-497e-a681-c7d0f949a5e9",
+        "name": "The Broad",
+        "distanceM": 57,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.054,
+        "authorLon": -118.25
+      }
+    },
+    {
+      "id": "pick-lax-walt-disney-concert-hall",
+      "title": "Walt Disney Concert Hall",
+      "category": "performance",
+      "summary": "Frank Gehry's steel-clad home of the LA Philharmonic; by day you can take a self-guided tour and climb to the rooftop garden.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Walt Disney Concert Hall, Los Angeles",
+      "lat": 34.05544,
+      "lon": -118.25043,
+      "verified": {
+        "source": "overture",
+        "id": "8a12818c-60bd-4486-b3fc-be37aefb2d08",
+        "name": "Walt Disney Concert Hall",
+        "distanceM": 63,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.055,
+        "authorLon": -118.25
+      }
+    },
+    {
+      "id": "pick-lax-olvera-street",
+      "title": "Olvera Street",
+      "category": "historic_site",
+      "summary": "The city's oldest block, a Mexican marketplace lane with taquito stands and the Avila Adobe, built around 1818.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Olvera Street, Los Angeles",
+      "lat": 34.0572,
+      "lon": -118.23827,
+      "verified": {
+        "source": "overture",
+        "id": "12299b86-75be-419a-9277-29de9709c270",
+        "name": "Olvera Street Cross",
+        "distanceM": 34,
+        "score": 0.828,
+        "release": "2026-12-16.0",
+        "authorLat": 34.057,
+        "authorLon": -118.238
+      }
+    },
+    {
+      "id": "pick-lax-hollywood-walk-of-fame",
+      "title": "Hollywood Walk of Fame",
+      "category": "landmark",
+      "summary": "Brass stars set in the pavement along Hollywood Boulevard, with movie-star handprints in the TCL Chinese Theatre forecourt.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Hollywood Walk of Fame, Los Angeles",
+      "lat": 34.10155,
+      "lon": -118.33872,
+      "verified": {
+        "source": "overture",
+        "id": "6dd5ee2a-5bf6-44a2-97a8-fe9b75d541ce",
+        "name": "Hollywood Walk of Fame",
+        "distanceM": 128,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.102,
+        "authorLon": -118.34
+      }
+    },
+    {
+      "id": "pick-lax-hollywood-bowl",
+      "title": "Hollywood Bowl",
+      "category": "performance",
+      "summary": "Open-air amphitheatre under its band shell in the hills; summer picnic concerts with the LA Phil are a local tradition.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Hollywood Bowl, Los Angeles",
+      "lat": 34.11276,
+      "lon": -118.33891,
+      "verified": {
+        "source": "overture",
+        "id": "a9ddc0e7-3d27-4f61-bb6e-2bf8ba25853c",
+        "name": "Hollywood Bowl",
+        "distanceM": 85,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.112,
+        "authorLon": -118.339
+      }
+    },
+    {
+      "id": "pick-lax-runyon-canyon",
+      "title": "Runyon Canyon Park",
+      "category": "hike",
+      "summary": "A steep, popular loop above Hollywood with views over the basin; go early morning for cooler air and fewer people.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Runyon Canyon Park, Los Angeles",
+      "lat": 34.11251,
+      "lon": -118.35121,
+      "verified": {
+        "source": "overture",
+        "id": "9e03c6eb-1d17-420d-882b-6ec8b84f9cab",
+        "name": "Runyon Canyon Park",
+        "distanceM": 300,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.11,
+        "authorLon": -118.35
+      }
+    },
+    {
+      "id": "pick-lax-santa-monica-pier",
+      "title": "Santa Monica Pier",
+      "category": "beach",
+      "summary": "1909 pier with the solar-powered Ferris wheel of Pacific Park and the sign marking the end of Route 66.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Santa Monica Pier, Los Angeles",
+      "lat": 34.00826,
+      "lon": -118.49881,
+      "verified": {
+        "source": "overture",
+        "id": "f2990c51-dfef-4637-99f4-d56ffa658c90",
+        "name": "Santa Monica Pier",
+        "distanceM": 186,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.009,
+        "authorLon": -118.497
+      }
+    },
+    {
+      "id": "pick-lax-venice-beach-boardwalk",
+      "title": "Venice Beach Boardwalk",
+      "category": "beach",
+      "summary": "Street performers, Muscle Beach and the skate park along Ocean Front Walk; the Venice Canals are a short walk inland.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Venice Beach Boardwalk, Los Angeles",
+      "lat": 33.98572,
+      "lon": -118.47289,
+      "verified": {
+        "source": "overture",
+        "id": "bf7c998c-8df4-4766-8c07-c1ce7e85b4c7",
+        "name": "Boardwalk at Venice Beach",
+        "distanceM": 80,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.985,
+        "authorLon": -118.473
+      }
+    },
+    {
+      "id": "pick-lax-the-huntington",
+      "title": "The Huntington",
+      "category": "park_garden",
+      "summary": "Botanical gardens in San Marino with Japanese, Chinese and desert gardens, plus Gainsborough's Blue Boy in the art galleries.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 40,
+      "mapsQuery": "The Huntington Library, Art Museum and Botanical Gardens, San Marino",
+      "lat": 34.12841,
+      "lon": -118.11443,
+      "verified": {
+        "source": "overture",
+        "id": "637cc38f-691a-41a0-8434-cc649b2a7730",
+        "name": "The Huntington Store",
+        "distanceM": 76,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.129,
+        "authorLon": -118.114
+      }
+    },
+    {
+      "id": "pick-lax-el-matador-state-beach",
+      "title": "El Matador State Beach",
+      "category": "beach",
+      "summary": "Sea stacks and rock arches in a small cove below the Pacific Coast Highway; make a day of it with lunch in Malibu.",
+      "durationMin": 480,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "El Matador State Beach, Los Angeles",
+      "dayTrip": true,
+      "lat": 34.03804,
+      "lon": -118.87466,
+      "verified": {
+        "source": "overture",
+        "id": "421db46a-acf3-4e4f-8446-5f87ac2a76c6",
+        "name": "El Matador State Beach",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.038,
+        "authorLon": -118.875
+      }
+    },
+    {
+      "id": "pick-lax-grand-central-market",
+      "title": "Grand Central Market",
+      "category": "street_food",
+      "summary": "Downtown food hall open since 1917, with taco, pupusa, egg sandwich and Thai stalls under one roof by Angels Flight.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Grand Central Market, Los Angeles",
+      "lat": 34.05083,
+      "lon": -118.24899,
+      "verified": {
+        "source": "overture",
+        "id": "6ab55322-c981-4937-b9df-a190f1793d82",
+        "name": "Grand Central Market",
+        "distanceM": 19,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.051,
+        "authorLon": -118.249
+      }
+    },
+    {
+      "id": "pick-lax-original-farmers-market",
+      "title": "Original Farmers Market",
+      "category": "market",
+      "summary": "Open-air stalls selling donuts, gumbo and produce since 1934, right beside The Grove shopping centre at Fairfax.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Original Farmers Market, Los Angeles",
+      "lat": 34.07177,
+      "lon": -118.36085,
+      "verified": {
+        "source": "overture",
+        "id": "35dcb42d-3bbf-40ea-bbf2-661f6c1fde63",
+        "name": "The Original Farmers Market",
+        "distanceM": 82,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.072,
+        "authorLon": -118.36
+      }
+    },
+    {
+      "id": "pick-lax-philippe-the-original",
+      "title": "Philippe the Original",
+      "category": "restaurant",
+      "summary": "Sawdust floors and French dip sandwiches near Union Station; Philippe's claims to have invented the sandwich in 1918.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Philippe the Original, Los Angeles",
+      "lat": 34.05961,
+      "lon": -118.23701,
+      "verified": {
+        "source": "overture",
+        "id": "cb2da762-274b-4ab5-9f19-1587f24c074c",
+        "name": "Philippe The Original",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.06,
+        "authorLon": -118.237
+      }
+    },
+    {
+      "id": "pick-lax-langers-delicatessen",
+      "title": "Langer's Delicatessen",
+      "category": "restaurant",
+      "summary": "MacArthur Park deli open since 1947, known for the #19: hot pastrami, coleslaw and Swiss on twice-baked rye.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Langer's Delicatessen, Los Angeles",
+      "lat": 34.05627,
+      "lon": -118.27677,
+      "verified": {
+        "source": "overture",
+        "id": "9b91ce4c-b5f9-4bf7-b9d6-e06d2ff4a8a1",
+        "name": "Langer's Delicatessen Restaurant",
+        "distanceM": 117,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.056,
+        "authorLon": -118.278
+      }
+    },
+    {
+      "id": "pick-lax-koreatown",
+      "title": "Koreatown",
+      "category": "restaurant",
+      "summary": "Korean barbecue, late-night soju bars and 24-hour spas packed into a few dense blocks west of downtown.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Koreatown, Los Angeles",
+      "lat": 34.07128,
+      "lon": -118.3093,
+      "verified": {
+        "source": "overture",
+        "id": "27057caa-ed45-488a-aaf5-9f9b4afcd409",
+        "name": "KOREATOWN",
+        "distanceM": 1284,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.062,
+        "authorLon": -118.301
+      }
+    },
+    {
+      "id": "pick-lax-sunset-strip",
+      "title": "Sunset Strip",
+      "category": "nightlife",
+      "summary": "The West Hollywood stretch of Sunset Boulevard, home to the Whisky a Go Go, the Roxy and a run of rooftop bars.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Sunset Strip, Los Angeles",
+      "lat": 34.09042,
+      "lon": -118.38412,
+      "verified": {
+        "source": "overture",
+        "id": "fe24dd3b-144d-472a-95ac-be992eefca56",
+        "name": "Sunset Strip",
+        "distanceM": 185,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.091,
+        "authorLon": -118.386
+      }
+    },
+    {
+      "id": "pick-lax-universal-studios-hollywood",
+      "title": "Universal Studios Hollywood",
+      "category": "theme_park",
+      "summary": "Working film studio and theme park; the Studio Tour tram and Super Nintendo World are the main reasons to go.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 150,
+      "mapsQuery": "Universal Studios Hollywood, Los Angeles",
+      "lat": 34.13811,
+      "lon": -118.35338,
+      "verified": {
+        "source": "overture",
+        "id": "d5ad3a2d-d2d5-4c23-a9b4-479b41668599",
+        "name": "ATM Universal Studios Hollywood",
+        "distanceM": 150,
+        "score": 0.943,
+        "release": "2026-12-16.0",
+        "authorLat": 34.138,
+        "authorLon": -118.355
+      }
+    },
+    {
+      "id": "pick-lax-disneyland",
+      "title": "Disneyland Resort",
+      "category": "theme_park",
+      "summary": "The original 1955 Disney park in Anaheim, with Disney California Adventure next door; go midweek for shorter waits.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 200,
+      "mapsQuery": "Disneyland Park, Anaheim",
+      "dayTrip": true,
+      "lat": 33.80874,
+      "lon": -117.92625,
+      "verified": {
+        "source": "overture",
+        "id": "c6e07995-72b7-449c-a07b-a2d6401c73c7",
+        "name": "Disneyland Hotel",
+        "distanceM": 761,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.812,
+        "authorLon": -117.919
+      }
+    },
+    {
+      "id": "pick-lax-dodger-stadium",
+      "title": "Dodger Stadium",
+      "category": "sports_venue",
+      "summary": "The 1962 ballpark in Chavez Ravine; a summer evening game with a Dodger Dog is classic Los Angeles.",
+      "durationMin": 210,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Dodger Stadium, Los Angeles",
+      "lat": 34.07356,
+      "lon": -118.24016,
+      "verified": {
+        "source": "overture",
+        "id": "0aa107ae-cc79-4143-b42a-546f7e586f7f",
+        "name": "Dodger Stadium",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.074,
+        "authorLon": -118.24
+      }
+    },
+    {
+      "id": "pick-lax-rodeo-drive",
+      "title": "Rodeo Drive",
+      "category": "shopping",
+      "summary": "Three blocks of luxury flagships in Beverly Hills; the Spanish Steps at Via Rodeo make the classic photo.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Rodeo Drive, Los Angeles",
+      "lat": 34.06935,
+      "lon": -118.40295,
+      "verified": {
+        "source": "overture",
+        "id": "324be71c-7215-4c70-8624-b958eb541d53",
+        "name": "Rodeo Drive",
+        "distanceM": 234,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.068,
+        "authorLon": -118.401
+      }
+    },
+    {
+      "id": "pick-lax-the-last-bookstore",
+      "title": "The Last Bookstore",
+      "category": "shopping",
+      "summary": "A cavernous downtown bookshop in an old bank lobby, with a tunnel of books and a vault upstairs.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "The Last Bookstore, Los Angeles",
+      "lat": 34.04768,
+      "lon": -118.24989,
+      "verified": {
+        "source": "overture",
+        "id": "1fc00a43-d7c2-472e-a613-179df6ef62dc",
+        "name": "The Last Bookstore",
+        "distanceM": 89,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.048,
+        "authorLon": -118.249
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-lax-downtown",
+      "name": "Downtown Los Angeles",
+      "vibes": [
+        "central",
+        "transit",
+        "culture"
+      ],
+      "lat": 34.047,
+      "lon": -118.252
+    },
+    {
+      "id": "area-lax-hollywood",
+      "name": "Hollywood",
+      "vibes": [
+        "nightlife",
+        "transit"
+      ],
+      "lat": 34.098,
+      "lon": -118.329
+    },
+    {
+      "id": "area-lax-west-hollywood",
+      "name": "West Hollywood",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": 34.09,
+      "lon": -118.362
+    },
+    {
+      "id": "area-lax-santa-monica",
+      "name": "Santa Monica",
+      "vibes": [
+        "beach",
+        "food"
+      ],
+      "lat": 34.016,
+      "lon": -118.491
+    }
+  ]
+}

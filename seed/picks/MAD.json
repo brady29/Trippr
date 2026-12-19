@@ -1,0 +1,687 @@
+{
+  "city": "MAD",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-mad-prado",
+      "title": "Prado Museum",
+      "nameLocal": "Museo del Prado",
+      "category": "museum",
+      "summary": "Velázquez's Las Meninas, Goya's black paintings and Bosch's Garden of Earthly Delights; plan the rooms you want before going.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 22,
+      "mapsQuery": "Museo del Prado, Madrid",
+      "lat": 40.41384,
+      "lon": -3.69174,
+      "verified": {
+        "source": "overture",
+        "id": "2a41a188-c7c4-4564-8cac-7be26cbd4a4e",
+        "name": "Café Prado",
+        "distanceM": 28,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.414,
+        "authorLon": -3.692
+      }
+    },
+    {
+      "id": "pick-mad-reina-sofia",
+      "title": "Reina Sofía Museum",
+      "nameLocal": "Museo Nacional Centro de Arte Reina Sofía",
+      "category": "museum",
+      "summary": "Spain's modern art museum, built around Picasso's Guernica, with Dalí and Miró in a former hospital with glass lifts.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 18,
+      "mapsQuery": "Museo Nacional Centro de Arte Reina Sofía, Madrid",
+      "lat": 40.40876,
+      "lon": -3.69342,
+      "verified": {
+        "source": "overture",
+        "id": "c3e82b8a-bae2-4f48-bf75-3833fc1d2c7d",
+        "name": "Plaza De La Reina Sofia",
+        "distanceM": 97,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 40.408,
+        "authorLon": -3.694
+      }
+    },
+    {
+      "id": "pick-mad-thyssen",
+      "title": "Thyssen-Bornemisza Museum",
+      "nameLocal": "Museo Nacional Thyssen-Bornemisza",
+      "category": "museum",
+      "summary": "A private collection walked in chronological order from Italian primitives to Pop Art, filling the gaps between the Prado and Reina Sofía.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Museo Nacional Thyssen-Bornemisza, Madrid",
+      "lat": 40.41593,
+      "lon": -3.69504,
+      "verified": {
+        "source": "overture",
+        "id": "95b11ac2-32cb-424d-a976-dc53f340dcc1",
+        "name": "Museo Nacional Thyssen-Bornemisza",
+        "distanceM": 9,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.416,
+        "authorLon": -3.695
+      }
+    },
+    {
+      "id": "pick-mad-royal-palace",
+      "title": "Royal Palace",
+      "nameLocal": "Palacio Real de Madrid",
+      "category": "castle_palace",
+      "summary": "The official royal residence, with a throne room, a Stradivarius quartet and the Royal Armoury; the Sabatini Gardens are free.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 22,
+      "mapsQuery": "Palacio Real de Madrid, Madrid",
+      "lat": 40.41794,
+      "lon": -3.71426,
+      "verified": {
+        "source": "overture",
+        "id": "91d8957f-68d0-4574-994b-bef9649f74f6",
+        "name": "Palacio Real de Madrid",
+        "distanceM": 23,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.418,
+        "authorLon": -3.714
+      }
+    },
+    {
+      "id": "pick-mad-plaza-mayor",
+      "title": "Plaza Mayor",
+      "category": "historic_site",
+      "summary": "A 17th-century arcaded square once used for bullfights and trials; the squid-sandwich bars sit in the lanes just off it.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Plaza Mayor, Madrid",
+      "lat": 40.41557,
+      "lon": -3.70737,
+      "verified": {
+        "source": "overture",
+        "id": "0b7e0956-e7fd-4eaf-8231-711bc323fc1b",
+        "name": "Plaza Mayor",
+        "distanceM": 8,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.4155,
+        "authorLon": -3.7074
+      }
+    },
+    {
+      "id": "pick-mad-retiro",
+      "title": "Retiro Park",
+      "nameLocal": "Parque del Buen Retiro",
+      "category": "park_garden",
+      "summary": "Madrid's great park, with rowing boats on the Estanque, the glass Palacio de Cristal and a rose garden in May.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parque del Buen Retiro, Madrid",
+      "lat": 40.41765,
+      "lon": -3.67776,
+      "verified": {
+        "source": "overture",
+        "id": "7397eef1-431e-4be2-bba4-b1287df673a4",
+        "name": "Retiro Coffee",
+        "distanceM": 605,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.415,
+        "authorLon": -3.684
+      }
+    },
+    {
+      "id": "pick-mad-temple-of-debod",
+      "title": "Temple of Debod",
+      "nameLocal": "Templo de Debod",
+      "category": "historic_site",
+      "summary": "A 2nd-century BC Egyptian temple rebuilt on a ridge above the Casa de Campo; the park around it is the city's sunset spot.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Templo de Debod, Madrid",
+      "lat": 40.42402,
+      "lon": -3.71777,
+      "verified": {
+        "source": "overture",
+        "id": "e612dd33-db6a-4785-8edb-dbbedaa5e28b",
+        "name": "Templo de Debod",
+        "distanceM": 19,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.424,
+        "authorLon": -3.718
+      }
+    },
+    {
+      "id": "pick-mad-madrid-rio",
+      "title": "Madrid Río",
+      "category": "park_garden",
+      "summary": "A long riverside park built over a buried motorway, with bike paths, playgrounds and bridges along the Manzanares.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Madrid Río, Madrid",
+      "lat": 40.40793,
+      "lon": -3.72265,
+      "verified": {
+        "source": "overture",
+        "id": "18ef60c9-80e9-46e2-8acc-f63bf77622e8",
+        "name": "Madrid Río",
+        "distanceM": 768,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.402,
+        "authorLon": -3.718
+      }
+    },
+    {
+      "id": "pick-mad-sorolla",
+      "title": "Sorolla Museum",
+      "nameLocal": "Museo Sorolla",
+      "category": "museum",
+      "summary": "The painter's own house and Andalusian-style garden, hung with his bright beach scenes exactly as he lived among them.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Museo Sorolla, Madrid",
+      "lat": 40.43529,
+      "lon": -3.6925,
+      "verified": {
+        "source": "overture",
+        "id": "63af45fc-8992-451c-b15a-9bdcd6c800d7",
+        "name": "Museo Sorolla",
+        "distanceM": 53,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.435,
+        "authorLon": -3.692
+      }
+    },
+    {
+      "id": "pick-mad-circulo-rooftop",
+      "title": "Círculo de Bellas Artes Rooftop",
+      "nameLocal": "Azotea del Círculo de Bellas Artes",
+      "category": "viewpoint",
+      "summary": "A rooftop terrace on an arts centre over Calle Alcalá, looking straight at the Metrópolis building dome and Gran Vía.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Azotea del Círculo de Bellas Artes, Madrid",
+      "lat": 40.4183,
+      "lon": -3.69647,
+      "verified": {
+        "source": "overture",
+        "id": "65811981-1123-444c-8a39-a32796a2ff01",
+        "name": "Círculo de Bellas Artes",
+        "distanceM": 56,
+        "score": 0.837,
+        "release": "2026-12-16.0",
+        "authorLat": 40.418,
+        "authorLon": -3.697
+      }
+    },
+    {
+      "id": "pick-mad-bernabeu",
+      "title": "Santiago Bernabéu Stadium",
+      "nameLocal": "Estadio Santiago Bernabéu",
+      "category": "sports_venue",
+      "summary": "Real Madrid's rebuilt stadium; the tour covers the trophy museum, dressing rooms and a panoramic walk above the pitch.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Estadio Santiago Bernabéu, Madrid",
+      "lat": 40.45304,
+      "lon": -3.68833,
+      "verified": {
+        "source": "overture",
+        "id": "8667476a-c2d9-4179-82b8-a709fecab565",
+        "name": "Estadio Santiago Bernabéu",
+        "distanceM": 29,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.453,
+        "authorLon": -3.688
+      }
+    },
+    {
+      "id": "pick-mad-teatro-real",
+      "title": "Teatro Real",
+      "category": "performance",
+      "summary": "The national opera house facing the Royal Palace; guided tours run by day, and the season mixes classics with new staging.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Teatro Real, Madrid",
+      "lat": 40.41828,
+      "lon": -3.71017,
+      "verified": {
+        "source": "overture",
+        "id": "8a06db84-1031-45d9-9cfe-bf0744425882",
+        "name": "Teatro Real",
+        "distanceM": 77,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.418,
+        "authorLon": -3.711
+      }
+    },
+    {
+      "id": "pick-mad-corral-de-la-moreria",
+      "title": "Corral de la Morería",
+      "category": "performance",
+      "summary": "A flamenco tablao running since 1956 near the Viaducto, with dinner seating close to the stage; book the later show.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Corral de la Morería, Madrid",
+      "lat": 40.41266,
+      "lon": -3.71419,
+      "verified": {
+        "source": "overture",
+        "id": "ec0ea488-adba-491a-8b27-e2542e78ef33",
+        "name": "Corral de la Morería",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.4128,
+        "authorLon": -3.7147
+      }
+    },
+    {
+      "id": "pick-mad-mercado-san-miguel",
+      "title": "Mercado de San Miguel",
+      "category": "street_food",
+      "summary": "An iron-and-glass 1916 market hall turned into tapas stalls, busy with oysters, croquetas and vermouth by the glass.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado de San Miguel, Madrid",
+      "lat": 40.41539,
+      "lon": -3.70895,
+      "verified": {
+        "source": "overture",
+        "id": "dc08a100-3c62-449f-960b-adcc03b23f77",
+        "name": "Mercado de San Miguel",
+        "distanceM": 5,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.4154,
+        "authorLon": -3.709
+      }
+    },
+    {
+      "id": "pick-mad-mercado-san-anton",
+      "title": "Mercado de San Antón",
+      "category": "market",
+      "summary": "A Chueca market with produce stalls downstairs, tapas counters above and a rooftop terrace bar.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado de San Antón, Madrid",
+      "lat": 40.4214,
+      "lon": -3.6979,
+      "verified": null
+    },
+    {
+      "id": "pick-mad-cava-baja",
+      "title": "Calle de la Cava Baja",
+      "category": "street_food",
+      "summary": "La Latina's tavern street, where tapas bars and old inns line both sides; the Sunday crawl after the Rastro is a local habit.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Calle de la Cava Baja, Madrid",
+      "lat": 40.41241,
+      "lon": -3.70911,
+      "verified": {
+        "source": "overture",
+        "id": "7732f836-e00b-43df-9cd3-a0110df55ff2",
+        "name": "Calle Cava Baja",
+        "distanceM": 56,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.4122,
+        "authorLon": -3.7085
+      }
+    },
+    {
+      "id": "pick-mad-san-gines",
+      "title": "Chocolatería San Ginés",
+      "category": "dessert_bakery",
+      "summary": "Churros and thick hot chocolate served since 1894 in a passage off Calle Arenal, busiest after midnight.",
+      "durationMin": 30,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "nightlife"
+      ],
+      "mapsQuery": "Chocolatería San Ginés, Madrid",
+      "lat": 40.41676,
+      "lon": -3.70679,
+      "verified": {
+        "source": "overture",
+        "id": "b114711e-ee9a-4c47-8506-412ad1a12940",
+        "name": "Chocolatería San Ginés",
+        "distanceM": 15,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.4169,
+        "authorLon": -3.7068
+      }
+    },
+    {
+      "id": "pick-mad-botin",
+      "title": "Sobrino de Botín",
+      "category": "restaurant",
+      "summary": "A restaurant open since 1725 and listed as the world's oldest, known for suckling pig roasted in its original wood oven.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Sobrino de Botín, Madrid",
+      "lat": 40.41425,
+      "lon": -3.70814,
+      "verified": {
+        "source": "overture",
+        "id": "220e52c2-0228-4ad7-b015-030e6f25571c",
+        "name": "Sobrino de Botín",
+        "distanceM": 17,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.4141,
+        "authorLon": -3.7081
+      }
+    },
+    {
+      "id": "pick-mad-el-rastro",
+      "title": "El Rastro",
+      "category": "market",
+      "summary": "A huge Sunday-morning flea market spilling down Ribera de Curtidores, with antiques shops open in the side streets too.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "mapsQuery": "El Rastro, Madrid",
+      "lat": 40.40731,
+      "lon": -3.70622,
+      "verified": {
+        "source": "overture",
+        "id": "383b8f40-d182-4c6c-ac5f-5f828345d490",
+        "name": "Rastro Bar",
+        "distanceM": 189,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 40.4087,
+        "authorLon": -3.7075
+      }
+    },
+    {
+      "id": "pick-mad-gran-via",
+      "title": "Gran Vía",
+      "category": "shopping",
+      "summary": "The early-20th-century boulevard of grand facades, flagship stores and theatres showing Spanish versions of musicals.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Gran Vía, Madrid",
+      "lat": 40.42028,
+      "lon": -3.70578,
+      "verified": {
+        "source": "overture",
+        "id": "15059f9a-855a-4cf7-9b02-d960cd909cbc",
+        "name": "Gran Via Shop",
+        "distanceM": 73,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.42,
+        "authorLon": -3.705
+      }
+    },
+    {
+      "id": "pick-mad-dos-de-mayo",
+      "title": "Plaza del Dos de Mayo",
+      "category": "nightlife",
+      "summary": "The heart of Malasaña, where terraces fill at dusk and the surrounding streets are packed with bars and indie clubs.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Plaza del Dos de Mayo, Madrid",
+      "lat": 40.42678,
+      "lon": -3.70409,
+      "verified": {
+        "source": "overture",
+        "id": "edf0e918-fe47-45b3-9a62-c5358f94ff74",
+        "name": "Plaza Dos de Mayo",
+        "distanceM": 52,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 40.4268,
+        "authorLon": -3.7047
+      }
+    },
+    {
+      "id": "pick-mad-toledo",
+      "title": "Toledo",
+      "category": "historic_site",
+      "summary": "A hilltop city of churches, synagogues and mosques inside a bend of the Tagus; the high-speed train takes about half an hour.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Toledo",
+      "dayTrip": true,
+      "lat": 39.85941,
+      "lon": -4.0217,
+      "verified": {
+        "source": "overture",
+        "id": "ddc64c9b-3d13-49b7-b083-200888210a12",
+        "name": "Café Bar Toledo",
+        "distanceM": 332,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.857,
+        "authorLon": -4.024
+      }
+    },
+    {
+      "id": "pick-mad-segovia",
+      "title": "Segovia",
+      "category": "historic_site",
+      "summary": "A Roman aqueduct, a cathedral and a fairy-tale Alcázar on one ridge; stay for roast suckling pig at lunch.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Segovia",
+      "dayTrip": true,
+      "lat": 40.94795,
+      "lon": -4.11835,
+      "verified": {
+        "source": "overture",
+        "id": "a5fa217e-0fc3-41e8-97bd-997094c42e76",
+        "name": "Segovia! The Shop",
+        "distanceM": 30,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.948,
+        "authorLon": -4.118
+      }
+    },
+    {
+      "id": "pick-mad-el-escorial",
+      "title": "Monastery of El Escorial",
+      "nameLocal": "Real Monasterio de San Lorenzo de El Escorial",
+      "category": "castle_palace",
+      "summary": "Philip II's granite monastery-palace at the foot of the Guadarrama, with royal tombs and a frescoed library.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 22,
+      "mapsQuery": "Real Monasterio de San Lorenzo de El Escorial",
+      "dayTrip": true,
+      "lat": 40.58778,
+      "lon": -4.12714,
+      "verified": {
+        "source": "overture",
+        "id": "357344e3-888c-4b89-9a24-4bb743ffc789",
+        "name": "Monasterio San Lorenzo de El Escorial",
+        "distanceM": 1766,
+        "score": 0.938,
+        "release": "2026-12-16.0",
+        "authorLat": 40.589,
+        "authorLon": -4.148
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-mad-sol-centro",
+      "name": "Sol and Centro",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 40.417,
+      "lon": -3.704
+    },
+    {
+      "id": "area-mad-la-latina",
+      "name": "La Latina",
+      "vibes": [
+        "food",
+        "nightlife",
+        "culture"
+      ],
+      "lat": 40.411,
+      "lon": -3.709
+    },
+    {
+      "id": "area-mad-malasana",
+      "name": "Malasaña",
+      "vibes": [
+        "nightlife",
+        "food",
+        "budget"
+      ],
+      "lat": 40.426,
+      "lon": -3.704
+    },
+    {
+      "id": "area-mad-barrio-de-las-letras",
+      "name": "Barrio de las Letras",
+      "vibes": [
+        "culture",
+        "food",
+        "central"
+      ],
+      "lat": 40.414,
+      "lon": -3.698
+    }
+  ]
+}

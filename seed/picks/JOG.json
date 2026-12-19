@@ -1,0 +1,677 @@
+{
+  "city": "JOG",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-jog-kraton",
+      "title": "Yogyakarta Kraton",
+      "nameLocal": "Keraton Ngayogyakarta Hadiningrat",
+      "category": "castle_palace",
+      "summary": "The sultan's living palace, a maze of pavilions with gamelan or dance performances most mornings.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 3,
+      "mapsQuery": "Keraton Yogyakarta",
+      "lat": -7.80533,
+      "lon": 110.36432,
+      "verified": {
+        "source": "overture",
+        "id": "7618d9ac-fa7c-401e-b128-9c6bb0d12554",
+        "name": "Keraton Ngayogyakarta Hadiningrat",
+        "distanceM": 14,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.8053,
+        "authorLon": 110.3642
+      }
+    },
+    {
+      "id": "pick-jog-taman-sari",
+      "title": "Taman Sari Water Castle",
+      "nameLocal": "Taman Sari",
+      "category": "castle_palace",
+      "summary": "The 18th-century royal pleasure garden of bathing pools, plus an underground mosque reached through the old village.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Taman Sari, Yogyakarta",
+      "lat": -7.81009,
+      "lon": 110.35948,
+      "verified": {
+        "source": "overture",
+        "id": "ea855846-8b37-45ea-9a4b-dab2e497da9f",
+        "name": "Taman Sari Water Castle",
+        "distanceM": 14,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.81,
+        "authorLon": 110.3594
+      }
+    },
+    {
+      "id": "pick-jog-prambanan",
+      "title": "Prambanan Temple",
+      "nameLocal": "Candi Prambanan",
+      "category": "temple_shrine",
+      "summary": "A 9th-century Hindu complex of soaring stone spires carved with the Ramayana; arrive at opening or for late-afternoon light.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Candi Prambanan, Yogyakarta",
+      "lat": -7.75202,
+      "lon": 110.49146,
+      "verified": {
+        "source": "overture",
+        "id": "209ca113-7fa8-4b2f-a38e-8845fd224017",
+        "name": "Prambanan Temple",
+        "distanceM": 5,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.752,
+        "authorLon": 110.4915
+      }
+    },
+    {
+      "id": "pick-jog-ramayana-ballet",
+      "title": "Ramayana Ballet Prambanan",
+      "nameLocal": "Sendratari Ramayana Prambanan",
+      "category": "performance",
+      "summary": "The Ramayana told in Javanese dance and gamelan on an open-air stage with the lit Prambanan temples behind.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Sendratari Ramayana Prambanan",
+      "lat": -7.75298,
+      "lon": 110.48833,
+      "verified": {
+        "source": "overture",
+        "id": "2520281a-4bd8-45cd-b88c-756edf35c0e8",
+        "name": "Ramayana Ballet Prambanan",
+        "distanceM": 527,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.754,
+        "authorLon": 110.493
+      }
+    },
+    {
+      "id": "pick-jog-ratu-boko",
+      "title": "Ratu Boko",
+      "nameLocal": "Situs Ratu Boko",
+      "category": "historic_site",
+      "summary": "Hilltop ruins of a 9th-century palace complex with a great stone gateway, best known for sunsets over Prambanan.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Situs Ratu Boko, Yogyakarta",
+      "lat": -7.77054,
+      "lon": 110.4894,
+      "verified": {
+        "source": "overture",
+        "id": "6fcdaf39-98ec-4757-a115-fead3d9804df",
+        "name": "Ratu Boko",
+        "distanceM": 45,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.7705,
+        "authorLon": 110.489
+      }
+    },
+    {
+      "id": "pick-jog-borobudur",
+      "title": "Borobudur Temple",
+      "nameLocal": "Candi Borobudur",
+      "category": "temple_shrine",
+      "summary": "The world's largest Buddhist monument, nine stacked terraces of reliefs and stupas; climbing slots are limited, so book ahead.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Candi Borobudur, Magelang",
+      "lat": -7.60788,
+      "lon": 110.20375,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "9946c331-32b1-4764-889b-a951099cb0a7",
+        "name": "Borobudur Temple",
+        "distanceM": 6,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.6079,
+        "authorLon": 110.2038
+      }
+    },
+    {
+      "id": "pick-jog-sonobudoyo",
+      "title": "Sonobudoyo Museum",
+      "nameLocal": "Museum Sonobudoyo",
+      "category": "museum",
+      "summary": "Javanese masks, keris daggers, wayang puppets and batik in a museum on the north square, with shadow puppet shows some nights.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Museum Sonobudoyo, Yogyakarta",
+      "lat": -7.80218,
+      "lon": 110.36411,
+      "verified": {
+        "source": "overture",
+        "id": "8c423cc7-103e-40b9-969e-0b85e4b2a815",
+        "name": "Museum Sonobudoyo",
+        "distanceM": 47,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.8023,
+        "authorLon": 110.3637
+      }
+    },
+    {
+      "id": "pick-jog-vredeburg",
+      "title": "Fort Vredeburg Museum",
+      "nameLocal": "Museum Benteng Vredeburg",
+      "category": "museum",
+      "summary": "A Dutch fort of 1760 at the end of Malioboro, now a museum of dioramas on Indonesia's struggle for independence.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Benteng Vredeburg, Yogyakarta",
+      "lat": -7.79979,
+      "lon": 110.367,
+      "verified": {
+        "source": "overture",
+        "id": "c1a963ee-3015-4679-bca5-b0e30f4ea5ef",
+        "name": "Benteng Vredeburg",
+        "distanceM": 95,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.8003,
+        "authorLon": 110.3663
+      }
+    },
+    {
+      "id": "pick-jog-ullen-sentalu",
+      "title": "Ullen Sentalu Museum",
+      "nameLocal": "Museum Ullen Sentalu",
+      "category": "museum",
+      "summary": "A guided tour through stone galleries on Merapi's cool slopes, telling the stories of Javanese royal women and batik.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Museum Ullen Sentalu, Kaliurang",
+      "lat": -7.59806,
+      "lon": 110.42309,
+      "verified": {
+        "source": "overture",
+        "id": "bab52cdf-46e8-4c62-b0d3-81901773255a",
+        "name": "Museum Ullen Sentalu",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.598,
+        "authorLon": 110.4235
+      }
+    },
+    {
+      "id": "pick-jog-kotagede",
+      "title": "Kotagede",
+      "category": "historic_site",
+      "summary": "The old Mataram capital, with silver workshops, walled lanes and the royal cemetery beside the Great Mosque.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Kotagede, Yogyakarta",
+      "lat": -7.82796,
+      "lon": 110.40028,
+      "verified": {
+        "source": "overture",
+        "id": "8afa2ad5-03d1-408b-adfe-aa74c6acc388",
+        "name": "Toko Kotagede",
+        "distanceM": 154,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": -7.8285,
+        "authorLon": 110.399
+      }
+    },
+    {
+      "id": "pick-jog-tugu",
+      "title": "Tugu Yogyakarta",
+      "nameLocal": "Tugu Pal Putih",
+      "category": "monument",
+      "summary": "The white obelisk on the axis linking Merapi, the Kraton and the sea, busiest at night when locals pose for photos.",
+      "durationMin": 20,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Tugu Yogyakarta",
+      "lat": -7.78326,
+      "lon": 110.36711,
+      "verified": {
+        "source": "overture",
+        "id": "e4612b48-f8c2-43bf-abe1-ff5890a70203",
+        "name": "Tugu Yogyakarta",
+        "distanceM": 40,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.7829,
+        "authorLon": 110.3671
+      }
+    },
+    {
+      "id": "pick-jog-alun-alun-kidul",
+      "title": "Alun-Alun Kidul",
+      "category": "landmark",
+      "summary": "The south palace square where locals try to walk blindfolded between two banyan trees, and pedal lit-up carts at night.",
+      "durationMin": 60,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Alun-Alun Kidul, Yogyakarta",
+      "lat": -7.81186,
+      "lon": 110.36314,
+      "verified": {
+        "source": "overture",
+        "id": "d29f051e-7e6a-4d7e-8731-b4109ecb0d91",
+        "name": "Alun-Alun Kidul",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.8115,
+        "authorLon": 110.3632
+      }
+    },
+    {
+      "id": "pick-jog-merapi-museum",
+      "title": "Merapi Volcano Museum",
+      "nameLocal": "Museum Gunungapi Merapi",
+      "category": "science_tech",
+      "summary": "A museum on the volcano's slope explaining Merapi's eruptions, with a model of the mountain; jeep lava tours start nearby.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Museum Gunungapi Merapi, Yogyakarta",
+      "lat": -7.61682,
+      "lon": 110.42398,
+      "verified": {
+        "source": "overture",
+        "id": "febd7b7a-5aac-495f-a6c4-c9bb7eb04b50",
+        "name": "Museum Gunungapi Merapi",
+        "distanceM": 157,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.6155,
+        "authorLon": 110.4245
+      }
+    },
+    {
+      "id": "pick-jog-mangunan",
+      "title": "Mangunan Pine Forest",
+      "nameLocal": "Hutan Pinus Mangunan",
+      "category": "park_garden",
+      "summary": "Tall pines on a ridge in the Bantul hills, cool and shady, with viewpoints like Puncak Becici a short ride away.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Hutan Pinus Mangunan, Bantul",
+      "lat": -7.92588,
+      "lon": 110.43063,
+      "verified": {
+        "source": "overture",
+        "id": "1555cb73-f7dc-414f-8166-fb37e5aebf6f",
+        "name": "Hutan Pinus",
+        "distanceM": 80,
+        "score": 0.714,
+        "release": "2026-12-16.0",
+        "authorLat": -7.9265,
+        "authorLon": 110.431,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-jog-parangtritis",
+      "title": "Parangtritis Beach",
+      "nameLocal": "Pantai Parangtritis",
+      "category": "beach",
+      "summary": "A black-sand beach with big surf and dunes, linked to the sea goddess Nyi Roro Kidul; too rough to swim, best at sunset.",
+      "durationMin": 480,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Pantai Parangtritis",
+      "lat": -8.02467,
+      "lon": 110.32977,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "e783349e-109f-40ec-9b77-3396952e3e2f",
+        "name": "Parangtritis Beach",
+        "distanceM": 93,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.025,
+        "authorLon": 110.329
+      }
+    },
+    {
+      "id": "pick-jog-jomblang-cave",
+      "title": "Jomblang Cave",
+      "nameLocal": "Goa Jomblang",
+      "category": "nature_spot",
+      "summary": "Abseil into a collapsed sinkhole and walk to a cave where shafts of light fall around midday; bookings required.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Goa Jomblang, Gunungkidul",
+      "lat": -8.02869,
+      "lon": 110.63833,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "15aeb83c-0da1-4e73-bba2-6e8105454d3d",
+        "name": "Jomblang Cave",
+        "distanceM": 150,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.03,
+        "authorLon": 110.638
+      }
+    },
+    {
+      "id": "pick-jog-malioboro",
+      "title": "Malioboro Street",
+      "nameLocal": "Jalan Malioboro",
+      "category": "shopping",
+      "summary": "The city's main street of batik shops, street musicians and becak, busiest and liveliest in the evening.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "mapsQuery": "Jalan Malioboro, Yogyakarta",
+      "lat": -7.79384,
+      "lon": 110.36549,
+      "verified": {
+        "source": "overture",
+        "id": "d1666f25-b1f2-4747-a6b2-1e064e91aaed",
+        "name": "Malioboro Street",
+        "distanceM": 142,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.7926,
+        "authorLon": 110.3658
+      }
+    },
+    {
+      "id": "pick-jog-beringharjo",
+      "title": "Beringharjo Market",
+      "nameLocal": "Pasar Beringharjo",
+      "category": "market",
+      "summary": "The city's old market, with batik on the ground floor, spices and jamu herbs above, and snack sellers at the entrance.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Pasar Beringharjo, Yogyakarta",
+      "lat": -7.79884,
+      "lon": 110.3654,
+      "verified": {
+        "source": "overture",
+        "id": "4ab68e00-0063-4fa1-b3ca-cab9760248a2",
+        "name": "Pasar Beringharjo",
+        "distanceM": 19,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.7987,
+        "authorLon": 110.3655
+      }
+    },
+    {
+      "id": "pick-jog-gudeg-wijilan",
+      "title": "Gudeg Wijilan",
+      "nameLocal": "Sentra Gudeg Wijilan",
+      "category": "street_food",
+      "summary": "A street of gudeg houses east of the palace selling Yogya's slow-cooked young jackfruit stew with chicken and egg.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Gudeg Wijilan, Yogyakarta",
+      "lat": -7.80747,
+      "lon": 110.35618,
+      "verified": {
+        "source": "overture",
+        "id": "26d4041b-290f-45a4-9064-054a2b2dda2c",
+        "name": "Gudeg Wijilan",
+        "distanceM": 1228,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.8058,
+        "authorLon": 110.3672
+      }
+    },
+    {
+      "id": "pick-jog-kopi-joss",
+      "title": "Angkringan Kopi Joss Lik Man",
+      "category": "street_food",
+      "summary": "A roadside angkringan by Tugu station serving coffee with a glowing lump of charcoal dropped in, plus tiny rice packets.",
+      "durationMin": 45,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Angkringan Lik Man, Yogyakarta",
+      "lat": -7.7898,
+      "lon": 110.36497,
+      "verified": {
+        "source": "overture",
+        "id": "d34720ea-7cce-4ef5-ba52-3c0e8c10e2a7",
+        "name": "Angkringan Kopi Jos Lik Man",
+        "distanceM": 85,
+        "score": 0.976,
+        "release": "2026-12-16.0",
+        "authorLat": -7.7892,
+        "authorLon": 110.3645
+      }
+    },
+    {
+      "id": "pick-jog-sate-klathak-pak-pong",
+      "title": "Sate Klathak Pak Pong",
+      "category": "restaurant",
+      "summary": "Goat satay grilled on bicycle spokes and seasoned only with salt, at a busy warung in Imogiri south of the city.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Sate Klathak Pak Pong, Bantul",
+      "lat": -7.8714,
+      "lon": 110.38746,
+      "verified": {
+        "source": "overture",
+        "id": "bc9f7b25-58e5-4881-8984-ec0bced9a249",
+        "name": "Sate Klathak Pak Pong",
+        "distanceM": 1087,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.865,
+        "authorLon": 110.38
+      }
+    },
+    {
+      "id": "pick-jog-bakpia-pathok",
+      "title": "Bakpia Pathok",
+      "category": "dessert_bakery",
+      "summary": "The street where the city's mung-bean pastries are baked and sold by the box; watch them come out of the oven.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Bakpia Pathok, Yogyakarta",
+      "lat": -7.79761,
+      "lon": 110.35841,
+      "verified": {
+        "source": "overture",
+        "id": "766f26e3-b107-4db1-9f59-7ccc6aa88adc",
+        "name": "Bakpia Pathok",
+        "distanceM": 346,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.7945,
+        "authorLon": 110.3585
+      }
+    },
+    {
+      "id": "pick-jog-prawirotaman",
+      "title": "Prawirotaman",
+      "nameLocal": "Jalan Prawirotaman",
+      "category": "bar",
+      "summary": "The backpacker street south of the Kraton, lined with cafés, small bars and guesthouses, busiest after dark.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Jalan Prawirotaman, Yogyakarta",
+      "lat": -7.81584,
+      "lon": 110.36823,
+      "verified": {
+        "source": "overture",
+        "id": "18620af0-d26e-4b4f-b002-025e0f41e9fc",
+        "name": "The Cube Hotel Prawirotaman",
+        "distanceM": 430,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": -7.8195,
+        "authorLon": 110.3695
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-jog-malioboro",
+      "name": "Malioboro",
+      "vibes": [
+        "central",
+        "transit",
+        "budget"
+      ],
+      "lat": -7.7926,
+      "lon": 110.3658
+    },
+    {
+      "id": "area-jog-prawirotaman",
+      "name": "Prawirotaman",
+      "vibes": [
+        "food",
+        "nightlife",
+        "budget"
+      ],
+      "lat": -7.819,
+      "lon": 110.369
+    },
+    {
+      "id": "area-jog-kraton",
+      "name": "Kraton and Taman Sari",
+      "vibes": [
+        "culture",
+        "quiet"
+      ],
+      "lat": -7.807,
+      "lon": 110.362
+    },
+    {
+      "id": "area-jog-kotabaru",
+      "name": "Kotabaru",
+      "vibes": [
+        "quiet",
+        "central"
+      ],
+      "lat": -7.785,
+      "lon": 110.372
+    }
+  ]
+}

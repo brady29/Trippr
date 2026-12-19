@@ -1,0 +1,459 @@
+{
+  "city": "LPQ",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-lpq-royal-palace",
+      "title": "Royal Palace Museum",
+      "nameLocal": "ພິພິທະພັນພະລາດຊະວັງຫຼວງພະບາງ",
+      "category": "museum",
+      "summary": "The former king's palace, kept with its throne room and gifts from foreign states; Haw Pha Bang in the grounds holds the sacred Buddha.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Royal Palace Museum, Luang Prabang",
+      "lat": 19.89218,
+      "lon": 102.13556,
+      "verified": {
+        "source": "overture",
+        "id": "809cedfc-cdca-4f53-939c-779586609741",
+        "name": "Royal Palace & National Museum",
+        "distanceM": 249,
+        "score": 0.786,
+        "release": "2026-12-16.0",
+        "authorLat": 19.89,
+        "authorLon": 102.135,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-lpq-wat-xieng-thong",
+      "title": "Wat Xieng Thong",
+      "nameLocal": "ວັດຊຽງທອງ",
+      "category": "temple_shrine",
+      "summary": "The town's grandest temple, from 1560, with sweeping low roofs and a glass mosaic Tree of Life on the back wall of the sim.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Wat Xieng Thong, Luang Prabang",
+      "lat": 19.89744,
+      "lon": 102.14323,
+      "verified": {
+        "source": "overture",
+        "id": "3ac90d0a-84d6-4c99-8332-8999866047ab",
+        "name": "ວັດຊຽງທອງ Temple of the Golden City",
+        "distanceM": 55,
+        "score": 0.762,
+        "release": "2026-12-16.0",
+        "authorLat": 19.897,
+        "authorLon": 102.143,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-lpq-mount-phousi",
+      "title": "Mount Phousi",
+      "nameLocal": "ພູສີ",
+      "category": "viewpoint",
+      "summary": "A 300-step climb in the middle of town to a gilded stupa and a view over the Mekong and Nam Khan rivers; busy at sunset.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Mount Phousi, Luang Prabang",
+      "lat": 19.89018,
+      "lon": 102.13706,
+      "verified": {
+        "source": "overture",
+        "id": "f784f409-1656-435f-8285-f1996a3fc51f",
+        "name": "ພູສີ",
+        "distanceM": 164,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 19.889,
+        "authorLon": 102.138
+      }
+    },
+    {
+      "id": "pick-lpq-wat-mai",
+      "title": "Wat Mai",
+      "nameLocal": "ວັດໃໝ່",
+      "category": "temple_shrine",
+      "summary": "A five-tiered temple next to the palace with a gilded relief façade depicting village life and the Ramayana.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Wat Mai, Luang Prabang",
+      "lat": 19.889,
+      "lon": 102.134,
+      "verified": null
+    },
+    {
+      "id": "pick-lpq-wat-visoun",
+      "title": "Wat Visoun",
+      "nameLocal": "ວັດວິຊຸນ",
+      "category": "temple_shrine",
+      "summary": "One of the oldest temples in town, with the watermelon-shaped That Makmo stupa and a collection of old Buddha images.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Wat Visoun, Luang Prabang",
+      "lat": 19.886,
+      "lon": 102.1377,
+      "verified": {
+        "source": "overture",
+        "id": "0c7bbfd0-a601-4ad6-aaa1-cba959cd0184",
+        "name": "Visoun Restaurant",
+        "distanceM": 225,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 19.884,
+        "authorLon": 102.138
+      }
+    },
+    {
+      "id": "pick-lpq-alms-giving",
+      "title": "Morning alms giving",
+      "nameLocal": "ຕັກບາດ",
+      "category": "landmark",
+      "summary": "At first light saffron-robed monks walk Sakkaline Road collecting sticky rice; watch quietly from across the street.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Sakkaline Road, Luang Prabang",
+      "lat": 19.893,
+      "lon": 102.139,
+      "verified": null
+    },
+    {
+      "id": "pick-lpq-taec",
+      "title": "Traditional Arts and Ethnology Centre",
+      "nameLocal": "TAEC",
+      "category": "museum",
+      "summary": "A small museum on the cultures of the hill tribes of northern Laos, with textiles, costumes and a craft shop.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 4,
+      "mapsQuery": "TAEC, Luang Prabang",
+      "lat": 19.88852,
+      "lon": 102.13522,
+      "verified": {
+        "source": "overture",
+        "id": "dd92d278-d164-41ae-aaf7-f60b23790f5e",
+        "name": "Traditional Arts and Ethnology Centre",
+        "distanceM": 288,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 19.887,
+        "authorLon": 102.133
+      }
+    },
+    {
+      "id": "pick-lpq-uxo-visitor-centre",
+      "title": "UXO Laos Visitor Centre",
+      "nameLocal": "UXO Lao",
+      "category": "museum",
+      "summary": "A free exhibit on the bombs dropped on Laos during the Vietnam War and the long work of clearing them.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "UXO Lao, Luang Prabang",
+      "lat": 19.88194,
+      "lon": 102.13644,
+      "verified": {
+        "source": "overture",
+        "id": "7d7bb7e5-98a7-4c54-8388-168970c3de9e",
+        "name": "UXO Lao Visitor Center",
+        "distanceM": 275,
+        "score": 0.88,
+        "release": "2026-12-16.0",
+        "authorLat": 19.884,
+        "authorLon": 102.135
+      }
+    },
+    {
+      "id": "pick-lpq-ock-pop-tok",
+      "title": "Ock Pop Tok Living Crafts Centre",
+      "nameLocal": "Ock Pop Tok",
+      "category": "shopping",
+      "summary": "A weaving centre on the Mekong with tours of the looms and dye garden, classes, a café and a shop of fine textiles.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Ock Pop Tok, Luang Prabang",
+      "lat": 19.87857,
+      "lon": 102.12102,
+      "verified": {
+        "source": "overture",
+        "id": "5f3748e2-b989-4721-8682-875d3b45205a",
+        "name": "The Living Craft Centre By Ock Pop Tok",
+        "distanceM": 1983,
+        "score": 0.764,
+        "release": "2026-12-16.0",
+        "authorLat": 19.896,
+        "authorLon": 102.117,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-lpq-night-market",
+      "title": "Night Market",
+      "nameLocal": "ຕະຫຼາດມືດ",
+      "category": "shopping",
+      "summary": "Sisavangvong Road closes each evening for rows of hill-tribe textiles, paper lanterns and silver under red tents.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Night Market, Luang Prabang",
+      "lat": 19.88936,
+      "lon": 102.13376,
+      "verified": {
+        "source": "overture",
+        "id": "5640d66e-2650-46a6-b73f-da2486bd2534",
+        "name": "Night Market",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 19.889,
+        "authorLon": 102.134
+      }
+    },
+    {
+      "id": "pick-lpq-food-alley",
+      "title": "Night market food alley",
+      "nameLocal": "ຕະຫຼາດອາຫານ",
+      "category": "street_food",
+      "summary": "A narrow lane off the night market of vegetarian buffet stalls, grilled fish and sticky rice at shared tables.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Night Market food alley, Luang Prabang",
+      "lat": 19.88936,
+      "lon": 102.13376,
+      "verified": {
+        "source": "overture",
+        "id": "5640d66e-2650-46a6-b73f-da2486bd2534",
+        "name": "Night Market",
+        "distanceM": 171,
+        "score": 0.815,
+        "release": "2026-12-16.0",
+        "authorLat": 19.888,
+        "authorLon": 102.133
+      }
+    },
+    {
+      "id": "pick-lpq-morning-market",
+      "title": "Morning Market",
+      "nameLocal": "ຕະຫຼາດເຊົ້າ",
+      "category": "market",
+      "summary": "A riverside lane of early stalls selling Mekong fish, river weed sheets, herbs and forest produce to local cooks.",
+      "durationMin": 40,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Morning Market, Luang Prabang",
+      "lat": 19.89085,
+      "lon": 102.13408,
+      "verified": {
+        "source": "overture",
+        "id": "eebdfe9d-1b14-4c1e-9892-a1a4207148a9",
+        "name": "ຕະຫລາດເຊົ້າ",
+        "distanceM": 306,
+        "score": 0.859,
+        "release": "2026-12-16.0",
+        "authorLat": 19.891,
+        "authorLon": 102.137
+      }
+    },
+    {
+      "id": "pick-lpq-utopia",
+      "title": "Utopia",
+      "nameLocal": "Utopia Bar",
+      "category": "bar",
+      "summary": "A garden bar on the Nam Khan with cushions, a volleyball court and morning yoga, a backpacker fixture for years.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "views"
+      ],
+      "mapsQuery": "Utopia, Luang Prabang",
+      "lat": 19.88808,
+      "lon": 102.14005,
+      "verified": {
+        "source": "overture",
+        "id": "b7d59620-b000-4b75-b0fd-0b5d614d51a5",
+        "name": "Utopia",
+        "distanceM": 156,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 19.887,
+        "authorLon": 102.141
+      }
+    },
+    {
+      "id": "pick-lpq-mekong-sunset-cruise",
+      "title": "Mekong sunset cruise",
+      "nameLocal": "ແມ່ນ້ຳຂອງ",
+      "category": "tour",
+      "summary": "Slow wooden boats leave the Mekong bank by the main road for an hour-long trip upstream as the sun drops behind the hills.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Mekong sunset cruise, Luang Prabang",
+      "lat": 19.892,
+      "lon": 102.137,
+      "verified": null
+    },
+    {
+      "id": "pick-lpq-kuang-si-falls",
+      "title": "Kuang Si Falls",
+      "nameLocal": "ຕາດກວາງຊີ",
+      "category": "nature_spot",
+      "summary": "Turquoise limestone pools cascading down a forested hill, with a bear rescue centre at the entrance; swim in the lower pools.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Kuang Si Falls",
+      "lat": 19.749,
+      "lon": 101.991,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-lpq-tat-sae-falls",
+      "title": "Tad Sae Waterfall",
+      "nameLocal": "ຕາດແສ້",
+      "category": "nature_spot",
+      "summary": "Wide tiers of shallow turquoise pools reached by a short boat ride; at its best from August to November.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Tad Sae Waterfall",
+      "lat": 19.76,
+      "lon": 102.2,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-lpq-pak-ou-caves",
+      "title": "Pak Ou Caves",
+      "nameLocal": "ຖ້ຳຕິ່ງ",
+      "category": "temple_shrine",
+      "summary": "Two river caves crammed with thousands of Buddha statues, reached by a two-hour boat ride up the Mekong.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Pak Ou Caves",
+      "lat": 20.04919,
+      "lon": 102.21098,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "68ae334a-f307-4a92-a293-ec840c9f669c",
+        "name": "Pak Ou Caves",
+        "distanceM": 739,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.05,
+        "authorLon": 102.218
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-lpq-peninsula",
+      "name": "Old town peninsula",
+      "vibes": [
+        "central",
+        "culture",
+        "food"
+      ],
+      "lat": 19.892,
+      "lon": 102.139
+    },
+    {
+      "id": "area-lpq-nam-khan",
+      "name": "Nam Khan riverside",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 19.886,
+      "lon": 102.142
+    },
+    {
+      "id": "area-lpq-dara-market",
+      "name": "Around Dara Market",
+      "vibes": [
+        "budget",
+        "transit"
+      ],
+      "lat": 19.882,
+      "lon": 102.136
+    }
+  ]
+}

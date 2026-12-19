@@ -1,0 +1,502 @@
+{
+  "city": "PDL",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-pdl-portas-da-cidade",
+      "title": "Portas da Cidade",
+      "category": "monument",
+      "summary": "Three 18th-century basalt arches that once opened onto the harbour, now the symbol of the city on its main square.",
+      "durationMin": 15,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Portas da Cidade, Ponta Delgada",
+      "lat": 37.73948,
+      "lon": -25.66842,
+      "verified": {
+        "source": "overture",
+        "id": "860ac64d-1cf6-4a04-936d-b2b8a3194b5b",
+        "name": "Portas da Cidade",
+        "distanceM": 136,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.739,
+        "authorLon": -25.667
+      }
+    },
+    {
+      "id": "pick-pdl-igreja-matriz",
+      "title": "Igreja Matriz de São Sebastião",
+      "category": "place_of_worship",
+      "summary": "The mother church behind the city gates, with a Manueline limestone portal and a gilded altar inside.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Igreja Matriz de São Sebastião, Ponta Delgada",
+      "lat": 37.74008,
+      "lon": -25.66827,
+      "verified": {
+        "source": "overture",
+        "id": "eaecf57b-bee6-4a1c-9945-24ac12ea5e83",
+        "name": "Igreja Matriz de São Sebastião",
+        "distanceM": 233,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.739,
+        "authorLon": -25.666
+      }
+    },
+    {
+      "id": "pick-pdl-museu-carlos-machado",
+      "title": "Museu Carlos Machado",
+      "category": "museum",
+      "summary": "The Azores' oldest museum in a former convent, covering natural history, island art and gilded church treasures.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Museu Carlos Machado, Ponta Delgada",
+      "lat": 37.74335,
+      "lon": -25.66772,
+      "verified": {
+        "source": "overture",
+        "id": "45c099b9-5e5a-4f88-af13-f1012542fdb7",
+        "name": "Museu Carlos Machado",
+        "distanceM": 360,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.742,
+        "authorLon": -25.664
+      }
+    },
+    {
+      "id": "pick-pdl-forte-sao-bras",
+      "title": "Forte de São Brás",
+      "category": "historic_site",
+      "summary": "A 16th-century seafront fortress built against pirates, now housing a small military museum.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Forte de São Brás, Ponta Delgada",
+      "lat": 37.73631,
+      "lon": -25.67277,
+      "verified": {
+        "source": "overture",
+        "id": "ee0c3acc-0bdf-47a7-91d2-be9f149a5f12",
+        "name": "Forte de São Brás",
+        "distanceM": 80,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.737,
+        "authorLon": -25.673
+      }
+    },
+    {
+      "id": "pick-pdl-jardim-antonio-borges",
+      "title": "Jardim António Borges",
+      "category": "park_garden",
+      "summary": "A 19th-century romantic garden with grottoes, a fern-lined ravine and giant Moreton Bay fig trees.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jardim António Borges, Ponta Delgada",
+      "lat": 37.74368,
+      "lon": -25.67662,
+      "verified": {
+        "source": "overture",
+        "id": "d9d4a630-3b4c-4e7b-b9fa-dfe773615b82",
+        "name": "Jardim Antonio Borges",
+        "distanceM": 448,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.742,
+        "authorLon": -25.672
+      }
+    },
+    {
+      "id": "pick-pdl-mercado-da-graca",
+      "title": "Mercado da Graça",
+      "category": "market",
+      "summary": "The city's covered market for Azorean pineapples, passion fruit, São Jorge cheese and fresh fish.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado da Graça, Ponta Delgada",
+      "lat": 37.74203,
+      "lon": -25.66431,
+      "verified": {
+        "source": "overture",
+        "id": "f8152d7d-f2bd-471c-b269-7901d46eeccc",
+        "name": "Mercado da Graça",
+        "distanceM": 28,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.742,
+        "authorLon": -25.664
+      }
+    },
+    {
+      "id": "pick-pdl-plantacao-arruda",
+      "title": "Arruda Pineapple Plantation",
+      "nameLocal": "Plantação de Ananases A. Arruda",
+      "category": "market",
+      "summary": "Glasshouses on the city edge where Azorean pineapples are slowly grown with smoke; taste the liqueur and jam afterwards.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Plantação de Ananases A. Arruda, Ponta Delgada",
+      "lat": 37.76315,
+      "lon": -25.64126,
+      "verified": {
+        "source": "overture",
+        "id": "25a297d0-e75c-4eda-b6d7-13d771486e7f",
+        "name": "Plantação Ananases A Arruda",
+        "distanceM": 2062,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.752,
+        "authorLon": -25.66
+      }
+    },
+    {
+      "id": "pick-pdl-portas-do-mar",
+      "title": "Portas do Mar",
+      "category": "tour",
+      "summary": "The waterfront marina terminal, where whale-watching boats leave and bars and restaurants line the promenade.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Portas do Mar, Ponta Delgada",
+      "lat": 37.73964,
+      "lon": -25.66277,
+      "verified": {
+        "source": "overture",
+        "id": "3991c520-f6c0-4237-8f38-4c20c9180ba5",
+        "name": "Portas do Mar",
+        "distanceM": 194,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.738,
+        "authorLon": -25.662
+      }
+    },
+    {
+      "id": "pick-pdl-vista-do-rei",
+      "title": "Miradouro da Vista do Rei",
+      "category": "viewpoint",
+      "summary": "The classic lookout over the twin blue and green lakes in the Sete Cidades crater.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Miradouro da Vista do Rei, Ponta Delgada",
+      "lat": 37.83923,
+      "lon": -25.79478,
+      "verified": {
+        "source": "overture",
+        "id": "ce711c4d-7892-4a5e-b340-c46598af6df5",
+        "name": "Miradouro da Vista do Rei",
+        "distanceM": 881,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.841,
+        "authorLon": -25.785
+      }
+    },
+    {
+      "id": "pick-pdl-lagoa-do-fogo",
+      "title": "Lagoa do Fogo",
+      "category": "viewpoint",
+      "summary": "A wild crater lake high in the island's centre with a white sand shore; a steep trail leads down from the road viewpoint.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lagoa do Fogo, Ponta Delgada",
+      "lat": 37.76377,
+      "lon": -25.49495,
+      "verified": {
+        "source": "overture",
+        "id": "dfb5288f-d774-4bdf-9c4b-475a6895b6f0",
+        "name": "Lagoa Do Fogo",
+        "distanceM": 972,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.765,
+        "authorLon": -25.484
+      }
+    },
+    {
+      "id": "pick-pdl-caldeira-velha",
+      "title": "Caldeira Velha",
+      "category": "onsen_spa",
+      "summary": "Warm iron-rich pools under tree ferns and a waterfall in a forest reserve on the road to Lagoa do Fogo.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Caldeira Velha, Ponta Delgada",
+      "lat": 37.78331,
+      "lon": -25.50111,
+      "verified": {
+        "source": "overture",
+        "id": "da3f6a35-0c1f-4140-9516-cc120e3252f8",
+        "name": "Caldeira velha",
+        "distanceM": 146,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.782,
+        "authorLon": -25.501
+      }
+    },
+    {
+      "id": "pick-pdl-ponta-da-ferraria",
+      "title": "Ponta da Ferraria",
+      "category": "nature_spot",
+      "summary": "A volcanic sea inlet where a hot spring warms the Atlantic; swim holding ropes when the tide is low.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ponta da Ferraria, Ponta Delgada",
+      "lat": 37.85839,
+      "lon": -25.85227,
+      "verified": {
+        "source": "overture",
+        "id": "728b7b9e-f192-481c-8bdb-e45d967e1547",
+        "name": "Ponta da Ferraria",
+        "distanceM": 93,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.859,
+        "authorLon": -25.853
+      }
+    },
+    {
+      "id": "pick-pdl-praia-do-populo",
+      "title": "Praia do Pópulo",
+      "category": "beach",
+      "summary": "A golden-sand beach just east of the city, popular with locals and easy to reach by bus.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Praia do Pópulo, Ponta Delgada",
+      "lat": 37.75072,
+      "lon": -25.61816,
+      "verified": {
+        "source": "overture",
+        "id": "71621650-919e-493b-b91c-c45e4efdaefd",
+        "name": "Praia do Pópulo",
+        "distanceM": 1229,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.747,
+        "authorLon": -25.605
+      }
+    },
+    {
+      "id": "pick-pdl-terra-nostra",
+      "title": "Terra Nostra Park",
+      "nameLocal": "Parque Terra Nostra",
+      "category": "onsen_spa",
+      "summary": "A historic garden in Furnas with a huge ochre thermal pool and an outstanding camellia and fern collection.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Parque Terra Nostra, Ponta Delgada",
+      "dayTrip": true,
+      "lat": 37.77205,
+      "lon": -25.31548,
+      "verified": {
+        "source": "overture",
+        "id": "312eeced-62fb-4ea5-826f-1819f718675e",
+        "name": "Parque Terra Nostra",
+        "distanceM": 134,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.772,
+        "authorLon": -25.317
+      }
+    },
+    {
+      "id": "pick-pdl-poca-da-dona-beija",
+      "title": "Poça da Dona Beija",
+      "category": "onsen_spa",
+      "summary": "Small hot spring pools under ferns in Furnas, open into the evening and lovely after dark.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 10,
+      "mapsQuery": "Poça da Dona Beija, Ponta Delgada",
+      "dayTrip": true,
+      "lat": 37.76923,
+      "lon": -25.31925,
+      "verified": {
+        "source": "overture",
+        "id": "22ce93c4-0d03-4b03-b7f7-4c64c4de1ef9",
+        "name": "Poça da Dona Beija",
+        "distanceM": 550,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.769,
+        "authorLon": -25.313
+      }
+    },
+    {
+      "id": "pick-pdl-lagoa-das-furnas",
+      "title": "Lagoa das Furnas",
+      "category": "nature_spot",
+      "summary": "A crater lake with steaming fumaroles where cozido stew is buried in the ground to cook for hours.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Lagoa das Furnas, Ponta Delgada",
+      "dayTrip": true,
+      "lat": 37.74955,
+      "lon": -25.32845,
+      "verified": {
+        "source": "overture",
+        "id": "7a7017ff-e4b6-409a-ba12-b575886c3be4",
+        "name": "Lagoa Furnas",
+        "distanceM": 1102,
+        "score": 0.88,
+        "release": "2026-12-16.0",
+        "authorLat": 37.758,
+        "authorLon": -25.335,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-pdl-cha-gorreana",
+      "title": "Chá Gorreana",
+      "category": "cafe",
+      "summary": "Europe's oldest tea plantation, on the north coast, with machinery from 1840 and free tastings.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Chá Gorreana, Ponta Delgada",
+      "dayTrip": true,
+      "lat": 37.818,
+      "lon": -25.4,
+      "verified": null
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-pdl-centro",
+      "name": "Centro Histórico",
+      "vibes": [
+        "central",
+        "culture",
+        "food"
+      ],
+      "lat": 37.74,
+      "lon": -25.667
+    },
+    {
+      "id": "area-pdl-marina",
+      "name": "Portas do Mar and Marina",
+      "vibes": [
+        "nightlife",
+        "transit"
+      ],
+      "lat": 37.738,
+      "lon": -25.662
+    },
+    {
+      "id": "area-pdl-sao-pedro",
+      "name": "São Pedro",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 37.742,
+      "lon": -25.655
+    },
+    {
+      "id": "area-pdl-sao-roque",
+      "name": "São Roque",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 37.749,
+      "lon": -25.61
+    }
+  ]
+}

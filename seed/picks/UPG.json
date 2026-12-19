@@ -1,0 +1,508 @@
+{
+  "city": "UPG",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-upg-fort-rotterdam",
+      "title": "Fort Rotterdam",
+      "nameLocal": "Benteng Fort Rotterdam",
+      "category": "historic_site",
+      "summary": "A well-preserved 17th-century Dutch fort on the waterfront, home to the La Galigo museum of South Sulawesi history.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Fort Rotterdam, Makassar",
+      "lat": -5.13366,
+      "lon": 119.4056,
+      "verified": {
+        "source": "overture",
+        "id": "b236bc5f-8359-4458-92fe-c4e259b8e112",
+        "name": "Fort Rotterdam",
+        "distanceM": 61,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -5.1342,
+        "authorLon": 119.4055
+      }
+    },
+    {
+      "id": "pick-upg-losari-beach",
+      "title": "Losari Beach",
+      "nameLocal": "Pantai Losari",
+      "category": "landmark",
+      "summary": "The city's seafront promenade with giant letter signs, where crowds gather at sunset and stalls sell pisang epe.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Pantai Losari, Makassar",
+      "lat": -5.14233,
+      "lon": 119.40699,
+      "verified": {
+        "source": "overture",
+        "id": "bf17d7e4-3d0f-47c5-999f-99c7c8f9c87d",
+        "name": "Pantai Losari",
+        "distanceM": 142,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -5.1435,
+        "authorLon": 119.4075
+      }
+    },
+    {
+      "id": "pick-upg-floating-mosque",
+      "title": "Amirul Mukminin Floating Mosque",
+      "nameLocal": "Masjid Terapung Amirul Mukminin",
+      "category": "place_of_worship",
+      "summary": "A twin-domed mosque on stilts over the water at Losari, prettiest when lit up after sunset.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Masjid Terapung Amirul Mukminin, Makassar",
+      "lat": -5.14392,
+      "lon": 119.40814,
+      "verified": {
+        "source": "overture",
+        "id": "87fc986f-0b5d-43f2-bfa6-20c2b06942b1",
+        "name": "Masjid Amirul Mukminin (Masjid Terapung)",
+        "distanceM": 174,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -5.145,
+        "authorLon": 119.407
+      }
+    },
+    {
+      "id": "pick-upg-99-domes-mosque",
+      "title": "99 Domes Mosque",
+      "nameLocal": "Masjid 99 Kubah",
+      "category": "place_of_worship",
+      "summary": "A striking red-and-orange mosque covered in 99 domes on the reclaimed Center Point of Indonesia waterfront.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Masjid 99 Kubah, Makassar",
+      "lat": -5.14587,
+      "lon": 119.40449,
+      "verified": {
+        "source": "overture",
+        "id": "12adc3ac-d878-4c2b-a5b3-fe00ffb23f4d",
+        "name": "99 Domes Mosque",
+        "distanceM": 844,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -5.152,
+        "authorLon": 119.4
+      }
+    },
+    {
+      "id": "pick-upg-paotere",
+      "title": "Paotere Harbour",
+      "nameLocal": "Pelabuhan Paotere",
+      "category": "historic_site",
+      "summary": "A working harbour where wooden Bugis pinisi schooners load cargo, with a fish market alongside; best early morning.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Pelabuhan Paotere, Makassar",
+      "lat": -5.11177,
+      "lon": 119.42153,
+      "verified": {
+        "source": "overture",
+        "id": "6d8f6091-b7ad-4b08-99c5-9860aade8bcb",
+        "name": "Pelabuhan Paotere",
+        "distanceM": 348,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -5.1145,
+        "authorLon": 119.42
+      }
+    },
+    {
+      "id": "pick-upg-somba-opu-fort",
+      "title": "Somba Opu Fort",
+      "nameLocal": "Benteng Somba Opu",
+      "category": "historic_site",
+      "summary": "Brick ruins of the Gowa sultanate's fortress, with replica traditional houses from across South Sulawesi.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Benteng Somba Opu, Gowa",
+      "lat": -5.19099,
+      "lon": 119.40604,
+      "verified": {
+        "source": "overture",
+        "id": "ded97172-4c81-417c-97f3-53b8e91d7af0",
+        "name": "Benteng Somba Opu",
+        "distanceM": 238,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -5.1895,
+        "authorLon": 119.4045
+      }
+    },
+    {
+      "id": "pick-upg-balla-lompoa",
+      "title": "Balla Lompoa Museum",
+      "nameLocal": "Museum Balla Lompoa",
+      "category": "castle_palace",
+      "summary": "The wooden stilt palace of the Gowa kings, holding royal regalia including a golden crown.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Museum Balla Lompoa, Sungguminasa",
+      "lat": -5.20865,
+      "lon": 119.45168,
+      "verified": {
+        "source": "overture",
+        "id": "2375c333-e8da-40aa-99fb-dcf56786bc80",
+        "name": "Museum Balla Lompoa",
+        "distanceM": 518,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -5.204,
+        "authorLon": 119.452
+      }
+    },
+    {
+      "id": "pick-upg-samalona",
+      "title": "Samalona Island",
+      "nameLocal": "Pulau Samalona",
+      "category": "beach",
+      "summary": "A tiny coral island half an hour by boat from the city, with white sand and snorkelling all round.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Pulau Samalona, Makassar",
+      "lat": -5.124,
+      "lon": 119.343,
+      "verified": null
+    },
+    {
+      "id": "pick-upg-trans-studio",
+      "title": "Trans Studio Makassar",
+      "category": "theme_park",
+      "summary": "An indoor theme park with roller coasters and family rides, good when it rains.",
+      "durationMin": 240,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Trans Studio Makassar",
+      "lat": -5.15872,
+      "lon": 119.39464,
+      "verified": {
+        "source": "overture",
+        "id": "fde27af8-cf32-4d1d-a86b-0d32d915bfec",
+        "name": "Trans Studio Makassar",
+        "distanceM": 183,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -5.1585,
+        "authorLon": 119.393
+      }
+    },
+    {
+      "id": "pick-upg-rammang-rammang",
+      "title": "Rammang-Rammang Karst",
+      "nameLocal": "Rammang-Rammang",
+      "category": "nature_spot",
+      "summary": "A boat ride up a quiet river between towering karst pillars to a village set in rice fields.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Rammang-Rammang, Maros",
+      "lat": -4.93274,
+      "lon": 119.59752,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "e36dea37-416b-492b-b4a3-26eca908a42a",
+        "name": "Karst Rammang",
+        "distanceM": 2307,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -4.912,
+        "authorLon": 119.598
+      }
+    },
+    {
+      "id": "pick-upg-bantimurung",
+      "title": "Bantimurung Waterfall",
+      "nameLocal": "Taman Nasional Bantimurung",
+      "category": "nature_spot",
+      "summary": "A broad waterfall and butterfly sanctuary in the Maros karst, with a cave walk upstream.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Bantimurung, Maros",
+      "lat": -5.01629,
+      "lon": 119.68168,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "2551c371-a7f2-4736-9fc8-121cd9f03042",
+        "name": "Bantimurung Waterfall",
+        "distanceM": 189,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -5.016,
+        "authorLon": 119.68
+      }
+    },
+    {
+      "id": "pick-upg-leang-leang",
+      "title": "Leang-Leang Prehistoric Park",
+      "nameLocal": "Taman Prasejarah Leang-Leang",
+      "category": "historic_site",
+      "summary": "Limestone caves with ancient hand stencils and painted wild pigs, among the oldest rock art in the world.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Taman Prasejarah Leang-Leang, Maros",
+      "lat": -4.97819,
+      "lon": 119.67432,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "9d370310-23d4-47f9-818f-3eab8df65c79",
+        "name": "Taman Prasejarah Leang",
+        "distanceM": 953,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -4.984,
+        "authorLon": 119.668
+      }
+    },
+    {
+      "id": "pick-upg-pasar-terong",
+      "title": "Pasar Terong",
+      "category": "market",
+      "summary": "The city's biggest traditional market, a crowded maze of fish, fruit and spices.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Pasar Terong, Makassar",
+      "lat": -5.13146,
+      "lon": 119.42484,
+      "verified": {
+        "source": "overture",
+        "id": "f238db7d-79ec-49ee-bbe2-b270e0dbd24d",
+        "name": "Pasar Terong",
+        "distanceM": 340,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -5.1345,
+        "authorLon": 119.4245
+      }
+    },
+    {
+      "id": "pick-upg-jalan-somba-opu",
+      "title": "Jalan Somba Opu",
+      "category": "shopping",
+      "summary": "The old souvenir street near Losari, for silk sarongs, silver and gold jewellery and local snacks.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Jalan Somba Opu, Makassar",
+      "lat": -5.13715,
+      "lon": 119.40595,
+      "verified": {
+        "source": "overture",
+        "id": "9be2895b-9aa2-409b-bad2-4af81a96e580",
+        "name": "Jalan somba opu",
+        "distanceM": 549,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -5.14,
+        "authorLon": 119.41
+      }
+    },
+    {
+      "id": "pick-upg-coto-nusantara",
+      "title": "Coto Nusantara",
+      "category": "restaurant",
+      "summary": "A long-running spot for coto Makassar, a spiced offal and beef soup eaten with rice cakes, near the port.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Coto Nusantara, Makassar",
+      "lat": -5.12718,
+      "lon": 119.40838,
+      "verified": {
+        "source": "overture",
+        "id": "39d6d824-5fe9-471d-a078-411fcfc97ea4",
+        "name": "Coto Nusantara",
+        "distanceM": 304,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -5.128,
+        "authorLon": 119.411
+      }
+    },
+    {
+      "id": "pick-upg-konro-karebosi",
+      "title": "Sop Konro Karebosi",
+      "category": "restaurant",
+      "summary": "A city institution for konro: beef ribs in a black keluak soup, or grilled and glazed as konro bakar.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Sop Konro Karebosi, Makassar",
+      "lat": -5.13435,
+      "lon": 119.41463,
+      "verified": {
+        "source": "overture",
+        "id": "9e11c2df-427b-40d5-bd3f-cd56a22f41e9",
+        "name": "Sop Konro Karebosi",
+        "distanceM": 272,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -5.135,
+        "authorLon": 119.417
+      }
+    },
+    {
+      "id": "pick-upg-pallubasa-serigala",
+      "title": "Pallubasa Serigala",
+      "category": "restaurant",
+      "summary": "A busy warung for pallubasa, a rich beef soup thickened with toasted coconut and topped with a raw egg yolk.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Pallubasa Serigala, Makassar",
+      "lat": -5.15936,
+      "lon": 119.42129,
+      "verified": {
+        "source": "overture",
+        "id": "fd8966ba-113a-4e05-be8b-8bc612bbcfb6",
+        "name": "Pallubasa Serigala",
+        "distanceM": 1675,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -5.153,
+        "authorLon": 119.435
+      }
+    },
+    {
+      "id": "pick-upg-mie-titi",
+      "title": "Mie Titi",
+      "category": "restaurant",
+      "summary": "The original home of mie titi, crisp fried noodles under a thick gravy, a Makassar Chinese-Indonesian favourite.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mie Titi, Makassar",
+      "lat": -5.14363,
+      "lon": 119.40986,
+      "verified": {
+        "source": "overture",
+        "id": "172e80e1-7947-4902-b751-e90c3c68e7ba",
+        "name": "Mie Titi",
+        "distanceM": 716,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -5.138,
+        "authorLon": 119.413
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-upg-losari",
+      "name": "Losari waterfront",
+      "vibes": [
+        "central",
+        "food"
+      ],
+      "lat": -5.142,
+      "lon": 119.41
+    },
+    {
+      "id": "area-upg-karebosi",
+      "name": "Karebosi and downtown",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": -5.135,
+      "lon": 119.415
+    },
+    {
+      "id": "area-upg-panakkukang",
+      "name": "Panakkukang",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": -5.155,
+      "lon": 119.445
+    }
+  ]
+}

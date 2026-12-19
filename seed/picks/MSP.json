@@ -1,0 +1,696 @@
+{
+  "city": "MSP",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-msp-walker-art-center",
+      "title": "Walker Art Center",
+      "category": "gallery",
+      "summary": "Contemporary art museum with strong design and film programmes; free on Thursday evenings and first Saturdays.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Walker Art Center, Minneapolis",
+      "lat": 44.96841,
+      "lon": -93.28876,
+      "verified": {
+        "source": "overture",
+        "id": "110db3fd-a77f-4f84-a4d2-03c9a5462354",
+        "name": "Walker Art Center",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.968,
+        "authorLon": -93.289
+      }
+    },
+    {
+      "id": "pick-msp-minneapolis-sculpture-garden",
+      "title": "Minneapolis Sculpture Garden",
+      "category": "park_garden",
+      "summary": "Free sculpture park beside the Walker, home to the Spoonbridge and Cherry and a glass conservatory with a Gehry fish.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Minneapolis Sculpture Garden, Minneapolis",
+      "lat": 44.97027,
+      "lon": -93.2889,
+      "verified": {
+        "source": "overture",
+        "id": "58560b52-d451-4c02-8706-6395463b2236",
+        "name": "Minneapolis Sculpture Garden",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.97,
+        "authorLon": -93.289
+      }
+    },
+    {
+      "id": "pick-msp-mia",
+      "title": "Minneapolis Institute of Art",
+      "category": "museum",
+      "summary": "Large free museum spanning 5,000 years, with period rooms, Asian art and a Prairie School wing; easy to spend half a day.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Minneapolis Institute of Art, Minneapolis",
+      "lat": 44.95864,
+      "lon": -93.27389,
+      "verified": {
+        "source": "overture",
+        "id": "79ecc0a3-41f6-433f-b55a-bac2f934d06c",
+        "name": "Minneapolis Institute of Art",
+        "distanceM": 72,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.958,
+        "authorLon": -93.274
+      }
+    },
+    {
+      "id": "pick-msp-mill-city-museum",
+      "title": "Mill City Museum",
+      "category": "museum",
+      "summary": "Ruins of the world's largest flour mill, with an elevator ride through the milling story and a rooftop deck over the river.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families",
+        "views"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Mill City Museum, Minneapolis",
+      "lat": 44.97871,
+      "lon": -93.25732,
+      "verified": {
+        "source": "overture",
+        "id": "5be18e67-00bc-4329-801f-fa6c3a0c0fff",
+        "name": "Mill City Museum",
+        "distanceM": 40,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.979,
+        "authorLon": -93.257
+      }
+    },
+    {
+      "id": "pick-msp-stone-arch-bridge",
+      "title": "Stone Arch Bridge",
+      "category": "landmark",
+      "summary": "Curving 1883 railway bridge, now for walkers and cyclists, with the best view of St. Anthony Falls and the riverfront mills.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Stone Arch Bridge, Minneapolis",
+      "lat": 44.98079,
+      "lon": -93.2536,
+      "verified": {
+        "source": "overture",
+        "id": "de860342-4074-48f4-a344-fd39a530b5d3",
+        "name": "Stone Arch Bridge",
+        "distanceM": 53,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.981,
+        "authorLon": -93.253
+      }
+    },
+    {
+      "id": "pick-msp-guthrie-theater",
+      "title": "Guthrie Theater",
+      "category": "performance",
+      "summary": "Riverside theatre with three stages and a cantilevered Endless Bridge you can walk out on for free river views.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "mapsQuery": "Guthrie Theater, Minneapolis",
+      "lat": 44.97819,
+      "lon": -93.2559,
+      "verified": {
+        "source": "overture",
+        "id": "df4fa67b-e279-4455-b95c-e4f5d0dae238",
+        "name": "Guthrie Theater",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.978,
+        "authorLon": -93.255
+      }
+    },
+    {
+      "id": "pick-msp-weisman-art-museum",
+      "title": "Weisman Art Museum",
+      "category": "gallery",
+      "summary": "Free university museum in a crumpled stainless-steel Frank Gehry building above the Mississippi.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Weisman Art Museum, Minneapolis",
+      "lat": 44.97307,
+      "lon": -93.2374,
+      "verified": {
+        "source": "overture",
+        "id": "b78b3b06-2e55-4c7e-8be6-08ee124cf0c8",
+        "name": "Weisman Art Museum",
+        "distanceM": 32,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.973,
+        "authorLon": -93.237
+      }
+    },
+    {
+      "id": "pick-msp-american-swedish-institute",
+      "title": "American Swedish Institute",
+      "category": "museum",
+      "summary": "Turreted 1908 mansion with Swedish tile stoves and carved wood, plus a modern wing and a Nordic café, FIKA.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "American Swedish Institute, Minneapolis",
+      "lat": 44.95518,
+      "lon": -93.26585,
+      "verified": {
+        "source": "overture",
+        "id": "8ef77590-53c0-4172-9e7b-e8a98ec73d50",
+        "name": "American Swedish Institute",
+        "distanceM": 92,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.955,
+        "authorLon": -93.267
+      }
+    },
+    {
+      "id": "pick-msp-basilica-of-saint-mary",
+      "title": "Basilica of Saint Mary",
+      "category": "place_of_worship",
+      "summary": "Beaux-Arts basilica on the edge of Loring Park, the first in the United States, with a soaring dome and stained glass.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Basilica of Saint Mary, Minneapolis",
+      "lat": 44.97305,
+      "lon": -93.28625,
+      "verified": {
+        "source": "overture",
+        "id": "b44bcf04-2743-4bc2-9166-71f9acb166f9",
+        "name": "Basilica of Saint Mary",
+        "distanceM": 98,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.973,
+        "authorLon": -93.285
+      }
+    },
+    {
+      "id": "pick-msp-cathedral-of-saint-paul",
+      "title": "Cathedral of Saint Paul",
+      "category": "place_of_worship",
+      "summary": "Huge domed cathedral on a hilltop in Saint Paul, at the head of Summit Avenue's Victorian mansions.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cathedral of Saint Paul, Minneapolis",
+      "lat": 44.94686,
+      "lon": -93.10911,
+      "verified": {
+        "source": "overture",
+        "id": "f31ab129-bf14-4298-98d9-2ccb0c2b27ca",
+        "name": "Cathedral of Saint Paul",
+        "distanceM": 18,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.947,
+        "authorLon": -93.109
+      }
+    },
+    {
+      "id": "pick-msp-minnehaha-falls",
+      "title": "Minnehaha Falls",
+      "category": "nature_spot",
+      "summary": "Fifty-foot waterfall in a park near the Mississippi; take the stairs to the base and eat fish tacos at Sea Salt nearby.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Minnehaha Falls, Minneapolis",
+      "lat": 44.9152,
+      "lon": -93.21114,
+      "verified": {
+        "source": "overture",
+        "id": "3e98f350-9992-4d71-8bdf-937f55f66b31",
+        "name": "Minnehaha Falls",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.915,
+        "authorLon": -93.211
+      }
+    },
+    {
+      "id": "pick-msp-bde-maka-ska",
+      "title": "Bde Maka Ska",
+      "category": "nature_spot",
+      "summary": "The largest of the city's Chain of Lakes, ringed by bike and walking paths, with paddleboard rentals and a sandy beach.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bde Maka Ska, Minneapolis",
+      "lat": 44.94815,
+      "lon": -93.30658,
+      "verified": {
+        "source": "overture",
+        "id": "8b296d99-efa5-41b8-88a0-88e78aed58b8",
+        "name": "Bde Maka Ska",
+        "distanceM": 348,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.948,
+        "authorLon": -93.311
+      }
+    },
+    {
+      "id": "pick-msp-lake-harriet-bandshell",
+      "title": "Lake Harriet Bandshell",
+      "category": "performance",
+      "summary": "Lakeside bandshell with free summer concerts and a path round the lake; stop at the rose garden just to the northeast.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lake Harriet Bandshell, Minneapolis",
+      "lat": 44.92833,
+      "lon": -93.30798,
+      "verified": {
+        "source": "overture",
+        "id": "167583bc-20ab-4e8a-b9e5-4f140374d32d",
+        "name": "Lake Harriet Bandshell",
+        "distanceM": 721,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.922,
+        "authorLon": -93.306
+      }
+    },
+    {
+      "id": "pick-msp-como-park-zoo",
+      "title": "Como Park Zoo & Conservatory",
+      "category": "aquarium_zoo",
+      "summary": "Free zoo and Victorian glass conservatory in Saint Paul, with a Japanese garden and polar bears; good in any season.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Como Park Zoo & Conservatory, Minneapolis",
+      "lat": 44.9812,
+      "lon": -93.15246,
+      "verified": {
+        "source": "overture",
+        "id": "0ee8bfcd-9032-430a-88c2-fc29d0ab0b98",
+        "name": "Como Park Zoo & Conservatory",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.981,
+        "authorLon": -93.152
+      }
+    },
+    {
+      "id": "pick-msp-midtown-global-market",
+      "title": "Midtown Global Market",
+      "category": "street_food",
+      "summary": "Food hall in the old Sears building on Lake Street with Somali, Mexican, Vietnamese and Scandinavian counters.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Midtown Global Market, Minneapolis",
+      "lat": 44.94871,
+      "lon": -93.26051,
+      "verified": {
+        "source": "overture",
+        "id": "a122050e-f708-4899-803a-6c7dc0eece3a",
+        "name": "Midtown Global Market",
+        "distanceM": 88,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.948,
+        "authorLon": -93.261
+      }
+    },
+    {
+      "id": "pick-msp-mill-city-farmers-market",
+      "title": "Mill City Farmers Market",
+      "category": "market",
+      "summary": "Saturday market in the train shed beside Mill City Museum, with Minnesota growers, wild rice and food stalls.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Mill City Farmers Market, Minneapolis",
+      "lat": 44.97853,
+      "lon": -93.25636,
+      "verified": {
+        "source": "overture",
+        "id": "8c951ab3-0ffc-4a5b-bc94-5b7d21a8306a",
+        "name": "Mill City Farmers Market",
+        "distanceM": 65,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.978,
+        "authorLon": -93.256
+      }
+    },
+    {
+      "id": "pick-msp-eat-street",
+      "title": "Eat Street",
+      "category": "street_food",
+      "summary": "Stretch of Nicollet Avenue south of downtown packed with Vietnamese, Mexican, Thai and Ethiopian restaurants.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Eat Street, Nicollet Avenue, Minneapolis",
+      "lat": 44.95777,
+      "lon": -93.27687,
+      "verified": {
+        "source": "overture",
+        "id": "89c74282-4b22-4dac-a9e0-97382edeaf2d",
+        "name": "Eat Street",
+        "distanceM": 320,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.955,
+        "authorLon": -93.278
+      }
+    },
+    {
+      "id": "pick-msp-matts-bar",
+      "title": "Matt's Bar",
+      "category": "restaurant",
+      "summary": "Old south Minneapolis dive bar that claims the Jucy Lucy, a burger with molten cheese sealed inside; let it cool before the first bite.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Matt's Bar, Minneapolis",
+      "lat": 44.93943,
+      "lon": -93.24756,
+      "verified": {
+        "source": "overture",
+        "id": "f3d61077-319e-44bf-b68b-8105947281f6",
+        "name": "Matt's Bar and Grill",
+        "distanceM": 1365,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 44.934,
+        "authorLon": -93.232,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-msp-hmong-village",
+      "title": "Hmong Village",
+      "category": "market",
+      "summary": "Saint Paul market hall with dozens of Hmong food stalls serving papaya salad, sausages and stuffed chicken wings.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Hmong Village, Minneapolis",
+      "lat": 44.97156,
+      "lon": -93.0457,
+      "verified": {
+        "source": "overture",
+        "id": "51ca8e28-554f-467c-baff-a02640d0e84e",
+        "name": "Hmong Village",
+        "distanceM": 1862,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.957,
+        "authorLon": -93.034
+      }
+    },
+    {
+      "id": "pick-msp-surly-brewing",
+      "title": "Surly Brewing",
+      "category": "bar",
+      "summary": "Big brewery beer hall and lawn near the university, run by one of Minnesota's best-known craft breweries.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Surly Brewing, Minneapolis",
+      "lat": 44.97293,
+      "lon": -93.20983,
+      "verified": {
+        "source": "overture",
+        "id": "5bb70036-91ac-460c-b336-9f1f9d2190da",
+        "name": "Surly Brewing Company",
+        "distanceM": 66,
+        "score": 0.774,
+        "release": "2026-12-16.0",
+        "authorLat": 44.973,
+        "authorLon": -93.209,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-msp-first-avenue",
+      "title": "First Avenue",
+      "category": "performance",
+      "summary": "Downtown club where Prince filmed Purple Rain; the outside wall of painted stars lists the musicians who played here.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "First Avenue, Minneapolis",
+      "lat": 44.979,
+      "lon": -93.276,
+      "verified": null
+    },
+    {
+      "id": "pick-msp-target-field",
+      "title": "Target Field",
+      "category": "sports_venue",
+      "summary": "Downtown home of the Minnesota Twins, an open-air ballpark with skyline views and local food stands.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Target Field, Minneapolis",
+      "lat": 44.98175,
+      "lon": -93.27766,
+      "verified": {
+        "source": "overture",
+        "id": "e50334e4-ec81-469e-9034-f48c5bce7e2b",
+        "name": "Target Field",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.982,
+        "authorLon": -93.278
+      }
+    },
+    {
+      "id": "pick-msp-mall-of-america",
+      "title": "Mall of America",
+      "category": "shopping",
+      "summary": "Huge mall in Bloomington with an indoor theme park, an aquarium and 500 shops, reached by light rail from downtown.",
+      "durationMin": 240,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Mall of America, Minneapolis",
+      "lat": 44.85486,
+      "lon": -93.24223,
+      "verified": {
+        "source": "overture",
+        "id": "24a09ce0-f657-478e-92ad-1ba6646b3b0a",
+        "name": "Mall of America",
+        "distanceM": 24,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.855,
+        "authorLon": -93.242
+      }
+    },
+    {
+      "id": "pick-msp-stillwater",
+      "title": "Stillwater",
+      "category": "historic_site",
+      "summary": "Old logging town on the St. Croix River with antique shops, a lift bridge and riverside paddle-boat trips.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Downtown Stillwater, Minnesota",
+      "lat": 45.05583,
+      "lon": -92.80535,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "432a7561-4138-4954-884f-a9dddeae8c5e",
+        "name": "Downtown Stillwater",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.056,
+        "authorLon": -92.806
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-msp-downtown",
+      "name": "Downtown",
+      "vibes": [
+        "central",
+        "transit",
+        "nightlife"
+      ],
+      "lat": 44.977,
+      "lon": -93.269
+    },
+    {
+      "id": "area-msp-north-loop",
+      "name": "North Loop",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 44.987,
+      "lon": -93.277
+    },
+    {
+      "id": "area-msp-northeast",
+      "name": "Northeast",
+      "vibes": [
+        "nightlife",
+        "food",
+        "culture"
+      ],
+      "lat": 44.998,
+      "lon": -93.255
+    },
+    {
+      "id": "area-msp-uptown",
+      "name": "Uptown",
+      "vibes": [
+        "nightlife",
+        "budget",
+        "food"
+      ],
+      "lat": 44.949,
+      "lon": -93.297
+    }
+  ]
+}

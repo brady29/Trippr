@@ -1,0 +1,436 @@
+{
+  "city": "IPH",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-iph-concubine-lane",
+      "title": "Concubine Lane",
+      "nameLocal": "Lorong Panglima",
+      "category": "historic_site",
+      "summary": "Narrow old-town lane of restored shophouses selling snacks and souvenirs under strings of lanterns.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Concubine Lane, Ipoh",
+      "lat": 4.59655,
+      "lon": 101.07738,
+      "verified": {
+        "source": "overture",
+        "id": "da6bbabf-4a8b-4535-8425-3b860452e6e8",
+        "name": "Lorong Panglima",
+        "distanceM": 176,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.598,
+        "authorLon": 101.078
+      }
+    },
+    {
+      "id": "pick-iph-railway-station",
+      "title": "Ipoh Railway Station",
+      "nameLocal": "Stesen Keretapi Ipoh",
+      "category": "historic_site",
+      "summary": "White Moorish-style station of 1917, nicknamed the Taj Mahal of Ipoh, facing the town hall across a lawn.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Ipoh Railway Station, Ipoh",
+      "lat": 4.59707,
+      "lon": 101.07343,
+      "verified": {
+        "source": "overture",
+        "id": "6dee70f0-b826-47e3-873a-951cb81266df",
+        "name": "IPOH Railway Station",
+        "distanceM": 122,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.598,
+        "authorLon": 101.074
+      }
+    },
+    {
+      "id": "pick-iph-han-chin-pet-soo",
+      "title": "Han Chin Pet Soo",
+      "nameLocal": "閒真別墅",
+      "category": "museum",
+      "summary": "Former Hakka tin miners' club restored as a museum of Ipoh's tin-rush days; visits are guided and booked ahead.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Han Chin Pet Soo, Ipoh",
+      "lat": 4.59631,
+      "lon": 101.07903,
+      "verified": {
+        "source": "overture",
+        "id": "6816eae5-9ac4-4109-a3dd-0d5660a2ca67",
+        "name": "Han Chin Pet Soo",
+        "distanceM": 137,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.597,
+        "authorLon": 101.078
+      }
+    },
+    {
+      "id": "pick-iph-mural-arts-lane",
+      "title": "Mural Art's Lane",
+      "category": "gallery",
+      "summary": "Back lane in the new town painted wall to wall with murals of Ipoh life, close to the Kinta River.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Mural Art's Lane, Ipoh",
+      "lat": 4.594,
+      "lon": 101.081,
+      "verified": null
+    },
+    {
+      "id": "pick-iph-kek-lok-tong",
+      "title": "Kek Lok Tong",
+      "nameLocal": "極樂洞",
+      "category": "temple_shrine",
+      "summary": "Cave temple opening onto a landscaped garden and lake behind the limestone hill, cool even at midday.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kek Lok Tong, Ipoh",
+      "lat": 4.56744,
+      "lon": 101.12858,
+      "verified": {
+        "source": "overture",
+        "id": "8c7fd5a5-e3a4-452c-bce1-f53a3ed0d866",
+        "name": "Kek Lok Tong",
+        "distanceM": 766,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.57,
+        "authorLon": 101.135
+      }
+    },
+    {
+      "id": "pick-iph-sam-poh-tong",
+      "title": "Sam Poh Tong",
+      "nameLocal": "三寶洞",
+      "category": "temple_shrine",
+      "summary": "Buddhist cave temple in the Gunung Rapat limestone with a turtle pond and a Japanese-style garden in front.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Sam Poh Tong, Ipoh",
+      "lat": 4.5638,
+      "lon": 101.1153,
+      "verified": {
+        "source": "overture",
+        "id": "bb462f2f-da0a-4904-a424-e15654b78b7d",
+        "name": "Sam Poh Tong Temple",
+        "distanceM": 833,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.562,
+        "authorLon": 101.108
+      }
+    },
+    {
+      "id": "pick-iph-perak-tong",
+      "title": "Perak Tong",
+      "nameLocal": "霹靂洞",
+      "category": "temple_shrine",
+      "summary": "Cave temple north of town with painted walls and a long stair climb up through the hill to a lookout.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Perak Tong, Ipoh",
+      "lat": 4.64424,
+      "lon": 101.09928,
+      "verified": {
+        "source": "overture",
+        "id": "c7b584f1-b33d-4e5c-a9e2-49cca3a3da3d",
+        "name": "Perak Tong Temple",
+        "distanceM": 1442,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.632,
+        "authorLon": 101.095
+      }
+    },
+    {
+      "id": "pick-iph-gunung-lang",
+      "title": "Gunung Lang Recreational Park",
+      "nameLocal": "Taman Rekreasi Gunung Lang",
+      "category": "park_garden",
+      "summary": "Lake park below limestone cliffs, crossed by a short boat ride, with deer and a viewing tower.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Gunung Lang Recreational Park, Ipoh",
+      "lat": 4.627,
+      "lon": 101.078,
+      "verified": null
+    },
+    {
+      "id": "pick-iph-dr-seenivasagam-park",
+      "title": "D.R. Seenivasagam Park",
+      "nameLocal": "Taman D.R. Seenivasagam",
+      "category": "park_garden",
+      "summary": "Shady town park with a lake, Japanese garden and children's traffic playground.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "D.R. Seenivasagam Park, Ipoh",
+      "lat": 4.6042,
+      "lon": 101.08486,
+      "verified": {
+        "source": "overture",
+        "id": "d1e15934-aa8a-4aa5-8d04-cdfd0225524b",
+        "name": "Taman D.R Seenivasagam",
+        "distanceM": 236,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.606,
+        "authorLon": 101.086
+      }
+    },
+    {
+      "id": "pick-iph-tambun",
+      "title": "Lost World of Tambun",
+      "category": "theme_park",
+      "summary": "Water park and hot springs among limestone hills, with night-time thermal pools after the slides close.",
+      "durationMin": 360,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Lost World of Tambun, Ipoh",
+      "lat": 4.62491,
+      "lon": 101.15401,
+      "verified": {
+        "source": "overture",
+        "id": "ddd0ad45-e69e-4186-baea-48526d892ea4",
+        "name": "Doma House at Lost World of Tambun",
+        "distanceM": 257,
+        "score": 0.882,
+        "release": "2026-12-16.0",
+        "authorLat": 4.627,
+        "authorLon": 101.155
+      }
+    },
+    {
+      "id": "pick-iph-kellies-castle",
+      "title": "Kellie's Castle",
+      "category": "castle_palace",
+      "summary": "Unfinished mansion of a Scottish planter, abandoned after his death in 1926, set among the plantations south of Ipoh.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 3,
+      "mapsQuery": "Kellie's Castle, Ipoh",
+      "lat": 4.47517,
+      "lon": 101.08733,
+      "verified": {
+        "source": "overture",
+        "id": "a04940ee-0716-4353-a476-ee0e6b5704cd",
+        "name": "Kellie's Castle",
+        "distanceM": 135,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.474,
+        "authorLon": 101.087
+      }
+    },
+    {
+      "id": "pick-iph-gua-tempurung",
+      "title": "Gua Tempurung",
+      "category": "nature_spot",
+      "summary": "One of the peninsula's longest limestone caves, with guided walks and wet river-passage tours.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Gua Tempurung, Ipoh",
+      "lat": 4.416,
+      "lon": 101.188,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-iph-sin-yoon-loong",
+      "title": "Sin Yoon Loong",
+      "nameLocal": "新源隆",
+      "category": "cafe",
+      "summary": "Old-town kopitiam claimed as a birthplace of Ipoh white coffee, roasted with margarine and served with toast.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Sin Yoon Loong, Ipoh",
+      "lat": 4.59319,
+      "lon": 101.077,
+      "verified": {
+        "source": "overture",
+        "id": "0a3987a6-9967-471b-b3d9-d1f36f772b98",
+        "name": "Sin Yoon Loong White Coffee",
+        "distanceM": 424,
+        "score": 0.828,
+        "release": "2026-12-16.0",
+        "authorLat": 4.597,
+        "authorLon": 101.077
+      }
+    },
+    {
+      "id": "pick-iph-kong-heng",
+      "title": "Kong Heng",
+      "nameLocal": "廣興",
+      "category": "cafe",
+      "summary": "Old coffee shop whose stalls serve kai si hor fun, satay and custard, next to a boutique hotel in the same building.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Kong Heng, Ipoh",
+      "lat": 4.59644,
+      "lon": 101.07789,
+      "verified": {
+        "source": "overture",
+        "id": "27bfc5f5-5219-45a7-bfa3-17ed818c7829",
+        "name": "Kong Heng coffee shop",
+        "distanceM": 132,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.596,
+        "authorLon": 101.079
+      }
+    },
+    {
+      "id": "pick-iph-lou-wong",
+      "title": "Lou Wong",
+      "nameLocal": "老黄芽菜鸡沙河粉",
+      "category": "restaurant",
+      "summary": "New-town restaurant famous for Ipoh bean-sprout chicken with fat local bean sprouts and silky hor fun.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Lou Wong, Ipoh",
+      "lat": 4.59621,
+      "lon": 101.07791,
+      "verified": {
+        "source": "overture",
+        "id": "ada06b1c-9625-4e94-a5b8-f7d16d1fdb35",
+        "name": "Lou Wong",
+        "distanceM": 667,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.593,
+        "authorLon": 101.083
+      }
+    },
+    {
+      "id": "pick-iph-funny-mountain",
+      "title": "Funny Mountain Soya Bean",
+      "nameLocal": "奇峰豆腐花",
+      "category": "dessert_bakery",
+      "summary": "Drive-up shop where waiters run silky tau fu fah and soy milk out to the cars.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Funny Mountain Soya Bean, Ipoh",
+      "lat": 4.59486,
+      "lon": 101.08442,
+      "verified": {
+        "source": "overture",
+        "id": "b49378b0-e8f4-436f-96ba-ea6ae2985136",
+        "name": "Funny Mountain Soya Beancurd",
+        "distanceM": 355,
+        "score": 0.905,
+        "release": "2026-12-16.0",
+        "authorLat": 4.592,
+        "authorLon": 101.083
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-iph-old-town",
+      "name": "Ipoh Old Town",
+      "vibes": [
+        "culture",
+        "food",
+        "central"
+      ],
+      "lat": 4.597,
+      "lon": 101.078
+    },
+    {
+      "id": "area-iph-new-town",
+      "name": "Ipoh New Town",
+      "vibes": [
+        "food",
+        "nightlife",
+        "budget"
+      ],
+      "lat": 4.596,
+      "lon": 101.084
+    },
+    {
+      "id": "area-iph-greentown",
+      "name": "Greentown",
+      "vibes": [
+        "quiet",
+        "transit"
+      ],
+      "lat": 4.603,
+      "lon": 101.097
+    }
+  ]
+}

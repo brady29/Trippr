@@ -1,0 +1,702 @@
+{
+  "city": "CPH",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-cph-tivoli",
+      "title": "Tivoli Gardens",
+      "nameLocal": "Tivoli",
+      "category": "theme_park",
+      "summary": "An 1843 amusement park with a wooden roller coaster, gardens and pavilions, at its best after dark when the lights come on.",
+      "durationMin": 240,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "costCad": 33,
+      "mapsQuery": "Tivoli, Copenhagen",
+      "lat": 55.67369,
+      "lon": 12.56817,
+      "verified": {
+        "source": "overture",
+        "id": "1fcb32a3-1028-4bff-8290-1b1c416f89cf",
+        "name": "Tivoli",
+        "distanceM": 36,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.674,
+        "authorLon": 12.568
+      }
+    },
+    {
+      "id": "pick-cph-nyhavn",
+      "title": "Nyhavn",
+      "category": "landmark",
+      "summary": "The 17th-century canal of painted gable houses and wooden ships; take a harbour boat tour from the quay.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Nyhavn, Copenhagen",
+      "lat": 55.6806,
+      "lon": 12.58947,
+      "verified": {
+        "source": "overture",
+        "id": "3abef66e-0207-49b9-a477-a916617be7f1",
+        "name": "Nyhavn Pizza",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.68,
+        "authorLon": 12.59
+      }
+    },
+    {
+      "id": "pick-cph-rosenborg",
+      "title": "Rosenborg Castle",
+      "nameLocal": "Rosenborg Slot",
+      "category": "castle_palace",
+      "summary": "A Renaissance castle built by Christian IV, with the Danish crown jewels in the basement treasury.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 28,
+      "mapsQuery": "Rosenborg Slot, Copenhagen",
+      "lat": 55.68555,
+      "lon": 12.57778,
+      "verified": {
+        "source": "overture",
+        "id": "78f0109b-a430-41fc-9ea6-b0027d069625",
+        "name": "Rosenborg Slot",
+        "distanceM": 69,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.686,
+        "authorLon": 12.577
+      }
+    },
+    {
+      "id": "pick-cph-christiansborg",
+      "title": "Christiansborg Palace",
+      "nameLocal": "Christiansborg Slot",
+      "category": "castle_palace",
+      "summary": "Home of parliament and the royal reception rooms; the tower, the highest in town, has a free viewing platform.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "mapsQuery": "Christiansborg Slot, Copenhagen",
+      "lat": 55.67644,
+      "lon": 12.5796,
+      "verified": {
+        "source": "overture",
+        "id": "20a54428-b0e4-4aed-a9fe-748fc7424181",
+        "name": "Christiansborg Slot",
+        "distanceM": 55,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.676,
+        "authorLon": 12.58
+      }
+    },
+    {
+      "id": "pick-cph-glyptotek",
+      "title": "Ny Carlsberg Glyptotek",
+      "category": "museum",
+      "summary": "A brewer's collection of ancient sculpture and French Impressionists around a palm-filled winter garden.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Ny Carlsberg Glyptotek, Copenhagen",
+      "lat": 55.67299,
+      "lon": 12.57262,
+      "verified": {
+        "source": "overture",
+        "id": "a85b56e4-0ee6-432b-b5a7-65b510db23e8",
+        "name": "Ny Carlsberg Glyptotek",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.673,
+        "authorLon": 12.572
+      }
+    },
+    {
+      "id": "pick-cph-national-museum",
+      "title": "National Museum of Denmark",
+      "nameLocal": "Nationalmuseet",
+      "category": "museum",
+      "summary": "Denmark's story from the Bronze Age sun chariot to the Vikings, with a children's museum for younger travellers.",
+      "durationMin": 150,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 26,
+      "mapsQuery": "Nationalmuseet, Copenhagen",
+      "lat": 55.68385,
+      "lon": 12.55547,
+      "verified": {
+        "source": "overture",
+        "id": "0c6ab146-05ae-4ada-806a-9393accfdda4",
+        "name": "Nationalmuseet",
+        "distanceM": 1571,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.675,
+        "authorLon": 12.575
+      }
+    },
+    {
+      "id": "pick-cph-round-tower",
+      "title": "Round Tower",
+      "nameLocal": "Rundetårn",
+      "category": "viewpoint",
+      "summary": "A 17th-century observatory tower climbed by a spiral ramp instead of stairs, looking over the old town's roofs.",
+      "durationMin": 40,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Rundetårn, Copenhagen",
+      "lat": 55.68134,
+      "lon": 12.57574,
+      "verified": {
+        "source": "overture",
+        "id": "7cb91756-334e-4905-a5d1-016db0c28eef",
+        "name": "The Round Tower",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.681,
+        "authorLon": 12.576
+      }
+    },
+    {
+      "id": "pick-cph-our-saviours",
+      "title": "Church of Our Saviour",
+      "nameLocal": "Vor Frelsers Kirke",
+      "category": "viewpoint",
+      "summary": "A Baroque church whose corkscrew spire has an outside staircase winding to the top; not for those afraid of heights.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Vor Frelsers Kirke, Copenhagen",
+      "lat": 55.67276,
+      "lon": 12.59411,
+      "verified": {
+        "source": "overture",
+        "id": "2029dccd-0068-47d1-8f3c-4b89ba43e13a",
+        "name": "Vor Frelsers Kirke",
+        "distanceM": 28,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.673,
+        "authorLon": 12.594
+      }
+    },
+    {
+      "id": "pick-cph-little-mermaid",
+      "title": "The Little Mermaid",
+      "nameLocal": "Den lille Havfrue",
+      "category": "monument",
+      "summary": "Edvard Eriksen's small bronze of Andersen's mermaid on a harbour rock; pair it with a walk through Kastellet.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Den lille Havfrue, Copenhagen",
+      "lat": 55.69287,
+      "lon": 12.59928,
+      "verified": {
+        "source": "overture",
+        "id": "9c6a92ae-0dc6-467e-8bac-8b0eb23c2f4a",
+        "name": "Den Lille Havfrue",
+        "distanceM": 23,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.693,
+        "authorLon": 12.599
+      }
+    },
+    {
+      "id": "pick-cph-christiania",
+      "title": "Freetown Christiania",
+      "nameLocal": "Fristaden Christiania",
+      "category": "landmark",
+      "summary": "A self-governing commune in former barracks since 1971, with self-built houses, lakeside paths and cafés; respect the no-photo signs.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Fristaden Christiania, Copenhagen",
+      "lat": 55.67353,
+      "lon": 12.5959,
+      "verified": {
+        "source": "overture",
+        "id": "20443ad7-ca87-4677-b617-234b2ea9ca54",
+        "name": "Fristaden Christiania",
+        "distanceM": 262,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.674,
+        "authorLon": 12.6
+      }
+    },
+    {
+      "id": "pick-cph-kastellet",
+      "title": "Kastellet",
+      "category": "park_garden",
+      "summary": "A star-shaped 17th-century fortress, still military, with grassy ramparts, a windmill and red barracks to walk around.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kastellet, Copenhagen",
+      "lat": 55.69133,
+      "lon": 12.59433,
+      "verified": {
+        "source": "overture",
+        "id": "fde4d500-fde7-49d7-9c58-81d4e71cda88",
+        "name": "Kastellet",
+        "distanceM": 56,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.691,
+        "authorLon": 12.595
+      }
+    },
+    {
+      "id": "pick-cph-kings-garden",
+      "title": "King's Garden",
+      "nameLocal": "Kongens Have",
+      "category": "park_garden",
+      "summary": "The city's oldest park, around Rosenborg Castle, with rose beds and long lawns where locals picnic on sunny days.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kongens Have, Copenhagen",
+      "lat": 55.6854,
+      "lon": 12.57966,
+      "verified": {
+        "source": "overture",
+        "id": "26457a0d-d968-4bab-981a-916530dbad77",
+        "name": "Kongens Have",
+        "distanceM": 50,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.685,
+        "authorLon": 12.58
+      }
+    },
+    {
+      "id": "pick-cph-islands-brygge",
+      "title": "Islands Brygge Harbour Bath",
+      "nameLocal": "Havnebadet Islands Brygge",
+      "category": "beach",
+      "summary": "Open-air pools built into the harbour itself, with diving towers; the water is clean enough to swim in summer.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Havnebadet Islands Brygge, Copenhagen",
+      "lat": 55.66866,
+      "lon": 12.57801,
+      "verified": {
+        "source": "overture",
+        "id": "e58291b7-1c2c-48e3-8644-a47ee861ebc4",
+        "name": "Havnebadet Islands Brygge",
+        "distanceM": 295,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.666,
+        "authorLon": 12.578
+      }
+    },
+    {
+      "id": "pick-cph-amager-strandpark",
+      "title": "Amager Beach Park",
+      "nameLocal": "Amager Strandpark",
+      "category": "beach",
+      "summary": "A long artificial beach and lagoon a few metro stops from the centre, with the Helgoland sea bath on a pier.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Amager Strandpark, Copenhagen",
+      "lat": 55.65764,
+      "lon": 12.63921,
+      "verified": {
+        "source": "overture",
+        "id": "1870a823-6a60-458f-906f-92fb7359d07c",
+        "name": "Amager Strandpark",
+        "distanceM": 693,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.659,
+        "authorLon": 12.65
+      }
+    },
+    {
+      "id": "pick-cph-louisiana",
+      "title": "Louisiana Museum of Modern Art",
+      "nameLocal": "Louisiana Museum for Moderne Kunst",
+      "category": "gallery",
+      "summary": "Modern art in low pavilions linked by glass corridors, with a sculpture garden running down to the Øresund.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Louisiana Museum for Moderne Kunst, Copenhagen",
+      "lat": 55.96939,
+      "lon": 12.54232,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "48ac4b15-1dab-44f2-a363-55187d06b2d5",
+        "name": "Louisiana Museum of Modern Art",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.969,
+        "authorLon": 12.543
+      }
+    },
+    {
+      "id": "pick-cph-kronborg",
+      "title": "Kronborg Castle",
+      "nameLocal": "Kronborg Slot",
+      "category": "castle_palace",
+      "summary": "Hamlet's castle at Helsingør, guarding the Øresund strait with Sweden in sight; casemates run beneath it.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Kronborg Slot, Copenhagen",
+      "lat": 56.03944,
+      "lon": 12.62124,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "c08888e1-1c51-451d-85ba-f8dc52084005",
+        "name": "Kronborg Slot",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.039,
+        "authorLon": 12.621
+      }
+    },
+    {
+      "id": "pick-cph-torvehallerne",
+      "title": "Torvehallerne",
+      "category": "market",
+      "summary": "Two glass market halls by Nørreport with stalls for smørrebrød, fish, coffee and Danish pastries.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Torvehallerne, Copenhagen",
+      "lat": 55.68375,
+      "lon": 12.56967,
+      "verified": {
+        "source": "overture",
+        "id": "c8cd22a3-c162-4548-b63d-518c92e125b7",
+        "name": "Tovehallerne",
+        "distanceM": 50,
+        "score": 0.932,
+        "release": "2026-12-16.0",
+        "authorLat": 55.684,
+        "authorLon": 12.569
+      }
+    },
+    {
+      "id": "pick-cph-reffen",
+      "title": "Reffen",
+      "category": "street_food",
+      "summary": "A harbourside street-food market of containers and stalls on Refshaleøen, reached by harbour bus; summer season.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Reffen, Copenhagen",
+      "lat": 55.693,
+      "lon": 12.608,
+      "verified": null
+    },
+    {
+      "id": "pick-cph-schonnemann",
+      "title": "Restaurant Schønnemann",
+      "nameLocal": "Schønnemann",
+      "category": "restaurant",
+      "summary": "A smørrebrød house open since 1877, serving open sandwiches and aquavit at lunch in a low cellar room; book ahead.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Schønnemann, Copenhagen",
+      "lat": 55.68278,
+      "lon": 12.57607,
+      "verified": {
+        "source": "overture",
+        "id": "2f048823-6ec3-45d7-acd3-b440eb0a5629",
+        "name": "Restaurant Schønnemann",
+        "distanceM": 156,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.682,
+        "authorLon": 12.574
+      }
+    },
+    {
+      "id": "pick-cph-la-glace",
+      "title": "La Glace",
+      "nameLocal": "Conditori La Glace",
+      "category": "dessert_bakery",
+      "summary": "Copenhagen's oldest confectioner, open since 1870, serving layered cakes and hot chocolate in old-fashioned rooms.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Conditori La Glace, Copenhagen",
+      "lat": 55.67861,
+      "lon": 12.57362,
+      "verified": {
+        "source": "overture",
+        "id": "90f3c320-b334-4048-8422-a1421eb31560",
+        "name": "Conditori La Glace",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.678,
+        "authorLon": 12.573
+      }
+    },
+    {
+      "id": "pick-cph-mikkeller-bar",
+      "title": "Mikkeller Bar Viktoriagade",
+      "nameLocal": "Mikkeller Bar",
+      "category": "bar",
+      "summary": "The original Vesterbro bar of the craft brewer, with a long board of draft beers in a small basement-level room.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Mikkeller Bar, Copenhagen",
+      "lat": 55.67196,
+      "lon": 12.55757,
+      "verified": {
+        "source": "overture",
+        "id": "ea9de398-a24d-48be-8460-fefe206780b3",
+        "name": "Mikkeller Bar",
+        "distanceM": 99,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.672,
+        "authorLon": 12.556
+      }
+    },
+    {
+      "id": "pick-cph-stroget",
+      "title": "Strøget",
+      "category": "shopping",
+      "summary": "A long chain of pedestrian streets from City Hall Square to Kongens Nytorv, with flagship design and department stores.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Strøget, Copenhagen",
+      "lat": 55.67651,
+      "lon": 12.56957,
+      "verified": {
+        "source": "overture",
+        "id": "2dcd6f0f-1907-46f7-88c0-7401eafcf301",
+        "name": "Strøget",
+        "distanceM": 323,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.678,
+        "authorLon": 12.574
+      }
+    },
+    {
+      "id": "pick-cph-copenhill",
+      "title": "CopenHill",
+      "category": "sport_activity",
+      "summary": "A waste-to-energy plant with an artificial ski slope, hiking trail and climbing wall on its roof above the harbour.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "CopenHill, Copenhagen",
+      "lat": 55.6845,
+      "lon": 12.61972,
+      "verified": {
+        "source": "overture",
+        "id": "b353c1ee-b3c2-47ae-8fd3-9fedccf49777",
+        "name": "CopenHill",
+        "distanceM": 346,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.682,
+        "authorLon": 12.623
+      }
+    },
+    {
+      "id": "pick-cph-kodbyen",
+      "title": "Meatpacking District",
+      "nameLocal": "Kødbyen",
+      "category": "nightlife",
+      "summary": "Former slaughterhouse buildings in Vesterbro turned into bars, restaurants and clubs that get busy on weekend nights.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Kødbyen, Copenhagen",
+      "lat": 55.6682,
+      "lon": 12.55937,
+      "verified": {
+        "source": "overture",
+        "id": "a3538e9e-6445-49ca-903f-b2a9670ac12b",
+        "name": "Meatpacking District",
+        "distanceM": 45,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.668,
+        "authorLon": 12.56
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-cph-indre-by",
+      "name": "Indre By",
+      "vibes": [
+        "central",
+        "transit",
+        "culture"
+      ],
+      "lat": 55.679,
+      "lon": 12.577
+    },
+    {
+      "id": "area-cph-vesterbro",
+      "name": "Vesterbro",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 55.67,
+      "lon": 12.553
+    },
+    {
+      "id": "area-cph-norrebro",
+      "name": "Nørrebro",
+      "vibes": [
+        "food",
+        "nightlife",
+        "budget"
+      ],
+      "lat": 55.692,
+      "lon": 12.551
+    },
+    {
+      "id": "area-cph-christianshavn",
+      "name": "Christianshavn",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 55.673,
+      "lon": 12.592
+    }
+  ]
+}

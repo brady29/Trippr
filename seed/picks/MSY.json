@@ -1,0 +1,677 @@
+{
+  "city": "MSY",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-msy-jackson-square",
+      "title": "Jackson Square",
+      "category": "historic_site",
+      "summary": "Old parade ground facing St. Louis Cathedral, ringed by painters, brass bands and the 1850s Pontalba buildings.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jackson Square, New Orleans",
+      "lat": 29.95737,
+      "lon": -90.06299,
+      "verified": {
+        "source": "overture",
+        "id": "eac5d3ba-b128-47ae-95e2-27442ec1b3e5",
+        "name": "Jackson Square",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.957,
+        "authorLon": -90.063
+      }
+    },
+    {
+      "id": "pick-msy-national-wwii-museum",
+      "title": "The National WWII Museum",
+      "category": "museum",
+      "summary": "Several pavilions of aircraft, oral histories and immersive exhibits on the war; plan most of a day.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 45,
+      "mapsQuery": "The National WWII Museum, New Orleans",
+      "lat": 29.94307,
+      "lon": -90.07025,
+      "verified": {
+        "source": "overture",
+        "id": "9764a649-67da-4ef0-af19-2220c574201a",
+        "name": "The National WWII Museum",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.943,
+        "authorLon": -90.07
+      }
+    },
+    {
+      "id": "pick-msy-garden-district",
+      "title": "Garden District",
+      "category": "historic_site",
+      "summary": "Greek Revival and Italianate mansions under live oaks between St. Charles Avenue and Magazine Street; start at Washington Avenue.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Garden District, New Orleans",
+      "lat": 29.93118,
+      "lon": -90.07411,
+      "verified": {
+        "source": "overture",
+        "id": "39a76466-2476-44d2-8a64-89dd450e2541",
+        "name": "Garden District Pub",
+        "distanceM": 1016,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.928,
+        "authorLon": -90.084
+      }
+    },
+    {
+      "id": "pick-msy-st-charles-streetcar",
+      "title": "St. Charles Streetcar",
+      "category": "tour",
+      "summary": "Green streetcars rumble up St. Charles Avenue under the oaks, past Garden District mansions to Audubon Park.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "St. Charles Streetcar Line, Canal Street, New Orleans",
+      "lat": 29.9523,
+      "lon": -90.06974,
+      "verified": {
+        "source": "overture",
+        "id": "0c691d7d-4a86-4a0a-8b69-e214d0b46e1f",
+        "name": "St. Charles Streetcar - Common",
+        "distanceM": 147,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 29.951,
+        "authorLon": -90.07
+      }
+    },
+    {
+      "id": "pick-msy-preservation-hall",
+      "title": "Preservation Hall",
+      "category": "performance",
+      "summary": "A plain wooden room in the French Quarter where traditional New Orleans jazz has played nightly since 1961.",
+      "durationMin": 60,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Preservation Hall, New Orleans",
+      "lat": 29.9583,
+      "lon": -90.06538,
+      "verified": {
+        "source": "overture",
+        "id": "27a9968c-23cb-4efe-9160-4f4440ddc997",
+        "name": "Preservation Hall",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.958,
+        "authorLon": -90.065
+      }
+    },
+    {
+      "id": "pick-msy-tipitinas",
+      "title": "Tipitina's",
+      "category": "performance",
+      "summary": "Uptown music hall named for a Professor Longhair song, a home for funk and New Orleans R&B since 1977.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Tipitina's, New Orleans",
+      "lat": 29.91733,
+      "lon": -90.10089,
+      "verified": {
+        "source": "overture",
+        "id": "ad684dd2-09c6-4d9a-a4c8-18d2b2d3d35e",
+        "name": "Tipitina's",
+        "distanceM": 302,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.917,
+        "authorLon": -90.104
+      }
+    },
+    {
+      "id": "pick-msy-mardi-gras-world",
+      "title": "Mardi Gras World",
+      "category": "tour",
+      "summary": "Riverside warehouses where Carnival floats are built; tours start with king cake and walk among the giant props.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Mardi Gras World, New Orleans",
+      "lat": 29.935,
+      "lon": -90.06161,
+      "verified": {
+        "source": "overture",
+        "id": "c8c860dd-d3f2-4b38-ac84-5216f8243168",
+        "name": "Mardi Gras World",
+        "distanceM": 559,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.94,
+        "authorLon": -90.061
+      }
+    },
+    {
+      "id": "pick-msy-oak-alley-plantation",
+      "title": "Oak Alley Plantation",
+      "category": "historic_site",
+      "summary": "Sugar plantation with a quarter-mile alley of old live oaks; tours cover the lives of the people enslaved there.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Oak Alley Plantation, New Orleans",
+      "dayTrip": true,
+      "lat": 30.00422,
+      "lon": -90.776,
+      "verified": {
+        "source": "overture",
+        "id": "a4c05f49-bc14-4570-b4e4-bf52524fe266",
+        "name": "Oak Alley Plantation",
+        "distanceM": 24,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.004,
+        "authorLon": -90.776
+      }
+    },
+    {
+      "id": "pick-msy-whitney-plantation",
+      "title": "Whitney Plantation",
+      "category": "museum",
+      "summary": "Plantation museum focused on slavery, with memorials naming the people enslaved in Louisiana.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "costCad": 40,
+      "mapsQuery": "Whitney Plantation, New Orleans",
+      "dayTrip": true,
+      "lat": 30.0395,
+      "lon": -90.65173,
+      "verified": {
+        "source": "overture",
+        "id": "21d1dde0-93d3-4e3c-a9ed-7b37f994b1d5",
+        "name": "Whitney Plantation",
+        "distanceM": 382,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.042,
+        "authorLon": -90.649
+      }
+    },
+    {
+      "id": "pick-msy-city-park",
+      "title": "City Park",
+      "category": "park_garden",
+      "summary": "Larger than Central Park, with ancient live oaks, the free Besthoff Sculpture Garden and the New Orleans Museum of Art.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "New Orleans City Park",
+      "lat": 29.99325,
+      "lon": -90.09816,
+      "verified": {
+        "source": "overture",
+        "id": "044c914a-ff6c-4bd8-b575-d61235fe1861",
+        "name": "New Orleans City Park",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.993,
+        "authorLon": -90.098
+      }
+    },
+    {
+      "id": "pick-msy-audubon-park",
+      "title": "Audubon Park",
+      "category": "park_garden",
+      "summary": "Oak-shaded Uptown park with a lagoon loop popular with runners and the Audubon Zoo at its river end.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Audubon Park, New Orleans",
+      "lat": 29.92747,
+      "lon": -90.12025,
+      "verified": {
+        "source": "overture",
+        "id": "07e20ccc-1196-4e27-87ee-b2b869e90690",
+        "name": "Audubon Park House",
+        "distanceM": 365,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.927,
+        "authorLon": -90.124
+      }
+    },
+    {
+      "id": "pick-msy-crescent-park",
+      "title": "Crescent Park",
+      "category": "park_garden",
+      "summary": "Riverside park along the Mississippi in the Marigny and Bywater, crossed by a rusted steel arch with skyline views.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Crescent Park, New Orleans",
+      "lat": 29.96164,
+      "lon": -90.04612,
+      "verified": {
+        "source": "overture",
+        "id": "884c5d7c-c65f-468b-be1b-9f3e6d3bdfad",
+        "name": "Crescent Park",
+        "distanceM": 403,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.963,
+        "authorLon": -90.05
+      }
+    },
+    {
+      "id": "pick-msy-barataria-preserve",
+      "title": "Barataria Preserve",
+      "category": "hike",
+      "summary": "Boardwalk trails through cypress swamp and marsh south of the city, with alligators and herons and free entry.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Barataria Preserve, Jean Lafitte National Historical Park",
+      "lat": 29.78381,
+      "lon": -90.1155,
+      "verified": {
+        "source": "overture",
+        "id": "522c11c3-5224-4032-a102-d5745c218948",
+        "name": "Barataria Preserve",
+        "distanceM": 141,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.785,
+        "authorLon": -90.116
+      }
+    },
+    {
+      "id": "pick-msy-cafe-du-monde",
+      "title": "Café du Monde",
+      "category": "cafe",
+      "summary": "Open-air coffee stand on Decatur Street since 1862, serving beignets under powdered sugar and chicory café au lait.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Café du Monde, New Orleans",
+      "lat": 29.95784,
+      "lon": -90.06152,
+      "verified": {
+        "source": "overture",
+        "id": "a0928358-c7e3-4194-b090-ffb98d782fa6",
+        "name": "Cafe Du Monde",
+        "distanceM": 104,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.957,
+        "authorLon": -90.062
+      }
+    },
+    {
+      "id": "pick-msy-french-market",
+      "title": "French Market",
+      "category": "market",
+      "summary": "Covered market sheds along the river with food stalls, pralines and a flea market at the downriver end.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "French Market, New Orleans",
+      "lat": 29.95897,
+      "lon": -90.06027,
+      "verified": {
+        "source": "overture",
+        "id": "8f16620b-f57f-4c9b-96e1-b78caeee1966",
+        "name": "French Market",
+        "distanceM": 247,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.96,
+        "authorLon": -90.058
+      }
+    },
+    {
+      "id": "pick-msy-commanders-palace",
+      "title": "Commander's Palace",
+      "category": "restaurant",
+      "summary": "Turquoise Garden District dining room since 1893, known for turtle soup and bread pudding soufflé.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Commander's Palace, New Orleans",
+      "lat": 29.92881,
+      "lon": -90.08421,
+      "verified": {
+        "source": "overture",
+        "id": "1b29bfcc-1d0b-4bc5-ab1c-7f518de16dd8",
+        "name": "Commander's Palace",
+        "distanceM": 29,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.929,
+        "authorLon": -90.084
+      }
+    },
+    {
+      "id": "pick-msy-dooky-chases",
+      "title": "Dooky Chase's Restaurant",
+      "category": "restaurant",
+      "summary": "Treme restaurant where Leah Chase cooked Creole gumbo and fried chicken for civil rights leaders and presidents.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Dooky Chase's Restaurant, New Orleans",
+      "lat": 29.96814,
+      "lon": -90.07846,
+      "verified": {
+        "source": "overture",
+        "id": "667db2c7-2c1c-493f-9446-5ea0ff4d4dc0",
+        "name": "Dooky Chase's Restaurant",
+        "distanceM": 106,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.969,
+        "authorLon": -90.078
+      }
+    },
+    {
+      "id": "pick-msy-parkway-bakery",
+      "title": "Parkway Bakery & Tavern",
+      "category": "restaurant",
+      "summary": "Mid-City po'boy shop since 1911 near Bayou St. John; the roast beef with debris gravy is the messy classic.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Parkway Bakery & Tavern, New Orleans",
+      "lat": 29.97367,
+      "lon": -90.09023,
+      "verified": {
+        "source": "overture",
+        "id": "a7784d57-0c16-457b-af10-00da73683d22",
+        "name": "Parkway Bakery & Tavern",
+        "distanceM": 496,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.978,
+        "authorLon": -90.089
+      }
+    },
+    {
+      "id": "pick-msy-willie-maes",
+      "title": "Willie Mae's Scotch House",
+      "category": "restaurant",
+      "summary": "Treme spot whose crackly fried chicken won a James Beard award; red beans and butter beans are the sides.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Willie Mae's Scotch House, New Orleans",
+      "lat": 29.96924,
+      "lon": -90.07889,
+      "verified": {
+        "source": "overture",
+        "id": "eeb3fb5f-a338-4e21-b7d1-7b98a8863245",
+        "name": "Willie Mae's Scotch House",
+        "distanceM": 593,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.966,
+        "authorLon": -90.074
+      }
+    },
+    {
+      "id": "pick-msy-sazerac-house",
+      "title": "Sazerac House",
+      "category": "bar",
+      "summary": "Free museum on the Sazerac cocktail and the city's drinking history, with tastings, at Canal and Magazine.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sazerac House, New Orleans",
+      "lat": 29.9518,
+      "lon": -90.06741,
+      "verified": {
+        "source": "overture",
+        "id": "93cb17f8-4b7d-459a-8a8f-95bb50dbc732",
+        "name": "The Sazerac House",
+        "distanceM": 61,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.952,
+        "authorLon": -90.068
+      }
+    },
+    {
+      "id": "pick-msy-frenchmen-street",
+      "title": "Frenchmen Street",
+      "category": "nightlife",
+      "summary": "Live jazz and brass bands in small clubs like The Spotted Cat and d.b.a., a few blocks downriver of the Quarter.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Frenchmen Street, New Orleans",
+      "lat": 29.95815,
+      "lon": -90.06427,
+      "verified": {
+        "source": "overture",
+        "id": "94b5c67b-355a-48eb-921e-bcbfa031e6ca",
+        "name": "Frenchmen Street",
+        "distanceM": 888,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.964,
+        "authorLon": -90.058
+      }
+    },
+    {
+      "id": "pick-msy-bourbon-street",
+      "title": "Bourbon Street",
+      "category": "nightlife",
+      "summary": "The French Quarter's loud party street of neon bars, go-cups and balcony crowds; best seen once, late at night.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Bourbon Street, New Orleans",
+      "lat": 29.95529,
+      "lon": -90.06805,
+      "verified": {
+        "source": "overture",
+        "id": "bed581cb-1f61-4c5c-9c6e-603493015a86",
+        "name": "Bourbon Street",
+        "distanceM": 360,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.958,
+        "authorLon": -90.066
+      }
+    },
+    {
+      "id": "pick-msy-magazine-street",
+      "title": "Magazine Street",
+      "category": "shopping",
+      "summary": "Six miles of antique shops, boutiques and cafés running Uptown parallel to the river; the Garden District stretch is best.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Magazine Street, New Orleans",
+      "lat": 29.92995,
+      "lon": -90.07619,
+      "verified": {
+        "source": "overture",
+        "id": "d7a220fe-7d72-4b65-bda2-84f851a28004",
+        "name": "Magazine Street",
+        "distanceM": 1539,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.923,
+        "authorLon": -90.09
+      }
+    },
+    {
+      "id": "pick-msy-caesars-superdome",
+      "title": "Caesars Superdome",
+      "category": "sports_venue",
+      "summary": "Saints home dome since 1975, also host of Super Bowls and the Sugar Bowl; Saints home games are loud.",
+      "durationMin": 210,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Caesars Superdome, New Orleans",
+      "lat": 29.95104,
+      "lon": -90.08123,
+      "verified": {
+        "source": "overture",
+        "id": "6231b3ac-c1d5-4452-9815-976d6020a7ee",
+        "name": "Caesars Superdome",
+        "distanceM": 23,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.951,
+        "authorLon": -90.081
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-msy-french-quarter",
+      "name": "French Quarter",
+      "vibes": [
+        "central",
+        "nightlife",
+        "culture"
+      ],
+      "lat": 29.958,
+      "lon": -90.065
+    },
+    {
+      "id": "area-msy-marigny",
+      "name": "Faubourg Marigny",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": 29.965,
+      "lon": -90.055
+    },
+    {
+      "id": "area-msy-garden-district",
+      "name": "Garden District",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 29.928,
+      "lon": -90.085
+    },
+    {
+      "id": "area-msy-warehouse-district",
+      "name": "Warehouse District",
+      "vibes": [
+        "central",
+        "transit",
+        "food"
+      ],
+      "lat": 29.945,
+      "lon": -90.069
+    }
+  ]
+}

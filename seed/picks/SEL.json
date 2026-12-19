@@ -1,0 +1,695 @@
+{
+  "city": "SEL",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-sel-gyeongbokgung",
+      "title": "Gyeongbokgung Palace",
+      "nameLocal": "경복궁",
+      "category": "castle_palace",
+      "summary": "The largest Joseon palace, with a guard-changing ceremony at Gwanghwamun Gate; visitors wearing hanbok get in free.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Gyeongbokgung Palace, Seoul",
+      "lat": 37.57962,
+      "lon": 126.97703,
+      "verified": {
+        "source": "overture",
+        "id": "b77f32cd-ea63-4047-af3d-dad2b5f59d26",
+        "name": "경복궁",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.58,
+        "authorLon": 126.977
+      }
+    },
+    {
+      "id": "pick-sel-changdeokgung",
+      "title": "Changdeokgung Palace",
+      "nameLocal": "창덕궁",
+      "category": "castle_palace",
+      "summary": "UNESCO-listed palace laid out along the hillside; book the guided Huwon Secret Garden tour ahead, as places are limited.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 8,
+      "mapsQuery": "Changdeokgung Palace, Seoul",
+      "lat": 37.57889,
+      "lon": 126.98961,
+      "verified": {
+        "source": "overture",
+        "id": "a91c94aa-c992-45ba-8e6e-df2860385b17",
+        "name": "창덕궁",
+        "distanceM": 123,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.579,
+        "authorLon": 126.991
+      }
+    },
+    {
+      "id": "pick-sel-jongmyo",
+      "title": "Jongmyo Shrine",
+      "nameLocal": "종묘",
+      "category": "temple_shrine",
+      "summary": "Royal ancestral shrine of the Joseon kings, with one of the longest wooden halls in Asia set in a quiet wooded park.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 1,
+      "mapsQuery": "Jongmyo Shrine, Seoul",
+      "lat": 37.5746,
+      "lon": 126.99396,
+      "verified": {
+        "source": "overture",
+        "id": "b90044d4-e816-4d85-9d14-eb7860c82133",
+        "name": "종묘",
+        "distanceM": 44,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.575,
+        "authorLon": 126.994
+      }
+    },
+    {
+      "id": "pick-sel-bukchon",
+      "title": "Bukchon Hanok Village",
+      "nameLocal": "북촌한옥마을",
+      "category": "historic_site",
+      "summary": "Lived-in lanes of tiled-roof hanok between two palaces; tourist access to the core streets is limited to daytime, so go early.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bukchon Hanok Village, Seoul",
+      "lat": 37.57906,
+      "lon": 126.9864,
+      "verified": {
+        "source": "overture",
+        "id": "97ed7951-61c8-4fa6-b9a3-8ad6fb43aea0",
+        "name": "북촌한옥마을",
+        "distanceM": 444,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.582,
+        "authorLon": 126.983
+      }
+    },
+    {
+      "id": "pick-sel-jogyesa",
+      "title": "Jogyesa Temple",
+      "nameLocal": "조계사",
+      "category": "temple_shrine",
+      "summary": "Head temple of the Jogye Order in central Seoul, hung with thousands of lanterns in the weeks before Buddha's Birthday.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Jogyesa Temple, Seoul",
+      "lat": 37.57403,
+      "lon": 126.98232,
+      "verified": {
+        "source": "overture",
+        "id": "e909d13a-69b6-407c-a49a-820dbdb81bd0",
+        "name": "조계사",
+        "distanceM": 28,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.574,
+        "authorLon": 126.982
+      }
+    },
+    {
+      "id": "pick-sel-insadong",
+      "title": "Insadong",
+      "nameLocal": "인사동",
+      "category": "shopping",
+      "summary": "Street of antique dealers, brush and paper shops and teahouses, with the spiralling Ssamziegil craft arcade at its centre.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Insadong, Seoul",
+      "lat": 37.57224,
+      "lon": 126.9869,
+      "verified": {
+        "source": "overture",
+        "id": "96c1a60a-d9fd-40ac-a90d-257e288a3608",
+        "name": "인사동",
+        "distanceM": 258,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.574,
+        "authorLon": 126.985
+      }
+    },
+    {
+      "id": "pick-sel-national-museum",
+      "title": "National Museum of Korea",
+      "nameLocal": "국립중앙박물관",
+      "category": "museum",
+      "summary": "Vast museum in Yongsan tracing Korea from prehistory onward; the dim room holding two pensive Buddha statues is a highlight.",
+      "durationMin": 180,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "National Museum of Korea, Seoul",
+      "lat": 37.52392,
+      "lon": 126.97875,
+      "verified": {
+        "source": "overture",
+        "id": "68d6d0a3-dea5-460d-bcbf-dfcfb9d80b9f",
+        "name": "국립중앙박물관",
+        "distanceM": 110,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.524,
+        "authorLon": 126.98
+      }
+    },
+    {
+      "id": "pick-sel-ddp",
+      "title": "Dongdaemun Design Plaza",
+      "nameLocal": "동대문디자인플라자",
+      "category": "landmark",
+      "summary": "Zaha Hadid's curved aluminium-panelled building for design shows, beside old city wall remains and lit up at night.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Dongdaemun Design Plaza, Seoul",
+      "lat": 37.567,
+      "lon": 127.00963,
+      "verified": {
+        "source": "overture",
+        "id": "49c65b82-e32f-4d03-a5da-ed0346fd85a1",
+        "name": "동대문디자인플라자",
+        "distanceM": 55,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.567,
+        "authorLon": 127.009
+      }
+    },
+    {
+      "id": "pick-sel-namsan-tower",
+      "title": "N Seoul Tower",
+      "nameLocal": "N서울타워",
+      "category": "viewpoint",
+      "summary": "Tower on the summit of Namsan reached by cable car or a 30-minute stair walk through the forest; best just after sunset.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 22,
+      "mapsQuery": "N Seoul Tower, Seoul",
+      "lat": 37.55886,
+      "lon": 126.99988,
+      "verified": {
+        "source": "overture",
+        "id": "9ee5e22b-726f-415b-a282-66831650a153",
+        "name": "N서울타워",
+        "distanceM": 1364,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.551,
+        "authorLon": 126.988
+      }
+    },
+    {
+      "id": "pick-sel-seoul-sky",
+      "title": "Seoul Sky",
+      "nameLocal": "서울스카이",
+      "category": "viewpoint",
+      "summary": "Observation decks on floors 117 to 123 of Lotte World Tower, with a glass floor high above the Jamsil skyline.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 33,
+      "mapsQuery": "Seoul Sky, Seoul",
+      "lat": 37.51261,
+      "lon": 127.10239,
+      "verified": {
+        "source": "overture",
+        "id": "3b425d4e-b102-4ada-b27c-238a10245f8e",
+        "name": "Seoul Sky Cafe",
+        "distanceM": 70,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.513,
+        "authorLon": 127.103
+      }
+    },
+    {
+      "id": "pick-sel-bukhansan",
+      "title": "Bukhansan National Park",
+      "nameLocal": "북한산국립공원",
+      "category": "hike",
+      "summary": "Granite peaks inside the city limits; the route to Baegundae summit from Bukhansanseong takes about three hours return.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bukhansan National Park, Seoul",
+      "lat": 37.675,
+      "lon": 126.98199,
+      "verified": {
+        "source": "overture",
+        "id": "691d6126-2f09-458a-9029-ca6cddcbdd5f",
+        "name": "Bukhansan National Park",
+        "distanceM": 1813,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.659,
+        "authorLon": 126.978
+      }
+    },
+    {
+      "id": "pick-sel-city-wall-naksan",
+      "title": "Seoul City Wall Naksan Trail",
+      "nameLocal": "한양도성 낙산구간",
+      "category": "hike",
+      "summary": "Easy walk along the Joseon fortress wall from Hyehwa to Dongdaemun, with skyline views from Naksan Park at dusk.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Seoul City Wall Naksan Trail, Seoul",
+      "lat": 37.58,
+      "lon": 127.007,
+      "verified": null
+    },
+    {
+      "id": "pick-sel-yeouido-hangang",
+      "title": "Yeouido Hangang Park",
+      "nameLocal": "여의도한강공원",
+      "category": "park_garden",
+      "summary": "Riverside lawns for cycling, picnics and convenience-store ramyeon by the Han; nearby Yunjung-ro is lined with cherry trees.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Yeouido Hangang Park, Seoul",
+      "lat": 37.52922,
+      "lon": 126.92937,
+      "verified": {
+        "source": "overture",
+        "id": "73f4231b-f26d-47cf-87a7-4c0c66fe0ab4",
+        "name": "Yeouido Hangang Park",
+        "distanceM": 348,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.528,
+        "authorLon": 126.933
+      }
+    },
+    {
+      "id": "pick-sel-seoul-forest",
+      "title": "Seoul Forest",
+      "nameLocal": "서울숲",
+      "category": "park_garden",
+      "summary": "Large park with ponds, a deer enclosure and woodland paths, a short walk from the cafés and warehouse shops of Seongsu.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Seoul Forest, Seoul",
+      "lat": 37.549,
+      "lon": 127.04171,
+      "verified": {
+        "source": "overture",
+        "id": "98d40855-1a07-44c4-af89-82cfc8eca4a3",
+        "name": "카페 서울숲",
+        "distanceM": 694,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.544,
+        "authorLon": 127.037
+      }
+    },
+    {
+      "id": "pick-sel-gwangjang-market",
+      "title": "Gwangjang Market",
+      "nameLocal": "광장시장",
+      "category": "market",
+      "summary": "Century-old market whose food alley serves mung bean pancakes, mayak gimbap and raw beef yukhoe at shared counters.",
+      "durationMin": 75,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Gwangjang Market, Seoul",
+      "lat": 37.57084,
+      "lon": 127.0016,
+      "verified": {
+        "source": "overture",
+        "id": "1ba40211-b3a0-483b-88e3-b2f3071a9af7",
+        "name": "Gwangjang Market",
+        "distanceM": 248,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.57,
+        "authorLon": 126.999
+      }
+    },
+    {
+      "id": "pick-sel-noryangjin",
+      "title": "Noryangjin Fish Market",
+      "nameLocal": "노량진수산시장",
+      "category": "market",
+      "summary": "Huge seafood market: choose fish from the tanks downstairs and have it served as sashimi or spicy stew in an upstairs restaurant.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Noryangjin Fish Market, Seoul",
+      "lat": 37.513,
+      "lon": 126.94,
+      "verified": null
+    },
+    {
+      "id": "pick-sel-mangwon-market",
+      "title": "Mangwon Market",
+      "nameLocal": "망원시장",
+      "category": "market",
+      "summary": "Neighbourhood covered market near the Han River known for cheap fried chicken, croquettes and hand-cut noodles.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mangwon Market, Seoul",
+      "lat": 37.55611,
+      "lon": 126.90623,
+      "verified": {
+        "source": "overture",
+        "id": "4c873bb3-d1fb-4fbf-8a23-4a6e729431ee",
+        "name": "망원시장",
+        "distanceM": 23,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.556,
+        "authorLon": 126.906
+      }
+    },
+    {
+      "id": "pick-sel-tongin-market",
+      "title": "Tongin Market",
+      "nameLocal": "통인시장",
+      "category": "market",
+      "summary": "Small market west of Gyeongbokgung where old-style brass coins buy dishes for a lunch tray, plus oil-fried tteokbokki.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Tongin Market, Seoul",
+      "lat": 37.58075,
+      "lon": 126.97047,
+      "verified": {
+        "source": "overture",
+        "id": "524f4ee2-e4a3-46cd-a17b-d22976c0cd04",
+        "name": "통인시장",
+        "distanceM": 93,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.58,
+        "authorLon": 126.97
+      }
+    },
+    {
+      "id": "pick-sel-ikseon-dong",
+      "title": "Ikseon-dong Hanok Street",
+      "nameLocal": "익선동 한옥거리",
+      "category": "cafe",
+      "summary": "Tight alleys of 1920s hanok turned into cafés, bakeries and small bars, a few minutes from Jongno 3-ga station.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Ikseon-dong Hanok Street, Seoul",
+      "lat": 37.574,
+      "lon": 126.99,
+      "verified": null
+    },
+    {
+      "id": "pick-sel-myeongdong",
+      "title": "Myeongdong",
+      "nameLocal": "명동",
+      "category": "shopping",
+      "summary": "Dense grid of Korean skincare and fashion stores that fills with street-food carts from late afternoon into the evening.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Myeongdong, Seoul",
+      "lat": 37.56525,
+      "lon": 126.98398,
+      "verified": {
+        "source": "overture",
+        "id": "8553a640-741e-474c-bbf4-45b7c1035265",
+        "name": "Myeongdong Pub",
+        "distanceM": 266,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.563,
+        "authorLon": 126.985
+      }
+    },
+    {
+      "id": "pick-sel-seongsu",
+      "title": "Seongsu-dong",
+      "nameLocal": "성수동",
+      "category": "shopping",
+      "summary": "Former shoe-factory district of red-brick warehouses now holding brand flagships, pop-up stores and roasteries.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Seongsu-dong, Seoul",
+      "lat": 37.54248,
+      "lon": 127.06477,
+      "verified": {
+        "source": "overture",
+        "id": "276173a6-d4ad-4059-ad72-8caa8b571a6c",
+        "name": "성수",
+        "distanceM": 792,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 37.544,
+        "authorLon": 127.056
+      }
+    },
+    {
+      "id": "pick-sel-hongdae",
+      "title": "Hongdae",
+      "nameLocal": "홍대",
+      "category": "nightlife",
+      "summary": "University district of buskers, live-music clubs, karaoke rooms and late bars, busiest on Friday and Saturday nights.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Hongdae, Seoul",
+      "lat": 37.55572,
+      "lon": 126.92162,
+      "verified": {
+        "source": "overture",
+        "id": "22a13b95-ef87-4321-a4c3-ebee91b4b4ed",
+        "name": "L7 hotel Hongdae",
+        "distanceM": 212,
+        "score": 0.875,
+        "release": "2026-12-16.0",
+        "authorLat": 37.556,
+        "authorLon": 126.924
+      }
+    },
+    {
+      "id": "pick-sel-starfield-library",
+      "title": "Starfield Library",
+      "nameLocal": "별마당도서관",
+      "category": "shopping",
+      "summary": "Two-storey wall of bookshelves in the atrium of COEX Mall, free to browse, with Bongeunsa Temple across the road.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Starfield Library, Seoul",
+      "lat": 37.51012,
+      "lon": 127.06006,
+      "verified": {
+        "source": "overture",
+        "id": "0f4fb934-f799-4fb8-8a02-cb25cbb1ddac",
+        "name": "Starfield Library",
+        "distanceM": 15,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.51,
+        "authorLon": 127.06
+      }
+    },
+    {
+      "id": "pick-sel-suwon-hwaseong",
+      "title": "Suwon Hwaseong Fortress",
+      "nameLocal": "수원 화성",
+      "category": "historic_site",
+      "summary": "18th-century fortress wall circling old Suwon; walking its full 5.7 km loop of gates and watchtowers takes two to three hours.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Suwon Hwaseong Fortress, Seoul",
+      "lat": 37.28369,
+      "lon": 127.01616,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "4491a64a-3fe8-4312-bb38-af9e12fa68ce",
+        "name": "Suwon Hwaseong Fortress",
+        "distanceM": 520,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.287,
+        "authorLon": 127.012
+      }
+    },
+    {
+      "id": "pick-sel-imjingak",
+      "title": "Imjingak and the DMZ",
+      "nameLocal": "임진각",
+      "category": "historic_site",
+      "summary": "Peace park on the Imjin River near the North Korean border and the departure point for DMZ tunnel and observatory tours.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Imjingak and the DMZ, Seoul",
+      "lat": 37.889,
+      "lon": 126.74,
+      "dayTrip": true,
+      "verified": null
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-sel-myeongdong",
+      "name": "Myeongdong and City Hall",
+      "vibes": [
+        "central",
+        "transit",
+        "food"
+      ],
+      "lat": 37.563,
+      "lon": 126.983
+    },
+    {
+      "id": "area-sel-jongno-insadong",
+      "name": "Jongno and Insadong",
+      "vibes": [
+        "culture",
+        "central"
+      ],
+      "lat": 37.573,
+      "lon": 126.986
+    },
+    {
+      "id": "area-sel-hongdae",
+      "name": "Hongdae",
+      "vibes": [
+        "nightlife",
+        "budget"
+      ],
+      "lat": 37.556,
+      "lon": 126.923
+    },
+    {
+      "id": "area-sel-gangnam",
+      "name": "Gangnam",
+      "vibes": [
+        "transit",
+        "nightlife"
+      ],
+      "lat": 37.498,
+      "lon": 127.028
+    }
+  ]
+}

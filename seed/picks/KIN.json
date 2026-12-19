@@ -1,0 +1,474 @@
+{
+  "city": "KIN",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-kin-bob-marley-museum",
+      "title": "Bob Marley Museum",
+      "category": "museum",
+      "summary": "Marley's home and the Tuff Gong studio on Hope Road, toured with a guide through his rooms, gold records and the bullet-marked walls.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Bob Marley Museum, Kingston",
+      "lat": 18.01961,
+      "lon": -76.77984,
+      "verified": {
+        "source": "overture",
+        "id": "d0a2bd36-c8da-4278-9936-e909c5d580e4",
+        "name": "Museo Bob Marley",
+        "distanceM": 396,
+        "score": 0.783,
+        "release": "2026-12-16.0",
+        "authorLat": 18.023,
+        "authorLon": -76.781,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-kin-devon-house",
+      "title": "Devon House",
+      "category": "historic_site",
+      "summary": "An 1881 mansion built for Jamaica's first Black millionaire, with guided tours of the rooms and courtyards of shops and cafés.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Devon House, Kingston",
+      "lat": 18.01493,
+      "lon": -76.78984,
+      "verified": {
+        "source": "overture",
+        "id": "7e76f4c1-417a-43f2-87a6-57702db09d6b",
+        "name": "Devon House",
+        "distanceM": 379,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.017,
+        "authorLon": -76.787
+      }
+    },
+    {
+      "id": "pick-kin-devon-i-scream",
+      "title": "Devon House I-Scream",
+      "category": "dessert_bakery",
+      "summary": "The ice-cream shop in the Devon House courtyard, known for local flavours like Devon Stout, rum and raisin, and grapenut.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Devon House I-Scream, Kingston",
+      "lat": 18.01545,
+      "lon": -76.78985,
+      "verified": {
+        "source": "overture",
+        "id": "30e37d5c-df7a-44a4-a215-a5f06cc2c852",
+        "name": "Devon House I Scream",
+        "distanceM": 261,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.017,
+        "authorLon": -76.788
+      }
+    },
+    {
+      "id": "pick-kin-national-gallery",
+      "title": "National Gallery of Jamaica",
+      "category": "gallery",
+      "summary": "The island's main art museum on the downtown waterfront, from Taíno objects to Edna Manley sculptures and intuitive painters.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 4,
+      "mapsQuery": "National Gallery of Jamaica, Kingston",
+      "lat": 17.96479,
+      "lon": -76.79449,
+      "verified": {
+        "source": "overture",
+        "id": "77e37766-feb6-42ff-80ba-e94577f0e867",
+        "name": "National Gallery of Jamaica",
+        "distanceM": 207,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 17.966,
+        "authorLon": -76.793
+      }
+    },
+    {
+      "id": "pick-kin-trench-town",
+      "title": "Trench Town Culture Yard",
+      "category": "cultural_centre",
+      "summary": "The government yard where Bob Marley lived and learned to play, now a small museum run by the community, visited with a local guide.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 20,
+      "mapsQuery": "Trench Town Culture Yard, Kingston",
+      "lat": 17.98207,
+      "lon": -76.80572,
+      "verified": {
+        "source": "overture",
+        "id": "bfcaab66-84bd-4eed-9ffc-3edd680157e1",
+        "name": "Trench Town Culture Yard Museum",
+        "distanceM": 687,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 17.985,
+        "authorLon": -76.8
+      }
+    },
+    {
+      "id": "pick-kin-port-royal",
+      "title": "Port Royal",
+      "category": "historic_site",
+      "summary": "The former pirate capital at the tip of the Palisadoes, mostly sunk in the 1692 earthquake; visit Fort Charles and the tilted Giddy House.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Fort Charles, Port Royal",
+      "lat": 17.93511,
+      "lon": -76.84261,
+      "verified": {
+        "source": "overture",
+        "id": "9f0ece6b-6edf-4df3-b957-b6705de2df50",
+        "name": "Fort Charles",
+        "distanceM": 270,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 17.937,
+        "authorLon": -76.841
+      }
+    },
+    {
+      "id": "pick-kin-emancipation-park",
+      "title": "Emancipation Park",
+      "category": "park_garden",
+      "summary": "A neat park in New Kingston with fountains and a jogging track, anchored by the tall bronze 'Redemption Song' statue.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Emancipation Park, Kingston",
+      "lat": 18.00693,
+      "lon": -76.78729,
+      "verified": {
+        "source": "overture",
+        "id": "20c05472-b15f-48c5-a908-a4d6d7f7a250",
+        "name": "Emancipation Park",
+        "distanceM": 334,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.009,
+        "authorLon": -76.785
+      }
+    },
+    {
+      "id": "pick-kin-hope-gardens",
+      "title": "Hope Botanical Gardens",
+      "nameLocal": "Royal Botanical Gardens, Hope",
+      "category": "park_garden",
+      "summary": "The largest botanical garden in the English-speaking Caribbean, with palms, orchids and a small zoo next door.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Royal Botanical Gardens, Hope, Kingston",
+      "lat": 18.02105,
+      "lon": -76.74876,
+      "verified": {
+        "source": "overture",
+        "id": "a6c12e8f-48c2-40ee-bcd1-c81b510159e4",
+        "name": "Hope Botanical Gardens",
+        "distanceM": 109,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.022,
+        "authorLon": -76.749
+      }
+    },
+    {
+      "id": "pick-kin-lime-cay",
+      "title": "Lime Cay",
+      "category": "beach",
+      "summary": "A small sandy cay off Port Royal reached by boat from the fishing beach, where Kingstonians spend Sundays swimming and liming.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Lime Cay, Kingston",
+      "lat": 17.92,
+      "lon": -76.82,
+      "verified": null
+    },
+    {
+      "id": "pick-kin-hellshire",
+      "title": "Hellshire Beach",
+      "category": "street_food",
+      "summary": "A fishing beach west of the city lined with shacks frying fresh snapper with festival and bammy; busy with Kingston families on Sundays.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Hellshire Beach, Portmore",
+      "lat": 17.89791,
+      "lon": -76.89407,
+      "verified": {
+        "source": "overture",
+        "id": "f48c95ea-0e51-468e-923e-a9409fc79d38",
+        "name": "Hellshire Beach",
+        "distanceM": 2038,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 17.88,
+        "authorLon": -76.89
+      }
+    },
+    {
+      "id": "pick-kin-holywell",
+      "title": "Holywell Recreation Park",
+      "category": "hike",
+      "summary": "Cool pine and cloud-forest trails in the Blue Mountains with views down to Kingston; take a sweater, it is much colder up here.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Holywell, Blue Mountains",
+      "lat": 18.087,
+      "lon": -76.73,
+      "verified": null
+    },
+    {
+      "id": "pick-kin-blue-mountain-peak",
+      "title": "Blue Mountain Peak",
+      "category": "hike",
+      "summary": "Jamaica's highest point, usually climbed overnight from Whitfield Hall to see sunrise over the island and coffee farms below.",
+      "durationMin": 720,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Blue Mountain Peak, Kingston",
+      "dayTrip": true,
+      "lat": 18.04667,
+      "lon": -76.57918,
+      "verified": {
+        "source": "overture",
+        "id": "3a0b2f6e-3709-4311-9232-894321cf3717",
+        "name": "Blue Mountain Peak",
+        "distanceM": 77,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.046,
+        "authorLon": -76.579
+      }
+    },
+    {
+      "id": "pick-kin-coronation-market",
+      "title": "Coronation Market",
+      "category": "market",
+      "summary": "The biggest produce market in the English-speaking Caribbean, a chaotic downtown hall of yams, fruit and herbs; go on a Saturday with a local.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Coronation Market, Kingston",
+      "lat": 17.97252,
+      "lon": -76.79806,
+      "verified": {
+        "source": "overture",
+        "id": "ea639feb-bab6-465d-963d-bfcf8a725983",
+        "name": "Coronation Market Jamaica",
+        "distanceM": 428,
+        "score": 0.821,
+        "release": "2026-12-16.0",
+        "authorLat": 17.97,
+        "authorLon": -76.795
+      }
+    },
+    {
+      "id": "pick-kin-glorias",
+      "title": "Gloria's",
+      "category": "restaurant",
+      "summary": "A Port Royal fish restaurant serving escoveitch and steamed fish with bammy at plain tables; pair it with a trip to Fort Charles.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Gloria's Seafood Restaurant, Port Royal",
+      "lat": 17.93893,
+      "lon": -76.84254,
+      "verified": {
+        "source": "overture",
+        "id": "95c9a5ba-1d43-4a22-938f-9f77ad4eb4f5",
+        "name": "Gloria's",
+        "distanceM": 344,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 17.937,
+        "authorLon": -76.84
+      }
+    },
+    {
+      "id": "pick-kin-sabina-park",
+      "title": "Sabina Park",
+      "category": "sports_venue",
+      "summary": "The historic Test cricket ground near downtown, home of Jamaica's team; a West Indies match here comes with music and noise all day.",
+      "durationMin": 300,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Sabina Park, Kingston",
+      "lat": 17.97781,
+      "lon": -76.78255,
+      "verified": {
+        "source": "overture",
+        "id": "cdb58c36-2202-4b87-8590-b6cd26593396",
+        "name": "Sabina Park",
+        "distanceM": 187,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 17.977,
+        "authorLon": -76.781
+      }
+    },
+    {
+      "id": "pick-kin-rockfort-bath",
+      "title": "Rockfort Mineral Bath",
+      "category": "onsen_spa",
+      "summary": "Spring-fed mineral pools at the foot of an old British fort east of downtown, with private tubs and a shared public pool.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Rockfort Mineral Bath, Kingston",
+      "lat": 17.96669,
+      "lon": -76.73588,
+      "verified": {
+        "source": "overture",
+        "id": "cc984e68-b4aa-48c8-a7b1-e7be841e3d14",
+        "name": "Rockfort Mineral Bath Complex",
+        "distanceM": 1022,
+        "score": 0.844,
+        "release": "2026-12-16.0",
+        "authorLat": 17.975,
+        "authorLon": -76.74,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-kin-dub-club",
+      "title": "Kingston Dub Club",
+      "category": "nightlife",
+      "summary": "Sunday night sound-system sessions on a hilltop yard above the city, with roots reggae, dub and the lights of Kingston below.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "views"
+      ],
+      "mapsQuery": "Dub Club, Skyline Drive, Kingston",
+      "lat": 18.03331,
+      "lon": -76.74525,
+      "verified": {
+        "source": "overture",
+        "id": "84a03f5e-07ff-48a6-b00b-c91ff0bcf5d6",
+        "name": "Kingston Dub Club",
+        "distanceM": 2217,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.04,
+        "authorLon": -76.765
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-kin-new-kingston",
+      "name": "New Kingston",
+      "vibes": [
+        "central",
+        "transit",
+        "nightlife"
+      ],
+      "lat": 18.008,
+      "lon": -76.783
+    },
+    {
+      "id": "area-kin-downtown",
+      "name": "Downtown Kingston",
+      "vibes": [
+        "culture",
+        "budget"
+      ],
+      "lat": 17.968,
+      "lon": -76.792
+    },
+    {
+      "id": "area-kin-liguanea",
+      "name": "Liguanea and Hope Road",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 18.02,
+      "lon": -76.772
+    }
+  ]
+}

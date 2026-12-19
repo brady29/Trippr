@@ -1,0 +1,234 @@
+{
+  "city": "KOM",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-kom-loh-liang",
+      "title": "Loh Liang Ranger Station",
+      "nameLocal": "Loh Liang",
+      "category": "tour",
+      "summary": "Komodo Island's park entrance, where rangers lead short and long treks to see wild Komodo dragons in the dry forest.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Loh Liang, Pulau Komodo",
+      "lat": -8.567,
+      "lon": 119.501,
+      "verified": null
+    },
+    {
+      "id": "pick-kom-sulphurea-hill",
+      "title": "Sulphurea Hill",
+      "nameLocal": "Bukit Sulphurea",
+      "category": "hike",
+      "summary": "The long Loh Liang trek's hilltop, named after the yellow-crested cockatoo, with a view over Komodo's bays.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Bukit Sulphurea, Pulau Komodo",
+      "lat": -8.574,
+      "lon": 119.495,
+      "verified": null
+    },
+    {
+      "id": "pick-kom-komodo-village",
+      "title": "Komodo Village",
+      "nameLocal": "Kampung Komodo",
+      "category": "landmark",
+      "summary": "The island's only village, a Bajo fishing settlement of stilt houses whose families carve wooden dragons to sell.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Kampung Komodo, Pulau Komodo",
+      "lat": -8.601,
+      "lon": 119.496,
+      "verified": null
+    },
+    {
+      "id": "pick-kom-pink-beach",
+      "title": "Pink Beach",
+      "nameLocal": "Pantai Merah",
+      "category": "beach",
+      "summary": "Sand tinted pink by red coral fragments, with healthy reef for snorkelling a few metres from shore.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Pink Beach, Pulau Komodo",
+      "lat": -8.6012,
+      "lon": 119.51974,
+      "verified": {
+        "source": "overture",
+        "id": "76fe567b-e586-40c8-ba0f-0aa373dfef3a",
+        "name": "Pink Beach",
+        "distanceM": 822,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.598,
+        "authorLon": 119.513
+      }
+    },
+    {
+      "id": "pick-kom-padar-island",
+      "title": "Padar Island",
+      "nameLocal": "Pulau Padar",
+      "category": "viewpoint",
+      "summary": "A steep stepped climb to the ridge view of three bays with white, black and pink sand; best at sunrise.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Pulau Padar, Komodo National Park",
+      "lat": -8.6465,
+      "lon": 119.58112,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "fd4c7b01-01bc-42eb-938f-1f35586571db",
+        "name": "Pulau Padar",
+        "distanceM": 890,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.652,
+        "authorLon": 119.587
+      }
+    },
+    {
+      "id": "pick-kom-manta-point",
+      "title": "Manta Point",
+      "nameLocal": "Karang Makassar",
+      "category": "sport_activity",
+      "summary": "A shallow current-swept reef where reef mantas feed most of the year; snorkellers can see them from the surface.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Manta Point, Komodo National Park",
+      "lat": -8.54,
+      "lon": 119.6,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-kom-taka-makassar",
+      "title": "Taka Makassar",
+      "category": "beach",
+      "summary": "A sandbank that appears at low tide in the middle of turquoise water, often visited with nearby Manta Point.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Taka Makassar, Komodo National Park",
+      "lat": -8.535,
+      "lon": 119.612,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-kom-batu-bolong",
+      "title": "Batu Bolong",
+      "category": "sport_activity",
+      "summary": "A small rock between Komodo and Tatawa that is one of the park's richest dive sites; strong currents, for experienced divers.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Batu Bolong dive site, Komodo",
+      "lat": -8.54,
+      "lon": 119.565,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-kom-gili-lawa-darat",
+      "title": "Gili Lawa Darat",
+      "category": "hike",
+      "summary": "A grassy island at the park's northern edge with a short hike to ridge views; most boats anchor here for sunrise.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Gili Lawa Darat, Komodo National Park",
+      "lat": -8.445,
+      "lon": 119.565,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-kom-rinca-island",
+      "title": "Rinca Island",
+      "nameLocal": "Pulau Rinca",
+      "category": "nature_spot",
+      "summary": "The second dragon island, where a raised boardwalk at Loh Buaya leads to dragons, buffalo and macaques.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Loh Buaya, Pulau Rinca",
+      "lat": -8.651,
+      "lon": 119.716,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-kom-kalong-island",
+      "title": "Kalong Island",
+      "nameLocal": "Pulau Kalong",
+      "category": "nature_spot",
+      "summary": "A mangrove island where thousands of flying foxes take off at dusk; boats anchor nearby to watch from the deck.",
+      "durationMin": 480,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Pulau Kalong, Komodo National Park",
+      "lat": -8.598,
+      "lon": 119.655,
+      "dayTrip": true,
+      "verified": null
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-kom-komodo-village",
+      "name": "Komodo Village",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": -8.601,
+      "lon": 119.496
+    }
+  ]
+}

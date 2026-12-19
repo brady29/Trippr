@@ -1,0 +1,503 @@
+{
+  "city": "HKD",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-hkd-mount-hakodate",
+      "title": "Mount Hakodate",
+      "nameLocal": "函館山",
+      "category": "viewpoint",
+      "summary": "Ropeway to a summit famed for its night view of the city squeezed between two bays; go up before sunset to claim a spot.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "nightlife"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Mount Hakodate, Hakodate",
+      "lat": 41.75928,
+      "lon": 140.70393,
+      "verified": {
+        "source": "overture",
+        "id": "1dab2821-23d3-4649-9749-67099ee7fa7e",
+        "name": "函館山",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.759,
+        "authorLon": 140.704
+      }
+    },
+    {
+      "id": "pick-hkd-morning-market",
+      "title": "Hakodate Morning Market",
+      "nameLocal": "函館朝市",
+      "category": "market",
+      "summary": "Around 250 stalls by the station selling crab, squid and uni bowls; you can even catch a live squid to eat as sashimi.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Hakodate Morning Market, Hakodate",
+      "lat": 41.77248,
+      "lon": 140.72552,
+      "verified": {
+        "source": "overture",
+        "id": "a5e6409b-2e8c-4dd5-808f-7dd442935797",
+        "name": "Hakodate Morning Market",
+        "distanceM": 67,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.772,
+        "authorLon": 140.726
+      }
+    },
+    {
+      "id": "pick-hkd-goryokaku-park",
+      "title": "Goryokaku Park",
+      "nameLocal": "五稜郭公園",
+      "category": "historic_site",
+      "summary": "Star-shaped Western-style fort from 1864, now a moat-ringed park with over 1,000 cherry trees.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Goryokaku Park, Hakodate",
+      "lat": 41.79639,
+      "lon": 140.75557,
+      "verified": {
+        "source": "overture",
+        "id": "da69c801-d9a3-4ac9-a879-83fc6737a31b",
+        "name": "五稜郭公園",
+        "distanceM": 137,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.797,
+        "authorLon": 140.757
+      }
+    },
+    {
+      "id": "pick-hkd-goryokaku-tower",
+      "title": "Goryokaku Tower",
+      "nameLocal": "五稜郭タワー",
+      "category": "viewpoint",
+      "summary": "Observation tower beside the fort, the only place to see the full star shape from above.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 11,
+      "mapsQuery": "Goryokaku Tower, Hakodate",
+      "lat": 41.79487,
+      "lon": 140.75383,
+      "verified": {
+        "source": "overture",
+        "id": "1055cc66-dd27-4c38-a4d7-d3eff74c6523",
+        "name": "五稜郭タワー",
+        "distanceM": 20,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.795,
+        "authorLon": 140.754
+      }
+    },
+    {
+      "id": "pick-hkd-magistrates-office",
+      "title": "Hakodate Magistrate's Office",
+      "nameLocal": "箱館奉行所",
+      "category": "historic_site",
+      "summary": "Faithful reconstruction of the government office that stood inside Goryokaku, built with traditional techniques.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Hakodate Magistrate's Office, Hakodate",
+      "lat": 41.79675,
+      "lon": 140.7563,
+      "verified": {
+        "source": "overture",
+        "id": "06ff092b-18c2-4b5f-81b2-e29dd6bf384e",
+        "name": "箱館奉行所売店",
+        "distanceM": 38,
+        "score": 0.81,
+        "release": "2026-12-16.0",
+        "authorLat": 41.797,
+        "authorLon": 140.756
+      }
+    },
+    {
+      "id": "pick-hkd-red-brick-warehouses",
+      "title": "Kanemori Red Brick Warehouses",
+      "nameLocal": "金森赤レンガ倉庫",
+      "category": "shopping",
+      "summary": "Meiji-era harbour warehouses converted into shops, restaurants and a beer hall, lit up after dark.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "nightlife"
+      ],
+      "mapsQuery": "Kanemori Red Brick Warehouses, Hakodate",
+      "lat": 41.76701,
+      "lon": 140.71785,
+      "verified": {
+        "source": "overture",
+        "id": "c4641020-0fe1-4a07-a0c9-44e71cf93e74",
+        "name": "金森赤レンガ倉庫",
+        "distanceM": 70,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.767,
+        "authorLon": 140.717
+      }
+    },
+    {
+      "id": "pick-hkd-hachiman-zaka",
+      "title": "Hachiman-zaka",
+      "nameLocal": "八幡坂",
+      "category": "viewpoint",
+      "summary": "The best-known of Motomachi's slopes, running straight down to the harbour and the old Mashu Maru ferry.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hachiman-zaka, Hakodate",
+      "lat": 41.76574,
+      "lon": 140.71362,
+      "verified": {
+        "source": "overture",
+        "id": "f4c2a484-d38c-4901-b771-d697e49f2caf",
+        "name": "八幡坂",
+        "distanceM": 309,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.763,
+        "authorLon": 140.713
+      }
+    },
+    {
+      "id": "pick-hkd-old-public-hall",
+      "title": "Old Public Hall of Hakodate Ward",
+      "nameLocal": "旧函館区公会堂",
+      "category": "historic_site",
+      "summary": "Blue-and-yellow 1910 colonial-style hall on the hillside, with period rooms and a balcony over the bay.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Old Public Hall of Hakodate Ward, Hakodate",
+      "lat": 41.7653,
+      "lon": 140.70929,
+      "verified": {
+        "source": "overture",
+        "id": "543d1629-ce5e-4027-8495-0a07ad6b1af6",
+        "name": "Hakodate Old Public Hall",
+        "distanceM": 257,
+        "score": 0.913,
+        "release": "2026-12-16.0",
+        "authorLat": 41.763,
+        "authorLon": 140.709
+      }
+    },
+    {
+      "id": "pick-hkd-orthodox-church",
+      "title": "Hakodate Orthodox Church",
+      "nameLocal": "函館ハリストス正教会",
+      "category": "place_of_worship",
+      "summary": "White Russian Orthodox church with green domes, rebuilt in 1916, one of the Motomachi slope landmarks.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 1,
+      "mapsQuery": "Hakodate Orthodox Church, Hakodate",
+      "lat": 41.76295,
+      "lon": 140.71228,
+      "verified": {
+        "source": "overture",
+        "id": "a2c5f6bd-1f40-499c-a296-8b67143ca8c4",
+        "name": "函館ハリストス正教会",
+        "distanceM": 121,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.762,
+        "authorLon": 140.713
+      }
+    },
+    {
+      "id": "pick-hkd-lucky-pierrot",
+      "title": "Lucky Pierrot Bay Area",
+      "nameLocal": "ラッキーピエロ ベイエリア本店",
+      "category": "restaurant",
+      "summary": "Hakodate-only burger chain with eccentric clown decor, best known for its Chinese chicken burger.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Lucky Pierrot Bay Area, Hakodate",
+      "lat": 41.76658,
+      "lon": 140.71585,
+      "verified": {
+        "source": "overture",
+        "id": "1eb8644c-4d93-458d-9e32-faec3c3f991e",
+        "name": "Lucky Pierrot Bay Area Honten",
+        "distanceM": 238,
+        "score": 0.864,
+        "release": "2026-12-16.0",
+        "authorLat": 41.768,
+        "authorLon": 140.718
+      }
+    },
+    {
+      "id": "pick-hkd-daimon-yokocho",
+      "title": "Daimon Yokocho",
+      "nameLocal": "大門横丁",
+      "category": "street_food",
+      "summary": "Lanes of around 25 tiny food stalls near the station, serving seafood, yakitori and salt ramen in the evening.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Daimon Yokocho, Hakodate",
+      "lat": 41.77247,
+      "lon": 140.73012,
+      "verified": {
+        "source": "overture",
+        "id": "56b8bda6-ccc5-4ccb-81c7-6d7670b350dd",
+        "name": "Daimon Yokocho",
+        "distanceM": 185,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.773,
+        "authorLon": 140.728
+      }
+    },
+    {
+      "id": "pick-hkd-northern-peoples-museum",
+      "title": "Hakodate City Museum of Northern Peoples",
+      "nameLocal": "函館市北方民族資料館",
+      "category": "museum",
+      "summary": "Small museum of Ainu and other northern peoples' clothing, tools and crafts, in a former bank in Motomachi.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Hakodate City Museum of Northern Peoples, Hakodate",
+      "lat": 41.76716,
+      "lon": 140.7121,
+      "verified": {
+        "source": "overture",
+        "id": "5bc1f8be-f7d6-4d0f-b72f-5773cb8a85b1",
+        "name": "函館市北方民族資料館",
+        "distanceM": 252,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.765,
+        "authorLon": 140.713
+      }
+    },
+    {
+      "id": "pick-hkd-cape-tachimachi",
+      "title": "Cape Tachimachi",
+      "nameLocal": "立待岬",
+      "category": "viewpoint",
+      "summary": "Rocky cape at the southern tip of Hakodate facing the Tsugaru Strait, with Honshu visible on clear days.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cape Tachimachi, Hakodate",
+      "lat": 41.74632,
+      "lon": 140.71831,
+      "verified": {
+        "source": "overture",
+        "id": "ad626e22-565c-45a2-b219-5b5270e4e7cc",
+        "name": "Cape Tachimachi",
+        "distanceM": 589,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.751,
+        "authorLon": 140.715
+      }
+    },
+    {
+      "id": "pick-hkd-yunokawa-onsen",
+      "title": "Yunokawa Onsen",
+      "nameLocal": "湯の川温泉",
+      "category": "onsen_spa",
+      "summary": "Seaside hot-spring area on the tram line, with ryokan day baths and a free foot bath near the tram stop.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Yunokawa Onsen, Hakodate",
+      "lat": 41.77869,
+      "lon": 140.78252,
+      "verified": {
+        "source": "overture",
+        "id": "16e2eee0-be04-4f4b-be55-daeb910cf256",
+        "name": "湯の川温泉",
+        "distanceM": 800,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.78,
+        "authorLon": 140.792
+      }
+    },
+    {
+      "id": "pick-hkd-botanical-garden-monkeys",
+      "title": "Hakodate Tropical Botanical Garden",
+      "nameLocal": "函館市熱帯植物園",
+      "category": "park_garden",
+      "summary": "Greenhouse garden whose Japanese macaques soak in their own hot-spring bath from December to early May.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Hakodate Tropical Botanical Garden, Hakodate",
+      "lat": 41.77403,
+      "lon": 140.78944,
+      "verified": {
+        "source": "overture",
+        "id": "dbde5d4a-16c0-47be-b293-9fb47c85d1d5",
+        "name": "函館市役所熱帯植物園",
+        "distanceM": 510,
+        "score": 0.844,
+        "release": "2026-12-16.0",
+        "authorLat": 41.776,
+        "authorLon": 140.795
+      }
+    },
+    {
+      "id": "pick-hkd-trappistine-convent",
+      "title": "Trappistine Convent",
+      "nameLocal": "トラピスチヌ修道院",
+      "category": "place_of_worship",
+      "summary": "Japan's first convent, with brick buildings, a garden and a shop selling the nuns' butter cookies.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Trappistine Convent, Hakodate",
+      "lat": 41.78717,
+      "lon": 140.82079,
+      "verified": {
+        "source": "overture",
+        "id": "76425935-49f7-43a4-98a6-d8fa7587a28a",
+        "name": "トラピスチヌ修道院 正門",
+        "distanceM": 1149,
+        "score": 0.941,
+        "release": "2026-12-16.0",
+        "authorLat": 41.796,
+        "authorLon": 140.828
+      }
+    },
+    {
+      "id": "pick-hkd-onuma-park",
+      "title": "Onuma Quasi-National Park",
+      "nameLocal": "大沼国定公園",
+      "category": "nature_spot",
+      "summary": "Lakes dotted with small islands below Mount Komagatake, explored by bridges, boats or bicycle, 30 minutes by train.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Onuma Quasi-National Park, Hakodate",
+      "lat": 42.0121,
+      "lon": 140.67099,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "7304e185-cb15-4833-9e64-22db025ece7a",
+        "name": "Ōnuma Quasi-National Park",
+        "distanceM": 1402,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.004,
+        "authorLon": 140.684
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-hkd-hakodate-station",
+      "name": "Around Hakodate Station",
+      "vibes": [
+        "transit"
+      ],
+      "lat": 41.773,
+      "lon": 140.726
+    },
+    {
+      "id": "area-hkd-goryokaku",
+      "name": "Goryokaku",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": 41.795,
+      "lon": 140.754
+    },
+    {
+      "id": "area-hkd-yunokawa",
+      "name": "Yunokawa Onsen",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 41.781,
+      "lon": 140.789
+    }
+  ]
+}

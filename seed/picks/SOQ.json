@@ -1,0 +1,286 @@
+{
+  "city": "SOQ",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-soq-tembok-berlin",
+      "title": "Tembok Berlin",
+      "nameLocal": "Pantai Tembok Berlin",
+      "category": "street_food",
+      "summary": "Sorong's seawall promenade, where evening stalls grill fish and sell papeda while the sun sets over the islands.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Tembok Berlin, Sorong",
+      "lat": -0.87237,
+      "lon": 131.24571,
+      "verified": {
+        "source": "overture",
+        "id": "8d716dca-3ddd-466c-9933-ab44cea15dd5",
+        "name": "Pantai Tembok Berlin",
+        "distanceM": 751,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.879,
+        "authorLon": 131.247
+      }
+    },
+    {
+      "id": "pick-soq-pasar-remu",
+      "title": "Pasar Remu",
+      "category": "market",
+      "summary": "The city's main market, with reef fish, sago, betel nut and Papuan produce; a good stop for supplies before the islands.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Pasar Remu, Sorong",
+      "lat": -0.8757,
+      "lon": 131.2719,
+      "verified": {
+        "source": "overture",
+        "id": "626c9f4f-1621-4514-824a-e666ef2bc077",
+        "name": "PASAR REMU",
+        "distanceM": 2354,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.874,
+        "authorLon": 131.293
+      }
+    },
+    {
+      "id": "pick-soq-tanjung-kasuari",
+      "title": "Tanjung Kasuari Beach",
+      "nameLocal": "Pantai Tanjung Kasuari",
+      "category": "beach",
+      "summary": "A white-sand beach north of the city where Sorong families swim and picnic at weekends.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Pantai Tanjung Kasuari, Sorong",
+      "lat": -0.82031,
+      "lon": 131.24391,
+      "verified": {
+        "source": "overture",
+        "id": "61180cfc-0d46-4f86-af30-2aa27143270b",
+        "name": "Pantai Tanjung Kasuari",
+        "distanceM": 1910,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.835,
+        "authorLon": 131.235
+      }
+    },
+    {
+      "id": "pick-soq-waisai-torang-cinta",
+      "title": "Waisai Torang Cinta Beach",
+      "nameLocal": "Pantai Waisai Torang Cinta",
+      "category": "beach",
+      "summary": "The waterfront park in Waisai, Raja Ampat's main town, where the fast ferry from Sorong arrives.",
+      "durationMin": 480,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Pantai WTC Waisai, Raja Ampat",
+      "lat": -0.42791,
+      "lon": 130.82243,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "f58b8d58-928f-4c89-bcce-eca3eb2485bc",
+        "name": "Pantai WTC",
+        "distanceM": 746,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": -0.426,
+        "authorLon": 130.816,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-soq-piaynemo",
+      "title": "Piaynemo",
+      "category": "viewpoint",
+      "summary": "A wooden stairway up a karst islet to the view of jungle-covered islands scattered across a turquoise lagoon.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Piaynemo, Raja Ampat",
+      "lat": -0.567,
+      "lon": 130.27,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-soq-arborek",
+      "title": "Arborek Village",
+      "nameLocal": "Kampung Arborek",
+      "category": "cultural_centre",
+      "summary": "A tidy island village of Papuan homestays with manta rays and reef fish right under the jetty.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Arborek, Raja Ampat",
+      "lat": -0.566,
+      "lon": 130.524,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-soq-cape-kri",
+      "title": "Cape Kri",
+      "category": "sport_activity",
+      "summary": "A Dampier Strait dive site famous for the sheer number of fish species counted on a single dive.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Cape Kri, Raja Ampat",
+      "lat": -0.556,
+      "lon": 130.688,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-soq-manta-sandy",
+      "title": "Manta Sandy",
+      "category": "sport_activity",
+      "summary": "A cleaning station in the Dampier Strait where reef mantas circle over the sand, near Arborek.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Manta Sandy, Raja Ampat",
+      "lat": -0.572,
+      "lon": 130.552,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-soq-telaga-bintang",
+      "title": "Telaga Bintang",
+      "category": "viewpoint",
+      "summary": "A star-shaped lagoon seen from a short climb in the Piaynemo area, usually combined with it on a boat trip.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Telaga Bintang, Raja Ampat",
+      "lat": -0.58,
+      "lon": 130.283,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-soq-sawinggrai",
+      "title": "Sawinggrai Village",
+      "nameLocal": "Kampung Sawinggrai",
+      "category": "nature_spot",
+      "summary": "A Gam island village where guides take you into the forest at dawn to watch red birds-of-paradise display.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Kampung Sawinggrai, Raja Ampat",
+      "lat": -0.516,
+      "lon": 130.59,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-soq-kabui-bay",
+      "title": "Kabui Bay",
+      "nameLocal": "Teluk Kabui",
+      "category": "nature_spot",
+      "summary": "A channel of mushroom-shaped karst islets between Waigeo and Gam, a scenic stretch on the boat route to Piaynemo.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Teluk Kabui, Raja Ampat",
+      "lat": -0.47,
+      "lon": 130.62,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-soq-doom-island",
+      "title": "Doom Island",
+      "nameLocal": "Pulau Doom",
+      "category": "historic_site",
+      "summary": "A small island a short boat ride off the city, once the Dutch administrative seat, with old colonial buildings and village lanes to walk.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Pulau Doom, Sorong",
+      "lat": -0.883,
+      "lon": 131.222,
+      "verified": null
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-soq-waterfront",
+      "name": "Waterfront and Tembok Berlin",
+      "vibes": [
+        "central",
+        "food"
+      ],
+      "lat": -0.878,
+      "lon": 131.25
+    },
+    {
+      "id": "area-soq-kampung-baru",
+      "name": "Kampung Baru by the ferry port",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": -0.882,
+      "lon": 131.256
+    },
+    {
+      "id": "area-soq-remu",
+      "name": "Remu near the airport",
+      "vibes": [
+        "transit"
+      ],
+      "lat": -0.885,
+      "lon": 131.29
+    }
+  ]
+}

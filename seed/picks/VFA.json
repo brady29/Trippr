@@ -1,0 +1,402 @@
+{
+  "city": "VFA",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-vfa-victoria-falls-rainforest",
+      "title": "Victoria Falls National Park",
+      "category": "nature_spot",
+      "summary": "A path through spray-soaked rainforest to 16 viewpoints facing the falls; bring a raincoat in high water months.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 70,
+      "mapsQuery": "Victoria Falls Rainforest, Victoria Falls",
+      "lat": -17.92603,
+      "lon": 25.84159,
+      "verified": {
+        "source": "overture",
+        "id": "133d5c3a-c0fe-4e18-918b-f9d830931f0c",
+        "name": "Victoria Falls Frontiers",
+        "distanceM": 270,
+        "score": 0.862,
+        "release": "2026-12-16.0",
+        "authorLat": -17.924,
+        "authorLon": 25.843
+      }
+    },
+    {
+      "id": "pick-vfa-victoria-falls-bridge",
+      "title": "Victoria Falls Bridge",
+      "category": "sport_activity",
+      "summary": "The 1905 bridge between Zimbabwe and Zambia, with a 111-metre bungee jump, bridge swing and historical tour.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Victoria Falls Bridge, Victoria Falls",
+      "lat": -17.92843,
+      "lon": 25.8572,
+      "verified": {
+        "source": "overture",
+        "id": "79638ee8-9647-4468-8c50-ba6ba522400f",
+        "name": "Victoria Falls Bridge",
+        "distanceM": 67,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.929,
+        "authorLon": 25.857
+      }
+    },
+    {
+      "id": "pick-vfa-zambian-falls",
+      "title": "Mosi-oa-Tunya Falls (Zambian side)",
+      "category": "viewpoint",
+      "summary": "The Zambian side of the falls, with the Knife-Edge Bridge walk through the spray and a trail down to the Boiling Pot.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Victoria Falls, Livingstone, Zambia",
+      "lat": -17.92552,
+      "lon": 25.85853,
+      "verified": {
+        "source": "overture",
+        "id": "74f1bdf9-a873-436b-860f-526bc25a5302",
+        "name": "Victoria Falls",
+        "distanceM": 77,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.926,
+        "authorLon": 25.858
+      }
+    },
+    {
+      "id": "pick-vfa-devils-pool",
+      "title": "Devil's Pool",
+      "category": "sport_activity",
+      "summary": "A rock pool on the lip of the falls, reached by boat via Livingstone Island when water levels are low.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Livingstone Island, Zambia",
+      "lat": -17.92336,
+      "lon": 25.85495,
+      "verified": {
+        "source": "overture",
+        "id": "eb6ce75a-e1d3-47a2-bbcd-65f427312fa6",
+        "name": "Livingstone Island",
+        "distanceM": 132,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.924,
+        "authorLon": 25.856
+      }
+    },
+    {
+      "id": "pick-vfa-big-tree",
+      "title": "Big Tree",
+      "category": "landmark",
+      "summary": "A huge baobab on Zambezi Drive, said to be over 1,000 years old, where early explorers camped.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Big Tree, Zambezi Drive, Victoria Falls",
+      "lat": -17.91247,
+      "lon": 25.84104,
+      "verified": {
+        "source": "overture",
+        "id": "9e309204-78a4-47ec-b5fb-70c43fd271bf",
+        "name": "The Big Tree",
+        "distanceM": 536,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.912,
+        "authorLon": 25.836
+      }
+    },
+    {
+      "id": "pick-vfa-zambezi-national-park",
+      "title": "Zambezi National Park",
+      "category": "nature_spot",
+      "summary": "Game drives along the river upstream of town for elephants, buffalo and sable antelope, minutes from the centre.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Zambezi National Park, Victoria Falls",
+      "lat": -17.9,
+      "lon": 25.74,
+      "verified": null
+    },
+    {
+      "id": "pick-vfa-zambezi-sunset-cruise",
+      "title": "Zambezi River sunset cruise",
+      "category": "tour",
+      "summary": "Boat trips on the upper Zambezi past hippos and grazing elephants, ending with the sun dropping behind the islands.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Zambezi River sunset cruise, Victoria Falls",
+      "lat": -17.909,
+      "lon": 25.822,
+      "verified": null
+    },
+    {
+      "id": "pick-vfa-victoria-falls-hotel",
+      "title": "Victoria Falls Hotel",
+      "category": "cafe",
+      "summary": "A grand 1904 hotel whose Stanley's Terrace serves high tea with a view of the bridge and rising spray.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Victoria Falls Hotel, Victoria Falls",
+      "lat": -17.9307,
+      "lon": 25.8426,
+      "verified": {
+        "source": "overture",
+        "id": "ba7b685c-c7be-428f-9c9e-c7a538fda84c",
+        "name": "Hotel Victoria Falls",
+        "distanceM": 550,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.933,
+        "authorLon": 25.838
+      }
+    },
+    {
+      "id": "pick-vfa-lookout-cafe",
+      "title": "The Lookout Café",
+      "category": "restaurant",
+      "summary": "A deck on the edge of the Batoka Gorge facing the bridge, with zip-line riders flying past during lunch.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "The Lookout Café, Victoria Falls",
+      "lat": -17.92908,
+      "lon": 25.8466,
+      "verified": {
+        "source": "overture",
+        "id": "a334de47-aff9-4599-b976-ab154b43b454",
+        "name": "The Lookout Cafe",
+        "distanceM": 916,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.937,
+        "authorLon": 25.849
+      }
+    },
+    {
+      "id": "pick-vfa-boma-dinner",
+      "title": "The Boma Dinner and Drum Show",
+      "category": "restaurant",
+      "summary": "A buffet of game meats and local dishes at Victoria Falls Safari Lodge, with drumming and dancing; mopane worms optional.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "mapsQuery": "The Boma Restaurant, Victoria Falls Safari Lodge",
+      "lat": -17.92341,
+      "lon": 25.82424,
+      "verified": {
+        "source": "overture",
+        "id": "c297e878-c6c3-4227-859c-f09e622ecd8e",
+        "name": "The Boma - Dinner & Drum Show",
+        "distanceM": 1751,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.938,
+        "authorLon": 25.818
+      }
+    },
+    {
+      "id": "pick-vfa-elephants-walk",
+      "title": "Elephant's Walk Shopping Village",
+      "category": "shopping",
+      "summary": "A cluster of craft shops and galleries in town selling Shona stone sculpture, textiles and baskets.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Elephant's Walk Shopping Village, Victoria Falls",
+      "lat": -17.92519,
+      "lon": 25.84086,
+      "verified": {
+        "source": "overture",
+        "id": "c0622e77-c5f4-4df2-baa4-ac6c3368fb78",
+        "name": "Elephant's Walk Shopping and Artist's Village",
+        "distanceM": 1126,
+        "score": 0.903,
+        "release": "2026-12-16.0",
+        "authorLat": -17.929,
+        "authorLon": 25.831,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-vfa-craft-village",
+      "title": "Victoria Falls Craft Market",
+      "category": "market",
+      "summary": "Rows of stalls selling wooden carvings, soapstone and old Zimbabwean trillion-dollar notes; bargain expected.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Victoria Falls Craft Market, Victoria Falls",
+      "lat": -17.93,
+      "lon": 25.833,
+      "verified": null
+    },
+    {
+      "id": "pick-vfa-livingstone-museum",
+      "title": "Livingstone Museum",
+      "category": "museum",
+      "summary": "Zambia's oldest museum, with David Livingstone's letters and maps plus displays on archaeology and local cultures.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Livingstone Museum, Livingstone, Zambia",
+      "lat": -17.84836,
+      "lon": 25.85513,
+      "verified": {
+        "source": "overture",
+        "id": "f5a86b5f-069a-4d2c-88da-5bfc18e6d62f",
+        "name": "Livingstone Museum",
+        "distanceM": 451,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.852,
+        "authorLon": 25.857
+      }
+    },
+    {
+      "id": "pick-vfa-mosi-oa-tunya-park",
+      "title": "Mosi-oa-Tunya National Park",
+      "category": "nature_spot",
+      "summary": "A small Zambian park by the river where guided walks track white rhinos on foot.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Mosi-oa-Tunya National Park, Livingstone",
+      "lat": -17.8729,
+      "lon": 25.82388,
+      "verified": {
+        "source": "overture",
+        "id": "eab00728-0c70-48e9-8a22-6b1798d59eff",
+        "name": "Mosi-oa-Tunya National Park",
+        "distanceM": 2492,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.895,
+        "authorLon": 25.82
+      }
+    },
+    {
+      "id": "pick-vfa-chobe-national-park",
+      "title": "Chobe National Park",
+      "category": "nature_spot",
+      "summary": "A Botswana day trip with a river cruise and game drive among some of Africa's biggest elephant herds.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Chobe National Park, Kasane",
+      "lat": -17.83029,
+      "lon": 25.16242,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "e8a4c3d9-7678-444c-aa79-51117f28acf4",
+        "name": "Chobe National Park",
+        "distanceM": 2612,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.81,
+        "authorLon": 25.15
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-vfa-town-centre",
+      "name": "Victoria Falls town centre",
+      "vibes": [
+        "central",
+        "budget"
+      ],
+      "lat": -17.93,
+      "lon": 25.832
+    },
+    {
+      "id": "area-vfa-zambezi-riverfront",
+      "name": "Zambezi Drive riverfront",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": -17.912,
+      "lon": 25.833
+    },
+    {
+      "id": "area-vfa-livingstone",
+      "name": "Livingstone (Zambia)",
+      "vibes": [
+        "budget",
+        "culture"
+      ],
+      "lat": -17.85,
+      "lon": 25.86
+    }
+  ]
+}

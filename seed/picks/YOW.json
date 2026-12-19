@@ -1,0 +1,569 @@
+{
+  "city": "YOW",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-yow-parliament-hill",
+      "title": "Parliament Hill",
+      "category": "historic_site",
+      "summary": "Gothic Revival government buildings above the Ottawa River; free tours visit the House of Commons in West Block.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parliament Hill, Ottawa",
+      "lat": 45.4236,
+      "lon": -75.70094,
+      "verified": {
+        "source": "overture",
+        "id": "f9a28333-ae3d-4562-91e2-4b5532abbecf",
+        "name": "Parliament Hill",
+        "distanceM": 86,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.424,
+        "authorLon": -75.7
+      }
+    },
+    {
+      "id": "pick-yow-national-gallery",
+      "title": "National Gallery of Canada",
+      "category": "gallery",
+      "summary": "Moshe Safdie's glass gallery with Indigenous and Canadian art; Louise Bourgeois's giant spider Maman stands outside.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "National Gallery of Canada, Ottawa",
+      "lat": 45.42955,
+      "lon": -75.69884,
+      "verified": {
+        "source": "overture",
+        "id": "2e94bbc1-45d0-4ea6-b6e3-cbd1ebf139e1",
+        "name": "National Gallery of Canada",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.43,
+        "authorLon": -75.699
+      }
+    },
+    {
+      "id": "pick-yow-canadian-museum-of-history",
+      "title": "Canadian Museum of History",
+      "category": "museum",
+      "summary": "Douglas Cardinal's curved museum in Gatineau; its Grand Hall of totem poles faces Parliament across the river.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 23,
+      "mapsQuery": "Canadian Museum of History, Ottawa",
+      "lat": 45.43001,
+      "lon": -75.70874,
+      "verified": {
+        "source": "overture",
+        "id": "9a427136-e332-46c0-8892-6e4694c2d53c",
+        "name": "Canadian Museum of History",
+        "distanceM": 20,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.43,
+        "authorLon": -75.709
+      }
+    },
+    {
+      "id": "pick-yow-canadian-war-museum",
+      "title": "Canadian War Museum",
+      "category": "museum",
+      "summary": "Angular riverside museum covering Canada's conflicts with tanks, artillery and the long Regeneration Hall.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Canadian War Museum, Ottawa",
+      "lat": 45.417,
+      "lon": -75.71694,
+      "verified": {
+        "source": "overture",
+        "id": "ea4678de-058c-4b5e-8729-7ebdac9c8d7b",
+        "name": "Canadian War Museum",
+        "distanceM": 5,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.417,
+        "authorLon": -75.717
+      }
+    },
+    {
+      "id": "pick-yow-canadian-museum-of-nature",
+      "title": "Canadian Museum of Nature",
+      "category": "museum",
+      "summary": "Castle-like museum with a blue whale skeleton, a dinosaur gallery and a mineral collection.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Canadian Museum of Nature, Ottawa",
+      "lat": 45.41286,
+      "lon": -75.68872,
+      "verified": {
+        "source": "overture",
+        "id": "fc9b487a-93ab-4fea-a457-232227df0521",
+        "name": "Canadian Museum of Nature",
+        "distanceM": 27,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.413,
+        "authorLon": -75.689
+      }
+    },
+    {
+      "id": "pick-yow-aviation-and-space-museum",
+      "title": "Canada Aviation and Space Museum",
+      "category": "science_tech",
+      "summary": "Hangars of about 130 aircraft, from bush planes to the Avro Arrow's nose and space-program artefacts.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Canada Aviation and Space Museum, Ottawa",
+      "lat": 45.45852,
+      "lon": -75.64387,
+      "verified": {
+        "source": "overture",
+        "id": "eb106cdb-049c-4723-a46c-046151b1ea10",
+        "name": "Canada Aviation and Space Museum",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.458,
+        "authorLon": -75.644
+      }
+    },
+    {
+      "id": "pick-yow-byward-market",
+      "title": "ByWard Market",
+      "category": "market",
+      "summary": "One of Canada's oldest markets: produce stalls by day, then the surrounding blocks fill with pubs and patios.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "ByWard Market, Ottawa",
+      "lat": 45.42783,
+      "lon": -75.69243,
+      "verified": {
+        "source": "overture",
+        "id": "1ed918a3-3b6a-46c5-bb85-942d6d2cd87f",
+        "name": "ByWard Market",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.428,
+        "authorLon": -75.692
+      }
+    },
+    {
+      "id": "pick-yow-beavertails",
+      "title": "BeaverTails",
+      "category": "dessert_bakery",
+      "summary": "Stretched fried dough topped with cinnamon sugar, sold from the original ByWard Market stand on George Street.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "BeaverTails, George Street, ByWard Market, Ottawa",
+      "lat": 45.42736,
+      "lon": -75.69173,
+      "verified": {
+        "source": "overture",
+        "id": "e3d16103-be8a-40ac-8fc1-ebbd88cf8b40",
+        "name": "BeaverTails",
+        "distanceM": 45,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.427,
+        "authorLon": -75.692
+      }
+    },
+    {
+      "id": "pick-yow-rideau-canal",
+      "title": "Rideau Canal",
+      "category": "historic_site",
+      "summary": "UNESCO-listed canal through the city; walk or cycle its banks, or skate the frozen Skateway in mid-winter.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Rideau Canal Skateway, Ottawa",
+      "lat": 45.42318,
+      "lon": -75.69395,
+      "verified": {
+        "source": "overture",
+        "id": "359df801-3d72-42fd-a875-8e196b14ab46",
+        "name": "Rideau Canal Skateway",
+        "distanceM": 469,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.42,
+        "authorLon": -75.69
+      }
+    },
+    {
+      "id": "pick-yow-majors-hill-park",
+      "title": "Major's Hill Park",
+      "category": "viewpoint",
+      "summary": "Ottawa's oldest park, beside the Château Laurier, looks over the canal locks to Parliament and the river.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Major's Hill Park, Ottawa",
+      "lat": 45.42754,
+      "lon": -75.69696,
+      "verified": {
+        "source": "overture",
+        "id": "0eac2645-25f6-4346-a9bc-39ba8a271657",
+        "name": "Major's Hill Park",
+        "distanceM": 163,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.429,
+        "authorLon": -75.697
+      }
+    },
+    {
+      "id": "pick-yow-notre-dame-basilica",
+      "title": "Notre-Dame Cathedral Basilica",
+      "nameLocal": "Basilique-cathédrale Notre-Dame",
+      "category": "place_of_worship",
+      "summary": "Twin silver spires outside, and inside a starry blue ceiling with carved wooden choir stalls.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Notre-Dame Cathedral Basilica, Ottawa",
+      "lat": 45.42991,
+      "lon": -75.69621,
+      "verified": {
+        "source": "overture",
+        "id": "9fa24023-78cc-45cf-9789-668577ee102e",
+        "name": "Notre-Dame Cathedral Basilica",
+        "distanceM": 19,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.43,
+        "authorLon": -75.696
+      }
+    },
+    {
+      "id": "pick-yow-royal-canadian-mint",
+      "title": "Royal Canadian Mint",
+      "category": "tour",
+      "summary": "Guided tour of the stone mint where collector coins and gold are produced; hold a real gold bar at the end.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Royal Canadian Mint, Ottawa",
+      "lat": 45.43138,
+      "lon": -75.69904,
+      "verified": {
+        "source": "overture",
+        "id": "61f9ffbe-5a81-471e-a31e-d23c84c01603",
+        "name": "Royal Canadian Mint",
+        "distanceM": 174,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.43,
+        "authorLon": -75.698
+      }
+    },
+    {
+      "id": "pick-yow-rideau-hall",
+      "title": "Rideau Hall",
+      "category": "historic_site",
+      "summary": "Governor General's residence with free tours of state rooms and wooded grounds open to visitors.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Rideau Hall, Ottawa",
+      "lat": 45.44448,
+      "lon": -75.6858,
+      "verified": {
+        "source": "overture",
+        "id": "6039edfe-a878-4b2c-aa00-8d7f63d30fb9",
+        "name": "Rideau Hall",
+        "distanceM": 55,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.444,
+        "authorLon": -75.686
+      }
+    },
+    {
+      "id": "pick-yow-gatineau-park",
+      "title": "Gatineau Park",
+      "category": "hike",
+      "summary": "Forested hills across the river with Pink Lake, the Champlain Lookout and Mackenzie King's estate ruins.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Gatineau Park Visitor Centre, Chelsea, Quebec",
+      "lat": 45.50592,
+      "lon": -75.81189,
+      "verified": {
+        "source": "overture",
+        "id": "41e7f8b6-19c7-4462-8f04-57a0b9c6613b",
+        "name": "Gatineau Park Visitor Centre",
+        "distanceM": 1587,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.495,
+        "authorLon": -75.825
+      }
+    },
+    {
+      "id": "pick-yow-nordik-spa-nature",
+      "title": "Nordik Spa-Nature",
+      "category": "onsen_spa",
+      "summary": "Large Nordic spa in Chelsea with hot pools, saunas and a salt-water floating pool among the Gatineau Hills.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Nordik Spa-Nature, Ottawa",
+      "lat": 45.50478,
+      "lon": -75.80278,
+      "verified": {
+        "source": "overture",
+        "id": "7159df55-64d1-4b7e-90ff-e12f9dd794f4",
+        "name": "Nordik Spa-Nature",
+        "distanceM": 1470,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.506,
+        "authorLon": -75.784
+      }
+    },
+    {
+      "id": "pick-yow-preston-street",
+      "title": "Little Italy",
+      "category": "restaurant",
+      "summary": "Preston Street's Italian trattorias, cafés and gelato, busiest during the June Italian Week festival.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Preston Street, Little Italy, Ottawa",
+      "lat": 45.40303,
+      "lon": -75.71117,
+      "verified": {
+        "source": "overture",
+        "id": "b6ed57f6-1cd1-4ef4-9cd6-8ff6c9db31c4",
+        "name": "Little Italy Bakery",
+        "distanceM": 262,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.405,
+        "authorLon": -75.713
+      }
+    },
+    {
+      "id": "pick-yow-chinatown-somerset",
+      "title": "Chinatown",
+      "category": "street_food",
+      "summary": "Somerset Street West under its ornate archway, lined with pho, dumpling and Sichuan spots.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Ottawa Chinatown Royal Arch, Somerset Street West, Ottawa",
+      "lat": 45.411,
+      "lon": -75.705,
+      "verified": null
+    },
+    {
+      "id": "pick-yow-glebe-bank-street",
+      "title": "The Glebe",
+      "category": "shopping",
+      "summary": "Bank Street through the Glebe has independent shops and cafés leading to the canal at Lansdowne.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Bank Street, The Glebe, Ottawa",
+      "lat": 45.4,
+      "lon": -75.688,
+      "verified": null
+    },
+    {
+      "id": "pick-yow-td-place",
+      "title": "TD Place",
+      "category": "sports_venue",
+      "summary": "Lansdowne Park stadium where the Redblacks play CFL football, with shops and restaurants around the old Aberdeen Pavilion.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "TD Place, Ottawa",
+      "lat": 45.39835,
+      "lon": -75.68347,
+      "verified": {
+        "source": "overture",
+        "id": "65678707-8530-4a63-8073-5b7540816e0a",
+        "name": "TD Place",
+        "distanceM": 57,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.398,
+        "authorLon": -75.684
+      }
+    },
+    {
+      "id": "pick-yow-diefenbunker",
+      "title": "Diefenbunker",
+      "category": "museum",
+      "summary": "Four-storey Cold War bunker under a hill in Carp, built to shelter the government; now a museum.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Diefenbunker, Ottawa",
+      "dayTrip": true,
+      "lat": 45.35153,
+      "lon": -76.04768,
+      "verified": {
+        "source": "overture",
+        "id": "739abfe8-405d-4a78-bad4-c527fce0709f",
+        "name": "Diefenbunker",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.352,
+        "authorLon": -76.047
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-yow-byward-lowertown",
+      "name": "ByWard Market and Lowertown",
+      "vibes": [
+        "nightlife",
+        "food",
+        "central"
+      ],
+      "lat": 45.429,
+      "lon": -75.691
+    },
+    {
+      "id": "area-yow-centretown",
+      "name": "Centretown",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 45.416,
+      "lon": -75.698
+    },
+    {
+      "id": "area-yow-glebe",
+      "name": "The Glebe",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 45.4,
+      "lon": -75.688
+    },
+    {
+      "id": "area-yow-hintonburg",
+      "name": "Hintonburg and Wellington West",
+      "vibes": [
+        "food",
+        "quiet"
+      ],
+      "lat": 45.401,
+      "lon": -75.728
+    }
+  ]
+}

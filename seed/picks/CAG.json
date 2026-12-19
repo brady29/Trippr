@@ -1,0 +1,440 @@
+{
+  "city": "CAG",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-cag-bastione-saint-remy",
+      "title": "Bastione di Saint Remy",
+      "category": "viewpoint",
+      "summary": "A grand terrace on the old ramparts with a monumental stairway, looking out over the port, the Marina rooftops and the lagoon.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bastione di Saint Remy, Cagliari",
+      "lat": 39.216,
+      "lon": 9.115,
+      "verified": null
+    },
+    {
+      "id": "pick-cag-castello",
+      "title": "Castello",
+      "category": "landmark",
+      "summary": "The walled hilltop quarter of narrow lanes, Pisan towers and terraces that has crowned the city since the Middle Ages.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Castello, Cagliari",
+      "lat": 39.21677,
+      "lon": 9.11546,
+      "verified": {
+        "source": "overture",
+        "id": "492c73a8-8ade-4e2c-9cba-f8c261e66723",
+        "name": "Castello House",
+        "distanceM": 252,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.219,
+        "authorLon": 9.115
+      }
+    },
+    {
+      "id": "pick-cag-cattedrale",
+      "title": "Cagliari Cathedral",
+      "nameLocal": "Cattedrale di Santa Maria",
+      "category": "place_of_worship",
+      "summary": "A cathedral on the Castello square with a Pisan pulpit and a crypt carved with hundreds of small saints' niches.",
+      "durationMin": 40,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cattedrale di Santa Maria, Cagliari",
+      "lat": 39.21873,
+      "lon": 9.11683,
+      "verified": {
+        "source": "overture",
+        "id": "6cbabbf0-c99d-4841-98b7-7938c7d7457c",
+        "name": "Cattedrale di Santa Maria",
+        "distanceM": 77,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.219,
+        "authorLon": 9.116
+      }
+    },
+    {
+      "id": "pick-cag-museo-archeologico",
+      "title": "National Archaeological Museum",
+      "nameLocal": "Museo Archeologico Nazionale di Cagliari",
+      "category": "museum",
+      "summary": "Sardinia's prehistory in one museum, with bronze nuraghic figurines and Phoenician and Roman finds.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Museo Archeologico Nazionale di Cagliari, Cagliari",
+      "lat": 39.22234,
+      "lon": 9.11669,
+      "verified": {
+        "source": "overture",
+        "id": "e6bdb413-2dac-4084-a9e5-1faf117cbd6f",
+        "name": "Museo Archeologico Nazionale di Cagliari",
+        "distanceM": 234,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.222,
+        "authorLon": 9.114
+      }
+    },
+    {
+      "id": "pick-cag-bonaria",
+      "title": "Basilica di Bonaria",
+      "nameLocal": "Santuario e Basilica di Nostra Signora di Bonaria",
+      "category": "place_of_worship",
+      "summary": "A hilltop basilica and sanctuary of sailors, with ship votives hanging in the church and a view down to the harbour.",
+      "durationMin": 40,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Santuario e Basilica di Nostra Signora di Bonaria, Cagliari",
+      "lat": 39.20844,
+      "lon": 9.12507,
+      "verified": {
+        "source": "overture",
+        "id": "6c0cf450-43d9-4549-84bd-96da179769cc",
+        "name": "Santuario di Nostra Signora di Bonaria",
+        "distanceM": 240,
+        "score": 0.866,
+        "release": "2026-12-16.0",
+        "authorLat": 39.21,
+        "authorLon": 9.127
+      }
+    },
+    {
+      "id": "pick-cag-poetto",
+      "title": "Poetto Beach",
+      "nameLocal": "Spiaggia del Poetto",
+      "category": "beach",
+      "summary": "Eight kilometres of city beach under the Sella del Diavolo, with beach kiosks that become bars on summer nights.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Spiaggia del Poetto, Cagliari",
+      "lat": 39.20362,
+      "lon": 9.16361,
+      "verified": {
+        "source": "overture",
+        "id": "e8305f6d-4b3e-4c30-a8d7-2f0b6bdc6809",
+        "name": "Spiaggia del Poetto",
+        "distanceM": 194,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.205,
+        "authorLon": 9.165
+      }
+    },
+    {
+      "id": "pick-cag-sella-del-diavolo",
+      "title": "Sella del Diavolo",
+      "category": "hike",
+      "summary": "A short trail over the saddle-shaped headland between Poetto and Calamosca, with cliff views over the gulf.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sella del Diavolo, Cagliari",
+      "lat": 39.19616,
+      "lon": 9.15855,
+      "verified": {
+        "source": "overture",
+        "id": "80aecdc5-1adb-436b-9768-720372b7db3b",
+        "name": "La Sella Del Diavolo",
+        "distanceM": 466,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.193,
+        "authorLon": 9.155
+      }
+    },
+    {
+      "id": "pick-cag-molentargius",
+      "title": "Molentargius Saline Park",
+      "nameLocal": "Parco Naturale Molentargius-Saline",
+      "category": "nature_spot",
+      "summary": "Salt pans and lagoons between the city and the beach where flocks of pink flamingos feed; walk or cycle the paths.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parco Naturale Molentargius-Saline, Cagliari",
+      "lat": 39.23032,
+      "lon": 9.17653,
+      "verified": {
+        "source": "overture",
+        "id": "16aadd47-ecad-41df-a27f-4a3e53528174",
+        "name": "Parco naturale Molentargius-Saline",
+        "distanceM": 2360,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.225,
+        "authorLon": 9.15
+      }
+    },
+    {
+      "id": "pick-cag-monte-urpinu",
+      "title": "Monte Urpinu",
+      "nameLocal": "Parco di Monte Urpinu",
+      "category": "park_garden",
+      "summary": "A pine-covered hill park with peacocks, a pond and terraces looking over the Molentargius flamingo lagoon.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parco di Monte Urpinu, Cagliari",
+      "lat": 39.21625,
+      "lon": 9.13477,
+      "verified": {
+        "source": "overture",
+        "id": "4ab062a1-ac52-4a50-b157-c8a01ebcacc0",
+        "name": "Parco di Monte Urpinu",
+        "distanceM": 864,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.224,
+        "authorLon": 9.134
+      }
+    },
+    {
+      "id": "pick-cag-orto-botanico",
+      "title": "Orto Botanico",
+      "nameLocal": "Orto Botanico di Cagliari",
+      "category": "park_garden",
+      "summary": "The university botanical garden below Castello, with cacti, Mediterranean plants and Roman cisterns.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Orto Botanico di Cagliari, Cagliari",
+      "lat": 39.22271,
+      "lon": 9.11142,
+      "verified": {
+        "source": "overture",
+        "id": "a1d60b8c-2a17-491d-a7d3-c7cf6921967a",
+        "name": "Orto Botanico",
+        "distanceM": 389,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.222,
+        "authorLon": 9.107
+      }
+    },
+    {
+      "id": "pick-cag-nora",
+      "title": "Nora",
+      "nameLocal": "Area archeologica di Nora",
+      "category": "historic_site",
+      "summary": "A Phoenician and Roman town on a seaside headland near Pula, with mosaics, a theatre and a beach beside it.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Area archeologica di Nora, Cagliari",
+      "dayTrip": true,
+      "lat": 39.00113,
+      "lon": 9.00769,
+      "verified": {
+        "source": "overture",
+        "id": "a9556692-e3d5-4bd3-8ce7-1150a995f851",
+        "name": "Nora",
+        "distanceM": 1932,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.985,
+        "authorLon": 9.016
+      }
+    },
+    {
+      "id": "pick-cag-su-nuraxi",
+      "title": "Su Nuraxi di Barumini",
+      "category": "historic_site",
+      "summary": "Sardinia's best-preserved Bronze Age nuraghe, a stone tower complex and village visited by guided tour.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 22,
+      "mapsQuery": "Su Nuraxi di Barumini, Cagliari",
+      "dayTrip": true,
+      "lat": 39.70601,
+      "lon": 8.99091,
+      "verified": {
+        "source": "overture",
+        "id": "3180896f-cbc5-4516-b3ca-66ba6711b267",
+        "name": "Su Nuraxi di Barumini",
+        "distanceM": 7,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.706,
+        "authorLon": 8.991
+      }
+    },
+    {
+      "id": "pick-cag-mercato-san-benedetto",
+      "title": "Mercato di San Benedetto",
+      "category": "market",
+      "summary": "One of Italy's largest covered markets, its lower floor packed with fish and seafood stalls, the upper with meat and produce.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercato di San Benedetto, Cagliari",
+      "lat": 39.22332,
+      "lon": 9.12336,
+      "verified": {
+        "source": "overture",
+        "id": "a57ea036-46f8-4c88-b25a-8d03a199be83",
+        "name": "Mercato di San Benedetto",
+        "distanceM": 82,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.224,
+        "authorLon": 9.123
+      }
+    },
+    {
+      "id": "pick-cag-antico-caffe",
+      "title": "Antico Caffè",
+      "category": "cafe",
+      "summary": "A café from 1855 on Piazza Costituzione below the Bastione, with Liberty-style interiors and pastries.",
+      "durationMin": 40,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Antico Caffè, Cagliari",
+      "lat": 39.21575,
+      "lon": 9.11707,
+      "verified": {
+        "source": "overture",
+        "id": "62f670f3-ee8e-419b-9896-473e9fa440ad",
+        "name": "Antico Caffe",
+        "distanceM": 139,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.217,
+        "authorLon": 9.117
+      }
+    },
+    {
+      "id": "pick-cag-via-manno",
+      "title": "Via Manno",
+      "category": "shopping",
+      "summary": "The main shopping street of the Marina side, running downhill from Piazza Costituzione toward Piazza Yenne.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Via Manno, Cagliari",
+      "lat": 39.217,
+      "lon": 9.114,
+      "verified": null
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-cag-marina",
+      "name": "Marina",
+      "vibes": [
+        "central",
+        "food",
+        "transit"
+      ],
+      "lat": 39.215,
+      "lon": 9.113
+    },
+    {
+      "id": "area-cag-castello",
+      "name": "Castello",
+      "vibes": [
+        "culture",
+        "quiet"
+      ],
+      "lat": 39.219,
+      "lon": 9.115
+    },
+    {
+      "id": "area-cag-villanova",
+      "name": "Villanova",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 39.219,
+      "lon": 9.122
+    },
+    {
+      "id": "area-cag-poetto",
+      "name": "Poetto",
+      "vibes": [
+        "beach"
+      ],
+      "lat": 39.205,
+      "lon": 9.16
+    }
+  ]
+}

@@ -1,0 +1,586 @@
+{
+  "city": "CTG",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-ctg-clock-tower",
+      "title": "Clock Tower Gate",
+      "nameLocal": "Torre del Reloj",
+      "category": "historic_site",
+      "summary": "The main gate into the walled city, opening onto Plaza de los Coches; start an evening walk of the old town here.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Torre del Reloj Cartagena",
+      "lat": 10.42307,
+      "lon": -75.5493,
+      "verified": {
+        "source": "overture",
+        "id": "7383fd36-29c0-48fc-87ae-c74d012b1346",
+        "name": "Torre del Reloj",
+        "distanceM": 124,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.422,
+        "authorLon": -75.549
+      }
+    },
+    {
+      "id": "pick-ctg-san-felipe",
+      "title": "Castillo San Felipe de Barajas",
+      "category": "castle_palace",
+      "summary": "The largest Spanish fortress in the Americas, with tunnels to explore; go early before the midday heat.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Castillo San Felipe de Barajas, Cartagena",
+      "lat": 10.42252,
+      "lon": -75.53943,
+      "verified": {
+        "source": "overture",
+        "id": "7898d7aa-0bce-4865-83d3-5f29d346c1f2",
+        "name": "Castillo de San Felipe de Barajas",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.422,
+        "authorLon": -75.539
+      }
+    },
+    {
+      "id": "pick-ctg-city-walls",
+      "title": "City Walls at Baluarte de Santo Domingo",
+      "nameLocal": "Baluarte de Santo Domingo",
+      "category": "viewpoint",
+      "summary": "Walk the ramparts at sunset to the Santo Domingo bastion, where a bar sits on top of the walls facing the sea.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Baluarte de Santo Domingo, Cartagena",
+      "lat": 10.42479,
+      "lon": -75.55408,
+      "verified": {
+        "source": "overture",
+        "id": "44a5b8e8-169b-44f4-b9bd-5d950020126d",
+        "name": "Baluarte Santo Domingo",
+        "distanceM": 229,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.425,
+        "authorLon": -75.552
+      }
+    },
+    {
+      "id": "pick-ctg-palace-of-inquisition",
+      "title": "Palace of the Inquisition",
+      "nameLocal": "Palacio de la Inquisición",
+      "category": "museum",
+      "summary": "A baroque palace on Plaza de Bolívar housing the city history museum and the Inquisition's instruments of torture.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Palacio de la Inquisición Cartagena",
+      "lat": 10.42325,
+      "lon": -75.5516,
+      "verified": {
+        "source": "overture",
+        "id": "598fa931-3ba9-4693-92d2-6df4b26fa7ff",
+        "name": "Palacio de la Inquisición",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.423,
+        "authorLon": -75.551
+      }
+    },
+    {
+      "id": "pick-ctg-museo-del-oro-zenu",
+      "title": "Zenú Gold Museum",
+      "nameLocal": "Museo del Oro Zenú",
+      "category": "museum",
+      "summary": "A small, free air-conditioned museum of Zenú goldwork and pottery on Plaza de Bolívar.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Museo del Oro Zenú, Cartagena",
+      "lat": 10.42306,
+      "lon": -75.5509,
+      "verified": {
+        "source": "overture",
+        "id": "5472339d-19b9-4d88-9797-55ca3f458839",
+        "name": "Museo del Oro Zenú",
+        "distanceM": 98,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.423,
+        "authorLon": -75.55
+      }
+    },
+    {
+      "id": "pick-ctg-san-pedro-claver",
+      "title": "San Pedro Claver Church",
+      "nameLocal": "Santuario de San Pedro Claver",
+      "category": "place_of_worship",
+      "summary": "A stone church and cloister honouring the Jesuit who ministered to enslaved Africans; his remains lie under the altar.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Iglesia de San Pedro Claver, Cartagena",
+      "lat": 10.42172,
+      "lon": -75.55101,
+      "verified": {
+        "source": "overture",
+        "id": "35c8d017-4de9-4416-b6e2-27f7e2e281c5",
+        "name": "Santuario de San Pedro Claver",
+        "distanceM": 80,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.421,
+        "authorLon": -75.551
+      }
+    },
+    {
+      "id": "pick-ctg-cathedral",
+      "title": "Cartagena Cathedral",
+      "nameLocal": "Catedral de Santa Catalina de Alejandría",
+      "category": "place_of_worship",
+      "summary": "A 16th-century fortress-like cathedral with a colourful bell tower, its cool interior a break from the street heat.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Catedral de Cartagena",
+      "lat": 10.42366,
+      "lon": -75.55082,
+      "verified": {
+        "source": "overture",
+        "id": "dd9c91ce-d4b4-4ae1-8a3b-308ba27f44c2",
+        "name": "Catedral de Santa Catalina de Alejandria",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.424,
+        "authorLon": -75.551
+      }
+    },
+    {
+      "id": "pick-ctg-getsemani",
+      "title": "Getsemaní",
+      "nameLocal": "Plaza de la Trinidad",
+      "category": "historic_site",
+      "summary": "A once-rough barrio of murals and bunting outside the walls; Plaza de la Trinidad fills with street food at night.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Plaza de la Trinidad Getsemaní, Cartagena",
+      "lat": 10.42066,
+      "lon": -75.54537,
+      "verified": {
+        "source": "overture",
+        "id": "f9e9f95e-2d56-4a23-b0bd-1b2dda84679d",
+        "name": "Plaza de la Trinidad",
+        "distanceM": 100,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.42,
+        "authorLon": -75.546
+      }
+    },
+    {
+      "id": "pick-ctg-la-popa",
+      "title": "La Popa Monastery",
+      "nameLocal": "Convento de la Popa",
+      "category": "viewpoint",
+      "summary": "A hilltop convent with a flowered cloister and the city's widest view; go by taxi rather than walking up.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Convento de la Popa, Cartagena",
+      "lat": 10.41926,
+      "lon": -75.52567,
+      "verified": {
+        "source": "overture",
+        "id": "bdeefee6-7ce4-4551-a65c-e5b48a6a7fa9",
+        "name": "Convento De La Popa",
+        "distanceM": 79,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.419,
+        "authorLon": -75.525
+      }
+    },
+    {
+      "id": "pick-ctg-bocagrande",
+      "title": "Bocagrande Beach",
+      "nameLocal": "Playa de Bocagrande",
+      "category": "beach",
+      "summary": "The city beach in front of a high-rise peninsula, with vendors and calm water; expect hustle rather than solitude.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Playa de Bocagrande, Cartagena",
+      "lat": 10.40592,
+      "lon": -75.55404,
+      "verified": {
+        "source": "overture",
+        "id": "ff981ad8-f8a6-4983-a2ed-cfcea1c327a7",
+        "name": "Playa Bocagrande",
+        "distanceM": 667,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.4,
+        "authorLon": -75.555
+      }
+    },
+    {
+      "id": "pick-ctg-la-boquilla",
+      "title": "La Boquilla Mangroves",
+      "nameLocal": "La Boquilla",
+      "category": "nature_spot",
+      "summary": "A fishing village north of the airport where locals paddle canoes through mangrove tunnels and serve fried fish.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "La Boquilla Cartagena",
+      "lat": 10.47008,
+      "lon": -75.49821,
+      "verified": {
+        "source": "overture",
+        "id": "2e1f2fa3-fda8-42d7-8967-4c62fa5d7703",
+        "name": "boquilla.cartagena",
+        "distanceM": 1093,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.479,
+        "authorLon": -75.494
+      }
+    },
+    {
+      "id": "pick-ctg-bazurto",
+      "title": "Bazurto Market",
+      "nameLocal": "Mercado de Bazurto",
+      "category": "market",
+      "summary": "A chaotic main market of fish, fruit and fried-food stands; go with a guide or early, and leave valuables behind.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mercado de Bazurto, Cartagena",
+      "lat": 10.41252,
+      "lon": -75.52564,
+      "verified": {
+        "source": "overture",
+        "id": "090f207d-81ce-49d3-ba8f-a1ebc068c1b4",
+        "name": "Mercado de Bazurto",
+        "distanceM": 480,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.412,
+        "authorLon": -75.53
+      }
+    },
+    {
+      "id": "pick-ctg-la-cevicheria",
+      "title": "La Cevichería",
+      "category": "restaurant",
+      "summary": "A small San Diego restaurant famous for Caribbean ceviches and seafood rice, with tables out on the lane.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "La Cevichería Cartagena",
+      "lat": 10.42801,
+      "lon": -75.54819,
+      "verified": {
+        "source": "overture",
+        "id": "dfa33ac6-f14a-4486-8639-6082308750e6",
+        "name": "La Cevicheria",
+        "distanceM": 143,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.427,
+        "authorLon": -75.549
+      }
+    },
+    {
+      "id": "pick-ctg-portal-de-los-dulces",
+      "title": "Portal de los Dulces",
+      "category": "dessert_bakery",
+      "summary": "A row of sweet stalls under the arcades of Plaza de los Coches selling cocadas, tamarind balls and milk fudge.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Portal de los Dulces Cartagena",
+      "lat": 10.42288,
+      "lon": -75.54935,
+      "verified": {
+        "source": "overture",
+        "id": "2b8537ee-a190-47b6-a0b0-8697085bb56a",
+        "name": "El Portal De Los Dulces",
+        "distanceM": 40,
+        "score": 0.938,
+        "release": "2026-12-16.0",
+        "authorLat": 10.423,
+        "authorLon": -75.549
+      }
+    },
+    {
+      "id": "pick-ctg-las-bovedas",
+      "title": "Las Bóvedas",
+      "category": "shopping",
+      "summary": "Twenty-three vaulted former storerooms inside the city wall, now craft and souvenir shops selling hammocks and mochilas.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Las Bóvedas Cartagena",
+      "lat": 10.42984,
+      "lon": -75.54642,
+      "verified": {
+        "source": "overture",
+        "id": "be8f9f5b-456c-4fe1-b06f-c1fac2c33c1c",
+        "name": "Las Bobedas - Cartagena",
+        "distanceM": 49,
+        "score": 0.937,
+        "release": "2026-12-16.0",
+        "authorLat": 10.43,
+        "authorLon": -75.546
+      }
+    },
+    {
+      "id": "pick-ctg-cafe-havana",
+      "title": "Café Havana",
+      "category": "nightlife",
+      "summary": "A salsa bar in Getsemaní with live bands most nights, ceiling fans and a dance floor that gets packed late.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Café Havana Cartagena",
+      "lat": 10.4223,
+      "lon": -75.54539,
+      "verified": {
+        "source": "overture",
+        "id": "8f0301d4-da51-49e0-bb27-76b6739c90a3",
+        "name": "Cafe Havana Cartagena",
+        "distanceM": 227,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.421,
+        "authorLon": -75.547
+      }
+    },
+    {
+      "id": "pick-ctg-rosario-islands",
+      "title": "Rosario Islands",
+      "nameLocal": "Islas del Rosario",
+      "category": "nature_spot",
+      "summary": "A coral archipelago reached by speedboat from the Muelle de la Bodeguita, for snorkelling and clear water.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Islas del Rosario",
+      "lat": 10.175,
+      "lon": -75.75,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "9148b869-908b-4b7f-b60d-b2ed2dc3e6da",
+        "name": "Islas del Rosario",
+        "distanceM": 0,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.175,
+        "authorLon": -75.75
+      }
+    },
+    {
+      "id": "pick-ctg-playa-blanca",
+      "title": "Playa Blanca",
+      "category": "beach",
+      "summary": "A long white-sand beach on Barú Island, an hour away by road or boat; crowded midday with day-trippers.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Playa Blanca Barú",
+      "lat": 10.21692,
+      "lon": -75.61404,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "fbb999cd-4ea8-4821-8f98-4383717521e5",
+        "name": "Playa Blanca",
+        "distanceM": 1520,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.23,
+        "authorLon": -75.61
+      }
+    },
+    {
+      "id": "pick-ctg-totumo",
+      "title": "Totumo Mud Volcano",
+      "nameLocal": "Volcán del Totumo",
+      "category": "nature_spot",
+      "summary": "Climb a small cone and float in warm mud, then wash off in the lagoon with the help of local women.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Volcán del Totumo",
+      "lat": 10.74442,
+      "lon": -75.24145,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "fe642e77-083f-498f-b49b-70051d5f509e",
+        "name": "Volcán del Totumo",
+        "distanceM": 171,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.745,
+        "authorLon": -75.24
+      }
+    },
+    {
+      "id": "pick-ctg-palenque",
+      "title": "San Basilio de Palenque",
+      "category": "cultural_centre",
+      "summary": "A village founded by escaped enslaved Africans, with its own language and music; visit with a local guide.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "San Basilio de Palenque",
+      "lat": 10.10339,
+      "lon": -75.1991,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "daee4e5c-7990-4a2d-9f09-4b4248a01f72",
+        "name": "San Basilio de Palenque",
+        "distanceM": 390,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.1,
+        "authorLon": -75.2
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-ctg-walled-city",
+      "name": "Walled City (Centro)",
+      "vibes": [
+        "central",
+        "culture"
+      ],
+      "lat": 10.424,
+      "lon": -75.55
+    },
+    {
+      "id": "area-ctg-getsemani",
+      "name": "Getsemaní",
+      "vibes": [
+        "nightlife",
+        "budget",
+        "food"
+      ],
+      "lat": 10.42,
+      "lon": -75.546
+    },
+    {
+      "id": "area-ctg-san-diego",
+      "name": "San Diego",
+      "vibes": [
+        "quiet",
+        "culture",
+        "food"
+      ],
+      "lat": 10.428,
+      "lon": -75.547
+    },
+    {
+      "id": "area-ctg-bocagrande",
+      "name": "Bocagrande",
+      "vibes": [
+        "beach"
+      ],
+      "lat": 10.4,
+      "lon": -75.555
+    }
+  ]
+}

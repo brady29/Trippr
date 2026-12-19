@@ -1,0 +1,589 @@
+{
+  "city": "AGP",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-agp-alcazaba",
+      "title": "Alcazaba",
+      "nameLocal": "Alcazaba de Málaga",
+      "category": "castle_palace",
+      "summary": "An 11th-century Moorish fortress-palace climbing the hill above the port, with courtyards, fountains and sea views.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Alcazaba de Málaga, Málaga",
+      "lat": 36.71901,
+      "lon": -4.41961,
+      "verified": {
+        "source": "overture",
+        "id": "b1df93b1-e876-4df9-bfbc-182cbd1a45de",
+        "name": "Alcabaza De Malaga",
+        "distanceM": 390,
+        "score": 0.963,
+        "release": "2026-12-16.0",
+        "authorLat": 36.721,
+        "authorLon": -4.416
+      }
+    },
+    {
+      "id": "pick-agp-gibralfaro",
+      "title": "Gibralfaro Castle",
+      "nameLocal": "Castillo de Gibralfaro",
+      "category": "castle_palace",
+      "summary": "Walk the ramparts of a 14th-century castle at the top of the hill for the best view over the bullring and harbour.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Castillo de Gibralfaro, Málaga",
+      "lat": 36.72389,
+      "lon": -4.41087,
+      "verified": {
+        "source": "overture",
+        "id": "aa7bbf7b-a183-463d-8756-4ad5c44dc56a",
+        "name": "Castillo de Gibralfaro",
+        "distanceM": 125,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.723,
+        "authorLon": -4.41
+      }
+    },
+    {
+      "id": "pick-agp-roman-theatre",
+      "title": "Roman Theatre",
+      "nameLocal": "Teatro Romano de Málaga",
+      "category": "historic_site",
+      "summary": "A 1st-century theatre rediscovered under the old town, set below the Alcazaba walls with a small visitor centre.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Teatro Romano de Málaga, Málaga",
+      "lat": 36.72126,
+      "lon": -4.41722,
+      "verified": {
+        "source": "overture",
+        "id": "842137ac-e516-49e9-9940-7559274a4862",
+        "name": "Teatro Romano de Málaga",
+        "distanceM": 56,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.7212,
+        "authorLon": -4.4166
+      }
+    },
+    {
+      "id": "pick-agp-cathedral",
+      "title": "Cathedral of the Incarnation",
+      "nameLocal": "Catedral de la Encarnación de Málaga",
+      "category": "place_of_worship",
+      "summary": "A Renaissance cathedral nicknamed La Manquita, the one-armed lady, for its unfinished second tower; tour the roof.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Catedral de la Encarnación de Málaga, Málaga",
+      "lat": 36.72211,
+      "lon": -4.42457,
+      "verified": {
+        "source": "overture",
+        "id": "23785a43-06a0-4161-983d-556791a67474",
+        "name": "Catedral De La Encarnación",
+        "distanceM": 549,
+        "score": 0.864,
+        "release": "2026-12-16.0",
+        "authorLat": 36.72,
+        "authorLon": -4.419
+      }
+    },
+    {
+      "id": "pick-agp-picasso-museum",
+      "title": "Picasso Museum",
+      "nameLocal": "Museo Picasso Málaga",
+      "category": "museum",
+      "summary": "Works donated by Picasso's family, in a 16th-century palace with Phoenician ruins in the basement.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 16,
+      "mapsQuery": "Museo Picasso Málaga, Málaga",
+      "lat": 36.72174,
+      "lon": -4.41844,
+      "verified": {
+        "source": "overture",
+        "id": "45c3ef42-3a03-42b5-8509-0afab82c53e7",
+        "name": "Museo Picasso Málaga",
+        "distanceM": 27,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.7215,
+        "authorLon": -4.4185
+      }
+    },
+    {
+      "id": "pick-agp-picasso-birthplace",
+      "title": "Picasso Birthplace Museum",
+      "nameLocal": "Museo Casa Natal Picasso",
+      "category": "museum",
+      "summary": "The flat on Plaza de la Merced where Picasso was born, with family items, sketchbooks and ceramics.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Museo Casa Natal Picasso, Málaga",
+      "lat": 36.72404,
+      "lon": -4.41762,
+      "verified": {
+        "source": "overture",
+        "id": "eadc6afd-72be-44c4-b2a6-0216a3a565c3",
+        "name": "Museo Casa Natal de Picasso",
+        "distanceM": 190,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.7224,
+        "authorLon": -4.417
+      }
+    },
+    {
+      "id": "pick-agp-carmen-thyssen",
+      "title": "Carmen Thyssen Museum",
+      "nameLocal": "Museo Carmen Thyssen Málaga",
+      "category": "museum",
+      "summary": "Nineteenth-century Andalusian painting of bandits, flamenco and landscapes in a Renaissance palace.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Museo Carmen Thyssen Málaga, Málaga",
+      "lat": 36.72141,
+      "lon": -4.423,
+      "verified": {
+        "source": "overture",
+        "id": "7717dba8-7ecd-422b-908b-b2cd71619db2",
+        "name": "Museo Carmen Thyssen Málaga",
+        "distanceM": 90,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.7215,
+        "authorLon": -4.424
+      }
+    },
+    {
+      "id": "pick-agp-pompidou",
+      "title": "Centre Pompidou Málaga",
+      "category": "gallery",
+      "summary": "A multicoloured glass cube on the port marks this outpost of the Paris museum, showing modern art from its collection.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Centre Pompidou Málaga, Málaga",
+      "lat": 36.71876,
+      "lon": -4.41265,
+      "verified": {
+        "source": "overture",
+        "id": "68a64901-2081-4d51-97a8-17cfd8583b3e",
+        "name": "Centre Pompidou Málaga",
+        "distanceM": 226,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.718,
+        "authorLon": -4.415
+      }
+    },
+    {
+      "id": "pick-agp-la-concepcion",
+      "title": "La Concepción Botanical Garden",
+      "nameLocal": "Jardín Botánico-Histórico La Concepción",
+      "category": "park_garden",
+      "summary": "A 19th-century tropical garden of palms, bamboo and a wisteria arbour on the northern edge of the city.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Jardín Botánico-Histórico La Concepción, Málaga",
+      "lat": 36.7606,
+      "lon": -4.4259,
+      "verified": {
+        "source": "overture",
+        "id": "a2a6d75e-5788-49ef-9eea-f6ddd68ccef6",
+        "name": "Parque Botanico La Concepciòn",
+        "distanceM": 345,
+        "score": 0.632,
+        "release": "2026-12-16.0",
+        "authorLat": 36.758,
+        "authorLon": -4.428,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-agp-malagueta",
+      "title": "La Malagueta Beach",
+      "nameLocal": "Playa de la Malagueta",
+      "category": "beach",
+      "summary": "The city-centre beach a short walk from the port, with sunbeds, chiringuitos and the bullring behind.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Playa de la Malagueta, Málaga",
+      "lat": 36.71709,
+      "lon": -4.41023,
+      "verified": {
+        "source": "overture",
+        "id": "6b75e5f3-e93a-477e-b10d-9d206ff19e68",
+        "name": "Playa la Malagueta",
+        "distanceM": 291,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.719,
+        "authorLon": -4.408
+      }
+    },
+    {
+      "id": "pick-agp-pedregalejo",
+      "title": "Pedregalejo",
+      "category": "beach",
+      "summary": "An old fishing district with small coves and beach bars grilling sardine espetos over boats filled with sand.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Pedregalejo, Málaga",
+      "lat": 36.72149,
+      "lon": -4.38356,
+      "verified": {
+        "source": "overture",
+        "id": "73268fef-fcec-4700-b55b-f140399ba559",
+        "name": "Pedregalejo",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.721,
+        "authorLon": -4.383
+      }
+    },
+    {
+      "id": "pick-agp-muelle-uno",
+      "title": "Muelle Uno",
+      "category": "shopping",
+      "summary": "A promenade of shops and cafés on the port's pier, linking the lighthouse with the Pompidou and the Palmeral garden.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Muelle Uno, Málaga",
+      "lat": 36.71737,
+      "lon": -4.41306,
+      "verified": {
+        "source": "overture",
+        "id": "d260cc30-7ffe-436c-b51f-fcaefd33fc4f",
+        "name": "Muelle Uno",
+        "distanceM": 15,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.7175,
+        "authorLon": -4.413
+      }
+    },
+    {
+      "id": "pick-agp-calle-larios",
+      "title": "Calle Larios",
+      "category": "shopping",
+      "summary": "The marble-paved main shopping street, decorated with arches of lights at Christmas, leading to Plaza de la Constitución.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Calle Larios, Málaga",
+      "lat": 36.71974,
+      "lon": -4.42153,
+      "verified": {
+        "source": "overture",
+        "id": "341a0006-94fc-45b5-968f-78b3734c9a97",
+        "name": "Calle Larios",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.7193,
+        "authorLon": -4.4214
+      }
+    },
+    {
+      "id": "pick-agp-soho",
+      "title": "Soho",
+      "nameLocal": "Barrio de las Artes",
+      "category": "gallery",
+      "summary": "A street-art district between the river and the port, with large murals by international artists on its walls.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Barrio de las Artes, Málaga",
+      "lat": 36.71611,
+      "lon": -4.42313,
+      "verified": {
+        "source": "overture",
+        "id": "3a696607-21c5-4d42-b710-20160ede7ffe",
+        "name": "SOHO Málaga - barrio de las artes",
+        "distanceM": 78,
+        "score": 0.737,
+        "release": "2026-12-16.0",
+        "authorLat": 36.716,
+        "authorLon": -4.424,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-agp-atarazanas",
+      "title": "Atarazanas Market",
+      "nameLocal": "Mercado Central de Atarazanas",
+      "category": "market",
+      "summary": "A market behind a Moorish gate with a stained-glass window, selling fish and produce; the bars fry seafood at lunch.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado Central de Atarazanas, Málaga",
+      "lat": 36.71838,
+      "lon": -4.424,
+      "verified": {
+        "source": "overture",
+        "id": "48219b04-11a8-4dbd-a0cb-8e83f47d3fdb",
+        "name": "Mercado de Atarazanas",
+        "distanceM": 46,
+        "score": 0.829,
+        "release": "2026-12-16.0",
+        "authorLat": 36.7185,
+        "authorLon": -4.4245
+      }
+    },
+    {
+      "id": "pick-agp-casa-de-guardia",
+      "title": "Antigua Casa de Guardia",
+      "category": "bar",
+      "summary": "A tavern pouring sweet Málaga wine from the barrel since 1840, chalking your tab on the wooden counter.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Antigua Casa de Guardia, Málaga",
+      "lat": 36.71767,
+      "lon": -4.4233,
+      "verified": {
+        "source": "overture",
+        "id": "2e1fad50-ff8f-4da4-b540-a735be331f3b",
+        "name": "Antigua Casa de Guardia",
+        "distanceM": 148,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.719,
+        "authorLon": -4.4232
+      }
+    },
+    {
+      "id": "pick-agp-el-pimpi",
+      "title": "El Pimpi",
+      "category": "bar",
+      "summary": "A rambling bodega of tiled rooms facing the Roman Theatre, with barrels signed by famous visitors and tapas.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "El Pimpi, Málaga",
+      "lat": 36.72178,
+      "lon": -4.41802,
+      "verified": {
+        "source": "overture",
+        "id": "93e2dadb-82d4-4477-9bd9-12c0256f45d8",
+        "name": "El Pimpi",
+        "distanceM": 96,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.7215,
+        "authorLon": -4.417
+      }
+    },
+    {
+      "id": "pick-agp-plaza-de-la-merced",
+      "title": "Plaza de la Merced",
+      "category": "nightlife",
+      "summary": "A big square with an obelisk, ringed by café and bar terraces that stay busy from evening into the night.",
+      "durationMin": 60,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Plaza de la Merced, Málaga",
+      "lat": 36.7233,
+      "lon": -4.41701,
+      "verified": {
+        "source": "overture",
+        "id": "e07ac206-353f-4032-bd55-cc8f4a50e20a",
+        "name": "Plaza Merced",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.7235,
+        "authorLon": -4.4175
+      }
+    },
+    {
+      "id": "pick-agp-caminito-del-rey",
+      "title": "Caminito del Rey",
+      "category": "hike",
+      "summary": "A boardwalk pinned to the walls of the Gaitanes gorge, 100 m above the river; tickets sell out, so book ahead.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Caminito del Rey",
+      "dayTrip": true,
+      "lat": 36.93224,
+      "lon": -4.78931,
+      "verified": {
+        "source": "overture",
+        "id": "3409f993-4b3e-4b21-ac63-113e351c5106",
+        "name": "Caminito del Rey",
+        "distanceM": 2198,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.913,
+        "authorLon": -4.795
+      }
+    },
+    {
+      "id": "pick-agp-ronda",
+      "title": "Ronda",
+      "category": "historic_site",
+      "summary": "A white town split by the El Tajo gorge and joined by the Puente Nuevo bridge, with one of Spain's oldest bullrings.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Ronda",
+      "dayTrip": true,
+      "lat": 36.73969,
+      "lon": -5.16464,
+      "verified": {
+        "source": "overture",
+        "id": "761417cf-bfd7-4733-8faa-e8a66dcf4365",
+        "name": "Hotel Ronda",
+        "distanceM": 332,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.742,
+        "authorLon": -5.167
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-agp-centro-historico",
+      "name": "Centro Histórico",
+      "vibes": [
+        "central",
+        "culture",
+        "food"
+      ],
+      "lat": 36.721,
+      "lon": -4.42
+    },
+    {
+      "id": "area-agp-soho",
+      "name": "Soho",
+      "vibes": [
+        "nightlife",
+        "culture"
+      ],
+      "lat": 36.716,
+      "lon": -4.424
+    },
+    {
+      "id": "area-agp-la-malagueta",
+      "name": "La Malagueta",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 36.719,
+      "lon": -4.41
+    },
+    {
+      "id": "area-agp-pedregalejo",
+      "name": "Pedregalejo",
+      "vibes": [
+        "beach",
+        "food",
+        "quiet"
+      ],
+      "lat": 36.722,
+      "lon": -4.385
+    }
+  ]
+}

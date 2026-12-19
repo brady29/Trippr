@@ -1,0 +1,723 @@
+{
+  "city": "KUL",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-kul-petronas-towers",
+      "title": "Petronas Twin Towers",
+      "nameLocal": "Menara Berkembar Petronas",
+      "category": "landmark",
+      "summary": "88-storey twin towers with a skybridge and 86th-floor deck visited by timed ticket; book online a day or two ahead.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Petronas Twin Towers, Kuala Lumpur",
+      "lat": 3.15792,
+      "lon": 101.71184,
+      "verified": {
+        "source": "overture",
+        "id": "4dff5a9a-a606-4145-9cfd-772f1acc6677",
+        "name": "PETRONAS Twin Towers",
+        "distanceM": 20,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.158,
+        "authorLon": 101.712
+      }
+    },
+    {
+      "id": "pick-kul-klcc-park",
+      "title": "KLCC Park",
+      "nameLocal": "Taman KLCC",
+      "category": "park_garden",
+      "summary": "Landscaped park beneath the Petronas Towers with a wading pool, jogging track and the evening Lake Symphony fountain.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "KLCC Park, Kuala Lumpur",
+      "lat": 3.1575,
+      "lon": 101.71216,
+      "verified": {
+        "source": "overture",
+        "id": "b31ddc8e-7d3c-473e-b933-117c42b75065",
+        "name": "KLCC",
+        "distanceM": 345,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.155,
+        "authorLon": 101.714
+      }
+    },
+    {
+      "id": "pick-kul-kl-tower",
+      "title": "KL Tower",
+      "nameLocal": "Menara Kuala Lumpur",
+      "category": "viewpoint",
+      "summary": "Telecom tower on Bukit Nanas whose observation deck and glass-floored Sky Box sit higher than the Petronas skybridge.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 25,
+      "mapsQuery": "KL Tower, Kuala Lumpur",
+      "lat": 3.15237,
+      "lon": 101.70327,
+      "verified": {
+        "source": "overture",
+        "id": "e3eb3c09-ab30-4f5b-9eea-e14f693eb032",
+        "name": "KL Tower",
+        "distanceM": 107,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.153,
+        "authorLon": 101.704
+      }
+    },
+    {
+      "id": "pick-kul-kl-forest-eco-park",
+      "title": "KL Forest Eco Park",
+      "nameLocal": "Taman Eko Rimba Kuala Lumpur",
+      "category": "hike",
+      "summary": "Patch of old rainforest at the foot of KL Tower with a canopy walkway hung between the treetops.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "KL Forest Eco Park, Kuala Lumpur",
+      "lat": 3.15408,
+      "lon": 101.70634,
+      "verified": {
+        "source": "overture",
+        "id": "b9765333-4f52-4be4-be96-41cb74c3f81a",
+        "name": "KL Forest Eco Park",
+        "distanceM": 535,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.152,
+        "authorLon": 101.702
+      }
+    },
+    {
+      "id": "pick-kul-batu-caves",
+      "title": "Batu Caves",
+      "category": "temple_shrine",
+      "summary": "Limestone cave temple north of the city, climbed by 272 rainbow-painted steps beside a giant golden Murugan statue.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Batu Caves, Kuala Lumpur",
+      "lat": 3.23775,
+      "lon": 101.68115,
+      "verified": {
+        "source": "overture",
+        "id": "cc12a7d5-c6f2-43a1-bf9a-c4e58bffac6a",
+        "name": "Batu Caves",
+        "distanceM": 327,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.237,
+        "authorLon": 101.684
+      }
+    },
+    {
+      "id": "pick-kul-thean-hou-temple",
+      "title": "Thean Hou Temple",
+      "nameLocal": "天后宫",
+      "category": "temple_shrine",
+      "summary": "Three-tiered Chinese temple to the sea goddess Mazu on a hill south of the centre, hung with red lanterns.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Thean Hou Temple, Kuala Lumpur",
+      "lat": 3.122,
+      "lon": 101.687,
+      "verified": null
+    },
+    {
+      "id": "pick-kul-sri-mahamariamman",
+      "title": "Sri Mahamariamman Temple",
+      "category": "temple_shrine",
+      "summary": "The city's oldest Hindu temple, founded in 1873, with a five-tiered gopuram of painted deities facing Chinatown.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Sri Mahamariamman Temple, Kuala Lumpur",
+      "lat": 3.1434,
+      "lon": 101.69648,
+      "verified": {
+        "source": "overture",
+        "id": "c2fd4f25-cef7-4a80-9620-2663acea5559",
+        "name": "Sri Maha Mariamman Temple",
+        "distanceM": 166,
+        "score": 0.848,
+        "release": "2026-12-16.0",
+        "authorLat": 3.142,
+        "authorLon": 101.697
+      }
+    },
+    {
+      "id": "pick-kul-masjid-jamek",
+      "title": "Masjid Jamek",
+      "nameLocal": "Masjid Jamek Sultan Abdul Samad",
+      "category": "place_of_worship",
+      "summary": "Onion-domed mosque of 1909 at the confluence of the Klang and Gombak rivers, where the city began.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Masjid Jamek, Kuala Lumpur",
+      "lat": 3.14893,
+      "lon": 101.69563,
+      "verified": {
+        "source": "overture",
+        "id": "b78daa5f-d53b-4c1d-9bc9-9e93321a1970",
+        "name": "Masjid Jamek Sultan Abdul Samad",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.149,
+        "authorLon": 101.696
+      }
+    },
+    {
+      "id": "pick-kul-national-mosque",
+      "title": "National Mosque",
+      "nameLocal": "Masjid Negara",
+      "category": "place_of_worship",
+      "summary": "Modernist 1965 mosque with a folded-umbrella roof near the Lake Gardens; robes are lent to visitors at the door.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "National Mosque, Kuala Lumpur",
+      "lat": 3.14152,
+      "lon": 101.69161,
+      "verified": {
+        "source": "overture",
+        "id": "7a41d91a-9a63-4acc-915c-eafb88acc0c3",
+        "name": "Masjid Negara",
+        "distanceM": 68,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.142,
+        "authorLon": 101.692
+      }
+    },
+    {
+      "id": "pick-kul-merdeka-square",
+      "title": "Merdeka Square",
+      "nameLocal": "Dataran Merdeka",
+      "category": "historic_site",
+      "summary": "Former cricket green where independence was declared in 1957, facing the Moorish Sultan Abdul Samad Building.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Merdeka Square, Kuala Lumpur",
+      "lat": 3.14918,
+      "lon": 101.69421,
+      "verified": {
+        "source": "overture",
+        "id": "e0cf6954-057c-46a6-97b1-26b1ab89a0a7",
+        "name": "Dataran Medeka",
+        "distanceM": 133,
+        "score": 0.956,
+        "release": "2026-12-16.0",
+        "authorLat": 3.148,
+        "authorLon": 101.694
+      }
+    },
+    {
+      "id": "pick-kul-kwai-chai-hong",
+      "title": "Kwai Chai Hong",
+      "nameLocal": "鬼仔巷",
+      "category": "historic_site",
+      "summary": "Restored back lane in Chinatown painted with murals of 1960s family life behind the shophouses.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Kwai Chai Hong, Kuala Lumpur",
+      "lat": 3.14149,
+      "lon": 101.69759,
+      "verified": {
+        "source": "overture",
+        "id": "a2b4b628-6c9c-4ce8-bc3f-0d700d40bce4",
+        "name": "Kwai Chai Hong",
+        "distanceM": 287,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.144,
+        "authorLon": 101.697
+      }
+    },
+    {
+      "id": "pick-kul-islamic-arts-museum",
+      "title": "Islamic Arts Museum Malaysia",
+      "nameLocal": "Muzium Kesenian Islam Malaysia",
+      "category": "museum",
+      "summary": "Domed museum by the Lake Gardens with Quran manuscripts, textiles, armour and scale models of great mosques.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Islamic Arts Museum Malaysia, Kuala Lumpur",
+      "lat": 3.14183,
+      "lon": 101.68996,
+      "verified": {
+        "source": "overture",
+        "id": "958b79cf-3f43-4f71-9a83-a795f57e963c",
+        "name": "Islamic Arts Museum Malaysia",
+        "distanceM": 20,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.142,
+        "authorLon": 101.69
+      }
+    },
+    {
+      "id": "pick-kul-perdana-botanical-garden",
+      "title": "Perdana Botanical Garden",
+      "nameLocal": "Taman Botani Perdana",
+      "category": "park_garden",
+      "summary": "The city's lake gardens, laid out in 1888, with shady lawns, a hibiscus garden and paddle boats.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Perdana Botanical Garden, Kuala Lumpur",
+      "lat": 3.14237,
+      "lon": 101.68423,
+      "verified": {
+        "source": "overture",
+        "id": "175cc9c7-a0d8-4332-bb30-545af17f1b6b",
+        "name": "Perdana Botanical Gardens",
+        "distanceM": 75,
+        "score": 0.973,
+        "release": "2026-12-16.0",
+        "authorLat": 3.143,
+        "authorLon": 101.684
+      }
+    },
+    {
+      "id": "pick-kul-kl-bird-park",
+      "title": "KL Bird Park",
+      "nameLocal": "Taman Burung Kuala Lumpur",
+      "category": "aquarium_zoo",
+      "summary": "Walk-in aviary in the Lake Gardens where hornbills, flamingos and peacocks roam beneath a huge net.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "KL Bird Park, Kuala Lumpur",
+      "lat": 3.14359,
+      "lon": 101.6889,
+      "verified": {
+        "source": "overture",
+        "id": "322b51a8-1cdf-4ed8-aff1-fd930719d9e1",
+        "name": "KL Bird Park",
+        "distanceM": 120,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.143,
+        "authorLon": 101.688
+      }
+    },
+    {
+      "id": "pick-kul-petaling-street",
+      "title": "Petaling Street",
+      "nameLocal": "茨厂街",
+      "category": "market",
+      "summary": "Chinatown's covered market street of stalls, herbal shops and old eateries; come for the food, not the knock-offs.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Petaling Street, Kuala Lumpur",
+      "lat": 3.14422,
+      "lon": 101.69853,
+      "verified": {
+        "source": "overture",
+        "id": "3c2d5194-2abf-4abe-aa44-5c61f63f3c09",
+        "name": "No. 27 Petaling Street",
+        "distanceM": 64,
+        "score": 0.933,
+        "release": "2026-12-16.0",
+        "authorLat": 3.144,
+        "authorLon": 101.698
+      }
+    },
+    {
+      "id": "pick-kul-central-market",
+      "title": "Central Market",
+      "nameLocal": "Pasar Seni",
+      "category": "shopping",
+      "summary": "Art deco 1930s market hall turned into a two-floor arcade of Malaysian crafts, batik and souvenirs.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Central Market, Kuala Lumpur",
+      "lat": 3.14466,
+      "lon": 101.69565,
+      "verified": {
+        "source": "overture",
+        "id": "020c49de-1db6-4318-baca-de8aef6b9231",
+        "name": "Pasar Seni",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.145,
+        "authorLon": 101.696
+      }
+    },
+    {
+      "id": "pick-kul-jalan-alor",
+      "title": "Jalan Alor",
+      "category": "street_food",
+      "summary": "Food street off Bukit Bintang lined with plastic tables, satay grills and seafood stalls that fill up after dark.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Jalan Alor, Kuala Lumpur",
+      "lat": 3.14504,
+      "lon": 101.70763,
+      "verified": {
+        "source": "overture",
+        "id": "86a3bab8-c6d9-4fa8-befc-ebb12036b713",
+        "name": "Jalan Alor",
+        "distanceM": 186,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.146,
+        "authorLon": 101.709
+      }
+    },
+    {
+      "id": "pick-kul-kampung-baru",
+      "title": "Kampung Baru",
+      "category": "street_food",
+      "summary": "Malay village of wooden houses below the Petronas Towers, known for nasi lemak and evening food stalls.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Kampung Baru, Kuala Lumpur",
+      "lat": 3.16743,
+      "lon": 101.70259,
+      "verified": {
+        "source": "overture",
+        "id": "aa9d91f6-9db8-4739-8484-0e30de66169b",
+        "name": "kampung baru",
+        "distanceM": 274,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.165,
+        "authorLon": 101.703
+      }
+    },
+    {
+      "id": "pick-kul-chow-kit-market",
+      "title": "Chow Kit Market",
+      "nameLocal": "Pasar Chow Kit",
+      "category": "market",
+      "summary": "The city's biggest wet market, a maze of fish, spices, fruit and Malay breakfast stalls.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Chow Kit Market, Kuala Lumpur",
+      "lat": 3.16635,
+      "lon": 101.69753,
+      "verified": {
+        "source": "overture",
+        "id": "78684670-7e90-4043-bbdd-5ed541bc9c15",
+        "name": "Chow kit Market",
+        "distanceM": 266,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.164,
+        "authorLon": 101.698
+      }
+    },
+    {
+      "id": "pick-kul-village-park",
+      "title": "Village Park Restaurant",
+      "category": "restaurant",
+      "summary": "Busy Damansara Uptown coffee shop famous for its nasi lemak with fried chicken and sambal.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Village Park Restaurant, Kuala Lumpur",
+      "lat": 3.13769,
+      "lon": 101.62329,
+      "verified": {
+        "source": "overture",
+        "id": "bc14c8e5-e761-4837-b69e-7ca2c6b504ed",
+        "name": "Village Park Restaurant",
+        "distanceM": 310,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.135,
+        "authorLon": 101.624
+      }
+    },
+    {
+      "id": "pick-kul-pavilion",
+      "title": "Pavilion Kuala Lumpur",
+      "category": "shopping",
+      "summary": "Large Bukit Bintang mall with international brands and a Tokyo Street floor of Japanese shops and food.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Pavilion Kuala Lumpur, Kuala Lumpur",
+      "lat": 3.14913,
+      "lon": 101.71317,
+      "verified": {
+        "source": "overture",
+        "id": "efedd87c-8da4-4da1-9c2e-9b88db69d7f3",
+        "name": "Pavilion Kuala Lumpur",
+        "distanceM": 23,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.149,
+        "authorLon": 101.713
+      }
+    },
+    {
+      "id": "pick-kul-low-yat-plaza",
+      "title": "Low Yat Plaza",
+      "nameLocal": "Plaza Low Yat",
+      "category": "electronics",
+      "summary": "Six floors of laptop, phone and camera shops beside Bukit Bintang, the city's go-to for gadgets and repairs.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Low Yat Plaza, Kuala Lumpur",
+      "lat": 3.14406,
+      "lon": 101.71018,
+      "verified": {
+        "source": "overture",
+        "id": "448733e6-306a-44bf-af8a-15dc90616f58",
+        "name": "Plaza Low Yat",
+        "distanceM": 107,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.145,
+        "authorLon": 101.71
+      }
+    },
+    {
+      "id": "pick-kul-changkat",
+      "title": "Changkat Bukit Bintang",
+      "category": "nightlife",
+      "summary": "Short hilly street of bars, pubs and restaurants in old shophouses, the city's main expat night out.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Changkat Bukit Bintang, Kuala Lumpur",
+      "lat": 3.1475,
+      "lon": 101.70781,
+      "verified": {
+        "source": "overture",
+        "id": "602532b6-eaca-4848-a7ca-0e75f1ec9ad6",
+        "name": "Changkat Bukit Bintang",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.147,
+        "authorLon": 101.708
+      }
+    },
+    {
+      "id": "pick-kul-putra-mosque",
+      "title": "Putra Mosque",
+      "nameLocal": "Masjid Putra",
+      "category": "place_of_worship",
+      "summary": "Rose-granite mosque on the lake at Putrajaya, the government capital 25 km south; visitors' robes provided.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Putra Mosque, Kuala Lumpur",
+      "lat": 2.93607,
+      "lon": 101.6892,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "d4bbd88a-37f4-425e-8525-c30a0587fffe",
+        "name": "Putra Mosque",
+        "distanceM": 24,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 2.936,
+        "authorLon": 101.689
+      }
+    },
+    {
+      "id": "pick-kul-kuala-selangor-fireflies",
+      "title": "Kampung Kuantan Fireflies Park",
+      "nameLocal": "Taman Kelip-Kelip Kampung Kuantan",
+      "category": "nature_spot",
+      "summary": "Night rowing-boat trips on the Selangor River to see mangrove trees blinking with synchronised fireflies.",
+      "durationMin": 360,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Kampung Kuantan Fireflies Park, Kuala Lumpur",
+      "lat": 3.36083,
+      "lon": 101.30157,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "6a62253f-ab53-4c26-a4f0-fd284f1daca0",
+        "name": "Kampung Kuantan Fireflies Park",
+        "distanceM": 209,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.359,
+        "authorLon": 101.302
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-kul-klcc",
+      "name": "KLCC",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 3.157,
+      "lon": 101.713
+    },
+    {
+      "id": "area-kul-bukit-bintang",
+      "name": "Bukit Bintang",
+      "vibes": [
+        "nightlife",
+        "food",
+        "transit"
+      ],
+      "lat": 3.147,
+      "lon": 101.711
+    },
+    {
+      "id": "area-kul-chinatown",
+      "name": "Chinatown",
+      "vibes": [
+        "budget",
+        "culture",
+        "food"
+      ],
+      "lat": 3.144,
+      "lon": 101.697
+    },
+    {
+      "id": "area-kul-bangsar",
+      "name": "Bangsar",
+      "vibes": [
+        "food",
+        "quiet"
+      ],
+      "lat": 3.13,
+      "lon": 101.671
+    },
+    {
+      "id": "area-kul-kl-sentral",
+      "name": "KL Sentral and Brickfields",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 3.134,
+      "lon": 101.686
+    }
+  ]
+}

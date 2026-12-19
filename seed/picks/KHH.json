@@ -1,0 +1,564 @@
+{
+  "city": "KHH",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-khh-pier-2",
+      "title": "Pier-2 Art Center",
+      "nameLocal": "駁二藝術特區",
+      "category": "gallery",
+      "summary": "Harbour warehouses turned into galleries, design shops and large outdoor sculptures, with a waterfront cycle path.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Pier-2 Art Center, Kaohsiung",
+      "lat": 22.62242,
+      "lon": 120.28683,
+      "verified": {
+        "source": "overture",
+        "id": "1d25edd7-eda9-4c08-9b64-6584e2c55af6",
+        "name": "高雄駁二藝術特區",
+        "distanceM": 564,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 22.62,
+        "authorLon": 120.282
+      }
+    },
+    {
+      "id": "pick-khh-lotus-pond",
+      "title": "Lotus Pond",
+      "nameLocal": "蓮池潭",
+      "category": "temple_shrine",
+      "summary": "Lake lined with temples; walk in through the dragon's mouth and out of the tiger's at the Dragon and Tiger Pagodas.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lotus Pond, Kaohsiung",
+      "lat": 22.68052,
+      "lon": 120.29234,
+      "verified": {
+        "source": "overture",
+        "id": "b6f1da90-7268-4a6f-80e5-d17c160801aa",
+        "name": "蓮池潭",
+        "distanceM": 318,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.682,
+        "authorLon": 120.295
+      }
+    },
+    {
+      "id": "pick-khh-fo-guang-shan",
+      "title": "Fo Guang Shan Buddha Museum",
+      "nameLocal": "佛光山佛陀紀念館",
+      "category": "temple_shrine",
+      "summary": "Huge Buddhist complex east of the city with eight pagodas along an avenue to a 40-metre seated bronze Buddha.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Fo Guang Shan Buddha Museum, Kaohsiung",
+      "lat": 22.75759,
+      "lon": 120.44028,
+      "verified": {
+        "source": "overture",
+        "id": "b033f89c-1061-4745-a099-1e6a0162fedb",
+        "name": "Fo Guang Shan Buddha Museum",
+        "distanceM": 286,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.757,
+        "authorLon": 120.443
+      }
+    },
+    {
+      "id": "pick-khh-british-consulate",
+      "title": "Former British Consulate at Takao",
+      "nameLocal": "打狗英國領事館文化園區",
+      "category": "historic_site",
+      "summary": "1870s red-brick consulate on a hill above the harbour mouth, with a tea room and views over Cijin.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Former British Consulate at Takao, Kaohsiung",
+      "lat": 22.61887,
+      "lon": 120.26696,
+      "verified": {
+        "source": "overture",
+        "id": "b3a9febd-479c-4c06-870d-1101e34a7a86",
+        "name": "打狗英國領事館",
+        "distanceM": 524,
+        "score": 0.758,
+        "release": "2026-12-16.0",
+        "authorLat": 22.62,
+        "authorLon": 120.262,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-khh-sizihwan",
+      "title": "Sizihwan Bay",
+      "nameLocal": "西子灣",
+      "category": "viewpoint",
+      "summary": "Bay at the foot of Shoushan known for sunsets over the Taiwan Strait, reached past the university's seawall.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sizihwan Bay, Kaohsiung",
+      "lat": 22.62381,
+      "lon": 120.2627,
+      "verified": {
+        "source": "overture",
+        "id": "cd8e9d3a-a565-4518-a5e1-33013a1fbe72",
+        "name": "西子灣海灘",
+        "distanceM": 37,
+        "score": 0.689,
+        "release": "2026-12-16.0",
+        "authorLat": 22.624,
+        "authorLon": 120.263,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-khh-shoushan",
+      "title": "Shoushan",
+      "nameLocal": "壽山",
+      "category": "hike",
+      "summary": "Coastal hill of forest trails above the city, home to troops of wild macaques; keep food out of sight.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Shoushan, Kaohsiung",
+      "lat": 22.6482,
+      "lon": 120.26279,
+      "verified": {
+        "source": "overture",
+        "id": "d0ac6694-071b-4587-9165-4ef72efbd850",
+        "name": "壽山",
+        "distanceM": 1325,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.639,
+        "authorLon": 120.271
+      }
+    },
+    {
+      "id": "pick-khh-cijin",
+      "title": "Cijin Island",
+      "nameLocal": "旗津",
+      "category": "beach",
+      "summary": "Long sandbar a short ferry ride from Gushan, with a black-sand beach, a lighthouse and a Tianhou temple.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Cijin Island, Kaohsiung",
+      "lat": 22.61298,
+      "lon": 120.26886,
+      "verified": {
+        "source": "overture",
+        "id": "d8094675-69c4-435a-ba2c-e3072e275d6d",
+        "name": "旗津",
+        "distanceM": 442,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.61,
+        "authorLon": 120.266
+      }
+    },
+    {
+      "id": "pick-khh-cijin-seafood-street",
+      "title": "Cijin Seafood Street",
+      "nameLocal": "旗津廟前路海產街",
+      "category": "street_food",
+      "summary": "Street by the Cijin ferry pier where you pick seafood from ice displays and have it cooked to order.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Cijin Seafood Street, Kaohsiung",
+      "lat": 22.61298,
+      "lon": 120.26886,
+      "verified": {
+        "source": "overture",
+        "id": "d8094675-69c4-435a-ba2c-e3072e275d6d",
+        "name": "旗津",
+        "distanceM": 144,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 22.614,
+        "authorLon": 120.268
+      }
+    },
+    {
+      "id": "pick-khh-love-river",
+      "title": "Love River",
+      "nameLocal": "愛河",
+      "category": "park_garden",
+      "summary": "River through the centre with walking paths, cafés and slow boat rides that are best after dark.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Love River, Kaohsiung",
+      "lat": 22.62488,
+      "lon": 120.28928,
+      "verified": {
+        "source": "overture",
+        "id": "ea08354a-cb7b-418c-9b13-79153a1df464",
+        "name": "Love River",
+        "distanceM": 132,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.625,
+        "authorLon": 120.288
+      }
+    },
+    {
+      "id": "pick-khh-dome-of-light",
+      "title": "Formosa Boulevard Station Dome of Light",
+      "nameLocal": "美麗島站 光之穹頂",
+      "category": "landmark",
+      "summary": "Metro interchange crowned by a huge stained-glass ceiling by Narcissus Quagliata; free to see from the concourse.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Formosa Boulevard Station Dome of Light, Kaohsiung",
+      "lat": 22.63281,
+      "lon": 120.30193,
+      "verified": {
+        "source": "overture",
+        "id": "2bdc77c9-55b6-4086-b1c3-35f5bd4cca28",
+        "name": "Formosa Boulevard Station",
+        "distanceM": 202,
+        "score": 0.836,
+        "release": "2026-12-16.0",
+        "authorLat": 22.631,
+        "authorLon": 120.302
+      }
+    },
+    {
+      "id": "pick-khh-fine-arts-museum",
+      "title": "Kaohsiung Museum of Fine Arts",
+      "nameLocal": "高雄市立美術館",
+      "category": "gallery",
+      "summary": "Contemporary art museum in a large park with a lake and sculpture garden, strong on Taiwanese artists.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Kaohsiung Museum of Fine Arts, Kaohsiung",
+      "lat": 22.65658,
+      "lon": 120.28649,
+      "verified": {
+        "source": "overture",
+        "id": "54a7c11a-747b-41ed-918a-5fe81cbe7539",
+        "name": "高雄市立美術館",
+        "distanceM": 83,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.656,
+        "authorLon": 120.287
+      }
+    },
+    {
+      "id": "pick-khh-music-center",
+      "title": "Kaohsiung Music Center",
+      "nameLocal": "高雄流行音樂中心",
+      "category": "performance",
+      "summary": "Waterfront pop-music complex of hexagon-shaped buildings, concert halls and a harbourside promenade.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kaohsiung Music Center, Kaohsiung",
+      "lat": 22.61815,
+      "lon": 120.28858,
+      "verified": {
+        "source": "overture",
+        "id": "8a7d95e9-0a06-446e-8b93-6b28b8de418a",
+        "name": "高雄流行音樂中心",
+        "distanceM": 454,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.618,
+        "authorLon": 120.293
+      }
+    },
+    {
+      "id": "pick-khh-weiwuying",
+      "title": "Weiwuying National Kaohsiung Center for the Arts",
+      "nameLocal": "衛武營國家藝術文化中心",
+      "category": "performance",
+      "summary": "Mecanoo-designed arts centre whose wave-shaped roof shelters a public plaza, inside a large metropolitan park.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Weiwuying National Kaohsiung Center for the Arts, Kaohsiung",
+      "lat": 22.6225,
+      "lon": 120.34098,
+      "verified": {
+        "source": "overture",
+        "id": "f55b231c-2de9-4b3c-8ba8-b3c0bf1cc753",
+        "name": "衛武營國家藝術文化中心戲劇院",
+        "distanceM": 56,
+        "score": 0.87,
+        "release": "2026-12-16.0",
+        "authorLat": 22.623,
+        "authorLon": 120.341
+      }
+    },
+    {
+      "id": "pick-khh-main-library",
+      "title": "Kaohsiung Main Public Library",
+      "nameLocal": "高雄市立圖書館總館",
+      "category": "landmark",
+      "summary": "Glass-walled library hanging from its roof, with a garden on top and harbour views from the upper floors.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kaohsiung Main Public Library, Kaohsiung",
+      "lat": 22.6103,
+      "lon": 120.30186,
+      "verified": {
+        "source": "overture",
+        "id": "9833b87d-a954-4455-8289-5e035f36f6f1",
+        "name": "高雄市立圖書館總館",
+        "distanceM": 80,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.611,
+        "authorLon": 120.302
+      }
+    },
+    {
+      "id": "pick-khh-liuhe-night-market",
+      "title": "Liuhe Night Market",
+      "nameLocal": "六合夜市",
+      "category": "street_food",
+      "summary": "Central night market on a closed-off road near Formosa Boulevard, with seafood, papaya milk and grilled squid.",
+      "durationMin": 75,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Liuhe Night Market, Kaohsiung",
+      "lat": 22.63271,
+      "lon": 120.30133,
+      "verified": {
+        "source": "overture",
+        "id": "efb1ff41-5ff2-4047-8379-f9af597da87e",
+        "name": "六合夜市",
+        "distanceM": 158,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.632,
+        "authorLon": 120.3
+      }
+    },
+    {
+      "id": "pick-khh-ruifeng-night-market",
+      "title": "Ruifeng Night Market",
+      "nameLocal": "瑞豐夜市",
+      "category": "street_food",
+      "summary": "Locals' night market near the arena with tightly packed lanes of food stalls and games; closed on some weekdays.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Ruifeng Night Market, Kaohsiung",
+      "lat": 22.66602,
+      "lon": 120.29977,
+      "verified": {
+        "source": "overture",
+        "id": "7f9b5146-0d9c-4b34-8b30-0275108b06dd",
+        "name": "Ruifeng Night Market",
+        "distanceM": 79,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.666,
+        "authorLon": 120.299
+      }
+    },
+    {
+      "id": "pick-khh-sanfeng-street",
+      "title": "Sanfeng Central Street",
+      "nameLocal": "三鳳中街",
+      "category": "market",
+      "summary": "Old wholesale street of dried fruit, candied snacks and festival goods near Kaohsiung Main Station.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Sanfeng Central Street, Kaohsiung",
+      "lat": 22.6374,
+      "lon": 120.29393,
+      "verified": {
+        "source": "overture",
+        "id": "14023ca2-64cf-49e9-b9ff-f5449da42c59",
+        "name": "三鳳中街觀光商圈",
+        "distanceM": 289,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 22.64,
+        "authorLon": 120.294,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-khh-meinong",
+      "title": "Meinong Hakka Town",
+      "nameLocal": "美濃",
+      "category": "historic_site",
+      "summary": "Hakka farming town known for hand-painted oil-paper umbrellas and flat rice noodles called ban tiao.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Meinong Hakka Town, Kaohsiung",
+      "lat": 22.89602,
+      "lon": 120.54305,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "19a8647d-4878-47f6-b922-db32bd76e303",
+        "name": "美濃八分飽海產店",
+        "distanceM": 113,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 22.895,
+        "authorLon": 120.543
+      }
+    },
+    {
+      "id": "pick-khh-kenting",
+      "title": "Kenting National Park",
+      "nameLocal": "墾丁國家公園",
+      "category": "beach",
+      "summary": "Taiwan's southern tip, with coral beaches, the Eluanbi lighthouse and a night market on Kenting Street.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Kenting National Park, Kaohsiung",
+      "lat": 21.94521,
+      "lon": 120.79786,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "61dc6844-6b1b-4b18-9148-21ff76f07bb5",
+        "name": "墾丁國家公園",
+        "distanceM": 147,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.946,
+        "authorLon": 120.799
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-khh-formosa-boulevard",
+      "name": "Formosa Boulevard and Xinxing",
+      "vibes": [
+        "central",
+        "food",
+        "transit"
+      ],
+      "lat": 22.631,
+      "lon": 120.302
+    },
+    {
+      "id": "area-khh-zuoying",
+      "name": "Zuoying",
+      "vibes": [
+        "transit"
+      ],
+      "lat": 22.687,
+      "lon": 120.308
+    },
+    {
+      "id": "area-khh-sanduo",
+      "name": "Sanduo Shopping District",
+      "vibes": [
+        "central",
+        "nightlife"
+      ],
+      "lat": 22.614,
+      "lon": 120.305
+    }
+  ]
+}

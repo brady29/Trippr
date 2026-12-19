@@ -1,0 +1,478 @@
+{
+  "city": "LGK",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-lgk-skycab",
+      "title": "Langkawi SkyCab",
+      "nameLocal": "Kereta Kabel Langkawi",
+      "category": "viewpoint",
+      "summary": "Steep cable car from the Oriental Village up Gunung Mat Cincang, with a top station looking over the Andaman islands.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Langkawi SkyCab, Langkawi",
+      "lat": 6.37125,
+      "lon": 99.67184,
+      "verified": {
+        "source": "overture",
+        "id": "ebd21532-7e94-4610-a087-66d9cc471a70",
+        "name": "Langkawi SkyCab",
+        "distanceM": 253,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.372,
+        "authorLon": 99.674
+      }
+    },
+    {
+      "id": "pick-lgk-sky-bridge",
+      "title": "Langkawi Sky Bridge",
+      "nameLocal": "Jambatan Langit",
+      "category": "viewpoint",
+      "summary": "Curved footbridge hanging 700 metres up between peaks, reached from the SkyCab's top station.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Langkawi Sky Bridge, Langkawi",
+      "lat": 6.38657,
+      "lon": 99.66199,
+      "verified": {
+        "source": "overture",
+        "id": "7e95becd-76a3-48af-9cb9-a333c16cac3c",
+        "name": "Langkawi Sky Bridge",
+        "distanceM": 63,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.386,
+        "authorLon": 99.662
+      }
+    },
+    {
+      "id": "pick-lgk-seven-wells",
+      "title": "Seven Wells Waterfall",
+      "nameLocal": "Telaga Tujuh",
+      "category": "nature_spot",
+      "summary": "Waterfall dropping through a chain of seven rock pools; climb the steps to swim in the upper pools.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Seven Wells Waterfall, Langkawi",
+      "lat": 6.37763,
+      "lon": 99.67392,
+      "verified": {
+        "source": "overture",
+        "id": "eb32ae20-9b80-4694-9c60-cbbc74c81cb8",
+        "name": "Telaga Tujuh",
+        "distanceM": 886,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.383,
+        "authorLon": 99.668
+      }
+    },
+    {
+      "id": "pick-lgk-kilim-geoforest",
+      "title": "Kilim Karst Geoforest Park",
+      "nameLocal": "Taman Geohutan Kilim",
+      "category": "nature_spot",
+      "summary": "Mangrove river among limestone cliffs, toured by boat from the Kilim jetty to see eagles, bats and fish farms.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Kilim Karst Geoforest Park, Langkawi",
+      "lat": 6.405,
+      "lon": 99.85838,
+      "verified": {
+        "source": "overture",
+        "id": "7478cb53-d271-4d1c-9065-9b2f1a5e8daa",
+        "name": "Kilim Karst Geoforest Park",
+        "distanceM": 226,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.407,
+        "authorLon": 99.858
+      }
+    },
+    {
+      "id": "pick-lgk-gunung-raya",
+      "title": "Gunung Raya",
+      "category": "viewpoint",
+      "summary": "Langkawi's highest peak, a winding drive through forest to a summit lookout over the whole island.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Gunung Raya, Langkawi",
+      "lat": 6.36897,
+      "lon": 99.81847,
+      "verified": {
+        "source": "overture",
+        "id": "ce49a3e5-f34f-4cd3-a110-1b64d57f80bb",
+        "name": "Gunung Raya",
+        "distanceM": 1184,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.364,
+        "authorLon": 99.809
+      }
+    },
+    {
+      "id": "pick-lgk-durian-perangin",
+      "title": "Durian Perangin Waterfall",
+      "nameLocal": "Air Terjun Durian Perangin",
+      "category": "nature_spot",
+      "summary": "Forest waterfall in the north-east of the island with shallow pools, quietest on weekday mornings.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Durian Perangin Waterfall, Langkawi",
+      "lat": 6.40348,
+      "lon": 99.82021,
+      "verified": {
+        "source": "overture",
+        "id": "94b6d76c-b2db-4eed-8ad3-c417df5e1dc2",
+        "name": "Durian Perangin Waterfall",
+        "distanceM": 3155,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.41,
+        "authorLon": 99.848,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-lgk-pantai-cenang",
+      "title": "Pantai Cenang",
+      "category": "beach",
+      "summary": "The island's busiest beach, a long stretch of soft sand with watersports and sunset bars along its edge.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Pantai Cenang, Langkawi",
+      "lat": 6.29063,
+      "lon": 99.72653,
+      "verified": {
+        "source": "overture",
+        "id": "33f750dd-2bfc-44fa-a916-100802069be3",
+        "name": "Pantai Cenang",
+        "distanceM": 161,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.292,
+        "authorLon": 99.727
+      }
+    },
+    {
+      "id": "pick-lgk-tanjung-rhu",
+      "title": "Tanjung Rhu Beach",
+      "nameLocal": "Pantai Tanjung Rhu",
+      "category": "beach",
+      "summary": "Quiet north-coast beach of casuarina trees and shallow water facing limestone islets.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tanjung Rhu Beach, Langkawi",
+      "lat": 6.45724,
+      "lon": 99.8245,
+      "verified": {
+        "source": "overture",
+        "id": "8031177a-cd8f-48f0-b1e5-f883899ae088",
+        "name": "Pantai Tanjung Rhu",
+        "distanceM": 289,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.458,
+        "authorLon": 99.822
+      }
+    },
+    {
+      "id": "pick-lgk-pasir-hitam",
+      "title": "Black Sand Beach",
+      "nameLocal": "Pantai Pasir Hitam",
+      "category": "beach",
+      "summary": "Small north-coast beach streaked with dark mineral sand, a short stop on the round-island drive.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Black Sand Beach, Langkawi",
+      "lat": 6.42661,
+      "lon": 99.79449,
+      "verified": {
+        "source": "overture",
+        "id": "b8140b86-cd0b-4406-8bc6-2869bc0bd301",
+        "name": "Black Sand Beach",
+        "distanceM": 3263,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.443,
+        "authorLon": 99.77,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-lgk-dayang-bunting",
+      "title": "Pulau Dayang Bunting",
+      "category": "nature_spot",
+      "summary": "Island south of Kuah with the freshwater Lake of the Pregnant Maiden, the usual first stop of island-hopping trips.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Pulau Dayang Bunting, Langkawi",
+      "lat": 6.21082,
+      "lon": 99.78098,
+      "verified": {
+        "source": "overture",
+        "id": "743960e7-1628-4561-a6bc-b4a145c255ed",
+        "name": "Pulau Dayang Bunting",
+        "distanceM": 1724,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.215,
+        "authorLon": 99.796
+      }
+    },
+    {
+      "id": "pick-lgk-underwater-world",
+      "title": "Underwater World Langkawi",
+      "category": "aquarium_zoo",
+      "summary": "Aquarium at Pantai Cenang with a walk-through tunnel, penguins and freshwater rainforest tanks.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Underwater World Langkawi, Langkawi",
+      "lat": 6.2878,
+      "lon": 99.72858,
+      "verified": {
+        "source": "overture",
+        "id": "eaca8ee4-cff5-4fb1-961c-1bab594cc60e",
+        "name": "Underwater World Langkawi",
+        "distanceM": 141,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.289,
+        "authorLon": 99.729
+      }
+    },
+    {
+      "id": "pick-lgk-laman-padi",
+      "title": "Laman Padi",
+      "category": "park_garden",
+      "summary": "Rice field and paddy museum beside Pantai Cenang where you can walk the dykes and learn how rice is grown.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Laman Padi, Langkawi",
+      "lat": 6.2983,
+      "lon": 99.72254,
+      "verified": {
+        "source": "overture",
+        "id": "6a84b6ce-be97-4cac-aa07-d50cab5ee519",
+        "name": "Laman Padi Langkawi",
+        "distanceM": 620,
+        "score": 0.692,
+        "release": "2026-12-16.0",
+        "authorLat": 6.297,
+        "authorLon": 99.728,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-lgk-dataran-lang",
+      "title": "Eagle Square",
+      "nameLocal": "Dataran Lang",
+      "category": "landmark",
+      "summary": "Waterfront plaza in Kuah with a 12-metre reddish-brown eagle statue, the island's emblem.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Eagle Square, Langkawi",
+      "lat": 6.30839,
+      "lon": 99.852,
+      "verified": {
+        "source": "overture",
+        "id": "bd8fb018-c764-413f-81b3-d08fcc155f9b",
+        "name": "Eagle Square",
+        "distanceM": 512,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.313,
+        "authorLon": 99.852
+      }
+    },
+    {
+      "id": "pick-lgk-mahsuri-tomb",
+      "title": "Mahsuri's Tomb",
+      "nameLocal": "Makam Mahsuri",
+      "category": "historic_site",
+      "summary": "Shrine and reconstructed village around the grave of a woman whose curse on Langkawi is the island's founding legend.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mahsuri's Tomb, Langkawi",
+      "lat": 6.33675,
+      "lon": 99.7781,
+      "verified": {
+        "source": "overture",
+        "id": "2d9a00ce-978e-4a1c-87b4-318c334430db",
+        "name": "Makam Mahsuri",
+        "distanceM": 147,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.336,
+        "authorLon": 99.777
+      }
+    },
+    {
+      "id": "pick-lgk-galeria-perdana",
+      "title": "Galeria Perdana",
+      "category": "museum",
+      "summary": "Museum of gifts given to former prime minister Mahathir Mohamad by world leaders, from cars to crystal.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Galeria Perdana, Langkawi",
+      "lat": 6.40316,
+      "lon": 99.85387,
+      "verified": {
+        "source": "overture",
+        "id": "18dbe84f-3b45-4492-b627-a59d5b7b34c4",
+        "name": "Galeria Perdana",
+        "distanceM": 1456,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.391,
+        "authorLon": 99.849
+      }
+    },
+    {
+      "id": "pick-lgk-pulau-payar",
+      "title": "Pulau Payar Marine Park",
+      "nameLocal": "Taman Laut Pulau Payar",
+      "category": "nature_spot",
+      "summary": "Protected island south-east of Langkawi with reef snorkelling among baby sharks; reached by day-trip boat.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Pulau Payar Marine Park, Langkawi",
+      "lat": 6.06383,
+      "lon": 100.04173,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "8a452ba3-5b5b-4da7-9767-4d5a2c7baf8d",
+        "name": "Pulau Payar Marine Park, Lankawi",
+        "distanceM": 467,
+        "score": 0.828,
+        "release": "2026-12-16.0",
+        "authorLat": 6.06,
+        "authorLon": 100.04
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-lgk-kuah",
+      "name": "Kuah Town",
+      "vibes": [
+        "transit",
+        "budget",
+        "food"
+      ],
+      "lat": 6.32,
+      "lon": 99.85
+    },
+    {
+      "id": "area-lgk-pantai-tengah",
+      "name": "Pantai Tengah",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 6.284,
+      "lon": 99.733
+    },
+    {
+      "id": "area-lgk-tanjung-rhu",
+      "name": "Tanjung Rhu",
+      "vibes": [
+        "quiet",
+        "beach"
+      ],
+      "lat": 6.454,
+      "lon": 99.822
+    }
+  ]
+}

@@ -1,0 +1,584 @@
+{
+  "city": "GVA",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-gva-jet-d-eau",
+      "title": "Jet d'Eau",
+      "category": "landmark",
+      "summary": "A lake fountain shooting water 140 m into the air; walk out along the jetty from the Eaux-Vives shore to feel the spray.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jet d'Eau, Geneva",
+      "lat": 46.20518,
+      "lon": 6.16049,
+      "verified": {
+        "source": "overture",
+        "id": "c918182b-c807-4a19-b918-86b17cbd5a46",
+        "name": "Café Le Jet d'Eau",
+        "distanceM": 400,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.207,
+        "authorLon": 6.156
+      }
+    },
+    {
+      "id": "pick-gva-st-pierre",
+      "title": "St. Pierre Cathedral",
+      "nameLocal": "Cathédrale Saint-Pierre",
+      "category": "place_of_worship",
+      "summary": "Calvin's church at the top of the old town; the north tower climb looks over the lake and the roofs.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 10,
+      "mapsQuery": "St. Pierre Cathedral, Geneva",
+      "lat": 46.20118,
+      "lon": 6.1482,
+      "verified": {
+        "source": "overture",
+        "id": "d2b95e70-8a4c-4f3d-94b2-966c7e9b19c4",
+        "name": "Cathédrale Saint-Pierre",
+        "distanceM": 65,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.201,
+        "authorLon": 6.149
+      }
+    },
+    {
+      "id": "pick-gva-bourg-de-four",
+      "title": "Place du Bourg-de-Four",
+      "category": "historic_site",
+      "summary": "The old town's sloping central square, once a Roman forum, now ringed by café terraces and antique shops.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Place du Bourg-de-Four, Geneva",
+      "lat": 46.201,
+      "lon": 6.149,
+      "verified": null
+    },
+    {
+      "id": "pick-gva-reformation-wall",
+      "title": "Reformation Wall",
+      "nameLocal": "Mur des Réformateurs",
+      "category": "monument",
+      "summary": "A 100 m stone wall in the Parc des Bastions carved with Calvin, Farel, Beza and Knox, under the old city ramparts.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Reformation Wall, Geneva",
+      "lat": 46.20022,
+      "lon": 6.14586,
+      "verified": {
+        "source": "overture",
+        "id": "700c3c82-7ddc-43ee-9312-dbdbb0a95fa9",
+        "name": "Mur des Réformateurs",
+        "distanceM": 27,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.2,
+        "authorLon": 6.146
+      }
+    },
+    {
+      "id": "pick-gva-palais-des-nations",
+      "title": "Palais des Nations",
+      "category": "historic_site",
+      "summary": "The UN's European headquarters in the former League of Nations building; guided tours need a passport.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Palais des Nations, Geneva",
+      "lat": 46.22666,
+      "lon": 6.14023,
+      "verified": {
+        "source": "overture",
+        "id": "e0ae2f56-50f2-468a-92da-4ed67ad32738",
+        "name": "Palais des Nations",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.227,
+        "authorLon": 6.14
+      }
+    },
+    {
+      "id": "pick-gva-red-cross-museum",
+      "title": "International Red Cross and Red Crescent Museum",
+      "nameLocal": "Musée international de la Croix-Rouge et du Croissant-Rouge",
+      "category": "museum",
+      "summary": "An affecting museum on humanitarian work, including the 7 million index cards of First World War prisoners.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "International Red Cross and Red Crescent Museum, Geneva",
+      "lat": 46.22728,
+      "lon": 6.13691,
+      "verified": {
+        "source": "overture",
+        "id": "c971f82d-3d22-43c1-878e-504750c12ff4",
+        "name": "Musée international de la Croix-Rouge et du Croissant-Rouge",
+        "distanceM": 115,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.228,
+        "authorLon": 6.138
+      }
+    },
+    {
+      "id": "pick-gva-patek-philippe-museum",
+      "title": "Patek Philippe Museum",
+      "category": "museum",
+      "summary": "Five centuries of watchmaking, automata and enamel miniatures on four floors in Plainpalais.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Patek Philippe Museum, Geneva",
+      "lat": 46.19835,
+      "lon": 6.13823,
+      "verified": {
+        "source": "overture",
+        "id": "adca5c42-cadd-4b25-a8d7-94f1b66ce3c0",
+        "name": "Patek Philippe Museum",
+        "distanceM": 295,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.196,
+        "authorLon": 6.14
+      }
+    },
+    {
+      "id": "pick-gva-mah",
+      "title": "Museum of Art and History",
+      "nameLocal": "Musée d'Art et d'Histoire",
+      "category": "museum",
+      "summary": "Geneva's main art museum, free for the permanent collection, with Konrad Witz's 1444 altarpiece showing the lake.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Museum of Art and History, Geneva",
+      "lat": 46.19931,
+      "lon": 6.15159,
+      "verified": {
+        "source": "overture",
+        "id": "2f4fee36-2f24-4dfe-ab37-864966faea36",
+        "name": "Musée d'Art et d'Histoire",
+        "distanceM": 47,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.199,
+        "authorLon": 6.152
+      }
+    },
+    {
+      "id": "pick-gva-cern-science-gateway",
+      "title": "CERN Science Gateway",
+      "category": "science_tech",
+      "summary": "CERN's Renzo Piano-designed visitor centre with free exhibitions on particle physics; tram 18 from the centre.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "CERN Science Gateway, Geneva",
+      "lat": 46.23347,
+      "lon": 6.05671,
+      "verified": {
+        "source": "overture",
+        "id": "ea4a1fd8-95ff-4009-9939-9f2afd0061cd",
+        "name": "Science Gateway",
+        "distanceM": 144,
+        "score": 0.875,
+        "release": "2026-12-16.0",
+        "authorLat": 46.234,
+        "authorLon": 6.055
+      }
+    },
+    {
+      "id": "pick-gva-jardin-anglais",
+      "title": "English Garden and Flower Clock",
+      "nameLocal": "Jardin Anglais",
+      "category": "park_garden",
+      "summary": "A lakeside garden at the end of the Mont-Blanc bridge with the flower clock, planted anew each season.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "English Garden and Flower Clock, Geneva",
+      "lat": 46.20407,
+      "lon": 6.15191,
+      "verified": {
+        "source": "overture",
+        "id": "2df8cab6-b828-4e98-86fd-acecc5ea3332",
+        "name": "Jardin Anglais",
+        "distanceM": 11,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.204,
+        "authorLon": 6.152
+      }
+    },
+    {
+      "id": "pick-gva-parc-la-grange",
+      "title": "Parc La Grange",
+      "category": "park_garden",
+      "summary": "A sloping lakeside park with a rose garden of thousands of plants and views of the Jet d'Eau.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parc La Grange, Geneva",
+      "lat": 46.20612,
+      "lon": 6.16702,
+      "verified": {
+        "source": "overture",
+        "id": "39563506-c436-4680-af66-0920b841bcd4",
+        "name": "Parc La Grange",
+        "distanceM": 184,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.207,
+        "authorLon": 6.165
+      }
+    },
+    {
+      "id": "pick-gva-botanical-garden",
+      "title": "Geneva Botanical Garden",
+      "nameLocal": "Conservatoire et Jardin botaniques",
+      "category": "park_garden",
+      "summary": "Free botanical gardens and glasshouses by the lake, close to the UN, with a small animal park for children.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Geneva Botanical Garden, Geneva",
+      "lat": 46.22756,
+      "lon": 6.14693,
+      "verified": {
+        "source": "overture",
+        "id": "bf71b552-4c7c-44e5-a8b9-7dfe6695e580",
+        "name": "Conservatoire et Jardin Botaniques de Genève",
+        "distanceM": 174,
+        "score": 0.912,
+        "release": "2026-12-16.0",
+        "authorLat": 46.226,
+        "authorLon": 6.147
+      }
+    },
+    {
+      "id": "pick-gva-bains-des-paquis",
+      "title": "Bains des Pâquis",
+      "category": "beach",
+      "summary": "A public bathing jetty with diving boards and a sauna in winter; the café serves fondue in the cold months.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Bains des Pâquis, Geneva",
+      "lat": 46.21038,
+      "lon": 6.15419,
+      "verified": {
+        "source": "overture",
+        "id": "a3a708f1-66e5-49cd-a2b2-39aecd5b844d",
+        "name": "Bains des Pâquis",
+        "distanceM": 114,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.211,
+        "authorLon": 6.153
+      }
+    },
+    {
+      "id": "pick-gva-saleve",
+      "title": "Salève Cable Car",
+      "nameLocal": "Téléphérique du Salève",
+      "category": "viewpoint",
+      "summary": "A cable car from Étrembières, just inside France, rising to a ridge that looks over Geneva and the lake to Mont Blanc.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Salève Cable Car, Geneva",
+      "lat": 46.16261,
+      "lon": 6.18913,
+      "verified": {
+        "source": "overture",
+        "id": "712d608e-3931-4632-9e6e-05f5053fce13",
+        "name": "Téléphérique du Salève",
+        "distanceM": 2722,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.18,
+        "authorLon": 6.214,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-gva-carouge",
+      "title": "Carouge",
+      "category": "historic_site",
+      "summary": "A Sardinian-built town south of the river with Italianate squares, artisans' workshops and a Wednesday and Saturday market.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Carouge, Geneva",
+      "lat": 46.18181,
+      "lon": 6.13827,
+      "verified": {
+        "source": "overture",
+        "id": "425aac4d-c10a-4ef1-8472-c57fd9eb8a98",
+        "name": "Carouge",
+        "distanceM": 144,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.183,
+        "authorLon": 6.139
+      }
+    },
+    {
+      "id": "pick-gva-plainpalais-flea-market",
+      "title": "Plainpalais Flea Market",
+      "nameLocal": "Marché aux puces de Plainpalais",
+      "category": "market",
+      "summary": "A flea market on the diamond-shaped Plaine de Plainpalais, held on Wednesdays and Saturdays.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Plainpalais Flea Market, Geneva",
+      "lat": 46.19718,
+      "lon": 6.14173,
+      "verified": {
+        "source": "overture",
+        "id": "1ab7f79e-f431-4154-9cde-04b078094129",
+        "name": "Marché de Plainpalais",
+        "distanceM": 93,
+        "score": 0.81,
+        "release": "2026-12-16.0",
+        "authorLat": 46.198,
+        "authorLon": 6.142
+      }
+    },
+    {
+      "id": "pick-gva-halle-de-rive",
+      "title": "Halle de Rive",
+      "category": "market",
+      "summary": "A covered food hall in the Rive district with cheese, charcuterie and fish counters, good for picnic supplies.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Halle de Rive, Geneva",
+      "lat": 46.20207,
+      "lon": 6.15469,
+      "verified": {
+        "source": "overture",
+        "id": "caba7fa2-d4f1-4e32-b7ef-67fbd5d5b1f9",
+        "name": "Halle de Rive",
+        "distanceM": 130,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.202,
+        "authorLon": 6.153
+      }
+    },
+    {
+      "id": "pick-gva-cafe-du-soleil",
+      "title": "Café du Soleil",
+      "category": "restaurant",
+      "summary": "A village inn in Petit-Saconnex that has served fondue for decades and is many Genevans' pick for it.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Café du Soleil, Geneva",
+      "lat": 46.22316,
+      "lon": 6.12776,
+      "verified": {
+        "source": "overture",
+        "id": "f5907c22-8948-4b36-a967-9d5827a864b0",
+        "name": "Café du Soleil",
+        "distanceM": 281,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.222,
+        "authorLon": 6.131
+      }
+    },
+    {
+      "id": "pick-gva-chillon",
+      "title": "Château de Chillon",
+      "category": "castle_palace",
+      "summary": "A medieval island castle on Lake Geneva near Montreux, an hour by train; continue through the Lavaux vineyard terraces.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Château de Chillon, Veytaux",
+      "dayTrip": true,
+      "lat": 46.414,
+      "lon": 6.927,
+      "verified": null
+    },
+    {
+      "id": "pick-gva-annecy",
+      "title": "Annecy Old Town",
+      "nameLocal": "Vieille ville d'Annecy",
+      "category": "historic_site",
+      "summary": "A canal-laced old town on a clear Alpine lake in France, 45 minutes by bus; the Palais de l'Isle sits in the river.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Annecy Old Town, Annecy",
+      "dayTrip": true,
+      "lat": 45.89843,
+      "lon": 6.12778,
+      "verified": {
+        "source": "overture",
+        "id": "1a001c22-0b95-4cb1-a013-c88a59dffae0",
+        "name": "Annecy Old Town",
+        "distanceM": 114,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.899,
+        "authorLon": 6.129
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-gva-old-town",
+      "name": "Old Town",
+      "vibes": [
+        "culture",
+        "quiet"
+      ],
+      "lat": 46.201,
+      "lon": 6.148
+    },
+    {
+      "id": "area-gva-paquis",
+      "name": "Pâquis",
+      "vibes": [
+        "budget",
+        "food",
+        "transit"
+      ],
+      "lat": 46.211,
+      "lon": 6.148
+    },
+    {
+      "id": "area-gva-eaux-vives",
+      "name": "Eaux-Vives",
+      "vibes": [
+        "food"
+      ],
+      "lat": 46.203,
+      "lon": 6.16
+    },
+    {
+      "id": "area-gva-carouge",
+      "name": "Carouge",
+      "vibes": [
+        "food",
+        "quiet"
+      ],
+      "lat": 46.183,
+      "lon": 6.139
+    },
+    {
+      "id": "area-gva-plainpalais",
+      "name": "Plainpalais",
+      "vibes": [
+        "nightlife",
+        "budget"
+      ],
+      "lat": 46.197,
+      "lon": 6.142
+    }
+  ]
+}

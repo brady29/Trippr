@@ -1,0 +1,672 @@
+{
+  "city": "CUZ",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-cuz-plaza-de-armas",
+      "title": "Plaza de Armas",
+      "nameLocal": "Plaza de Armas del Cusco",
+      "category": "historic_site",
+      "summary": "The Inca city's ceremonial square, now framed by the cathedral, La Compañía and arcades with balconied restaurants.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Plaza de Armas Cusco",
+      "lat": -13.51675,
+      "lon": -71.97881,
+      "verified": {
+        "source": "overture",
+        "id": "97b7c2dc-3eb1-47da-8065-9c380c6dcae2",
+        "name": "Plaza de Armas",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.517,
+        "authorLon": -71.979
+      }
+    },
+    {
+      "id": "pick-cuz-cathedral",
+      "title": "Cusco Cathedral",
+      "nameLocal": "Catedral del Cusco",
+      "category": "place_of_worship",
+      "summary": "A colonial cathedral built on an Inca palace, holding Cusco School paintings including a Last Supper with roast guinea pig.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Catedral del Cusco",
+      "lat": -13.51191,
+      "lon": -71.9841,
+      "verified": {
+        "source": "overture",
+        "id": "0442182f-a32a-4964-934c-11202d33be9e",
+        "name": "Cusco Cathedral",
+        "distanceM": 801,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.516,
+        "authorLon": -71.978
+      }
+    },
+    {
+      "id": "pick-cuz-qorikancha",
+      "title": "Qorikancha",
+      "nameLocal": "Qorikancha – Convento de Santo Domingo",
+      "category": "historic_site",
+      "summary": "The Inca Temple of the Sun, whose fitted stone walls survive inside the Santo Domingo convent built over them.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Qorikancha, Cusco",
+      "lat": -13.51979,
+      "lon": -71.97537,
+      "verified": {
+        "source": "overture",
+        "id": "28f99b68-b868-4aa6-9a3c-e05c7aeb3a2c",
+        "name": "Museo Convento de Santo Domingo - Qorikancha",
+        "distanceM": 46,
+        "score": 0.923,
+        "release": "2026-12-16.0",
+        "authorLat": -13.52,
+        "authorLon": -71.975
+      }
+    },
+    {
+      "id": "pick-cuz-sacsayhuaman",
+      "title": "Sacsayhuamán",
+      "nameLocal": "Saqsaywaman",
+      "category": "historic_site",
+      "summary": "Zigzag Inca walls of boulders weighing over 100 tonnes on the hill above town; covered by the Boleto Turístico.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 50,
+      "mapsQuery": "Sacsayhuamán, Cusco",
+      "lat": -13.50798,
+      "lon": -71.9819,
+      "verified": {
+        "source": "overture",
+        "id": "8a4ffab0-c199-48f8-bc83-c0c8f272db04",
+        "name": "Sacsayhuaman",
+        "distanceM": 12,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.508,
+        "authorLon": -71.982
+      }
+    },
+    {
+      "id": "pick-cuz-qenqo",
+      "title": "Q'enqo",
+      "nameLocal": "Q'inqu",
+      "category": "historic_site",
+      "summary": "A carved limestone outcrop with tunnels and an altar chamber, an easy walk from Sacsayhuamán on the way back down.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Qenqo, Cusco",
+      "lat": -13.52245,
+      "lon": -71.9657,
+      "verified": {
+        "source": "overture",
+        "id": "03ed1bbd-56cd-4c1b-9af1-f3432fcca539",
+        "name": "QENQO",
+        "distanceM": 1538,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.509,
+        "authorLon": -71.969
+      }
+    },
+    {
+      "id": "pick-cuz-twelve-angled-stone",
+      "title": "Twelve-Angled Stone",
+      "nameLocal": "Hatun Rumiyoc",
+      "category": "historic_site",
+      "summary": "A perfectly fitted twelve-sided block in the Inca palace wall along Calle Hatun Rumiyoc, on the way up to San Blas.",
+      "durationMin": 15,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Piedra de los Doce Ángulos, Cusco",
+      "lat": -13.51599,
+      "lon": -71.97633,
+      "verified": {
+        "source": "overture",
+        "id": "a46704e2-e30b-4c5e-86f7-c397e53f10f5",
+        "name": "La Piedra de los Doce Angulos",
+        "distanceM": 36,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.516,
+        "authorLon": -71.976
+      }
+    },
+    {
+      "id": "pick-cuz-san-blas",
+      "title": "San Blas",
+      "nameLocal": "Barrio de San Blas",
+      "category": "historic_site",
+      "summary": "The artisans' quarter of steep lanes and whitewashed houses, with a carved cedar pulpit in its small church and workshops to browse.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Plaza San Blas Cusco",
+      "lat": -13.51413,
+      "lon": -71.97414,
+      "verified": {
+        "source": "overture",
+        "id": "deb665f1-399d-4dbc-9e41-18fb75fc425c",
+        "name": "Garden of San Blas",
+        "distanceM": 135,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.515,
+        "authorLon": -71.975
+      }
+    },
+    {
+      "id": "pick-cuz-map",
+      "title": "Museum of Pre-Columbian Art",
+      "nameLocal": "Museo de Arte Precolombino (MAP)",
+      "category": "museum",
+      "summary": "A compact, beautifully lit collection of ancient Peruvian art from the Larco Museum, in a colonial mansion on Plaza Nazarenas.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Museo de Arte Precolombino Cusco",
+      "lat": -13.51498,
+      "lon": -71.97746,
+      "verified": {
+        "source": "overture",
+        "id": "8f96a247-2a34-4b4e-b255-09c5343d7bab",
+        "name": "Museo de Arte Precolombino",
+        "distanceM": 58,
+        "score": 0.933,
+        "release": "2026-12-16.0",
+        "authorLat": -13.515,
+        "authorLon": -71.978
+      }
+    },
+    {
+      "id": "pick-cuz-cristo-blanco",
+      "title": "Cristo Blanco",
+      "category": "viewpoint",
+      "summary": "A white Christ statue on the hill above San Cristóbal, with the whole city spread below; walk up via San Blas.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cristo Blanco Cusco",
+      "lat": -13.5096,
+      "lon": -71.9781,
+      "verified": {
+        "source": "overture",
+        "id": "3cfd3b5f-dc8c-48a6-9cc4-7ef4bdc4a8e3",
+        "name": "Cristo Blanco - Cusco",
+        "distanceM": 195,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.511,
+        "authorLon": -71.977
+      }
+    },
+    {
+      "id": "pick-cuz-centro-qosqo",
+      "title": "Centro Qosqo de Arte Nativo",
+      "category": "performance",
+      "summary": "An evening show of traditional Andean dance and live music by a cultural association running since the 1920s.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Centro Qosqo de Arte Nativo, Cusco",
+      "lat": -13.52202,
+      "lon": -71.97538,
+      "verified": {
+        "source": "overture",
+        "id": "0a542ff7-3543-4a32-bf1d-c9caea38c519",
+        "name": "Centro Qosqo de Arte Nativo",
+        "distanceM": 116,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.523,
+        "authorLon": -71.975
+      }
+    },
+    {
+      "id": "pick-cuz-san-pedro-market",
+      "title": "San Pedro Market",
+      "nameLocal": "Mercado Central de San Pedro",
+      "category": "market",
+      "summary": "The big central market for fruit juices, soup stalls, bread and coca leaves; go hungry and sit at the long counters.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado Central de San Pedro, Cusco",
+      "lat": -13.52102,
+      "lon": -71.98268,
+      "verified": {
+        "source": "overture",
+        "id": "84dcc638-68df-4146-8ef8-c9bb0778c26a",
+        "name": "Mercado Central de San Pedro",
+        "distanceM": 262,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.523,
+        "authorLon": -71.984
+      }
+    },
+    {
+      "id": "pick-cuz-san-blas-market",
+      "title": "San Blas Market",
+      "nameLocal": "Mercado de San Blas",
+      "category": "market",
+      "summary": "A small neighbourhood market in San Blas with cheap set lunches, juices and vegetarian stalls, quieter than San Pedro.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado de San Blas Cusco",
+      "lat": -13.51569,
+      "lon": -71.97274,
+      "verified": {
+        "source": "overture",
+        "id": "8fa95727-6ee1-447d-8574-5670ac4fe4d2",
+        "name": "Mercado San Blas",
+        "distanceM": 232,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.514,
+        "authorLon": -71.974
+      }
+    },
+    {
+      "id": "pick-cuz-museo-del-pisco",
+      "title": "Museo del Pisco",
+      "category": "bar",
+      "summary": "A pisco bar rather than a museum, pouring tasting flights and pisco sours with live music on many nights.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Museo del Pisco Cusco",
+      "lat": -13.516,
+      "lon": -71.97947,
+      "verified": {
+        "source": "overture",
+        "id": "a4e0a40f-0050-4abf-890d-86a47da807cd",
+        "name": "Museo del pisco moche",
+        "distanceM": 194,
+        "score": 0.839,
+        "release": "2026-12-16.0",
+        "authorLat": -13.517,
+        "authorLon": -71.978
+      }
+    },
+    {
+      "id": "pick-cuz-jacks-cafe",
+      "title": "Jack's Café",
+      "category": "cafe",
+      "summary": "A long-running San Blas café known for big breakfasts and good coffee before a day of sightseeing.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Jack's Cafe Cusco",
+      "lat": -13.51595,
+      "lon": -71.97549,
+      "verified": {
+        "source": "overture",
+        "id": "cac3d8e8-505b-429f-822f-628bb2eba655",
+        "name": "Jack's Café",
+        "distanceM": 56,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.516,
+        "authorLon": -71.976
+      }
+    },
+    {
+      "id": "pick-cuz-chocomuseo",
+      "title": "ChocoMuseo",
+      "category": "dessert_bakery",
+      "summary": "A chocolate shop with bean-to-bar workshops where you roast cacao and make your own bars; a good rainy-afternoon stop.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "ChocoMuseo Cusco",
+      "lat": -13.51677,
+      "lon": -71.98014,
+      "verified": {
+        "source": "overture",
+        "id": "e2abee24-8bfa-4e35-95fb-2098d5cd602a",
+        "name": "ChocoMuseo",
+        "distanceM": 165,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.518,
+        "authorLon": -71.981
+      }
+    },
+    {
+      "id": "pick-cuz-centro-artesanal",
+      "title": "Centro Artesanal Cusco",
+      "category": "shopping",
+      "summary": "A large covered crafts market with alpaca knits, textiles and ceramics; compare prices before buying.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Centro Artesanal Cusco",
+      "lat": -13.5248,
+      "lon": -71.97224,
+      "verified": {
+        "source": "overture",
+        "id": "95e0b45f-2c06-4673-82fc-ba6d28d7a10c",
+        "name": "Centro Artesanal Cusco",
+        "distanceM": 279,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.527,
+        "authorLon": -71.971
+      }
+    },
+    {
+      "id": "pick-cuz-tipon",
+      "title": "Tipón",
+      "category": "historic_site",
+      "summary": "Inca agricultural terraces with stone water channels and fountains still running, in a valley east of the city.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Parque Arqueológico de Tipón, Cusco",
+      "lat": -13.57187,
+      "lon": -71.78443,
+      "verified": {
+        "source": "overture",
+        "id": "37b249a9-6333-44d3-97e6-c8cb8ea3a236",
+        "name": "Parque Arqueologico De Tipon",
+        "distanceM": 263,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.572,
+        "authorLon": -71.782
+      }
+    },
+    {
+      "id": "pick-cuz-pisac",
+      "title": "Pisac Ruins and Market",
+      "nameLocal": "Parque Arqueológico de Pisac",
+      "category": "historic_site",
+      "summary": "Terraces and temples high above the Sacred Valley; walk down the ridge trail to the craft market in Pisac town.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Parque Arqueológico de Pisac, Cusco",
+      "lat": -13.40718,
+      "lon": -71.84278,
+      "verified": {
+        "source": "overture",
+        "id": "e1316b93-6286-4c9c-8708-299a41db8a9e",
+        "name": "Parque Arqueologico de Pisaq",
+        "distanceM": 624,
+        "score": 0.952,
+        "release": "2026-12-16.0",
+        "authorLat": -13.411,
+        "authorLon": -71.847
+      }
+    },
+    {
+      "id": "pick-cuz-maras-moray",
+      "title": "Maras Salt Pans and Moray",
+      "nameLocal": "Salineras de Maras",
+      "category": "nature_spot",
+      "summary": "Thousands of terraced salt pools fed by a spring, usually paired with Moray's circular Inca terraces nearby.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Salineras de Maras",
+      "lat": -13.30392,
+      "lon": -72.15398,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "719cff3f-7d6c-48c7-a533-087c3f6d1d69",
+        "name": "Salineras de Maras",
+        "distanceM": 242,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.303,
+        "authorLon": -72.156
+      }
+    },
+    {
+      "id": "pick-cuz-ollantaytambo",
+      "title": "Ollantaytambo",
+      "category": "historic_site",
+      "summary": "A living Inca town at the end of the Sacred Valley, with a fortress-temple of steep terraces and the train to Machu Picchu.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Ollantaytambo archaeological site",
+      "lat": -13.25817,
+      "lon": -72.26439,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "88285e9b-b1ae-4d06-a680-0413de6ec0ef",
+        "name": "Ollantaytambo",
+        "distanceM": 152,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.258,
+        "authorLon": -72.263
+      }
+    },
+    {
+      "id": "pick-cuz-machu-picchu",
+      "title": "Machu Picchu",
+      "category": "historic_site",
+      "summary": "The Inca citadel on a ridge above the Urubamba; timed tickets and train seats sell out, so book weeks ahead.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 60,
+      "mapsQuery": "Machu Picchu",
+      "lat": -13.16353,
+      "lon": -72.54593,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "716503e0-dc5c-442e-a7e2-b622742bd07c",
+        "name": "Machu Picchu",
+        "distanceM": 117,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.163,
+        "authorLon": -72.545
+      }
+    },
+    {
+      "id": "pick-cuz-humantay-lake",
+      "title": "Humantay Lake",
+      "nameLocal": "Laguna Humantay",
+      "category": "hike",
+      "summary": "A steep morning hike to a turquoise glacial lake under Salkantay's ice; tours leave Cusco before dawn.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Laguna Humantay",
+      "lat": -13.38161,
+      "lon": -72.57843,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "67c55f86-2172-4840-8269-39adf861110e",
+        "name": "Laguna Humantay Cusco",
+        "distanceM": 416,
+        "score": 0.848,
+        "release": "2026-12-16.0",
+        "authorLat": -13.383,
+        "authorLon": -72.582
+      }
+    },
+    {
+      "id": "pick-cuz-rainbow-mountain",
+      "title": "Rainbow Mountain",
+      "nameLocal": "Vinicunca",
+      "category": "hike",
+      "summary": "A striped red, ochre and green ridge above 5,000 m reached on a long day tour; go acclimatised and bring warm layers.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Vinicunca Rainbow Mountain",
+      "lat": -13.87525,
+      "lon": -71.28548,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "4798d29e-ac5e-4fbc-a97d-a7550b9a89be",
+        "name": "Rainbow Mountain",
+        "distanceM": 2015,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.869,
+        "authorLon": -71.303
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-cuz-centro-historico",
+      "name": "Historic Centre",
+      "vibes": [
+        "central",
+        "culture",
+        "nightlife"
+      ],
+      "lat": -13.517,
+      "lon": -71.979
+    },
+    {
+      "id": "area-cuz-san-blas",
+      "name": "San Blas",
+      "vibes": [
+        "culture",
+        "quiet",
+        "food"
+      ],
+      "lat": -13.515,
+      "lon": -71.975
+    },
+    {
+      "id": "area-cuz-san-cristobal",
+      "name": "San Cristóbal",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": -13.513,
+      "lon": -71.982
+    },
+    {
+      "id": "area-cuz-avenida-el-sol",
+      "name": "Avenida El Sol",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": -13.523,
+      "lon": -71.974
+    }
+  ]
+}

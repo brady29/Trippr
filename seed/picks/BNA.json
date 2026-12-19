@@ -1,0 +1,664 @@
+{
+  "city": "BNA",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-bna-ryman-auditorium",
+      "title": "Ryman Auditorium",
+      "category": "performance",
+      "summary": "Former 1892 tabernacle and longtime home of the Grand Ole Opry; see a concert from the church pews or tour by day.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "nightlife"
+      ],
+      "mapsQuery": "Ryman Auditorium, Nashville",
+      "lat": 36.16122,
+      "lon": -86.77856,
+      "verified": {
+        "source": "overture",
+        "id": "d29e31ac-b66d-4e92-bc00-fbc99ede9254",
+        "name": "Ryman Auditorium",
+        "distanceM": 55,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.161,
+        "authorLon": -86.778
+      }
+    },
+    {
+      "id": "pick-bna-grand-ole-opry",
+      "title": "Grand Ole Opry",
+      "category": "performance",
+      "summary": "The country radio show running since 1925, now broadcast from the Opry House; several acts play short sets each night.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Grand Ole Opry, Nashville",
+      "lat": 36.20686,
+      "lon": -86.69212,
+      "verified": {
+        "source": "overture",
+        "id": "c4cfb8fe-e36e-4dda-b930-078aa40dab22",
+        "name": "Grand Ole Opry",
+        "distanceM": 19,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.207,
+        "authorLon": -86.692
+      }
+    },
+    {
+      "id": "pick-bna-country-music-hall-of-fame",
+      "title": "Country Music Hall of Fame and Museum",
+      "category": "museum",
+      "summary": "Costumes, guitars, Elvis's gold Cadillac and recordings tracing country music; add the RCA Studio B tour from here.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Country Music Hall of Fame and Museum, Nashville",
+      "lat": 36.15838,
+      "lon": -86.77631,
+      "verified": {
+        "source": "overture",
+        "id": "da5efa3d-5077-45b6-93a4-793b840a8a83",
+        "name": "Country Music Hall of Fame and Museum",
+        "distanceM": 50,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.158,
+        "authorLon": -86.776
+      }
+    },
+    {
+      "id": "pick-bna-nmaam",
+      "title": "National Museum of African American Music",
+      "category": "museum",
+      "summary": "Interactive galleries tracing spirituals, blues, gospel, jazz, R&B and hip-hop, with booths to sing or produce a beat.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 35,
+      "mapsQuery": "National Museum of African American Music, Nashville",
+      "lat": 36.16071,
+      "lon": -86.77882,
+      "verified": {
+        "source": "overture",
+        "id": "d74ac6e6-0cc1-497b-ba9a-a79a6498cf3a",
+        "name": "National Museum of African American Music",
+        "distanceM": 161,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.162,
+        "authorLon": -86.778
+      }
+    },
+    {
+      "id": "pick-bna-lower-broadway",
+      "title": "Lower Broadway",
+      "category": "nightlife",
+      "summary": "Row of honky-tonks with live country bands playing from late morning to the small hours; no cover at most bars.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Lower Broadway, Nashville",
+      "lat": 36.16135,
+      "lon": -86.7768,
+      "verified": {
+        "source": "overture",
+        "id": "aedc9121-4385-43c1-bf34-e8a23dd71ed6",
+        "name": "Lower Broadway",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.161,
+        "authorLon": -86.777
+      }
+    },
+    {
+      "id": "pick-bna-roberts-western-world",
+      "title": "Robert's Western World",
+      "category": "bar",
+      "summary": "Traditional honky-tonk on Broadway where house bands play classic country and you can order a fried bologna sandwich.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Robert's Western World, Nashville",
+      "lat": 36.16088,
+      "lon": -86.77796,
+      "verified": {
+        "source": "overture",
+        "id": "dc9626ae-702e-4268-bc5f-c3f8fd78835f",
+        "name": "Robert's Western World",
+        "distanceM": 87,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.161,
+        "authorLon": -86.777
+      }
+    },
+    {
+      "id": "pick-bna-station-inn",
+      "title": "The Station Inn",
+      "category": "performance",
+      "summary": "Low-ceilinged bluegrass club in the Gulch, open since 1974, where top pickers play and Sunday nights are open jams.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "The Station Inn, Nashville",
+      "lat": 36.15252,
+      "lon": -86.78454,
+      "verified": {
+        "source": "overture",
+        "id": "f670adfa-1dbb-48e3-96b6-2c1bb45a64bd",
+        "name": "The Station Inn",
+        "distanceM": 68,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.153,
+        "authorLon": -86.785
+      }
+    },
+    {
+      "id": "pick-bna-bluebird-cafe",
+      "title": "The Bluebird Cafe",
+      "category": "performance",
+      "summary": "Tiny strip-mall listening room where songwriters play in the round; tickets go fast online, so plan ahead.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "The Bluebird Cafe, Nashville",
+      "lat": 36.10206,
+      "lon": -86.81688,
+      "verified": {
+        "source": "overture",
+        "id": "a823ea91-4bee-473a-8e66-831cc106abe9",
+        "name": "The Bluebird Cafe",
+        "distanceM": 13,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.102,
+        "authorLon": -86.817
+      }
+    },
+    {
+      "id": "pick-bna-parthenon",
+      "title": "The Parthenon",
+      "category": "museum",
+      "summary": "Full-scale replica of the Athens temple in Centennial Park, housing an art gallery and a 42-foot gilded Athena.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "The Parthenon, Nashville",
+      "lat": 36.14967,
+      "lon": -86.81335,
+      "verified": {
+        "source": "overture",
+        "id": "a264f9d4-e42d-4f49-a69c-6194a7051946",
+        "name": "The Parthenon",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.15,
+        "authorLon": -86.813
+      }
+    },
+    {
+      "id": "pick-bna-tennessee-state-capitol",
+      "title": "Tennessee State Capitol",
+      "category": "historic_site",
+      "summary": "Greek Revival capitol from 1859 on a hill above downtown, with free guided tours and President Polk's tomb on the grounds.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Tennessee State Capitol, Nashville",
+      "lat": 36.16592,
+      "lon": -86.78426,
+      "verified": {
+        "source": "overture",
+        "id": "9ab894c8-2a29-4e5a-9a7c-63a70899fc40",
+        "name": "Tennessee State Capitol",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.166,
+        "authorLon": -86.784
+      }
+    },
+    {
+      "id": "pick-bna-bicentennial-capitol-mall",
+      "title": "Bicentennial Capitol Mall State Park",
+      "category": "park_garden",
+      "summary": "Long park below the Capitol with a granite map of Tennessee, carillon bells and a walk of state history.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bicentennial Capitol Mall State Park, Nashville",
+      "lat": 36.17074,
+      "lon": -86.78761,
+      "verified": {
+        "source": "overture",
+        "id": "b4db8015-6c9d-40bc-9992-37a6a4b2ed88",
+        "name": "Bicentennial Capitol Mall State Park",
+        "distanceM": 62,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.171,
+        "authorLon": -86.787
+      }
+    },
+    {
+      "id": "pick-bna-nashville-farmers-market",
+      "title": "Nashville Farmers' Market",
+      "category": "market",
+      "summary": "Market sheds and a food hall beside the Bicentennial Mall, with local produce and stalls of Jamaican, Mexican and Asian food.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Nashville Farmers' Market, Nashville",
+      "lat": 36.17071,
+      "lon": -86.78888,
+      "verified": {
+        "source": "overture",
+        "id": "10785d99-18cf-4f70-84d0-5109c2487bf8",
+        "name": "Nashville Farmers' Market",
+        "distanceM": 112,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.17,
+        "authorLon": -86.788
+      }
+    },
+    {
+      "id": "pick-bna-pedestrian-bridge",
+      "title": "John Seigenthaler Pedestrian Bridge",
+      "category": "viewpoint",
+      "summary": "Old truss bridge over the Cumberland River turned walkway, with the best view of the downtown skyline at dusk.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "John Seigenthaler Pedestrian Bridge, Nashville",
+      "lat": 36.16203,
+      "lon": -86.77234,
+      "verified": {
+        "source": "overture",
+        "id": "14d5e7d2-ccbc-4da5-a179-4c547c937180",
+        "name": "John Seigenthaler Pedestrian Bridge",
+        "distanceM": 120,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.162,
+        "authorLon": -86.771
+      }
+    },
+    {
+      "id": "pick-bna-frist-art-museum",
+      "title": "Frist Art Museum",
+      "category": "gallery",
+      "summary": "Exhibition hall in the 1934 Art Deco post office, showing rotating international shows rather than a fixed collection.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Frist Art Museum, Nashville",
+      "lat": 36.15782,
+      "lon": -86.78381,
+      "verified": {
+        "source": "overture",
+        "id": "a8b08daf-1898-4b15-bb7d-45ef25997c2d",
+        "name": "Frist Art Museum",
+        "distanceM": 26,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.158,
+        "authorLon": -86.784
+      }
+    },
+    {
+      "id": "pick-bna-cheekwood",
+      "title": "Cheekwood Estate and Gardens",
+      "category": "park_garden",
+      "summary": "Limestone 1920s mansion with art galleries, a Japanese garden and seasonal plantings across rolling grounds.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "costCad": 35,
+      "mapsQuery": "Cheekwood Estate and Gardens, Nashville",
+      "lat": 36.087,
+      "lon": -86.871,
+      "verified": null
+    },
+    {
+      "id": "pick-bna-belle-meade",
+      "title": "Belle Meade Historic Site and Winery",
+      "category": "historic_site",
+      "summary": "Antebellum mansion of a famous thoroughbred farm, with tours on the lives of the enslaved workers and a wine tasting.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "costCad": 40,
+      "mapsQuery": "Belle Meade Historic Site and Winery, Nashville",
+      "lat": 36.105,
+      "lon": -86.865,
+      "verified": null
+    },
+    {
+      "id": "pick-bna-the-hermitage",
+      "title": "Andrew Jackson's Hermitage",
+      "category": "historic_site",
+      "summary": "Plantation home of the seventh president with the mansion, slave cabins and Jackson's tomb, east of the city.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "costCad": 40,
+      "mapsQuery": "Andrew Jackson's Hermitage, Nashville",
+      "lat": 36.21399,
+      "lon": -86.61594,
+      "verified": {
+        "source": "overture",
+        "id": "35f40b9c-98c4-40c1-9877-1eefbb4b3d8a",
+        "name": "Andrew Jackson's Hermitage",
+        "distanceM": 286,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.215,
+        "authorLon": -86.613
+      }
+    },
+    {
+      "id": "pick-bna-radnor-lake",
+      "title": "Radnor Lake State Park",
+      "category": "hike",
+      "summary": "Wooded lake reserve in the city with easy shoreline trails and harder ridge loops; deer and owls are common.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Radnor Lake State Park, Nashville",
+      "lat": 36.06308,
+      "lon": -86.80965,
+      "verified": {
+        "source": "overture",
+        "id": "ef8ccb8b-48e3-4fb6-a5cd-7af15352ab4d",
+        "name": "Radnor Lake State Park",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.063,
+        "authorLon": -86.809
+      }
+    },
+    {
+      "id": "pick-bna-arnolds-country-kitchen",
+      "title": "Arnold's Country Kitchen",
+      "category": "restaurant",
+      "summary": "Cafeteria-style meat-and-three since 1982, known for roast beef, fried green tomatoes and chess pie; lunch only.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Arnold's Country Kitchen, Nashville",
+      "lat": 36.15141,
+      "lon": -86.77959,
+      "verified": {
+        "source": "overture",
+        "id": "0b4eafa7-25d4-4014-9e2c-611fbf93440d",
+        "name": "Arnold's Country Kitchen",
+        "distanceM": 85,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.152,
+        "authorLon": -86.779
+      }
+    },
+    {
+      "id": "pick-bna-hattie-bs",
+      "title": "Hattie B's Hot Chicken",
+      "category": "restaurant",
+      "summary": "Midtown counter serving Nashville hot chicken at heat levels from mild to Shut the Cluck Up; lines move steadily.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Hattie B's Hot Chicken, Nashville",
+      "lat": 36.15141,
+      "lon": -86.79668,
+      "verified": {
+        "source": "overture",
+        "id": "4e5bae26-74c1-4db2-ac2c-d00edf93e683",
+        "name": "Hattie B's Hot Chicken",
+        "distanceM": 72,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.152,
+        "authorLon": -86.797
+      }
+    },
+    {
+      "id": "pick-bna-loveless-cafe",
+      "title": "Loveless Cafe",
+      "category": "restaurant",
+      "summary": "Roadside cafe on Highway 100 known since 1951 for biscuits with preserves, country ham and fried chicken.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Loveless Cafe, Nashville",
+      "lat": 36.072,
+      "lon": -87.011,
+      "verified": null
+    },
+    {
+      "id": "pick-bna-bridgestone-arena",
+      "title": "Bridgestone Arena",
+      "category": "sports_venue",
+      "summary": "Downtown home of the Nashville Predators, famous for loud hockey crowds and the catfish-throwing tradition.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Bridgestone Arena, Nashville",
+      "lat": 36.15921,
+      "lon": -86.7785,
+      "verified": {
+        "source": "overture",
+        "id": "69a82acd-98db-4cb5-802a-3f5cad8ae21c",
+        "name": "Bridgestone Arena",
+        "distanceM": 50,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.159,
+        "authorLon": -86.779
+      }
+    },
+    {
+      "id": "pick-bna-twelve-south",
+      "title": "12 South",
+      "category": "shopping",
+      "summary": "Walkable stretch of boutiques, cafes and bakeries south of downtown, with the I Believe in Nashville mural.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "12 South, Nashville",
+      "lat": 36.125,
+      "lon": -86.789,
+      "verified": null
+    },
+    {
+      "id": "pick-bna-franklin",
+      "title": "Downtown Franklin",
+      "category": "historic_site",
+      "summary": "Victorian main street of shops and cafes south of the city, plus Carnton and Carter House Civil War battle sites.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Downtown Franklin, Nashville",
+      "lat": 35.925,
+      "lon": -86.869,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-bna-jack-daniels",
+      "title": "Jack Daniel's Distillery",
+      "category": "tour",
+      "summary": "Tours of the Lynchburg distillery's cave spring, charcoal mellowing and barrelhouses in a small dry-county town.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "costCad": 25,
+      "mapsQuery": "Jack Daniel's Distillery, Nashville",
+      "lat": 35.28405,
+      "lon": -86.36671,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "7362e4be-dd9b-470c-99de-5ecc18a674ae",
+        "name": "Jack Daniel's Distillery",
+        "distanceM": 133,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.283,
+        "authorLon": -86.366
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-bna-downtown",
+      "name": "Downtown and SoBro",
+      "vibes": [
+        "central",
+        "nightlife",
+        "transit"
+      ],
+      "lat": 36.159,
+      "lon": -86.777
+    },
+    {
+      "id": "area-bna-the-gulch",
+      "name": "The Gulch",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 36.152,
+      "lon": -86.787
+    },
+    {
+      "id": "area-bna-east-nashville",
+      "name": "East Nashville",
+      "vibes": [
+        "food",
+        "budget",
+        "quiet"
+      ],
+      "lat": 36.176,
+      "lon": -86.749
+    },
+    {
+      "id": "area-bna-midtown",
+      "name": "Midtown",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": 36.15,
+      "lon": -86.8
+    },
+    {
+      "id": "area-bna-germantown",
+      "name": "Germantown",
+      "vibes": [
+        "food",
+        "quiet"
+      ],
+      "lat": 36.18,
+      "lon": -86.79
+    }
+  ]
+}

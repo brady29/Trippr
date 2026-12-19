@@ -1,0 +1,685 @@
+{
+  "city": "DUB",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-dub-book-of-kells",
+      "title": "Trinity College and the Book of Kells",
+      "category": "museum",
+      "summary": "The 9th-century illuminated gospels and the barrel-vaulted Long Room library, on a cobbled college campus founded in 1592.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 32,
+      "mapsQuery": "Trinity College and the Book of Kells, Dublin",
+      "lat": 53.344,
+      "lon": -6.257,
+      "verified": null
+    },
+    {
+      "id": "pick-dub-guinness-storehouse",
+      "title": "Guinness Storehouse",
+      "category": "tour",
+      "summary": "A seven-storey pint-glass-shaped exhibition at St James's Gate brewery, ending with a pint in the rooftop Gravity Bar.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Guinness Storehouse, Dublin",
+      "lat": 53.34182,
+      "lon": -6.28643,
+      "verified": {
+        "source": "overture",
+        "id": "a2675686-eb1b-420d-9026-93911716b3cc",
+        "name": "Sky Bar, Guinness Storehouse",
+        "distanceM": 43,
+        "score": 0.923,
+        "release": "2026-12-16.0",
+        "authorLat": 53.342,
+        "authorLon": -6.287
+      }
+    },
+    {
+      "id": "pick-dub-kilmainham-gaol",
+      "title": "Kilmainham Gaol",
+      "category": "historic_site",
+      "summary": "A Victorian prison where leaders of the 1916 Rising were executed; guided tours only, and they sell out days ahead.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Kilmainham Gaol, Dublin",
+      "lat": 53.3419,
+      "lon": -6.30939,
+      "verified": {
+        "source": "overture",
+        "id": "fa66e7fc-adc2-4641-b563-5b3b3b188b5d",
+        "name": "Kilmainham Gaol",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.342,
+        "authorLon": -6.31
+      }
+    },
+    {
+      "id": "pick-dub-national-museum-archaeology",
+      "title": "National Museum of Ireland – Archaeology",
+      "nameLocal": "Ard-Mhúsaem na hÉireann",
+      "category": "museum",
+      "summary": "Prehistoric gold, Viking Dublin and the eerie preserved bog bodies, in a domed Victorian building on Kildare Street.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ard-Mhúsaem na hÉireann, Dublin",
+      "lat": 53.34033,
+      "lon": -6.25509,
+      "verified": {
+        "source": "overture",
+        "id": "56263c09-dc73-41c6-a09d-9e0c53953d8f",
+        "name": "National Museum of Ireland - Archaeology",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.34,
+        "authorLon": -6.255
+      }
+    },
+    {
+      "id": "pick-dub-national-gallery",
+      "title": "National Gallery of Ireland",
+      "category": "gallery",
+      "summary": "Free galleries of European old masters, Caravaggio's Taking of Christ and a strong room of Jack B. Yeats.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "National Gallery of Ireland, Dublin",
+      "lat": 53.34073,
+      "lon": -6.25212,
+      "verified": {
+        "source": "overture",
+        "id": "20c53aab-ed03-4470-a25d-a8e1da188550",
+        "name": "National Gallery of Ireland",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.341,
+        "authorLon": -6.252
+      }
+    },
+    {
+      "id": "pick-dub-chester-beatty",
+      "title": "Chester Beatty",
+      "category": "museum",
+      "summary": "A collector's trove of Qur'ans, Japanese prints and early bibles in the Dublin Castle gardens, with a rooftop garden.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Chester Beatty, Dublin",
+      "lat": 53.34227,
+      "lon": -6.26747,
+      "verified": {
+        "source": "overture",
+        "id": "06d75761-9d3d-42be-afd5-c6bd733186fc",
+        "name": "Chester Beatty Library",
+        "distanceM": 44,
+        "score": 0.788,
+        "release": "2026-12-16.0",
+        "authorLat": 53.342,
+        "authorLon": -6.267,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-dub-dublin-castle",
+      "title": "Dublin Castle",
+      "category": "castle_palace",
+      "summary": "Seat of British rule for 700 years, with lavish State Apartments and a Viking-era excavation beneath the Record Tower.",
+      "durationMin": 75,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Dublin Castle, Dublin",
+      "lat": 53.34283,
+      "lon": -6.26742,
+      "verified": {
+        "source": "overture",
+        "id": "5126ebcb-0002-4e53-9661-e7afbe5c3977",
+        "name": "Dublin Castle",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.343,
+        "authorLon": -6.267
+      }
+    },
+    {
+      "id": "pick-dub-st-patricks",
+      "title": "St Patrick's Cathedral",
+      "category": "place_of_worship",
+      "summary": "Ireland's largest cathedral, where Jonathan Swift was dean and is buried; the adjoining park is a quiet spot to sit.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "St Patrick's Cathedral, Dublin",
+      "lat": 53.33935,
+      "lon": -6.2714,
+      "verified": {
+        "source": "overture",
+        "id": "ec36359d-581d-4407-b7ad-680639a153c9",
+        "name": "St Patrick's Cathedral",
+        "distanceM": 77,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.34,
+        "authorLon": -6.271
+      }
+    },
+    {
+      "id": "pick-dub-epic",
+      "title": "EPIC The Irish Emigration Museum",
+      "category": "museum",
+      "summary": "An interactive museum in the CHQ vaults on the Docklands telling the stories of the millions who left Ireland.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "EPIC The Irish Emigration Museum, Dublin",
+      "lat": 53.34834,
+      "lon": -6.24816,
+      "verified": {
+        "source": "overture",
+        "id": "e9c11b91-7ebb-4c49-90ee-c3485701bd4b",
+        "name": "EPIC The Irish Emigration Museum",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.348,
+        "authorLon": -6.248
+      }
+    },
+    {
+      "id": "pick-dub-phoenix-park",
+      "title": "Phoenix Park",
+      "category": "park_garden",
+      "summary": "One of Europe's largest walled city parks, with a wild deer herd, Dublin Zoo and the President's residence.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Phoenix Park, Dublin",
+      "lat": 53.35587,
+      "lon": -6.32982,
+      "verified": {
+        "source": "overture",
+        "id": "bb9c4875-999b-4df7-a1f5-1735a21a2a7e",
+        "name": "Phoenix Park",
+        "distanceM": 19,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.356,
+        "authorLon": -6.33
+      }
+    },
+    {
+      "id": "pick-dub-st-stephens-green",
+      "title": "St Stephen's Green",
+      "category": "park_garden",
+      "summary": "A Victorian park at the top of Grafton Street with a duck pond, bandstand and lunchtime office crowds on the lawns.",
+      "durationMin": 40,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "St Stephen's Green, Dublin",
+      "lat": 53.33697,
+      "lon": -6.26089,
+      "verified": {
+        "source": "overture",
+        "id": "d8373b3d-2c49-439b-8f68-0fbdeb86c5a8",
+        "name": "90 St Stephen's Green",
+        "distanceM": 170,
+        "score": 0.938,
+        "release": "2026-12-16.0",
+        "authorLat": 53.338,
+        "authorLon": -6.259
+      }
+    },
+    {
+      "id": "pick-dub-howth-cliff-walk",
+      "title": "Howth Cliff Walk",
+      "category": "hike",
+      "summary": "A loop from the fishing village of Howth along sea cliffs to the Baily Lighthouse; the DART train runs from the city.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Howth Cliff Walk, Dublin",
+      "lat": 53.38838,
+      "lon": -6.06363,
+      "verified": {
+        "source": "overture",
+        "id": "019ccab3-09d9-423d-b9c4-576a0536bd80",
+        "name": "Howth Cliff Walk",
+        "distanceM": 691,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.389,
+        "authorLon": -6.074
+      }
+    },
+    {
+      "id": "pick-dub-killiney-hill",
+      "title": "Killiney Hill",
+      "category": "viewpoint",
+      "summary": "A wooded hill above Dalkey with an obelisk and a view down the sweep of Killiney Bay to the Wicklow mountains.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Killiney Hill, Dublin",
+      "lat": 53.26559,
+      "lon": -6.11192,
+      "verified": {
+        "source": "overture",
+        "id": "7417eb9f-6741-4c53-b6fe-2c4ed552fbee",
+        "name": "Killiney Hill",
+        "distanceM": 157,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.267,
+        "authorLon": -6.112
+      }
+    },
+    {
+      "id": "pick-dub-glendalough",
+      "title": "Glendalough",
+      "nameLocal": "Gleann Dá Loch",
+      "category": "hike",
+      "summary": "A monastic settlement with a round tower between two glacial lakes in the Wicklow Mountains, with trails above.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Gleann Dá Loch, Dublin",
+      "lat": 53.01144,
+      "lon": -6.32577,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "f40a5a44-dfb5-44e0-83a0-2a9cce11363b",
+        "name": "The Glendalough Hotel",
+        "distanceM": 96,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.011,
+        "authorLon": -6.327
+      }
+    },
+    {
+      "id": "pick-dub-newgrange",
+      "title": "Newgrange",
+      "nameLocal": "Sí an Bhrú",
+      "category": "historic_site",
+      "summary": "A 5,000-year-old passage tomb aligned with the winter solstice sunrise; visits start at the Brú na Bóinne visitor centre.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Sí an Bhrú, Dublin",
+      "lat": 53.69468,
+      "lon": -6.47548,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "5be86a3c-5bf3-4787-a405-b3d199986700",
+        "name": "Newgrange",
+        "distanceM": 82,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.694,
+        "authorLon": -6.475
+      }
+    },
+    {
+      "id": "pick-dub-moore-street",
+      "title": "Moore Street Market",
+      "category": "market",
+      "summary": "Dublin's oldest food market, where traders call out prices for fruit, fish and flowers just off O'Connell Street.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Moore Street Market, Dublin",
+      "lat": 53.35065,
+      "lon": -6.26292,
+      "verified": {
+        "source": "overture",
+        "id": "777c6939-57be-4443-a7aa-340ed247d698",
+        "name": "Moore Street Market",
+        "distanceM": 72,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.35,
+        "authorLon": -6.263
+      }
+    },
+    {
+      "id": "pick-dub-leo-burdock",
+      "title": "Leo Burdock",
+      "category": "street_food",
+      "summary": "A fish-and-chip shop by Christ Church trading since 1913; take your cod and chips to eat in the cathedral grounds.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Leo Burdock, Dublin",
+      "lat": 53.34298,
+      "lon": -6.26997,
+      "verified": {
+        "source": "overture",
+        "id": "55a38540-a351-4ffe-84fd-89e171e6571f",
+        "name": "Leo Burdock",
+        "distanceM": 109,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.342,
+        "authorLon": -6.27
+      }
+    },
+    {
+      "id": "pick-dub-bewleys",
+      "title": "Bewley's Grafton Street Café",
+      "category": "cafe",
+      "summary": "A 1927 café with Harry Clarke stained-glass windows, a Dublin institution for coffee and a sticky bun.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Bewley's Grafton Street Café, Dublin",
+      "lat": 53.34169,
+      "lon": -6.26023,
+      "verified": {
+        "source": "overture",
+        "id": "259dbcad-8a21-4c33-95ce-3b782f63c09c",
+        "name": "Bewley's Grafton Street",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.342,
+        "authorLon": -6.26
+      }
+    },
+    {
+      "id": "pick-dub-brazen-head",
+      "title": "The Brazen Head",
+      "category": "bar",
+      "summary": "A pub claiming to be Ireland's oldest, on a site in use since 1198, with traditional music sessions most nights.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "The Brazen Head, Dublin",
+      "lat": 53.34491,
+      "lon": -6.27627,
+      "verified": {
+        "source": "overture",
+        "id": "f3080e61-b6de-4857-8e79-b3e89a3faf70",
+        "name": "The Brazen Head",
+        "distanceM": 20,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.345,
+        "authorLon": -6.276
+      }
+    },
+    {
+      "id": "pick-dub-long-hall",
+      "title": "The Long Hall",
+      "category": "bar",
+      "summary": "A Victorian pub on South Great George's Street with a long mahogany bar, mirrors and chandeliers, little changed for decades.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "The Long Hall, Dublin",
+      "lat": 53.34169,
+      "lon": -6.26529,
+      "verified": {
+        "source": "overture",
+        "id": "baafc3c1-cfeb-497d-9ad6-cf3ba3eb8c18",
+        "name": "The Long Hall",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.342,
+        "authorLon": -6.265
+      }
+    },
+    {
+      "id": "pick-dub-teeling-distillery",
+      "title": "Teeling Whiskey Distillery",
+      "category": "tour",
+      "summary": "A working distillery in the old Liberties whiskey quarter, with tours that end in a tasting of its small-batch whiskeys.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Teeling Whiskey Distillery, Dublin",
+      "lat": 53.33771,
+      "lon": -6.2771,
+      "verified": {
+        "source": "overture",
+        "id": "db4bdbea-ad92-45ca-8c62-8064a3c3f006",
+        "name": "Teeling Whiskey",
+        "distanceM": 33,
+        "score": 0.737,
+        "release": "2026-12-16.0",
+        "authorLat": 53.338,
+        "authorLon": -6.277,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-dub-temple-bar",
+      "title": "Temple Bar",
+      "category": "nightlife",
+      "summary": "A cobbled district of pubs with live music from afternoon on; touristy and pricey, but lively, with the Saturday food market.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Temple Bar, Dublin",
+      "lat": 53.34552,
+      "lon": -6.26357,
+      "verified": {
+        "source": "overture",
+        "id": "b451281f-85d6-4aa8-8f85-df129a4680a1",
+        "name": "Temple Bar",
+        "distanceM": 65,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.345,
+        "authorLon": -6.264
+      }
+    },
+    {
+      "id": "pick-dub-grafton-street",
+      "title": "Grafton Street",
+      "category": "shopping",
+      "summary": "The main pedestrian shopping street, known for its buskers, running from Trinity College to St Stephen's Green.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Grafton Street, Dublin",
+      "lat": 53.34323,
+      "lon": -6.25932,
+      "verified": {
+        "source": "overture",
+        "id": "8958513b-a359-4b37-850c-0b6ef07c93ad",
+        "name": "Grafton Street",
+        "distanceM": 252,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.341,
+        "authorLon": -6.26
+      }
+    },
+    {
+      "id": "pick-dub-croke-park",
+      "title": "Croke Park",
+      "category": "sports_venue",
+      "summary": "The 82,000-seat home of Gaelic football and hurling, with the GAA Museum and a rooftop walk over the stands.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Croke Park, Dublin",
+      "lat": 53.36074,
+      "lon": -6.25122,
+      "verified": {
+        "source": "overture",
+        "id": "ff1ef254-03fa-4454-9bc8-46aa217e9490",
+        "name": "Croke Park",
+        "distanceM": 33,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.361,
+        "authorLon": -6.251
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-dub-temple-bar-southside",
+      "name": "Temple Bar and the South Centre",
+      "vibes": [
+        "central",
+        "nightlife",
+        "food"
+      ],
+      "lat": 53.343,
+      "lon": -6.262
+    },
+    {
+      "id": "area-dub-smithfield",
+      "name": "Smithfield and Stoneybatter",
+      "vibes": [
+        "food",
+        "budget"
+      ],
+      "lat": 53.35,
+      "lon": -6.278
+    },
+    {
+      "id": "area-dub-portobello",
+      "name": "Portobello",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 53.331,
+      "lon": -6.266
+    },
+    {
+      "id": "area-dub-ballsbridge",
+      "name": "Ballsbridge",
+      "vibes": [
+        "quiet",
+        "transit"
+      ],
+      "lat": 53.33,
+      "lon": -6.231
+    }
+  ]
+}

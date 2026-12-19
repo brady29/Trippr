@@ -1,0 +1,625 @@
+{
+  "city": "BOD",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-bod-miroir-d-eau",
+      "title": "Miroir d'eau",
+      "category": "landmark",
+      "summary": "The world's largest reflecting pool, a thin sheet of water that mirrors Place de la Bourse and puffs out mist every few minutes.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Miroir d'eau, Bordeaux",
+      "lat": 44.84182,
+      "lon": -0.56916,
+      "verified": {
+        "source": "overture",
+        "id": "37ed165b-5354-46fb-bbc5-952c69a41378",
+        "name": "Miroir d'eau",
+        "distanceM": 112,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.841,
+        "authorLon": -0.57
+      }
+    },
+    {
+      "id": "pick-bod-cite-du-vin",
+      "title": "La Cité du Vin",
+      "category": "museum",
+      "summary": "An interactive museum of wine cultures in a swirling riverside building; the ticket includes a glass in the top-floor belvedere.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 35,
+      "mapsQuery": "La Cité du Vin, Bordeaux",
+      "lat": 44.8624,
+      "lon": -0.55053,
+      "verified": {
+        "source": "overture",
+        "id": "ff737dbb-9d54-4dce-8dbf-48c03dc938d7",
+        "name": "Cité du Vin",
+        "distanceM": 61,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.862,
+        "authorLon": -0.55
+      }
+    },
+    {
+      "id": "pick-bod-pey-berland",
+      "title": "Pey-Berland Tower",
+      "nameLocal": "Tour Pey-Berland",
+      "category": "viewpoint",
+      "summary": "The free-standing Gothic bell tower beside Saint-André Cathedral; 231 steps lead to the best panorama of the city's rooftops.",
+      "durationMin": 40,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Tour Pey-Berland, Bordeaux",
+      "lat": 44.83761,
+      "lon": -0.57662,
+      "verified": {
+        "source": "overture",
+        "id": "86491dc8-3fea-41e1-8698-521215e9c044",
+        "name": "Tour Pey Berland",
+        "distanceM": 128,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.837,
+        "authorLon": -0.578
+      }
+    },
+    {
+      "id": "pick-bod-cathedrale-saint-andre",
+      "title": "Saint-André Cathedral",
+      "nameLocal": "Cathédrale Saint-André de Bordeaux",
+      "category": "place_of_worship",
+      "summary": "A Gothic cathedral where Eleanor of Aquitaine married the future Louis VII in 1137, with a sculpted royal door on the north side.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cathédrale Saint-André de Bordeaux, Bordeaux",
+      "lat": 44.83766,
+      "lon": -0.57768,
+      "verified": {
+        "source": "overture",
+        "id": "b1749de0-bad4-4c0f-9b7f-bde67cfbfac9",
+        "name": "Cathédrale Saint-André",
+        "distanceM": 46,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 44.838,
+        "authorLon": -0.578
+      }
+    },
+    {
+      "id": "pick-bod-grand-theatre",
+      "title": "Grand Théâtre de Bordeaux",
+      "category": "performance",
+      "summary": "A neoclassical 1780 theatre with twelve columns of Muses on its portico, home to the city's opera and ballet.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Grand Théâtre de Bordeaux, Bordeaux",
+      "lat": 44.84303,
+      "lon": -0.57533,
+      "verified": {
+        "source": "overture",
+        "id": "f6e2f99f-914a-4b98-9629-c8cd0768f827",
+        "name": "BORDEAUX GRAND THEATRE",
+        "distanceM": 105,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.843,
+        "authorLon": -0.574
+      }
+    },
+    {
+      "id": "pick-bod-musee-d-aquitaine",
+      "title": "Musée d'Aquitaine",
+      "category": "museum",
+      "summary": "Regional history from prehistoric Venus figures to Bordeaux's role in the Atlantic slave trade, told frankly in dedicated rooms.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Musée d'Aquitaine, Bordeaux",
+      "lat": 44.83562,
+      "lon": -0.57501,
+      "verified": {
+        "source": "overture",
+        "id": "7a03ccc3-3a86-44e0-ac16-a80bffaee85d",
+        "name": "Musée d'Aquitaine",
+        "distanceM": 180,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.834,
+        "authorLon": -0.575
+      }
+    },
+    {
+      "id": "pick-bod-capc",
+      "title": "CAPC Museum of Contemporary Art",
+      "nameLocal": "CAPC musée d'art contemporain",
+      "category": "gallery",
+      "summary": "Contemporary art in a vaulted 19th-century colonial-goods warehouse whose huge central nave suits big installations.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "CAPC musée d'art contemporain, Bordeaux",
+      "lat": 44.84825,
+      "lon": -0.57241,
+      "verified": {
+        "source": "overture",
+        "id": "c432eaad-fa34-458f-a387-ddabd4501fde",
+        "name": "CAPC Musee d'Art Contemporain de Bordeaux",
+        "distanceM": 139,
+        "score": 0.862,
+        "release": "2026-12-16.0",
+        "authorLat": 44.849,
+        "authorLon": -0.571
+      }
+    },
+    {
+      "id": "pick-bod-bassins-des-lumieres",
+      "title": "Bassins des Lumières",
+      "category": "gallery",
+      "summary": "Immersive digital art projected across the water and walls of a WWII submarine base, one of the largest of its kind.",
+      "durationMin": 75,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Bassins des Lumières, Bordeaux",
+      "lat": 44.87093,
+      "lon": -0.55982,
+      "verified": {
+        "source": "overture",
+        "id": "a5e403d6-d8e4-44d9-bd31-49e500894010",
+        "name": "Bassins des Lumières",
+        "distanceM": 65,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.871,
+        "authorLon": -0.559
+      }
+    },
+    {
+      "id": "pick-bod-basilique-saint-michel",
+      "title": "Basilica of Saint-Michel",
+      "nameLocal": "Basilique Saint-Michel",
+      "category": "place_of_worship",
+      "summary": "A Flamboyant Gothic church with a separate 114 m spire, the tallest in southern France, over a lively flea-market square.",
+      "durationMin": 40,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Basilique Saint-Michel, Bordeaux",
+      "lat": 44.83437,
+      "lon": -0.56507,
+      "verified": {
+        "source": "overture",
+        "id": "ef22f0ee-882b-4eb7-8fb2-43257e82e42e",
+        "name": "Basilique Saint-Michel",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.834,
+        "authorLon": -0.565
+      }
+    },
+    {
+      "id": "pick-bod-porte-cailhau",
+      "title": "Porte Cailhau",
+      "category": "historic_site",
+      "summary": "A turreted 15th-century city gate on the river quay; climb inside for a small exhibition and a view over the Pont de Pierre.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 5,
+      "mapsQuery": "Porte Cailhau, Bordeaux",
+      "lat": 44.83875,
+      "lon": -0.56853,
+      "verified": {
+        "source": "overture",
+        "id": "e3135914-912c-47d9-8f27-4ed567118ae4",
+        "name": "Porte Cailhau",
+        "distanceM": 119,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.839,
+        "authorLon": -0.57
+      }
+    },
+    {
+      "id": "pick-bod-pont-de-pierre",
+      "title": "Pont de Pierre",
+      "category": "landmark",
+      "summary": "Napoleon's 17-arch brick-and-stone bridge across the Garonne; walk it at dusk for a view of the lit-up quays.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Pont de Pierre, Bordeaux",
+      "lat": 44.83788,
+      "lon": -0.56369,
+      "verified": {
+        "source": "overture",
+        "id": "bc75e864-55dd-4da3-9764-1a36ad2a09c2",
+        "name": "Pont de Pierre",
+        "distanceM": 28,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.838,
+        "authorLon": -0.564
+      }
+    },
+    {
+      "id": "pick-bod-jardin-public",
+      "title": "Jardin Public",
+      "category": "park_garden",
+      "summary": "An 18th-century English-style garden with a pond, botanic beds and a puppet theatre for children.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jardin Public, Bordeaux",
+      "lat": 44.84895,
+      "lon": -0.57716,
+      "verified": {
+        "source": "overture",
+        "id": "eb1fc997-95c3-4b76-8930-c24053368f8e",
+        "name": "Parc Du Jardin Public",
+        "distanceM": 13,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 44.849,
+        "authorLon": -0.577
+      }
+    },
+    {
+      "id": "pick-bod-parc-bordelais",
+      "title": "Parc Bordelais",
+      "category": "park_garden",
+      "summary": "A large Second Empire park in Caudéran with a lake, mini-farm animals and wide lawns where local families spend Sundays.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parc Bordelais, Bordeaux",
+      "lat": 44.85189,
+      "lon": -0.60281,
+      "verified": {
+        "source": "overture",
+        "id": "e2186b65-7266-4259-b7b3-b0a57c907c0d",
+        "name": "Parc Bordelais",
+        "distanceM": 144,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.852,
+        "authorLon": -0.601
+      }
+    },
+    {
+      "id": "pick-bod-darwin",
+      "title": "Darwin Ecosystème",
+      "nameLocal": "Darwin",
+      "category": "cultural_centre",
+      "summary": "Graffiti-covered former army barracks on the right bank, now a skatepark, organic canteen, brewery and creative workspaces.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Darwin, Bordeaux",
+      "lat": 44.84957,
+      "lon": -0.56076,
+      "verified": {
+        "source": "overture",
+        "id": "a17e29cc-72fb-4a52-9a69-d85f33c042bb",
+        "name": "Darwin Eco-Systeme",
+        "distanceM": 87,
+        "score": 0.963,
+        "release": "2026-12-16.0",
+        "authorLat": 44.849,
+        "authorLon": -0.56
+      }
+    },
+    {
+      "id": "pick-bod-saint-emilion",
+      "title": "Saint-Émilion",
+      "category": "historic_site",
+      "summary": "Hillside wine village of honey-coloured stone with a cave-cut monolithic church, surrounded by UNESCO-listed vineyards.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Saint-Émilion, Saint-Émilion",
+      "dayTrip": true,
+      "lat": 44.89346,
+      "lon": -0.15658,
+      "verified": {
+        "source": "overture",
+        "id": "ed6f1b8d-8774-4725-97c1-09c988c1394d",
+        "name": "saint emilion",
+        "distanceM": 138,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.894,
+        "authorLon": -0.155
+      }
+    },
+    {
+      "id": "pick-bod-dune-du-pilat",
+      "title": "Dune du Pilat",
+      "category": "nature_spot",
+      "summary": "Europe's tallest sand dune, over 100 m high, between the Atlantic and the pine forest; climb at sunset for the view over Arcachon Bay.",
+      "durationMin": 480,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Dune du Pilat, La Teste-de-Buch",
+      "dayTrip": true,
+      "lat": 44.59885,
+      "lon": -1.20549,
+      "verified": {
+        "source": "overture",
+        "id": "c099ab9a-213a-4ca3-8f24-bbc19b4b8382",
+        "name": "Dune of Pilat",
+        "distanceM": 1247,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.589,
+        "authorLon": -1.213
+      }
+    },
+    {
+      "id": "pick-bod-marche-des-capucins",
+      "title": "Marché des Capucins",
+      "category": "market",
+      "summary": "The \"belly of Bordeaux\", a covered market where weekend mornings mean oysters and white wine at the stalls.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Marché des Capucins, Bordeaux",
+      "lat": 44.831,
+      "lon": -0.568,
+      "verified": null
+    },
+    {
+      "id": "pick-bod-halles-de-bacalan",
+      "title": "Halles de Bacalan",
+      "category": "street_food",
+      "summary": "A food hall beside the Cité du Vin with stalls of regional cheeses, charcuterie, seafood and wine at shared tables.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Halles de Bacalan, Bordeaux",
+      "lat": 44.86302,
+      "lon": -0.55163,
+      "verified": {
+        "source": "overture",
+        "id": "5ffd6426-008c-4984-a178-6fc2f35b8dcf",
+        "name": "Les Halles Bacalan",
+        "distanceM": 124,
+        "score": 0.897,
+        "release": "2026-12-16.0",
+        "authorLat": 44.862,
+        "authorLon": -0.551
+      }
+    },
+    {
+      "id": "pick-bod-bar-a-vin",
+      "title": "Bar à Vin of the Maison du Vin",
+      "nameLocal": "Bar à Vin du CIVB",
+      "category": "bar",
+      "summary": "The wine council's bar in a grand hall, pouring dozens of Bordeaux appellations by the glass at modest prices.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Bar à Vin du CIVB, Bordeaux",
+      "lat": 44.84164,
+      "lon": -0.57415,
+      "verified": {
+        "source": "overture",
+        "id": "0826bd61-5fd9-41e4-87b4-1e9991fdb76a",
+        "name": "la Maison du Café",
+        "distanceM": 210,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 44.843,
+        "authorLon": -0.576
+      }
+    },
+    {
+      "id": "pick-bod-rue-sainte-catherine",
+      "title": "Rue Sainte-Catherine",
+      "category": "shopping",
+      "summary": "One of Europe's longest pedestrian shopping streets, running a straight kilometre from the Grand Théâtre to Place de la Victoire.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Rue Sainte-Catherine, Bordeaux",
+      "lat": 44.83333,
+      "lon": -0.57306,
+      "verified": {
+        "source": "overture",
+        "id": "ed6fb370-54b5-4e2b-b40a-b0ac690c03ca",
+        "name": "Rue Sainte-Catherine",
+        "distanceM": 524,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.838,
+        "authorLon": -0.574
+      }
+    },
+    {
+      "id": "pick-bod-rue-notre-dame",
+      "title": "Rue Notre-Dame",
+      "category": "shopping",
+      "summary": "The Chartrons district's antiques and vintage street, with bistros and cafés; stop at the Marché des Chartrons hall nearby.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Rue Notre-Dame, Bordeaux",
+      "lat": 44.8514,
+      "lon": -0.57156,
+      "verified": {
+        "source": "overture",
+        "id": "b2293a54-12a6-4caa-8afb-768c3da6428c",
+        "name": "Rue Notre Dame",
+        "distanceM": 314,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.854,
+        "authorLon": -0.57
+      }
+    },
+    {
+      "id": "pick-bod-matmut-atlantique",
+      "title": "Matmut Atlantique",
+      "category": "sports_venue",
+      "summary": "Girondins and rugby test-match stadium with a forest of slender white columns, reached by tram C from the city centre.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Matmut Atlantique, Bordeaux",
+      "lat": 44.89736,
+      "lon": -0.56163,
+      "verified": {
+        "source": "overture",
+        "id": "f025701c-29ee-403b-b14a-944b4ca57a72",
+        "name": "Stade Matmut Atlantique",
+        "distanceM": 64,
+        "score": 0.865,
+        "release": "2026-12-16.0",
+        "authorLat": 44.897,
+        "authorLon": -0.561
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-bod-saint-pierre",
+      "name": "Saint-Pierre and the old town",
+      "vibes": [
+        "central",
+        "food",
+        "nightlife"
+      ],
+      "lat": 44.84,
+      "lon": -0.572
+    },
+    {
+      "id": "area-bod-chartrons",
+      "name": "Chartrons",
+      "vibes": [
+        "food",
+        "quiet",
+        "culture"
+      ],
+      "lat": 44.855,
+      "lon": -0.57
+    },
+    {
+      "id": "area-bod-saint-michel",
+      "name": "Saint-Michel",
+      "vibes": [
+        "budget",
+        "food"
+      ],
+      "lat": 44.834,
+      "lon": -0.566
+    },
+    {
+      "id": "area-bod-saint-jean",
+      "name": "Saint-Jean station",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 44.827,
+      "lon": -0.557
+    }
+  ]
+}

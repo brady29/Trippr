@@ -1,0 +1,576 @@
+{
+  "city": "SAV",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-sav-forsyth-park",
+      "title": "Forsyth Park",
+      "category": "park_garden",
+      "summary": "Big oak-shaded park with a white 1858 fountain at its north end and a Saturday farmers market on the south side.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Forsyth Park, Savannah",
+      "lat": 32.06754,
+      "lon": -81.09621,
+      "verified": {
+        "source": "overture",
+        "id": "f368e52b-6e1b-447a-a9c3-21ae48cfb326",
+        "name": "Forsyth Park",
+        "distanceM": 128,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.067,
+        "authorLon": -81.095
+      }
+    },
+    {
+      "id": "pick-sav-johnson-square",
+      "title": "Johnson Square",
+      "category": "historic_site",
+      "summary": "Oldest of the city's 22 leafy squares; walk south down Bull Street through Wright, Chippewa and Madison squares.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Johnson Square, Savannah",
+      "lat": 32.07995,
+      "lon": -81.09161,
+      "verified": {
+        "source": "overture",
+        "id": "624a22b5-d93c-4a33-9408-00b091b0e71b",
+        "name": "Johnson Square",
+        "distanceM": 57,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.08,
+        "authorLon": -81.091
+      }
+    },
+    {
+      "id": "pick-sav-river-street",
+      "title": "River Street",
+      "category": "historic_site",
+      "summary": "Cobbled riverfront of old cotton warehouses turned bars and shops, where huge container ships pass close by.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "River Street, Savannah",
+      "lat": 32.08166,
+      "lon": -81.09023,
+      "verified": {
+        "source": "overture",
+        "id": "96d58ef4-852c-4faf-ac63-777b1f86f265",
+        "name": "River Street",
+        "distanceM": 76,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.081,
+        "authorLon": -81.09
+      }
+    },
+    {
+      "id": "pick-sav-bonaventure-cemetery",
+      "title": "Bonaventure Cemetery",
+      "category": "historic_site",
+      "summary": "Riverside cemetery of moss-draped oaks and Victorian statuary, made famous by Midnight in the Garden of Good and Evil.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Bonaventure Cemetery, Savannah",
+      "lat": 32.04525,
+      "lon": -81.05065,
+      "verified": {
+        "source": "overture",
+        "id": "e22fc58c-ca70-43f4-97bf-d92d99a89613",
+        "name": "Bonaventure Cemetery",
+        "distanceM": 371,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.044,
+        "authorLon": -81.047
+      }
+    },
+    {
+      "id": "pick-sav-cathedral-st-john",
+      "title": "Cathedral of St. John the Baptist",
+      "category": "place_of_worship",
+      "summary": "French Gothic cathedral with twin spires on Lafayette Square, its interior full of stained glass and murals.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cathedral of St. John the Baptist, Savannah",
+      "lat": 32.07335,
+      "lon": -81.09103,
+      "verified": {
+        "source": "overture",
+        "id": "64a4e128-c7ad-4e53-9af0-d880ea9fef38",
+        "name": "The Cathedral Basilica of St. John the Baptist",
+        "distanceM": 207,
+        "score": 0.846,
+        "release": "2026-12-16.0",
+        "authorLat": 32.075,
+        "authorLon": -81.09
+      }
+    },
+    {
+      "id": "pick-sav-owens-thomas-house",
+      "title": "Owens–Thomas House & Slave Quarters",
+      "category": "museum",
+      "summary": "Regency house of 1819 whose tour gives equal weight to the enslaved people who lived in the restored quarters.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Owens–Thomas House & Slave Quarters, Savannah",
+      "lat": 32.07738,
+      "lon": -81.0894,
+      "verified": {
+        "source": "overture",
+        "id": "8130aa66-6dcb-44dc-958b-6b8c3128c924",
+        "name": "Owens-thomas House & Slave Quarters",
+        "distanceM": 57,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.077,
+        "authorLon": -81.089
+      }
+    },
+    {
+      "id": "pick-sav-telfair-academy",
+      "title": "Telfair Academy",
+      "category": "museum",
+      "summary": "The South's oldest public art museum, in an 1819 mansion, with the Bird Girl statue from the Midnight book cover.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Telfair Academy, Savannah",
+      "lat": 32.079,
+      "lon": -81.096,
+      "verified": null
+    },
+    {
+      "id": "pick-sav-mercer-williams-house",
+      "title": "Mercer Williams House Museum",
+      "category": "museum",
+      "summary": "Italianate mansion on Monterey Square where the shooting at the heart of Midnight in the Garden took place.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Mercer Williams House Museum, Savannah",
+      "lat": 32.071,
+      "lon": -81.095,
+      "verified": null
+    },
+    {
+      "id": "pick-sav-juliette-gordon-low-birthplace",
+      "title": "Juliette Gordon Low Birthplace",
+      "category": "museum",
+      "summary": "Restored family home of the founder of the Girl Scouts, a pilgrimage site for troops from across the country.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Juliette Gordon Low Birthplace, Savannah",
+      "lat": 32.07705,
+      "lon": -81.09241,
+      "verified": {
+        "source": "overture",
+        "id": "f4535318-8a7c-461b-b25f-c80d71897b48",
+        "name": "Juliette Gordon Low Birthplace Museum",
+        "distanceM": 190,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.076,
+        "authorLon": -81.094
+      }
+    },
+    {
+      "id": "pick-sav-scad-museum-of-art",
+      "title": "SCAD Museum of Art",
+      "category": "gallery",
+      "summary": "Contemporary art shown in a converted 1850s railway depot, run by the Savannah College of Art and Design.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "SCAD Museum of Art, Savannah",
+      "lat": 32.07767,
+      "lon": -81.09949,
+      "verified": {
+        "source": "overture",
+        "id": "56aef7f1-7f31-44b3-8373-5bb2db6bd2a3",
+        "name": "SCAD Museum of Art",
+        "distanceM": 89,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.077,
+        "authorLon": -81.1
+      }
+    },
+    {
+      "id": "pick-sav-wormsloe",
+      "title": "Wormsloe State Historic Site",
+      "category": "historic_site",
+      "summary": "Mile-long avenue of oaks hung with Spanish moss leading to the tabby ruins of a colonial estate.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 15,
+      "mapsQuery": "Wormsloe State Historic Site, Savannah",
+      "lat": 31.98013,
+      "lon": -81.06927,
+      "verified": {
+        "source": "overture",
+        "id": "f90ce10e-3992-454d-86a6-bfdf56f54a22",
+        "name": "Wormsloe State Historic Site",
+        "distanceM": 264,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.982,
+        "authorLon": -81.071
+      }
+    },
+    {
+      "id": "pick-sav-fort-pulaski",
+      "title": "Fort Pulaski National Monument",
+      "category": "historic_site",
+      "summary": "Brick fort on Cockspur Island whose walls still show Union shells, with marsh trails and a lighthouse view.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Fort Pulaski National Monument, Savannah",
+      "lat": 32.02709,
+      "lon": -80.8905,
+      "verified": {
+        "source": "overture",
+        "id": "beb6f6c5-fb2f-46a0-9e41-3bb927ef6167",
+        "name": "Fort Pulaski National Monument",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.027,
+        "authorLon": -80.89
+      }
+    },
+    {
+      "id": "pick-sav-tybee-island-light",
+      "title": "Tybee Island Light Station",
+      "category": "landmark",
+      "summary": "Georgia's oldest lighthouse; climb its 178 steps for a view of the beach, then swim at Tybee's wide North Beach.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Tybee Island Light Station, Savannah",
+      "lat": 32.02232,
+      "lon": -80.84572,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "a74316c0-aa9a-43ac-bf02-5892a33329ee",
+        "name": "Tybee Island Light Station & Museum",
+        "distanceM": 76,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.022,
+        "authorLon": -80.845
+      }
+    },
+    {
+      "id": "pick-sav-mrs-wilkes",
+      "title": "Mrs. Wilkes' Dining Room",
+      "category": "restaurant",
+      "summary": "Boarding-house lunch since 1943, served family-style at shared tables: fried chicken, okra and a dozen sides.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Mrs. Wilkes' Dining Room, Savannah",
+      "lat": 32.07242,
+      "lon": -81.09593,
+      "verified": {
+        "source": "overture",
+        "id": "93203b82-5848-476d-a9c9-33dd6a4bce57",
+        "name": "Mrs. Wilkes Dining Room",
+        "distanceM": 407,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.076,
+        "authorLon": -81.095
+      }
+    },
+    {
+      "id": "pick-sav-leopolds-ice-cream",
+      "title": "Leopold's Ice Cream",
+      "category": "dessert_bakery",
+      "summary": "Old-fashioned ice cream parlour founded in 1919, known for tutti-frutti; expect a queue out the door at night.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Leopold's Ice Cream, Savannah",
+      "lat": 32.07841,
+      "lon": -81.08931,
+      "verified": {
+        "source": "overture",
+        "id": "cb90dbb9-69c1-4545-9868-157863c4442e",
+        "name": "Leopold's Ice Cream",
+        "distanceM": 79,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.078,
+        "authorLon": -81.09
+      }
+    },
+    {
+      "id": "pick-sav-olde-pink-house",
+      "title": "The Olde Pink House",
+      "category": "restaurant",
+      "summary": "Fine Southern food in a pink 1771 mansion on Reynolds Square; the cellar tavern has a piano bar.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "The Olde Pink House, Savannah",
+      "lat": 32.07961,
+      "lon": -81.08982,
+      "verified": {
+        "source": "overture",
+        "id": "77be6023-5a54-445c-a45f-4d8d0b4c69fb",
+        "name": "The Olde Pink House",
+        "distanceM": 119,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.08,
+        "authorLon": -81.091
+      }
+    },
+    {
+      "id": "pick-sav-city-market",
+      "title": "City Market",
+      "category": "market",
+      "summary": "Four pedestrian blocks of restored warehouses with galleries, bars, live music and open-container go-cups.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "City Market, Savannah",
+      "lat": 32.08081,
+      "lon": -81.09461,
+      "verified": {
+        "source": "overture",
+        "id": "45ec8d98-7fc1-4cbe-90be-0fdc2aff94e4",
+        "name": "Cafe at City Market",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.081,
+        "authorLon": -81.095
+      }
+    },
+    {
+      "id": "pick-sav-broughton-street",
+      "title": "Broughton Street",
+      "category": "shopping",
+      "summary": "Main shopping street of the historic district, with boutiques, the restored Lucas Theatre and cafes.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Broughton Street, Savannah",
+      "lat": 32.07901,
+      "lon": -81.09178,
+      "verified": {
+        "source": "overture",
+        "id": "2e2ff401-cbd3-4a3c-9d6f-be3cfb9d344b",
+        "name": "Broughton Street",
+        "distanceM": 115,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.079,
+        "authorLon": -81.093
+      }
+    },
+    {
+      "id": "pick-sav-plant-riverside",
+      "title": "Plant Riverside District",
+      "category": "nightlife",
+      "summary": "Former power plant at the west end of River Street turned into bars, restaurants and a rooftop with river views.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Plant Riverside District, Savannah",
+      "lat": 32.08387,
+      "lon": -81.09653,
+      "verified": {
+        "source": "overture",
+        "id": "c339d19f-6fff-453f-a911-66a675ef29a0",
+        "name": "Plant Riverside District",
+        "distanceM": 250,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.082,
+        "authorLon": -81.098
+      }
+    },
+    {
+      "id": "pick-sav-grayson-stadium",
+      "title": "Grayson Stadium",
+      "category": "sports_venue",
+      "summary": "Old 1926 ballpark, home of the Savannah Bananas and their playful Banana Ball; tickets are by lottery and go fast.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Grayson Stadium, Savannah",
+      "lat": 32.04446,
+      "lon": -81.07837,
+      "verified": {
+        "source": "overture",
+        "id": "643c778a-3290-4db5-80a4-136e0320997a",
+        "name": "Grayson Stadium",
+        "distanceM": 602,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.044,
+        "authorLon": -81.072
+      }
+    },
+    {
+      "id": "pick-sav-skidaway-island-state-park",
+      "title": "Skidaway Island State Park",
+      "category": "hike",
+      "summary": "Flat trails through maritime forest to boardwalks over salt marsh, with fiddler crabs and wading birds.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Skidaway Island State Park, Savannah",
+      "lat": 31.94936,
+      "lon": -81.05364,
+      "verified": {
+        "source": "overture",
+        "id": "1d589795-68dc-4afc-b554-4d13983a2b29",
+        "name": "Skidaway Island State Park",
+        "distanceM": 305,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.947,
+        "authorLon": -81.052
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-sav-historic-district",
+      "name": "Historic District",
+      "vibes": [
+        "central",
+        "culture",
+        "food"
+      ],
+      "lat": 32.076,
+      "lon": -81.093
+    },
+    {
+      "id": "area-sav-starland",
+      "name": "Starland District",
+      "vibes": [
+        "food",
+        "budget",
+        "nightlife"
+      ],
+      "lat": 32.058,
+      "lon": -81.097
+    },
+    {
+      "id": "area-sav-victorian-district",
+      "name": "Victorian District",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 32.06,
+      "lon": -81.1
+    }
+  ]
+}

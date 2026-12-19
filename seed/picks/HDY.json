@@ -1,0 +1,434 @@
+{
+  "city": "HDY",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-hdy-kim-yong-market",
+      "title": "Kim Yong Market",
+      "nameLocal": "ตลาดกิมหยง",
+      "category": "market",
+      "summary": "Central market for dried seafood, nuts, imported snacks and southern street food, busiest in the morning.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Kim Yong Market, Hat Yai",
+      "lat": 7.00851,
+      "lon": 100.47107,
+      "verified": {
+        "source": "overture",
+        "id": "7bfaa765-3aa5-4ff1-af7d-1943fe8d0af4",
+        "name": "Kim Yong Market",
+        "distanceM": 168,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.007,
+        "authorLon": 100.471
+      }
+    },
+    {
+      "id": "pick-hdy-khlong-hae-floating-market",
+      "title": "Khlong Hae Floating Market",
+      "nameLocal": "ตลาดน้ำคลองแห",
+      "category": "market",
+      "summary": "Weekend-evening market where vendors sell snacks and grilled food from boats moored along the canal banks.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Khlong Hae Floating Market, Hat Yai",
+      "lat": 7.04641,
+      "lon": 100.47419,
+      "verified": {
+        "source": "overture",
+        "id": "f0418582-6e6c-4966-b819-b5cdd58ef167",
+        "name": "Khlong Hae Floating Market",
+        "distanceM": 1732,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.039,
+        "authorLon": 100.488
+      }
+    },
+    {
+      "id": "pick-hdy-decha-fried-chicken",
+      "title": "Kai Thot Decha",
+      "nameLocal": "ไก่ทอดเดชา",
+      "category": "restaurant",
+      "summary": "Long-running stall near the station for Hat Yai fried chicken, topped with crispy shallots and served with sticky rice.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Kai Thot Decha, Hat Yai",
+      "lat": 7.00394,
+      "lon": 100.47368,
+      "verified": {
+        "source": "overture",
+        "id": "35cde6cd-8c3b-4166-9da9-e03368f3ba37",
+        "name": "ไก่ทอดเดชา หาดใหญ่",
+        "distanceM": 516,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": 7.004,
+        "authorLon": 100.469,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-hdy-chokdee-dim-sum",
+      "title": "Chokdee Dim Sum",
+      "nameLocal": "โชคดีติ่มซำ",
+      "category": "restaurant",
+      "summary": "Busy breakfast spot for steamed dim sum in the old centre, a Hat Yai habit since long before the malls.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Chokdee Dim Sum, Hat Yai",
+      "lat": 7.002,
+      "lon": 100.47565,
+      "verified": {
+        "source": "overture",
+        "id": "0c1f18de-d4a2-477b-a3d5-7a8a04e7c2a6",
+        "name": "Chokdee Dim Sum",
+        "distanceM": 932,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.009,
+        "authorLon": 100.471
+      }
+    },
+    {
+      "id": "pick-hdy-municipal-park",
+      "title": "Hat Yai Municipal Park",
+      "nameLocal": "สวนสาธารณะเทศบาลนครหาดใหญ่",
+      "category": "park_garden",
+      "summary": "Hillside park with a cable car, a big seated Buddha and a white Guanyin statue overlooking the city.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hat Yai Municipal Park, Hat Yai",
+      "lat": 7.04044,
+      "lon": 100.51044,
+      "verified": {
+        "source": "overture",
+        "id": "54623656-7e41-4d88-803c-8e1ec10ea0c5",
+        "name": "Hat Yai Munical Park",
+        "distanceM": 5075,
+        "score": 0.873,
+        "release": "2026-12-16.0",
+        "authorLat": 6.996,
+        "authorLon": 100.5,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-hdy-wat-hat-yai-nai",
+      "title": "Wat Hat Yai Nai",
+      "nameLocal": "วัดหาดใหญ่ใน",
+      "category": "temple_shrine",
+      "summary": "Temple housing a 35-metre reclining Buddha, with a small shrine room tucked inside its base.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Wat Hat Yai Nai, Hat Yai",
+      "lat": 7.004,
+      "lon": 100.454,
+      "verified": null
+    },
+    {
+      "id": "pick-hdy-central-festival",
+      "title": "Central Festival Hat Yai",
+      "nameLocal": "เซ็นทรัลเฟสติวัล หาดใหญ่",
+      "category": "shopping",
+      "summary": "The city's largest mall, popular with Malaysian weekenders, with a cinema and air-conditioned food hall.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Central Festival Hat Yai, Hat Yai",
+      "lat": 6.99107,
+      "lon": 100.48384,
+      "verified": {
+        "source": "overture",
+        "id": "ccffc6de-08b4-4e15-b843-f126d3c9d2be",
+        "name": "3bb เซ็นทรัลเฟสติวัล หาดใหญ่",
+        "distanceM": 331,
+        "score": 0.964,
+        "release": "2026-12-16.0",
+        "authorLat": 6.989,
+        "authorLon": 100.486
+      }
+    },
+    {
+      "id": "pick-hdy-lee-gardens",
+      "title": "Lee Gardens Plaza",
+      "nameLocal": "ลีการ์เดนส์ พลาซ่า",
+      "category": "shopping",
+      "summary": "Long-standing mall and hotel tower in the old centre, handy for cheap clothes, snacks and a cool break from the heat.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Lee Gardens Plaza, Hat Yai",
+      "lat": 7.00574,
+      "lon": 100.4715,
+      "verified": {
+        "source": "overture",
+        "id": "fd1ba508-2b5d-4a54-8414-e6e8440ed9b4",
+        "name": "Lee Gardens Plaza Hotel",
+        "distanceM": 337,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.004,
+        "authorLon": 100.469
+      }
+    },
+    {
+      "id": "pick-hdy-ko-yo",
+      "title": "Ko Yo",
+      "nameLocal": "เกาะยอ",
+      "category": "nature_spot",
+      "summary": "Island in Songkhla Lake linked by bridge, known for hand-woven cotton and the hilltop Institute for Southern Thai Studies.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Ko Yo, Hat Yai",
+      "lat": 7.16477,
+      "lon": 100.54707,
+      "verified": {
+        "source": "overture",
+        "id": "9ae27cc2-8b9c-4dcd-b3fa-c149f1f515b7",
+        "name": "Koh-yo",
+        "distanceM": 383,
+        "score": 0.852,
+        "release": "2026-12-16.0",
+        "authorLat": 7.162,
+        "authorLon": 100.545
+      }
+    },
+    {
+      "id": "pick-hdy-samila-beach",
+      "title": "Samila Beach",
+      "nameLocal": "หาดสมิหลา",
+      "category": "beach",
+      "summary": "Pine-shaded beach in Songkhla with the bronze Golden Mermaid statue on its rocks, about 30 km from Hat Yai.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Samila Beach, Hat Yai",
+      "lat": 7.20781,
+      "lon": 100.59556,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "26f3c4a3-c15c-462c-93cf-8100ec442e3c",
+        "name": "หาดสมิหลา",
+        "distanceM": 468,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.212,
+        "authorLon": 100.596
+      }
+    },
+    {
+      "id": "pick-hdy-nakhon-nai-road",
+      "title": "Songkhla Old Town (Nakhon Nai Road)",
+      "nameLocal": "ถนนนครใน",
+      "category": "historic_site",
+      "summary": "Sino-Portuguese shophouses, murals and old Chinese cafés along Nakhon Nai and Nang Ngam roads in Songkhla.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Songkhla Old Town (Nakhon Nai Road), Hat Yai",
+      "lat": 7.205,
+      "lon": 100.587,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-hdy-khao-tang-kuan",
+      "title": "Khao Tang Kuan",
+      "nameLocal": "เขาตังกวน",
+      "category": "viewpoint",
+      "summary": "Hill above Songkhla's seafront with an inclined lift up to an old white chedi and wide views of the gulf.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Khao Tang Kuan, Hat Yai",
+      "lat": 7.21046,
+      "lon": 100.59097,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "140ce181-6cf5-4fc0-a0ee-8921dcffe2fd",
+        "name": "เขาตังกวน",
+        "distanceM": 276,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.212,
+        "authorLon": 100.589
+      }
+    },
+    {
+      "id": "pick-hdy-songkhla-aquarium",
+      "title": "Songkhla Aquarium",
+      "nameLocal": "สงขลาอะควาเรียม",
+      "category": "aquarium_zoo",
+      "summary": "Aquarium on the Songkhla headland with a walk-through tunnel and tanks of local marine life.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Songkhla Aquarium, Hat Yai",
+      "lat": 7.22532,
+      "lon": 100.57979,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "57a7c997-9491-4b2b-8dfa-94615173a63d",
+        "name": "Songkhla Aquarium",
+        "distanceM": 1989,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.22,
+        "authorLon": 100.597
+      }
+    },
+    {
+      "id": "pick-hdy-songkhla-zoo",
+      "title": "Songkhla Zoo",
+      "nameLocal": "สวนสัตว์สงขลา",
+      "category": "aquarium_zoo",
+      "summary": "Large zoo spread over the steep slopes of Khao Rup Chang, with a viewpoint over Songkhla Lake near the top.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Songkhla Zoo, Hat Yai",
+      "lat": 7.14064,
+      "lon": 100.6068,
+      "verified": {
+        "source": "overture",
+        "id": "a824938c-6fe0-4af6-9ddd-ebca506a56e2",
+        "name": "สวนสัตว์สงขลา",
+        "distanceM": 4405,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.17,
+        "authorLon": 100.58,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-hdy-ton-nga-chang",
+      "title": "Ton Nga Chang Waterfall",
+      "nameLocal": "น้ำตกโตนงาช้าง",
+      "category": "nature_spot",
+      "summary": "Multi-tiered waterfall in a forest sanctuary west of the city, fullest towards the end of the rainy season.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Ton Nga Chang Waterfall, Hat Yai",
+      "lat": 6.94876,
+      "lon": 100.23489,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "dbd98e5b-dad0-42cf-afac-b11be6360405",
+        "name": "วนอุทยานน้ำตกโตนงาช้าง",
+        "distanceM": 271,
+        "score": 0.778,
+        "release": "2026-12-16.0",
+        "authorLat": 6.95,
+        "authorLon": 100.237,
+        "reviewed": true
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-hdy-city-centre",
+      "name": "City centre (Niphat Uthit roads)",
+      "vibes": [
+        "central",
+        "food",
+        "budget"
+      ],
+      "lat": 7.006,
+      "lon": 100.472
+    },
+    {
+      "id": "area-hdy-station",
+      "name": "Around Hat Yai Junction station",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 7.002,
+      "lon": 100.467
+    },
+    {
+      "id": "area-hdy-kho-hong",
+      "name": "Kho Hong",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 7.006,
+      "lon": 100.498
+    }
+  ]
+}

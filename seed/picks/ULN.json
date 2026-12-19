@@ -1,0 +1,440 @@
+{
+  "city": "ULN",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-uln-gandan",
+      "title": "Gandan Monastery",
+      "nameLocal": "Гандантэгчэнлин хийд",
+      "category": "temple_shrine",
+      "summary": "Mongolia's largest working monastery, with a 26-metre gilded Avalokiteshvara statue and monks chanting in the morning.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 4,
+      "mapsQuery": "Gandan Monastery, Ulaanbaatar",
+      "lat": 47.92305,
+      "lon": 106.895,
+      "verified": {
+        "source": "overture",
+        "id": "e7afd1a5-adee-489a-bac2-baa3d74af8ea",
+        "name": "Gandan-Kloster",
+        "distanceM": 240,
+        "score": 0.738,
+        "release": "2026-12-16.0",
+        "authorLat": 47.921,
+        "authorLon": 106.894,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-uln-sukhbaatar-square",
+      "title": "Sukhbaatar Square",
+      "nameLocal": "Сүхбаатарын талбай",
+      "category": "landmark",
+      "summary": "Vast central square in front of Government Palace and its seated Chinggis Khaan statue.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Sukhbaatar Square, Ulaanbaatar",
+      "lat": 47.91867,
+      "lon": 106.91771,
+      "verified": {
+        "source": "overture",
+        "id": "2ae1fb07-e65d-4961-ab49-da8eea388131",
+        "name": "Chinggis Khaan (Sükhbaatar) Square",
+        "distanceM": 43,
+        "score": 0.711,
+        "release": "2026-12-16.0",
+        "authorLat": 47.919,
+        "authorLon": 106.918,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-uln-chinggis-museum",
+      "title": "Chinggis Khaan National Museum",
+      "nameLocal": "Чингис хаан үндэсний музей",
+      "category": "museum",
+      "summary": "New national history museum with galleries from the steppe empires to the Mongol Empire and Qing rule.",
+      "durationMin": 150,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Chinggis Khaan National Museum, Ulaanbaatar",
+      "lat": 47.92262,
+      "lon": 106.91486,
+      "verified": {
+        "source": "overture",
+        "id": "66ccfc15-99a6-4294-92e1-d2ad5baae135",
+        "name": "Chinggis Khaan National Museum",
+        "distanceM": 533,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.923,
+        "authorLon": 106.922
+      }
+    },
+    {
+      "id": "pick-uln-choijin-lama",
+      "title": "Choijin Lama Temple Museum",
+      "nameLocal": "Чойжин ламын сүм",
+      "category": "museum",
+      "summary": "Early-1900s temple complex in the city centre, now a museum of Buddhist masks, thangkas and Zanabazar sculpture.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Choijin Lama Temple Museum, Ulaanbaatar",
+      "lat": 47.91468,
+      "lon": 106.91853,
+      "verified": {
+        "source": "overture",
+        "id": "9205634a-90d8-4813-b9c7-8147f1b637e7",
+        "name": "Choijin Lama Temple Museum",
+        "distanceM": 183,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.916,
+        "authorLon": 106.92
+      }
+    },
+    {
+      "id": "pick-uln-bogd-khan-palace",
+      "title": "Winter Palace of the Bogd Khan",
+      "nameLocal": "Богд хааны ордон музей",
+      "category": "castle_palace",
+      "summary": "Palace and temples of Mongolia's last theocratic ruler, with his gers, carriages and collection of stuffed animals.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Winter Palace of the Bogd Khan, Ulaanbaatar",
+      "lat": 47.8975,
+      "lon": 106.90665,
+      "verified": {
+        "source": "overture",
+        "id": "51caf38b-fd8c-496a-b250-684e9ef47319",
+        "name": "Winter Palace of Bogd Khan",
+        "distanceM": 174,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.896,
+        "authorLon": 106.906
+      }
+    },
+    {
+      "id": "pick-uln-zanabazar-museum",
+      "title": "Zanabazar Museum of Fine Arts",
+      "nameLocal": "Занабазарын нэрэмжит Дүрслэх урлагийн музей",
+      "category": "gallery",
+      "summary": "Museum of Mongolian art centred on the gilded Buddhist sculptures of the 17th-century master Zanabazar.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Zanabazar Museum of Fine Arts, Ulaanbaatar",
+      "lat": 47.92015,
+      "lon": 106.90923,
+      "verified": {
+        "source": "overture",
+        "id": "47fbc120-07a7-4629-bbc5-010c0cad9b43",
+        "name": "The Fine Arts Zanabazar Museum",
+        "distanceM": 369,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.918,
+        "authorLon": 106.913
+      }
+    },
+    {
+      "id": "pick-uln-national-museum",
+      "title": "National Museum of Mongolia",
+      "nameLocal": "Монголын Үндэсний музей",
+      "category": "museum",
+      "summary": "Survey of Mongolian history and the many ethnic groups' costumes, near Sukhbaatar Square.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "National Museum of Mongolia, Ulaanbaatar",
+      "lat": 47.92064,
+      "lon": 106.91542,
+      "verified": {
+        "source": "overture",
+        "id": "8db39d2b-006d-455e-9d85-55805c68ba13",
+        "name": "National Museum of Mongolia",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.921,
+        "authorLon": 106.916
+      }
+    },
+    {
+      "id": "pick-uln-dinosaur-museum",
+      "title": "Central Museum of Mongolian Dinosaurs",
+      "nameLocal": "Монголын үлэг гүрвэлийн төв музей",
+      "category": "museum",
+      "summary": "Small museum of Gobi fossils, including a returned Tarbosaurus skeleton and the fighting dinosaurs cast.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Central Museum of Mongolian Dinosaurs, Ulaanbaatar",
+      "lat": 47.92293,
+      "lon": 106.90611,
+      "verified": {
+        "source": "overture",
+        "id": "10eccaa6-f47c-4767-b5cc-0aee07aa5614",
+        "name": "Үлэг Гүрвэлийн Төв Музей",
+        "distanceM": 1154,
+        "score": 0.84,
+        "release": "2026-12-16.0",
+        "authorLat": 47.914,
+        "authorLon": 106.914,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-uln-opera-theatre",
+      "title": "State Opera and Ballet Theatre",
+      "nameLocal": "Улсын Дуурь Бүжгийн Эрдмийн Театр",
+      "category": "performance",
+      "summary": "Salmon-pink 1960s theatre on the east side of the square staging opera and ballet through the season.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "State Opera and Ballet Theatre, Ulaanbaatar",
+      "lat": 47.91851,
+      "lon": 106.91946,
+      "verified": {
+        "source": "overture",
+        "id": "cf41325f-d033-4e2d-807c-b97a5932ee27",
+        "name": "Улсын Дуурь Бүжгийн Эрдмийн Театр",
+        "distanceM": 128,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.918,
+        "authorLon": 106.921
+      }
+    },
+    {
+      "id": "pick-uln-zaisan",
+      "title": "Zaisan Memorial",
+      "nameLocal": "Зайсан толгой",
+      "category": "viewpoint",
+      "summary": "Soviet-era hilltop memorial with a circular mosaic, reached by stairs, with a view over the whole valley.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Zaisan Memorial, Ulaanbaatar",
+      "lat": 47.885,
+      "lon": 106.917,
+      "verified": null
+    },
+    {
+      "id": "pick-uln-state-department-store",
+      "title": "State Department Store",
+      "nameLocal": "Их Дэлгүүр",
+      "category": "shopping",
+      "summary": "Long-running department store on Peace Avenue with a floor of cashmere, felt goods and souvenirs.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "State Department Store, Ulaanbaatar",
+      "lat": 47.91679,
+      "lon": 106.90631,
+      "verified": {
+        "source": "overture",
+        "id": "cb5fcd12-16b9-456b-9b15-dc34e4b21215",
+        "name": "State Department Store",
+        "distanceM": 131,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.916,
+        "authorLon": 106.905
+      }
+    },
+    {
+      "id": "pick-uln-narantuul",
+      "title": "Narantuul Market",
+      "nameLocal": "Нарантуул зах",
+      "category": "market",
+      "summary": "Sprawling open market east of the centre selling ger furniture, boots, saddles and cheap clothes; mind your bag.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Narantuul Market, Ulaanbaatar",
+      "lat": 47.90925,
+      "lon": 106.94761,
+      "verified": {
+        "source": "overture",
+        "id": "56b69d14-dcde-4910-a234-87e280f74e10",
+        "name": "Naran Tuul Market",
+        "distanceM": 927,
+        "score": 0.877,
+        "release": "2026-12-16.0",
+        "authorLat": 47.91,
+        "authorLon": 106.96,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-uln-mercury-market",
+      "title": "Mercury Market",
+      "nameLocal": "Меркури зах",
+      "category": "market",
+      "summary": "Indoor food market in the centre for dairy, dried curd, meat and imported goods, handy for picnic supplies.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercury Market, Ulaanbaatar",
+      "lat": 47.91187,
+      "lon": 106.90577,
+      "verified": {
+        "source": "overture",
+        "id": "7012347e-3a65-420f-9572-09eabfc0894b",
+        "name": "Munkhgerel Mercury Market",
+        "distanceM": 553,
+        "score": 0.722,
+        "release": "2026-12-16.0",
+        "authorLat": 47.913,
+        "authorLon": 106.913,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-uln-terelj",
+      "title": "Gorkhi-Terelj National Park",
+      "nameLocal": "Горхи-Тэрэлж байгалийн цогцолборт газар",
+      "category": "nature_spot",
+      "summary": "Granite valleys and larch forest east of the city, with Turtle Rock, horse riding and ger camps.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Gorkhi-Terelj National Park, Ulaanbaatar",
+      "lat": 47.909,
+      "lon": 107.42,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-uln-chinggis-statue",
+      "title": "Chinggis Khaan Equestrian Statue",
+      "nameLocal": "Чингис хааны морьт хөшөө",
+      "category": "monument",
+      "summary": "40-metre steel statue of Chinggis Khaan on horseback at Tsonjin Boldog; a lift climbs to a deck on the horse's head.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Chinggis Khaan Equestrian Statue, Ulaanbaatar",
+      "lat": 47.808,
+      "lon": 107.53,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-uln-hustai",
+      "title": "Hustai National Park",
+      "nameLocal": "Хустайн байгалийн цогцолборт газар",
+      "category": "nature_spot",
+      "summary": "Steppe reserve west of the city where takhi, the reintroduced Przewalski's horses, graze; sightings are best at dusk.",
+      "durationMin": 720,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Hustai National Park, Ulaanbaatar",
+      "lat": 47.68896,
+      "lon": 105.89174,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "59d3832c-87fb-4d00-8c6a-967c30a28f25",
+        "name": "Hustai National Park",
+        "distanceM": 6615,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.63,
+        "authorLon": 105.88,
+        "reviewed": true
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-uln-seoul-street",
+      "name": "Seoul Street and the centre",
+      "vibes": [
+        "central",
+        "nightlife",
+        "food"
+      ],
+      "lat": 47.913,
+      "lon": 106.91
+    },
+    {
+      "id": "area-uln-zaisan",
+      "name": "Zaisan",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 47.89,
+      "lon": 106.915
+    }
+  ]
+}

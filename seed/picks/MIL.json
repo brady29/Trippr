@@ -1,0 +1,684 @@
+{
+  "city": "MIL",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-mil-duomo",
+      "title": "Milan Cathedral",
+      "nameLocal": "Duomo di Milano",
+      "category": "place_of_worship",
+      "summary": "A marble forest of spires that took six centuries to finish; walk the rooftop terraces among the statues for a view over the city.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Duomo di Milano, Milan",
+      "lat": 45.46408,
+      "lon": 9.19192,
+      "verified": {
+        "source": "overture",
+        "id": "54ddd76d-4a17-4edd-b947-a01c8f77aa65",
+        "name": "Duomo di Milano",
+        "distanceM": 11,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.464,
+        "authorLon": 9.192
+      }
+    },
+    {
+      "id": "pick-mil-galleria-vittorio-emanuele",
+      "title": "Galleria Vittorio Emanuele II",
+      "category": "shopping",
+      "summary": "A glass-vaulted 19th-century shopping arcade beside the Duomo; spin on the bull mosaic for luck under the central dome.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Galleria Vittorio Emanuele II, Milan",
+      "lat": 45.46593,
+      "lon": 9.18996,
+      "verified": {
+        "source": "overture",
+        "id": "1125f51b-99c3-4859-9386-724315919d10",
+        "name": "Il TORO di Milano - Galleria Vittorio Emanuele II",
+        "distanceM": 9,
+        "score": 0.812,
+        "release": "2026-12-16.0",
+        "authorLat": 45.466,
+        "authorLon": 9.19
+      }
+    },
+    {
+      "id": "pick-mil-last-supper",
+      "title": "The Last Supper",
+      "nameLocal": "Cenacolo Vinciano",
+      "category": "museum",
+      "summary": "Leonardo's fresco in the refectory of Santa Maria delle Grazie, seen in small timed groups; tickets go weeks in advance.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Cenacolo Vinciano, Milan",
+      "lat": 45.46616,
+      "lon": 9.17056,
+      "verified": {
+        "source": "overture",
+        "id": "c5bb3981-1e23-4f62-988f-7382592b75d9",
+        "name": "Museo del Cenacolo Vinciano",
+        "distanceM": 39,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 45.466,
+        "authorLon": 9.171
+      }
+    },
+    {
+      "id": "pick-mil-castello-sforzesco",
+      "title": "Sforza Castle",
+      "nameLocal": "Castello Sforzesco",
+      "category": "castle_palace",
+      "summary": "A red-brick Renaissance castle housing museums, including Michelangelo's last sculpture, the Rondanini Pietà.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Castello Sforzesco, Milan",
+      "lat": 45.46999,
+      "lon": 9.17861,
+      "verified": {
+        "source": "overture",
+        "id": "5954c044-0547-4cef-b7be-3a0c2b67bc00",
+        "name": "Castello Sforzesco",
+        "distanceM": 30,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.47,
+        "authorLon": 9.179
+      }
+    },
+    {
+      "id": "pick-mil-pinacoteca-di-brera",
+      "title": "Pinacoteca di Brera",
+      "category": "gallery",
+      "summary": "Italian masters including Mantegna's Dead Christ and Hayez's The Kiss, in a palazzo at the heart of the Brera district.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Pinacoteca di Brera, Milan",
+      "lat": 45.47286,
+      "lon": 9.18738,
+      "verified": {
+        "source": "overture",
+        "id": "115279f7-ead9-4783-af2c-c9aee9cc4e86",
+        "name": "Pizzacoteca di Brera",
+        "distanceM": 107,
+        "score": 0.864,
+        "release": "2026-12-16.0",
+        "authorLat": 45.472,
+        "authorLon": 9.188
+      }
+    },
+    {
+      "id": "pick-mil-teatro-alla-scala",
+      "title": "Teatro alla Scala",
+      "category": "performance",
+      "summary": "The world's most famous opera house; if a performance is out of reach, the museum offers a peek into the auditorium.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Teatro alla Scala, Milan",
+      "lat": 45.46731,
+      "lon": 9.1895,
+      "verified": {
+        "source": "overture",
+        "id": "81802473-4350-4a51-91a0-657e42ed791f",
+        "name": "Teatro alla Scala",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.467,
+        "authorLon": 9.189
+      }
+    },
+    {
+      "id": "pick-mil-sant-ambrogio",
+      "title": "Basilica of Sant'Ambrogio",
+      "nameLocal": "Basilica di Sant'Ambrogio",
+      "category": "place_of_worship",
+      "summary": "A Romanesque brick basilica founded by Milan's patron saint in the 4th century, with a calm colonnaded atrium.",
+      "durationMin": 40,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Basilica di Sant'Ambrogio, Milan",
+      "lat": 45.46246,
+      "lon": 9.17583,
+      "verified": {
+        "source": "overture",
+        "id": "fec2a43b-3020-4acb-bd1b-069fcec8e8dd",
+        "name": "Basilica di Sant'Ambrogio",
+        "distanceM": 53,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.462,
+        "authorLon": 9.176
+      }
+    },
+    {
+      "id": "pick-mil-cimitero-monumentale",
+      "title": "Monumental Cemetery",
+      "nameLocal": "Cimitero Monumentale",
+      "category": "historic_site",
+      "summary": "An open-air museum of extravagant family tombs, from Art Nouveau angels to a miniature Trajan's Column.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Cimitero Monumentale, Milan",
+      "lat": 45.48456,
+      "lon": 9.18016,
+      "verified": {
+        "source": "overture",
+        "id": "777d9f3a-5e1a-4d19-a75f-3184871c306c",
+        "name": "Cimitero Monumentale",
+        "distanceM": 160,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.486,
+        "authorLon": 9.18
+      }
+    },
+    {
+      "id": "pick-mil-fondazione-prada",
+      "title": "Fondazione Prada",
+      "category": "gallery",
+      "summary": "Contemporary art in a converted distillery with a gold-leaf Haunted House and Bar Luce, a café designed by Wes Anderson.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Fondazione Prada, Milan",
+      "lat": 45.44427,
+      "lon": 9.20514,
+      "verified": {
+        "source": "overture",
+        "id": "c24b876a-f8de-4eb7-ba89-dc6201046919",
+        "name": "Fondazione Prada",
+        "distanceM": 94,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.444,
+        "authorLon": 9.204
+      }
+    },
+    {
+      "id": "pick-mil-museo-scienza",
+      "title": "Leonardo da Vinci Museum of Science and Technology",
+      "nameLocal": "Museo Nazionale Scienza e Tecnologia Leonardo da Vinci",
+      "category": "science_tech",
+      "summary": "Italy's largest science museum, with models of Leonardo's machines, a submarine and full-size steam trains.",
+      "durationMin": 150,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Museo Nazionale Scienza e Tecnologia Leonardo da Vinci, Milan",
+      "lat": 45.4629,
+      "lon": 9.17077,
+      "verified": {
+        "source": "overture",
+        "id": "8fcf10be-b3c7-414d-8923-c1700f14b4dc",
+        "name": "Leonardo da Vinci Museum of Science and Technology",
+        "distanceM": 101,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.462,
+        "authorLon": 9.171
+      }
+    },
+    {
+      "id": "pick-mil-hangarbicocca",
+      "title": "Pirelli HangarBicocca",
+      "category": "gallery",
+      "summary": "A vast former locomotive factory showing large-scale contemporary art, including Anselm Kiefer's Seven Heavenly Palaces towers.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Pirelli HangarBicocca, Milan",
+      "lat": 45.52063,
+      "lon": 9.21889,
+      "verified": {
+        "source": "overture",
+        "id": "6e50694b-d3d2-4adc-bf9d-86289b5744a7",
+        "name": "Pirelli Hangar Bicocca",
+        "distanceM": 80,
+        "score": 0.97,
+        "release": "2026-12-16.0",
+        "authorLat": 45.521,
+        "authorLon": 9.218
+      }
+    },
+    {
+      "id": "pick-mil-parco-sempione",
+      "title": "Parco Sempione",
+      "category": "park_garden",
+      "summary": "The city's central park behind the castle, stretching to the Arco della Pace, with the Branca Tower lookout inside it.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parco Sempione, Milan",
+      "lat": 45.47209,
+      "lon": 9.17722,
+      "verified": {
+        "source": "overture",
+        "id": "a3e81b73-0ed2-4b85-9fde-e5b2190be6a4",
+        "name": "Parco Sempione",
+        "distanceM": 201,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.473,
+        "authorLon": 9.175
+      }
+    },
+    {
+      "id": "pick-mil-biblioteca-degli-alberi",
+      "title": "Biblioteca degli Alberi",
+      "category": "park_garden",
+      "summary": "A modern botanical park beneath the Porta Nuova towers, next to the Bosco Verticale apartment blocks covered in trees.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Biblioteca degli Alberi, Milan",
+      "lat": 45.48442,
+      "lon": 9.19286,
+      "verified": {
+        "source": "overture",
+        "id": "80bb8b87-f909-42fb-840e-a0886179b19a",
+        "name": "Biblioteca degli Alberi",
+        "distanceM": 214,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.483,
+        "authorLon": 9.191
+      }
+    },
+    {
+      "id": "pick-mil-como-brunate",
+      "title": "Como–Brunate Funicular",
+      "nameLocal": "Funicolare Como-Brunate",
+      "category": "viewpoint",
+      "summary": "A funicular up from Como's lakefront to the village of Brunate for views over Lake Como, an hour from Milan by train.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Funicolare Como-Brunate, Como",
+      "dayTrip": true,
+      "lat": 45.81765,
+      "lon": 9.08282,
+      "verified": {
+        "source": "overture",
+        "id": "f4f47cd6-b11d-489e-ba33-0a02bc764b9c",
+        "name": "Funicolare Como-Brunate",
+        "distanceM": 571,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.814,
+        "authorLon": 9.088
+      }
+    },
+    {
+      "id": "pick-mil-bergamo-citta-alta",
+      "title": "Bergamo Upper Town",
+      "nameLocal": "Città Alta",
+      "category": "historic_site",
+      "summary": "Venetian-walled hilltop old town reached by funicular, with the Colleoni Chapel and Piazza Vecchia; an hour by train.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Città Alta, Bergamo",
+      "dayTrip": true,
+      "lat": 45.70451,
+      "lon": 9.66436,
+      "verified": {
+        "source": "overture",
+        "id": "12e9b6cc-7fc7-4770-ba70-3c4bebda6f68",
+        "name": "Citta Alta",
+        "distanceM": 192,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.704,
+        "authorLon": 9.662
+      }
+    },
+    {
+      "id": "pick-mil-luini",
+      "title": "Luini",
+      "category": "street_food",
+      "summary": "A bakery behind the Duomo frying panzerotti, pockets of dough stuffed with tomato and mozzarella, since 1949.",
+      "durationMin": 15,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Luini, Milan",
+      "lat": 45.465,
+      "lon": 9.192,
+      "verified": null
+    },
+    {
+      "id": "pick-mil-pasticceria-marchesi",
+      "title": "Pasticceria Marchesi",
+      "category": "cafe",
+      "summary": "A pastry shop and café founded in 1824, all wood panelling and glass cases; stop for a cappuccino and a slice of panettone.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Pasticceria Marchesi, Milan",
+      "lat": 45.46835,
+      "lon": 9.19512,
+      "verified": {
+        "source": "overture",
+        "id": "581f9859-944a-4d3b-9be7-79b457c42ab0",
+        "name": "Pasticceria Marchesi",
+        "distanceM": 1237,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.465,
+        "authorLon": 9.18
+      }
+    },
+    {
+      "id": "pick-mil-peck",
+      "title": "Peck",
+      "category": "market",
+      "summary": "Milan's grand delicatessen since 1883, with counters of cheeses, cured meats, risotto ingredients and a wine cellar.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Peck, Milan",
+      "lat": 45.46354,
+      "lon": 9.18699,
+      "verified": {
+        "source": "overture",
+        "id": "a5803831-a24b-4c3a-b64a-15b2ce3e3f89",
+        "name": "Peck",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.463,
+        "authorLon": 9.187
+      }
+    },
+    {
+      "id": "pick-mil-mercato-centrale",
+      "title": "Mercato Centrale Milano",
+      "category": "street_food",
+      "summary": "A food hall inside Milano Centrale station with stalls of pizza, pasta, lampredotto and gelato at shared tables.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercato Centrale Milano, Milan",
+      "lat": 45.48676,
+      "lon": 9.20361,
+      "verified": {
+        "source": "overture",
+        "id": "36c30d97-a229-437e-9f2b-f718bf92c16b",
+        "name": "Mercato Centrale Milano",
+        "distanceM": 198,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.485,
+        "authorLon": 9.204
+      }
+    },
+    {
+      "id": "pick-mil-bar-basso",
+      "title": "Bar Basso",
+      "category": "bar",
+      "summary": "The bar that invented the Negroni Sbagliato, served in giant goblets; a classic aperitivo stop.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Bar Basso, Milan",
+      "lat": 45.47683,
+      "lon": 9.21753,
+      "verified": {
+        "source": "overture",
+        "id": "a6fc192b-f51d-4c55-805f-f103ca398834",
+        "name": "Bar Basso",
+        "distanceM": 309,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.479,
+        "authorLon": 9.22
+      }
+    },
+    {
+      "id": "pick-mil-naviglio-grande",
+      "title": "Naviglio Grande",
+      "category": "bar",
+      "summary": "A canal lined with aperitivo bars and restaurants, busy from sunset; a big antiques market fills its banks monthly.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Naviglio Grande, Milan",
+      "lat": 45.45201,
+      "lon": 9.17588,
+      "verified": {
+        "source": "overture",
+        "id": "a3d1d7bb-8f34-4935-80ba-b7cec8ecac17",
+        "name": "Naviglio Grande",
+        "distanceM": 225,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.452,
+        "authorLon": 9.173
+      }
+    },
+    {
+      "id": "pick-mil-via-monte-napoleone",
+      "title": "Via Monte Napoleone",
+      "category": "shopping",
+      "summary": "The main street of the Quadrilatero della Moda fashion district, lined with the flagships of Italy's big fashion houses.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Via Monte Napoleone, Milan",
+      "lat": 45.46841,
+      "lon": 9.19502,
+      "verified": {
+        "source": "overture",
+        "id": "7df2bd2c-04d6-424a-bdfb-879e90dbd42f",
+        "name": "Via Monte Napoleone",
+        "distanceM": 89,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.468,
+        "authorLon": 9.196
+      }
+    },
+    {
+      "id": "pick-mil-san-siro",
+      "title": "San Siro Stadium",
+      "nameLocal": "Stadio Giuseppe Meazza",
+      "category": "sports_venue",
+      "summary": "The shared home of AC Milan and Inter, with spiral ramp towers at each corner; museum tours run on non-match days.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Stadio Giuseppe Meazza, Milan",
+      "lat": 45.47797,
+      "lon": 9.12372,
+      "verified": {
+        "source": "overture",
+        "id": "498f027c-def9-4d05-8b3f-ee9317aab257",
+        "name": "Stadio San Siro \"Giuseppe Meazza\"",
+        "distanceM": 22,
+        "score": 0.851,
+        "release": "2026-12-16.0",
+        "authorLat": 45.478,
+        "authorLon": 9.124
+      }
+    },
+    {
+      "id": "pick-mil-qc-termemilano",
+      "title": "QC Termemilano",
+      "category": "onsen_spa",
+      "summary": "A day spa by the old Spanish walls with heated pools, saunas and a tram carriage turned sauna; aperitivo is included in the evening.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 80,
+      "mapsQuery": "QC Termemilano, Milan",
+      "lat": 45.45173,
+      "lon": 9.20172,
+      "verified": {
+        "source": "overture",
+        "id": "7327e0ba-1d97-4dfb-8e57-f04a93c5dd49",
+        "name": "QC Termemilano",
+        "distanceM": 214,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.452,
+        "authorLon": 9.199
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-mil-brera",
+      "name": "Brera",
+      "vibes": [
+        "central",
+        "culture",
+        "nightlife"
+      ],
+      "lat": 45.472,
+      "lon": 9.187
+    },
+    {
+      "id": "area-mil-navigli",
+      "name": "Navigli",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": 45.451,
+      "lon": 9.176
+    },
+    {
+      "id": "area-mil-centrale",
+      "name": "Centrale",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 45.484,
+      "lon": 9.204
+    },
+    {
+      "id": "area-mil-porta-venezia",
+      "name": "Porta Venezia",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 45.476,
+      "lon": 9.206
+    }
+  ]
+}

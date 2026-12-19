@@ -1,0 +1,388 @@
+{
+  "city": "ENI",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-eni-big-lagoon",
+      "title": "Big Lagoon",
+      "category": "nature_spot",
+      "summary": "An emerald lagoon inside the cliffs of Miniloc Island, best explored by kayak; part of the Tour A boat trips from town.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Big Lagoon, El Nido",
+      "lat": 11.135,
+      "lon": 119.327,
+      "verified": null
+    },
+    {
+      "id": "pick-eni-small-lagoon",
+      "title": "Small Lagoon",
+      "category": "nature_spot",
+      "summary": "A sheltered pool reached by swimming or kayaking through a narrow gap in the limestone wall of Miniloc Island.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Small Lagoon, El Nido",
+      "lat": 11.142,
+      "lon": 119.322,
+      "verified": null
+    },
+    {
+      "id": "pick-eni-snake-island",
+      "title": "Snake Island",
+      "category": "nature_spot",
+      "summary": "A winding sandbar that appears at low tide; climb the short trail behind it for a view of the S-shaped spit across Bacuit Bay.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Snake Island, El Nido",
+      "lat": 11.153,
+      "lon": 119.343,
+      "verified": null
+    },
+    {
+      "id": "pick-eni-helicopter-island",
+      "title": "Helicopter Island",
+      "nameLocal": "Dilumacad Island",
+      "category": "beach",
+      "summary": "An island shaped like a helicopter from afar, with a white-sand beach and easy snorkeling, a common stop on the Tour C route.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Helicopter Island, El Nido",
+      "lat": 11.19828,
+      "lon": 119.33943,
+      "verified": {
+        "source": "overture",
+        "id": "389908bf-c7af-4db8-9ee5-e9d0c573d023",
+        "name": "Dilumacad",
+        "distanceM": 2075,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": 11.209,
+        "authorLon": 119.355,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-eni-cadlao-island",
+      "title": "Cadlao Island",
+      "category": "nature_spot",
+      "summary": "The biggest island in Bacuit Bay, a jungle-covered peak rising straight out of the sea right off El Nido town, with a lagoon on its far side.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Cadlao Island, El Nido",
+      "lat": 11.20083,
+      "lon": 119.3724,
+      "verified": {
+        "source": "overture",
+        "id": "3843f53d-79f6-4f88-b409-77c00f96ede8",
+        "name": "Cadlao Island",
+        "distanceM": 3158,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.21,
+        "authorLon": 119.345,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-eni-hidden-beach",
+      "title": "Hidden Beach",
+      "category": "beach",
+      "summary": "A cove on Matinloc Island tucked behind karst walls, entered by wading through a gap in the rocks on the Tour C boat trip.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Hidden Beach, El Nido",
+      "lat": 11.117,
+      "lon": 119.287,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-eni-el-nido-beach",
+      "title": "El Nido Town Beach",
+      "category": "beach",
+      "summary": "The busy shore in front of town where island-hopping boats leave; at dusk Cadlao Island turns into a silhouette across the bay.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "El Nido Town Beach, El Nido",
+      "lat": 11.18122,
+      "lon": 119.39101,
+      "verified": {
+        "source": "overture",
+        "id": "3ecb4e9d-bdab-4718-954b-b693452c55b2",
+        "name": "The Beach House El Nido",
+        "distanceM": 135,
+        "score": 0.846,
+        "release": "2026-12-16.0",
+        "authorLat": 11.18,
+        "authorLon": 119.391
+      }
+    },
+    {
+      "id": "pick-eni-seven-commandos",
+      "title": "Seven Commandos Beach",
+      "category": "beach",
+      "summary": "A palm-lined beach north of town with a bar and calm swimming, reachable by boat or a short ride and walk.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Seven Commandos Beach, El Nido",
+      "lat": 11.17367,
+      "lon": 119.37882,
+      "verified": {
+        "source": "overture",
+        "id": "84e41b5d-9871-45fd-8307-29b91217642a",
+        "name": "Seven Commandos Beach",
+        "distanceM": 5009,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.218,
+        "authorLon": 119.387,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-eni-las-cabanas",
+      "title": "Las Cabañas Beach",
+      "category": "beach",
+      "summary": "A sunset beach south of town with bars on the sand and a zipline out to a small island; take a tricycle around golden hour.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Las Cabañas Beach, El Nido",
+      "lat": 11.14594,
+      "lon": 119.39622,
+      "verified": {
+        "source": "overture",
+        "id": "f43cea73-28e2-46b4-8384-d9e27da25aef",
+        "name": "Las Cabanas Beach, El Nido, Palawan",
+        "distanceM": 1616,
+        "score": 0.698,
+        "release": "2026-12-16.0",
+        "authorLat": 11.15,
+        "authorLon": 119.382,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-eni-corong-corong",
+      "title": "Corong Corong",
+      "category": "beach",
+      "summary": "A quieter strip of guesthouses and sunset bars just south of town, facing the islands of Bacuit Bay.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Corong Corong, El Nido",
+      "lat": 11.16331,
+      "lon": 119.39711,
+      "verified": {
+        "source": "overture",
+        "id": "4334c2ab-4bb9-4473-8fe7-1fd5344d2b60",
+        "name": "Corong Corong Beach",
+        "distanceM": 1248,
+        "score": 0.789,
+        "release": "2026-12-16.0",
+        "authorLat": 11.166,
+        "authorLon": 119.386,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-eni-lio-beach",
+      "title": "Lio Beach",
+      "category": "beach",
+      "summary": "A long, calm beach by the airport with a planned village of cafés and shops behind it; good for a slow afternoon swim.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lio Beach, El Nido",
+      "lat": 11.208,
+      "lon": 119.405,
+      "verified": null
+    },
+    {
+      "id": "pick-eni-nacpan-beach",
+      "title": "Nacpan Beach",
+      "category": "beach",
+      "summary": "Four kilometres of golden sand and palms north of town; a viewpoint at one end looks over the twin bays of Nacpan and Calitang.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Nacpan Beach, El Nido",
+      "lat": 11.31244,
+      "lon": 119.42099,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "eea3452e-d971-4a68-80a1-f92e17775032",
+        "name": "Nacpan Beach",
+        "distanceM": 902,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.32,
+        "authorLon": 119.418
+      }
+    },
+    {
+      "id": "pick-eni-duli-beach",
+      "title": "Duli Beach",
+      "category": "beach",
+      "summary": "A remote, wide beach in the far north with surfable waves in the northeast monsoon season and very few people.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Duli Beach, El Nido",
+      "lat": 11.35057,
+      "lon": 119.46111,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "23dd2c3a-17e4-40da-b446-1c43612b73ea",
+        "name": "Duli Beach",
+        "distanceM": 1444,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.36,
+        "authorLon": 119.452
+      }
+    },
+    {
+      "id": "pick-eni-art-cafe",
+      "title": "Art Café",
+      "category": "restaurant",
+      "summary": "A long-running café above a travel desk in town, serving coffee, pizza and Filipino plates with a view of the bay.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Art Café, El Nido",
+      "lat": 11.179,
+      "lon": 119.391,
+      "verified": null
+    },
+    {
+      "id": "pick-eni-trattoria-altrove",
+      "title": "Trattoria Altrove",
+      "category": "restaurant",
+      "summary": "An Italian trattoria in town known for wood-fired pizza; it gets busy, so arrive early in the evening.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Trattoria Altrove, El Nido",
+      "lat": 11.18143,
+      "lon": 119.3913,
+      "verified": {
+        "source": "overture",
+        "id": "c27ed80a-7984-4a9d-a1a3-6f3c015d06e0",
+        "name": "Trattoria Altrove",
+        "distanceM": 213,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.18,
+        "authorLon": 119.39
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-eni-town",
+      "name": "El Nido Town (Poblacion)",
+      "vibes": [
+        "central",
+        "nightlife",
+        "food",
+        "budget"
+      ],
+      "lat": 11.18,
+      "lon": 119.391
+    },
+    {
+      "id": "area-eni-corong-corong",
+      "name": "Corong Corong",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 11.166,
+      "lon": 119.386
+    },
+    {
+      "id": "area-eni-lio",
+      "name": "Lio Beach",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 11.208,
+      "lon": 119.405
+    }
+  ]
+}

@@ -1,0 +1,617 @@
+{
+  "city": "LYO",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-lyo-fourviere",
+      "title": "Basilica of Notre-Dame de Fourvière",
+      "nameLocal": "Basilique Notre-Dame de Fourvière",
+      "category": "place_of_worship",
+      "summary": "Mosaic-covered basilica on the hill above the old town; the esplanade beside it looks across the rooftops to the Alps on clear days.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Basilique Notre-Dame de Fourvière, Lyon",
+      "lat": 45.76226,
+      "lon": 4.82245,
+      "verified": {
+        "source": "overture",
+        "id": "846aad3a-4616-42f1-970c-192acac1e392",
+        "name": "Basilique Notre-Dame de Fourvière",
+        "distanceM": 45,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.762,
+        "authorLon": 4.822
+      }
+    },
+    {
+      "id": "pick-lyo-vieux-lyon",
+      "title": "Vieux Lyon",
+      "category": "historic_site",
+      "summary": "Renaissance quarter along the Saône; slip through the hidden traboule passages linking courtyards, such as the Longue Traboule on Rue Saint-Jean.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Vieux Lyon, Lyon",
+      "lat": 45.76234,
+      "lon": 4.8276,
+      "verified": {
+        "source": "overture",
+        "id": "f2c709d0-b265-4987-9cc1-c49f56085ab1",
+        "name": "Restaurant le Vieux Lyon",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.762,
+        "authorLon": 4.827
+      }
+    },
+    {
+      "id": "pick-lyo-lugdunum",
+      "title": "Lugdunum Museum and Roman Theatres",
+      "nameLocal": "Lugdunum – Musée et théâtres romains",
+      "category": "museum",
+      "summary": "Two Roman theatres carved into Fourvière hill, with a museum built into the slope showing mosaics and the Claudian bronze tablet.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Lugdunum – Musée et théâtres romains, Lyon",
+      "lat": 45.76051,
+      "lon": 4.82006,
+      "verified": {
+        "source": "overture",
+        "id": "714495b3-4d5b-4a9d-b250-ecc289dbe58d",
+        "name": "Lugdunum - musée et théâtres romains",
+        "distanceM": 57,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.76,
+        "authorLon": 4.82
+      }
+    },
+    {
+      "id": "pick-lyo-musee-des-confluences",
+      "title": "Musée des Confluences",
+      "category": "museum",
+      "summary": "A crystal-and-steel cloud of a building at the meeting of the Rhône and Saône, mixing natural history, anthropology and science.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Musée des Confluences, Lyon",
+      "lat": 45.73266,
+      "lon": 4.81843,
+      "verified": {
+        "source": "overture",
+        "id": "987958e6-2362-4e4a-bd98-86a2c7253380",
+        "name": "Musée des Confluences",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.733,
+        "authorLon": 4.818
+      }
+    },
+    {
+      "id": "pick-lyo-beaux-arts",
+      "title": "Musée des Beaux-Arts de Lyon",
+      "category": "museum",
+      "summary": "One of France's largest fine-art museums, in a former abbey on Place des Terreaux; its cloister garden is free to sit in.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Musée des Beaux-Arts de Lyon, Lyon",
+      "lat": 45.76685,
+      "lon": 4.83363,
+      "verified": {
+        "source": "overture",
+        "id": "bfb7d665-1c33-4ca8-830d-181828f47f25",
+        "name": "Musée des beaux-arts de Lyon",
+        "distanceM": 33,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.767,
+        "authorLon": 4.834
+      }
+    },
+    {
+      "id": "pick-lyo-musee-miniature-cinema",
+      "title": "Musée Miniature et Cinéma",
+      "category": "museum",
+      "summary": "Old-town museum of film props, special-effects makeup and painstaking miniature rooms, housed in a 16th-century building.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 18,
+      "mapsQuery": "Musée Miniature et Cinéma, Lyon",
+      "lat": 45.76188,
+      "lon": 4.8273,
+      "verified": {
+        "source": "overture",
+        "id": "5a8e60f2-6cf6-4aad-aff0-c5785bd1051a",
+        "name": "Musée Cinéma et Miniature",
+        "distanceM": 27,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.762,
+        "authorLon": 4.827
+      }
+    },
+    {
+      "id": "pick-lyo-institut-lumiere",
+      "title": "Institut Lumière",
+      "category": "museum",
+      "summary": "The Lumière brothers' family villa beside the factory where cinema's first film was shot, with early cameras and screenings.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Institut Lumière, Lyon",
+      "lat": 45.74511,
+      "lon": 4.8702,
+      "verified": {
+        "source": "overture",
+        "id": "f991bac4-ecc5-4f05-8cbb-a6ba9aa32f22",
+        "name": "Institut Lumière",
+        "distanceM": 20,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.745,
+        "authorLon": 4.87
+      }
+    },
+    {
+      "id": "pick-lyo-place-bellecour",
+      "title": "Place Bellecour",
+      "category": "landmark",
+      "summary": "A vast red-gravel square with Louis XIV on horseback, the hub of the Presqu'île; walk north from here up Rue de la République.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Place Bellecour, Lyon",
+      "lat": 45.7577,
+      "lon": 4.83217,
+      "verified": {
+        "source": "overture",
+        "id": "98bfae8d-f573-42ac-96fa-78b3697e098f",
+        "name": "Place Bellecour",
+        "distanceM": 36,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.758,
+        "authorLon": 4.832
+      }
+    },
+    {
+      "id": "pick-lyo-mur-des-canuts",
+      "title": "Mur des Canuts",
+      "category": "landmark",
+      "summary": "Europe's largest trompe-l'œil mural, a whole Croix-Rousse building painted as a street scene that is repainted as the years pass.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mur des Canuts, Lyon",
+      "lat": 45.77803,
+      "lon": 4.828,
+      "verified": {
+        "source": "overture",
+        "id": "0e535f58-d855-443d-80c0-44c85052ecc9",
+        "name": "Mur des Canuts",
+        "distanceM": 115,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.777,
+        "authorLon": 4.828
+      }
+    },
+    {
+      "id": "pick-lyo-parc-tete-d-or",
+      "title": "Parc de la Tête d'Or",
+      "category": "park_garden",
+      "summary": "A 117-hectare park with a boating lake, rose gardens, greenhouses and a free zoo with giraffes and an African plain.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parc de la Tête d'Or, Lyon",
+      "lat": 45.7756,
+      "lon": 4.85046,
+      "verified": {
+        "source": "overture",
+        "id": "4020d4fc-5752-4e77-8e72-d07d7a6b2e16",
+        "name": "Parc de la Tete d'Or",
+        "distanceM": 332,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.778,
+        "authorLon": 4.853
+      }
+    },
+    {
+      "id": "pick-lyo-berges-du-rhone",
+      "title": "Berges du Rhône",
+      "category": "park_garden",
+      "summary": "Five kilometres of riverside promenade for cycling and running, with moored barges serving drinks as the sun sets over the Presqu'île.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Berges du Rhône, Lyon",
+      "lat": 45.7543,
+      "lon": 4.83798,
+      "verified": {
+        "source": "overture",
+        "id": "ee8c0323-ed3a-490a-8e0b-14783d03f2d8",
+        "name": "Berges du Rhône",
+        "distanceM": 492,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.757,
+        "authorLon": 4.843
+      }
+    },
+    {
+      "id": "pick-lyo-jardin-du-rosaire",
+      "title": "Jardin du Rosaire",
+      "category": "park_garden",
+      "summary": "Terraced garden path climbing from Vieux Lyon to Fourvière, a greener alternative to the funicular with views at every bend.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jardin du Rosaire, Lyon",
+      "lat": 45.76363,
+      "lon": 4.82218,
+      "verified": {
+        "source": "overture",
+        "id": "be860bfb-98fd-4d3f-ac6a-7078ee400e23",
+        "name": "Jardins du Rosaire",
+        "distanceM": 305,
+        "score": 0.826,
+        "release": "2026-12-16.0",
+        "authorLat": 45.763,
+        "authorLon": 4.826
+      }
+    },
+    {
+      "id": "pick-lyo-annecy",
+      "title": "Lake Annecy",
+      "nameLocal": "Lac d'Annecy",
+      "category": "nature_spot",
+      "summary": "Clear Alpine lake below forested peaks, with a canal-laced old town for strolling and beaches for swimming; about two hours away.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lac d'Annecy, Annecy",
+      "dayTrip": true,
+      "lat": 45.89854,
+      "lon": 6.12803,
+      "verified": {
+        "source": "overture",
+        "id": "e096c205-e13f-4d08-8c4f-1bccf4f0e7bd",
+        "name": "Lake Annecy",
+        "distanceM": 90,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.899,
+        "authorLon": 6.129
+      }
+    },
+    {
+      "id": "pick-lyo-perouges",
+      "title": "Pérouges",
+      "category": "historic_site",
+      "summary": "A walled medieval hill village of cobbles and timber houses 35 km northeast; order the sugary galette at a café on the main square.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Pérouges, Pérouges",
+      "dayTrip": true,
+      "lat": 45.8991,
+      "lon": 5.18074,
+      "verified": {
+        "source": "overture",
+        "id": "507712bb-fc00-4e98-89df-2c6ddc9720bd",
+        "name": "City Perouges",
+        "distanceM": 548,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 45.904,
+        "authorLon": 5.18
+      }
+    },
+    {
+      "id": "pick-lyo-halles-paul-bocuse",
+      "title": "Les Halles de Lyon Paul Bocuse",
+      "category": "market",
+      "summary": "Lyon's covered food hall of cheesemongers, charcutiers and oyster bars; take a seat at a counter for a late-morning plate.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Les Halles de Lyon Paul Bocuse, Lyon",
+      "lat": 45.76302,
+      "lon": 4.85066,
+      "verified": {
+        "source": "overture",
+        "id": "ee1595fc-c3bc-4ea4-8777-1d413609226c",
+        "name": "Les Halles de Lyon Paul Bocuse",
+        "distanceM": 26,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.763,
+        "authorLon": 4.851
+      }
+    },
+    {
+      "id": "pick-lyo-croix-rousse-market",
+      "title": "Croix-Rousse Market",
+      "nameLocal": "Marché de la Croix-Rousse",
+      "category": "market",
+      "summary": "A long morning market along the boulevard on the silk-weavers' hill, busiest on Sundays, with local cheeses and producers.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Marché de la Croix-Rousse, Lyon",
+      "lat": 45.77277,
+      "lon": 4.82124,
+      "verified": {
+        "source": "overture",
+        "id": "94bd2a3f-ea07-4a26-988e-6e62b66ac5b1",
+        "name": "Le Marche de la Croix Rousse",
+        "distanceM": 871,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.775,
+        "authorLon": 4.832
+      }
+    },
+    {
+      "id": "pick-lyo-cafe-comptoir-abel",
+      "title": "Café Comptoir Abel",
+      "category": "restaurant",
+      "summary": "A wood-panelled bouchon from 1928 serving Lyonnais classics like quenelles in crayfish sauce and andouillette.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Café Comptoir Abel, Lyon",
+      "lat": 45.75405,
+      "lon": 4.82583,
+      "verified": {
+        "source": "overture",
+        "id": "7c5f9748-c264-4afe-81ad-52795850f86f",
+        "name": "Café Comptoir Abel",
+        "distanceM": 15,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.754,
+        "authorLon": 4.826
+      }
+    },
+    {
+      "id": "pick-lyo-rue-merciere",
+      "title": "Rue Mercière",
+      "category": "street_food",
+      "summary": "A pedestrian Presqu'île street lined end to end with restaurant terraces, from traditional bouchons to pizzerias.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Rue Mercière, Lyon",
+      "lat": 45.76225,
+      "lon": 4.83273,
+      "verified": {
+        "source": "overture",
+        "id": "d11f51b9-f9b7-4c7f-b57f-998851604dc3",
+        "name": "Rue Mercière",
+        "distanceM": 35,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.762,
+        "authorLon": 4.833
+      }
+    },
+    {
+      "id": "pick-lyo-ninkasi-gerland",
+      "title": "Ninkasi Gerland",
+      "category": "bar",
+      "summary": "The original brewpub of Lyon's home-grown craft brewery, with burgers, a big terrace and concerts in the venue next door.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Ninkasi Gerland, Lyon",
+      "lat": 45.731,
+      "lon": 4.832,
+      "verified": null
+    },
+    {
+      "id": "pick-lyo-le-sucre",
+      "title": "Le Sucre",
+      "category": "nightlife",
+      "summary": "Rooftop club on the old La Sucrière sugar warehouse at Confluence, known for electronic music and sunset sessions over the Saône.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "views"
+      ],
+      "mapsQuery": "Le Sucre, Lyon",
+      "lat": 45.737,
+      "lon": 4.817,
+      "verified": null
+    },
+    {
+      "id": "pick-lyo-opera-de-lyon",
+      "title": "Opéra de Lyon",
+      "category": "performance",
+      "summary": "A 19th-century opera house crowned by Jean Nouvel's glass barrel vault, staging opera, dance and free jazz in the summer foyer.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Opéra de Lyon, Lyon",
+      "lat": 45.76781,
+      "lon": 4.83576,
+      "verified": {
+        "source": "overture",
+        "id": "c512b104-64c5-4488-9d04-b12e5a0c9473",
+        "name": "Opéra De Lyon",
+        "distanceM": 29,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.768,
+        "authorLon": 4.836
+      }
+    },
+    {
+      "id": "pick-lyo-groupama-stadium",
+      "title": "Groupama Stadium",
+      "category": "sports_venue",
+      "summary": "Olympique Lyonnais' 59,000-seat stadium in Décines, reached by tram T3; match nights fill the trams with fans.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Groupama Stadium, Lyon",
+      "lat": 45.77151,
+      "lon": 4.98052,
+      "verified": {
+        "source": "overture",
+        "id": "f974d18d-bb97-4bd4-8e63-a2d559769e46",
+        "name": "Groupama Stadium",
+        "distanceM": 733,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.765,
+        "authorLon": 4.982
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-lyo-presqu-ile",
+      "name": "Presqu'île",
+      "vibes": [
+        "central",
+        "transit",
+        "food",
+        "nightlife"
+      ],
+      "lat": 45.762,
+      "lon": 4.835
+    },
+    {
+      "id": "area-lyo-vieux-lyon",
+      "name": "Vieux Lyon",
+      "vibes": [
+        "culture",
+        "food"
+      ],
+      "lat": 45.762,
+      "lon": 4.827
+    },
+    {
+      "id": "area-lyo-croix-rousse",
+      "name": "Croix-Rousse",
+      "vibes": [
+        "quiet",
+        "food",
+        "culture"
+      ],
+      "lat": 45.774,
+      "lon": 4.831
+    },
+    {
+      "id": "area-lyo-part-dieu",
+      "name": "Part-Dieu",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 45.761,
+      "lon": 4.857
+    }
+  ]
+}

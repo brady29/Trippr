@@ -1,0 +1,643 @@
+{
+  "city": "VBB",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-vbb-st-marks-basilica",
+      "title": "St Mark's Basilica",
+      "nameLocal": "Basilica di San Marco",
+      "category": "place_of_worship",
+      "summary": "Byzantine basilica glowing with gold mosaics; book a slot online and visit the museum loggia above the piazza.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Basilica di San Marco, Venice",
+      "lat": 45.43455,
+      "lon": 12.33967,
+      "verified": {
+        "source": "overture",
+        "id": "3ea83562-8b9c-4336-bc00-6c6756167532",
+        "name": "Basilica di San Marco",
+        "distanceM": 56,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.435,
+        "authorLon": 12.34
+      }
+    },
+    {
+      "id": "pick-vbb-doges-palace",
+      "title": "Doge's Palace",
+      "nameLocal": "Palazzo Ducale",
+      "category": "castle_palace",
+      "summary": "Gothic palace of the Venetian Republic, with Tintoretto's vast Paradise, the prisons and the inside of the Bridge of Sighs.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Palazzo Ducale, Venice",
+      "lat": 45.43368,
+      "lon": 12.3404,
+      "verified": {
+        "source": "overture",
+        "id": "eb8adfb8-8ce8-49e6-8977-df371973bced",
+        "name": "Palazzo Ducale",
+        "distanceM": 47,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.434,
+        "authorLon": 12.34
+      }
+    },
+    {
+      "id": "pick-vbb-campanile",
+      "title": "St Mark's Campanile",
+      "nameLocal": "Campanile di San Marco",
+      "category": "viewpoint",
+      "summary": "The brick bell tower over St Mark's Square has a lift to the belfry and a view across the domes, the lagoon and the Lido.",
+      "durationMin": 40,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Campanile di San Marco, Venice",
+      "lat": 45.43406,
+      "lon": 12.33915,
+      "verified": {
+        "source": "overture",
+        "id": "ec73ca4f-a379-4e71-aac2-20fb22be35ac",
+        "name": "Campanile di San Marco",
+        "distanceM": 13,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.434,
+        "authorLon": 12.339
+      }
+    },
+    {
+      "id": "pick-vbb-rialto-bridge",
+      "title": "Rialto Bridge",
+      "nameLocal": "Ponte di Rialto",
+      "category": "landmark",
+      "summary": "The 16th-century stone bridge over the Grand Canal, lined with shops; come early to photograph it from the quieter Riva del Vin.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ponte di Rialto, Venice",
+      "lat": 45.43805,
+      "lon": 12.33593,
+      "verified": {
+        "source": "overture",
+        "id": "a40a18c3-1eeb-4acc-a076-ea88168a1f39",
+        "name": "Ponte di Rialto",
+        "distanceM": 8,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.438,
+        "authorLon": 12.336
+      }
+    },
+    {
+      "id": "pick-vbb-gallerie-dell-accademia",
+      "title": "Gallerie dell'Accademia",
+      "category": "gallery",
+      "summary": "The great collection of Venetian painting, from Bellini and Carpaccio to Titian, Veronese and Tintoretto.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Gallerie dell'Accademia, Venice",
+      "lat": 45.43827,
+      "lon": 12.33654,
+      "verified": {
+        "source": "overture",
+        "id": "1b61d0ca-23a1-48a2-a5c2-7c39b6a1f2b7",
+        "name": "Gallerie dell'Accademia",
+        "distanceM": 1048,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.431,
+        "authorLon": 12.328
+      }
+    },
+    {
+      "id": "pick-vbb-peggy-guggenheim",
+      "title": "Peggy Guggenheim Collection",
+      "category": "gallery",
+      "summary": "Peggy Guggenheim's modern art in her Grand Canal palazzo, with Pollock, Magritte and a sculpture garden.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Peggy Guggenheim Collection, Venice",
+      "lat": 45.431,
+      "lon": 12.331,
+      "verified": null,
+      "nameLocal": "Collezione Peggy Guggenheim"
+    },
+    {
+      "id": "pick-vbb-frari",
+      "title": "Frari Basilica",
+      "nameLocal": "Basilica di Santa Maria Gloriosa dei Frari",
+      "category": "place_of_worship",
+      "summary": "A Franciscan brick church holding Titian's Assumption over the high altar and Canova's pyramid tomb.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Basilica di Santa Maria Gloriosa dei Frari, Venice",
+      "lat": 45.43698,
+      "lon": 12.3266,
+      "verified": {
+        "source": "overture",
+        "id": "6d18aa40-9192-4d5a-b51d-63b4c8c80dc1",
+        "name": "Basilica Santa Maria Gloriosa dei Frari",
+        "distanceM": 47,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.437,
+        "authorLon": 12.326
+      }
+    },
+    {
+      "id": "pick-vbb-salute",
+      "title": "Santa Maria della Salute",
+      "category": "place_of_worship",
+      "summary": "A domed baroque church at the mouth of the Grand Canal, built in thanks for the end of the 1630 plague.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Santa Maria della Salute, Venice",
+      "lat": 45.43068,
+      "lon": 12.33477,
+      "verified": {
+        "source": "overture",
+        "id": "bc242984-8c20-4162-982f-733038e9c3c1",
+        "name": "Basilica di Santa Maria della Salute",
+        "distanceM": 70,
+        "score": 0.84,
+        "release": "2026-12-16.0",
+        "authorLat": 45.431,
+        "authorLon": 12.334
+      }
+    },
+    {
+      "id": "pick-vbb-san-giorgio-maggiore",
+      "title": "San Giorgio Maggiore Bell Tower",
+      "nameLocal": "Campanile di San Giorgio Maggiore",
+      "category": "viewpoint",
+      "summary": "Palladio's island church facing St Mark's, with a bell-tower lift and a quieter view of the city than the Campanile.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Campanile di San Giorgio Maggiore, Venice",
+      "lat": 45.42952,
+      "lon": 12.3438,
+      "verified": {
+        "source": "overture",
+        "id": "b44da708-32fd-415b-91ff-4d7d0bfcf1c8",
+        "name": "Campanile di San Giorgio Maggiore",
+        "distanceM": 85,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.429,
+        "authorLon": 12.343
+      }
+    },
+    {
+      "id": "pick-vbb-teatro-la-fenice",
+      "title": "Teatro La Fenice",
+      "category": "performance",
+      "summary": "Venice's gilded opera house, twice rebuilt after fires; take the audio tour by day or attend an opera at night.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Teatro La Fenice, Venice",
+      "lat": 45.43363,
+      "lon": 12.33373,
+      "verified": {
+        "source": "overture",
+        "id": "85e83ccd-b6d9-4f7a-980e-4bec0f5e7d2d",
+        "name": "Teatro La Fenice",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.434,
+        "authorLon": 12.334
+      }
+    },
+    {
+      "id": "pick-vbb-jewish-ghetto",
+      "title": "Jewish Ghetto",
+      "nameLocal": "Ghetto Ebraico",
+      "category": "historic_site",
+      "summary": "The world's first ghetto, in Cannaregio, where tall houses hide synagogues on the upper floors around Campo del Ghetto Nuovo.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Ghetto Ebraico, Venice",
+      "lat": 45.44537,
+      "lon": 12.32691,
+      "verified": {
+        "source": "overture",
+        "id": "045c88bf-7550-49a5-af2a-26d9800136df",
+        "name": "Campo Ebraico Ghetto Di Venezia",
+        "distanceM": 82,
+        "score": 0.684,
+        "release": "2026-12-16.0",
+        "authorLat": 45.445,
+        "authorLon": 12.326,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-vbb-murano-glass-museum",
+      "title": "Murano Glass Museum",
+      "nameLocal": "Museo del Vetro",
+      "category": "museum",
+      "summary": "A thousand years of glassmaking on Murano island, a short vaporetto ride away; furnace demonstrations run in nearby workshops.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Museo del Vetro, Murano",
+      "lat": 45.45656,
+      "lon": 12.35689,
+      "verified": {
+        "source": "overture",
+        "id": "6cda8504-5555-416c-b83a-9f28430a1d9c",
+        "name": "Museo del Vetro",
+        "distanceM": 285,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.455,
+        "authorLon": 12.354
+      }
+    },
+    {
+      "id": "pick-vbb-burano",
+      "title": "Burano",
+      "category": "nature_spot",
+      "summary": "A fishing island of brightly painted houses and lace shops, 45 minutes north by vaporetto; stay for a seafood risotto lunch.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Burano, Venice",
+      "lat": 45.48563,
+      "lon": 12.41693,
+      "verified": {
+        "source": "overture",
+        "id": "8438e329-5fe9-4dea-94a5-c43e85753030",
+        "name": "Isla Burano",
+        "distanceM": 70,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": 45.485,
+        "authorLon": 12.417,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-vbb-lido-beach",
+      "title": "Lido di Venezia",
+      "category": "beach",
+      "summary": "A long barrier island with sandy Adriatic beaches and Liberty-style villas, ten minutes across the lagoon by vaporetto.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Lido di Venezia, Venice",
+      "lat": 45.41716,
+      "lon": 12.36842,
+      "verified": {
+        "source": "overture",
+        "id": "92d98610-0eab-44fa-a195-be5f65bb1e0d",
+        "name": "Lido di Venezia",
+        "distanceM": 806,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.41,
+        "authorLon": 12.37
+      }
+    },
+    {
+      "id": "pick-vbb-giardini-della-biennale",
+      "title": "Giardini della Biennale",
+      "category": "park_garden",
+      "summary": "Castello's shady public gardens, home to the national pavilions of the Venice Biennale; a calm walk along the waterfront.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Giardini della Biennale, Venice",
+      "lat": 45.42907,
+      "lon": 12.35801,
+      "verified": {
+        "source": "overture",
+        "id": "d862369e-8f63-4cca-8a57-bebbf1297ccb",
+        "name": "Giardini della Biennale",
+        "distanceM": 8,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.429,
+        "authorLon": 12.358
+      }
+    },
+    {
+      "id": "pick-vbb-scrovegni-chapel",
+      "title": "Scrovegni Chapel",
+      "nameLocal": "Cappella degli Scrovegni",
+      "category": "place_of_worship",
+      "summary": "Giotto's fresco cycle covering a chapel in Padua, viewed in short timed visits; half an hour from Venice by train.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Cappella degli Scrovegni, Padova",
+      "dayTrip": true,
+      "lat": 45.41152,
+      "lon": 11.87944,
+      "verified": {
+        "source": "overture",
+        "id": "593fe2d8-9311-49c0-88ed-7fe62568434c",
+        "name": "Cappella degli Scrovegni",
+        "distanceM": 69,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.412,
+        "authorLon": 11.88
+      }
+    },
+    {
+      "id": "pick-vbb-rialto-market",
+      "title": "Rialto Market",
+      "nameLocal": "Mercato di Rialto",
+      "category": "market",
+      "summary": "Fish and produce market under Gothic arcades by the Grand Canal, trading here for 700 years; go before 10am.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mercato di Rialto, Venice",
+      "lat": 45.43962,
+      "lon": 12.33384,
+      "verified": {
+        "source": "overture",
+        "id": "3413a125-eda3-41e5-9931-765d8ee84463",
+        "name": "Rialto Market",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.44,
+        "authorLon": 12.333
+      }
+    },
+    {
+      "id": "pick-vbb-cantina-do-mori",
+      "title": "Cantina Do Mori",
+      "category": "bar",
+      "summary": "One of Venice's oldest bacari, near the Rialto, serving cicchetti and small glasses of wine (ombre) standing at the counter.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Cantina Do Mori, Venice",
+      "lat": 45.439,
+      "lon": 12.33398,
+      "verified": {
+        "source": "overture",
+        "id": "179ca5b0-14a5-413c-9b1f-4badfda3f23b",
+        "name": "Cantina Do Mori",
+        "distanceM": 1,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.439,
+        "authorLon": 12.334
+      }
+    },
+    {
+      "id": "pick-vbb-caffe-florian",
+      "title": "Caffè Florian",
+      "category": "cafe",
+      "summary": "A 1720 café of mirrored salons under the arcades of St Mark's Square; an orchestra plays outside, with a surcharge for listening.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Caffè Florian, Venice",
+      "lat": 45.43364,
+      "lon": 12.33821,
+      "verified": {
+        "source": "overture",
+        "id": "a8727a16-109d-48b5-8394-9f2b77d9fd1d",
+        "name": "Caffe Florian",
+        "distanceM": 73,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.433,
+        "authorLon": 12.338
+      }
+    },
+    {
+      "id": "pick-vbb-pasticceria-tonolo",
+      "title": "Pasticceria Tonolo",
+      "category": "dessert_bakery",
+      "summary": "A Dorsoduro pastry shop where locals stand for coffee and fritole, cream-filled doughnuts sold around Carnival.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Pasticceria Tonolo, Venice",
+      "lat": 45.43594,
+      "lon": 12.32522,
+      "verified": {
+        "source": "overture",
+        "id": "e7ad9a75-ef92-4e6d-ad52-d5eb8d462dda",
+        "name": "Pasticceria Tonolo",
+        "distanceM": 105,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.435,
+        "authorLon": 12.325
+      }
+    },
+    {
+      "id": "pick-vbb-fondamenta-misericordia",
+      "title": "Fondamenta della Misericordia",
+      "category": "bar",
+      "summary": "A Cannaregio canalside of bacari and bars where Venetians gather for spritz and cicchetti in the evening.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Fondamenta della Misericordia, Venice",
+      "lat": 45.44384,
+      "lon": 12.33501,
+      "verified": {
+        "source": "overture",
+        "id": "61cbf918-6d2e-4ee1-9e01-737ce2819800",
+        "name": "Fondamenta Misericordia - Venezia",
+        "distanceM": 158,
+        "score": 0.786,
+        "release": "2026-12-16.0",
+        "authorLat": 45.444,
+        "authorLon": 12.333,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-vbb-libreria-acqua-alta",
+      "title": "Libreria Acqua Alta",
+      "category": "shopping",
+      "summary": "A bookshop where books are kept in bathtubs and a gondola against floods, with a staircase of old books in the back yard.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Libreria Acqua Alta, Venice",
+      "lat": 45.43792,
+      "lon": 12.34229,
+      "verified": {
+        "source": "overture",
+        "id": "665456d6-e5c1-4f0e-83ce-12134eabad63",
+        "name": "Libreria Acqua Alta",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.438,
+        "authorLon": 12.342
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-vbb-san-marco",
+      "name": "San Marco",
+      "vibes": [
+        "central",
+        "culture"
+      ],
+      "lat": 45.434,
+      "lon": 12.337
+    },
+    {
+      "id": "area-vbb-cannaregio",
+      "name": "Cannaregio",
+      "vibes": [
+        "quiet",
+        "food",
+        "budget"
+      ],
+      "lat": 45.444,
+      "lon": 12.33
+    },
+    {
+      "id": "area-vbb-dorsoduro",
+      "name": "Dorsoduro",
+      "vibes": [
+        "culture",
+        "nightlife",
+        "quiet"
+      ],
+      "lat": 45.431,
+      "lon": 12.325
+    },
+    {
+      "id": "area-vbb-castello",
+      "name": "Castello",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 45.435,
+      "lon": 12.35
+    },
+    {
+      "id": "area-vbb-mestre",
+      "name": "Mestre",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 45.484,
+      "lon": 12.235
+    }
+  ]
+}

@@ -1,0 +1,440 @@
+{
+  "city": "PHH",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-phh-phewa-lake",
+      "title": "Phewa Lake",
+      "nameLocal": "फेवा ताल",
+      "category": "nature_spot",
+      "summary": "Pokhara's lake under the Annapurnas; rent a painted wooden boat and paddle out for mountain reflections on clear mornings.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Phewa Lake, Pokhara",
+      "lat": 28.21417,
+      "lon": 83.94722,
+      "verified": {
+        "source": "overture",
+        "id": "d3102a79-ab43-48d4-8312-607ee4384da9",
+        "name": "Phewa Lake",
+        "distanceM": 445,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.211,
+        "authorLon": 83.95
+      }
+    },
+    {
+      "id": "pick-phh-tal-barahi",
+      "title": "Tal Barahi Temple",
+      "category": "temple_shrine",
+      "summary": "A two-tiered pagoda temple to the goddess Barahi on an island in Phewa Lake, reached by a short boat ride.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Tal Barahi Temple, Pokhara",
+      "lat": 28.2074,
+      "lon": 83.9536,
+      "verified": {
+        "source": "overture",
+        "id": "44abd080-1493-48b6-9462-ae5209239df3",
+        "name": "Tal Barahi Temple",
+        "distanceM": 455,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.208,
+        "authorLon": 83.949
+      }
+    },
+    {
+      "id": "pick-phh-world-peace-pagoda",
+      "title": "World Peace Pagoda",
+      "category": "viewpoint",
+      "summary": "A white Buddhist stupa on the ridge south of Phewa Lake with views of the lake, the city and the Annapurna range.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "World Peace Pagoda, Pokhara",
+      "lat": 28.20114,
+      "lon": 83.94489,
+      "verified": {
+        "source": "overture",
+        "id": "946d6f7e-eca5-4db2-a98f-d12bb285af52",
+        "name": "World Peace Pagoda, Pokhara",
+        "distanceM": 18,
+        "score": 0.821,
+        "release": "2026-12-16.0",
+        "authorLat": 28.201,
+        "authorLon": 83.945
+      }
+    },
+    {
+      "id": "pick-phh-sarangkot",
+      "title": "Sarangkot",
+      "category": "viewpoint",
+      "summary": "A hilltop above the lake where crowds gather before dawn to watch sunrise on Machhapuchhre and the Annapurnas.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Sarangkot, Pokhara",
+      "lat": 28.24609,
+      "lon": 83.94873,
+      "verified": {
+        "source": "overture",
+        "id": "f8d17400-23ae-48d3-b60d-cc659d7b3f13",
+        "name": "Sarangkot",
+        "distanceM": 243,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.244,
+        "authorLon": 83.948
+      }
+    },
+    {
+      "id": "pick-phh-paragliding",
+      "title": "Sarangkot Paragliding",
+      "category": "sport_activity",
+      "summary": "Tandem paragliding flights launch from Sarangkot and glide over the lake to land in Lakeside, among the world's best sites.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Sarangkot Paragliding, Pokhara",
+      "lat": 28.243,
+      "lon": 83.947,
+      "verified": null
+    },
+    {
+      "id": "pick-phh-davis-falls",
+      "title": "Davis Falls",
+      "nameLocal": "पाताले छाँगो",
+      "category": "nature_spot",
+      "summary": "A waterfall that plunges into a deep gorge and vanishes underground, at its most powerful in the monsoon.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Davis Falls, Pokhara",
+      "lat": 28.18943,
+      "lon": 83.95905,
+      "verified": {
+        "source": "overture",
+        "id": "eb978925-bd7f-4f2f-aa9b-7389c402b26c",
+        "name": "Davis Falls : पाताले छाँगो",
+        "distanceM": 63,
+        "score": 0.688,
+        "release": "2026-12-16.0",
+        "authorLat": 28.19,
+        "authorLon": 83.959,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-phh-gupteshwor-cave",
+      "title": "Gupteshwor Mahadev Cave",
+      "category": "nature_spot",
+      "summary": "A cave temple across the road from Davis Falls; walk down past a Shiva lingam to see the falls from inside.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Gupteshwor Mahadev Cave, Pokhara",
+      "lat": 28.18924,
+      "lon": 83.95773,
+      "verified": {
+        "source": "overture",
+        "id": "35b1703a-3c40-4686-9b5e-5572bb7a5a7f",
+        "name": "Gupteshwor Mahadev Cave",
+        "distanceM": 127,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.189,
+        "authorLon": 83.959
+      }
+    },
+    {
+      "id": "pick-phh-bat-cave",
+      "title": "Bat Cave",
+      "nameLocal": "चमेरो गुफा",
+      "category": "nature_spot",
+      "summary": "A dark limestone cave north of the city where a ceiling of horseshoe bats hangs; squeeze out through a narrow exit.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Bat Cave (Chamero Gufa), Pokhara",
+      "lat": 28.263,
+      "lon": 83.977,
+      "verified": null
+    },
+    {
+      "id": "pick-phh-mountain-museum",
+      "title": "International Mountain Museum",
+      "category": "museum",
+      "summary": "Displays on the Himalayas, mountaineering history and the cultures of mountain peoples, with a climbing wall outside.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 5,
+      "mapsQuery": "International Mountain Museum, Pokhara",
+      "lat": 28.18921,
+      "lon": 83.97991,
+      "verified": {
+        "source": "overture",
+        "id": "c2a68b54-bd57-43ab-9fde-50fbf7659734",
+        "name": "International Mountain Museum",
+        "distanceM": 540,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.194,
+        "authorLon": 83.979
+      }
+    },
+    {
+      "id": "pick-phh-gurkha-museum",
+      "title": "Gurkha Memorial Museum",
+      "category": "museum",
+      "summary": "The history of Nepal's Gurkha soldiers, their regiments and Victoria Cross holders, told through uniforms and medals.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Gurkha Memorial Museum, Pokhara",
+      "lat": 28.24613,
+      "lon": 83.98856,
+      "verified": {
+        "source": "overture",
+        "id": "79eb5e04-bfe7-458c-bc5f-f44f7adfb0e9",
+        "name": "Gurkha Memorial Museum",
+        "distanceM": 1800,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.23,
+        "authorLon": 83.987
+      }
+    },
+    {
+      "id": "pick-phh-bindhyabasini",
+      "title": "Bindhyabasini Temple",
+      "category": "temple_shrine",
+      "summary": "A white shikhara temple to Durga on a hillock in the old town, busy with animal sacrifices on Saturdays.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bindhyabasini Temple, Pokhara",
+      "lat": 28.23699,
+      "lon": 83.98347,
+      "verified": {
+        "source": "overture",
+        "id": "c68d819e-47d1-42e0-83db-1459fa861979",
+        "name": "Bindabasini Temple",
+        "distanceM": 407,
+        "score": 0.933,
+        "release": "2026-12-16.0",
+        "authorLat": 28.239,
+        "authorLon": 83.98
+      }
+    },
+    {
+      "id": "pick-phh-old-bazaar",
+      "title": "Old Bazaar",
+      "nameLocal": "पुरानो बजार",
+      "category": "market",
+      "summary": "The traditional Newari trading street of Pokhara, with brick houses and old shops selling spices and copperware.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Old Bazaar, Pokhara",
+      "lat": 28.238,
+      "lon": 83.983,
+      "verified": null
+    },
+    {
+      "id": "pick-phh-seti-gorge",
+      "title": "Seti River Gorge",
+      "category": "viewpoint",
+      "summary": "A narrow gorge where the milky Seti River cuts tens of metres below the city; peer down from the K.I. Singh bridge.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "KI Singh Bridge, Pokhara",
+      "lat": 28.24572,
+      "lon": 83.98919,
+      "verified": {
+        "source": "overture",
+        "id": "c223559a-ee87-4217-9d78-d9a45eb2218d",
+        "name": "Seti River Gorge",
+        "distanceM": 1197,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.235,
+        "authorLon": 83.988
+      }
+    },
+    {
+      "id": "pick-phh-lakeside",
+      "title": "Lakeside",
+      "category": "nightlife",
+      "summary": "The lakefront strip of guesthouses, trekking shops, cafés and bars, with live music in the evenings.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Lakeside, Pokhara",
+      "lat": 28.21185,
+      "lon": 83.95732,
+      "verified": {
+        "source": "overture",
+        "id": "2fb50ea5-62f8-49d3-a504-6449ea69165b",
+        "name": "Hotel Lakeside inn",
+        "distanceM": 290,
+        "score": 0.842,
+        "release": "2026-12-16.0",
+        "authorLat": 28.214,
+        "authorLon": 83.959
+      }
+    },
+    {
+      "id": "pick-phh-begnas-lake",
+      "title": "Begnas Lake",
+      "category": "nature_spot",
+      "summary": "A quieter lake east of the city surrounded by terraced hills and fish farms, good for a boat ride away from the crowds.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Begnas Lake, Pokhara",
+      "lat": 28.17394,
+      "lon": 84.09732,
+      "verified": {
+        "source": "overture",
+        "id": "96d03109-be01-414e-9e4c-cd3f3cb06a2f",
+        "name": "Begnas Lake",
+        "distanceM": 439,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.17,
+        "authorLon": 84.097
+      }
+    },
+    {
+      "id": "pick-phh-australian-camp",
+      "title": "Australian Camp",
+      "category": "hike",
+      "summary": "A hilltop meadow reached by an easy walk from Kande, with close views of Annapurna South and Machhapuchhre.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Australian Camp, Pokhara",
+      "lat": 28.30456,
+      "lon": 83.82835,
+      "verified": {
+        "source": "overture",
+        "id": "df035921-dcab-46aa-9d30-eb93bfe145f7",
+        "name": "Australian Base Camp",
+        "distanceM": 427,
+        "score": 0.875,
+        "release": "2026-12-16.0",
+        "authorLat": 28.301,
+        "authorLon": 83.83
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-phh-lakeside",
+      "name": "Lakeside",
+      "vibes": [
+        "central",
+        "food",
+        "nightlife"
+      ],
+      "lat": 28.214,
+      "lon": 83.959
+    },
+    {
+      "id": "area-phh-damside",
+      "name": "Damside",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": 28.201,
+      "lon": 83.964
+    },
+    {
+      "id": "area-phh-north-lakeside",
+      "name": "Khahare (North Lakeside)",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": 28.225,
+      "lon": 83.953
+    }
+  ]
+}

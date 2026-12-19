@@ -1,0 +1,663 @@
+{
+  "city": "PUS",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-pus-haeundae-beach",
+      "title": "Haeundae Beach",
+      "nameLocal": "해운대해수욕장",
+      "category": "beach",
+      "summary": "City's main 1.5 km beach backed by hotels, with Dongbaek Island's coastal path at its western end.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Haeundae Beach, Busan",
+      "lat": 35.1587,
+      "lon": 129.16037,
+      "verified": {
+        "source": "overture",
+        "id": "4e3062d8-6a91-4103-815f-4cd6c6124f51",
+        "name": "Haeundae Beach",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.159,
+        "authorLon": 129.16
+      }
+    },
+    {
+      "id": "pick-pus-gwangalli-beach",
+      "title": "Gwangalli Beach",
+      "nameLocal": "광안리해수욕장",
+      "category": "beach",
+      "summary": "Beach facing Gwangan Bridge, which lights up after dark; the waterfront strip is lined with bars and raw-fish restaurants.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Gwangalli Beach, Busan",
+      "lat": 35.15352,
+      "lon": 129.11855,
+      "verified": {
+        "source": "overture",
+        "id": "63a60d1b-061b-4bc1-a44f-9d39db06289e",
+        "name": "Gwangalli Beach",
+        "distanceM": 76,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.153,
+        "authorLon": 129.118
+      }
+    },
+    {
+      "id": "pick-pus-dongbaekseom",
+      "title": "Dongbaekseom Island",
+      "nameLocal": "동백섬",
+      "category": "park_garden",
+      "summary": "Wooded headland at the end of Haeundae with a cliff boardwalk, a lighthouse and the APEC Nurimaru house.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Dongbaekseom Island, Busan",
+      "lat": 35.1539,
+      "lon": 129.15224,
+      "verified": {
+        "source": "overture",
+        "id": "b9bd713d-a0a1-4af3-8f6e-889d42d58fb1",
+        "name": "동백섬",
+        "distanceM": 103,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.153,
+        "authorLon": 129.152
+      }
+    },
+    {
+      "id": "pick-pus-blueline-park",
+      "title": "Haeundae Blueline Park",
+      "nameLocal": "해운대 블루라인파크",
+      "category": "viewpoint",
+      "summary": "Old coastal rail line between Mipo and Songjeong, ridden by beach train or the small elevated sky capsules.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Haeundae Blueline Park, Busan",
+      "lat": 35.15896,
+      "lon": 129.17191,
+      "verified": {
+        "source": "overture",
+        "id": "38f5d38a-d09b-49ea-a62e-c773a7b5c83c",
+        "name": "해운대블루라인파크",
+        "distanceM": 116,
+        "score": 0.933,
+        "release": "2026-12-16.0",
+        "authorLat": 35.16,
+        "authorLon": 129.172
+      }
+    },
+    {
+      "id": "pick-pus-haedong-yonggungsa",
+      "title": "Haedong Yonggungsa Temple",
+      "nameLocal": "해동용궁사",
+      "category": "temple_shrine",
+      "summary": "Buddhist temple built on sea rocks on the east coast; come at opening to see it before the tour buses arrive.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Haedong Yonggungsa Temple, Busan",
+      "lat": 35.18805,
+      "lon": 129.22305,
+      "verified": {
+        "source": "overture",
+        "id": "15996dd5-e211-4be6-82fd-8baf3ca3da6c",
+        "name": "Haedong Yonggungsa",
+        "distanceM": 8,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.188,
+        "authorLon": 129.223
+      }
+    },
+    {
+      "id": "pick-pus-igidae",
+      "title": "Igidae Coastal Walk",
+      "nameLocal": "이기대해안산책로",
+      "category": "hike",
+      "summary": "Cliff path of about 5 km from Oryukdo Skywalk toward Gwangalli, with rocky coves and views of the bridge and Haeundae.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Igidae Coastal Walk, Busan",
+      "lat": 35.13139,
+      "lon": 129.12093,
+      "verified": {
+        "source": "overture",
+        "id": "bf34a003-213d-49ca-a055-6c9cddb90932",
+        "name": "이기대 산책로",
+        "distanceM": 1269,
+        "score": 0.727,
+        "release": "2026-12-16.0",
+        "authorLat": 35.12,
+        "authorLon": 129.12,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-pus-oryukdo-skywalk",
+      "title": "Oryukdo Skywalk",
+      "nameLocal": "오륙도 스카이워크",
+      "category": "viewpoint",
+      "summary": "Short glass-floored walkway over the cliffs facing the Oryukdo islets, at the start of the Igidae coastal path.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Oryukdo Skywalk, Busan",
+      "lat": 35.10064,
+      "lon": 129.12444,
+      "verified": {
+        "source": "overture",
+        "id": "673b74ce-c4a8-48b3-9f71-22bfaa4ac9c7",
+        "name": "오륙도 스카이워크",
+        "distanceM": 81,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.1,
+        "authorLon": 129.124
+      }
+    },
+    {
+      "id": "pick-pus-gamcheon",
+      "title": "Gamcheon Culture Village",
+      "nameLocal": "감천문화마을",
+      "category": "historic_site",
+      "summary": "Hillside former refugee settlement of pastel houses, stairways and murals; buy a stamp map at the entrance for the route.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Gamcheon Culture Village, Busan",
+      "lat": 35.09869,
+      "lon": 129.01028,
+      "verified": {
+        "source": "overture",
+        "id": "ec80c148-ad54-45e5-af24-0f61c16fb50c",
+        "name": "감천문화마을",
+        "distanceM": 199,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.097,
+        "authorLon": 129.011
+      }
+    },
+    {
+      "id": "pick-pus-huinnyeoul",
+      "title": "Huinnyeoul Culture Village",
+      "nameLocal": "흰여울문화마을",
+      "category": "historic_site",
+      "summary": "Row of white cliff-top houses on Yeongdo with a seaside path below, quieter than Gamcheon and good at sunset.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Huinnyeoul Culture Village, Busan",
+      "lat": 35.078,
+      "lon": 129.045,
+      "verified": null
+    },
+    {
+      "id": "pick-pus-taejongdae",
+      "title": "Taejongdae",
+      "nameLocal": "태종대",
+      "category": "nature_spot",
+      "summary": "Forested cliffs at Yeongdo's southern tip with a lighthouse and a road train looping the headland.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Taejongdae, Busan",
+      "lat": 35.05541,
+      "lon": 129.09009,
+      "verified": {
+        "source": "overture",
+        "id": "47fe3dcb-c029-4e1b-8909-3fa81adb0e2d",
+        "name": "태종대",
+        "distanceM": 535,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.053,
+        "authorLon": 129.085
+      }
+    },
+    {
+      "id": "pick-pus-yongdusan-park",
+      "title": "Yongdusan Park and Busan Tower",
+      "nameLocal": "용두산공원",
+      "category": "viewpoint",
+      "summary": "Hilltop park above Nampo-dong reached by outdoor escalators, topped by Busan Tower and its harbour view.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Yongdusan Park and Busan Tower, Busan",
+      "lat": 35.10065,
+      "lon": 129.03262,
+      "verified": {
+        "source": "overture",
+        "id": "5b533146-0d9b-4b49-bd72-d15c0ef3bcec",
+        "name": "용두산공원",
+        "distanceM": 68,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.101,
+        "authorLon": 129.032
+      }
+    },
+    {
+      "id": "pick-pus-songdo-cable-car",
+      "title": "Songdo Marine Cable Car",
+      "nameLocal": "송도해상케이블카",
+      "category": "viewpoint",
+      "summary": "Cable car running over the bay from Songdo Beach to Amnam Park; the glass-floored crystal cabins cost a bit more.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Songdo Marine Cable Car, Busan",
+      "lat": 35.07623,
+      "lon": 129.02354,
+      "verified": {
+        "source": "overture",
+        "id": "5d70d458-8283-4979-9db4-f540c0112f04",
+        "name": "송도해상케이블카 부산에어크루즈",
+        "distanceM": 596,
+        "score": 0.7,
+        "release": "2026-12-16.0",
+        "authorLat": 35.076,
+        "authorLon": 129.017,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-pus-beomeosa",
+      "title": "Beomeosa Temple",
+      "nameLocal": "범어사",
+      "category": "temple_shrine",
+      "summary": "Major Buddhist temple founded in 678 on the slopes of Geumjeongsan, where trails continue up to the mountain fortress.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Beomeosa Temple, Busan",
+      "lat": 35.28394,
+      "lon": 129.06818,
+      "verified": {
+        "source": "overture",
+        "id": "455578e0-b907-4906-bbdc-c0252ea0dfc1",
+        "name": "범어사 Beomeosa Temple",
+        "distanceM": 17,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 35.284,
+        "authorLon": 129.068
+      }
+    },
+    {
+      "id": "pick-pus-un-memorial-cemetery",
+      "title": "UN Memorial Cemetery in Korea",
+      "nameLocal": "재한유엔기념공원",
+      "category": "monument",
+      "summary": "The only UN cemetery in the world, resting place of soldiers from many nations who died in the Korean War.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "UN Memorial Cemetery in Korea, Busan",
+      "lat": 35.127,
+      "lon": 129.097,
+      "verified": null
+    },
+    {
+      "id": "pick-pus-busan-cinema-center",
+      "title": "Busan Cinema Center",
+      "nameLocal": "영화의전당",
+      "category": "cinema",
+      "summary": "Home of the Busan International Film Festival under a huge cantilevered roof that is lit with LEDs at night.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Busan Cinema Center, Busan",
+      "lat": 35.17116,
+      "lon": 129.12733,
+      "verified": {
+        "source": "overture",
+        "id": "d53835f2-df13-4c1f-84d1-009e90d75689",
+        "name": "Busan Cinema Center",
+        "distanceM": 35,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.171,
+        "authorLon": 129.127
+      }
+    },
+    {
+      "id": "pick-pus-jagalchi",
+      "title": "Jagalchi Fish Market",
+      "nameLocal": "자갈치시장",
+      "category": "market",
+      "summary": "Korea's largest fish market on the harbour; choose seafood on the ground floor and have it cooked upstairs.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Jagalchi Fish Market, Busan",
+      "lat": 35.097,
+      "lon": 129.03,
+      "verified": null
+    },
+    {
+      "id": "pick-pus-gukje-market",
+      "title": "Gukje Market",
+      "nameLocal": "국제시장",
+      "category": "market",
+      "summary": "Maze of post-war market streets selling everything from kitchenware to clothes, with eomuk fishcake stands.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Gukje Market, Busan",
+      "lat": 35.10113,
+      "lon": 129.02806,
+      "verified": {
+        "source": "overture",
+        "id": "6646b82d-4955-433f-88d4-98207ad2da70",
+        "name": "국제시장",
+        "distanceM": 15,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.101,
+        "authorLon": 129.028
+      }
+    },
+    {
+      "id": "pick-pus-kkangtong-market",
+      "title": "Bupyeong Kkangtong Market",
+      "nameLocal": "부평깡통시장",
+      "category": "market",
+      "summary": "Covered market beside Gukje Market whose evening food stalls serve fishcake, tteokbokki and international snacks.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "nightlife"
+      ],
+      "mapsQuery": "Bupyeong Kkangtong Market, Busan",
+      "lat": 35.10145,
+      "lon": 129.02621,
+      "verified": {
+        "source": "overture",
+        "id": "54a0ef24-8366-4d71-a9b7-edd0720bb771",
+        "name": "부평깡통시장",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.101,
+        "authorLon": 129.026
+      }
+    },
+    {
+      "id": "pick-pus-biff-square",
+      "title": "BIFF Square",
+      "nameLocal": "BIFF광장",
+      "category": "street_food",
+      "summary": "Film-festival square in Nampo-dong with stars' handprints, known for seed-stuffed ssiat hotteok pancakes from street carts.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "BIFF Square, Busan",
+      "lat": 35.09896,
+      "lon": 129.02902,
+      "verified": {
+        "source": "overture",
+        "id": "a320a3f8-53fb-4189-b670-8e7daaef2d0b",
+        "name": "BIFF 광장",
+        "distanceM": 213,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.098,
+        "authorLon": 129.027
+      }
+    },
+    {
+      "id": "pick-pus-haeundae-market",
+      "title": "Haeundae Market",
+      "nameLocal": "해운대시장",
+      "category": "market",
+      "summary": "Short market street a block from the beach for tteokbokki, fishcake and grilled eel at small counters.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Haeundae Market, Busan",
+      "lat": 35.16268,
+      "lon": 129.16261,
+      "verified": {
+        "source": "overture",
+        "id": "2ec7eacb-02f2-4b79-a7d8-83cbffe0c041",
+        "name": "해운대상가시장",
+        "distanceM": 165,
+        "score": 0.778,
+        "release": "2026-12-16.0",
+        "authorLat": 35.162,
+        "authorLon": 129.161,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-pus-jeonpo-cafe-street",
+      "title": "Jeonpo Cafe Street",
+      "nameLocal": "전포카페거리",
+      "category": "cafe",
+      "summary": "Former machine-tool district near Seomyeon whose workshops now hold independent cafés, bakeries and small shops.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Jeonpo Cafe Street, Busan",
+      "lat": 35.155,
+      "lon": 129.065,
+      "verified": null
+    },
+    {
+      "id": "pick-pus-seomyeon",
+      "title": "Seomyeon",
+      "nameLocal": "서면",
+      "category": "nightlife",
+      "summary": "Busan's downtown crossing of metro lines, with an underground shopping arcade and dense streets of bars and pork-soup restaurants.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Seomyeon, Busan",
+      "lat": 35.15431,
+      "lon": 129.0605,
+      "verified": {
+        "source": "overture",
+        "id": "344620bb-ee0e-4de3-9be1-e19cbb00006d",
+        "name": "Seomyeon",
+        "distanceM": 413,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.158,
+        "authorLon": 129.06
+      }
+    },
+    {
+      "id": "pick-pus-spa-land",
+      "title": "Spa Land Centum City",
+      "nameLocal": "스파랜드 센텀시티",
+      "category": "onsen_spa",
+      "summary": "Large jjimjilbang inside Shinsegae Centum City with hot-spring baths and themed sauna rooms; a good rainy-day option.",
+      "durationMin": 180,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Spa Land Centum City, Busan",
+      "lat": 35.1684,
+      "lon": 129.12944,
+      "verified": {
+        "source": "overture",
+        "id": "5159688e-7ee3-4305-a6c2-4109642e79b2",
+        "name": "Spa Land Centum City",
+        "distanceM": 157,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.169,
+        "authorLon": 129.131
+      }
+    },
+    {
+      "id": "pick-pus-gyeongju-bulguksa",
+      "title": "Bulguksa Temple, Gyeongju",
+      "nameLocal": "불국사",
+      "category": "temple_shrine",
+      "summary": "8th-century Silla temple near Gyeongju, paired with the Seokguram grotto Buddha and the royal tomb park in town.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 8,
+      "mapsQuery": "Bulguksa Temple, Gyeongju, Busan",
+      "lat": 35.79,
+      "lon": 129.332,
+      "dayTrip": true,
+      "verified": null
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-pus-haeundae",
+      "name": "Haeundae",
+      "vibes": [
+        "beach",
+        "transit"
+      ],
+      "lat": 35.163,
+      "lon": 129.16
+    },
+    {
+      "id": "area-pus-seomyeon",
+      "name": "Seomyeon",
+      "vibes": [
+        "central",
+        "transit",
+        "nightlife"
+      ],
+      "lat": 35.158,
+      "lon": 129.059
+    },
+    {
+      "id": "area-pus-nampo",
+      "name": "Nampo-dong",
+      "vibes": [
+        "food",
+        "culture",
+        "budget"
+      ],
+      "lat": 35.098,
+      "lon": 129.032
+    },
+    {
+      "id": "area-pus-gwangalli",
+      "name": "Gwangalli",
+      "vibes": [
+        "beach",
+        "nightlife"
+      ],
+      "lat": 35.155,
+      "lon": 129.117
+    }
+  ]
+}

@@ -1,0 +1,443 @@
+{
+  "city": "BWN",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-bwn-omar-ali-mosque",
+      "title": "Omar Ali Saifuddien Mosque",
+      "nameLocal": "Masjid Omar Ali Saifuddien",
+      "category": "place_of_worship",
+      "summary": "Gold-domed 1958 mosque rising over a lagoon with a stone replica of a royal barge, beautiful at dusk.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Omar Ali Saifuddien Mosque, Bandar Seri Begawan",
+      "lat": 4.88958,
+      "lon": 114.93913,
+      "verified": {
+        "source": "overture",
+        "id": "fdb356b9-de35-4eb5-a937-4d299b1ad30f",
+        "name": "Omar Ali Saifuddin Mosque",
+        "distanceM": 49,
+        "score": 0.868,
+        "release": "2026-12-16.0",
+        "authorLat": 4.89,
+        "authorLon": 114.939
+      }
+    },
+    {
+      "id": "pick-bwn-jame-asr",
+      "title": "Jame' Asr Hassanil Bolkiah Mosque",
+      "nameLocal": "Masjid Jame' Asr Hassanil Bolkiah",
+      "category": "place_of_worship",
+      "summary": "The country's largest mosque, at Kiarong, with 29 golden domes, one for each sultan of Brunei.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Jame' Asr Hassanil Bolkiah Mosque, Bandar Seri Begawan",
+      "lat": 4.89782,
+      "lon": 114.92192,
+      "verified": {
+        "source": "overture",
+        "id": "77775235-e661-4c91-8148-33049878ae55",
+        "name": "Jame' Asr Hassanil Bolkiah Mosque",
+        "distanceM": 3926,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.933,
+        "authorLon": 114.925,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-bwn-kampong-ayer",
+      "title": "Kampong Ayer",
+      "category": "historic_site",
+      "summary": "Centuries-old water village of stilt houses linked by boardwalks on the Brunei River, reached by water taxi.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Kampong Ayer, Bandar Seri Begawan",
+      "lat": 4.88281,
+      "lon": 114.94413,
+      "verified": {
+        "source": "overture",
+        "id": "f5943702-571a-4e89-a4eb-a22b744c838b",
+        "name": "Kampong Ayer - Venice of East",
+        "distanceM": 339,
+        "score": 0.688,
+        "release": "2026-12-16.0",
+        "authorLat": 4.885,
+        "authorLon": 114.942,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-bwn-kampong-ayer-gallery",
+      "title": "Kampong Ayer Cultural and Tourism Gallery",
+      "category": "museum",
+      "summary": "Small museum on stilts explaining water-village life, with a viewing tower over the river and the old town.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kampong Ayer Cultural and Tourism Gallery, Bandar Seri Begawan",
+      "lat": 4.886,
+      "lon": 114.946,
+      "verified": null
+    },
+    {
+      "id": "pick-bwn-royal-regalia",
+      "title": "Royal Regalia Museum",
+      "nameLocal": "Bangunan Alat Kebesaran Diraja",
+      "category": "museum",
+      "summary": "Museum of coronation chariots, crowns and gifts to the sultan; shoes off at the door.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Royal Regalia Museum, Bandar Seri Begawan",
+      "lat": 4.89289,
+      "lon": 114.94152,
+      "verified": {
+        "source": "overture",
+        "id": "135f2997-e651-4e6a-8f45-a7949ff861fc",
+        "name": "Royal Regalia Museum",
+        "distanceM": 217,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.891,
+        "authorLon": 114.942
+      }
+    },
+    {
+      "id": "pick-bwn-waterfront",
+      "title": "Bandar Seri Begawan Waterfront",
+      "category": "viewpoint",
+      "summary": "Riverside promenade where water taxis gather and you can watch the stilt village across the water.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bandar Seri Begawan Waterfront, Bandar Seri Begawan",
+      "lat": 4.88715,
+      "lon": 114.94238,
+      "verified": {
+        "source": "overture",
+        "id": "cd08dcf2-371d-4ddd-a7da-3317a1cd1c5e",
+        "name": "Waterfront Bandar Seri Begawan",
+        "distanceM": 153,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.887,
+        "authorLon": 114.941
+      }
+    },
+    {
+      "id": "pick-bwn-istana-nurul-iman",
+      "title": "Istana Nurul Iman",
+      "category": "castle_palace",
+      "summary": "The sultan's vast riverside palace, seen from boats on the river and opened to visitors only during Hari Raya.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Istana Nurul Iman, Bandar Seri Begawan",
+      "lat": 4.87258,
+      "lon": 114.92046,
+      "verified": {
+        "source": "overture",
+        "id": "61063410-7876-4ad0-ae36-ff40a837bd36",
+        "name": "Istana Nurul Iman",
+        "distanceM": 623,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.877,
+        "authorLon": 114.917
+      }
+    },
+    {
+      "id": "pick-bwn-tamu-kianggeh",
+      "title": "Tamu Kianggeh",
+      "category": "market",
+      "summary": "Riverside open-air market selling jungle fruit, fresh produce and Malay snacks by the Kianggeh River.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Tamu Kianggeh, Bandar Seri Begawan",
+      "lat": 4.89026,
+      "lon": 114.94463,
+      "verified": {
+        "source": "overture",
+        "id": "ef50f2ac-751a-42d9-b2ac-7b8be44ee58c",
+        "name": "Tamu Kianggeh",
+        "distanceM": 453,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.894,
+        "authorLon": 114.943
+      }
+    },
+    {
+      "id": "pick-bwn-gadong-night-market",
+      "title": "Gadong Night Market",
+      "nameLocal": "Pasar Malam Gadong",
+      "category": "street_food",
+      "summary": "Evening market of Bruneian street food, from grilled chicken wings to nasi katok, eaten as takeaway.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Gadong Night Market, Bandar Seri Begawan",
+      "lat": 4.90496,
+      "lon": 114.91939,
+      "verified": {
+        "source": "overture",
+        "id": "6b3e89bc-8c96-4006-a6cc-aba8551a1bfb",
+        "name": "Pasar Malam Gadong",
+        "distanceM": 265,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.905,
+        "authorLon": 114.917
+      }
+    },
+    {
+      "id": "pick-bwn-yayasan-complex",
+      "title": "Yayasan Sultan Haji Hassanal Bolkiah Complex",
+      "category": "shopping",
+      "summary": "Shopping centre in the city centre facing the Omar Ali Saifuddien Mosque, with a food court.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Yayasan Sultan Haji Hassanal Bolkiah Complex, Bandar Seri Begawan",
+      "lat": 4.88741,
+      "lon": 114.94064,
+      "verified": {
+        "source": "overture",
+        "id": "753feb74-5517-4006-94e6-40d429ab8dcb",
+        "name": "Yayasan Sultan Haji Hassanal Bolkiah",
+        "distanceM": 181,
+        "score": 0.901,
+        "release": "2026-12-16.0",
+        "authorLat": 4.889,
+        "authorLon": 114.941
+      }
+    },
+    {
+      "id": "pick-bwn-tasek-lama",
+      "title": "Tasek Lama Recreational Park",
+      "nameLocal": "Taman Rekreasi Tasek Lama",
+      "category": "park_garden",
+      "summary": "Forest park on the edge of the city centre with a short trail to a waterfall and a reservoir lookout.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tasek Lama Recreational Park, Bandar Seri Begawan",
+      "lat": 4.90057,
+      "lon": 114.94379,
+      "verified": {
+        "source": "overture",
+        "id": "37288dad-1331-4565-8308-5fefc488890a",
+        "name": "Taman Rekreasi, Tasek Lama",
+        "distanceM": 208,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.9,
+        "authorLon": 114.942
+      }
+    },
+    {
+      "id": "pick-bwn-bukit-shahbandar",
+      "title": "Bukit Shahbandar Forest Recreation Park",
+      "nameLocal": "Taman Rekreasi Hutan Bukit Shahbandar",
+      "category": "hike",
+      "summary": "Hilly forest park near Jerudong with steep trails and towers looking out to the South China Sea.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bukit Shahbandar Forest Recreation Park, Bandar Seri Begawan",
+      "lat": 4.95609,
+      "lon": 114.85096,
+      "verified": {
+        "source": "overture",
+        "id": "08005a67-79e0-450e-a72f-515ecfcd7d25",
+        "name": "Bukit Shahbandar",
+        "distanceM": 448,
+        "score": 0.652,
+        "release": "2026-12-16.0",
+        "authorLat": 4.96,
+        "authorLon": 114.85,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-bwn-jerudong-park",
+      "title": "Jerudong Park",
+      "nameLocal": "Taman Jerudong",
+      "category": "theme_park",
+      "summary": "Amusement park built by the royal family, with rides and a food court that is busy on cool evenings.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Jerudong Park, Bandar Seri Begawan",
+      "lat": 4.93719,
+      "lon": 114.83491,
+      "verified": {
+        "source": "overture",
+        "id": "069e193a-798e-42f5-9a12-acb89de21930",
+        "name": "Jerudong Park",
+        "distanceM": 2517,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.959,
+        "authorLon": 114.841,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-bwn-muara-beach",
+      "title": "Muara Beach",
+      "nameLocal": "Pantai Muara",
+      "category": "beach",
+      "summary": "Casuarina-shaded beach near the port of Muara where families picnic at weekends and watch the sunset.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Muara Beach, Bandar Seri Begawan",
+      "lat": 5.03809,
+      "lon": 115.07693,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "7380d1c6-7c2d-4c26-9007-cdaceaeb15f8",
+        "name": "Muara Beach",
+        "distanceM": 1199,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.032,
+        "authorLon": 115.068
+      }
+    },
+    {
+      "id": "pick-bwn-ulu-temburong",
+      "title": "Ulu Temburong National Park",
+      "nameLocal": "Taman Negara Ulu Temburong",
+      "category": "nature_spot",
+      "summary": "Pristine rainforest reached by longboat, with a canopy walkway above the trees; usually visited on a guided tour.",
+      "durationMin": 660,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Ulu Temburong National Park, Bandar Seri Begawan",
+      "lat": 4.478,
+      "lon": 115.20798,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "9a63fe6e-c3f3-4791-9b9d-b7a6fee803d5",
+        "name": "Ulu Temburong National Park",
+        "distanceM": 10267,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.55,
+        "authorLon": 115.15,
+        "reviewed": true
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-bwn-city-centre",
+      "name": "City centre",
+      "vibes": [
+        "central",
+        "culture"
+      ],
+      "lat": 4.89,
+      "lon": 114.94
+    },
+    {
+      "id": "area-bwn-gadong",
+      "name": "Gadong",
+      "vibes": [
+        "food",
+        "transit"
+      ],
+      "lat": 4.905,
+      "lon": 114.917
+    },
+    {
+      "id": "area-bwn-jerudong",
+      "name": "Jerudong",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 4.96,
+      "lon": 114.845
+    }
+  ]
+}

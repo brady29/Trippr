@@ -1,0 +1,602 @@
+{
+  "city": "BLQ",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-blq-piazza-maggiore",
+      "title": "Piazza Maggiore",
+      "category": "landmark",
+      "summary": "The city's main square, framed by medieval palaces and the Neptune Fountain; try the whispering gallery under Palazzo del Podestà.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Piazza Maggiore, Bologna",
+      "lat": 44.49375,
+      "lon": 11.34309,
+      "verified": {
+        "source": "overture",
+        "id": "7d245e09-36c3-4d12-8605-0915b614007d",
+        "name": "Piazza Maggiore",
+        "distanceM": 29,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.494,
+        "authorLon": 11.343
+      }
+    },
+    {
+      "id": "pick-blq-san-petronio",
+      "title": "Basilica of San Petronio",
+      "nameLocal": "Basilica di San Petronio",
+      "category": "place_of_worship",
+      "summary": "A vast Gothic basilica with an unfinished façade and a 67-metre meridian line set into the floor to track the sun.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Basilica di San Petronio, Bologna",
+      "lat": 44.49322,
+      "lon": 11.34319,
+      "verified": {
+        "source": "overture",
+        "id": "412eaa1e-7e2c-489b-b36b-7fee553f482e",
+        "name": "Basilica di San Petronio",
+        "distanceM": 29,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.493,
+        "authorLon": 11.343
+      }
+    },
+    {
+      "id": "pick-blq-two-towers",
+      "title": "Two Towers",
+      "nameLocal": "Le Due Torri",
+      "category": "landmark",
+      "summary": "The leaning Asinelli and Garisenda towers, survivors of the medieval tower city; the Garisenda is fenced off while being shored up.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Le Due Torri, Bologna",
+      "lat": 44.49623,
+      "lon": 11.34364,
+      "verified": {
+        "source": "overture",
+        "id": "522b09d0-cd57-4afd-baa1-b6ce6dbf7c54",
+        "name": "T",
+        "distanceM": 364,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 44.494,
+        "authorLon": 11.347
+      }
+    },
+    {
+      "id": "pick-blq-archiginnasio",
+      "title": "Archiginnasio and Anatomical Theatre",
+      "nameLocal": "Archiginnasio",
+      "category": "historic_site",
+      "summary": "The university's old seat, its walls covered in student coats of arms, with a carved wooden theatre for public dissections.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Archiginnasio, Bologna",
+      "lat": 44.49191,
+      "lon": 11.34319,
+      "verified": {
+        "source": "overture",
+        "id": "f5db1c4c-6e12-4c18-a08b-11f26f87f34b",
+        "name": "Biblioteca dell'Archiginnasio",
+        "distanceM": 18,
+        "score": 0.65,
+        "release": "2026-12-16.0",
+        "authorLat": 44.492,
+        "authorLon": 11.343,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-blq-santo-stefano",
+      "title": "Basilica of Santo Stefano",
+      "nameLocal": "Basilica di Santo Stefano",
+      "category": "place_of_worship",
+      "summary": "The \"Seven Churches\", a maze of interlinked chapels and cloisters from the 5th century on, facing a sloping cobbled piazza.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Basilica di Santo Stefano, Bologna",
+      "lat": 44.492,
+      "lon": 11.349,
+      "verified": null
+    },
+    {
+      "id": "pick-blq-pinacoteca",
+      "title": "Pinacoteca Nazionale di Bologna",
+      "category": "gallery",
+      "summary": "Emilian painting from Giotto to the Carracci, plus Raphael's Ecstasy of St Cecilia, in the university quarter.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Pinacoteca Nazionale di Bologna, Bologna",
+      "lat": 44.497,
+      "lon": 11.352,
+      "verified": null
+    },
+    {
+      "id": "pick-blq-archaeological-museum",
+      "title": "Civic Archaeological Museum",
+      "nameLocal": "Museo Civico Archeologico",
+      "category": "museum",
+      "summary": "Etruscan, Roman and Egyptian finds, including one of Italy's best Egyptian collections, just off Piazza Maggiore.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Museo Civico Archeologico, Bologna",
+      "lat": 44.49288,
+      "lon": 11.34427,
+      "verified": {
+        "source": "overture",
+        "id": "0425c0f6-cf99-4bb5-8508-0e014b2e6d71",
+        "name": "Museo Civico Archeologico di Bologna",
+        "distanceM": 26,
+        "score": 0.868,
+        "release": "2026-12-16.0",
+        "authorLat": 44.493,
+        "authorLon": 11.344
+      }
+    },
+    {
+      "id": "pick-blq-finestrella",
+      "title": "Finestrella di Via Piella",
+      "category": "landmark",
+      "summary": "A small shuttered window in a wall that opens onto a hidden canal, a glimpse of the waterways that once ran through Bologna.",
+      "durationMin": 15,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Finestrella di Via Piella, Bologna",
+      "lat": 44.49862,
+      "lon": 11.34531,
+      "verified": {
+        "source": "overture",
+        "id": "2354a5dc-f7c7-4a0b-bc96-b8de7245461e",
+        "name": "Finestrella di Via Piella",
+        "distanceM": 112,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.499,
+        "authorLon": 11.344
+      }
+    },
+    {
+      "id": "pick-blq-ducati-museum",
+      "title": "Ducati Museum",
+      "nameLocal": "Museo Ducati",
+      "category": "museum",
+      "summary": "The motorcycle maker's museum at its Borgo Panigale factory, with racing bikes from every era; factory tours run separately.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Museo Ducati, Bologna",
+      "lat": 44.51628,
+      "lon": 11.26864,
+      "verified": {
+        "source": "overture",
+        "id": "106a9fa5-0a87-415b-a5a9-7fb8d97d83c9",
+        "name": "Museo Ducati",
+        "distanceM": 561,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.513,
+        "authorLon": 11.274
+      }
+    },
+    {
+      "id": "pick-blq-san-luca",
+      "title": "Sanctuary of the Madonna di San Luca",
+      "nameLocal": "Santuario della Madonna di San Luca",
+      "category": "hike",
+      "summary": "A hilltop sanctuary reached on foot along the world's longest portico, 666 arches climbing from Porta Saragozza.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Santuario della Madonna di San Luca, Bologna",
+      "lat": 44.47912,
+      "lon": 11.29801,
+      "verified": {
+        "source": "overture",
+        "id": "a731691c-4dcc-4137-b2ca-80af9c80ea49",
+        "name": "Sanctuary of the Madonna of San Luca",
+        "distanceM": 14,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.479,
+        "authorLon": 11.298
+      }
+    },
+    {
+      "id": "pick-blq-giardini-margherita",
+      "title": "Giardini Margherita",
+      "category": "park_garden",
+      "summary": "Bologna's largest park, with a pond, tree-lined paths and summer bars by the old greenhouses.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Giardini Margherita, Bologna",
+      "lat": 44.48271,
+      "lon": 11.35254,
+      "verified": {
+        "source": "overture",
+        "id": "1cf494a6-1d3c-4409-861f-94b8982500a1",
+        "name": "Giardini Margherita",
+        "distanceM": 126,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.483,
+        "authorLon": 11.351
+      }
+    },
+    {
+      "id": "pick-blq-villa-ghigi",
+      "title": "Parco di Villa Ghigi",
+      "category": "park_garden",
+      "summary": "Hillside meadows, orchards and woods just above the city walls, with paths that look over the red rooftops.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parco di Villa Ghigi, Bologna",
+      "lat": 44.48035,
+      "lon": 11.32275,
+      "verified": {
+        "source": "overture",
+        "id": "d661ce35-02da-43d4-a025-265c996055a8",
+        "name": "Parco di Villa Ghigi",
+        "distanceM": 967,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.477,
+        "authorLon": 11.334
+      }
+    },
+    {
+      "id": "pick-blq-ferrari-museum",
+      "title": "Ferrari Museum",
+      "nameLocal": "Museo Ferrari",
+      "category": "museum",
+      "summary": "Ferrari's showroom of race and road cars beside the Maranello factory, with Formula 1 simulators; combine with Modena.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Museo Ferrari, Maranello",
+      "dayTrip": true,
+      "lat": 44.53136,
+      "lon": 10.87061,
+      "verified": {
+        "source": "overture",
+        "id": "93db6b26-bf42-484a-bec0-dc5103b466c9",
+        "name": "Ferrari",
+        "distanceM": 777,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.53,
+        "authorLon": 10.861
+      }
+    },
+    {
+      "id": "pick-blq-san-vitale",
+      "title": "Basilica of San Vitale",
+      "nameLocal": "Basilica di San Vitale",
+      "category": "place_of_worship",
+      "summary": "Ravenna's 6th-century basilica glowing with Byzantine mosaics of Justinian and Theodora, an hour by train from Bologna.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Basilica di San Vitale, Ravenna",
+      "dayTrip": true,
+      "lat": 44.42056,
+      "lon": 12.19639,
+      "verified": {
+        "source": "overture",
+        "id": "cab01219-b8cd-4e67-b1b8-3d01b5d9cf6c",
+        "name": "Basilica di San Vitale",
+        "distanceM": 79,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.42,
+        "authorLon": 12.197
+      }
+    },
+    {
+      "id": "pick-blq-quadrilatero",
+      "title": "Quadrilatero",
+      "category": "market",
+      "summary": "The medieval market lanes east of Piazza Maggiore, packed with delis, fishmongers and tortellini shops; graze on mortadella.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Quadrilatero, Bologna",
+      "lat": 44.494,
+      "lon": 11.345,
+      "verified": null
+    },
+    {
+      "id": "pick-blq-mercato-delle-erbe",
+      "title": "Mercato delle Erbe",
+      "category": "market",
+      "summary": "A covered produce market whose stalls turn into a lively food court of eateries and wine bars in the evening.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercato delle Erbe, Bologna",
+      "lat": 44.49607,
+      "lon": 11.33839,
+      "verified": {
+        "source": "overture",
+        "id": "0fcf842c-5fd5-4751-8812-cab3dbd31764",
+        "name": "Mercato delle Erbe",
+        "distanceM": 108,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.497,
+        "authorLon": 11.338
+      }
+    },
+    {
+      "id": "pick-blq-tamburini",
+      "title": "Antica Salsamenteria Tamburini",
+      "category": "market",
+      "summary": "A historic deli in the Quadrilatero hung with hams and mortadella, with a self-service lunch room of fresh pasta.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Antica Salsamenteria Tamburini, Bologna",
+      "lat": 44.494,
+      "lon": 11.345,
+      "verified": null
+    },
+    {
+      "id": "pick-blq-osteria-del-sole",
+      "title": "Osteria del Sole",
+      "category": "bar",
+      "summary": "A wine tavern serving since 1465 that sells only drinks; buy cold cuts in the Quadrilatero and bring them to the long tables.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Osteria del Sole, Bologna",
+      "lat": 44.49376,
+      "lon": 11.34431,
+      "verified": {
+        "source": "overture",
+        "id": "5e40411c-9456-4abd-85cd-5967dc4a942c",
+        "name": "Osteria del Sole",
+        "distanceM": 61,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.494,
+        "authorLon": 11.345
+      }
+    },
+    {
+      "id": "pick-blq-trattoria-anna-maria",
+      "title": "Trattoria Anna Maria",
+      "category": "restaurant",
+      "summary": "A family trattoria in the university quarter known for tortellini in brodo and tagliatelle al ragù, its walls covered in photos.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Trattoria Anna Maria, Bologna",
+      "lat": 44.49763,
+      "lon": 11.34928,
+      "verified": {
+        "source": "overture",
+        "id": "af46452c-1c46-4911-80d6-0f46b567c64d",
+        "name": "Anna Maria Trattoria",
+        "distanceM": 263,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.498,
+        "authorLon": 11.346
+      }
+    },
+    {
+      "id": "pick-blq-cremeria-santo-stefano",
+      "title": "Cremeria Santo Stefano",
+      "category": "dessert_bakery",
+      "summary": "A gelateria on Via Santo Stefano known for creamy, seasonal flavours; walk it down to the piazza by the Seven Churches.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Cremeria Santo Stefano, Bologna",
+      "lat": 44.48816,
+      "lon": 11.3523,
+      "verified": {
+        "source": "overture",
+        "id": "bb45003f-24f2-44d7-9ec6-a80c48323a79",
+        "name": "Cremeria Santo Stefano",
+        "distanceM": 206,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.49,
+        "authorLon": 11.352
+      }
+    },
+    {
+      "id": "pick-blq-piazza-verdi",
+      "title": "Piazza Verdi",
+      "category": "nightlife",
+      "summary": "The university square by the opera house, crowded with students and bars late into the night.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Piazza Verdi, Bologna",
+      "lat": 44.4962,
+      "lon": 11.35084,
+      "verified": {
+        "source": "overture",
+        "id": "b8c3ba99-6bcf-469b-8a21-0135b0547892",
+        "name": "Piazza Giuseppe Verdi",
+        "distanceM": 111,
+        "score": 0.733,
+        "release": "2026-12-16.0",
+        "authorLat": 44.497,
+        "authorLon": 11.35,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-blq-stadio-dall-ara",
+      "title": "Stadio Renato Dall'Ara",
+      "category": "sports_venue",
+      "summary": "Bologna FC's 1927 stadium with its Marathon Tower, a short walk outside Porta Saragozza.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Stadio Renato Dall'Ara, Bologna",
+      "lat": 44.49228,
+      "lon": 11.30993,
+      "verified": {
+        "source": "overture",
+        "id": "90b7b4d5-57f8-4209-a6cf-bcebbb108c12",
+        "name": "Stadio Renato Dall'Ara",
+        "distanceM": 32,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.492,
+        "authorLon": 11.31
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-blq-centro",
+      "name": "Centro Storico",
+      "vibes": [
+        "central",
+        "culture",
+        "food"
+      ],
+      "lat": 44.494,
+      "lon": 11.343
+    },
+    {
+      "id": "area-blq-university",
+      "name": "University Quarter",
+      "vibes": [
+        "nightlife",
+        "budget"
+      ],
+      "lat": 44.497,
+      "lon": 11.351
+    },
+    {
+      "id": "area-blq-santo-stefano",
+      "name": "Santo Stefano",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 44.49,
+      "lon": 11.349
+    },
+    {
+      "id": "area-blq-stazione",
+      "name": "Bologna Centrale",
+      "vibes": [
+        "transit"
+      ],
+      "lat": 44.505,
+      "lon": 11.343
+    }
+  ]
+}

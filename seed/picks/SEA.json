@@ -1,0 +1,668 @@
+{
+  "city": "SEA",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-sea-pike-place-market",
+      "title": "Pike Place Market",
+      "category": "market",
+      "summary": "Fish-throwing stalls, flower sellers and Rachel the bronze pig under the Public Market sign; the lower levels are quieter.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Pike Place Market, Seattle",
+      "lat": 47.60934,
+      "lon": -122.3418,
+      "verified": {
+        "source": "overture",
+        "id": "f18db90f-bd85-4c6d-9683-570c4f3ec325",
+        "name": "Pike Place Market",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.609,
+        "authorLon": -122.342
+      }
+    },
+    {
+      "id": "pick-sea-space-needle",
+      "title": "Space Needle",
+      "category": "viewpoint",
+      "summary": "The 1962 World's Fair tower, with a rotating glass floor and an open-air deck looking at Mount Rainier on clear days.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 50,
+      "mapsQuery": "Space Needle, Seattle",
+      "lat": 47.6205,
+      "lon": -122.34932,
+      "verified": {
+        "source": "overture",
+        "id": "2f099609-47e9-4c3e-bfeb-072ccd609a03",
+        "name": "Space Needle",
+        "distanceM": 61,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.62,
+        "authorLon": -122.349
+      }
+    },
+    {
+      "id": "pick-sea-chihuly-garden-and-glass",
+      "title": "Chihuly Garden and Glass",
+      "category": "gallery",
+      "summary": "Dale Chihuly's blown-glass installations, with a glasshouse and garden in the shadow of the Space Needle.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Chihuly Garden and Glass, Seattle",
+      "lat": 47.62053,
+      "lon": -122.35044,
+      "verified": {
+        "source": "overture",
+        "id": "1d84bbd2-d2b3-4d62-b543-d4d3470539b2",
+        "name": "Chihuly Garden and Glass",
+        "distanceM": 62,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.621,
+        "authorLon": -122.35
+      }
+    },
+    {
+      "id": "pick-sea-museum-of-pop-culture",
+      "title": "Museum of Pop Culture",
+      "category": "museum",
+      "summary": "Frank Gehry's crumpled building at Seattle Center, with Jimi Hendrix and Nirvana exhibits and a sound lab.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Museum of Pop Culture, Seattle",
+      "lat": 47.62147,
+      "lon": -122.34812,
+      "verified": {
+        "source": "overture",
+        "id": "62dbace4-d96d-4b79-b9af-aba5a9d1958f",
+        "name": "Museum of Pop Culture",
+        "distanceM": 53,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.621,
+        "authorLon": -122.348
+      }
+    },
+    {
+      "id": "pick-sea-seattle-art-museum",
+      "title": "Seattle Art Museum",
+      "category": "museum",
+      "summary": "Downtown art museum with strong Northwest Coast Native collections, under Jonathan Borofsky's Hammering Man.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Seattle Art Museum, Seattle",
+      "lat": 47.60733,
+      "lon": -122.33788,
+      "verified": {
+        "source": "overture",
+        "id": "ba18ee15-f9fb-4315-a98e-fda50d0a3538",
+        "name": "Seattle Art Museum",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.607,
+        "authorLon": -122.338
+      }
+    },
+    {
+      "id": "pick-sea-museum-of-flight",
+      "title": "The Museum of Flight",
+      "category": "science_tech",
+      "summary": "Boeing Field museum with a Concorde, Air Force One and a space shuttle trainer you can walk through.",
+      "durationMin": 210,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 40,
+      "mapsQuery": "The Museum of Flight, Seattle",
+      "lat": 47.51853,
+      "lon": -122.29684,
+      "verified": {
+        "source": "overture",
+        "id": "832c5868-3b7a-4ab0-9a6c-f9e8ecd78c72",
+        "name": "The Museum of Flight",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.518,
+        "authorLon": -122.297
+      }
+    },
+    {
+      "id": "pick-sea-underground-tour",
+      "title": "Bill Speidel's Underground Tour",
+      "category": "tour",
+      "summary": "Guided walk through the buried storefronts and sidewalks beneath Pioneer Square, left after the 1889 fire.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Bill Speidel's Underground Tour, Seattle",
+      "lat": 47.60238,
+      "lon": -122.33365,
+      "verified": {
+        "source": "overture",
+        "id": "26225978-89a8-489f-9330-8b9ecac30e28",
+        "name": "Bill Speidel's Underground Tour",
+        "distanceM": 50,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.602,
+        "authorLon": -122.334
+      }
+    },
+    {
+      "id": "pick-sea-fremont-troll",
+      "title": "Fremont Troll",
+      "category": "landmark",
+      "summary": "Giant concrete troll crushing a Volkswagen under the Aurora Bridge; Fremont's shops and breweries are close by.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Fremont Troll, Seattle",
+      "lat": 47.65102,
+      "lon": -122.34753,
+      "verified": {
+        "source": "overture",
+        "id": "f5e5aa7f-1494-49c5-b414-30ac4ad7c182",
+        "name": "Fremont Troll",
+        "distanceM": 40,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.651,
+        "authorLon": -122.347
+      }
+    },
+    {
+      "id": "pick-sea-kerry-park",
+      "title": "Kerry Park",
+      "category": "viewpoint",
+      "summary": "Small Queen Anne lookout with the classic postcard view of the Space Needle, downtown and Mount Rainier.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kerry Park, Seattle",
+      "lat": 47.62947,
+      "lon": -122.35987,
+      "verified": {
+        "source": "overture",
+        "id": "b52049c6-491f-430b-8d8a-6a0406e0b622",
+        "name": "Kerry Park",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.629,
+        "authorLon": -122.36
+      }
+    },
+    {
+      "id": "pick-sea-olympic-sculpture-park",
+      "title": "Olympic Sculpture Park",
+      "category": "park_garden",
+      "summary": "Free waterfront park with Calder's Eagle and other big sculptures on a zigzag down to Elliott Bay.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Olympic Sculpture Park, Seattle",
+      "lat": 47.61661,
+      "lon": -122.35534,
+      "verified": {
+        "source": "overture",
+        "id": "cd9d7a39-35d9-4c23-bbe8-e2a5ea8673ab",
+        "name": "Olympic Sculpture Park",
+        "distanceM": 50,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.617,
+        "authorLon": -122.355
+      }
+    },
+    {
+      "id": "pick-sea-discovery-park",
+      "title": "Discovery Park",
+      "category": "park_garden",
+      "summary": "The city's largest park, with meadows, bluffs over Puget Sound and a beach trail down to the West Point Lighthouse.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Discovery Park, Seattle",
+      "lat": 47.65914,
+      "lon": -122.41516,
+      "verified": {
+        "source": "overture",
+        "id": "e893de34-b8fe-4b0a-97c6-98b0ef2d98b7",
+        "name": "Discovery Park, Seattle",
+        "distanceM": 454,
+        "score": 0.758,
+        "release": "2026-12-16.0",
+        "authorLat": 47.657,
+        "authorLon": -122.41,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-sea-ballard-locks",
+      "title": "Ballard Locks",
+      "category": "landmark",
+      "summary": "Watch boats rise and fall between Lake Washington Ship Canal and the Sound; salmon climb the fish ladder in summer.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hiram M. Chittenden Locks, Seattle",
+      "lat": 47.66645,
+      "lon": -122.39632,
+      "verified": {
+        "source": "overture",
+        "id": "ef8b1678-522b-4dd7-a046-f2db5b0e772b",
+        "name": "Ballard Locks",
+        "distanceM": 169,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.665,
+        "authorLon": -122.397
+      }
+    },
+    {
+      "id": "pick-sea-gas-works-park",
+      "title": "Gas Works Park",
+      "category": "park_garden",
+      "summary": "Rusting gasification towers on a Lake Union headland, with a kite hill looking across the water to downtown.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Gas Works Park, Seattle",
+      "lat": 47.646,
+      "lon": -122.334,
+      "verified": null
+    },
+    {
+      "id": "pick-sea-seattle-japanese-garden",
+      "title": "Seattle Japanese Garden",
+      "category": "park_garden",
+      "summary": "Three and a half acres of stroll garden with a koi pond and teahouse inside the Washington Park Arboretum.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 12,
+      "mapsQuery": "Seattle Japanese Garden, Seattle",
+      "lat": 47.62902,
+      "lon": -122.29625,
+      "verified": {
+        "source": "overture",
+        "id": "c89fbb62-83a7-40de-92db-efeb2bdad241",
+        "name": "Seattle Japanese Garden",
+        "distanceM": 19,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.629,
+        "authorLon": -122.296
+      }
+    },
+    {
+      "id": "pick-sea-bainbridge-ferry",
+      "title": "Bainbridge Island Ferry",
+      "category": "tour",
+      "summary": "35-minute Washington State Ferry from Colman Dock across Puget Sound, with skyline and Olympic Mountains views.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Seattle Ferry Terminal, Colman Dock",
+      "lat": 47.60257,
+      "lon": -122.33804,
+      "verified": {
+        "source": "overture",
+        "id": "ae512afc-8bd9-4c4a-acdc-15691b6d5c4a",
+        "name": "Bainbridge Island Ferry",
+        "distanceM": 63,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.602,
+        "authorLon": -122.338
+      }
+    },
+    {
+      "id": "pick-sea-mount-rainier",
+      "title": "Mount Rainier National Park",
+      "category": "hike",
+      "summary": "Wildflower meadows and glacier views at Paradise on the 14,410-foot volcano, about two and a half hours' drive away.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Paradise, Mount Rainier National Park",
+      "dayTrip": true,
+      "lat": 46.78583,
+      "lon": -121.73682,
+      "verified": {
+        "source": "overture",
+        "id": "de04f41e-82b2-442c-914d-0337282dfad9",
+        "name": "Mount Rainier National Park Sign",
+        "distanceM": 140,
+        "score": 0.909,
+        "release": "2026-12-16.0",
+        "authorLat": 46.786,
+        "authorLon": -121.735
+      }
+    },
+    {
+      "id": "pick-sea-snoqualmie-falls",
+      "title": "Snoqualmie Falls",
+      "category": "nature_spot",
+      "summary": "A 268-foot waterfall half an hour east, with an observation deck and a trail down to the river.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Snoqualmie Falls, Seattle",
+      "dayTrip": true,
+      "lat": 47.54216,
+      "lon": -121.83663,
+      "verified": {
+        "source": "overture",
+        "id": "0bef1529-7468-4d8e-b985-c33fbfbcb4b6",
+        "name": "Snoqualmie Falls",
+        "distanceM": 33,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.542,
+        "authorLon": -121.837
+      }
+    },
+    {
+      "id": "pick-sea-ivars-acres-of-clams",
+      "title": "Ivar's Acres of Clams",
+      "category": "restaurant",
+      "summary": "Waterfront fish and chips on Pier 54 since 1938; grab clam chowder from the counter and eat beside the gulls.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Ivar's Acres of Clams, Seattle",
+      "lat": 47.60406,
+      "lon": -122.3389,
+      "verified": {
+        "source": "overture",
+        "id": "a1403c3a-65ab-4a43-bfa5-cbd4895afe0c",
+        "name": "Ivar's Acres of Clams",
+        "distanceM": 68,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.604,
+        "authorLon": -122.338
+      }
+    },
+    {
+      "id": "pick-sea-dicks-drive-in",
+      "title": "Dick's Drive-In",
+      "category": "restaurant",
+      "summary": "Seattle's 1954 burger stand chain; the original Wallingford window serves Deluxe burgers and hand-cut fries.",
+      "durationMin": 30,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Dick's Drive-In, NE 45th Street, Seattle",
+      "lat": 47.66112,
+      "lon": -122.32779,
+      "verified": {
+        "source": "overture",
+        "id": "550d5661-cd4c-4d65-9797-826daa1fed34",
+        "name": "Dick's Drive-In",
+        "distanceM": 61,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.661,
+        "authorLon": -122.327
+      }
+    },
+    {
+      "id": "pick-sea-uwajimaya",
+      "title": "Uwajimaya",
+      "category": "market",
+      "summary": "Asian supermarket and food court in the Chinatown-International District, good for bento, snacks and a bookshop upstairs.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Uwajimaya, Seattle",
+      "lat": 47.59739,
+      "lon": -122.3271,
+      "verified": {
+        "source": "overture",
+        "id": "c8f54bfb-13cd-42c1-83da-2533e5d52bda",
+        "name": "Uwajimaya Food Hall",
+        "distanceM": 44,
+        "score": 0.818,
+        "release": "2026-12-16.0",
+        "authorLat": 47.597,
+        "authorLon": -122.327
+      }
+    },
+    {
+      "id": "pick-sea-starbucks-reserve-roastery",
+      "title": "Starbucks Reserve Roastery",
+      "category": "cafe",
+      "summary": "Capitol Hill roastery where you can watch beans being roasted and try brewing methods not offered in the cafés.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Starbucks Reserve Roastery, Seattle",
+      "lat": 47.614,
+      "lon": -122.328,
+      "verified": null
+    },
+    {
+      "id": "pick-sea-capitol-hill-pike-pine",
+      "title": "Pike/Pine Corridor",
+      "category": "nightlife",
+      "summary": "Capitol Hill's run of cocktail bars, live music rooms and late-night food, the city's main going-out strip.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Pike Street and Pine Street, Capitol Hill, Seattle",
+      "lat": 47.614,
+      "lon": -122.32,
+      "verified": null
+    },
+    {
+      "id": "pick-sea-t-mobile-park",
+      "title": "T-Mobile Park",
+      "category": "sports_venue",
+      "summary": "Mariners ballpark with a retractable roof and Sound views from the upper deck, beside the Seahawks' Lumen Field.",
+      "durationMin": 210,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "T-Mobile Park, Seattle",
+      "lat": 47.59075,
+      "lon": -122.33196,
+      "verified": {
+        "source": "overture",
+        "id": "4d532a2a-ef91-4995-85cf-4e619c9caf99",
+        "name": "T-mobile Park",
+        "distanceM": 28,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.591,
+        "authorLon": -122.332
+      }
+    },
+    {
+      "id": "pick-sea-elliott-bay-book-company",
+      "title": "Elliott Bay Book Company",
+      "category": "shopping",
+      "summary": "Large independent bookshop with cedar shelves and author readings in a former Capitol Hill garage.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Elliott Bay Book Company, Seattle",
+      "lat": 47.61469,
+      "lon": -122.31962,
+      "verified": {
+        "source": "overture",
+        "id": "de8a7afe-d6ce-43a5-991a-f96666cd6406",
+        "name": "Elliott Bay Book Company",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.615,
+        "authorLon": -122.319
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-sea-downtown",
+      "name": "Downtown and Pike Place",
+      "vibes": [
+        "central",
+        "transit",
+        "food"
+      ],
+      "lat": 47.609,
+      "lon": -122.339
+    },
+    {
+      "id": "area-sea-capitol-hill",
+      "name": "Capitol Hill",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": 47.619,
+      "lon": -122.32
+    },
+    {
+      "id": "area-sea-belltown",
+      "name": "Belltown",
+      "vibes": [
+        "nightlife",
+        "central"
+      ],
+      "lat": 47.615,
+      "lon": -122.347
+    },
+    {
+      "id": "area-sea-fremont",
+      "name": "Fremont",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 47.651,
+      "lon": -122.35
+    }
+  ]
+}

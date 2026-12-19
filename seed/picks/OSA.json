@@ -1,0 +1,693 @@
+{
+  "city": "OSA",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-osa-osaka-castle",
+      "title": "Osaka Castle",
+      "nameLocal": "大阪城",
+      "category": "castle_palace",
+      "summary": "The reconstructed castle keep houses a museum on Toyotomi Hideyoshi, and its moats and walls sit inside a large park.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Osaka Castle, Osaka",
+      "lat": 34.68728,
+      "lon": 135.52591,
+      "verified": {
+        "source": "overture",
+        "id": "a36e7dbd-b4e1-4bf9-8a23-cfc34227e9a3",
+        "name": "Osaka Castle",
+        "distanceM": 32,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.687,
+        "authorLon": 135.526
+      }
+    },
+    {
+      "id": "pick-osa-dotonbori",
+      "title": "Dotonbori",
+      "nameLocal": "道頓堀",
+      "category": "street_food",
+      "summary": "Canal-side food street under giant neon signs, best for takoyaki, kushikatsu and the Glico running man after dark.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Dotonbori, Osaka",
+      "lat": 34.66708,
+      "lon": 135.50035,
+      "verified": {
+        "source": "overture",
+        "id": "fc61b075-8d95-4087-865e-182c1ad5949f",
+        "name": "S dotonbori hotel",
+        "distanceM": 222,
+        "score": 0.947,
+        "release": "2026-12-16.0",
+        "authorLat": 34.669,
+        "authorLon": 135.501
+      }
+    },
+    {
+      "id": "pick-osa-kuromon-market",
+      "title": "Kuromon Market",
+      "nameLocal": "黒門市場",
+      "category": "market",
+      "summary": "A covered market of around 150 stalls selling grilled scallops, wagyu skewers, sushi and fruit, eaten standing.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Kuromon Market, Osaka",
+      "lat": 34.66399,
+      "lon": 135.50705,
+      "verified": {
+        "source": "overture",
+        "id": "3d3b5e94-7092-40d8-aaeb-ae23eeb353ae",
+        "name": "河嶺 黒門市場",
+        "distanceM": 148,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 34.665,
+        "authorLon": 135.506
+      }
+    },
+    {
+      "id": "pick-osa-shinsekai",
+      "title": "Shinsekai",
+      "nameLocal": "新世界",
+      "category": "street_food",
+      "summary": "Retro district under Tsutenkaku tower known for deep-fried kushikatsu skewers; the rule is never double-dip the sauce.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Shinsekai, Osaka",
+      "lat": 34.65168,
+      "lon": 135.5052,
+      "verified": {
+        "source": "overture",
+        "id": "18910acc-fe90-4c6e-8544-0327e250b50d",
+        "name": "新世界",
+        "distanceM": 81,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.652,
+        "authorLon": 135.506
+      }
+    },
+    {
+      "id": "pick-osa-tsutenkaku",
+      "title": "Tsutenkaku",
+      "nameLocal": "通天閣",
+      "category": "viewpoint",
+      "summary": "Shinsekai's 1956 steel tower with an observation deck, a Billiken good-luck statue and an open-air slide down the side.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Tsutenkaku, Osaka",
+      "lat": 34.65143,
+      "lon": 135.50677,
+      "verified": {
+        "source": "overture",
+        "id": "7fa1ac6b-54eb-42c9-829d-bfe14170dd75",
+        "name": "通天閣",
+        "distanceM": 126,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.6525,
+        "authorLon": 135.5063
+      }
+    },
+    {
+      "id": "pick-osa-abeno-harukas",
+      "title": "Abeno Harukas 300",
+      "nameLocal": "あべのハルカス展望台",
+      "category": "viewpoint",
+      "summary": "Glass-walled observatory atop one of Japan's tallest buildings, with views over the whole Osaka plain to the sea.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Abeno Harukas 300, Osaka",
+      "lat": 34.64273,
+      "lon": 135.5163,
+      "verified": {
+        "source": "overture",
+        "id": "ac0d8c15-2fe1-4b78-a0f1-56d4e65a3baf",
+        "name": "あべのハルカス",
+        "distanceM": 419,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 34.646,
+        "authorLon": 135.514
+      }
+    },
+    {
+      "id": "pick-osa-umeda-sky-building",
+      "title": "Umeda Sky Building Floating Garden",
+      "nameLocal": "梅田スカイビル 空中庭園展望台",
+      "category": "viewpoint",
+      "summary": "Two towers linked by an open-air rooftop ring 170 metres up, reached by glass escalators across the gap.",
+      "durationMin": 60,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "nightlife"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Umeda Sky Building Floating Garden, Osaka",
+      "lat": 34.70287,
+      "lon": 135.49779,
+      "verified": {
+        "source": "overture",
+        "id": "a202529a-4668-4fd1-8b1f-bdc95b3f4f0f",
+        "name": "梅田",
+        "distanceM": 750,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 34.705,
+        "authorLon": 135.49
+      }
+    },
+    {
+      "id": "pick-osa-shitennoji",
+      "title": "Shitenno-ji",
+      "nameLocal": "四天王寺",
+      "category": "temple_shrine",
+      "summary": "Founded in 593 by Prince Shotoku, one of Japan's oldest temples, with a five-storey pagoda and a monthly flea market.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 3,
+      "mapsQuery": "Shitenno-ji, Osaka",
+      "lat": 34.65549,
+      "lon": 135.5174,
+      "verified": {
+        "source": "overture",
+        "id": "922942c4-9a9b-4bc8-81e7-b722d76e2d62",
+        "name": "四天王寺",
+        "distanceM": 210,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.654,
+        "authorLon": 135.516
+      }
+    },
+    {
+      "id": "pick-osa-sumiyoshi-taisha",
+      "title": "Sumiyoshi Taisha",
+      "nameLocal": "住吉大社",
+      "category": "temple_shrine",
+      "summary": "Head shrine of the Sumiyoshi faith with a steeply arched red bridge and halls in an architectural style older than Buddhism's arrival.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Sumiyoshi Taisha, Osaka",
+      "lat": 34.61303,
+      "lon": 135.49298,
+      "verified": {
+        "source": "overture",
+        "id": "3e174018-4db8-4a29-a01d-e2f1a2a59929",
+        "name": "Sumiyoshi Taisha Shrine",
+        "distanceM": 4,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.613,
+        "authorLon": 135.493
+      }
+    },
+    {
+      "id": "pick-osa-kaiyukan",
+      "title": "Osaka Aquarium Kaiyukan",
+      "nameLocal": "海遊館",
+      "category": "aquarium_zoo",
+      "summary": "Large aquarium spiralling down around a central Pacific tank where whale sharks circle, at Tempozan harbour.",
+      "durationMin": 150,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Osaka Aquarium Kaiyukan, Osaka",
+      "lat": 34.65469,
+      "lon": 135.42915,
+      "verified": {
+        "source": "overture",
+        "id": "d60730ab-81a1-495e-bb50-e69ef760139e",
+        "name": "Osaka Aquarium Kaiyukan",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.655,
+        "authorLon": 135.429
+      }
+    },
+    {
+      "id": "pick-osa-usj",
+      "title": "Universal Studios Japan",
+      "nameLocal": "ユニバーサル・スタジオ・ジャパン",
+      "category": "theme_park",
+      "summary": "Theme park whose Super Nintendo World and Wizarding World of Harry Potter draw huge crowds; timed entry passes help.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Universal Studios Japan, Osaka",
+      "lat": 34.66142,
+      "lon": 135.43275,
+      "verified": {
+        "source": "overture",
+        "id": "a5515172-849d-4f1d-98b2-ecc400897cf8",
+        "name": "Liber Hotel at Universal Studios Japan",
+        "distanceM": 405,
+        "score": 0.894,
+        "release": "2026-12-16.0",
+        "authorLat": 34.665,
+        "authorLon": 135.432
+      }
+    },
+    {
+      "id": "pick-osa-den-den-town",
+      "title": "Den Den Town",
+      "nameLocal": "でんでんタウン",
+      "category": "electronics",
+      "summary": "Osaka's answer to Akihabara along Sakaisuji, full of retro game stores, anime figures, model kits and maid cafés.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Den Den Town, Osaka",
+      "lat": 34.66308,
+      "lon": 135.50575,
+      "verified": {
+        "source": "overture",
+        "id": "03beac73-6fef-44fa-a432-5b9842559240",
+        "name": "Den Den Town",
+        "distanceM": 343,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.66,
+        "authorLon": 135.506
+      }
+    },
+    {
+      "id": "pick-osa-shinsaibashi-suji",
+      "title": "Shinsaibashi-suji",
+      "nameLocal": "心斎橋筋商店街",
+      "category": "shopping",
+      "summary": "A covered shopping arcade running north from Dotonbori for 600 metres, lined with department stores, drugstores and fashion.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Shinsaibashi-suji, Osaka",
+      "lat": 34.67059,
+      "lon": 135.50133,
+      "verified": {
+        "source": "overture",
+        "id": "4b6d0a89-45a4-4190-9e1b-7684f4f6c659",
+        "name": "心斎橋筋商店街",
+        "distanceM": 381,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.674,
+        "authorLon": 135.501
+      }
+    },
+    {
+      "id": "pick-osa-hozen-ji",
+      "title": "Hozen-ji",
+      "nameLocal": "法善寺",
+      "category": "temple_shrine",
+      "summary": "Tiny temple off Dotonbori where people splash water on a moss-covered Fudo Myoo statue; the stone lane beside it is lined with old eateries.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Hozen-ji, Osaka",
+      "lat": 34.668,
+      "lon": 135.502,
+      "verified": null
+    },
+    {
+      "id": "pick-osa-tenjinbashi-suji",
+      "title": "Tenjinbashi-suji Shopping Street",
+      "nameLocal": "天神橋筋商店街",
+      "category": "shopping",
+      "summary": "Japan's longest covered shopping street, about 2.6 km of local shops, standing bars and cheap eats north of the centre.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Tenjinbashi-suji Shopping Street, Osaka",
+      "lat": 34.70759,
+      "lon": 135.51129,
+      "verified": {
+        "source": "overture",
+        "id": "3a4fc2e8-734e-4af3-a616-3f52bdae605d",
+        "name": "Tenjinbashi-suji Shopping Street",
+        "distanceM": 847,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.7,
+        "authorLon": 135.512
+      }
+    },
+    {
+      "id": "pick-osa-osaka-museum-of-history",
+      "title": "Osaka Museum of History",
+      "nameLocal": "大阪歴史博物館",
+      "category": "museum",
+      "summary": "Floors of life-size reconstructions of ancient palaces and Edo-era streets, with windows looking straight onto Osaka Castle.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Osaka Museum of History, Osaka",
+      "lat": 34.68272,
+      "lon": 135.52078,
+      "verified": {
+        "source": "overture",
+        "id": "a4c97bba-6ba3-43e9-aac3-f0ddb2a4df4a",
+        "name": "大阪歴史博物館",
+        "distanceM": 83,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.682,
+        "authorLon": 135.521
+      }
+    },
+    {
+      "id": "pick-osa-nakanoshima-park",
+      "title": "Nakanoshima Park",
+      "nameLocal": "中之島公園",
+      "category": "park_garden",
+      "summary": "Riverside park on a sandbar island with a rose garden and the red-brick Osaka City Central Public Hall.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Nakanoshima Park, Osaka",
+      "lat": 34.69304,
+      "lon": 135.50255,
+      "verified": {
+        "source": "overture",
+        "id": "54367334-1061-4a78-bb8b-699c6e3096c3",
+        "name": "中之島公園",
+        "distanceM": 498,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.693,
+        "authorLon": 135.508
+      }
+    },
+    {
+      "id": "pick-osa-minoo-park",
+      "title": "Minoo Park",
+      "nameLocal": "箕面公園",
+      "category": "hike",
+      "summary": "Forested gorge north of the city with a 3 km riverside trail to a 33-metre waterfall; try the deep-fried maple leaves.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Minoo Park, Osaka",
+      "lat": 34.85341,
+      "lon": 135.47194,
+      "verified": {
+        "source": "overture",
+        "id": "872336c1-19b5-4b77-993b-b7455792282c",
+        "name": "箕面公園",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.853,
+        "authorLon": 135.472
+      }
+    },
+    {
+      "id": "pick-osa-spa-world",
+      "title": "Spa World",
+      "nameLocal": "スパワールド",
+      "category": "onsen_spa",
+      "summary": "Huge hot-spring complex in Shinsekai with Asian- and European-themed bath floors that alternate between men and women monthly.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Spa World, Osaka",
+      "lat": 34.651,
+      "lon": 135.503,
+      "verified": null
+    },
+    {
+      "id": "pick-osa-mizuno",
+      "title": "Mizuno Okonomiyaki",
+      "nameLocal": "美津の",
+      "category": "restaurant",
+      "summary": "Family-run okonomiyaki restaurant on Dotonbori since 1945, cooking yam-based pancakes on the griddle in front of you.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mizuno Okonomiyaki, Osaka",
+      "lat": 34.66839,
+      "lon": 135.5032,
+      "verified": {
+        "source": "overture",
+        "id": "19ae3402-66d1-47d4-b26e-0f72291b425c",
+        "name": "Okonomiyaki Mizuno",
+        "distanceM": 118,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.668,
+        "authorLon": 135.502
+      }
+    },
+    {
+      "id": "pick-osa-amerikamura",
+      "title": "Amerikamura",
+      "nameLocal": "アメリカ村",
+      "category": "shopping",
+      "summary": "Youth district west of Shinsaibashi with vintage clothing, street art, record shops and small live-music bars around Triangle Park.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Amerikamura, Osaka",
+      "lat": 34.67297,
+      "lon": 135.49797,
+      "verified": {
+        "source": "overture",
+        "id": "fab5d27f-fcc9-4fb0-85b1-4ae8220404bc",
+        "name": "Amerikamura",
+        "distanceM": 108,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.672,
+        "authorLon": 135.498
+      }
+    },
+    {
+      "id": "pick-osa-tower-of-the-sun",
+      "title": "Tower of the Sun",
+      "nameLocal": "太陽の塔",
+      "category": "monument",
+      "summary": "Taro Okamoto's giant sculpture from Expo '70 in Expo Commemorative Park; book to see its striking interior Tree of Life.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Tower of the Sun, Osaka",
+      "lat": 34.80835,
+      "lon": 135.53244,
+      "verified": {
+        "source": "overture",
+        "id": "1f8b8a88-25b1-4c80-bb1b-0579343dfaf8",
+        "name": "太陽の塔",
+        "distanceM": 83,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.809,
+        "authorLon": 135.532
+      }
+    },
+    {
+      "id": "pick-osa-nara-park",
+      "title": "Nara Park",
+      "nameLocal": "奈良公園",
+      "category": "park_garden",
+      "summary": "Bowing sika deer roam freely between Todai-ji's giant Buddha and Kasuga Taisha's lantern-lined paths, under an hour from Namba.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Nara Park, Osaka",
+      "lat": 34.67817,
+      "lon": 135.8405,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "596d8954-b5b6-4a3d-9116-5e4c398c31cf",
+        "name": "奈良公園",
+        "distanceM": 793,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.685,
+        "authorLon": 135.843
+      }
+    },
+    {
+      "id": "pick-osa-himeji-castle",
+      "title": "Himeji Castle",
+      "nameLocal": "姫路城",
+      "category": "castle_palace",
+      "summary": "Japan's finest original castle, a white wooden keep from 1609 that has never been destroyed; about an hour by train.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Himeji Castle, Osaka",
+      "lat": 34.83896,
+      "lon": 134.6933,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "a468e49a-4df7-49ee-b193-c791d504be7b",
+        "name": "Himeji Castle",
+        "distanceM": 64,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.839,
+        "authorLon": 134.694
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-osa-namba",
+      "name": "Namba",
+      "vibes": [
+        "central",
+        "food",
+        "nightlife"
+      ],
+      "lat": 34.666,
+      "lon": 135.501
+    },
+    {
+      "id": "area-osa-umeda",
+      "name": "Umeda (Kita)",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 34.703,
+      "lon": 135.497
+    },
+    {
+      "id": "area-osa-shinsaibashi",
+      "name": "Shinsaibashi",
+      "vibes": [
+        "central",
+        "nightlife"
+      ],
+      "lat": 34.675,
+      "lon": 135.501
+    },
+    {
+      "id": "area-osa-tennoji",
+      "name": "Tennoji and Shinsekai",
+      "vibes": [
+        "budget",
+        "transit"
+      ],
+      "lat": 34.647,
+      "lon": 135.513
+    }
+  ]
+}

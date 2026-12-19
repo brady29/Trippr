@@ -1,0 +1,567 @@
+{
+  "city": "CJU",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-cju-hallasan",
+      "title": "Hallasan National Park",
+      "nameLocal": "한라산국립공원",
+      "category": "hike",
+      "summary": "South Korea's highest peak; the summit routes from Seongpanak or Gwaneumsa need an online reservation and an early start.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hallasan National Park, Jeju",
+      "lat": 33.36666,
+      "lon": 126.53333,
+      "verified": {
+        "source": "overture",
+        "id": "8b3bf935-da2a-4d5b-861d-9dc594b6f83f",
+        "name": "Hallasan National Park",
+        "distanceM": 8302,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.385,
+        "authorLon": 126.62,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-cju-seongsan-ilchulbong",
+      "title": "Seongsan Ilchulbong",
+      "nameLocal": "성산일출봉",
+      "category": "nature_spot",
+      "summary": "Tuff cone rising from the sea on the east coast; a 25-minute stair climb reaches the crater rim, popular at sunrise.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Seongsan Ilchulbong, Jeju",
+      "lat": 33.4621,
+      "lon": 126.9362,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "96f60c8e-aba9-4ebe-bc17-7b68b10f2526",
+        "name": "Seongsan Ilchulbong",
+        "distanceM": 706,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.458,
+        "authorLon": 126.942
+      }
+    },
+    {
+      "id": "pick-cju-udo",
+      "title": "Udo Island",
+      "nameLocal": "우도",
+      "category": "nature_spot",
+      "summary": "Small island reached by ferry from Seongsan, ringed by white sand bays and cycle roads; try the peanut ice cream.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Udo Island, Jeju",
+      "lat": 33.51983,
+      "lon": 126.94901,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "a8b87f34-8d23-4f02-a746-fcf438cd07f2",
+        "name": "우도",
+        "distanceM": 1740,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.505,
+        "authorLon": 126.955
+      }
+    },
+    {
+      "id": "pick-cju-yongduam",
+      "title": "Yongduam Rock",
+      "nameLocal": "용두암",
+      "category": "nature_spot",
+      "summary": "Lava rock shaped like a dragon's head rising from the sea, a short walk from Jeju City's centre and the airport.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Yongduam Rock, Jeju",
+      "lat": 33.51588,
+      "lon": 126.51174,
+      "verified": {
+        "source": "overture",
+        "id": "fac41bbb-2e01-44a5-b46b-2a71cf81713c",
+        "name": "Yongduam Rock",
+        "distanceM": 27,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.516,
+        "authorLon": 126.512
+      }
+    },
+    {
+      "id": "pick-cju-hamdeok-beach",
+      "title": "Hamdeok Beach",
+      "nameLocal": "함덕해수욕장",
+      "category": "beach",
+      "summary": "Shallow turquoise beach east of Jeju City with a small grassy volcanic hill (Seoubong) to walk at one end.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hamdeok Beach, Jeju",
+      "lat": 33.54313,
+      "lon": 126.67327,
+      "verified": {
+        "source": "overture",
+        "id": "3a391b07-7b1a-44dd-bf65-a6fd3d0d2a61",
+        "name": "함덕해수욕장 야영장",
+        "distanceM": 396,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 33.543,
+        "authorLon": 126.669
+      }
+    },
+    {
+      "id": "pick-cju-iho-taewoo",
+      "title": "Iho Taewoo Beach",
+      "nameLocal": "이호테우해변",
+      "category": "beach",
+      "summary": "City beach near the airport known for two horse-shaped lighthouses on the breakwater, good at sunset.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Iho Taewoo Beach, Jeju",
+      "lat": 33.49795,
+      "lon": 126.45315,
+      "verified": {
+        "source": "overture",
+        "id": "e3317d80-6d74-4cb5-98d6-066e2622fc06",
+        "name": "이호테우해변",
+        "distanceM": 107,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.498,
+        "authorLon": 126.452
+      }
+    },
+    {
+      "id": "pick-cju-handam-trail",
+      "title": "Handam Coastal Walk",
+      "nameLocal": "한담해안산책로",
+      "category": "hike",
+      "summary": "Short lava-rock seaside path at Aewol lined with cafés, with clear views across the bay toward the sunset.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Handam Coastal Walk, Jeju",
+      "lat": 33.45901,
+      "lon": 126.31051,
+      "verified": {
+        "source": "overture",
+        "id": "9452a7a9-1bc2-40f5-a6c6-baae331adede",
+        "name": "한담해안산책로",
+        "distanceM": 335,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.462,
+        "authorLon": 126.31
+      }
+    },
+    {
+      "id": "pick-cju-hyeopjae-beach",
+      "title": "Hyeopjae Beach",
+      "nameLocal": "협재해수욕장",
+      "category": "beach",
+      "summary": "West-coast beach of pale sand and clear shallow water facing Biyangdo islet, next to Hallim Park.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hyeopjae Beach, Jeju",
+      "lat": 33.39244,
+      "lon": 126.23871,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "6ca73b19-10da-4a92-902b-22989cdce324",
+        "name": "협재해수욕장 야영장",
+        "distanceM": 210,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 33.394,
+        "authorLon": 126.24
+      }
+    },
+    {
+      "id": "pick-cju-cheonjiyeon",
+      "title": "Cheonjiyeon Waterfall",
+      "nameLocal": "천지연폭포",
+      "category": "nature_spot",
+      "summary": "Waterfall in a subtropical gorge in Seogwipo, reached by a flat path and lit in the evening.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Cheonjiyeon Waterfall, Jeju",
+      "lat": 33.24705,
+      "lon": 126.55458,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "e5c4b1bf-f5fc-40d7-b20d-231286a857b6",
+        "name": "Cheonjiyeon Waterfall",
+        "distanceM": 470,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.245,
+        "authorLon": 126.559
+      }
+    },
+    {
+      "id": "pick-cju-jusangjeolli",
+      "title": "Daepo Jusangjeolli Cliff",
+      "nameLocal": "대포 주상절리",
+      "category": "nature_spot",
+      "summary": "Coastline of hexagonal basalt columns south of Jungmun, viewed from a cliff-top boardwalk as waves break below.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Daepo Jusangjeolli Cliff, Jeju",
+      "lat": 33.23715,
+      "lon": 126.42737,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "8ba044c3-4341-4851-9d76-614ced51a384",
+        "name": "Daepo Jusangjeollidae (CLIFF)",
+        "distanceM": 240,
+        "score": 0.926,
+        "release": "2026-12-16.0",
+        "authorLat": 33.238,
+        "authorLon": 126.425
+      }
+    },
+    {
+      "id": "pick-cju-olle-7",
+      "title": "Olle Trail Route 7",
+      "nameLocal": "제주올레 7코스",
+      "category": "hike",
+      "summary": "Popular coastal stage of the Jeju Olle walk, starting at Oedolgae sea stack in Seogwipo and running west along cliffs.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Olle Trail Route 7, Jeju",
+      "lat": 33.24,
+      "lon": 126.545,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-cju-saryeoni",
+      "title": "Saryeoni Forest Path",
+      "nameLocal": "사려니숲길",
+      "category": "hike",
+      "summary": "Flat trail through cedar and broadleaf forest on Hallasan's eastern slopes, cool in summer and atmospheric in mist.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Saryeoni Forest Path, Jeju",
+      "lat": 33.423,
+      "lon": 126.627,
+      "verified": null
+    },
+    {
+      "id": "pick-cju-sangumburi",
+      "title": "Sangumburi Crater",
+      "nameLocal": "산굼부리",
+      "category": "nature_spot",
+      "summary": "Wide, forested maar crater reached by an easy path, with fields of silver grass that turn gold in autumn.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Sangumburi Crater, Jeju",
+      "lat": 33.43485,
+      "lon": 126.68855,
+      "verified": {
+        "source": "overture",
+        "id": "2cfd6181-41bf-4372-b4ac-2cc33760960b",
+        "name": "산굼부리",
+        "distanceM": 334,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.434,
+        "authorLon": 126.692
+      }
+    },
+    {
+      "id": "pick-cju-stone-park",
+      "title": "Jeju Stone Park",
+      "nameLocal": "제주돌문화공원",
+      "category": "museum",
+      "summary": "Large park and museum about the island's volcanic stone, myths and dol hareubang statues, set among oreum hills.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Jeju Stone Park, Jeju",
+      "lat": 33.44882,
+      "lon": 126.66002,
+      "verified": {
+        "source": "overture",
+        "id": "7a5df6a3-cdb1-4b7b-a438-1c478a9c7d8f",
+        "name": "제주돌문화공원",
+        "distanceM": 505,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.447,
+        "authorLon": 126.665
+      }
+    },
+    {
+      "id": "pick-cju-peace-park",
+      "title": "Jeju 4.3 Peace Park",
+      "nameLocal": "제주4·3평화공원",
+      "category": "monument",
+      "summary": "Memorial and museum on the 1948 Jeju uprising and the killings that followed, told in a moving, well-designed exhibition.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jeju 4.3 Peace Park, Jeju",
+      "lat": 33.452,
+      "lon": 126.618,
+      "verified": null
+    },
+    {
+      "id": "pick-cju-mokgwana",
+      "title": "Jeju Mokgwana",
+      "nameLocal": "제주목 관아",
+      "category": "historic_site",
+      "summary": "Restored Joseon-era provincial government compound in Jeju City beside the island's oldest building, Gwandeokjeong.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Jeju Mokgwana, Jeju",
+      "lat": 33.51403,
+      "lon": 126.52189,
+      "verified": {
+        "source": "overture",
+        "id": "ecc89eae-3de7-4de8-82e6-948746208291",
+        "name": "제주목관아",
+        "distanceM": 115,
+        "score": 0.87,
+        "release": "2026-12-16.0",
+        "authorLat": 33.513,
+        "authorLon": 126.522
+      }
+    },
+    {
+      "id": "pick-cju-dongmun-market",
+      "title": "Dongmun Market",
+      "nameLocal": "동문시장",
+      "category": "market",
+      "summary": "Jeju City's main traditional market, with tangerines and seafood by day and a busy night market of food stalls.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Dongmun Market, Jeju",
+      "lat": 33.51262,
+      "lon": 126.52625,
+      "verified": {
+        "source": "overture",
+        "id": "bbfe1936-ddfa-4f31-8190-1140fea6641e",
+        "name": "Dongmun Fish Market",
+        "distanceM": 176,
+        "score": 0.867,
+        "release": "2026-12-16.0",
+        "authorLat": 33.512,
+        "authorLon": 126.528
+      }
+    },
+    {
+      "id": "pick-cju-black-pork-street",
+      "title": "Jeju Black Pork Street",
+      "nameLocal": "제주 흑돼지거리",
+      "category": "restaurant",
+      "summary": "Row of barbecue restaurants in Jeju City grilling the island's black pork over charcoal, dipped in anchovy sauce.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Jeju Black Pork Street, Jeju",
+      "lat": 33.51557,
+      "lon": 126.52669,
+      "verified": {
+        "source": "overture",
+        "id": "fec0ab6f-e5b4-43f2-9832-02ad83d04a86",
+        "name": "흑돼지거리",
+        "distanceM": 647,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 33.511,
+        "authorLon": 126.531
+      }
+    },
+    {
+      "id": "pick-cju-olle-market",
+      "title": "Seogwipo Maeil Olle Market",
+      "nameLocal": "서귀포매일올레시장",
+      "category": "market",
+      "summary": "Covered market in central Seogwipo for hallabong tangerines, fried fish cakes and takeaway sashimi boxes.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Seogwipo Maeil Olle Market, Jeju",
+      "lat": 33.25002,
+      "lon": 126.56374,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "d8103d23-2f50-435c-8e72-00c7f84c4b74",
+        "name": "서귀포매일올레시장",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.25,
+        "authorLon": 126.564
+      }
+    },
+    {
+      "id": "pick-cju-osulloc",
+      "title": "Osulloc Tea Museum",
+      "nameLocal": "오설록 티뮤지엄",
+      "category": "cafe",
+      "summary": "Café and tea museum beside green tea fields in the island's southwest, known for green tea ice cream and roll cake.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Osulloc Tea Museum, Jeju",
+      "lat": 33.30616,
+      "lon": 126.28958,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "350f37a8-3cfa-41cd-bc44-392e165c7cb7",
+        "name": "Osulloc Tea Store",
+        "distanceM": 57,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.306,
+        "authorLon": 126.289
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-cju-hamdeok",
+      "name": "Hamdeok",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 33.543,
+      "lon": 126.668
+    },
+    {
+      "id": "area-cju-aewol",
+      "name": "Aewol",
+      "vibes": [
+        "quiet",
+        "beach",
+        "food"
+      ],
+      "lat": 33.463,
+      "lon": 126.33
+    }
+  ]
+}

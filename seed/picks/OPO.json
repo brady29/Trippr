@@ -1,0 +1,630 @@
+{
+  "city": "OPO",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-opo-livraria-lello",
+      "title": "Livraria Lello",
+      "category": "shopping",
+      "summary": "A neo-Gothic bookshop with a carved crimson staircase; the ticket is deducted from a book purchase.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Livraria Lello, Porto",
+      "lat": 41.14685,
+      "lon": -8.61485,
+      "verified": {
+        "source": "overture",
+        "id": "beea3f26-3f0c-4664-ae00-a2eebf371fef",
+        "name": "Livraria Lello",
+        "distanceM": 7,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.1468,
+        "authorLon": -8.6149
+      }
+    },
+    {
+      "id": "pick-opo-clerigos-tower",
+      "title": "Clérigos Tower",
+      "nameLocal": "Torre dos Clérigos",
+      "category": "viewpoint",
+      "summary": "A baroque granite bell tower whose 240 steps lead to a view across the rooftops to the Douro.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Torre dos Clérigos, Porto",
+      "lat": 41.14579,
+      "lon": -8.61417,
+      "verified": {
+        "source": "overture",
+        "id": "8d55bc7d-9387-4fc5-be49-9c7c331aee74",
+        "name": "Torre dos Clérigos",
+        "distanceM": 14,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.1458,
+        "authorLon": -8.614
+      }
+    },
+    {
+      "id": "pick-opo-ribeira",
+      "title": "Ribeira",
+      "category": "historic_site",
+      "summary": "The riverfront quarter of tall coloured houses and arcaded restaurants below the old town, UNESCO-listed.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ribeira, Porto",
+      "lat": 41.1405,
+      "lon": -8.61252,
+      "verified": {
+        "source": "overture",
+        "id": "f35934d4-a708-4285-93e4-7021d101c307",
+        "name": "Ribeira 50",
+        "distanceM": 40,
+        "score": 0.875,
+        "release": "2026-12-16.0",
+        "authorLat": 41.1405,
+        "authorLon": -8.613
+      }
+    },
+    {
+      "id": "pick-opo-dom-luis-bridge",
+      "title": "Dom Luís I Bridge",
+      "nameLocal": "Ponte Dom Luís I",
+      "category": "viewpoint",
+      "summary": "A two-level iron bridge over the Douro; walk the upper deck beside the metro for the view of Ribeira and Gaia.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ponte Dom Luís I, Porto",
+      "lat": 41.14009,
+      "lon": -8.60962,
+      "verified": {
+        "source": "overture",
+        "id": "9e495a10-7fcc-4dfa-8187-1207855e6736",
+        "name": "Ponte Dom Luís I",
+        "distanceM": 28,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.1399,
+        "authorLon": -8.6094
+      }
+    },
+    {
+      "id": "pick-opo-serra-do-pilar",
+      "title": "Serra do Pilar Viewpoint",
+      "nameLocal": "Miradouro da Serra do Pilar",
+      "category": "viewpoint",
+      "summary": "A terrace outside a round monastery in Gaia with the widest view of the river, bridge and city.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Miradouro da Serra do Pilar, Porto",
+      "lat": 41.138,
+      "lon": -8.6075,
+      "verified": null
+    },
+    {
+      "id": "pick-opo-grahams",
+      "title": "Graham's Port Lodge",
+      "category": "bar",
+      "summary": "A port cellar on the hillside in Gaia, with a tour of the barrel rooms and tasting with a view of the river.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Graham's Port Lodge, Porto",
+      "lat": 41.13805,
+      "lon": -8.6251,
+      "verified": {
+        "source": "overture",
+        "id": "5fe833e4-7096-48b3-b128-e2e4a5d856c1",
+        "name": "Graham's Port Lodge",
+        "distanceM": 626,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.1333,
+        "authorLon": -8.6211
+      }
+    },
+    {
+      "id": "pick-opo-sao-bento",
+      "title": "São Bento Station",
+      "nameLocal": "Estação de São Bento",
+      "category": "landmark",
+      "summary": "A working railway station whose hall is lined with 20,000 blue tiles showing Portuguese history.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Estação de São Bento, Porto",
+      "lat": 41.14558,
+      "lon": -8.61052,
+      "verified": {
+        "source": "overture",
+        "id": "ef98f3b5-cfd0-4f86-84f7-c7f7e19d0f3e",
+        "name": "São Bento railway station",
+        "distanceM": 15,
+        "score": 0.811,
+        "release": "2026-12-16.0",
+        "authorLat": 41.1456,
+        "authorLon": -8.6107
+      }
+    },
+    {
+      "id": "pick-opo-se-cathedral",
+      "title": "Sé Cathedral",
+      "nameLocal": "Sé do Porto",
+      "category": "place_of_worship",
+      "summary": "A fortress-like Romanesque cathedral on the hilltop, with a tiled Gothic cloister and a terrace over the old town.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Sé do Porto, Porto",
+      "lat": 41.14278,
+      "lon": -8.61139,
+      "verified": {
+        "source": "overture",
+        "id": "83280f9d-8f38-4005-89d4-8fba39510c69",
+        "name": "Sé do Porto",
+        "distanceM": 16,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.1428,
+        "authorLon": -8.6112
+      }
+    },
+    {
+      "id": "pick-opo-palacio-da-bolsa",
+      "title": "Palácio da Bolsa",
+      "category": "historic_site",
+      "summary": "A 19th-century stock exchange seen on a guided tour, ending in the gold Arabian Room modelled on the Alhambra.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 18,
+      "mapsQuery": "Palácio da Bolsa, Porto",
+      "lat": 41.14227,
+      "lon": -8.61519,
+      "verified": {
+        "source": "overture",
+        "id": "e01146bc-8e25-4471-9493-bef134313627",
+        "name": "Palácio da Bolsa",
+        "distanceM": 89,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.1415,
+        "authorLon": -8.6155
+      }
+    },
+    {
+      "id": "pick-opo-sao-francisco",
+      "title": "Church of São Francisco",
+      "nameLocal": "Igreja de São Francisco",
+      "category": "place_of_worship",
+      "summary": "A Gothic church with an interior covered in gilded baroque carving, and catacombs below.",
+      "durationMin": 40,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Igreja de São Francisco, Porto",
+      "lat": 41.141,
+      "lon": -8.616,
+      "verified": {
+        "source": "overture",
+        "id": "ebd6c12e-4ded-4c03-9fe5-122fec12c136",
+        "name": "Igreja de Sao Francisco",
+        "distanceM": 0,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.141,
+        "authorLon": -8.616
+      }
+    },
+    {
+      "id": "pick-opo-igreja-do-carmo",
+      "title": "Igreja do Carmo",
+      "category": "place_of_worship",
+      "summary": "A baroque church with a side wall of blue-and-white tiles, joined to its twin by one of the narrowest houses in the city.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Igreja do Carmo, Porto",
+      "lat": 41.1475,
+      "lon": -8.6165,
+      "verified": null
+    },
+    {
+      "id": "pick-opo-serralves",
+      "title": "Serralves Foundation",
+      "nameLocal": "Fundação de Serralves",
+      "category": "gallery",
+      "summary": "A contemporary art museum by Siza Vieira, with a pink art deco villa and large gardens of woods and fields.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Fundação de Serralves, Porto",
+      "lat": 41.1595,
+      "lon": -8.66,
+      "verified": null
+    },
+    {
+      "id": "pick-opo-casa-da-musica",
+      "title": "Casa da Música",
+      "category": "performance",
+      "summary": "A faceted white concert hall by Rem Koolhaas, home to the national orchestra; tours show the tiled rooms.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Casa da Música, Porto",
+      "lat": 41.15875,
+      "lon": -8.63066,
+      "verified": {
+        "source": "overture",
+        "id": "1626a74c-6b26-4e2f-9d2e-90e3a8eae74e",
+        "name": "Casa da Música",
+        "distanceM": 7,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.1588,
+        "authorLon": -8.6307
+      }
+    },
+    {
+      "id": "pick-opo-palacio-de-cristal",
+      "title": "Crystal Palace Gardens",
+      "nameLocal": "Jardins do Palácio de Cristal",
+      "category": "park_garden",
+      "summary": "Gardens with peacocks and terraces overlooking the Douro, around a domed pavilion used for events.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jardins do Palácio de Cristal, Porto",
+      "lat": 41.14832,
+      "lon": -8.62548,
+      "verified": {
+        "source": "overture",
+        "id": "274d7ae6-c0f3-4347-9d5a-54797535f736",
+        "name": "Jardins do Palácio de Cristal",
+        "distanceM": 35,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.148,
+        "authorLon": -8.6255
+      }
+    },
+    {
+      "id": "pick-opo-foz-do-douro",
+      "title": "Foz do Douro",
+      "category": "beach",
+      "summary": "Where the river meets the Atlantic: a seafront promenade, small beaches and a lighthouse pier; take tram 1 out.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Foz do Douro, Porto",
+      "lat": 41.149,
+      "lon": -8.6745,
+      "verified": null
+    },
+    {
+      "id": "pick-opo-bolhao",
+      "title": "Mercado do Bolhão",
+      "category": "market",
+      "summary": "The restored two-level market hall of fishmongers, flower stalls, grocers and small places to eat.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado do Bolhão, Porto",
+      "lat": 41.14879,
+      "lon": -8.60736,
+      "verified": {
+        "source": "overture",
+        "id": "dc5999e7-ba7c-4533-8086-26a5720f9935",
+        "name": "Mercado do Bolhão",
+        "distanceM": 139,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.1495,
+        "authorLon": -8.606
+      }
+    },
+    {
+      "id": "pick-opo-cafe-majestic",
+      "title": "Café Majestic",
+      "category": "cafe",
+      "summary": "A 1921 art nouveau café of mirrors, carved wood and leather on Rua de Santa Catarina.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Café Majestic, Porto",
+      "lat": 41.14712,
+      "lon": -8.60656,
+      "verified": {
+        "source": "overture",
+        "id": "fe00d0f5-7e0b-464f-8f29-2f65ef0df7e3",
+        "name": "Majestic Café",
+        "distanceM": 14,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.147,
+        "authorLon": -8.6065
+      }
+    },
+    {
+      "id": "pick-opo-cafe-santiago",
+      "title": "Café Santiago",
+      "category": "restaurant",
+      "summary": "A long-standing café known for its francesinha, the layered meat sandwich under melted cheese and beer sauce.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Café Santiago, Porto",
+      "lat": 41.14649,
+      "lon": -8.6047,
+      "verified": {
+        "source": "overture",
+        "id": "2532f92f-5fec-40e5-80ee-b78f763eb697",
+        "name": "Café Santiago",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.146,
+        "authorLon": -8.605
+      }
+    },
+    {
+      "id": "pick-opo-casa-guedes",
+      "title": "Casa Guedes",
+      "category": "restaurant",
+      "summary": "A small tavern by Praça dos Poveiros famous for slow-roasted pork sandwiches, with serra cheese if you ask.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Casa Guedes, Porto",
+      "lat": 41.14603,
+      "lon": -8.60408,
+      "verified": {
+        "source": "overture",
+        "id": "e43af253-a996-4e48-ad12-2c70e7f5de52",
+        "name": "Casa Guedes",
+        "distanceM": 134,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.1462,
+        "authorLon": -8.6025
+      }
+    },
+    {
+      "id": "pick-opo-santa-catarina",
+      "title": "Rua de Santa Catarina",
+      "category": "shopping",
+      "summary": "The main pedestrian shopping street, passing the tiled Capela das Almas and the Majestic café.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Rua de Santa Catarina, Porto",
+      "lat": 41.14871,
+      "lon": -8.60604,
+      "verified": {
+        "source": "overture",
+        "id": "bbbe2936-5289-4a16-ab5b-b7e3052bd05a",
+        "name": "Rua Santa Catarina",
+        "distanceM": 32,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.149,
+        "authorLon": -8.606
+      }
+    },
+    {
+      "id": "pick-opo-galerias-de-paris",
+      "title": "Rua da Galeria de Paris",
+      "category": "nightlife",
+      "summary": "The heart of the downtown bar district, where streets fill with drinkers at weekends until late.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Rua da Galeria de Paris, Porto",
+      "lat": 41.14713,
+      "lon": -8.61436,
+      "verified": {
+        "source": "overture",
+        "id": "f0ef9bff-a46e-45c4-9a50-7eaf08f2b147",
+        "name": "Galeria de Paris",
+        "distanceM": 14,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 41.1472,
+        "authorLon": -8.6145
+      }
+    },
+    {
+      "id": "pick-opo-douro-valley",
+      "title": "Douro Valley",
+      "nameLocal": "Pinhão",
+      "category": "nature_spot",
+      "summary": "Terraced vineyards along the river around Pinhão, where port is made; the train along the river is scenic.",
+      "durationMin": 660,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Pinhão",
+      "dayTrip": true,
+      "lat": 41.18568,
+      "lon": -7.53501,
+      "verified": {
+        "source": "overture",
+        "id": "6df93a85-ef8e-4785-a074-19faab6637ea",
+        "name": "Pinhao",
+        "distanceM": 964,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.19,
+        "authorLon": -7.545
+      }
+    },
+    {
+      "id": "pick-opo-guimaraes",
+      "title": "Guimarães",
+      "category": "historic_site",
+      "summary": "The birthplace of Portugal, with a medieval centre, a 10th-century castle and the Palace of the Dukes of Braganza.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Guimarães",
+      "dayTrip": true,
+      "lat": 41.44303,
+      "lon": -8.29648,
+      "verified": {
+        "source": "overture",
+        "id": "76259610-a863-47f7-bd9b-ac5f271c38e4",
+        "name": "Temple Guimarães",
+        "distanceM": 121,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.442,
+        "authorLon": -8.296
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-opo-ribeira",
+      "name": "Ribeira",
+      "vibes": [
+        "central",
+        "culture"
+      ],
+      "lat": 41.141,
+      "lon": -8.613
+    },
+    {
+      "id": "area-opo-baixa",
+      "name": "Baixa",
+      "vibes": [
+        "central",
+        "transit",
+        "nightlife"
+      ],
+      "lat": 41.147,
+      "lon": -8.611
+    },
+    {
+      "id": "area-opo-bonfim",
+      "name": "Bonfim",
+      "vibes": [
+        "budget",
+        "food",
+        "quiet"
+      ],
+      "lat": 41.148,
+      "lon": -8.597
+    },
+    {
+      "id": "area-opo-foz",
+      "name": "Foz do Douro",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 41.151,
+      "lon": -8.672
+    }
+  ]
+}

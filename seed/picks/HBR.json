@@ -1,0 +1,519 @@
+{
+  "city": "HBR",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-hbr-mona",
+      "title": "MONA",
+      "category": "gallery",
+      "summary": "David Walsh's underground Museum of Old and New Art in a winery on the Derwent; arrive by the camo-painted ferry from the city.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 36,
+      "mapsQuery": "MONA, Hobart",
+      "lat": -42.81239,
+      "lon": 147.26158,
+      "verified": {
+        "source": "overture",
+        "id": "d16268d2-816f-4a69-9722-2fbd34f829ed",
+        "name": "MONA",
+        "distanceM": 76,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -42.813,
+        "authorLon": 147.262
+      }
+    },
+    {
+      "id": "pick-hbr-tmag",
+      "title": "Tasmanian Museum and Art Gallery",
+      "category": "museum",
+      "summary": "Tasmanian history, palawa culture, Antarctic exploration and thylacine displays in waterfront sandstone buildings.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tasmanian Museum and Art Gallery, Hobart",
+      "lat": -42.88187,
+      "lon": 147.33205,
+      "verified": {
+        "source": "overture",
+        "id": "c086cfa8-3807-4ff0-9718-dce5fd66896a",
+        "name": "Tasmanian Museum and Art Gallery",
+        "distanceM": 15,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -42.882,
+        "authorLon": 147.332
+      }
+    },
+    {
+      "id": "pick-hbr-maritime-museum",
+      "title": "Maritime Museum of Tasmania",
+      "category": "museum",
+      "summary": "A small harbourside museum of whaling, shipwrecks and Antarctic voyages from Hobart's busy port history.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Maritime Museum of Tasmania, Hobart",
+      "lat": -42.8826,
+      "lon": 147.33168,
+      "verified": {
+        "source": "overture",
+        "id": "759e9ede-b59b-4153-9b73-a98325b1551d",
+        "name": "Maritime Museum Tasmania",
+        "distanceM": 189,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -42.884,
+        "authorLon": 147.333
+      }
+    },
+    {
+      "id": "pick-hbr-salamanca-place",
+      "title": "Salamanca Place",
+      "category": "historic_site",
+      "summary": "A row of 1830s sandstone warehouses turned galleries, bars and restaurants along the old harbour front.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Salamanca Place, Hobart",
+      "lat": -42.88682,
+      "lon": 147.33212,
+      "verified": {
+        "source": "overture",
+        "id": "7cb1ade9-7fde-479c-bb03-a46a3b1e3f9f",
+        "name": "Salamanca Place",
+        "distanceM": 92,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -42.886,
+        "authorLon": 147.332
+      }
+    },
+    {
+      "id": "pick-hbr-battery-point",
+      "title": "Battery Point",
+      "category": "historic_site",
+      "summary": "A hilltop maritime village of cottages and Arthur Circus; climb Kelly's Steps up from Salamanca Place.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Battery Point, Hobart",
+      "lat": -42.88971,
+      "lon": 147.33321,
+      "verified": {
+        "source": "overture",
+        "id": "d872c982-adf6-41f1-8211-011671f0d59d",
+        "name": "BATTERY POINT LPO",
+        "distanceM": 230,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": -42.891,
+        "authorLon": 147.331
+      }
+    },
+    {
+      "id": "pick-hbr-cascades-female-factory",
+      "title": "Cascades Female Factory",
+      "category": "historic_site",
+      "summary": "The UNESCO-listed site of a women's convict prison, explored on a guided tour or a dramatised Her Story performance.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Cascades Female Factory, Hobart",
+      "lat": -42.8939,
+      "lon": 147.29933,
+      "verified": {
+        "source": "overture",
+        "id": "4f774399-92b6-4036-b55e-1658eb706c27",
+        "name": "Cascades Female Factory Historic Site",
+        "distanceM": 367,
+        "score": 0.778,
+        "release": "2026-12-16.0",
+        "authorLat": -42.893,
+        "authorLon": 147.295,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-hbr-theatre-royal",
+      "title": "Theatre Royal",
+      "category": "performance",
+      "summary": "Australia's oldest continuously operating theatre, opened in 1837, with a jewel-box auditorium and a full programme.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "nightlife"
+      ],
+      "mapsQuery": "Theatre Royal, Hobart",
+      "lat": -42.87974,
+      "lon": 147.33101,
+      "verified": {
+        "source": "overture",
+        "id": "91c3bca5-933b-4156-842e-480514b38aac",
+        "name": "Theatre Royal, Hobart",
+        "distanceM": 257,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": -42.879,
+        "authorLon": 147.334
+      }
+    },
+    {
+      "id": "pick-hbr-kunanyi",
+      "title": "kunanyi / Mount Wellington",
+      "category": "viewpoint",
+      "summary": "The 1,271 m mountain above the city, with a summit boardwalk over Hobart and the Derwent; bring layers, even in summer.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "kunanyi / Mount Wellington, Hobart",
+      "lat": -42.896,
+      "lon": 147.236,
+      "verified": null
+    },
+    {
+      "id": "pick-hbr-botanical-gardens",
+      "title": "Royal Tasmanian Botanical Gardens",
+      "category": "park_garden",
+      "summary": "Heritage gardens on the Queens Domain, with a subantarctic plant house and a Japanese garden by the river.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Royal Tasmanian Botanical Gardens, Hobart",
+      "lat": -42.86553,
+      "lon": 147.33089,
+      "verified": {
+        "source": "overture",
+        "id": "27d4595a-44a5-42e7-a16a-a5c4da550fd0",
+        "name": "Royal Tasmanian Botanical Gardens",
+        "distanceM": 89,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -42.866,
+        "authorLon": 147.33
+      }
+    },
+    {
+      "id": "pick-hbr-salamanca-market",
+      "title": "Salamanca Market",
+      "category": "market",
+      "summary": "A Saturday market of 300 stalls along Salamanca Place, selling Tasmanian produce, woodwork and hot food.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Salamanca Market, Hobart",
+      "lat": -42.88686,
+      "lon": 147.33212,
+      "verified": {
+        "source": "overture",
+        "id": "66244f2a-6643-4ad2-b0f0-606eb363bccf",
+        "name": "Salamanca Market",
+        "distanceM": 93,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -42.887,
+        "authorLon": 147.331
+      }
+    },
+    {
+      "id": "pick-hbr-farm-gate-market",
+      "title": "Farm Gate Market",
+      "category": "market",
+      "summary": "A Sunday growers' market on Bathurst Street, focused on Tasmanian produce, cheese, oysters and coffee.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Farm Gate Market, Hobart",
+      "lat": -42.88135,
+      "lon": 147.3251,
+      "verified": {
+        "source": "overture",
+        "id": "2bba260b-2d4c-4d4d-93b9-4f4feeb13581",
+        "name": "Farm Gate Market",
+        "distanceM": 103,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -42.882,
+        "authorLon": 147.326
+      }
+    },
+    {
+      "id": "pick-hbr-cascade-brewery",
+      "title": "Cascade Brewery",
+      "category": "bar",
+      "summary": "Australia's oldest operating brewery, a gothic stone building under kunanyi, with gardens and a bar for tastings.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Cascade Brewery, Hobart",
+      "lat": -42.89574,
+      "lon": 147.29279,
+      "verified": {
+        "source": "overture",
+        "id": "f5cd831d-395a-4372-b16a-1b177957a387",
+        "name": "Cascade Brewery",
+        "distanceM": 807,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -42.903,
+        "authorLon": 147.293
+      }
+    },
+    {
+      "id": "pick-hbr-constitution-dock",
+      "title": "Constitution Dock",
+      "category": "street_food",
+      "summary": "The finish line of the Sydney to Hobart race, where floating fish punts sell fish and chips on the water.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Constitution Dock, Hobart",
+      "lat": -42.8831,
+      "lon": 147.3335,
+      "verified": {
+        "source": "overture",
+        "id": "d1cc1c57-26db-4f9d-986d-9201bcb6d53a",
+        "name": "Constitution Dock",
+        "distanceM": 123,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -42.883,
+        "authorLon": 147.335
+      }
+    },
+    {
+      "id": "pick-hbr-richmond",
+      "title": "Richmond Bridge",
+      "category": "historic_site",
+      "summary": "Australia's oldest stone bridge still in use, built by convicts in 1823, in a Georgian village with a gaol and bakeries.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Richmond Bridge, Hobart",
+      "lat": -42.73391,
+      "lon": 147.44,
+      "verified": {
+        "source": "overture",
+        "id": "2d74896c-9f15-4509-a742-3fb93405857b",
+        "name": "Richmond Bridge",
+        "distanceM": 274,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -42.735,
+        "authorLon": 147.437
+      }
+    },
+    {
+      "id": "pick-hbr-bonorong",
+      "title": "Bonorong Wildlife Sanctuary",
+      "category": "aquarium_zoo",
+      "summary": "A rescue sanctuary in Brighton where you can feed kangaroos and see Tasmanian devils, wombats and quolls up close.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Bonorong Wildlife Sanctuary, Hobart",
+      "lat": -42.70875,
+      "lon": 147.27138,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "4009c6be-0de7-4f03-b6c6-f4578c54ad92",
+        "name": "Bonorong Wildlife Sanctuary",
+        "distanceM": 5426,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -42.667,
+        "authorLon": 147.237,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-hbr-port-arthur",
+      "title": "Port Arthur Historic Site",
+      "category": "historic_site",
+      "summary": "A UNESCO-listed former penal settlement with ruins, a harbour cruise and ghost tours, ninety minutes from Hobart.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Port Arthur Historic Site, Hobart",
+      "lat": -43.14572,
+      "lon": 147.85059,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "e658f1df-9577-4952-bffa-bed197a7c8f6",
+        "name": "Port Arthur Historic Site",
+        "distanceM": 146,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -43.147,
+        "authorLon": 147.851
+      }
+    },
+    {
+      "id": "pick-hbr-bruny-island",
+      "title": "Bruny Island",
+      "category": "nature_spot",
+      "summary": "An island reached by car ferry from Kettering, known for the Neck lookout, oysters, cheese and coastal cliff cruises.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Bruny Island, Hobart",
+      "lat": -43.31483,
+      "lon": 147.31671,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "9bd4f11d-9df0-4bda-b84e-7882ba73cb9c",
+        "name": "Bruny Island",
+        "distanceM": 6093,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -43.27,
+        "authorLon": 147.36,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-hbr-russell-falls",
+      "title": "Russell Falls",
+      "category": "nature_spot",
+      "summary": "A tiered waterfall in Mount Field National Park, reached by a short walk through tall eucalypts and tree ferns.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Russell Falls, Hobart",
+      "lat": -42.68188,
+      "lon": 146.71637,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "243dd447-305d-4be7-8214-a0e5fee7ee00",
+        "name": "Russell Falls",
+        "distanceM": 285,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -42.68,
+        "authorLon": 146.714
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-hbr-waterfront",
+      "name": "Hobart Waterfront and CBD",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": -42.882,
+      "lon": 147.331
+    },
+    {
+      "id": "area-hbr-battery-point",
+      "name": "Battery Point and Salamanca",
+      "vibes": [
+        "culture",
+        "food"
+      ],
+      "lat": -42.889,
+      "lon": 147.332
+    },
+    {
+      "id": "area-hbr-north-hobart",
+      "name": "North Hobart",
+      "vibes": [
+        "food",
+        "budget",
+        "nightlife"
+      ],
+      "lat": -42.869,
+      "lon": 147.317
+    },
+    {
+      "id": "area-hbr-sandy-bay",
+      "name": "Sandy Bay",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": -42.898,
+      "lon": 147.326
+    }
+  ]
+}

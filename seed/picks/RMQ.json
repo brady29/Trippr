@@ -1,0 +1,477 @@
+{
+  "city": "RMQ",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-rmq-national-theater",
+      "title": "National Taichung Theater",
+      "nameLocal": "臺中國家歌劇院",
+      "category": "performance",
+      "summary": "Toyo Ito's opera house of curving concrete caves, open to wander by day, with a rooftop garden.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "National Taichung Theater, Taichung",
+      "lat": 24.16285,
+      "lon": 120.64056,
+      "verified": {
+        "source": "overture",
+        "id": "b3de93f0-a76e-4eb1-a724-d8055702aa7a",
+        "name": "臺中國家歌劇院",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.163,
+        "authorLon": 120.64
+      }
+    },
+    {
+      "id": "pick-rmq-ntmofa",
+      "title": "National Taiwan Museum of Fine Arts",
+      "nameLocal": "國立臺灣美術館",
+      "category": "gallery",
+      "summary": "Free national art museum with Taiwanese art from the 20th century on and a large sculpture park.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "National Taiwan Museum of Fine Arts, Taichung",
+      "lat": 24.14122,
+      "lon": 120.66331,
+      "verified": {
+        "source": "overture",
+        "id": "43eaebbb-1f50-45a3-a9bf-62ec6bed8c48",
+        "name": "國立台灣美術館",
+        "distanceM": 39,
+        "score": 0.746,
+        "release": "2026-12-16.0",
+        "authorLat": 24.141,
+        "authorLon": 120.663,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-rmq-natural-science-museum",
+      "title": "National Museum of Natural Science",
+      "nameLocal": "國立自然科學博物館",
+      "category": "science_tech",
+      "summary": "Large science museum with dinosaur halls, a botanical glasshouse and a planetarium.",
+      "durationMin": 180,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 5,
+      "mapsQuery": "National Museum of Natural Science, Taichung",
+      "lat": 24.15724,
+      "lon": 120.66608,
+      "verified": {
+        "source": "overture",
+        "id": "fd0dfa0e-761a-4397-b187-88fa1edac032",
+        "name": "National Museum of Natural Science",
+        "distanceM": 28,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.157,
+        "authorLon": 120.666
+      }
+    },
+    {
+      "id": "pick-rmq-cultural-heritage-park",
+      "title": "Taichung Cultural Heritage Park",
+      "nameLocal": "文化部文化資產園區",
+      "category": "cultural_centre",
+      "summary": "Former Taichung winery whose old brick buildings host heritage exhibitions, craft markets and small cafés.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Taichung Cultural Heritage Park, Taichung",
+      "lat": 24.133,
+      "lon": 120.689,
+      "verified": null
+    },
+    {
+      "id": "pick-rmq-old-station",
+      "title": "Old Taichung Railway Station",
+      "nameLocal": "臺中驛",
+      "category": "historic_site",
+      "summary": "Red-brick and white-stone 1917 station building beside the new elevated station, restored as a public space.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Old Taichung Railway Station, Taichung",
+      "lat": 24.137,
+      "lon": 120.686,
+      "verified": null
+    },
+    {
+      "id": "pick-rmq-luce-chapel",
+      "title": "Luce Memorial Chapel",
+      "nameLocal": "路思義教堂",
+      "category": "place_of_worship",
+      "summary": "I.M. Pei's tent-like tiled chapel on the leafy Tunghai University campus, built in 1963.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Luce Memorial Chapel, Taichung",
+      "lat": 24.17888,
+      "lon": 120.60057,
+      "verified": {
+        "source": "overture",
+        "id": "0bc2eb2e-b6df-48df-a710-2cae1800cdf3",
+        "name": "Luce Memorial Chapel",
+        "distanceM": 45,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.179,
+        "authorLon": 120.601
+      }
+    },
+    {
+      "id": "pick-rmq-calligraphy-greenway",
+      "title": "Calligraphy Greenway",
+      "nameLocal": "草悟道",
+      "category": "park_garden",
+      "summary": "Long park strip linking the art museum to the science museum, with cafés and design shops along the way.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Calligraphy Greenway, Taichung",
+      "lat": 24.15126,
+      "lon": 120.66322,
+      "verified": {
+        "source": "overture",
+        "id": "e97a6b1e-d475-4b69-b99b-5710ed656a29",
+        "name": "Calligraphy Greenway",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.151,
+        "authorLon": 120.663
+      }
+    },
+    {
+      "id": "pick-rmq-taichung-park",
+      "title": "Taichung Park",
+      "nameLocal": "臺中公園",
+      "category": "park_garden",
+      "summary": "Century-old park with rowing boats on a lake and a pavilion that is the city's emblem.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Taichung Park, Taichung",
+      "lat": 24.14486,
+      "lon": 120.68455,
+      "verified": {
+        "source": "overture",
+        "id": "f6e2b275-4d8f-4689-b755-1ef7d98335c6",
+        "name": "Taichung Park",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.145,
+        "authorLon": 120.684
+      }
+    },
+    {
+      "id": "pick-rmq-gaomei-wetlands",
+      "title": "Gaomei Wetlands",
+      "nameLocal": "高美濕地",
+      "category": "nature_spot",
+      "summary": "Tidal flats on the coast where a boardwalk leads out among wind turbines; sunsets reflected on the mud are the draw.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Gaomei Wetlands, Taichung",
+      "lat": 24.30587,
+      "lon": 120.54841,
+      "verified": {
+        "source": "overture",
+        "id": "74e06ee1-dead-45a2-8aeb-8b4ae45a8f80",
+        "name": "《高美濕地》",
+        "distanceM": 685,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.312,
+        "authorLon": 120.549
+      }
+    },
+    {
+      "id": "pick-rmq-miyahara",
+      "title": "Miyahara",
+      "nameLocal": "宮原眼科",
+      "category": "dessert_bakery",
+      "summary": "Former eye clinic turned into a lavish sweets and ice-cream shop with library-style shelves of gift boxes.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Miyahara, Taichung",
+      "lat": 24.13791,
+      "lon": 120.68353,
+      "verified": {
+        "source": "overture",
+        "id": "d52fcd25-dc55-4966-adac-b69805792354",
+        "name": "宮原眼科",
+        "distanceM": 55,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.138,
+        "authorLon": 120.683
+      }
+    },
+    {
+      "id": "pick-rmq-chun-shui-tang",
+      "title": "Chun Shui Tang Siwei Store",
+      "nameLocal": "春水堂 四維創始店",
+      "category": "cafe",
+      "summary": "The teahouse chain's founding branch, which claims to have invented bubble milk tea in the 1980s.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Chun Shui Tang Siwei Store, Taichung",
+      "lat": 24.15,
+      "lon": 120.668,
+      "verified": null
+    },
+    {
+      "id": "pick-rmq-second-market",
+      "title": "Taichung Second Market",
+      "nameLocal": "臺中第二市場",
+      "category": "market",
+      "summary": "Japanese-era market with hexagonal layout, known for breakfast stalls of braised pork rice and radish cake.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Taichung Second Market, Taichung",
+      "lat": 24.14271,
+      "lon": 120.68318,
+      "verified": {
+        "source": "overture",
+        "id": "c2ca9f5a-eac1-4a29-af06-d764d2060b68",
+        "name": "Taichung Second Market",
+        "distanceM": 465,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.141,
+        "authorLon": 120.679
+      }
+    },
+    {
+      "id": "pick-rmq-fengjia-night-market",
+      "title": "Fengjia Night Market",
+      "nameLocal": "逢甲夜市",
+      "category": "street_food",
+      "summary": "One of Taiwan's biggest night markets, beside Feng Chia University, where many viral snacks start out.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Fengjia Night Market, Taichung",
+      "lat": 24.17617,
+      "lon": 120.64562,
+      "verified": {
+        "source": "overture",
+        "id": "c3c4d386-e61c-46a0-ad34-4a348b05e41e",
+        "name": "逢甲夜市",
+        "distanceM": 136,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.175,
+        "authorLon": 120.646
+      }
+    },
+    {
+      "id": "pick-rmq-yizhong-street",
+      "title": "Yizhong Street",
+      "nameLocal": "一中街",
+      "category": "street_food",
+      "summary": "Student food and shopping area near Taichung First Senior High School, busy with snack and tea stands.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Yizhong Street, Taichung",
+      "lat": 24.14931,
+      "lon": 120.68513,
+      "verified": {
+        "source": "overture",
+        "id": "cfc60be6-9202-46a7-9dba-4acdec34aef6",
+        "name": "一中街商圈",
+        "distanceM": 37,
+        "score": 0.689,
+        "release": "2026-12-16.0",
+        "authorLat": 24.149,
+        "authorLon": 120.685,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-rmq-shenji-village",
+      "title": "Shenji New Village",
+      "nameLocal": "審計新村",
+      "category": "shopping",
+      "summary": "Former government staff housing turned into small design shops, cafés and a weekend makers' market.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Shenji New Village, Taichung",
+      "lat": 24.14462,
+      "lon": 120.66291,
+      "verified": {
+        "source": "overture",
+        "id": "3d7bc2c0-cdd5-4337-b365-eb6136572e5b",
+        "name": "台中審計新村",
+        "distanceM": 153,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": 24.146,
+        "authorLon": 120.663,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-rmq-lukang",
+      "title": "Lukang Old Street",
+      "nameLocal": "鹿港老街",
+      "category": "historic_site",
+      "summary": "Old port town of red-brick lanes, the 18th-century Tianhou Temple and Longshan Temple, and ox-tongue pastries.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Lukang Old Street, Taichung",
+      "lat": 24.0687,
+      "lon": 120.39481,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "3d785b9a-b519-4daf-a338-064e6fda178e",
+        "name": "鹿港老街",
+        "distanceM": 4207,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.054,
+        "authorLon": 120.433
+      }
+    },
+    {
+      "id": "pick-rmq-sun-moon-lake",
+      "title": "Sun Moon Lake",
+      "nameLocal": "日月潭",
+      "category": "nature_spot",
+      "summary": "Mountain lake ringed by temples, a cycle path and a ropeway; boats link the piers at Shuishe and Ita Thao.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Sun Moon Lake, Taichung",
+      "lat": 23.85733,
+      "lon": 120.91592,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "9e5c7607-c754-4999-a24f-3f84313dccd0",
+        "name": "Sun Moon Lake",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.857,
+        "authorLon": 120.916
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-rmq-west-district",
+      "name": "West District and Calligraphy Greenway",
+      "vibes": [
+        "food",
+        "culture"
+      ],
+      "lat": 24.15,
+      "lon": 120.664
+    },
+    {
+      "id": "area-rmq-station",
+      "name": "Taichung Station",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 24.137,
+      "lon": 120.686
+    },
+    {
+      "id": "area-rmq-xitun",
+      "name": "Xitun near the National Theater",
+      "vibes": [
+        "central",
+        "nightlife"
+      ],
+      "lat": 24.163,
+      "lon": 120.64
+    }
+  ]
+}

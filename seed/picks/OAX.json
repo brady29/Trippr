@@ -1,0 +1,575 @@
+{
+  "city": "OAX",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-oax-santo-domingo",
+      "title": "Templo de Santo Domingo de Guzmán",
+      "category": "place_of_worship",
+      "summary": "Baroque church whose ceiling is a mass of gilded stucco, including a family tree of the Dominican founder.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Templo de Santo Domingo de Guzmán, Oaxaca",
+      "lat": 17.06574,
+      "lon": -96.72325,
+      "verified": {
+        "source": "overture",
+        "id": "214eff8e-12e3-4c4a-bbda-f4ddd925db3f",
+        "name": "Templo de Santo Domingo de Guzman",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 17.066,
+        "authorLon": -96.723
+      }
+    },
+    {
+      "id": "pick-oax-museo-de-las-culturas",
+      "title": "Museo de las Culturas de Oaxaca",
+      "category": "museum",
+      "summary": "Former Santo Domingo monastery holding the gold and jade treasure of Monte Albán's Tomb 7.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Museo de las Culturas de Oaxaca, Oaxaca",
+      "lat": 17.06623,
+      "lon": -96.72304,
+      "verified": {
+        "source": "overture",
+        "id": "f7f81bc7-91ad-4cb5-bee0-467161bd77cc",
+        "name": "Museo de las Culturas de Oaxaca",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 17.066,
+        "authorLon": -96.723
+      }
+    },
+    {
+      "id": "pick-oax-jardin-etnobotanico",
+      "title": "Ethnobotanical Garden",
+      "nameLocal": "Jardín Etnobotánico de Oaxaca",
+      "category": "park_garden",
+      "summary": "Walled garden of Oaxacan cacti, agaves and dye plants, visited only on guided tours behind Santo Domingo.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Ethnobotanical Garden, Oaxaca",
+      "lat": 17.06555,
+      "lon": -96.72204,
+      "verified": {
+        "source": "overture",
+        "id": "9990f883-f3e5-474c-bfcc-d9a537f698f1",
+        "name": "Jardín Etnobotánico de Oaxaca",
+        "distanceM": 50,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 17.066,
+        "authorLon": -96.722
+      }
+    },
+    {
+      "id": "pick-oax-zocalo",
+      "title": "Zócalo",
+      "category": "landmark",
+      "summary": "Shady main square of laurel trees, balloon sellers and café terraces beside the cathedral.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Zócalo, Oaxaca",
+      "lat": 17.06096,
+      "lon": -96.7254,
+      "verified": {
+        "source": "overture",
+        "id": "e7bdb7a6-47b0-4cd2-8560-734cea8dabe7",
+        "name": "Zocalo De Oaxaca",
+        "distanceM": 64,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 17.061,
+        "authorLon": -96.726,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-oax-andador-macedonio-alcala",
+      "title": "Andador Macedonio Alcalá",
+      "category": "shopping",
+      "summary": "Pedestrian street of colonial facades, galleries and mezcal shops linking the Zócalo to Santo Domingo.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Andador Macedonio Alcalá, Oaxaca",
+      "lat": 17.064,
+      "lon": -96.724,
+      "verified": null
+    },
+    {
+      "id": "pick-oax-mercado-20-de-noviembre",
+      "title": "Mercado 20 de Noviembre",
+      "category": "market",
+      "summary": "Choose raw tasajo and chorizo in the smoky Pasillo de Humo, then have it grilled on the spot.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado 20 de Noviembre, Oaxaca",
+      "lat": 17.05806,
+      "lon": -96.72709,
+      "verified": {
+        "source": "overture",
+        "id": "efbe73c9-6197-4319-b275-38c37491c4f1",
+        "name": "Mercado 20 de Noviembre",
+        "distanceM": 116,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 17.058,
+        "authorLon": -96.726
+      }
+    },
+    {
+      "id": "pick-oax-mercado-benito-juarez",
+      "title": "Mercado Benito Juárez",
+      "category": "market",
+      "summary": "Central market for chapulines, mole pastes, chocolate, cheese and hand-woven baskets.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado Benito Juárez, Oaxaca",
+      "lat": 17.05904,
+      "lon": -96.72671,
+      "verified": {
+        "source": "overture",
+        "id": "c9e82dad-042f-4630-9d3c-7556ac7363bc",
+        "name": "Mercado Benito Juárez",
+        "distanceM": 75,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 17.059,
+        "authorLon": -96.726
+      }
+    },
+    {
+      "id": "pick-oax-chocolate-mayordomo",
+      "title": "Chocolate Mayordomo",
+      "category": "shopping",
+      "summary": "Watch cacao ground with sugar and cinnamon at this chocolate maker, then drink a cup of hot chocolate or champurrado.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "mapsQuery": "Chocolate Mayordomo, Calle 20 de Noviembre, Oaxaca",
+      "lat": 17.05834,
+      "lon": -96.72644,
+      "verified": {
+        "source": "overture",
+        "id": "574c2595-6d75-45b2-a162-c3162e6c3729",
+        "name": "Chocolate mayordomo",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 17.058,
+        "authorLon": -96.726
+      }
+    },
+    {
+      "id": "pick-oax-museo-textil",
+      "title": "Museo Textil de Oaxaca",
+      "category": "museum",
+      "summary": "Small museum of Oaxacan and world weaving in a restored colonial house, with a good textile shop.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Museo Textil de Oaxaca, Oaxaca",
+      "lat": 17.06065,
+      "lon": -96.72301,
+      "verified": {
+        "source": "overture",
+        "id": "e0e6f26a-5c35-4f90-9e1f-660c3e543df2",
+        "name": "Museo Textil de Oaxaca",
+        "distanceM": 565,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 17.064,
+        "authorLon": -96.727
+      }
+    },
+    {
+      "id": "pick-oax-basilica-de-la-soledad",
+      "title": "Basílica de la Soledad",
+      "category": "place_of_worship",
+      "summary": "Baroque basilica of Oaxaca's patron Virgin, with a stepped facade and ice-cream stalls in the plaza below.",
+      "durationMin": 40,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Basílica de la Soledad, Oaxaca",
+      "lat": 17.06354,
+      "lon": -96.73006,
+      "verified": {
+        "source": "overture",
+        "id": "dae63970-1347-4a26-a7fc-7dcc85e6f6fe",
+        "name": "Basílica de Nuestra Señora de la Soledad",
+        "distanceM": 356,
+        "score": 0.698,
+        "release": "2026-12-16.0",
+        "authorLat": 17.062,
+        "authorLon": -96.733,
+        "reviewed": true
+      },
+      "nameLocal": "Basílica de Nuestra Señora de la Soledad"
+    },
+    {
+      "id": "pick-oax-jalatlaco",
+      "title": "Barrio de Jalatlaco",
+      "category": "historic_site",
+      "summary": "Quiet old quarter of cobbled lanes, painted houses and murals, with small cafés east of the centre.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Barrio de Jalatlaco, Oaxaca",
+      "lat": 17.06755,
+      "lon": -96.71623,
+      "verified": {
+        "source": "overture",
+        "id": "9cf70525-3fb7-4e64-8b78-421b4326cda1",
+        "name": "Barrio Jalatlaco",
+        "distanceM": 255,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 17.066,
+        "authorLon": -96.718
+      }
+    },
+    {
+      "id": "pick-oax-cerro-del-fortin",
+      "title": "Cerro del Fortín",
+      "category": "viewpoint",
+      "summary": "Hill above the city where the Guelaguetza auditorium sits; climb the stairs for sunset over the valley.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cerro del Fortín, Oaxaca",
+      "lat": 17.06863,
+      "lon": -96.7313,
+      "verified": {
+        "source": "overture",
+        "id": "40a9dc66-db2b-4bbc-83f6-c5eab13481e5",
+        "name": "Cerro del Fortín",
+        "distanceM": 325,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 17.07,
+        "authorLon": -96.734
+      }
+    },
+    {
+      "id": "pick-oax-monte-alban",
+      "title": "Monte Albán",
+      "category": "historic_site",
+      "summary": "Zapotec capital on a flattened mountaintop with plazas, pyramids and carved danzantes; bring water and a hat.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Monte Albán, Oaxaca",
+      "lat": 17.0415,
+      "lon": -96.76816,
+      "verified": {
+        "source": "overture",
+        "id": "b7464925-bd4d-4ede-a6f9-083babb0dd86",
+        "name": "Cerro De Monte Alban",
+        "distanceM": 278,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 17.044,
+        "authorLon": -96.768
+      }
+    },
+    {
+      "id": "pick-oax-arbol-del-tule",
+      "title": "Árbol del Tule",
+      "category": "landmark",
+      "summary": "A 2,000-year-old Montezuma cypress in Santa María del Tule with one of the world's thickest trunks.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Árbol del Tule, Oaxaca",
+      "lat": 17.047,
+      "lon": -96.636,
+      "verified": null
+    },
+    {
+      "id": "pick-oax-san-bartolo-coyotepec",
+      "title": "San Bartolo Coyotepec",
+      "category": "shopping",
+      "summary": "Village famed for polished black barro negro pottery; watch it shaped and burnished in family workshops.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "San Bartolo Coyotepec, Oaxaca",
+      "lat": 16.95901,
+      "lon": -96.70722,
+      "verified": {
+        "source": "overture",
+        "id": "95945e96-0f83-4fe4-a8ed-dce1b6b93e55",
+        "name": "San Bartolo Coyotepec",
+        "distanceM": 262,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.958,
+        "authorLon": -96.705
+      }
+    },
+    {
+      "id": "pick-oax-teotitlan-del-valle",
+      "title": "Teotitlán del Valle",
+      "category": "shopping",
+      "summary": "Zapotec weaving village where families dye wool with cochineal and indigo and weave rugs on foot looms.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Teotitlán del Valle, Oaxaca",
+      "lat": 17.02713,
+      "lon": -96.51819,
+      "verified": {
+        "source": "overture",
+        "id": "41d58d2a-7b09-4468-a079-93e2a3eabd23",
+        "name": "BIC 29 - Teotitlán del Valle",
+        "distanceM": 373,
+        "score": 0.872,
+        "release": "2026-12-16.0",
+        "authorLat": 17.03,
+        "authorLon": -96.52
+      }
+    },
+    {
+      "id": "pick-oax-san-martin-tilcajete",
+      "title": "San Martín Tilcajete",
+      "category": "shopping",
+      "summary": "Village of workshops carving and painting the bright wooden alebrijes sold all over Mexico.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "San Martín Tilcajete, Oaxaca",
+      "lat": 16.85852,
+      "lon": -96.69473,
+      "verified": {
+        "source": "overture",
+        "id": "695b6353-c422-4ccd-a9e8-2a56d2e3b24e",
+        "name": "San Martín Tilcajete",
+        "distanceM": 409,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.862,
+        "authorLon": -96.696
+      }
+    },
+    {
+      "id": "pick-oax-tlacolula-market",
+      "title": "Tlacolula Sunday Market",
+      "nameLocal": "Mercado de Tlacolula",
+      "category": "market",
+      "summary": "Huge Sunday market where valley villagers trade produce and crafts; try barbacoa in the meat hall.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Tlacolula Sunday Market, Oaxaca",
+      "dayTrip": true,
+      "lat": 16.95465,
+      "lon": -96.47881,
+      "verified": {
+        "source": "overture",
+        "id": "e36d0922-a384-4e03-a1c4-1cdbd933e60f",
+        "name": "Mercado Tlacolula",
+        "distanceM": 197,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.955,
+        "authorLon": -96.477
+      }
+    },
+    {
+      "id": "pick-oax-mitla",
+      "title": "Mitla",
+      "nameLocal": "Zona Arqueológica de Mitla",
+      "category": "historic_site",
+      "summary": "Zapotec palaces covered in intricate geometric stone mosaics, unlike any other ruins in Mexico.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 6,
+      "mapsQuery": "Mitla, Oaxaca",
+      "dayTrip": true,
+      "lat": 16.9269,
+      "lon": -96.36021,
+      "verified": {
+        "source": "overture",
+        "id": "3dab6030-e32a-4897-9585-6d48c882bad5",
+        "name": "Zona Arqueológica Mitla",
+        "distanceM": 130,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.927,
+        "authorLon": -96.359
+      }
+    },
+    {
+      "id": "pick-oax-santiago-matatlan",
+      "title": "Santiago Matatlán",
+      "category": "bar",
+      "summary": "Self-styled world capital of mezcal, lined with palenques where agave is roasted in earth pits.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Santiago Matatlán, Oaxaca",
+      "dayTrip": true,
+      "lat": 16.86704,
+      "lon": -96.37925,
+      "verified": {
+        "source": "overture",
+        "id": "e4091971-fd14-48ec-b64b-fe2090d4a584",
+        "name": "Santiago Matatlán,Tlac.Oax.",
+        "distanceM": 399,
+        "score": 0.821,
+        "release": "2026-12-16.0",
+        "authorLat": 16.867,
+        "authorLon": -96.383
+      }
+    },
+    {
+      "id": "pick-oax-hierve-el-agua",
+      "title": "Hierve el Agua",
+      "category": "nature_spot",
+      "summary": "Mineral springs form cliff-edge pools and petrified 'waterfalls' of white rock high above the valley.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Hierve el Agua, Oaxaca",
+      "dayTrip": true,
+      "lat": 16.86566,
+      "lon": -96.27602,
+      "verified": {
+        "source": "overture",
+        "id": "658de0cf-cbf4-4352-be91-ea6bdeaef516",
+        "name": "Hierve el Agua",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.865,
+        "authorLon": -96.276
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-oax-centro",
+      "name": "Centro Histórico",
+      "vibes": [
+        "central",
+        "culture",
+        "food"
+      ],
+      "lat": 17.062,
+      "lon": -96.725
+    },
+    {
+      "id": "area-oax-jalatlaco",
+      "name": "Jalatlaco",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 17.066,
+      "lon": -96.718
+    },
+    {
+      "id": "area-oax-xochimilco",
+      "name": "Barrio de Xochimilco",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": 17.073,
+      "lon": -96.723
+    }
+  ]
+}

@@ -1,0 +1,565 @@
+{
+  "city": "SSA",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-ssa-pelourinho",
+      "title": "Pelourinho",
+      "nameLocal": "Largo do Pelourinho",
+      "category": "historic_site",
+      "summary": "The colonial heart of the upper city: a sloping square of pastel townhouses and churches, busiest with drummers on Tuesday nights.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Largo do Pelourinho, Salvador",
+      "lat": -12.97319,
+      "lon": -38.50988,
+      "verified": {
+        "source": "overture",
+        "id": "157c9757-df10-420c-91ca-2e1905670133",
+        "name": "PELOURINHO",
+        "distanceM": 243,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -12.972,
+        "authorLon": -38.508
+      }
+    },
+    {
+      "id": "pick-ssa-elevador-lacerda",
+      "title": "Lacerda Elevator",
+      "nameLocal": "Elevador Lacerda",
+      "category": "landmark",
+      "summary": "An Art Deco lift tower linking the upper and lower city in seconds, with a wide view over the Bay of All Saints.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Elevador Lacerda, Salvador",
+      "lat": -12.97439,
+      "lon": -38.51307,
+      "verified": {
+        "source": "overture",
+        "id": "39465db8-15c9-4ef1-9ac2-375639bbdc6f",
+        "name": "Elevador Lacerda",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -12.974,
+        "authorLon": -38.513
+      }
+    },
+    {
+      "id": "pick-ssa-mercado-modelo",
+      "title": "Mercado Modelo",
+      "category": "shopping",
+      "summary": "The old customs house at the foot of the elevator, now two floors of crafts, berimbaus and capoeira displays outside.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado Modelo, Salvador",
+      "lat": -12.97321,
+      "lon": -38.51378,
+      "verified": {
+        "source": "overture",
+        "id": "f2b2a51f-7b03-46c4-ae51-415f1fabed27",
+        "name": "Mercado Modelo",
+        "distanceM": 159,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -12.974,
+        "authorLon": -38.515
+      }
+    },
+    {
+      "id": "pick-ssa-sao-francisco-church",
+      "title": "Church and Convent of São Francisco",
+      "nameLocal": "Igreja e Convento de São Francisco",
+      "category": "place_of_worship",
+      "summary": "A baroque church whose walls and ceiling are almost entirely covered in gold leaf, with blue-tiled cloisters beside it.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Igreja de São Francisco, Salvador",
+      "lat": -12.97401,
+      "lon": -38.50943,
+      "verified": {
+        "source": "overture",
+        "id": "54fba7b3-d095-4f79-a9fd-539e4afc186a",
+        "name": "Igreja e Convento de São Francisco",
+        "distanceM": 190,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -12.975,
+        "authorLon": -38.508
+      }
+    },
+    {
+      "id": "pick-ssa-bonfim-church",
+      "title": "Church of Senhor do Bonfim",
+      "nameLocal": "Igreja do Nosso Senhor do Bonfim",
+      "category": "place_of_worship",
+      "summary": "The city's best-loved church, its railings tied with coloured fitas; a room inside is filled with pilgrims' ex-votos.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Igreja do Bonfim, Salvador",
+      "lat": -12.92387,
+      "lon": -38.50817,
+      "verified": {
+        "source": "overture",
+        "id": "a307edf6-2063-4db2-9223-dddf2206310b",
+        "name": "Igreja Senhor do Bonfim",
+        "distanceM": 24,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": -12.924,
+        "authorLon": -38.508
+      }
+    },
+    {
+      "id": "pick-ssa-farol-da-barra",
+      "title": "Barra Lighthouse",
+      "nameLocal": "Farol da Barra",
+      "category": "viewpoint",
+      "summary": "A lighthouse on the old Santo Antônio fort, with a nautical museum inside and crowds on the walls at sunset over the bay.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Farol da Barra, Salvador",
+      "lat": -13.00973,
+      "lon": -38.52909,
+      "verified": {
+        "source": "overture",
+        "id": "ac2c1200-497d-4353-9c55-91f7cef43c84",
+        "name": "Farol da Barra",
+        "distanceM": 424,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.01,
+        "authorLon": -38.533
+      }
+    },
+    {
+      "id": "pick-ssa-porto-da-barra",
+      "title": "Porto da Barra Beach",
+      "nameLocal": "Praia do Porto da Barra",
+      "category": "beach",
+      "summary": "A calm, sheltered city beach facing west, good for swimming, with vendors bringing grilled cheese and drinks to your chair.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Praia do Porto da Barra, Salvador",
+      "lat": -13.00321,
+      "lon": -38.53252,
+      "verified": {
+        "source": "overture",
+        "id": "da1b6e2f-9a53-47dd-957e-4725c6f761b4",
+        "name": "Praia do Porto da Barra",
+        "distanceM": 187,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.004,
+        "authorLon": -38.531
+      }
+    },
+    {
+      "id": "pick-ssa-acaraje-da-dinha",
+      "title": "Acarajé da Dinha",
+      "category": "street_food",
+      "summary": "A Rio Vermelho stall on Largo de Santana selling acarajé, black-eyed-pea fritters fried in dendê oil and stuffed with shrimp.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Acarajé da Dinha, Largo de Santana, Rio Vermelho, Salvador",
+      "lat": -13.01058,
+      "lon": -38.49266,
+      "verified": {
+        "source": "overture",
+        "id": "eefecaae-7596-4564-ba9d-f26b9c9a430b",
+        "name": "Acaraje da Dinha",
+        "distanceM": 239,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.012,
+        "authorLon": -38.491
+      }
+    },
+    {
+      "id": "pick-ssa-afro-brazilian-museum",
+      "title": "Afro-Brazilian Museum",
+      "nameLocal": "Museu Afro-Brasileiro",
+      "category": "museum",
+      "summary": "In the old medical school on Terreiro de Jesus, with carved panels of the orixás by Carybé and Candomblé objects.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Museu Afro-Brasileiro, Terreiro de Jesus, Salvador",
+      "lat": -12.97317,
+      "lon": -38.5099,
+      "verified": {
+        "source": "overture",
+        "id": "8c8669cb-068c-4011-b350-2de12d25867d",
+        "name": "Museu Afro-Brasileiro",
+        "distanceM": 22,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -12.973,
+        "authorLon": -38.51
+      }
+    },
+    {
+      "id": "pick-ssa-casa-jorge-amado",
+      "title": "Jorge Amado House Foundation",
+      "nameLocal": "Fundação Casa de Jorge Amado",
+      "category": "museum",
+      "summary": "A blue house on Largo do Pelourinho devoted to the novelist who wrote about Bahia, with covers, photos and a café.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Fundação Casa de Jorge Amado, Salvador",
+      "lat": -12.97164,
+      "lon": -38.50846,
+      "verified": {
+        "source": "overture",
+        "id": "92f3cdcd-d250-4d1b-bfd4-213adabe7674",
+        "name": "Fundação Casa de Jorge Amado",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -12.972,
+        "authorLon": -38.509
+      }
+    },
+    {
+      "id": "pick-ssa-casa-do-carnaval",
+      "title": "Casa do Carnaval da Bahia",
+      "category": "museum",
+      "summary": "A museum explaining Salvador's carnival, from trios elétricos to afoxé groups, with costumes and a rooftop view.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Casa do Carnaval da Bahia, Salvador",
+      "lat": -12.97076,
+      "lon": -38.50803,
+      "verified": {
+        "source": "overture",
+        "id": "a34cf468-48f4-4cf7-872f-ceea969d0519",
+        "name": "Casa do Carnaval",
+        "distanceM": 407,
+        "score": 0.848,
+        "release": "2026-12-16.0",
+        "authorLat": -12.973,
+        "authorLon": -38.511
+      }
+    },
+    {
+      "id": "pick-ssa-mam-bahia",
+      "title": "Museum of Modern Art of Bahia",
+      "nameLocal": "Museu de Arte Moderna da Bahia (Solar do Unhão)",
+      "category": "gallery",
+      "summary": "A colonial sugar estate on the water with a sculpture garden and modern art; the evening jam sessions draw a crowd.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Solar do Unhão, MAM Bahia, Salvador",
+      "lat": -12.98274,
+      "lon": -38.52044,
+      "verified": {
+        "source": "overture",
+        "id": "38ea1b84-01b2-4fa3-8b7b-e580cc1ea631",
+        "name": "Solar do Unhão",
+        "distanceM": 220,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -12.984,
+        "authorLon": -38.522
+      }
+    },
+    {
+      "id": "pick-ssa-dique-do-tororo",
+      "title": "Dique do Tororó",
+      "category": "park_garden",
+      "summary": "A lake ringed by a walking path, with giant statues of the Candomblé orixás standing in the water; best near dusk.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Dique do Tororó, Salvador",
+      "lat": -12.98157,
+      "lon": -38.50409,
+      "verified": {
+        "source": "overture",
+        "id": "4b8ab0b8-3000-451e-baea-5e1cdbd08569",
+        "name": "Dique do Tororo",
+        "distanceM": 109,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -12.982,
+        "authorLon": -38.505
+      }
+    },
+    {
+      "id": "pick-ssa-bale-folclorico",
+      "title": "Balé Folclórico da Bahia",
+      "category": "performance",
+      "summary": "Bahia's folkloric dance company performs capoeira, samba de roda and orixá dances at the Teatro Miguel Santana.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "nightlife"
+      ],
+      "mapsQuery": "Balé Folclórico da Bahia, Teatro Miguel Santana, Salvador",
+      "lat": -12.97214,
+      "lon": -38.50826,
+      "verified": {
+        "source": "overture",
+        "id": "b44fa2be-9371-4530-9e62-ced7cc8d1f76",
+        "name": "Balé Folclórico da Bahia",
+        "distanceM": 189,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -12.972,
+        "authorLon": -38.51
+      }
+    },
+    {
+      "id": "pick-ssa-sorveteria-da-ribeira",
+      "title": "Sorveteria da Ribeira",
+      "category": "dessert_bakery",
+      "summary": "An ice-cream parlour in Ribeira since 1931 with fruit flavours such as tapioca, cajá and umbu; walk the waterfront after.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Sorveteria da Ribeira, Salvador",
+      "lat": -12.91264,
+      "lon": -38.49433,
+      "verified": {
+        "source": "overture",
+        "id": "f7e45490-6cc1-4222-ad0a-b30954fe4c70",
+        "name": "Sorveteria da Ribeira",
+        "distanceM": 870,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -12.919,
+        "authorLon": -38.499
+      }
+    },
+    {
+      "id": "pick-ssa-feira-de-sao-joaquim",
+      "title": "Feira de São Joaquim",
+      "category": "market",
+      "summary": "A sprawling working market for fruit, dried shrimp, dendê oil and Candomblé offerings; rough, real and best in the morning.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Feira de São Joaquim, Salvador",
+      "lat": -12.95147,
+      "lon": -38.50213,
+      "verified": {
+        "source": "overture",
+        "id": "7fd58b5b-f96c-4056-aed7-a01dc9158d43",
+        "name": "Feira de São Joaquim",
+        "distanceM": 732,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -12.958,
+        "authorLon": -38.503
+      }
+    },
+    {
+      "id": "pick-ssa-largo-da-mariquita",
+      "title": "Largo da Mariquita",
+      "category": "nightlife",
+      "summary": "The bar-filled square of bohemian Rio Vermelho, where acarajé stalls and plastic tables spill outdoors on weekend nights.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Largo da Mariquita, Rio Vermelho, Salvador",
+      "lat": -13.01407,
+      "lon": -38.4882,
+      "verified": {
+        "source": "overture",
+        "id": "e36269cd-68c6-4370-a55b-9aa6e45bc191",
+        "name": "Largo da Mariquita",
+        "distanceM": 472,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.012,
+        "authorLon": -38.492
+      }
+    },
+    {
+      "id": "pick-ssa-itapua",
+      "title": "Itapuã Lighthouse Beach",
+      "nameLocal": "Praia do Farol de Itapuã",
+      "category": "beach",
+      "summary": "A palm-fringed beach with natural rock pools at low tide around the striped Itapuã lighthouse, sung about by Vinicius.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Farol de Itapuã, Salvador",
+      "lat": -12.95505,
+      "lon": -38.35422,
+      "verified": {
+        "source": "overture",
+        "id": "1fcb30c2-b3d2-4f7e-9ec4-0308b57e1d99",
+        "name": "Hotel Farol de Itapuã",
+        "distanceM": 329,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -12.958,
+        "authorLon": -38.354
+      }
+    },
+    {
+      "id": "pick-ssa-praia-do-forte",
+      "title": "Praia do Forte",
+      "category": "beach",
+      "summary": "A car-free village on the north coast with reef pools, a castle ruin and a TAMAR sea-turtle project centre.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Praia do Forte, Mata de São João",
+      "lat": -12.58023,
+      "lon": -38.00569,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "9923b988-e230-4cad-9418-a0cf41990c53",
+        "name": "Praia do Forte",
+        "distanceM": 423,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -12.579,
+        "authorLon": -38.002
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-ssa-pelourinho",
+      "name": "Pelourinho",
+      "vibes": [
+        "culture",
+        "central",
+        "budget"
+      ],
+      "lat": -12.972,
+      "lon": -38.509
+    },
+    {
+      "id": "area-ssa-santo-antonio",
+      "name": "Santo Antônio Além do Carmo",
+      "vibes": [
+        "culture",
+        "quiet"
+      ],
+      "lat": -12.966,
+      "lon": -38.505
+    },
+    {
+      "id": "area-ssa-barra",
+      "name": "Barra",
+      "vibes": [
+        "beach",
+        "transit",
+        "nightlife"
+      ],
+      "lat": -13.006,
+      "lon": -38.53
+    },
+    {
+      "id": "area-ssa-rio-vermelho",
+      "name": "Rio Vermelho",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": -13.011,
+      "lon": -38.49
+    }
+  ]
+}

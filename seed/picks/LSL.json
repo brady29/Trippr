@@ -1,0 +1,560 @@
+{
+  "city": "LSL",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-lsl-las-canteras",
+      "title": "Las Canteras Beach",
+      "nameLocal": "Playa de Las Canteras",
+      "category": "beach",
+      "summary": "A three-kilometre city beach sheltered by a natural reef, with a promenade of cafés and calm water for snorkelling.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Playa de Las Canteras, Las Palmas de Gran Canaria",
+      "lat": 28.13682,
+      "lon": -15.43796,
+      "verified": {
+        "source": "overture",
+        "id": "f59ed6c5-317b-4a99-95e6-6e9b2c4ba146",
+        "name": "Playa de las Canteras",
+        "distanceM": 354,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.14,
+        "authorLon": -15.438
+      }
+    },
+    {
+      "id": "pick-lsl-la-cicer",
+      "title": "La Cícer",
+      "category": "sport_activity",
+      "summary": "The southern end of Las Canteras, outside the reef, where waves draw surfers and surf schools rent boards.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "La Cícer, Las Palmas de Gran Canaria",
+      "lat": 28.13087,
+      "lon": -15.44462,
+      "verified": {
+        "source": "overture",
+        "id": "b70a2d94-195a-4873-80e5-97fd3637ecd7",
+        "name": "La Cicer",
+        "distanceM": 345,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.13,
+        "authorLon": -15.448
+      }
+    },
+    {
+      "id": "pick-lsl-vegueta",
+      "title": "Vegueta",
+      "category": "landmark",
+      "summary": "The 15th-century founding quarter of cobbled streets, wooden balconies and colonial mansions, liveliest on Thursday nights.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Vegueta, Las Palmas de Gran Canaria",
+      "lat": 28.10043,
+      "lon": -15.41545,
+      "verified": {
+        "source": "overture",
+        "id": "baaad978-af50-4025-818f-28f00af3953a",
+        "name": "Vegueta",
+        "distanceM": 156,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.101,
+        "authorLon": -15.414
+      }
+    },
+    {
+      "id": "pick-lsl-catedral-santa-ana",
+      "title": "Santa Ana Cathedral",
+      "nameLocal": "Catedral de Santa Ana",
+      "category": "place_of_worship",
+      "summary": "A cathedral with Gothic palm-tree vaults; a lift goes up its tower for a view over Vegueta and the sea.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Catedral de Santa Ana, Las Palmas de Gran Canaria",
+      "lat": 28.10066,
+      "lon": -15.41501,
+      "verified": {
+        "source": "overture",
+        "id": "1acf60f6-7a7c-407d-a226-c19acbbc4866",
+        "name": "Catedral de Santa Ana",
+        "distanceM": 123,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.1,
+        "authorLon": -15.414
+      }
+    },
+    {
+      "id": "pick-lsl-casa-de-colon",
+      "title": "Casa de Colón",
+      "category": "museum",
+      "summary": "A courtyard mansion where Columbus is said to have stopped, now a museum of his voyages and the islands' role in them.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Casa de Colón, Las Palmas de Gran Canaria",
+      "lat": 28.10156,
+      "lon": -15.41405,
+      "verified": {
+        "source": "overture",
+        "id": "99c4d7ee-1531-4c89-9560-2ebd7fb9c5fe",
+        "name": "Casa de Colón",
+        "distanceM": 112,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.101,
+        "authorLon": -15.415
+      }
+    },
+    {
+      "id": "pick-lsl-museo-canario",
+      "title": "Museo Canario",
+      "category": "museum",
+      "summary": "An archaeology museum of the pre-Hispanic Canarians, with rows of skulls, mummies and painted clay seals.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Museo Canario, Las Palmas de Gran Canaria",
+      "lat": 28.09971,
+      "lon": -15.41523,
+      "verified": {
+        "source": "overture",
+        "id": "f097815f-8ec5-47fa-9f05-d769ddaf3c63",
+        "name": "Museo Canario",
+        "distanceM": 82,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.1,
+        "authorLon": -15.416
+      }
+    },
+    {
+      "id": "pick-lsl-caam",
+      "title": "Centro Atlántico de Arte Moderno",
+      "category": "gallery",
+      "summary": "A contemporary art centre in a restored Vegueta mansion with a white modern interior, linking Africa, Europe and America.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Centro Atlántico de Arte Moderno, Las Palmas de Gran Canaria",
+      "lat": 28.09997,
+      "lon": -15.41651,
+      "verified": {
+        "source": "overture",
+        "id": "e75b2f70-beed-418e-afdd-ef245a31346e",
+        "name": "Centro Atlantico de Arte Integrado",
+        "distanceM": 231,
+        "score": 0.824,
+        "release": "2026-12-16.0",
+        "authorLat": 28.102,
+        "authorLon": -15.416
+      }
+    },
+    {
+      "id": "pick-lsl-pueblo-canario",
+      "title": "Pueblo Canario",
+      "category": "cultural_centre",
+      "summary": "A 1930s mock Canarian village in Parque Doramas, with the Néstor Museum and folk dancing on Sunday mornings.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Pueblo Canario, Las Palmas de Gran Canaria",
+      "lat": 28.12069,
+      "lon": -15.42736,
+      "verified": {
+        "source": "overture",
+        "id": "ba0f6849-65bd-473f-8eb6-f917d6b0e2dc",
+        "name": "Pueblo Canario",
+        "distanceM": 429,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.121,
+        "authorLon": -15.423
+      }
+    },
+    {
+      "id": "pick-lsl-auditorio-alfredo-kraus",
+      "title": "Auditorio Alfredo Kraus",
+      "category": "performance",
+      "summary": "A seafront concert hall at the end of Las Canteras, with a huge window behind the stage looking out over the ocean.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Auditorio Alfredo Kraus, Las Palmas de Gran Canaria",
+      "lat": 28.12988,
+      "lon": -15.44858,
+      "verified": {
+        "source": "overture",
+        "id": "ecffc996-45ae-423d-85ab-9e9b3d76660a",
+        "name": "Auditorio Alfredo Kraus",
+        "distanceM": 242,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.132,
+        "authorLon": -15.448
+      }
+    },
+    {
+      "id": "pick-lsl-jardin-botanico",
+      "title": "Jardín Botánico Canario Viera y Clavijo",
+      "category": "park_garden",
+      "summary": "Spain's largest botanical garden, devoted to Canary and Macaronesian plants, on cliffs above the Guiniguada ravine.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jardín Botánico Canario Viera y Clavijo, Las Palmas de Gran Canaria",
+      "lat": 28.06427,
+      "lon": -15.46222,
+      "verified": {
+        "source": "overture",
+        "id": "e15d935a-e125-48dd-8fe6-2d9964e97da5",
+        "name": "Jardín Botánico Canario Viera y Clavijo",
+        "distanceM": 260,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.063,
+        "authorLon": -15.46
+      }
+    },
+    {
+      "id": "pick-lsl-caldera-de-bandama",
+      "title": "Caldera de Bandama",
+      "category": "viewpoint",
+      "summary": "A volcanic crater one kilometre wide with a farm at the bottom; drive up to the Pico de Bandama lookout or hike the rim.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Caldera de Bandama, Las Palmas de Gran Canaria",
+      "lat": 28.03333,
+      "lon": -15.45556,
+      "verified": {
+        "source": "overture",
+        "id": "d1eede68-bbff-4106-892e-14e41e5a4784",
+        "name": "Bandama Caldera",
+        "distanceM": 346,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.034,
+        "authorLon": -15.459
+      }
+    },
+    {
+      "id": "pick-lsl-roque-nublo",
+      "title": "Roque Nublo",
+      "category": "hike",
+      "summary": "An 80-metre basalt monolith in the island's centre, reached by an hour's trail with views to Teide on clear days.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Roque Nublo, Las Palmas de Gran Canaria",
+      "lat": 27.96966,
+      "lon": -15.61189,
+      "verified": {
+        "source": "overture",
+        "id": "c367b9d3-bbb2-4e67-8c10-9ac39651951e",
+        "name": "El Roque Nublo",
+        "distanceM": 115,
+        "score": 0.909,
+        "release": "2026-12-16.0",
+        "authorLat": 27.97,
+        "authorLon": -15.613
+      }
+    },
+    {
+      "id": "pick-lsl-basilica-teror",
+      "title": "Basilica of Teror",
+      "nameLocal": "Basílica de Nuestra Señora del Pino",
+      "category": "place_of_worship",
+      "summary": "The island's most venerated basilica in a hill town of wooden balconies, with a Sunday market of chorizo and local bread.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Basílica de Nuestra Señora del Pino, Las Palmas de Gran Canaria",
+      "lat": 28.05935,
+      "lon": -15.54785,
+      "verified": {
+        "source": "overture",
+        "id": "c8a34a07-97f1-4d50-8a19-de99beec892e",
+        "name": "Basílica de Nuestra Señora del Pino",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.06,
+        "authorLon": -15.548
+      }
+    },
+    {
+      "id": "pick-lsl-arehucas",
+      "title": "Destilería Arehucas",
+      "category": "bar",
+      "summary": "A rum distillery in Arucas with guided tours of its barrel cellar signed by visiting celebrities, ending with tastings.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Destilería Arehucas, Las Palmas de Gran Canaria",
+      "lat": 28.12117,
+      "lon": -15.52203,
+      "verified": {
+        "source": "overture",
+        "id": "92630490-4a57-49b6-be9c-db0d4a6b351a",
+        "name": "Destilerías Arehucas",
+        "distanceM": 162,
+        "score": 0.809,
+        "release": "2026-12-16.0",
+        "authorLat": 28.12,
+        "authorLon": -15.523
+      }
+    },
+    {
+      "id": "pick-lsl-maspalomas",
+      "title": "Maspalomas Dunes",
+      "nameLocal": "Dunas de Maspalomas",
+      "category": "nature_spot",
+      "summary": "A protected field of golden sand dunes by the sea and a lagoon on the island's southern tip, an hour by bus.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Dunas de Maspalomas, Las Palmas de Gran Canaria",
+      "dayTrip": true,
+      "lat": 27.7504,
+      "lon": -15.5688,
+      "verified": {
+        "source": "overture",
+        "id": "7a0c815d-85ba-46e6-a355-b5dc54700542",
+        "name": "Dunas De Maspalomas",
+        "distanceM": 778,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.744,
+        "authorLon": -15.572
+      }
+    },
+    {
+      "id": "pick-lsl-mercado-de-vegueta",
+      "title": "Mercado de Vegueta",
+      "category": "market",
+      "summary": "The city's oldest market, from 1863, with stalls of island cheeses, tropical fruit, fish and mojo sauces.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado de Vegueta, Las Palmas de Gran Canaria",
+      "lat": 28.10257,
+      "lon": -15.41354,
+      "verified": {
+        "source": "overture",
+        "id": "b0a40f39-06d4-4ed5-9988-5e05984f8936",
+        "name": "Mercado de Vegueta",
+        "distanceM": 183,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.101,
+        "authorLon": -15.413
+      }
+    },
+    {
+      "id": "pick-lsl-mercado-del-puerto",
+      "title": "Mercado del Puerto",
+      "category": "street_food",
+      "summary": "A wrought-iron market hall by the port where tapas bars and food counters crowd in among the stalls.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "nightlife"
+      ],
+      "mapsQuery": "Mercado del Puerto, Las Palmas de Gran Canaria",
+      "lat": 28.14752,
+      "lon": -15.42893,
+      "verified": {
+        "source": "overture",
+        "id": "888835e5-a27b-46dc-bd79-1bcd75a2e80c",
+        "name": "Mercado del Puerto",
+        "distanceM": 733,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.141,
+        "authorLon": -15.43
+      }
+    },
+    {
+      "id": "pick-lsl-triana",
+      "title": "Calle Mayor de Triana",
+      "category": "shopping",
+      "summary": "A pedestrian shopping street of modernist façades running from Vegueta through the old merchants' quarter.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Calle Mayor de Triana, Las Palmas de Gran Canaria",
+      "lat": 28.10435,
+      "lon": -15.41566,
+      "verified": {
+        "source": "overture",
+        "id": "7ad41fc6-d9db-473a-bc71-6c57cf4ae252",
+        "name": "Calle Triana",
+        "distanceM": 80,
+        "score": 0.815,
+        "release": "2026-12-16.0",
+        "authorLat": 28.105,
+        "authorLon": -15.416
+      }
+    },
+    {
+      "id": "pick-lsl-parque-santa-catalina",
+      "title": "Parque Santa Catalina",
+      "category": "landmark",
+      "summary": "The square between the port and Las Canteras, ringed with café terraces and the Elder science museum.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parque Santa Catalina, Las Palmas de Gran Canaria",
+      "lat": 28.14053,
+      "lon": -15.43089,
+      "verified": {
+        "source": "overture",
+        "id": "aad5da10-04b3-4e23-860b-f852c59b94a8",
+        "name": "Parque Santa Catalina",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.14,
+        "authorLon": -15.431
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-lsl-santa-catalina",
+      "name": "Santa Catalina and Las Canteras",
+      "vibes": [
+        "beach",
+        "nightlife",
+        "food",
+        "transit"
+      ],
+      "lat": 28.139,
+      "lon": -15.434
+    },
+    {
+      "id": "area-lsl-vegueta",
+      "name": "Vegueta",
+      "vibes": [
+        "culture",
+        "quiet"
+      ],
+      "lat": 28.1,
+      "lon": -15.414
+    },
+    {
+      "id": "area-lsl-triana",
+      "name": "Triana",
+      "vibes": [
+        "central",
+        "food",
+        "transit"
+      ],
+      "lat": 28.106,
+      "lon": -15.416
+    },
+    {
+      "id": "area-lsl-ciudad-jardin",
+      "name": "Ciudad Jardín",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 28.122,
+      "lon": -15.425
+    }
+  ]
+}

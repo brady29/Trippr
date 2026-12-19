@@ -1,0 +1,442 @@
+{
+  "city": "BKI",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-bki-filipino-market",
+      "title": "Kota Kinabalu Night Market",
+      "nameLocal": "Pasar Malam Kota Kinabalu",
+      "category": "street_food",
+      "summary": "Waterfront night market, also called the Filipino Market, grilling fish, prawns and chicken wings over charcoal.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Kota Kinabalu Night Market, Kota Kinabalu",
+      "lat": 5.98103,
+      "lon": 116.07158,
+      "verified": {
+        "source": "overture",
+        "id": "1807b2bf-4d8b-4307-85ab-906d01076a2c",
+        "name": "Pasar Malam Kota Kinabalu",
+        "distanceM": 190,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.982,
+        "authorLon": 116.073
+      }
+    },
+    {
+      "id": "pick-bki-gaya-street-market",
+      "title": "Gaya Street Sunday Market",
+      "nameLocal": "Pasar Minggu Jalan Gaya",
+      "category": "market",
+      "summary": "Sunday-morning street market in the old centre selling plants, crafts, pets and Sabahan snacks.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Gaya Street Sunday Market, Kota Kinabalu",
+      "lat": 5.98514,
+      "lon": 116.07765,
+      "verified": {
+        "source": "overture",
+        "id": "274b67e1-7e1b-4a64-afd5-255851a38954",
+        "name": "Gaya Street Sunday Market",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.985,
+        "authorLon": 116.077
+      }
+    },
+    {
+      "id": "pick-bki-yee-fung-laksa",
+      "title": "Yee Fung Laksa",
+      "category": "restaurant",
+      "summary": "Gaya Street coffee shop known for its rich curry laksa and beef noodle soup, often with a queue at breakfast.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Yee Fung Laksa, Kota Kinabalu",
+      "lat": 5.98243,
+      "lon": 116.07649,
+      "verified": {
+        "source": "overture",
+        "id": "4dfa7640-28c9-4a38-bc7b-6ec1b6e6caf5",
+        "name": "Yee Fung Laksa",
+        "distanceM": 183,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.984,
+        "authorLon": 116.077
+      }
+    },
+    {
+      "id": "pick-bki-signal-hill",
+      "title": "Signal Hill Observatory Platform",
+      "category": "viewpoint",
+      "summary": "Lookout on the hill behind the old town with views over the city and the islands of the marine park.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Signal Hill Observatory Platform, Kota Kinabalu",
+      "lat": 5.983,
+      "lon": 116.081,
+      "verified": null
+    },
+    {
+      "id": "pick-bki-atkinson-clock-tower",
+      "title": "Atkinson Clock Tower",
+      "category": "historic_site",
+      "summary": "Wooden clock tower of 1905, one of the few buildings to survive the bombing of Jesselton in the Second World War.",
+      "durationMin": 15,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Atkinson Clock Tower, Kota Kinabalu",
+      "lat": 5.98217,
+      "lon": 116.07727,
+      "verified": {
+        "source": "overture",
+        "id": "fc35f834-c33c-4f38-aa53-5e3628561015",
+        "name": "Atkinson Clock Tower",
+        "distanceM": 35,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.982,
+        "authorLon": 116.077
+      }
+    },
+    {
+      "id": "pick-bki-city-mosque",
+      "title": "Kota Kinabalu City Mosque",
+      "nameLocal": "Masjid Bandaraya Kota Kinabalu",
+      "category": "place_of_worship",
+      "summary": "Blue-domed mosque set in a lagoon at Likas Bay, so it appears to float when the water is still.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kota Kinabalu City Mosque, Kota Kinabalu",
+      "lat": 5.99556,
+      "lon": 116.10804,
+      "verified": {
+        "source": "overture",
+        "id": "ab51f605-2a82-4341-8d0d-5f165f59565b",
+        "name": "Masjid Bandaraya Kota Kinabalu",
+        "distanceM": 945,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.004,
+        "authorLon": 116.107
+      }
+    },
+    {
+      "id": "pick-bki-state-mosque",
+      "title": "Sabah State Mosque",
+      "nameLocal": "Masjid Negeri Sabah",
+      "category": "place_of_worship",
+      "summary": "Modern state mosque with a gold-striped dome on the road south of the city centre.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Sabah State Mosque, Kota Kinabalu",
+      "lat": 5.95993,
+      "lon": 116.06712,
+      "verified": {
+        "source": "overture",
+        "id": "7d0a8787-5da3-46d5-880d-cc66a5c75bc5",
+        "name": "Sabah State Mosque",
+        "distanceM": 1048,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.968,
+        "authorLon": 116.072
+      }
+    },
+    {
+      "id": "pick-bki-sabah-museum",
+      "title": "Sabah Museum",
+      "nameLocal": "Muzium Sabah",
+      "category": "museum",
+      "summary": "State museum in a building styled on a Rungus longhouse, with ethnography, natural history and a heritage village.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Sabah Museum, Kota Kinabalu",
+      "lat": 5.97535,
+      "lon": 116.07229,
+      "verified": {
+        "source": "overture",
+        "id": "a5ff6953-9450-458f-b3e8-cd29a86e3fa3",
+        "name": "Sabah",
+        "distanceM": 1270,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.964,
+        "authorLon": 116.071
+      }
+    },
+    {
+      "id": "pick-bki-mari-mari",
+      "title": "Mari Mari Cultural Village",
+      "category": "cultural_centre",
+      "summary": "Forest village of traditional houses where guides show the crafts, food and dances of five Sabahan peoples.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Mari Mari Cultural Village, Kota Kinabalu",
+      "lat": 5.97382,
+      "lon": 116.20357,
+      "verified": {
+        "source": "overture",
+        "id": "ed633e34-6ff1-43e7-afb2-6b2c15a7d9b8",
+        "name": "Mari Mari Cultural Village",
+        "distanceM": 6795,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.025,
+        "authorLon": 116.17,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-bki-tunku-abdul-rahman-park",
+      "title": "Tunku Abdul Rahman Park",
+      "nameLocal": "Taman Tunku Abdul Rahman",
+      "category": "nature_spot",
+      "summary": "Five islands a short boat ride from Jesselton Point, with Manukan and Sapi best for snorkelling and beaches.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Tunku Abdul Rahman Park, Kota Kinabalu",
+      "lat": 5.97,
+      "lon": 115.999,
+      "verified": null
+    },
+    {
+      "id": "pick-bki-tanjung-aru",
+      "title": "Tanjung Aru Beach",
+      "nameLocal": "Pantai Tanjung Aru",
+      "category": "beach",
+      "summary": "Long city beach near the airport where locals gather with grilled snacks to watch the sunset.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tanjung Aru Beach, Kota Kinabalu",
+      "lat": 5.94886,
+      "lon": 116.04548,
+      "verified": {
+        "source": "overture",
+        "id": "f6a3e21e-b111-4544-adb9-4ba9264a592e",
+        "name": "Pantai Tanjung Aru",
+        "distanceM": 433,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.945,
+        "authorLon": 116.045
+      }
+    },
+    {
+      "id": "pick-bki-lok-kawi",
+      "title": "Lok Kawi Wildlife Park",
+      "nameLocal": "Taman Hidupan Liar Lok Kawi",
+      "category": "aquarium_zoo",
+      "summary": "Zoo south of the city with Bornean animals such as orangutans, pygmy elephants and proboscis monkeys.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Lok Kawi Wildlife Park, Kota Kinabalu",
+      "lat": 5.8495,
+      "lon": 116.06931,
+      "verified": {
+        "source": "overture",
+        "id": "23130677-5f4c-4293-bc46-0d22f64e8dbc",
+        "name": "Lok Kawi Wildlife Park",
+        "distanceM": 1786,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.858,
+        "authorLon": 116.083
+      }
+    },
+    {
+      "id": "pick-bki-waterfront",
+      "title": "Kota Kinabalu Waterfront",
+      "category": "bar",
+      "summary": "Boardwalk of bars and restaurants on the seafront, the city's go-to spot for a sunset drink.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "views"
+      ],
+      "mapsQuery": "Kota Kinabalu Waterfront, Kota Kinabalu",
+      "lat": 5.97909,
+      "lon": 116.06998,
+      "verified": {
+        "source": "overture",
+        "id": "20df39ae-6b8b-49c3-830a-72f243101197",
+        "name": "Kota Kinabalu Waterfront",
+        "distanceM": 549,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.982,
+        "authorLon": 116.074
+      }
+    },
+    {
+      "id": "pick-bki-imago",
+      "title": "Imago Shopping Mall",
+      "category": "shopping",
+      "summary": "The city's biggest mall, by the coast south of the centre, with shops, cinema and a large food court.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Imago Shopping Mall, Kota Kinabalu",
+      "lat": 5.97012,
+      "lon": 116.06654,
+      "verified": {
+        "source": "overture",
+        "id": "47020a22-98fa-4727-b821-42f64371d90a",
+        "name": "O.W.L Imago Shopping Mall",
+        "distanceM": 53,
+        "score": 0.919,
+        "release": "2026-12-16.0",
+        "authorLat": 5.97,
+        "authorLon": 116.067
+      }
+    },
+    {
+      "id": "pick-bki-kinabalu-park",
+      "title": "Kinabalu Park",
+      "nameLocal": "Taman Kinabalu",
+      "category": "hike",
+      "summary": "World Heritage park on the slopes of Mount Kinabalu with botanic garden trails at park headquarters.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Kinabalu Park, Kota Kinabalu",
+      "lat": 6.00557,
+      "lon": 116.54247,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "3ca6d948-b2ff-424d-b1bf-25c5dcf994b8",
+        "name": "Taman Kinabalu",
+        "distanceM": 70,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.006,
+        "authorLon": 116.542
+      }
+    },
+    {
+      "id": "pick-bki-poring",
+      "title": "Poring Hot Springs",
+      "category": "onsen_spa",
+      "summary": "Sulphur hot-spring tubs in the forest on the east side of Kinabalu Park, with a treetop canopy walk nearby.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Poring Hot Springs, Kota Kinabalu",
+      "lat": 6.04808,
+      "lon": 116.70249,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "ee9d728f-b0ea-42fb-8c57-a13217f247ae",
+        "name": "Hot Springs, Poring Ranau",
+        "distanceM": 381,
+        "score": 0.865,
+        "release": "2026-12-16.0",
+        "authorLat": 6.045,
+        "authorLon": 116.704
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-bki-tanjung-aru",
+      "name": "Tanjung Aru",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 5.946,
+      "lon": 116.048
+    },
+    {
+      "id": "area-bki-gaya-street",
+      "name": "Gaya Street and old town",
+      "vibes": [
+        "central",
+        "food",
+        "budget"
+      ],
+      "lat": 5.984,
+      "lon": 116.077
+    }
+  ]
+}

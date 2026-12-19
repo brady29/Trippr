@@ -1,0 +1,456 @@
+{
+  "city": "IRL",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-irl-knossos",
+      "title": "Palace of Knossos",
+      "nameLocal": "Ανάκτορο της Κνωσού",
+      "category": "historic_site",
+      "summary": "The great Minoan palace with its partly rebuilt red columns and frescoes; hire a guide or arrive early to avoid the coach groups.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 30,
+      "mapsQuery": "Palace of Knossos, Heraklion",
+      "lat": 35.29812,
+      "lon": 25.16147,
+      "verified": {
+        "source": "overture",
+        "id": "c370c4f9-923c-41a6-8f31-da305387d6d7",
+        "name": "Ανάκτορο της Κνωσού",
+        "distanceM": 139,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.298,
+        "authorLon": 25.163
+      }
+    },
+    {
+      "id": "pick-irl-archaeological-museum",
+      "title": "Heraklion Archaeological Museum",
+      "nameLocal": "Αρχαιολογικό Μουσείο Ηρακλείου",
+      "category": "museum",
+      "summary": "The world's main Minoan collection, from the Phaistos Disc to the bull-leaping fresco; see it before or after Knossos.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 18,
+      "mapsQuery": "Heraklion Archaeological Museum, Heraklion",
+      "lat": 35.33897,
+      "lon": 25.13712,
+      "verified": {
+        "source": "overture",
+        "id": "92df6dfd-a12a-4d29-bc58-718314cd4b5f",
+        "name": "Heraklion Archaeological Museum",
+        "distanceM": 11,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.339,
+        "authorLon": 25.137
+      }
+    },
+    {
+      "id": "pick-irl-koules",
+      "title": "Koules Fortress",
+      "nameLocal": "Κούλες",
+      "category": "castle_palace",
+      "summary": "A Venetian sea fortress guarding the old harbour, with vaulted halls and a roof looking back over the port and town.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Koules Fortress, Heraklion",
+      "lat": 35.3444,
+      "lon": 25.1364,
+      "verified": {
+        "source": "overture",
+        "id": "2e67c9d9-642b-4c18-ac8f-2953949d4ace",
+        "name": "Κούλες",
+        "distanceM": 70,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.344,
+        "authorLon": 25.137
+      }
+    },
+    {
+      "id": "pick-irl-historical-museum",
+      "title": "Historical Museum of Crete",
+      "nameLocal": "Ιστορικό Μουσείο Κρήτης",
+      "category": "museum",
+      "summary": "Crete from Byzantium to the Second World War, with El Greco paintings and Kazantzakis's reconstructed study.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Historical Museum of Crete, Heraklion",
+      "lat": 35.34201,
+      "lon": 25.13111,
+      "verified": {
+        "source": "overture",
+        "id": "ec039ec4-15c2-4cad-9bc0-15c8b5b1c0ca",
+        "name": "Ιστορικό Μουσείο Κρήτης",
+        "distanceM": 101,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.342,
+        "authorLon": 25.13
+      }
+    },
+    {
+      "id": "pick-irl-kazantzakis-tomb",
+      "title": "Tomb of Nikos Kazantzakis",
+      "nameLocal": "Τάφος Καζαντζάκη",
+      "category": "monument",
+      "summary": "The writer's plain grave on the Martinengo Bastion of the Venetian walls, inscribed with his line on freedom, above the city.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tomb of Nikos Kazantzakis, Heraklion",
+      "lat": 35.33298,
+      "lon": 25.13094,
+      "verified": {
+        "source": "overture",
+        "id": "e8c200a3-5e85-4ff1-bb45-d1679560ad96",
+        "name": "Τάφος Καζαντζάκη",
+        "distanceM": 448,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.333,
+        "authorLon": 25.126
+      }
+    },
+    {
+      "id": "pick-irl-morosini-fountain",
+      "title": "Morosini Fountain",
+      "nameLocal": "Κρήνη Μοροζίνι",
+      "category": "landmark",
+      "summary": "A 17th-century Venetian fountain of four lions at the centre of Lions Square, the old town's meeting point for coffee.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Morosini Fountain, Heraklion",
+      "lat": 35.33972,
+      "lon": 25.13333,
+      "verified": {
+        "source": "overture",
+        "id": "f3ba5a4c-24f9-4ea9-9327-a408a230df34",
+        "name": "Κρήνη Μοροζίνι",
+        "distanceM": 86,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.339,
+        "authorLon": 25.133
+      }
+    },
+    {
+      "id": "pick-irl-agios-titos",
+      "title": "Church of Agios Titos",
+      "nameLocal": "Ιερός Ναός Αγίου Τίτου",
+      "category": "place_of_worship",
+      "summary": "A church rebuilt as a mosque and back again, holding the skull relic of Crete's patron saint in a side chapel.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Church of Agios Titos, Heraklion",
+      "lat": 35.339,
+      "lon": 25.134,
+      "verified": null
+    },
+    {
+      "id": "pick-irl-cretaquarium",
+      "title": "Cretaquarium",
+      "category": "aquarium_zoo",
+      "summary": "A large Mediterranean aquarium on the coast east of town with sharks, jellyfish and turtles; easy with children on a hot day.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Cretaquarium, Heraklion",
+      "lat": 35.33239,
+      "lon": 25.28263,
+      "verified": {
+        "source": "overture",
+        "id": "38681b9a-0218-4e8d-a143-d371dc3f6ce3",
+        "name": "Cretaquarium",
+        "distanceM": 218,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.334,
+        "authorLon": 25.284
+      }
+    },
+    {
+      "id": "pick-irl-amoudara-beach",
+      "title": "Ammoudara Beach",
+      "nameLocal": "Αμμουδάρα",
+      "category": "beach",
+      "summary": "A long sandy beach with sunbeds and tavernas just west of the city, reached by local bus in under half an hour.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ammoudara Beach, Heraklion",
+      "lat": 35.33844,
+      "lon": 25.06801,
+      "verified": {
+        "source": "overture",
+        "id": "d8b48472-cdce-42cf-849c-18d81d267ec6",
+        "name": "Ammoudara Beach",
+        "distanceM": 689,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.336,
+        "authorLon": 25.075
+      }
+    },
+    {
+      "id": "pick-irl-archanes",
+      "title": "Archanes",
+      "nameLocal": "Αρχάνες",
+      "category": "landmark",
+      "summary": "A restored village in the wine country south of the city, with neoclassical houses, square tavernas and nearby wineries.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Archanes, Heraklion",
+      "lat": 35.23406,
+      "lon": 25.15896,
+      "verified": {
+        "source": "overture",
+        "id": "35e9ddf7-1d69-430d-85eb-944618830100",
+        "name": "Αρχανες",
+        "distanceM": 476,
+        "score": 0.778,
+        "release": "2026-12-16.0",
+        "authorLat": 35.238,
+        "authorLon": 25.161,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-irl-psychro-cave",
+      "title": "Psychro Cave",
+      "nameLocal": "Δικταίο Άντρο",
+      "category": "nature_spot",
+      "summary": "A stalactite cave said to be the birthplace of Zeus, above the windmill-dotted Lasithi Plateau; the climb up is steep.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Psychro Cave, Heraklion",
+      "lat": 35.16283,
+      "lon": 25.44506,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "819f4d10-97da-4eac-823d-d8727001b6bc",
+        "name": "Psychro Cave",
+        "distanceM": 93,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.162,
+        "authorLon": 25.445
+      }
+    },
+    {
+      "id": "pick-irl-phaistos",
+      "title": "Phaistos",
+      "nameLocal": "Φαιστός",
+      "category": "historic_site",
+      "summary": "A second Minoan palace on a ridge above the Messara plain, left unrestored; combine with a swim at Matala.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Phaistos, Heraklion",
+      "lat": 35.05129,
+      "lon": 24.81433,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "155db52f-ce69-4b1d-a29b-fac06f4e7979",
+        "name": "Φαιστός (Phaistos)",
+        "distanceM": 44,
+        "score": 0.696,
+        "release": "2026-12-16.0",
+        "authorLat": 35.051,
+        "authorLon": 24.814,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-irl-spinalonga",
+      "title": "Spinalonga",
+      "nameLocal": "Σπιναλόγκα",
+      "category": "historic_site",
+      "summary": "A Venetian island fort that was Greece's last leper colony, reached by boat from Plaka or Elounda in the east.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Spinalonga, Heraklion",
+      "lat": 35.26235,
+      "lon": 25.72171,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "39fe9797-09a5-4197-879e-80823d3dffd8",
+        "name": "Spinalonga Restaurant",
+        "distanceM": 4160,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.297,
+        "authorLon": 25.739
+      }
+    },
+    {
+      "id": "pick-irl-market-1866",
+      "title": "1866 Street Market",
+      "nameLocal": "Οδός 1866",
+      "category": "market",
+      "summary": "The central market street of herbs, cheeses, raki and olive oil stalls running south from Lions Square to Kornarou.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "1866 Street Market, Heraklion",
+      "lat": 35.337,
+      "lon": 25.133,
+      "verified": null
+    },
+    {
+      "id": "pick-irl-kirkor",
+      "title": "Kirkor Bougatsa",
+      "nameLocal": "Κιρκόρ",
+      "category": "dessert_bakery",
+      "summary": "A café on Lions Square serving bougatsa since the 1920s; order the sweet custard version with sugar and cinnamon.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Kirkor Bougatsa, Heraklion",
+      "lat": 35.33908,
+      "lon": 25.13296,
+      "verified": {
+        "source": "overture",
+        "id": "522af7bd-0534-4fd9-8b39-65ac5a60e679",
+        "name": "Κιρκόρ",
+        "distanceM": 10,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.339,
+        "authorLon": 25.133
+      }
+    },
+    {
+      "id": "pick-irl-korai-street",
+      "title": "Korai Street",
+      "nameLocal": "Οδός Κοραή",
+      "category": "nightlife",
+      "summary": "A short pedestrian street of cafés and bars behind Lions Square where Heraklion's students spend their evenings.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Korai Street, Heraklion",
+      "lat": 35.339,
+      "lon": 25.135,
+      "verified": null
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-irl-old-town",
+      "name": "Old Town and Lions Square",
+      "vibes": [
+        "central",
+        "food",
+        "nightlife"
+      ],
+      "lat": 35.339,
+      "lon": 25.134
+    },
+    {
+      "id": "area-irl-harbour",
+      "name": "Venetian Harbour",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 35.342,
+      "lon": 25.138
+    },
+    {
+      "id": "area-irl-ammoudara",
+      "name": "Ammoudara",
+      "vibes": [
+        "beach",
+        "quiet",
+        "budget"
+      ],
+      "lat": 35.336,
+      "lon": 25.075
+    }
+  ]
+}

@@ -1,0 +1,560 @@
+{
+  "city": "TNI",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-tni-skanderbeg-square",
+      "title": "Skanderbeg Square",
+      "nameLocal": "Sheshi Skënderbej",
+      "category": "landmark",
+      "summary": "A vast pedestrian square paved with stone from across Albania, ringed by the museum, mosque and opera house.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Skanderbeg Square, Tirana",
+      "lat": 41.32787,
+      "lon": 19.81852,
+      "verified": {
+        "source": "overture",
+        "id": "acab289b-4653-449f-b720-4178dba8180d",
+        "name": "Skanderbeg Square",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.328,
+        "authorLon": 19.819
+      }
+    },
+    {
+      "id": "pick-tni-ethem-bey",
+      "title": "Et'hem Bey Mosque",
+      "nameLocal": "Xhamia e Et'hem Beut",
+      "category": "place_of_worship",
+      "summary": "A small 18th-century mosque with rare painted frescoes of trees and waterfalls inside and on its porch.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Et'hem Bey Mosque, Tirana",
+      "lat": 41.32777,
+      "lon": 19.81929,
+      "verified": {
+        "source": "overture",
+        "id": "4cde1c90-7f69-4a25-a44c-25517ff4515b",
+        "name": "Et'hem Bej Mosque",
+        "distanceM": 65,
+        "score": 0.922,
+        "release": "2026-12-16.0",
+        "authorLat": 41.328,
+        "authorLon": 19.82
+      }
+    },
+    {
+      "id": "pick-tni-national-history-museum",
+      "title": "National History Museum",
+      "nameLocal": "Muzeu Historik Kombëtar",
+      "category": "museum",
+      "summary": "Albania's largest museum, from Illyrian finds to the communist era, behind a giant socialist mosaic.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 6,
+      "mapsQuery": "National History Museum, Tirana",
+      "lat": 41.32944,
+      "lon": 19.81718,
+      "verified": {
+        "source": "overture",
+        "id": "18d7c385-2741-4d80-95a9-36da2ceb47a6",
+        "name": "Muzeu Historik Kombetar",
+        "distanceM": 63,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.33,
+        "authorLon": 19.817
+      }
+    },
+    {
+      "id": "pick-tni-bunkart-2",
+      "title": "Bunk'Art 2",
+      "category": "museum",
+      "summary": "A Ministry of Interior bunker off Skanderbeg Square, turned into a museum on the communist secret police.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Bunk'Art 2, Tirana",
+      "lat": 41.32699,
+      "lon": 19.8196,
+      "verified": {
+        "source": "overture",
+        "id": "5747a825-c0fb-4f1f-b891-d27bb05413ce",
+        "name": "Bunk'Art 2",
+        "distanceM": 201,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.327,
+        "authorLon": 19.822
+      }
+    },
+    {
+      "id": "pick-tni-bunkart-1",
+      "title": "Bunk'Art 1",
+      "category": "museum",
+      "summary": "Enver Hoxha's five-storey nuclear bunker on the city's edge, with 100 rooms of history and art.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Bunk'Art 1, Tirana",
+      "lat": 41.34977,
+      "lon": 19.86049,
+      "verified": {
+        "source": "overture",
+        "id": "38f2ed4f-f830-4026-87d1-52871b83dc02",
+        "name": "Bunk'Art",
+        "distanceM": 1128,
+        "score": 0.933,
+        "release": "2026-12-16.0",
+        "authorLat": 41.35,
+        "authorLon": 19.874
+      }
+    },
+    {
+      "id": "pick-tni-house-of-leaves",
+      "title": "House of Leaves",
+      "nameLocal": "Shtëpia me Gjethe",
+      "category": "museum",
+      "summary": "The former Sigurimi surveillance headquarters, now a museum of bugging devices and life under watch.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 10,
+      "mapsQuery": "House of Leaves, Tirana",
+      "lat": 41.32657,
+      "lon": 19.81645,
+      "verified": {
+        "source": "overture",
+        "id": "a7815d3e-4982-4fc5-b1f0-4ad7e5097ea3",
+        "name": "House of Leaves Museum",
+        "distanceM": 676,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.331,
+        "authorLon": 19.822
+      }
+    },
+    {
+      "id": "pick-tni-pyramid",
+      "title": "Pyramid of Tirana",
+      "nameLocal": "Piramida e Tiranës",
+      "category": "landmark",
+      "summary": "Hoxha's 1988 memorial, rebuilt as a tech centre whose sloping sides now have steps to climb to the top.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Pyramid of Tirana, Tirana",
+      "lat": 41.32309,
+      "lon": 19.82149,
+      "verified": {
+        "source": "overture",
+        "id": "a142b3e9-98a7-4033-bcb7-cd5a2f212253",
+        "name": "Piramida Tirana",
+        "distanceM": 42,
+        "score": 0.807,
+        "release": "2026-12-16.0",
+        "authorLat": 41.323,
+        "authorLon": 19.821
+      }
+    },
+    {
+      "id": "pick-tni-blloku",
+      "title": "Blloku",
+      "category": "nightlife",
+      "summary": "The once-forbidden communist elite quarter, now packed with bars, cafés and clubs; Hoxha's villa sits at its heart.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Blloku, Tirana",
+      "lat": 41.31936,
+      "lon": 19.81721,
+      "verified": {
+        "source": "overture",
+        "id": "8f1e2c9f-32da-450e-930a-dd5d2105d7d5",
+        "name": "Bllok",
+        "distanceM": 198,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 41.32,
+        "authorLon": 19.815
+      }
+    },
+    {
+      "id": "pick-tni-postbllok",
+      "title": "Postbllok Memorial",
+      "nameLocal": "Postbllok",
+      "category": "monument",
+      "summary": "A bunker, a slab of the Berlin Wall and concrete from a labour camp mark the edge of Blloku in memory of the regime's victims.",
+      "durationMin": 15,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Postbllok Memorial, Tirana",
+      "lat": 41.3207,
+      "lon": 19.82013,
+      "verified": {
+        "source": "overture",
+        "id": "6eea6561-4ec6-4857-9659-2a1eb53e846f",
+        "name": "Postbllok",
+        "distanceM": 79,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.32,
+        "authorLon": 19.82
+      }
+    },
+    {
+      "id": "pick-tni-grand-park",
+      "title": "Grand Park and Artificial Lake",
+      "nameLocal": "Parku i Madh",
+      "category": "park_garden",
+      "summary": "A big wooded park around a lake south of the centre with jogging loops, lakeside cafés and a botanical garden.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Grand Park and Artificial Lake, Tirana",
+      "lat": 41.31303,
+      "lon": 19.81644,
+      "verified": {
+        "source": "overture",
+        "id": "fa5c088b-71b4-4373-85e9-3633f8cb47ab",
+        "name": "Artificial Lake of Tirana",
+        "distanceM": 169,
+        "score": 0.718,
+        "release": "2026-12-16.0",
+        "authorLat": 41.314,
+        "authorLon": 19.818,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-tni-dajti-ekspres",
+      "title": "Dajti Ekspres",
+      "category": "viewpoint",
+      "summary": "A long cable car up Mount Dajti, with views over the city to the sea and meadows for walks at the top.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Dajti Ekspres, Tirana",
+      "lat": 41.35071,
+      "lon": 19.86072,
+      "verified": {
+        "source": "overture",
+        "id": "577a39de-fad0-4ab5-acf8-717ded87303d",
+        "name": "Dajti Ekspres",
+        "distanceM": 1823,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.347,
+        "authorLon": 19.882
+      }
+    },
+    {
+      "id": "pick-tni-pazari-i-ri",
+      "title": "New Bazaar",
+      "nameLocal": "Pazari i Ri",
+      "category": "market",
+      "summary": "A restored market hall and square full of fruit, cheese, raki and honey, surrounded by cheap traditional restaurants.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "New Bazaar, Tirana",
+      "lat": 41.32991,
+      "lon": 19.82443,
+      "verified": {
+        "source": "overture",
+        "id": "a084d636-be7c-4b2e-af8e-88a933df2c82",
+        "name": "Pazari i Ri",
+        "distanceM": 131,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.33,
+        "authorLon": 19.826
+      }
+    },
+    {
+      "id": "pick-tni-oda",
+      "title": "Oda",
+      "category": "restaurant",
+      "summary": "A long-running family restaurant near the New Bazaar serving Albanian home dishes like fërgesë in a traditional house.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Oda, Tirana",
+      "lat": 41.3315,
+      "lon": 19.82462,
+      "verified": {
+        "source": "overture",
+        "id": "bd74c339-7b90-4a85-8118-f099ac2fa247",
+        "name": "Oda",
+        "distanceM": 202,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.33,
+        "authorLon": 19.826
+      }
+    },
+    {
+      "id": "pick-tni-tirana-castle",
+      "title": "Tirana Castle",
+      "nameLocal": "Kalaja e Tiranës",
+      "category": "shopping",
+      "summary": "The restored walls of the old fortress shelter a pedestrian street of restaurants, bars and crafts.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Tirana Castle, Tirana",
+      "lat": 41.32639,
+      "lon": 19.82221,
+      "verified": {
+        "source": "overture",
+        "id": "80cfd490-0715-45f6-9c2d-afa024afa843",
+        "name": "Kalaja e Tiranës",
+        "distanceM": 110,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.326,
+        "authorLon": 19.821
+      }
+    },
+    {
+      "id": "pick-tni-national-gallery",
+      "title": "National Gallery of Arts",
+      "nameLocal": "Galeria Kombëtare e Arteve",
+      "category": "gallery",
+      "summary": "Albanian painting from the 19th century through socialist realism, with banished statues of Lenin and Stalin out back.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 3,
+      "mapsQuery": "National Gallery of Arts, Tirana",
+      "lat": 41.32565,
+      "lon": 19.82026,
+      "verified": {
+        "source": "overture",
+        "id": "827ae328-c115-41a5-8e16-6c1ef475f7bd",
+        "name": "Galeria Kombetare e Arteve",
+        "distanceM": 232,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.326,
+        "authorLon": 19.823
+      }
+    },
+    {
+      "id": "pick-tni-resurrection-cathedral",
+      "title": "Resurrection Cathedral",
+      "nameLocal": "Katedralja Ngjallja e Krishtit",
+      "category": "place_of_worship",
+      "summary": "A large modern Orthodox cathedral with a bell tower and bright iconostasis, a few blocks from Skanderbeg Square.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Resurrection Cathedral, Tirana",
+      "lat": 41.32642,
+      "lon": 19.81712,
+      "verified": {
+        "source": "overture",
+        "id": "b8b6cb69-5cac-4f10-ba37-e7eb979821a5",
+        "name": "Resurrection of Christ Orthodox Cathedral",
+        "distanceM": 516,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": 41.325,
+        "authorLon": 19.823,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-tni-kruja",
+      "title": "Krujë Castle and Bazaar",
+      "nameLocal": "Kalaja e Krujës",
+      "category": "castle_palace",
+      "summary": "Skanderbeg's hilltop stronghold and museum, above an old cobbled bazaar of carpets and crafts.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Krujë Castle, Albania",
+      "lat": 41.50809,
+      "lon": 19.79423,
+      "verified": {
+        "source": "overture",
+        "id": "60a4800a-39e8-4c8d-94ae-0bd2c8ddaf6c",
+        "name": "Krujë Castle",
+        "distanceM": 143,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.509,
+        "authorLon": 19.793
+      }
+    },
+    {
+      "id": "pick-tni-durres",
+      "title": "Durrës Amphitheatre",
+      "nameLocal": "Amfiteatri i Durrësit",
+      "category": "historic_site",
+      "summary": "A 2nd-century Roman amphitheatre in the port city of Durrës, with beaches nearby along the coast.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 3,
+      "mapsQuery": "Durrës Amphitheatre, Albania",
+      "dayTrip": true,
+      "lat": 41.31222,
+      "lon": 19.44487,
+      "verified": {
+        "source": "overture",
+        "id": "7b196642-9db2-4894-980d-3655e089e4d2",
+        "name": "Amfiteatri İ Durrësit",
+        "distanceM": 128,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.313,
+        "authorLon": 19.446
+      }
+    },
+    {
+      "id": "pick-tni-berat",
+      "title": "Berat",
+      "nameLocal": "Berati",
+      "category": "historic_site",
+      "summary": "A UNESCO town of white Ottoman houses stacked up the hillside below a lived-in castle, two hours south.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Berat Castle, Albania",
+      "dayTrip": true,
+      "lat": 40.70475,
+      "lon": 19.95423,
+      "verified": {
+        "source": "overture",
+        "id": "7a3aaf13-9fd2-40fb-a4ff-aaf3fa0ba506",
+        "name": "Hotel Berati",
+        "distanceM": 382,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.706,
+        "authorLon": 19.95
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-tni-centre",
+      "name": "Skanderbeg Square and Centre",
+      "vibes": [
+        "central",
+        "transit",
+        "culture"
+      ],
+      "lat": 41.328,
+      "lon": 19.819
+    },
+    {
+      "id": "area-tni-blloku",
+      "name": "Blloku",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": 41.32,
+      "lon": 19.815
+    },
+    {
+      "id": "area-tni-pazari-i-ri",
+      "name": "New Bazaar",
+      "vibes": [
+        "food",
+        "budget"
+      ],
+      "lat": 41.33,
+      "lon": 19.826
+    },
+    {
+      "id": "area-tni-grand-park",
+      "name": "Grand Park and Lake",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 41.315,
+      "lon": 19.812
+    }
+  ]
+}

@@ -1,0 +1,438 @@
+{
+  "city": "MDZ",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-mdz-parque-san-martin",
+      "title": "Parque General San Martín",
+      "category": "park_garden",
+      "summary": "A huge park on the city's western edge with a rowing lake, rose garden and plane-tree avenues; rent a bike at the gates.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parque General San Martín, Mendoza",
+      "lat": -32.88671,
+      "lon": -68.86277,
+      "verified": {
+        "source": "overture",
+        "id": "f632a47d-fe2b-497e-a176-42cb47911298",
+        "name": "Parque General San Martin",
+        "distanceM": 768,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -32.89,
+        "authorLon": -68.87
+      }
+    },
+    {
+      "id": "pick-mdz-cerro-de-la-gloria",
+      "title": "Cerro de la Gloria",
+      "category": "monument",
+      "summary": "A hill in the park topped by a bronze monument to San Martín's Army of the Andes, with views to the cordillera.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cerro de la Gloria, Mendoza",
+      "lat": -32.8886,
+      "lon": -68.8858,
+      "verified": {
+        "source": "overture",
+        "id": "a53367e1-73b6-4874-8149-a80095bd13c8",
+        "name": "Cerro de la Gloria",
+        "distanceM": 270,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -32.888,
+        "authorLon": -68.883
+      }
+    },
+    {
+      "id": "pick-mdz-plaza-independencia",
+      "title": "Plaza Independencia",
+      "category": "park_garden",
+      "summary": "The central square, four blocks big, with fountains, a weekend craft fair and the Teatro Independencia on one side.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Plaza Independencia, Mendoza",
+      "lat": -32.89059,
+      "lon": -68.84544,
+      "verified": {
+        "source": "overture",
+        "id": "88c65201-7be5-4515-8a53-4051f3cb5ad9",
+        "name": "Plaza independencia",
+        "distanceM": 182,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -32.889,
+        "authorLon": -68.845
+      }
+    },
+    {
+      "id": "pick-mdz-plaza-espana",
+      "title": "Plaza España",
+      "category": "park_garden",
+      "summary": "A small square paved with Andalusian tiles and painted ceramic benches depicting Spanish and Argentine history.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Plaza España, Mendoza",
+      "lat": -32.89294,
+      "lon": -68.84203,
+      "verified": {
+        "source": "overture",
+        "id": "741305cb-2ebf-4ada-a5dd-2c071b293a59",
+        "name": "Plaza Espana",
+        "distanceM": 96,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -32.893,
+        "authorLon": -68.841
+      }
+    },
+    {
+      "id": "pick-mdz-teatro-independencia",
+      "title": "Teatro Independencia",
+      "category": "performance",
+      "summary": "A 1925 theatre on Plaza Independencia staging plays, concerts and dance; a good indoor evening option.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Teatro Independencia, Mendoza",
+      "lat": -32.88853,
+      "lon": -68.84574,
+      "verified": {
+        "source": "overture",
+        "id": "5a166050-b248-42f1-9068-bb9875c07f0b",
+        "name": "Teatro Independencia",
+        "distanceM": 128,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -32.889,
+        "authorLon": -68.847
+      }
+    },
+    {
+      "id": "pick-mdz-area-fundacional",
+      "title": "Museo del Área Fundacional",
+      "category": "museum",
+      "summary": "The ruins of the old colonial town destroyed by the 1861 earthquake, viewed through glass floors under a square.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Museo del Área Fundacional, Mendoza",
+      "lat": -32.87976,
+      "lon": -68.8279,
+      "verified": {
+        "source": "overture",
+        "id": "9c31d3a8-81e7-4ade-adef-3f202212c568",
+        "name": "Museo Fundacional",
+        "distanceM": 797,
+        "score": 0.821,
+        "release": "2026-12-16.0",
+        "authorLat": -32.882,
+        "authorLon": -68.836
+      }
+    },
+    {
+      "id": "pick-mdz-mercado-central",
+      "title": "Mercado Central de Mendoza",
+      "category": "market",
+      "summary": "A covered market of fruit, dried goods and olive oil with counters selling empanadas and pizza by the slice.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado Central, Mendoza",
+      "lat": -32.88512,
+      "lon": -68.8417,
+      "verified": {
+        "source": "overture",
+        "id": "ec71b696-304b-4e7a-ba00-3979858220c2",
+        "name": "Mercado Central",
+        "distanceM": 270,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -32.886,
+        "authorLon": -68.839
+      }
+    },
+    {
+      "id": "pick-mdz-peatonal-sarmiento",
+      "title": "Peatonal Sarmiento",
+      "category": "shopping",
+      "summary": "A pedestrian street off Plaza Independencia lined with cafés and terraces, busy with locals after siesta.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Peatonal Sarmiento, Mendoza",
+      "lat": -32.89,
+      "lon": -68.842,
+      "verified": null
+    },
+    {
+      "id": "pick-mdz-aristides-villanueva",
+      "title": "Avenida Arístides Villanueva",
+      "category": "nightlife",
+      "summary": "The city's bar street, where pubs, craft-beer bars and restaurants spill onto the leafy pavements until late.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Avenida Arístides Villanueva, Mendoza",
+      "lat": -32.892,
+      "lon": -68.858,
+      "verified": null
+    },
+    {
+      "id": "pick-mdz-bodega-lopez",
+      "title": "Bodega López",
+      "category": "bar",
+      "summary": "A family winery in Maipú since 1898 with a tour through huge old wooden vats and a tasting at the end.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Bodega López, Maipú, Mendoza",
+      "lat": -32.96262,
+      "lon": -68.78423,
+      "verified": {
+        "source": "overture",
+        "id": "37b2caf3-831c-40e0-a308-c6ea8e6f6eab",
+        "name": "Bodegas López",
+        "distanceM": 312,
+        "score": 0.949,
+        "release": "2026-12-16.0",
+        "authorLat": -32.965,
+        "authorLon": -68.786
+      }
+    },
+    {
+      "id": "pick-mdz-catena-zapata",
+      "title": "Bodega Catena Zapata",
+      "category": "bar",
+      "summary": "A Mayan-pyramid winery among the vineyards of Agrelo, Luján de Cuyo, known for Malbec; tastings need booking.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Bodega Catena Zapata, Agrelo, Luján de Cuyo",
+      "lat": -33.05,
+      "lon": -68.86671,
+      "verified": {
+        "source": "overture",
+        "id": "50b1b6e4-ebcf-4c19-b81d-2b6b30b0eaed",
+        "name": "Bodega Catena Zapata",
+        "distanceM": 1613,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.061,
+        "authorLon": -68.878
+      }
+    },
+    {
+      "id": "pick-mdz-cerro-arco",
+      "title": "Cerro Arco",
+      "category": "hike",
+      "summary": "The city's local hill hike: a dirt road and trail up to antennas with a view over Mendoza, popular at sunset.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cerro Arco, Las Heras, Mendoza",
+      "lat": -32.84325,
+      "lon": -68.93303,
+      "verified": {
+        "source": "overture",
+        "id": "d4200456-b475-47f6-8fbd-31f3b9841cfd",
+        "name": "Cerro Arco",
+        "distanceM": 2218,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -32.834,
+        "authorLon": -68.912
+      }
+    },
+    {
+      "id": "pick-mdz-termas-cacheuta",
+      "title": "Termas de Cacheuta",
+      "category": "onsen_spa",
+      "summary": "Thermal pools in the Andean foothills by the Mendoza River, with a hot-spring water park and a quieter hotel spa.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Termas de Cacheuta, Mendoza",
+      "lat": -33.01371,
+      "lon": -69.11751,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "3b57eaed-ae9f-4716-83cf-68e08de45b35",
+        "name": "En Termas De Cacheuta",
+        "distanceM": 1706,
+        "score": 0.933,
+        "release": "2026-12-16.0",
+        "authorLat": -33.029,
+        "authorLon": -69.116
+      }
+    },
+    {
+      "id": "pick-mdz-potrerillos-rafting",
+      "title": "Rafting on the Mendoza River",
+      "nameLocal": "Potrerillos",
+      "category": "sport_activity",
+      "summary": "Operators in Potrerillos run grade II–III rafting trips on the Mendoza River below the dam, with mountain views.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Rafting Potrerillos, Mendoza",
+      "lat": -32.95,
+      "lon": -69.18331,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "0ab9f449-8de7-49d8-b30d-9d8e217c63e1",
+        "name": "Hotel Potrerillos, Potrerillos",
+        "distanceM": 1913,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -32.96,
+        "authorLon": -69.2
+      }
+    },
+    {
+      "id": "pick-mdz-uco-valley",
+      "title": "Uco Valley Wineries",
+      "nameLocal": "Valle de Uco",
+      "category": "bar",
+      "summary": "High-altitude vineyards below the Andes, with Bodegas Salentein's art gallery and tasting room as a classic stop.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Bodegas Salentein, Valle de Uco",
+      "lat": -33.29,
+      "lon": -69.14,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-mdz-aconcagua",
+      "title": "Aconcagua Provincial Park",
+      "nameLocal": "Parque Provincial Aconcagua",
+      "category": "hike",
+      "summary": "A day trip on the Andes road via Puente del Inca to the Horcones lagoon and a view of the highest peak in the Americas.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Laguna de Horcones, Parque Provincial Aconcagua",
+      "lat": -32.80552,
+      "lon": -69.94338,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "0e12285a-aff5-4fb5-b9a8-27bde832b9f7",
+        "name": "Laguna de Horcones",
+        "distanceM": 833,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -32.813,
+        "authorLon": -69.943
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-mdz-centro",
+      "name": "Centro",
+      "vibes": [
+        "central",
+        "transit",
+        "budget"
+      ],
+      "lat": -32.89,
+      "lon": -68.845
+    },
+    {
+      "id": "area-mdz-quinta-seccion",
+      "name": "Quinta Sección",
+      "vibes": [
+        "nightlife",
+        "food",
+        "quiet"
+      ],
+      "lat": -32.891,
+      "lon": -68.857
+    },
+    {
+      "id": "area-mdz-chacras-de-coria",
+      "name": "Chacras de Coria",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": -32.989,
+      "lon": -68.875
+    }
+  ]
+}

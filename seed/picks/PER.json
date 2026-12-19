@@ -1,0 +1,628 @@
+{
+  "city": "PER",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-per-kings-park",
+      "title": "Kings Park and Botanic Garden",
+      "category": "park_garden",
+      "summary": "A vast bushland park above the city; walk the treetop Lotterywest Federation Walkway and watch sunset over the Swan River.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kings Park and Botanic Garden, Perth",
+      "lat": -31.95774,
+      "lon": 115.84329,
+      "verified": {
+        "source": "overture",
+        "id": "1cc65afa-c59b-468e-acae-c790513c95a3",
+        "name": "Kings Park and Botanic Garden",
+        "distanceM": 1003,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -31.96,
+        "authorLon": 115.833
+      }
+    },
+    {
+      "id": "pick-per-elizabeth-quay",
+      "title": "Elizabeth Quay",
+      "category": "landmark",
+      "summary": "The city's waterfront plaza with a footbridge, water park and ferry jetty to South Perth and the zoo.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Elizabeth Quay, Perth",
+      "lat": -31.95655,
+      "lon": 115.85546,
+      "verified": {
+        "source": "overture",
+        "id": "6f9499c5-e365-41fd-932f-f2ce6d6e165c",
+        "name": "Elizabeth Quay",
+        "distanceM": 217,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -31.958,
+        "authorLon": 115.857
+      }
+    },
+    {
+      "id": "pick-per-bell-tower",
+      "title": "The Bell Tower",
+      "category": "landmark",
+      "summary": "A glass spire on the foreshore holding the 14th-century bells of St Martin-in-the-Fields; ring one yourself on a visit.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "The Bell Tower, Perth",
+      "lat": -31.95894,
+      "lon": 115.85828,
+      "verified": {
+        "source": "overture",
+        "id": "37d7ed27-34f9-4b8c-bd87-a44214452969",
+        "name": "The Bell Tower",
+        "distanceM": 28,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -31.959,
+        "authorLon": 115.858
+      }
+    },
+    {
+      "id": "pick-per-wa-museum",
+      "title": "WA Museum Boola Bardip",
+      "category": "museum",
+      "summary": "Western Australia's state museum in the Perth Cultural Centre, with a blue whale skeleton and Aboriginal galleries.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "WA Museum Boola Bardip, Perth",
+      "lat": -31.94967,
+      "lon": 115.8619,
+      "verified": {
+        "source": "overture",
+        "id": "c4d2db7a-0671-4c74-8cef-8227e2d5fb9f",
+        "name": "WA Museum Boola Bardip",
+        "distanceM": 113,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -31.949,
+        "authorLon": 115.861
+      }
+    },
+    {
+      "id": "pick-per-agwa",
+      "title": "Art Gallery of Western Australia",
+      "category": "gallery",
+      "summary": "State art collection strong on Aboriginal art, with a rooftop bar on top looking over the Cultural Centre.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Art Gallery of Western Australia, Perth",
+      "lat": -31.95058,
+      "lon": 115.86057,
+      "verified": {
+        "source": "overture",
+        "id": "e4e636de-89aa-4eaf-b900-32a009d7ff96",
+        "name": "The Art Gallery of Western Australia - AGWA",
+        "distanceM": 149,
+        "score": 0.929,
+        "release": "2026-12-16.0",
+        "authorLat": -31.95,
+        "authorLon": 115.862
+      }
+    },
+    {
+      "id": "pick-per-perth-mint",
+      "title": "The Perth Mint",
+      "category": "museum",
+      "summary": "An 1899 gold mint offering tours, a gold pour demonstration and one of the world's largest gold coins.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "The Perth Mint, Perth",
+      "lat": -31.95707,
+      "lon": 115.86931,
+      "verified": {
+        "source": "overture",
+        "id": "6d7466e8-8dad-4eec-a436-6ee9f1c7fd35",
+        "name": "The Perth Mint",
+        "distanceM": 107,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -31.958,
+        "authorLon": 115.869
+      }
+    },
+    {
+      "id": "pick-per-fremantle-prison",
+      "title": "Fremantle Prison",
+      "category": "historic_site",
+      "summary": "A UNESCO-listed convict-built jail in use until 1991; tours range from daytime histories to torchlit and tunnel visits.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 27,
+      "mapsQuery": "Fremantle Prison, Perth",
+      "lat": -32.05501,
+      "lon": 115.75342,
+      "verified": {
+        "source": "overture",
+        "id": "22f2f6cd-2692-42dc-8912-fb005f936f2e",
+        "name": "Fremantle Prison",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -32.055,
+        "authorLon": 115.753
+      }
+    },
+    {
+      "id": "pick-per-maritime-museum",
+      "title": "WA Maritime Museum",
+      "category": "museum",
+      "summary": "Fremantle's harbourside museum holding the America's Cup winner Australia II and a submarine you can tour.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "WA Maritime Museum, Perth",
+      "lat": -32.05475,
+      "lon": 115.73939,
+      "verified": {
+        "source": "overture",
+        "id": "dc445929-a470-4ecc-b654-0f4565135f27",
+        "name": "WA Maritime Museum",
+        "distanceM": 64,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -32.055,
+        "authorLon": 115.74
+      }
+    },
+    {
+      "id": "pick-per-rottnest-island",
+      "title": "Rottnest Island",
+      "category": "nature_spot",
+      "summary": "A car-free island reached by ferry, for cycling between turquoise bays, snorkelling and meeting the quokkas.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Rottnest Island, Perth",
+      "lat": -31.99651,
+      "lon": 115.5399,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "7f6dd774-4081-4c8e-9e27-7149c4b7edd1",
+        "name": "Rottnest Island",
+        "distanceM": 117,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -31.997,
+        "authorLon": 115.541
+      }
+    },
+    {
+      "id": "pick-per-cottesloe-beach",
+      "title": "Cottesloe Beach",
+      "category": "beach",
+      "summary": "Perth's favourite swimming beach, with a grassy terrace and pubs behind; stay for the sunset over the Indian Ocean.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cottesloe Beach, Perth",
+      "lat": -31.99386,
+      "lon": 115.75103,
+      "verified": {
+        "source": "overture",
+        "id": "9adda9a3-39aa-4356-a8a4-a910adda698b",
+        "name": "Cottesloe Beach",
+        "distanceM": 15,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -31.994,
+        "authorLon": 115.751
+      }
+    },
+    {
+      "id": "pick-per-scarborough-beach",
+      "title": "Scarborough Beach",
+      "category": "beach",
+      "summary": "A surf beach with a modern foreshore pool, skate park and bars, livelier than Cottesloe and good for sunset drinks.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Scarborough Beach, Perth",
+      "lat": -31.89451,
+      "lon": 115.75497,
+      "verified": {
+        "source": "overture",
+        "id": "fab7a904-6b47-4680-817a-88f0724d86c9",
+        "name": "Scarborough Beach",
+        "distanceM": 57,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -31.894,
+        "authorLon": 115.755
+      }
+    },
+    {
+      "id": "pick-per-perth-zoo",
+      "title": "Perth Zoo",
+      "category": "aquarium_zoo",
+      "summary": "A compact zoo in South Perth, reached by ferry from Elizabeth Quay, with a walk-through Australian bushland section.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Perth Zoo, Perth",
+      "lat": -31.97555,
+      "lon": 115.8522,
+      "verified": {
+        "source": "overture",
+        "id": "e5e083a1-c298-403b-a2e7-6170c1c829d8",
+        "name": "Perth Zoo",
+        "distanceM": 97,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -31.975,
+        "authorLon": 115.853
+      }
+    },
+    {
+      "id": "pick-per-aqwa",
+      "title": "AQWA Aquarium of Western Australia",
+      "category": "aquarium_zoo",
+      "summary": "An aquarium at Hillarys Boat Harbour following WA's coastline, with an underwater tunnel through a shipwreck tank.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "AQWA Aquarium of Western Australia, Perth",
+      "lat": -31.82675,
+      "lon": 115.73788,
+      "verified": {
+        "source": "overture",
+        "id": "773b8c2c-fb9f-45d8-a35e-56cf6afbcbba",
+        "name": "AQWA The Aquarium Of Western Australia",
+        "distanceM": 30,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -31.827,
+        "authorLon": 115.738
+      }
+    },
+    {
+      "id": "pick-per-fremantle-markets",
+      "title": "Fremantle Markets",
+      "category": "market",
+      "summary": "A Victorian market hall from 1897 with produce, food stalls, crafts and buskers, open from Friday to Sunday.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Fremantle Markets, Perth",
+      "lat": -32.05627,
+      "lon": 115.74908,
+      "verified": {
+        "source": "overture",
+        "id": "9471073e-bb36-49e5-87aa-3b01a52adfe7",
+        "name": "Fremantle Markets",
+        "distanceM": 81,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -32.057,
+        "authorLon": 115.749
+      }
+    },
+    {
+      "id": "pick-per-cappuccino-strip",
+      "title": "Cappuccino Strip",
+      "category": "cafe",
+      "summary": "Fremantle's South Terrace, lined with Italian-run cafés and terraces since the 1960s; an easy breakfast before the markets.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Cappuccino Strip, Perth",
+      "lat": -32.056,
+      "lon": 115.748,
+      "verified": null
+    },
+    {
+      "id": "pick-per-little-creatures",
+      "title": "Little Creatures Brewery",
+      "category": "bar",
+      "summary": "A brewery in a former crocodile farm shed on Fishing Boat Harbour, serving its pale ale and pizzas by the water.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Little Creatures Brewery, Perth",
+      "lat": -32.05912,
+      "lon": 115.74454,
+      "verified": {
+        "source": "overture",
+        "id": "92ec08a1-a206-4916-ac33-805f5ad8d733",
+        "name": "Little Creatures Brewery",
+        "distanceM": 340,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -32.06,
+        "authorLon": 115.748
+      }
+    },
+    {
+      "id": "pick-per-fishing-boat-harbour",
+      "title": "Fremantle Fishing Boat Harbour",
+      "category": "street_food",
+      "summary": "A working harbour lined with fish and chip shops and seafood restaurants; eat on the boardwalk as the sun sets.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Fremantle Fishing Boat Harbour, Perth",
+      "lat": -32.05869,
+      "lon": 115.74337,
+      "verified": {
+        "source": "overture",
+        "id": "f50ea658-b31a-4a3e-8c5e-68c580da9c2e",
+        "name": "Fremantle Fishing Boat Harbour",
+        "distanceM": 172,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -32.058,
+        "authorLon": 115.745
+      }
+    },
+    {
+      "id": "pick-per-northbridge",
+      "title": "Northbridge",
+      "category": "nightlife",
+      "summary": "Perth's bar and club district north of the railway, also home to Chinatown's cheap Asian restaurants on James and Roe streets.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Northbridge, Perth",
+      "lat": -31.94852,
+      "lon": 115.85732,
+      "verified": {
+        "source": "overture",
+        "id": "e8d66fe0-1791-4e91-96c5-96583b5ab784",
+        "name": "Northbridge Food",
+        "distanceM": 172,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -31.947,
+        "authorLon": 115.857
+      }
+    },
+    {
+      "id": "pick-per-london-court",
+      "title": "London Court",
+      "category": "shopping",
+      "summary": "A 1937 mock-Tudor shopping arcade between Hay Street Mall and St Georges Terrace, with a moving clock at each end.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "London Court, Perth",
+      "lat": -31.95526,
+      "lon": 115.85875,
+      "verified": {
+        "source": "overture",
+        "id": "bdb6e35f-280a-4ef3-b34b-33f22aa17640",
+        "name": "London Court",
+        "distanceM": 121,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -31.955,
+        "authorLon": 115.86
+      }
+    },
+    {
+      "id": "pick-per-optus-stadium",
+      "title": "Optus Stadium",
+      "category": "sports_venue",
+      "summary": "The 60,000-seat stadium across the Swan from the city; reach it over the Matagarup footbridge for AFL or cricket.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Optus Stadium, Perth",
+      "lat": -31.95096,
+      "lon": 115.88891,
+      "verified": {
+        "source": "overture",
+        "id": "58f719b8-38cc-4226-8759-c0c5e8150db5",
+        "name": "Optus Stadium",
+        "distanceM": 10,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -31.951,
+        "authorLon": 115.889
+      }
+    },
+    {
+      "id": "pick-per-swan-valley",
+      "title": "Swan Valley",
+      "category": "bar",
+      "summary": "WA's oldest wine region, 25 minutes from the city, with cellar doors, breweries and chocolate and cheese makers.",
+      "durationMin": 360,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Swan Valley, Perth",
+      "lat": -31.83581,
+      "lon": 116.02124,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "f323fa85-7f2d-4765-88ed-0bcb8f44ae10",
+        "name": "Swan Valley Pizza",
+        "distanceM": 2108,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -31.83,
+        "authorLon": 116.0
+      }
+    },
+    {
+      "id": "pick-per-pinnacles",
+      "title": "Pinnacles Desert",
+      "category": "nature_spot",
+      "summary": "Thousands of limestone pillars rising from yellow sand in Nambung National Park, a long day's drive up the coast.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Pinnacles Desert, Perth",
+      "lat": -30.5987,
+      "lon": 115.15791,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "f6cdded1-5613-4a5e-bc5c-2c2fa87318a8",
+        "name": "The Pinnacles",
+        "distanceM": 811,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": -30.606,
+        "authorLon": 115.158,
+        "reviewed": true
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-per-cbd",
+      "name": "Perth CBD",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": -31.954,
+      "lon": 115.859
+    },
+    {
+      "id": "area-per-northbridge",
+      "name": "Northbridge",
+      "vibes": [
+        "nightlife",
+        "budget",
+        "food"
+      ],
+      "lat": -31.947,
+      "lon": 115.857
+    },
+    {
+      "id": "area-per-fremantle",
+      "name": "Fremantle",
+      "vibes": [
+        "culture",
+        "food"
+      ],
+      "lat": -32.055,
+      "lon": 115.747
+    },
+    {
+      "id": "area-per-cottesloe",
+      "name": "Cottesloe",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": -31.996,
+      "lon": 115.755
+    }
+  ]
+}

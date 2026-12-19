@@ -1,0 +1,551 @@
+{
+  "city": "TAS",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-tas-chorsu-bazaar",
+      "title": "Chorsu Bazaar",
+      "nameLocal": "Chorsu bozori",
+      "category": "market",
+      "summary": "A huge blue-domed market where stalls pile up dried fruit, spices, fresh non bread and kazy horse sausage; the food court serves plov at lunch.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Chorsu Bazaar, Tashkent",
+      "lat": 41.327,
+      "lon": 69.235,
+      "verified": null
+    },
+    {
+      "id": "pick-tas-khast-imam",
+      "title": "Hazrati Imam Complex",
+      "nameLocal": "Hazrati Imom majmuasi",
+      "category": "place_of_worship",
+      "summary": "The city's religious heart of mosques and madrasahs; its library holds the 7th-century Uthman Quran, one of the oldest surviving copies.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 5,
+      "mapsQuery": "Hazrati Imam Complex, Tashkent",
+      "lat": 41.33727,
+      "lon": 69.23973,
+      "verified": {
+        "source": "overture",
+        "id": "0afc5fce-ce83-44c4-af00-e540449f7057",
+        "name": "Hazrati Imam complex",
+        "distanceM": 134,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.338,
+        "authorLon": 69.241
+      }
+    },
+    {
+      "id": "pick-tas-kukeldash",
+      "title": "Kukeldash Madrasah",
+      "nameLocal": "Ko'kaldosh madrasasi",
+      "category": "historic_site",
+      "summary": "A 16th-century madrasah above Chorsu Bazaar, still a working school; pair it with the market below.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Kukeldash Madrasah, Tashkent",
+      "lat": 41.325,
+      "lon": 69.238,
+      "verified": null
+    },
+    {
+      "id": "pick-tas-kosmonavtlar",
+      "title": "Kosmonavtlar Metro Station",
+      "nameLocal": "Kosmonavtlar",
+      "category": "landmark",
+      "summary": "A Soviet-era station with blue ceramic medallions of cosmonauts; the Tashkent metro's halls are worth riding between for the decor alone.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Kosmonavtlar Metro Station, Tashkent",
+      "lat": 41.3052,
+      "lon": 69.26478,
+      "verified": {
+        "source": "overture",
+        "id": "e6d55ed7-15b3-46c8-a393-593c5fede713",
+        "name": "Kosmonavtlar",
+        "distanceM": 1482,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.302,
+        "authorLon": 69.282
+      }
+    },
+    {
+      "id": "pick-tas-amir-timur-museum",
+      "title": "State Museum of Timurid History",
+      "nameLocal": "Temuriylar tarixi davlat muzeyi",
+      "category": "museum",
+      "summary": "A blue-domed rotunda by Amir Timur Square with manuscripts, armour and a vast gilded interior telling the story of Timur's dynasty.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "State Museum of Timurid History, Tashkent",
+      "lat": 41.31364,
+      "lon": 69.27897,
+      "verified": {
+        "source": "overture",
+        "id": "e194c6d1-fb8f-454b-8d66-0dafb5b4289c",
+        "name": "Temuriylar tarixi muzeyi",
+        "distanceM": 184,
+        "score": 0.88,
+        "release": "2026-12-16.0",
+        "authorLat": 41.313,
+        "authorLon": 69.281
+      }
+    },
+    {
+      "id": "pick-tas-amir-timur-square",
+      "title": "Amir Timur Square",
+      "nameLocal": "Amir Temur xiyoboni",
+      "category": "monument",
+      "summary": "The city's central square with Timur on horseback, ringed by the Chimes, Hotel Uzbekistan and leafy paths; lively in the evening.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Amir Timur Square, Tashkent",
+      "lat": 41.31216,
+      "lon": 69.28145,
+      "verified": {
+        "source": "overture",
+        "id": "a6cc02c6-1bf2-4493-a5f3-8d400a51def9",
+        "name": "Amir Temur Xiyoboni",
+        "distanceM": 242,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.311,
+        "authorLon": 69.279
+      }
+    },
+    {
+      "id": "pick-tas-navoi-theatre",
+      "title": "Alisher Navoi Opera and Ballet Theatre",
+      "nameLocal": "Alisher Navoiy nomidagi Davlat akademik Katta teatri",
+      "category": "performance",
+      "summary": "Grand 1940s opera house whose foyers are decorated by craftsmen from each region; ballet tickets are inexpensive.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Alisher Navoi Opera and Ballet Theatre, Tashkent",
+      "lat": 41.309,
+      "lon": 69.271,
+      "verified": null
+    },
+    {
+      "id": "pick-tas-applied-arts-museum",
+      "title": "State Museum of Applied Arts",
+      "nameLocal": "Amaliy san'at davlat muzeyi",
+      "category": "museum",
+      "summary": "A former diplomat's mansion covered in carved plaster and painted wood, showing suzani embroidery, ceramics and jewellery.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "State Museum of Applied Arts, Tashkent",
+      "lat": 41.30113,
+      "lon": 69.25928,
+      "verified": {
+        "source": "overture",
+        "id": "5a342b71-59d5-47af-b64e-df7813efab3d",
+        "name": "Amaliy Sa N'at Muzeyi",
+        "distanceM": 535,
+        "score": 0.772,
+        "release": "2026-12-16.0",
+        "authorLat": 41.297,
+        "authorLon": 69.256,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-tas-minor-mosque",
+      "title": "Minor Mosque",
+      "nameLocal": "Minor masjidi",
+      "category": "place_of_worship",
+      "summary": "A white marble mosque with a sky-blue dome beside the Ankhor canal, especially photogenic in late afternoon light.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Minor Mosque, Tashkent",
+      "lat": 41.3355,
+      "lon": 69.27538,
+      "verified": {
+        "source": "overture",
+        "id": "df08fb67-6a32-4ceb-a4dc-c8151be4f24d",
+        "name": "Minor Masjidi",
+        "distanceM": 1355,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.324,
+        "authorLon": 69.27
+      }
+    },
+    {
+      "id": "pick-tas-history-museum",
+      "title": "State Museum of History of Uzbekistan",
+      "nameLocal": "O'zbekiston tarixi davlat muzeyi",
+      "category": "museum",
+      "summary": "Buddhist statues from Fayaz Tepe, Silk Road finds and Soviet-era displays in a modernist building near Independence Square.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "State Museum of History of Uzbekistan, Tashkent",
+      "lat": 41.31169,
+      "lon": 69.26936,
+      "verified": {
+        "source": "overture",
+        "id": "574d5fc6-d5a8-4619-bd06-1238510da924",
+        "name": "State Museum of the History of Uzbekistan",
+        "distanceM": 666,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.315,
+        "authorLon": 69.276
+      }
+    },
+    {
+      "id": "pick-tas-independence-square",
+      "title": "Independence Square",
+      "nameLocal": "Mustaqillik maydoni",
+      "category": "monument",
+      "summary": "Broad ceremonial square of fountains, the Crying Mother memorial and stork-topped arches; shady for an evening walk.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Independence Square, Tashkent",
+      "lat": 41.31726,
+      "lon": 69.28004,
+      "verified": {
+        "source": "overture",
+        "id": "7ba62d24-a078-44bf-9a62-4439b40c9473",
+        "name": "Independence Square",
+        "distanceM": 523,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.316,
+        "authorLon": 69.274
+      }
+    },
+    {
+      "id": "pick-tas-tv-tower",
+      "title": "Tashkent TV Tower",
+      "nameLocal": "Toshkent teleminorasi",
+      "category": "viewpoint",
+      "summary": "A 375 m tower with an observation deck and revolving restaurant; clear days show the Chimgan mountains to the east.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Tashkent TV Tower, Tashkent",
+      "lat": 41.345,
+      "lon": 69.285,
+      "verified": null
+    },
+    {
+      "id": "pick-tas-plov-centre",
+      "title": "Central Asian Plov Centre",
+      "nameLocal": "Markaziy Osiyo Osh Markazi",
+      "category": "restaurant",
+      "summary": "Known as Besh Qozon: plov cooked in giant cauldrons near the TV Tower, served at lunch until the pots run out.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Central Asian Plov Centre, Tashkent",
+      "lat": 41.341,
+      "lon": 69.287,
+      "verified": null
+    },
+    {
+      "id": "pick-tas-alay-bazaar",
+      "title": "Alay Bazaar",
+      "nameLocal": "Oloy bozori",
+      "category": "market",
+      "summary": "A central market for dried fruit, nuts, spices and fresh produce, smaller and easier to browse than Chorsu.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Alay Bazaar, Tashkent",
+      "lat": 41.31588,
+      "lon": 69.27923,
+      "verified": {
+        "source": "overture",
+        "id": "30c42dc3-8481-45be-8782-b19a1406ca47",
+        "name": "Oloy Bozori / Алайский базар",
+        "distanceM": 718,
+        "score": 0.615,
+        "release": "2026-12-16.0",
+        "authorLat": 41.322,
+        "authorLon": 69.282,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-tas-broadway",
+      "title": "Sayilgoh Street (Broadway)",
+      "nameLocal": "Sayilgoh ko'chasi",
+      "category": "shopping",
+      "summary": "A pedestrian street off Amir Timur Square with painters, souvenir stalls and cafés, busiest on warm evenings.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Sayilgoh Street (Broadway), Tashkent",
+      "lat": 41.31247,
+      "lon": 69.27437,
+      "verified": {
+        "source": "overture",
+        "id": "586d6335-c5f2-486e-9b2f-1e3e022611af",
+        "name": "Sayilgoh (Broadway)",
+        "distanceM": 172,
+        "score": 0.842,
+        "release": "2026-12-16.0",
+        "authorLat": 41.311,
+        "authorLon": 69.275
+      }
+    },
+    {
+      "id": "pick-tas-tashkent-city-park",
+      "title": "Tashkent City Park",
+      "nameLocal": "Tashkent City bog'i",
+      "category": "park_garden",
+      "summary": "A modern park with a lake, fountain shows and promenades in the new business district, popular with families at dusk.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tashkent City Park, Tashkent",
+      "lat": 41.31611,
+      "lon": 69.24854,
+      "verified": {
+        "source": "overture",
+        "id": "34086513-fe9a-458b-83f8-b31ad0a54019",
+        "name": "Tashkent City Park",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.316,
+        "authorLon": 69.248
+      }
+    },
+    {
+      "id": "pick-tas-magic-city",
+      "title": "Magic City",
+      "category": "theme_park",
+      "summary": "A fairy-tale themed park of castles, shops, cafés and a musical fountain; free to wander, with paid rides.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Magic City, Tashkent",
+      "lat": 41.30405,
+      "lon": 69.24464,
+      "verified": {
+        "source": "overture",
+        "id": "f08f2bb4-2331-42b3-9207-d73de1e975cc",
+        "name": "Magic City Park",
+        "distanceM": 255,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.302,
+        "authorLon": 69.246
+      }
+    },
+    {
+      "id": "pick-tas-railway-museum",
+      "title": "Tashkent Museum of Railway Techniques",
+      "nameLocal": "Temir yo'l texnikasi muzeyi",
+      "category": "museum",
+      "summary": "An open-air yard of Soviet steam and diesel locomotives beside the main station that visitors can climb into.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Tashkent Museum of Railway Techniques, Tashkent",
+      "lat": 41.293,
+      "lon": 69.288,
+      "verified": null
+    },
+    {
+      "id": "pick-tas-hotel-uzbekistan",
+      "title": "Hotel Uzbekistan",
+      "nameLocal": "O'zbekiston mehmonxonasi",
+      "category": "landmark",
+      "summary": "A 1970s Soviet-modernist hotel whose concrete lattice facade overlooks Amir Timur Square, best seen at night.",
+      "durationMin": 15,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Hotel Uzbekistan, Tashkent",
+      "lat": 41.31134,
+      "lon": 69.28236,
+      "verified": {
+        "source": "overture",
+        "id": "5064cdf2-e4fc-4cc1-8954-00f94deafbc5",
+        "name": "Uzbekistan Hotel",
+        "distanceM": 156,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.312,
+        "authorLon": 69.284
+      }
+    },
+    {
+      "id": "pick-tas-charvak",
+      "title": "Charvak Reservoir",
+      "nameLocal": "Chorvoq suv ombori",
+      "category": "nature_spot",
+      "summary": "A turquoise mountain reservoir in the western Tien Shan with beaches and boat rides, a favourite summer escape from the city.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Charvak Reservoir, Tashkent Region",
+      "dayTrip": true,
+      "lat": 41.625,
+      "lon": 69.985,
+      "verified": null
+    },
+    {
+      "id": "pick-tas-chimgan",
+      "title": "Chimgan Mountains",
+      "nameLocal": "Chimyon",
+      "category": "hike",
+      "summary": "Alpine meadows and a chairlift above Chimgan village, with hiking in summer and skiing in winter about 85 km from the city.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Chimgan, Tashkent Region",
+      "dayTrip": true,
+      "lat": 41.55,
+      "lon": 70.02,
+      "verified": null
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-tas-amir-timur",
+      "name": "Amir Timur Square and Broadway",
+      "vibes": [
+        "central",
+        "transit",
+        "nightlife"
+      ],
+      "lat": 41.311,
+      "lon": 69.279
+    },
+    {
+      "id": "area-tas-old-city",
+      "name": "Old City and Chorsu",
+      "vibes": [
+        "culture",
+        "food",
+        "budget"
+      ],
+      "lat": 41.327,
+      "lon": 69.237
+    },
+    {
+      "id": "area-tas-tashkent-city",
+      "name": "Tashkent City",
+      "vibes": [
+        "central",
+        "food"
+      ],
+      "lat": 41.315,
+      "lon": 69.25
+    },
+    {
+      "id": "area-tas-mirabad",
+      "name": "Mirabad",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 41.294,
+      "lon": 69.274
+    }
+  ]
+}

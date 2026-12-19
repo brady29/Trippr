@@ -1,0 +1,618 @@
+{
+  "city": "JRS",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-jrs-western-wall",
+      "title": "Western Wall",
+      "nameLocal": "הכותל המערבי",
+      "category": "place_of_worship",
+      "summary": "Last retaining wall of the Second Temple's platform and Judaism's holiest prayer site; Friday evenings are the most moving.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Western Wall, Jerusalem",
+      "lat": 31.77997,
+      "lon": 35.21876,
+      "verified": {
+        "source": "overture",
+        "id": "ccee0cf9-cbe3-45a3-9ac1-4bd5a239c965",
+        "name": "Western wall",
+        "distanceM": 1478,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.777,
+        "authorLon": 35.234
+      }
+    },
+    {
+      "id": "pick-jrs-holy-sepulchre",
+      "title": "Church of the Holy Sepulchre",
+      "category": "place_of_worship",
+      "summary": "Shared by six denominations over the traditional sites of Calvary and Christ's tomb; come at opening for a quieter visit.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Church of the Holy Sepulchre, Jerusalem",
+      "lat": 31.77848,
+      "lon": 35.22945,
+      "verified": {
+        "source": "overture",
+        "id": "cacbc836-666d-4f19-a503-d29b845c7041",
+        "name": "Church of the Holy Sepulchre",
+        "distanceM": 75,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.778,
+        "authorLon": 35.23
+      }
+    },
+    {
+      "id": "pick-jrs-dome-of-the-rock",
+      "title": "Dome of the Rock",
+      "nameLocal": "قبة الصخرة",
+      "category": "place_of_worship",
+      "summary": "Golden-domed shrine on the Haram al-Sharif; non-Muslims may enter the plaza at limited morning times, not the buildings.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Dome of the Rock, Jerusalem",
+      "lat": 31.778,
+      "lon": 35.235,
+      "verified": null
+    },
+    {
+      "id": "pick-jrs-via-dolorosa",
+      "title": "Via Dolorosa",
+      "category": "historic_site",
+      "summary": "Route of the Stations of the Cross from near the Lions' Gate to the Holy Sepulchre, through the Muslim and Christian quarters.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Via Dolorosa, Jerusalem",
+      "lat": 31.78,
+      "lon": 35.233,
+      "verified": null
+    },
+    {
+      "id": "pick-jrs-tower-of-david",
+      "title": "Tower of David Museum",
+      "nameLocal": "מגדל דוד",
+      "category": "museum",
+      "summary": "Citadel by Jaffa Gate telling Jerusalem's history across its towers and courtyards, with ramparts that look over the Old City.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Tower of David Museum, Jerusalem",
+      "lat": 31.77634,
+      "lon": 35.22839,
+      "verified": {
+        "source": "overture",
+        "id": "580188f1-b5b8-4efb-b194-6469d4ac52a4",
+        "name": "Tower of David",
+        "distanceM": 53,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.776,
+        "authorLon": 35.228
+      }
+    },
+    {
+      "id": "pick-jrs-city-of-david",
+      "title": "City of David",
+      "nameLocal": "עיר דוד",
+      "category": "historic_site",
+      "summary": "Archaeological site of the oldest part of Jerusalem; wade through Hezekiah's water tunnel, so bring sandals and a torch.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "City of David, Jerusalem",
+      "lat": 31.773,
+      "lon": 35.236,
+      "verified": null
+    },
+    {
+      "id": "pick-jrs-mount-of-olives",
+      "title": "Mount of Olives",
+      "nameLocal": "הר הזיתים",
+      "category": "viewpoint",
+      "summary": "The classic panorama over the Old City and the golden dome, above an ancient Jewish cemetery; walk down past the churches.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mount of Olives, Jerusalem",
+      "lat": 31.778,
+      "lon": 35.245,
+      "verified": null
+    },
+    {
+      "id": "pick-jrs-gethsemane",
+      "title": "Church of All Nations",
+      "nameLocal": "כנסיית כל העמים",
+      "category": "place_of_worship",
+      "summary": "Church with a mosaic facade beside the Garden of Gethsemane, whose gnarled olive trees are among the oldest known.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Church of All Nations, Jerusalem",
+      "lat": 31.779,
+      "lon": 35.24,
+      "verified": null
+    },
+    {
+      "id": "pick-jrs-mount-zion",
+      "title": "Dormition Abbey",
+      "category": "place_of_worship",
+      "summary": "Benedictine abbey on Mount Zion with a golden mosaic crypt, near the Room of the Last Supper and King David's Tomb.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Dormition Abbey, Jerusalem",
+      "lat": 31.77167,
+      "lon": 35.22905,
+      "verified": {
+        "source": "overture",
+        "id": "55179a04-2c59-4f45-afbf-ff59a3cda431",
+        "name": "Dormition Abbey",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.772,
+        "authorLon": 35.229
+      }
+    },
+    {
+      "id": "pick-jrs-austrian-hospice",
+      "title": "Austrian Hospice",
+      "nameLocal": "Österreichisches Hospiz",
+      "category": "cafe",
+      "summary": "Pilgrim guesthouse on the Via Dolorosa whose Viennese café serves strudel, with a rooftop view over the Old City domes.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Austrian Hospice, Jerusalem",
+      "lat": 31.781,
+      "lon": 35.233,
+      "verified": null
+    },
+    {
+      "id": "pick-jrs-abu-shukri",
+      "title": "Abu Shukri",
+      "nameLocal": "أبو شكري",
+      "category": "restaurant",
+      "summary": "Hummus counter on Al Wad Street in the Muslim Quarter, serving warm plates of hummus, fuul and falafel to a mostly local crowd.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Abu Shukri, Jerusalem",
+      "lat": 31.78,
+      "lon": 35.232,
+      "verified": null
+    },
+    {
+      "id": "pick-jrs-zalatimo",
+      "title": "Zalatimo Sweets",
+      "nameLocal": "حلويات زلاطيمو",
+      "category": "dessert_bakery",
+      "summary": "Tiny family bakery by the Holy Sepulchre making mutabbaq, thin pastry folded around cheese or nuts and soaked in syrup.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Zalatimo Sweets, Jerusalem",
+      "lat": 31.778,
+      "lon": 35.231,
+      "verified": null
+    },
+    {
+      "id": "pick-jrs-mahane-yehuda",
+      "title": "Mahane Yehuda Market",
+      "nameLocal": "שוק מחנה יהודה",
+      "category": "market",
+      "summary": "Bustling produce market of halva, spices and bakeries by day that turns into a bar quarter after the shutters close.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Mahane Yehuda Market, Jerusalem",
+      "lat": 31.78501,
+      "lon": 35.21225,
+      "verified": {
+        "source": "overture",
+        "id": "c1ddf1f7-de1c-4608-9272-3c90a90425b9",
+        "name": "שוק מחנה יהודה",
+        "distanceM": 24,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.785,
+        "authorLon": 35.212
+      }
+    },
+    {
+      "id": "pick-jrs-israel-museum",
+      "title": "Israel Museum",
+      "nameLocal": "מוזיאון ישראל",
+      "category": "museum",
+      "summary": "Home of the Shrine of the Book, which holds the Dead Sea Scrolls, and a large model of Jerusalem in the Second Temple era.",
+      "durationMin": 210,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 24,
+      "mapsQuery": "Israel Museum, Jerusalem",
+      "lat": 31.7732,
+      "lon": 35.20285,
+      "verified": {
+        "source": "overture",
+        "id": "6a107880-aa17-4690-8abf-7c4949aee546",
+        "name": "חנות מוזיאון ישראל",
+        "distanceM": 172,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 31.772,
+        "authorLon": 35.204
+      }
+    },
+    {
+      "id": "pick-jrs-yad-vashem",
+      "title": "Yad Vashem",
+      "nameLocal": "יד ושם",
+      "category": "museum",
+      "summary": "Israel's Holocaust memorial and museum on Mount Herzl; the prism-shaped history museum needs at least two hours.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Yad Vashem, Jerusalem",
+      "lat": 31.77429,
+      "lon": 35.1754,
+      "verified": {
+        "source": "overture",
+        "id": "d571e18c-aced-495a-b141-c6e770c0ea3f",
+        "name": "Yad Vashem",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.774,
+        "authorLon": 35.175
+      }
+    },
+    {
+      "id": "pick-jrs-bloomfield-science-museum",
+      "title": "Bloomfield Science Museum",
+      "nameLocal": "מוזיאון המדע בלומפילד",
+      "category": "science_tech",
+      "summary": "Hands-on science museum near the Hebrew University's Givat Ram campus, popular with children.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Bloomfield Science Museum, Jerusalem",
+      "lat": 31.77829,
+      "lon": 35.20044,
+      "verified": {
+        "source": "overture",
+        "id": "ade09a47-787d-498c-96d6-bd2449998e0a",
+        "name": "Bloomfield Science Museum",
+        "distanceM": 289,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.776,
+        "authorLon": 35.199
+      }
+    },
+    {
+      "id": "pick-jrs-biblical-zoo",
+      "title": "Jerusalem Biblical Zoo",
+      "nameLocal": "גן החיות התנ\"כי",
+      "category": "aquarium_zoo",
+      "summary": "Zoo set around a lake in a valley, focused on animals named in the Bible and endangered species.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Jerusalem Biblical Zoo, Jerusalem",
+      "lat": 31.74609,
+      "lon": 35.17758,
+      "verified": {
+        "source": "overture",
+        "id": "f47c748b-fc24-412b-86bf-0ca7f1ecc846",
+        "name": "Jerusalem Biblical Zoo",
+        "distanceM": 115,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.747,
+        "authorLon": 35.177
+      }
+    },
+    {
+      "id": "pick-jrs-first-station",
+      "title": "First Station",
+      "nameLocal": "התחנה הראשונה",
+      "category": "nightlife",
+      "summary": "Restored Ottoman railway station turned into restaurants and bars, the start of a linear park on the old tracks.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "mapsQuery": "First Station, Jerusalem",
+      "lat": 31.76725,
+      "lon": 35.22433,
+      "verified": {
+        "source": "overture",
+        "id": "34d2b799-68c6-4b40-8378-14fd4aa26703",
+        "name": "The First Station",
+        "distanceM": 258,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.765,
+        "authorLon": 35.225
+      }
+    },
+    {
+      "id": "pick-jrs-mamilla",
+      "title": "Mamilla Mall",
+      "nameLocal": "קניון ממילא",
+      "category": "shopping",
+      "summary": "Open-air shopping street of stone buildings leading up to Jaffa Gate, with café terraces looking at the walls.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Mamilla Mall, Jerusalem",
+      "lat": 31.77758,
+      "lon": 35.22544,
+      "verified": {
+        "source": "overture",
+        "id": "3248f73e-99df-4db4-b20e-d4c8660aa848",
+        "name": "Gap Store, Mamilla Mall",
+        "distanceM": 63,
+        "score": 0.88,
+        "release": "2026-12-16.0",
+        "authorLat": 31.778,
+        "authorLon": 35.225
+      }
+    },
+    {
+      "id": "pick-jrs-haas-promenade",
+      "title": "Haas Promenade",
+      "nameLocal": "טיילת ארמון הנציב",
+      "category": "viewpoint",
+      "summary": "Hillside walkway in Armon HaNatziv with a long view across the valley to the Old City walls and Temple Mount.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Haas Promenade, Jerusalem",
+      "lat": 31.756,
+      "lon": 35.227,
+      "verified": null
+    },
+    {
+      "id": "pick-jrs-ein-karem",
+      "title": "Ein Karem",
+      "nameLocal": "עין כרם",
+      "category": "landmark",
+      "summary": "Village of stone houses and churches on the western edge of the city, traditional birthplace of John the Baptist.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Ein Karem, Jerusalem",
+      "lat": 31.76687,
+      "lon": 35.1622,
+      "verified": {
+        "source": "overture",
+        "id": "5693402a-e40f-40e4-9b41-919d6f85e1e9",
+        "name": "עין כרם",
+        "distanceM": 98,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.766,
+        "authorLon": 35.162
+      }
+    },
+    {
+      "id": "pick-jrs-bethlehem-nativity",
+      "title": "Church of the Nativity",
+      "nameLocal": "كنيسة المهد",
+      "category": "place_of_worship",
+      "summary": "Bethlehem basilica over the grotto venerated as Jesus's birthplace, its walls lined with restored Crusader-era mosaics.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Church of the Nativity, Jerusalem",
+      "lat": 31.70504,
+      "lon": 35.2059,
+      "verified": {
+        "source": "overture",
+        "id": "0176f8b3-02e1-4934-84d9-b3e577d8f25e",
+        "name": "Church of the Nativity",
+        "distanceM": 230,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.704,
+        "authorLon": 35.208
+      }
+    },
+    {
+      "id": "pick-jrs-masada",
+      "title": "Masada",
+      "nameLocal": "מצדה",
+      "category": "historic_site",
+      "summary": "Herod's clifftop fortress above the Dead Sea; climb the Snake Path at dawn or take the cable car up.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Masada, Jerusalem",
+      "dayTrip": true,
+      "lat": 31.31196,
+      "lon": 35.36214,
+      "verified": {
+        "source": "overture",
+        "id": "7ef62374-c8cf-4e53-bd34-8569779b1de0",
+        "name": "Masada Museum",
+        "distanceM": 894,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.316,
+        "authorLon": 35.354
+      }
+    },
+    {
+      "id": "pick-jrs-ein-gedi",
+      "title": "Ein Gedi Nature Reserve",
+      "nameLocal": "שמורת טבע עין גדי",
+      "category": "hike",
+      "summary": "Desert oasis trails up a gorge to waterfalls, with ibex on the rocks; combine with a float in the Dead Sea.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Ein Gedi Nature Reserve, Jerusalem",
+      "dayTrip": true,
+      "lat": 31.4664,
+      "lon": 35.38798,
+      "verified": {
+        "source": "overture",
+        "id": "3e6bc45a-cc8f-4ebe-b9b9-6d3e92b4c48b",
+        "name": "שמורת טבע עין גדי",
+        "distanceM": 193,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.466,
+        "authorLon": 35.386
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-jrs-old-city",
+      "name": "Old City",
+      "vibes": [
+        "culture",
+        "budget"
+      ],
+      "lat": 31.777,
+      "lon": 35.231
+    },
+    {
+      "id": "area-jrs-city-centre",
+      "name": "City Centre",
+      "vibes": [
+        "central",
+        "transit",
+        "nightlife"
+      ],
+      "lat": 31.781,
+      "lon": 35.219
+    },
+    {
+      "id": "area-jrs-german-colony",
+      "name": "German Colony",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 31.762,
+      "lon": 35.22
+    },
+    {
+      "id": "area-jrs-nachlaot",
+      "name": "Nachlaot and Mahane Yehuda",
+      "vibes": [
+        "food",
+        "budget",
+        "nightlife"
+      ],
+      "lat": 31.783,
+      "lon": 35.208
+    }
+  ]
+}

@@ -1,0 +1,710 @@
+{
+  "city": "RIO",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-rio-christ-the-redeemer",
+      "title": "Christ the Redeemer",
+      "nameLocal": "Cristo Redentor",
+      "category": "landmark",
+      "summary": "The 30 m Art Deco statue on Corcovado looks over the whole bay; take the cog train up early, before cloud and crowds roll in.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Cristo Redentor, Rio de Janeiro",
+      "lat": -22.95172,
+      "lon": -43.21093,
+      "verified": {
+        "source": "overture",
+        "id": "8991f720-a29d-4a7c-bc71-cd7cb15174d7",
+        "name": "Cristo Redentor",
+        "distanceM": 32,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.952,
+        "authorLon": -43.211
+      }
+    },
+    {
+      "id": "pick-rio-sugarloaf-mountain",
+      "title": "Sugarloaf Mountain",
+      "nameLocal": "Pão de Açúcar",
+      "category": "viewpoint",
+      "summary": "Two cable cars climb from Praia Vermelha to a granite peak above Guanabara Bay; ride up late afternoon and stay for sunset.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 50,
+      "mapsQuery": "Pão de Açúcar, Rio de Janeiro",
+      "lat": -22.94951,
+      "lon": -43.15652,
+      "verified": {
+        "source": "overture",
+        "id": "b124c352-4563-4295-b243-0363813e81b4",
+        "name": "Sugarloaf Mountain",
+        "distanceM": 165,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.949,
+        "authorLon": -43.155
+      }
+    },
+    {
+      "id": "pick-rio-selaron-steps",
+      "title": "Selarón Steps",
+      "nameLocal": "Escadaria Selarón",
+      "category": "landmark",
+      "summary": "Some 215 steps between Lapa and Santa Teresa covered in tiles from around the world by artist Jorge Selarón.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Escadaria Selarón, Rio de Janeiro",
+      "lat": -22.91529,
+      "lon": -43.17912,
+      "verified": {
+        "source": "overture",
+        "id": "06827264-b828-45ca-b877-fee3e15c16ef",
+        "name": "Escadaria de Selarón",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.915,
+        "authorLon": -43.179
+      }
+    },
+    {
+      "id": "pick-rio-copacabana-beach",
+      "title": "Copacabana Beach",
+      "nameLocal": "Praia de Copacabana",
+      "category": "beach",
+      "summary": "Four kilometres of sand with the wave-pattern promenade; kiosks along the edge serve coconut water and cold beer all day.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Praia de Copacabana, Rio de Janeiro",
+      "lat": -22.96907,
+      "lon": -43.18224,
+      "verified": {
+        "source": "overture",
+        "id": "a5fa5d04-a12a-4ce9-9851-7ebc4be688cf",
+        "name": "Praia de Copacabana",
+        "distanceM": 228,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.971,
+        "authorLon": -43.183
+      }
+    },
+    {
+      "id": "pick-rio-ipanema-beach",
+      "title": "Ipanema Beach",
+      "nameLocal": "Praia de Ipanema",
+      "category": "beach",
+      "summary": "Rio's liveliest stretch of sand, split by lifeguard posts that each draw their own crowd, with Dois Irmãos peaks at the far end.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Praia de Ipanema, Rio de Janeiro",
+      "lat": -22.98658,
+      "lon": -43.20479,
+      "verified": {
+        "source": "overture",
+        "id": "ee1e2e6c-32a0-4804-8662-0fafc8eee960",
+        "name": "Praia de Ipanema",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.987,
+        "authorLon": -43.205
+      }
+    },
+    {
+      "id": "pick-rio-arpoador",
+      "title": "Arpoador Rock",
+      "nameLocal": "Pedra do Arpoador",
+      "category": "viewpoint",
+      "summary": "A rocky point between Copacabana and Ipanema where locals gather and applaud as the sun sets behind the Dois Irmãos hills.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Pedra do Arpoador, Rio de Janeiro",
+      "lat": -22.98782,
+      "lon": -43.19387,
+      "verified": {
+        "source": "overture",
+        "id": "b025830e-13a8-4bd1-ad35-3cc3fd2f78c2",
+        "name": "Hotel Arpoador",
+        "distanceM": 322,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": -22.989,
+        "authorLon": -43.191
+      }
+    },
+    {
+      "id": "pick-rio-tijuca-forest",
+      "title": "Tijuca Forest",
+      "nameLocal": "Floresta da Tijuca",
+      "category": "hike",
+      "summary": "One of the world's largest urban forests, with waterfalls, the Vista Chinesa lookout and a trail to Pico da Tijuca's summit.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Floresta da Tijuca, Rio de Janeiro",
+      "lat": -22.95926,
+      "lon": -43.27792,
+      "verified": {
+        "source": "overture",
+        "id": "d3d834c8-8cef-4593-a0a5-375e13fe79ab",
+        "name": "Floresta da Tijuca",
+        "distanceM": 228,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.96,
+        "authorLon": -43.28
+      }
+    },
+    {
+      "id": "pick-rio-botanical-garden",
+      "title": "Rio de Janeiro Botanical Garden",
+      "nameLocal": "Jardim Botânico do Rio de Janeiro",
+      "category": "park_garden",
+      "summary": "Founded in 1808, known for its avenue of towering royal palms, an orchid house and toucans and marmosets in the trees.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Jardim Botânico, Rio de Janeiro",
+      "lat": -22.96923,
+      "lon": -43.22192,
+      "verified": {
+        "source": "overture",
+        "id": "f09c83ab-04ed-4df0-a038-dc07fe28d87a",
+        "name": "Jardim Botânico",
+        "distanceM": 401,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.967,
+        "authorLon": -43.225
+      }
+    },
+    {
+      "id": "pick-rio-museum-of-tomorrow",
+      "title": "Museum of Tomorrow",
+      "nameLocal": "Museu do Amanhã",
+      "category": "science_tech",
+      "summary": "Santiago Calatrava's white skeleton on Praça Mauá holds interactive exhibits about climate, cities and humanity's future.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Museu do Amanhã, Rio de Janeiro",
+      "lat": -22.89422,
+      "lon": -43.17951,
+      "verified": {
+        "source": "overture",
+        "id": "1ffb4596-9d99-4b6a-a58b-6e0ba82aeb89",
+        "name": "Museu do Amanhã",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.894,
+        "authorLon": -43.179
+      }
+    },
+    {
+      "id": "pick-rio-theatro-municipal",
+      "title": "Theatro Municipal",
+      "nameLocal": "Theatro Municipal do Rio de Janeiro",
+      "category": "performance",
+      "summary": "A 1909 opera house modelled on the Paris Opéra, with a gilded foyer; guided tours run between ballet and opera seasons.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Theatro Municipal, Rio de Janeiro",
+      "lat": -22.90933,
+      "lon": -43.17643,
+      "verified": {
+        "source": "overture",
+        "id": "9cbb6948-c99c-4af1-835d-63e562aa458f",
+        "name": "Theatro Municipal",
+        "distanceM": 69,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.909,
+        "authorLon": -43.177
+      }
+    },
+    {
+      "id": "pick-rio-real-gabinete",
+      "title": "Royal Portuguese Reading Room",
+      "nameLocal": "Real Gabinete Português de Leitura",
+      "category": "historic_site",
+      "summary": "A neo-Manueline library whose carved wooden shelves of 350,000 books rise to a stained-glass skylight; quick and free to visit.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Real Gabinete Português de Leitura, Rio de Janeiro",
+      "lat": -22.90536,
+      "lon": -43.18222,
+      "verified": {
+        "source": "overture",
+        "id": "d362e556-3f8f-48cc-bd0f-959356139793",
+        "name": "Real Gabinete Português de Leitura",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.906,
+        "authorLon": -43.182
+      }
+    },
+    {
+      "id": "pick-rio-confeitaria-colombo",
+      "title": "Confeitaria Colombo",
+      "category": "cafe",
+      "summary": "A belle-époque tea room from 1894 with Belgian mirrors and stained glass; come for pastéis de nata and coffee mid-afternoon.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Confeitaria Colombo, Rio de Janeiro",
+      "lat": -22.90519,
+      "lon": -43.17878,
+      "verified": {
+        "source": "overture",
+        "id": "832767bd-8fe0-4e2a-b557-95a055ea04dc",
+        "name": "Confeitaria Colombo",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.905,
+        "authorLon": -43.179
+      }
+    },
+    {
+      "id": "pick-rio-parque-das-ruinas",
+      "title": "Parque das Ruínas",
+      "category": "viewpoint",
+      "summary": "The shell of a socialite's mansion in Santa Teresa turned into a free cultural space, with a terrace overlooking the bay.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parque das Ruínas, Santa Teresa, Rio de Janeiro",
+      "lat": -22.9178,
+      "lon": -43.18232,
+      "verified": {
+        "source": "overture",
+        "id": "dc784dee-b42a-498e-b066-05827672e943",
+        "name": "Parque das Ruínas",
+        "distanceM": 174,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.918,
+        "authorLon": -43.184
+      }
+    },
+    {
+      "id": "pick-rio-lapa-arches",
+      "title": "Lapa Arches",
+      "nameLocal": "Arcos da Lapa",
+      "category": "historic_site",
+      "summary": "An 18th-century aqueduct whose white arches mark Lapa, the samba and bar district that fills the streets on weekend nights.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Arcos da Lapa, Rio de Janeiro",
+      "lat": -22.91383,
+      "lon": -43.18105,
+      "verified": {
+        "source": "overture",
+        "id": "49402a73-bc7e-4f2d-8952-ee2541b69cda",
+        "name": "Arcos da Lapa",
+        "distanceM": 142,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.913,
+        "authorLon": -43.18
+      }
+    },
+    {
+      "id": "pick-rio-maracana",
+      "title": "Maracanã Stadium",
+      "nameLocal": "Estádio do Maracanã",
+      "category": "sports_venue",
+      "summary": "The home of Flamengo and Fluminense; catch a match for the full roar, or take the stadium tour through dressing rooms.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Estádio do Maracanã, Rio de Janeiro",
+      "lat": -22.91294,
+      "lon": -43.2266,
+      "verified": {
+        "source": "overture",
+        "id": "a11572e1-c044-423a-9aaa-ecaa3f0a8a3c",
+        "name": "Av Maracanã, Estádio do Maracanã",
+        "distanceM": 364,
+        "score": 0.944,
+        "release": "2026-12-16.0",
+        "authorLat": -22.912,
+        "authorLon": -43.23
+      }
+    },
+    {
+      "id": "pick-rio-feira-de-sao-cristovao",
+      "title": "Feira de São Cristóvão",
+      "nameLocal": "Centro Luiz Gonzaga de Tradições Nordestinas",
+      "category": "market",
+      "summary": "A huge covered fair of north-eastern Brazil: carne de sol, tapioca, cachaça stalls and forró dancing into the night.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Feira de São Cristóvão, Rio de Janeiro",
+      "lat": -22.89765,
+      "lon": -43.22031,
+      "verified": {
+        "source": "overture",
+        "id": "30998cb8-9bf9-45a2-a0c3-bfa145246ed3",
+        "name": "Centro Luiz Gonzaga de Tradições Nordestinas",
+        "distanceM": 177,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.898,
+        "authorLon": -43.222
+      }
+    },
+    {
+      "id": "pick-rio-pedra-do-sal",
+      "title": "Pedra do Sal",
+      "category": "performance",
+      "summary": "A rock stairway near the port where Afro-Brazilian samba was born; open-air samba rodas gather here on Monday evenings.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Pedra do Sal, Rio de Janeiro",
+      "lat": -22.89798,
+      "lon": -43.18532,
+      "verified": {
+        "source": "overture",
+        "id": "9a5f41cf-83d2-494a-bd47-9f4391e8bf0f",
+        "name": "Pedra do Sal",
+        "distanceM": 204,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.897,
+        "authorLon": -43.187
+      }
+    },
+    {
+      "id": "pick-rio-bar-urca",
+      "title": "Bar Urca",
+      "category": "bar",
+      "summary": "A neighbourhood bar in Urca; buy a beer and a pastel and sit on the sea wall across the road watching the bay at sunset.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Bar Urca, Rio de Janeiro",
+      "lat": -22.94355,
+      "lon": -43.16025,
+      "verified": {
+        "source": "overture",
+        "id": "1c571172-b095-490e-b5d2-e3a1b1c48a11",
+        "name": "Bar Urca",
+        "distanceM": 392,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.946,
+        "authorLon": -43.163
+      }
+    },
+    {
+      "id": "pick-rio-sao-bento-monastery",
+      "title": "São Bento Monastery",
+      "nameLocal": "Mosteiro de São Bento",
+      "category": "place_of_worship",
+      "summary": "A plain 17th-century façade hides a church covered in gilded carving; Sunday morning Mass has Gregorian chant.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mosteiro de São Bento, Rio de Janeiro",
+      "lat": -22.89703,
+      "lon": -43.17802,
+      "verified": {
+        "source": "overture",
+        "id": "6eba4604-0cc4-4c14-8ec2-d890586a16df",
+        "name": "Mosteiro de São Bento",
+        "distanceM": 4,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.897,
+        "authorLon": -43.178
+      }
+    },
+    {
+      "id": "pick-rio-feira-hippie-ipanema",
+      "title": "Ipanema Hippie Fair",
+      "nameLocal": "Feira Hippie de Ipanema",
+      "category": "shopping",
+      "summary": "A Sunday crafts fair on Praça General Osório with leather, art, hammocks and Bahian acarajé stalls at the edges.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Feira Hippie de Ipanema, Praça General Osório, Rio de Janeiro",
+      "lat": -22.98543,
+      "lon": -43.19724,
+      "verified": {
+        "source": "overture",
+        "id": "30e34a66-c707-4f24-bad9-f9b4eaef48d0",
+        "name": "Feira Hippie de Ipanema",
+        "distanceM": 91,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.985,
+        "authorLon": -43.198
+      }
+    },
+    {
+      "id": "pick-rio-cobal-do-humaita",
+      "title": "Cobal do Humaitá",
+      "category": "market",
+      "summary": "A covered produce market that turns into a cluster of open-air bars and restaurants with views of Christ the Redeemer at night.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Cobal do Humaitá, Rio de Janeiro",
+      "lat": -22.95536,
+      "lon": -43.19658,
+      "verified": {
+        "source": "overture",
+        "id": "da88ef65-22c0-43f6-8072-17bb0f454293",
+        "name": "Cobal do Humaitá",
+        "distanceM": 384,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.958,
+        "authorLon": -43.199
+      }
+    },
+    {
+      "id": "pick-rio-bar-do-mineiro",
+      "title": "Bar do Mineiro",
+      "category": "restaurant",
+      "summary": "A long-running Santa Teresa bar known for its Saturday feijoada and bean pastéis, a classic stop after riding the tram.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Bar do Mineiro, Santa Teresa, Rio de Janeiro",
+      "lat": -22.92113,
+      "lon": -43.18693,
+      "verified": {
+        "source": "overture",
+        "id": "e0795c90-c546-4e8b-819a-5eaa6eea4428",
+        "name": "Bar do Mineiro",
+        "distanceM": 158,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.92,
+        "authorLon": -43.186
+      }
+    },
+    {
+      "id": "pick-rio-mac-niteroi",
+      "title": "Niterói Contemporary Art Museum",
+      "nameLocal": "Museu de Arte Contemporânea de Niterói",
+      "category": "museum",
+      "summary": "Oscar Niemeyer's flying-saucer museum on a cliff across the bay; the ferry from Praça XV makes the trip part of the fun.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 5,
+      "mapsQuery": "MAC Niterói",
+      "lat": -22.90758,
+      "lon": -43.12607,
+      "verified": {
+        "source": "overture",
+        "id": "b35a3bf9-9bf7-4ab3-bb5b-03b8fec02a83",
+        "name": "MAC Niterói - Museu de Arte Contemporânea de Niterói",
+        "distanceM": 47,
+        "score": 0.951,
+        "release": "2026-12-16.0",
+        "authorLat": -22.908,
+        "authorLon": -43.126
+      }
+    },
+    {
+      "id": "pick-rio-petropolis-imperial-museum",
+      "title": "Imperial Museum of Petrópolis",
+      "nameLocal": "Museu Imperial",
+      "category": "museum",
+      "summary": "The emperor's summer palace in the cool mountain town of Petrópolis, with the imperial crown; pair it with the Crystal Palace.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Museu Imperial, Petrópolis",
+      "lat": -22.50757,
+      "lon": -43.18099,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "7b8b8f24-ac34-4ae1-80ba-79af1c56f9fc",
+        "name": "C Imperial-Petropolis-Rj",
+        "distanceM": 314,
+        "score": 0.923,
+        "release": "2026-12-16.0",
+        "authorLat": -22.507,
+        "authorLon": -43.178
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-rio-copacabana",
+      "name": "Copacabana",
+      "vibes": [
+        "beach",
+        "transit",
+        "nightlife"
+      ],
+      "lat": -22.971,
+      "lon": -43.186
+    },
+    {
+      "id": "area-rio-ipanema",
+      "name": "Ipanema and Leblon",
+      "vibes": [
+        "beach",
+        "food",
+        "quiet"
+      ],
+      "lat": -22.984,
+      "lon": -43.207
+    },
+    {
+      "id": "area-rio-botafogo",
+      "name": "Botafogo",
+      "vibes": [
+        "food",
+        "nightlife",
+        "transit",
+        "budget"
+      ],
+      "lat": -22.951,
+      "lon": -43.183
+    },
+    {
+      "id": "area-rio-santa-teresa",
+      "name": "Santa Teresa",
+      "vibes": [
+        "culture",
+        "quiet"
+      ],
+      "lat": -22.921,
+      "lon": -43.188
+    }
+  ]
+}

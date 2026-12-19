@@ -1,0 +1,595 @@
+{
+  "city": "ZRH",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-zrh-grossmuenster",
+      "title": "Grossmünster",
+      "category": "place_of_worship",
+      "summary": "The twin-towered Romanesque church where Zwingli started the Swiss Reformation; climb the Karl tower for the lake view.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Grossmünster, Zürich",
+      "lat": 47.37006,
+      "lon": 8.54405,
+      "verified": {
+        "source": "overture",
+        "id": "8a544e75-cd54-4af9-ad31-984ebb060fca",
+        "name": "Grossmünster",
+        "distanceM": 8,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.37,
+        "authorLon": 8.544
+      }
+    },
+    {
+      "id": "pick-zrh-fraumuenster",
+      "title": "Fraumünster",
+      "category": "place_of_worship",
+      "summary": "A slim-spired church famous for its five stained-glass windows by Marc Chagall in the choir.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Fraumünster, Zürich",
+      "lat": 47.36995,
+      "lon": 8.54131,
+      "verified": {
+        "source": "overture",
+        "id": "e2f41571-1732-4eb1-a7b7-f851135e5344",
+        "name": "Fraumünster",
+        "distanceM": 24,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.37,
+        "authorLon": 8.541
+      }
+    },
+    {
+      "id": "pick-zrh-lindenhof",
+      "title": "Lindenhof",
+      "category": "viewpoint",
+      "summary": "A linden-shaded terrace on the site of a Roman fort, looking across the Limmat to the old town and the university.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lindenhof, Zürich",
+      "lat": 47.37302,
+      "lon": 8.54089,
+      "verified": {
+        "source": "overture",
+        "id": "0a82d13f-260c-43c2-b780-15f486eaf37a",
+        "name": "Lindenhof",
+        "distanceM": 8,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.373,
+        "authorLon": 8.541
+      }
+    },
+    {
+      "id": "pick-zrh-polyterrasse",
+      "title": "ETH Polyterrasse",
+      "nameLocal": "Polyterrasse",
+      "category": "viewpoint",
+      "summary": "Ride the little red Polybahn funicular from Central to the university terrace for a sweeping view over the city.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 2,
+      "mapsQuery": "ETH Polyterrasse, Zürich",
+      "lat": 47.37621,
+      "lon": 8.54686,
+      "verified": {
+        "source": "overture",
+        "id": "dc46f133-ae9a-471b-a563-0db98ca9de04",
+        "name": "ETH Store Polyterrasse",
+        "distanceM": 123,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.377,
+        "authorLon": 8.548
+      }
+    },
+    {
+      "id": "pick-zrh-kunsthaus",
+      "title": "Kunsthaus Zürich",
+      "category": "gallery",
+      "summary": "Switzerland's biggest art museum, with Giacometti, Munch and Monet, and a large David Chipperfield extension.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Kunsthaus Zürich, Zürich",
+      "lat": 47.37091,
+      "lon": 8.54895,
+      "verified": {
+        "source": "overture",
+        "id": "c3461c98-1c5c-499c-a688-28d199970d61",
+        "name": "Kunsthaus Zürich",
+        "distanceM": 125,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.37,
+        "authorLon": 8.548
+      }
+    },
+    {
+      "id": "pick-zrh-landesmuseum",
+      "title": "Swiss National Museum",
+      "nameLocal": "Landesmuseum Zürich",
+      "category": "museum",
+      "summary": "A castle-like building beside the main station telling Swiss history, from Stone Age finds to modern design.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Swiss National Museum, Zürich",
+      "lat": 47.37906,
+      "lon": 8.54035,
+      "verified": {
+        "source": "overture",
+        "id": "f3723f82-152b-44cc-afc2-e0695db0c02d",
+        "name": "Swiss National Museum",
+        "distanceM": 27,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.379,
+        "authorLon": 8.54
+      }
+    },
+    {
+      "id": "pick-zrh-rietberg",
+      "title": "Museum Rietberg",
+      "category": "museum",
+      "summary": "Art from Asia, Africa and the Americas in villas set in a hilltop park above the lake, partly in an underground wing.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Museum Rietberg, Zürich",
+      "lat": 47.35896,
+      "lon": 8.53012,
+      "verified": {
+        "source": "overture",
+        "id": "2c0a2ea2-eb92-4bb6-8021-139e30ec997a",
+        "name": "Museum Rietberg",
+        "distanceM": 10,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.359,
+        "authorLon": 8.53
+      }
+    },
+    {
+      "id": "pick-zrh-fifa-museum",
+      "title": "FIFA Museum",
+      "category": "museum",
+      "summary": "Three floors of football history and interactive games, with the World Cup trophy on display in Enge.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 35,
+      "mapsQuery": "FIFA Museum, Zürich",
+      "lat": 47.36352,
+      "lon": 8.53163,
+      "verified": {
+        "source": "overture",
+        "id": "a83cdca6-3669-4e5a-9c0d-c96852c2d7f3",
+        "name": "FIFA Museum",
+        "distanceM": 72,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.364,
+        "authorLon": 8.531
+      }
+    },
+    {
+      "id": "pick-zrh-uetliberg",
+      "title": "Uetliberg",
+      "category": "hike",
+      "summary": "Zürich's own mountain, 20 minutes by S10 train, with a lookout tower and the Planetenweg trail along the ridge to Felsenegg.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Uetliberg, Zürich",
+      "lat": 47.3517,
+      "lon": 8.48758,
+      "verified": {
+        "source": "overture",
+        "id": "e7d03137-afb8-4e61-bc7a-1892ce51a937",
+        "name": "SZU Uetliberg",
+        "distanceM": 383,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 47.35,
+        "authorLon": 8.492
+      }
+    },
+    {
+      "id": "pick-zrh-zuerichhorn",
+      "title": "Zürichhorn",
+      "category": "park_garden",
+      "summary": "A lakeside park with lawns, the Chinese Garden and the Heidi Weber Le Corbusier pavilion along the east shore.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Zürichhorn, Zürich",
+      "lat": 47.35353,
+      "lon": 8.55143,
+      "verified": {
+        "source": "overture",
+        "id": "945b5b8a-6ac7-4c3a-8031-b80df6faddaf",
+        "name": "Zürichhorn",
+        "distanceM": 68,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.354,
+        "authorLon": 8.552
+      }
+    },
+    {
+      "id": "pick-zrh-oberer-letten",
+      "title": "Flussbad Oberer Letten",
+      "category": "beach",
+      "summary": "A free river bath on the Limmat where swimmers float downstream and climb out on the ladders, with a bar on the bank.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Flussbad Oberer Letten, Zürich",
+      "lat": 47.38568,
+      "lon": 8.5345,
+      "verified": {
+        "source": "overture",
+        "id": "a9bfdccb-ee2e-4b08-bbaf-fea979c75cee",
+        "name": "Flussbad Oberer Letten",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.386,
+        "authorLon": 8.534
+      }
+    },
+    {
+      "id": "pick-zrh-zoo",
+      "title": "Zoo Zürich",
+      "category": "aquarium_zoo",
+      "summary": "A hillside zoo with a Masoala rainforest hall from Madagascar and an elephant park with a big glass-domed barn.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Zoo Zürich, Zürich",
+      "lat": 47.38466,
+      "lon": 8.57456,
+      "verified": {
+        "source": "overture",
+        "id": "95df318c-3089-4cb1-85c3-371894e5332e",
+        "name": "Zoo Zürich",
+        "distanceM": 57,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.385,
+        "authorLon": 8.574
+      }
+    },
+    {
+      "id": "pick-zrh-bahnhofstrasse",
+      "title": "Bahnhofstrasse",
+      "category": "shopping",
+      "summary": "A tree-lined street of watchmakers, banks and department stores from the main station down to the lake.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Bahnhofstrasse, Zürich",
+      "lat": 47.37437,
+      "lon": 8.53881,
+      "verified": {
+        "source": "overture",
+        "id": "65e7bf78-944a-48ea-925a-fcfb9cd47527",
+        "name": "Bahnhofstrasse",
+        "distanceM": 264,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.372,
+        "authorLon": 8.539
+      }
+    },
+    {
+      "id": "pick-zrh-im-viadukt",
+      "title": "Im Viadukt",
+      "category": "shopping",
+      "summary": "Shops, workshops and a covered food market built into the arches of a 19th-century railway viaduct in Zürich West.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Im Viadukt, Zürich",
+      "lat": 47.38757,
+      "lon": 8.5258,
+      "verified": {
+        "source": "overture",
+        "id": "b82ca0ad-dce6-421f-ae8e-b82f4a78d1a1",
+        "name": "Im Viadukt",
+        "distanceM": 173,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.388,
+        "authorLon": 8.528
+      }
+    },
+    {
+      "id": "pick-zrh-niederdorf",
+      "title": "Niederdorf",
+      "nameLocal": "Niederdorfstrasse",
+      "category": "nightlife",
+      "summary": "The old town's pedestrian lane on the east bank, packed with bars, restaurants and street life into the night.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Niederdorf, Zürich",
+      "lat": 47.37453,
+      "lon": 8.54388,
+      "verified": {
+        "source": "overture",
+        "id": "0f16b223-e4df-4a39-ba18-2aed81f79756",
+        "name": "Niederdorfstrasse",
+        "distanceM": 171,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.373,
+        "authorLon": 8.544
+      }
+    },
+    {
+      "id": "pick-zrh-frau-gerolds-garten",
+      "title": "Frau Gerolds Garten",
+      "category": "bar",
+      "summary": "An urban garden bar built from containers beside the Freitag tower, with a rooftop terrace and a winter fondue tent.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Frau Gerolds Garten, Zürich",
+      "lat": 47.38512,
+      "lon": 8.5192,
+      "verified": {
+        "source": "overture",
+        "id": "88498328-2399-49c1-92e6-2f4e7073f5bf",
+        "name": "Frau Gerolds Garten",
+        "distanceM": 813,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.385,
+        "authorLon": 8.53
+      }
+    },
+    {
+      "id": "pick-zrh-spruengli",
+      "title": "Confiserie Sprüngli",
+      "category": "dessert_bakery",
+      "summary": "The chocolatier's original café on Paradeplatz, best known for its small Luxemburgerli macarons.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Confiserie Sprüngli, Zürich",
+      "lat": 47.36942,
+      "lon": 8.53922,
+      "verified": {
+        "source": "overture",
+        "id": "bfb9a830-517c-4633-834c-986fa71c5efc",
+        "name": "Confiserie Sprüngli",
+        "distanceM": 66,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.37,
+        "authorLon": 8.539
+      }
+    },
+    {
+      "id": "pick-zrh-zeughauskeller",
+      "title": "Zeughauskeller",
+      "category": "restaurant",
+      "summary": "A 15th-century armoury turned beer hall serving Zürcher Geschnetzeltes with rösti under old halberds and crossbows.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Zeughauskeller, Zürich",
+      "lat": 47.3704,
+      "lon": 8.53991,
+      "verified": {
+        "source": "overture",
+        "id": "9cb36bf5-36bf-41fb-aa09-1073e00a6e20",
+        "name": "Zeughauskeller",
+        "distanceM": 67,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.371,
+        "authorLon": 8.54
+      }
+    },
+    {
+      "id": "pick-zrh-hiltl",
+      "title": "Hiltl",
+      "nameLocal": "Haus Hiltl",
+      "category": "restaurant",
+      "summary": "Opened in 1898 and listed as the world's oldest vegetarian restaurant; the buffet is priced by weight.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Hiltl, Zürich",
+      "lat": 47.3732,
+      "lon": 8.53665,
+      "verified": {
+        "source": "overture",
+        "id": "09e907f6-7fb0-4951-8995-73b512097dc2",
+        "name": "Hiltl",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.373,
+        "authorLon": 8.537
+      }
+    },
+    {
+      "id": "pick-zrh-rhine-falls",
+      "title": "Rhine Falls",
+      "nameLocal": "Rheinfall",
+      "category": "nature_spot",
+      "summary": "Europe's most powerful waterfall near Schaffhausen, 50 minutes by train; boats run out to the rock in the middle.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Rhine Falls, Neuhausen am Rheinfall",
+      "dayTrip": true,
+      "lat": 47.6782,
+      "lon": 8.61563,
+      "verified": {
+        "source": "overture",
+        "id": "cef0fbbc-8cbe-490e-8030-8317e1837cae",
+        "name": "Rhine Falls",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.678,
+        "authorLon": 8.615
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-zrh-altstadt",
+      "name": "Altstadt",
+      "vibes": [
+        "central",
+        "culture"
+      ],
+      "lat": 47.372,
+      "lon": 8.543
+    },
+    {
+      "id": "area-zrh-langstrasse",
+      "name": "Langstrasse",
+      "vibes": [
+        "nightlife",
+        "budget",
+        "food"
+      ],
+      "lat": 47.378,
+      "lon": 8.527
+    },
+    {
+      "id": "area-zrh-zuerich-west",
+      "name": "Zürich West",
+      "vibes": [
+        "nightlife"
+      ],
+      "lat": 47.389,
+      "lon": 8.521
+    },
+    {
+      "id": "area-zrh-seefeld",
+      "name": "Seefeld",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 47.357,
+      "lon": 8.555
+    },
+    {
+      "id": "area-zrh-enge",
+      "name": "Enge",
+      "vibes": [
+        "quiet",
+        "transit"
+      ],
+      "lat": 47.364,
+      "lon": 8.531
+    }
+  ]
+}

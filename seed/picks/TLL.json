@@ -1,0 +1,500 @@
+{
+  "city": "TLL",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-tll-town-hall-square",
+      "title": "Town Hall Square",
+      "nameLocal": "Raekoja plats",
+      "category": "historic_site",
+      "summary": "The medieval market square beneath a Gothic town hall, with one of Europe's oldest working pharmacies on the corner.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Raekoja plats, Tallinn",
+      "lat": 59.43763,
+      "lon": 24.74504,
+      "verified": {
+        "source": "overture",
+        "id": "367183a6-d985-4733-984b-0a23ae446267",
+        "name": "Raekoja Plats",
+        "distanceM": 70,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.437,
+        "authorLon": 24.745
+      }
+    },
+    {
+      "id": "pick-tll-alexander-nevsky",
+      "title": "Alexander Nevsky Cathedral",
+      "nameLocal": "Aleksander Nevski katedraal",
+      "category": "place_of_worship",
+      "summary": "A Russian Orthodox cathedral with onion domes on Toompea hill, opposite Estonia's pink parliament building.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Aleksander Nevski katedraal, Tallinn",
+      "lat": 59.43576,
+      "lon": 24.73928,
+      "verified": {
+        "source": "overture",
+        "id": "ca2dd581-a1d6-437f-9dba-10472754b601",
+        "name": "Alexander Nevsky Cathedral",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.436,
+        "authorLon": 24.739
+      }
+    },
+    {
+      "id": "pick-tll-st-olafs",
+      "title": "St Olaf's Church",
+      "nameLocal": "Oleviste kirik",
+      "category": "place_of_worship",
+      "summary": "Once the world's tallest building; climb the narrow tower stairs in summer for the best view of the old town walls.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Oleviste kirik, Tallinn",
+      "lat": 59.44132,
+      "lon": 24.74787,
+      "verified": {
+        "source": "overture",
+        "id": "b0a397e7-be8c-4945-9cd4-60ce36ac9e3f",
+        "name": "Oleviste kirik",
+        "distanceM": 76,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.442,
+        "authorLon": 24.748
+      }
+    },
+    {
+      "id": "pick-tll-kiek-in-de-kok",
+      "title": "Kiek in de Kök and the Bastion Tunnels",
+      "nameLocal": "Kiek in de Kök",
+      "category": "museum",
+      "summary": "A six-storey cannon tower museum with guided walks through the 17th-century tunnels dug under the bastions.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Kiek in de Kök, Tallinn",
+      "lat": 59.43465,
+      "lon": 24.74119,
+      "verified": {
+        "source": "overture",
+        "id": "96416228-1053-4a92-a611-fb70a09057c0",
+        "name": "Kiek in de Kok Museum and Bastion Tunnels",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.434,
+        "authorLon": 24.741
+      }
+    },
+    {
+      "id": "pick-tll-kadriorg",
+      "title": "Kadriorg Palace and Park",
+      "nameLocal": "Kadrioru loss",
+      "category": "castle_palace",
+      "summary": "Peter the Great's Baroque summer palace, now a foreign art museum, in a park of fountains, swans and the Japanese garden.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Kadrioru loss, Tallinn",
+      "lat": 59.44052,
+      "lon": 24.7947,
+      "verified": {
+        "source": "overture",
+        "id": "499e17c4-f6f0-4a17-97f2-02b783e51dc3",
+        "name": "Kadrioru park",
+        "distanceM": 350,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 59.438,
+        "authorLon": 24.791
+      }
+    },
+    {
+      "id": "pick-tll-kumu",
+      "title": "Kumu Art Museum",
+      "nameLocal": "Kumu kunstimuuseum",
+      "category": "gallery",
+      "summary": "Estonia's national art museum in a curved limestone building at the top of Kadriorg Park, strong on Soviet-era art.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Kumu kunstimuuseum, Tallinn",
+      "lat": 59.436,
+      "lon": 24.796,
+      "verified": null
+    },
+    {
+      "id": "pick-tll-seaplane-harbour",
+      "title": "Seaplane Harbour",
+      "nameLocal": "Lennusadam",
+      "category": "museum",
+      "summary": "Maritime museum in concrete-domed 1917 seaplane hangars, with a walk-through submarine and an icebreaker outside.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Lennusadam, Tallinn",
+      "lat": 59.45154,
+      "lon": 24.73847,
+      "verified": {
+        "source": "overture",
+        "id": "06935ff8-4d9b-4fca-bd80-7d1e8f78008c",
+        "name": "Seaplane Harbour",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.452,
+        "authorLon": 24.738
+      }
+    },
+    {
+      "id": "pick-tll-telliskivi",
+      "title": "Telliskivi Creative City",
+      "nameLocal": "Telliskivi Loomelinnak",
+      "category": "cultural_centre",
+      "summary": "Former factory halls behind the station turned into design shops, street art, cafés and photography exhibitions.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Telliskivi Loomelinnak, Tallinn",
+      "lat": 59.4398,
+      "lon": 24.72888,
+      "verified": {
+        "source": "overture",
+        "id": "2b080242-68c6-43bb-89f2-64dba73223a6",
+        "name": "Telliskivi Creative City",
+        "distanceM": 24,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.44,
+        "authorLon": 24.729
+      }
+    },
+    {
+      "id": "pick-tll-open-air-museum",
+      "title": "Estonian Open Air Museum",
+      "nameLocal": "Eesti Vabaõhumuuseum",
+      "category": "museum",
+      "summary": "Village farmhouses, windmills and a wooden church in seaside forest at Rocca al Mare, with crafts and an old inn.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Eesti Vabaõhumuuseum, Tallinn",
+      "lat": 59.43147,
+      "lon": 24.63805,
+      "verified": {
+        "source": "overture",
+        "id": "c8d94066-7820-4a89-9625-265af5631df4",
+        "name": "Estonian Open Air Museum",
+        "distanceM": 125,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.432,
+        "authorLon": 24.64
+      }
+    },
+    {
+      "id": "pick-tll-kohtuotsa",
+      "title": "Kohtuotsa Viewing Platform",
+      "nameLocal": "Kohtuotsa vaateplatvorm",
+      "category": "viewpoint",
+      "summary": "A terrace on the edge of Toompea looking over the red roofs and spires of the lower town to the harbour.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kohtuotsa vaateplatvorm, Tallinn",
+      "lat": 59.43778,
+      "lon": 24.74199,
+      "verified": {
+        "source": "overture",
+        "id": "fc26106e-558a-46b0-a159-514c5defa683",
+        "name": "Kohtuotsa Viewing Platform",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.438,
+        "authorLon": 24.742
+      }
+    },
+    {
+      "id": "pick-tll-pirita-beach",
+      "title": "Pirita Beach",
+      "nameLocal": "Pirita rand",
+      "category": "beach",
+      "summary": "A long sandy beach backed by pine woods east of the centre, with the ruined Pirita Convent and a river marina nearby.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Pirita rand, Tallinn",
+      "lat": 59.47018,
+      "lon": 24.82902,
+      "verified": {
+        "source": "overture",
+        "id": "0d050137-8cd1-4700-8a41-00a22e8a9f7c",
+        "name": "Pirita Beach",
+        "distanceM": 575,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.467,
+        "authorLon": 24.821
+      }
+    },
+    {
+      "id": "pick-tll-tv-tower",
+      "title": "Tallinn TV Tower",
+      "nameLocal": "Tallinna Teletorn",
+      "category": "viewpoint",
+      "summary": "A 314 m tower in the forest of Pirita with a glass-floored viewing deck at 170 m and an outside edge walk.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families",
+        "rain"
+      ],
+      "mapsQuery": "Tallinna Teletorn, Tallinn",
+      "lat": 59.47119,
+      "lon": 24.88754,
+      "verified": {
+        "source": "overture",
+        "id": "f5c2777a-c69a-4577-af7e-e99f46713ae3",
+        "name": "Tallinn TV Tower",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.471,
+        "authorLon": 24.887
+      }
+    },
+    {
+      "id": "pick-tll-viru-bog",
+      "title": "Viru Bog Trail",
+      "nameLocal": "Viru raba",
+      "category": "hike",
+      "summary": "A boardwalk across a raised bog in Lahemaa National Park, with a watch tower and dark pools; an hour's drive east.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Viru raba, Tallinn",
+      "lat": 59.47069,
+      "lon": 25.63672,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "54948522-4d35-40af-a496-e7da1f8e2350",
+        "name": "Viru Raba",
+        "distanceM": 3347,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.462,
+        "authorLon": 25.58
+      }
+    },
+    {
+      "id": "pick-tll-balti-jaama-turg",
+      "title": "Balti Jaama Turg",
+      "nameLocal": "Balti jaama turg",
+      "category": "market",
+      "summary": "A market hall by the railway station with food stalls, farm produce, antiques and Soviet bric-a-brac upstairs.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Balti jaama turg, Tallinn",
+      "lat": 59.44109,
+      "lon": 24.73546,
+      "verified": {
+        "source": "overture",
+        "id": "f5aaabc1-d581-4883-821a-5bdfd78b9f2b",
+        "name": "Balti Jaama Turg",
+        "distanceM": 125,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.44,
+        "authorLon": 24.736
+      }
+    },
+    {
+      "id": "pick-tll-olde-hansa",
+      "title": "Olde Hansa",
+      "category": "restaurant",
+      "summary": "A candle-lit restaurant in a merchant's house serving medieval-style game dishes, with costumed staff; touristy but fun.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Olde Hansa, Tallinn",
+      "lat": 59.43673,
+      "lon": 24.74609,
+      "verified": {
+        "source": "overture",
+        "id": "466f6f55-2827-4641-b642-cc1ff59b78de",
+        "name": "Restoran Olde Hansa",
+        "distanceM": 82,
+        "score": 0.692,
+        "release": "2026-12-16.0",
+        "authorLat": 59.436,
+        "authorLon": 24.746,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-tll-pohjala",
+      "title": "Põhjala Tap Room",
+      "nameLocal": "Põhjala",
+      "category": "bar",
+      "summary": "Estonia's best-known craft brewery, with a tap room in the old Noblessner submarine shipyard by the sea.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Põhjala, Tallinn",
+      "lat": 59.452,
+      "lon": 24.719,
+      "verified": null
+    },
+    {
+      "id": "pick-tll-viru-street",
+      "title": "Viru Street",
+      "nameLocal": "Viru tänav",
+      "category": "shopping",
+      "summary": "The main shopping lane from the medieval Viru Gate towers into the old town, with the sweater wall stalls along the walls.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Viru tänav, Tallinn",
+      "lat": 59.43584,
+      "lon": 24.75532,
+      "verified": {
+        "source": "overture",
+        "id": "f28db152-bd87-4024-8bc9-37091650dd37",
+        "name": "HAN’s Street Food VIRU",
+        "distanceM": 301,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 59.436,
+        "authorLon": 24.75
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-tll-old-town",
+      "name": "Old Town",
+      "vibes": [
+        "central",
+        "culture"
+      ],
+      "lat": 59.437,
+      "lon": 24.745
+    },
+    {
+      "id": "area-tll-kalamaja",
+      "name": "Kalamaja",
+      "vibes": [
+        "food",
+        "quiet"
+      ],
+      "lat": 59.444,
+      "lon": 24.733
+    },
+    {
+      "id": "area-tll-kadriorg",
+      "name": "Kadriorg",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 59.437,
+      "lon": 24.785
+    },
+    {
+      "id": "area-tll-rotermann",
+      "name": "Rotermann and Kesklinn",
+      "vibes": [
+        "central",
+        "transit",
+        "food"
+      ],
+      "lat": 59.439,
+      "lon": 24.76
+    }
+  ]
+}

@@ -1,0 +1,582 @@
+{
+  "city": "YYJ",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-yyj-butchart-gardens",
+      "title": "Butchart Gardens",
+      "category": "park_garden",
+      "summary": "A former limestone quarry turned into the Sunken Garden, a rose garden and Japanese garden; lit up on winter evenings.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Butchart Gardens, Victoria",
+      "lat": 48.56357,
+      "lon": -123.47064,
+      "verified": {
+        "source": "overture",
+        "id": "cc5d733e-373b-4310-bdc1-7af5c3cc18d6",
+        "name": "The Butchart Gardens",
+        "distanceM": 79,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.563,
+        "authorLon": -123.47
+      }
+    },
+    {
+      "id": "pick-yyj-royal-bc-museum",
+      "title": "Royal BC Museum",
+      "category": "museum",
+      "summary": "Provincial museum of natural and human history; Thunderbird Park's totem poles stand beside it.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Royal BC Museum, Victoria",
+      "lat": 48.42001,
+      "lon": -123.36747,
+      "verified": {
+        "source": "overture",
+        "id": "de90d2bd-0d3f-4433-b97c-0c91b0a61d9f",
+        "name": "Royal BC Museum",
+        "distanceM": 35,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.42,
+        "authorLon": -123.367
+      }
+    },
+    {
+      "id": "pick-yyj-bc-parliament-buildings",
+      "title": "BC Parliament Buildings",
+      "category": "historic_site",
+      "summary": "Domed 1898 legislature on the Inner Harbour with free tours; thousands of bulbs outline it after dark.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "BC Parliament Buildings, Victoria",
+      "lat": 48.42028,
+      "lon": -123.37042,
+      "verified": {
+        "source": "overture",
+        "id": "fd41784b-208d-4618-b95a-2c71d92c142d",
+        "name": "British Columbia Parliament Buildings",
+        "distanceM": 44,
+        "score": 0.691,
+        "release": "2026-12-16.0",
+        "authorLat": 48.42,
+        "authorLon": -123.37,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-yyj-fairmont-empress",
+      "title": "Fairmont Empress",
+      "category": "landmark",
+      "summary": "Ivy-clad 1908 railway hotel facing the harbour, known for its formal afternoon tea in the Lobby Lounge.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Fairmont Empress, Victoria",
+      "lat": 48.42171,
+      "lon": -123.36784,
+      "verified": {
+        "source": "overture",
+        "id": "1ea1be1f-622c-4974-9254-91e59a90c771",
+        "name": "Fairmont Empress",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.422,
+        "authorLon": -123.368
+      }
+    },
+    {
+      "id": "pick-yyj-inner-harbour",
+      "title": "Inner Harbour",
+      "category": "viewpoint",
+      "summary": "Seawall causeway below the Empress with buskers, floatplanes landing and water taxis crossing the harbour.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Inner Harbour Causeway, Victoria",
+      "lat": 48.42098,
+      "lon": -123.37307,
+      "verified": {
+        "source": "overture",
+        "id": "83bd0c11-bb61-4fba-8755-048fb590bb10",
+        "name": "Inner Harbour",
+        "distanceM": 253,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.422,
+        "authorLon": -123.37
+      }
+    },
+    {
+      "id": "pick-yyj-fishermans-wharf",
+      "title": "Fisherman's Wharf",
+      "category": "street_food",
+      "summary": "Floating homes, fish-and-chip shacks and harbour seals hoping for scraps, a short harbour-ferry ride from downtown.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Fisherman's Wharf, Victoria",
+      "lat": 48.422,
+      "lon": -123.3829,
+      "verified": {
+        "source": "overture",
+        "id": "09d832b0-05a7-423f-a316-229ac50b5765",
+        "name": "Fisherman's Wharf Park",
+        "distanceM": 8,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.422,
+        "authorLon": -123.383
+      }
+    },
+    {
+      "id": "pick-yyj-red-fish-blue-fish",
+      "title": "Red Fish Blue Fish",
+      "category": "restaurant",
+      "summary": "Shipping-container chip shack on the pier below Bastion Square serving sustainable fish and tacones.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Red Fish Blue Fish, Victoria",
+      "lat": 48.42444,
+      "lon": -123.37038,
+      "verified": {
+        "source": "overture",
+        "id": "384815be-0b9b-450d-b0a0-27ca224c54c6",
+        "name": "Red Fish Blue Fish",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.425,
+        "authorLon": -123.371
+      }
+    },
+    {
+      "id": "pick-yyj-beacon-hill-park",
+      "title": "Beacon Hill Park",
+      "category": "park_garden",
+      "summary": "Gardens, duck ponds, a petting zoo and one of the world's tallest totem poles, stretching down to the sea.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Beacon Hill Park, Victoria",
+      "lat": 48.41224,
+      "lon": -123.36279,
+      "verified": {
+        "source": "overture",
+        "id": "a14a13d8-f65a-4e77-9f9a-dab447afd747",
+        "name": "Beacon Hill Park",
+        "distanceM": 123,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.413,
+        "authorLon": -123.364
+      }
+    },
+    {
+      "id": "pick-yyj-dallas-road",
+      "title": "Dallas Road Waterfront",
+      "category": "viewpoint",
+      "summary": "Clifftop path along the Strait of Juan de Fuca with the Olympic Mountains across the water; Mile Zero marks the start.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mile 0 Marker, Dallas Road, Victoria",
+      "lat": 48.407,
+      "lon": -123.367,
+      "verified": null
+    },
+    {
+      "id": "pick-yyj-craigdarroch-castle",
+      "title": "Craigdarroch Castle",
+      "category": "castle_palace",
+      "summary": "Coal baron Robert Dunsmuir's 1890 mansion with stained glass, carved oak and a view from the tower.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Craigdarroch Castle, Victoria",
+      "lat": 48.4226,
+      "lon": -123.34371,
+      "verified": {
+        "source": "overture",
+        "id": "8931aeae-7274-4273-a056-112a87911406",
+        "name": "Craigdarroch Castle",
+        "distanceM": 70,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.422,
+        "authorLon": -123.344
+      }
+    },
+    {
+      "id": "pick-yyj-fan-tan-alley",
+      "title": "Fan Tan Alley",
+      "category": "historic_site",
+      "summary": "Canada's narrowest street, in the country's oldest Chinatown, lined with small shops behind the Gate of Harmonious Interest.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Fan Tan Alley, Victoria",
+      "lat": 48.429,
+      "lon": -123.368,
+      "verified": null
+    },
+    {
+      "id": "pick-yyj-market-square",
+      "title": "Market Square",
+      "category": "shopping",
+      "summary": "Restored 19th-century warehouses around a courtyard of independent shops, cafés and buskers.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Market Square, Victoria",
+      "lat": 48.42793,
+      "lon": -123.36884,
+      "verified": {
+        "source": "overture",
+        "id": "735e394f-3b5f-4625-ac76-b5f54acf2a3a",
+        "name": "Market Square",
+        "distanceM": 14,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.428,
+        "authorLon": -123.369
+      }
+    },
+    {
+      "id": "pick-yyj-munros-books",
+      "title": "Munro's Books",
+      "category": "shopping",
+      "summary": "Grand independent bookshop in a 1909 bank building with a high coffered ceiling, on Government Street.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Munro's Books, Victoria",
+      "lat": 48.42525,
+      "lon": -123.36789,
+      "verified": {
+        "source": "overture",
+        "id": "a233ae04-90ff-44f4-8815-80d0f9bf2543",
+        "name": "Munro's Books",
+        "distanceM": 106,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.426,
+        "authorLon": -123.367
+      }
+    },
+    {
+      "id": "pick-yyj-victoria-public-market",
+      "title": "Victoria Public Market",
+      "category": "market",
+      "summary": "Food hall in the restored Hudson's Bay building with bakers, chocolatiers and lunch counters.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Victoria Public Market, Victoria",
+      "lat": 48.42979,
+      "lon": -123.36393,
+      "verified": {
+        "source": "overture",
+        "id": "da7eca94-546c-4d34-9cae-3f7ecec10a14",
+        "name": "Victoria Public Market",
+        "distanceM": 155,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.43,
+        "authorLon": -123.366
+      }
+    },
+    {
+      "id": "pick-yyj-spinnakers",
+      "title": "Spinnakers Gastro Brewpub",
+      "category": "bar",
+      "summary": "Canada's first in-house brewpub, opened in 1984, pouring its own beers with harbour views in Vic West.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "views"
+      ],
+      "mapsQuery": "Spinnakers Gastro Brewpub, Victoria",
+      "lat": 48.42906,
+      "lon": -123.38505,
+      "verified": {
+        "source": "overture",
+        "id": "563a664c-f426-462e-9b52-749c5ec0bf28",
+        "name": "Spinnakers Gastro Brewpub and Guest Houses",
+        "distanceM": 71,
+        "score": 0.807,
+        "release": "2026-12-16.0",
+        "authorLat": 48.429,
+        "authorLon": -123.386
+      }
+    },
+    {
+      "id": "pick-yyj-abkhazi-garden",
+      "title": "Abkhazi Garden",
+      "category": "park_garden",
+      "summary": "Small hillside garden made by a Georgian prince and his wife, with rocky outcrops, ponds and a teahouse.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 15,
+      "mapsQuery": "Abkhazi Garden, Victoria",
+      "lat": 48.417,
+      "lon": -123.322,
+      "verified": null
+    },
+    {
+      "id": "pick-yyj-mount-douglas",
+      "title": "Mount Douglas Park",
+      "category": "viewpoint",
+      "summary": "Short climb or drive to a summit with views over Haro Strait, the Gulf Islands and Mount Baker.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mount Douglas Park, Victoria",
+      "lat": 48.49313,
+      "lon": -123.34687,
+      "verified": {
+        "source": "overture",
+        "id": "ca33127e-027b-4550-a969-b3339b46cabc",
+        "name": "Mount Douglas",
+        "distanceM": 186,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.492,
+        "authorLon": -123.345
+      }
+    },
+    {
+      "id": "pick-yyj-hatley-castle",
+      "title": "Hatley Castle",
+      "category": "castle_palace",
+      "summary": "Edwardian castle in Colwood with formal gardens on the Royal Roads University grounds; film fans know it from X-Men.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Hatley Castle, Victoria",
+      "lat": 48.43444,
+      "lon": -123.4727,
+      "verified": {
+        "source": "overture",
+        "id": "9da9aa22-f1ad-4c9d-8f98-c5120f6ecc9d",
+        "name": "Hatley Castle",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.434,
+        "authorLon": -123.473
+      }
+    },
+    {
+      "id": "pick-yyj-fort-rodd-hill",
+      "title": "Fort Rodd Hill and Fisgard Lighthouse",
+      "category": "historic_site",
+      "summary": "Coastal artillery fort and the first lighthouse on Canada's west coast, at the mouth of Esquimalt Harbour.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Fort Rodd Hill and Fisgard Lighthouse, Victoria",
+      "lat": 48.43043,
+      "lon": -123.44756,
+      "verified": {
+        "source": "overture",
+        "id": "b3f76115-ba86-48a1-aa91-105a11c70cb1",
+        "name": "Fort Rodd Hill and Fisgard Lighthouse National Historic Site",
+        "distanceM": 371,
+        "score": 0.744,
+        "release": "2026-12-16.0",
+        "authorLat": 48.432,
+        "authorLon": -123.452,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-yyj-harbour-ferry",
+      "title": "Victoria Harbour Ferry",
+      "category": "tour",
+      "summary": "Tiny round-roofed water taxis hop between harbour docks; Sunday mornings in summer they perform a 'water ballet'.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Victoria Harbour Ferry, Victoria",
+      "lat": 48.4238,
+      "lon": -123.3711,
+      "verified": {
+        "source": "overture",
+        "id": "6db8c9c1-a0ff-484b-8e38-cdd3e1021978",
+        "name": "Victoria Harbour Ferry",
+        "distanceM": 216,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.422,
+        "authorLon": -123.37
+      }
+    },
+    {
+      "id": "pick-yyj-east-sooke-park",
+      "title": "East Sooke Park",
+      "category": "hike",
+      "summary": "Wild coastal trail over rocky headlands with petroglyphs at Aldridge Point and a chance of whales offshore.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "East Sooke Park, Victoria",
+      "dayTrip": true,
+      "lat": 48.38329,
+      "lon": -123.733,
+      "verified": {
+        "source": "overture",
+        "id": "832cc66f-b0e1-48d9-a3aa-1ff255310977",
+        "name": "East Sooke Park",
+        "distanceM": 4073,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.35,
+        "authorLon": -123.71
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-yyj-downtown",
+      "name": "Downtown and Inner Harbour",
+      "vibes": [
+        "central",
+        "food",
+        "nightlife"
+      ],
+      "lat": 48.425,
+      "lon": -123.366
+    },
+    {
+      "id": "area-yyj-james-bay",
+      "name": "James Bay",
+      "vibes": [
+        "quiet",
+        "beach"
+      ],
+      "lat": 48.414,
+      "lon": -123.372
+    },
+    {
+      "id": "area-yyj-fernwood",
+      "name": "Fernwood",
+      "vibes": [
+        "food",
+        "quiet"
+      ],
+      "lat": 48.43,
+      "lon": -123.343
+    },
+    {
+      "id": "area-yyj-oak-bay",
+      "name": "Oak Bay",
+      "vibes": [
+        "quiet",
+        "beach"
+      ],
+      "lat": 48.427,
+      "lon": -123.317
+    }
+  ]
+}

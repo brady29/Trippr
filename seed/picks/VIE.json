@@ -1,0 +1,700 @@
+{
+  "city": "VIE",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-vie-schoenbrunn",
+      "title": "Schönbrunn Palace",
+      "nameLocal": "Schloss Schönbrunn",
+      "category": "castle_palace",
+      "summary": "The Habsburgs' summer palace of 1,441 rooms; after the state rooms, climb the gardens to the Gloriette for the city view.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Schönbrunn Palace, Vienna",
+      "lat": 48.18226,
+      "lon": 16.32443,
+      "verified": {
+        "source": "overture",
+        "id": "1fa8e35c-1fef-4e6b-a784-49eb303248a3",
+        "name": "Schönbrunn Palace",
+        "distanceM": 970,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.185,
+        "authorLon": 16.312
+      }
+    },
+    {
+      "id": "pick-vie-hofburg",
+      "title": "Hofburg and Sisi Museum",
+      "nameLocal": "Hofburg",
+      "category": "castle_palace",
+      "summary": "The winter palace complex in the centre; one ticket covers the Imperial Apartments, the Sisi Museum and the Silver Collection.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Hofburg and Sisi Museum, Vienna",
+      "lat": 48.20778,
+      "lon": 16.36534,
+      "verified": {
+        "source": "overture",
+        "id": "3e3419c6-4976-4c12-ab04-85799e80685b",
+        "name": "Café Hofburg",
+        "distanceM": 99,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.207,
+        "authorLon": 16.366
+      }
+    },
+    {
+      "id": "pick-vie-kunsthistorisches",
+      "title": "Kunsthistorisches Museum",
+      "nameLocal": "Kunsthistorisches Museum Wien",
+      "category": "museum",
+      "summary": "The Habsburg art collection under a marble dome, with the world's largest Bruegel room and a café in the cupola hall.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Kunsthistorisches Museum, Vienna",
+      "lat": 48.2038,
+      "lon": 16.36178,
+      "verified": {
+        "source": "overture",
+        "id": "b2111c70-cf8c-4ca7-8e38-33f8ba91ed7f",
+        "name": "Kunsthistorisches Museum Wien",
+        "distanceM": 27,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.204,
+        "authorLon": 16.362
+      }
+    },
+    {
+      "id": "pick-vie-belvedere",
+      "title": "Upper Belvedere",
+      "nameLocal": "Oberes Belvedere",
+      "category": "gallery",
+      "summary": "A baroque palace that holds Klimt's The Kiss and other Viennese Secession works, above terraced formal gardens.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Upper Belvedere, Vienna",
+      "lat": 48.17529,
+      "lon": 16.37861,
+      "verified": {
+        "source": "overture",
+        "id": "89bb0dfe-9cfc-405a-ae85-52653b2dcf88",
+        "name": "Oberes Belvedere",
+        "distanceM": 1867,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.192,
+        "authorLon": 16.381
+      }
+    },
+    {
+      "id": "pick-vie-stephansdom",
+      "title": "St. Stephen's Cathedral",
+      "nameLocal": "Stephansdom",
+      "category": "place_of_worship",
+      "summary": "The Gothic cathedral with a glazed-tile roof; climb the 343 steps of the south tower or visit the catacombs.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 10,
+      "mapsQuery": "St. Stephen's Cathedral, Vienna",
+      "lat": 48.20846,
+      "lon": 16.37314,
+      "verified": {
+        "source": "overture",
+        "id": "1afa87e9-5150-4c44-8d5b-9be682bd420c",
+        "name": "Stephansdom",
+        "distanceM": 61,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.209,
+        "authorLon": 16.373
+      }
+    },
+    {
+      "id": "pick-vie-albertina",
+      "title": "Albertina",
+      "category": "gallery",
+      "summary": "A palace museum with Habsburg state rooms and a strong modern collection from Monet to Picasso, plus major print shows.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Albertina, Vienna",
+      "lat": 48.20465,
+      "lon": 16.36825,
+      "verified": {
+        "source": "overture",
+        "id": "a4eacc02-9ff7-43b7-92bc-7d7493033afc",
+        "name": "Albertina",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.205,
+        "authorLon": 16.368
+      }
+    },
+    {
+      "id": "pick-vie-leopold-museum",
+      "title": "Leopold Museum",
+      "category": "museum",
+      "summary": "The largest Egon Schiele collection anywhere, with Klimt and Viennese design, in the MuseumsQuartier courtyard.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Leopold Museum, Vienna",
+      "lat": 48.20272,
+      "lon": 16.3588,
+      "verified": {
+        "source": "overture",
+        "id": "4bc651ad-93dc-4324-8f9c-ee7f659b6cfc",
+        "name": "Café Leopold",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.203,
+        "authorLon": 16.359
+      }
+    },
+    {
+      "id": "pick-vie-staatsoper",
+      "title": "Vienna State Opera",
+      "nameLocal": "Wiener Staatsoper",
+      "category": "performance",
+      "summary": "One of the world's busiest opera houses, with a different production almost every night; standing places are sold on the day.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Vienna State Opera, Vienna",
+      "lat": 48.20333,
+      "lon": 16.36962,
+      "verified": {
+        "source": "overture",
+        "id": "9de0ff2a-8aed-4144-828a-8e4aa89a9522",
+        "name": "Wiener Staatsoper",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.203,
+        "authorLon": 16.369
+      }
+    },
+    {
+      "id": "pick-vie-spanish-riding-school",
+      "title": "Spanish Riding School",
+      "nameLocal": "Spanische Hofreitschule",
+      "category": "performance",
+      "summary": "Lipizzaner stallions perform in the Hofburg's baroque Winter Riding School; morning exercise sessions are cheaper than shows.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Spanish Riding School, Vienna",
+      "lat": 48.20765,
+      "lon": 16.3661,
+      "verified": {
+        "source": "overture",
+        "id": "1b25b6b2-68b4-4635-9590-dda3b5f092ed",
+        "name": "Spanische Hofreitschule - Bundesgestüt Piber",
+        "distanceM": 77,
+        "score": 0.721,
+        "release": "2026-12-16.0",
+        "authorLat": 48.208,
+        "authorLon": 16.367,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-vie-karlskirche",
+      "title": "Karlskirche",
+      "category": "place_of_worship",
+      "summary": "A baroque church with twin columns and a green dome; a lift takes visitors up to the frescoes inside the cupola.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Karlskirche, Vienna",
+      "lat": 48.19825,
+      "lon": 16.37142,
+      "verified": {
+        "source": "overture",
+        "id": "70c7336c-5e9c-44b2-bb8f-776cbf646c33",
+        "name": "Karlskirche",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.198,
+        "authorLon": 16.372
+      }
+    },
+    {
+      "id": "pick-vie-hundertwasserhaus",
+      "title": "Hundertwasserhaus",
+      "category": "landmark",
+      "summary": "Friedensreich Hundertwasser's wavy, multicoloured council housing with trees on the roofs; the Kunst Haus Wien is nearby.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hundertwasserhaus, Vienna",
+      "lat": 48.20776,
+      "lon": 16.39446,
+      "verified": {
+        "source": "overture",
+        "id": "4e01fe5c-c328-4c5c-b4b8-c457a3f0ec72",
+        "name": "PAUL Bakery @Hundertwasserhaus",
+        "distanceM": 91,
+        "score": 0.895,
+        "release": "2026-12-16.0",
+        "authorLat": 48.207,
+        "authorLon": 16.394
+      }
+    },
+    {
+      "id": "pick-vie-riesenrad",
+      "title": "Giant Ferris Wheel at the Prater",
+      "nameLocal": "Wiener Riesenrad",
+      "category": "theme_park",
+      "summary": "The 1897 wheel with wooden gondolas at the entrance to the Prater, Vienna's old amusement park and long chestnut avenue.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Giant Ferris Wheel at the Prater, Vienna",
+      "lat": 48.21692,
+      "lon": 16.39594,
+      "verified": {
+        "source": "overture",
+        "id": "d6c5e45d-00eb-40ff-bce5-34d143973f03",
+        "name": "Wiener Riesenrad",
+        "distanceM": 10,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.217,
+        "authorLon": 16.396
+      }
+    },
+    {
+      "id": "pick-vie-tiergarten-schoenbrunn",
+      "title": "Schönbrunn Zoo",
+      "nameLocal": "Tiergarten Schönbrunn",
+      "category": "aquarium_zoo",
+      "summary": "The world's oldest operating zoo, founded in 1752 in the palace grounds, with giant pandas and a rainforest house.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Schönbrunn Zoo, Vienna",
+      "lat": 48.18189,
+      "lon": 16.30335,
+      "verified": {
+        "source": "overture",
+        "id": "ce7fcedc-7004-4512-9a69-3acf03d91b96",
+        "name": "Zoo Vienna Schönbrunn",
+        "distanceM": 29,
+        "score": 0.812,
+        "release": "2026-12-16.0",
+        "authorLat": 48.182,
+        "authorLon": 16.303
+      }
+    },
+    {
+      "id": "pick-vie-kahlenberg",
+      "title": "Kahlenberg",
+      "category": "viewpoint",
+      "summary": "A Vienna Woods hilltop with a terrace overlooking the city and the Danube; take bus 38A from Heiligenstadt and walk down.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kahlenberg, Vienna",
+      "lat": 48.27439,
+      "lon": 16.33727,
+      "verified": {
+        "source": "overture",
+        "id": "d06ff0a8-11f6-4681-806b-ff520d15a1a3",
+        "name": "Kahlenberg",
+        "distanceM": 429,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.277,
+        "authorLon": 16.333
+      }
+    },
+    {
+      "id": "pick-vie-donauinsel",
+      "title": "Danube Island",
+      "nameLocal": "Donauinsel",
+      "category": "park_garden",
+      "summary": "A 21 km island between the Danube channels with swimming spots, cycle paths and summer bars along the New Danube.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Danube Island, Vienna",
+      "lat": 48.22906,
+      "lon": 16.41336,
+      "verified": {
+        "source": "overture",
+        "id": "95e2bb1f-85d7-43bb-b6fb-b54b4f211aa4",
+        "name": "Danube Island",
+        "distanceM": 155,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.228,
+        "authorLon": 16.412
+      }
+    },
+    {
+      "id": "pick-vie-naschmarkt",
+      "title": "Naschmarkt",
+      "category": "market",
+      "summary": "A long market of spice, cheese and olive stalls and small restaurants along the Wienzeile; a flea market runs on Saturdays.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Naschmarkt, Vienna",
+      "lat": 48.19895,
+      "lon": 16.36411,
+      "verified": {
+        "source": "overture",
+        "id": "9060cc68-e793-40ce-8179-8f8dac0dc5a3",
+        "name": "Naschmarkt",
+        "distanceM": 83,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.199,
+        "authorLon": 16.363
+      }
+    },
+    {
+      "id": "pick-vie-cafe-central",
+      "title": "Café Central",
+      "category": "cafe",
+      "summary": "A vaulted coffee house in Palais Ferstel, once Trotsky's and Freud's haunt; order a Melange with apple strudel.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Café Central, Vienna",
+      "lat": 48.21378,
+      "lon": 16.38907,
+      "verified": {
+        "source": "overture",
+        "id": "f69f7d19-0c95-4cf7-8110-adbd6a1a86dc",
+        "name": "Central Garden",
+        "distanceM": 1760,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.21,
+        "authorLon": 16.366
+      }
+    },
+    {
+      "id": "pick-vie-cafe-sacher",
+      "title": "Café Sacher",
+      "nameLocal": "Café Sacher Wien",
+      "category": "dessert_bakery",
+      "summary": "The Hotel Sacher's café, home of the original Sachertorte, the dense chocolate cake with apricot jam and whipped cream.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Café Sacher, Vienna",
+      "lat": 48.21419,
+      "lon": 16.3646,
+      "verified": {
+        "source": "overture",
+        "id": "5dbb82d3-2570-4eb5-b2d3-39e27510ee9a",
+        "name": "Hotel Sacher",
+        "distanceM": 1179,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.204,
+        "authorLon": 16.369
+      }
+    },
+    {
+      "id": "pick-vie-figlmueller",
+      "title": "Figlmüller",
+      "nameLocal": "Figlmüller Wollzeile",
+      "category": "restaurant",
+      "summary": "A family schnitzel house since 1905, serving pork schnitzels larger than the plate in a lane off Wollzeile; book ahead.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Figlmüller, Vienna",
+      "lat": 48.20926,
+      "lon": 16.37553,
+      "verified": {
+        "source": "overture",
+        "id": "6137f621-de20-485b-aae0-6d9fa4d9abb6",
+        "name": "Figlmüller",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.209,
+        "authorLon": 16.375
+      }
+    },
+    {
+      "id": "pick-vie-bitzinger",
+      "title": "Bitzinger Würstelstand Albertina",
+      "nameLocal": "Bitzinger Würstelstand",
+      "category": "street_food",
+      "summary": "A sausage stand behind the Opera serving Käsekrainer and Bratwurst late into the night, popular after a performance.",
+      "durationMin": 20,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Bitzinger Würstelstand Albertina, Vienna",
+      "lat": 48.204,
+      "lon": 16.369,
+      "verified": null
+    },
+    {
+      "id": "pick-vie-mayer-am-pfarrplatz",
+      "title": "Mayer am Pfarrplatz",
+      "category": "bar",
+      "summary": "A Heuriger wine tavern in a house where Beethoven lived, serving the estate's own Gemischter Satz in a vine-covered courtyard.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Mayer am Pfarrplatz, Vienna",
+      "lat": 48.25502,
+      "lon": 16.35883,
+      "verified": {
+        "source": "overture",
+        "id": "cab54eb6-a464-4e4d-aca7-a67e535811d7",
+        "name": "Mayer am Pfarrplatz",
+        "distanceM": 238,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.254,
+        "authorLon": 16.356
+      }
+    },
+    {
+      "id": "pick-vie-mariahilfer-strasse",
+      "title": "Mariahilfer Straße",
+      "category": "shopping",
+      "summary": "Vienna's longest shopping street, mostly pedestrianised between the MuseumsQuartier and the Westbahnhof.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Mariahilfer Straße, Vienna",
+      "lat": 48.19705,
+      "lon": 16.34508,
+      "verified": {
+        "source": "overture",
+        "id": "e17bff88-c6ec-4901-a8b2-33ccb1c3b46e",
+        "name": "Wien Mariahilfer Strasse",
+        "distanceM": 241,
+        "score": 0.9,
+        "release": "2026-12-16.0",
+        "authorLat": 48.198,
+        "authorLon": 16.348
+      }
+    },
+    {
+      "id": "pick-vie-therme-wien",
+      "title": "Therme Wien",
+      "category": "onsen_spa",
+      "summary": "Austria's largest city thermal spa in Oberlaa, with indoor and outdoor pools and a sauna world, at the end of the U1.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Therme Wien, Vienna",
+      "lat": 48.14313,
+      "lon": 16.40123,
+      "verified": {
+        "source": "overture",
+        "id": "ae862aac-2ab1-46fa-aca6-1f9b1cf57d15",
+        "name": "Therme Wien",
+        "distanceM": 92,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.143,
+        "authorLon": 16.4
+      }
+    },
+    {
+      "id": "pick-vie-melk-abbey",
+      "title": "Melk Abbey",
+      "nameLocal": "Stift Melk",
+      "category": "place_of_worship",
+      "summary": "A golden baroque Benedictine abbey above the Danube with a famous library; combine with a Wachau river cruise to Krems.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Melk Abbey, Melk",
+      "dayTrip": true,
+      "lat": 48.22719,
+      "lon": 15.32935,
+      "verified": {
+        "source": "overture",
+        "id": "69474697-eedb-486e-984e-3f62aa642af4",
+        "name": "Melk Abby",
+        "distanceM": 216,
+        "score": 0.933,
+        "release": "2026-12-16.0",
+        "authorLat": 48.228,
+        "authorLon": 15.332
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-vie-innere-stadt",
+      "name": "Innere Stadt",
+      "vibes": [
+        "central",
+        "culture",
+        "transit"
+      ],
+      "lat": 48.209,
+      "lon": 16.372
+    },
+    {
+      "id": "area-vie-neubau",
+      "name": "Neubau",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 48.201,
+      "lon": 16.35
+    },
+    {
+      "id": "area-vie-leopoldstadt",
+      "name": "Leopoldstadt",
+      "vibes": [
+        "budget",
+        "transit"
+      ],
+      "lat": 48.216,
+      "lon": 16.385
+    },
+    {
+      "id": "area-vie-wieden",
+      "name": "Wieden",
+      "vibes": [
+        "food",
+        "quiet"
+      ],
+      "lat": 48.193,
+      "lon": 16.368
+    },
+    {
+      "id": "area-vie-josefstadt",
+      "name": "Josefstadt",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 48.211,
+      "lon": 16.35
+    }
+  ]
+}

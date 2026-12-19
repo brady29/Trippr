@@ -1,0 +1,653 @@
+{
+  "city": "NKG",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-nkg-sun-yat-sen-mausoleum",
+      "title": "Sun Yat-sen Mausoleum",
+      "nameLocal": "中山陵",
+      "category": "monument",
+      "summary": "Blue-roofed tomb of the founder of modern China at the top of 392 granite steps on Purple Mountain; reserve a free slot.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sun Yat-sen Mausoleum, Nanjing",
+      "lat": 32.06328,
+      "lon": 118.84832,
+      "verified": {
+        "source": "overture",
+        "id": "65cf5e46-e75a-4132-abb9-a4c542317622",
+        "name": "中山陵",
+        "distanceM": 102,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.064,
+        "authorLon": 118.849
+      }
+    },
+    {
+      "id": "pick-nkg-ming-xiaoling",
+      "title": "Ming Xiaoling Mausoleum",
+      "nameLocal": "明孝陵",
+      "category": "historic_site",
+      "summary": "Tomb of the first Ming emperor, approached by the Sacred Way of stone elephants, camels and officials under ginkgo trees.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 14,
+      "mapsQuery": "Ming Xiaoling Mausoleum, Nanjing",
+      "lat": 32.05849,
+      "lon": 118.83464,
+      "verified": {
+        "source": "overture",
+        "id": "c2dacb8e-9f22-4846-9b1f-8d060d247413",
+        "name": "明孝陵",
+        "distanceM": 81,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.058,
+        "authorLon": 118.834
+      }
+    },
+    {
+      "id": "pick-nkg-purple-mountain",
+      "title": "Purple Mountain",
+      "nameLocal": "紫金山",
+      "category": "hike",
+      "summary": "Wooded mountain east of the walls with trails and a cable car up to the summit and the historic Purple Mountain Observatory.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Purple Mountain, Nanjing",
+      "lat": 32.07237,
+      "lon": 118.83875,
+      "verified": {
+        "source": "overture",
+        "id": "16e97dc4-b7d7-4392-8dfd-a914c398a490",
+        "name": "紫金山頂",
+        "distanceM": 125,
+        "score": 0.806,
+        "release": "2026-12-16.0",
+        "authorLat": 32.072,
+        "authorLon": 118.84
+      }
+    },
+    {
+      "id": "pick-nkg-massacre-memorial",
+      "title": "Nanjing Massacre Memorial Hall",
+      "nameLocal": "侵华日军南京大屠杀遇难同胞纪念馆",
+      "category": "museum",
+      "summary": "Sobering memorial and museum to the victims of the 1937 massacre, built over a site where remains were found.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Nanjing Massacre Memorial Hall, Nanjing",
+      "lat": 32.03553,
+      "lon": 118.74351,
+      "verified": {
+        "source": "overture",
+        "id": "c7b23c9a-2403-4496-adcf-5f5edf7176ca",
+        "name": "侵华日军南京大屠杀遇难同胞纪念馆",
+        "distanceM": 75,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.035,
+        "authorLon": 118.744
+      }
+    },
+    {
+      "id": "pick-nkg-nanjing-museum",
+      "title": "Nanjing Museum",
+      "nameLocal": "南京博物院",
+      "category": "museum",
+      "summary": "One of China's leading museums, with a jade burial suit, Ming porcelain and a recreated Republican-era street.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Nanjing Museum, Nanjing",
+      "lat": 32.0426,
+      "lon": 118.82001,
+      "verified": {
+        "source": "overture",
+        "id": "c40b23a8-d44c-4112-bbbf-438e456abb49",
+        "name": "Nanjing Museum",
+        "distanceM": 503,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.041,
+        "authorLon": 118.825
+      }
+    },
+    {
+      "id": "pick-nkg-presidential-palace",
+      "title": "Presidential Palace",
+      "nameLocal": "总统府",
+      "category": "historic_site",
+      "summary": "Seat of the Taiping Heavenly Kingdom and later Sun Yat-sen's Republic, with offices, gardens and a Qing-era courtyard.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Presidential Palace, Nanjing",
+      "lat": 32.04528,
+      "lon": 118.79222,
+      "verified": {
+        "source": "overture",
+        "id": "169b8197-2f34-4753-82bb-a756e63a56c9",
+        "name": "Presidential Palace",
+        "distanceM": 451,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.045,
+        "authorLon": 118.797
+      }
+    },
+    {
+      "id": "pick-nkg-fuzimiao",
+      "title": "Confucius Temple (Fuzimiao)",
+      "nameLocal": "夫子庙",
+      "category": "temple_shrine",
+      "summary": "Temple and old exam hall area on the Qinhuai River, surrounded by snack shops and lantern-lit streets at night.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Confucius Temple (Fuzimiao), Nanjing",
+      "lat": 32.02232,
+      "lon": 118.78418,
+      "verified": {
+        "source": "overture",
+        "id": "ea43211e-5bbe-46dd-a15a-69d4bfe537fe",
+        "name": "夫子庙",
+        "distanceM": 443,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.02,
+        "authorLon": 118.788
+      }
+    },
+    {
+      "id": "pick-nkg-qinhuai-river-cruise",
+      "title": "Qinhuai River Boat Ride",
+      "nameLocal": "秦淮河画舫",
+      "category": "tour",
+      "summary": "Painted boat ride along the lantern-lit Qinhuai from the Confucius Temple, best taken after dark.",
+      "durationMin": 45,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families",
+        "nightlife"
+      ],
+      "mapsQuery": "Qinhuai River Boat Ride, Nanjing",
+      "lat": 32.02,
+      "lon": 118.787,
+      "verified": null
+    },
+    {
+      "id": "pick-nkg-laomendong",
+      "title": "Laomendong",
+      "nameLocal": "老门东",
+      "category": "street_food",
+      "summary": "Rebuilt old quarter inside the Zhonghua Gate walls with Nanjing duck blood soup, salted duck and sweet osmanthus snacks.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "mapsQuery": "Laomendong, Nanjing",
+      "lat": 32.01389,
+      "lon": 118.78231,
+      "verified": {
+        "source": "overture",
+        "id": "a17b32bb-1ab5-4734-aec2-901eac116faf",
+        "name": "Laomendong, Nanjing, China",
+        "distanceM": 732,
+        "score": 0.625,
+        "release": "2026-12-16.0",
+        "authorLat": 32.013,
+        "authorLon": 118.79,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-nkg-zhonghua-gate",
+      "title": "Zhonghua Gate",
+      "nameLocal": "中华门",
+      "category": "historic_site",
+      "summary": "Massive Ming city gate with tunnels that held thousands of soldiers; walk up onto the city wall from here.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Zhonghua Gate, Nanjing",
+      "lat": 32.01468,
+      "lon": 118.77647,
+      "verified": {
+        "source": "overture",
+        "id": "ff4567f1-2234-49d3-9d1a-6b5df4745df3",
+        "name": "中华门",
+        "distanceM": 540,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.01,
+        "authorLon": 118.778
+      }
+    },
+    {
+      "id": "pick-nkg-bao-en-temple",
+      "title": "Grand Bao'en Temple Ruins",
+      "nameLocal": "大报恩寺遗址",
+      "category": "historic_site",
+      "summary": "Site of the Ming Porcelain Tower, with excavated foundations and a glass-and-steel tower recreating its outline.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Grand Bao'en Temple Ruins, Nanjing",
+      "lat": 32.01119,
+      "lon": 118.77903,
+      "verified": {
+        "source": "overture",
+        "id": "3c42c6df-f09f-46c3-9272-29ad010b7522",
+        "name": "大报恩寺",
+        "distanceM": 578,
+        "score": 0.778,
+        "release": "2026-12-16.0",
+        "authorLat": 32.01,
+        "authorLon": 118.785,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-nkg-zhanyuan-garden",
+      "title": "Zhanyuan Garden",
+      "nameLocal": "瞻园",
+      "category": "park_garden",
+      "summary": "Ming classical garden near the Confucius Temple with rockeries and ponds, plus a small Taiping history museum.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 6,
+      "mapsQuery": "Zhanyuan Garden, Nanjing",
+      "lat": 32.02221,
+      "lon": 118.78008,
+      "verified": {
+        "source": "overture",
+        "id": "8d7be8cf-a88a-43af-a34a-8481fdc373f8",
+        "name": "Zhan Garden",
+        "distanceM": 804,
+        "score": 0.61,
+        "release": "2026-12-16.0",
+        "authorLat": 32.017,
+        "authorLon": 118.786,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-nkg-ganxi-mansion",
+      "title": "Ganxi Mansion",
+      "nameLocal": "甘熙宅第",
+      "category": "museum",
+      "summary": "Large Qing family residence of linked courtyards now housing the Nanjing Folk Museum and kunqu performances.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Ganxi Mansion, Nanjing",
+      "lat": 32.033,
+      "lon": 118.783,
+      "verified": null
+    },
+    {
+      "id": "pick-nkg-xuanwu-lake",
+      "title": "Xuanwu Lake Park",
+      "nameLocal": "玄武湖公园",
+      "category": "park_garden",
+      "summary": "Large free lake park beside the Ming city wall, with islands linked by causeways and the wall walk at Jiefang Gate.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Xuanwu Lake Park, Nanjing",
+      "lat": 32.07302,
+      "lon": 118.7982,
+      "verified": {
+        "source": "overture",
+        "id": "f1213678-c876-4a66-a578-63ba743d8047",
+        "name": "Xuanwu Lake",
+        "distanceM": 302,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.073,
+        "authorLon": 118.795
+      }
+    },
+    {
+      "id": "pick-nkg-jiming-temple",
+      "title": "Jiming Temple",
+      "nameLocal": "鸡鸣寺",
+      "category": "temple_shrine",
+      "summary": "Yellow-walled Buddhist temple above Xuanwu Lake, beautiful in spring when the cherry trees on the road below bloom.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Jiming Temple, Nanjing",
+      "lat": 32.06344,
+      "lon": 118.79108,
+      "verified": {
+        "source": "overture",
+        "id": "b0d346ab-7bf7-457b-992a-ab1e8e8214a9",
+        "name": "鸡鸣寺",
+        "distanceM": 106,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.064,
+        "authorLon": 118.792
+      }
+    },
+    {
+      "id": "pick-nkg-yihe-road",
+      "title": "Yihe Road Mansions",
+      "nameLocal": "颐和路",
+      "category": "historic_site",
+      "summary": "Leafy district of Republican-era villas built for ambassadors and officials, now a quiet walking area with cafes.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Yihe Road Mansions, Nanjing",
+      "lat": 32.064,
+      "lon": 118.763,
+      "verified": null
+    },
+    {
+      "id": "pick-nkg-yangtze-river-bridge",
+      "title": "Nanjing Yangtze River Bridge",
+      "nameLocal": "南京长江大桥",
+      "category": "landmark",
+      "summary": "Double-deck road and rail bridge finished in 1968, with socialist-realist statues on its bridgeheads and a viewing area.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Nanjing Yangtze River Bridge, Nanjing",
+      "lat": 32.11528,
+      "lon": 118.73888,
+      "verified": {
+        "source": "overture",
+        "id": "6ecc8885-249d-42f0-acba-534bd8644d91",
+        "name": "Nanjing Yangtze River Bridge",
+        "distanceM": 1230,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.106,
+        "authorLon": 118.746
+      }
+    },
+    {
+      "id": "pick-nkg-niushou-mountain",
+      "title": "Niushou Mountain",
+      "nameLocal": "牛首山",
+      "category": "temple_shrine",
+      "summary": "Hilltop Buddhist complex south of the city with the Usnisa Palace, a vast domed hall built to hold a relic of the Buddha.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Niushou Mountain, Nanjing",
+      "lat": 31.91011,
+      "lon": 118.7542,
+      "verified": {
+        "source": "overture",
+        "id": "2bd2f5a2-5f98-4a65-89d1-47c01132e6cd",
+        "name": "Niushou Mountain Park",
+        "distanceM": 1401,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.92,
+        "authorLon": 118.745
+      }
+    },
+    {
+      "id": "pick-nkg-qixia-mountain",
+      "title": "Qixia Mountain",
+      "nameLocal": "栖霞山",
+      "category": "hike",
+      "summary": "Hill with an ancient Buddhist temple and grottoes north-east of the city, famous for its red maple leaves in November.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Qixia Mountain, Nanjing",
+      "lat": 32.16027,
+      "lon": 118.96472,
+      "verified": {
+        "source": "overture",
+        "id": "6b2ba6d9-a8da-4bef-ae39-2fcd6f5c9a0b",
+        "name": "Qixia Mountain",
+        "distanceM": 863,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.155,
+        "authorLon": 118.958
+      }
+    },
+    {
+      "id": "pick-nkg-shiziqiao",
+      "title": "Shiziqiao Food Street",
+      "nameLocal": "狮子桥美食街",
+      "category": "street_food",
+      "summary": "Lane of restaurants and snack stalls off Hunan Road, popular for duck blood soup, tangbao and salted duck.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Shiziqiao Food Street, Nanjing",
+      "lat": 32.068,
+      "lon": 118.778,
+      "verified": null
+    },
+    {
+      "id": "pick-nkg-1912-district",
+      "title": "1912 Bar District",
+      "nameLocal": "1912街区",
+      "category": "bar",
+      "summary": "Republican-style blocks next to the Presidential Palace filled with bars, clubs and restaurants.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "1912 Bar District, Nanjing",
+      "lat": 32.0472,
+      "lon": 118.79056,
+      "verified": {
+        "source": "overture",
+        "id": "0cf9c7e4-66a4-4c5f-8ee6-3f269ddfcb7b",
+        "name": "1912",
+        "distanceM": 714,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 32.046,
+        "authorLon": 118.798
+      }
+    },
+    {
+      "id": "pick-nkg-xinjiekou",
+      "title": "Xinjiekou",
+      "nameLocal": "新街口",
+      "category": "shopping",
+      "summary": "Central shopping hub of department stores and malls around a roundabout with a statue of Sun Yat-sen.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Xinjiekou, Nanjing",
+      "lat": 32.041,
+      "lon": 118.78472,
+      "verified": {
+        "source": "overture",
+        "id": "d0f1a9e7-98bf-49ed-aded-3b07d91b5eea",
+        "name": "Xinjiekou Dept Store",
+        "distanceM": 130,
+        "score": 0.818,
+        "release": "2026-12-16.0",
+        "authorLat": 32.042,
+        "authorLon": 118.784
+      }
+    },
+    {
+      "id": "pick-nkg-slender-west-lake",
+      "title": "Slender West Lake",
+      "nameLocal": "瘦西湖",
+      "category": "park_garden",
+      "summary": "Narrow lake in Yangzhou lined with willows, pavilions and the white Five Pavilion Bridge, an hour away by train.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "dayTrip": true,
+      "mapsQuery": "Slender West Lake, Nanjing",
+      "lat": 32.41302,
+      "lon": 119.41867,
+      "verified": {
+        "source": "overture",
+        "id": "01b0b65a-40f3-4597-b487-c5afb476ef17",
+        "name": "Slender West Lake",
+        "distanceM": 63,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.413,
+        "authorLon": 119.418
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-nkg-xinjiekou",
+      "name": "Xinjiekou",
+      "vibes": [
+        "central",
+        "transit",
+        "food"
+      ],
+      "lat": 32.042,
+      "lon": 118.784
+    },
+    {
+      "id": "area-nkg-fuzimiao",
+      "name": "Fuzimiao and Qinhuai River",
+      "vibes": [
+        "culture",
+        "food",
+        "nightlife"
+      ],
+      "lat": 32.02,
+      "lon": 118.788
+    },
+    {
+      "id": "area-nkg-xuanwu-lake",
+      "name": "Xuanwu Lake and Gulou",
+      "vibes": [
+        "quiet",
+        "transit"
+      ],
+      "lat": 32.068,
+      "lon": 118.79
+    },
+    {
+      "id": "area-nkg-presidential-palace",
+      "name": "Presidential Palace and 1912",
+      "vibes": [
+        "nightlife",
+        "culture"
+      ],
+      "lat": 32.045,
+      "lon": 118.797
+    }
+  ]
+}

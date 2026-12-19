@@ -1,0 +1,604 @@
+{
+  "city": "WLG",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-wlg-te-papa",
+      "title": "Te Papa",
+      "nameLocal": "Te Papa Tongarewa",
+      "category": "museum",
+      "summary": "New Zealand's national museum on the waterfront, with a colossal squid, a Māori marae and an earthquake house.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Te Papa, Wellington",
+      "lat": -41.2906,
+      "lon": 174.78168,
+      "verified": {
+        "source": "overture",
+        "id": "a57c0e1a-bb36-493f-9152-fa617bf7d0b7",
+        "name": "Te Papa",
+        "distanceM": 72,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.29,
+        "authorLon": 174.782
+      }
+    },
+    {
+      "id": "pick-wlg-wellington-museum",
+      "title": "Wellington Museum",
+      "category": "museum",
+      "summary": "A city history museum in the 1892 Bond Store on Queens Wharf, with maritime history and city stories over three floors.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Wellington Museum, Wellington",
+      "lat": -41.28525,
+      "lon": 174.77812,
+      "verified": {
+        "source": "overture",
+        "id": "8c23b3e7-888f-41bc-a745-6444925c0b3a",
+        "name": "Wellington Museum Store",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.285,
+        "authorLon": 174.779
+      }
+    },
+    {
+      "id": "pick-wlg-parliament",
+      "title": "New Zealand Parliament",
+      "category": "tour",
+      "summary": "Free guided tours of the Beehive, Parliament House and the gothic library; you can also watch the debating chamber.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "New Zealand Parliament, Wellington",
+      "lat": -41.27771,
+      "lon": 174.77701,
+      "verified": {
+        "source": "overture",
+        "id": "fdb1cbc7-a8fd-4e71-b7f8-58066da9fa47",
+        "name": "New Zealand Parliament",
+        "distanceM": 90,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.278,
+        "authorLon": 174.776
+      }
+    },
+    {
+      "id": "pick-wlg-old-st-pauls",
+      "title": "Old St Paul's",
+      "category": "place_of_worship",
+      "summary": "An 1866 Gothic Revival church built entirely of native timbers, with a striking dark wooden interior and stained glass.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Old St Paul's, Wellington",
+      "lat": -41.27628,
+      "lon": 174.78026,
+      "verified": {
+        "source": "overture",
+        "id": "8617fb87-138c-49dd-a40a-334418a7b035",
+        "name": "Old St Paul's",
+        "distanceM": 110,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.276,
+        "authorLon": 174.779
+      }
+    },
+    {
+      "id": "pick-wlg-cable-car",
+      "title": "Wellington Cable Car",
+      "category": "tour",
+      "summary": "A red funicular climbing from Lambton Quay to Kelburn for city views, with a small museum at the top station.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Wellington Cable Car, Wellington",
+      "lat": -41.28458,
+      "lon": 174.7733,
+      "verified": {
+        "source": "overture",
+        "id": "cb412d39-fb86-46bc-923a-c2029e868878",
+        "name": "Wellington Cable Car",
+        "distanceM": 75,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.285,
+        "authorLon": 174.774
+      }
+    },
+    {
+      "id": "pick-wlg-botanic-garden",
+      "title": "Wellington Botanic Garden",
+      "nameLocal": "Ki Paekākā",
+      "category": "park_garden",
+      "summary": "Hillside gardens reached by the cable car, descending past the Lady Norwood Rose Garden back to the city.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Wellington Botanic Garden, Wellington",
+      "lat": -41.28294,
+      "lon": 174.7666,
+      "verified": {
+        "source": "overture",
+        "id": "759bbbd4-ef44-4b7f-8173-9cf56fe2805c",
+        "name": "Wellington Botanic Garden",
+        "distanceM": 109,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.282,
+        "authorLon": 174.767
+      }
+    },
+    {
+      "id": "pick-wlg-space-place",
+      "title": "Space Place at Carter Observatory",
+      "category": "science_tech",
+      "summary": "A planetarium and observatory in the Botanic Garden; on clear evenings you can look through the historic telescope.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Space Place at Carter Observatory, Wellington",
+      "lat": -41.2843,
+      "lon": 174.76715,
+      "verified": {
+        "source": "overture",
+        "id": "90d313b7-5313-49fe-9393-cf7be6d99674",
+        "name": "Carter Observatory",
+        "distanceM": 36,
+        "score": 0.773,
+        "release": "2026-12-16.0",
+        "authorLat": -41.284,
+        "authorLon": 174.767,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-wlg-mount-victoria",
+      "title": "Mount Victoria Lookout",
+      "category": "viewpoint",
+      "summary": "The best panorama of the harbour, city and airport, reached by car, bus or the town belt tracks from Oriental Bay.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mount Victoria Lookout, Wellington",
+      "lat": -41.29607,
+      "lon": 174.7943,
+      "verified": {
+        "source": "overture",
+        "id": "702d82f4-a79e-4c11-8ff6-6ed3d98e6a25",
+        "name": "Mount Victoria Lookout",
+        "distanceM": 26,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.296,
+        "authorLon": 174.794
+      }
+    },
+    {
+      "id": "pick-wlg-zealandia",
+      "title": "Zealandia",
+      "nameLocal": "Te Māra a Tāne",
+      "category": "nature_spot",
+      "summary": "A fenced urban eco-sanctuary in a valley where tūī, takahē and kākā roam; night tours look for kiwi and glow-worms.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 21,
+      "mapsQuery": "Zealandia, Wellington",
+      "lat": -41.29438,
+      "lon": 174.75,
+      "verified": {
+        "source": "overture",
+        "id": "56fb8f37-3f1e-44f9-b565-54659d80647b",
+        "name": "Zealandia",
+        "distanceM": 590,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.29,
+        "authorLon": 174.754
+      }
+    },
+    {
+      "id": "pick-wlg-oriental-bay",
+      "title": "Oriental Bay",
+      "category": "beach",
+      "summary": "A city beach of imported sand with a promenade, a fountain and a swimming pontoon, a short walk from Te Papa.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Oriental Bay, Wellington",
+      "lat": -41.29118,
+      "lon": 174.79536,
+      "verified": {
+        "source": "overture",
+        "id": "c1fda289-65f0-4389-b59f-8c159d614f6b",
+        "name": "Oriental Bay Store",
+        "distanceM": 296,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.292,
+        "authorLon": 174.792
+      }
+    },
+    {
+      "id": "pick-wlg-red-rocks",
+      "title": "Red Rocks Coastal Walk",
+      "category": "hike",
+      "summary": "A rugged south-coast track from Owhiro Bay to red volcanic rocks and a winter fur seal colony at Sinclair Head.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Red Rocks Coastal Walk, Wellington",
+      "lat": -41.349,
+      "lon": 174.739,
+      "verified": null
+    },
+    {
+      "id": "pick-wlg-matiu-somes",
+      "title": "Matiu / Somes Island",
+      "nameLocal": "Matiu",
+      "category": "nature_spot",
+      "summary": "A predator-free island in the harbour, reached by the East by West ferry, with tuatara, wētā and old quarantine buildings.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Matiu / Somes Island, Wellington",
+      "lat": -41.258,
+      "lon": 174.866,
+      "verified": null
+    },
+    {
+      "id": "pick-wlg-wellington-zoo",
+      "title": "Wellington Zoo",
+      "category": "aquarium_zoo",
+      "summary": "New Zealand's oldest zoo, in Newtown, with a nocturnal kiwi house and a vet hospital with viewing windows.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Wellington Zoo, Wellington",
+      "lat": -41.31949,
+      "lon": 174.78447,
+      "verified": {
+        "source": "overture",
+        "id": "4eb29800-a89d-4e41-8ed7-9dfd646dcc58",
+        "name": "Wellington Zoo",
+        "distanceM": 67,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.319,
+        "authorLon": 174.784
+      }
+    },
+    {
+      "id": "pick-wlg-weta-cave",
+      "title": "Wētā Cave",
+      "category": "tour",
+      "summary": "The Miramar shop and tour of Wētā Workshop, which made props and creatures for the Lord of the Rings films.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Wētā Cave, Wellington",
+      "lat": -41.3063,
+      "lon": 174.82411,
+      "verified": {
+        "source": "overture",
+        "id": "8040bb99-4efc-400a-8b61-12f6afc570f1",
+        "name": "Wētā Cave Wellington",
+        "distanceM": 1192,
+        "score": 0.633,
+        "release": "2026-12-16.0",
+        "authorLat": -41.317,
+        "authorLon": 174.825,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-wlg-harbourside-market",
+      "title": "Harbourside Market",
+      "category": "market",
+      "summary": "A Sunday morning produce market beside Te Papa, with fruit, vegetables and hot food stalls by the water.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Harbourside Market, Wellington",
+      "lat": -41.29138,
+      "lon": 174.78322,
+      "verified": {
+        "source": "overture",
+        "id": "88382143-edf8-47ae-8821-0a103945d6d2",
+        "name": "Harbourside Market",
+        "distanceM": 181,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.293,
+        "authorLon": 174.783
+      }
+    },
+    {
+      "id": "pick-wlg-cuba-street",
+      "title": "Cuba Street",
+      "category": "shopping",
+      "summary": "Wellington's bohemian pedestrian street of op shops, record stores and cafés around the splashing Bucket Fountain.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Cuba Street, Wellington",
+      "lat": -41.2936,
+      "lon": 174.77556,
+      "verified": {
+        "source": "overture",
+        "id": "7e30b1a0-f7c0-49d1-b83a-535eafa100c4",
+        "name": "Cuba Street",
+        "distanceM": 65,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.294,
+        "authorLon": 174.775
+      }
+    },
+    {
+      "id": "pick-wlg-fidels",
+      "title": "Fidel's Café",
+      "category": "cafe",
+      "summary": "A Cuba Street café running since the 1990s, known for strong coffee, big breakfasts and a busy street-side terrace.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Fidel's Café, Wellington",
+      "lat": -41.29593,
+      "lon": 174.77464,
+      "verified": {
+        "source": "overture",
+        "id": "f50e0a30-0046-4902-a8fa-a16e35beccfd",
+        "name": "Fidel's Cafe",
+        "distanceM": 216,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.294,
+        "authorLon": 174.775
+      }
+    },
+    {
+      "id": "pick-wlg-garage-project",
+      "title": "Garage Project",
+      "category": "bar",
+      "summary": "An experimental brewery in an old Aro Valley garage; try small pours at its cellar door and taproom nearby.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Garage Project, Wellington",
+      "lat": -41.29523,
+      "lon": 174.76767,
+      "verified": {
+        "source": "overture",
+        "id": "802feb0a-cd44-446e-9bad-6405688db247",
+        "name": "Garage Project",
+        "distanceM": 334,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.293,
+        "authorLon": 174.765
+      }
+    },
+    {
+      "id": "pick-wlg-courtenay-place",
+      "title": "Courtenay Place",
+      "category": "nightlife",
+      "summary": "The main bar and club strip, plus theatres such as the Embassy, where the city's nightlife concentrates.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Courtenay Place, Wellington",
+      "lat": -41.2939,
+      "lon": 174.7822,
+      "verified": {
+        "source": "overture",
+        "id": "17fa7f14-35cb-4e8d-8e99-08a659274a89",
+        "name": "Courtenay Place Bakery",
+        "distanceM": 101,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.294,
+        "authorLon": 174.781
+      }
+    },
+    {
+      "id": "pick-wlg-sky-stadium",
+      "title": "Sky Stadium",
+      "category": "sports_venue",
+      "summary": "The round stadium known as the Cake Tin, near the railway station, hosting rugby, cricket and big concerts.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Sky Stadium, Wellington",
+      "lat": -41.27301,
+      "lon": 174.78589,
+      "verified": {
+        "source": "overture",
+        "id": "8f511e78-d980-40dc-8acb-76337c70abee",
+        "name": "Hnry Stadium",
+        "distanceM": 9,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": -41.273,
+        "authorLon": 174.786,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-wlg-martinborough",
+      "title": "Martinborough",
+      "category": "bar",
+      "summary": "A Wairarapa wine village over the Remutaka hills, with Pinot Noir cellar doors you can cycle between.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Martinborough, Wellington",
+      "lat": -41.21831,
+      "lon": 175.45874,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "2acc7f7c-34b5-4022-b88d-f68c86c23cdd",
+        "name": "The Martinborough Hotel",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.218,
+        "authorLon": 175.459
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-wlg-te-aro",
+      "name": "Te Aro and Cuba Street",
+      "vibes": [
+        "nightlife",
+        "food",
+        "budget"
+      ],
+      "lat": -41.294,
+      "lon": 174.776
+    },
+    {
+      "id": "area-wlg-cbd",
+      "name": "Lambton Quay and CBD",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": -41.282,
+      "lon": 174.776
+    },
+    {
+      "id": "area-wlg-oriental-bay",
+      "name": "Oriental Bay",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": -41.292,
+      "lon": 174.795
+    },
+    {
+      "id": "area-wlg-thorndon",
+      "name": "Thorndon",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": -41.275,
+      "lon": 174.777
+    }
+  ]
+}

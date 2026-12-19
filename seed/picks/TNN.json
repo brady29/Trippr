@@ -1,0 +1,519 @@
+{
+  "city": "TNN",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-tnn-chihkan-tower",
+      "title": "Chihkan Tower",
+      "nameLocal": "赤崁樓",
+      "category": "historic_site",
+      "summary": "Site of the Dutch Fort Provintia, rebuilt as Chinese pavilions, with stone turtles carrying Qing tablets in the garden.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Chihkan Tower, Tainan",
+      "lat": 22.99719,
+      "lon": 120.2024,
+      "verified": {
+        "source": "overture",
+        "id": "60ac60e6-4610-4e1f-b65a-02822d507c4c",
+        "name": "赤崁樓",
+        "distanceM": 109,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.998,
+        "authorLon": 120.203
+      }
+    },
+    {
+      "id": "pick-tnn-anping-fort",
+      "title": "Anping Fort",
+      "nameLocal": "安平古堡",
+      "category": "historic_site",
+      "summary": "Remains of the 17th-century Dutch Fort Zeelandia, with a lookout tower and a small museum on the colony.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Anping Fort, Tainan",
+      "lat": 23.00165,
+      "lon": 120.16084,
+      "verified": {
+        "source": "overture",
+        "id": "b3f61097-3a3d-4626-b036-e0312bcdd906",
+        "name": "安平古堡",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.001,
+        "authorLon": 120.161
+      }
+    },
+    {
+      "id": "pick-tnn-anping-tree-house",
+      "title": "Anping Tree House",
+      "nameLocal": "安平樹屋",
+      "category": "historic_site",
+      "summary": "Old trading-company warehouse taken over by banyan roots, now walked by elevated paths inside the ruin.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Anping Tree House, Tainan",
+      "lat": 23.00371,
+      "lon": 120.15981,
+      "verified": {
+        "source": "overture",
+        "id": "53633089-537b-4117-8434-eed96855ecef",
+        "name": "Anping Tree House",
+        "distanceM": 114,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.003,
+        "authorLon": 120.159
+      }
+    },
+    {
+      "id": "pick-tnn-anping-old-street",
+      "title": "Anping Old Street",
+      "nameLocal": "安平老街",
+      "category": "street_food",
+      "summary": "Narrow street by Anping Fort selling shrimp crackers, candied fruit and bean-curd pudding.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Anping Old Street, Tainan",
+      "lat": 23.00048,
+      "lon": 120.16176,
+      "verified": {
+        "source": "overture",
+        "id": "c1f01dbf-45ad-42ab-b28f-d7ca2fe7ebb0",
+        "name": "安平老街",
+        "distanceM": 171,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.002,
+        "authorLon": 120.162
+      }
+    },
+    {
+      "id": "pick-tnn-confucius-temple",
+      "title": "Tainan Confucius Temple",
+      "nameLocal": "臺南孔子廟",
+      "category": "temple_shrine",
+      "summary": "Taiwan's first Confucian temple and school, from 1665, with red walls set in a quiet banyan-shaded courtyard.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 1,
+      "mapsQuery": "Tainan Confucius Temple, Tainan",
+      "lat": 22.99035,
+      "lon": 120.20427,
+      "verified": {
+        "source": "overture",
+        "id": "7998847f-dedc-424a-98c5-bf12d1000ff2",
+        "name": "Tainan Confucius Temple",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.991,
+        "authorLon": 120.204
+      }
+    },
+    {
+      "id": "pick-tnn-grand-mazu-temple",
+      "title": "Grand Mazu Temple",
+      "nameLocal": "大天后宮",
+      "category": "temple_shrine",
+      "summary": "Former palace of the Ming prince Ningjing, turned into a temple to the sea goddess Mazu in 1684.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Grand Mazu Temple, Tainan",
+      "lat": 22.9966,
+      "lon": 120.20161,
+      "verified": {
+        "source": "overture",
+        "id": "e20784ba-c38a-4c10-ab37-94c99aac4e30",
+        "name": "大天后宮",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.997,
+        "authorLon": 120.202
+      }
+    },
+    {
+      "id": "pick-tnn-wu-miao",
+      "title": "Official God of War Temple",
+      "nameLocal": "祀典武廟",
+      "category": "temple_shrine",
+      "summary": "Long red-walled temple to Guan Yu facing the Grand Mazu Temple, among the oldest in the city.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Official God of War Temple, Tainan",
+      "lat": 22.99657,
+      "lon": 120.20221,
+      "verified": {
+        "source": "overture",
+        "id": "b0c798ea-6c45-4e18-b58e-2df8820aaf2e",
+        "name": "God Of War Temple",
+        "distanceM": 94,
+        "score": 0.6,
+        "release": "2026-12-16.0",
+        "authorLat": 22.997,
+        "authorLon": 120.203,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-tnn-shennong-street",
+      "title": "Shennong Street",
+      "nameLocal": "神農街",
+      "category": "bar",
+      "summary": "Short lane of restored wooden shophouses that comes alive at night with small bars, lanterns and craft shops.",
+      "durationMin": 60,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Shennong Street, Tainan",
+      "lat": 22.9975,
+      "lon": 120.19654,
+      "verified": {
+        "source": "overture",
+        "id": "c00d7a99-e221-4880-aaba-a77cb2b98693",
+        "name": "Shennong Street",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.998,
+        "authorLon": 120.196
+      }
+    },
+    {
+      "id": "pick-tnn-hayashi",
+      "title": "Hayashi Department Store",
+      "nameLocal": "林百貨",
+      "category": "shopping",
+      "summary": "Restored 1932 department store with a hand-operated lift, Tainan-made goods and a rooftop Shinto shrine.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Hayashi Department Store, Tainan",
+      "lat": 22.99176,
+      "lon": 120.20264,
+      "verified": {
+        "source": "overture",
+        "id": "8a2492b1-adcf-40d3-8a69-1534b9575b59",
+        "name": "台南林百貨",
+        "distanceM": 374,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 22.992,
+        "authorLon": 120.199,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-tnn-blueprint-park",
+      "title": "Blueprint Cultural and Creative Park",
+      "nameLocal": "藍晒圖文創園區",
+      "category": "cultural_centre",
+      "summary": "Former judges' dormitories painted with murals and filled with design shops, near the Shin Kong Mitsukoshi store.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Blueprint Cultural and Creative Park, Tainan",
+      "lat": 22.98697,
+      "lon": 120.19724,
+      "verified": {
+        "source": "overture",
+        "id": "787556d7-dea8-4a50-89df-8ef95be91ab8",
+        "name": "藍晒圖文創園區",
+        "distanceM": 181,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.987,
+        "authorLon": 120.199
+      }
+    },
+    {
+      "id": "pick-tnn-literature-museum",
+      "title": "National Museum of Taiwan Literature",
+      "nameLocal": "國立臺灣文學館",
+      "category": "museum",
+      "summary": "Free museum on Taiwanese writing in the 1916 Japanese-era Tainan prefecture hall.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "National Museum of Taiwan Literature, Tainan",
+      "lat": 22.992,
+      "lon": 120.20454,
+      "verified": {
+        "source": "overture",
+        "id": "f42513cb-5960-40b7-9632-415564121599",
+        "name": "國立台灣文學館",
+        "distanceM": 282,
+        "score": 0.746,
+        "release": "2026-12-16.0",
+        "authorLat": 22.991,
+        "authorLon": 120.202,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-tnn-art-museum-2",
+      "title": "Tainan Art Museum Building 2",
+      "nameLocal": "臺南市美術館2館",
+      "category": "gallery",
+      "summary": "Shigeru Ban's building of stacked white boxes under a pentagonal canopy, with Taiwanese art and a roof terrace.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Tainan Art Museum Building 2, Tainan",
+      "lat": 22.99,
+      "lon": 120.201,
+      "verified": null
+    },
+    {
+      "id": "pick-tnn-chimei-museum",
+      "title": "Chimei Museum",
+      "nameLocal": "奇美博物館",
+      "category": "museum",
+      "summary": "Palatial museum in a park south of the city with European paintings, a vast violin collection and arms.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Chimei Museum, Tainan",
+      "lat": 22.93456,
+      "lon": 120.22597,
+      "verified": {
+        "source": "overture",
+        "id": "41b05974-3001-4b3e-8f32-04ea90dc6461",
+        "name": "Chimei Museum",
+        "distanceM": 50,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.935,
+        "authorLon": 120.226
+      }
+    },
+    {
+      "id": "pick-tnn-sicao-green-tunnel",
+      "title": "Sicao Green Tunnel",
+      "nameLocal": "四草綠色隧道",
+      "category": "nature_spot",
+      "summary": "Short boat ride through a canal roofed by mangroves in a wetland north of Anping.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Sicao Green Tunnel, Tainan",
+      "lat": 23.01954,
+      "lon": 120.13493,
+      "verified": {
+        "source": "overture",
+        "id": "d9a3b33f-4fdc-46d2-8073-f7f8a4ee9abc",
+        "name": "Sicao Mangrove Green Tunnel",
+        "distanceM": 591,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 23.017,
+        "authorLon": 120.14
+      }
+    },
+    {
+      "id": "pick-tnn-jingzaijiao",
+      "title": "Jingzaijiao Tile-Paved Salt Fields",
+      "nameLocal": "井仔腳瓦盤鹽田",
+      "category": "nature_spot",
+      "summary": "Centuries-old salt pans paved with broken pottery on the coast north of the city; at sunset they turn to mirrors.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jingzaijiao Tile-Paved Salt Fields, Tainan",
+      "lat": 23.157,
+      "lon": 120.094,
+      "verified": null
+    },
+    {
+      "id": "pick-tnn-garden-night-market",
+      "title": "Garden Night Market",
+      "nameLocal": "花園夜市",
+      "category": "street_food",
+      "summary": "Tainan's largest night market, on a big lot north of the centre; it runs only a few nights a week, so check before going.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Garden Night Market, Tainan",
+      "lat": 23.01043,
+      "lon": 120.19934,
+      "verified": {
+        "source": "overture",
+        "id": "aaed1811-f2b5-491c-b605-1d4a3ceb29c6",
+        "name": "花園夜市",
+        "distanceM": 1297,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.011,
+        "authorLon": 120.212
+      }
+    },
+    {
+      "id": "pick-tnn-guohua-street",
+      "title": "Guohua Street",
+      "nameLocal": "國華街",
+      "category": "street_food",
+      "summary": "Street of long-running snack shops for spring rolls, oyster rolls and Tainan's sweet rice dumplings.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Guohua Street, Tainan",
+      "lat": 22.99717,
+      "lon": 120.19888,
+      "verified": {
+        "source": "overture",
+        "id": "19fca50f-7667-4c10-a664-721d35ca5007",
+        "name": "國華街",
+        "distanceM": 159,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.996,
+        "authorLon": 120.198
+      }
+    },
+    {
+      "id": "pick-tnn-shuixian-market",
+      "title": "Shuixian Temple Market",
+      "nameLocal": "水仙宮市場",
+      "category": "market",
+      "summary": "Old morning market around a sea-god temple, where locals buy seafood and eat milkfish soup.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Shuixian Temple Market, Tainan",
+      "lat": 22.99715,
+      "lon": 120.19762,
+      "verified": {
+        "source": "overture",
+        "id": "1c363bd0-8b24-42c7-9c80-e189136237b2",
+        "name": "水仙宮市場",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.997,
+        "authorLon": 120.198
+      }
+    },
+    {
+      "id": "pick-tnn-du-hsiao-yueh",
+      "title": "Du Hsiao Yueh",
+      "nameLocal": "度小月",
+      "category": "restaurant",
+      "summary": "Tainan restaurant founded in 1895 by a fisherman selling danzai noodles with minced pork and a single shrimp.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Du Hsiao Yueh, Tainan",
+      "lat": 22.991,
+      "lon": 120.2,
+      "verified": null
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-tnn-anping",
+      "name": "Anping",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 23.0,
+      "lon": 120.163
+    },
+    {
+      "id": "area-tnn-station",
+      "name": "Tainan Station area",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 22.997,
+      "lon": 120.213
+    }
+  ]
+}

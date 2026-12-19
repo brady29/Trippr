@@ -1,0 +1,577 @@
+{
+  "city": "SPK",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-spk-odori-park",
+      "title": "Odori Park",
+      "nameLocal": "大通公園",
+      "category": "park_garden",
+      "summary": "A 1.5 km strip of green across downtown hosting the Snow Festival's sculptures in February and beer gardens in summer.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Odori Park, Sapporo",
+      "lat": 43.05868,
+      "lon": 141.33891,
+      "verified": {
+        "source": "overture",
+        "id": "893ee65f-6b45-4e1a-a3ed-daa64b6db547",
+        "name": "大通公園",
+        "distanceM": 594,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.06,
+        "authorLon": 141.346
+      }
+    },
+    {
+      "id": "pick-spk-tv-tower",
+      "title": "Sapporo TV Tower",
+      "nameLocal": "さっぽろテレビ塔",
+      "category": "viewpoint",
+      "summary": "1957 tower at the east end of Odori Park with a 90-metre deck looking straight down the park.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Sapporo TV Tower, Sapporo",
+      "lat": 43.06111,
+      "lon": 141.35646,
+      "verified": {
+        "source": "overture",
+        "id": "ceacf5b9-dfcf-4f7e-a210-e9895fd5fa5c",
+        "name": "さっぽろテレビ塔",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.061,
+        "authorLon": 141.356
+      }
+    },
+    {
+      "id": "pick-spk-clock-tower",
+      "title": "Sapporo Clock Tower",
+      "nameLocal": "札幌市時計台",
+      "category": "historic_site",
+      "summary": "A wooden 1878 drill hall with a still-working clock, one of the last American-style buildings from Sapporo's founding.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Sapporo Clock Tower, Sapporo",
+      "lat": 43.06253,
+      "lon": 141.35349,
+      "verified": {
+        "source": "overture",
+        "id": "2d04614d-a73c-4ba6-9d09-120a50c6369a",
+        "name": "Sapporo Clock Tower",
+        "distanceM": 12,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.0626,
+        "authorLon": 141.3536
+      }
+    },
+    {
+      "id": "pick-spk-nijo-market",
+      "title": "Nijo Market",
+      "nameLocal": "二条市場",
+      "category": "market",
+      "summary": "Downtown fish market of crab, sea urchin and salmon roe, with small counters serving kaisen-don rice bowls for breakfast.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Nijo Market, Sapporo",
+      "lat": 43.05861,
+      "lon": 141.35876,
+      "verified": {
+        "source": "overture",
+        "id": "78964a6b-fb15-4ff3-943b-f87c614cdfc2",
+        "name": "二条市場",
+        "distanceM": 76,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.059,
+        "authorLon": 141.358
+      }
+    },
+    {
+      "id": "pick-spk-jogai-market",
+      "title": "Sapporo Jogai Market",
+      "nameLocal": "さっぽろ場外市場",
+      "category": "market",
+      "summary": "Around 60 shops beside the central wholesale market selling Hokkaido crab, melons and seafood bowls from early morning.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Sapporo Jogai Market, Sapporo",
+      "lat": 43.07079,
+      "lon": 141.32016,
+      "verified": {
+        "source": "overture",
+        "id": "bb5b8c49-0360-4a41-bc7d-7bedff6f6267",
+        "name": "Sapporo Jogai Shijo",
+        "distanceM": 567,
+        "score": 0.686,
+        "release": "2026-12-16.0",
+        "authorLat": 43.068,
+        "authorLon": 141.326,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-spk-beer-museum",
+      "title": "Sapporo Beer Museum",
+      "nameLocal": "サッポロビール博物館",
+      "category": "museum",
+      "summary": "Red-brick 1890 brewery building telling the story of Japan's oldest beer brand, ending with a tasting.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Sapporo Beer Museum, Sapporo",
+      "lat": 43.07169,
+      "lon": 141.36894,
+      "verified": {
+        "source": "overture",
+        "id": "adc52a41-fe4f-43f5-9ccb-2f3e58c0bb0b",
+        "name": "サッポロビール博物館",
+        "distanceM": 77,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.071,
+        "authorLon": 141.369
+      }
+    },
+    {
+      "id": "pick-spk-beer-garden",
+      "title": "Sapporo Beer Garden",
+      "nameLocal": "サッポロビール園",
+      "category": "restaurant",
+      "summary": "Brick beer halls next to the museum serving all-you-can-eat jingisukan, Hokkaido's lamb grilled on a domed skillet.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "nightlife"
+      ],
+      "mapsQuery": "Sapporo Beer Garden, Sapporo",
+      "lat": 43.07339,
+      "lon": 141.37219,
+      "verified": {
+        "source": "overture",
+        "id": "3916e285-7b41-4111-be00-779de7af432d",
+        "name": "サッポロビール園 Garden Grill",
+        "distanceM": 374,
+        "score": 0.848,
+        "release": "2026-12-16.0",
+        "authorLat": 43.072,
+        "authorLon": 141.368
+      }
+    },
+    {
+      "id": "pick-spk-susukino",
+      "title": "Susukino",
+      "nameLocal": "すすきの",
+      "category": "nightlife",
+      "summary": "The biggest entertainment district north of Tokyo, with thousands of bars, izakaya and karaoke rooms around the Nikka sign.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Susukino, Sapporo",
+      "lat": 43.05422,
+      "lon": 141.35292,
+      "verified": {
+        "source": "overture",
+        "id": "1c09d93c-1a84-433f-a457-1d52ec0c57af",
+        "name": "すすきの 栄や",
+        "distanceM": 87,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 43.055,
+        "authorLon": 141.353
+      }
+    },
+    {
+      "id": "pick-spk-ramen-yokocho",
+      "title": "Ganso Ramen Yokocho",
+      "nameLocal": "元祖さっぽろラーメン横丁",
+      "category": "street_food",
+      "summary": "Narrow alley of around 17 ramen shops in Susukino, the place to try Sapporo's rich miso ramen late at night.",
+      "durationMin": 45,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "nightlife"
+      ],
+      "mapsQuery": "Ganso Ramen Yokocho, Sapporo",
+      "lat": 43.055,
+      "lon": 141.353,
+      "verified": null
+    },
+    {
+      "id": "pick-spk-mount-moiwa",
+      "title": "Mount Moiwa",
+      "nameLocal": "もいわ山",
+      "category": "viewpoint",
+      "summary": "Ropeway and mini cable car up to a summit deck with a celebrated night view over the city's grid of lights.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 22,
+      "mapsQuery": "Mount Moiwa, Sapporo",
+      "lat": 43.032,
+      "lon": 141.322,
+      "verified": null
+    },
+    {
+      "id": "pick-spk-hokkaido-jingu",
+      "title": "Hokkaido Jingu",
+      "nameLocal": "北海道神宮",
+      "category": "temple_shrine",
+      "summary": "Main shrine of Hokkaido in the woods of Maruyama Park, with cherry trees in May and the Rokkatei tea house by the gate.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Hokkaido Jingu, Sapporo",
+      "lat": 43.05433,
+      "lon": 141.30779,
+      "verified": {
+        "source": "overture",
+        "id": "a6da79c8-1b12-4ef7-b90a-29dcc7c95f0f",
+        "name": "Hokkaido Jingu",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.054,
+        "authorLon": 141.308
+      }
+    },
+    {
+      "id": "pick-spk-maruyama-park",
+      "title": "Maruyama Park",
+      "nameLocal": "円山公園",
+      "category": "park_garden",
+      "summary": "Wooded park beside the shrine with trails up Mount Maruyama and Sapporo's zoo at its edge.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Maruyama Park, Sapporo",
+      "lat": 43.0556,
+      "lon": 141.3116,
+      "verified": {
+        "source": "overture",
+        "id": "3e1ea0cf-5517-4dc8-8491-ae7d9b3a57e7",
+        "name": "円山公園",
+        "distanceM": 284,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.055,
+        "authorLon": 141.315
+      }
+    },
+    {
+      "id": "pick-spk-moerenuma-park",
+      "title": "Moerenuma Park",
+      "nameLocal": "モエレ沼公園",
+      "category": "park_garden",
+      "summary": "Park designed by sculptor Isamu Noguchi on a former landfill, with a glass pyramid, a sea fountain and an artificial mountain.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Moerenuma Park, Sapporo",
+      "lat": 43.12412,
+      "lon": 141.42841,
+      "verified": {
+        "source": "overture",
+        "id": "832c12ad-4016-4dd5-a8d5-a49f9c003f64",
+        "name": "モエレ沼",
+        "distanceM": 269,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 43.122,
+        "authorLon": 141.43
+      }
+    },
+    {
+      "id": "pick-spk-shiroi-koibito-park",
+      "title": "Shiroi Koibito Park",
+      "nameLocal": "白い恋人パーク",
+      "category": "dessert_bakery",
+      "summary": "Fairy-tale chocolate factory of the Shiroi Koibito biscuit, with production line views and cookie-decorating workshops.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "mapsQuery": "Shiroi Koibito Park, Sapporo",
+      "lat": 43.0887,
+      "lon": 141.27159,
+      "verified": {
+        "source": "overture",
+        "id": "789dd439-92e7-44f0-a96f-6e86afeb34c9",
+        "name": "白い恋人パーク",
+        "distanceM": 47,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.089,
+        "authorLon": 141.272
+      }
+    },
+    {
+      "id": "pick-spk-tanukikoji",
+      "title": "Tanukikoji Shopping Street",
+      "nameLocal": "狸小路商店街",
+      "category": "shopping",
+      "summary": "Covered arcade running seven blocks between Odori and Susukino, with drugstores, souvenir shops and soup curry places.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Tanukikoji Shopping Street, Sapporo",
+      "lat": 43.05717,
+      "lon": 141.35214,
+      "verified": {
+        "source": "overture",
+        "id": "025416a2-2b9f-4679-874a-d50708ac4cb4",
+        "name": "Tanukikoji Shopping Street",
+        "distanceM": 72,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.057,
+        "authorLon": 141.353
+      }
+    },
+    {
+      "id": "pick-spk-jozankei-onsen",
+      "title": "Jozankei Onsen",
+      "nameLocal": "定山渓温泉",
+      "category": "onsen_spa",
+      "summary": "Hot-spring town in a river gorge southwest of the city, with ryokan day baths, free foot baths and blazing autumn colour.",
+      "durationMin": 300,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Jozankei Onsen, Sapporo",
+      "lat": 42.96581,
+      "lon": 141.16153,
+      "verified": {
+        "source": "overture",
+        "id": "51c5cb6d-f54a-451f-a41d-cbcdd56fabac",
+        "name": "Jozankei Onzen",
+        "distanceM": 247,
+        "score": 0.905,
+        "release": "2026-12-16.0",
+        "authorLat": 42.968,
+        "authorLon": 141.162
+      }
+    },
+    {
+      "id": "pick-spk-historical-village",
+      "title": "Historical Village of Hokkaido",
+      "nameLocal": "北海道開拓の村",
+      "category": "museum",
+      "summary": "Open-air museum of over 50 relocated pioneer-era buildings, with a horse-drawn tram in summer and sleighs in winter.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Historical Village of Hokkaido, Sapporo",
+      "lat": 43.0482,
+      "lon": 141.49702,
+      "verified": {
+        "source": "overture",
+        "id": "3d8d4112-b40c-464a-89a0-68930a10f57b",
+        "name": "北海道開拓の村",
+        "distanceM": 23,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.048,
+        "authorLon": 141.497
+      }
+    },
+    {
+      "id": "pick-spk-okurayama",
+      "title": "Okurayama Ski Jump Stadium",
+      "nameLocal": "大倉山ジャンプ競技場",
+      "category": "viewpoint",
+      "summary": "The 1972 Olympic ski jump, where a chairlift takes you to the top of the jump for a dizzying view over the city.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Okurayama Ski Jump Stadium, Sapporo",
+      "lat": 43.05188,
+      "lon": 141.29012,
+      "verified": {
+        "source": "overture",
+        "id": "a47a393f-249d-4ef5-b5e6-fc30dc0042db",
+        "name": "大倉山ジャンプ競技場",
+        "distanceM": 695,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.046,
+        "authorLon": 141.293
+      }
+    },
+    {
+      "id": "pick-spk-hokkaido-university",
+      "title": "Hokkaido University",
+      "nameLocal": "北海道大学",
+      "category": "park_garden",
+      "summary": "Spacious campus north of the station with a golden ginkgo avenue in late autumn and a long poplar avenue.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Hokkaido University, Sapporo",
+      "lat": 43.07266,
+      "lon": 141.34219,
+      "verified": {
+        "source": "overture",
+        "id": "4119c066-7587-4d20-a7b3-d38952b1f3f6",
+        "name": "The Hokkaido University Museum",
+        "distanceM": 208,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.071,
+        "authorLon": 141.341
+      }
+    },
+    {
+      "id": "pick-spk-otaru-canal",
+      "title": "Otaru Canal",
+      "nameLocal": "小樽運河",
+      "category": "historic_site",
+      "summary": "Stone warehouses along a gaslit canal in the old port of Otaru, 40 minutes by train, known for glass workshops and sushi.",
+      "durationMin": 420,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Otaru Canal, Sapporo",
+      "lat": 43.19755,
+      "lon": 140.99397,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "4ca0b9a8-7f7f-429e-b682-29d6167c28b5",
+        "name": "小樽運河",
+        "distanceM": 161,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.199,
+        "authorLon": 140.994
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-spk-susukino",
+      "name": "Susukino",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": 43.055,
+      "lon": 141.353
+    },
+    {
+      "id": "area-spk-sapporo-station",
+      "name": "Around Sapporo Station",
+      "vibes": [
+        "transit",
+        "central"
+      ],
+      "lat": 43.068,
+      "lon": 141.351
+    },
+    {
+      "id": "area-spk-odori",
+      "name": "Odori",
+      "vibes": [
+        "central"
+      ],
+      "lat": 43.06,
+      "lon": 141.35
+    },
+    {
+      "id": "area-spk-nakajima-park",
+      "name": "Nakajima Park",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 43.045,
+      "lon": 141.354
+    }
+  ]
+}

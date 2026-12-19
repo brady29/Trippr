@@ -1,0 +1,679 @@
+{
+  "city": "LPL",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-lpl-royal-albert-dock",
+      "title": "Royal Albert Dock",
+      "category": "historic_site",
+      "summary": "Grade I-listed 1840s warehouses around a dock basin, now holding museums, cafés and bars on the waterfront.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Royal Albert Dock, Liverpool",
+      "lat": 53.4,
+      "lon": -2.992,
+      "verified": null
+    },
+    {
+      "id": "pick-lpl-merseyside-maritime-museum",
+      "title": "Merseyside Maritime Museum",
+      "category": "museum",
+      "summary": "Emigration, the Titanic and the Lusitania on the Albert Dock; the International Slavery Museum is on the top floor.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Merseyside Maritime Museum, Liverpool",
+      "lat": 53.401,
+      "lon": -2.994,
+      "verified": null
+    },
+    {
+      "id": "pick-lpl-beatles-story",
+      "title": "The Beatles Story",
+      "category": "museum",
+      "summary": "A walk-through history of the Beatles in the Albert Dock vaults, with a replica Cavern and Lennon's white piano room.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 45,
+      "mapsQuery": "The Beatles Story, Liverpool",
+      "lat": 53.39925,
+      "lon": -2.99197,
+      "verified": {
+        "source": "overture",
+        "id": "de0b3e07-610c-4084-8eb5-15fcd473e710",
+        "name": "The Beatles Story",
+        "distanceM": 27,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.399,
+        "authorLon": -2.992
+      }
+    },
+    {
+      "id": "pick-lpl-museum-of-liverpool",
+      "title": "Museum of Liverpool",
+      "category": "museum",
+      "summary": "The city's own story, from its docks and football rivalry to its music, in a striking building at Pier Head.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Museum of Liverpool, Liverpool",
+      "lat": 53.40324,
+      "lon": -2.9953,
+      "verified": {
+        "source": "overture",
+        "id": "893a0d35-8eab-44d4-8833-9686271c5587",
+        "name": "Museum of Liverpool",
+        "distanceM": 86,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.404,
+        "authorLon": -2.995
+      }
+    },
+    {
+      "id": "pick-lpl-liverpool-cathedral",
+      "title": "Liverpool Cathedral",
+      "category": "place_of_worship",
+      "summary": "Britain's largest cathedral, a sandstone Gothic Revival giant whose tower can be climbed for a view over the city.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Liverpool Cathedral, Liverpool",
+      "lat": 53.39764,
+      "lon": -2.97312,
+      "verified": {
+        "source": "overture",
+        "id": "5624506a-0118-4fd4-9e24-fe20b803b712",
+        "name": "Liverpool Cathedral",
+        "distanceM": 72,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.397,
+        "authorLon": -2.973
+      }
+    },
+    {
+      "id": "pick-lpl-metropolitan-cathedral",
+      "title": "Metropolitan Cathedral",
+      "category": "place_of_worship",
+      "summary": "A circular 1960s Catholic cathedral crowned with a stained-glass lantern that floods the interior with colour.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Metropolitan Cathedral, Liverpool",
+      "lat": 53.40387,
+      "lon": -2.96891,
+      "verified": {
+        "source": "overture",
+        "id": "d9aa4343-343c-4afa-8855-0169ae3047ae",
+        "name": "Metropolitan Cathedral Cafe",
+        "distanceM": 125,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.405,
+        "authorLon": -2.969
+      }
+    },
+    {
+      "id": "pick-lpl-walker-art-gallery",
+      "title": "Walker Art Gallery",
+      "category": "gallery",
+      "summary": "Old Masters, Pre-Raphaelites and modern British art in a neoclassical gallery on William Brown Street.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Walker Art Gallery, Liverpool",
+      "lat": 53.41001,
+      "lon": -2.97962,
+      "verified": {
+        "source": "overture",
+        "id": "ccf0cf57-ef9d-461c-9ad2-5d6cd3375828",
+        "name": "Walker Art Gallery",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.41,
+        "authorLon": -2.98
+      }
+    },
+    {
+      "id": "pick-lpl-world-museum",
+      "title": "World Museum",
+      "category": "museum",
+      "summary": "Natural history, Egyptian mummies and a planetarium in a big family-friendly museum beside the Walker.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "World Museum, Liverpool",
+      "lat": 53.40999,
+      "lon": -2.982,
+      "verified": {
+        "source": "overture",
+        "id": "3e126e84-c7d1-422d-8e75-6ebd20b02e91",
+        "name": "World Museum",
+        "distanceM": 1,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.41,
+        "authorLon": -2.982
+      }
+    },
+    {
+      "id": "pick-lpl-st-georges-hall",
+      "title": "St George's Hall",
+      "category": "historic_site",
+      "summary": "A vast neoclassical hall with a Minton-tiled floor and Victorian courtrooms and cells you can tour.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "St George's Hall, Liverpool",
+      "lat": 53.40836,
+      "lon": -2.98024,
+      "verified": {
+        "source": "overture",
+        "id": "a9c69fb1-0e25-47ec-988b-fb2238368811",
+        "name": "St George's Hall Liverpool",
+        "distanceM": 73,
+        "score": 0.744,
+        "release": "2026-12-16.0",
+        "authorLat": 53.409,
+        "authorLon": -2.98,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-lpl-cavern-club",
+      "title": "The Cavern Club",
+      "category": "performance",
+      "summary": "A rebuilt version of the cellar club where the Beatles played, with live bands from lunchtime on Mathew Street.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "The Cavern Club, Liverpool",
+      "lat": 53.39917,
+      "lon": -2.9914,
+      "verified": {
+        "source": "overture",
+        "id": "0af11f8f-466d-42cf-bb2d-cd684e6a4ea3",
+        "name": "Cavern club",
+        "distanceM": 792,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.406,
+        "authorLon": -2.988
+      }
+    },
+    {
+      "id": "pick-lpl-anfield",
+      "title": "Anfield",
+      "category": "sports_venue",
+      "summary": "Liverpool FC's stadium, with a tour of the dressing room and the tunnel past the 'This Is Anfield' sign.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "costCad": 55,
+      "mapsQuery": "Anfield, Liverpool",
+      "lat": 53.43083,
+      "lon": -2.96083,
+      "verified": {
+        "source": "overture",
+        "id": "b17a8d59-6332-4bbb-9212-b947309f3cdb",
+        "name": "Anfield",
+        "distanceM": 22,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.431,
+        "authorLon": -2.961
+      }
+    },
+    {
+      "id": "pick-lpl-mersey-ferry",
+      "title": "Mersey Ferry",
+      "nameLocal": "Mersey Ferries",
+      "category": "tour",
+      "summary": "A river cruise from Pier Head across to the Wirral and back, giving the best view of the Three Graces skyline.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Mersey Ferry, Liverpool",
+      "lat": 53.40461,
+      "lon": -2.9972,
+      "verified": {
+        "source": "overture",
+        "id": "727c881a-2003-4686-a230-385c1a9630fd",
+        "name": "Mersey Ferries",
+        "distanceM": 104,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.404,
+        "authorLon": -2.996
+      }
+    },
+    {
+      "id": "pick-lpl-royal-liver-building",
+      "title": "Royal Liver Building",
+      "category": "landmark",
+      "summary": "The clock-towered office building topped by the two Liver Birds; a guided tour climbs into the tower for 360-degree views.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Royal Liver Building, Liverpool",
+      "lat": 53.40597,
+      "lon": -2.99597,
+      "verified": {
+        "source": "overture",
+        "id": "1f92dc76-4ce5-4206-a3de-3d580e45798c",
+        "name": "Royal Liver Building",
+        "distanceM": 4,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.406,
+        "authorLon": -2.996
+      }
+    },
+    {
+      "id": "pick-lpl-sefton-park",
+      "title": "Sefton Park and Palm House",
+      "category": "park_garden",
+      "summary": "A Victorian park with a lake, rolling lawns and a restored three-tier glass Palm House full of exotic plants.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sefton Park and Palm House, Liverpool",
+      "lat": 53.38129,
+      "lon": -2.93527,
+      "verified": {
+        "source": "overture",
+        "id": "d4f8dc93-8fe9-4742-9521-7f7fde686aa5",
+        "name": "Sefton Park Palm House",
+        "distanceM": 139,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.382,
+        "authorLon": -2.937
+      }
+    },
+    {
+      "id": "pick-lpl-crosby-beach",
+      "title": "Crosby Beach and Another Place",
+      "category": "beach",
+      "summary": "Antony Gormley's 100 cast-iron figures stand across a wide tidal beach, staring out to sea; best at low tide.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Crosby Beach and Another Place, Liverpool",
+      "lat": 53.48098,
+      "lon": -3.04689,
+      "verified": {
+        "source": "overture",
+        "id": "d01e909f-f4e2-4360-bd1b-560b124845e5",
+        "name": "Another Place",
+        "distanceM": 232,
+        "score": 0.686,
+        "release": "2026-12-16.0",
+        "authorLat": 53.483,
+        "authorLon": -3.046,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-lpl-formby",
+      "title": "Formby Beach and Red Squirrel Reserve",
+      "category": "nature_spot",
+      "summary": "National Trust pinewoods where red squirrels survive, opening onto huge dunes and an empty sandy beach.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Formby Beach and Red Squirrel Reserve, Liverpool",
+      "lat": 53.56507,
+      "lon": -3.09646,
+      "verified": {
+        "source": "overture",
+        "id": "d2ee5a3f-21af-40ed-a929-28abe619d26b",
+        "name": "Formby Red Squirrel Reserve",
+        "distanceM": 1390,
+        "score": 0.906,
+        "release": "2026-12-16.0",
+        "authorLat": 53.553,
+        "authorLon": -3.091,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-lpl-port-sunlight",
+      "title": "Port Sunlight",
+      "category": "historic_site",
+      "summary": "A model village built by Lever Brothers for soap-factory workers, with gardens and the Lady Lever Art Gallery.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Port Sunlight, Liverpool",
+      "lat": 53.35493,
+      "lon": -2.99827,
+      "verified": {
+        "source": "overture",
+        "id": "c5967ddc-0602-44b7-a593-80304e24a65c",
+        "name": "Port Sunlight Museum",
+        "distanceM": 105,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.354,
+        "authorLon": -2.998
+      }
+    },
+    {
+      "id": "pick-lpl-speke-hall",
+      "title": "Speke Hall",
+      "category": "historic_site",
+      "summary": "A black-and-white Tudor manor house with priest holes and gardens near the airport, run by the National Trust.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Speke Hall, Liverpool",
+      "lat": 53.3359,
+      "lon": -2.87097,
+      "verified": {
+        "source": "overture",
+        "id": "d0ff054f-b2dd-469b-a330-0c935a6a8c27",
+        "name": "Speke Hall Maze",
+        "distanceM": 371,
+        "score": 0.818,
+        "release": "2026-12-16.0",
+        "authorLat": 53.339,
+        "authorLon": -2.873
+      }
+    },
+    {
+      "id": "pick-lpl-baltic-market",
+      "title": "Baltic Market",
+      "category": "street_food",
+      "summary": "A street-food hall of independent traders in a former brewery in the Baltic Triangle, busy on weekend evenings.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Baltic Market, Liverpool",
+      "lat": 53.39324,
+      "lon": -2.978,
+      "verified": {
+        "source": "overture",
+        "id": "ed29ba0b-4ae2-4260-8a3f-68ee446552a0",
+        "name": "Baltic Market",
+        "distanceM": 72,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.393,
+        "authorLon": -2.979
+      }
+    },
+    {
+      "id": "pick-lpl-philharmonic-dining-rooms",
+      "title": "Philharmonic Dining Rooms",
+      "category": "bar",
+      "summary": "An ornate Victorian pub with mosaic floors, carved wood and famously grand marble urinals in the gents.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Philharmonic Dining Rooms, Liverpool",
+      "lat": 53.40174,
+      "lon": -2.97044,
+      "verified": {
+        "source": "overture",
+        "id": "825dba00-65c1-4844-9044-658361a7442d",
+        "name": "The Philharmonic Dining Rooms",
+        "distanceM": 87,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.401,
+        "authorLon": -2.97
+      }
+    },
+    {
+      "id": "pick-lpl-bold-street",
+      "title": "Bold Street",
+      "category": "shopping",
+      "summary": "A sloping street of independent cafés, vintage shops and international restaurants, ending at the bombed-out St Luke's Church.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "mapsQuery": "Bold Street, Liverpool",
+      "lat": 53.40246,
+      "lon": -2.97686,
+      "verified": {
+        "source": "overture",
+        "id": "1d762053-ba18-44b7-a37b-b1c7657367df",
+        "name": "Bold Street Coffee",
+        "distanceM": 151,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.402,
+        "authorLon": -2.979
+      }
+    },
+    {
+      "id": "pick-lpl-lark-lane",
+      "title": "Lark Lane",
+      "category": "bar",
+      "summary": "A villagey street by Sefton Park with pubs, cafés and small restaurants, popular for long Sunday afternoons.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Lark Lane, Liverpool",
+      "lat": 53.37971,
+      "lon": -2.94803,
+      "verified": {
+        "source": "overture",
+        "id": "c607be4f-58a8-45c3-b7f4-7733dff3dbf9",
+        "name": "No 1 Lark Lane",
+        "distanceM": 1007,
+        "score": 0.941,
+        "release": "2026-12-16.0",
+        "authorLat": 53.381,
+        "authorLon": -2.933
+      }
+    },
+    {
+      "id": "pick-lpl-seel-street",
+      "title": "Seel Street",
+      "category": "nightlife",
+      "summary": "The core of the Ropewalks nightlife district, a strip of bars, clubs and live music venues in old warehouses.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Seel Street, Liverpool",
+      "lat": 53.4026,
+      "lon": -2.98089,
+      "verified": {
+        "source": "overture",
+        "id": "04f9f920-bf29-4d6e-b83a-707f896c2b65",
+        "name": "The Seel Street Hotel",
+        "distanceM": 155,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.402,
+        "authorLon": -2.983
+      }
+    },
+    {
+      "id": "pick-lpl-chester",
+      "title": "Chester",
+      "category": "historic_site",
+      "summary": "A walled Roman city with medieval two-level shopping galleries called the Rows and a cathedral, half an hour by train.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Chester, Liverpool",
+      "lat": 53.18993,
+      "lon": -2.89171,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "b7a3265a-b1e7-48d1-99c6-c79c481897c6",
+        "name": "Chester",
+        "distanceM": 128,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.191,
+        "authorLon": -2.891
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-lpl-ropewalks",
+      "name": "City Centre and Ropewalks",
+      "vibes": [
+        "central",
+        "transit",
+        "nightlife"
+      ],
+      "lat": 53.404,
+      "lon": -2.98
+    },
+    {
+      "id": "area-lpl-baltic-triangle",
+      "name": "Baltic Triangle",
+      "vibes": [
+        "food",
+        "nightlife",
+        "budget"
+      ],
+      "lat": 53.396,
+      "lon": -2.982
+    },
+    {
+      "id": "area-lpl-waterfront",
+      "name": "Waterfront and Albert Dock",
+      "vibes": [
+        "culture",
+        "central"
+      ],
+      "lat": 53.401,
+      "lon": -2.991
+    },
+    {
+      "id": "area-lpl-georgian-quarter",
+      "name": "Georgian Quarter",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 53.401,
+      "lon": -2.97
+    }
+  ]
+}

@@ -1,0 +1,602 @@
+{
+  "city": "TAO",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-tao-zhanqiao-pier",
+      "title": "Zhanqiao Pier",
+      "nameLocal": "栈桥",
+      "category": "landmark",
+      "summary": "Long pier from 1892 ending at the Huilan Pavilion, the start of a seafront walk past German-era buildings.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Zhanqiao Pier, Qingdao",
+      "lat": 36.06038,
+      "lon": 120.32384,
+      "verified": {
+        "source": "overture",
+        "id": "24750657-6a3f-4e98-8e7a-9b4dcfcaf00b",
+        "name": "栈桥",
+        "distanceM": 461,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.059,
+        "authorLon": 120.319
+      }
+    },
+    {
+      "id": "pick-tao-tsingtao-beer-museum",
+      "title": "Tsingtao Beer Museum",
+      "nameLocal": "青岛啤酒博物馆",
+      "category": "museum",
+      "summary": "Original 1903 German brewery buildings with the brewing story and fresh unfiltered beer tastings at the end.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Tsingtao Beer Museum, Qingdao",
+      "lat": 36.07899,
+      "lon": 120.34304,
+      "verified": {
+        "source": "overture",
+        "id": "06ff431c-3705-4198-8d45-c7d38ee9d4ae",
+        "name": "Tsingtao Beer Museum",
+        "distanceM": 629,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.075,
+        "authorLon": 120.348
+      }
+    },
+    {
+      "id": "pick-tao-dengzhou-road-beer-street",
+      "title": "Dengzhou Road Beer Street",
+      "nameLocal": "登州路啤酒街",
+      "category": "bar",
+      "summary": "Street of beer halls outside the brewery pouring fresh Tsingtao, often sold by the bag, with grilled clams and squid.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Dengzhou Road Beer Street, Qingdao",
+      "lat": 36.076,
+      "lon": 120.35,
+      "verified": null
+    },
+    {
+      "id": "pick-tao-badaguan",
+      "title": "Badaguan",
+      "nameLocal": "八大关",
+      "category": "historic_site",
+      "summary": "Leafy villa district of 1930s European-style houses on streets named after old passes, each lined with a different tree.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Badaguan, Qingdao",
+      "lat": 36.0512,
+      "lon": 120.36005,
+      "verified": {
+        "source": "overture",
+        "id": "d6a686c8-ac74-479f-bb77-44656876f262",
+        "name": "Ba Da Guan",
+        "distanceM": 473,
+        "score": 0.822,
+        "release": "2026-12-16.0",
+        "authorLat": 36.05,
+        "authorLon": 120.355
+      }
+    },
+    {
+      "id": "pick-tao-little-fish-hill",
+      "title": "Little Fish Hill Park",
+      "nameLocal": "小鱼山公园",
+      "category": "viewpoint",
+      "summary": "Small hilltop pavilion with a 360° view of red roofs, the old town and Huiquan Bay.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Little Fish Hill Park, Qingdao",
+      "lat": 36.056,
+      "lon": 120.333,
+      "verified": null
+    },
+    {
+      "id": "pick-tao-signal-hill",
+      "title": "Signal Hill Park",
+      "nameLocal": "信号山公园",
+      "category": "viewpoint",
+      "summary": "Hill with three red mushroom-shaped towers giving the best panorama of the German quarter's tiled roofs.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Signal Hill Park, Qingdao",
+      "lat": 36.064,
+      "lon": 120.333,
+      "verified": null
+    },
+    {
+      "id": "pick-tao-governors-residence",
+      "title": "German Governor's Residence",
+      "nameLocal": "德国总督楼旧址",
+      "category": "castle_palace",
+      "summary": "Ornate 1908 residence of the German governor, with original furnishings and a piano Mao is said to have played.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 4,
+      "mapsQuery": "German Governor's Residence, Qingdao",
+      "lat": 36.06437,
+      "lon": 120.32623,
+      "verified": {
+        "source": "overture",
+        "id": "78f01e86-326c-4d8b-8df8-6b0e3d066e07",
+        "name": "德国总督楼旧址",
+        "distanceM": 792,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.065,
+        "authorLon": 120.335
+      }
+    },
+    {
+      "id": "pick-tao-st-michaels-cathedral",
+      "title": "St. Michael's Cathedral",
+      "nameLocal": "天主教堂",
+      "category": "place_of_worship",
+      "summary": "Twin-spired 1934 Catholic cathedral rising above the old town lanes, popular with wedding photographers.",
+      "durationMin": 40,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "St. Michael's Cathedral, Qingdao",
+      "lat": 36.06747,
+      "lon": 120.31525,
+      "verified": {
+        "source": "overture",
+        "id": "a6bdab71-06a9-44d3-9c59-2a48287025c1",
+        "name": "St. Michael's Cathedral, Qingdao",
+        "distanceM": 609,
+        "score": 0.844,
+        "release": "2026-12-16.0",
+        "authorLat": 36.067,
+        "authorLon": 120.322
+      }
+    },
+    {
+      "id": "pick-tao-no-1-beach",
+      "title": "No. 1 Bathing Beach",
+      "nameLocal": "第一海水浴场",
+      "category": "beach",
+      "summary": "City-centre sandy beach on Huiquan Bay backed by the Badaguan villas; busiest on summer afternoons.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "No. 1 Bathing Beach, Qingdao",
+      "lat": 36.05663,
+      "lon": 120.33597,
+      "verified": {
+        "source": "overture",
+        "id": "9cd3b52f-8dfd-4c97-b4ea-0afdfe6b71f1",
+        "name": "青島第一海水浴場",
+        "distanceM": 744,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 36.055,
+        "authorLon": 120.344,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-tao-lu-xun-park",
+      "title": "Lu Xun Park",
+      "nameLocal": "鲁迅公园",
+      "category": "park_garden",
+      "summary": "Seaside park of red rocks and pine trees on the waterfront path between Zhanqiao and No. 1 Beach.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lu Xun Park, Qingdao",
+      "lat": 36.05472,
+      "lon": 120.32726,
+      "verified": {
+        "source": "overture",
+        "id": "6b677437-d592-40a6-99bd-3455cc021ecd",
+        "name": "Lu Xun Park (Qingdao)",
+        "distanceM": 353,
+        "score": 0.719,
+        "release": "2026-12-16.0",
+        "authorLat": 36.057,
+        "authorLon": 120.33,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-tao-underwater-world",
+      "title": "Qingdao Underwater World",
+      "nameLocal": "青岛海底世界",
+      "category": "aquarium_zoo",
+      "summary": "Aquarium on the seafront with a walk-through tunnel and the old Qingdao Aquarium building from 1932.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "mapsQuery": "Qingdao Underwater World, Qingdao",
+      "lat": 36.05657,
+      "lon": 120.33062,
+      "verified": {
+        "source": "overture",
+        "id": "ac7ac750-2777-4a81-97e5-b87d67d3b464",
+        "name": "青島海底世界",
+        "distanceM": 310,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 36.056,
+        "authorLon": 120.334,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-tao-navy-museum",
+      "title": "China Navy Museum",
+      "nameLocal": "中国海军博物馆",
+      "category": "museum",
+      "summary": "Warships and submarines moored by the seafront, with indoor galleries on the history of China's navy.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "China Navy Museum, Qingdao",
+      "lat": 36.059,
+      "lon": 120.326,
+      "verified": null
+    },
+    {
+      "id": "pick-tao-zhongshan-park",
+      "title": "Zhongshan Park",
+      "nameLocal": "中山公园",
+      "category": "park_garden",
+      "summary": "Large city park famed for its cherry blossom avenue in April, with a cable car up to the TV tower hill.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Zhongshan Park, Qingdao",
+      "lat": 36.06222,
+      "lon": 120.34398,
+      "verified": {
+        "source": "overture",
+        "id": "4282f236-ba0a-4104-b13f-855382841c8b",
+        "name": "中山公园 Zhongshan Park",
+        "distanceM": 503,
+        "score": 0.818,
+        "release": "2026-12-16.0",
+        "authorLat": 36.058,
+        "authorLon": 120.346
+      }
+    },
+    {
+      "id": "pick-tao-may-fourth-square",
+      "title": "May Fourth Square",
+      "nameLocal": "五四广场",
+      "category": "landmark",
+      "summary": "Waterfront plaza with the red spiral May Wind sculpture; the skyscrapers behind it hold a light show at night.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "May Fourth Square, Qingdao",
+      "lat": 36.0714,
+      "lon": 120.39103,
+      "verified": {
+        "source": "overture",
+        "id": "293fb1e5-3c7d-438f-819c-0c42a97bef12",
+        "name": "五四广场",
+        "distanceM": 1178,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.062,
+        "authorLon": 120.385
+      }
+    },
+    {
+      "id": "pick-tao-olympic-sailing-center",
+      "title": "Olympic Sailing Center",
+      "nameLocal": "奥帆中心",
+      "category": "viewpoint",
+      "summary": "Marina from the 2008 Olympic sailing events, with a breakwater walk and boat trips out into the bay.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Olympic Sailing Center, Qingdao",
+      "lat": 36.0604,
+      "lon": 120.38946,
+      "verified": {
+        "source": "overture",
+        "id": "c0c188a3-c826-4851-ac13-6fcfee571c0f",
+        "name": "Qingdao Olympic Sailing Center",
+        "distanceM": 584,
+        "score": 0.851,
+        "release": "2026-12-16.0",
+        "authorLat": 36.056,
+        "authorLon": 120.393
+      }
+    },
+    {
+      "id": "pick-tao-shilaoren-beach",
+      "title": "Shilaoren Beach",
+      "nameLocal": "石老人海水浴场",
+      "category": "beach",
+      "summary": "Long beach in the east of the city named after the Old Man Rock sea stack offshore.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Shilaoren Beach, Qingdao",
+      "lat": 36.09319,
+      "lon": 120.46642,
+      "verified": {
+        "source": "overture",
+        "id": "31b9e860-fe75-4eab-85d7-5bdf9f2c4f32",
+        "name": "Shilaoren Beach",
+        "distanceM": 449,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.096,
+        "authorLon": 120.47
+      }
+    },
+    {
+      "id": "pick-tao-golden-beach",
+      "title": "Golden Sand Beach",
+      "nameLocal": "金沙滩",
+      "category": "beach",
+      "summary": "Wide fine-sand beach in Huangdao across Jiaozhou Bay, reached through the undersea tunnel.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Golden Sand Beach, Qingdao",
+      "lat": 35.95749,
+      "lon": 120.24292,
+      "verified": {
+        "source": "overture",
+        "id": "81fe3357-47e4-49d3-9312-de537ce01d4e",
+        "name": "Golden Sand Beach",
+        "distanceM": 1489,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.963,
+        "authorLon": 120.258
+      }
+    },
+    {
+      "id": "pick-tao-pichaiyuan",
+      "title": "Pichaiyuan",
+      "nameLocal": "劈柴院",
+      "category": "street_food",
+      "summary": "Old courtyard lanes off Zhongshan Road crammed with stalls selling clams, squid skewers and Qingdao snacks.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Pichaiyuan, Qingdao",
+      "lat": 36.068,
+      "lon": 120.32,
+      "verified": null
+    },
+    {
+      "id": "pick-tao-yunxiao-road",
+      "title": "Yunxiao Road",
+      "nameLocal": "云霄路美食街",
+      "category": "street_food",
+      "summary": "Seafood street in the new town where locals eat clams with chilli, mackerel dumplings and draught Tsingtao.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Yunxiao Road, Qingdao",
+      "lat": 36.071,
+      "lon": 120.393,
+      "verified": null
+    },
+    {
+      "id": "pick-tao-taidong-pedestrian-street",
+      "title": "Taidong Pedestrian Street",
+      "nameLocal": "台东步行街",
+      "category": "shopping",
+      "summary": "Busy shopping street with buildings painted as a giant mural and a night market spreading through side streets.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Taidong Pedestrian Street, Qingdao",
+      "lat": 36.08288,
+      "lon": 120.35115,
+      "verified": {
+        "source": "overture",
+        "id": "586b8bdc-d8b0-4d8a-ac98-d00ddddbe2b9",
+        "name": "Dengba Inn (Taidong Pedestrian Street)",
+        "distanceM": 469,
+        "score": 0.836,
+        "release": "2026-12-16.0",
+        "authorLat": 36.087,
+        "authorLon": 120.35
+      }
+    },
+    {
+      "id": "pick-tao-tuandao-market",
+      "title": "Tuandao Farmers Market",
+      "nameLocal": "团岛农贸市场",
+      "category": "market",
+      "summary": "Seafood market at the tip of the old peninsula; buy shellfish and have a nearby kitchen cook it for a small fee.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Tuandao Farmers Market, Qingdao",
+      "lat": 36.06365,
+      "lon": 120.29662,
+      "verified": {
+        "source": "overture",
+        "id": "d261cd76-51a0-4665-b59a-d30bfccedc63",
+        "name": "团岛农贸市场",
+        "distanceM": 1548,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.05,
+        "authorLon": 120.3
+      }
+    },
+    {
+      "id": "pick-tao-laoshan",
+      "title": "Laoshan",
+      "nameLocal": "崂山",
+      "category": "hike",
+      "summary": "Granite coastal mountain with Daoist temples such as Taiqing Palace and the spring water used for Tsingtao beer.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Laoshan, Qingdao",
+      "dayTrip": true,
+      "lat": 36.13847,
+      "lon": 120.66958,
+      "verified": {
+        "source": "overture",
+        "id": "6a8d8057-5a32-4b68-a7b5-8417055a40a7",
+        "name": "Laoshan Park & Temple",
+        "distanceM": 877,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.14,
+        "authorLon": 120.66
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-tao-old-town",
+      "name": "Old Town around Zhongshan Road",
+      "vibes": [
+        "culture",
+        "transit"
+      ],
+      "lat": 36.066,
+      "lon": 120.32
+    },
+    {
+      "id": "area-tao-may-fourth-square",
+      "name": "May Fourth Square and Shinan East",
+      "vibes": [
+        "central",
+        "food",
+        "nightlife"
+      ],
+      "lat": 36.063,
+      "lon": 120.385
+    },
+    {
+      "id": "area-tao-badaguan",
+      "name": "Badaguan",
+      "vibes": [
+        "quiet",
+        "beach"
+      ],
+      "lat": 36.05,
+      "lon": 120.355
+    },
+    {
+      "id": "area-tao-shilaoren",
+      "name": "Shilaoren",
+      "vibes": [
+        "beach"
+      ],
+      "lat": 36.098,
+      "lon": 120.47
+    }
+  ]
+}

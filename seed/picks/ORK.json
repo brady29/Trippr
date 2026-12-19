@@ -1,0 +1,575 @@
+{
+  "city": "ORK",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-ork-english-market",
+      "title": "English Market",
+      "category": "market",
+      "summary": "A covered market trading since 1788, with butchers, fishmongers and stalls for local specialities like spiced beef.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "English Market, Cork",
+      "lat": 51.8979,
+      "lon": -8.47384,
+      "verified": {
+        "source": "overture",
+        "id": "f36e1cc2-5ecc-4a83-be3b-3c996b7c5773",
+        "name": "English Market",
+        "distanceM": 81,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.898,
+        "authorLon": -8.475
+      }
+    },
+    {
+      "id": "pick-ork-st-fin-barres-cathedral",
+      "title": "St Fin Barre's Cathedral",
+      "category": "place_of_worship",
+      "summary": "A triple-spired Gothic Revival cathedral by William Burges, with richly carved and painted interiors.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 12,
+      "mapsQuery": "St Fin Barre's Cathedral, Cork",
+      "lat": 51.9002,
+      "lon": -8.48808,
+      "verified": {
+        "source": "overture",
+        "id": "66e20c56-19f2-4529-8aec-e9017744cf88",
+        "name": "St. Fin Barre's Cathedral",
+        "distanceM": 755,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.895,
+        "authorLon": -8.481
+      }
+    },
+    {
+      "id": "pick-ork-shandon-bells",
+      "title": "Shandon Bells and Tower",
+      "nameLocal": "St Anne's Church, Shandon",
+      "category": "viewpoint",
+      "summary": "Climb the tower of St Anne's Church in Shandon, ring its eight bells yourself and look out over the city.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Shandon Bells and Tower, Cork",
+      "lat": 51.90326,
+      "lon": -8.47599,
+      "verified": {
+        "source": "overture",
+        "id": "d14d0c15-e4ef-443d-bae7-0a22e2362235",
+        "name": "Shandon Bells & Tower",
+        "distanceM": 75,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.903,
+        "authorLon": -8.477
+      }
+    },
+    {
+      "id": "pick-ork-cork-city-gaol",
+      "title": "Cork City Gaol",
+      "category": "historic_site",
+      "summary": "A castle-like 19th-century prison on a hill, with wax figures in the cells telling the inmates' stories.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 18,
+      "mapsQuery": "Cork City Gaol, Cork",
+      "lat": 51.89926,
+      "lon": -8.49895,
+      "verified": {
+        "source": "overture",
+        "id": "ae7beb3e-901e-433c-b7a7-8c7cd7dada69",
+        "name": "Cork City Gaol",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.899,
+        "authorLon": -8.498
+      }
+    },
+    {
+      "id": "pick-ork-crawford-art-gallery",
+      "title": "Crawford Art Gallery",
+      "category": "gallery",
+      "summary": "Irish art from the 18th century to now, plus Canova casts, in the old Custom House beside the Opera House.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Crawford Art Gallery, Cork",
+      "lat": 51.89984,
+      "lon": -8.4733,
+      "verified": {
+        "source": "overture",
+        "id": "61ab169b-4040-4389-941e-91aee761b9bc",
+        "name": "Crawford Art Gallery",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.9,
+        "authorLon": -8.474
+      }
+    },
+    {
+      "id": "pick-ork-elizabeth-fort",
+      "title": "Elizabeth Fort",
+      "category": "historic_site",
+      "summary": "A 17th-century star fort above the city, whose walls you can walk for views over the rooftops.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Elizabeth Fort, Cork",
+      "lat": 51.89452,
+      "lon": -8.47758,
+      "verified": {
+        "source": "overture",
+        "id": "f58d9b49-6d26-4a02-94d8-fb0ce7e70a5b",
+        "name": "Elizabeth Fort",
+        "distanceM": 67,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.895,
+        "authorLon": -8.477
+      }
+    },
+    {
+      "id": "pick-ork-cork-butter-museum",
+      "title": "Cork Butter Museum",
+      "category": "museum",
+      "summary": "The story of the world's largest butter market, once at the heart of Shandon, and Ireland's dairy trade.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Cork Butter Museum, Cork",
+      "lat": 51.90277,
+      "lon": -8.47663,
+      "verified": {
+        "source": "overture",
+        "id": "b0780001-ef5f-4a03-9ed6-87774e8c47ee",
+        "name": "The Butter Museum",
+        "distanceM": 50,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": 51.903,
+        "authorLon": -8.476,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-ork-ucc",
+      "title": "University College Cork",
+      "category": "historic_site",
+      "summary": "A Gothic Revival quadrangle with a collection of Ogham stones and a riverside campus to stroll.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "University College Cork, Cork",
+      "lat": 51.89283,
+      "lon": -8.49137,
+      "verified": {
+        "source": "overture",
+        "id": "14b402d8-95b0-415d-a68b-24c6619feed6",
+        "name": "University College Cork Library",
+        "distanceM": 137,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 51.894,
+        "authorLon": -8.492
+      }
+    },
+    {
+      "id": "pick-ork-fitzgeralds-park",
+      "title": "Fitzgerald's Park",
+      "category": "park_garden",
+      "summary": "A riverside park on the Lee with sculptures, a pond, a playground and a small museum.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Fitzgerald's Park, Cork",
+      "lat": 51.896,
+      "lon": -8.493,
+      "verified": null
+    },
+    {
+      "id": "pick-ork-cork-opera-house",
+      "title": "Cork Opera House",
+      "category": "performance",
+      "summary": "The city's main theatre for opera, comedy, musicals and concerts, on Emmet Place by the river.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Cork Opera House, Cork",
+      "lat": 51.90026,
+      "lon": -8.47267,
+      "verified": {
+        "source": "overture",
+        "id": "ff6adb17-42e0-463e-8b47-a6f92da5cd49",
+        "name": "Cork Opera House",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.9,
+        "authorLon": -8.473
+      }
+    },
+    {
+      "id": "pick-ork-blackrock-castle-observatory",
+      "title": "Blackrock Castle Observatory",
+      "category": "science_tech",
+      "summary": "A 16th-century riverside castle turned astronomy centre, reached by the riverside walkway from the city.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "rain",
+        "views"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Blackrock Castle Observatory, Cork",
+      "lat": 51.89995,
+      "lon": -8.4024,
+      "verified": {
+        "source": "overture",
+        "id": "c042baed-4a00-4380-a6cb-c58361c78eb6",
+        "name": "Blackrock Castle Observatory",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.9,
+        "authorLon": -8.403
+      }
+    },
+    {
+      "id": "pick-ork-oliver-plunkett-street",
+      "title": "Oliver Plunkett Street",
+      "category": "shopping",
+      "summary": "A busy street of shops, pubs and cafés, with the English Market and Princes Street close by.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "mapsQuery": "Oliver Plunkett Street, Cork",
+      "lat": 51.89734,
+      "lon": -8.47296,
+      "verified": {
+        "source": "overture",
+        "id": "aeee1998-457e-43d8-9d30-88fc498e0a8f",
+        "name": "Oliver Plunkett Street",
+        "distanceM": 216,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.898,
+        "authorLon": -8.47
+      }
+    },
+    {
+      "id": "pick-ork-sin-e",
+      "title": "Sin É",
+      "category": "bar",
+      "summary": "A cosy, cluttered pub on Coburg Street with traditional music sessions that draw local players.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Sin É, Cork",
+      "lat": 51.90177,
+      "lon": -8.47105,
+      "verified": {
+        "source": "overture",
+        "id": "cbad0146-c1fa-4e27-aa74-8a9f86de6fab",
+        "name": "Sin É",
+        "distanceM": 70,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.902,
+        "authorLon": -8.472
+      }
+    },
+    {
+      "id": "pick-ork-franciscan-well",
+      "title": "Franciscan Well Brewery",
+      "category": "bar",
+      "summary": "A brewpub on the site of a medieval friary, with a big beer garden and wood-fired pizza at weekends.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Franciscan Well Brewery, Cork",
+      "lat": 51.90102,
+      "lon": -8.48203,
+      "verified": {
+        "source": "overture",
+        "id": "e123a197-c8cd-434e-921c-9393bef5d48c",
+        "name": "Franciscan Well Brewery",
+        "distanceM": 130,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.902,
+        "authorLon": -8.481
+      }
+    },
+    {
+      "id": "pick-ork-blarney-castle",
+      "title": "Blarney Castle",
+      "category": "castle_palace",
+      "summary": "A medieval tower house with the Blarney Stone at the top, set in large gardens including a poison garden.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Blarney Castle, Cork",
+      "lat": 51.9325,
+      "lon": -8.56734,
+      "verified": {
+        "source": "overture",
+        "id": "7fc83659-0fdb-4e5e-9fbd-b9adcff37a86",
+        "name": "Blarney Castle Hotel",
+        "distanceM": 463,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.929,
+        "authorLon": -8.571
+      }
+    },
+    {
+      "id": "pick-ork-fota-wildlife-park",
+      "title": "Fota Wildlife Park",
+      "category": "aquarium_zoo",
+      "summary": "An open park on Fota Island where giraffes, cheetahs and lemurs roam large enclosures, reached by train.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Fota Wildlife Park, Cork",
+      "lat": 51.89087,
+      "lon": -8.30695,
+      "verified": {
+        "source": "overture",
+        "id": "d226e064-4377-4858-bf41-ca664f08aafe",
+        "name": "Fota Wildlife Park",
+        "distanceM": 73,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.891,
+        "authorLon": -8.308
+      }
+    },
+    {
+      "id": "pick-ork-cobh-heritage-centre",
+      "title": "Cobh Heritage Centre",
+      "nameLocal": "The Queenstown Story",
+      "category": "museum",
+      "summary": "The story of Irish emigration and the Titanic's last port of call, in the old railway station at Cobh.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 18,
+      "mapsQuery": "Cobh Heritage Centre, Cork",
+      "lat": 51.84894,
+      "lon": -8.29897,
+      "verified": {
+        "source": "overture",
+        "id": "2dd598ce-eef6-4179-909b-4580de8db8a5",
+        "name": "Cobh Heritage Centre",
+        "distanceM": 179,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.85,
+        "authorLon": -8.297
+      }
+    },
+    {
+      "id": "pick-ork-spike-island",
+      "title": "Spike Island",
+      "category": "historic_site",
+      "summary": "A star-shaped fortress and former prison island in Cork Harbour, reached by ferry from Cobh.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Spike Island, Cork",
+      "lat": 51.83446,
+      "lon": -8.28624,
+      "verified": {
+        "source": "overture",
+        "id": "342feb11-d698-4a78-be1a-c3b836e81d63",
+        "name": "Spike Island",
+        "distanceM": 230,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.836,
+        "authorLon": -8.284
+      }
+    },
+    {
+      "id": "pick-ork-jameson-midleton",
+      "title": "Jameson Distillery Midleton",
+      "category": "tour",
+      "summary": "Tours of the old distillery buildings and warehouses where Jameson is made, with a tasting at the end.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Jameson Distillery Midleton, Cork",
+      "lat": 51.9133,
+      "lon": -8.16909,
+      "verified": {
+        "source": "overture",
+        "id": "10ca46e8-3652-4cdb-bbfc-c2f00496e89a",
+        "name": "Midleton Distillery Experience",
+        "distanceM": 411,
+        "score": 0.679,
+        "release": "2026-12-16.0",
+        "authorLat": 51.916,
+        "authorLon": -8.165,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-ork-kinsale",
+      "title": "Kinsale",
+      "category": "historic_site",
+      "summary": "A harbour town of colourful streets and seafood restaurants, guarded by the 17th-century Charles Fort.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Kinsale, Cork",
+      "lat": 51.70631,
+      "lon": -8.52425,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "e30e70c2-f6a7-4733-8839-290345885476",
+        "name": "Kinsale Museum",
+        "distanceM": 159,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.706,
+        "authorLon": -8.522
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-ork-city-centre",
+      "name": "City Centre (the Island)",
+      "vibes": [
+        "central",
+        "food",
+        "nightlife"
+      ],
+      "lat": 51.898,
+      "lon": -8.472
+    },
+    {
+      "id": "area-ork-victorian-quarter",
+      "name": "Victorian Quarter (MacCurtain Street)",
+      "vibes": [
+        "transit",
+        "nightlife",
+        "food"
+      ],
+      "lat": 51.902,
+      "lon": -8.467
+    },
+    {
+      "id": "area-ork-shandon",
+      "name": "Shandon",
+      "vibes": [
+        "culture",
+        "budget",
+        "quiet"
+      ],
+      "lat": 51.903,
+      "lon": -8.477
+    }
+  ]
+}

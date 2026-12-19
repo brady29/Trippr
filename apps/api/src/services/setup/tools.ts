@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { dailyEstimateCad, quoteLeg, type BudgetStyle, type LegEvidence, type LegQuote, type PlaceFacts } from "@gadaboo/rules";
 import type { Repositories } from "../../repositories";
@@ -24,8 +24,24 @@ export function loadKnownAreas(seedDir: string | null): (cityCode: string) => Kn
       byCity = new Map();
       try {
         if (seedDir) {
-          const file = JSON.parse(readFileSync(join(seedDir, "areas.json"), "utf8")) as { areas?: KnownArea[] };
-          for (const a of file.areas ?? []) byCity.set(a.city, [...(byCity.get(a.city) ?? []), a]);
+          if (existsSync(join(seedDir, "areas.json"))) {
+            const file = JSON.parse(readFileSync(join(seedDir, "areas.json"), "utf8")) as { areas?: KnownArea[] };
+            for (const a of file.areas ?? []) byCity.set(a.city, [...(byCity.get(a.city) ?? []), a]);
+          }
+          // The neighbourhoods written with the picks (seed/picks/, docs/picks.md): for world-list cities they are
+          // only there. One already in areas.json (same name) isn't listed twice.
+          const dir = join(seedDir, "picks");
+          for (const name of existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".json")) : []) {
+            try {
+              const doc = JSON.parse(readFileSync(join(dir, name), "utf8")) as { city?: string; areas?: Omit<KnownArea, "city">[] };
+              if (!doc.city) continue;
+              const have = byCity.get(doc.city) ?? [];
+              const fresh = (doc.areas ?? []).filter((a) => !have.some((h) => h.name === a.name)).map((a) => ({ ...a, city: doc.city! }));
+              if (fresh.length) byCity.set(doc.city, [...have, ...fresh]);
+            } catch {
+              // A broken picks file is reported by seed/validate-seed.mjs; the planners do without it.
+            }
+          }
         }
       } catch {
         // No seed folder (a test, or a build without it): the planners do without.

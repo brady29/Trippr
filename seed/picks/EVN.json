@@ -1,0 +1,584 @@
+{
+  "city": "EVN",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-evn-republic-square",
+      "title": "Republic Square",
+      "nameLocal": "Հանրապետության հրապարակ",
+      "category": "landmark",
+      "summary": "An oval of pink tuff government buildings; the musical fountains play on summer evenings.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Republic Square, Yerevan",
+      "lat": 40.17805,
+      "lon": 44.51315,
+      "verified": {
+        "source": "overture",
+        "id": "1e0fe73e-aa6d-4d46-8f5d-5f258b6306d3",
+        "name": "Հանրապետության հրապարակ",
+        "distanceM": 14,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.178,
+        "authorLon": 44.513
+      }
+    },
+    {
+      "id": "pick-evn-cascade",
+      "title": "Cascade Complex",
+      "nameLocal": "Կասկադ",
+      "category": "gallery",
+      "summary": "A giant stairway of terraces and modern sculpture; indoor escalators lead up past Cafesjian Center galleries to city and Ararat views.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cascade Complex, Yerevan",
+      "lat": 40.191,
+      "lon": 44.516,
+      "verified": null
+    },
+    {
+      "id": "pick-evn-matenadaran",
+      "title": "Matenadaran",
+      "nameLocal": "Մատենադարան",
+      "category": "museum",
+      "summary": "A repository of ancient manuscripts with illuminated Armenian gospels, scientific texts and maps on show.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Matenadaran, Yerevan",
+      "lat": 40.19191,
+      "lon": 44.5208,
+      "verified": {
+        "source": "overture",
+        "id": "813b92c2-3c05-46bc-9ccb-e6aff2cd9e94",
+        "name": "Մատենադարան - Matenadaran",
+        "distanceM": 19,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 40.192,
+        "authorLon": 44.521,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-evn-genocide-memorial",
+      "title": "Armenian Genocide Memorial",
+      "nameLocal": "Ծիծեռնակաբերդ",
+      "category": "monument",
+      "summary": "Tsitsernakaberd's eternal flame and spire stand on a hill with a sober museum on the events of 1915.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Armenian Genocide Memorial, Yerevan",
+      "lat": 40.18578,
+      "lon": 44.4905,
+      "verified": {
+        "source": "overture",
+        "id": "ee61cb0d-4db6-405a-8d02-cb2beaa089ee",
+        "name": "Tsitsernakaberd Armenian Genocide Memorial Complex",
+        "distanceM": 49,
+        "score": 0.686,
+        "release": "2026-12-16.0",
+        "authorLat": 40.186,
+        "authorLon": 44.49,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-evn-history-museum",
+      "title": "History Museum of Armenia",
+      "nameLocal": "Հայաստանի պատմության թանգարան",
+      "category": "museum",
+      "summary": "On Republic Square, from Bronze Age finds to the world's oldest leather shoe, found in a cave in Vayots Dzor.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 7,
+      "mapsQuery": "History Museum of Armenia, Yerevan",
+      "lat": 40.17867,
+      "lon": 44.51405,
+      "verified": {
+        "source": "overture",
+        "id": "6c8f8448-eadf-44cb-b94b-36267ea75e83",
+        "name": "Հայաստանի պատմության թանգարան/History Museum of Armenia",
+        "distanceM": 37,
+        "score": 0.794,
+        "release": "2026-12-16.0",
+        "authorLat": 40.179,
+        "authorLon": 44.514,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-evn-vernissage",
+      "title": "Vernissage",
+      "nameLocal": "Վերնիսաժ",
+      "category": "shopping",
+      "summary": "A sprawling open-air market of carpets, carvings, chess sets, Soviet bric-a-brac and paintings, biggest at weekends.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Vernissage, Yerevan",
+      "lat": 40.17556,
+      "lon": 44.51896,
+      "verified": {
+        "source": "overture",
+        "id": "969d0d06-838d-41ae-9703-8a3a0fb036d6",
+        "name": "Vernissage Armenia",
+        "distanceM": 49,
+        "score": 0.741,
+        "release": "2026-12-16.0",
+        "authorLat": 40.176,
+        "authorLon": 44.519,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-evn-gum-market",
+      "title": "GUM Market",
+      "nameLocal": "Գումի շուկա",
+      "category": "market",
+      "summary": "A covered market of dried fruit, sujukh walnut sweets, spices, lavash and pickles; vendors offer tastes freely.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "GUM Market, Yerevan",
+      "lat": 40.16716,
+      "lon": 44.51497,
+      "verified": {
+        "source": "overture",
+        "id": "a96dbc4a-239c-44a3-be67-d2823bc8f59d",
+        "name": "Goum Market",
+        "distanceM": 597,
+        "score": 0.909,
+        "release": "2026-12-16.0",
+        "authorLat": 40.172,
+        "authorLon": 44.518
+      }
+    },
+    {
+      "id": "pick-evn-ararat-brandy",
+      "title": "Yerevan Ararat Brandy Factory",
+      "nameLocal": "Արարատ կոնյակի գործարան",
+      "category": "tour",
+      "summary": "Guided tours of the cellars where Ararat brandy has aged since the 1880s, ending in a tasting.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Yerevan Ararat Brandy Factory, Yerevan",
+      "lat": 40.17363,
+      "lon": 44.50117,
+      "verified": {
+        "source": "overture",
+        "id": "f5bbd31c-3132-4537-998d-8f32ccdb0f04",
+        "name": "Yerevan Ararat Brandy Factory",
+        "distanceM": 386,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.175,
+        "authorLon": 44.497
+      }
+    },
+    {
+      "id": "pick-evn-blue-mosque",
+      "title": "Blue Mosque",
+      "nameLocal": "Կապույտ մզկիթ",
+      "category": "place_of_worship",
+      "summary": "An 18th-century mosque with a tiled dome and a calm courtyard garden of trees, the city's only working mosque.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Blue Mosque, Yerevan",
+      "lat": 40.17786,
+      "lon": 44.50556,
+      "verified": {
+        "source": "overture",
+        "id": "c80f5b77-ed2a-4eb4-9344-5103c4b7bd75",
+        "name": "Կապույտ մզկիթ",
+        "distanceM": 123,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.178,
+        "authorLon": 44.507
+      }
+    },
+    {
+      "id": "pick-evn-st-gregory",
+      "title": "Saint Gregory the Illuminator Cathedral",
+      "nameLocal": "Սուրբ Գրիգոր Լուսավորիչ մայր տաճար",
+      "category": "place_of_worship",
+      "summary": "The large modern cathedral built in 2001 for 1,700 years of Armenian Christianity, with relics of St Gregory.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Saint Gregory the Illuminator Cathedral, Yerevan",
+      "lat": 40.17203,
+      "lon": 44.51699,
+      "verified": {
+        "source": "overture",
+        "id": "edfd2527-f209-4079-9468-c349824ef6e6",
+        "name": "Սուրբ Գրիգոր Լուսավորիչ մայր տաճար",
+        "distanceM": 86,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.172,
+        "authorLon": 44.518
+      }
+    },
+    {
+      "id": "pick-evn-erebuni",
+      "title": "Erebuni Fortress",
+      "nameLocal": "Էրեբունի",
+      "category": "historic_site",
+      "summary": "The Urartian citadel founded in 782 BC that gave Yerevan its name, with a museum and reconstructed frescoes.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Erebuni Fortress, Yerevan",
+      "lat": 40.14075,
+      "lon": 44.53801,
+      "verified": {
+        "source": "overture",
+        "id": "678f1c7e-375a-4fca-8b8b-abf27e40a6f3",
+        "name": "Erebuni Fortress",
+        "distanceM": 434,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.14,
+        "authorLon": 44.533
+      }
+    },
+    {
+      "id": "pick-evn-mother-armenia",
+      "title": "Mother Armenia",
+      "nameLocal": "Մայր Հայաստան",
+      "category": "monument",
+      "summary": "A sword-bearing statue over Victory Park with a military museum in its base and wide views of the city.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mother Armenia, Yerevan",
+      "lat": 40.196,
+      "lon": 44.525,
+      "verified": null
+    },
+    {
+      "id": "pick-evn-northern-avenue",
+      "title": "Northern Avenue",
+      "nameLocal": "Հյուսիսային պողոտա",
+      "category": "shopping",
+      "summary": "A broad pedestrian avenue of shops and cafés linking the Opera with Abovyan Street, lively in the evening.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Northern Avenue, Yerevan",
+      "lat": 40.18195,
+      "lon": 44.51428,
+      "verified": {
+        "source": "overture",
+        "id": "82be6b34-508f-4346-a6f4-8d9c1e09f1e7",
+        "name": "Northern Avenue",
+        "distanceM": 61,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.182,
+        "authorLon": 44.515
+      }
+    },
+    {
+      "id": "pick-evn-saryan-street",
+      "title": "Saryan Street",
+      "nameLocal": "Սարյան փողոց",
+      "category": "bar",
+      "summary": "A short street lined with small wine bars pouring Armenian wines from Areni and other regions.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Saryan Street, Yerevan",
+      "lat": 40.186,
+      "lon": 44.51,
+      "verified": null
+    },
+    {
+      "id": "pick-evn-opera",
+      "title": "Armenian National Opera and Ballet Theatre",
+      "nameLocal": "Ալ. Սպենդիարյանի անվան օպերայի և բալետի ազգային ակադեմիական թատրոն",
+      "category": "performance",
+      "summary": "Alexander Tamanyan's 1930s opera house, ringed by cafés and Swan Lake pond; tickets are inexpensive.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Armenian National Opera and Ballet Theatre, Yerevan",
+      "lat": 40.18575,
+      "lon": 44.51507,
+      "verified": {
+        "source": "overture",
+        "id": "3d006e40-5112-4f61-9732-b0b78de8c5fc",
+        "name": "Armenian National Opera and Ballet Theatre",
+        "distanceM": 84,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.186,
+        "authorLon": 44.516
+      }
+    },
+    {
+      "id": "pick-evn-parajanov-museum",
+      "title": "Sergei Parajanov Museum",
+      "nameLocal": "Սերգեյ Փարաջանովի թանգարան",
+      "category": "museum",
+      "summary": "Witty collages, hats and assemblages by the Soviet filmmaker, in a house overlooking the Hrazdan gorge.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Sergei Parajanov Museum, Yerevan",
+      "lat": 40.17883,
+      "lon": 44.50017,
+      "verified": {
+        "source": "overture",
+        "id": "9841b932-f180-4c37-bf25-46c653c05544",
+        "name": "Sergei Parajanov Museum",
+        "distanceM": 567,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.183,
+        "authorLon": 44.504
+      }
+    },
+    {
+      "id": "pick-evn-etchmiadzin",
+      "title": "Etchmiadzin Cathedral",
+      "nameLocal": "Էջմիածնի մայր տաճար",
+      "category": "place_of_worship",
+      "summary": "Seat of the Armenian Apostolic Church, founded in the 4th century; Vagharshapat's churches form a UNESCO site.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Etchmiadzin Cathedral, Vagharshapat",
+      "lat": 40.16162,
+      "lon": 44.29069,
+      "verified": {
+        "source": "overture",
+        "id": "ab0d0083-310c-46a1-995f-552a7fd3e8bf",
+        "name": "Etchmiadzin Cathedral",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.162,
+        "authorLon": 44.291
+      }
+    },
+    {
+      "id": "pick-evn-garni",
+      "title": "Garni Temple",
+      "nameLocal": "Գառնիի տաճար",
+      "category": "historic_site",
+      "summary": "A 1st-century Greco-Roman temple on a gorge edge; walk down to the Symphony of Stones basalt columns below.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Garni Temple, Garni",
+      "lat": 40.11251,
+      "lon": 44.73026,
+      "verified": {
+        "source": "overture",
+        "id": "16f8d291-be39-46b3-a104-f46a54fe7ac5",
+        "name": "Garni temple",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.113,
+        "authorLon": 44.73
+      }
+    },
+    {
+      "id": "pick-evn-geghard",
+      "title": "Geghard Monastery",
+      "nameLocal": "Գեղարդավանք",
+      "category": "place_of_worship",
+      "summary": "A monastery partly carved into the cliff at the head of the Azat valley; chants echo in its rock-cut chambers.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Geghard Monastery, Kotayk",
+      "dayTrip": true,
+      "lat": 40.14042,
+      "lon": 44.81849,
+      "verified": {
+        "source": "overture",
+        "id": "4a83acb4-f749-4a42-ac6a-6a47fa14ac46",
+        "name": "Geghard Monastery",
+        "distanceM": 63,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.14,
+        "authorLon": 44.818
+      }
+    },
+    {
+      "id": "pick-evn-khor-virap",
+      "title": "Khor Virap",
+      "nameLocal": "Խոր Վիրապ",
+      "category": "place_of_worship",
+      "summary": "A monastery on a hillock facing Mount Ararat across the Turkish border, clearest on early mornings.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Khor Virap, Ararat",
+      "dayTrip": true,
+      "lat": 39.878,
+      "lon": 44.576,
+      "verified": null
+    },
+    {
+      "id": "pick-evn-sevanavank",
+      "title": "Sevanavank",
+      "nameLocal": "Սևանավանք",
+      "category": "place_of_worship",
+      "summary": "Two dark stone churches on a peninsula over Lake Sevan, a high alpine lake about an hour from the city.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sevanavank, Sevan",
+      "dayTrip": true,
+      "lat": 40.565,
+      "lon": 45.009,
+      "verified": null
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-evn-kentron",
+      "name": "Kentron and Republic Square",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 40.178,
+      "lon": 44.514
+    },
+    {
+      "id": "area-evn-opera",
+      "name": "Opera and Northern Avenue",
+      "vibes": [
+        "nightlife",
+        "food",
+        "culture"
+      ],
+      "lat": 40.184,
+      "lon": 44.515
+    },
+    {
+      "id": "area-evn-cascade",
+      "name": "Cascade",
+      "vibes": [
+        "culture",
+        "food"
+      ],
+      "lat": 40.19,
+      "lon": 44.512
+    },
+    {
+      "id": "area-evn-arabkir",
+      "name": "Arabkir",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": 40.205,
+      "lon": 44.5
+    }
+  ]
+}

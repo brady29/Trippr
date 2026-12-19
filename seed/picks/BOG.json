@@ -1,0 +1,623 @@
+{
+  "city": "BOG",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-bog-museo-del-oro",
+      "title": "Gold Museum",
+      "nameLocal": "Museo del Oro",
+      "category": "museum",
+      "summary": "Tens of thousands of pre-Hispanic gold pieces, ending in a darkened room that recreates the El Dorado offering.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Museo del Oro Bogotá",
+      "lat": 4.60192,
+      "lon": -74.07205,
+      "verified": {
+        "source": "overture",
+        "id": "2cb57123-1101-4b98-a72a-81d94dca08e2",
+        "name": "Gold Museum",
+        "distanceM": 11,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.602,
+        "authorLon": -74.072
+      }
+    },
+    {
+      "id": "pick-bog-museo-botero",
+      "title": "Botero Museum",
+      "nameLocal": "Museo Botero",
+      "category": "museum",
+      "summary": "Botero's donated collection of his own rounded figures alongside works by Picasso, Monet and Dalí, in a colonial house.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Museo Botero, Bogotá",
+      "lat": 4.59669,
+      "lon": -74.07323,
+      "verified": {
+        "source": "overture",
+        "id": "b97b69a6-8859-4b88-99d0-45a20d9bd633",
+        "name": "Museo Botero",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.597,
+        "authorLon": -74.073
+      }
+    },
+    {
+      "id": "pick-bog-plaza-de-bolivar",
+      "title": "Plaza de Bolívar",
+      "category": "historic_site",
+      "summary": "The main square, edged by the cathedral, Capitol and Palace of Justice, with pigeons and Andes hills behind.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Plaza de Bolívar Bogotá",
+      "lat": 4.59819,
+      "lon": -74.07602,
+      "verified": {
+        "source": "overture",
+        "id": "cf05b725-67c6-493b-a978-eb6c291fb6c6",
+        "name": "Plaza de Bolívar",
+        "distanceM": 22,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.598,
+        "authorLon": -74.076
+      }
+    },
+    {
+      "id": "pick-bog-chorro-de-quevedo",
+      "title": "Chorro de Quevedo",
+      "category": "historic_site",
+      "summary": "A tiny plaza said to be the city's founding spot, reached up graffiti-covered lanes, with chicha served nearby.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Chorro de Quevedo, Bogotá",
+      "lat": 4.59775,
+      "lon": -74.06979,
+      "verified": {
+        "source": "overture",
+        "id": "ebb2c40d-1def-4ebf-b643-854f7fe334fa",
+        "name": "Chorro de Quevedo",
+        "distanceM": 91,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.598,
+        "authorLon": -74.069
+      }
+    },
+    {
+      "id": "pick-bog-museo-nacional",
+      "title": "National Museum",
+      "nameLocal": "Museo Nacional de Colombia",
+      "category": "museum",
+      "summary": "Colombia's history and art from pre-Columbian times on, set in a star-shaped former prison with stone corridors.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Museo Nacional de Colombia, Bogotá",
+      "lat": 4.61553,
+      "lon": -74.06858,
+      "verified": {
+        "source": "overture",
+        "id": "3d95e2eb-669c-494e-ab58-0f5972728e45",
+        "name": "Museo Nacional de Colombia",
+        "distanceM": 75,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.615,
+        "authorLon": -74.069
+      }
+    },
+    {
+      "id": "pick-bog-quinta-de-bolivar",
+      "title": "Quinta de Bolívar",
+      "category": "museum",
+      "summary": "Simón Bolívar's country house at the foot of Monserrate, with period rooms and a pretty garden.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Quinta de Bolívar, Bogotá",
+      "lat": 4.61792,
+      "lon": -74.0666,
+      "verified": {
+        "source": "overture",
+        "id": "72078789-0fd0-4eff-894b-16048fbd2d64",
+        "name": "La Quinta de Bolivar",
+        "distanceM": 1903,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.601,
+        "authorLon": -74.064
+      }
+    },
+    {
+      "id": "pick-bog-teatro-colon",
+      "title": "Colón Theatre",
+      "nameLocal": "Teatro Colón",
+      "category": "performance",
+      "summary": "An Italian-style 1892 opera house, restored and staging opera, dance and concerts; guided tours run on some days.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Teatro Colón Bogotá",
+      "lat": 4.59661,
+      "lon": -74.07426,
+      "verified": {
+        "source": "overture",
+        "id": "a9e73bd9-e3e6-45bb-9de0-9b7720aea888",
+        "name": "Teatro Colón",
+        "distanceM": 107,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.596,
+        "authorLon": -74.075
+      }
+    },
+    {
+      "id": "pick-bog-monserrate",
+      "title": "Monserrate",
+      "nameLocal": "Cerro de Monserrate",
+      "category": "viewpoint",
+      "summary": "A mountain-top sanctuary at 3,150 m reached by cable car, funicular or a steep stair trail, with the city spread below.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Cerro de Monserrate, Bogotá",
+      "lat": 4.60257,
+      "lon": -74.06878,
+      "verified": {
+        "source": "overture",
+        "id": "7db54a98-19a4-46c5-bee3-73b467ab5cfa",
+        "name": "Hotel Monserrate",
+        "distanceM": 1467,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.606,
+        "authorLon": -74.056
+      }
+    },
+    {
+      "id": "pick-bog-jardin-botanico",
+      "title": "Botanical Garden",
+      "nameLocal": "Jardín Botánico José Celestino Mutis",
+      "category": "park_garden",
+      "summary": "Andean and páramo plants, orchids and a tropical glasshouse in a large garden beside Parque Simón Bolívar.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Jardín Botánico de Bogotá",
+      "lat": 4.66771,
+      "lon": -74.09948,
+      "verified": {
+        "source": "overture",
+        "id": "daa0f1e4-153f-4acd-a979-e825d6e521ec",
+        "name": "Jardin Botanico Jose Celestino Mutis",
+        "distanceM": 66,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.668,
+        "authorLon": -74.1
+      }
+    },
+    {
+      "id": "pick-bog-parque-simon-bolivar",
+      "title": "Simón Bolívar Park",
+      "nameLocal": "Parque Metropolitano Simón Bolívar",
+      "category": "park_garden",
+      "summary": "A huge park with a lake, cycle paths and the open-air stage of Rock al Parque; busy with families on Sundays.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parque Simón Bolívar Bogotá",
+      "lat": 4.65909,
+      "lon": -74.09332,
+      "verified": {
+        "source": "overture",
+        "id": "d9d3bf52-0eb0-4f26-9aff-60866d2ebb64",
+        "name": "Parque Metropolitano Simón Bolívar",
+        "distanceM": 126,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.658,
+        "authorLon": -74.093
+      }
+    },
+    {
+      "id": "pick-bog-quebrada-la-vieja",
+      "title": "Quebrada La Vieja",
+      "category": "hike",
+      "summary": "A forest trail up a stream in the eastern hills above Chapinero, popular for a morning climb; open early mornings only.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Quebrada La Vieja, Bogotá",
+      "lat": 4.65162,
+      "lon": -74.05084,
+      "verified": {
+        "source": "overture",
+        "id": "b3c9efff-8919-44e6-88e9-a5f18c392686",
+        "name": "Quebrada vieja",
+        "distanceM": 468,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.648,
+        "authorLon": -74.053
+      }
+    },
+    {
+      "id": "pick-bog-paloquemao",
+      "title": "Paloquemao Market",
+      "nameLocal": "Plaza de Mercado de Paloquemao",
+      "category": "market",
+      "summary": "The city's main market for flowers and tropical fruit; come early to see the flower section and try lulo and granadilla.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Plaza de Mercado de Paloquemao, Bogotá",
+      "lat": 4.61609,
+      "lon": -74.08411,
+      "verified": {
+        "source": "overture",
+        "id": "56cefa86-da00-40eb-be2b-f86cef0bb933",
+        "name": "Plaza de Mercado Paloquemao",
+        "distanceM": 241,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.615,
+        "authorLon": -74.086
+      }
+    },
+    {
+      "id": "pick-bog-la-perseverancia",
+      "title": "La Perseverancia Market",
+      "nameLocal": "Plaza de Mercado La Perseverancia",
+      "category": "market",
+      "summary": "A neighbourhood market whose cooks serve some of the best ajiaco, tamales and sancocho in town at lunchtime.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Plaza de Mercado La Perseverancia, Bogotá",
+      "lat": 4.61661,
+      "lon": -74.06604,
+      "verified": {
+        "source": "overture",
+        "id": "26317a1a-1b9a-4df2-b08d-200e993cd32e",
+        "name": "Plaza Distrital de Mercado la Perseverancia",
+        "distanceM": 523,
+        "score": 0.847,
+        "release": "2026-12-16.0",
+        "authorLat": 4.612,
+        "authorLon": -74.067
+      }
+    },
+    {
+      "id": "pick-bog-la-puerta-falsa",
+      "title": "La Puerta Falsa",
+      "category": "restaurant",
+      "summary": "A tiny snack shop by the cathedral, running since 1816, serving tamales, ajiaco and hot chocolate with cheese.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "La Puerta Falsa Bogotá",
+      "lat": 4.59798,
+      "lon": -74.07484,
+      "verified": {
+        "source": "overture",
+        "id": "447a2b48-55c9-45e4-bc2f-5e1d37eea23c",
+        "name": "La Puerta Falsa Restaurant",
+        "distanceM": 18,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.598,
+        "authorLon": -74.075
+      }
+    },
+    {
+      "id": "pick-bog-pasteleria-florida",
+      "title": "Pastelería Florida",
+      "category": "dessert_bakery",
+      "summary": "A pastry shop on Carrera Séptima since the 1930s, known for its chocolate santafereño served with cheese and almojábanas.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Pastelería Florida Carrera 7, Bogotá",
+      "lat": 4.60745,
+      "lon": -74.06721,
+      "verified": {
+        "source": "overture",
+        "id": "a442c31d-9a7f-4fe1-ac71-c16fc656aa7c",
+        "name": "Pasteleria la Florida",
+        "distanceM": 313,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.607,
+        "authorLon": -74.07
+      }
+    },
+    {
+      "id": "pick-bog-usaquen",
+      "title": "Usaquén Sunday Market",
+      "nameLocal": "Mercado de las Pulgas de Usaquén",
+      "category": "market",
+      "summary": "A Sunday flea and crafts market in the old colonial village of Usaquén, with street food and cafés around the plaza.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Mercado de las Pulgas de Usaquén, Bogotá",
+      "lat": 4.69548,
+      "lon": -74.02864,
+      "verified": {
+        "source": "overture",
+        "id": "ce0de4d5-ec01-48c3-b5b0-9177f3ac7840",
+        "name": "Usaquén Flea Market",
+        "distanceM": 268,
+        "score": 0.722,
+        "release": "2026-12-16.0",
+        "authorLat": 4.696,
+        "authorLon": -74.031,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-bog-andres-dc",
+      "title": "Andrés D.C.",
+      "category": "nightlife",
+      "summary": "The city branch of Andrés Carne de Res, a multi-floor steakhouse that turns into a riotous party with dancing on weekends.",
+      "durationMin": 240,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Andrés D.C. Zona Rosa, Bogotá",
+      "lat": 4.667,
+      "lon": -74.053,
+      "verified": null
+    },
+    {
+      "id": "pick-bog-zona-t",
+      "title": "Zona T",
+      "category": "nightlife",
+      "summary": "A pedestrian T of bars, clubs and restaurants in the Zona Rosa, the city's main going-out district.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Zona T Bogotá",
+      "lat": 4.66746,
+      "lon": -74.05405,
+      "verified": {
+        "source": "overture",
+        "id": "9139221c-9a18-48f4-a559-283b9e081c51",
+        "name": "Zona T",
+        "distanceM": 127,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.667,
+        "authorLon": -74.053
+      }
+    },
+    {
+      "id": "pick-bog-tejo",
+      "title": "Club de Tejo La 76",
+      "category": "sport_activity",
+      "summary": "Play tejo, the national game of tossing metal discs at gunpowder targets that explode on impact, with beers.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Club de Tejo La 76, Bogotá",
+      "lat": 4.66696,
+      "lon": -74.06443,
+      "verified": {
+        "source": "overture",
+        "id": "38d719c5-b810-49ca-b033-64552ef9bbb9",
+        "name": "Club de Tejo La 76",
+        "distanceM": 1057,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.661,
+        "authorLon": -74.057
+      }
+    },
+    {
+      "id": "pick-bog-maloka",
+      "title": "Maloka",
+      "category": "science_tech",
+      "summary": "An interactive science centre with hands-on exhibits and a dome cinema, a good choice with kids on a rainy day.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Maloka Bogotá",
+      "lat": 4.654,
+      "lon": -74.103,
+      "verified": null
+    },
+    {
+      "id": "pick-bog-zipaquira",
+      "title": "Salt Cathedral of Zipaquirá",
+      "nameLocal": "Catedral de Sal de Zipaquirá",
+      "category": "place_of_worship",
+      "summary": "A cathedral carved into a salt mine 180 m underground, with lit stations of the cross; an hour north by bus or train.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Catedral de Sal de Zipaquirá",
+      "lat": 5.01988,
+      "lon": -74.00938,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "f8ad1044-ab09-40eb-956e-b7147e9d5b4b",
+        "name": "Zipaquira. Catedral De Sal",
+        "distanceM": 181,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.019,
+        "authorLon": -74.008
+      }
+    },
+    {
+      "id": "pick-bog-guatavita",
+      "title": "Guatavita Lagoon",
+      "nameLocal": "Laguna de Guatavita",
+      "category": "nature_spot",
+      "summary": "A round crater lake, sacred to the Muisca and the source of the El Dorado legend, seen from a guided ridge walk.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Laguna de Guatavita",
+      "lat": 4.98013,
+      "lon": -73.77246,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "2d9dd4f5-780d-4c19-b611-60652d000c4a",
+        "name": "Laguna de Guatavita",
+        "distanceM": 556,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.978,
+        "authorLon": -73.777
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-bog-la-candelaria",
+      "name": "La Candelaria",
+      "vibes": [
+        "culture",
+        "budget"
+      ],
+      "lat": 4.597,
+      "lon": -74.072
+    },
+    {
+      "id": "area-bog-chapinero",
+      "name": "Chapinero Alto",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 4.645,
+      "lon": -74.061
+    },
+    {
+      "id": "area-bog-zona-rosa",
+      "name": "Zona Rosa and El Retiro",
+      "vibes": [
+        "nightlife",
+        "food",
+        "central"
+      ],
+      "lat": 4.667,
+      "lon": -74.052
+    },
+    {
+      "id": "area-bog-usaquen",
+      "name": "Usaquén",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 4.695,
+      "lon": -74.031
+    }
+  ]
+}

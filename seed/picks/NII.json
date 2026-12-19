@@ -1,0 +1,538 @@
+{
+  "city": "NII",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-nii-ledra-street",
+      "title": "Ledra Street",
+      "nameLocal": "Οδός Λήδρας",
+      "category": "shopping",
+      "summary": "The pedestrian shopping street of the old town, leading to the crossing point into the north; bring a passport.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Ledra Street, Nicosia",
+      "lat": 35.172,
+      "lon": 33.361,
+      "verified": null
+    },
+    {
+      "id": "pick-nii-laiki-geitonia",
+      "title": "Laiki Geitonia",
+      "nameLocal": "Λαϊκή Γειτονιά",
+      "category": "shopping",
+      "summary": "A restored quarter of stone houses, craft shops and tavernas just inside the walls near Eleftheria Square.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Laiki Geitonia, Nicosia",
+      "lat": 35.17107,
+      "lon": 33.36116,
+      "verified": {
+        "source": "overture",
+        "id": "e56fd134-79ce-4de8-9fba-ada71070b1d4",
+        "name": "Λαϊκή Γειτονιά Λευκωσίας",
+        "distanceM": 206,
+        "score": 0.743,
+        "release": "2026-12-16.0",
+        "authorLat": 35.17,
+        "authorLon": 33.363,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-nii-eleftheria-square",
+      "title": "Eleftheria Square",
+      "nameLocal": "Πλατεία Ελευθερίας",
+      "category": "landmark",
+      "summary": "Zaha Hadid's sweeping concrete redesign of the main square, bridging the Venetian moat beside the old walls.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Eleftheria Square, Nicosia",
+      "lat": 35.1701,
+      "lon": 33.36106,
+      "verified": {
+        "source": "overture",
+        "id": "9807e4dc-e386-47ce-9a3c-320f07013b8a",
+        "name": "Eleftherias Square",
+        "distanceM": 97,
+        "score": 0.924,
+        "release": "2026-12-16.0",
+        "authorLat": 35.17,
+        "authorLon": 33.36
+      }
+    },
+    {
+      "id": "pick-nii-cyprus-museum",
+      "title": "Cyprus Museum",
+      "nameLocal": "Κυπριακό Μουσείο",
+      "category": "museum",
+      "summary": "The island's main archaeology museum, with Chalcolithic idols, the terracotta army of Agia Irini and Bronze Age gold.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Cyprus Museum, Nicosia",
+      "lat": 35.17177,
+      "lon": 33.35571,
+      "verified": {
+        "source": "overture",
+        "id": "8fe6a678-10e2-4f91-b6b7-2441ebcb2e47",
+        "name": "The Cyprus Museum",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.172,
+        "authorLon": 33.356
+      }
+    },
+    {
+      "id": "pick-nii-leventis-museum",
+      "title": "Leventis Municipal Museum",
+      "nameLocal": "Δημοτικό Μουσείο Λεβέντη",
+      "category": "museum",
+      "summary": "The story of Nicosia from prehistory to today, told through costumes, maps and photographs in an old mansion.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Leventis Municipal Museum, Nicosia",
+      "lat": 35.17049,
+      "lon": 33.36184,
+      "verified": {
+        "source": "overture",
+        "id": "7877e3c0-fa00-449a-8a66-99b8672a915f",
+        "name": "Leventis Municipal Museum of Nicosia",
+        "distanceM": 119,
+        "score": 0.829,
+        "release": "2026-12-16.0",
+        "authorLat": 35.17,
+        "authorLon": 33.363
+      }
+    },
+    {
+      "id": "pick-nii-byzantine-museum",
+      "title": "Byzantine Museum",
+      "nameLocal": "Βυζαντινό Μουσείο",
+      "category": "museum",
+      "summary": "A rich collection of icons, plus the Kanakaria mosaic fragments repatriated after theft, beside the Archbishop's Palace.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Byzantine Museum, Nicosia",
+      "lat": 35.17341,
+      "lon": 33.36737,
+      "verified": {
+        "source": "overture",
+        "id": "fe8c1438-8544-4ae5-bc96-bdd5572ef9bf",
+        "name": "Byzantine Museum",
+        "distanceM": 167,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.172,
+        "authorLon": 33.368
+      }
+    },
+    {
+      "id": "pick-nii-phaneromeni",
+      "title": "Phaneromeni Church",
+      "nameLocal": "Εκκλησία Παναγίας Φανερωμένης",
+      "category": "place_of_worship",
+      "summary": "A large church at the heart of the old town, surrounded by a square of cafés and bars popular with students.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Phaneromeni Church, Nicosia",
+      "lat": 35.17344,
+      "lon": 33.36218,
+      "verified": {
+        "source": "overture",
+        "id": "4e1a5a37-43b9-4c84-8403-9ff8e0a79ca4",
+        "name": "Faneromenis Church",
+        "distanceM": 192,
+        "score": 0.753,
+        "release": "2026-12-16.0",
+        "authorLat": 35.172,
+        "authorLon": 33.361,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-nii-omeriye-hamam",
+      "title": "Omeriye Hamam",
+      "nameLocal": "Χαμάμ Ομεριέ",
+      "category": "onsen_spa",
+      "summary": "A restored 16th-century bathhouse beside the Omeriye mosque, offering steam and a traditional scrub.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Omeriye Hamam, Nicosia",
+      "lat": 35.171,
+      "lon": 33.368,
+      "verified": null
+    },
+    {
+      "id": "pick-nii-famagusta-gate",
+      "title": "Famagusta Gate",
+      "nameLocal": "Πύλη Αμμοχώστου",
+      "category": "historic_site",
+      "summary": "The largest Venetian gate in the old city walls, a vaulted passage now used as a cultural centre.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Famagusta Gate, Nicosia",
+      "lat": 35.17273,
+      "lon": 33.37078,
+      "verified": {
+        "source": "overture",
+        "id": "5fe8fdd1-c3fb-49ef-974d-6eff0b4dd1b4",
+        "name": "Πύλη Αμμοχώστου",
+        "distanceM": 304,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.17,
+        "authorLon": 33.371
+      }
+    },
+    {
+      "id": "pick-nii-onasagorou",
+      "title": "Onasagorou Street",
+      "nameLocal": "Οδός Ονασαγόρου",
+      "category": "bar",
+      "summary": "An old-town street of small bars and cafés that fills up on warm evenings, a few minutes from Ledra Street.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Onasagorou Street, Nicosia",
+      "lat": 35.172,
+      "lon": 33.364,
+      "verified": null
+    },
+    {
+      "id": "pick-nii-zanettos",
+      "title": "Zanettos Taverna",
+      "nameLocal": "Ζανέττος",
+      "category": "restaurant",
+      "summary": "A long-running old-town taverna serving a set meze of dozens of small plates, from halloumi to snails.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Zanettos Taverna, Nicosia",
+      "lat": 35.17033,
+      "lon": 33.35859,
+      "verified": {
+        "source": "overture",
+        "id": "c4007d87-1ac4-49f4-a91a-95eaefc17e56",
+        "name": "Zanettos Tavern",
+        "distanceM": 856,
+        "score": 0.958,
+        "release": "2026-12-16.0",
+        "authorLat": 35.17,
+        "authorLon": 33.368
+      }
+    },
+    {
+      "id": "pick-nii-selimiye",
+      "title": "Selimiye Mosque",
+      "nameLocal": "Selimiye Camii",
+      "category": "place_of_worship",
+      "summary": "A Gothic cathedral of the Lusignan kings turned mosque, its minarets rising from the old facade in north Nicosia.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Selimiye Mosque, Nicosia",
+      "lat": 35.17649,
+      "lon": 33.36438,
+      "verified": {
+        "source": "overture",
+        "id": "e9633be6-d224-469d-8d19-20f739ac324d",
+        "name": "Selimiye Camii",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.176,
+        "authorLon": 33.365
+      }
+    },
+    {
+      "id": "pick-nii-buyuk-han",
+      "title": "Büyük Han",
+      "category": "historic_site",
+      "summary": "A 16th-century Ottoman caravanserai with a two-level courtyard of craft shops and cafés around a small mosque.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Büyük Han, Nicosia",
+      "lat": 35.1763,
+      "lon": 33.36266,
+      "verified": {
+        "source": "overture",
+        "id": "98f829c9-b5bd-4e42-96b9-78321df32c8e",
+        "name": "Büyük Han",
+        "distanceM": 209,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.175,
+        "authorLon": 33.361
+      }
+    },
+    {
+      "id": "pick-nii-bandabuliya",
+      "title": "Bandabuliya",
+      "nameLocal": "Belediye Pazarı",
+      "category": "market",
+      "summary": "North Nicosia's covered municipal market of produce, sweets, olives and souvenirs, next to the Selimiye Mosque.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Bandabuliya, Nicosia",
+      "lat": 35.17568,
+      "lon": 33.36447,
+      "verified": {
+        "source": "overture",
+        "id": "8ee60478-cdb6-449b-b3d4-004766714a3b",
+        "name": "Belediye Pazarı",
+        "distanceM": 138,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.176,
+        "authorLon": 33.363
+      }
+    },
+    {
+      "id": "pick-nii-mevlevi-tekke",
+      "title": "Mevlevi Tekke Museum",
+      "nameLocal": "Mevlevi Tekkesi Müzesi",
+      "category": "museum",
+      "summary": "A former whirling dervish lodge near Kyrenia Gate with tombs of sheikhs and displays on Sufi music.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Mevlevi Tekke Museum, Nicosia",
+      "lat": 35.18074,
+      "lon": 33.3618,
+      "verified": {
+        "source": "overture",
+        "id": "4ad7c830-7229-4a7b-b35d-2e5c0e30e2ce",
+        "name": "Mevlevi Tekke Museum",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.181,
+        "authorLon": 33.361
+      }
+    },
+    {
+      "id": "pick-nii-athalassa",
+      "title": "Athalassa National Forest Park",
+      "nameLocal": "Πάρκο Αθαλάσσας",
+      "category": "park_garden",
+      "summary": "A pine forest park on the city's south edge with a lake, walking and cycling trails and picnic areas.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Athalassa National Forest Park, Nicosia",
+      "lat": 35.12446,
+      "lon": 33.38269,
+      "verified": {
+        "source": "overture",
+        "id": "5c960447-3b32-4de2-96a1-bd17410d1dfd",
+        "name": "Athalassa National Forest Park",
+        "distanceM": 1273,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.133,
+        "authorLon": 33.392
+      }
+    },
+    {
+      "id": "pick-nii-kyrenia-harbour",
+      "title": "Kyrenia Harbour",
+      "nameLocal": "Girne Limanı",
+      "category": "landmark",
+      "summary": "A horseshoe harbour of stone warehouses and a Venetian castle on the north coast, over the Kyrenia range.",
+      "durationMin": 360,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kyrenia Harbour, Kyrenia",
+      "dayTrip": true,
+      "lat": 35.33292,
+      "lon": 33.32387,
+      "verified": {
+        "source": "overture",
+        "id": "f35be6a2-2391-4eb8-a654-16e5393a60c9",
+        "name": "Girne Limanı",
+        "distanceM": 1069,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.342,
+        "authorLon": 33.32
+      }
+    },
+    {
+      "id": "pick-nii-st-hilarion",
+      "title": "St Hilarion Castle",
+      "nameLocal": "St. Hilarion Kalesi",
+      "category": "castle_palace",
+      "summary": "A Byzantine and crusader castle clinging to crags in the Kyrenia mountains, with views to the coast.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "St Hilarion Castle, Kyrenia",
+      "dayTrip": true,
+      "lat": 35.31264,
+      "lon": 33.27961,
+      "verified": {
+        "source": "overture",
+        "id": "7559a4fe-13bc-40b9-9cfe-d631481c8500",
+        "name": "St. Hilarion Castle",
+        "distanceM": 145,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.312,
+        "authorLon": 33.281
+      }
+    },
+    {
+      "id": "pick-nii-bellapais",
+      "title": "Bellapais Abbey",
+      "nameLocal": "Bellapais Manastırı",
+      "category": "historic_site",
+      "summary": "Graceful ruins of a 13th-century Gothic abbey in a hillside village above Kyrenia, used for summer concerts.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Bellapais Abbey, Kyrenia",
+      "dayTrip": true,
+      "lat": 35.30707,
+      "lon": 33.35524,
+      "verified": {
+        "source": "overture",
+        "id": "7b9b75e7-60c1-4fbf-92c3-bb662701eddc",
+        "name": "Bellapais Abbey",
+        "distanceM": 24,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.307,
+        "authorLon": 33.355
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-nii-old-town",
+      "name": "Old Town (Walled City)",
+      "vibes": [
+        "central",
+        "culture",
+        "nightlife"
+      ],
+      "lat": 35.172,
+      "lon": 33.363
+    },
+    {
+      "id": "area-nii-makarios-avenue",
+      "name": "Makarios Avenue",
+      "vibes": [
+        "central",
+        "transit",
+        "food"
+      ],
+      "lat": 35.164,
+      "lon": 33.36
+    },
+    {
+      "id": "area-nii-engomi",
+      "name": "Engomi",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 35.16,
+      "lon": 33.335
+    },
+    {
+      "id": "area-nii-north-old-town",
+      "name": "North Nicosia Old Town",
+      "vibes": [
+        "culture",
+        "budget"
+      ],
+      "lat": 35.177,
+      "lon": 33.363
+    }
+  ]
+}

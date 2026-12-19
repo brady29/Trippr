@@ -1,0 +1,477 @@
+{
+  "city": "PVR",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-pvr-malecon",
+      "title": "Malecón",
+      "category": "landmark",
+      "summary": "Seafront promenade of bronze sculptures, street performers and sunset over the Bay of Banderas.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Malecón, Puerto Vallarta",
+      "lat": 20.61433,
+      "lon": -105.23286,
+      "verified": {
+        "source": "overture",
+        "id": "b474a8d9-623d-48dc-87ce-d5499710023f",
+        "name": "Restaurant El Malecón",
+        "distanceM": 531,
+        "score": 0.875,
+        "release": "2026-12-16.0",
+        "authorLat": 20.61,
+        "authorLon": -105.235
+      }
+    },
+    {
+      "id": "pick-pvr-our-lady-of-guadalupe",
+      "title": "Church of Our Lady of Guadalupe",
+      "nameLocal": "Parroquia de Nuestra Señora de Guadalupe",
+      "category": "place_of_worship",
+      "summary": "Downtown church topped by a crown-shaped tower, the city's emblem; it fills for the December pilgrimages.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Church of Our Lady of Guadalupe, Puerto Vallarta",
+      "lat": 20.60824,
+      "lon": -105.2347,
+      "verified": {
+        "source": "overture",
+        "id": "59378b22-4aae-47d5-8cb4-a1763485aba1",
+        "name": "Parroquia de Nuestra Senora de Guadalupe",
+        "distanceM": 112,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.609,
+        "authorLon": -105.234
+      }
+    },
+    {
+      "id": "pick-pvr-el-mirador-de-la-cruz",
+      "title": "Mirador de la Cruz",
+      "category": "viewpoint",
+      "summary": "Steep stair climb up behind the old town to a cross and lookout over the rooftops and the whole bay.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mirador de la Cruz, Puerto Vallarta",
+      "lat": 20.60983,
+      "lon": -105.22977,
+      "verified": {
+        "source": "overture",
+        "id": "45407a81-b012-49ab-a4a3-a64eb9087bfa",
+        "name": "Mirador de la Cruz",
+        "distanceM": 266,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.611,
+        "authorLon": -105.232
+      }
+    },
+    {
+      "id": "pick-pvr-isla-rio-cuale",
+      "title": "Isla Río Cuale",
+      "category": "park_garden",
+      "summary": "Shaded island in the river between old town and Zona Romántica with craft stalls, cafés and iguanas.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Isla Río Cuale, Puerto Vallarta",
+      "lat": 20.60588,
+      "lon": -105.23354,
+      "verified": {
+        "source": "overture",
+        "id": "cd76a072-74fb-41fe-bae3-8a8cce7d6c47",
+        "name": "Rio Cuale",
+        "distanceM": 153,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 20.606,
+        "authorLon": -105.235
+      }
+    },
+    {
+      "id": "pick-pvr-mercado-rio-cuale",
+      "title": "Mercado Municipal Río Cuale",
+      "category": "shopping",
+      "summary": "Two-storey craft market of silver, hammocks and Huichol beadwork, with fondas upstairs serving lunch.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado Municipal Río Cuale, Puerto Vallarta",
+      "lat": 20.60625,
+      "lon": -105.23511,
+      "verified": {
+        "source": "overture",
+        "id": "32c0985d-ed96-4a01-b49e-c2c4654c1c68",
+        "name": "Mercado Municipal",
+        "distanceM": 142,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 20.607,
+        "authorLon": -105.234
+      }
+    },
+    {
+      "id": "pick-pvr-playa-los-muertos",
+      "title": "Playa Los Muertos",
+      "category": "beach",
+      "summary": "Busy town beach of palapa restaurants and a sail-shaped pier; boat taxis leave here for the southern coves.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Playa Los Muertos, Puerto Vallarta",
+      "lat": 20.60053,
+      "lon": -105.2393,
+      "verified": {
+        "source": "overture",
+        "id": "537c1b53-7edd-4fde-851f-0761f6811a5a",
+        "name": "Muelle De playa Los Muertos",
+        "distanceM": 145,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 20.601,
+        "authorLon": -105.238
+      }
+    },
+    {
+      "id": "pick-pvr-playa-conchas-chinas",
+      "title": "Playa Conchas Chinas",
+      "category": "beach",
+      "summary": "Rocky coves and tide pools south of Los Muertos, calmer and good for snorkelling at high tide.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Playa Conchas Chinas, Puerto Vallarta",
+      "lat": 20.5972,
+      "lon": -105.23955,
+      "verified": {
+        "source": "overture",
+        "id": "df851f76-4362-410e-b69f-ba5db9981858",
+        "name": "Playa Conchas Chinas",
+        "distanceM": 632,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.592,
+        "authorLon": -105.242
+      }
+    },
+    {
+      "id": "pick-pvr-playa-camarones",
+      "title": "Playa Camarones",
+      "category": "beach",
+      "summary": "Quiet stretch of sand at the north end of the Malecón with beach bars and fewer vendors.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Playa Camarones, Puerto Vallarta",
+      "lat": 20.61913,
+      "lon": -105.23222,
+      "verified": {
+        "source": "overture",
+        "id": "3432bfa7-c5b3-454a-8218-25e88a7fd94c",
+        "name": "Playa Camarones",
+        "distanceM": 160,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.62,
+        "authorLon": -105.231
+      }
+    },
+    {
+      "id": "pick-pvr-basilio-badillo",
+      "title": "Calle Basilio Badillo",
+      "category": "bar",
+      "summary": "Zona Romántica street of restaurants, galleries and bars; the surrounding blocks are the heart of the gay scene.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Calle Basilio Badillo, Puerto Vallarta",
+      "lat": 20.602,
+      "lon": -105.236,
+      "verified": null
+    },
+    {
+      "id": "pick-pvr-panchos-takos",
+      "title": "Pancho's Takos",
+      "category": "restaurant",
+      "summary": "Late-night taquería with queues out the door for tacos al pastor carved from the trompo.",
+      "durationMin": 60,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Pancho's Takos, Puerto Vallarta",
+      "lat": 20.60198,
+      "lon": -105.23756,
+      "verified": {
+        "source": "overture",
+        "id": "527a1dd0-ccbc-4887-8b11-e5f155bdfe0e",
+        "name": "Pancho's Takos",
+        "distanceM": 163,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.602,
+        "authorLon": -105.236
+      }
+    },
+    {
+      "id": "pick-pvr-marina-vallarta",
+      "title": "Marina Vallarta",
+      "category": "shopping",
+      "summary": "Boardwalk of restaurants and shops round a yacht harbour, where most bay cruises and fishing trips depart.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Marina Vallarta, Puerto Vallarta",
+      "lat": 20.66301,
+      "lon": -105.25256,
+      "verified": {
+        "source": "overture",
+        "id": "cd657363-7da9-4406-ad8f-4a47b254e432",
+        "name": "Marina Vallarta",
+        "distanceM": 228,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.661,
+        "authorLon": -105.253
+      }
+    },
+    {
+      "id": "pick-pvr-los-arcos",
+      "title": "Los Arcos Marine Park",
+      "nameLocal": "Parque Nacional Los Arcos",
+      "category": "sport_activity",
+      "summary": "Granite rock arches off Mismaloya, snorkelled from boats among reef fish; kayaks also run here.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Los Arcos Marine Park, Puerto Vallarta",
+      "lat": 20.546,
+      "lon": -105.293,
+      "verified": null
+    },
+    {
+      "id": "pick-pvr-vallarta-botanical-garden",
+      "title": "Vallarta Botanical Gardens",
+      "category": "park_garden",
+      "summary": "Jungle garden in the hills with orchids, a river swimming spot and a hacienda restaurant above the valley.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Vallarta Botanical Gardens, Puerto Vallarta",
+      "lat": 20.465,
+      "lon": -105.299,
+      "verified": null,
+      "nameLocal": "Jardín Botánico de Vallarta"
+    },
+    {
+      "id": "pick-pvr-bucerias",
+      "title": "Bucerías",
+      "category": "beach",
+      "summary": "Relaxed fishing town north of the airport with a long sandy beach, a seafood strip and kite-surfers.",
+      "durationMin": 300,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Bucerías, Puerto Vallarta",
+      "lat": 20.75358,
+      "lon": -105.33453,
+      "verified": {
+        "source": "overture",
+        "id": "f0943c36-292b-43c3-9ded-842e00378533",
+        "name": "Café de Bucerías",
+        "distanceM": 412,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.757,
+        "authorLon": -105.333
+      }
+    },
+    {
+      "id": "pick-pvr-yelapa",
+      "title": "Yelapa",
+      "category": "beach",
+      "summary": "Roadless cove village reached by water taxi from Los Muertos, with a waterfall walk and pie ladies on the beach.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Yelapa, Puerto Vallarta",
+      "dayTrip": true,
+      "lat": 20.49267,
+      "lon": -105.44284,
+      "verified": {
+        "source": "overture",
+        "id": "599708bc-e6dd-4963-a96a-072f268415db",
+        "name": "Yelapa Hotel",
+        "distanceM": 676,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.488,
+        "authorLon": -105.447
+      }
+    },
+    {
+      "id": "pick-pvr-sayulita",
+      "title": "Sayulita",
+      "category": "sport_activity",
+      "summary": "Colourful surf town with a gentle beginner break, taco stands and boutiques an hour north.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Sayulita, Puerto Vallarta",
+      "dayTrip": true,
+      "lat": 20.86939,
+      "lon": -105.44006,
+      "verified": {
+        "source": "overture",
+        "id": "fc9c6a92-d47b-4612-9569-d67cdb62200a",
+        "name": "Sayulita Cafe",
+        "distanceM": 107,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.869,
+        "authorLon": -105.441
+      }
+    },
+    {
+      "id": "pick-pvr-marietas-islands",
+      "title": "Marietas Islands",
+      "nameLocal": "Islas Marietas",
+      "category": "nature_spot",
+      "summary": "Protected seabird islands with the Hidden Beach inside a crater; landing is limited, so book a licensed tour.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Marietas Islands, Puerto Vallarta",
+      "dayTrip": true,
+      "lat": 20.699,
+      "lon": -105.58501,
+      "verified": {
+        "source": "overture",
+        "id": "e075896c-0c7d-44bc-8cf3-5315d8c25327",
+        "name": "Islas Marietas",
+        "distanceM": 738,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.7,
+        "authorLon": -105.578
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-pvr-zona-romantica",
+      "name": "Zona Romántica",
+      "vibes": [
+        "beach",
+        "nightlife",
+        "food"
+      ],
+      "lat": 20.602,
+      "lon": -105.236
+    },
+    {
+      "id": "area-pvr-centro",
+      "name": "Centro and the Malecón",
+      "vibes": [
+        "central",
+        "food"
+      ],
+      "lat": 20.611,
+      "lon": -105.233
+    },
+    {
+      "id": "area-pvr-hotel-zone",
+      "name": "Hotel Zone",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 20.633,
+      "lon": -105.231
+    },
+    {
+      "id": "area-pvr-marina-vallarta",
+      "name": "Marina Vallarta",
+      "vibes": [
+        "quiet",
+        "beach"
+      ],
+      "lat": 20.663,
+      "lon": -105.254
+    }
+  ]
+}

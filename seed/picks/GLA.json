@@ -1,0 +1,624 @@
+{
+  "city": "GLA",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-gla-kelvingrove",
+      "title": "Kelvingrove Art Gallery and Museum",
+      "category": "museum",
+      "summary": "A red sandstone palace of art and natural history, home to Dalí's Christ of St John of the Cross and a daily organ recital.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kelvingrove Art Gallery and Museum, Glasgow",
+      "lat": 55.86858,
+      "lon": -4.2906,
+      "verified": {
+        "source": "overture",
+        "id": "cd5a7b95-dd78-4ac0-b752-1ee52bb4304a",
+        "name": "Kelvingrove Art Gallery and Museum",
+        "distanceM": 53,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.869,
+        "authorLon": -4.291
+      }
+    },
+    {
+      "id": "pick-gla-riverside-museum",
+      "title": "Riverside Museum",
+      "category": "museum",
+      "summary": "A zigzag Zaha Hadid building full of trams, cars and a recreated old street, with the tall ship Glenlee moored outside.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Riverside Museum, Glasgow",
+      "lat": 55.86512,
+      "lon": -4.30616,
+      "verified": {
+        "source": "overture",
+        "id": "cd8bb5cb-cd6f-4327-ac61-1311b56324b2",
+        "name": "Riverside Museum",
+        "distanceM": 16,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.865,
+        "authorLon": -4.306
+      }
+    },
+    {
+      "id": "pick-gla-burrell-collection",
+      "title": "Burrell Collection",
+      "category": "museum",
+      "summary": "A shipping magnate's collection of medieval art, Chinese ceramics and tapestries in a glass building in Pollok Country Park.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Burrell Collection, Glasgow",
+      "lat": 55.8309,
+      "lon": -4.30763,
+      "verified": {
+        "source": "overture",
+        "id": "bcb5a857-b489-4db2-9500-e335b677699d",
+        "name": "The Burrell Collection",
+        "distanceM": 273,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.831,
+        "authorLon": -4.312
+      }
+    },
+    {
+      "id": "pick-gla-hunterian",
+      "title": "Hunterian Museum",
+      "category": "museum",
+      "summary": "Scotland's oldest public museum, in the Gothic University of Glasgow; walk the cloisters and quadrangles too.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hunterian Museum, Glasgow",
+      "lat": 55.872,
+      "lon": -4.288,
+      "verified": null
+    },
+    {
+      "id": "pick-gla-glasgow-cathedral",
+      "title": "Glasgow Cathedral",
+      "category": "place_of_worship",
+      "summary": "Scotland's most complete medieval cathedral, with a lower church built around the tomb of St Mungo.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Glasgow Cathedral, Glasgow",
+      "lat": 55.86297,
+      "lon": -4.23459,
+      "verified": {
+        "source": "overture",
+        "id": "5691e988-ecdc-4693-824a-2b99d70ee1e6",
+        "name": "Glasgow Cathedral",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.863,
+        "authorLon": -4.234
+      }
+    },
+    {
+      "id": "pick-gla-necropolis",
+      "title": "Glasgow Necropolis",
+      "category": "historic_site",
+      "summary": "A Victorian garden cemetery of grand monuments on a hill behind the cathedral, with views over the city.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Glasgow Necropolis, Glasgow",
+      "lat": 55.86271,
+      "lon": -4.23112,
+      "verified": {
+        "source": "overture",
+        "id": "4e48062c-1240-4cd0-8c8f-6cf5b7fc164f",
+        "name": "The Glasgow Necropolis",
+        "distanceM": 96,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.862,
+        "authorLon": -4.232
+      }
+    },
+    {
+      "id": "pick-gla-provands-lordship",
+      "title": "Provand's Lordship",
+      "category": "historic_site",
+      "summary": "Glasgow's oldest house, built in 1471, with period furniture and a small herb garden opposite the cathedral.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Provand's Lordship, Glasgow",
+      "lat": 55.86235,
+      "lon": -4.23685,
+      "verified": {
+        "source": "overture",
+        "id": "54644aa5-069f-4670-84c2-3a5de2785692",
+        "name": "Provand's Lordship",
+        "distanceM": 136,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.863,
+        "authorLon": -4.235
+      }
+    },
+    {
+      "id": "pick-gla-goma",
+      "title": "Gallery of Modern Art",
+      "category": "gallery",
+      "summary": "Contemporary art in a neoclassical building whose Duke of Wellington statue outside always wears a traffic cone.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Gallery of Modern Art, Glasgow",
+      "lat": 55.86019,
+      "lon": -4.25235,
+      "verified": {
+        "source": "overture",
+        "id": "70d70b8f-d910-439a-adef-a19c9bd3695e",
+        "name": "Gallery of Modern Art",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.86,
+        "authorLon": -4.253
+      }
+    },
+    {
+      "id": "pick-gla-tenement-house",
+      "title": "Tenement House",
+      "category": "historic_site",
+      "summary": "A Garnethill tenement flat left as it was in the early 20th century, with box beds and a gas-lit range; National Trust.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Tenement House, Glasgow",
+      "lat": 55.87413,
+      "lon": -4.26021,
+      "verified": {
+        "source": "overture",
+        "id": "b6abdd6e-a6ea-4f7f-b15f-da8d81761e3c",
+        "name": "Tenement",
+        "distanceM": 771,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.868,
+        "authorLon": -4.266
+      }
+    },
+    {
+      "id": "pick-gla-botanic-gardens",
+      "title": "Glasgow Botanic Gardens",
+      "category": "park_garden",
+      "summary": "Riverside gardens in the West End around the Kibble Palace, a domed Victorian glasshouse of tree ferns and statues.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Glasgow Botanic Gardens, Glasgow",
+      "lat": 55.87971,
+      "lon": -4.29117,
+      "verified": {
+        "source": "overture",
+        "id": "e6a812cd-0e47-409f-bf4e-5a45bb64da9e",
+        "name": "Glasgow Botanic Gardens",
+        "distanceM": 108,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.879,
+        "authorLon": -4.29
+      }
+    },
+    {
+      "id": "pick-gla-kelvingrove-park",
+      "title": "Kelvingrove Park",
+      "category": "park_garden",
+      "summary": "A Victorian park along the River Kelvin with fountains and views up to the university tower.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kelvingrove Park, Glasgow",
+      "lat": 55.86909,
+      "lon": -4.28305,
+      "verified": {
+        "source": "overture",
+        "id": "494e94f4-0d5e-489a-9674-d96da487a9e0",
+        "name": "Kelvingrove Park",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.869,
+        "authorLon": -4.284
+      }
+    },
+    {
+      "id": "pick-gla-glasgow-green",
+      "title": "Glasgow Green",
+      "category": "park_garden",
+      "summary": "The city's oldest park on the Clyde, with the terracotta Doulton Fountain and the Templeton carpet-factory facade.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Glasgow Green, Glasgow",
+      "lat": 55.85197,
+      "lon": -4.23586,
+      "verified": {
+        "source": "overture",
+        "id": "67c656c7-ed39-43a6-a69a-c6f3e4dda15f",
+        "name": "Glasgow Green",
+        "distanceM": 129,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.851,
+        "authorLon": -4.237
+      }
+    },
+    {
+      "id": "pick-gla-barras-market",
+      "title": "Barras Market",
+      "category": "market",
+      "summary": "A weekend street market in the East End under a neon-lit arch, selling bric-a-brac, clothes and cheap eats.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "mapsQuery": "Barras Market, Glasgow",
+      "lat": 55.85514,
+      "lon": -4.2371,
+      "verified": {
+        "source": "overture",
+        "id": "ce72e275-88b9-4571-bf27-347696c604e3",
+        "name": "Barras Market",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.855,
+        "authorLon": -4.236
+      }
+    },
+    {
+      "id": "pick-gla-finnieston",
+      "title": "Finnieston",
+      "category": "restaurant",
+      "summary": "A stretch of Argyle Street packed with seafood restaurants, small-plate kitchens and cocktail bars.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Finnieston, Glasgow",
+      "lat": 55.86469,
+      "lon": -4.28436,
+      "verified": {
+        "source": "overture",
+        "id": "1a71f81c-88f4-43c7-bef0-3efdbf936cc3",
+        "name": "The Finnieston",
+        "distanceM": 53,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.865,
+        "authorLon": -4.285
+      }
+    },
+    {
+      "id": "pick-gla-university-cafe",
+      "title": "University Café",
+      "category": "cafe",
+      "summary": "A family-run Italian café on Byres Road since 1918, with original booths, ice cream and fish suppers.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "University Café, Glasgow",
+      "lat": 55.872,
+      "lon": -4.29763,
+      "verified": {
+        "source": "overture",
+        "id": "d80f4311-1a00-4dd2-a8a1-aca7fcfe13f5",
+        "name": "University Cafe",
+        "distanceM": 364,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.874,
+        "authorLon": -4.293
+      }
+    },
+    {
+      "id": "pick-gla-ashton-lane",
+      "title": "Ashton Lane",
+      "category": "bar",
+      "summary": "A cobbled lane off Byres Road strung with fairy lights, lined with pubs, restaurants and a small cinema.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Ashton Lane, Glasgow",
+      "lat": 55.87481,
+      "lon": -4.2928,
+      "verified": {
+        "source": "overture",
+        "id": "fab785d5-df89-4f0c-bf72-4804453a8f61",
+        "name": "33 Ashton Lane",
+        "distanceM": 25,
+        "score": 0.909,
+        "release": "2026-12-16.0",
+        "authorLat": 55.875,
+        "authorLon": -4.293
+      }
+    },
+    {
+      "id": "pick-gla-horseshoe-bar",
+      "title": "Horseshoe Bar",
+      "category": "bar",
+      "summary": "A Victorian pub with one of the longest continuous bars in Britain and karaoke upstairs most nights.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Horseshoe Bar, Glasgow",
+      "lat": 55.86088,
+      "lon": -4.25631,
+      "verified": {
+        "source": "overture",
+        "id": "c76d4240-0665-4835-a708-f63b617e1624",
+        "name": "Horseshoe Bar Glasgow",
+        "distanceM": 45,
+        "score": 0.746,
+        "release": "2026-12-16.0",
+        "authorLat": 55.861,
+        "authorLon": -4.257,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-gla-barrowland-ballroom",
+      "title": "Barrowland Ballroom",
+      "category": "performance",
+      "summary": "A former dance hall with a sprung floor and neon star sign, beloved by touring bands for its crowds.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Barrowland Ballroom, Glasgow",
+      "lat": 55.85532,
+      "lon": -4.23678,
+      "verified": {
+        "source": "overture",
+        "id": "528edbb2-7266-42cc-82dc-30282761b520",
+        "name": "Barrowland Ballroom",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.855,
+        "authorLon": -4.237
+      }
+    },
+    {
+      "id": "pick-gla-buchanan-street",
+      "title": "Buchanan Street",
+      "category": "shopping",
+      "summary": "The main pedestrian shopping street, with buskers and grand facades running from the Royal Concert Hall to the Clyde.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "mapsQuery": "Buchanan Street, Glasgow",
+      "lat": 55.8606,
+      "lon": -4.2541,
+      "verified": {
+        "source": "overture",
+        "id": "e775db8b-3c73-4c3f-a668-7507beaa078f",
+        "name": "The Ivy Buchanan Street",
+        "distanceM": 156,
+        "score": 0.903,
+        "release": "2026-12-16.0",
+        "authorLat": 55.862,
+        "authorLon": -4.254
+      }
+    },
+    {
+      "id": "pick-gla-celtic-park",
+      "title": "Celtic Park",
+      "category": "sports_venue",
+      "summary": "The 60,000-seat home of Celtic FC in the East End, with stadium tours on non-match days.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "costCad": 30,
+      "mapsQuery": "Celtic Park, Glasgow",
+      "lat": 55.84968,
+      "lon": -4.20554,
+      "verified": {
+        "source": "overture",
+        "id": "b6bd359d-ff7b-4569-8a0e-cbc1aa870c19",
+        "name": "Celtic Park",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.85,
+        "authorLon": -4.206
+      }
+    },
+    {
+      "id": "pick-gla-loch-lomond",
+      "title": "Loch Lomond at Balloch",
+      "category": "nature_spot",
+      "summary": "The southern shore of Scotland's largest loch, with boat cruises, lakeside walks and a country park.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Loch Lomond at Balloch, Glasgow",
+      "lat": 56.003,
+      "lon": -4.583,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-gla-stirling-castle",
+      "title": "Stirling Castle",
+      "category": "castle_palace",
+      "summary": "A royal castle on a volcanic crag with restored Renaissance palace rooms, and the Wallace Monument on the next hill.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Stirling Castle, Glasgow",
+      "lat": 56.12291,
+      "lon": -3.94556,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "9b5fee08-d7b3-4aca-ac2a-e67441a8ac38",
+        "name": "Stirling Castle",
+        "distanceM": 194,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.124,
+        "authorLon": -3.948
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-gla-city-centre",
+      "name": "City Centre",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 55.861,
+      "lon": -4.254
+    },
+    {
+      "id": "area-gla-merchant-city",
+      "name": "Merchant City",
+      "vibes": [
+        "food",
+        "nightlife",
+        "culture"
+      ],
+      "lat": 55.859,
+      "lon": -4.246
+    },
+    {
+      "id": "area-gla-west-end",
+      "name": "West End",
+      "vibes": [
+        "culture",
+        "food",
+        "quiet"
+      ],
+      "lat": 55.874,
+      "lon": -4.29
+    },
+    {
+      "id": "area-gla-finnieston",
+      "name": "Finnieston",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 55.865,
+      "lon": -4.285
+    }
+  ]
+}

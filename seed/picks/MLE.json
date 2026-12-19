@@ -1,0 +1,372 @@
+{
+  "city": "MLE",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-mle-old-friday-mosque",
+      "title": "Old Friday Mosque",
+      "nameLocal": "Hukuru Miskiy",
+      "category": "place_of_worship",
+      "summary": "A 1658 mosque built of carved coral stone, with lacquerwork inside; ask at the gate, as visits depend on prayer times.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Old Friday Mosque, Male",
+      "lat": 4.1785,
+      "lon": 73.5114,
+      "verified": null
+    },
+    {
+      "id": "pick-mle-grand-friday-mosque",
+      "title": "Grand Friday Mosque",
+      "category": "place_of_worship",
+      "summary": "The gold-domed mosque of the Islamic Centre, the largest in the country, beside Republic Square.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Grand Friday Mosque, Male",
+      "lat": 4.1774,
+      "lon": 73.511,
+      "verified": null
+    },
+    {
+      "id": "pick-mle-national-museum",
+      "title": "National Museum",
+      "category": "museum",
+      "summary": "Royal artefacts, lacquerwork and Buddhist-era coral carvings in a museum building set in Sultan Park.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "National Museum, Male",
+      "lat": 4.1772,
+      "lon": 73.51012,
+      "verified": {
+        "source": "overture",
+        "id": "686794d3-be07-416c-b87a-ccc15302c40e",
+        "name": "National Museum",
+        "distanceM": 197,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.178,
+        "authorLon": 73.5117
+      }
+    },
+    {
+      "id": "pick-mle-mulee-aage",
+      "title": "Mulee-aage",
+      "category": "historic_site",
+      "summary": "A pastel colonial-era palace built for a sultan's heir, later the president's office; admire the gardens from outside.",
+      "durationMin": 15,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Mulee-aage, Male",
+      "lat": 4.1774,
+      "lon": 73.5125,
+      "verified": {
+        "source": "overture",
+        "id": "d2a244bf-2c59-40ba-9d2c-318ee697a178",
+        "name": "Muleeaage",
+        "distanceM": 229,
+        "score": 0.933,
+        "release": "2026-12-16.0",
+        "authorLat": 4.1782,
+        "authorLon": 73.5106
+      }
+    },
+    {
+      "id": "pick-mle-republic-square",
+      "title": "Republic Square",
+      "nameLocal": "Jumhooree Maidhaan",
+      "category": "landmark",
+      "summary": "The open waterfront square by the main ferry jetties, with a huge national flag and pigeons; busy in the evening.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Republic Square, Male",
+      "lat": 4.177,
+      "lon": 73.5095,
+      "verified": null
+    },
+    {
+      "id": "pick-mle-tsunami-monument",
+      "title": "Tsunami Monument",
+      "category": "monument",
+      "summary": "A steel sculpture by the east-side seafront remembering the 2004 tsunami victims, near the Artificial Beach.",
+      "durationMin": 15,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Tsunami Monument, Male",
+      "lat": 4.1755,
+      "lon": 73.516,
+      "verified": null
+    },
+    {
+      "id": "pick-mle-artificial-beach",
+      "title": "Artificial Beach",
+      "category": "beach",
+      "summary": "A small man-made beach on Male's east side where locals swim and gather in the evenings.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Artificial Beach, Male",
+      "lat": 4.17438,
+      "lon": 73.51727,
+      "verified": {
+        "source": "overture",
+        "id": "f2d04c93-ceb6-4bed-824d-d250648a4987",
+        "name": "Artificial Beach",
+        "distanceM": 249,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.1765,
+        "authorLon": 73.518
+      }
+    },
+    {
+      "id": "pick-mle-sinamale-bridge",
+      "title": "Sinamalé Bridge",
+      "category": "viewpoint",
+      "summary": "The bridge linking Male to the airport island; walk the sidewalk at dusk for views back over the dense city skyline.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sinamalé Bridge, Male",
+      "lat": 4.17037,
+      "lon": 73.51703,
+      "verified": {
+        "source": "overture",
+        "id": "2130e279-bb6a-4cf4-aeab-b5a72ae5b5d7",
+        "name": "Sinamale' Bridge",
+        "distanceM": 1660,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.183,
+        "authorLon": 73.525
+      }
+    },
+    {
+      "id": "pick-mle-hulhumale-beach",
+      "title": "Hulhumalé Beach",
+      "category": "beach",
+      "summary": "A long public beach on the reclaimed island of Hulhumalé, with cafés behind it; dress modestly, as on all local islands.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hulhumalé Beach, Male",
+      "lat": 4.22002,
+      "lon": 73.54515,
+      "verified": {
+        "source": "overture",
+        "id": "c5ab10f4-ba5b-49e4-aaae-c7de0c235091",
+        "name": "Hulhumale' Beach",
+        "distanceM": 711,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.214,
+        "authorLon": 73.543
+      }
+    },
+    {
+      "id": "pick-mle-villingili",
+      "title": "Villingili",
+      "category": "beach",
+      "summary": "A residential island a few minutes by ferry from Male, with shady paths and quiet beaches for swimming.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Villingili, Male",
+      "lat": 4.172,
+      "lon": 73.485,
+      "verified": null
+    },
+    {
+      "id": "pick-mle-banana-reef",
+      "title": "Banana Reef",
+      "category": "sport_activity",
+      "summary": "One of the first dive sites in the Maldives, a banana-shaped reef with caves, overhangs and busy fish life.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Banana Reef, Male",
+      "lat": 4.24,
+      "lon": 73.53,
+      "verified": null
+    },
+    {
+      "id": "pick-mle-maafushi",
+      "title": "Maafushi",
+      "category": "beach",
+      "summary": "A local island with guesthouses and a bikini beach, reached by speedboat or public ferry for snorkel trips and sandbanks.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Maafushi, Male",
+      "lat": 3.93888,
+      "lon": 73.48808,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "a81e2179-1b9e-4829-a093-4ea4af8a0fab",
+        "name": "Maafushi Jail",
+        "distanceM": 407,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 3.942,
+        "authorLon": 73.49
+      }
+    },
+    {
+      "id": "pick-mle-fish-market",
+      "title": "Male Fish Market",
+      "category": "market",
+      "summary": "The harbourside market where tuna are landed from dhonis and cut on tiled floors; liveliest in the late afternoon.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Male Fish Market, Male",
+      "lat": 4.17659,
+      "lon": 73.50639,
+      "verified": {
+        "source": "overture",
+        "id": "2cbc7e70-9900-4be9-be42-088bdc875f9e",
+        "name": "Male Market",
+        "distanceM": 220,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 4.1772,
+        "authorLon": 73.5045
+      }
+    },
+    {
+      "id": "pick-mle-local-market",
+      "title": "Male Local Market",
+      "category": "market",
+      "summary": "A market of fruit, betel nut, coconuts and smoked fish, with short-eat snacks and chilli paste to try.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Male Local Market, Male",
+      "lat": 4.17659,
+      "lon": 73.50639,
+      "verified": {
+        "source": "overture",
+        "id": "2cbc7e70-9900-4be9-be42-088bdc875f9e",
+        "name": "Male Market",
+        "distanceM": 133,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 4.1768,
+        "authorLon": 73.5052
+      }
+    },
+    {
+      "id": "pick-mle-majeedhee-magu",
+      "title": "Majeedhee Magu",
+      "category": "shopping",
+      "summary": "Male's main shopping street, running east to west across the island, lined with clothing, electronics and tea shops.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Majeedhee Magu, Male",
+      "lat": 4.17471,
+      "lon": 73.51418,
+      "verified": {
+        "source": "overture",
+        "id": "41eab5ff-f715-47b0-84ae-ec212c202bf7",
+        "name": "BML Majeedhee Magu Branch",
+        "distanceM": 464,
+        "score": 0.897,
+        "release": "2026-12-16.0",
+        "authorLat": 4.1745,
+        "authorLon": 73.51
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-mle-central",
+      "name": "Male City Centre",
+      "vibes": [
+        "central",
+        "transit",
+        "culture"
+      ],
+      "lat": 4.176,
+      "lon": 73.51
+    },
+    {
+      "id": "area-mle-hulhumale",
+      "name": "Hulhumalé",
+      "vibes": [
+        "beach",
+        "quiet",
+        "budget"
+      ],
+      "lat": 4.215,
+      "lon": 73.54
+    },
+    {
+      "id": "area-mle-villingili",
+      "name": "Villingili",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": 4.172,
+      "lon": 73.485
+    }
+  ]
+}

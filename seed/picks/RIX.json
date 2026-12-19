@@ -1,0 +1,677 @@
+{
+  "city": "RIX",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-rix-house-of-the-blackheads",
+      "title": "House of the Blackheads",
+      "nameLocal": "Melngalvju nams",
+      "category": "historic_site",
+      "summary": "A gabled guild hall on Town Hall Square, rebuilt after wartime ruin, with restored ceremonial rooms and cellars to explore.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 12,
+      "mapsQuery": "House of the Blackheads, Riga",
+      "lat": 56.94733,
+      "lon": 24.10678,
+      "verified": {
+        "source": "overture",
+        "id": "be0eb130-e56f-451c-9675-710d858f90d2",
+        "name": "Melngalvju nams",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.947,
+        "authorLon": 24.107
+      }
+    },
+    {
+      "id": "pick-rix-riga-cathedral",
+      "title": "Riga Cathedral",
+      "nameLocal": "Rīgas Doms",
+      "category": "place_of_worship",
+      "summary": "The Baltic's largest medieval church, with a cloister and a huge 1880s organ; catch one of the regular lunchtime organ concerts.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Riga Cathedral, Riga",
+      "lat": 56.94917,
+      "lon": 24.10444,
+      "verified": {
+        "source": "overture",
+        "id": "f55d2165-2c8b-4168-83d0-a31fcf5b23ff",
+        "name": "RĪGAS DOMS",
+        "distanceM": 32,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.949,
+        "authorLon": 24.104
+      }
+    },
+    {
+      "id": "pick-rix-st-peters-church",
+      "title": "St. Peter's Church",
+      "nameLocal": "Svētā Pētera baznīca",
+      "category": "viewpoint",
+      "summary": "A lift runs up the tall spire of this Gothic church to a gallery overlooking Old Town roofs and the Daugava.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "St. Peter's Church, Riga",
+      "lat": 56.94749,
+      "lon": 24.10896,
+      "verified": {
+        "source": "overture",
+        "id": "d573d389-63f6-4dca-aed3-14eb4537605b",
+        "name": "St. Peter's Church",
+        "distanceM": 56,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.948,
+        "authorLon": 24.109
+      }
+    },
+    {
+      "id": "pick-rix-three-brothers",
+      "title": "Three Brothers",
+      "nameLocal": "Trīs brāļi",
+      "category": "historic_site",
+      "summary": "Three adjoining houses from the 15th to 17th centuries on Mazā Pils iela, the oldest stone dwellings in the city.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Three Brothers, Riga",
+      "lat": 56.95041,
+      "lon": 24.10434,
+      "verified": {
+        "source": "overture",
+        "id": "5af74f9a-4dcf-41f0-9ab6-f4c02b89640d",
+        "name": "Three Brothers",
+        "distanceM": 69,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.951,
+        "authorLon": 24.104
+      }
+    },
+    {
+      "id": "pick-rix-freedom-monument",
+      "title": "Freedom Monument",
+      "nameLocal": "Brīvības piemineklis",
+      "category": "monument",
+      "summary": "A 42-metre column topped by Liberty holding three stars, guarded by an honour watch that changes on the hour.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Freedom Monument, Riga",
+      "lat": 56.9515,
+      "lon": 24.11328,
+      "verified": {
+        "source": "overture",
+        "id": "b1b9688d-aa5f-41be-9a24-eafea1f89585",
+        "name": "The Freedom Monument",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.952,
+        "authorLon": 24.113
+      }
+    },
+    {
+      "id": "pick-rix-bastejkalns",
+      "title": "Bastejkalns Park",
+      "nameLocal": "Bastejkalns",
+      "category": "park_garden",
+      "summary": "A green hill and canal-side park on the old city ramparts, linking Old Town to the boulevards; boats glide along the canal in summer.",
+      "durationMin": 40,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bastejkalns Park, Riga",
+      "lat": 56.95195,
+      "lon": 24.11049,
+      "verified": {
+        "source": "overture",
+        "id": "efbc000a-c26b-4677-a2e2-5fbb789e67d9",
+        "name": "Bastejkalna Park",
+        "distanceM": 30,
+        "score": 0.85,
+        "release": "2026-12-16.0",
+        "authorLat": 56.952,
+        "authorLon": 24.11
+      }
+    },
+    {
+      "id": "pick-rix-alberta-iela",
+      "title": "Alberta iela Art Nouveau Street",
+      "nameLocal": "Alberta iela",
+      "category": "landmark",
+      "summary": "A short street of wildly ornate Art Nouveau facades by Mikhail Eisenstein; No. 12 holds the Riga Art Nouveau Centre.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Alberta iela Art Nouveau Street, Riga",
+      "lat": 56.95858,
+      "lon": 24.11003,
+      "verified": {
+        "source": "overture",
+        "id": "d925a11a-c646-4d74-8a03-9907b26e3c9d",
+        "name": "alberta iela 5",
+        "distanceM": 189,
+        "score": 0.957,
+        "release": "2026-12-16.0",
+        "authorLat": 56.959,
+        "authorLon": 24.107
+      }
+    },
+    {
+      "id": "pick-rix-national-museum-of-art",
+      "title": "Latvian National Museum of Art",
+      "nameLocal": "Latvijas Nacionālais mākslas muzejs",
+      "category": "museum",
+      "summary": "Latvian painting from the 18th century onward in a grand 1905 building with a modern glass extension and a rooftop terrace.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Latvian National Museum of Art, Riga",
+      "lat": 56.9558,
+      "lon": 24.11329,
+      "verified": {
+        "source": "overture",
+        "id": "029885cf-e168-42bd-b34f-8021b89a363b",
+        "name": "Latvijas Nacionālais mākslas muzejs",
+        "distanceM": 106,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.956,
+        "authorLon": 24.115
+      }
+    },
+    {
+      "id": "pick-rix-latvian-national-opera",
+      "title": "Latvian National Opera",
+      "nameLocal": "Latvijas Nacionālā opera",
+      "category": "performance",
+      "summary": "A white neoclassical opera house by the city canal with a strong ballet and opera season at fair ticket prices.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Latvian National Opera, Riga",
+      "lat": 56.9491,
+      "lon": 24.11414,
+      "verified": {
+        "source": "overture",
+        "id": "7dce2671-85ea-4eef-802e-1d43439aaabb",
+        "name": "Latvian National Opera",
+        "distanceM": 113,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.95,
+        "authorLon": 24.115
+      }
+    },
+    {
+      "id": "pick-rix-academy-of-sciences",
+      "title": "Latvian Academy of Sciences Viewing Platform",
+      "nameLocal": "Latvijas Zinātņu akadēmija",
+      "category": "viewpoint",
+      "summary": "A Stalin-era tower in the Moscow suburb with a 17th-floor terrace looking over the market halls and the Old Town spires.",
+      "durationMin": 40,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Latvian Academy of Sciences Viewing Platform, Riga",
+      "lat": 56.94337,
+      "lon": 24.12186,
+      "verified": {
+        "source": "overture",
+        "id": "fc33f6d6-cb46-4d76-85bc-fde82ccb4535",
+        "name": "Latvijas Zinātņu akadēmija",
+        "distanceM": 269,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.941,
+        "authorLon": 24.121
+      }
+    },
+    {
+      "id": "pick-rix-ethnographic-open-air-museum",
+      "title": "Latvian Ethnographic Open-Air Museum",
+      "nameLocal": "Latvijas Etnogrāfiskais brīvdabas muzejs",
+      "category": "museum",
+      "summary": "Over a hundred farmhouses, windmills and churches moved to a pine forest by Lake Jugla, with craftspeople at work in summer.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Latvian Ethnographic Open-Air Museum, Riga",
+      "lat": 56.99486,
+      "lon": 24.27004,
+      "verified": {
+        "source": "overture",
+        "id": "c2dd6de1-b1e7-49aa-a9c8-2ab07897a19d",
+        "name": "Latvijas Etnogrāfiskais brīvdabas muzejs",
+        "distanceM": 2012,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.993,
+        "authorLon": 24.237
+      }
+    },
+    {
+      "id": "pick-rix-riga-central-market",
+      "title": "Riga Central Market",
+      "nameLocal": "Rīgas Centrāltirgus",
+      "category": "market",
+      "summary": "Five vast halls built from German Zeppelin hangars, selling smoked fish, rye bread, pickles and sauerkraut by the barrel.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Riga Central Market, Riga",
+      "lat": 56.94516,
+      "lon": 24.11978,
+      "verified": {
+        "source": "overture",
+        "id": "2838d987-6d84-43e1-8c6e-509db78c0691",
+        "name": "Centrāltirgus",
+        "distanceM": 317,
+        "score": 0.839,
+        "release": "2026-12-16.0",
+        "authorLat": 56.944,
+        "authorLon": 24.115
+      }
+    },
+    {
+      "id": "pick-rix-agenskalns-market",
+      "title": "Āgenskalns Market",
+      "nameLocal": "Āgenskalna tirgus",
+      "category": "market",
+      "summary": "A restored 1920s brick market hall across the river, with farm produce, local food stalls and a calmer pace than the central market.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Āgenskalns Market, Riga",
+      "lat": 56.93571,
+      "lon": 24.07144,
+      "verified": {
+        "source": "overture",
+        "id": "9e6037a6-b7e2-4655-b466-87bf01673919",
+        "name": "Āgenskalns Market",
+        "distanceM": 627,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.941,
+        "authorLon": 24.075
+      }
+    },
+    {
+      "id": "pick-rix-kalnciema-quarter",
+      "title": "Kalnciema Quarter",
+      "nameLocal": "Kalnciema kvartāls",
+      "category": "market",
+      "summary": "Restored wooden houses around a courtyard that fills with a craft and farmers' market at weekends, plus summer concerts.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Kalnciema Quarter, Riga",
+      "lat": 56.952,
+      "lon": 24.077,
+      "verified": null
+    },
+    {
+      "id": "pick-rix-lido-atputas-centrs",
+      "title": "Lido Recreation Centre",
+      "nameLocal": "LIDO Atpūtas centrs",
+      "category": "restaurant",
+      "summary": "The flagship of Latvia's cafeteria chain, a giant log hall serving pelmeni, potato pancakes and grey peas with bacon at low prices.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "mapsQuery": "Lido Recreation Centre, Riga",
+      "lat": 56.928,
+      "lon": 24.163,
+      "verified": null
+    },
+    {
+      "id": "pick-rix-spikeri",
+      "title": "Spīķeri Quarter",
+      "nameLocal": "Spīķeri",
+      "category": "cultural_centre",
+      "summary": "Red-brick 19th-century warehouses behind the market, now galleries, a concert hall and cafés on the edge of the Moscow suburb.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Spīķeri Quarter, Riga",
+      "lat": 56.943,
+      "lon": 24.118,
+      "verified": null
+    },
+    {
+      "id": "pick-rix-folkklubs-ala-pagrabs",
+      "title": "Folkklubs Ala Pagrabs",
+      "category": "bar",
+      "summary": "A big vaulted cellar pouring Latvian craft beers, with folk music, hearty bar food and a lively crowd most nights.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Folkklubs Ala Pagrabs, Riga",
+      "lat": 56.94609,
+      "lon": 24.10781,
+      "verified": {
+        "source": "overture",
+        "id": "ba54c2a7-dd98-4a15-8606-6dc622fe800b",
+        "name": "Folkklubs Ala Pagrabs",
+        "distanceM": 218,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.947,
+        "authorLon": 24.111
+      }
+    },
+    {
+      "id": "pick-rix-skyline-bar",
+      "title": "Skyline Bar",
+      "category": "bar",
+      "summary": "A cocktail bar on the 26th floor of the Radisson Blu Latvija with sweeping night views across the city and the river.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "nightlife"
+      ],
+      "mapsQuery": "Skyline Bar, Riga",
+      "lat": 56.95499,
+      "lon": 24.11783,
+      "verified": {
+        "source": "overture",
+        "id": "06370c1e-e8c7-494c-a3e3-7efe91a1e09e",
+        "name": "Skyline Bar Riga",
+        "distanceM": 111,
+        "score": 0.792,
+        "release": "2026-12-16.0",
+        "authorLat": 56.954,
+        "authorLon": 24.118,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "pick-rix-mezaparks",
+      "title": "Mežaparks",
+      "category": "park_garden",
+      "summary": "A pine-forest garden suburb by Lake Ķīšezers with walking trails, a beach and the Song Festival grounds, reached by tram 11.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mežaparks, Riga",
+      "lat": 57.00079,
+      "lon": 24.15979,
+      "verified": {
+        "source": "overture",
+        "id": "50fd9312-aa72-4336-aa6e-4d374f0cd3c6",
+        "name": "Mežaparks",
+        "distanceM": 599,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 57.0,
+        "authorLon": 24.15
+      }
+    },
+    {
+      "id": "pick-rix-riga-zoo",
+      "title": "Riga Zoo",
+      "nameLocal": "Rīgas Nacionālais zooloģiskais dārzs",
+      "category": "aquarium_zoo",
+      "summary": "One of the oldest zoos in the region, set in the Mežaparks forest with a tropical house and northern species.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Riga Zoo, Riga",
+      "lat": 57.008,
+      "lon": 24.16,
+      "verified": null
+    },
+    {
+      "id": "pick-rix-jurmala-majori",
+      "title": "Jūrmala Beach at Majori",
+      "nameLocal": "Majori",
+      "category": "beach",
+      "summary": "A long white-sand Baltic beach backed by pines and wooden villas, a short train ride away; Jomas iela is the main strolling street.",
+      "durationMin": 300,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Jūrmala Beach at Majori, Riga",
+      "lat": 56.97803,
+      "lon": 23.80561,
+      "verified": {
+        "source": "overture",
+        "id": "bea429b8-f882-48a7-8971-7d45a39f221c",
+        "name": "Jurmala Majori Beach",
+        "distanceM": 781,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.972,
+        "authorLon": 23.799
+      }
+    },
+    {
+      "id": "pick-rix-kemeri-bog-boardwalk",
+      "title": "Great Ķemeri Bog Boardwalk",
+      "nameLocal": "Lielā Ķemeru tīreļa laipa",
+      "category": "hike",
+      "summary": "A wooden walkway across a raised bog in Ķemeri National Park, with a lookout tower over pools and stunted pines.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Great Ķemeri Bog Boardwalk, Riga",
+      "lat": 56.90904,
+      "lon": 23.45931,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "b752d6ed-f483-4043-9dd9-9e6696800909",
+        "name": "Lielā Ķemeru Tīreļa Laipa",
+        "distanceM": 1914,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.913,
+        "authorLon": 23.49
+      }
+    },
+    {
+      "id": "pick-rix-rundale-palace",
+      "title": "Rundāle Palace",
+      "nameLocal": "Rundāles pils",
+      "category": "castle_palace",
+      "summary": "A Baroque palace by Rastrelli, the Winter Palace architect, with gilded state rooms and formal French gardens.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Rundāle Palace, Riga",
+      "lat": 56.4138,
+      "lon": 24.0248,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "c984ed9b-67cf-4508-b884-268f1f50a049",
+        "name": "Rundāles Pils",
+        "distanceM": 26,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.414,
+        "authorLon": 24.025
+      }
+    },
+    {
+      "id": "pick-rix-turaida-castle",
+      "title": "Turaida Castle",
+      "nameLocal": "Turaidas pils",
+      "category": "castle_palace",
+      "summary": "A red-brick castle above the forested Gauja valley in Sigulda, with a museum reserve, caves and river walks nearby.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Turaida Castle, Riga",
+      "lat": 57.18225,
+      "lon": 24.85039,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "8e5de405-fdf9-465d-bce2-9513d2c1cb42",
+        "name": "Turaida Castle",
+        "distanceM": 118,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 57.183,
+        "authorLon": 24.849
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-rix-old-town",
+      "name": "Old Town (Vecrīga)",
+      "vibes": [
+        "central",
+        "culture",
+        "nightlife"
+      ],
+      "lat": 56.948,
+      "lon": 24.107
+    },
+    {
+      "id": "area-rix-quiet-centre",
+      "name": "Quiet Centre and Art Nouveau District",
+      "vibes": [
+        "culture",
+        "quiet",
+        "food"
+      ],
+      "lat": 56.958,
+      "lon": 24.112
+    },
+    {
+      "id": "area-rix-centrs",
+      "name": "Centrs near the Central Market",
+      "vibes": [
+        "transit",
+        "budget",
+        "food"
+      ],
+      "lat": 56.947,
+      "lon": 24.12
+    },
+    {
+      "id": "area-rix-agenskalns",
+      "name": "Āgenskalns",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": 56.943,
+      "lon": 24.078
+    }
+  ]
+}

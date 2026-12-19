@@ -1,0 +1,613 @@
+{
+  "city": "BDO",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-bdo-gedung-sate",
+      "title": "Gedung Sate",
+      "category": "landmark",
+      "summary": "The 1920 provincial governor's office topped with a satay-skewer spire; a small museum inside covers its construction.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Gedung Sate, Bandung",
+      "lat": -6.90251,
+      "lon": 107.61884,
+      "verified": {
+        "source": "overture",
+        "id": "f78c01e1-3fb8-4ac7-b9c9-c07ea4a6c252",
+        "name": "Gedung Sate",
+        "distanceM": 5,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.9025,
+        "authorLon": 107.6188
+      }
+    },
+    {
+      "id": "pick-bdo-asian-african-museum",
+      "title": "Asian-African Conference Museum",
+      "nameLocal": "Museum Konferensi Asia Afrika",
+      "category": "museum",
+      "summary": "The Art Deco Gedung Merdeka, where the 1955 Bandung Conference met, with photos and the original meeting hall.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Museum Konferensi Asia Afrika, Bandung",
+      "lat": -6.92115,
+      "lon": 107.60943,
+      "verified": {
+        "source": "overture",
+        "id": "f21b8270-bf02-43e0-8f04-5fcffb4cfcde",
+        "name": "Asian African Conference Museum",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.9212,
+        "authorLon": 107.6097
+      }
+    },
+    {
+      "id": "pick-bdo-braga",
+      "title": "Jalan Braga",
+      "category": "shopping",
+      "summary": "The colonial-era shopping street of 'Paris van Java', with Art Deco frontages, galleries and cafés.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jalan Braga, Bandung",
+      "lat": -6.9175,
+      "lon": 107.6095,
+      "verified": null
+    },
+    {
+      "id": "pick-bdo-masjid-raya-bandung",
+      "title": "Bandung Great Mosque",
+      "nameLocal": "Masjid Raya Bandung",
+      "category": "place_of_worship",
+      "summary": "The twin-minaret mosque on Alun-Alun square, its minarets open for a view over the city; the square has artificial grass for families.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Masjid Raya Bandung",
+      "lat": -6.92251,
+      "lon": 107.60788,
+      "verified": {
+        "source": "overture",
+        "id": "df96aad0-6458-42c8-bf14-8e9f7d157cb5",
+        "name": "Masjid Raya Bandung",
+        "distanceM": 125,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.9218,
+        "authorLon": 107.607
+      }
+    },
+    {
+      "id": "pick-bdo-geology-museum",
+      "title": "Geology Museum",
+      "nameLocal": "Museum Geologi",
+      "category": "museum",
+      "summary": "A 1928 museum of rocks, volcanoes and fossils, including a Tyrannosaurus cast and Java Man skull replicas.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Museum Geologi, Bandung",
+      "lat": -6.90082,
+      "lon": 107.62134,
+      "verified": {
+        "source": "overture",
+        "id": "8ebd57cb-35c9-4bab-a6d8-aa2f0b22d5ac",
+        "name": "Museum Geologi",
+        "distanceM": 18,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.9008,
+        "authorLon": 107.6215
+      }
+    },
+    {
+      "id": "pick-bdo-saung-angklung-udjo",
+      "title": "Saung Angklung Udjo",
+      "category": "performance",
+      "summary": "Afternoon shows of Sundanese bamboo angklung music where the whole audience ends up playing along.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Saung Angklung Udjo, Bandung",
+      "lat": -6.89815,
+      "lon": 107.65533,
+      "verified": {
+        "source": "overture",
+        "id": "eadaeaeb-0474-4d4e-b5f0-84b37bebc99c",
+        "name": "Saung Angklung Mang Udjo",
+        "distanceM": 117,
+        "score": 0.895,
+        "release": "2026-12-16.0",
+        "authorLat": -6.8975,
+        "authorLon": 107.6545
+      }
+    },
+    {
+      "id": "pick-bdo-tangkuban-perahu",
+      "title": "Tangkuban Perahu",
+      "nameLocal": "Gunung Tangkuban Parahu",
+      "category": "viewpoint",
+      "summary": "An active volcano north of the city where you can walk along the rim of the steaming Kawah Ratu crater.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Tangkuban Perahu, Bandung",
+      "lat": -6.76076,
+      "lon": 107.6043,
+      "verified": {
+        "source": "overture",
+        "id": "52bb00e6-6506-4aba-bc25-9b4cfa7a8434",
+        "name": "Gunung Tangkuban Parahu",
+        "distanceM": 591,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.7595,
+        "authorLon": 107.6095
+      }
+    },
+    {
+      "id": "pick-bdo-tahura",
+      "title": "Djuanda Forest Park",
+      "nameLocal": "Taman Hutan Raya Ir. H. Djuanda",
+      "category": "hike",
+      "summary": "A forest park in the Dago hills with Dutch and Japanese tunnels and a trail to the Maribaya waterfalls.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Tahura Djuanda, Bandung",
+      "lat": -6.85887,
+      "lon": 107.63074,
+      "verified": {
+        "source": "overture",
+        "id": "785357be-5bfe-40f6-ae77-894cd74e0697",
+        "name": "Taman Hutan Raya Ir. H. Djuanda",
+        "distanceM": 349,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.856,
+        "authorLon": 107.632
+      }
+    },
+    {
+      "id": "pick-bdo-tebing-keraton",
+      "title": "Tebing Keraton",
+      "category": "viewpoint",
+      "summary": "A cliff-edge lookout over a forested valley that fills with mist at dawn; come for sunrise.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Tebing Keraton, Bandung",
+      "lat": -6.83464,
+      "lon": 107.66373,
+      "verified": {
+        "source": "overture",
+        "id": "ffb5e6fa-b401-4906-b02c-cfa19047fd09",
+        "name": "Tebing Karaton",
+        "distanceM": 107,
+        "score": 0.853,
+        "release": "2026-12-16.0",
+        "authorLat": -6.834,
+        "authorLon": 107.663
+      }
+    },
+    {
+      "id": "pick-bdo-orchid-forest",
+      "title": "Orchid Forest Cikole",
+      "category": "park_garden",
+      "summary": "A pine forest in Lembang with orchid gardens and a long suspended bridge walk among the treetops.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Orchid Forest Cikole, Lembang",
+      "lat": -6.78065,
+      "lon": 107.63908,
+      "verified": {
+        "source": "overture",
+        "id": "f08596ed-226f-4002-aa16-38a0e906999c",
+        "name": "Orchid Forest Cikole",
+        "distanceM": 1183,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.775,
+        "authorLon": 107.63
+      }
+    },
+    {
+      "id": "pick-bdo-floating-market",
+      "title": "Floating Market Lembang",
+      "category": "market",
+      "summary": "A lakeside park in Lembang where snacks are sold from boats, with rides and gardens for children.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Floating Market Lembang",
+      "lat": -6.81836,
+      "lon": 107.61731,
+      "verified": {
+        "source": "overture",
+        "id": "cf184ef0-d09b-4d19-b13b-322270fd707d",
+        "name": "Floating Market Lembang",
+        "distanceM": 86,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.818,
+        "authorLon": 107.618
+      }
+    },
+    {
+      "id": "pick-bdo-sari-ater",
+      "title": "Sari Ater Hot Springs",
+      "nameLocal": "Sari Ater",
+      "category": "onsen_spa",
+      "summary": "A big hot-spring resort at Ciater below Tangkuban Perahu, with warm river pools and private soaking rooms.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Sari Ater, Ciater",
+      "lat": -6.73132,
+      "lon": 107.65308,
+      "verified": {
+        "source": "overture",
+        "id": "859115ee-25cb-41a2-8968-cded042b20a7",
+        "name": "Sari Ater",
+        "distanceM": 778,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.73,
+        "authorLon": 107.66
+      }
+    },
+    {
+      "id": "pick-bdo-kawah-putih",
+      "title": "Kawah Putih",
+      "category": "nature_spot",
+      "summary": "A pale turquoise crater lake ringed by white sand and dead trees on Mount Patuha, cold and misty in the morning.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Kawah Putih, Ciwidey",
+      "lat": -7.16645,
+      "lon": 107.40405,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "a23076f9-3e65-4509-a82f-fb1d34685278",
+        "name": "Kawah Putih",
+        "distanceM": 231,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.166,
+        "authorLon": 107.402
+      }
+    },
+    {
+      "id": "pick-bdo-situ-patenggang",
+      "title": "Situ Patenggang",
+      "category": "nature_spot",
+      "summary": "A lake among tea plantations in the Ciwidey highlands, often paired with Kawah Putih; boats go out to a small island.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Situ Patenggang, Ciwidey",
+      "lat": -7.16695,
+      "lon": 107.35805,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "f7923643-d6f8-46da-a8d9-07ec464c543c",
+        "name": "Situ Patengan",
+        "distanceM": 8,
+        "score": 0.911,
+        "release": "2026-12-16.0",
+        "authorLat": -7.167,
+        "authorLon": 107.358
+      }
+    },
+    {
+      "id": "pick-bdo-bandung-zoo",
+      "title": "Bandung Zoo",
+      "nameLocal": "Kebun Binatang Bandung",
+      "category": "aquarium_zoo",
+      "summary": "A small, old zoo in a shady valley near the ITB campus, with Javan leopards and orangutans.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Kebun Binatang Bandung",
+      "lat": -6.89033,
+      "lon": 107.60801,
+      "verified": {
+        "source": "overture",
+        "id": "6c6d4ac7-b14f-439c-a8c0-69ecf352cf44",
+        "name": "Bandung Zoo",
+        "distanceM": 185,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.889,
+        "authorLon": 107.607
+      }
+    },
+    {
+      "id": "pick-bdo-trans-studio-bandung",
+      "title": "Trans Studio Bandung",
+      "category": "theme_park",
+      "summary": "One of the world's larger indoor theme parks, with roller coasters and rides beside a mall, useful on rainy days.",
+      "durationMin": 300,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Trans Studio Bandung",
+      "lat": -6.92555,
+      "lon": 107.63626,
+      "verified": {
+        "source": "overture",
+        "id": "8fecc58c-8ff8-4dea-a921-a6c20b7aff88",
+        "name": "Trans Studio Bandung",
+        "distanceM": 27,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.9255,
+        "authorLon": 107.6365
+      }
+    },
+    {
+      "id": "pick-bdo-cibadak",
+      "title": "Jalan Cibadak",
+      "category": "street_food",
+      "summary": "A Chinatown street that becomes a night food market of Sundanese and Chinese-Indonesian snacks.",
+      "durationMin": 75,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Jalan Cibadak, Bandung",
+      "lat": -6.9195,
+      "lon": 107.601,
+      "verified": null
+    },
+    {
+      "id": "pick-bdo-paskal-food-market",
+      "title": "Paskal Food Market",
+      "category": "street_food",
+      "summary": "A large open-air food court beside the 23 Paskal mall, with dozens of stalls serving Bandung dishes.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Paskal Food Market, Bandung",
+      "lat": -6.91463,
+      "lon": 107.59312,
+      "verified": {
+        "source": "overture",
+        "id": "72801ae0-2288-4832-8ebf-14e3d9256bed",
+        "name": "Paskal Food Market",
+        "distanceM": 263,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.9145,
+        "authorLon": 107.5955
+      }
+    },
+    {
+      "id": "pick-bdo-kopi-aroma",
+      "title": "Kopi Aroma",
+      "category": "cafe",
+      "summary": "A coffee roaster since 1930 that ages its beans for years; buy fresh-ground Java arabica at the counter.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Kopi Aroma, Bandung",
+      "lat": -6.91591,
+      "lon": 107.60624,
+      "verified": {
+        "source": "overture",
+        "id": "ade0743c-6238-427c-8368-7940f6c5da1e",
+        "name": "Kopi Aroma",
+        "distanceM": 971,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.9215,
+        "authorLon": 107.613
+      }
+    },
+    {
+      "id": "pick-bdo-kartika-sari",
+      "title": "Kartika Sari",
+      "category": "dessert_bakery",
+      "summary": "Bandung's best-known bakery, crowded with locals buying pisang bolen and brownies to take home.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Kartika Sari, Jalan H. Akbar, Bandung",
+      "lat": -6.91193,
+      "lon": 107.59999,
+      "verified": {
+        "source": "overture",
+        "id": "d9d69780-26da-4f7e-b64a-e3e0cb21cd2f",
+        "name": "Kartika Sari",
+        "distanceM": 1359,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.901,
+        "authorLon": 107.6055
+      }
+    },
+    {
+      "id": "pick-bdo-batagor-kingsley",
+      "title": "Batagor Kingsley",
+      "category": "restaurant",
+      "summary": "A long-running shop for batagor, fried fish dumplings with peanut sauce, a Bandung speciality.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Batagor Kingsley, Bandung",
+      "lat": -6.91912,
+      "lon": 107.61537,
+      "verified": {
+        "source": "overture",
+        "id": "b48f8f02-8454-4bdf-bf3f-249fcff38fca",
+        "name": "Batagor Kingsley",
+        "distanceM": 1344,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.9095,
+        "authorLon": 107.608
+      }
+    },
+    {
+      "id": "pick-bdo-cihampelas",
+      "title": "Jalan Cihampelas",
+      "category": "shopping",
+      "summary": "The 'jeans street', lined with denim shops and giant superhero statues, with the Cihampelas Walk mall at one end.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Jalan Cihampelas, Bandung",
+      "lat": -6.89001,
+      "lon": 107.60429,
+      "verified": {
+        "source": "overture",
+        "id": "5bff7f99-d54d-4039-a2e6-fb6718e618eb",
+        "name": "Cihampelas Hotel",
+        "distanceM": 389,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": -6.8935,
+        "authorLon": 107.604
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-bdo-dago",
+      "name": "Dago",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": -6.887,
+      "lon": 107.613
+    },
+    {
+      "id": "area-bdo-riau",
+      "name": "Riau and Martadinata",
+      "vibes": [
+        "central",
+        "food"
+      ],
+      "lat": -6.905,
+      "lon": 107.616
+    },
+    {
+      "id": "area-bdo-lembang",
+      "name": "Lembang",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": -6.811,
+      "lon": 107.617
+    }
+  ]
+}

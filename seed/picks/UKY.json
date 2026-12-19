@@ -1,0 +1,692 @@
+{
+  "city": "UKY",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-uky-fushimi-inari",
+      "title": "Fushimi Inari Taisha",
+      "nameLocal": "伏見稲荷大社",
+      "category": "temple_shrine",
+      "summary": "Thousands of vermilion torii gates climb a wooded mountain; crowds thin past the halfway Yotsutsuji viewpoint.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Fushimi Inari Taisha, Kyoto",
+      "lat": 34.96833,
+      "lon": 135.77417,
+      "verified": {
+        "source": "overture",
+        "id": "6ed4cd3a-aee2-4f87-a0cf-b66927662158",
+        "name": "伏見稲荷大社 神田",
+        "distanceM": 183,
+        "score": 0.909,
+        "release": "2026-12-16.0",
+        "authorLat": 34.967,
+        "authorLon": 135.773
+      }
+    },
+    {
+      "id": "pick-uky-kiyomizu-dera",
+      "title": "Kiyomizu-dera",
+      "nameLocal": "清水寺",
+      "category": "temple_shrine",
+      "summary": "Hillside temple whose wooden stage juts out on tall pillars over the trees, reached by the old shopping lanes of Higashiyama.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Kiyomizu-dera, Kyoto",
+      "lat": 34.9948,
+      "lon": 135.78455,
+      "verified": {
+        "source": "overture",
+        "id": "9451246f-d7f0-4a27-b811-89b7abe2c0a8",
+        "name": "清水寺",
+        "distanceM": 47,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.995,
+        "authorLon": 135.785
+      }
+    },
+    {
+      "id": "pick-uky-kinkaku-ji",
+      "title": "Kinkaku-ji",
+      "nameLocal": "金閣寺",
+      "category": "temple_shrine",
+      "summary": "The Golden Pavilion, a gold-leafed Zen temple reflected in a mirror pond; a fixed one-way path takes about 40 minutes.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Kinkaku-ji, Kyoto",
+      "lat": 35.03782,
+      "lon": 135.73314,
+      "verified": {
+        "source": "overture",
+        "id": "d15031dd-4c24-4fec-b1db-486fd6b84198",
+        "name": "金閣寺湯",
+        "distanceM": 399,
+        "score": 0.806,
+        "release": "2026-12-16.0",
+        "authorLat": 35.039,
+        "authorLon": 135.729
+      }
+    },
+    {
+      "id": "pick-uky-ginkaku-ji",
+      "title": "Ginkaku-ji",
+      "nameLocal": "銀閣寺",
+      "category": "temple_shrine",
+      "summary": "The Silver Pavilion, a restrained Zen villa with a raked sand garden and a moss garden path up the hillside.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 5,
+      "mapsQuery": "Ginkaku-ji, Kyoto",
+      "lat": 35.02677,
+      "lon": 135.7982,
+      "verified": {
+        "source": "overture",
+        "id": "ec3c137c-0d07-439b-b8f7-d8ea231ee9af",
+        "name": "銀閣寺",
+        "distanceM": 32,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.027,
+        "authorLon": 135.798
+      }
+    },
+    {
+      "id": "pick-uky-philosophers-path",
+      "title": "Philosopher's Path",
+      "nameLocal": "哲学の道",
+      "category": "hike",
+      "summary": "Two-kilometre canal-side walk from Ginkaku-ji to Nanzen-ji past small temples and cafés, lined with cherry trees.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Philosopher's Path, Kyoto",
+      "lat": 35.02672,
+      "lon": 135.79535,
+      "verified": {
+        "source": "overture",
+        "id": "779fbadb-2f7c-48ea-bf91-d1d1caf551b4",
+        "name": "哲学の道",
+        "distanceM": 748,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.02,
+        "authorLon": 135.795
+      }
+    },
+    {
+      "id": "pick-uky-arashiyama-bamboo",
+      "title": "Arashiyama Bamboo Grove",
+      "nameLocal": "嵐山竹林の小径",
+      "category": "nature_spot",
+      "summary": "A path through towering green bamboo stalks beside Tenryu-ji; arrive before 8am for photos without crowds.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Arashiyama Bamboo Grove, Kyoto",
+      "lat": 35.00901,
+      "lon": 135.67484,
+      "verified": {
+        "source": "overture",
+        "id": "d9180f0c-7107-4249-bb97-4d9ab510d1b1",
+        "name": "Arashiyama Bamboo Groove",
+        "distanceM": 925,
+        "score": 0.972,
+        "release": "2026-12-16.0",
+        "authorLat": 35.017,
+        "authorLon": 135.672
+      }
+    },
+    {
+      "id": "pick-uky-tenryu-ji",
+      "title": "Tenryu-ji",
+      "nameLocal": "天龍寺",
+      "category": "temple_shrine",
+      "summary": "Zen temple in Arashiyama whose 14th-century pond garden borrows the forested hills behind it as scenery.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 5,
+      "mapsQuery": "Tenryu-ji, Kyoto",
+      "lat": 35.01526,
+      "lon": 135.67395,
+      "verified": {
+        "source": "overture",
+        "id": "4562b09d-fc2e-48b1-8038-03e2b8e3c75f",
+        "name": "天龍寺 中門",
+        "distanceM": 83,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 35.016,
+        "authorLon": 135.674
+      }
+    },
+    {
+      "id": "pick-uky-monkey-park",
+      "title": "Arashiyama Monkey Park Iwatayama",
+      "nameLocal": "嵐山モンキーパークいわたやま",
+      "category": "aquarium_zoo",
+      "summary": "A 20-minute uphill hike leads to a hilltop where wild macaques roam and you can feed them from inside a hut.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Arashiyama Monkey Park Iwatayama, Kyoto",
+      "lat": 35.00899,
+      "lon": 135.67473,
+      "verified": {
+        "source": "overture",
+        "id": "620750a6-e3e9-4b15-860d-d832b6b9ff48",
+        "name": "嵐山モンキーパークいわたやま",
+        "distanceM": 235,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.01,
+        "authorLon": 135.677
+      }
+    },
+    {
+      "id": "pick-uky-nishiki-market",
+      "title": "Nishiki Market",
+      "nameLocal": "錦市場",
+      "category": "market",
+      "summary": "Five-block covered food market of pickles, tofu, tamagoyaki and sweets, known as Kyoto's kitchen for four centuries.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Nishiki Market, Kyoto",
+      "lat": 35.00507,
+      "lon": 135.76561,
+      "verified": {
+        "source": "overture",
+        "id": "5522faa6-6855-46c1-9721-ea9f9dac887e",
+        "name": "錦市場",
+        "distanceM": 56,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.005,
+        "authorLon": 135.765
+      }
+    },
+    {
+      "id": "pick-uky-hanamikoji",
+      "title": "Hanamikoji Street",
+      "nameLocal": "花見小路",
+      "category": "historic_site",
+      "summary": "Gion's main lane of wooden teahouses where maiko may be seen hurrying to evening appointments; photography is restricted.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Hanamikoji Street, Kyoto",
+      "lat": 35.00312,
+      "lon": 135.77455,
+      "verified": {
+        "source": "overture",
+        "id": "34a23073-c321-4fa0-b208-886bc80d451f",
+        "name": "Nishi-Hanamikoji Street",
+        "distanceM": 43,
+        "score": 0.865,
+        "release": "2026-12-16.0",
+        "authorLat": 35.003,
+        "authorLon": 135.775
+      }
+    },
+    {
+      "id": "pick-uky-pontocho",
+      "title": "Pontocho",
+      "nameLocal": "先斗町",
+      "category": "bar",
+      "summary": "Lantern-lit alley along the Kamo River packed with restaurants and bars, many with summer riverside decks.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Pontocho, Kyoto",
+      "lat": 35.00592,
+      "lon": 135.77109,
+      "verified": {
+        "source": "overture",
+        "id": "c293ac81-b576-47f3-a85b-071e51992f33",
+        "name": "先斗町",
+        "distanceM": 12,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.006,
+        "authorLon": 135.771
+      }
+    },
+    {
+      "id": "pick-uky-nijo-castle",
+      "title": "Nijo Castle",
+      "nameLocal": "二条城",
+      "category": "castle_palace",
+      "summary": "Shogun's palace famous for its squeaking nightingale floors, painted screens and broad gardens.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 13,
+      "mapsQuery": "Nijo Castle, Kyoto",
+      "lat": 35.0,
+      "lon": 135.75,
+      "verified": {
+        "source": "overture",
+        "id": "90600d5b-74ab-4c59-81bf-bd1d9271dc27",
+        "name": "二条城",
+        "distanceM": 1567,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.014,
+        "authorLon": 135.748
+      }
+    },
+    {
+      "id": "pick-uky-kyoto-imperial-palace",
+      "title": "Kyoto Imperial Palace",
+      "nameLocal": "京都御所",
+      "category": "castle_palace",
+      "summary": "Former imperial residence set inside a vast gravel-and-pine park; the grounds and palace buildings are free to walk.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Kyoto Imperial Palace, Kyoto",
+      "lat": 35.02528,
+      "lon": 135.76221,
+      "verified": {
+        "source": "overture",
+        "id": "1b21bdb8-2e42-43ae-8f5d-a53c1887604e",
+        "name": "京都御所",
+        "distanceM": 36,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.025,
+        "authorLon": 135.762
+      }
+    },
+    {
+      "id": "pick-uky-sanjusangen-do",
+      "title": "Sanjusangen-do",
+      "nameLocal": "三十三間堂",
+      "category": "temple_shrine",
+      "summary": "A 120-metre wooden hall holding 1,001 gilded statues of Kannon standing in long rows; no photos inside.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Sanjusangen-do, Kyoto",
+      "lat": 34.98653,
+      "lon": 135.77403,
+      "verified": {
+        "source": "overture",
+        "id": "48cb64a9-76e2-422d-bc6d-c1f00e2affdb",
+        "name": "三十三間堂東",
+        "distanceM": 247,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 34.988,
+        "authorLon": 135.772
+      }
+    },
+    {
+      "id": "pick-uky-ryoan-ji",
+      "title": "Ryoan-ji",
+      "nameLocal": "龍安寺",
+      "category": "temple_shrine",
+      "summary": "Home of Japan's most famous rock garden, fifteen stones in raked gravel that can never all be seen at once.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 6,
+      "mapsQuery": "Ryoan-ji, Kyoto",
+      "lat": 35.03452,
+      "lon": 135.71829,
+      "verified": {
+        "source": "overture",
+        "id": "f0da75a8-803a-4fc7-8055-76341477971f",
+        "name": "龍安寺",
+        "distanceM": 64,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.034,
+        "authorLon": 135.718
+      }
+    },
+    {
+      "id": "pick-uky-yasaka-shrine",
+      "title": "Yasaka Shrine",
+      "nameLocal": "八坂神社",
+      "category": "temple_shrine",
+      "summary": "Gion's shrine at the top of Shijo street, its hall hung with hundreds of lanterns lit at night; Maruyama Park sits behind.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Yasaka Shrine, Kyoto",
+      "lat": 35.00167,
+      "lon": 135.77521,
+      "verified": {
+        "source": "overture",
+        "id": "a6d7eaf5-575e-4ed1-b82a-6492c3e3f51a",
+        "name": "Yasaka",
+        "distanceM": 431,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.004,
+        "authorLon": 135.779
+      }
+    },
+    {
+      "id": "pick-uky-nanzen-ji",
+      "title": "Nanzen-ji",
+      "nameLocal": "南禅寺",
+      "category": "temple_shrine",
+      "summary": "Large Zen temple complex with a climbable Sanmon gate and a brick Meiji-era aqueduct running through its grounds.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Nanzen-ji, Kyoto",
+      "lat": 35.01133,
+      "lon": 135.79454,
+      "verified": {
+        "source": "overture",
+        "id": "cad1526c-1b81-4579-883e-a3f4ed2956e6",
+        "name": "Nanzen-ji",
+        "distanceM": 61,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.011,
+        "authorLon": 135.794
+      }
+    },
+    {
+      "id": "pick-uky-kurama-kibune",
+      "title": "Kurama to Kibune Hike",
+      "nameLocal": "鞍馬山",
+      "category": "hike",
+      "summary": "Forest trail over Mount Kurama from Kurama-dera to Kibune Shrine, with riverside dining decks in Kibune in summer.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Kurama to Kibune Hike, Kyoto",
+      "lat": 35.1174,
+      "lon": 135.77144,
+      "verified": {
+        "source": "overture",
+        "id": "71947064-7c4e-452a-84f7-60236392aea5",
+        "name": "鞍馬山",
+        "distanceM": 77,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.118,
+        "authorLon": 135.771
+      }
+    },
+    {
+      "id": "pick-uky-railway-museum",
+      "title": "Kyoto Railway Museum",
+      "nameLocal": "京都鉄道博物館",
+      "category": "museum",
+      "summary": "Japan's biggest railway museum, from steam locomotives in a roundhouse to early bullet trains, plus short steam train rides.",
+      "durationMin": 150,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Kyoto Railway Museum, Kyoto",
+      "lat": 34.98709,
+      "lon": 135.74232,
+      "verified": {
+        "source": "overture",
+        "id": "b45f8b7d-cfa9-43b5-9e46-9cc24872a297",
+        "name": "Kyoto Railway Museum",
+        "distanceM": 62,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.987,
+        "authorLon": 135.743
+      }
+    },
+    {
+      "id": "pick-uky-demachi-futaba",
+      "title": "Demachi Futaba",
+      "nameLocal": "出町ふたば",
+      "category": "dessert_bakery",
+      "summary": "Sweet shop open since 1899 with a daily queue for mame-mochi, soft rice cakes studded with salty black beans.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Demachi Futaba, Kyoto",
+      "lat": 35.03009,
+      "lon": 135.76959,
+      "verified": {
+        "source": "overture",
+        "id": "23692a6d-ecd9-43c4-a679-c17bce5b267d",
+        "name": "出町ふたば",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.03,
+        "authorLon": 135.77
+      }
+    },
+    {
+      "id": "pick-uky-byodo-in",
+      "title": "Byodo-in",
+      "nameLocal": "平等院",
+      "category": "temple_shrine",
+      "summary": "The Phoenix Hall on the ¥10 coin, set over a pond in Uji, a town also famous for matcha tea shops.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 8,
+      "mapsQuery": "Byodo-in, Kyoto",
+      "lat": 34.889,
+      "lon": 135.808,
+      "verified": null
+    },
+    {
+      "id": "pick-uky-kamogawa",
+      "title": "Kamo River Walk",
+      "nameLocal": "鴨川",
+      "category": "park_garden",
+      "summary": "Riverbank paths through the city centre, with stepping stones at Demachiyanagi and locals picnicking near Sanjo bridge.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kamo River Walk, Kyoto",
+      "lat": 35.01075,
+      "lon": 135.7726,
+      "verified": {
+        "source": "overture",
+        "id": "b01494e7-b026-4b7d-b9dd-229bd64843df",
+        "name": "鴨川",
+        "distanceM": 202,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.009,
+        "authorLon": 135.772
+      }
+    },
+    {
+      "id": "pick-uky-funaoka-onsen",
+      "title": "Funaoka Onsen",
+      "nameLocal": "船岡温泉",
+      "category": "onsen_spa",
+      "summary": "Public bathhouse from 1923 in north Kyoto, with carved wooden ceilings, an outdoor bath and an electric bath.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Funaoka Onsen, Kyoto",
+      "lat": 35.03703,
+      "lon": 135.74463,
+      "verified": {
+        "source": "overture",
+        "id": "4b773382-be8b-4a8e-b9eb-5c6252edcb23",
+        "name": "船岡温泉",
+        "distanceM": 572,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.042,
+        "authorLon": 135.743
+      }
+    },
+    {
+      "id": "pick-uky-todai-ji",
+      "title": "Todai-ji",
+      "nameLocal": "東大寺",
+      "category": "temple_shrine",
+      "summary": "Nara's giant bronze Buddha sits in one of the world's largest wooden halls, surrounded by deer park, 45 minutes by train.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Todai-ji, Kyoto",
+      "lat": 34.68373,
+      "lon": 135.8219,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "22d2e415-68fa-4287-891b-62131cd8c38b",
+        "name": "Todai-ji",
+        "distanceM": 1756,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.689,
+        "authorLon": 135.84
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-uky-kawaramachi",
+      "name": "Downtown (Shijo-Kawaramachi)",
+      "vibes": [
+        "central",
+        "food",
+        "nightlife"
+      ],
+      "lat": 35.004,
+      "lon": 135.768
+    },
+    {
+      "id": "area-uky-kyoto-station",
+      "name": "Around Kyoto Station",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 34.986,
+      "lon": 135.759
+    },
+    {
+      "id": "area-uky-gion-higashiyama",
+      "name": "Gion and Higashiyama",
+      "vibes": [
+        "culture",
+        "quiet"
+      ],
+      "lat": 35.0,
+      "lon": 135.778
+    },
+    {
+      "id": "area-uky-arashiyama",
+      "name": "Arashiyama",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 35.013,
+      "lon": 135.677
+    }
+  ]
+}
