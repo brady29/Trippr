@@ -85,6 +85,11 @@ describe("road travel outside Asia", () => {
     expect(landmassOf(rhodes)).not.toBe(landmassOf(mytilene));
     expect(landmassOf(palermo)).toBe("sicily");
     expect(landmassOf(reggio)).toBe(landmassOf(ROM));
+    const cancun = place("CUN", "MX", 21.16, -86.85);
+    const cozumel = place("CZM", "MX", 20.51, -86.95);
+    const playa = place("XPL", "MX", 20.63, -87.08);
+    expect(possibleModes(cancun, cozumel, distanceKm(cancun, cozumel))).not.toContain("car");
+    expect(possibleModes(cancun, playa, distanceKm(cancun, playa))).toContain("car");
   });
 
   it("drives Belfast to Dublin but not Belfast to London, and never Helsinki to Tallinn or Stockholm", () => {

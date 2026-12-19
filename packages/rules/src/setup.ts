@@ -159,10 +159,18 @@ export function orderByNearest<T extends LatLon>(cities: readonly T[], from?: La
   return out;
 }
 
-/** A day trip: the must-do places that day first, then the planner's, each a 0-night stop. */
-function fitDay(day: string, mustDos: readonly MustDo[], free: readonly WishCity[]): Fit {
-  const { stops, missed, dropped } = draftDay(day, mustDos, free.map((c) => c.cityCode));
-  return { stops, returnDate: day, missed, dropped };
+/** The furthest from home, in a straight line, that a day trip goes to a place no must-do names: about 3 h each way. */
+export const DAY_TRIP_MAX_KM = 250;
+
+/**
+ * A day trip: the must-do places that day first, then the planner's nearest home first, each a 0-night stop. With
+ * home known, the planner's places too far to go and come back in a day are dropped.
+ */
+function fitDay(day: string, mustDos: readonly MustDo[], free: readonly WishCity[], home: LatLon | null | undefined): Fit {
+  const near = home ? orderByNearest(free.filter((c) => distanceKm(home, c) <= DAY_TRIP_MAX_KM), home) : free;
+  const far = free.filter((c) => !near.includes(c)).map((c) => c.cityCode);
+  const { stops, missed, dropped } = draftDay(day, mustDos, near.map((c) => c.cityCode));
+  return { stops, returnDate: day, missed, dropped: [...dropped, ...far] };
 }
 
 /**
@@ -185,7 +193,7 @@ export function fitRoute(input: FitInput): Fit {
   const latest = input.latestReturn && input.latestReturn > input.startDate ? input.latestReturn : null;
 
   // Home the same day: a day out, with up to a few places and no nights anywhere.
-  if (isDayTrip(input.startDate, input.latestReturn, input.shape)) return fitDay(input.startDate, mustDos, wished);
+  if (isDayTrip(input.startDate, input.latestReturn, input.shape)) return fitDay(input.startDate, mustDos, wished, input.home);
 
   // A stay is one place: the planner's first, unless must-dos already name where it is.
   const stay = input.shape === "stay";
