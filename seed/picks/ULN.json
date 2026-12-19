@@ -15,9 +15,19 @@
       "goodFor": [],
       "costCad": 4,
       "mapsQuery": "Gandan Monastery, Ulaanbaatar",
-      "lat": 47.921,
-      "lon": 106.894,
-      "verified": null
+      "lat": 47.92305,
+      "lon": 106.895,
+      "verified": {
+        "source": "overture",
+        "id": "e7afd1a5-adee-489a-bac2-baa3d74af8ea",
+        "name": "Gandan-Kloster",
+        "distanceM": 240,
+        "score": 0.738,
+        "release": "2026-12-16.0",
+        "authorLat": 47.921,
+        "authorLon": 106.894,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-uln-sukhbaatar-square",
@@ -32,9 +42,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Sukhbaatar Square, Ulaanbaatar",
-      "lat": 47.919,
-      "lon": 106.918,
-      "verified": null
+      "lat": 47.91867,
+      "lon": 106.91771,
+      "verified": {
+        "source": "overture",
+        "id": "2ae1fb07-e65d-4961-ab49-da8eea388131",
+        "name": "Chinggis Khaan (Sükhbaatar) Square",
+        "distanceM": 43,
+        "score": 0.711,
+        "release": "2026-12-16.0",
+        "authorLat": 47.919,
+        "authorLon": 106.918,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-uln-chinggis-museum",
@@ -184,9 +204,19 @@
         "families"
       ],
       "mapsQuery": "Central Museum of Mongolian Dinosaurs, Ulaanbaatar",
-      "lat": 47.914,
-      "lon": 106.914,
-      "verified": null
+      "lat": 47.92293,
+      "lon": 106.90611,
+      "verified": {
+        "source": "overture",
+        "id": "10eccaa6-f47c-4767-b5cc-0aee07aa5614",
+        "name": "Үлэг Гүрвэлийн Төв Музей",
+        "distanceM": 1154,
+        "score": 0.84,
+        "release": "2026-12-16.0",
+        "authorLat": 47.914,
+        "authorLon": 106.914,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-uln-opera-theatre",
@@ -273,9 +303,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Narantuul Market, Ulaanbaatar",
-      "lat": 47.91,
-      "lon": 106.96,
-      "verified": null
+      "lat": 47.90925,
+      "lon": 106.94761,
+      "verified": {
+        "source": "overture",
+        "id": "56b69d14-dcde-4910-a234-87e280f74e10",
+        "name": "Naran Tuul Market",
+        "distanceM": 927,
+        "score": 0.877,
+        "release": "2026-12-16.0",
+        "authorLat": 47.91,
+        "authorLon": 106.96,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-uln-mercury-market",
@@ -291,9 +331,19 @@
         "rain"
       ],
       "mapsQuery": "Mercury Market, Ulaanbaatar",
-      "lat": 47.913,
-      "lon": 106.913,
-      "verified": null
+      "lat": 47.91187,
+      "lon": 106.90577,
+      "verified": {
+        "source": "overture",
+        "id": "7012347e-3a65-420f-9572-09eabfc0894b",
+        "name": "Munkhgerel Mercury Market",
+        "distanceM": 553,
+        "score": 0.722,
+        "release": "2026-12-16.0",
+        "authorLat": 47.913,
+        "authorLon": 106.913,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-uln-terelj",
@@ -349,10 +399,20 @@
         "views"
       ],
       "mapsQuery": "Hustai National Park, Ulaanbaatar",
-      "lat": 47.63,
-      "lon": 105.88,
+      "lat": 47.68896,
+      "lon": 105.89174,
       "dayTrip": true,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "59d3832c-87fb-4d00-8c6a-967c30a28f25",
+        "name": "Hustai National Park",
+        "distanceM": 6615,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.63,
+        "authorLon": 105.88,
+        "reviewed": true
+      }
     }
   ],
   "areas": [

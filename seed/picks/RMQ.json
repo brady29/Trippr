@@ -46,9 +46,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "National Taiwan Museum of Fine Arts, Taichung",
-      "lat": 24.141,
-      "lon": 120.663,
-      "verified": null
+      "lat": 24.14122,
+      "lon": 120.66331,
+      "verified": {
+        "source": "overture",
+        "id": "43eaebbb-1f50-45a3-a9bf-62ec6bed8c48",
+        "name": "國立台灣美術館",
+        "distanceM": 39,
+        "score": 0.746,
+        "release": "2026-12-16.0",
+        "authorLat": 24.141,
+        "authorLon": 120.663,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-rmq-natural-science-museum",
@@ -335,9 +345,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Yizhong Street, Taichung",
-      "lat": 24.149,
-      "lon": 120.685,
-      "verified": null
+      "lat": 24.14931,
+      "lon": 120.68513,
+      "verified": {
+        "source": "overture",
+        "id": "cfc60be6-9202-46a7-9dba-4acdec34aef6",
+        "name": "一中街商圈",
+        "distanceM": 37,
+        "score": 0.689,
+        "release": "2026-12-16.0",
+        "authorLat": 24.149,
+        "authorLon": 120.685,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-rmq-shenji-village",
@@ -351,9 +371,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Shenji New Village, Taichung",
-      "lat": 24.146,
-      "lon": 120.663,
-      "verified": null
+      "lat": 24.14462,
+      "lon": 120.66291,
+      "verified": {
+        "source": "overture",
+        "id": "3d7bc2c0-cdd5-4337-b365-eb6136572e5b",
+        "name": "台中審計新村",
+        "distanceM": 153,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": 24.146,
+        "authorLon": 120.663,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-rmq-lukang",

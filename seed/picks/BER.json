@@ -516,9 +516,19 @@
         "nightlife"
       ],
       "mapsQuery": "Prater Garten, Berlin",
-      "lat": 52.54,
-      "lon": 13.41,
-      "verified": null
+      "lat": 52.54011,
+      "lon": 13.40992,
+      "verified": {
+        "source": "overture",
+        "id": "028af8f1-d867-4cfa-be5d-27dc18aa9bba",
+        "name": "Berliner Prater Garten",
+        "distanceM": 13,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": 52.54,
+        "authorLon": 13.41,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-ber-kadewe",

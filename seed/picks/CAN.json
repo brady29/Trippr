@@ -324,9 +324,19 @@
       ],
       "costCad": 1,
       "mapsQuery": "Baiyun Mountain, Guangzhou",
-      "lat": 23.17,
-      "lon": 113.296,
-      "verified": null
+      "lat": 23.16324,
+      "lon": 113.29185,
+      "verified": {
+        "source": "overture",
+        "id": "1f1fcee4-952a-46a4-8ef9-7b20cf9c60a3",
+        "name": "白云山风景名胜区   Baiyun Mountain",
+        "distanceM": 863,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 23.17,
+        "authorLon": 113.296,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-can-pearl-river-cruise",

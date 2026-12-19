@@ -18,9 +18,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Hongyadong, Chongqing",
-      "lat": 29.564,
-      "lon": 106.579,
-      "verified": null
+      "lat": 29.56504,
+      "lon": 106.57498,
+      "verified": {
+        "source": "overture",
+        "id": "c660b6d1-6cbb-4bfd-9b8c-f1054862eb05",
+        "name": "重慶洪崖洞",
+        "distanceM": 405,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 29.564,
+        "authorLon": 106.579,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-ckg-jiefangbei",
@@ -65,9 +75,19 @@
       ],
       "costCad": 5,
       "mapsQuery": "Yangtze River Cableway, Chongqing",
-      "lat": 29.554,
-      "lon": 106.585,
-      "verified": null
+      "lat": 29.55562,
+      "lon": 106.58981,
+      "verified": {
+        "source": "overture",
+        "id": "1465886f-a42c-4360-88e0-2ac441923fdc",
+        "name": "長江索道",
+        "distanceM": 498,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 29.554,
+        "authorLon": 106.585,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-ckg-ciqikou",
@@ -408,9 +428,19 @@
         "nightlife"
       ],
       "mapsQuery": "Guanyinqiao, Chongqing",
-      "lat": 29.575,
-      "lon": 106.531,
-      "verified": null
+      "lat": 29.57704,
+      "lon": 106.52864,
+      "verified": {
+        "source": "overture",
+        "id": "772adcc2-ea77-430c-90c6-5d2f77f79a88",
+        "name": "观音桥步行街",
+        "distanceM": 322,
+        "score": 0.611,
+        "release": "2026-12-16.0",
+        "authorLat": 29.575,
+        "authorLon": 106.531,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-ckg-jiujie",
@@ -564,9 +594,19 @@
       ],
       "dayTrip": true,
       "mapsQuery": "Wulong Three Natural Bridges, Chongqing",
-      "lat": 29.434,
-      "lon": 107.797,
-      "verified": null
+      "lat": 29.42126,
+      "lon": 107.79321,
+      "verified": {
+        "source": "overture",
+        "id": "bdf4c0e1-33df-4128-ac7a-f3c7d800a892",
+        "name": "Three Natural Bridges 天生三桥",
+        "distanceM": 1463,
+        "score": 0.76,
+        "release": "2026-12-16.0",
+        "authorLat": 29.434,
+        "authorLon": 107.797,
+        "reviewed": true
+      }
     }
   ],
   "areas": [

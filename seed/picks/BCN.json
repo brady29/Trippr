@@ -241,9 +241,19 @@
       ],
       "costCad": 30,
       "mapsQuery": "Palau de la Música Catalana, Barcelona",
-      "lat": 41.388,
-      "lon": 2.175,
-      "verified": null
+      "lat": 41.38755,
+      "lon": 2.17535,
+      "verified": {
+        "source": "overture",
+        "id": "3b9d3b75-c8c7-497c-96cd-c75870edee45",
+        "name": "Palau de la Musica",
+        "distanceM": 58,
+        "score": 0.778,
+        "release": "2026-12-16.0",
+        "authorLat": 41.388,
+        "authorLon": 2.175,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-bcn-mnac",

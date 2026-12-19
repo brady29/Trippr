@@ -415,9 +415,19 @@
       ],
       "mapsQuery": "Ferrocarril de Sóller",
       "dayTrip": true,
-      "lat": 39.5762,
-      "lon": 2.654,
-      "verified": null
+      "lat": 39.57671,
+      "lon": 2.65386,
+      "verified": {
+        "source": "overture",
+        "id": "b670af50-6572-451d-b47c-2001b9f9c113",
+        "name": "Estació del Ferrocarril de Sóller",
+        "distanceM": 58,
+        "score": 0.773,
+        "release": "2026-12-16.0",
+        "authorLat": 39.5762,
+        "authorLon": 2.654,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-pal-valldemossa",

@@ -575,10 +575,20 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Black's Barbecue, Austin",
-      "lat": 29.885,
-      "lon": -97.672,
+      "lat": 29.88589,
+      "lon": -97.67291,
       "dayTrip": true,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "b873da6b-7cfa-4f93-831e-85533a59c765",
+        "name": "Black's Barbecue Lockhart",
+        "distanceM": 132,
+        "score": 0.778,
+        "release": "2026-12-16.0",
+        "authorLat": 29.885,
+        "authorLon": -97.672,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-aus-hamilton-pool",

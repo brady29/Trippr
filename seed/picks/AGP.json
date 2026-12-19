@@ -239,9 +239,19 @@
       ],
       "costCad": 8,
       "mapsQuery": "Jardín Botánico-Histórico La Concepción, Málaga",
-      "lat": 36.758,
-      "lon": -4.428,
-      "verified": null
+      "lat": 36.7606,
+      "lon": -4.4259,
+      "verified": {
+        "source": "overture",
+        "id": "a2a6d75e-5788-49ef-9eea-f6ddd68ccef6",
+        "name": "Parque Botanico La Concepciòn",
+        "distanceM": 345,
+        "score": 0.632,
+        "release": "2026-12-16.0",
+        "authorLat": 36.758,
+        "authorLon": -4.428,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-agp-malagueta",
@@ -358,9 +368,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Barrio de las Artes, Málaga",
-      "lat": 36.716,
-      "lon": -4.424,
-      "verified": null
+      "lat": 36.71611,
+      "lon": -4.42313,
+      "verified": {
+        "source": "overture",
+        "id": "3a696607-21c5-4d42-b710-20160ede7ffe",
+        "name": "SOHO Málaga - barrio de las artes",
+        "distanceM": 78,
+        "score": 0.737,
+        "release": "2026-12-16.0",
+        "authorLat": 36.716,
+        "authorLon": -4.424,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-agp-atarazanas",

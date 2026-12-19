@@ -244,9 +244,19 @@
       ],
       "costCad": 6,
       "mapsQuery": "Confucius Temple and Imperial Academy, Beijing",
-      "lat": 39.946,
-      "lon": 116.413,
-      "verified": null
+      "lat": 39.94684,
+      "lon": 116.41331,
+      "verified": {
+        "source": "overture",
+        "id": "a4f45a51-b07f-4ea5-a9b4-45eecc8e9b50",
+        "name": "Confucius Temple & the Imperial College Museum",
+        "distanceM": 97,
+        "score": 0.708,
+        "release": "2026-12-16.0",
+        "authorLat": 39.946,
+        "authorLon": 116.413,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-bjs-drum-and-bell-towers",
@@ -533,9 +543,19 @@
         "rain"
       ],
       "mapsQuery": "Sanyuanli Market, Beijing",
-      "lat": 39.958,
-      "lon": 116.456,
-      "verified": null
+      "lat": 39.95041,
+      "lon": 116.45071,
+      "verified": {
+        "source": "overture",
+        "id": "dfbc5f0f-7070-4b62-9cb4-bea85f85fab1",
+        "name": "三源里市场",
+        "distanceM": 957,
+        "score": 0.87,
+        "release": "2026-12-16.0",
+        "authorLat": 39.958,
+        "authorLon": 116.456,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-bjs-panjiayuan",

@@ -101,9 +101,19 @@
       ],
       "costCad": 5,
       "mapsQuery": "Former British Consulate at Takao, Kaohsiung",
-      "lat": 22.62,
-      "lon": 120.262,
-      "verified": null
+      "lat": 22.61887,
+      "lon": 120.26696,
+      "verified": {
+        "source": "overture",
+        "id": "b3a9febd-479c-4c06-870d-1101e34a7a86",
+        "name": "打狗英國領事館",
+        "distanceM": 524,
+        "score": 0.758,
+        "release": "2026-12-16.0",
+        "authorLat": 22.62,
+        "authorLon": 120.262,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-khh-sizihwan",
@@ -120,9 +130,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Sizihwan Bay, Kaohsiung",
-      "lat": 22.624,
-      "lon": 120.263,
-      "verified": null
+      "lat": 22.62381,
+      "lon": 120.2627,
+      "verified": {
+        "source": "overture",
+        "id": "cd8e9d3a-a565-4518-a5e1-33013a1fbe72",
+        "name": "西子灣海灘",
+        "distanceM": 37,
+        "score": 0.689,
+        "release": "2026-12-16.0",
+        "authorLat": 22.624,
+        "authorLon": 120.263,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-khh-shoushan",
@@ -439,9 +459,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Sanfeng Central Street, Kaohsiung",
-      "lat": 22.64,
-      "lon": 120.294,
-      "verified": null
+      "lat": 22.6374,
+      "lon": 120.29393,
+      "verified": {
+        "source": "overture",
+        "id": "14023ca2-64cf-49e9-b9ff-f5449da42c59",
+        "name": "三鳳中街觀光商圈",
+        "distanceM": 289,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 22.64,
+        "authorLon": 120.294,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-khh-meinong",

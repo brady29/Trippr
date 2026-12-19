@@ -17,9 +17,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Hallasan National Park, Jeju",
-      "lat": 33.385,
-      "lon": 126.62,
-      "verified": null
+      "lat": 33.36666,
+      "lon": 126.53333,
+      "verified": {
+        "source": "overture",
+        "id": "8b3bf935-da2a-4d5b-861d-9dc594b6f83f",
+        "name": "Hallasan National Park",
+        "distanceM": 8302,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.385,
+        "authorLon": 126.62,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-cju-seongsan-ilchulbong",
@@ -315,8 +325,8 @@
       ],
       "costCad": 0,
       "mapsQuery": "Saryeoni Forest Path, Jeju",
-      "lat": 33.44,
-      "lon": 126.63,
+      "lat": 33.423,
+      "lon": 126.627,
       "verified": null
     },
     {

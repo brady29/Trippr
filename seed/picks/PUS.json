@@ -159,9 +159,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Igidae Coastal Walk, Busan",
-      "lat": 35.12,
-      "lon": 129.12,
-      "verified": null
+      "lat": 35.13139,
+      "lon": 129.12093,
+      "verified": {
+        "source": "overture",
+        "id": "bf34a003-213d-49ca-a055-6c9cddb90932",
+        "name": "이기대 산책로",
+        "distanceM": 1269,
+        "score": 0.727,
+        "release": "2026-12-16.0",
+        "authorLat": 35.12,
+        "authorLon": 129.12,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-pus-oryukdo-skywalk",
@@ -310,9 +320,19 @@
       ],
       "costCad": 25,
       "mapsQuery": "Songdo Marine Cable Car, Busan",
-      "lat": 35.076,
-      "lon": 129.017,
-      "verified": null
+      "lat": 35.07623,
+      "lon": 129.02354,
+      "verified": {
+        "source": "overture",
+        "id": "5d70d458-8283-4979-9db4-f540c0112f04",
+        "name": "송도해상케이블카 부산에어크루즈",
+        "distanceM": 596,
+        "score": 0.7,
+        "release": "2026-12-16.0",
+        "authorLat": 35.076,
+        "authorLon": 129.017,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-pus-beomeosa",
@@ -492,9 +512,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Haeundae Market, Busan",
-      "lat": 35.162,
-      "lon": 129.161,
-      "verified": null
+      "lat": 35.16268,
+      "lon": 129.16261,
+      "verified": {
+        "source": "overture",
+        "id": "2ec7eacb-02f2-4b79-a7d8-83cbffe0c041",
+        "name": "해운대상가시장",
+        "distanceM": 165,
+        "score": 0.778,
+        "release": "2026-12-16.0",
+        "authorLat": 35.162,
+        "authorLon": 129.161,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-pus-jeonpo-cafe-street",

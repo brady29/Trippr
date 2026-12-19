@@ -351,9 +351,19 @@
         "views"
       ],
       "mapsQuery": "Nuuanu Pali Lookout, Honolulu",
-      "lat": 21.367,
-      "lon": -157.793,
-      "verified": null
+      "lat": 21.36711,
+      "lon": -157.79306,
+      "verified": {
+        "source": "overture",
+        "id": "d819b2d3-1299-49be-8db6-1aa5940f3447",
+        "name": "Pali Lookout",
+        "distanceM": 13,
+        "score": 0.786,
+        "release": "2026-12-16.0",
+        "authorLat": 21.367,
+        "authorLon": -157.793,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-hon-manoa-falls",

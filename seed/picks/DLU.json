@@ -124,9 +124,19 @@
         "nightlife"
       ],
       "mapsQuery": "Huguo Road Foreigner Street, Dali",
-      "lat": 25.694,
-      "lon": 100.161,
-      "verified": null
+      "lat": 25.6964,
+      "lon": 100.1579,
+      "verified": {
+        "source": "overture",
+        "id": "e1a8a98b-3f54-49d6-bb59-50d24014b4d3",
+        "name": "大理洋人街",
+        "distanceM": 410,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 25.694,
+        "authorLon": 100.161,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-dlu-renmin-road",
@@ -252,9 +262,19 @@
       "goodFor": [],
       "mapsQuery": "Zhoucheng Village, Dali",
       "dayTrip": true,
-      "lat": 25.88,
-      "lon": 100.112,
-      "verified": null
+      "lat": 25.89789,
+      "lon": 100.10729,
+      "verified": {
+        "source": "overture",
+        "id": "22a54d8a-f934-404b-8750-42d10b363ddd",
+        "name": "周城村",
+        "distanceM": 2044,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 25.88,
+        "authorLon": 100.112,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-dlu-butterfly-spring",
@@ -271,9 +291,19 @@
       ],
       "mapsQuery": "Butterfly Spring, Dali",
       "dayTrip": true,
-      "lat": 25.9,
-      "lon": 100.112,
-      "verified": null
+      "lat": 25.91075,
+      "lon": 100.10205,
+      "verified": {
+        "source": "overture",
+        "id": "f1ccbc54-afb4-455c-bcfa-649364122d62",
+        "name": "蝴蝶泉公园",
+        "distanceM": 1555,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 25.9,
+        "authorLon": 100.112,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-dlu-shuanglang",

@@ -526,9 +526,19 @@
         "rain"
       ],
       "mapsQuery": "Buford Highway Farmers Market, Atlanta",
-      "lat": 33.877,
-      "lon": -84.289,
-      "verified": null
+      "lat": 33.90573,
+      "lon": -84.27354,
+      "verified": {
+        "source": "overture",
+        "id": "a984235b-8762-41df-b172-d81f504beb76",
+        "name": "Buford Highway Farmers Market",
+        "distanceM": 3499,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.877,
+        "authorLon": -84.289,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-atl-the-varsity",

@@ -210,9 +210,19 @@
       ],
       "costCad": 14,
       "mapsQuery": "Jinsha Site Museum, Chengdu",
-      "lat": 30.681,
-      "lon": 104.012,
-      "verified": null
+      "lat": 30.68239,
+      "lon": 104.00978,
+      "verified": {
+        "source": "overture",
+        "id": "9f8c0f51-7ecb-4f42-83ef-e204ab1034f7",
+        "name": "Jinsha Site Museum, Chengdu - China",
+        "distanceM": 263,
+        "score": 0.708,
+        "release": "2026-12-16.0",
+        "authorLat": 30.681,
+        "authorLon": 104.012,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-ctu-sichuan-museum",
@@ -359,9 +369,19 @@
         "nightlife"
       ],
       "mapsQuery": "Taikoo Li and Chunxi Road, Chengdu",
-      "lat": 30.654,
-      "lon": 104.083,
-      "verified": null
+      "lat": 30.65555,
+      "lon": 104.08061,
+      "verified": {
+        "source": "overture",
+        "id": "41d82dd6-71c3-4037-8ff5-d8ee6ca69f95",
+        "name": "成都太古里",
+        "distanceM": 286,
+        "score": 0.746,
+        "release": "2026-12-16.0",
+        "authorLat": 30.654,
+        "authorLon": 104.083,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-ctu-chen-mapo-tofu",

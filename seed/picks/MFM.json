@@ -182,9 +182,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Guia Fortress, Macau",
-      "lat": 22.197,
-      "lon": 113.55,
-      "verified": null
+      "lat": 22.19646,
+      "lon": 113.54967,
+      "verified": {
+        "source": "overture",
+        "id": "b0c6cb7c-e907-4bb5-9daa-0fb60ec1229b",
+        "name": "Guia Fortress and Lighthouse",
+        "distanceM": 69,
+        "score": 0.706,
+        "release": "2026-12-16.0",
+        "authorLat": 22.197,
+        "authorLon": 113.55,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-mfm-lou-lim-ieoc",

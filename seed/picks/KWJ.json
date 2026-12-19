@@ -171,9 +171,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Mudeungsan National Park, Gwangju",
-      "lat": 35.128,
-      "lon": 126.968,
-      "verified": null
+      "lat": 35.14411,
+      "lon": 126.98904,
+      "verified": {
+        "source": "overture",
+        "id": "6a922106-4d99-40e9-a00f-8ccf42da67eb",
+        "name": "Mudeungsan National Park",
+        "distanceM": 2621,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.128,
+        "authorLon": 126.968,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kwj-soswaewon",
@@ -244,9 +254,19 @@
       ],
       "costCad": 2,
       "mapsQuery": "Damyang Metasequoia Road, Gwangju",
-      "lat": 35.329,
-      "lon": 127.003,
-      "verified": null
+      "lat": 35.32339,
+      "lon": 127.00201,
+      "verified": {
+        "source": "overture",
+        "id": "cf3c2223-7079-4f45-983c-7f255ec95f9f",
+        "name": "메타세쿼이아 가로수길",
+        "distanceM": 630,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 35.329,
+        "authorLon": 127.003,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kwj-daein-market",

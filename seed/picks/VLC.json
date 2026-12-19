@@ -75,9 +75,19 @@
       ],
       "costCad": 13,
       "mapsQuery": "Museu de les Ciències Príncipe Felipe, Valencia",
-      "lat": 39.4583,
-      "lon": -0.352,
-      "verified": null
+      "lat": 39.45597,
+      "lon": -0.35178,
+      "verified": {
+        "source": "overture",
+        "id": "bdca094d-97f8-426e-b77c-e611d4620da9",
+        "name": "Science Museum of Prince Felipe",
+        "distanceM": 259,
+        "score": 0.65,
+        "release": "2026-12-16.0",
+        "authorLat": 39.4583,
+        "authorLon": -0.352,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-vlc-turia-gardens",
@@ -121,9 +131,19 @@
         "rain"
       ],
       "mapsQuery": "Mercat Central, Valencia",
-      "lat": 39.474,
-      "lon": -0.379,
-      "verified": null
+      "lat": 39.47341,
+      "lon": -0.37872,
+      "verified": {
+        "source": "overture",
+        "id": "4981b989-cfdc-45eb-b9fd-34369bc398d9",
+        "name": "Mercat Central de València",
+        "distanceM": 70,
+        "score": 0.765,
+        "release": "2026-12-16.0",
+        "authorLat": 39.474,
+        "authorLon": -0.379,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-vlc-mercado-de-colon",
@@ -222,9 +242,20 @@
       ],
       "costCad": 3,
       "mapsQuery": "Torres de Serranos, Valencia",
-      "lat": 39.479,
-      "lon": -0.376,
-      "verified": null
+      "lat": 39.47937,
+      "lon": -0.37595,
+      "verified": {
+        "source": "overture",
+        "id": "da4a4fcd-500f-488d-a77e-ce60e5ff2a89",
+        "name": "Torres dels Serrans",
+        "distanceM": 42,
+        "score": 0.756,
+        "release": "2026-12-16.0",
+        "authorLat": 39.479,
+        "authorLon": -0.376,
+        "reviewed": true
+      },
+      "nameLocal": "Torres de Serrans"
     },
     {
       "id": "pick-vlc-torres-de-quart",

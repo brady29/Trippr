@@ -456,9 +456,19 @@
         "nightlife"
       ],
       "mapsQuery": "Delirium Café, Brussels",
-      "lat": 50.8485,
-      "lon": 4.354,
-      "verified": null
+      "lat": 50.84874,
+      "lon": 4.35389,
+      "verified": {
+        "source": "overture",
+        "id": "f7924cc4-3e95-4422-bdfc-a1adf5fe6b6c",
+        "name": "Delirium | Brussels",
+        "distanceM": 27,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 50.8485,
+        "authorLon": 4.354,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-bru-mort-subite",

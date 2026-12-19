@@ -176,9 +176,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Official God of War Temple, Tainan",
-      "lat": 22.997,
-      "lon": 120.203,
-      "verified": null
+      "lat": 22.99657,
+      "lon": 120.20221,
+      "verified": {
+        "source": "overture",
+        "id": "b0c798ea-6c45-4e18-b58e-2df8820aaf2e",
+        "name": "God Of War Temple",
+        "distanceM": 94,
+        "score": 0.6,
+        "release": "2026-12-16.0",
+        "authorLat": 22.997,
+        "authorLon": 120.203,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tnn-shennong-street",
@@ -221,9 +231,19 @@
         "rain"
       ],
       "mapsQuery": "Hayashi Department Store, Tainan",
-      "lat": 22.992,
-      "lon": 120.199,
-      "verified": null
+      "lat": 22.99176,
+      "lon": 120.20264,
+      "verified": {
+        "source": "overture",
+        "id": "8a2492b1-adcf-40d3-8a69-1534b9575b59",
+        "name": "台南林百貨",
+        "distanceM": 374,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 22.992,
+        "authorLon": 120.199,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tnn-blueprint-park",
@@ -266,9 +286,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "National Museum of Taiwan Literature, Tainan",
-      "lat": 22.991,
-      "lon": 120.202,
-      "verified": null
+      "lat": 22.992,
+      "lon": 120.20454,
+      "verified": {
+        "source": "overture",
+        "id": "f42513cb-5960-40b7-9632-415564121599",
+        "name": "國立台灣文學館",
+        "distanceM": 282,
+        "score": 0.746,
+        "release": "2026-12-16.0",
+        "authorLat": 22.991,
+        "authorLon": 120.202,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tnn-art-museum-2",

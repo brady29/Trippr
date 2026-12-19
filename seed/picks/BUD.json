@@ -450,9 +450,19 @@
         "families"
       ],
       "mapsQuery": "Széchenyi Thermal Bath, Budapest",
-      "lat": 47.519,
-      "lon": 19.082,
-      "verified": null
+      "lat": 47.51722,
+      "lon": 19.08083,
+      "verified": {
+        "source": "overture",
+        "id": "8b37706b-6cae-47c6-b86b-7fb753d91d4e",
+        "name": "Széchenyi fürdő",
+        "distanceM": 217,
+        "score": 0.722,
+        "release": "2026-12-16.0",
+        "authorLat": 47.519,
+        "authorLon": 19.082,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-bud-rudas-bath",

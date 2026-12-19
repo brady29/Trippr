@@ -232,9 +232,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Taiping Street, Changsha",
-      "lat": 28.195,
-      "lon": 112.97,
-      "verified": null
+      "lat": 28.1961,
+      "lon": 112.97198,
+      "verified": {
+        "source": "overture",
+        "id": "71704eaf-9ac2-4b17-8e82-102783558c1c",
+        "name": "Taiping Street, Changsha",
+        "distanceM": 230,
+        "score": 0.765,
+        "release": "2026-12-16.0",
+        "authorLat": 28.195,
+        "authorLon": 112.97,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-csx-huogongdian",
@@ -379,9 +389,19 @@
         "nightlife"
       ],
       "mapsQuery": "Jiefang West Road, Changsha",
-      "lat": 28.194,
-      "lon": 112.975,
-      "verified": null
+      "lat": 28.1919,
+      "lon": 112.97283,
+      "verified": {
+        "source": "overture",
+        "id": "30383474-52a3-4b4a-8aa6-c69b3af5debb",
+        "name": "解放西路酒吧一条街",
+        "distanceM": 316,
+        "score": 0.63,
+        "release": "2026-12-16.0",
+        "authorLat": 28.194,
+        "authorLon": 112.975,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-csx-du-fu-river-pavilion",
@@ -398,9 +418,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Du Fu River Pavilion, Changsha",
-      "lat": 28.193,
-      "lon": 112.963,
-      "verified": null
+      "lat": 28.18854,
+      "lon": 112.96339,
+      "verified": {
+        "source": "overture",
+        "id": "47441513-4fb3-4b0e-ac86-3fa6e16427fb",
+        "name": "杜甫江閣",
+        "distanceM": 497,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 28.193,
+        "authorLon": 112.963,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-csx-meixi-lake-arts-centre",
@@ -417,9 +447,19 @@
         "views"
       ],
       "mapsQuery": "Meixi Lake International Culture and Arts Centre, Changsha",
-      "lat": 28.2,
-      "lon": 112.885,
-      "verified": null
+      "lat": 28.19905,
+      "lon": 112.90147,
+      "verified": {
+        "source": "overture",
+        "id": "27949a4b-ba01-4690-addf-fd5937ff7b99",
+        "name": "梅溪湖国际文化艺术中心大剧院",
+        "distanceM": 1617,
+        "score": 0.87,
+        "release": "2026-12-16.0",
+        "authorLat": 28.2,
+        "authorLon": 112.885,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-csx-tongguan-kiln",

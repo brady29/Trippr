@@ -43,9 +43,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Liberty Bell Center, Philadelphia",
-      "lat": 39.95,
-      "lon": -75.15,
-      "verified": null
+      "lat": 39.94962,
+      "lon": -75.15029,
+      "verified": {
+        "source": "overture",
+        "id": "f16f9746-019f-4ab5-85a7-04a248fd3fc6",
+        "name": "Liberty Bell",
+        "distanceM": 49,
+        "score": 0.786,
+        "release": "2026-12-16.0",
+        "authorLat": 39.95,
+        "authorLon": -75.15,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-phl-museum-of-the-american-revolution",

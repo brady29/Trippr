@@ -404,9 +404,19 @@
         "rain"
       ],
       "mapsQuery": "Foodhallen, Amsterdam",
-      "lat": 52.3668,
-      "lon": 4.869,
-      "verified": null
+      "lat": 52.36769,
+      "lon": 4.86818,
+      "verified": {
+        "source": "overture",
+        "id": "ebb5fb1a-19e6-4bde-8de3-7a68fdb3ca2e",
+        "name": "Foodhallen Amsterdam",
+        "distanceM": 114,
+        "score": 0.69,
+        "release": "2026-12-16.0",
+        "authorLat": 52.3668,
+        "authorLon": 4.869,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-ams-winkel-43",
@@ -464,9 +474,19 @@
         "nightlife"
       ],
       "mapsQuery": "Wynand Fockink, Amsterdam",
-      "lat": 52.373,
-      "lon": 4.8965,
-      "verified": null
+      "lat": 52.37223,
+      "lon": 4.89546,
+      "verified": {
+        "source": "overture",
+        "id": "eaf272ce-1ede-41b6-bea5-4877d83e9244",
+        "name": "Wynand Fockink Proeflokaal",
+        "distanceM": 110,
+        "score": 0.703,
+        "release": "2026-12-16.0",
+        "authorLat": 52.373,
+        "authorLon": 4.8965,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-ams-heineken-experience",

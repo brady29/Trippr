@@ -18,9 +18,19 @@
       ],
       "costCad": 28,
       "mapsQuery": "Taipei 101 Observatory, Taipei",
-      "lat": 25.034,
-      "lon": 121.565,
-      "verified": null
+      "lat": 25.0331,
+      "lon": 121.56515,
+      "verified": {
+        "source": "overture",
+        "id": "ab582ade-e99a-4f5c-a96f-57deef552071",
+        "name": "台北101",
+        "distanceM": 101,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": 25.034,
+        "authorLon": 121.565,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tpe-national-palace-museum",
@@ -118,9 +128,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Dalongdong Baoan Temple, Taipei",
-      "lat": 25.073,
-      "lon": 121.515,
-      "verified": null
+      "lat": 25.0733,
+      "lon": 121.51555,
+      "verified": {
+        "source": "overture",
+        "id": "782fca41-2152-40b2-81d8-04485c5a9b84",
+        "name": "大龍恫保安宮",
+        "distanceM": 65,
+        "score": 0.704,
+        "release": "2026-12-16.0",
+        "authorLat": 25.073,
+        "authorLon": 121.515,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tpe-dihua-street",
@@ -216,9 +236,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Treasure Hill Artist Village, Taipei",
-      "lat": 25.011,
-      "lon": 121.532,
-      "verified": null
+      "lat": 25.0114,
+      "lon": 121.53596,
+      "verified": {
+        "source": "overture",
+        "id": "ea5aca84-3b20-48ab-b1a9-3f307161f315",
+        "name": "寶藏嚴國際藝術村",
+        "distanceM": 401,
+        "score": 0.778,
+        "release": "2026-12-16.0",
+        "authorLat": 25.011,
+        "authorLon": 121.532,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tpe-elephant-mountain",
@@ -405,9 +435,19 @@
         "families"
       ],
       "mapsQuery": "Raohe Street Night Market, Taipei",
-      "lat": 25.051,
-      "lon": 121.577,
-      "verified": null
+      "lat": 25.05018,
+      "lon": 121.57275,
+      "verified": {
+        "source": "overture",
+        "id": "cd60b93d-4588-449e-bcef-9cb9f0566ae3",
+        "name": "饒河街夜市",
+        "distanceM": 438,
+        "score": 0.778,
+        "release": "2026-12-16.0",
+        "authorLat": 25.051,
+        "authorLon": 121.577,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tpe-shilin-night-market",

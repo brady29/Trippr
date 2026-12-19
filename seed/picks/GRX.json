@@ -145,9 +145,19 @@
       ],
       "costCad": 8,
       "mapsQuery": "Capilla Real de Granada, Granada",
-      "lat": 37.176,
-      "lon": -3.5985,
-      "verified": null
+      "lat": 37.17639,
+      "lon": -3.59858,
+      "verified": {
+        "source": "overture",
+        "id": "c925cf1f-07c5-4335-baa0-d35a54e382a6",
+        "name": "Capilla Real",
+        "distanceM": 44,
+        "score": 0.759,
+        "release": "2026-12-16.0",
+        "authorLat": 37.176,
+        "authorLon": -3.5985,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-grx-carrera-del-darro",

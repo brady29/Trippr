@@ -208,9 +208,19 @@
       "goodFor": [],
       "mapsQuery": "Western Thousand Buddha Caves, Dunhuang",
       "dayTrip": true,
-      "lat": 40.035,
-      "lon": 94.414,
-      "verified": null
+      "lat": 39.97694,
+      "lon": 94.36665,
+      "verified": {
+        "source": "overture",
+        "id": "0de2d1c5-2522-49e3-bb8e-1fe690d54ba3",
+        "name": "Western Thousand Buddha Caves",
+        "distanceM": 7612,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.035,
+        "authorLon": 94.414,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-dnh-yangguan",
@@ -302,9 +312,19 @@
       ],
       "mapsQuery": "Dunhuang Yadan National Geopark, Dunhuang",
       "dayTrip": true,
-      "lat": 40.5,
-      "lon": 93.1,
-      "verified": null
+      "lat": 40.5305,
+      "lon": 93.06429,
+      "verified": {
+        "source": "overture",
+        "id": "a2c0bdee-bbd3-4880-aff7-3a052bc64a72",
+        "name": "Dunhuang Yardang National Geopark",
+        "distanceM": 4540,
+        "score": 0.841,
+        "release": "2026-12-16.0",
+        "authorLat": 40.5,
+        "authorLon": 93.1,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-dnh-yulin-caves",
