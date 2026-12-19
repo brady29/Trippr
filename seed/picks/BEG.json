@@ -1,0 +1,383 @@
+{
+  "city": "BEG",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-beg-kalemegdan",
+      "title": "Belgrade Fortress",
+      "nameLocal": "Београдска тврђава",
+      "category": "castle_palace",
+      "summary": "A fortress and park at the meeting of the Sava and Danube; walls, the Victor monument and sunset views at the tip.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Belgrade Fortress, Belgrade",
+      "lat": 44.823,
+      "lon": 20.45
+    },
+    {
+      "id": "pick-beg-knez-mihailova",
+      "title": "Knez Mihailova Street",
+      "nameLocal": "Кнез Михаилова",
+      "category": "shopping",
+      "summary": "The pedestrian main street of 19th-century facades, shops and cafés, running from Republic Square to Kalemegdan.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Knez Mihailova Street, Belgrade",
+      "lat": 44.817,
+      "lon": 20.457
+    },
+    {
+      "id": "pick-beg-skadarlija",
+      "title": "Skadarlija",
+      "nameLocal": "Скадарлија",
+      "category": "restaurant",
+      "summary": "A cobbled bohemian lane of old kafanas where roaming musicians play beside plates of ćevapi and grilled meats.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Skadarlija, Belgrade",
+      "lat": 44.818,
+      "lon": 20.465
+    },
+    {
+      "id": "pick-beg-st-sava",
+      "title": "Church of Saint Sava",
+      "nameLocal": "Храм Светог Саве",
+      "category": "place_of_worship",
+      "summary": "One of the largest Orthodox churches in the world; the gold mosaic dome and the crypt are both spectacular.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Church of Saint Sava, Belgrade",
+      "lat": 44.798,
+      "lon": 20.469
+    },
+    {
+      "id": "pick-beg-tesla-museum",
+      "title": "Nikola Tesla Museum",
+      "nameLocal": "Музеј Николе Тесле",
+      "category": "science_tech",
+      "summary": "Tesla's papers, his urn and working demonstrations of his coils on guided tours.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Nikola Tesla Museum, Belgrade",
+      "lat": 44.805,
+      "lon": 20.471
+    },
+    {
+      "id": "pick-beg-museum-of-yugoslavia",
+      "title": "Museum of Yugoslavia",
+      "nameLocal": "Музеј Југославије",
+      "category": "museum",
+      "summary": "Tito's mausoleum in the House of Flowers, plus relay batons and gifts from world leaders.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Museum of Yugoslavia, Belgrade",
+      "lat": 44.786,
+      "lon": 20.45
+    },
+    {
+      "id": "pick-beg-national-museum",
+      "title": "National Museum of Serbia",
+      "nameLocal": "Народни музеј Србије",
+      "category": "museum",
+      "summary": "On Republic Square, from Lepenski Vir sculptures and medieval gospels to Serbian and European painting.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "National Museum of Serbia, Belgrade",
+      "lat": 44.817,
+      "lon": 20.46
+    },
+    {
+      "id": "pick-beg-contemporary-art",
+      "title": "Museum of Contemporary Art",
+      "nameLocal": "Музеј савремене уметности",
+      "category": "gallery",
+      "summary": "Yugoslav modern art in a 1965 crystal-shaped building in a riverside park, with the fortress across the water.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Museum of Contemporary Art, Belgrade",
+      "lat": 44.817,
+      "lon": 20.44
+    },
+    {
+      "id": "pick-beg-gardos",
+      "title": "Gardoš Tower",
+      "nameLocal": "Кула Гардош",
+      "category": "viewpoint",
+      "summary": "A hilltop millennium tower in Zemun reached through old lanes, overlooking the Danube and the city's rooftops.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Gardoš Tower, Belgrade",
+      "lat": 44.848,
+      "lon": 20.41
+    },
+    {
+      "id": "pick-beg-zemun-quay",
+      "title": "Zemun Quay",
+      "nameLocal": "Земунски кеј",
+      "category": "restaurant",
+      "summary": "A Danube promenade lined with fish restaurants and floating terraces, below the old town of Zemun.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Zemun Quay, Belgrade",
+      "lat": 44.846,
+      "lon": 20.414
+    },
+    {
+      "id": "pick-beg-ada-ciganlija",
+      "title": "Ada Ciganlija",
+      "nameLocal": "Ада Циганлија",
+      "category": "beach",
+      "summary": "A river island with a long lake beach, cycling paths and sports, the city's summer escape.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ada Ciganlija, Belgrade",
+      "lat": 44.786,
+      "lon": 20.41
+    },
+    {
+      "id": "pick-beg-kalenic-market",
+      "title": "Kalenić Market",
+      "nameLocal": "Каленић пијаца",
+      "category": "market",
+      "summary": "Belgrade's best-loved farmers' market, with kajmak, ajvar, seasonal fruit and rakija.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Kalenić Market, Belgrade",
+      "lat": 44.799,
+      "lon": 20.478
+    },
+    {
+      "id": "pick-beg-zeleni-venac",
+      "title": "Zeleni Venac Market",
+      "nameLocal": "Зелени венац",
+      "category": "market",
+      "summary": "A central produce market under green roofs near Brankov Bridge, busy and cheap.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Zeleni Venac Market, Belgrade",
+      "lat": 44.813,
+      "lon": 20.458
+    },
+    {
+      "id": "pick-beg-znak-pitanja",
+      "title": "Znak Pitanja Kafana",
+      "nameLocal": "Знак питања",
+      "category": "restaurant",
+      "summary": "The city's oldest kafana, from 1823, opposite the Cathedral; low ceilings, wooden tables and Serbian stews.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Znak Pitanja Kafana, Belgrade",
+      "lat": 44.818,
+      "lon": 20.453
+    },
+    {
+      "id": "pick-beg-cetinjska",
+      "title": "Cetinjska 15",
+      "nameLocal": "Цетињска 15",
+      "category": "bar",
+      "summary": "A former brewery courtyard in Dorćol turned into a cluster of bars and small clubs, packed at weekends.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Cetinjska 15, Belgrade",
+      "lat": 44.816,
+      "lon": 20.469
+    },
+    {
+      "id": "pick-beg-beton-hala",
+      "title": "Beton Hala",
+      "nameLocal": "Бетон хала",
+      "category": "bar",
+      "summary": "A converted riverside warehouse below the fortress, now a row of restaurants and bars facing the Sava.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "views"
+      ],
+      "mapsQuery": "Beton Hala, Belgrade",
+      "lat": 44.821,
+      "lon": 20.447
+    },
+    {
+      "id": "pick-beg-usce-park",
+      "title": "Ušće Park",
+      "nameLocal": "Парк Ушће",
+      "category": "park_garden",
+      "summary": "A broad riverside park in New Belgrade opposite the fortress, with views of the confluence and the old town.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ušće Park, Belgrade",
+      "lat": 44.818,
+      "lon": 20.44
+    },
+    {
+      "id": "pick-beg-avala-tower",
+      "title": "Avala Tower",
+      "nameLocal": "Авалски торањ",
+      "category": "viewpoint",
+      "summary": "A rebuilt TV tower on Avala mountain, south of the city, with an observation deck over the Šumadija plains.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Avala Tower, Belgrade",
+      "lat": 44.696,
+      "lon": 20.515
+    },
+    {
+      "id": "pick-beg-petrovaradin",
+      "title": "Petrovaradin Fortress",
+      "nameLocal": "Петроварадинска тврђава",
+      "category": "castle_palace",
+      "summary": "A huge 18th-century fortress above the Danube in Novi Sad, with a clock tower and tunnels, an hour away.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Petrovaradin Fortress, Novi Sad",
+      "dayTrip": true,
+      "lat": 45.252,
+      "lon": 19.862
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-beg-stari-grad",
+      "name": "Stari Grad",
+      "vibes": [
+        "central",
+        "culture",
+        "transit"
+      ],
+      "lat": 44.817,
+      "lon": 20.458
+    },
+    {
+      "id": "area-beg-dorcol",
+      "name": "Dorćol",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": 44.821,
+      "lon": 20.465
+    },
+    {
+      "id": "area-beg-vracar",
+      "name": "Vračar",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 44.8,
+      "lon": 20.475
+    },
+    {
+      "id": "area-beg-zemun",
+      "name": "Zemun",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 44.845,
+      "lon": 20.41
+    }
+  ]
+}

@@ -1,0 +1,419 @@
+{
+  "city": "ALA",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-ala-zenkov-cathedral",
+      "title": "Ascension Cathedral",
+      "nameLocal": "Вознесенский собор",
+      "category": "place_of_worship",
+      "summary": "A pastel wooden Orthodox cathedral built without nails in 1907 that survived a major earthquake, set in Panfilov Park.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Ascension Cathedral, Almaty",
+      "lat": 43.259,
+      "lon": 76.953
+    },
+    {
+      "id": "pick-ala-panfilov-park",
+      "title": "Panfilov Park",
+      "nameLocal": "Парк 28 гвардейцев-панфиловцев",
+      "category": "park_garden",
+      "summary": "A central park of tall trees around the cathedral, the war memorial and eternal flame; locals stroll here at weekends.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Panfilov Park, Almaty",
+      "lat": 43.258,
+      "lon": 76.955
+    },
+    {
+      "id": "pick-ala-green-bazaar",
+      "title": "Green Bazaar",
+      "nameLocal": "Зелёный базар",
+      "category": "market",
+      "summary": "Two floors of dried fruit, Korean salads, kurt cheese balls, horse meat and kumys; vendors hand out tastes.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Green Bazaar, Almaty",
+      "lat": 43.264,
+      "lon": 76.947
+    },
+    {
+      "id": "pick-ala-folk-instruments",
+      "title": "Museum of Kazakh Folk Musical Instruments",
+      "nameLocal": "Музей казахских народных музыкальных инструментов",
+      "category": "museum",
+      "summary": "Dombras and kobyz fiddles in a carved wooden mansion in Panfilov Park; staff sometimes play for visitors.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Museum of Kazakh Folk Musical Instruments, Almaty",
+      "lat": 43.26,
+      "lon": 76.956
+    },
+    {
+      "id": "pick-ala-kok-tobe",
+      "title": "Kok-Tobe",
+      "nameLocal": "Көктөбе",
+      "category": "viewpoint",
+      "summary": "A hilltop park reached by cable car with city and mountain views, a small zoo, rides and a Beatles statue.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Kok-Tobe, Almaty",
+      "lat": 43.232,
+      "lon": 76.976
+    },
+    {
+      "id": "pick-ala-medeu",
+      "title": "Medeu",
+      "nameLocal": "Медеу",
+      "category": "sports_venue",
+      "summary": "A high-altitude outdoor ice rink in a mountain valley, open for public skating in winter; the gondola to Shymbulak starts here.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Medeu, Almaty",
+      "lat": 43.157,
+      "lon": 77.059
+    },
+    {
+      "id": "pick-ala-shymbulak",
+      "title": "Shymbulak",
+      "nameLocal": "Шымбулак",
+      "category": "sport_activity",
+      "summary": "The Tien Shan ski resort above Medeu; the gondola runs year-round for alpine views and summer walks.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Shymbulak, Almaty",
+      "lat": 43.128,
+      "lon": 77.081
+    },
+    {
+      "id": "pick-ala-big-almaty-lake",
+      "title": "Big Almaty Lake",
+      "nameLocal": "Үлкен Алматы көлі",
+      "category": "nature_spot",
+      "summary": "A turquoise glacial lake at 2,500 m in the Ile-Alatau; go early on a clear day and bring a passport for the checkpoint.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Big Almaty Lake, Almaty",
+      "lat": 43.051,
+      "lon": 76.985
+    },
+    {
+      "id": "pick-ala-central-museum",
+      "title": "Central State Museum of Kazakhstan",
+      "nameLocal": "Қазақстан Республикасының Орталық мемлекеттік музейі",
+      "category": "museum",
+      "summary": "Kazakhstan's main history museum, with the Golden Warrior replica, yurts and nomadic jewellery under a blue dome.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Central State Museum of Kazakhstan, Almaty",
+      "lat": 43.237,
+      "lon": 76.95
+    },
+    {
+      "id": "pick-ala-kasteyev-museum",
+      "title": "Kasteyev State Museum of Arts",
+      "nameLocal": "Ә. Қастеев атындағы ҚР Мемлекеттік өнер музейі",
+      "category": "gallery",
+      "summary": "The national art collection, strongest on Kazakh painting, carpets and applied art from the 20th century.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Kasteyev State Museum of Arts, Almaty",
+      "lat": 43.234,
+      "lon": 76.921
+    },
+    {
+      "id": "pick-ala-arbat",
+      "title": "Zhibek Zholy Pedestrian Street (Arbat)",
+      "nameLocal": "Жібек жолы",
+      "category": "shopping",
+      "summary": "A pedestrian street of street artists, musicians, shops and cafés running through the centre towards the Green Bazaar.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Zhibek Zholy Pedestrian Street (Arbat), Almaty",
+      "lat": 43.262,
+      "lon": 76.94
+    },
+    {
+      "id": "pick-ala-republic-square",
+      "title": "Republic Square",
+      "nameLocal": "Республика алаңы",
+      "category": "monument",
+      "summary": "A wide ceremonial square with the Independence Monument column and views up to the mountains on clear days.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Republic Square, Almaty",
+      "lat": 43.238,
+      "lon": 76.946
+    },
+    {
+      "id": "pick-ala-arasan",
+      "title": "Arasan Baths",
+      "nameLocal": "Арасан",
+      "category": "onsen_spa",
+      "summary": "A large Soviet-era bathhouse near Panfilov Park with Russian banya, Finnish sauna and Turkish hammam halls.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Arasan Baths, Almaty",
+      "lat": 43.26,
+      "lon": 76.951
+    },
+    {
+      "id": "pick-ala-central-mosque",
+      "title": "Almaty Central Mosque",
+      "nameLocal": "Алматы орталық мешіті",
+      "category": "place_of_worship",
+      "summary": "A white mosque with a large blue dome north of the Green Bazaar; visitors are welcome outside prayer times.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Almaty Central Mosque, Almaty",
+      "lat": 43.268,
+      "lon": 76.946
+    },
+    {
+      "id": "pick-ala-abai-opera",
+      "title": "Abai Opera and Ballet Theatre",
+      "nameLocal": "Абай атындағы Қазақ ұлттық опера және балет театры",
+      "category": "performance",
+      "summary": "The city's main stage for Kazakh and classic opera and ballet, in a 1941 building on Kabanbay Batyr Street.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Abai Opera and Ballet Theatre, Almaty",
+      "lat": 43.248,
+      "lon": 76.947
+    },
+    {
+      "id": "pick-ala-botanical-garden",
+      "title": "Main Botanical Garden",
+      "nameLocal": "Бас ботаникалық бағы",
+      "category": "park_garden",
+      "summary": "A large leafy garden of Central Asian trees and wild apple varieties, quieter than the central parks.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Main Botanical Garden, Almaty",
+      "lat": 43.222,
+      "lon": 76.915
+    },
+    {
+      "id": "pick-ala-first-president-park",
+      "title": "First President's Park",
+      "nameLocal": "Тұңғыш Президент саябағы",
+      "category": "park_garden",
+      "summary": "A broad landscaped park with fountains and a mountain backdrop in the south of the city, good for an evening walk.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "First President's Park, Almaty",
+      "lat": 43.188,
+      "lon": 76.886
+    },
+    {
+      "id": "pick-ala-central-park",
+      "title": "Gorky Central Park",
+      "nameLocal": "Орталық мәдениет және демалыс саябағы",
+      "category": "theme_park",
+      "summary": "A big old park east of the centre with a lake for boating, rides and a small zoo next door.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Gorky Central Park, Almaty",
+      "lat": 43.262,
+      "lon": 76.968
+    },
+    {
+      "id": "pick-ala-esentai-mall",
+      "title": "Esentai Mall",
+      "nameLocal": "Esentai Mall",
+      "category": "shopping",
+      "summary": "The city's upscale mall on Al-Farabi Avenue, with designer shops, a food court and cafés.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Esentai Mall, Almaty",
+      "lat": 43.218,
+      "lon": 76.928
+    },
+    {
+      "id": "pick-ala-charyn-canyon",
+      "title": "Charyn Canyon",
+      "nameLocal": "Шарын шатқалы",
+      "category": "nature_spot",
+      "summary": "The Valley of Castles, a red sandstone canyon about three hours east, with a trail down to the Charyn River.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Charyn Canyon, Almaty Region",
+      "dayTrip": true,
+      "lat": 43.353,
+      "lon": 79.08
+    },
+    {
+      "id": "pick-ala-tamgaly",
+      "title": "Tamgaly Petroglyphs",
+      "nameLocal": "Таңбалы",
+      "category": "historic_site",
+      "summary": "A UNESCO gorge northwest of Almaty with thousands of Bronze Age rock carvings, including sun-headed deities.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Tamgaly Petroglyphs, Almaty Region",
+      "dayTrip": true,
+      "lat": 43.803,
+      "lon": 75.534
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-ala-golden-square",
+      "name": "Golden Square",
+      "vibes": [
+        "central",
+        "transit",
+        "food"
+      ],
+      "lat": 43.25,
+      "lon": 76.945
+    },
+    {
+      "id": "area-ala-panfilov",
+      "name": "Zhibek Zholy and Panfilov Park",
+      "vibes": [
+        "central",
+        "budget",
+        "culture"
+      ],
+      "lat": 43.261,
+      "lon": 76.946
+    },
+    {
+      "id": "area-ala-samal",
+      "name": "Samal and Dostyk Avenue",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": 43.234,
+      "lon": 76.955
+    },
+    {
+      "id": "area-ala-gorny-gigant",
+      "name": "Gorny Gigant",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 43.205,
+      "lon": 76.96
+    }
+  ]
+}

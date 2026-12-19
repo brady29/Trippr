@@ -1,0 +1,326 @@
+{
+  "city": "SKD",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-skd-registan",
+      "title": "Registan",
+      "nameLocal": "Registon",
+      "category": "historic_site",
+      "summary": "Three tiled madrasahs face each other across a square; climb into the courtyards by day and return when the facades are lit at night.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Registan, Samarkand",
+      "lat": 39.655,
+      "lon": 66.976
+    },
+    {
+      "id": "pick-skd-gur-e-amir",
+      "title": "Gur-e-Amir Mausoleum",
+      "nameLocal": "Go'ri Amir maqbarasi",
+      "category": "historic_site",
+      "summary": "Timur's tomb beneath a ribbed turquoise dome, its interior covered in gold leaf above a dark jade cenotaph.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Gur-e-Amir Mausoleum, Samarkand",
+      "lat": 39.649,
+      "lon": 66.969
+    },
+    {
+      "id": "pick-skd-bibi-khanym",
+      "title": "Bibi-Khanym Mosque",
+      "nameLocal": "Bibixonim masjidi",
+      "category": "place_of_worship",
+      "summary": "Timur's colossal 15th-century congregational mosque, partly rebuilt; its portal still dwarfs the bazaar beside it.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 5,
+      "mapsQuery": "Bibi-Khanym Mosque, Samarkand",
+      "lat": 39.661,
+      "lon": 66.979
+    },
+    {
+      "id": "pick-skd-siab-bazaar",
+      "title": "Siab Bazaar",
+      "nameLocal": "Siyob bozori",
+      "category": "market",
+      "summary": "The main market behind Bibi-Khanym, known for heavy round Samarkand bread, dried apricots, halva and nuts.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Siab Bazaar, Samarkand",
+      "lat": 39.662,
+      "lon": 66.982
+    },
+    {
+      "id": "pick-skd-shah-i-zinda",
+      "title": "Shah-i-Zinda",
+      "nameLocal": "Shohi Zinda",
+      "category": "historic_site",
+      "summary": "An avenue of blue-tiled mausoleums climbing a hillside, with some of the finest glazed terracotta in Central Asia.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Shah-i-Zinda, Samarkand",
+      "lat": 39.663,
+      "lon": 66.988
+    },
+    {
+      "id": "pick-skd-ulugh-beg-observatory",
+      "title": "Ulugh Beg Observatory",
+      "nameLocal": "Ulug'bek rasadxonasi",
+      "category": "science_tech",
+      "summary": "Remains of a 15th-century observatory with a giant meridian arc cut into the hill, plus a small museum on Ulugh Beg's star catalogue.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 4,
+      "mapsQuery": "Ulugh Beg Observatory, Samarkand",
+      "lat": 39.675,
+      "lon": 67.006
+    },
+    {
+      "id": "pick-skd-afrasiyab-museum",
+      "title": "Afrasiyab Museum",
+      "nameLocal": "Afrosiyob muzeyi",
+      "category": "museum",
+      "summary": "Built over the ancient city site, it holds the 7th-century Ambassadors' Painting of Sogdian court life.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Afrasiyab Museum, Samarkand",
+      "lat": 39.669,
+      "lon": 66.993
+    },
+    {
+      "id": "pick-skd-hazrat-khizr",
+      "title": "Hazrat Khizr Mosque",
+      "nameLocal": "Hazrati Xizr masjidi",
+      "category": "place_of_worship",
+      "summary": "A painted wooden mosque on a rise above Siab Bazaar with views across to Bibi-Khanym and Shah-i-Zinda.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Hazrat Khizr Mosque, Samarkand",
+      "lat": 39.662,
+      "lon": 66.986
+    },
+    {
+      "id": "pick-skd-st-daniel",
+      "title": "Mausoleum of Saint Daniel",
+      "nameLocal": "Xo'ja Doniyor maqbarasi",
+      "category": "place_of_worship",
+      "summary": "A long tomb revered by Muslims, Christians and Jews, set in a quiet garden above the Siab stream on the edge of Afrasiyab.",
+      "durationMin": 40,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Mausoleum of Saint Daniel, Samarkand",
+      "lat": 39.676,
+      "lon": 66.998
+    },
+    {
+      "id": "pick-skd-tashkent-street",
+      "title": "Tashkent Street",
+      "nameLocal": "Toshkent ko'chasi",
+      "category": "shopping",
+      "summary": "A pedestrian lane linking Registan with Bibi-Khanym, lined with suzani, ceramic and silk stalls.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Tashkent Street, Samarkand",
+      "lat": 39.658,
+      "lon": 66.979
+    },
+    {
+      "id": "pick-skd-timur-statue",
+      "title": "Amir Timur Monument",
+      "nameLocal": "Amir Temur haykali",
+      "category": "monument",
+      "summary": "Seated statue of Timur at the junction of the old and Russian-era towns, a short walk from Gur-e-Amir.",
+      "durationMin": 15,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Amir Timur Monument, Samarkand",
+      "lat": 39.651,
+      "lon": 66.97
+    },
+    {
+      "id": "pick-skd-university-boulevard",
+      "title": "University Boulevard",
+      "nameLocal": "Universitet xiyoboni",
+      "category": "park_garden",
+      "summary": "A shady avenue of plane trees through the 19th-century Russian quarter, good for an evening stroll and a café stop.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "University Boulevard, Samarkand",
+      "lat": 39.652,
+      "lon": 66.958
+    },
+    {
+      "id": "pick-skd-konigil-paper",
+      "title": "Meros Paper Mill",
+      "nameLocal": "Konigil Meros",
+      "category": "cultural_centre",
+      "summary": "A workshop in Konigil village reviving Samarkand silk paper by water-powered mill, set beside a stream under mulberry trees.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Meros Paper Mill, Konigil, Samarkand",
+      "lat": 39.63,
+      "lon": 67.048
+    },
+    {
+      "id": "pick-skd-winery",
+      "title": "Khovrenko Winery",
+      "nameLocal": "Xovrenko vino zavodi",
+      "category": "bar",
+      "summary": "A 19th-century winery with a tasting room and small museum, pouring sweet dessert wines and local cognacs.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Khovrenko Winery, Samarkand",
+      "lat": 39.649,
+      "lon": 66.955
+    },
+    {
+      "id": "pick-skd-imam-bukhari",
+      "title": "Imam al-Bukhari Memorial Complex",
+      "nameLocal": "Imom al-Buxoriy majmuasi",
+      "category": "place_of_worship",
+      "summary": "Grand complex north of the city around the tomb of the great hadith scholar, a major pilgrimage site with fine tilework.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Imam al-Bukhari Memorial Complex, Samarkand",
+      "lat": 39.796,
+      "lon": 66.913
+    },
+    {
+      "id": "pick-skd-urgut-bazaar",
+      "title": "Urgut Bazaar",
+      "nameLocal": "Urgut bozori",
+      "category": "market",
+      "summary": "A mountain-town market famous for antique and new suzani embroideries, busiest on weekend mornings.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Urgut Bazaar, Samarkand Region",
+      "dayTrip": true,
+      "lat": 39.402,
+      "lon": 67.243
+    },
+    {
+      "id": "pick-skd-ak-saray",
+      "title": "Ak-Saray Palace, Shahrisabz",
+      "nameLocal": "Oqsaroy",
+      "category": "historic_site",
+      "summary": "The towering ruined gateway of Timur's summer palace in his home town over the Takhtakaracha pass, part of a UNESCO site.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Ak-Saray Palace, Shahrisabz",
+      "dayTrip": true,
+      "lat": 39.06,
+      "lon": 66.833
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-skd-registan",
+      "name": "Registan and Old Town",
+      "vibes": [
+        "central",
+        "culture"
+      ],
+      "lat": 39.656,
+      "lon": 66.976
+    },
+    {
+      "id": "area-skd-russian-quarter",
+      "name": "Russian Quarter and University Boulevard",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 39.652,
+      "lon": 66.958
+    },
+    {
+      "id": "area-skd-siab",
+      "name": "Siab and Bibi-Khanym",
+      "vibes": [
+        "culture",
+        "budget",
+        "food"
+      ],
+      "lat": 39.661,
+      "lon": 66.982
+    }
+  ]
+}

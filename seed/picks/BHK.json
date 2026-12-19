@@ -1,0 +1,306 @@
+{
+  "city": "BHK",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-bhk-lyabi-hauz",
+      "title": "Lyabi-Hauz",
+      "nameLocal": "Labi Hovuz",
+      "category": "historic_site",
+      "summary": "A mulberry-shaded pool framed by madrasahs, where teahouses serve green tea and shashlik as the old town gathers at dusk.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Lyabi-Hauz, Bukhara",
+      "lat": 39.774,
+      "lon": 64.421
+    },
+    {
+      "id": "pick-bhk-ark",
+      "title": "Ark of Bukhara",
+      "nameLocal": "Ark qal'asi",
+      "category": "castle_palace",
+      "summary": "The emirs' fortress-citadel with sloping walls, a throne room and museums; the ramparts look over the old town.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Ark of Bukhara, Bukhara",
+      "lat": 39.778,
+      "lon": 64.411
+    },
+    {
+      "id": "pick-bhk-poi-kalyan",
+      "title": "Po-i-Kalyan Ensemble",
+      "nameLocal": "Poi Kalon",
+      "category": "historic_site",
+      "summary": "The 12th-century Kalyan Minaret, its mosque and the Mir-i-Arab Madrasah around one square; stunning at sunset.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Po-i-Kalyan Ensemble, Bukhara",
+      "lat": 39.776,
+      "lon": 64.415
+    },
+    {
+      "id": "pick-bhk-samanid-mausoleum",
+      "title": "Samanid Mausoleum",
+      "nameLocal": "Ismoil Somoniy maqbarasi",
+      "category": "historic_site",
+      "summary": "A 10th-century brick tomb whose woven-looking walls change with the light, set in the leafy Samanid Park.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Samanid Mausoleum, Bukhara",
+      "lat": 39.777,
+      "lon": 64.403
+    },
+    {
+      "id": "pick-bhk-samanid-park",
+      "title": "Samanid Park",
+      "nameLocal": "Somoniylar bog'i",
+      "category": "park_garden",
+      "summary": "A green park west of the Ark with the Samanid Mausoleum, a lake and simple rides, where locals picnic in the evening.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Samanid Park, Bukhara",
+      "lat": 39.776,
+      "lon": 64.4
+    },
+    {
+      "id": "pick-bhk-chashma-ayub",
+      "title": "Chashma-Ayub Mausoleum",
+      "nameLocal": "Chashmai Ayub",
+      "category": "museum",
+      "summary": "A conical-domed shrine built over a spring, now housing a small museum on Bukhara's water supply.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Chashma-Ayub Mausoleum, Bukhara",
+      "lat": 39.779,
+      "lon": 64.404
+    },
+    {
+      "id": "pick-bhk-bolo-hauz",
+      "title": "Bolo Hauz Mosque",
+      "nameLocal": "Bolo Hovuz masjidi",
+      "category": "place_of_worship",
+      "summary": "The emir's Friday mosque facing the Ark, fronted by a porch of slender carved wooden columns reflected in a pool.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bolo Hauz Mosque, Bukhara",
+      "lat": 39.779,
+      "lon": 64.409
+    },
+    {
+      "id": "pick-bhk-chor-minor",
+      "title": "Chor Minor",
+      "nameLocal": "Chor Minor",
+      "category": "historic_site",
+      "summary": "A gatehouse with four blue-domed turrets tucked into a residential lane east of the centre; climb to the roof for a small fee.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Chor Minor, Bukhara",
+      "lat": 39.775,
+      "lon": 64.426
+    },
+    {
+      "id": "pick-bhk-toki-zargaron",
+      "title": "Toki Zargaron Trading Dome",
+      "nameLocal": "Toki Zargaron",
+      "category": "shopping",
+      "summary": "The jewellers' dome, one of three 16th-century covered bazaars still trading in carpets, knives, scarves and suzani.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Toki Zargaron Trading Dome, Bukhara",
+      "lat": 39.776,
+      "lon": 64.416
+    },
+    {
+      "id": "pick-bhk-magoki-attori",
+      "title": "Magoki Attori Mosque",
+      "nameLocal": "Mag'oki Attori",
+      "category": "place_of_worship",
+      "summary": "Sunken mosque on layers of older temples, with a 12th-century carved facade; inside is a carpet museum.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Magoki Attori Mosque, Bukhara",
+      "lat": 39.774,
+      "lon": 64.418
+    },
+    {
+      "id": "pick-bhk-nadir-divan-begi",
+      "title": "Nadir Divan-Begi Madrasah",
+      "nameLocal": "Nodir Devonbegi madrasasi",
+      "category": "performance",
+      "summary": "Its portal shows phoenixes and human faces; on summer evenings the courtyard hosts a folk dance and fashion show with dinner.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Nadir Divan-Begi Madrasah, Bukhara",
+      "lat": 39.774,
+      "lon": 64.422
+    },
+    {
+      "id": "pick-bhk-ulugbek-madrasah",
+      "title": "Ulugbek Madrasah",
+      "nameLocal": "Ulug'bek madrasasi",
+      "category": "historic_site",
+      "summary": "The oldest surviving madrasah in Central Asia, built in 1417, facing the more ornate Abdulaziz Khan Madrasah.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Ulugbek Madrasah, Bukhara",
+      "lat": 39.776,
+      "lon": 64.417
+    },
+    {
+      "id": "pick-bhk-bozori-kord-hammam",
+      "title": "Bozori Kord Hammam",
+      "nameLocal": "Bozori Kord hammomi",
+      "category": "onsen_spa",
+      "summary": "A 16th-century bathhouse still heated in the old way, offering steam and a vigorous traditional massage.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Bozori Kord Hammam, Bukhara",
+      "lat": 39.775,
+      "lon": 64.416
+    },
+    {
+      "id": "pick-bhk-sitorai-mokhi-khosa",
+      "title": "Sitorai Mohi-Hosa Palace",
+      "nameLocal": "Sitorai Mohi Xosa",
+      "category": "castle_palace",
+      "summary": "The last emir's summer palace north of town, mixing Russian and Bukharan styles with a lavish White Hall and peacocks in the garden.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 5,
+      "mapsQuery": "Sitorai Mohi-Hosa Palace, Bukhara",
+      "lat": 39.81,
+      "lon": 64.437
+    },
+    {
+      "id": "pick-bhk-bahouddin",
+      "title": "Bahouddin Naqshband Complex",
+      "nameLocal": "Bahouddin Naqshband majmuasi",
+      "category": "place_of_worship",
+      "summary": "Shrine of the founder of the Naqshbandi Sufi order, a peaceful pilgrimage site with courtyards and a sacred tree.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Bahouddin Naqshband Complex, Bukhara",
+      "lat": 39.802,
+      "lon": 64.53
+    },
+    {
+      "id": "pick-bhk-chor-bakr",
+      "title": "Chor-Bakr Necropolis",
+      "nameLocal": "Chor Bakr",
+      "category": "historic_site",
+      "summary": "A walled city of family tombs and a mosque west of Bukhara, quiet and atmospheric in afternoon light.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Chor-Bakr Necropolis, Bukhara",
+      "lat": 39.766,
+      "lon": 64.356
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-bhk-lyabi-hauz",
+      "name": "Lyabi-Hauz and Old Town",
+      "vibes": [
+        "central",
+        "culture",
+        "food"
+      ],
+      "lat": 39.775,
+      "lon": 64.419
+    },
+    {
+      "id": "area-bhk-ark",
+      "name": "Ark and Samanid Park",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 39.778,
+      "lon": 64.406
+    },
+    {
+      "id": "area-bhk-new-town",
+      "name": "New Town",
+      "vibes": [
+        "budget",
+        "transit"
+      ],
+      "lat": 39.768,
+      "lon": 64.43
+    }
+  ]
+}

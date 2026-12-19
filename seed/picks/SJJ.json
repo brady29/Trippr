@@ -1,0 +1,387 @@
+{
+  "city": "SJJ",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-sjj-bascarsija",
+      "title": "Baščaršija",
+      "nameLocal": "Baščaršija",
+      "category": "historic_site",
+      "summary": "The Ottoman bazaar quarter around the Sebilj fountain, with lanes of workshops, mosques and ćevapi grills.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Baščaršija, Sarajevo",
+      "lat": 43.86,
+      "lon": 18.431
+    },
+    {
+      "id": "pick-sjj-kazandziluk",
+      "title": "Kazandžiluk",
+      "nameLocal": "Kazandžiluk",
+      "category": "shopping",
+      "summary": "The coppersmiths' lane, where artisans still hammer coffee sets and trays by hand.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Kazandžiluk, Sarajevo",
+      "lat": 43.859,
+      "lon": 18.432
+    },
+    {
+      "id": "pick-sjj-gazi-husrev-beg",
+      "title": "Gazi Husrev-beg Mosque",
+      "nameLocal": "Gazi Husrev-begova džamija",
+      "category": "place_of_worship",
+      "summary": "The finest Ottoman mosque in the Balkans, from 1531, with a shaded courtyard fountain; visits outside prayers.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 5,
+      "mapsQuery": "Gazi Husrev-beg Mosque, Sarajevo",
+      "lat": 43.859,
+      "lon": 18.429
+    },
+    {
+      "id": "pick-sjj-morica-han",
+      "title": "Morića Han",
+      "nameLocal": "Morića han",
+      "category": "historic_site",
+      "summary": "A 16th-century caravanserai whose galleried courtyard is now a café for Bosnian coffee.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Morića Han, Sarajevo",
+      "lat": 43.859,
+      "lon": 18.43
+    },
+    {
+      "id": "pick-sjj-zeljo",
+      "title": "Ćevabdžinica Željo",
+      "nameLocal": "Ćevabdžinica Željo",
+      "category": "restaurant",
+      "summary": "A long-running ćevapi spot in Baščaršija serving grilled minced meat in somun flatbread with onions.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Ćevabdžinica Željo, Sarajevo",
+      "lat": 43.86,
+      "lon": 18.43
+    },
+    {
+      "id": "pick-sjj-latin-bridge",
+      "title": "Latin Bridge",
+      "nameLocal": "Latinska ćuprija",
+      "category": "historic_site",
+      "summary": "An Ottoman stone bridge over the Miljacka, beside the corner where Archduke Franz Ferdinand was shot in 1914.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Latin Bridge, Sarajevo",
+      "lat": 43.858,
+      "lon": 18.429
+    },
+    {
+      "id": "pick-sjj-vijecnica",
+      "title": "Vijećnica",
+      "nameLocal": "Vijećnica",
+      "category": "landmark",
+      "summary": "The striped neo-Moorish city hall and former national library, burned in 1992 and restored with an exhibition inside.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Vijećnica, Sarajevo",
+      "lat": 43.859,
+      "lon": 18.434
+    },
+    {
+      "id": "pick-sjj-ferhadija",
+      "title": "Ferhadija Street",
+      "nameLocal": "Ferhadija",
+      "category": "shopping",
+      "summary": "The pedestrian street where the Ottoman bazaar becomes Austro-Hungarian Sarajevo, marked by a line in the pavement.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Ferhadija Street, Sarajevo",
+      "lat": 43.859,
+      "lon": 18.426
+    },
+    {
+      "id": "pick-sjj-cathedral",
+      "title": "Sacred Heart Cathedral",
+      "nameLocal": "Katedrala Srca Isusova",
+      "category": "place_of_worship",
+      "summary": "A neo-Gothic Catholic cathedral on Ferhadija, with a war rose of red resin in the pavement in front.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Sacred Heart Cathedral, Sarajevo",
+      "lat": 43.859,
+      "lon": 18.425
+    },
+    {
+      "id": "pick-sjj-markale",
+      "title": "Markale Market",
+      "nameLocal": "Markale",
+      "category": "market",
+      "summary": "A central covered and open market of fruit, vegetables and cheeses, with a memorial to the 1994 and 1995 shellings.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Markale Market, Sarajevo",
+      "lat": 43.858,
+      "lon": 18.423
+    },
+    {
+      "id": "pick-sjj-gallery-110795",
+      "title": "Galerija 11/07/95",
+      "nameLocal": "Galerija 11/07/95",
+      "category": "gallery",
+      "summary": "A memorial gallery on the Srebrenica genocide, with photographs, documentaries and testimonies.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Galerija 11/07/95, Sarajevo",
+      "lat": 43.859,
+      "lon": 18.426
+    },
+    {
+      "id": "pick-sjj-war-childhood-museum",
+      "title": "War Childhood Museum",
+      "nameLocal": "Muzej ratnog djetinjstva",
+      "category": "museum",
+      "summary": "Toys, diaries and objects from children who grew up during the siege, each with its own short story.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 10,
+      "mapsQuery": "War Childhood Museum, Sarajevo",
+      "lat": 43.86,
+      "lon": 18.424
+    },
+    {
+      "id": "pick-sjj-tunnel-museum",
+      "title": "Sarajevo Tunnel Museum",
+      "nameLocal": "Tunel spasa",
+      "category": "museum",
+      "summary": "A preserved stretch of the tunnel under the airport that kept the besieged city supplied, in the family house above it.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 10,
+      "mapsQuery": "Sarajevo Tunnel Museum, Sarajevo",
+      "lat": 43.82,
+      "lon": 18.338
+    },
+    {
+      "id": "pick-sjj-national-museum",
+      "title": "National Museum of Bosnia and Herzegovina",
+      "nameLocal": "Zemaljski muzej Bosne i Hercegovine",
+      "category": "museum",
+      "summary": "Home of the Sarajevo Haggadah and stećci medieval tombstones, around a botanical garden courtyard.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "National Museum of Bosnia and Herzegovina, Sarajevo",
+      "lat": 43.855,
+      "lon": 18.403
+    },
+    {
+      "id": "pick-sjj-yellow-fortress",
+      "title": "Yellow Fortress",
+      "nameLocal": "Žuta tabija",
+      "category": "viewpoint",
+      "summary": "An Ottoman bastion on the hillside above Baščaršija, where locals gather for sunset and the iftar cannon at Ramadan.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Yellow Fortress, Sarajevo",
+      "lat": 43.862,
+      "lon": 18.435
+    },
+    {
+      "id": "pick-sjj-trebevic-cable-car",
+      "title": "Trebević Cable Car",
+      "nameLocal": "Trebevićka žičara",
+      "category": "viewpoint",
+      "summary": "A rebuilt cable car climbing from Bistrik to Mount Trebević for forest walks and wide views over the city.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Trebević Cable Car, Sarajevo",
+      "lat": 43.856,
+      "lon": 18.439
+    },
+    {
+      "id": "pick-sjj-bobsleigh-track",
+      "title": "Trebević Bobsleigh Track",
+      "nameLocal": "Bob staza Trebević",
+      "category": "historic_site",
+      "summary": "The graffiti-covered 1984 Olympic bobsled run, a short walk through the forest from the cable car top station.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Trebević Bobsleigh Track, Sarajevo",
+      "lat": 43.844,
+      "lon": 18.445
+    },
+    {
+      "id": "pick-sjj-vrelo-bosne",
+      "title": "Vrelo Bosne",
+      "nameLocal": "Vrelo Bosne",
+      "category": "park_garden",
+      "summary": "The source of the Bosna River, a park of springs, ponds and wooden bridges reached along a long avenue of trees.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Vrelo Bosne, Sarajevo",
+      "lat": 43.82,
+      "lon": 18.269
+    },
+    {
+      "id": "pick-sjj-jahorina",
+      "title": "Jahorina",
+      "nameLocal": "Jahorina",
+      "category": "sport_activity",
+      "summary": "The 1984 Olympic ski mountain, with ski slopes in winter and hiking and a summer gondola less than an hour away.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Jahorina, Bosnia and Herzegovina",
+      "dayTrip": true,
+      "lat": 43.738,
+      "lon": 18.567
+    },
+    {
+      "id": "pick-sjj-mostar",
+      "title": "Stari Most, Mostar",
+      "nameLocal": "Stari most",
+      "category": "historic_site",
+      "summary": "The rebuilt Ottoman bridge over the green Neretva, where divers leap in summer; about two hours by train.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Stari Most, Mostar",
+      "dayTrip": true,
+      "lat": 43.337,
+      "lon": 17.815
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-sjj-bascarsija",
+      "name": "Baščaršija",
+      "vibes": [
+        "culture",
+        "central",
+        "food"
+      ],
+      "lat": 43.86,
+      "lon": 18.43
+    },
+    {
+      "id": "area-sjj-centar",
+      "name": "Centar and Ferhadija",
+      "vibes": [
+        "central",
+        "nightlife",
+        "food"
+      ],
+      "lat": 43.858,
+      "lon": 18.42
+    },
+    {
+      "id": "area-sjj-marijin-dvor",
+      "name": "Marijin Dvor",
+      "vibes": [
+        "transit",
+        "quiet"
+      ],
+      "lat": 43.856,
+      "lon": 18.404
+    },
+    {
+      "id": "area-sjj-bistrik",
+      "name": "Bistrik",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": 43.856,
+      "lon": 18.436
+    }
+  ]
+}

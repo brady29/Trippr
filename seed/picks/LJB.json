@@ -1,0 +1,396 @@
+{
+  "city": "LJB",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-ljb-castle",
+      "title": "Ljubljana Castle",
+      "nameLocal": "Ljubljanski grad",
+      "category": "castle_palace",
+      "summary": "A hilltop castle reached by funicular or a short walk, with a history exhibition and views from the tower.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Ljubljana Castle, Ljubljana",
+      "lat": 46.049,
+      "lon": 14.509
+    },
+    {
+      "id": "pick-ljb-preseren-square",
+      "title": "Prešeren Square and Triple Bridge",
+      "nameLocal": "Prešernov trg",
+      "category": "landmark",
+      "summary": "The pink-churched main square beside Plečnik's three-pronged bridge over the Ljubljanica, the hub of town.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Prešeren Square and Triple Bridge, Ljubljana",
+      "lat": 46.051,
+      "lon": 14.506
+    },
+    {
+      "id": "pick-ljb-central-market",
+      "title": "Ljubljana Central Market",
+      "nameLocal": "Osrednja ljubljanska tržnica",
+      "category": "market",
+      "summary": "Open-air stalls and Plečnik's riverside colonnade selling cheese, honey, mushrooms and seasonal produce.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Ljubljana Central Market, Ljubljana",
+      "lat": 46.051,
+      "lon": 14.509
+    },
+    {
+      "id": "pick-ljb-open-kitchen",
+      "title": "Open Kitchen",
+      "nameLocal": "Odprta kuhna",
+      "category": "street_food",
+      "summary": "A Friday food market on Pogačar Square in the warm months, with chefs from around Slovenia cooking at stalls.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Open Kitchen, Ljubljana",
+      "lat": 46.051,
+      "lon": 14.509
+    },
+    {
+      "id": "pick-ljb-dragon-bridge",
+      "title": "Dragon Bridge",
+      "nameLocal": "Zmajski most",
+      "category": "landmark",
+      "summary": "An early concrete bridge guarded by four green copper dragons, the city's emblem, at the end of the market.",
+      "durationMin": 15,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Dragon Bridge, Ljubljana",
+      "lat": 46.052,
+      "lon": 14.51
+    },
+    {
+      "id": "pick-ljb-cathedral",
+      "title": "Ljubljana Cathedral",
+      "nameLocal": "Stolnica sv. Nikolaja",
+      "category": "place_of_worship",
+      "summary": "A baroque cathedral with a frescoed interior and modern bronze doors, beside the Central Market.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Ljubljana Cathedral, Ljubljana",
+      "lat": 46.051,
+      "lon": 14.508
+    },
+    {
+      "id": "pick-ljb-old-town",
+      "title": "Old Town",
+      "nameLocal": "Stari trg",
+      "category": "shopping",
+      "summary": "Cobbled streets of baroque houses below the castle hill, with small shops, cafés and the Robba fountain.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Old Town, Ljubljana",
+      "lat": 46.048,
+      "lon": 14.506
+    },
+    {
+      "id": "pick-ljb-riverside",
+      "title": "Ljubljanica Riverside",
+      "nameLocal": "Cankarjevo nabrežje",
+      "category": "cafe",
+      "summary": "The tree-lined embankment of cafés and bars along the Ljubljanica, the city's living room on summer evenings.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Ljubljanica Riverside, Ljubljana",
+      "lat": 46.05,
+      "lon": 14.505
+    },
+    {
+      "id": "pick-ljb-gostilna-sokol",
+      "title": "Gostilna Sokol",
+      "nameLocal": "Gostilna Sokol",
+      "category": "restaurant",
+      "summary": "A traditional inn near the market serving Slovenian classics like štruklji, sausages and game in wood-panelled rooms.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Gostilna Sokol, Ljubljana",
+      "lat": 46.051,
+      "lon": 14.508
+    },
+    {
+      "id": "pick-ljb-neboticnik",
+      "title": "Nebotičnik",
+      "nameLocal": "Nebotičnik",
+      "category": "viewpoint",
+      "summary": "A 1933 skyscraper with a rooftop café terrace looking over the old town to the Alps.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Nebotičnik, Ljubljana",
+      "lat": 46.053,
+      "lon": 14.503
+    },
+    {
+      "id": "pick-ljb-tivoli",
+      "title": "Tivoli Park",
+      "nameLocal": "Park Tivoli",
+      "category": "park_garden",
+      "summary": "The city's largest park, with an outdoor photo gallery along Jakopič Promenade and trails into the woods.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tivoli Park, Ljubljana",
+      "lat": 46.055,
+      "lon": 14.497
+    },
+    {
+      "id": "pick-ljb-roznik",
+      "title": "Rožnik Hill",
+      "nameLocal": "Rožnik",
+      "category": "hike",
+      "summary": "A forest walk up from Tivoli Park to a hilltop church and an old inn, a favourite weekend stroll.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Rožnik Hill, Ljubljana",
+      "lat": 46.055,
+      "lon": 14.482
+    },
+    {
+      "id": "pick-ljb-national-gallery",
+      "title": "National Gallery of Slovenia",
+      "nameLocal": "Narodna galerija",
+      "category": "gallery",
+      "summary": "Slovenian art from the Middle Ages to the 20th century, strongest on the Impressionists.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "National Gallery of Slovenia, Ljubljana",
+      "lat": 46.053,
+      "lon": 14.501
+    },
+    {
+      "id": "pick-ljb-national-museum",
+      "title": "National Museum of Slovenia",
+      "nameLocal": "Narodni muzej Slovenije",
+      "category": "museum",
+      "summary": "Home of the Vače situla, a bronze vessel with Iron Age scenes, plus Roman finds from Emona.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "National Museum of Slovenia, Ljubljana",
+      "lat": 46.052,
+      "lon": 14.5
+    },
+    {
+      "id": "pick-ljb-plecnik-house",
+      "title": "Plečnik House",
+      "nameLocal": "Plečnikova hiša",
+      "category": "museum",
+      "summary": "The home and studio of the architect who shaped modern Ljubljana, shown on guided tours in Trnovo.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Plečnik House, Ljubljana",
+      "lat": 46.044,
+      "lon": 14.501
+    },
+    {
+      "id": "pick-ljb-metelkova",
+      "title": "Metelkova",
+      "nameLocal": "Metelkova mesto",
+      "category": "nightlife",
+      "summary": "A squatted army barracks covered in street art and sculpture, with clubs and bars after dark.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Metelkova, Ljubljana",
+      "lat": 46.057,
+      "lon": 14.516
+    },
+    {
+      "id": "pick-ljb-botanical-garden",
+      "title": "Ljubljana Botanical Garden",
+      "nameLocal": "Botanični vrt Univerze v Ljubljani",
+      "category": "park_garden",
+      "summary": "A small garden founded in 1810, one of the oldest in Central Europe, with alpine plants and a tropical glasshouse.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ljubljana Botanical Garden, Ljubljana",
+      "lat": 46.041,
+      "lon": 14.512
+    },
+    {
+      "id": "pick-ljb-lake-bled",
+      "title": "Lake Bled",
+      "nameLocal": "Blejsko jezero",
+      "category": "nature_spot",
+      "summary": "An Alpine lake with an island church, a clifftop castle and cream-cake kremšnita, an hour by bus.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Lake Bled, Slovenia",
+      "dayTrip": true,
+      "lat": 46.363,
+      "lon": 14.094
+    },
+    {
+      "id": "pick-ljb-postojna-cave",
+      "title": "Postojna Cave",
+      "nameLocal": "Postojnska jama",
+      "category": "nature_spot",
+      "summary": "A vast cave system toured partly by underground train, home to the blind olm salamander.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 50,
+      "mapsQuery": "Postojna Cave, Slovenia",
+      "dayTrip": true,
+      "lat": 45.783,
+      "lon": 14.204
+    },
+    {
+      "id": "pick-ljb-skocjan-caves",
+      "title": "Škocjan Caves",
+      "nameLocal": "Škocjanske jame",
+      "category": "nature_spot",
+      "summary": "A UNESCO cave where a river roars through one of the largest underground canyons in the world.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Škocjan Caves, Slovenia",
+      "dayTrip": true,
+      "lat": 45.663,
+      "lon": 13.99
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-ljb-old-town",
+      "name": "Old Town",
+      "vibes": [
+        "central",
+        "culture"
+      ],
+      "lat": 46.048,
+      "lon": 14.506
+    },
+    {
+      "id": "area-ljb-center",
+      "name": "Center and Prešeren Square",
+      "vibes": [
+        "central",
+        "transit",
+        "food"
+      ],
+      "lat": 46.053,
+      "lon": 14.503
+    },
+    {
+      "id": "area-ljb-trnovo",
+      "name": "Trnovo",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 46.043,
+      "lon": 14.502
+    },
+    {
+      "id": "area-ljb-tabor",
+      "name": "Tabor and Metelkova",
+      "vibes": [
+        "nightlife",
+        "budget"
+      ],
+      "lat": 46.057,
+      "lon": 14.514
+    }
+  ]
+}

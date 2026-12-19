@@ -1,0 +1,492 @@
+{
+  "city": "TBS",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-tbs-narikala",
+      "title": "Narikala Fortress",
+      "nameLocal": "ნარიყალა",
+      "category": "castle_palace",
+      "summary": "A 4th-century fortress along the ridge above the old town; the cable car from Rike Park drops you at the walls.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Narikala Fortress, Tbilisi",
+      "lat": 41.688,
+      "lon": 44.808
+    },
+    {
+      "id": "pick-tbs-sulfur-baths",
+      "title": "Abanotubani Sulphur Baths",
+      "nameLocal": "აბანოთუბანი",
+      "category": "onsen_spa",
+      "summary": "Brick-domed bathhouses over natural hot springs; book a private room with a kisi scrub at Chreli Abano or Orbeliani.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Abanotubani Sulphur Baths, Tbilisi",
+      "lat": 41.688,
+      "lon": 44.811
+    },
+    {
+      "id": "pick-tbs-bridge-of-peace",
+      "title": "Bridge of Peace",
+      "nameLocal": "მშვიდობის ხიდი",
+      "category": "landmark",
+      "summary": "A glass-canopied footbridge over the Mtkvari linking the old town with Rike Park, lit with LEDs after dark.",
+      "durationMin": 20,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bridge of Peace, Tbilisi",
+      "lat": 41.693,
+      "lon": 44.809
+    },
+    {
+      "id": "pick-tbs-sameba",
+      "title": "Holy Trinity Cathedral",
+      "nameLocal": "სამების საკათედრო ტაძარი",
+      "category": "place_of_worship",
+      "summary": "Georgia's huge gilt-domed Orthodox cathedral on Elia Hill, visible from across the city; dress modestly.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Holy Trinity Cathedral, Tbilisi",
+      "lat": 41.698,
+      "lon": 44.817
+    },
+    {
+      "id": "pick-tbs-national-museum",
+      "title": "Georgian National Museum",
+      "nameLocal": "საქართველოს ეროვნული მუზეუმი",
+      "category": "museum",
+      "summary": "The Simon Janashia building on Rustaveli holds the Archaeological Treasury's ancient Colchian gold.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Georgian National Museum, Tbilisi",
+      "lat": 41.696,
+      "lon": 44.8
+    },
+    {
+      "id": "pick-tbs-rustaveli",
+      "title": "Rustaveli Avenue",
+      "nameLocal": "რუსთაველის გამზირი",
+      "category": "shopping",
+      "summary": "The main boulevard of theatres, parliament and grand facades, running from Freedom Square to Republic Square.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Rustaveli Avenue, Tbilisi",
+      "lat": 41.698,
+      "lon": 44.797
+    },
+    {
+      "id": "pick-tbs-dry-bridge",
+      "title": "Dry Bridge Market",
+      "nameLocal": "მშრალი ხიდი",
+      "category": "shopping",
+      "summary": "A flea market on and around the bridge selling Soviet badges, cameras, paintings and silver; best at weekends.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Dry Bridge Market, Tbilisi",
+      "lat": 41.696,
+      "lon": 44.806
+    },
+    {
+      "id": "pick-tbs-fabrika",
+      "title": "Fabrika",
+      "nameLocal": "ფაბრიკა",
+      "category": "bar",
+      "summary": "A Soviet sewing factory turned hostel with a courtyard of bars, cafés and studios that buzzes on summer nights.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Fabrika, Tbilisi",
+      "lat": 41.709,
+      "lon": 44.803
+    },
+    {
+      "id": "pick-tbs-dezerter-bazaar",
+      "title": "Dezerter Bazaar",
+      "nameLocal": "დეზერტირების ბაზარი",
+      "category": "market",
+      "summary": "The city's chaotic main market: churchkhela, cheeses, spices, tklapi fruit leather and fresh herbs.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Dezerter Bazaar, Tbilisi",
+      "lat": 41.72,
+      "lon": 44.798
+    },
+    {
+      "id": "pick-tbs-mtatsminda-park",
+      "title": "Mtatsminda Park",
+      "nameLocal": "მთაწმინდის პარკი",
+      "category": "theme_park",
+      "summary": "A hilltop amusement park with a Ferris wheel and the best city view, reached by the old funicular.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Mtatsminda Park, Tbilisi",
+      "lat": 41.695,
+      "lon": 44.786
+    },
+    {
+      "id": "pick-tbs-mother-of-georgia",
+      "title": "Kartlis Deda",
+      "nameLocal": "ქართლის დედა",
+      "category": "monument",
+      "summary": "The aluminium Mother of Georgia, holding wine for friends and a sword for enemies, on the ridge near Narikala.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kartlis Deda, Tbilisi",
+      "lat": 41.688,
+      "lon": 44.805
+    },
+    {
+      "id": "pick-tbs-botanical-garden",
+      "title": "National Botanical Garden of Georgia",
+      "nameLocal": "საქართველოს ეროვნული ბოტანიკური ბაღი",
+      "category": "park_garden",
+      "summary": "A rambling garden in the gorge behind Narikala with paths, bridges and a waterfall, cool on hot days.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "National Botanical Garden of Georgia, Tbilisi",
+      "lat": 41.686,
+      "lon": 44.803
+    },
+    {
+      "id": "pick-tbs-anchiskhati",
+      "title": "Anchiskhati Basilica",
+      "nameLocal": "ანჩისხატი",
+      "category": "place_of_worship",
+      "summary": "The city's oldest surviving church, from the 6th century, often with a choir singing polyphony at services.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Anchiskhati Basilica, Tbilisi",
+      "lat": 41.696,
+      "lon": 44.807
+    },
+    {
+      "id": "pick-tbs-gabriadze",
+      "title": "Gabriadze Theatre and Clock Tower",
+      "nameLocal": "რეზო გაბრიაძის თოჯინების თეატრი",
+      "category": "performance",
+      "summary": "A tiny puppet theatre beside a crooked clock tower; an angel strikes the bell and puppets appear at noon and 7 pm.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Gabriadze Theatre and Clock Tower, Tbilisi",
+      "lat": 41.696,
+      "lon": 44.807
+    },
+    {
+      "id": "pick-tbs-shardeni",
+      "title": "Shardeni Street",
+      "nameLocal": "შარდენის ქუჩა",
+      "category": "bar",
+      "summary": "A pedestrian old-town street of wine bars, cafés and terraces, busiest on summer evenings.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Shardeni Street, Tbilisi",
+      "lat": 41.692,
+      "lon": 44.808
+    },
+    {
+      "id": "pick-tbs-vino-underground",
+      "title": "Vino Underground",
+      "nameLocal": "ვინო ანდერგრაუნდი",
+      "category": "bar",
+      "summary": "A cellar bar run by natural-wine makers, pouring Georgian qvevri wines from small producers by the glass.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Vino Underground, Tbilisi",
+      "lat": 41.693,
+      "lon": 44.803
+    },
+    {
+      "id": "pick-tbs-aghmashenebeli",
+      "title": "Aghmashenebeli Avenue",
+      "nameLocal": "დავით აღმაშენებლის გამზირი",
+      "category": "shopping",
+      "summary": "A restored 19th-century avenue in Chugureti with pastel facades, a pedestrian stretch and cafés.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Aghmashenebeli Avenue, Tbilisi",
+      "lat": 41.711,
+      "lon": 44.797
+    },
+    {
+      "id": "pick-tbs-bassiani",
+      "title": "Bassiani",
+      "nameLocal": "ბასიანი",
+      "category": "nightlife",
+      "summary": "A techno club in the drained swimming pool beneath Dinamo Arena, among Europe's best-known clubs; weekend nights only.",
+      "durationMin": 300,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Bassiani, Tbilisi",
+      "lat": 41.723,
+      "lon": 44.79
+    },
+    {
+      "id": "pick-tbs-ethnographic-museum",
+      "title": "Open Air Museum of Ethnography",
+      "nameLocal": "გიორგი ჩიტაიას სახელობის ეთნოგრაფიული მუზეუმი",
+      "category": "museum",
+      "summary": "Traditional wooden houses, wine cellars and churches from across Georgia on a wooded hillside near Turtle Lake.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Open Air Museum of Ethnography, Tbilisi",
+      "lat": 41.707,
+      "lon": 44.761
+    },
+    {
+      "id": "pick-tbs-turtle-lake",
+      "title": "Turtle Lake",
+      "nameLocal": "კუს ტბა",
+      "category": "nature_spot",
+      "summary": "A small lake in the hills above Vake with cafés, a walking loop and paths into Mtatsminda forest.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Turtle Lake, Tbilisi",
+      "lat": 41.705,
+      "lon": 44.755
+    },
+    {
+      "id": "pick-tbs-chronicle",
+      "title": "Chronicle of Georgia",
+      "nameLocal": "საქართველოს მატიანე",
+      "category": "monument",
+      "summary": "Giant bronze-relief pillars telling Georgian history on a hill above the Tbilisi Sea, quiet and dramatic at sunset.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Chronicle of Georgia, Tbilisi",
+      "lat": 41.771,
+      "lon": 44.808
+    },
+    {
+      "id": "pick-tbs-svetitskhoveli",
+      "title": "Svetitskhoveli Cathedral",
+      "nameLocal": "სვეტიცხოვლის საკათედრო ტაძარი",
+      "category": "place_of_worship",
+      "summary": "Georgia's holiest cathedral in the old capital Mtskheta, an 11th-century church at the meeting of two rivers.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Svetitskhoveli Cathedral, Mtskheta",
+      "lat": 41.842,
+      "lon": 44.721
+    },
+    {
+      "id": "pick-tbs-jvari",
+      "title": "Jvari Monastery",
+      "nameLocal": "ჯვრის მონასტერი",
+      "category": "place_of_worship",
+      "summary": "A 6th-century church on a cliff above Mtskheta, looking down on the confluence of the Aragvi and Mtkvari rivers.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jvari Monastery, Mtskheta",
+      "lat": 41.838,
+      "lon": 44.734
+    },
+    {
+      "id": "pick-tbs-gergeti",
+      "title": "Gergeti Trinity Church",
+      "nameLocal": "გერგეტის სამება",
+      "category": "place_of_worship",
+      "summary": "A 14th-century church on a ridge beneath Mount Kazbek, reached along the Georgian Military Highway via Stepantsminda.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Gergeti Trinity Church, Stepantsminda",
+      "dayTrip": true,
+      "lat": 42.662,
+      "lon": 44.62
+    },
+    {
+      "id": "pick-tbs-sighnaghi",
+      "title": "Sighnaghi",
+      "nameLocal": "სიღნაღი",
+      "category": "historic_site",
+      "summary": "A walled hilltop town in Kakheti wine country with views over the Alazani Valley; combine with winery tastings.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Sighnaghi, Kakheti",
+      "dayTrip": true,
+      "lat": 41.619,
+      "lon": 45.922
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-tbs-old-town",
+      "name": "Old Tbilisi (Kala)",
+      "vibes": [
+        "central",
+        "culture",
+        "nightlife"
+      ],
+      "lat": 41.691,
+      "lon": 44.808
+    },
+    {
+      "id": "area-tbs-sololaki",
+      "name": "Sololaki",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 41.69,
+      "lon": 44.801
+    },
+    {
+      "id": "area-tbs-vera",
+      "name": "Vera",
+      "vibes": [
+        "food",
+        "quiet"
+      ],
+      "lat": 41.704,
+      "lon": 44.786
+    },
+    {
+      "id": "area-tbs-chugureti",
+      "name": "Marjanishvili and Chugureti",
+      "vibes": [
+        "budget",
+        "nightlife",
+        "transit"
+      ],
+      "lat": 41.71,
+      "lon": 44.797
+    },
+    {
+      "id": "area-tbs-vake",
+      "name": "Vake",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 41.709,
+      "lon": 44.767
+    }
+  ]
+}

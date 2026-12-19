@@ -1,0 +1,391 @@
+{
+  "city": "AYT",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-ayt-kaleici",
+      "title": "Kaleiçi",
+      "nameLocal": "Kaleiçi",
+      "category": "historic_site",
+      "summary": "The walled old town of Ottoman timber houses, boutique hotels and bougainvillea lanes sloping down to the harbour.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Kaleiçi, Antalya",
+      "lat": 36.884,
+      "lon": 30.706
+    },
+    {
+      "id": "pick-ayt-hadrians-gate",
+      "title": "Hadrian's Gate",
+      "nameLocal": "Hadrianus Kapısı",
+      "category": "historic_site",
+      "summary": "A triple-arched Roman gate built for Emperor Hadrian's visit in 130 AD, the main entrance into Kaleiçi.",
+      "durationMin": 15,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Hadrian's Gate, Antalya",
+      "lat": 36.885,
+      "lon": 30.709
+    },
+    {
+      "id": "pick-ayt-yivli-minaret",
+      "title": "Yivli Minaret",
+      "nameLocal": "Yivli Minare",
+      "category": "historic_site",
+      "summary": "A fluted 13th-century Seljuk brick minaret that has become the symbol of the city, at the top of Kaleiçi.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Yivli Minaret, Antalya",
+      "lat": 36.887,
+      "lon": 30.705
+    },
+    {
+      "id": "pick-ayt-old-harbour",
+      "title": "Kaleiçi Old Harbour",
+      "nameLocal": "Kaleiçi Yat Limanı",
+      "category": "landmark",
+      "summary": "The Roman-era harbour under the cliffs, where gulet boats leave for trips along the coast and to waterfalls.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kaleiçi Old Harbour, Antalya",
+      "lat": 36.884,
+      "lon": 30.703
+    },
+    {
+      "id": "pick-ayt-hidirlik-tower",
+      "title": "Hıdırlık Tower",
+      "nameLocal": "Hıdırlık Kulesi",
+      "category": "historic_site",
+      "summary": "A round Roman tower on the cliff edge by Karaalioğlu Park, a favourite sunset spot over the Gulf of Antalya.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hıdırlık Tower, Antalya",
+      "lat": 36.882,
+      "lon": 30.704
+    },
+    {
+      "id": "pick-ayt-karaalioglu-park",
+      "title": "Karaalioğlu Park",
+      "nameLocal": "Karaalioğlu Parkı",
+      "category": "park_garden",
+      "summary": "A long clifftop park with sea and mountain views, shady paths and tea gardens just south of the old town.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Karaalioğlu Park, Antalya",
+      "lat": 36.88,
+      "lon": 30.709
+    },
+    {
+      "id": "pick-ayt-mermerli-beach",
+      "title": "Mermerli Beach",
+      "nameLocal": "Mermerli Plajı",
+      "category": "beach",
+      "summary": "A small pay-to-enter beach club tucked below Kaleiçi's walls, a swim without leaving the old town.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mermerli Beach, Antalya",
+      "lat": 36.884,
+      "lon": 30.707
+    },
+    {
+      "id": "pick-ayt-sefa-hamami",
+      "title": "Sefa Hamam",
+      "nameLocal": "Sefa Hamamı",
+      "category": "onsen_spa",
+      "summary": "A 13th-century Seljuk bathhouse in Kaleiçi still offering a traditional scrub, foam wash and massage.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Sefa Hamam, Antalya",
+      "lat": 36.883,
+      "lon": 30.706
+    },
+    {
+      "id": "pick-ayt-konyaalti-beach",
+      "title": "Konyaaltı Beach",
+      "nameLocal": "Konyaaltı Plajı",
+      "category": "beach",
+      "summary": "A long pebble beach west of the centre backed by the Beydağları mountains, with a promenade and cycle path.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Konyaaltı Beach, Antalya",
+      "lat": 36.87,
+      "lon": 30.655
+    },
+    {
+      "id": "pick-ayt-lara-beach",
+      "title": "Lara Beach",
+      "nameLocal": "Lara Plajı",
+      "category": "beach",
+      "summary": "A sandy beach east of the city, lined with big resorts and with public stretches at its western end.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lara Beach, Antalya",
+      "lat": 36.852,
+      "lon": 30.833
+    },
+    {
+      "id": "pick-ayt-lower-duden",
+      "title": "Lower Düden Waterfall",
+      "nameLocal": "Karpuzkaldıran Şelalesi",
+      "category": "nature_spot",
+      "summary": "The Düden River plunges straight off the cliffs into the sea; the best view is from a boat or the clifftop park.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lower Düden Waterfall, Antalya",
+      "lat": 36.852,
+      "lon": 30.784
+    },
+    {
+      "id": "pick-ayt-upper-duden",
+      "title": "Upper Düden Waterfall",
+      "nameLocal": "Yukarı Düden Şelalesi",
+      "category": "nature_spot",
+      "summary": "A wooded park where you can walk behind the falls through a cave, cooler than the coast in summer.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Upper Düden Waterfall, Antalya",
+      "lat": 36.961,
+      "lon": 30.731
+    },
+    {
+      "id": "pick-ayt-aquarium",
+      "title": "Antalya Aquarium",
+      "nameLocal": "Antalya Akvaryum",
+      "category": "aquarium_zoo",
+      "summary": "A big aquarium near Konyaaltı with a long walk-through tunnel and a snow world attraction.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 60,
+      "mapsQuery": "Antalya Aquarium, Antalya",
+      "lat": 36.873,
+      "lon": 30.66
+    },
+    {
+      "id": "pick-ayt-tunektepe",
+      "title": "Tünektepe Cable Car",
+      "nameLocal": "Tünektepe Teleferik",
+      "category": "viewpoint",
+      "summary": "A cable car from Sarısu up a 600 m hill, with views over Konyaaltı Bay and the whole city.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Tünektepe Cable Car, Antalya",
+      "lat": 36.861,
+      "lon": 30.601
+    },
+    {
+      "id": "pick-ayt-perge",
+      "title": "Perge",
+      "nameLocal": "Perge Antik Kenti",
+      "category": "historic_site",
+      "summary": "Extensive Greco-Roman ruins with a colonnaded street, baths and a stadium 15 km east of the centre.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 20,
+      "mapsQuery": "Perge Ancient City, Aksu",
+      "lat": 36.961,
+      "lon": 30.854
+    },
+    {
+      "id": "pick-ayt-termessos",
+      "title": "Termessos",
+      "nameLocal": "Termessos Antik Kenti",
+      "category": "historic_site",
+      "summary": "A mountaintop city that held off Alexander the Great, reached by a steep walk to a theatre perched on a cliff.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Termessos, Antalya",
+      "lat": 36.983,
+      "lon": 30.465
+    },
+    {
+      "id": "pick-ayt-kursunlu",
+      "title": "Kurşunlu Waterfall",
+      "nameLocal": "Kurşunlu Şelalesi",
+      "category": "nature_spot",
+      "summary": "A waterfall in a small nature park with a loop path through pine woods and turquoise pools.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Kurşunlu Waterfall, Aksu",
+      "lat": 37.075,
+      "lon": 30.844
+    },
+    {
+      "id": "pick-ayt-aspendos",
+      "title": "Aspendos Theatre",
+      "nameLocal": "Aspendos Antik Tiyatrosu",
+      "category": "historic_site",
+      "summary": "One of the best-preserved Roman theatres anywhere, still used for summer opera and ballet.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "costCad": 30,
+      "mapsQuery": "Aspendos, Serik",
+      "dayTrip": true,
+      "lat": 36.939,
+      "lon": 31.172
+    },
+    {
+      "id": "pick-ayt-olympos",
+      "title": "Olympos",
+      "nameLocal": "Olympos Antik Kenti",
+      "category": "historic_site",
+      "summary": "Overgrown Lycian ruins along a stream to a beach; return at night to see the Chimaera flames burning on the hill above.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Olympos Ancient City, Kumluca",
+      "dayTrip": true,
+      "lat": 36.398,
+      "lon": 30.472
+    },
+    {
+      "id": "pick-ayt-land-of-legends",
+      "title": "The Land of Legends",
+      "nameLocal": "The Land of Legends",
+      "category": "theme_park",
+      "summary": "A large theme and water park in Belek with coasters, slides and a nightly show, built for families.",
+      "durationMin": 480,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "The Land of Legends, Belek",
+      "dayTrip": true,
+      "lat": 36.86,
+      "lon": 31.057
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-ayt-kaleici",
+      "name": "Kaleiçi",
+      "vibes": [
+        "central",
+        "culture",
+        "nightlife"
+      ],
+      "lat": 36.885,
+      "lon": 30.706
+    },
+    {
+      "id": "area-ayt-konyaalti",
+      "name": "Konyaaltı",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 36.876,
+      "lon": 30.65
+    },
+    {
+      "id": "area-ayt-lara",
+      "name": "Lara",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 36.856,
+      "lon": 30.8
+    }
+  ]
+}
