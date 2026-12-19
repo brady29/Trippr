@@ -15,8 +15,18 @@
         "views"
       ],
       "mapsQuery": "Mandalay Hill, Mandalay",
-      "lat": 22.002,
-      "lon": 96.109
+      "lat": 22.01372,
+      "lon": 96.10907,
+      "verified": {
+        "source": "overture",
+        "id": "3724c97c-ac80-4617-b631-cceb977dd744",
+        "name": "Mandalay Hill",
+        "distanceM": 1304,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.002,
+        "authorLon": 96.109
+      }
     },
     {
       "id": "pick-mdl-kuthodaw-pagoda",
@@ -31,8 +41,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Kuthodaw Pagoda, Mandalay",
-      "lat": 21.995,
-      "lon": 96.113
+      "lat": 22.00478,
+      "lon": 96.11294,
+      "verified": {
+        "source": "overture",
+        "id": "fd6c3552-6e6d-41c7-a4d7-4cc3765ca092",
+        "name": "Kuthodaw Pagoda",
+        "distanceM": 1088,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.995,
+        "authorLon": 96.113
+      }
     },
     {
       "id": "pick-mdl-sandamuni-pagoda",
@@ -46,8 +66,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Sandamuni Pagoda, Mandalay",
-      "lat": 21.995,
-      "lon": 96.108
+      "lat": 22.00352,
+      "lon": 96.10979,
+      "verified": {
+        "source": "overture",
+        "id": "3afa908d-8534-4450-95d9-b7387f74b07b",
+        "name": "Sandamuni Pagoda",
+        "distanceM": 966,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.995,
+        "authorLon": 96.108
+      }
     },
     {
       "id": "pick-mdl-kyauktawgyi-pagoda",
@@ -61,8 +91,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Kyauktawgyi Pagoda, Mandalay",
-      "lat": 21.998,
-      "lon": 96.107
+      "lat": 22.00454,
+      "lon": 96.10663,
+      "verified": {
+        "source": "overture",
+        "id": "f1d8cb0b-53b0-47ea-81fc-7e452faa18e4",
+        "name": "Kyauktawgyi Pagoda",
+        "distanceM": 729,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.998,
+        "authorLon": 96.107
+      }
     },
     {
       "id": "pick-mdl-shwenandaw-monastery",
@@ -76,8 +116,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Shwenandaw Monastery, Mandalay",
-      "lat": 21.994,
-      "lon": 96.112
+      "lat": 22.00068,
+      "lon": 96.11375,
+      "verified": {
+        "source": "overture",
+        "id": "b2c9e1d1-2989-45fa-8df1-e2aa336e0fe4",
+        "name": "Shwenandaw Monastery",
+        "distanceM": 765,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.994,
+        "authorLon": 96.112
+      }
     },
     {
       "id": "pick-mdl-mahamuni-pagoda",
@@ -95,7 +145,8 @@
       "costCad": 0,
       "mapsQuery": "Mahamuni Pagoda, Mandalay",
       "lat": 21.952,
-      "lon": 96.078
+      "lon": 96.078,
+      "verified": null
     },
     {
       "id": "pick-mdl-palace-moat",
@@ -112,7 +163,8 @@
       "costCad": 0,
       "mapsQuery": "Mandalay Palace Moat",
       "lat": 21.983,
-      "lon": 96.096
+      "lon": 96.096,
+      "verified": null
     },
     {
       "id": "pick-mdl-zegyo-market",
@@ -129,7 +181,8 @@
       ],
       "mapsQuery": "Zegyo Market, Mandalay",
       "lat": 21.982,
-      "lon": 96.084
+      "lon": 96.084,
+      "verified": null
     },
     {
       "id": "pick-mdl-jade-market",
@@ -142,8 +195,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Mandalay Jade Market, Mandalay",
-      "lat": 21.963,
-      "lon": 96.088
+      "lat": 21.96338,
+      "lon": 96.07094,
+      "verified": {
+        "source": "overture",
+        "id": "d518d72b-7f78-4bb6-a490-245942076698",
+        "name": "Mandalay Jade Market",
+        "distanceM": 1760,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.963,
+        "authorLon": 96.088
+      }
     },
     {
       "id": "pick-mdl-gold-leaf-workshops",
@@ -160,7 +223,8 @@
       "costCad": 0,
       "mapsQuery": "King Galon Gold Leaf Workshop, Mandalay",
       "lat": 21.97,
-      "lon": 96.095
+      "lon": 96.095,
+      "verified": null
     },
     {
       "id": "pick-mdl-u-bein-bridge",
@@ -178,8 +242,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "U Bein Bridge, Mandalay",
-      "lat": 21.892,
-      "lon": 96.058
+      "lat": 21.8915,
+      "lon": 96.0572,
+      "verified": {
+        "source": "overture",
+        "id": "b54dd6bf-c971-46cf-9271-5a96525a7898",
+        "name": "U Bein Bridge",
+        "distanceM": 100,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.892,
+        "authorLon": 96.058
+      }
     },
     {
       "id": "pick-mdl-mahagandayon",
@@ -194,7 +268,8 @@
       "costCad": 0,
       "mapsQuery": "Mahagandayon Monastery, Mandalay",
       "lat": 21.898,
-      "lon": 96.063
+      "lon": 96.063,
+      "verified": null
     },
     {
       "id": "pick-mdl-mingun-pahtodawgyi",
@@ -209,8 +284,18 @@
         "views"
       ],
       "mapsQuery": "Mingun Pahtodawgyi, Mandalay",
-      "lat": 22.051,
-      "lon": 96.017
+      "lat": 22.05093,
+      "lon": 96.0175,
+      "verified": {
+        "source": "overture",
+        "id": "1d165095-3a82-4451-b14d-a9604e489982",
+        "name": "Mingun Pahtodawgyi",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.051,
+        "authorLon": 96.017
+      }
     },
     {
       "id": "pick-mdl-mingun-bell",
@@ -226,8 +311,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Mingun Bell, Mandalay",
-      "lat": 22.053,
-      "lon": 96.018
+      "lat": 22.05304,
+      "lon": 96.01796,
+      "verified": {
+        "source": "overture",
+        "id": "9f5b672f-aca8-4584-9e0f-d3380469b3dc",
+        "name": "Mingun Bell",
+        "distanceM": 6,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.053,
+        "authorLon": 96.018
+      }
     },
     {
       "id": "pick-mdl-pyin-oo-lwin",
@@ -245,7 +340,8 @@
       "mapsQuery": "National Kandawgyi Gardens, Pyin Oo Lwin",
       "lat": 22.017,
       "lon": 96.476,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     }
   ],
   "areas": [

@@ -17,8 +17,18 @@
       ],
       "costCad": 110,
       "mapsQuery": "Biltmore Estate, Asheville",
-      "lat": 35.54,
-      "lon": -82.552
+      "lat": 35.54062,
+      "lon": -82.55222,
+      "verified": {
+        "source": "overture",
+        "id": "0b4b8745-c0f2-4982-aebd-3b4cce863533",
+        "name": "Biltmore Estate",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.54,
+        "authorLon": -82.552
+      }
     },
     {
       "id": "pick-avl-river-arts-district",
@@ -34,8 +44,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "River Arts District, Asheville",
-      "lat": 35.588,
-      "lon": -82.567
+      "lat": 35.58615,
+      "lon": -82.56644,
+      "verified": {
+        "source": "overture",
+        "id": "835bf407-310d-4e10-b10b-7812e1779e1d",
+        "name": "River Arts District",
+        "distanceM": 212,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.588,
+        "authorLon": -82.567
+      }
     },
     {
       "id": "pick-avl-folk-art-center",
@@ -51,8 +71,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Folk Art Center, Asheville",
-      "lat": 35.603,
-      "lon": -82.489
+      "lat": 35.59286,
+      "lon": -82.48162,
+      "verified": {
+        "source": "overture",
+        "id": "abee87c9-e8d8-408a-a541-49a83e80363d",
+        "name": "Folk Art Center",
+        "distanceM": 1310,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.603,
+        "authorLon": -82.489
+      }
     },
     {
       "id": "pick-avl-grove-arcade",
@@ -67,8 +97,18 @@
         "rain"
       ],
       "mapsQuery": "Grove Arcade, Asheville",
-      "lat": 35.597,
-      "lon": -82.556
+      "lat": 35.5954,
+      "lon": -82.55659,
+      "verified": {
+        "source": "overture",
+        "id": "b7da2bde-a317-46a7-a352-4a7c581c288f",
+        "name": "Grove Arcade",
+        "distanceM": 186,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.597,
+        "authorLon": -82.556
+      }
     },
     {
       "id": "pick-avl-asheville-pinball-museum",
@@ -85,8 +125,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Asheville Pinball Museum, Asheville",
-      "lat": 35.596,
-      "lon": -82.553
+      "lat": 35.59637,
+      "lon": -82.55666,
+      "verified": {
+        "source": "overture",
+        "id": "72d6fb11-2895-413c-bc03-39d2ac00232f",
+        "name": "Asheville Pinball Museum",
+        "distanceM": 333,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.596,
+        "authorLon": -82.553
+      }
     },
     {
       "id": "pick-avl-pack-square-park",
@@ -102,8 +152,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Pack Square Park, Asheville",
-      "lat": 35.595,
-      "lon": -82.55
+      "lat": 35.59519,
+      "lon": -82.55121,
+      "verified": {
+        "source": "overture",
+        "id": "fe3891e5-1076-4a39-b0a1-fd57b2497f16",
+        "name": "Pack Square Park",
+        "distanceM": 111,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.595,
+        "authorLon": -82.55
+      }
     },
     {
       "id": "pick-avl-thomas-wolfe-memorial",
@@ -120,7 +180,8 @@
       "costCad": 5,
       "mapsQuery": "Thomas Wolfe Memorial, Asheville",
       "lat": 35.597,
-      "lon": -82.55
+      "lon": -82.55,
+      "verified": null
     },
     {
       "id": "pick-avl-basilica-of-st-lawrence",
@@ -136,8 +197,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Basilica of St. Lawrence, Asheville",
-      "lat": 35.597,
-      "lon": -82.557
+      "lat": 35.59719,
+      "lon": -82.55624,
+      "verified": {
+        "source": "overture",
+        "id": "a057f1fa-3c72-4e85-a648-9d0688c37700",
+        "name": "Basilica of Saint Lawrence",
+        "distanceM": 72,
+        "score": 0.821,
+        "release": "2026-12-16.0",
+        "authorLat": 35.597,
+        "authorLon": -82.557
+      }
     },
     {
       "id": "pick-avl-nc-arboretum",
@@ -153,8 +224,18 @@
       ],
       "costCad": 20,
       "mapsQuery": "North Carolina Arboretum, Asheville",
-      "lat": 35.499,
-      "lon": -82.611
+      "lat": 35.50172,
+      "lon": -82.59891,
+      "verified": {
+        "source": "overture",
+        "id": "60540949-f237-4d84-89ab-071df1d9d27e",
+        "name": "The North Carolina Arboretum",
+        "distanceM": 1136,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.499,
+        "authorLon": -82.611
+      }
     },
     {
       "id": "pick-avl-botanical-gardens-asheville",
@@ -170,8 +251,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Botanical Gardens at Asheville, Asheville",
-      "lat": 35.614,
-      "lon": -82.566
+      "lat": 35.61239,
+      "lon": -82.56604,
+      "verified": {
+        "source": "overture",
+        "id": "c317a1b5-280b-4d6e-9431-499eb9306b79",
+        "name": "Botanical Gardens at Asheville",
+        "distanceM": 179,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.614,
+        "authorLon": -82.566
+      }
     },
     {
       "id": "pick-avl-craggy-gardens",
@@ -187,8 +278,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Craggy Gardens, Asheville",
-      "lat": 35.699,
-      "lon": -82.38
+      "lat": 35.68854,
+      "lon": -82.38354,
+      "verified": {
+        "source": "overture",
+        "id": "486e05f0-51ca-45b7-86df-78d16e6bd4db",
+        "name": "Craggy Gardens",
+        "distanceM": 1206,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.699,
+        "authorLon": -82.38
+      }
     },
     {
       "id": "pick-avl-wicked-weed-funkatorium",
@@ -203,8 +304,18 @@
         "nightlife"
       ],
       "mapsQuery": "Wicked Weed Funkatorium, Asheville",
-      "lat": 35.59,
-      "lon": -82.552
+      "lat": 35.58919,
+      "lon": -82.55521,
+      "verified": {
+        "source": "overture",
+        "id": "d4efd302-a6ad-4772-a269-506a3f6959ad",
+        "name": "Wicked Weed Funkatorium",
+        "distanceM": 304,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.59,
+        "authorLon": -82.552
+      }
     },
     {
       "id": "pick-avl-highland-brewing",
@@ -220,8 +331,18 @@
         "views"
       ],
       "mapsQuery": "Highland Brewing, Asheville",
-      "lat": 35.571,
-      "lon": -82.499
+      "lat": 35.5709,
+      "lon": -82.498,
+      "verified": {
+        "source": "overture",
+        "id": "d759275e-6999-462c-8917-69317cfa582c",
+        "name": "Highland Brewing Company",
+        "distanceM": 91,
+        "score": 0.811,
+        "release": "2026-12-16.0",
+        "authorLat": 35.571,
+        "authorLon": -82.499
+      }
     },
     {
       "id": "pick-avl-french-broad-chocolate-lounge",
@@ -237,8 +358,18 @@
         "families"
       ],
       "mapsQuery": "French Broad Chocolate Lounge, Asheville",
-      "lat": 35.594,
-      "lon": -82.551
+      "lat": 35.59487,
+      "lon": -82.55104,
+      "verified": {
+        "source": "overture",
+        "id": "bd7bf7c3-e662-4a44-997a-8d03b3f18a90",
+        "name": "French Broad Chocolate Lounge",
+        "distanceM": 97,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.594,
+        "authorLon": -82.551
+      }
     },
     {
       "id": "pick-avl-wnc-farmers-market",
@@ -253,8 +384,18 @@
         "families"
       ],
       "mapsQuery": "WNC Farmers Market, Asheville",
-      "lat": 35.568,
-      "lon": -82.594
+      "lat": 35.55485,
+      "lon": -82.59795,
+      "verified": {
+        "source": "overture",
+        "id": "bbcdca57-4c73-471e-ae05-62c5baaa3516",
+        "name": "WNC Farmers Market",
+        "distanceM": 1505,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.568,
+        "authorLon": -82.594
+      }
     },
     {
       "id": "pick-avl-malaprops",
@@ -269,8 +410,18 @@
         "rain"
       ],
       "mapsQuery": "Malaprop's Bookstore/Cafe, Asheville",
-      "lat": 35.596,
-      "lon": -82.553
+      "lat": 35.59613,
+      "lon": -82.55491,
+      "verified": {
+        "source": "overture",
+        "id": "d0d0e653-ece6-4a70-977e-4e827cf0efda",
+        "name": "Malaprop's Bookstore",
+        "distanceM": 173,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.596,
+        "authorLon": -82.553
+      }
     },
     {
       "id": "pick-avl-orange-peel",
@@ -286,8 +437,18 @@
         "rain"
       ],
       "mapsQuery": "The Orange Peel, Asheville",
-      "lat": 35.591,
-      "lon": -82.551
+      "lat": 35.59142,
+      "lon": -82.55102,
+      "verified": {
+        "source": "overture",
+        "id": "4709f265-67d3-4728-ad67-bff189a068b4",
+        "name": "The Orange Peel",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.591,
+        "authorLon": -82.551
+      }
     },
     {
       "id": "pick-avl-grove-park-inn-spa",
@@ -302,8 +463,18 @@
         "rain"
       ],
       "mapsQuery": "Spa at Omni Grove Park Inn, Asheville",
-      "lat": 35.62,
-      "lon": -82.542
+      "lat": 35.62064,
+      "lon": -82.54229,
+      "verified": {
+        "source": "overture",
+        "id": "9985dc5a-31d7-4f47-94c8-1902e08d63dc",
+        "name": "The Omni Grove Park Inn & Spa",
+        "distanceM": 76,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.62,
+        "authorLon": -82.542
+      }
     },
     {
       "id": "pick-avl-oconaluftee-visitor-center",
@@ -320,9 +491,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Oconaluftee Visitor Center, Asheville",
-      "lat": 35.513,
-      "lon": -83.306,
-      "dayTrip": true
+      "lat": 35.51308,
+      "lon": -83.30615,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "c8bc776a-6e64-441d-a65c-1ef8d154b089",
+        "name": "Oconaluftee Visitor Center",
+        "distanceM": 16,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.513,
+        "authorLon": -83.306
+      }
     }
   ],
   "areas": [

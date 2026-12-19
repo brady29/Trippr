@@ -17,8 +17,18 @@
       ],
       "costCad": 40,
       "mapsQuery": "NASCAR Hall of Fame, Charlotte",
-      "lat": 35.221,
-      "lon": -80.846
+      "lat": 35.22105,
+      "lon": -80.84393,
+      "verified": {
+        "source": "overture",
+        "id": "21f72ca9-2e15-4b34-b627-dd00678f2086",
+        "name": "NASCAR Hall of Fame",
+        "distanceM": 188,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.221,
+        "authorLon": -80.846
+      }
     },
     {
       "id": "pick-clt-mint-museum-uptown",
@@ -34,8 +44,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "Mint Museum Uptown, Charlotte",
-      "lat": 35.224,
-      "lon": -80.849
+      "lat": 35.22438,
+      "lon": -80.84798,
+      "verified": {
+        "source": "overture",
+        "id": "f71160e4-1b52-480a-a7a6-47f243a49cde",
+        "name": "Mint Museum Uptown",
+        "distanceM": 102,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.224,
+        "authorLon": -80.849
+      }
     },
     {
       "id": "pick-clt-bechtler-museum",
@@ -51,8 +71,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Bechtler Museum of Modern Art, Charlotte",
-      "lat": 35.224,
-      "lon": -80.848
+      "lat": 35.22445,
+      "lon": -80.84727,
+      "verified": {
+        "source": "overture",
+        "id": "876e69a2-79ce-4c57-b3b6-29760de50722",
+        "name": "Bechtler Museum of Modern Art",
+        "distanceM": 82,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.224,
+        "authorLon": -80.848
+      }
     },
     {
       "id": "pick-clt-gantt-center",
@@ -68,8 +98,18 @@
       ],
       "costCad": 20,
       "mapsQuery": "Harvey B. Gantt Center for African-American Arts + Culture, Charlotte",
-      "lat": 35.224,
-      "lon": -80.849
+      "lat": 35.22334,
+      "lon": -80.84827,
+      "verified": {
+        "source": "overture",
+        "id": "280f7130-d65b-4b8f-ade6-255211a9f4ba",
+        "name": "Harvey B. Gantt Center for African-American Arts + Culture",
+        "distanceM": 100,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.224,
+        "authorLon": -80.849
+      }
     },
     {
       "id": "pick-clt-discovery-place-science",
@@ -86,8 +126,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "Discovery Place Science, Charlotte",
-      "lat": 35.229,
-      "lon": -80.841
+      "lat": 35.22944,
+      "lon": -80.84119,
+      "verified": {
+        "source": "overture",
+        "id": "c6c27659-36d6-477a-9c0f-ddf5f288fbbf",
+        "name": "Discovery Place Science",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.229,
+        "authorLon": -80.841
+      }
     },
     {
       "id": "pick-clt-billy-graham-library",
@@ -104,7 +154,8 @@
       "costCad": 0,
       "mapsQuery": "Billy Graham Library, Charlotte",
       "lat": 35.199,
-      "lon": -80.942
+      "lon": -80.942,
+      "verified": null
     },
     {
       "id": "pick-clt-romare-bearden-park",
@@ -121,8 +172,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Romare Bearden Park, Charlotte",
-      "lat": 35.226,
-      "lon": -80.849
+      "lat": 35.22704,
+      "lon": -80.84766,
+      "verified": {
+        "source": "overture",
+        "id": "9a0e0c6a-a7a0-4489-8bcc-b2711014df56",
+        "name": "Romare Bearden Park",
+        "distanceM": 167,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.226,
+        "authorLon": -80.849
+      }
     },
     {
       "id": "pick-clt-freedom-park",
@@ -139,7 +200,8 @@
       "costCad": 0,
       "mapsQuery": "Freedom Park, Charlotte",
       "lat": 35.193,
-      "lon": -80.836
+      "lon": -80.836,
+      "verified": null
     },
     {
       "id": "pick-clt-wing-haven",
@@ -153,7 +215,8 @@
       "goodFor": [],
       "mapsQuery": "Wing Haven Gardens & Bird Sanctuary, Charlotte",
       "lat": 35.19,
-      "lon": -80.84
+      "lon": -80.84,
+      "verified": null
     },
     {
       "id": "pick-clt-us-national-whitewater-center",
@@ -168,8 +231,18 @@
         "families"
       ],
       "mapsQuery": "U.S. National Whitewater Center, Charlotte",
-      "lat": 35.273,
-      "lon": -81.006
+      "lat": 35.28252,
+      "lon": -80.9867,
+      "verified": {
+        "source": "overture",
+        "id": "36a6eddb-e108-41c8-bd0d-8702439c54c8",
+        "name": "US National Whitewater Center",
+        "distanceM": 2047,
+        "score": 0.923,
+        "release": "2026-12-16.0",
+        "authorLat": 35.273,
+        "authorLon": -81.006
+      }
     },
     {
       "id": "pick-clt-rail-trail",
@@ -185,8 +258,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Charlotte Rail Trail, Charlotte",
-      "lat": 35.211,
-      "lon": -80.859
+      "lat": 35.20676,
+      "lon": -80.86338,
+      "verified": {
+        "source": "overture",
+        "id": "5227caf4-1f15-406c-b588-54a89cbaf77b",
+        "name": "Charlotte Rail Trail",
+        "distanceM": 617,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.211,
+        "authorLon": -80.859
+      }
     },
     {
       "id": "pick-clt-crowders-mountain",
@@ -202,9 +285,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Crowders Mountain State Park, Charlotte",
-      "lat": 35.213,
-      "lon": -81.294,
-      "dayTrip": true
+      "lat": 35.21345,
+      "lon": -81.29343,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "568b9458-08a8-45b6-932e-c2363d112198",
+        "name": "Crowders Mountain State Park",
+        "distanceM": 72,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.213,
+        "authorLon": -81.294
+      }
     },
     {
       "id": "pick-clt-optimist-hall",
@@ -220,8 +313,18 @@
         "families"
       ],
       "mapsQuery": "Optimist Hall, Charlotte",
-      "lat": 35.237,
-      "lon": -80.83
+      "lat": 35.23432,
+      "lon": -80.82726,
+      "verified": {
+        "source": "overture",
+        "id": "b8dee1bd-66ba-48bd-8b88-08bae02512bd",
+        "name": "Optimist Hall",
+        "distanceM": 388,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.237,
+        "authorLon": -80.83
+      }
     },
     {
       "id": "pick-clt-camp-north-end",
@@ -237,8 +340,18 @@
         "nightlife"
       ],
       "mapsQuery": "Camp North End, Charlotte",
-      "lat": 35.245,
-      "lon": -80.833
+      "lat": 35.24604,
+      "lon": -80.83343,
+      "verified": {
+        "source": "overture",
+        "id": "c717002f-d06b-4fb9-a93a-4443381c9790",
+        "name": "Camp North End",
+        "distanceM": 122,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.245,
+        "authorLon": -80.833
+      }
     },
     {
       "id": "pick-clt-charlotte-regional-farmers-market",
@@ -253,8 +366,18 @@
         "families"
       ],
       "mapsQuery": "Charlotte Regional Farmers Market, Charlotte",
-      "lat": 35.197,
-      "lon": -80.906
+      "lat": 35.18706,
+      "lon": -80.91006,
+      "verified": {
+        "source": "overture",
+        "id": "bc9d0e82-80a1-455e-8f30-05bd2023c638",
+        "name": "Charlotte Regional Farmers Market",
+        "distanceM": 1166,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.197,
+        "authorLon": -80.906
+      }
     },
     {
       "id": "pick-clt-merts-heart-and-soul",
@@ -269,8 +392,18 @@
         "rain"
       ],
       "mapsQuery": "Mert's Heart and Soul, Charlotte",
-      "lat": 35.228,
-      "lon": -80.84
+      "lat": 35.22734,
+      "lon": -80.84032,
+      "verified": {
+        "source": "overture",
+        "id": "261e7fcb-0565-4f78-a7da-420f1ed0ff83",
+        "name": "Mert's Heart And Soul",
+        "distanceM": 79,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.228,
+        "authorLon": -80.84
+      }
     },
     {
       "id": "pick-clt-olde-mecklenburg-brewery",
@@ -286,8 +419,18 @@
         "families"
       ],
       "mapsQuery": "Olde Mecklenburg Brewery, Charlotte",
-      "lat": 35.187,
-      "lon": -80.882
+      "lat": 35.18726,
+      "lon": -80.88171,
+      "verified": {
+        "source": "overture",
+        "id": "18f455c8-96fd-4391-8b5a-df1ab686d421",
+        "name": "The Olde Mecklenburg Brewery & Biergarten",
+        "distanceM": 39,
+        "score": 0.815,
+        "release": "2026-12-16.0",
+        "authorLat": 35.187,
+        "authorLon": -80.882
+      }
     },
     {
       "id": "pick-clt-noda-brewing",
@@ -302,8 +445,18 @@
         "nightlife"
       ],
       "mapsQuery": "NoDa Brewing Company, Charlotte",
-      "lat": 35.251,
-      "lon": -80.811
+      "lat": 35.25166,
+      "lon": -80.81239,
+      "verified": {
+        "source": "overture",
+        "id": "09ce96c7-25e1-40dd-abc4-2d11a9385d63",
+        "name": "NoDa Brewing Company",
+        "distanceM": 146,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.251,
+        "authorLon": -80.811
+      }
     },
     {
       "id": "pick-clt-charlotte-motor-speedway",
@@ -318,8 +471,18 @@
         "families"
       ],
       "mapsQuery": "Charlotte Motor Speedway, Charlotte",
-      "lat": 35.352,
-      "lon": -80.683
+      "lat": 35.35251,
+      "lon": -80.68577,
+      "verified": {
+        "source": "overture",
+        "id": "746ecbde-ca70-48d0-96ae-447ad06da12d",
+        "name": "Charlotte Motor Speedway",
+        "distanceM": 257,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.352,
+        "authorLon": -80.683
+      }
     },
     {
       "id": "pick-clt-truist-field",
@@ -335,8 +498,18 @@
         "views"
       ],
       "mapsQuery": "Truist Field, Charlotte",
-      "lat": 35.229,
-      "lon": -80.849
+      "lat": 35.22842,
+      "lon": -80.84853,
+      "verified": {
+        "source": "overture",
+        "id": "9ae11984-7ae7-48ec-aae6-23e6b6b79d88",
+        "name": "Truist Field",
+        "distanceM": 77,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.229,
+        "authorLon": -80.849
+      }
     },
     {
       "id": "pick-clt-carowinds",
@@ -351,8 +524,18 @@
         "families"
       ],
       "mapsQuery": "Carowinds, Charlotte",
-      "lat": 35.103,
-      "lon": -80.941
+      "lat": 35.10246,
+      "lon": -80.94183,
+      "verified": {
+        "source": "overture",
+        "id": "ac244967-8fcd-4327-bff7-91429185a037",
+        "name": "Carowinds",
+        "distanceM": 97,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.103,
+        "authorLon": -80.941
+      }
     }
   ],
   "areas": [

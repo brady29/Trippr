@@ -17,8 +17,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "Anchorage Museum, Anchorage",
-      "lat": 61.216,
-      "lon": -149.885
+      "lat": 61.21604,
+      "lon": -149.88564,
+      "verified": {
+        "source": "overture",
+        "id": "451fe566-0955-40e4-971f-12b8b5822668",
+        "name": "Anchorage Museum",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 61.216,
+        "authorLon": -149.885
+      }
     },
     {
       "id": "pick-anc-alaska-native-heritage-center",
@@ -35,8 +45,18 @@
       ],
       "costCad": 40,
       "mapsQuery": "Alaska Native Heritage Center, Anchorage",
-      "lat": 61.232,
-      "lon": -149.716
+      "lat": 61.23361,
+      "lon": -149.71567,
+      "verified": {
+        "source": "overture",
+        "id": "b6f79164-61ab-48bb-b73f-e4c70eceb449",
+        "name": "Alaska Native Heritage Center",
+        "distanceM": 180,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 61.232,
+        "authorLon": -149.716
+      }
     },
     {
       "id": "pick-anc-alaska-aviation-museum",
@@ -53,8 +73,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Alaska Aviation Museum, Anchorage",
-      "lat": 61.179,
-      "lon": -149.97
+      "lat": 61.17939,
+      "lon": -149.97194,
+      "verified": {
+        "source": "overture",
+        "id": "a83224d1-0e20-459e-94bf-7163444a2821",
+        "name": "Alaska Aviation Museum",
+        "distanceM": 113,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 61.179,
+        "authorLon": -149.97
+      }
     },
     {
       "id": "pick-anc-tony-knowles-coastal-trail",
@@ -71,8 +101,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Tony Knowles Coastal Trail, Anchorage",
-      "lat": 61.217,
-      "lon": -149.909
+      "lat": 61.22019,
+      "lon": -149.89984,
+      "verified": {
+        "source": "overture",
+        "id": "9d6f0f8b-46c9-4730-ba90-010024fef883",
+        "name": "Tony Knowles Coastal Trail",
+        "distanceM": 605,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 61.217,
+        "authorLon": -149.909
+      }
     },
     {
       "id": "pick-anc-kincaid-park",
@@ -89,8 +129,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Kincaid Park, Anchorage",
-      "lat": 61.154,
-      "lon": -150.051
+      "lat": 61.15367,
+      "lon": -150.05528,
+      "verified": {
+        "source": "overture",
+        "id": "86d2e0ff-028e-4a6b-a001-ffe97a327892",
+        "name": "Kincaid Park",
+        "distanceM": 233,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 61.154,
+        "authorLon": -150.051
+      }
     },
     {
       "id": "pick-anc-flattop-mountain",
@@ -106,8 +156,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Flattop Mountain Trail, Anchorage",
-      "lat": 61.103,
-      "lon": -149.682
+      "lat": 61.10132,
+      "lon": -149.67146,
+      "verified": {
+        "source": "overture",
+        "id": "86fd398d-403d-4783-bb09-9411b33a98d5",
+        "name": "Flattop Mountain Trail",
+        "distanceM": 596,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 61.103,
+        "authorLon": -149.682
+      }
     },
     {
       "id": "pick-anc-earthquake-park",
@@ -123,8 +183,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Earthquake Park, Anchorage",
-      "lat": 61.197,
-      "lon": -149.963
+      "lat": 61.19514,
+      "lon": -149.96629,
+      "verified": {
+        "source": "overture",
+        "id": "4a26e906-d82a-42eb-96a2-1e6660605848",
+        "name": "Earthquake Park",
+        "distanceM": 271,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 61.197,
+        "authorLon": -149.963
+      }
     },
     {
       "id": "pick-anc-westchester-lagoon",
@@ -141,8 +211,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Westchester Lagoon, Anchorage",
-      "lat": 61.207,
-      "lon": -149.92
+      "lat": 61.20543,
+      "lon": -149.9171,
+      "verified": {
+        "source": "overture",
+        "id": "87564c69-5007-4336-88f7-d149c3ff4ff1",
+        "name": "Westchester Lagoon",
+        "distanceM": 234,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 61.207,
+        "authorLon": -149.92
+      }
     },
     {
       "id": "pick-anc-ship-creek",
@@ -158,8 +238,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Ship Creek, Anchorage",
-      "lat": 61.224,
-      "lon": -149.887
+      "lat": 61.2238,
+      "lon": -149.88359,
+      "verified": {
+        "source": "overture",
+        "id": "cc6e296c-8234-419d-bc37-771578cd6996",
+        "name": "Ship Creek",
+        "distanceM": 184,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 61.224,
+        "authorLon": -149.887
+      }
     },
     {
       "id": "pick-anc-alaska-zoo",
@@ -175,8 +265,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Alaska Zoo, Anchorage",
-      "lat": 61.122,
-      "lon": -149.792
+      "lat": 61.12383,
+      "lon": -149.79079,
+      "verified": {
+        "source": "overture",
+        "id": "687ee6a3-34e8-4f80-95b9-279c4822cbf8",
+        "name": "Alaska Zoo",
+        "distanceM": 214,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 61.122,
+        "authorLon": -149.792
+      }
     },
     {
       "id": "pick-anc-anchorage-market",
@@ -191,8 +291,18 @@
         "families"
       ],
       "mapsQuery": "Anchorage Market, Anchorage",
-      "lat": 61.219,
-      "lon": -149.889
+      "lat": 61.21983,
+      "lon": -149.89098,
+      "verified": {
+        "source": "overture",
+        "id": "2e4b04af-72c9-42dd-b6c6-cba8c9bde042",
+        "name": "Anchorage Market",
+        "distanceM": 140,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 61.219,
+        "authorLon": -149.889
+      }
     },
     {
       "id": "pick-anc-snow-city-cafe",
@@ -207,8 +317,18 @@
         "rain"
       ],
       "mapsQuery": "Snow City Cafe, Anchorage",
-      "lat": 61.218,
-      "lon": -149.9
+      "lat": 61.21847,
+      "lon": -149.90338,
+      "verified": {
+        "source": "overture",
+        "id": "aa9f3de9-2c1d-4ebd-8c68-296cb55d4431",
+        "name": "Snow City Cafe",
+        "distanceM": 188,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 61.218,
+        "authorLon": -149.9
+      }
     },
     {
       "id": "pick-anc-moose-s-tooth",
@@ -224,8 +344,18 @@
         "families"
       ],
       "mapsQuery": "Moose's Tooth Pub & Pizzeria, Anchorage",
-      "lat": 61.19,
-      "lon": -149.868
+      "lat": 61.19049,
+      "lon": -149.86909,
+      "verified": {
+        "source": "overture",
+        "id": "3c5e1f08-1934-46f8-a130-709bcd319a39",
+        "name": "Moose's Tooth Pub & Pizzeria",
+        "distanceM": 80,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 61.19,
+        "authorLon": -149.868
+      }
     },
     {
       "id": "pick-anc-bear-tooth-theatrepub",
@@ -241,8 +371,18 @@
         "nightlife"
       ],
       "mapsQuery": "Bear Tooth Theatrepub, Anchorage",
-      "lat": 61.19,
-      "lon": -149.869
+      "lat": 61.19609,
+      "lon": -149.90706,
+      "verified": {
+        "source": "overture",
+        "id": "c8fc7beb-102d-4b74-94ad-184b7284f5e0",
+        "name": "Bear Tooth Theatrepub",
+        "distanceM": 2149,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 61.19,
+        "authorLon": -149.869
+      }
     },
     {
       "id": "pick-anc-49th-state-brewing",
@@ -258,8 +398,18 @@
         "views"
       ],
       "mapsQuery": "49th State Brewing, Anchorage",
-      "lat": 61.219,
-      "lon": -149.896
+      "lat": 61.22168,
+      "lon": -149.89685,
+      "verified": {
+        "source": "overture",
+        "id": "06e40e40-d093-4cda-bdde-7c9335ebc619",
+        "name": "49th State Brewing at the Rail",
+        "distanceM": 302,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 61.219,
+        "authorLon": -149.896
+      }
     },
     {
       "id": "pick-anc-humpys",
@@ -274,8 +424,18 @@
         "nightlife"
       ],
       "mapsQuery": "Humpy's Great Alaskan Alehouse, Anchorage",
-      "lat": 61.216,
-      "lon": -149.893
+      "lat": 61.21644,
+      "lon": -149.89413,
+      "verified": {
+        "source": "overture",
+        "id": "741b78f8-63a6-4b7a-bf31-befe45aa2e04",
+        "name": "Humpy's Great Alaskan Alehouse",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 61.216,
+        "authorLon": -149.893
+      }
     },
     {
       "id": "pick-anc-alyeska-aerial-tram",
@@ -291,9 +451,19 @@
       ],
       "costCad": 55,
       "mapsQuery": "Alyeska Aerial Tram, Anchorage",
-      "lat": 60.97,
-      "lon": -149.098,
-      "dayTrip": true
+      "lat": 60.97057,
+      "lon": -149.09721,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "021399ae-c17c-4975-8eaa-ecc5947e8517",
+        "name": "Alyeska Aerial Tram",
+        "distanceM": 76,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 60.97,
+        "authorLon": -149.098
+      }
     },
     {
       "id": "pick-anc-alaska-wildlife-conservation-center",
@@ -309,9 +479,19 @@
       ],
       "costCad": 30,
       "mapsQuery": "Alaska Wildlife Conservation Center, Anchorage",
-      "lat": 60.822,
-      "lon": -148.978,
-      "dayTrip": true
+      "lat": 60.8212,
+      "lon": -148.97919,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "a7649a31-1475-4783-b6bd-f722d6a53b2f",
+        "name": "Alaska Wildlife Conservation Center",
+        "distanceM": 110,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 60.822,
+        "authorLon": -148.978
+      }
     }
   ],
   "areas": [

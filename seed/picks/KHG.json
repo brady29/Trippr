@@ -15,8 +15,18 @@
       "goodFor": [],
       "costCad": 10,
       "mapsQuery": "Id Kah Mosque, Kashgar",
-      "lat": 39.472,
-      "lon": 75.986
+      "lat": 39.47227,
+      "lon": 75.9841,
+      "verified": {
+        "source": "overture",
+        "id": "b89faa44-6fca-42c0-b090-e71fe5e818ef",
+        "name": "Id Kah Mosque",
+        "distanceM": 166,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.472,
+        "authorLon": 75.986
+      }
     },
     {
       "id": "pick-khg-kashgar-old-city",
@@ -34,7 +44,8 @@
       "costCad": 0,
       "mapsQuery": "Kashgar Old City, Kashgar",
       "lat": 39.47,
-      "lon": 75.992
+      "lon": 75.992,
+      "verified": null
     },
     {
       "id": "pick-khg-abakh-khoja-mausoleum",
@@ -49,7 +60,8 @@
       "goodFor": [],
       "mapsQuery": "Abakh Khoja Mausoleum, Kashgar",
       "lat": 39.49,
-      "lon": 76.02
+      "lon": 76.02,
+      "verified": null
     },
     {
       "id": "pick-khg-grand-bazaar",
@@ -67,7 +79,8 @@
       ],
       "mapsQuery": "Kashgar International Grand Bazaar, Kashgar",
       "lat": 39.466,
-      "lon": 76.005
+      "lon": 76.005,
+      "verified": null
     },
     {
       "id": "pick-khg-old-teahouse",
@@ -83,7 +96,8 @@
       ],
       "mapsQuery": "Old Teahouse, Kashgar Old City",
       "lat": 39.471,
-      "lon": 75.989
+      "lon": 75.989,
+      "verified": null
     },
     {
       "id": "pick-khg-night-market",
@@ -100,7 +114,8 @@
       ],
       "mapsQuery": "Kashgar Night Market, Kashgar",
       "lat": 39.47,
-      "lon": 75.988
+      "lon": 75.988,
+      "verified": null
     },
     {
       "id": "pick-khg-yusuf-khass-hajib-tomb",
@@ -114,8 +129,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Tomb of Yusuf Khass Hajib, Kashgar",
-      "lat": 39.461,
-      "lon": 75.996
+      "lat": 39.45901,
+      "lon": 75.99212,
+      "verified": {
+        "source": "overture",
+        "id": "68cdd872-1a2b-4dac-a5a8-a6050293a757",
+        "name": "玉素甫·哈斯·哈吉甫墓",
+        "distanceM": 400,
+        "score": 0.828,
+        "release": "2026-12-16.0",
+        "authorLat": 39.461,
+        "authorLon": 75.996
+      }
     },
     {
       "id": "pick-khg-peoples-square",
@@ -133,7 +158,8 @@
       "costCad": 0,
       "mapsQuery": "People's Square, Kashgar",
       "lat": 39.468,
-      "lon": 75.992
+      "lon": 75.992,
+      "verified": null
     },
     {
       "id": "pick-khg-pantuo-city",
@@ -148,7 +174,8 @@
       "goodFor": [],
       "mapsQuery": "Pantuo City, Kashgar",
       "lat": 39.459,
-      "lon": 76.002
+      "lon": 76.002,
+      "verified": null
     },
     {
       "id": "pick-khg-karakul-lake",
@@ -166,7 +193,8 @@
       "mapsQuery": "Karakul Lake, Kashgar",
       "lat": 38.44,
       "lon": 75.06,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-khg-white-sand-lake",
@@ -184,7 +212,8 @@
       "mapsQuery": "White Sand Lake, Kashgar",
       "lat": 38.72,
       "lon": 75.2,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     }
   ],
   "areas": [

@@ -17,8 +17,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Humble Administrator's Garden, Suzhou",
-      "lat": 31.326,
-      "lon": 120.629
+      "lat": 31.32583,
+      "lon": 120.62444,
+      "verified": {
+        "source": "overture",
+        "id": "fc0583a3-4fba-497d-935d-850b476207d2",
+        "name": "Humble Administrator's Garden",
+        "distanceM": 433,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.326,
+        "authorLon": 120.629
+      }
     },
     {
       "id": "pick-suz-lingering-garden",
@@ -33,8 +43,18 @@
       "goodFor": [],
       "costCad": 11,
       "mapsQuery": "Lingering Garden, Suzhou",
-      "lat": 31.317,
-      "lon": 120.59
+      "lat": 31.31753,
+      "lon": 120.58848,
+      "verified": {
+        "source": "overture",
+        "id": "941a3813-94bf-450f-911e-45365481b947",
+        "name": "Lingering Garden",
+        "distanceM": 156,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.317,
+        "authorLon": 120.59
+      }
     },
     {
       "id": "pick-suz-master-of-the-nets-garden",
@@ -49,8 +69,18 @@
       "goodFor": [],
       "costCad": 8,
       "mapsQuery": "Master of the Nets Garden, Suzhou",
-      "lat": 31.297,
-      "lon": 120.633
+      "lat": 31.30016,
+      "lon": 120.62969,
+      "verified": {
+        "source": "overture",
+        "id": "592ea009-60e5-41aa-85a5-01993fb4eda6",
+        "name": "Master of the Nets Garden",
+        "distanceM": 472,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.297,
+        "authorLon": 120.633
+      }
     },
     {
       "id": "pick-suz-lion-grove-garden",
@@ -67,8 +97,18 @@
       ],
       "costCad": 9,
       "mapsQuery": "Lion Grove Garden, Suzhou",
-      "lat": 31.323,
-      "lon": 120.627
+      "lat": 31.32322,
+      "lon": 120.62505,
+      "verified": {
+        "source": "overture",
+        "id": "083b865a-36e8-4f03-944f-fe1026eee151",
+        "name": "狮子林",
+        "distanceM": 187,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.323,
+        "authorLon": 120.627
+      }
     },
     {
       "id": "pick-suz-canglang-pavilion",
@@ -83,8 +123,18 @@
       "goodFor": [],
       "costCad": 4,
       "mapsQuery": "Canglang Pavilion, Suzhou",
-      "lat": 31.296,
-      "lon": 120.626
+      "lat": 31.29655,
+      "lon": 120.62151,
+      "verified": {
+        "source": "overture",
+        "id": "857bfc1f-35d3-4c2a-a47a-44f63b276181",
+        "name": "沧浪亭",
+        "distanceM": 431,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.296,
+        "authorLon": 120.626
+      }
     },
     {
       "id": "pick-suz-couples-retreat-garden",
@@ -99,8 +149,18 @@
       "goodFor": [],
       "costCad": 4,
       "mapsQuery": "Couple's Retreat Garden, Suzhou",
-      "lat": 31.32,
-      "lon": 120.637
+      "lat": 31.3183,
+      "lon": 120.63451,
+      "verified": {
+        "source": "overture",
+        "id": "1bc8f431-8156-471c-9517-fef0c1612927",
+        "name": "Couple's Retreat Garden",
+        "distanceM": 302,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.32,
+        "authorLon": 120.637
+      }
     },
     {
       "id": "pick-suz-suzhou-museum",
@@ -117,8 +177,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Suzhou Museum, Suzhou",
-      "lat": 31.324,
-      "lon": 120.628
+      "lat": 31.32283,
+      "lon": 120.634,
+      "verified": {
+        "source": "overture",
+        "id": "53761a35-ebe6-408e-8c6b-5378f3f7ee65",
+        "name": "Suzhou Zoo",
+        "distanceM": 585,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 31.324,
+        "authorLon": 120.628
+      }
     },
     {
       "id": "pick-suz-suzhou-silk-museum",
@@ -136,8 +206,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Suzhou Silk Museum, Suzhou",
-      "lat": 31.325,
-      "lon": 120.616
+      "lat": 31.32542,
+      "lon": 120.61417,
+      "verified": {
+        "source": "overture",
+        "id": "a0c46b1e-9d10-4e3f-9013-3a98a98e86ef",
+        "name": "Suzhou Silk Museum",
+        "distanceM": 180,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.325,
+        "authorLon": 120.616
+      }
     },
     {
       "id": "pick-suz-kunqu-opera-museum",
@@ -155,7 +235,8 @@
       "costCad": 0,
       "mapsQuery": "China Kunqu Opera Museum, Suzhou",
       "lat": 31.318,
-      "lon": 120.632
+      "lon": 120.632,
+      "verified": null
     },
     {
       "id": "pick-suz-north-temple-pagoda",
@@ -172,8 +253,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "North Temple Pagoda, Suzhou",
-      "lat": 31.322,
-      "lon": 120.616
+      "lat": 31.32361,
+      "lon": 120.61552,
+      "verified": {
+        "source": "overture",
+        "id": "30856762-ed0e-4eb9-9283-38dea44faa86",
+        "name": "蘇州 北寺塔",
+        "distanceM": 184,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 31.322,
+        "authorLon": 120.616
+      }
     },
     {
       "id": "pick-suz-hanshan-temple",
@@ -188,8 +279,18 @@
       "goodFor": [],
       "costCad": 5,
       "mapsQuery": "Hanshan Temple, Suzhou",
-      "lat": 31.311,
-      "lon": 120.567
+      "lat": 31.31239,
+      "lon": 120.5648,
+      "verified": {
+        "source": "overture",
+        "id": "eaaeace9-2e41-4fbb-a792-843ec3c826e6",
+        "name": "寒山寺",
+        "distanceM": 259,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.311,
+        "authorLon": 120.567
+      }
     },
     {
       "id": "pick-suz-tiger-hill",
@@ -207,8 +308,18 @@
       ],
       "costCad": 16,
       "mapsQuery": "Tiger Hill, Suzhou",
-      "lat": 31.338,
-      "lon": 120.578
+      "lat": 31.33654,
+      "lon": 120.57597,
+      "verified": {
+        "source": "overture",
+        "id": "8407de85-1b79-4656-b797-c1b5bff5bb09",
+        "name": "虎丘",
+        "distanceM": 253,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.338,
+        "authorLon": 120.578
+      }
     },
     {
       "id": "pick-suz-panmen",
@@ -226,7 +337,8 @@
       "costCad": 8,
       "mapsQuery": "Panmen Gate, Suzhou",
       "lat": 31.29,
-      "lon": 120.613
+      "lon": 120.613,
+      "verified": null
     },
     {
       "id": "pick-suz-pingjiang-road",
@@ -245,7 +357,8 @@
       "costCad": 0,
       "mapsQuery": "Pingjiang Road, Suzhou",
       "lat": 31.317,
-      "lon": 120.633
+      "lon": 120.633,
+      "verified": null
     },
     {
       "id": "pick-suz-shantang-street",
@@ -262,8 +375,18 @@
         "families"
       ],
       "mapsQuery": "Shantang Street, Suzhou",
-      "lat": 31.318,
-      "lon": 120.596
+      "lat": 31.31873,
+      "lon": 120.59911,
+      "verified": {
+        "source": "overture",
+        "id": "7ad7d0ed-0801-4430-8772-90f2ac18fb78",
+        "name": "山塘街 Shantang Street",
+        "distanceM": 307,
+        "score": 0.875,
+        "release": "2026-12-16.0",
+        "authorLat": 31.318,
+        "authorLon": 120.596
+      }
     },
     {
       "id": "pick-suz-guanqian-street",
@@ -280,8 +403,18 @@
         "families"
       ],
       "mapsQuery": "Guanqian Street, Suzhou",
-      "lat": 31.311,
-      "lon": 120.622
+      "lat": 31.31304,
+      "lon": 120.62293,
+      "verified": {
+        "source": "overture",
+        "id": "9c6d0608-1037-4108-a84c-e1195709a4ee",
+        "name": "观前街   Guanqian Street",
+        "distanceM": 243,
+        "score": 0.875,
+        "release": "2026-12-16.0",
+        "authorLat": 31.311,
+        "authorLon": 120.622
+      }
     },
     {
       "id": "pick-suz-songhelou",
@@ -298,7 +431,8 @@
       ],
       "mapsQuery": "Songhelou, Suzhou",
       "lat": 31.312,
-      "lon": 120.625
+      "lon": 120.625,
+      "verified": null
     },
     {
       "id": "pick-suz-huangtianyuan",
@@ -315,7 +449,8 @@
       ],
       "mapsQuery": "Huangtianyuan, Suzhou",
       "lat": 31.311,
-      "lon": 120.622
+      "lon": 120.622,
+      "verified": null
     },
     {
       "id": "pick-suz-shiquan-street",
@@ -332,7 +467,8 @@
       ],
       "mapsQuery": "Shiquan Street, Suzhou",
       "lat": 31.299,
-      "lon": 120.627
+      "lon": 120.627,
+      "verified": null
     },
     {
       "id": "pick-suz-jinji-lake",
@@ -350,8 +486,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Jinji Lake, Suzhou",
-      "lat": 31.315,
-      "lon": 120.68
+      "lat": 31.32424,
+      "lon": 120.67818,
+      "verified": {
+        "source": "overture",
+        "id": "67ec9fce-d541-4b4e-9214-ea2c0755bd06",
+        "name": "Jinji Lake",
+        "distanceM": 1042,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.315,
+        "authorLon": 120.68
+      }
     },
     {
       "id": "pick-suz-li-gong-di",
@@ -368,8 +514,18 @@
         "views"
       ],
       "mapsQuery": "Li Gong Di, Suzhou",
-      "lat": 31.307,
-      "lon": 120.684
+      "lat": 31.30453,
+      "lon": 120.68435,
+      "verified": {
+        "source": "overture",
+        "id": "c111f216-482f-4af6-aae5-5d8fff6cee47",
+        "name": "李公堤",
+        "distanceM": 277,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.307,
+        "authorLon": 120.684
+      }
     },
     {
       "id": "pick-suz-tongli",
@@ -387,7 +543,8 @@
       ],
       "mapsQuery": "Tongli, Suzhou",
       "lat": 31.164,
-      "lon": 120.721
+      "lon": 120.721,
+      "verified": null
     },
     {
       "id": "pick-suz-zhouzhuang",
@@ -404,9 +561,19 @@
         "families"
       ],
       "mapsQuery": "Zhouzhuang, Suzhou",
-      "lat": 31.117,
-      "lon": 120.845,
-      "dayTrip": true
+      "lat": 31.11566,
+      "lon": 120.84547,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "e95b9e7f-bcd8-4780-a9a2-f966b7deac24",
+        "name": "周庄",
+        "distanceM": 156,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 31.117,
+        "authorLon": 120.845
+      }
     }
   ],
   "areas": [

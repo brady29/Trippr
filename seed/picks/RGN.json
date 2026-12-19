@@ -18,8 +18,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Shwedagon Pagoda, Yangon",
-      "lat": 16.798,
-      "lon": 96.15
+      "lat": 16.79834,
+      "lon": 96.14958,
+      "verified": {
+        "source": "overture",
+        "id": "b1184794-e179-457f-b767-c3f49073fbd6",
+        "name": "Shwedagon Pagoda",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.798,
+        "authorLon": 96.15
+      }
     },
     {
       "id": "pick-rgn-sule-pagoda",
@@ -34,8 +44,18 @@
       "goodFor": [],
       "costCad": 5,
       "mapsQuery": "Sule Pagoda, Yangon",
-      "lat": 16.775,
-      "lon": 96.159
+      "lat": 16.77464,
+      "lon": 96.15881,
+      "verified": {
+        "source": "overture",
+        "id": "66e2ea1d-ca13-4969-9e36-b0f73fe052c9",
+        "name": "Sule Pagoda",
+        "distanceM": 45,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.775,
+        "authorLon": 96.159
+      }
     },
     {
       "id": "pick-rgn-botahtaung-pagoda",
@@ -52,8 +72,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Botahtaung Pagoda, Yangon",
-      "lat": 16.769,
-      "lon": 96.172
+      "lat": 16.76843,
+      "lon": 96.17203,
+      "verified": {
+        "source": "overture",
+        "id": "cb512176-00b2-4059-9777-e532e3c0d9a8",
+        "name": "Botahtaung Pagoda",
+        "distanceM": 63,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.769,
+        "authorLon": 96.172
+      }
     },
     {
       "id": "pick-rgn-chaukhtatgyi",
@@ -70,8 +100,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Chaukhtatgyi Buddha, Yangon",
-      "lat": 16.808,
-      "lon": 96.149
+      "lat": 16.81171,
+      "lon": 96.16373,
+      "verified": {
+        "source": "overture",
+        "id": "26424abe-e4ad-49d0-90c0-f15b00786bd2",
+        "name": "Chaukhtatgyi Buddha Temple",
+        "distanceM": 1622,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.808,
+        "authorLon": 96.149
+      }
     },
     {
       "id": "pick-rgn-national-museum",
@@ -86,8 +126,18 @@
         "rain"
       ],
       "mapsQuery": "National Museum of Myanmar, Yangon",
-      "lat": 16.79,
-      "lon": 96.141
+      "lat": 16.78902,
+      "lon": 96.1422,
+      "verified": {
+        "source": "overture",
+        "id": "b1b16224-78ec-4d58-8603-40674b18c6d6",
+        "name": "National Museum of Myanmar",
+        "distanceM": 168,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.79,
+        "authorLon": 96.141
+      }
     },
     {
       "id": "pick-rgn-pansodan-street",
@@ -102,7 +152,8 @@
       "costCad": 0,
       "mapsQuery": "Pansodan Street, Yangon",
       "lat": 16.773,
-      "lon": 96.163
+      "lon": 96.163,
+      "verified": null
     },
     {
       "id": "pick-rgn-strand-hotel",
@@ -117,8 +168,18 @@
         "rain"
       ],
       "mapsQuery": "The Strand Hotel, Yangon",
-      "lat": 16.769,
-      "lon": 96.162
+      "lat": 16.77225,
+      "lon": 96.1496,
+      "verified": {
+        "source": "overture",
+        "id": "47e34308-6a6f-4b08-816a-b14d8b075484",
+        "name": "The Strand Hotel",
+        "distanceM": 1368,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.769,
+        "authorLon": 96.162
+      }
     },
     {
       "id": "pick-rgn-kandawgyi-lake",
@@ -135,8 +196,18 @@
         "families"
       ],
       "mapsQuery": "Kandawgyi Lake, Yangon",
-      "lat": 16.791,
-      "lon": 96.164
+      "lat": 16.79548,
+      "lon": 96.16656,
+      "verified": {
+        "source": "overture",
+        "id": "1563e650-bda0-4a03-baae-96f28a03292e",
+        "name": "Kandawgyi Lake",
+        "distanceM": 568,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.791,
+        "authorLon": 96.164
+      }
     },
     {
       "id": "pick-rgn-karaweik-palace",
@@ -152,8 +223,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Karaweik Palace, Yangon",
-      "lat": 16.788,
-      "lon": 96.166
+      "lat": 16.79523,
+      "lon": 96.1682,
+      "verified": {
+        "source": "overture",
+        "id": "32e71118-4161-4873-ab4b-a0a1d31ab771",
+        "name": "Karaweik Palace",
+        "distanceM": 837,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.788,
+        "authorLon": 96.166
+      }
     },
     {
       "id": "pick-rgn-inya-lake",
@@ -171,8 +252,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Inya Lake, Yangon",
-      "lat": 16.835,
-      "lon": 96.148
+      "lat": 16.83659,
+      "lon": 96.145,
+      "verified": {
+        "source": "overture",
+        "id": "0b5d76bb-f3cf-413c-b8e6-80a4b74dbfe9",
+        "name": "Inya Lake",
+        "distanceM": 364,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.835,
+        "authorLon": 96.148
+      }
     },
     {
       "id": "pick-rgn-bogyoke-market",
@@ -188,8 +279,18 @@
         "rain"
       ],
       "mapsQuery": "Bogyoke Aung San Market, Yangon",
-      "lat": 16.78,
-      "lon": 96.155
+      "lat": 16.77923,
+      "lon": 96.15434,
+      "verified": {
+        "source": "overture",
+        "id": "1681fcbd-48d7-46a2-a14d-98e2f507f144",
+        "name": "New Bogyoke Aung San Market",
+        "distanceM": 111,
+        "score": 0.93,
+        "release": "2026-12-16.0",
+        "authorLat": 16.78,
+        "authorLon": 96.155
+      }
     },
     {
       "id": "pick-rgn-theingyi-zei",
@@ -206,7 +307,8 @@
       ],
       "mapsQuery": "Theingyi Zei, Yangon",
       "lat": 16.775,
-      "lon": 96.155
+      "lon": 96.155,
+      "verified": null
     },
     {
       "id": "pick-rgn-19th-street",
@@ -221,8 +323,18 @@
         "nightlife"
       ],
       "mapsQuery": "19th Street, Latha, Yangon",
-      "lat": 16.775,
-      "lon": 96.15
+      "lat": 16.77512,
+      "lon": 96.14858,
+      "verified": {
+        "source": "overture",
+        "id": "fe7dc271-734c-4713-aa89-86d8fd157818",
+        "name": "18th Street",
+        "distanceM": 152,
+        "score": 0.818,
+        "release": "2026-12-16.0",
+        "authorLat": 16.775,
+        "authorLon": 96.15
+      }
     },
     {
       "id": "pick-rgn-danuphyu-daw-saw-yee",
@@ -236,7 +348,8 @@
       "goodFor": [],
       "mapsQuery": "Danuphyu Daw Saw Yee Myanma Restaurant, Yangon",
       "lat": 16.777,
-      "lon": 96.155
+      "lon": 96.155,
+      "verified": null
     },
     {
       "id": "pick-rgn-rangoon-tea-house",
@@ -252,7 +365,8 @@
       ],
       "mapsQuery": "Rangoon Tea House, Yangon",
       "lat": 16.773,
-      "lon": 96.163
+      "lon": 96.163,
+      "verified": null
     },
     {
       "id": "pick-rgn-circular-railway",
@@ -267,8 +381,18 @@
         "families"
       ],
       "mapsQuery": "Yangon Central Railway Station",
-      "lat": 16.781,
-      "lon": 96.161
+      "lat": 16.78171,
+      "lon": 96.16152,
+      "verified": {
+        "source": "overture",
+        "id": "4a29ebe0-239a-4c07-b150-46864d407374",
+        "name": "Yangon Central Railway Station",
+        "distanceM": 96,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.781,
+        "authorLon": 96.161
+      }
     },
     {
       "id": "pick-rgn-dala-ferry",
@@ -284,7 +408,8 @@
       ],
       "mapsQuery": "Pansodan Jetty, Yangon",
       "lat": 16.768,
-      "lon": 96.166
+      "lon": 96.166,
+      "verified": null
     },
     {
       "id": "pick-rgn-bago",
@@ -297,9 +422,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Shwemawdaw Pagoda, Bago",
-      "lat": 17.336,
-      "lon": 96.497,
-      "dayTrip": true
+      "lat": 17.33674,
+      "lon": 96.4948,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "1d4cf85b-d318-4213-a33e-698f4432b428",
+        "name": "Cafe House Bago",
+        "distanceM": 248,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 17.336,
+        "authorLon": 96.497
+      }
     }
   ],
   "areas": [

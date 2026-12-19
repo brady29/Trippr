@@ -17,8 +17,18 @@
         "families"
       ],
       "mapsQuery": "West Street, Yangshuo",
-      "lat": 24.776,
-      "lon": 110.494
+      "lat": 24.77872,
+      "lon": 110.49088,
+      "verified": {
+        "source": "overture",
+        "id": "26914186-9c36-4f5d-a802-58804ec8cb93",
+        "name": "西街月色 Café del Moon",
+        "distanceM": 437,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 24.776,
+        "authorLon": 110.494
+      }
     },
     {
       "id": "pick-yns-impression-liu-sanjie",
@@ -36,7 +46,8 @@
       ],
       "mapsQuery": "Impression Liu Sanjie, Yangshuo",
       "lat": 24.78,
-      "lon": 110.503
+      "lon": 110.503,
+      "verified": null
     },
     {
       "id": "pick-yns-yangshuo-park",
@@ -54,8 +65,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Yangshuo Park, Yangshuo",
-      "lat": 24.779,
-      "lon": 110.49
+      "lat": 24.7833,
+      "lon": 110.5,
+      "verified": {
+        "source": "overture",
+        "id": "94452b24-962a-4cdd-8363-c173075ba066",
+        "name": "Yangshuo",
+        "distanceM": 1117,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.779,
+        "authorLon": 110.49
+      }
     },
     {
       "id": "pick-yns-yulong-river",
@@ -72,8 +93,18 @@
         "families"
       ],
       "mapsQuery": "Yulong River, Yangshuo",
-      "lat": 24.763,
-      "lon": 110.425
+      "lat": 24.78424,
+      "lon": 110.42287,
+      "verified": {
+        "source": "overture",
+        "id": "5e917e81-2d29-438e-b482-78ffefaabcc4",
+        "name": "遇龙河",
+        "distanceM": 2371,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.763,
+        "authorLon": 110.425
+      }
     },
     {
       "id": "pick-yns-ten-mile-gallery",
@@ -91,7 +122,8 @@
       ],
       "mapsQuery": "Ten Mile Gallery, Yangshuo",
       "lat": 24.745,
-      "lon": 110.465
+      "lon": 110.465,
+      "verified": null
     },
     {
       "id": "pick-yns-moon-hill",
@@ -108,8 +140,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Moon Hill, Yangshuo",
-      "lat": 24.722,
-      "lon": 110.451
+      "lat": 24.72833,
+      "lon": 110.46721,
+      "verified": {
+        "source": "overture",
+        "id": "f499f376-cc84-4f6e-a389-ee41c3e3b55e",
+        "name": "Moon Hill",
+        "distanceM": 1782,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.722,
+        "authorLon": 110.451
+      }
     },
     {
       "id": "pick-yns-butterfly-spring",
@@ -127,7 +169,8 @@
       ],
       "mapsQuery": "Butterfly Spring, Yangshuo",
       "lat": 24.745,
-      "lon": 110.462
+      "lon": 110.462,
+      "verified": null
     },
     {
       "id": "pick-yns-silver-cave",
@@ -145,7 +188,8 @@
       ],
       "mapsQuery": "Silver Cave, Yangshuo",
       "lat": 24.613,
-      "lon": 110.444
+      "lon": 110.444,
+      "verified": null
     },
     {
       "id": "pick-yns-fuli-ancient-town",
@@ -161,7 +205,8 @@
       "costCad": 0,
       "mapsQuery": "Fuli Ancient Town, Yangshuo",
       "lat": 24.835,
-      "lon": 110.545
+      "lon": 110.545,
+      "verified": null
     },
     {
       "id": "pick-yns-xingping",
@@ -179,7 +224,8 @@
       "costCad": 0,
       "mapsQuery": "Xingping Ancient Town, Yangshuo",
       "lat": 24.927,
-      "lon": 110.519
+      "lon": 110.519,
+      "verified": null
     },
     {
       "id": "pick-yns-laozhai-hill",
@@ -197,7 +243,8 @@
       "costCad": 0,
       "mapsQuery": "Laozhai Hill, Yangshuo",
       "lat": 24.928,
-      "lon": 110.524
+      "lon": 110.524,
+      "verified": null
     },
     {
       "id": "pick-yns-xianggong-hill",
@@ -214,7 +261,8 @@
       ],
       "mapsQuery": "Xianggong Hill, Yangshuo",
       "lat": 24.951,
-      "lon": 110.468
+      "lon": 110.468,
+      "verified": null
     },
     {
       "id": "pick-yns-li-river-xingping-raft",
@@ -232,7 +280,8 @@
       ],
       "mapsQuery": "Xingping Pier, Yangshuo",
       "lat": 24.927,
-      "lon": 110.522
+      "lon": 110.522,
+      "verified": null
     },
     {
       "id": "pick-yns-reed-flute-cave",
@@ -249,9 +298,19 @@
         "families"
       ],
       "mapsQuery": "Reed Flute Cave, Guilin",
-      "lat": 25.304,
-      "lon": 110.27,
-      "dayTrip": true
+      "lat": 25.30737,
+      "lon": 110.26894,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "f02e6336-14b4-4eb6-b6e6-23cecb496f1c",
+        "name": "Reed Flute Cave",
+        "distanceM": 390,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.304,
+        "authorLon": 110.27
+      }
     },
     {
       "id": "pick-yns-longji-rice-terraces",
@@ -269,7 +328,8 @@
       "mapsQuery": "Ping'an Village, Longji",
       "lat": 25.758,
       "lon": 110.12,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     }
   ],
   "areas": [

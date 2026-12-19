@@ -16,8 +16,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Temple Square, Salt Lake City",
-      "lat": 40.77,
-      "lon": -111.892
+      "lat": 40.77044,
+      "lon": -111.89283,
+      "verified": {
+        "source": "overture",
+        "id": "23508de2-76cc-4b44-8052-f3598a6b90d8",
+        "name": "Lds Temple Square",
+        "distanceM": 85,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 40.77,
+        "authorLon": -111.892
+      }
     },
     {
       "id": "pick-slc-utah-state-capitol",
@@ -34,8 +44,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Utah State Capitol, Salt Lake City",
-      "lat": 40.777,
-      "lon": -111.888
+      "lat": 40.77722,
+      "lon": -111.88807,
+      "verified": {
+        "source": "overture",
+        "id": "d724e74f-017a-4902-9031-bc784ffc1789",
+        "name": "Utah State Capitol",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.777,
+        "authorLon": -111.888
+      }
     },
     {
       "id": "pick-slc-cathedral-of-the-madeleine",
@@ -51,8 +71,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cathedral of the Madeleine, Salt Lake City",
-      "lat": 40.768,
-      "lon": -111.881
+      "lat": 40.7697,
+      "lon": -111.88171,
+      "verified": {
+        "source": "overture",
+        "id": "876b15d9-d544-478c-9858-464320c35b37",
+        "name": "Cathedral of the Madeleine",
+        "distanceM": 198,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.768,
+        "authorLon": -111.881
+      }
     },
     {
       "id": "pick-slc-natural-history-museum-utah",
@@ -70,8 +100,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "Natural History Museum of Utah, Salt Lake City",
-      "lat": 40.764,
-      "lon": -111.823
+      "lat": 40.76393,
+      "lon": -111.82276,
+      "verified": {
+        "source": "overture",
+        "id": "eeeec2c8-0479-4d9c-9f2e-edbe4911ddbc",
+        "name": "Natural History Museum of Utah",
+        "distanceM": 22,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.764,
+        "authorLon": -111.823
+      }
     },
     {
       "id": "pick-slc-utah-museum-of-fine-arts",
@@ -87,8 +127,18 @@
       ],
       "costCad": 20,
       "mapsQuery": "Utah Museum of Fine Arts, Salt Lake City",
-      "lat": 40.76,
-      "lon": -111.843
+      "lat": 40.76051,
+      "lon": -111.84325,
+      "verified": {
+        "source": "overture",
+        "id": "fefa9290-3e31-4f66-bff1-648c26bbc0dc",
+        "name": "Utah Museum of Fine Arts",
+        "distanceM": 61,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.76,
+        "authorLon": -111.843
+      }
     },
     {
       "id": "pick-slc-this-is-the-place",
@@ -103,8 +153,18 @@
         "families"
       ],
       "mapsQuery": "This Is The Place Heritage Park, Salt Lake City",
-      "lat": 40.753,
-      "lon": -111.816
+      "lat": 40.75203,
+      "lon": -111.81621,
+      "verified": {
+        "source": "overture",
+        "id": "d728f884-3460-42e2-917e-52447cc1bd96",
+        "name": "This Is The Place Heritage Park",
+        "distanceM": 110,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.753,
+        "authorLon": -111.816
+      }
     },
     {
       "id": "pick-slc-clark-planetarium",
@@ -120,8 +180,18 @@
         "families"
       ],
       "mapsQuery": "Clark Planetarium, Salt Lake City",
-      "lat": 40.767,
-      "lon": -111.903
+      "lat": 40.76667,
+      "lon": -111.90335,
+      "verified": {
+        "source": "overture",
+        "id": "01f8249d-04b4-4e28-8e7b-69adc2193700",
+        "name": "Clark Planetarium",
+        "distanceM": 47,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.767,
+        "authorLon": -111.903
+      }
     },
     {
       "id": "pick-slc-gilgal-sculpture-garden",
@@ -135,8 +205,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Gilgal Sculpture Garden, Salt Lake City",
-      "lat": 40.758,
-      "lon": -111.871
+      "lat": 40.75885,
+      "lon": -111.86932,
+      "verified": {
+        "source": "overture",
+        "id": "ebc12d39-a5a2-4674-b877-41b20308f47a",
+        "name": "Gilgal Sculpture Garden",
+        "distanceM": 170,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.758,
+        "authorLon": -111.871
+      }
     },
     {
       "id": "pick-slc-red-butte-garden",
@@ -153,8 +233,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Red Butte Garden, Salt Lake City",
-      "lat": 40.766,
-      "lon": -111.825
+      "lat": 40.76538,
+      "lon": -111.82392,
+      "verified": {
+        "source": "overture",
+        "id": "4bbf0e37-0441-4b58-8941-0b74d383a487",
+        "name": "Red Butte Garden",
+        "distanceM": 114,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.766,
+        "authorLon": -111.825
+      }
     },
     {
       "id": "pick-slc-ensign-peak",
@@ -171,7 +261,8 @@
       "costCad": 0,
       "mapsQuery": "Ensign Peak, Salt Lake City",
       "lat": 40.791,
-      "lon": -111.888
+      "lon": -111.888,
+      "verified": null
     },
     {
       "id": "pick-slc-liberty-park",
@@ -187,8 +278,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Liberty Park, Salt Lake City",
-      "lat": 40.745,
-      "lon": -111.874
+      "lat": 40.74543,
+      "lon": -111.87409,
+      "verified": {
+        "source": "overture",
+        "id": "2f56408a-5f6e-4def-b5dc-da1d3ad70a8b",
+        "name": "Liberty Park",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.745,
+        "authorLon": -111.874
+      }
     },
     {
       "id": "pick-slc-hogle-zoo",
@@ -204,8 +305,18 @@
       ],
       "costCad": 35,
       "mapsQuery": "Utah's Hogle Zoo, Salt Lake City",
-      "lat": 40.75,
-      "lon": -111.815
+      "lat": 40.75037,
+      "lon": -111.81417,
+      "verified": {
+        "source": "overture",
+        "id": "bb63475a-8395-49e2-8e56-25f4c214d252",
+        "name": "Utah's Hogle Zoo",
+        "distanceM": 81,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.75,
+        "authorLon": -111.815
+      }
     },
     {
       "id": "pick-slc-red-iguana",
@@ -220,8 +331,18 @@
         "families"
       ],
       "mapsQuery": "Red Iguana, Salt Lake City",
-      "lat": 40.772,
-      "lon": -111.912
+      "lat": 40.77175,
+      "lon": -111.91241,
+      "verified": {
+        "source": "overture",
+        "id": "281f0ecb-c64c-49de-8aeb-53405b6e368f",
+        "name": "Red Iguana",
+        "distanceM": 44,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.772,
+        "authorLon": -111.912
+      }
     },
     {
       "id": "pick-slc-downtown-farmers-market",
@@ -236,8 +357,18 @@
         "families"
       ],
       "mapsQuery": "Downtown Farmers Market, Salt Lake City",
-      "lat": 40.762,
-      "lon": -111.898
+      "lat": 40.76205,
+      "lon": -111.90118,
+      "verified": {
+        "source": "overture",
+        "id": "b42bc6ea-0051-4c96-80cf-b99873217eb4",
+        "name": "Downtown Farmers Market",
+        "distanceM": 268,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.762,
+        "authorLon": -111.898
+      }
     },
     {
       "id": "pick-slc-caputos",
@@ -252,8 +383,18 @@
         "rain"
       ],
       "mapsQuery": "Caputo's Market & Deli, Salt Lake City",
-      "lat": 40.762,
-      "lon": -111.897
+      "lat": 40.76313,
+      "lon": -111.90052,
+      "verified": {
+        "source": "overture",
+        "id": "a8266f4c-7738-4581-9875-26207b3b315f",
+        "name": "Caputo's Market and Deli",
+        "distanceM": 322,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.762,
+        "authorLon": -111.897
+      }
     },
     {
       "id": "pick-slc-ruths-diner",
@@ -268,8 +409,18 @@
         "families"
       ],
       "mapsQuery": "Ruth's Diner, Salt Lake City",
-      "lat": 40.768,
-      "lon": -111.784
+      "lat": 40.76182,
+      "lon": -111.78058,
+      "verified": {
+        "source": "overture",
+        "id": "c8824344-0781-4dda-b4b8-eb4e00185650",
+        "name": "Ruth's Diner",
+        "distanceM": 745,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.768,
+        "authorLon": -111.784
+      }
     },
     {
       "id": "pick-slc-crown-burgers",
@@ -284,8 +435,18 @@
         "families"
       ],
       "mapsQuery": "Crown Burgers, Salt Lake City",
-      "lat": 40.765,
-      "lon": -111.879
+      "lat": 40.76524,
+      "lon": -111.88004,
+      "verified": {
+        "source": "overture",
+        "id": "11281d9d-d58b-4cec-aa53-58bf78ba9e5e",
+        "name": "Crown Burgers",
+        "distanceM": 92,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.765,
+        "authorLon": -111.879
+      }
     },
     {
       "id": "pick-slc-city-creek-center",
@@ -301,8 +462,18 @@
         "families"
       ],
       "mapsQuery": "City Creek Center, Salt Lake City",
-      "lat": 40.769,
-      "lon": -111.893
+      "lat": 40.76832,
+      "lon": -111.89155,
+      "verified": {
+        "source": "overture",
+        "id": "b4b18291-a075-40f8-8bd5-61969d9c1f8b",
+        "name": "City Creek Center",
+        "distanceM": 144,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.769,
+        "authorLon": -111.893
+      }
     },
     {
       "id": "pick-slc-delta-center",
@@ -318,8 +489,18 @@
         "rain"
       ],
       "mapsQuery": "Delta Center, Salt Lake City",
-      "lat": 40.768,
-      "lon": -111.901
+      "lat": 40.76826,
+      "lon": -111.9011,
+      "verified": {
+        "source": "overture",
+        "id": "322f6926-ecd4-4cc2-aceb-8ceb3bdad625",
+        "name": "Delta Center",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.768,
+        "authorLon": -111.901
+      }
     },
     {
       "id": "pick-slc-antelope-island",
@@ -335,9 +516,19 @@
         "families"
       ],
       "mapsQuery": "Antelope Island State Park, Salt Lake City",
-      "lat": 41.055,
-      "lon": -112.242,
-      "dayTrip": true
+      "lat": 41.05564,
+      "lon": -112.24081,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "79610efe-89d3-4902-9e90-c9d7068a297c",
+        "name": "Antelope Island State Park",
+        "distanceM": 122,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.055,
+        "authorLon": -112.242
+      }
     },
     {
       "id": "pick-slc-snowbird-aerial-tram",
@@ -354,7 +545,8 @@
       "mapsQuery": "Snowbird Aerial Tram, Salt Lake City",
       "lat": 40.581,
       "lon": -111.657,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-slc-park-city-main-street",
@@ -370,9 +562,19 @@
         "nightlife"
       ],
       "mapsQuery": "Park City Main Street, Salt Lake City",
-      "lat": 40.643,
-      "lon": -111.496,
-      "dayTrip": true
+      "lat": 40.64316,
+      "lon": -111.49545,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "b3ec6494-eb45-4c81-a210-68739a0d54f3",
+        "name": "Main Street Park City Ut",
+        "distanceM": 50,
+        "score": 0.933,
+        "release": "2026-12-16.0",
+        "authorLat": 40.643,
+        "authorLon": -111.496
+      }
     }
   ],
   "areas": [

@@ -16,8 +16,18 @@
       ],
       "costCad": 35,
       "mapsQuery": "Heard Museum, Phoenix",
-      "lat": 33.472,
-      "lon": -112.072
+      "lat": 33.47254,
+      "lon": -112.07221,
+      "verified": {
+        "source": "overture",
+        "id": "af33beef-9117-4ba7-b2c5-17650e046f76",
+        "name": "Heard Museum",
+        "distanceM": 63,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.472,
+        "authorLon": -112.072
+      }
     },
     {
       "id": "pick-phx-phoenix-art-museum",
@@ -33,8 +43,18 @@
       ],
       "costCad": 35,
       "mapsQuery": "Phoenix Art Museum, Phoenix",
-      "lat": 33.467,
-      "lon": -112.073
+      "lat": 33.46686,
+      "lon": -112.07309,
+      "verified": {
+        "source": "overture",
+        "id": "b1c9bbc2-da46-41a0-ada9-a20ead8c30f8",
+        "name": "The Museum Store | Phoenix Art Museum",
+        "distanceM": 17,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.467,
+        "authorLon": -112.073
+      }
     },
     {
       "id": "pick-phx-arizona-science-center",
@@ -50,8 +70,18 @@
         "families"
       ],
       "mapsQuery": "Arizona Science Center, Phoenix",
-      "lat": 33.449,
-      "lon": -112.066
+      "lat": 33.44884,
+      "lon": -112.06612,
+      "verified": {
+        "source": "overture",
+        "id": "e0f9e978-56fb-42a9-ac43-2633d6898b1f",
+        "name": "Arizona Science Center",
+        "distanceM": 21,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.449,
+        "authorLon": -112.066
+      }
     },
     {
       "id": "pick-phx-heritage-square",
@@ -67,8 +97,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Heritage Square, Phoenix",
-      "lat": 33.449,
-      "lon": -112.066
+      "lat": 33.45005,
+      "lon": -112.06635,
+      "verified": {
+        "source": "overture",
+        "id": "afc618b8-9d7a-4b5e-b3f1-9a479acccea7",
+        "name": "Heritage Square",
+        "distanceM": 121,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.449,
+        "authorLon": -112.066
+      }
     },
     {
       "id": "pick-phx-arizona-capitol-museum",
@@ -84,8 +124,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Arizona Capitol Museum, Phoenix",
-      "lat": 33.448,
-      "lon": -112.097
+      "lat": 33.44817,
+      "lon": -112.09699,
+      "verified": {
+        "source": "overture",
+        "id": "4192198a-3280-43f6-9ab8-dd3580902050",
+        "name": "Arizona Capitol Museum",
+        "distanceM": 19,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.448,
+        "authorLon": -112.097
+      }
     },
     {
       "id": "pick-phx-roosevelt-row",
@@ -101,8 +151,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Roosevelt Row, Phoenix",
-      "lat": 33.459,
-      "lon": -112.069
+      "lat": 33.45848,
+      "lon": -112.06775,
+      "verified": {
+        "source": "overture",
+        "id": "a15387c6-d72f-4d2d-8d92-31c14f992f65",
+        "name": "Roosevelt Row",
+        "distanceM": 130,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.459,
+        "authorLon": -112.069
+      }
     },
     {
       "id": "pick-phx-desert-botanical-garden",
@@ -119,8 +179,18 @@
       ],
       "costCad": 45,
       "mapsQuery": "Desert Botanical Garden, Phoenix",
-      "lat": 33.462,
-      "lon": -111.945
+      "lat": 33.46167,
+      "lon": -111.94495,
+      "verified": {
+        "source": "overture",
+        "id": "81aa9049-8776-4129-ab83-2c84dd1bda6f",
+        "name": "Desert Botanical Garden",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.462,
+        "authorLon": -111.945
+      }
     },
     {
       "id": "pick-phx-hole-in-the-rock",
@@ -138,7 +208,8 @@
       "costCad": 0,
       "mapsQuery": "Hole-in-the-Rock, Phoenix",
       "lat": 33.454,
-      "lon": -111.946
+      "lon": -111.946,
+      "verified": null
     },
     {
       "id": "pick-phx-camelback-mountain",
@@ -154,8 +225,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Camelback Mountain, Phoenix",
-      "lat": 33.521,
-      "lon": -111.974
+      "lat": 33.52139,
+      "lon": -111.97359,
+      "verified": {
+        "source": "overture",
+        "id": "ed65d640-86b3-43c6-9c21-6cb22afe2de5",
+        "name": "Camelback Mountain",
+        "distanceM": 57,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.521,
+        "authorLon": -111.974
+      }
     },
     {
       "id": "pick-phx-piestewa-peak",
@@ -171,8 +252,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Piestewa Peak, Phoenix",
-      "lat": 33.546,
-      "lon": -112.022
+      "lat": 33.54749,
+      "lon": -112.02106,
+      "verified": {
+        "source": "overture",
+        "id": "ccebb0c2-ca8a-4999-8dd7-849910e2a512",
+        "name": "Piestewa Peak",
+        "distanceM": 188,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.546,
+        "authorLon": -112.022
+      }
     },
     {
       "id": "pick-phx-dobbins-lookout",
@@ -189,8 +280,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Dobbins Lookout, Phoenix",
-      "lat": 33.348,
-      "lon": -112.059
+      "lat": 33.34545,
+      "lon": -112.05858,
+      "verified": {
+        "source": "overture",
+        "id": "e1e6c49e-ba3a-4503-a89b-7e99c5e01b5f",
+        "name": "Dobbins Lookout",
+        "distanceM": 286,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.348,
+        "authorLon": -112.059
+      }
     },
     {
       "id": "pick-phx-phoenix-zoo",
@@ -206,8 +307,18 @@
       ],
       "costCad": 45,
       "mapsQuery": "Phoenix Zoo, Phoenix",
-      "lat": 33.45,
-      "lon": -111.948
+      "lat": 33.4502,
+      "lon": -111.94755,
+      "verified": {
+        "source": "overture",
+        "id": "e6452296-9f4d-43c6-b916-5676d77100a5",
+        "name": "Phoenix Zoo",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.45,
+        "authorLon": -111.948
+      }
     },
     {
       "id": "pick-phx-pizzeria-bianco",
@@ -222,8 +333,18 @@
         "families"
       ],
       "mapsQuery": "Pizzeria Bianco, Phoenix",
-      "lat": 33.449,
-      "lon": -112.066
+      "lat": 33.44924,
+      "lon": -112.06564,
+      "verified": {
+        "source": "overture",
+        "id": "8e5face2-1da5-46cb-b35b-f1a0eee07578",
+        "name": "Pizzeria Bianco",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.449,
+        "authorLon": -112.066
+      }
     },
     {
       "id": "pick-phx-carolinas-mexican-food",
@@ -238,8 +359,18 @@
         "families"
       ],
       "mapsQuery": "Carolina's Mexican Food, Phoenix",
-      "lat": 33.438,
-      "lon": -112.057
+      "lat": 33.43144,
+      "lon": -112.05613,
+      "verified": {
+        "source": "overture",
+        "id": "4bbb1ab7-9402-4dc3-8cb2-4277ab25a032",
+        "name": "The Original Carolina's Mexican Food",
+        "distanceM": 734,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 33.438,
+        "authorLon": -112.057
+      }
     },
     {
       "id": "pick-phx-lo-los-chicken-and-waffles",
@@ -254,8 +385,18 @@
         "families"
       ],
       "mapsQuery": "Lo-Lo's Chicken & Waffles, Phoenix",
-      "lat": 33.437,
-      "lon": -112.074
+      "lat": 33.43545,
+      "lon": -112.07404,
+      "verified": {
+        "source": "overture",
+        "id": "257f0431-cef1-4a1d-a4f7-957cf13746a0",
+        "name": "Lo-Lo's Chicken & Waffles",
+        "distanceM": 172,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.437,
+        "authorLon": -112.074
+      }
     },
     {
       "id": "pick-phx-matts-big-breakfast",
@@ -268,8 +409,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Matt's Big Breakfast, Phoenix",
-      "lat": 33.457,
-      "lon": -112.071
+      "lat": 33.45736,
+      "lon": -112.07237,
+      "verified": {
+        "source": "overture",
+        "id": "709f806b-613f-4664-a1e1-581599a2b998",
+        "name": "Matt's Big Breakfast",
+        "distanceM": 133,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.457,
+        "authorLon": -112.071
+      }
     },
     {
       "id": "pick-phx-crescent-ballroom",
@@ -285,8 +436,18 @@
         "rain"
       ],
       "mapsQuery": "Crescent Ballroom, Phoenix",
-      "lat": 33.452,
-      "lon": -112.08
+      "lat": 33.45178,
+      "lon": -112.07685,
+      "verified": {
+        "source": "overture",
+        "id": "be0666b8-eaae-417f-a929-5c3acd939728",
+        "name": "Crescent Ballroom",
+        "distanceM": 293,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.452,
+        "authorLon": -112.08
+      }
     },
     {
       "id": "pick-phx-chase-field",
@@ -302,8 +463,18 @@
         "rain"
       ],
       "mapsQuery": "Chase Field, Phoenix",
-      "lat": 33.445,
-      "lon": -112.067
+      "lat": 33.44544,
+      "lon": -112.06683,
+      "verified": {
+        "source": "overture",
+        "id": "0d3257a9-2314-4e6d-a729-dacd0e147134",
+        "name": "Chase Field",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.445,
+        "authorLon": -112.067
+      }
     },
     {
       "id": "pick-phx-mill-avenue",
@@ -318,8 +489,18 @@
         "nightlife"
       ],
       "mapsQuery": "Mill Avenue, Tempe",
-      "lat": 33.425,
-      "lon": -111.94
+      "lat": 33.42484,
+      "lon": -111.94028,
+      "verified": {
+        "source": "overture",
+        "id": "d773904a-bde2-468c-bd8f-afb93bd618ef",
+        "name": "Mill Ave",
+        "distanceM": 32,
+        "score": 0.818,
+        "release": "2026-12-16.0",
+        "authorLat": 33.425,
+        "authorLon": -111.94
+      }
     },
     {
       "id": "pick-phx-old-town-scottsdale",
@@ -334,8 +515,18 @@
         "nightlife"
       ],
       "mapsQuery": "Old Town Scottsdale",
-      "lat": 33.494,
-      "lon": -111.926
+      "lat": 33.49784,
+      "lon": -111.92619,
+      "verified": {
+        "source": "overture",
+        "id": "f8e17c71-2b5e-400c-b973-eb7b8ea32c86",
+        "name": "Old Town Scottsdale",
+        "distanceM": 428,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.494,
+        "authorLon": -111.926
+      }
     },
     {
       "id": "pick-phx-musical-instrument-museum",
@@ -352,9 +543,19 @@
       ],
       "costCad": 35,
       "mapsQuery": "Musical Instrument Museum, Phoenix",
-      "lat": 33.668,
-      "lon": -111.978,
-      "dayTrip": true
+      "lat": 33.66776,
+      "lon": -111.97805,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "1dca8860-f39f-4f53-b1f8-540e2cc44c79",
+        "name": "Musical Instrument Museum - MIM",
+        "distanceM": 27,
+        "score": 0.919,
+        "release": "2026-12-16.0",
+        "authorLat": 33.668,
+        "authorLon": -111.978
+      }
     },
     {
       "id": "pick-phx-taliesin-west",
@@ -369,9 +570,19 @@
         "views"
       ],
       "mapsQuery": "Taliesin West, Phoenix",
-      "lat": 33.606,
-      "lon": -111.845,
-      "dayTrip": true
+      "lat": 33.60636,
+      "lon": -111.84521,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "35e165de-3d2a-4382-8443-70f5c49ea758",
+        "name": "Taliesin West",
+        "distanceM": 44,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.606,
+        "authorLon": -111.845
+      }
     },
     {
       "id": "pick-phx-lost-dutchman",
@@ -388,9 +599,19 @@
       ],
       "costCad": 10,
       "mapsQuery": "Lost Dutchman State Park, Phoenix",
-      "lat": 33.462,
-      "lon": -111.48,
-      "dayTrip": true
+      "lat": 33.45947,
+      "lon": -111.48002,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "77ef271e-6ef2-4e37-8cf6-63b9b3559934",
+        "name": "Lost Dutchman State Park",
+        "distanceM": 282,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.462,
+        "authorLon": -111.48
+      }
     },
     {
       "id": "pick-phx-sedona",
@@ -405,9 +626,19 @@
         "views"
       ],
       "mapsQuery": "Sedona, Phoenix",
-      "lat": 34.87,
-      "lon": -111.761,
-      "dayTrip": true
+      "lat": 34.87111,
+      "lon": -111.76183,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "66742ef3-674d-4a78-91d6-f3d7c64ce501",
+        "name": "Sedona",
+        "distanceM": 145,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.87,
+        "authorLon": -111.761
+      }
     }
   ],
   "areas": [

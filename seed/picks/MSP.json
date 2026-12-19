@@ -16,8 +16,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Walker Art Center, Minneapolis",
-      "lat": 44.968,
-      "lon": -93.289
+      "lat": 44.96841,
+      "lon": -93.28876,
+      "verified": {
+        "source": "overture",
+        "id": "110db3fd-a77f-4f84-a4d2-03c9a5462354",
+        "name": "Walker Art Center",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.968,
+        "authorLon": -93.289
+      }
     },
     {
       "id": "pick-msp-minneapolis-sculpture-garden",
@@ -33,8 +43,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Minneapolis Sculpture Garden, Minneapolis",
-      "lat": 44.97,
-      "lon": -93.289
+      "lat": 44.97027,
+      "lon": -93.2889,
+      "verified": {
+        "source": "overture",
+        "id": "58560b52-d451-4c02-8706-6395463b2236",
+        "name": "Minneapolis Sculpture Garden",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.97,
+        "authorLon": -93.289
+      }
     },
     {
       "id": "pick-msp-mia",
@@ -51,8 +71,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Minneapolis Institute of Art, Minneapolis",
-      "lat": 44.958,
-      "lon": -93.274
+      "lat": 44.95864,
+      "lon": -93.27389,
+      "verified": {
+        "source": "overture",
+        "id": "79ecc0a3-41f6-433f-b55a-bac2f934d06c",
+        "name": "Minneapolis Institute of Art",
+        "distanceM": 72,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.958,
+        "authorLon": -93.274
+      }
     },
     {
       "id": "pick-msp-mill-city-museum",
@@ -70,8 +100,18 @@
       ],
       "costCad": 20,
       "mapsQuery": "Mill City Museum, Minneapolis",
-      "lat": 44.979,
-      "lon": -93.257
+      "lat": 44.97871,
+      "lon": -93.25732,
+      "verified": {
+        "source": "overture",
+        "id": "5be18e67-00bc-4329-801f-fa6c3a0c0fff",
+        "name": "Mill City Museum",
+        "distanceM": 40,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.979,
+        "authorLon": -93.257
+      }
     },
     {
       "id": "pick-msp-stone-arch-bridge",
@@ -88,8 +128,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Stone Arch Bridge, Minneapolis",
-      "lat": 44.981,
-      "lon": -93.253
+      "lat": 44.98079,
+      "lon": -93.2536,
+      "verified": {
+        "source": "overture",
+        "id": "de860342-4074-48f4-a344-fd39a530b5d3",
+        "name": "Stone Arch Bridge",
+        "distanceM": 53,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.981,
+        "authorLon": -93.253
+      }
     },
     {
       "id": "pick-msp-guthrie-theater",
@@ -105,8 +155,18 @@
         "views"
       ],
       "mapsQuery": "Guthrie Theater, Minneapolis",
-      "lat": 44.978,
-      "lon": -93.255
+      "lat": 44.97819,
+      "lon": -93.2559,
+      "verified": {
+        "source": "overture",
+        "id": "df4fa67b-e279-4455-b95c-e4f5d0dae238",
+        "name": "Guthrie Theater",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.978,
+        "authorLon": -93.255
+      }
     },
     {
       "id": "pick-msp-weisman-art-museum",
@@ -122,8 +182,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Weisman Art Museum, Minneapolis",
-      "lat": 44.973,
-      "lon": -93.237
+      "lat": 44.97307,
+      "lon": -93.2374,
+      "verified": {
+        "source": "overture",
+        "id": "b78b3b06-2e55-4c7e-8be6-08ee124cf0c8",
+        "name": "Weisman Art Museum",
+        "distanceM": 32,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.973,
+        "authorLon": -93.237
+      }
     },
     {
       "id": "pick-msp-american-swedish-institute",
@@ -139,8 +209,18 @@
       ],
       "costCad": 20,
       "mapsQuery": "American Swedish Institute, Minneapolis",
-      "lat": 44.955,
-      "lon": -93.267
+      "lat": 44.95518,
+      "lon": -93.26585,
+      "verified": {
+        "source": "overture",
+        "id": "8ef77590-53c0-4172-9e7b-e8a98ec73d50",
+        "name": "American Swedish Institute",
+        "distanceM": 92,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.955,
+        "authorLon": -93.267
+      }
     },
     {
       "id": "pick-msp-basilica-of-saint-mary",
@@ -156,8 +236,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Basilica of Saint Mary, Minneapolis",
-      "lat": 44.973,
-      "lon": -93.285
+      "lat": 44.97305,
+      "lon": -93.28625,
+      "verified": {
+        "source": "overture",
+        "id": "b44bcf04-2743-4bc2-9166-71f9acb166f9",
+        "name": "Basilica of Saint Mary",
+        "distanceM": 98,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.973,
+        "authorLon": -93.285
+      }
     },
     {
       "id": "pick-msp-cathedral-of-saint-paul",
@@ -174,8 +264,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cathedral of Saint Paul, Minneapolis",
-      "lat": 44.947,
-      "lon": -93.109
+      "lat": 44.94686,
+      "lon": -93.10911,
+      "verified": {
+        "source": "overture",
+        "id": "f31ab129-bf14-4298-98d9-2ccb0c2b27ca",
+        "name": "Cathedral of Saint Paul",
+        "distanceM": 18,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.947,
+        "authorLon": -93.109
+      }
     },
     {
       "id": "pick-msp-minnehaha-falls",
@@ -192,8 +292,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Minnehaha Falls, Minneapolis",
-      "lat": 44.915,
-      "lon": -93.211
+      "lat": 44.9152,
+      "lon": -93.21114,
+      "verified": {
+        "source": "overture",
+        "id": "3e98f350-9992-4d71-8bdf-937f55f66b31",
+        "name": "Minnehaha Falls",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.915,
+        "authorLon": -93.211
+      }
     },
     {
       "id": "pick-msp-bde-maka-ska",
@@ -210,8 +320,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bde Maka Ska, Minneapolis",
-      "lat": 44.948,
-      "lon": -93.311
+      "lat": 44.94815,
+      "lon": -93.30658,
+      "verified": {
+        "source": "overture",
+        "id": "8b296d99-efa5-41b8-88a0-88e78aed58b8",
+        "name": "Bde Maka Ska",
+        "distanceM": 348,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.948,
+        "authorLon": -93.311
+      }
     },
     {
       "id": "pick-msp-lake-harriet-bandshell",
@@ -227,8 +347,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Lake Harriet Bandshell, Minneapolis",
-      "lat": 44.922,
-      "lon": -93.306
+      "lat": 44.92833,
+      "lon": -93.30798,
+      "verified": {
+        "source": "overture",
+        "id": "167583bc-20ab-4e8a-b9e5-4f140374d32d",
+        "name": "Lake Harriet Bandshell",
+        "distanceM": 721,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.922,
+        "authorLon": -93.306
+      }
     },
     {
       "id": "pick-msp-como-park-zoo",
@@ -245,8 +375,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Como Park Zoo & Conservatory, Minneapolis",
-      "lat": 44.981,
-      "lon": -93.152
+      "lat": 44.9812,
+      "lon": -93.15246,
+      "verified": {
+        "source": "overture",
+        "id": "0ee8bfcd-9032-430a-88c2-fc29d0ab0b98",
+        "name": "Como Park Zoo & Conservatory",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.981,
+        "authorLon": -93.152
+      }
     },
     {
       "id": "pick-msp-midtown-global-market",
@@ -262,8 +402,18 @@
         "families"
       ],
       "mapsQuery": "Midtown Global Market, Minneapolis",
-      "lat": 44.948,
-      "lon": -93.261
+      "lat": 44.94871,
+      "lon": -93.26051,
+      "verified": {
+        "source": "overture",
+        "id": "a122050e-f708-4899-803a-6c7dc0eece3a",
+        "name": "Midtown Global Market",
+        "distanceM": 88,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.948,
+        "authorLon": -93.261
+      }
     },
     {
       "id": "pick-msp-mill-city-farmers-market",
@@ -278,8 +428,18 @@
         "families"
       ],
       "mapsQuery": "Mill City Farmers Market, Minneapolis",
-      "lat": 44.978,
-      "lon": -93.256
+      "lat": 44.97853,
+      "lon": -93.25636,
+      "verified": {
+        "source": "overture",
+        "id": "8c951ab3-0ffc-4a5b-bc94-5b7d21a8306a",
+        "name": "Mill City Farmers Market",
+        "distanceM": 65,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.978,
+        "authorLon": -93.256
+      }
     },
     {
       "id": "pick-msp-eat-street",
@@ -294,8 +454,18 @@
         "families"
       ],
       "mapsQuery": "Eat Street, Nicollet Avenue, Minneapolis",
-      "lat": 44.955,
-      "lon": -93.278
+      "lat": 44.95777,
+      "lon": -93.27687,
+      "verified": {
+        "source": "overture",
+        "id": "89c74282-4b22-4dac-a9e0-97382edeaf2d",
+        "name": "Eat Street",
+        "distanceM": 320,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.955,
+        "authorLon": -93.278
+      }
     },
     {
       "id": "pick-msp-matts-bar",
@@ -309,7 +479,8 @@
       "goodFor": [],
       "mapsQuery": "Matt's Bar, Minneapolis",
       "lat": 44.934,
-      "lon": -93.232
+      "lon": -93.232,
+      "verified": null
     },
     {
       "id": "pick-msp-hmong-village",
@@ -325,8 +496,18 @@
         "families"
       ],
       "mapsQuery": "Hmong Village, Minneapolis",
-      "lat": 44.957,
-      "lon": -93.034
+      "lat": 44.97156,
+      "lon": -93.0457,
+      "verified": {
+        "source": "overture",
+        "id": "51ca8e28-554f-467c-baff-a02640d0e84e",
+        "name": "Hmong Village",
+        "distanceM": 1862,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.957,
+        "authorLon": -93.034
+      }
     },
     {
       "id": "pick-msp-surly-brewing",
@@ -343,7 +524,8 @@
       ],
       "mapsQuery": "Surly Brewing, Minneapolis",
       "lat": 44.973,
-      "lon": -93.209
+      "lon": -93.209,
+      "verified": null
     },
     {
       "id": "pick-msp-first-avenue",
@@ -360,7 +542,8 @@
       ],
       "mapsQuery": "First Avenue, Minneapolis",
       "lat": 44.979,
-      "lon": -93.276
+      "lon": -93.276,
+      "verified": null
     },
     {
       "id": "pick-msp-target-field",
@@ -376,8 +559,18 @@
         "views"
       ],
       "mapsQuery": "Target Field, Minneapolis",
-      "lat": 44.982,
-      "lon": -93.278
+      "lat": 44.98175,
+      "lon": -93.27766,
+      "verified": {
+        "source": "overture",
+        "id": "e50334e4-ec81-469e-9034-f48c5bce7e2b",
+        "name": "Target Field",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.982,
+        "authorLon": -93.278
+      }
     },
     {
       "id": "pick-msp-mall-of-america",
@@ -393,8 +586,18 @@
         "families"
       ],
       "mapsQuery": "Mall of America, Minneapolis",
-      "lat": 44.855,
-      "lon": -93.242
+      "lat": 44.85486,
+      "lon": -93.24223,
+      "verified": {
+        "source": "overture",
+        "id": "24a09ce0-f657-478e-92ad-1ba6646b3b0a",
+        "name": "Mall of America",
+        "distanceM": 24,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.855,
+        "authorLon": -93.242
+      }
     },
     {
       "id": "pick-msp-stillwater",
@@ -410,9 +613,19 @@
         "views"
       ],
       "mapsQuery": "Downtown Stillwater, Minnesota",
-      "lat": 45.056,
-      "lon": -92.806,
-      "dayTrip": true
+      "lat": 45.05583,
+      "lon": -92.80535,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "432a7561-4138-4954-884f-a9dddeae8c5e",
+        "name": "Downtown Stillwater",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.056,
+        "authorLon": -92.806
+      }
     }
   ],
   "areas": [

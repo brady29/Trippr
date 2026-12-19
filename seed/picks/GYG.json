@@ -18,7 +18,8 @@
       "costCad": 6,
       "mapsQuery": "Bulguksa Temple, Gyeongju",
       "lat": 35.79,
-      "lon": 129.332
+      "lon": 129.332,
+      "verified": null
     },
     {
       "id": "pick-gyg-seokguram",
@@ -35,8 +36,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Seokguram Grotto, Gyeongju",
-      "lat": 35.795,
-      "lon": 129.349
+      "lat": 35.79479,
+      "lon": 129.34923,
+      "verified": {
+        "source": "overture",
+        "id": "9d658d02-5604-46f8-8080-aa4f157044cd",
+        "name": "석굴암",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.795,
+        "authorLon": 129.349
+      }
     },
     {
       "id": "pick-gyg-daereungwon",
@@ -53,8 +64,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Daereungwon Tomb Complex, Gyeongju",
-      "lat": 35.838,
-      "lon": 129.211
+      "lat": 35.8381,
+      "lon": 129.21234,
+      "verified": {
+        "source": "overture",
+        "id": "f3057c8b-544d-4acd-9b6f-883e77c12b07",
+        "name": "대릉원",
+        "distanceM": 121,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.838,
+        "authorLon": 129.211
+      }
     },
     {
       "id": "pick-gyg-cheomseongdae",
@@ -71,8 +92,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cheomseongdae Observatory, Gyeongju",
-      "lat": 35.835,
-      "lon": 129.219
+      "lat": 35.83465,
+      "lon": 129.21898,
+      "verified": {
+        "source": "overture",
+        "id": "dc11ed73-5544-46b3-8320-355001beb9ec",
+        "name": "첨성대",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.835,
+        "authorLon": 129.219
+      }
     },
     {
       "id": "pick-gyg-donggung-wolji",
@@ -90,8 +121,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Donggung Palace and Wolji Pond, Gyeongju",
-      "lat": 35.835,
-      "lon": 129.226
+      "lat": 35.83476,
+      "lon": 129.22649,
+      "verified": {
+        "source": "overture",
+        "id": "49694834-199d-4d6d-ae32-16f1579c0072",
+        "name": "Donggung Palace and Wolji Pond",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.835,
+        "authorLon": 129.226
+      }
     },
     {
       "id": "pick-gyg-gyeongju-national-museum",
@@ -110,7 +151,8 @@
       "costCad": 0,
       "mapsQuery": "Gyeongju National Museum, Gyeongju",
       "lat": 35.829,
-      "lon": 129.228
+      "lon": 129.228,
+      "verified": null
     },
     {
       "id": "pick-gyg-hwangnyongsa-site",
@@ -125,8 +167,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Hwangnyongsa Temple Site, Gyeongju",
-      "lat": 35.837,
-      "lon": 129.234
+      "lat": 35.83934,
+      "lon": 129.23347,
+      "verified": {
+        "source": "overture",
+        "id": "b7b15531-b1c0-4a59-b999-9699219fa63e",
+        "name": "황룡사지",
+        "distanceM": 264,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.837,
+        "authorLon": 129.234
+      }
     },
     {
       "id": "pick-gyg-bunhwangsa",
@@ -141,8 +193,18 @@
       "goodFor": [],
       "costCad": 2,
       "mapsQuery": "Bunhwangsa Temple, Gyeongju",
-      "lat": 35.84,
-      "lon": 129.233
+      "lat": 35.84087,
+      "lon": 129.23369,
+      "verified": {
+        "source": "overture",
+        "id": "505fcf0a-264a-4bc9-9682-7b3243bdd612",
+        "name": "분황사",
+        "distanceM": 115,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.84,
+        "authorLon": 129.233
+      }
     },
     {
       "id": "pick-gyg-gyochon-village",
@@ -160,7 +222,8 @@
       "costCad": 0,
       "mapsQuery": "Gyochon Traditional Village, Gyeongju",
       "lat": 35.83,
-      "lon": 129.215
+      "lon": 129.215,
+      "verified": null
     },
     {
       "id": "pick-gyg-woljeonggyo",
@@ -177,8 +240,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Woljeonggyo Bridge, Gyeongju",
-      "lat": 35.829,
-      "lon": 129.217
+      "lat": 35.82944,
+      "lon": 129.21727,
+      "verified": {
+        "source": "overture",
+        "id": "cbd75a9a-6944-4612-8d4f-40b8879eaa14",
+        "name": "경주 월정교",
+        "distanceM": 54,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 35.829,
+        "authorLon": 129.217
+      }
     },
     {
       "id": "pick-gyg-hwangnidan-gil",
@@ -194,8 +267,18 @@
         "families"
       ],
       "mapsQuery": "Hwangnidan-gil, Gyeongju",
-      "lat": 35.837,
-      "lon": 129.209
+      "lat": 35.83331,
+      "lon": 129.20901,
+      "verified": {
+        "source": "overture",
+        "id": "b88cef2a-b5be-4688-bea8-ea0dcc9f5f4a",
+        "name": "섟 황리단길",
+        "distanceM": 410,
+        "score": 0.923,
+        "release": "2026-12-16.0",
+        "authorLat": 35.837,
+        "authorLon": 129.209
+      }
     },
     {
       "id": "pick-gyg-namsan-samneung",
@@ -213,7 +296,8 @@
       "costCad": 0,
       "mapsQuery": "Namsan Samneung Valley Trail, Gyeongju",
       "lat": 35.808,
-      "lon": 129.207
+      "lon": 129.207,
+      "verified": null
     },
     {
       "id": "pick-gyg-yangdong-village",
@@ -230,8 +314,18 @@
       ],
       "costCad": 4,
       "mapsQuery": "Yangdong Folk Village, Gyeongju",
-      "lat": 35.996,
-      "lon": 129.256
+      "lat": 36.00008,
+      "lon": 129.25287,
+      "verified": {
+        "source": "overture",
+        "id": "cebe6b77-1eef-4aac-9979-cd87eb99a14f",
+        "name": "Yangdong Village",
+        "distanceM": 534,
+        "score": 0.882,
+        "release": "2026-12-16.0",
+        "authorLat": 35.996,
+        "authorLon": 129.256
+      }
     },
     {
       "id": "pick-gyg-bomun-lake",
@@ -249,8 +343,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bomun Lake, Gyeongju",
-      "lat": 35.845,
-      "lon": 129.285
+      "lat": 35.84316,
+      "lon": 129.28363,
+      "verified": {
+        "source": "overture",
+        "id": "04bb18d9-1b79-4d58-98ba-328c061b2b22",
+        "name": "Cafe Aden Bomun Lake",
+        "distanceM": 239,
+        "score": 0.818,
+        "release": "2026-12-16.0",
+        "authorLat": 35.845,
+        "authorLon": 129.285
+      }
     },
     {
       "id": "pick-gyg-gyeongju-world",
@@ -267,7 +371,8 @@
       ],
       "mapsQuery": "Gyeongju World, Gyeongju",
       "lat": 35.838,
-      "lon": 129.284
+      "lon": 129.284,
+      "verified": null
     },
     {
       "id": "pick-gyg-hwangnam-bread",
@@ -283,8 +388,18 @@
         "families"
       ],
       "mapsQuery": "Hwangnam Bread, Gyeongju",
-      "lat": 35.838,
-      "lon": 129.21
+      "lat": 35.84081,
+      "lon": 129.2137,
+      "verified": {
+        "source": "overture",
+        "id": "35d1db2b-50dc-4af7-a044-aa0686cf73de",
+        "name": "황남빵",
+        "distanceM": 457,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.838,
+        "authorLon": 129.21
+      }
     },
     {
       "id": "pick-gyg-jungang-market",
@@ -301,8 +416,18 @@
         "rain"
       ],
       "mapsQuery": "Gyeongju Jungang Market, Gyeongju",
-      "lat": 35.844,
-      "lon": 129.207
+      "lat": 35.84404,
+      "lon": 129.20636,
+      "verified": {
+        "source": "overture",
+        "id": "77848da4-1c46-4ced-b8ce-fa6a1d5af072",
+        "name": "경주중앙시장",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.844,
+        "authorLon": 129.207
+      }
     },
     {
       "id": "pick-gyg-munmu-underwater-tomb",
@@ -319,9 +444,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Tomb of King Munmu, Gyeongju",
-      "lat": 35.739,
-      "lon": 129.488,
-      "dayTrip": true
+      "lat": 35.73921,
+      "lon": 129.48386,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "fb83e315-0315-4f0e-bcfc-534cbf1c6ad2",
+        "name": "문무대왕릉",
+        "distanceM": 375,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.739,
+        "authorLon": 129.488
+      }
     }
   ],
   "areas": [

@@ -18,8 +18,18 @@
       ],
       "costCad": 9,
       "mapsQuery": "Todai-ji, Nara",
-      "lat": 34.689,
-      "lon": 135.84
+      "lat": 34.68373,
+      "lon": 135.8219,
+      "verified": {
+        "source": "overture",
+        "id": "22d2e415-68fa-4287-891b-62131cd8c38b",
+        "name": "Todai-ji",
+        "distanceM": 1756,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.689,
+        "authorLon": 135.84
+      }
     },
     {
       "id": "pick-nac-nara-park",
@@ -36,8 +46,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Nara Park, Nara",
-      "lat": 34.685,
-      "lon": 135.843
+      "lat": 34.67817,
+      "lon": 135.8405,
+      "verified": {
+        "source": "overture",
+        "id": "596d8954-b5b6-4a3d-9116-5e4c398c31cf",
+        "name": "奈良公園",
+        "distanceM": 793,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.685,
+        "authorLon": 135.843
+      }
     },
     {
       "id": "pick-nac-kasuga-taisha",
@@ -54,8 +74,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Kasuga Taisha, Nara",
-      "lat": 34.681,
-      "lon": 135.848
+      "lat": 34.68111,
+      "lon": 135.84824,
+      "verified": {
+        "source": "overture",
+        "id": "b9ee3cf3-8427-46d1-8b50-71fdf9a2caac",
+        "name": "春日大社",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.681,
+        "authorLon": 135.848
+      }
     },
     {
       "id": "pick-nac-kofukuji",
@@ -72,8 +102,18 @@
       ],
       "costCad": 9,
       "mapsQuery": "Kofuku-ji, Nara",
-      "lat": 34.683,
-      "lon": 135.831
+      "lat": 34.6824,
+      "lon": 135.83064,
+      "verified": {
+        "source": "overture",
+        "id": "08ec3b94-f975-43a8-9f20-a327b33d7bca",
+        "name": "興福寺 額塚",
+        "distanceM": 74,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 34.683,
+        "authorLon": 135.831
+      }
     },
     {
       "id": "pick-nac-nigatsudo",
@@ -91,7 +131,8 @@
       "costCad": 0,
       "mapsQuery": "Nigatsu-do, Nara",
       "lat": 34.689,
-      "lon": 135.844
+      "lon": 135.844,
+      "verified": null
     },
     {
       "id": "pick-nac-nara-national-museum",
@@ -108,8 +149,18 @@
       ],
       "costCad": 9,
       "mapsQuery": "Nara National Museum, Nara",
-      "lat": 34.683,
-      "lon": 135.838
+      "lat": 34.68358,
+      "lon": 135.83661,
+      "verified": {
+        "source": "overture",
+        "id": "cda38c0c-8fa4-4c90-b4ab-f918ee20f6b8",
+        "name": "奈良国立博物館",
+        "distanceM": 143,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.683,
+        "authorLon": 135.838
+      }
     },
     {
       "id": "pick-nac-isuien",
@@ -126,8 +177,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Isuien Garden, Nara",
-      "lat": 34.686,
-      "lon": 135.836
+      "lat": 34.68562,
+      "lon": 135.83752,
+      "verified": {
+        "source": "overture",
+        "id": "227fa42a-3921-4574-9fcf-b28e10d2c31a",
+        "name": "Isuien",
+        "distanceM": 146,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.686,
+        "authorLon": 135.836
+      }
     },
     {
       "id": "pick-nac-mount-wakakusa",
@@ -144,8 +205,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Mount Wakakusa, Nara",
-      "lat": 34.688,
-      "lon": 135.854
+      "lat": 34.69108,
+      "lon": 135.85439,
+      "verified": {
+        "source": "overture",
+        "id": "4d266b82-657c-4a6a-b002-857efd2e3b14",
+        "name": "Mount Wakakusa",
+        "distanceM": 345,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.688,
+        "authorLon": 135.854
+      }
     },
     {
       "id": "pick-nac-naramachi",
@@ -162,8 +233,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Naramachi, Nara",
-      "lat": 34.677,
-      "lon": 135.83
+      "lat": 34.67968,
+      "lon": 135.83073,
+      "verified": {
+        "source": "overture",
+        "id": "276c979a-746f-42e8-bd8c-48e1fe944686",
+        "name": "ならまち",
+        "distanceM": 305,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.677,
+        "authorLon": 135.83
+      }
     },
     {
       "id": "pick-nac-higashimuki",
@@ -179,8 +260,18 @@
         "rain"
       ],
       "mapsQuery": "Higashimuki Shopping Street, Nara",
-      "lat": 34.683,
-      "lon": 135.828
+      "lat": 34.68359,
+      "lon": 135.82889,
+      "verified": {
+        "source": "overture",
+        "id": "27bb8d1f-a687-49c1-a260-648be4bbe216",
+        "name": "Nara Higashimuki Shopping Street",
+        "distanceM": 104,
+        "score": 0.926,
+        "release": "2026-12-16.0",
+        "authorLat": 34.683,
+        "authorLon": 135.828
+      }
     },
     {
       "id": "pick-nac-nakatanidou",
@@ -196,8 +287,18 @@
         "families"
       ],
       "mapsQuery": "Nakatanidou, Nara",
-      "lat": 34.682,
-      "lon": 135.829
+      "lat": 34.68204,
+      "lon": 135.82895,
+      "verified": {
+        "source": "overture",
+        "id": "148bf085-7350-4ee4-bb9f-e815581e8ac1",
+        "name": "中谷堂",
+        "distanceM": 6,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.682,
+        "authorLon": 135.829
+      }
     },
     {
       "id": "pick-nac-hiraso",
@@ -211,8 +312,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Hiraso, Nara",
-      "lat": 34.679,
-      "lon": 135.831
+      "lat": 34.68007,
+      "lon": 135.83047,
+      "verified": {
+        "source": "overture",
+        "id": "010868a1-0edc-4738-9749-ceee522127e4",
+        "name": "Hiraso",
+        "distanceM": 128,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.679,
+        "authorLon": 135.831
+      }
     },
     {
       "id": "pick-nac-harushika",
@@ -228,8 +339,18 @@
         "rain"
       ],
       "mapsQuery": "Harushika Sake Brewery, Nara",
-      "lat": 34.677,
-      "lon": 135.833
+      "lat": 34.6771,
+      "lon": 135.83434,
+      "verified": {
+        "source": "overture",
+        "id": "b4ea9794-ae6b-4a69-b1b2-59570dcd13fc",
+        "name": "Harushika Sake Brewery Store",
+        "distanceM": 123,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.677,
+        "authorLon": 135.833
+      }
     },
     {
       "id": "pick-nac-heijo-palace",
@@ -247,8 +368,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Heijo Palace Site, Nara",
-      "lat": 34.691,
-      "lon": 135.796
+      "lat": 34.69334,
+      "lon": 135.79468,
+      "verified": {
+        "source": "overture",
+        "id": "cef46ba2-6e2b-4673-ab63-15956c45ee8a",
+        "name": "平城宮跡",
+        "distanceM": 287,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.691,
+        "authorLon": 135.796
+      }
     },
     {
       "id": "pick-nac-toshodaiji",
@@ -263,8 +394,18 @@
       "goodFor": [],
       "costCad": 11,
       "mapsQuery": "Toshodai-ji, Nara",
-      "lat": 34.676,
-      "lon": 135.785
+      "lat": 34.6833,
+      "lon": 135.79999,
+      "verified": {
+        "source": "overture",
+        "id": "d3e2a4d5-d3a0-4999-8048-4b7c534a3c25",
+        "name": "唐招提寺",
+        "distanceM": 1593,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.676,
+        "authorLon": 135.785
+      }
     },
     {
       "id": "pick-nac-yakushiji",
@@ -279,8 +420,18 @@
       "goodFor": [],
       "costCad": 11,
       "mapsQuery": "Yakushi-ji, Nara",
-      "lat": 34.668,
-      "lon": 135.784
+      "lat": 34.66813,
+      "lon": 135.78391,
+      "verified": {
+        "source": "overture",
+        "id": "f5a9267e-db7e-467e-ae64-5203ee1c7164",
+        "name": "薬師寺 西塔",
+        "distanceM": 16,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 34.668,
+        "authorLon": 135.784
+      }
     },
     {
       "id": "pick-nac-horyuji",
@@ -295,8 +446,18 @@
       "goodFor": [],
       "costCad": 17,
       "mapsQuery": "Horyu-ji, Nara",
-      "lat": 34.614,
-      "lon": 135.734
+      "lat": 34.61427,
+      "lon": 135.73422,
+      "verified": {
+        "source": "overture",
+        "id": "bfaeab95-1d28-44ed-8d3e-e1f427185572",
+        "name": "Horyu-ji",
+        "distanceM": 36,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.614,
+        "authorLon": 135.734
+      }
     },
     {
       "id": "pick-nac-yoshino",
@@ -312,9 +473,19 @@
         "views"
       ],
       "mapsQuery": "Kinpusen-ji, Yoshino",
-      "lat": 34.367,
-      "lon": 135.858,
-      "dayTrip": true
+      "lat": 34.37256,
+      "lon": 135.85535,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "7361b2b0-eeb9-4b01-b301-5669fadc595b",
+        "name": "吉野山",
+        "distanceM": 664,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.367,
+        "authorLon": 135.858
+      }
     }
   ],
   "areas": [

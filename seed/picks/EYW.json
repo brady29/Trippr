@@ -16,8 +16,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "Ernest Hemingway Home and Museum, Key West",
-      "lat": 24.551,
-      "lon": -81.801
+      "lat": 24.55118,
+      "lon": -81.80061,
+      "verified": {
+        "source": "overture",
+        "id": "bd96beaa-5668-42ad-a2aa-3221d7ddb9fc",
+        "name": "The Hemingway Home and Museum",
+        "distanceM": 44,
+        "score": 0.812,
+        "release": "2026-12-16.0",
+        "authorLat": 24.551,
+        "authorLon": -81.801
+      }
     },
     {
       "id": "pick-eyw-mallory-square",
@@ -34,8 +44,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Mallory Square, Key West",
-      "lat": 24.56,
-      "lon": -81.807
+      "lat": 24.55882,
+      "lon": -81.80689,
+      "verified": {
+        "source": "overture",
+        "id": "4856c149-75bd-4c17-9f88-9057c6059bec",
+        "name": "The Shops at Mallory Square",
+        "distanceM": 131,
+        "score": 0.839,
+        "release": "2026-12-16.0",
+        "authorLat": 24.56,
+        "authorLon": -81.807
+      }
     },
     {
       "id": "pick-eyw-duval-street",
@@ -51,8 +71,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Duval Street, Key West",
-      "lat": 24.555,
-      "lon": -81.802
+      "lat": 24.55387,
+      "lon": -81.80154,
+      "verified": {
+        "source": "overture",
+        "id": "ae5fc731-7e25-46f6-b3da-3306800f2314",
+        "name": "Duval Street",
+        "distanceM": 134,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.555,
+        "authorLon": -81.802
+      }
     },
     {
       "id": "pick-eyw-southernmost-point",
@@ -68,8 +98,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Southernmost Point Buoy, Key West",
-      "lat": 24.547,
-      "lon": -81.798
+      "lat": 24.5468,
+      "lon": -81.79727,
+      "verified": {
+        "source": "overture",
+        "id": "d284884c-54f4-4677-aafd-b022e994faac",
+        "name": "Southernmost Point Buoy - original",
+        "distanceM": 77,
+        "score": 0.84,
+        "release": "2026-12-16.0",
+        "authorLat": 24.547,
+        "authorLon": -81.798
+      }
     },
     {
       "id": "pick-eyw-fort-zachary-taylor",
@@ -86,8 +126,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Fort Zachary Taylor Historic State Park, Key West",
-      "lat": 24.546,
-      "lon": -81.81
+      "lat": 24.54655,
+      "lon": -81.81006,
+      "verified": {
+        "source": "overture",
+        "id": "50ab7b46-6a9f-49f1-9135-a8655e3c4bf5",
+        "name": "Fort Zachary Taylor Historic State Park Beach",
+        "distanceM": 61,
+        "score": 0.923,
+        "release": "2026-12-16.0",
+        "authorLat": 24.546,
+        "authorLon": -81.81
+      }
     },
     {
       "id": "pick-eyw-key-west-lighthouse",
@@ -104,7 +154,8 @@
       "costCad": 25,
       "mapsQuery": "Key West Lighthouse and Keeper's Quarters, Key West",
       "lat": 24.551,
-      "lon": -81.801
+      "lon": -81.801,
+      "verified": null
     },
     {
       "id": "pick-eyw-truman-little-white-house",
@@ -120,8 +171,18 @@
       ],
       "costCad": 35,
       "mapsQuery": "Harry S. Truman Little White House, Key West",
-      "lat": 24.556,
-      "lon": -81.806
+      "lat": 24.55629,
+      "lon": -81.80683,
+      "verified": {
+        "source": "overture",
+        "id": "99353c0a-3903-4f29-a4bd-0b639e4541fd",
+        "name": "Truman Little White House",
+        "distanceM": 90,
+        "score": 0.85,
+        "release": "2026-12-16.0",
+        "authorLat": 24.556,
+        "authorLon": -81.806
+      }
     },
     {
       "id": "pick-eyw-butterfly-conservatory",
@@ -138,8 +199,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Key West Butterfly and Nature Conservatory, Key West",
-      "lat": 24.548,
-      "lon": -81.797
+      "lat": 24.5476,
+      "lon": -81.79678,
+      "verified": {
+        "source": "overture",
+        "id": "5f6e7450-7e9a-41c5-a8f5-965f3a5f8dae",
+        "name": "Key West Butterfly and Nature Conservatory",
+        "distanceM": 50,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.548,
+        "authorLon": -81.797
+      }
     },
     {
       "id": "pick-eyw-key-west-cemetery",
@@ -153,8 +224,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Key West Cemetery, Key West",
-      "lat": 24.553,
-      "lon": -81.798
+      "lat": 24.55681,
+      "lon": -81.79651,
+      "verified": {
+        "source": "overture",
+        "id": "52e37040-4815-49b6-b3b1-0e2c558c1cc6",
+        "name": "Key West Cemetery",
+        "distanceM": 450,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.553,
+        "authorLon": -81.798
+      }
     },
     {
       "id": "pick-eyw-mel-fisher-museum",
@@ -171,8 +252,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Mel Fisher Maritime Museum, Key West",
-      "lat": 24.558,
-      "lon": -81.806
+      "lat": 24.55794,
+      "lon": -81.8063,
+      "verified": {
+        "source": "overture",
+        "id": "9ebf024b-e4e7-4da2-916d-b0a7299def2d",
+        "name": "Mel Fisher Maritime Museum",
+        "distanceM": 32,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.558,
+        "authorLon": -81.806
+      }
     },
     {
       "id": "pick-eyw-historic-seaport",
@@ -189,8 +280,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Key West Historic Seaport, Key West",
-      "lat": 24.561,
-      "lon": -81.801
+      "lat": 24.5611,
+      "lon": -81.80134,
+      "verified": {
+        "source": "overture",
+        "id": "78cd4d66-c2a4-4197-bb9e-0e97668970d7",
+        "name": "Key West Historic Seaport",
+        "distanceM": 36,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.561,
+        "authorLon": -81.801
+      }
     },
     {
       "id": "pick-eyw-smathers-beach",
@@ -206,8 +307,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Smathers Beach, Key West",
-      "lat": 24.551,
-      "lon": -81.77
+      "lat": 24.55198,
+      "lon": -81.76881,
+      "verified": {
+        "source": "overture",
+        "id": "f0ba4af4-dbfd-49f7-947e-7492b16d6d25",
+        "name": "Smathers Beach",
+        "distanceM": 162,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.551,
+        "authorLon": -81.77
+      }
     },
     {
       "id": "pick-eyw-kermits-key-lime",
@@ -222,8 +333,18 @@
         "families"
       ],
       "mapsQuery": "Kermit's Key West Key Lime Shoppe, Key West",
-      "lat": 24.56,
-      "lon": -81.804
+      "lat": 24.56014,
+      "lon": -81.80643,
+      "verified": {
+        "source": "overture",
+        "id": "819be3bc-e697-4ce5-ab3a-c7756d7b5544",
+        "name": "Kermit’s Key West Key Lime Shoppe",
+        "distanceM": 247,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.56,
+        "authorLon": -81.804
+      }
     },
     {
       "id": "pick-eyw-blue-heaven",
@@ -238,8 +359,18 @@
         "families"
       ],
       "mapsQuery": "Blue Heaven, Key West",
-      "lat": 24.552,
-      "lon": -81.801
+      "lat": 24.55169,
+      "lon": -81.80269,
+      "verified": {
+        "source": "overture",
+        "id": "0384154d-7d32-4884-b0d8-d3c992accdcd",
+        "name": "Blue Heaven",
+        "distanceM": 174,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.552,
+        "authorLon": -81.801
+      }
     },
     {
       "id": "pick-eyw-bos-fish-wagon",
@@ -252,8 +383,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "B.O.'s Fish Wagon, Key West",
-      "lat": 24.559,
-      "lon": -81.8
+      "lat": 24.56043,
+      "lon": -81.80086,
+      "verified": {
+        "source": "overture",
+        "id": "0935bfe6-66e9-4d33-bdc4-3cd6da61d6d7",
+        "name": "B.O.'s Fish Wagon",
+        "distanceM": 181,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.559,
+        "authorLon": -81.8
+      }
     },
     {
       "id": "pick-eyw-green-parrot",
@@ -268,8 +409,18 @@
         "nightlife"
       ],
       "mapsQuery": "Green Parrot Bar, Key West",
-      "lat": 24.552,
-      "lon": -81.802
+      "lat": 24.55409,
+      "lon": -81.80298,
+      "verified": {
+        "source": "overture",
+        "id": "b60900dc-976c-482c-960e-6cc145d861c8",
+        "name": "Green Parrot Bar",
+        "distanceM": 253,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.552,
+        "authorLon": -81.802
+      }
     },
     {
       "id": "pick-eyw-sloppy-joes",
@@ -284,8 +435,18 @@
         "nightlife"
       ],
       "mapsQuery": "Sloppy Joe's Bar, Key West",
-      "lat": 24.559,
-      "lon": -81.805
+      "lat": 24.55908,
+      "lon": -81.80499,
+      "verified": {
+        "source": "overture",
+        "id": "a674f14b-5a28-4286-bf24-bfd23fb7738b",
+        "name": "Sloppy Joe's Bar",
+        "distanceM": 9,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.559,
+        "authorLon": -81.805
+      }
     },
     {
       "id": "pick-eyw-captain-tonys",
@@ -301,7 +462,8 @@
       ],
       "mapsQuery": "Captain Tony's Saloon, Key West",
       "lat": 24.559,
-      "lon": -81.805
+      "lon": -81.805,
+      "verified": null
     },
     {
       "id": "pick-eyw-dry-tortugas",
@@ -317,9 +479,19 @@
         "families"
       ],
       "mapsQuery": "Dry Tortugas National Park, Key West",
-      "lat": 24.628,
-      "lon": -82.873,
-      "dayTrip": true
+      "lat": 24.62848,
+      "lon": -82.87318,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "56667059-f35e-4969-98b6-98d3eb00df0d",
+        "name": "Dry Tortugas National Park",
+        "distanceM": 56,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.628,
+        "authorLon": -82.873
+      }
     },
     {
       "id": "pick-eyw-bahia-honda",
@@ -336,9 +508,19 @@
       ],
       "costCad": 10,
       "mapsQuery": "Bahia Honda State Park, Key West",
-      "lat": 24.656,
-      "lon": -81.277,
-      "dayTrip": true
+      "lat": 24.65511,
+      "lon": -81.28039,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "2c684620-121e-4bad-9518-04c0f7568f21",
+        "name": "Bahia Honda State Park",
+        "distanceM": 356,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.656,
+        "authorLon": -81.277
+      }
     }
   ],
   "areas": [
