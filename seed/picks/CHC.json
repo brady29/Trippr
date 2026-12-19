@@ -98,9 +98,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Transitional Cathedral, Christchurch",
-      "lat": -43.534,
-      "lon": 172.643,
-      "verified": null
+      "lat": -43.53225,
+      "lon": 172.64307,
+      "verified": {
+        "source": "overture",
+        "id": "6fe8def3-0fa9-439d-a2bc-d34465a92b61",
+        "name": "Christchurch Transitional Cathedral",
+        "distanceM": 195,
+        "score": 0.778,
+        "release": "2026-12-16.0",
+        "authorLat": -43.534,
+        "authorLon": 172.643,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-chc-185-empty-chairs",
@@ -289,9 +299,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "New Regent Street, Christchurch",
-      "lat": -43.53,
-      "lon": 172.64,
-      "verified": null
+      "lat": -43.52905,
+      "lon": 172.63869,
+      "verified": {
+        "source": "overture",
+        "id": "728f2108-0c84-43a7-be06-33aa74c17b98",
+        "name": "New Regent Street Precinct",
+        "distanceM": 150,
+        "score": 0.789,
+        "release": "2026-12-16.0",
+        "authorLat": -43.53,
+        "authorLon": 172.64,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-chc-the-terrace",
@@ -440,9 +460,19 @@
         "families"
       ],
       "mapsQuery": "Orana Wildlife Park, Christchurch",
-      "lat": -43.464,
-      "lon": 172.585,
-      "verified": null
+      "lat": -43.46694,
+      "lon": 172.46315,
+      "verified": {
+        "source": "overture",
+        "id": "5f3aa109-3524-4d50-a06e-45fe21df89a0",
+        "name": "Orana Wildlife Park",
+        "distanceM": 9839,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -43.464,
+        "authorLon": 172.585,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-chc-sumner-beach",

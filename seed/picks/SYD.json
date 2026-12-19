@@ -480,9 +480,19 @@
         "rain"
       ],
       "mapsQuery": "Paddy's Markets Haymarket, Sydney",
-      "lat": -33.88,
-      "lon": 151.203,
-      "verified": null
+      "lat": -33.87987,
+      "lon": 151.20392,
+      "verified": {
+        "source": "overture",
+        "id": "170f450f-2a86-4491-a040-3be3efda79a4",
+        "name": "Paddy's Markets",
+        "distanceM": 86,
+        "score": 0.743,
+        "release": "2026-12-16.0",
+        "authorLat": -33.88,
+        "authorLon": 151.203,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-syd-carriageworks-market",
@@ -629,10 +639,20 @@
         "views"
       ],
       "mapsQuery": "Three Sisters Echo Point, Sydney",
-      "lat": -33.732,
-      "lon": 150.312,
+      "lat": -33.73211,
+      "lon": 150.3121,
       "dayTrip": true,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "7de686e9-06a3-4a9e-985b-79a3039a90c0",
+        "name": "The Three Sisters",
+        "distanceM": 15,
+        "score": 0.727,
+        "release": "2026-12-16.0",
+        "authorLat": -33.732,
+        "authorLon": 150.312,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-syd-hunter-valley",

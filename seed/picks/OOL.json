@@ -348,9 +348,19 @@
         "families"
       ],
       "mapsQuery": "Carrara Markets, Gold Coast",
-      "lat": -28.021,
-      "lon": 153.366,
-      "verified": null
+      "lat": -28.03115,
+      "lon": 153.39003,
+      "verified": {
+        "source": "overture",
+        "id": "bcb046db-a721-4b2b-b80c-2998089c7ff8",
+        "name": "Carrara Markets",
+        "distanceM": 2615,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -28.021,
+        "authorLon": 153.366,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-ool-cavill-avenue",

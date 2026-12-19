@@ -146,9 +146,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Cascades Female Factory, Hobart",
-      "lat": -42.893,
-      "lon": 147.295,
-      "verified": null
+      "lat": -42.8939,
+      "lon": 147.29933,
+      "verified": {
+        "source": "overture",
+        "id": "4f774399-92b6-4036-b55e-1658eb706c27",
+        "name": "Cascades Female Factory Historic Site",
+        "distanceM": 367,
+        "score": 0.778,
+        "release": "2026-12-16.0",
+        "authorLat": -42.893,
+        "authorLon": 147.295,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-hbr-theatre-royal",
@@ -365,10 +375,20 @@
         "families"
       ],
       "mapsQuery": "Bonorong Wildlife Sanctuary, Hobart",
-      "lat": -42.667,
-      "lon": 147.237,
+      "lat": -42.70875,
+      "lon": 147.27138,
       "dayTrip": true,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "4009c6be-0de7-4f03-b6c6-f4578c54ad92",
+        "name": "Bonorong Wildlife Sanctuary",
+        "distanceM": 5426,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -42.667,
+        "authorLon": 147.237,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-hbr-port-arthur",
@@ -411,10 +431,20 @@
         "views"
       ],
       "mapsQuery": "Bruny Island, Hobart",
-      "lat": -43.27,
-      "lon": 147.36,
+      "lat": -43.31483,
+      "lon": 147.31671,
       "dayTrip": true,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "9bd4f11d-9df0-4bda-b84e-7882ba73cb9c",
+        "name": "Bruny Island",
+        "distanceM": 6093,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -43.27,
+        "authorLon": 147.36,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-hbr-russell-falls",

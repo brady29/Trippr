@@ -120,9 +120,19 @@
         "rain"
       ],
       "mapsQuery": "Rwanda Art Museum, Kigali",
-      "lat": -1.966,
-      "lon": 30.14,
-      "verified": null
+      "lat": -1.97522,
+      "lon": 30.17297,
+      "verified": {
+        "source": "overture",
+        "id": "27076ec0-37af-4c95-82d4-03c1a240e370",
+        "name": "Rwanda Art Museum",
+        "distanceM": 3805,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -1.966,
+        "authorLon": 30.14,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kgl-inema-arts-center",
@@ -363,10 +373,20 @@
         "families"
       ],
       "mapsQuery": "Lake Muhazi, Kigali",
-      "lat": -1.851,
-      "lon": 30.3,
+      "lat": -1.85,
+      "lon": 30.4,
       "dayTrip": true,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "61228bc7-0712-419c-83d4-4ba7e672cfa1",
+        "name": "Lac Muhazi",
+        "distanceM": 11114,
+        "score": 0.749,
+        "release": "2026-12-16.0",
+        "authorLat": -1.851,
+        "authorLon": 30.3,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kgl-akagera",

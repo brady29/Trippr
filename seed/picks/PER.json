@@ -566,10 +566,20 @@
         "views"
       ],
       "mapsQuery": "Pinnacles Desert, Perth",
-      "lat": -30.606,
-      "lon": 115.158,
+      "lat": -30.5987,
+      "lon": 115.15791,
       "dayTrip": true,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "f6cdded1-5613-4a5e-bc5c-2c2fa87318a8",
+        "name": "The Pinnacles",
+        "distanceM": 811,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": -30.606,
+        "authorLon": 115.158,
+        "reviewed": true
+      }
     }
   ],
   "areas": [

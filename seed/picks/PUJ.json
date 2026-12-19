@@ -154,9 +154,19 @@
       ],
       "costCad": 35,
       "mapsQuery": "Reserva Ecológica Ojos Indígenas, Punta Cana",
-      "lat": 18.523,
-      "lon": -68.373,
-      "verified": null
+      "lat": 18.53866,
+      "lon": -68.35666,
+      "verified": {
+        "source": "overture",
+        "id": "694a8cb4-0884-4ac3-894d-21051fcb3a27",
+        "name": "Indigenous Eyes Ecological Forest Reserve",
+        "distanceM": 2450,
+        "score": 0.912,
+        "release": "2026-12-16.0",
+        "authorLat": 18.523,
+        "authorLon": -68.373,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-puj-hoyo-azul",
@@ -171,9 +181,19 @@
         "families"
       ],
       "mapsQuery": "Hoyo Azul, Scape Park, Cap Cana",
-      "lat": 18.502,
-      "lon": -68.38,
-      "verified": null
+      "lat": 18.45045,
+      "lon": -68.42213,
+      "verified": {
+        "source": "overture",
+        "id": "ce780648-3e30-44a4-9be4-97d8dc13b88e",
+        "name": "Hoyo Azul lake",
+        "distanceM": 7253,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 18.502,
+        "authorLon": -68.38,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-puj-saona",
@@ -217,9 +237,19 @@
       ],
       "mapsQuery": "Altos de Chavón, La Romana",
       "dayTrip": true,
-      "lat": 18.42,
-      "lon": -68.96,
-      "verified": null
+      "lat": 18.42234,
+      "lon": -68.89127,
+      "verified": {
+        "source": "overture",
+        "id": "22579c79-0958-467f-850a-a7b58424a167",
+        "name": "Altos de Chavón",
+        "distanceM": 7255,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.42,
+        "authorLon": -68.96,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-puj-basilica-higuey",
@@ -263,9 +293,19 @@
         "views"
       ],
       "mapsQuery": "Playa Blanca Restaurant, Punta Cana",
-      "lat": 18.519,
-      "lon": -68.369,
-      "verified": null
+      "lat": 18.54055,
+      "lon": -68.35429,
+      "verified": {
+        "source": "overture",
+        "id": "80821f4c-7543-4c38-be2e-74e88fd0de0f",
+        "name": "Playa Blanca Restaurant",
+        "distanceM": 2854,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.519,
+        "authorLon": -68.369,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-puj-huracan-cafe",
@@ -306,9 +346,19 @@
         "nightlife"
       ],
       "mapsQuery": "Coco Bongo Punta Cana",
-      "lat": 18.68,
-      "lon": -68.41,
-      "verified": null
+      "lat": 18.63501,
+      "lon": -68.39519,
+      "verified": {
+        "source": "overture",
+        "id": "e902c153-cf84-45a0-aa59-f163e75e8b95",
+        "name": "Coco Bongo Punta Cana",
+        "distanceM": 5241,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.68,
+        "authorLon": -68.41,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-puj-palma-real",
@@ -324,9 +374,19 @@
         "families"
       ],
       "mapsQuery": "Palma Real Shopping Village, Punta Cana",
-      "lat": 18.69,
-      "lon": -68.445,
-      "verified": null
+      "lat": 18.67145,
+      "lon": -68.4177,
+      "verified": {
+        "source": "overture",
+        "id": "c45c4900-aa46-4a57-9291-485fcb07adbe",
+        "name": "Palma Real Shopping Village",
+        "distanceM": 3539,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.69,
+        "authorLon": -68.445,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-puj-punta-espada",
@@ -341,9 +401,19 @@
         "views"
       ],
       "mapsQuery": "Punta Espada Golf Club, Punta Cana",
-      "lat": 18.453,
-      "lon": -68.375,
-      "verified": null
+      "lat": 18.45486,
+      "lon": -68.41524,
+      "verified": {
+        "source": "overture",
+        "id": "734b0716-3528-42a3-8e12-0715e652f9f7",
+        "name": "Punta Espada Golf Club",
+        "distanceM": 4249,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.453,
+        "authorLon": -68.375,
+        "reviewed": true
+      }
     }
   ],
   "areas": [

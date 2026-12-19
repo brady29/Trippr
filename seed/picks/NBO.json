@@ -221,9 +221,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Kazuri Beads, Nairobi",
-      "lat": -1.336,
-      "lon": 36.719,
-      "verified": null
+      "lat": -1.33907,
+      "lon": 36.73594,
+      "verified": {
+        "source": "overture",
+        "id": "9ce7268e-ba26-4877-83d1-f273eebf58a9",
+        "name": "Kazuri Beads Factory",
+        "distanceM": 1914,
+        "score": 0.759,
+        "release": "2026-12-16.0",
+        "authorLat": -1.336,
+        "authorLon": 36.719,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-nbo-kicc-helipad",
@@ -238,9 +248,19 @@
         "views"
       ],
       "mapsQuery": "Kenyatta International Convention Centre, Nairobi",
-      "lat": -1.288,
-      "lon": 36.823,
-      "verified": null
+      "lat": -1.28841,
+      "lon": 36.82275,
+      "verified": {
+        "source": "overture",
+        "id": "94fe6c4d-40d3-4ff0-8d12-b593edd7243d",
+        "name": "Kenyatta International Conference Centre",
+        "distanceM": 53,
+        "score": 0.767,
+        "release": "2026-12-16.0",
+        "authorLat": -1.288,
+        "authorLon": 36.823,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-nbo-karura-forest",

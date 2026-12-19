@@ -166,9 +166,19 @@
         "rain"
       ],
       "mapsQuery": "Museum of Tahiti and the Islands, Papeete",
-      "lat": -17.588,
-      "lon": -149.62,
-      "verified": null
+      "lat": -17.63205,
+      "lon": -149.61362,
+      "verified": {
+        "source": "overture",
+        "id": "c44e61d0-f916-4dea-b0fa-685bf107ba74",
+        "name": "Musée de Tahiti et des Îles",
+        "distanceM": 4945,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.588,
+        "authorLon": -149.62,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-ppt-marae-arahurahu",
@@ -232,9 +242,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Vaiava Beach, Papeete",
-      "lat": -17.633,
-      "lon": -149.609,
-      "verified": null
+      "lat": -17.65956,
+      "lon": -149.59735,
+      "verified": {
+        "source": "overture",
+        "id": "6b853075-5f4a-4438-acba-142a7c435062",
+        "name": "Plage Vaiava",
+        "distanceM": 3200,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.633,
+        "authorLon": -149.609,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-ppt-point-venus",
@@ -280,9 +300,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Arahoho Blowhole, Papeete",
-      "lat": -17.517,
-      "lon": -149.394,
-      "verified": null
+      "lat": -17.52426,
+      "lon": -149.39082,
+      "verified": {
+        "source": "overture",
+        "id": "6573fd93-7268-4c91-b4d0-a0caecdef21b",
+        "name": "Trou Du Souffleur (Ara Ahoaho)",
+        "distanceM": 875,
+        "score": 0.743,
+        "release": "2026-12-16.0",
+        "authorLat": -17.517,
+        "authorLon": -149.394,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-ppt-faarumai-falls",
@@ -299,9 +329,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Faarumai Waterfalls, Papeete",
-      "lat": -17.534,
-      "lon": -149.398,
-      "verified": null
+      "lat": -17.53447,
+      "lon": -149.39943,
+      "verified": {
+        "source": "overture",
+        "id": "95a74917-622c-4cff-9b15-f70822e78f32",
+        "name": "Fa'arumai Waterfalls",
+        "distanceM": 160,
+        "score": 0.792,
+        "release": "2026-12-16.0",
+        "authorLat": -17.534,
+        "authorLon": -149.398,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-ppt-taharuu-beach",
@@ -317,8 +357,8 @@
         "views"
       ],
       "mapsQuery": "Taharuu Beach, Papeete",
-      "lat": -17.773,
-      "lon": -149.517,
+      "lat": -17.769,
+      "lon": -149.485,
       "dayTrip": true,
       "verified": null
     },
@@ -365,10 +405,20 @@
       ],
       "costCad": 0,
       "mapsQuery": "Vaipahi Water Gardens, Papeete",
-      "lat": -17.736,
-      "lon": -149.327,
+      "lat": -17.76075,
+      "lon": -149.38969,
       "dayTrip": true,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "36736481-eb3b-4d6f-bbf2-64bfc02fb734",
+        "name": "The Water Gardens of Vaipahi",
+        "distanceM": 7187,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.736,
+        "authorLon": -149.327,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-ppt-moorea",
@@ -385,10 +435,20 @@
         "views"
       ],
       "mapsQuery": "Belvedere Lookout Moorea, Papeete",
-      "lat": -17.54,
-      "lon": -149.827,
+      "lat": -17.54038,
+      "lon": -149.82677,
       "dayTrip": true,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "2461e5a8-01c9-41fa-bf20-2852e3a11b1c",
+        "name": "Belvedere watch point Moorea",
+        "distanceM": 49,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": -17.54,
+        "authorLon": -149.827,
+        "reviewed": true
+      }
     }
   ],
   "areas": [

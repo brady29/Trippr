@@ -113,9 +113,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Arusha Clock Tower, Arusha",
-      "lat": -3.372,
-      "lon": 36.695,
-      "verified": null
+      "lat": -3.37214,
+      "lon": 36.69434,
+      "verified": {
+        "source": "overture",
+        "id": "5cb21b2f-ae6f-4219-99de-35cadc90e286",
+        "name": "Clock Tower",
+        "distanceM": 75,
+        "score": 0.769,
+        "release": "2026-12-16.0",
+        "authorLat": -3.372,
+        "authorLon": 36.695,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-jro-central-market",

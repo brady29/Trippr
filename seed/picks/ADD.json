@@ -227,6 +227,7 @@
     {
       "id": "pick-add-entoto-maryam",
       "title": "Entoto Maryam Church",
+      "nameLocal": "እንጦጦ ማርያም",
       "category": "place_of_worship",
       "summary": "The hilltop church where Menelik II was crowned, with a small museum, beside the town's original palace site.",
       "durationMin": 60,
@@ -244,6 +245,7 @@
     {
       "id": "pick-add-merkato",
       "title": "Merkato",
+      "nameLocal": "መርካቶ",
       "category": "market",
       "summary": "One of Africa's largest open-air markets, a city of its own selling everything from spices to recycled tin; go with a guide.",
       "durationMin": 150,
@@ -252,9 +254,19 @@
       "priceLevel": "free",
       "goodFor": [],
       "mapsQuery": "Merkato, Addis Ababa",
-      "lat": 9.035,
-      "lon": 38.737,
-      "verified": null
+      "lat": 9.03105,
+      "lon": 38.73797,
+      "verified": {
+        "source": "overture",
+        "id": "407f90e0-d4c0-4134-b066-b7a375f4488e",
+        "name": "Merkato Gebeya",
+        "distanceM": 452,
+        "score": 0.7,
+        "release": "2026-12-16.0",
+        "authorLat": 9.035,
+        "authorLon": 38.737,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-add-shola-market",
@@ -267,13 +279,24 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Shola Market, Addis Ababa",
-      "lat": 9.019,
-      "lon": 38.792,
-      "verified": null
+      "lat": 9.0157,
+      "lon": 38.81353,
+      "verified": {
+        "source": "overture",
+        "id": "57155300-5f48-431f-bff4-7d928fbf7ad2",
+        "name": "Shola Marketplace",
+        "distanceM": 2393,
+        "score": 0.804,
+        "release": "2026-12-16.0",
+        "authorLat": 9.019,
+        "authorLon": 38.792,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-add-shiro-meda",
       "title": "Shiro Meda Market",
+      "nameLocal": "ሽሮ ሜዳ",
       "category": "shopping",
       "summary": "A street of weavers' shops selling handwoven cotton scarves, shawls and traditional dresses below Entoto.",
       "durationMin": 60,
@@ -413,6 +436,7 @@
     {
       "id": "pick-add-debre-libanos",
       "title": "Debre Libanos",
+      "nameLocal": "ደብረ ሊባኖስ",
       "category": "place_of_worship",
       "summary": "A 13th-century monastery on the edge of a gorge, near a stone bridge and gelada monkeys on the cliff tops.",
       "durationMin": 600,
@@ -423,10 +447,20 @@
         "views"
       ],
       "mapsQuery": "Debre Libanos, Addis Ababa",
-      "lat": 9.708,
-      "lon": 38.852,
+      "lat": 9.71195,
+      "lon": 38.84705,
       "dayTrip": true,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "57a011de-86fe-4ea7-b838-72fef0a1a43b",
+        "name": "Debre Libanos Monastery",
+        "distanceM": 698,
+        "score": 0.727,
+        "release": "2026-12-16.0",
+        "authorLat": 9.708,
+        "authorLon": 38.852,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-add-wenchi-crater-lake",

@@ -68,9 +68,19 @@
         "families"
       ],
       "mapsQuery": "Forodhani Gardens, Stone Town",
-      "lat": -6.159,
-      "lon": 39.188,
-      "verified": null
+      "lat": -6.16127,
+      "lon": 39.18903,
+      "verified": {
+        "source": "overture",
+        "id": "f7d91551-bc66-4df6-9e3c-529135db2b60",
+        "name": "Forodhani",
+        "distanceM": 277,
+        "score": 0.72,
+        "release": "2026-12-16.0",
+        "authorLat": -6.159,
+        "authorLon": 39.188,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-znz-darajani-market",
@@ -110,9 +120,19 @@
       ],
       "costCad": 14,
       "mapsQuery": "Anglican Cathedral, Stone Town",
-      "lat": -6.165,
-      "lon": 39.193,
-      "verified": null
+      "lat": -6.16292,
+      "lon": 39.19255,
+      "verified": {
+        "source": "overture",
+        "id": "a0dbd9cb-dff1-4ef1-9bed-0bb8600d1f89",
+        "name": "Christ Church Cathedral",
+        "distanceM": 237,
+        "score": 0.792,
+        "release": "2026-12-16.0",
+        "authorLat": -6.165,
+        "authorLon": 39.193,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-znz-palace-museum",
@@ -153,9 +173,19 @@
         "rain"
       ],
       "mapsQuery": "Hamamni Persian Baths, Stone Town",
-      "lat": -6.164,
-      "lon": 39.192,
-      "verified": null
+      "lat": -6.16259,
+      "lon": 39.19088,
+      "verified": {
+        "source": "overture",
+        "id": "4eebf6f7-bd71-4250-bd54-d327547592e4",
+        "name": "Hamam Persian Baths",
+        "distanceM": 199,
+        "score": 0.796,
+        "release": "2026-12-16.0",
+        "authorLat": -6.164,
+        "authorLon": 39.192,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-znz-old-dispensary",
@@ -219,9 +249,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Lukmaan Restaurant, Stone Town",
-      "lat": -6.163,
-      "lon": 39.191,
-      "verified": null
+      "lat": -6.16346,
+      "lon": 39.19158,
+      "verified": {
+        "source": "overture",
+        "id": "4f2d4eaa-d96c-439a-993a-66820fcda8fe",
+        "name": "Lukmaan Swahili Restaurant",
+        "distanceM": 82,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": -6.163,
+        "authorLon": 39.191,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-znz-africa-house",
@@ -253,6 +293,7 @@
     {
       "id": "pick-znz-prison-island",
       "title": "Prison Island",
+      "nameLocal": "Changuu",
       "category": "nature_spot",
       "summary": "A short boat ride to Changuu, home to giant Aldabra tortoises, a never-used prison and snorkelling off the beach.",
       "durationMin": 240,

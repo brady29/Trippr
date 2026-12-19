@@ -259,9 +259,19 @@
         "families"
       ],
       "mapsQuery": "Haigh's Chocolates Visitor Centre, Adelaide",
-      "lat": -34.942,
-      "lon": 138.617,
-      "verified": null
+      "lat": -34.94104,
+      "lon": 138.60837,
+      "verified": {
+        "source": "overture",
+        "id": "fb397d46-e686-4b08-a293-0d939177665f",
+        "name": "Haigh's Chocolates",
+        "distanceM": 794,
+        "score": 0.711,
+        "release": "2026-12-16.0",
+        "authorLat": -34.942,
+        "authorLon": 138.617,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-adl-national-wine-centre",
@@ -535,10 +545,20 @@
         "views"
       ],
       "mapsQuery": "d'Arenberg Cube, Adelaide",
-      "lat": -35.215,
-      "lon": 138.535,
+      "lat": -35.19669,
+      "lon": 138.55133,
       "dayTrip": true,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "aefd9e87-1b76-4a29-8c28-fe4a15075e02",
+        "name": "d'Arenberg",
+        "distanceM": 2519,
+        "score": 0.818,
+        "release": "2026-12-16.0",
+        "authorLat": -35.215,
+        "authorLon": 138.535,
+        "reviewed": true
+      }
     }
   ],
   "areas": [

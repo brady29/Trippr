@@ -586,10 +586,20 @@
         "views"
       ],
       "mapsQuery": "Peninsula Hot Springs, Melbourne",
-      "lat": -38.367,
-      "lon": 144.876,
+      "lat": -38.40689,
+      "lon": 144.84291,
       "dayTrip": true,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "285fad0d-4e98-4156-b78c-9e96e6dca773",
+        "name": "Peninsula Hot Springs",
+        "distanceM": 5291,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -38.367,
+        "authorLon": 144.876,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-mel-twelve-apostles",

@@ -43,9 +43,19 @@
       ],
       "costCad": 10,
       "mapsQuery": "Constitution Hill, Johannesburg",
-      "lat": -26.189,
-      "lon": 28.042,
-      "verified": null
+      "lat": -26.18977,
+      "lon": 28.0415,
+      "verified": {
+        "source": "overture",
+        "id": "5e4d4272-3f4b-4289-97a4-91bd305c548f",
+        "name": "Constitution Hill, Braamfontein",
+        "distanceM": 100,
+        "score": 0.727,
+        "release": "2026-12-16.0",
+        "authorLat": -26.189,
+        "authorLon": 28.042,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-jnb-vilakazi-street",
@@ -214,9 +224,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Derrick Avenue, Cyrildene, Johannesburg",
-      "lat": -26.18,
-      "lon": 28.093,
-      "verified": null
+      "lat": -26.17793,
+      "lon": 28.09966,
+      "verified": {
+        "source": "overture",
+        "id": "3fbe71a4-4ddb-44f9-9bc5-b541b398d19a",
+        "name": "Chinatown JHB",
+        "distanceM": 704,
+        "score": 0.6,
+        "release": "2026-12-16.0",
+        "authorLat": -26.18,
+        "authorLon": 28.093,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-jnb-oriental-plaza",

@@ -184,9 +184,19 @@
         "families"
       ],
       "mapsQuery": "Space Place at Carter Observatory, Wellington",
-      "lat": -41.284,
-      "lon": 174.767,
-      "verified": null
+      "lat": -41.2843,
+      "lon": 174.76715,
+      "verified": {
+        "source": "overture",
+        "id": "90d313b7-5313-49fe-9393-cf7be6d99674",
+        "name": "Carter Observatory",
+        "distanceM": 36,
+        "score": 0.773,
+        "release": "2026-12-16.0",
+        "authorLat": -41.284,
+        "authorLon": 174.767,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-wlg-mount-victoria",
@@ -349,9 +359,19 @@
         "families"
       ],
       "mapsQuery": "Wētā Cave, Wellington",
-      "lat": -41.317,
-      "lon": 174.825,
-      "verified": null
+      "lat": -41.3063,
+      "lon": 174.82411,
+      "verified": {
+        "source": "overture",
+        "id": "8040bb99-4efc-400a-8b61-12f6afc570f1",
+        "name": "Wētā Cave Wellington",
+        "distanceM": 1192,
+        "score": 0.633,
+        "release": "2026-12-16.0",
+        "authorLat": -41.317,
+        "authorLon": 174.825,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-wlg-harbourside-market",
@@ -496,9 +516,19 @@
         "nightlife"
       ],
       "mapsQuery": "Sky Stadium, Wellington",
-      "lat": -41.273,
-      "lon": 174.786,
-      "verified": null
+      "lat": -41.27301,
+      "lon": 174.78589,
+      "verified": {
+        "source": "overture",
+        "id": "8f511e78-d980-40dc-8acb-76337c70abee",
+        "name": "Hnry Stadium",
+        "distanceM": 9,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": -41.273,
+        "authorLon": 174.786,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-wlg-martinborough",

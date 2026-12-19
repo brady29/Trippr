@@ -17,9 +17,19 @@
       ],
       "costCad": 35,
       "mapsQuery": "Table Mountain Aerial Cableway, Cape Town",
-      "lat": -33.948,
-      "lon": 18.403,
-      "verified": null
+      "lat": -33.94823,
+      "lon": 18.40283,
+      "verified": {
+        "source": "overture",
+        "id": "88aca1fa-2ed8-4e72-b8dd-cf126fc0b3a3",
+        "name": "Table Mountain Cable Car",
+        "distanceM": 30,
+        "score": 0.715,
+        "release": "2026-12-16.0",
+        "authorLat": -33.948,
+        "authorLon": 18.403,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-cpt-platteklip-gorge",
@@ -269,9 +279,19 @@
         "families"
       ],
       "mapsQuery": "Oranjezicht City Farm Market, Cape Town",
-      "lat": -33.902,
-      "lon": 18.411,
-      "verified": null
+      "lat": -33.90231,
+      "lon": 18.41508,
+      "verified": {
+        "source": "overture",
+        "id": "d98fdb71-3807-4161-a809-cfd7615fe0a1",
+        "name": "Oranjezicht Farmers Market",
+        "distanceM": 378,
+        "score": 0.694,
+        "release": "2026-12-16.0",
+        "authorLat": -33.902,
+        "authorLon": 18.411,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-cpt-neighbourgoods-market",

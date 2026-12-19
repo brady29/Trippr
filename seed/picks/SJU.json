@@ -253,9 +253,19 @@
       ],
       "costCad": 70,
       "mapsQuery": "Casa Bacardí, Cataño",
-      "lat": 18.459,
-      "lon": -66.14,
-      "verified": null
+      "lat": 18.45824,
+      "lon": -66.13914,
+      "verified": {
+        "source": "overture",
+        "id": "2c8ea54f-dabd-4592-a313-c19500f89982",
+        "name": "Casa BACARDÍ Puerto Rico",
+        "distanceM": 124,
+        "score": 0.688,
+        "release": "2026-12-16.0",
+        "authorLat": 18.459,
+        "authorLon": -66.14,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-sju-escambron",

@@ -164,9 +164,19 @@
         "views"
       ],
       "mapsQuery": "Heinitzburg Castle, Windhoek",
-      "lat": -22.573,
-      "lon": 17.093,
-      "verified": null
+      "lat": -22.57421,
+      "lon": 17.09256,
+      "verified": {
+        "source": "overture",
+        "id": "f440083d-7d6b-4183-b4e1-65084f825480",
+        "name": "Heinitzburg",
+        "distanceM": 142,
+        "score": 0.786,
+        "release": "2026-12-16.0",
+        "authorLat": -22.573,
+        "authorLon": 17.093,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-wdh-craft-centre",
@@ -337,9 +347,19 @@
         "views"
       ],
       "mapsQuery": "Daan Viljoen Game Park, Windhoek",
-      "lat": -22.543,
-      "lon": 16.96,
-      "verified": null
+      "lat": -22.53334,
+      "lon": 16.96667,
+      "verified": {
+        "source": "overture",
+        "id": "b9773aa5-66c3-41a7-adfd-e5e98660af9e",
+        "name": "Daan-Viljoen-Wildpark",
+        "distanceM": 1274,
+        "score": 0.682,
+        "release": "2026-12-16.0",
+        "authorLat": -22.543,
+        "authorLon": 16.96,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-wdh-okahandja-craft-market",

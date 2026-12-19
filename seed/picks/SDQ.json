@@ -115,9 +115,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Ruinas del Monasterio de San Francisco, Santo Domingo",
-      "lat": 18.477,
-      "lon": -69.885,
-      "verified": null
+      "lat": 18.47696,
+      "lon": -69.88587,
+      "verified": {
+        "source": "overture",
+        "id": "c792fc3c-0dda-456f-8f78-21147bdd7c50",
+        "name": "Ruinas de San Francisco",
+        "distanceM": 92,
+        "score": 0.735,
+        "release": "2026-12-16.0",
+        "authorLat": 18.477,
+        "authorLon": -69.885,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-sdq-panteon",
@@ -232,9 +242,19 @@
       ],
       "costCad": 2,
       "mapsQuery": "Los Tres Ojos, Santo Domingo",
-      "lat": 18.48,
-      "lon": -69.844,
-      "verified": null
+      "lat": 18.48194,
+      "lon": -69.84331,
+      "verified": {
+        "source": "overture",
+        "id": "d29491e1-b599-4785-b3a5-f61e81109953",
+        "name": "Los 3 Ojos.",
+        "distanceM": 228,
+        "score": 0.737,
+        "release": "2026-12-16.0",
+        "authorLat": 18.48,
+        "authorLon": -69.844,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-sdq-malecon",
@@ -385,9 +405,19 @@
         "rain"
       ],
       "mapsQuery": "Mesón de la Cava, Santo Domingo",
-      "lat": 18.443,
-      "lon": -69.952,
-      "verified": null
+      "lat": 18.45322,
+      "lon": -69.93336,
+      "verified": {
+        "source": "overture",
+        "id": "fb03945b-050a-452f-aa02-b3acca526449",
+        "name": "El Mesón de la Cava",
+        "distanceM": 2270,
+        "score": 0.9,
+        "release": "2026-12-16.0",
+        "authorLat": 18.443,
+        "authorLon": -69.952,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-sdq-pat-e-palo",

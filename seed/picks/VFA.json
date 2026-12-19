@@ -258,9 +258,19 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Elephant's Walk Shopping Village, Victoria Falls",
-      "lat": -17.929,
-      "lon": 25.831,
-      "verified": null
+      "lat": -17.92519,
+      "lon": 25.84086,
+      "verified": {
+        "source": "overture",
+        "id": "c0622e77-c5f4-4df2-baa4-ac6c3368fb78",
+        "name": "Elephant's Walk Shopping and Artist's Village",
+        "distanceM": 1126,
+        "score": 0.903,
+        "release": "2026-12-16.0",
+        "authorLat": -17.929,
+        "authorLon": 25.831,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-vfa-craft-village",

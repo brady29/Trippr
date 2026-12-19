@@ -186,6 +186,7 @@
     {
       "id": "pick-poi-fort-adelaide",
       "title": "Fort Adelaide",
+      "nameLocal": "La Citadelle",
       "category": "viewpoint",
       "summary": "A 19th-century basalt citadel on a hill above the city, with the best views over the harbour and racecourse.",
       "durationMin": 45,
@@ -212,9 +213,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Champ de Mars Racecourse, Port Louis",
-      "lat": -20.168,
-      "lon": 57.51,
-      "verified": null
+      "lat": -20.16923,
+      "lon": 57.51018,
+      "verified": {
+        "source": "overture",
+        "id": "c03a1981-7c70-4309-af31-c7863d42a4c1",
+        "name": "Champ de Mars",
+        "distanceM": 138,
+        "score": 0.694,
+        "release": "2026-12-16.0",
+        "authorLat": -20.168,
+        "authorLon": 57.51,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-poi-le-pouce",
@@ -230,9 +241,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Le Pouce, Port Louis",
-      "lat": -20.2,
-      "lon": 57.527,
-      "verified": null
+      "lat": -20.20375,
+      "lon": 57.52557,
+      "verified": {
+        "source": "overture",
+        "id": "05b63f99-af61-49fb-a4f5-9ddb813b418c",
+        "name": "Le Pouce Mountain",
+        "distanceM": 443,
+        "score": 0.647,
+        "release": "2026-12-16.0",
+        "authorLat": -20.2,
+        "authorLon": 57.527,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-poi-eureka",
@@ -247,9 +268,19 @@
         "rain"
       ],
       "mapsQuery": "Eureka House, Port Louis",
-      "lat": -20.228,
-      "lon": 57.538,
-      "verified": null
+      "lat": -20.21796,
+      "lon": 57.49741,
+      "verified": {
+        "source": "overture",
+        "id": "fe634f50-f9e7-457c-9955-2752e83e9e03",
+        "name": "Eureka",
+        "distanceM": 4380,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -20.228,
+        "authorLon": 57.538,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-poi-pamplemousses-garden",
@@ -398,9 +429,19 @@
         "families"
       ],
       "mapsQuery": "Casela Nature Parks, Port Louis",
-      "lat": -20.291,
-      "lon": 57.405,
-      "verified": null
+      "lat": -20.29081,
+      "lon": 57.40407,
+      "verified": {
+        "source": "overture",
+        "id": "56047960-7b2a-4bbf-91e7-05d4b5d2772c",
+        "name": "Casela Nature Leisure Park",
+        "distanceM": 100,
+        "score": 0.733,
+        "release": "2026-12-16.0",
+        "authorLat": -20.291,
+        "authorLon": 57.405,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-poi-black-river-gorges",
