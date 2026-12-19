@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Haeundae Beach, Busan",
-      "lat": 35.159,
-      "lon": 129.16
+      "lat": 35.1587,
+      "lon": 129.16037,
+      "verified": {
+        "source": "overture",
+        "id": "4e3062d8-6a91-4103-815f-4cd6c6124f51",
+        "name": "Haeundae Beach",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.159,
+        "authorLon": 129.16
+      }
     },
     {
       "id": "pick-pus-gwangalli-beach",
@@ -36,8 +46,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Gwangalli Beach, Busan",
-      "lat": 35.153,
-      "lon": 129.118
+      "lat": 35.15352,
+      "lon": 129.11855,
+      "verified": {
+        "source": "overture",
+        "id": "63a60d1b-061b-4bc1-a44f-9d39db06289e",
+        "name": "Gwangalli Beach",
+        "distanceM": 76,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.153,
+        "authorLon": 129.118
+      }
     },
     {
       "id": "pick-pus-dongbaekseom",
@@ -55,8 +75,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Dongbaekseom Island, Busan",
-      "lat": 35.153,
-      "lon": 129.152
+      "lat": 35.1539,
+      "lon": 129.15224,
+      "verified": {
+        "source": "overture",
+        "id": "b9bd713d-a0a1-4af3-8f6e-889d42d58fb1",
+        "name": "동백섬",
+        "distanceM": 103,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.153,
+        "authorLon": 129.152
+      }
     },
     {
       "id": "pick-pus-blueline-park",
@@ -73,8 +103,18 @@
         "families"
       ],
       "mapsQuery": "Haeundae Blueline Park, Busan",
-      "lat": 35.16,
-      "lon": 129.172
+      "lat": 35.15896,
+      "lon": 129.17191,
+      "verified": {
+        "source": "overture",
+        "id": "38f5d38a-d09b-49ea-a62e-c773a7b5c83c",
+        "name": "해운대블루라인파크",
+        "distanceM": 116,
+        "score": 0.933,
+        "release": "2026-12-16.0",
+        "authorLat": 35.16,
+        "authorLon": 129.172
+      }
     },
     {
       "id": "pick-pus-haedong-yonggungsa",
@@ -91,8 +131,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Haedong Yonggungsa Temple, Busan",
-      "lat": 35.188,
-      "lon": 129.223
+      "lat": 35.18805,
+      "lon": 129.22305,
+      "verified": {
+        "source": "overture",
+        "id": "15996dd5-e211-4be6-82fd-8baf3ca3da6c",
+        "name": "Haedong Yonggungsa",
+        "distanceM": 8,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.188,
+        "authorLon": 129.223
+      }
     },
     {
       "id": "pick-pus-igidae",
@@ -110,7 +160,8 @@
       "costCad": 0,
       "mapsQuery": "Igidae Coastal Walk, Busan",
       "lat": 35.12,
-      "lon": 129.12
+      "lon": 129.12,
+      "verified": null
     },
     {
       "id": "pick-pus-oryukdo-skywalk",
@@ -127,8 +178,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Oryukdo Skywalk, Busan",
-      "lat": 35.1,
-      "lon": 129.124
+      "lat": 35.10064,
+      "lon": 129.12444,
+      "verified": {
+        "source": "overture",
+        "id": "673b74ce-c4a8-48b3-9f71-22bfaa4ac9c7",
+        "name": "오륙도 스카이워크",
+        "distanceM": 81,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.1,
+        "authorLon": 129.124
+      }
     },
     {
       "id": "pick-pus-gamcheon",
@@ -145,8 +206,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Gamcheon Culture Village, Busan",
-      "lat": 35.097,
-      "lon": 129.011
+      "lat": 35.09869,
+      "lon": 129.01028,
+      "verified": {
+        "source": "overture",
+        "id": "ec80c148-ad54-45e5-af24-0f61c16fb50c",
+        "name": "감천문화마을",
+        "distanceM": 199,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.097,
+        "authorLon": 129.011
+      }
     },
     {
       "id": "pick-pus-huinnyeoul",
@@ -164,7 +235,8 @@
       "costCad": 0,
       "mapsQuery": "Huinnyeoul Culture Village, Busan",
       "lat": 35.078,
-      "lon": 129.045
+      "lon": 129.045,
+      "verified": null
     },
     {
       "id": "pick-pus-taejongdae",
@@ -182,8 +254,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Taejongdae, Busan",
-      "lat": 35.053,
-      "lon": 129.085
+      "lat": 35.05541,
+      "lon": 129.09009,
+      "verified": {
+        "source": "overture",
+        "id": "47fe3dcb-c029-4e1b-8909-3fa81adb0e2d",
+        "name": "태종대",
+        "distanceM": 535,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.053,
+        "authorLon": 129.085
+      }
     },
     {
       "id": "pick-pus-yongdusan-park",
@@ -199,8 +281,18 @@
         "views"
       ],
       "mapsQuery": "Yongdusan Park and Busan Tower, Busan",
-      "lat": 35.101,
-      "lon": 129.032
+      "lat": 35.10065,
+      "lon": 129.03262,
+      "verified": {
+        "source": "overture",
+        "id": "5b533146-0d9b-4b49-bd72-d15c0ef3bcec",
+        "name": "용두산공원",
+        "distanceM": 68,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.101,
+        "authorLon": 129.032
+      }
     },
     {
       "id": "pick-pus-songdo-cable-car",
@@ -219,7 +311,8 @@
       "costCad": 25,
       "mapsQuery": "Songdo Marine Cable Car, Busan",
       "lat": 35.076,
-      "lon": 129.017
+      "lon": 129.017,
+      "verified": null
     },
     {
       "id": "pick-pus-beomeosa",
@@ -234,8 +327,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Beomeosa Temple, Busan",
-      "lat": 35.284,
-      "lon": 129.068
+      "lat": 35.28394,
+      "lon": 129.06818,
+      "verified": {
+        "source": "overture",
+        "id": "455578e0-b907-4906-bbdc-c0252ea0dfc1",
+        "name": "범어사 Beomeosa Temple",
+        "distanceM": 17,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 35.284,
+        "authorLon": 129.068
+      }
     },
     {
       "id": "pick-pus-un-memorial-cemetery",
@@ -251,7 +354,8 @@
       "costCad": 0,
       "mapsQuery": "UN Memorial Cemetery in Korea, Busan",
       "lat": 35.127,
-      "lon": 129.097
+      "lon": 129.097,
+      "verified": null
     },
     {
       "id": "pick-pus-busan-cinema-center",
@@ -267,8 +371,18 @@
         "rain"
       ],
       "mapsQuery": "Busan Cinema Center, Busan",
-      "lat": 35.171,
-      "lon": 129.127
+      "lat": 35.17116,
+      "lon": 129.12733,
+      "verified": {
+        "source": "overture",
+        "id": "d53835f2-df13-4c1f-84d1-009e90d75689",
+        "name": "Busan Cinema Center",
+        "distanceM": 35,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.171,
+        "authorLon": 129.127
+      }
     },
     {
       "id": "pick-pus-jagalchi",
@@ -285,7 +399,8 @@
       ],
       "mapsQuery": "Jagalchi Fish Market, Busan",
       "lat": 35.097,
-      "lon": 129.03
+      "lon": 129.03,
+      "verified": null
     },
     {
       "id": "pick-pus-gukje-market",
@@ -299,8 +414,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Gukje Market, Busan",
-      "lat": 35.101,
-      "lon": 129.028
+      "lat": 35.10113,
+      "lon": 129.02806,
+      "verified": {
+        "source": "overture",
+        "id": "6646b82d-4955-433f-88d4-98207ad2da70",
+        "name": "국제시장",
+        "distanceM": 15,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.101,
+        "authorLon": 129.028
+      }
     },
     {
       "id": "pick-pus-kkangtong-market",
@@ -317,8 +442,18 @@
         "nightlife"
       ],
       "mapsQuery": "Bupyeong Kkangtong Market, Busan",
-      "lat": 35.101,
-      "lon": 129.026
+      "lat": 35.10145,
+      "lon": 129.02621,
+      "verified": {
+        "source": "overture",
+        "id": "54a0ef24-8366-4d71-a9b7-edd0720bb771",
+        "name": "부평깡통시장",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.101,
+        "authorLon": 129.026
+      }
     },
     {
       "id": "pick-pus-biff-square",
@@ -332,8 +467,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "BIFF Square, Busan",
-      "lat": 35.098,
-      "lon": 129.027
+      "lat": 35.09896,
+      "lon": 129.02902,
+      "verified": {
+        "source": "overture",
+        "id": "a320a3f8-53fb-4189-b670-8e7daaef2d0b",
+        "name": "BIFF 광장",
+        "distanceM": 213,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.098,
+        "authorLon": 129.027
+      }
     },
     {
       "id": "pick-pus-haeundae-market",
@@ -348,7 +493,8 @@
       "goodFor": [],
       "mapsQuery": "Haeundae Market, Busan",
       "lat": 35.162,
-      "lon": 129.161
+      "lon": 129.161,
+      "verified": null
     },
     {
       "id": "pick-pus-jeonpo-cafe-street",
@@ -363,7 +509,8 @@
       "goodFor": [],
       "mapsQuery": "Jeonpo Cafe Street, Busan",
       "lat": 35.155,
-      "lon": 129.065
+      "lon": 129.065,
+      "verified": null
     },
     {
       "id": "pick-pus-seomyeon",
@@ -379,8 +526,18 @@
         "nightlife"
       ],
       "mapsQuery": "Seomyeon, Busan",
-      "lat": 35.158,
-      "lon": 129.06
+      "lat": 35.15431,
+      "lon": 129.0605,
+      "verified": {
+        "source": "overture",
+        "id": "344620bb-ee0e-4de3-9be1-e19cbb00006d",
+        "name": "Seomyeon",
+        "distanceM": 413,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.158,
+        "authorLon": 129.06
+      }
     },
     {
       "id": "pick-pus-spa-land",
@@ -397,8 +554,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Spa Land Centum City, Busan",
-      "lat": 35.169,
-      "lon": 129.131
+      "lat": 35.1684,
+      "lon": 129.12944,
+      "verified": {
+        "source": "overture",
+        "id": "5159688e-7ee3-4305-a6c2-4109642e79b2",
+        "name": "Spa Land Centum City",
+        "distanceM": 157,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.169,
+        "authorLon": 129.131
+      }
     },
     {
       "id": "pick-pus-gyeongju-bulguksa",
@@ -415,7 +582,8 @@
       "mapsQuery": "Bulguksa Temple, Gyeongju, Busan",
       "lat": 35.79,
       "lon": 129.332,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     }
   ],
   "areas": [

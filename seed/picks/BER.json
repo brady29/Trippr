@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Brandenburg Gate, Berlin",
-      "lat": 52.516,
-      "lon": 13.378
+      "lat": 52.51628,
+      "lon": 13.37777,
+      "verified": {
+        "source": "overture",
+        "id": "a071ff52-5af8-4317-84f1-29dc88f877d2",
+        "name": "Brandenburger Tor",
+        "distanceM": 35,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.516,
+        "authorLon": 13.378
+      }
     },
     {
       "id": "pick-ber-reichstag-dome",
@@ -35,8 +45,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Reichstag Dome, Berlin",
-      "lat": 52.519,
-      "lon": 13.376
+      "lat": 52.5178,
+      "lon": 13.37418,
+      "verified": {
+        "source": "overture",
+        "id": "a61d59c0-7190-4f4d-a2f7-e0333327cc31",
+        "name": "Reichstagsgebäude",
+        "distanceM": 181,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.519,
+        "authorLon": 13.376
+      }
     },
     {
       "id": "pick-ber-neues-museum",
@@ -53,8 +73,18 @@
       ],
       "costCad": 21,
       "mapsQuery": "Neues Museum, Berlin",
-      "lat": 52.52,
-      "lon": 13.398
+      "lat": 52.52029,
+      "lon": 13.39796,
+      "verified": {
+        "source": "overture",
+        "id": "d4be20d3-d3ba-4b56-97e2-feaa58889402",
+        "name": "Neues Museum",
+        "distanceM": 33,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.52,
+        "authorLon": 13.398
+      }
     },
     {
       "id": "pick-ber-east-side-gallery",
@@ -71,8 +101,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "East Side Gallery, Berlin",
-      "lat": 52.505,
-      "lon": 13.44
+      "lat": 52.50502,
+      "lon": 13.43969,
+      "verified": {
+        "source": "overture",
+        "id": "93b83b78-e4ee-45da-b8bb-583c1881b6b9",
+        "name": "East Side Gallery",
+        "distanceM": 21,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.505,
+        "authorLon": 13.44
+      }
     },
     {
       "id": "pick-ber-berlin-wall-memorial",
@@ -87,8 +127,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Berlin Wall Memorial, Berlin",
-      "lat": 52.535,
-      "lon": 13.39
+      "lat": 52.5351,
+      "lon": 13.39011,
+      "verified": {
+        "source": "overture",
+        "id": "6aa1e626-8280-4cbf-be53-ae1250ae1b2e",
+        "name": "Berlin Wall Memorial",
+        "distanceM": 13,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.535,
+        "authorLon": 13.39
+      }
     },
     {
       "id": "pick-ber-holocaust-memorial",
@@ -103,8 +153,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Memorial to the Murdered Jews of Europe, Berlin",
-      "lat": 52.514,
-      "lon": 13.379
+      "lat": 52.51395,
+      "lon": 13.37978,
+      "verified": {
+        "source": "overture",
+        "id": "d588920b-6ba7-4514-8faf-382f689231d3",
+        "name": "Denkmal für die ermordeten Juden Europas",
+        "distanceM": 53,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.514,
+        "authorLon": 13.379
+      }
     },
     {
       "id": "pick-ber-topography-of-terror",
@@ -121,8 +181,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Topography of Terror, Berlin",
-      "lat": 52.507,
-      "lon": 13.383
+      "lat": 52.50691,
+      "lon": 13.38365,
+      "verified": {
+        "source": "overture",
+        "id": "e47488e8-f19c-4e24-b53a-201b55753368",
+        "name": "Topography of Terror",
+        "distanceM": 45,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.507,
+        "authorLon": 13.383
+      }
     },
     {
       "id": "pick-ber-jewish-museum",
@@ -139,8 +209,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Jewish Museum Berlin, Berlin",
-      "lat": 52.502,
-      "lon": 13.395
+      "lat": 52.50216,
+      "lon": 13.39534,
+      "verified": {
+        "source": "overture",
+        "id": "f087fc47-015d-4db0-b6cd-571e37ea66f4",
+        "name": "Jüdisches Museum Berlin | Jewish Museum Berlin",
+        "distanceM": 29,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 52.502,
+        "authorLon": 13.395
+      }
     },
     {
       "id": "pick-ber-charlottenburg-palace",
@@ -157,8 +237,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "Charlottenburg Palace, Berlin",
-      "lat": 52.521,
-      "lon": 13.296
+      "lat": 52.52079,
+      "lon": 13.29566,
+      "verified": {
+        "source": "overture",
+        "id": "f859b72c-f163-4e7a-918d-09f5575c37f7",
+        "name": "Charlottenburg Palace",
+        "distanceM": 33,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.521,
+        "authorLon": 13.296
+      }
     },
     {
       "id": "pick-ber-philharmonie",
@@ -174,8 +264,18 @@
         "rain"
       ],
       "mapsQuery": "Berlin Philharmonie, Berlin",
-      "lat": 52.51,
-      "lon": 13.37
+      "lat": 52.50999,
+      "lon": 13.36938,
+      "verified": {
+        "source": "overture",
+        "id": "9e2a0d85-2618-4aa6-83ac-f3ed6dee3839",
+        "name": "Philharmonie Berlin",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.51,
+        "authorLon": 13.37
+      }
     },
     {
       "id": "pick-ber-tiergarten",
@@ -192,8 +292,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Tiergarten, Berlin",
-      "lat": 52.514,
-      "lon": 13.35
+      "lat": 52.51025,
+      "lon": 13.34855,
+      "verified": {
+        "source": "overture",
+        "id": "543b770f-e437-40f3-aa2c-c1307fec7adc",
+        "name": "Tiergarten Park",
+        "distanceM": 429,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.514,
+        "authorLon": 13.35
+      }
     },
     {
       "id": "pick-ber-tempelhofer-feld",
@@ -210,8 +320,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Tempelhofer Feld, Berlin",
-      "lat": 52.475,
-      "lon": 13.401
+      "lat": 52.47485,
+      "lon": 13.40059,
+      "verified": {
+        "source": "overture",
+        "id": "c0ecfcd0-ab4b-4c8c-8759-dce6f1b7ca41",
+        "name": "Tempelhofer Feld",
+        "distanceM": 32,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.475,
+        "authorLon": 13.401
+      }
     },
     {
       "id": "pick-ber-tv-tower",
@@ -230,7 +350,8 @@
       "costCad": 40,
       "mapsQuery": "TV Tower, Berlin",
       "lat": 52.521,
-      "lon": 13.409
+      "lon": 13.409,
+      "verified": null
     },
     {
       "id": "pick-ber-strandbad-wannsee",
@@ -247,8 +368,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Strandbad Wannsee, Berlin",
-      "lat": 52.438,
-      "lon": 13.178
+      "lat": 52.4381,
+      "lon": 13.17952,
+      "verified": {
+        "source": "overture",
+        "id": "c5232b3e-04c0-48ec-b6c4-322830fe6477",
+        "name": "Strandbad Wannsee",
+        "distanceM": 104,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.438,
+        "authorLon": 13.178
+      }
     },
     {
       "id": "pick-ber-teufelsberg",
@@ -265,8 +396,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Teufelsberg, Berlin",
-      "lat": 52.497,
-      "lon": 13.241
+      "lat": 52.4972,
+      "lon": 13.24068,
+      "verified": {
+        "source": "overture",
+        "id": "72cceb1c-e7b1-41eb-9ff7-01ca3ba505f0",
+        "name": "Teufelsberg",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.497,
+        "authorLon": 13.241
+      }
     },
     {
       "id": "pick-ber-markthalle-neun",
@@ -282,8 +423,18 @@
         "rain"
       ],
       "mapsQuery": "Markthalle Neun, Berlin",
-      "lat": 52.502,
-      "lon": 13.432
+      "lat": 52.50204,
+      "lon": 13.4318,
+      "verified": {
+        "source": "overture",
+        "id": "9c24e318-0032-4fa6-9ca6-c06f8e693581",
+        "name": "Markthalle Neun",
+        "distanceM": 14,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.502,
+        "authorLon": 13.432
+      }
     },
     {
       "id": "pick-ber-curry-36",
@@ -297,8 +448,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Curry 36, Berlin",
-      "lat": 52.493,
-      "lon": 13.388
+      "lat": 52.49345,
+      "lon": 13.38777,
+      "verified": {
+        "source": "overture",
+        "id": "b536c6bf-2034-486c-8443-ee43e7378e7d",
+        "name": "Curry 36",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.493,
+        "authorLon": 13.388
+      }
     },
     {
       "id": "pick-ber-konnopkes-imbiss",
@@ -312,8 +473,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Konnopke's Imbiss, Berlin",
-      "lat": 52.54,
-      "lon": 13.412
+      "lat": 52.54046,
+      "lon": 13.41212,
+      "verified": {
+        "source": "overture",
+        "id": "bb800790-5e32-4ac7-b2e2-599e79facd13",
+        "name": "Konnopke's Imbiss",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.54,
+        "authorLon": 13.412
+      }
     },
     {
       "id": "pick-ber-turkish-market-maybachufer",
@@ -328,7 +499,8 @@
       "goodFor": [],
       "mapsQuery": "Turkish Market on Maybachufer, Berlin",
       "lat": 52.495,
-      "lon": 13.427
+      "lon": 13.427,
+      "verified": null
     },
     {
       "id": "pick-ber-prater-garten",
@@ -345,7 +517,8 @@
       ],
       "mapsQuery": "Prater Garten, Berlin",
       "lat": 52.54,
-      "lon": 13.41
+      "lon": 13.41,
+      "verified": null
     },
     {
       "id": "pick-ber-kadewe",
@@ -361,8 +534,18 @@
         "rain"
       ],
       "mapsQuery": "KaDeWe, Berlin",
-      "lat": 52.502,
-      "lon": 13.341
+      "lat": 52.50171,
+      "lon": 13.34116,
+      "verified": {
+        "source": "overture",
+        "id": "f5906d0f-91e2-4101-80ad-3ac775091884",
+        "name": "KaDeWe",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.502,
+        "authorLon": 13.341
+      }
     },
     {
       "id": "pick-ber-mauerpark-flea-market",
@@ -378,8 +561,18 @@
         "families"
       ],
       "mapsQuery": "Mauerpark Flea Market, Berlin",
-      "lat": 52.543,
-      "lon": 13.402
+      "lat": 52.54124,
+      "lon": 13.40284,
+      "verified": {
+        "source": "overture",
+        "id": "0727a158-9c25-48da-8df8-73e67287af2f",
+        "name": "Flohmarkt am Mauerpark",
+        "distanceM": 203,
+        "score": 0.9,
+        "release": "2026-12-16.0",
+        "authorLat": 52.543,
+        "authorLon": 13.402
+      }
     },
     {
       "id": "pick-ber-berghain",
@@ -396,7 +589,8 @@
       ],
       "mapsQuery": "Berghain, Berlin",
       "lat": 52.511,
-      "lon": 13.443
+      "lon": 13.443,
+      "verified": null
     },
     {
       "id": "pick-ber-sanssouci",
@@ -415,8 +609,18 @@
       "costCad": 30,
       "mapsQuery": "Sanssouci Palace, Potsdam, Potsdam",
       "dayTrip": true,
-      "lat": 52.404,
-      "lon": 13.038
+      "lat": 52.40408,
+      "lon": 13.03845,
+      "verified": {
+        "source": "overture",
+        "id": "135e33df-ff60-413e-9a5c-a5d784403e4b",
+        "name": "Schloss Sanssouci",
+        "distanceM": 32,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.404,
+        "authorLon": 13.038
+      }
     },
     {
       "id": "pick-ber-sachsenhausen",
@@ -432,8 +636,18 @@
       "costCad": 0,
       "mapsQuery": "Sachsenhausen Memorial, Oranienburg",
       "dayTrip": true,
-      "lat": 52.766,
-      "lon": 13.264
+      "lat": 52.76467,
+      "lon": 13.26159,
+      "verified": {
+        "source": "overture",
+        "id": "7d05f983-59e0-447e-ba65-3962cbfd7b2f",
+        "name": "Gedenkstätte und Museum Sachsenhausen",
+        "distanceM": 220,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.766,
+        "authorLon": 13.264
+      }
     }
   ],
   "areas": [

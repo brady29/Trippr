@@ -1,0 +1,455 @@
+{
+  "city": "CNX",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-cnx-doi-suthep",
+      "title": "Wat Phra That Doi Suthep",
+      "nameLocal": "วัดพระธาตุดอยสุเทพ",
+      "category": "temple_shrine",
+      "summary": "Golden chedi high on Doi Suthep reached by a 306-step naga staircase, looking out over the whole Chiang Mai valley.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Wat Phra That Doi Suthep, Chiang Mai",
+      "lat": 18.805,
+      "lon": 98.922
+    },
+    {
+      "id": "pick-cnx-wat-chedi-luang",
+      "title": "Wat Chedi Luang",
+      "nameLocal": "วัดเจดีย์หลวง",
+      "category": "temple_shrine",
+      "summary": "Old-city temple around a huge brick chedi partly toppled by an earthquake in 1545; monks chat with visitors by day.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Wat Chedi Luang, Chiang Mai",
+      "lat": 18.787,
+      "lon": 98.987
+    },
+    {
+      "id": "pick-cnx-wat-phra-singh",
+      "title": "Wat Phra Singh",
+      "nameLocal": "วัดพระสิงห์วรมหาวิหาร",
+      "category": "temple_shrine",
+      "summary": "Revered Lanna temple at the west end of Ratchadamnoen Road, with murals of northern life in the small Viharn Lai Kham.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 1,
+      "mapsQuery": "Wat Phra Singh, Chiang Mai",
+      "lat": 18.788,
+      "lon": 98.982
+    },
+    {
+      "id": "pick-cnx-wat-chiang-man",
+      "title": "Wat Chiang Man",
+      "nameLocal": "วัดเชียงมั่น",
+      "category": "temple_shrine",
+      "summary": "The city's oldest temple, founded with Chiang Mai in 1296, with a chedi ringed by brick elephants.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Wat Chiang Man, Chiang Mai",
+      "lat": 18.794,
+      "lon": 98.989
+    },
+    {
+      "id": "pick-cnx-wat-umong",
+      "title": "Wat Umong",
+      "nameLocal": "วัดอุโมงค์",
+      "category": "temple_shrine",
+      "summary": "Forest temple at the foot of Doi Suthep with 14th-century brick tunnels to walk through and a quiet lake.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Wat Umong, Chiang Mai",
+      "lat": 18.783,
+      "lon": 98.951
+    },
+    {
+      "id": "pick-cnx-wat-suan-dok",
+      "title": "Wat Suan Dok",
+      "nameLocal": "วัดสวนดอก",
+      "category": "temple_shrine",
+      "summary": "Temple with a field of white royal-ashes chedis framing Doi Suthep behind, prettiest in late-afternoon light.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Wat Suan Dok, Chiang Mai",
+      "lat": 18.788,
+      "lon": 98.968
+    },
+    {
+      "id": "pick-cnx-wat-sri-suphan",
+      "title": "Wat Sri Suphan (Silver Temple)",
+      "nameLocal": "วัดศรีสุพรรณ",
+      "category": "temple_shrine",
+      "summary": "Silver-clad ordination hall on Wualai Road, the silversmiths' street; women may visit the grounds but not the hall.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Wat Sri Suphan (Silver Temple), Chiang Mai",
+      "lat": 18.781,
+      "lon": 98.985
+    },
+    {
+      "id": "pick-cnx-tha-phae-gate",
+      "title": "Tha Phae Gate",
+      "nameLocal": "ประตูท่าแพ",
+      "category": "historic_site",
+      "summary": "Restored brick gate on the old city's eastern moat, a meeting point and the start of the Sunday Walking Street.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Tha Phae Gate, Chiang Mai",
+      "lat": 18.788,
+      "lon": 98.993
+    },
+    {
+      "id": "pick-cnx-arts-cultural-centre",
+      "title": "Chiang Mai City Arts and Cultural Centre",
+      "nameLocal": "หอศิลปวัฒนธรรมเมืองเชียงใหม่",
+      "category": "museum",
+      "summary": "Museum of Lanna history in the 1920s provincial hall right behind the Three Kings Monument.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Chiang Mai City Arts and Cultural Centre, Chiang Mai",
+      "lat": 18.79,
+      "lon": 98.987
+    },
+    {
+      "id": "pick-cnx-monks-trail",
+      "title": "Monk's Trail to Wat Pha Lat",
+      "nameLocal": "วัดผาลาด",
+      "category": "hike",
+      "summary": "Forest path from the end of Suthep Road up to Wat Pha Lat, a mossy temple by a stream with views back over the city.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Monk's Trail to Wat Pha Lat, Chiang Mai",
+      "lat": 18.797,
+      "lon": 98.937
+    },
+    {
+      "id": "pick-cnx-huay-tung-tao",
+      "title": "Huay Tung Tao Lake",
+      "nameLocal": "อ่างเก็บน้ำห้วยตึงเฒ่า",
+      "category": "nature_spot",
+      "summary": "Reservoir below the mountains north of town with bamboo huts on the shore for lunch, a swim and a lazy afternoon.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Huay Tung Tao Lake, Chiang Mai",
+      "lat": 18.869,
+      "lon": 98.941
+    },
+    {
+      "id": "pick-cnx-baan-kang-wat",
+      "title": "Baan Kang Wat",
+      "nameLocal": "บ้านข้างวัด",
+      "category": "shopping",
+      "summary": "Artists' village near Wat Umong of small studios selling ceramics, prints and handmade goods around a green courtyard.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Baan Kang Wat, Chiang Mai",
+      "lat": 18.777,
+      "lon": 98.948
+    },
+    {
+      "id": "pick-cnx-sunday-walking-street",
+      "title": "Sunday Walking Street",
+      "nameLocal": "ถนนคนเดินท่าแพ",
+      "category": "market",
+      "summary": "Sunday-evening market filling Ratchadamnoen Road from Tha Phae Gate with crafts, snacks and food in temple courtyards.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "mapsQuery": "Sunday Walking Street, Chiang Mai",
+      "lat": 18.788,
+      "lon": 98.988
+    },
+    {
+      "id": "pick-cnx-wualai-walking-street",
+      "title": "Wualai Saturday Walking Street",
+      "nameLocal": "ถนนคนเดินวัวลาย",
+      "category": "market",
+      "summary": "Saturday-evening market along the silversmiths' road south of the old city, smaller and more local than Sunday's.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Wualai Saturday Walking Street, Chiang Mai",
+      "lat": 18.781,
+      "lon": 98.986
+    },
+    {
+      "id": "pick-cnx-night-bazaar",
+      "title": "Chiang Mai Night Bazaar",
+      "nameLocal": "ไนท์บาซาร์เชียงใหม่",
+      "category": "shopping",
+      "summary": "Nightly stretch of souvenir stalls along Chang Khlan Road with food courts and live music in the side plazas.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Chiang Mai Night Bazaar, Chiang Mai",
+      "lat": 18.785,
+      "lon": 99.0
+    },
+    {
+      "id": "pick-cnx-warorot-market",
+      "title": "Warorot Market",
+      "nameLocal": "ตลาดวโรรส",
+      "category": "market",
+      "summary": "Locals' market by the Ping River for northern sausages, chilli dips, dried fruit and fabric, with flower stalls outside.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Warorot Market, Chiang Mai",
+      "lat": 18.79,
+      "lon": 99.0
+    },
+    {
+      "id": "pick-cnx-chang-phueak-market",
+      "title": "Chang Phueak Gate Night Market",
+      "nameLocal": "ตลาดประตูช้างเผือก",
+      "category": "street_food",
+      "summary": "Evening food stalls at the old city's north gate, best known for the cowboy-hat lady's braised pork leg on rice.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Chang Phueak Gate Night Market, Chiang Mai",
+      "lat": 18.796,
+      "lon": 98.986
+    },
+    {
+      "id": "pick-cnx-khao-soi-lam-duan",
+      "title": "Khao Soi Lam Duan Fah Ham",
+      "nameLocal": "ข้าวซอยลำดวนฟ้าฮ่าม",
+      "category": "restaurant",
+      "summary": "Long-running khao soi shop north of town, ladling curry noodle soup with crispy noodles on top since the 1940s.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Khao Soi Lam Duan Fah Ham, Chiang Mai",
+      "lat": 18.81,
+      "lon": 99.003
+    },
+    {
+      "id": "pick-cnx-huen-phen",
+      "title": "Huen Phen",
+      "nameLocal": "เฮือนเพ็ญ",
+      "category": "restaurant",
+      "summary": "Old-city kitchen serving northern dishes such as khao soi, sai ua sausage and nam prik ong in a wooden house.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Huen Phen, Chiang Mai",
+      "lat": 18.785,
+      "lon": 98.985
+    },
+    {
+      "id": "pick-cnx-nimmanhaemin",
+      "title": "Nimmanhaemin Road",
+      "nameLocal": "ถนนนิมมานเหมินท์",
+      "category": "cafe",
+      "summary": "Grid of side streets packed with coffee roasters, galleries and bars beside Chiang Mai University.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Nimmanhaemin Road, Chiang Mai",
+      "lat": 18.797,
+      "lon": 98.968
+    },
+    {
+      "id": "pick-cnx-fah-lanna-spa",
+      "title": "Fah Lanna Spa",
+      "nameLocal": "ฟ้าล้านนาสปา",
+      "category": "onsen_spa",
+      "summary": "Lanna-style spa on the north side of the old city with garden pavilions, a reliable choice for a Thai massage.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Fah Lanna Spa, Chiang Mai",
+      "lat": 18.794,
+      "lon": 98.987
+    },
+    {
+      "id": "pick-cnx-doi-inthanon",
+      "title": "Doi Inthanon National Park",
+      "nameLocal": "อุทยานแห่งชาติดอยอินทนนท์",
+      "category": "nature_spot",
+      "summary": "Thailand's highest peak, with twin royal chedis, cloud-forest boardwalks and Wachirathan Falls on the way up.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 14,
+      "mapsQuery": "Doi Inthanon National Park, Chiang Mai",
+      "lat": 18.588,
+      "lon": 98.487,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-cnx-sticky-waterfall",
+      "title": "Bua Thong Sticky Waterfalls",
+      "nameLocal": "น้ำตกบัวตอง",
+      "category": "nature_spot",
+      "summary": "Limestone cascade an hour north whose mineral crust is grippy enough to walk straight up the falls.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bua Thong Sticky Waterfalls, Chiang Mai",
+      "lat": 19.063,
+      "lon": 99.079,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-cnx-elephant-nature-park",
+      "title": "Elephant Nature Park",
+      "nameLocal": "ปางช้างเอลิเฟ่นท์ เนเจอร์ พาร์ค",
+      "category": "aquarium_zoo",
+      "summary": "Rescue sanctuary in the Mae Taeng valley where visitors watch and feed elephants rather than ride them; book ahead.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Elephant Nature Park, Chiang Mai",
+      "lat": 19.215,
+      "lon": 98.861,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-cnx-old-city",
+      "name": "Old City",
+      "vibes": [
+        "central",
+        "culture",
+        "budget"
+      ],
+      "lat": 18.789,
+      "lon": 98.986
+    },
+    {
+      "id": "area-cnx-nimman",
+      "name": "Nimmanhaemin",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 18.798,
+      "lon": 98.968
+    },
+    {
+      "id": "area-cnx-night-bazaar",
+      "name": "Riverside and Night Bazaar",
+      "vibes": [
+        "transit",
+        "nightlife",
+        "food"
+      ],
+      "lat": 18.786,
+      "lon": 99.002
+    },
+    {
+      "id": "area-cnx-santitham",
+      "name": "Santitham",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": 18.803,
+      "lon": 98.979
+    }
+  ]
+}

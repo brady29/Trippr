@@ -1,0 +1,317 @@
+{
+  "city": "USM",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-usm-big-buddha",
+      "title": "Big Buddha (Wat Phra Yai)",
+      "nameLocal": "วัดพระใหญ่",
+      "category": "temple_shrine",
+      "summary": "Golden 12-metre seated Buddha on a causeway-linked islet in the north-east, close to the airport.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Big Buddha (Wat Phra Yai), Koh Samui",
+      "lat": 9.57,
+      "lon": 100.06
+    },
+    {
+      "id": "pick-usm-wat-plai-laem",
+      "title": "Wat Plai Laem",
+      "nameLocal": "วัดแหลมสุวรรณาราม",
+      "category": "temple_shrine",
+      "summary": "Lake temple near Big Buddha with a white eighteen-armed Guanyin statue and fish-feeding from the jetties.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Wat Plai Laem, Koh Samui",
+      "lat": 9.574,
+      "lon": 100.074
+    },
+    {
+      "id": "pick-usm-wat-khunaram",
+      "title": "Wat Khunaram",
+      "nameLocal": "วัดคุณาราม",
+      "category": "temple_shrine",
+      "summary": "Roadside temple displaying the seated mummified body of Luang Pho Daeng, a monk who died in meditation in 1973.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Wat Khunaram, Koh Samui",
+      "lat": 9.457,
+      "lon": 100.02
+    },
+    {
+      "id": "pick-usm-hin-ta-hin-yai",
+      "title": "Hin Ta Hin Yai",
+      "nameLocal": "หินตาหินยาย",
+      "category": "landmark",
+      "summary": "Grandfather and Grandmother rocks, granite formations at the south end of Lamai shaped suggestively enough to draw crowds.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Hin Ta Hin Yai, Koh Samui",
+      "lat": 9.452,
+      "lon": 100.048
+    },
+    {
+      "id": "pick-usm-chaweng-beach",
+      "title": "Chaweng Beach",
+      "nameLocal": "หาดเฉวง",
+      "category": "beach",
+      "summary": "The island's longest and busiest beach, with soft white sand, beach clubs and the main nightlife strip behind.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Chaweng Beach, Koh Samui",
+      "lat": 9.533,
+      "lon": 100.063
+    },
+    {
+      "id": "pick-usm-lamai-beach",
+      "title": "Lamai Beach",
+      "nameLocal": "หาดละไม",
+      "category": "beach",
+      "summary": "Second-busiest beach on the east coast, a bit cheaper and calmer than Chaweng, with good swimming at the north end.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lamai Beach, Koh Samui",
+      "lat": 9.468,
+      "lon": 100.047
+    },
+    {
+      "id": "pick-usm-silver-beach",
+      "title": "Silver Beach (Crystal Bay)",
+      "nameLocal": "หาดคริสตัล",
+      "category": "beach",
+      "summary": "Small cove between Chaweng and Lamai framed by granite boulders, with clear water for snorkelling.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Silver Beach (Crystal Bay), Koh Samui",
+      "lat": 9.488,
+      "lon": 100.066
+    },
+    {
+      "id": "pick-usm-maenam-beach",
+      "title": "Maenam Beach",
+      "nameLocal": "หาดแม่น้ำ",
+      "category": "beach",
+      "summary": "Long, quiet north-coast beach looking across to Koh Phangan, with low-key bungalows and calm sea.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Maenam Beach, Koh Samui",
+      "lat": 9.575,
+      "lon": 100.0
+    },
+    {
+      "id": "pick-usm-lad-koh-viewpoint",
+      "title": "Lad Koh Viewpoint",
+      "nameLocal": "จุดชมวิวลาดเกาะ",
+      "category": "viewpoint",
+      "summary": "Roadside rocks on the coast road between Chaweng and Lamai with a sweeping view back up Chaweng Bay.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lad Koh Viewpoint, Koh Samui",
+      "lat": 9.501,
+      "lon": 100.065
+    },
+    {
+      "id": "pick-usm-na-muang-waterfall",
+      "title": "Na Muang Waterfall",
+      "nameLocal": "น้ำตกหน้าเมือง",
+      "category": "nature_spot",
+      "summary": "Two-tier waterfall in the island's south-west, with a pool for swimming below the purple-tinged rock of the first fall.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Na Muang Waterfall, Koh Samui",
+      "lat": 9.465,
+      "lon": 99.985
+    },
+    {
+      "id": "pick-usm-secret-buddha-garden",
+      "title": "Secret Buddha Garden",
+      "nameLocal": "สวนพระธรรมชาติ",
+      "category": "park_garden",
+      "summary": "Hilltop garden of moss-covered statues among streams in the jungle interior, reached on a steep 4x4 road.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Secret Buddha Garden, Koh Samui",
+      "lat": 9.492,
+      "lon": 100.007
+    },
+    {
+      "id": "pick-usm-fishermans-village",
+      "title": "Fisherman's Village Walking Street",
+      "nameLocal": "ถนนคนเดินบ่อผุด",
+      "category": "market",
+      "summary": "Friday-evening market along Bophut's old wooden shophouse street, with food stalls, crafts and beach bars.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "mapsQuery": "Fisherman's Village Walking Street, Koh Samui",
+      "lat": 9.56,
+      "lon": 100.026
+    },
+    {
+      "id": "pick-usm-coco-tams",
+      "title": "Coco Tam's",
+      "category": "bar",
+      "summary": "Bophut beach bar of bean bags and swing seats on the sand, with fire dancers after dark.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Coco Tam's, Koh Samui",
+      "lat": 9.561,
+      "lon": 100.026
+    },
+    {
+      "id": "pick-usm-ark-bar",
+      "title": "Ark Bar",
+      "category": "nightlife",
+      "summary": "Beach club in the middle of Chaweng with DJs on the sand and fire shows, busiest on its party nights.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Ark Bar, Koh Samui",
+      "lat": 9.537,
+      "lon": 100.063
+    },
+    {
+      "id": "pick-usm-ang-thong",
+      "title": "Ang Thong National Marine Park",
+      "nameLocal": "อุทยานแห่งชาติหมู่เกาะอ่างทอง",
+      "category": "nature_spot",
+      "summary": "Archipelago of 42 limestone islands west of Samui, toured by boat to kayak and climb to the Koh Wua Talab viewpoint.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Ang Thong National Marine Park, Koh Samui",
+      "lat": 9.63,
+      "lon": 99.68,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-usm-koh-nang-yuan",
+      "title": "Koh Nang Yuan",
+      "nameLocal": "เกาะนางยวน",
+      "category": "nature_spot",
+      "summary": "Three islets off Koh Tao joined by sandbars, with snorkelling and a short climb to a viewpoint; reached by day boat.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Koh Nang Yuan, Koh Samui",
+      "lat": 10.117,
+      "lon": 99.813,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-usm-chaweng",
+      "name": "Chaweng",
+      "vibes": [
+        "nightlife",
+        "beach",
+        "food"
+      ],
+      "lat": 9.53,
+      "lon": 100.062
+    },
+    {
+      "id": "area-usm-lamai",
+      "name": "Lamai",
+      "vibes": [
+        "beach",
+        "budget"
+      ],
+      "lat": 9.465,
+      "lon": 100.046
+    },
+    {
+      "id": "area-usm-maenam",
+      "name": "Maenam",
+      "vibes": [
+        "quiet",
+        "beach"
+      ],
+      "lat": 9.572,
+      "lon": 100.0
+    }
+  ]
+}

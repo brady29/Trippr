@@ -1,0 +1,288 @@
+{
+  "city": "MPH",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-mph-white-beach",
+      "title": "White Beach",
+      "category": "beach",
+      "summary": "Four kilometres of powdery sand along the west coast; paraw sailboats take visitors out around sunset.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "White Beach, Boracay",
+      "lat": 11.962,
+      "lon": 121.924
+    },
+    {
+      "id": "pick-mph-willys-rock",
+      "title": "Willy's Rock",
+      "category": "landmark",
+      "summary": "A volcanic rock topped with a Virgin Mary shrine, wadeable at low tide off Station 1 and a classic sunset frame.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Willy's Rock, Boracay",
+      "lat": 11.966,
+      "lon": 121.923
+    },
+    {
+      "id": "pick-mph-puka-beach",
+      "title": "Puka Shell Beach",
+      "category": "beach",
+      "summary": "A wilder beach on the north tip with coarse shell sand and strong waves, far quieter than White Beach.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Puka Shell Beach, Boracay",
+      "lat": 11.999,
+      "lon": 121.913
+    },
+    {
+      "id": "pick-mph-diniwid",
+      "title": "Diniwid Beach",
+      "category": "beach",
+      "summary": "A small cove north of Station 1, reached by a cliffside path, with clear water and a couple of resorts.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Diniwid Beach, Boracay",
+      "lat": 11.977,
+      "lon": 121.913
+    },
+    {
+      "id": "pick-mph-ilig-iligan",
+      "title": "Ilig-Iligan Beach",
+      "category": "beach",
+      "summary": "A secluded east-coast beach with small caves and cliffs, sheltered when the wind blows from the west.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Ilig-Iligan Beach, Boracay",
+      "lat": 11.99,
+      "lon": 121.932
+    },
+    {
+      "id": "pick-mph-tambisaan",
+      "title": "Tambisaan Beach",
+      "category": "beach",
+      "summary": "A quiet cove on the southeast coast with a reef close to shore, good for snorkeling away from the crowds.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Tambisaan Beach, Boracay",
+      "lat": 11.951,
+      "lon": 121.94
+    },
+    {
+      "id": "pick-mph-bulabog",
+      "title": "Bulabog Beach",
+      "category": "sport_activity",
+      "summary": "The east-side beach where kitesurfing and windsurfing schools work the steady winds from November to April.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Bulabog Beach, Boracay",
+      "lat": 11.959,
+      "lon": 121.934
+    },
+    {
+      "id": "pick-mph-crocodile-island",
+      "title": "Crocodile Island",
+      "category": "nature_spot",
+      "summary": "A rocky islet shaped like a crocodile, visited on island-hopping trips for snorkeling over coral and reef fish.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Crocodile Island, Boracay",
+      "lat": 11.929,
+      "lon": 121.946
+    },
+    {
+      "id": "pick-mph-ariels-point",
+      "title": "Ariel's Point",
+      "category": "sport_activity",
+      "summary": "A cliff-jumping spot on the mainland coast with platforms up to 15 metres, reached by boat on day trips from Boracay.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Ariel's Point, Boracay",
+      "lat": 11.91,
+      "lon": 121.868
+    },
+    {
+      "id": "pick-mph-mount-luho",
+      "title": "Mount Luho View Deck",
+      "category": "viewpoint",
+      "summary": "The island's highest point, with a viewing tower over both coastlines; ride a tricycle up and walk the last stretch.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Mount Luho View Deck, Boracay",
+      "lat": 11.972,
+      "lon": 121.937
+    },
+    {
+      "id": "pick-mph-dmall",
+      "title": "D'Mall",
+      "category": "shopping",
+      "summary": "An open-air maze of shops, cafés and restaurants behind Station 2 beach, busiest after sunset.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "D'Mall, Boracay",
+      "lat": 11.963,
+      "lon": 121.925
+    },
+    {
+      "id": "pick-mph-dtalipapa",
+      "title": "D'Talipapa",
+      "category": "market",
+      "summary": "A wet market where you buy fresh fish, prawns and crab and have a nearby paluto stall cook them as you like.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "D'Talipapa, Boracay",
+      "lat": 11.958,
+      "lon": 121.929
+    },
+    {
+      "id": "pick-mph-real-coffee",
+      "title": "Real Coffee and Tea Café",
+      "category": "cafe",
+      "summary": "A long-running beachfront café in Station 1, known for its calamansi muffins and breakfasts.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Real Coffee and Tea Café, Boracay",
+      "lat": 11.97,
+      "lon": 121.921
+    },
+    {
+      "id": "pick-mph-jonahs",
+      "title": "Jonah's Fruit Shake and Snack Bar",
+      "category": "cafe",
+      "summary": "A Station 1 fruit-shake stand since the 1980s; get a mango or banana shake and sit by the north end of White Beach.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Jonah's Fruit Shake and Snack Bar, Boracay",
+      "lat": 11.974,
+      "lon": 121.919
+    },
+    {
+      "id": "pick-mph-mandala-spa",
+      "title": "Mandala Spa",
+      "category": "onsen_spa",
+      "summary": "A hillside spa of villas in a tropical garden, offering Filipino hilot and other massages away from the beach noise.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mandala Spa, Boracay",
+      "lat": 11.957,
+      "lon": 121.928
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-mph-station-1",
+      "name": "Station 1",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 11.972,
+      "lon": 121.921
+    },
+    {
+      "id": "area-mph-station-2",
+      "name": "Station 2",
+      "vibes": [
+        "central",
+        "nightlife",
+        "food"
+      ],
+      "lat": 11.962,
+      "lon": 121.925
+    },
+    {
+      "id": "area-mph-station-3",
+      "name": "Station 3",
+      "vibes": [
+        "budget",
+        "quiet",
+        "beach"
+      ],
+      "lat": 11.953,
+      "lon": 121.928
+    },
+    {
+      "id": "area-mph-bulabog",
+      "name": "Bulabog",
+      "vibes": [
+        "beach",
+        "budget"
+      ],
+      "lat": 11.959,
+      "lon": 121.934
+    }
+  ]
+}

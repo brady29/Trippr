@@ -17,8 +17,18 @@
       ],
       "costCad": 11,
       "mapsQuery": "Forbidden City, Beijing",
-      "lat": 39.916,
-      "lon": 116.397
+      "lat": 39.91559,
+      "lon": 116.39697,
+      "verified": {
+        "source": "overture",
+        "id": "ee278837-bf4d-462a-b533-00202c1bcda2",
+        "name": "故宫博物院",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.916,
+        "authorLon": 116.397
+      }
     },
     {
       "id": "pick-bjs-temple-of-heaven",
@@ -36,8 +46,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Temple of Heaven, Beijing",
-      "lat": 39.882,
-      "lon": 116.407
+      "lat": 39.88224,
+      "lon": 116.40646,
+      "verified": {
+        "source": "overture",
+        "id": "beff6d6a-20a5-4abd-9b87-bc3e038b428c",
+        "name": "Temple of Heaven",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.882,
+        "authorLon": 116.407
+      }
     },
     {
       "id": "pick-bjs-summer-palace",
@@ -55,8 +75,18 @@
       ],
       "costCad": 11,
       "mapsQuery": "Summer Palace, Beijing",
-      "lat": 39.999,
-      "lon": 116.275
+      "lat": 39.99641,
+      "lon": 116.27428,
+      "verified": {
+        "source": "overture",
+        "id": "037bb9e6-84ab-442f-8f57-91e880b9806c",
+        "name": "颐和园",
+        "distanceM": 294,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.999,
+        "authorLon": 116.275
+      }
     },
     {
       "id": "pick-bjs-lama-temple",
@@ -73,8 +103,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Lama Temple, Beijing",
-      "lat": 39.947,
-      "lon": 116.417
+      "lat": 39.94625,
+      "lon": 116.41102,
+      "verified": {
+        "source": "overture",
+        "id": "f500ae26-5206-4acf-89d1-45b908cfa165",
+        "name": "Lamas Temple",
+        "distanceM": 517,
+        "score": 0.944,
+        "release": "2026-12-16.0",
+        "authorLat": 39.947,
+        "authorLon": 116.417
+      }
     },
     {
       "id": "pick-bjs-tiananmen-square",
@@ -89,8 +129,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Tiananmen Square, Beijing",
-      "lat": 39.903,
-      "lon": 116.398
+      "lat": 39.90333,
+      "lon": 116.39165,
+      "verified": {
+        "source": "overture",
+        "id": "a5bb51ca-8c47-4d17-a0e0-60f17e5d1c84",
+        "name": "Tianamen square",
+        "distanceM": 542,
+        "score": 0.892,
+        "release": "2026-12-16.0",
+        "authorLat": 39.903,
+        "authorLon": 116.398
+      }
     },
     {
       "id": "pick-bjs-national-museum",
@@ -108,8 +158,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "National Museum of China, Beijing",
-      "lat": 39.905,
-      "lon": 116.401
+      "lat": 39.90509,
+      "lon": 116.40159,
+      "verified": {
+        "source": "overture",
+        "id": "3c1076fc-fbbd-4299-b589-8d3991985326",
+        "name": "中国国家博物馆",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.905,
+        "authorLon": 116.401
+      }
     },
     {
       "id": "pick-bjs-jingshan-park",
@@ -127,8 +187,18 @@
       ],
       "costCad": 1,
       "mapsQuery": "Jingshan Park, Beijing",
-      "lat": 39.925,
-      "lon": 116.397
+      "lat": 39.92492,
+      "lon": 116.39673,
+      "verified": {
+        "source": "overture",
+        "id": "3a8e7833-1292-46c4-bd94-ac5780347033",
+        "name": "景山公园",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.925,
+        "authorLon": 116.397
+      }
     },
     {
       "id": "pick-bjs-beihai-park",
@@ -146,8 +216,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Beihai Park, Beijing",
-      "lat": 39.925,
-      "lon": 116.389
+      "lat": 39.92444,
+      "lon": 116.38304,
+      "verified": {
+        "source": "overture",
+        "id": "9617d3f7-5098-4f3a-890d-861a60d09817",
+        "name": "北海公园",
+        "distanceM": 512,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.925,
+        "authorLon": 116.389
+      }
     },
     {
       "id": "pick-bjs-confucius-temple",
@@ -165,7 +245,8 @@
       "costCad": 6,
       "mapsQuery": "Confucius Temple and Imperial Academy, Beijing",
       "lat": 39.946,
-      "lon": 116.413
+      "lon": 116.413,
+      "verified": null
     },
     {
       "id": "pick-bjs-drum-and-bell-towers",
@@ -182,7 +263,8 @@
       ],
       "mapsQuery": "Drum and Bell Towers, Beijing",
       "lat": 39.941,
-      "lon": 116.394
+      "lon": 116.394,
+      "verified": null
     },
     {
       "id": "pick-bjs-old-summer-palace",
@@ -199,8 +281,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Old Summer Palace, Beijing",
-      "lat": 40.008,
-      "lon": 116.298
+      "lat": 40.00476,
+      "lon": 116.29465,
+      "verified": {
+        "source": "overture",
+        "id": "f42acb8d-c094-44c6-9db0-230556b6534f",
+        "name": "Old Summer Palace",
+        "distanceM": 460,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.008,
+        "authorLon": 116.298
+      }
     },
     {
       "id": "pick-bjs-798-art-district",
@@ -217,8 +309,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "798 Art District, Beijing",
-      "lat": 39.984,
-      "lon": 116.495
+      "lat": 39.98471,
+      "lon": 116.48974,
+      "verified": {
+        "source": "overture",
+        "id": "950a3ab7-5446-4912-9d44-9994f8870f2a",
+        "name": "798 Art District",
+        "distanceM": 455,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.984,
+        "authorLon": 116.495
+      }
     },
     {
       "id": "pick-bjs-ncpa",
@@ -234,8 +336,18 @@
         "rain"
       ],
       "mapsQuery": "National Centre for the Performing Arts, Beijing",
-      "lat": 39.903,
-      "lon": 116.389
+      "lat": 39.9039,
+      "lon": 116.38351,
+      "verified": {
+        "source": "overture",
+        "id": "ab0cfb78-3c4f-43c0-9394-c6e4b801c38c",
+        "name": "国家大剧院National Centre for the Performing Arts",
+        "distanceM": 479,
+        "score": 0.886,
+        "release": "2026-12-16.0",
+        "authorLat": 39.903,
+        "authorLon": 116.389
+      }
     },
     {
       "id": "pick-bjs-olympic-park",
@@ -253,7 +365,8 @@
       ],
       "mapsQuery": "Olympic Green and Bird's Nest, Beijing",
       "lat": 39.992,
-      "lon": 116.391
+      "lon": 116.391,
+      "verified": null
     },
     {
       "id": "pick-bjs-fragrant-hills",
@@ -270,8 +383,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Fragrant Hills, Beijing",
-      "lat": 39.993,
-      "lon": 116.188
+      "lat": 39.99099,
+      "lon": 116.17968,
+      "verified": {
+        "source": "overture",
+        "id": "12c631b0-a268-44b2-afcd-fad5eb2fc15a",
+        "name": "Fragrant Hills",
+        "distanceM": 743,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.993,
+        "authorLon": 116.188
+      }
     },
     {
       "id": "pick-bjs-mutianyu",
@@ -290,8 +413,18 @@
       "costCad": 8,
       "dayTrip": true,
       "mapsQuery": "Mutianyu Great Wall, Beijing",
-      "lat": 40.432,
-      "lon": 116.567
+      "lat": 40.41639,
+      "lon": 116.53848,
+      "verified": {
+        "source": "overture",
+        "id": "79c4d46d-0442-4982-9c8d-a006f80aacc8",
+        "name": "Mutianyu, Great Wall",
+        "distanceM": 2973,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.432,
+        "authorLon": 116.567
+      }
     },
     {
       "id": "pick-bjs-jinshanling",
@@ -309,8 +442,18 @@
       "costCad": 12,
       "dayTrip": true,
       "mapsQuery": "Jinshanling Great Wall, Beijing",
-      "lat": 40.676,
-      "lon": 117.245
+      "lat": 40.67274,
+      "lon": 117.25274,
+      "verified": {
+        "source": "overture",
+        "id": "7a3287ad-5ca2-4960-b617-9a034a1c20b2",
+        "name": "金山岭长城",
+        "distanceM": 747,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.676,
+        "authorLon": 117.245
+      }
     },
     {
       "id": "pick-bjs-quanjude-qianmen",
@@ -328,7 +471,8 @@
       ],
       "mapsQuery": "Quanjude Qianmen, Beijing",
       "lat": 39.897,
-      "lon": 116.397
+      "lon": 116.397,
+      "verified": null
     },
     {
       "id": "pick-bjs-guijie",
@@ -345,7 +489,8 @@
       ],
       "mapsQuery": "Guijie (Ghost Street), Beijing",
       "lat": 39.941,
-      "lon": 116.425
+      "lon": 116.425,
+      "verified": null
     },
     {
       "id": "pick-bjs-huguosi-snacks",
@@ -361,8 +506,18 @@
         "rain"
       ],
       "mapsQuery": "Huguosi Snack Street, Beijing",
-      "lat": 39.937,
-      "lon": 116.373
+      "lat": 39.93359,
+      "lon": 116.36868,
+      "verified": {
+        "source": "overture",
+        "id": "30a20d47-d842-49d9-8708-6d41edab6006",
+        "name": "护国寺小吃(总店)",
+        "distanceM": 528,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 39.937,
+        "authorLon": 116.373
+      }
     },
     {
       "id": "pick-bjs-sanyuanli-market",
@@ -379,7 +534,8 @@
       ],
       "mapsQuery": "Sanyuanli Market, Beijing",
       "lat": 39.958,
-      "lon": 116.456
+      "lon": 116.456,
+      "verified": null
     },
     {
       "id": "pick-bjs-panjiayuan",
@@ -393,8 +549,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Panjiayuan Antique Market, Beijing",
-      "lat": 39.873,
-      "lon": 116.458
+      "lat": 39.87612,
+      "lon": 116.45828,
+      "verified": {
+        "source": "overture",
+        "id": "9468d2f5-cfa9-4b5e-9c3c-1e5ed252aedc",
+        "name": "潘家园旧货市场",
+        "distanceM": 348,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.873,
+        "authorLon": 116.458
+      }
     },
     {
       "id": "pick-bjs-houhai",
@@ -411,8 +577,18 @@
         "views"
       ],
       "mapsQuery": "Houhai Lake, Beijing",
-      "lat": 39.941,
-      "lon": 116.386
+      "lat": 39.93769,
+      "lon": 116.38702,
+      "verified": {
+        "source": "overture",
+        "id": "f48056e3-9d4d-41ed-a388-1d7a0c7a9de3",
+        "name": "Houhai Lake",
+        "distanceM": 378,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.941,
+        "authorLon": 116.386
+      }
     },
     {
       "id": "pick-bjs-nanluoguxiang",
@@ -426,8 +602,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Nanluoguxiang, Beijing",
-      "lat": 39.937,
-      "lon": 116.403
+      "lat": 39.93707,
+      "lon": 116.39941,
+      "verified": {
+        "source": "overture",
+        "id": "9cb0c0cf-0534-445b-a478-a1ef6f2f7f19",
+        "name": "Nanluoguxiang",
+        "distanceM": 306,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.937,
+        "authorLon": 116.403
+      }
     },
     {
       "id": "pick-bjs-sanlitun-taikoo-li",
@@ -443,8 +629,18 @@
         "nightlife"
       ],
       "mapsQuery": "Sanlitun Taikoo Li, Beijing",
-      "lat": 39.934,
-      "lon": 116.454
+      "lat": 39.93819,
+      "lon": 116.45419,
+      "verified": {
+        "source": "overture",
+        "id": "62c45f45-c093-496a-8dea-d9cb844f30ff",
+        "name": "三里屯太古里",
+        "distanceM": 466,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.934,
+        "authorLon": 116.454
+      }
     }
   ],
   "areas": [

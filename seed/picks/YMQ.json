@@ -1,0 +1,447 @@
+{
+  "city": "YMQ",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-ymq-old-montreal",
+      "title": "Old Montréal",
+      "nameLocal": "Vieux-Montréal",
+      "category": "historic_site",
+      "summary": "Cobbled streets of 18th- and 19th-century stone buildings running down from Place Jacques-Cartier to the Old Port.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Place Jacques-Cartier, Montréal",
+      "lat": 45.507,
+      "lon": -73.554
+    },
+    {
+      "id": "pick-ymq-notre-dame-basilica",
+      "title": "Notre-Dame Basilica",
+      "nameLocal": "Basilique Notre-Dame de Montréal",
+      "category": "place_of_worship",
+      "summary": "Gothic Revival church with a deep-blue vaulted ceiling studded with gold stars and an intricately carved wooden altar.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 16,
+      "mapsQuery": "Notre-Dame Basilica, Montréal",
+      "lat": 45.505,
+      "lon": -73.556
+    },
+    {
+      "id": "pick-ymq-kondiaronk-belvedere",
+      "title": "Kondiaronk Belvedere",
+      "nameLocal": "Belvédère Kondiaronk",
+      "category": "viewpoint",
+      "summary": "Mount Royal's main lookout faces the downtown towers and the St Lawrence; walk up the stairs from Avenue des Pins.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kondiaronk Belvedere, Montréal",
+      "lat": 45.504,
+      "lon": -73.587
+    },
+    {
+      "id": "pick-ymq-mount-royal-park",
+      "title": "Mount Royal Park",
+      "nameLocal": "Parc du Mont-Royal",
+      "category": "park_garden",
+      "summary": "Olmsted-designed park on the city's hill with Beaver Lake, forest paths and Sunday tam-tams by the Cartier monument.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mount Royal Park, Montréal",
+      "lat": 45.504,
+      "lon": -73.594
+    },
+    {
+      "id": "pick-ymq-jean-talon-market",
+      "title": "Jean-Talon Market",
+      "nameLocal": "Marché Jean-Talon",
+      "category": "market",
+      "summary": "Open-air farmers' market in Little Italy with Québec cheeses, maple products, berries and food counters.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Jean-Talon Market, Montréal",
+      "lat": 45.536,
+      "lon": -73.615
+    },
+    {
+      "id": "pick-ymq-atwater-market",
+      "title": "Atwater Market",
+      "nameLocal": "Marché Atwater",
+      "category": "market",
+      "summary": "Art deco market hall by the Lachine Canal with butchers, cheese shops and bakeries; buy a picnic for the canal path.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Atwater Market, Montréal",
+      "lat": 45.48,
+      "lon": -73.577
+    },
+    {
+      "id": "pick-ymq-schwartzs-deli",
+      "title": "Schwartz's Deli",
+      "nameLocal": "Schwartz's",
+      "category": "restaurant",
+      "summary": "Montréal smoked meat has been sliced here on Saint-Laurent since 1928; order it medium-fat with a pickle.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Schwartz's Deli, Montréal",
+      "lat": 45.516,
+      "lon": -73.578
+    },
+    {
+      "id": "pick-ymq-st-viateur-bagel",
+      "title": "St-Viateur Bagel",
+      "category": "dessert_bakery",
+      "summary": "Wood-fired, honey-boiled Montréal bagels hand-rolled around the clock in the Mile End; sesame is the classic.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "St-Viateur Bagel, Montréal",
+      "lat": 45.523,
+      "lon": -73.602
+    },
+    {
+      "id": "pick-ymq-la-banquise",
+      "title": "La Banquise",
+      "category": "restaurant",
+      "summary": "Round-the-clock poutine institution by Parc La Fontaine with dozens of toppings over fries, curds and gravy.",
+      "durationMin": 60,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "La Banquise, Montréal",
+      "lat": 45.525,
+      "lon": -73.575
+    },
+    {
+      "id": "pick-ymq-montreal-museum-of-fine-arts",
+      "title": "Montreal Museum of Fine Arts",
+      "nameLocal": "Musée des beaux-arts de Montréal",
+      "category": "museum",
+      "summary": "Five pavilions on Sherbrooke Street, from Québec and Inuit art to old masters, decorative arts and design.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 24,
+      "mapsQuery": "Montreal Museum of Fine Arts, Montréal",
+      "lat": 45.499,
+      "lon": -73.579
+    },
+    {
+      "id": "pick-ymq-pointe-a-calliere",
+      "title": "Pointe-à-Callière Museum",
+      "nameLocal": "Pointe-à-Callière, Cité d'archéologie et d'histoire de Montréal",
+      "category": "museum",
+      "summary": "Archaeology museum built over the city's founding site; walk the excavated foundations and an old sewer collector.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Pointe-à-Callière Museum, Montréal",
+      "lat": 45.502,
+      "lon": -73.554
+    },
+    {
+      "id": "pick-ymq-biodome",
+      "title": "Montréal Biodôme",
+      "nameLocal": "Biodôme de Montréal",
+      "category": "aquarium_zoo",
+      "summary": "Four Americas ecosystems under the old Olympic velodrome roof, from a humid rainforest to a sub-Antarctic penguin colony.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Montréal Biodôme, Montréal",
+      "lat": 45.56,
+      "lon": -73.55
+    },
+    {
+      "id": "pick-ymq-botanical-garden",
+      "title": "Montréal Botanical Garden",
+      "nameLocal": "Jardin botanique de Montréal",
+      "category": "park_garden",
+      "summary": "Seventy-five hectares with Chinese and Japanese gardens, big greenhouses and the autumn Gardens of Light lanterns.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Montréal Botanical Garden, Montréal",
+      "lat": 45.56,
+      "lon": -73.563
+    },
+    {
+      "id": "pick-ymq-saint-josephs-oratory",
+      "title": "Saint Joseph's Oratory",
+      "nameLocal": "Oratoire Saint-Joseph du Mont-Royal",
+      "category": "place_of_worship",
+      "summary": "Canada's largest church sits high on the mountain's west slope; the dome and the terrace give wide city views.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Saint Joseph's Oratory, Montréal",
+      "lat": 45.492,
+      "lon": -73.618
+    },
+    {
+      "id": "pick-ymq-biosphere",
+      "title": "Biosphere",
+      "nameLocal": "Biosphère",
+      "category": "museum",
+      "summary": "Buckminster Fuller's geodesic dome from Expo 67 on Île Sainte-Hélène, now an environment museum.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 22,
+      "mapsQuery": "Biosphere, Montréal",
+      "lat": 45.514,
+      "lon": -73.531
+    },
+    {
+      "id": "pick-ymq-lachine-canal",
+      "title": "Lachine Canal",
+      "nameLocal": "Canal de Lachine",
+      "category": "hike",
+      "summary": "Bike or walk the flat towpath from the Old Port past old mills and Atwater Market; rent a Bixi bike along the way.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lachine Canal National Historic Site, Montréal",
+      "lat": 45.483,
+      "lon": -73.573
+    },
+    {
+      "id": "pick-ymq-parc-la-fontaine",
+      "title": "Parc La Fontaine",
+      "category": "park_garden",
+      "summary": "Plateau park with a pond, shaded lawns and a summer open-air theatre; the pond becomes a skating rink in winter.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parc La Fontaine, Montréal",
+      "lat": 45.527,
+      "lon": -73.569
+    },
+    {
+      "id": "pick-ymq-boulevard-saint-laurent",
+      "title": "Saint-Laurent Boulevard",
+      "nameLocal": "Boulevard Saint-Laurent",
+      "category": "bar",
+      "summary": "'The Main' divides east and west Montréal; its stretch through the Plateau is lined with bars, clubs and live-music rooms.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Boulevard Saint-Laurent and Rue Rachel, Montréal",
+      "lat": 45.515,
+      "lon": -73.576
+    },
+    {
+      "id": "pick-ymq-place-des-arts",
+      "title": "Place des Arts",
+      "category": "performance",
+      "summary": "Hub of the Quartier des Spectacles hosting the symphony, opera and ballet, with summer jazz and festival stages outside.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Place des Arts, Montréal",
+      "lat": 45.508,
+      "lon": -73.567
+    },
+    {
+      "id": "pick-ymq-rue-sainte-catherine",
+      "title": "Sainte-Catherine Street",
+      "nameLocal": "Rue Sainte-Catherine",
+      "category": "shopping",
+      "summary": "Downtown's long shopping street links department stores and malls connected to the underground city's tunnels.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Rue Sainte-Catherine Ouest and Rue Peel, Montréal",
+      "lat": 45.503,
+      "lon": -73.57
+    },
+    {
+      "id": "pick-ymq-bell-centre",
+      "title": "Bell Centre",
+      "nameLocal": "Centre Bell",
+      "category": "sports_venue",
+      "summary": "The Canadiens play to a famously loud 21,000-seat crowd; a hockey night here is the city's ritual from October to April.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Bell Centre, Montréal",
+      "lat": 45.496,
+      "lon": -73.569
+    },
+    {
+      "id": "pick-ymq-bota-bota",
+      "title": "Bota Bota",
+      "nameLocal": "Bota Bota, spa-sur-l'eau",
+      "category": "onsen_spa",
+      "summary": "Floating spa in an old ferry moored in the Old Port, with hot baths, saunas and decks facing the skyline.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "mapsQuery": "Bota Bota, Montréal",
+      "lat": 45.504,
+      "lon": -73.55
+    },
+    {
+      "id": "pick-ymq-mont-tremblant",
+      "title": "Mont-Tremblant",
+      "category": "sport_activity",
+      "summary": "Laurentian ski resort with a pedestrian village at the base; ski in winter, hike or ride the gondola in summer and fall.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Station Mont Tremblant, Mont-Tremblant",
+      "dayTrip": true,
+      "lat": 46.209,
+      "lon": -74.585
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-ymq-old-montreal",
+      "name": "Old Montréal",
+      "vibes": [
+        "culture",
+        "central"
+      ],
+      "lat": 45.506,
+      "lon": -73.555
+    },
+    {
+      "id": "area-ymq-plateau",
+      "name": "Plateau Mont-Royal",
+      "vibes": [
+        "food",
+        "nightlife",
+        "culture"
+      ],
+      "lat": 45.523,
+      "lon": -73.58
+    },
+    {
+      "id": "area-ymq-downtown",
+      "name": "Downtown (Ville-Marie)",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 45.501,
+      "lon": -73.57
+    },
+    {
+      "id": "area-ymq-mile-end",
+      "name": "Mile End",
+      "vibes": [
+        "food",
+        "quiet"
+      ],
+      "lat": 45.524,
+      "lon": -73.6
+    }
+  ]
+}

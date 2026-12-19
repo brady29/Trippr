@@ -1,0 +1,466 @@
+{
+  "city": "MNL",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-mnl-intramuros",
+      "title": "Intramuros",
+      "category": "historic_site",
+      "summary": "The old Spanish walled city: walk the ramparts, cobbled streets and plazas, or ride a bamboo bike or calesa between the churches and museums.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Intramuros, Manila",
+      "lat": 14.59,
+      "lon": 120.975
+    },
+    {
+      "id": "pick-mnl-fort-santiago",
+      "title": "Fort Santiago",
+      "category": "historic_site",
+      "summary": "The stone citadel at the mouth of the Pasig River, with gardens, old dungeons and the shrine where José Rizal spent his last days.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Fort Santiago, Manila",
+      "lat": 14.595,
+      "lon": 120.97
+    },
+    {
+      "id": "pick-mnl-san-agustin-church",
+      "title": "San Agustin Church",
+      "nameLocal": "Simbahan ng San Agustin",
+      "category": "place_of_worship",
+      "summary": "The oldest stone church in the country, a UNESCO site with a trompe-l'oeil ceiling; the cloister museum holds colonial religious art.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "San Agustin Church, Manila",
+      "lat": 14.589,
+      "lon": 120.975
+    },
+    {
+      "id": "pick-mnl-manila-cathedral",
+      "title": "Manila Cathedral",
+      "category": "place_of_worship",
+      "summary": "A Romanesque Revival basilica rebuilt after the war, with stained glass and a huge pipe organ, facing Plaza Roma in Intramuros.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Manila Cathedral, Manila",
+      "lat": 14.592,
+      "lon": 120.973
+    },
+    {
+      "id": "pick-mnl-casa-manila",
+      "title": "Casa Manila",
+      "category": "museum",
+      "summary": "A reconstructed colonial mansion furnished as a 19th-century merchant's home, with a cool courtyard across from San Agustin.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Casa Manila, Manila",
+      "lat": 14.59,
+      "lon": 120.975
+    },
+    {
+      "id": "pick-mnl-national-museum-fine-arts",
+      "title": "National Museum of Fine Arts",
+      "category": "museum",
+      "summary": "Filipino painting and sculpture in the old Legislative Building, including Juan Luna's vast Spoliarium in its own hall.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "National Museum of Fine Arts, Manila",
+      "lat": 14.587,
+      "lon": 120.981
+    },
+    {
+      "id": "pick-mnl-national-museum-natural-history",
+      "title": "National Museum of Natural History",
+      "category": "museum",
+      "summary": "Six floors of Philippine wildlife and geology wrapped around a tall 'tree of life' structure under a glass roof.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "National Museum of Natural History, Manila",
+      "lat": 14.583,
+      "lon": 120.982
+    },
+    {
+      "id": "pick-mnl-binondo-church",
+      "title": "Binondo Church",
+      "nameLocal": "Minor Basilica of San Lorenzo Ruiz",
+      "category": "place_of_worship",
+      "summary": "The basilica at the heart of Chinatown, with an octagonal bell tower that mixes Spanish and Chinese building styles.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Binondo Church, Manila",
+      "lat": 14.6,
+      "lon": 120.974
+    },
+    {
+      "id": "pick-mnl-quiapo-church",
+      "title": "Quiapo Church",
+      "nameLocal": "Minor Basilica of the Black Nazarene",
+      "category": "place_of_worship",
+      "summary": "Home of the Black Nazarene, ringed by stalls selling herbs, amulets and candles; Friday devotions pack the plaza.",
+      "durationMin": 40,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Quiapo Church, Manila",
+      "lat": 14.599,
+      "lon": 120.984
+    },
+    {
+      "id": "pick-mnl-san-sebastian-church",
+      "title": "San Sebastian Church",
+      "nameLocal": "Basilica de San Sebastian",
+      "category": "place_of_worship",
+      "summary": "An all-steel Gothic Revival basilica whose prefabricated parts were shipped from Belgium in the 1880s, painted to look like stone inside.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "San Sebastian Church, Manila",
+      "lat": 14.6,
+      "lon": 120.99
+    },
+    {
+      "id": "pick-mnl-escolta-street",
+      "title": "Escolta Street",
+      "category": "historic_site",
+      "summary": "Manila's prewar shopping street, lined with Art Deco and Beaux-Arts buildings; the First United Building hosts small makers' shops.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Escolta Street, Manila",
+      "lat": 14.597,
+      "lon": 120.978
+    },
+    {
+      "id": "pick-mnl-ongpin-street",
+      "title": "Ongpin Street",
+      "category": "street_food",
+      "summary": "The main street of the world's oldest Chinatown, for dumplings, hopia, siopao and fried noodles from family shops along the way.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Ongpin Street, Manila",
+      "lat": 14.601,
+      "lon": 120.976
+    },
+    {
+      "id": "pick-mnl-divisoria",
+      "title": "Divisoria",
+      "category": "shopping",
+      "summary": "A sprawling bargain district of malls, stalls and wholesale lanes for fabric, toys and goods; go early and keep valuables close.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Divisoria, Manila",
+      "lat": 14.604,
+      "lon": 120.97
+    },
+    {
+      "id": "pick-mnl-rizal-park",
+      "title": "Rizal Park",
+      "nameLocal": "Liwasang Rizal",
+      "category": "park_garden",
+      "summary": "The big central park around the Rizal Monument, with formal gardens, a Chinese garden and open lawns busy with families at dusk.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Rizal Park, Manila",
+      "lat": 14.582,
+      "lon": 120.979
+    },
+    {
+      "id": "pick-mnl-manila-baywalk",
+      "title": "Manila Baywalk",
+      "category": "viewpoint",
+      "summary": "A promenade along Roxas Boulevard where locals gather to watch the sun go down over Manila Bay.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Manila Baywalk, Manila",
+      "lat": 14.574,
+      "lon": 120.981
+    },
+    {
+      "id": "pick-mnl-manila-ocean-park",
+      "title": "Manila Ocean Park",
+      "category": "aquarium_zoo",
+      "summary": "An oceanarium behind Rizal Park with a walk-through tunnel tank, sea lion shows and jellyfish galleries.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Manila Ocean Park, Manila",
+      "lat": 14.579,
+      "lon": 120.973
+    },
+    {
+      "id": "pick-mnl-la-mesa-ecopark",
+      "title": "La Mesa Ecopark",
+      "category": "park_garden",
+      "summary": "A forested watershed park in Quezon City with trails, a fishing lagoon and paddle boats, a green escape from the traffic.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "La Mesa Ecopark, Manila",
+      "lat": 14.712,
+      "lon": 121.074
+    },
+    {
+      "id": "pick-mnl-salcedo-saturday-market",
+      "title": "Salcedo Saturday Market",
+      "category": "market",
+      "summary": "A weekend-morning food market in a Makati park, with lechon, kakanin, regional dishes and coffee under shade trees.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Salcedo Saturday Market, Manila",
+      "lat": 14.56,
+      "lon": 121.023
+    },
+    {
+      "id": "pick-mnl-seaside-dampa",
+      "title": "Seaside Dampa",
+      "category": "market",
+      "summary": "Buy fresh seafood at the wet market, then have a paluto restaurant next door cook it to order; garlic shrimp and sinigang are classics.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Seaside Dampa, Manila",
+      "lat": 14.535,
+      "lon": 120.987
+    },
+    {
+      "id": "pick-mnl-aristocrat-roxas",
+      "title": "Aristocrat Restaurant",
+      "category": "restaurant",
+      "summary": "A family restaurant on Roxas Boulevard since 1936, known for chicken barbecue with java rice and Filipino comfort food.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Aristocrat Restaurant, Manila",
+      "lat": 14.571,
+      "lon": 120.982
+    },
+    {
+      "id": "pick-mnl-bgc-high-street",
+      "title": "Bonifacio High Street",
+      "category": "shopping",
+      "summary": "A landscaped open-air mall in Bonifacio Global City with shops, restaurants and lawns that fill up after work.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Bonifacio High Street, Manila",
+      "lat": 14.551,
+      "lon": 121.051
+    },
+    {
+      "id": "pick-mnl-mind-museum",
+      "title": "The Mind Museum",
+      "category": "science_tech",
+      "summary": "A hands-on science museum in BGC with galleries on the universe, life, earth and technology, aimed at kids and curious adults.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "The Mind Museum, Manila",
+      "lat": 14.553,
+      "lon": 121.047
+    },
+    {
+      "id": "pick-mnl-poblacion-makati",
+      "title": "Poblacion",
+      "category": "nightlife",
+      "summary": "Makati's old town quarter, now packed with small bars, speakeasies and late-night food spots along P. Burgos and nearby lanes.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Poblacion, Manila",
+      "lat": 14.565,
+      "lon": 121.031
+    },
+    {
+      "id": "pick-mnl-corregidor",
+      "title": "Corregidor Island",
+      "category": "historic_site",
+      "summary": "The fortress island at the mouth of Manila Bay, reached by ferry, with WWII batteries, barracks ruins and the Malinta Tunnel.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Corregidor Island, Manila",
+      "lat": 14.385,
+      "lon": 120.575,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-mnl-tagaytay-picnic-grove",
+      "title": "Picnic Grove",
+      "category": "viewpoint",
+      "summary": "A ridge park in Tagaytay looking down on Taal Lake and its volcano island; pair it with a bowl of hot bulalo nearby.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Picnic Grove, Tagaytay",
+      "lat": 14.11,
+      "lon": 121.01,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-mnl-makati-cbd",
+      "name": "Makati CBD (Legazpi and Salcedo)",
+      "vibes": [
+        "central",
+        "food",
+        "transit"
+      ],
+      "lat": 14.557,
+      "lon": 121.021
+    },
+    {
+      "id": "area-mnl-bgc",
+      "name": "Bonifacio Global City",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 14.551,
+      "lon": 121.05
+    },
+    {
+      "id": "area-mnl-ermita-malate",
+      "name": "Ermita and Malate",
+      "vibes": [
+        "culture",
+        "budget"
+      ],
+      "lat": 14.57,
+      "lon": 120.986
+    },
+    {
+      "id": "area-mnl-poblacion",
+      "name": "Poblacion, Makati",
+      "vibes": [
+        "nightlife",
+        "food",
+        "budget"
+      ],
+      "lat": 14.565,
+      "lon": 121.031
+    }
+  ]
+}

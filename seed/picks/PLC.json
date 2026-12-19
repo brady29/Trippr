@@ -1,0 +1,293 @@
+{
+  "city": "PLC",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-plc-quinta-avenida",
+      "title": "Fifth Avenue",
+      "nameLocal": "Quinta Avenida",
+      "category": "shopping",
+      "summary": "Pedestrian avenue parallel to the beach, lined with shops, restaurants and bars for several kilometres.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Quinta Avenida, Playa del Carmen",
+      "lat": 20.627,
+      "lon": -87.074
+    },
+    {
+      "id": "pick-plc-parque-fundadores",
+      "title": "Parque Fundadores",
+      "category": "landmark",
+      "summary": "Beachfront plaza with the bronze Portal Maya arch and Papantla flyers spinning down from a tall pole.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parque Fundadores, Playa del Carmen",
+      "lat": 20.622,
+      "lon": -87.074
+    },
+    {
+      "id": "pick-plc-playa-mamitas",
+      "title": "Mamitas Beach",
+      "nameLocal": "Playa Mamitas",
+      "category": "beach",
+      "summary": "The town's liveliest beach, with music, beach clubs and loungers; walk north for quieter sand.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Mamitas Beach, Playa del Carmen",
+      "lat": 20.632,
+      "lon": -87.066
+    },
+    {
+      "id": "pick-plc-punta-esmeralda",
+      "title": "Punta Esmeralda",
+      "category": "beach",
+      "summary": "Local family beach where a shallow cenote-fed pool meets the sea, north of the main town strip.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Punta Esmeralda, Playa del Carmen",
+      "lat": 20.641,
+      "lon": -87.061
+    },
+    {
+      "id": "pick-plc-calle-12",
+      "title": "Calle 12",
+      "category": "nightlife",
+      "summary": "Short street running from Fifth Avenue toward the beach, packed with clubs and bars that stay open late.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Calle 12 Norte and Quinta Avenida, Playa del Carmen",
+      "lat": 20.628,
+      "lon": -87.07
+    },
+    {
+      "id": "pick-plc-el-fogon",
+      "title": "El Fogón",
+      "category": "restaurant",
+      "summary": "No-frills taquería known across town for tacos al pastor carved off the spit; expect a crowd at night.",
+      "durationMin": 60,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "El Fogón, Playa del Carmen",
+      "lat": 20.63,
+      "lon": -87.075
+    },
+    {
+      "id": "pick-plc-xcaret",
+      "title": "Xcaret",
+      "category": "theme_park",
+      "summary": "Eco-park of underground rivers, Maya ruins, wildlife and an evening show of Mexican history and folklore.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 150,
+      "mapsQuery": "Xcaret, Playa del Carmen",
+      "lat": 20.58,
+      "lon": -87.119
+    },
+    {
+      "id": "pick-plc-xplor",
+      "title": "Xplor",
+      "category": "theme_park",
+      "summary": "Zip lines, amphibious vehicles and raft and swim routes through underground caverns, with meals included.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 170,
+      "mapsQuery": "Xplor, Playa del Carmen",
+      "lat": 20.586,
+      "lon": -87.126
+    },
+    {
+      "id": "pick-plc-rio-secreto",
+      "title": "Río Secreto",
+      "category": "nature_spot",
+      "summary": "Guided walk and float through a flooded cave system lit only by headlamps, among stalactites and stalagmites.",
+      "durationMin": 210,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Río Secreto, Playa del Carmen",
+      "lat": 20.589,
+      "lon": -87.138
+    },
+    {
+      "id": "pick-plc-cozumel",
+      "title": "Cozumel",
+      "category": "sport_activity",
+      "summary": "A 45-minute ferry to the island town of San Miguel; its reefs are among the best snorkelling and diving sites anywhere.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "San Miguel de Cozumel ferry pier, Cozumel",
+      "dayTrip": true,
+      "lat": 20.509,
+      "lon": -86.951
+    },
+    {
+      "id": "pick-plc-cenote-azul",
+      "title": "Cenote Azul",
+      "category": "nature_spot",
+      "summary": "Open-air cenote of linked clear pools with a jumping ledge, beside Highway 307 south of town.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Cenote Azul, Playa del Carmen",
+      "dayTrip": true,
+      "lat": 20.528,
+      "lon": -87.231
+    },
+    {
+      "id": "pick-plc-jardin-del-eden",
+      "title": "Cenote Jardín del Edén",
+      "category": "nature_spot",
+      "summary": "Big open cenote ringed by jungle, popular with freedivers and snorkellers spotting fish and turtles.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Cenote Jardín del Edén, Playa del Carmen",
+      "dayTrip": true,
+      "lat": 20.554,
+      "lon": -87.208
+    },
+    {
+      "id": "pick-plc-akumal",
+      "title": "Akumal Bay",
+      "nameLocal": "Bahía de Akumal",
+      "category": "beach",
+      "summary": "Sheltered bay where green sea turtles graze on seagrass; snorkel with a licensed guide in the roped area.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Akumal Bay, Playa del Carmen",
+      "dayTrip": true,
+      "lat": 20.396,
+      "lon": -87.314
+    },
+    {
+      "id": "pick-plc-xel-ha",
+      "title": "Xel-Há",
+      "category": "theme_park",
+      "summary": "All-inclusive park around a natural inlet where river meets sea, for snorkelling, floating and cliff jumps.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 150,
+      "mapsQuery": "Xel-Há, Playa del Carmen",
+      "dayTrip": true,
+      "lat": 20.319,
+      "lon": -87.358
+    },
+    {
+      "id": "pick-plc-tulum-ruins",
+      "title": "Tulum Archaeological Zone",
+      "nameLocal": "Zona Arqueológica de Tulum",
+      "category": "historic_site",
+      "summary": "Walled Maya port on a cliff over the Caribbean; go early, then swim at the beach below.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Tulum Archaeological Zone, Playa del Carmen",
+      "dayTrip": true,
+      "lat": 20.215,
+      "lon": -87.429
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-plc-centro",
+      "name": "Centro and Quinta Avenida",
+      "vibes": [
+        "central",
+        "nightlife",
+        "food"
+      ],
+      "lat": 20.627,
+      "lon": -87.073
+    },
+    {
+      "id": "area-plc-playacar",
+      "name": "Playacar",
+      "vibes": [
+        "quiet",
+        "beach"
+      ],
+      "lat": 20.612,
+      "lon": -87.087
+    },
+    {
+      "id": "area-plc-coco-beach",
+      "name": "Coco Beach and Punta Esmeralda",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 20.64,
+      "lon": -87.062
+    }
+  ]
+}

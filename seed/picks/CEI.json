@@ -1,0 +1,289 @@
+{
+  "city": "CEI",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-cei-white-temple",
+      "title": "White Temple (Wat Rong Khun)",
+      "nameLocal": "วัดร่องขุ่น",
+      "category": "temple_shrine",
+      "summary": "All-white temple by artist Chalermchai Kositpipat, its bridge rising over a pit of reaching hands; arrive at opening.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 4,
+      "mapsQuery": "White Temple (Wat Rong Khun), Chiang Rai",
+      "lat": 19.824,
+      "lon": 99.763,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-cei-blue-temple",
+      "title": "Blue Temple (Wat Rong Suea Ten)",
+      "nameLocal": "วัดร่องเสือเต้น",
+      "category": "temple_shrine",
+      "summary": "Sapphire-blue temple with gold trim and a white Buddha inside, a short ride north of the centre.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Blue Temple (Wat Rong Suea Ten), Chiang Rai",
+      "lat": 19.923,
+      "lon": 99.841
+    },
+    {
+      "id": "pick-cei-baan-dam",
+      "title": "Baan Dam Museum",
+      "nameLocal": "พิพิธภัณฑ์บ้านดำ",
+      "category": "museum",
+      "summary": "Artist Thawan Duchanee's compound of dark teak halls filled with horns, skins and bones, north of town.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 3,
+      "mapsQuery": "Baan Dam Museum, Chiang Rai",
+      "lat": 19.992,
+      "lon": 99.86,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-cei-wat-phra-kaew",
+      "title": "Wat Phra Kaew",
+      "nameLocal": "วัดพระแก้ว",
+      "category": "temple_shrine",
+      "summary": "Temple where the Emerald Buddha was found in 1434 when lightning split its chedi; a jade replica sits inside.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Wat Phra Kaew, Chiang Rai",
+      "lat": 19.912,
+      "lon": 99.828
+    },
+    {
+      "id": "pick-cei-wat-huay-pla-kang",
+      "title": "Wat Huay Pla Kang",
+      "nameLocal": "วัดห้วยปลากั้ง",
+      "category": "temple_shrine",
+      "summary": "Hillside temple with a nine-tiered pagoda and a giant white Guanyin statue you can ride up inside for views.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Wat Huay Pla Kang, Chiang Rai",
+      "lat": 19.948,
+      "lon": 99.791
+    },
+    {
+      "id": "pick-cei-doi-chom-thong",
+      "title": "Wat Phra That Doi Chom Thong",
+      "nameLocal": "วัดพระธาตุดอยจอมทอง",
+      "category": "temple_shrine",
+      "summary": "Hilltop temple above the Kok River on the edge of the old town, with the city pillar shrine beside it.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Wat Phra That Doi Chom Thong, Chiang Rai",
+      "lat": 19.917,
+      "lon": 99.823
+    },
+    {
+      "id": "pick-cei-clock-tower",
+      "title": "Chiang Rai Clock Tower",
+      "nameLocal": "หอนาฬิกาเฉลิมพระเกียรติ",
+      "category": "landmark",
+      "summary": "Gilded clock tower by Chalermchai Kositpipat in the town centre, lit in a colour-and-music show each evening.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Chiang Rai Clock Tower, Chiang Rai",
+      "lat": 19.908,
+      "lon": 99.832
+    },
+    {
+      "id": "pick-cei-hilltribe-museum",
+      "title": "Hilltribe Museum and Education Center",
+      "category": "museum",
+      "summary": "Small museum on the area's hill peoples, from Akha to Lahu, with crafts and a film on their changing lives.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Hilltribe Museum and Education Center, Chiang Rai",
+      "lat": 19.911,
+      "lon": 99.837
+    },
+    {
+      "id": "pick-cei-singha-park",
+      "title": "Singha Park",
+      "nameLocal": "สิงห์ปาร์ค",
+      "category": "park_garden",
+      "summary": "Brewery-owned estate of tea rows, lakes and a giant golden lion, with bicycles for hire and a zipline.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Singha Park, Chiang Rai",
+      "lat": 19.863,
+      "lon": 99.744,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-cei-night-bazaar",
+      "title": "Chiang Rai Night Bazaar",
+      "nameLocal": "ไนท์บาซาร์เชียงราย",
+      "category": "market",
+      "summary": "Nightly market beside the old bus station with craft stalls and a food court facing a stage for northern dancing.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Chiang Rai Night Bazaar, Chiang Rai",
+      "lat": 19.906,
+      "lon": 99.832
+    },
+    {
+      "id": "pick-cei-saturday-walking-street",
+      "title": "Saturday Walking Street",
+      "nameLocal": "ถนนคนเดินเชียงราย",
+      "category": "market",
+      "summary": "Saturday-evening market on Thanalai Road with northern snacks, handicrafts and street performers.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Saturday Walking Street, Chiang Rai",
+      "lat": 19.91,
+      "lon": 99.829
+    },
+    {
+      "id": "pick-cei-choui-fong",
+      "title": "Choui Fong Tea Plantation",
+      "nameLocal": "ไร่ชาฉุยฟง",
+      "category": "cafe",
+      "summary": "Terraced oolong plantation on the hills of Mae Chan with a glass-walled café looking over the rows.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Choui Fong Tea Plantation, Chiang Rai",
+      "lat": 20.18,
+      "lon": 99.723,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-cei-mae-fah-luang-garden",
+      "title": "Mae Fah Luang Garden",
+      "nameLocal": "สวนแม่ฟ้าหลวง",
+      "category": "park_garden",
+      "summary": "Formal flower gardens below the late Princess Mother's chalet-style Doi Tung Royal Villa, high in the hills.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Mae Fah Luang Garden, Chiang Rai",
+      "lat": 20.32,
+      "lon": 99.81,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-cei-golden-triangle",
+      "title": "Golden Triangle",
+      "nameLocal": "สามเหลี่ยมทองคำ",
+      "category": "viewpoint",
+      "summary": "Riverbank lookout at Sop Ruak where Thailand, Laos and Myanmar meet on the Mekong, with the Hall of Opium nearby.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Golden Triangle, Chiang Rai",
+      "lat": 20.355,
+      "lon": 100.083,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-cei-khun-korn-waterfall",
+      "title": "Khun Korn Waterfall",
+      "nameLocal": "น้ำตกขุนกรณ์",
+      "category": "nature_spot",
+      "summary": "Forest trail through bamboo to a 70-metre waterfall in the hills south-west of town, strongest after the rains.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Khun Korn Waterfall, Chiang Rai",
+      "lat": 19.866,
+      "lon": 99.64,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-cei-riverside",
+      "name": "Kok Riverside",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 19.919,
+      "lon": 99.838
+    },
+    {
+      "id": "area-cei-night-bazaar",
+      "name": "Around the Night Bazaar",
+      "vibes": [
+        "transit",
+        "budget",
+        "food"
+      ],
+      "lat": 19.905,
+      "lon": 99.834
+    }
+  ]
+}

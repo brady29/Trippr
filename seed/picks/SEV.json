@@ -15,8 +15,18 @@
       "goodFor": [],
       "costCad": 25,
       "mapsQuery": "Real Alcázar de Sevilla, Seville",
-      "lat": 37.383,
-      "lon": -5.991
+      "lat": 37.3848,
+      "lon": -5.99155,
+      "verified": {
+        "source": "overture",
+        "id": "424c4630-824d-4ea1-8677-4d971153b697",
+        "name": "Real Alcázar de Sevilla",
+        "distanceM": 206,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.383,
+        "authorLon": -5.991
+      }
     },
     {
       "id": "pick-sev-cathedral",
@@ -34,8 +44,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Catedral de Sevilla, Seville",
-      "lat": 37.386,
-      "lon": -5.993
+      "lat": 37.38613,
+      "lon": -5.99177,
+      "verified": {
+        "source": "overture",
+        "id": "a41b5110-ea22-4794-baf3-99aa921474cc",
+        "name": "Catedral de Sevilla",
+        "distanceM": 110,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.386,
+        "authorLon": -5.993
+      }
     },
     {
       "id": "pick-sev-plaza-de-espana",
@@ -52,8 +72,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Plaza de España, Seville",
-      "lat": 37.377,
-      "lon": -5.987
+      "lat": 37.37715,
+      "lon": -5.9867,
+      "verified": {
+        "source": "overture",
+        "id": "66f9d8af-45f8-4a36-b71b-a7e6998854d1",
+        "name": "Plaza de España",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.377,
+        "authorLon": -5.987
+      }
     },
     {
       "id": "pick-sev-maria-luisa-park",
@@ -70,8 +100,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Parque de María Luisa, Seville",
-      "lat": 37.375,
-      "lon": -5.989
+      "lat": 37.37482,
+      "lon": -5.98857,
+      "verified": {
+        "source": "overture",
+        "id": "29c89f30-e96a-4c78-a597-c9159a39da8f",
+        "name": "Parque de María Luisa",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.375,
+        "authorLon": -5.989
+      }
     },
     {
       "id": "pick-sev-setas",
@@ -88,8 +128,18 @@
       ],
       "costCad": 22,
       "mapsQuery": "Metropol Parasol, Seville",
-      "lat": 37.393,
-      "lon": -5.992
+      "lat": 37.39332,
+      "lon": -5.99182,
+      "verified": {
+        "source": "overture",
+        "id": "89cde0ab-2e61-4de9-baaf-62ba8579db81",
+        "name": "Setas de Sevilla",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.393,
+        "authorLon": -5.992
+      }
     },
     {
       "id": "pick-sev-santa-cruz",
@@ -103,8 +153,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Barrio de Santa Cruz, Seville",
-      "lat": 37.386,
-      "lon": -5.989
+      "lat": 37.38507,
+      "lon": -5.98969,
+      "verified": {
+        "source": "overture",
+        "id": "96356c08-8d1c-46ff-8e98-4ea358f655cf",
+        "name": "Barrio de Santa Cruz",
+        "distanceM": 120,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.386,
+        "authorLon": -5.989
+      }
     },
     {
       "id": "pick-sev-casa-de-pilatos",
@@ -120,8 +180,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Casa de Pilatos, Seville",
-      "lat": 37.39,
-      "lon": -5.987
+      "lat": 37.38996,
+      "lon": -5.98719,
+      "verified": {
+        "source": "overture",
+        "id": "4a7c2b15-2a41-4c79-8046-c1d58399b9a3",
+        "name": "Casa de Pilatos",
+        "distanceM": 18,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.39,
+        "authorLon": -5.987
+      }
     },
     {
       "id": "pick-sev-palacio-de-las-duenas",
@@ -135,8 +205,18 @@
       "goodFor": [],
       "costCad": 18,
       "mapsQuery": "Palacio de las Dueñas, Seville",
-      "lat": 37.395,
-      "lon": -5.99
+      "lat": 37.39486,
+      "lon": -5.98931,
+      "verified": {
+        "source": "overture",
+        "id": "63c0eade-6111-4534-a836-6da2061a3105",
+        "name": "Palacio de las Dueñas",
+        "distanceM": 63,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.395,
+        "authorLon": -5.99
+      }
     },
     {
       "id": "pick-sev-archivo-de-indias",
@@ -153,8 +233,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Archivo General de Indias, Seville",
-      "lat": 37.384,
-      "lon": -5.993
+      "lat": 37.38472,
+      "lon": -5.99278,
+      "verified": {
+        "source": "overture",
+        "id": "0c6e1750-2ba5-40dd-a0ba-18ea425432a6",
+        "name": "Archivo General de Indias",
+        "distanceM": 82,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.384,
+        "authorLon": -5.993
+      }
     },
     {
       "id": "pick-sev-torre-del-oro",
@@ -170,8 +260,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Torre del Oro, Seville",
-      "lat": 37.3824,
-      "lon": -5.9964
+      "lat": 37.38242,
+      "lon": -5.99642,
+      "verified": {
+        "source": "overture",
+        "id": "37394387-980b-4c92-a1f6-01b76d4e8edd",
+        "name": "Torre del Oro",
+        "distanceM": 3,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.3824,
+        "authorLon": -5.9964
+      }
     },
     {
       "id": "pick-sev-maestranza",
@@ -185,8 +285,18 @@
       "goodFor": [],
       "costCad": 17,
       "mapsQuery": "Plaza de Toros de la Maestranza, Seville",
-      "lat": 37.386,
-      "lon": -5.999
+      "lat": 37.38598,
+      "lon": -5.99827,
+      "verified": {
+        "source": "overture",
+        "id": "7d5449d4-d008-4cc7-8410-d207f9fc6177",
+        "name": "Plaza de Toros de la Maestranza",
+        "distanceM": 65,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.386,
+        "authorLon": -5.999
+      }
     },
     {
       "id": "pick-sev-bellas-artes",
@@ -203,8 +313,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Museo de Bellas Artes de Sevilla, Seville",
-      "lat": 37.393,
-      "lon": -5.999
+      "lat": 37.39249,
+      "lon": -5.99972,
+      "verified": {
+        "source": "overture",
+        "id": "d912f940-d728-4978-ba4d-208a26f43c3a",
+        "name": "Museo de Bellas Artes de Sevilla",
+        "distanceM": 85,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.393,
+        "authorLon": -5.999
+      }
     },
     {
       "id": "pick-sev-flamenco-museum",
@@ -222,8 +342,18 @@
       ],
       "costCad": 40,
       "mapsQuery": "Museo del Baile Flamenco, Seville",
-      "lat": 37.3877,
-      "lon": -5.9918
+      "lat": 37.38891,
+      "lon": -5.99119,
+      "verified": {
+        "source": "overture",
+        "id": "2180d723-7d94-4823-9cb1-f9a741ff1b68",
+        "name": "Museo del Baile Flamenco",
+        "distanceM": 145,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.3877,
+        "authorLon": -5.9918
+      }
     },
     {
       "id": "pick-sev-italica",
@@ -238,8 +368,18 @@
       "goodFor": [],
       "costCad": 3,
       "mapsQuery": "Conjunto Arqueológico de Itálica, Seville",
-      "lat": 37.443,
-      "lon": -6.046
+      "lat": 37.44419,
+      "lon": -6.04446,
+      "verified": {
+        "source": "overture",
+        "id": "bf56c8f3-0008-46d4-a5e7-d706104916c3",
+        "name": "Conjunto Arqueológico de Itálica",
+        "distanceM": 190,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.443,
+        "authorLon": -6.046
+      }
     },
     {
       "id": "pick-sev-mercado-de-triana",
@@ -254,8 +394,18 @@
         "rain"
       ],
       "mapsQuery": "Mercado de Triana, Seville",
-      "lat": 37.386,
-      "lon": -6.003
+      "lat": 37.38564,
+      "lon": -6.00332,
+      "verified": {
+        "source": "overture",
+        "id": "b2c84269-e8d6-4777-8cf9-aafbc4bba147",
+        "name": "Mercado De Triana",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.386,
+        "authorLon": -6.003
+      }
     },
     {
       "id": "pick-sev-mercado-de-feria",
@@ -270,8 +420,18 @@
         "rain"
       ],
       "mapsQuery": "Mercado de Feria, Seville",
-      "lat": 37.398,
-      "lon": -5.991
+      "lat": 37.39949,
+      "lon": -5.99161,
+      "verified": {
+        "source": "overture",
+        "id": "3e202781-cd00-4bee-8fb3-70645d91ab7b",
+        "name": "Mercado de Feria",
+        "distanceM": 174,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.398,
+        "authorLon": -5.991
+      }
     },
     {
       "id": "pick-sev-el-rinconcillo",
@@ -286,8 +446,18 @@
         "nightlife"
       ],
       "mapsQuery": "El Rinconcillo, Seville",
-      "lat": 37.3949,
-      "lon": -5.9878
+      "lat": 37.39336,
+      "lon": -5.9883,
+      "verified": {
+        "source": "overture",
+        "id": "aaf6dcf2-ee84-454c-9651-2e7d88d8456e",
+        "name": "El Rinconcillo",
+        "distanceM": 177,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.3949,
+        "authorLon": -5.9878
+      }
     },
     {
       "id": "pick-sev-la-campana",
@@ -302,8 +472,18 @@
         "rain"
       ],
       "mapsQuery": "Confitería La Campana, Seville",
-      "lat": 37.394,
-      "lon": -5.995
+      "lat": 37.3926,
+      "lon": -5.99496,
+      "verified": {
+        "source": "overture",
+        "id": "e31752a5-0983-48d1-b71b-245817a2f19c",
+        "name": "Confitería La Campana",
+        "distanceM": 155,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.394,
+        "authorLon": -5.995
+      }
     },
     {
       "id": "pick-sev-calle-betis",
@@ -319,8 +499,18 @@
         "views"
       ],
       "mapsQuery": "Calle Betis, Seville",
-      "lat": 37.384,
-      "lon": -6.0
+      "lat": 37.38192,
+      "lon": -5.99858,
+      "verified": {
+        "source": "overture",
+        "id": "9fbb7465-9da0-47da-8395-6f0350fea58c",
+        "name": "Callebetis56",
+        "distanceM": 263,
+        "score": 0.828,
+        "release": "2026-12-16.0",
+        "authorLat": 37.384,
+        "authorLon": -6.0
+      }
     },
     {
       "id": "pick-sev-alameda-de-hercules",
@@ -335,8 +525,18 @@
         "nightlife"
       ],
       "mapsQuery": "Alameda de Hércules, Seville",
-      "lat": 37.4,
-      "lon": -5.994
+      "lat": 37.39883,
+      "lon": -5.99371,
+      "verified": {
+        "source": "overture",
+        "id": "a5c64bf9-d59f-43d8-a05f-0ead313962f3",
+        "name": "Alameda de Hércules",
+        "distanceM": 133,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.4,
+        "authorLon": -5.994
+      }
     },
     {
       "id": "pick-sev-calle-sierpes",
@@ -349,8 +549,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Calle Sierpes, Seville",
-      "lat": 37.393,
-      "lon": -5.995
+      "lat": 37.39079,
+      "lon": -5.9945,
+      "verified": {
+        "source": "overture",
+        "id": "bc0fd99a-19e6-4a2b-8174-600775512632",
+        "name": "Calle Sierpes",
+        "distanceM": 249,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.393,
+        "authorLon": -5.995
+      }
     },
     {
       "id": "pick-sev-cordoba-mezquita",
@@ -368,8 +578,18 @@
       "costCad": 20,
       "mapsQuery": "Mezquita-Catedral de Córdoba",
       "dayTrip": true,
-      "lat": 37.879,
-      "lon": -4.779
+      "lat": 37.87942,
+      "lon": -4.78059,
+      "verified": {
+        "source": "overture",
+        "id": "d7a3a1af-4aac-4f5b-a13a-2a2de4e96a5a",
+        "name": "Cordoba Great Mosque And Cathedral",
+        "distanceM": 147,
+        "score": 0.898,
+        "release": "2026-12-16.0",
+        "authorLat": 37.879,
+        "authorLon": -4.779
+      }
     }
   ],
   "areas": [

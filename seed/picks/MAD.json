@@ -17,8 +17,18 @@
       ],
       "costCad": 22,
       "mapsQuery": "Museo del Prado, Madrid",
-      "lat": 40.414,
-      "lon": -3.692
+      "lat": 40.41384,
+      "lon": -3.69174,
+      "verified": {
+        "source": "overture",
+        "id": "2a41a188-c7c4-4564-8cac-7be26cbd4a4e",
+        "name": "Café Prado",
+        "distanceM": 28,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.414,
+        "authorLon": -3.692
+      }
     },
     {
       "id": "pick-mad-reina-sofia",
@@ -35,8 +45,18 @@
       ],
       "costCad": 18,
       "mapsQuery": "Museo Nacional Centro de Arte Reina Sofía, Madrid",
-      "lat": 40.408,
-      "lon": -3.694
+      "lat": 40.40876,
+      "lon": -3.69342,
+      "verified": {
+        "source": "overture",
+        "id": "c3e82b8a-bae2-4f48-bf75-3833fc1d2c7d",
+        "name": "Plaza De La Reina Sofia",
+        "distanceM": 97,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 40.408,
+        "authorLon": -3.694
+      }
     },
     {
       "id": "pick-mad-thyssen",
@@ -53,8 +73,18 @@
       ],
       "costCad": 20,
       "mapsQuery": "Museo Nacional Thyssen-Bornemisza, Madrid",
-      "lat": 40.416,
-      "lon": -3.695
+      "lat": 40.41593,
+      "lon": -3.69504,
+      "verified": {
+        "source": "overture",
+        "id": "95b11ac2-32cb-424d-a976-dc53f340dcc1",
+        "name": "Museo Nacional Thyssen-Bornemisza",
+        "distanceM": 9,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.416,
+        "authorLon": -3.695
+      }
     },
     {
       "id": "pick-mad-royal-palace",
@@ -71,8 +101,18 @@
       ],
       "costCad": 22,
       "mapsQuery": "Palacio Real de Madrid, Madrid",
-      "lat": 40.418,
-      "lon": -3.714
+      "lat": 40.41794,
+      "lon": -3.71426,
+      "verified": {
+        "source": "overture",
+        "id": "91d8957f-68d0-4574-994b-bef9649f74f6",
+        "name": "Palacio Real de Madrid",
+        "distanceM": 23,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.418,
+        "authorLon": -3.714
+      }
     },
     {
       "id": "pick-mad-plaza-mayor",
@@ -86,8 +126,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Plaza Mayor, Madrid",
-      "lat": 40.4155,
-      "lon": -3.7074
+      "lat": 40.41557,
+      "lon": -3.70737,
+      "verified": {
+        "source": "overture",
+        "id": "0b7e0956-e7fd-4eaf-8231-711bc323fc1b",
+        "name": "Plaza Mayor",
+        "distanceM": 8,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.4155,
+        "authorLon": -3.7074
+      }
     },
     {
       "id": "pick-mad-retiro",
@@ -104,8 +154,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Parque del Buen Retiro, Madrid",
-      "lat": 40.415,
-      "lon": -3.684
+      "lat": 40.41765,
+      "lon": -3.67776,
+      "verified": {
+        "source": "overture",
+        "id": "7397eef1-431e-4be2-bba4-b1287df673a4",
+        "name": "Retiro Coffee",
+        "distanceM": 605,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.415,
+        "authorLon": -3.684
+      }
     },
     {
       "id": "pick-mad-temple-of-debod",
@@ -122,8 +182,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Templo de Debod, Madrid",
-      "lat": 40.424,
-      "lon": -3.718
+      "lat": 40.42402,
+      "lon": -3.71777,
+      "verified": {
+        "source": "overture",
+        "id": "e612dd33-db6a-4785-8edb-dbbedaa5e28b",
+        "name": "Templo de Debod",
+        "distanceM": 19,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.424,
+        "authorLon": -3.718
+      }
     },
     {
       "id": "pick-mad-madrid-rio",
@@ -139,8 +209,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Madrid Río, Madrid",
-      "lat": 40.402,
-      "lon": -3.718
+      "lat": 40.40793,
+      "lon": -3.72265,
+      "verified": {
+        "source": "overture",
+        "id": "18ef60c9-80e9-46e2-8acc-f63bf77622e8",
+        "name": "Madrid Río",
+        "distanceM": 768,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.402,
+        "authorLon": -3.718
+      }
     },
     {
       "id": "pick-mad-sorolla",
@@ -157,8 +237,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Museo Sorolla, Madrid",
-      "lat": 40.435,
-      "lon": -3.692
+      "lat": 40.43529,
+      "lon": -3.6925,
+      "verified": {
+        "source": "overture",
+        "id": "63af45fc-8992-451c-b15a-9bdcd6c800d7",
+        "name": "Museo Sorolla",
+        "distanceM": 53,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.435,
+        "authorLon": -3.692
+      }
     },
     {
       "id": "pick-mad-circulo-rooftop",
@@ -175,8 +265,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Azotea del Círculo de Bellas Artes, Madrid",
-      "lat": 40.418,
-      "lon": -3.697
+      "lat": 40.4183,
+      "lon": -3.69647,
+      "verified": {
+        "source": "overture",
+        "id": "65811981-1123-444c-8a39-a32796a2ff01",
+        "name": "Círculo de Bellas Artes",
+        "distanceM": 56,
+        "score": 0.837,
+        "release": "2026-12-16.0",
+        "authorLat": 40.418,
+        "authorLon": -3.697
+      }
     },
     {
       "id": "pick-mad-bernabeu",
@@ -194,8 +294,18 @@
       ],
       "costCad": 45,
       "mapsQuery": "Estadio Santiago Bernabéu, Madrid",
-      "lat": 40.453,
-      "lon": -3.688
+      "lat": 40.45304,
+      "lon": -3.68833,
+      "verified": {
+        "source": "overture",
+        "id": "8667476a-c2d9-4179-82b8-a709fecab565",
+        "name": "Estadio Santiago Bernabéu",
+        "distanceM": 29,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.453,
+        "authorLon": -3.688
+      }
     },
     {
       "id": "pick-mad-teatro-real",
@@ -210,8 +320,18 @@
         "rain"
       ],
       "mapsQuery": "Teatro Real, Madrid",
-      "lat": 40.418,
-      "lon": -3.711
+      "lat": 40.41828,
+      "lon": -3.71017,
+      "verified": {
+        "source": "overture",
+        "id": "8a06db84-1031-45d9-9cfe-bf0744425882",
+        "name": "Teatro Real",
+        "distanceM": 77,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.418,
+        "authorLon": -3.711
+      }
     },
     {
       "id": "pick-mad-corral-de-la-moreria",
@@ -226,8 +346,18 @@
         "nightlife"
       ],
       "mapsQuery": "Corral de la Morería, Madrid",
-      "lat": 40.4128,
-      "lon": -3.7147
+      "lat": 40.41266,
+      "lon": -3.71419,
+      "verified": {
+        "source": "overture",
+        "id": "ec0ea488-adba-491a-8b27-e2542e78ef33",
+        "name": "Corral de la Morería",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.4128,
+        "authorLon": -3.7147
+      }
     },
     {
       "id": "pick-mad-mercado-san-miguel",
@@ -242,8 +372,18 @@
         "rain"
       ],
       "mapsQuery": "Mercado de San Miguel, Madrid",
-      "lat": 40.4154,
-      "lon": -3.709
+      "lat": 40.41539,
+      "lon": -3.70895,
+      "verified": {
+        "source": "overture",
+        "id": "dc08a100-3c62-449f-960b-adcc03b23f77",
+        "name": "Mercado de San Miguel",
+        "distanceM": 5,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.4154,
+        "authorLon": -3.709
+      }
     },
     {
       "id": "pick-mad-mercado-san-anton",
@@ -259,7 +399,8 @@
       ],
       "mapsQuery": "Mercado de San Antón, Madrid",
       "lat": 40.4214,
-      "lon": -3.6979
+      "lon": -3.6979,
+      "verified": null
     },
     {
       "id": "pick-mad-cava-baja",
@@ -274,8 +415,18 @@
         "nightlife"
       ],
       "mapsQuery": "Calle de la Cava Baja, Madrid",
-      "lat": 40.4122,
-      "lon": -3.7085
+      "lat": 40.41241,
+      "lon": -3.70911,
+      "verified": {
+        "source": "overture",
+        "id": "7732f836-e00b-43df-9cd3-a0110df55ff2",
+        "name": "Calle Cava Baja",
+        "distanceM": 56,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.4122,
+        "authorLon": -3.7085
+      }
     },
     {
       "id": "pick-mad-san-gines",
@@ -291,8 +442,18 @@
         "nightlife"
       ],
       "mapsQuery": "Chocolatería San Ginés, Madrid",
-      "lat": 40.4169,
-      "lon": -3.7068
+      "lat": 40.41676,
+      "lon": -3.70679,
+      "verified": {
+        "source": "overture",
+        "id": "b114711e-ee9a-4c47-8506-412ad1a12940",
+        "name": "Chocolatería San Ginés",
+        "distanceM": 15,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.4169,
+        "authorLon": -3.7068
+      }
     },
     {
       "id": "pick-mad-botin",
@@ -307,8 +468,18 @@
         "rain"
       ],
       "mapsQuery": "Sobrino de Botín, Madrid",
-      "lat": 40.4141,
-      "lon": -3.7081
+      "lat": 40.41425,
+      "lon": -3.70814,
+      "verified": {
+        "source": "overture",
+        "id": "220e52c2-0228-4ad7-b015-030e6f25571c",
+        "name": "Sobrino de Botín",
+        "distanceM": 17,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.4141,
+        "authorLon": -3.7081
+      }
     },
     {
       "id": "pick-mad-el-rastro",
@@ -321,8 +492,18 @@
       "priceLevel": "free",
       "goodFor": [],
       "mapsQuery": "El Rastro, Madrid",
-      "lat": 40.4087,
-      "lon": -3.7075
+      "lat": 40.40731,
+      "lon": -3.70622,
+      "verified": {
+        "source": "overture",
+        "id": "383b8f40-d182-4c6c-ac5f-5f828345d490",
+        "name": "Rastro Bar",
+        "distanceM": 189,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 40.4087,
+        "authorLon": -3.7075
+      }
     },
     {
       "id": "pick-mad-gran-via",
@@ -335,8 +516,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Gran Vía, Madrid",
-      "lat": 40.42,
-      "lon": -3.705
+      "lat": 40.42028,
+      "lon": -3.70578,
+      "verified": {
+        "source": "overture",
+        "id": "15059f9a-855a-4cf7-9b02-d960cd909cbc",
+        "name": "Gran Via Shop",
+        "distanceM": 73,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.42,
+        "authorLon": -3.705
+      }
     },
     {
       "id": "pick-mad-dos-de-mayo",
@@ -351,8 +542,18 @@
         "nightlife"
       ],
       "mapsQuery": "Plaza del Dos de Mayo, Madrid",
-      "lat": 40.4268,
-      "lon": -3.7047
+      "lat": 40.42678,
+      "lon": -3.70409,
+      "verified": {
+        "source": "overture",
+        "id": "edf0e918-fe47-45b3-9a62-c5358f94ff74",
+        "name": "Plaza Dos de Mayo",
+        "distanceM": 52,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 40.4268,
+        "authorLon": -3.7047
+      }
     },
     {
       "id": "pick-mad-toledo",
@@ -368,8 +569,18 @@
       ],
       "mapsQuery": "Toledo",
       "dayTrip": true,
-      "lat": 39.857,
-      "lon": -4.024
+      "lat": 39.85941,
+      "lon": -4.0217,
+      "verified": {
+        "source": "overture",
+        "id": "ddc64c9b-3d13-49b7-b083-200888210a12",
+        "name": "Café Bar Toledo",
+        "distanceM": 332,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.857,
+        "authorLon": -4.024
+      }
     },
     {
       "id": "pick-mad-segovia",
@@ -385,8 +596,18 @@
       ],
       "mapsQuery": "Segovia",
       "dayTrip": true,
-      "lat": 40.948,
-      "lon": -4.118
+      "lat": 40.94795,
+      "lon": -4.11835,
+      "verified": {
+        "source": "overture",
+        "id": "a5fa217e-0fc3-41e8-97bd-997094c42e76",
+        "name": "Segovia! The Shop",
+        "distanceM": 30,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.948,
+        "authorLon": -4.118
+      }
     },
     {
       "id": "pick-mad-el-escorial",
@@ -404,8 +625,18 @@
       "costCad": 22,
       "mapsQuery": "Real Monasterio de San Lorenzo de El Escorial",
       "dayTrip": true,
-      "lat": 40.589,
-      "lon": -4.148
+      "lat": 40.58778,
+      "lon": -4.12714,
+      "verified": {
+        "source": "overture",
+        "id": "357344e3-888c-4b89-9a24-4bb743ffc789",
+        "name": "Monasterio San Lorenzo de El Escorial",
+        "distanceM": 1766,
+        "score": 0.938,
+        "release": "2026-12-16.0",
+        "authorLat": 40.589,
+        "authorLon": -4.148
+      }
     }
   ],
   "areas": [

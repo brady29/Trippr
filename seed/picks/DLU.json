@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Dali Old Town, Dali",
-      "lat": 25.693,
-      "lon": 100.162
+      "lat": 25.69176,
+      "lon": 100.16198,
+      "verified": {
+        "source": "overture",
+        "id": "ea8612a4-87e4-4ddd-9253-2796a9e9179c",
+        "name": "Old Town of Dali",
+        "distanceM": 138,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.693,
+        "authorLon": 100.162
+      }
     },
     {
       "id": "pick-dlu-three-pagodas",
@@ -36,8 +46,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Three Pagodas of Chongsheng Temple, Dali",
-      "lat": 25.711,
-      "lon": 100.146
+      "lat": 25.71085,
+      "lon": 100.14861,
+      "verified": {
+        "source": "overture",
+        "id": "52f347d0-2ebd-430b-b758-e91217c60b44",
+        "name": "崇圣寺三塔",
+        "distanceM": 262,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.711,
+        "authorLon": 100.146
+      }
     },
     {
       "id": "pick-dlu-wuhua-tower",
@@ -53,7 +73,8 @@
       "costCad": 0,
       "mapsQuery": "Wuhua Tower, Dali",
       "lat": 25.692,
-      "lon": 100.162
+      "lon": 100.162,
+      "verified": null
     },
     {
       "id": "pick-dlu-south-gate",
@@ -70,7 +91,8 @@
       ],
       "mapsQuery": "South Gate and City Wall, Dali",
       "lat": 25.689,
-      "lon": 100.163
+      "lon": 100.163,
+      "verified": null
     },
     {
       "id": "pick-dlu-fuxing-road",
@@ -85,7 +107,8 @@
       "goodFor": [],
       "mapsQuery": "Fuxing Road, Dali",
       "lat": 25.693,
-      "lon": 100.163
+      "lon": 100.163,
+      "verified": null
     },
     {
       "id": "pick-dlu-foreigner-street",
@@ -102,7 +125,8 @@
       ],
       "mapsQuery": "Huguo Road Foreigner Street, Dali",
       "lat": 25.694,
-      "lon": 100.161
+      "lon": 100.161,
+      "verified": null
     },
     {
       "id": "pick-dlu-renmin-road",
@@ -119,7 +143,8 @@
       ],
       "mapsQuery": "Renmin Road, Dali",
       "lat": 25.692,
-      "lon": 100.164
+      "lon": 100.164,
+      "verified": null
     },
     {
       "id": "pick-dlu-cangshan-jade-belt-road",
@@ -136,7 +161,8 @@
       ],
       "mapsQuery": "Cangshan Jade Belt Road, Dali",
       "lat": 25.703,
-      "lon": 100.128
+      "lon": 100.128,
+      "verified": null
     },
     {
       "id": "pick-dlu-longkan-pier",
@@ -154,7 +180,8 @@
       "costCad": 0,
       "mapsQuery": "Longkan Pier, Dali",
       "lat": 25.7,
-      "lon": 100.197
+      "lon": 100.197,
+      "verified": null
     },
     {
       "id": "pick-dlu-erhai-corridor",
@@ -172,7 +199,8 @@
       ],
       "mapsQuery": "Erhai Lake Ecological Corridor, Dali",
       "lat": 25.682,
-      "lon": 100.203
+      "lon": 100.203,
+      "verified": null
     },
     {
       "id": "pick-dlu-xizhou",
@@ -191,7 +219,8 @@
       "mapsQuery": "Xizhou Ancient Town, Dali",
       "dayTrip": true,
       "lat": 25.853,
-      "lon": 100.133
+      "lon": 100.133,
+      "verified": null
     },
     {
       "id": "pick-dlu-xizhou-baba",
@@ -207,7 +236,8 @@
       "mapsQuery": "Xizhou Baba Stalls, Dali",
       "dayTrip": true,
       "lat": 25.853,
-      "lon": 100.132
+      "lon": 100.132,
+      "verified": null
     },
     {
       "id": "pick-dlu-zhoucheng",
@@ -223,7 +253,8 @@
       "mapsQuery": "Zhoucheng Village, Dali",
       "dayTrip": true,
       "lat": 25.88,
-      "lon": 100.112
+      "lon": 100.112,
+      "verified": null
     },
     {
       "id": "pick-dlu-butterfly-spring",
@@ -241,7 +272,8 @@
       "mapsQuery": "Butterfly Spring, Dali",
       "dayTrip": true,
       "lat": 25.9,
-      "lon": 100.112
+      "lon": 100.112,
+      "verified": null
     },
     {
       "id": "pick-dlu-shuanglang",
@@ -260,7 +292,8 @@
       "mapsQuery": "Shuanglang, Dali",
       "dayTrip": true,
       "lat": 25.904,
-      "lon": 100.193
+      "lon": 100.193,
+      "verified": null
     },
     {
       "id": "pick-dlu-weishan",
@@ -277,7 +310,8 @@
       "mapsQuery": "Weishan Ancient Town, Dali",
       "dayTrip": true,
       "lat": 25.227,
-      "lon": 100.307
+      "lon": 100.307,
+      "verified": null
     },
     {
       "id": "pick-dlu-shaxi",
@@ -293,8 +327,18 @@
       "costCad": 0,
       "mapsQuery": "Shaxi Ancient Town, Dali",
       "dayTrip": true,
-      "lat": 26.318,
-      "lon": 99.848
+      "lat": 26.31862,
+      "lon": 99.85134,
+      "verified": {
+        "source": "overture",
+        "id": "a7c15e4f-b0a9-467f-a901-a0cf3c55d314",
+        "name": "沙溪",
+        "distanceM": 340,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 26.318,
+        "authorLon": 99.848
+      }
     }
   ],
   "areas": [

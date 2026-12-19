@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "The Alamo, San Antonio",
-      "lat": 29.426,
-      "lon": -98.486
+      "lat": 29.42481,
+      "lon": -98.49165,
+      "verified": {
+        "source": "overture",
+        "id": "e25b2603-ae4a-4a76-812d-c491d03fb90f",
+        "name": "The Alamo",
+        "distanceM": 563,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.426,
+        "authorLon": -98.486
+      }
     },
     {
       "id": "pick-sat-river-walk",
@@ -36,8 +46,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "San Antonio River Walk, San Antonio",
-      "lat": 29.424,
-      "lon": -98.489
+      "lat": 29.42297,
+      "lon": -98.48603,
+      "verified": {
+        "source": "overture",
+        "id": "b9b38be0-6f41-47ce-9267-af22079154a2",
+        "name": "San Antonio River Walk",
+        "distanceM": 309,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.424,
+        "authorLon": -98.489
+      }
     },
     {
       "id": "pick-sat-mission-san-jose",
@@ -54,8 +74,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Mission San José, San Antonio",
-      "lat": 29.362,
-      "lon": -98.48
+      "lat": 29.36024,
+      "lon": -98.48021,
+      "verified": {
+        "source": "overture",
+        "id": "aa118799-9273-4e0e-848e-9b636e4e23c3",
+        "name": "Mission San Jose",
+        "distanceM": 197,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.362,
+        "authorLon": -98.48
+      }
     },
     {
       "id": "pick-sat-mission-concepcion",
@@ -70,8 +100,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Mission Concepción, San Antonio",
-      "lat": 29.391,
-      "lon": -98.492
+      "lat": 29.39103,
+      "lon": -98.49117,
+      "verified": {
+        "source": "overture",
+        "id": "c370800f-48cb-489e-86fc-5d7fbbbc1602",
+        "name": "Mission Concepcion",
+        "distanceM": 80,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.391,
+        "authorLon": -98.492
+      }
     },
     {
       "id": "pick-sat-spanish-governors-palace",
@@ -87,8 +127,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Spanish Governor's Palace, San Antonio",
-      "lat": 29.425,
-      "lon": -98.495
+      "lat": 29.42482,
+      "lon": -98.49577,
+      "verified": {
+        "source": "overture",
+        "id": "999745d7-488c-4302-a0a5-53afa39b6d0f",
+        "name": "Spanish Governor's Palace",
+        "distanceM": 77,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.425,
+        "authorLon": -98.495
+      }
     },
     {
       "id": "pick-sat-san-fernando-cathedral",
@@ -104,8 +154,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "San Fernando Cathedral, San Antonio",
-      "lat": 29.424,
-      "lon": -98.494
+      "lat": 29.42447,
+      "lon": -98.49413,
+      "verified": {
+        "source": "overture",
+        "id": "e9328fb7-52fb-4914-942e-b0c791ecb82a",
+        "name": "San Fernando Cathedral",
+        "distanceM": 53,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.424,
+        "authorLon": -98.494
+      }
     },
     {
       "id": "pick-sat-la-villita",
@@ -120,7 +180,8 @@
       "costCad": 0,
       "mapsQuery": "La Villita Historic Arts Village, San Antonio",
       "lat": 29.421,
-      "lon": -98.489
+      "lon": -98.489,
+      "verified": null
     },
     {
       "id": "pick-sat-king-william",
@@ -134,8 +195,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "King William Historic District, San Antonio",
-      "lat": 29.413,
-      "lon": -98.493
+      "lat": 29.41184,
+      "lon": -98.49565,
+      "verified": {
+        "source": "overture",
+        "id": "d5948710-5f1d-42f1-b864-7a743f326e60",
+        "name": "King William Historic District",
+        "distanceM": 287,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.413,
+        "authorLon": -98.493
+      }
     },
     {
       "id": "pick-sat-san-antonio-museum-of-art",
@@ -151,8 +222,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "San Antonio Museum of Art, San Antonio",
-      "lat": 29.437,
-      "lon": -98.482
+      "lat": 29.43728,
+      "lon": -98.48216,
+      "verified": {
+        "source": "overture",
+        "id": "54416d69-6325-4485-9ea0-acc958f95bed",
+        "name": "San Antonio Museum of Art",
+        "distanceM": 35,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.437,
+        "authorLon": -98.482
+      }
     },
     {
       "id": "pick-sat-mcnay-art-museum",
@@ -168,8 +249,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "McNay Art Museum, San Antonio",
-      "lat": 29.485,
-      "lon": -98.459
+      "lat": 29.48555,
+      "lon": -98.45705,
+      "verified": {
+        "source": "overture",
+        "id": "d9bb42bd-67c9-4b2b-b8e3-5135c3727908",
+        "name": "McNay Art Museum",
+        "distanceM": 198,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.485,
+        "authorLon": -98.459
+      }
     },
     {
       "id": "pick-sat-witte-museum",
@@ -186,8 +277,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "Witte Museum, San Antonio",
-      "lat": 29.461,
-      "lon": -98.466
+      "lat": 29.46181,
+      "lon": -98.46703,
+      "verified": {
+        "source": "overture",
+        "id": "72a31ee0-45d3-4c16-a041-0f35961866fa",
+        "name": "Witte Museum",
+        "distanceM": 134,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.461,
+        "authorLon": -98.466
+      }
     },
     {
       "id": "pick-sat-blue-star-arts",
@@ -201,8 +302,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Blue Star Arts Complex, San Antonio",
-      "lat": 29.41,
-      "lon": -98.496
+      "lat": 29.40925,
+      "lon": -98.49536,
+      "verified": {
+        "source": "overture",
+        "id": "210764c4-4553-43cd-ae8b-355d6b42efd9",
+        "name": "Blue Star Arts Complex",
+        "distanceM": 104,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.41,
+        "authorLon": -98.496
+      }
     },
     {
       "id": "pick-sat-japanese-tea-garden",
@@ -218,8 +329,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Japanese Tea Garden, San Antonio",
-      "lat": 29.466,
-      "lon": -98.477
+      "lat": 29.45953,
+      "lon": -98.47773,
+      "verified": {
+        "source": "overture",
+        "id": "900ba0e1-446a-40cd-92c6-af5b5578e6bf",
+        "name": "Japanese Tea Garden",
+        "distanceM": 723,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.466,
+        "authorLon": -98.477
+      }
     },
     {
       "id": "pick-sat-tower-of-the-americas",
@@ -236,8 +357,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Tower of the Americas, San Antonio",
-      "lat": 29.419,
-      "lon": -98.484
+      "lat": 29.41899,
+      "lon": -98.48352,
+      "verified": {
+        "source": "overture",
+        "id": "5a64d662-0558-4eca-a57d-298bfe3be546",
+        "name": "Tower of the Americas",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.419,
+        "authorLon": -98.484
+      }
     },
     {
       "id": "pick-sat-san-antonio-zoo",
@@ -253,8 +384,18 @@
       ],
       "costCad": 45,
       "mapsQuery": "San Antonio Zoo, San Antonio",
-      "lat": 29.463,
-      "lon": -98.473
+      "lat": 29.46358,
+      "lon": -98.47261,
+      "verified": {
+        "source": "overture",
+        "id": "a3d47d74-c4b4-46b8-ba6a-4b04a263cd34",
+        "name": "San Antonio Zoo",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.463,
+        "authorLon": -98.473
+      }
     },
     {
       "id": "pick-sat-mission-reach-trail",
@@ -271,7 +412,8 @@
       "costCad": 0,
       "mapsQuery": "Mission Reach, San Antonio",
       "lat": 29.38,
-      "lon": -98.484
+      "lon": -98.484,
+      "verified": null
     },
     {
       "id": "pick-sat-market-square",
@@ -287,8 +429,18 @@
         "families"
       ],
       "mapsQuery": "Market Square, San Antonio",
-      "lat": 29.424,
-      "lon": -98.499
+      "lat": 29.42523,
+      "lon": -98.49922,
+      "verified": {
+        "source": "overture",
+        "id": "e129be8d-c085-4fac-a17b-7ea61601427d",
+        "name": "El Mercado",
+        "distanceM": 138,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.424,
+        "authorLon": -98.499
+      }
     },
     {
       "id": "pick-sat-mi-tierra",
@@ -304,8 +456,18 @@
         "families"
       ],
       "mapsQuery": "Mi Tierra Café y Panadería, San Antonio",
-      "lat": 29.425,
-      "lon": -98.5
+      "lat": 29.42496,
+      "lon": -98.49976,
+      "verified": {
+        "source": "overture",
+        "id": "e73f09cf-677f-43be-8091-4b87cded3a5b",
+        "name": "Mi Tierra Cafe y Panaderia",
+        "distanceM": 24,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.425,
+        "authorLon": -98.5
+      }
     },
     {
       "id": "pick-sat-pearl-farmers-market",
@@ -321,7 +483,8 @@
       ],
       "mapsQuery": "Pearl Farmers Market, San Antonio",
       "lat": 29.443,
-      "lon": -98.48
+      "lon": -98.48,
+      "verified": null
     },
     {
       "id": "pick-sat-schilos",
@@ -337,7 +500,8 @@
       ],
       "mapsQuery": "Schilo's Delicatessen, San Antonio",
       "lat": 29.425,
-      "lon": -98.49
+      "lon": -98.49,
+      "verified": null
     },
     {
       "id": "pick-sat-esquire-tavern",
@@ -352,8 +516,18 @@
         "nightlife"
       ],
       "mapsQuery": "The Esquire Tavern, San Antonio",
-      "lat": 29.424,
-      "lon": -98.49
+      "lat": 29.42469,
+      "lon": -98.49184,
+      "verified": {
+        "source": "overture",
+        "id": "ab2e2b63-03bb-4d05-9ee1-d1bac495b2a1",
+        "name": "The Esquire Tavern",
+        "distanceM": 194,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.424,
+        "authorLon": -98.49
+      }
     },
     {
       "id": "pick-sat-frost-bank-center",
@@ -369,8 +543,18 @@
         "nightlife"
       ],
       "mapsQuery": "Frost Bank Center, San Antonio",
-      "lat": 29.427,
-      "lon": -98.438
+      "lat": 29.42707,
+      "lon": -98.43749,
+      "verified": {
+        "source": "overture",
+        "id": "8575b1a0-1712-476d-956f-882edef07b58",
+        "name": "Frost Bank Center",
+        "distanceM": 50,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.427,
+        "authorLon": -98.438
+      }
     },
     {
       "id": "pick-sat-six-flags-fiesta-texas",
@@ -385,8 +569,18 @@
         "families"
       ],
       "mapsQuery": "Six Flags Fiesta Texas, San Antonio",
-      "lat": 29.599,
-      "lon": -98.61
+      "lat": 29.59938,
+      "lon": -98.60889,
+      "verified": {
+        "source": "overture",
+        "id": "65dd4a0b-c8a8-42c2-81f2-d913d9c447d0",
+        "name": "Six Flags Fiesta Texas",
+        "distanceM": 116,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.599,
+        "authorLon": -98.61
+      }
     },
     {
       "id": "pick-sat-natural-bridge-caverns",
@@ -403,9 +597,19 @@
       ],
       "costCad": 40,
       "mapsQuery": "Natural Bridge Caverns, San Antonio",
-      "lat": 29.692,
-      "lon": -98.343,
-      "dayTrip": true
+      "lat": 29.6923,
+      "lon": -98.34275,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "a2a89b7a-8cce-4604-b60b-bf74a894dced",
+        "name": "Natural Bridge Caverns",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.692,
+        "authorLon": -98.343
+      }
     },
     {
       "id": "pick-sat-gruene-hall",
@@ -420,9 +624,19 @@
         "nightlife"
       ],
       "mapsQuery": "Gruene Hall, San Antonio",
-      "lat": 29.738,
-      "lon": -98.105,
-      "dayTrip": true
+      "lat": 29.73837,
+      "lon": -98.10439,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "03725fa2-b49b-438a-8077-6f14a4d371c3",
+        "name": "Gruene Hall",
+        "distanceM": 73,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.738,
+        "authorLon": -98.105
+      }
     }
   ],
   "areas": [

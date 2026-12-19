@@ -17,8 +17,18 @@
         "rain"
       ],
       "mapsQuery": "Canton Tower, Guangzhou",
-      "lat": 23.106,
-      "lon": 113.324
+      "lat": 23.10889,
+      "lon": 113.31889,
+      "verified": {
+        "source": "overture",
+        "id": "c93269a3-5f59-4b04-9d57-438fcb87af00",
+        "name": "广州塔",
+        "distanceM": 614,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.106,
+        "authorLon": 113.324
+      }
     },
     {
       "id": "pick-can-chen-clan-academy",
@@ -35,8 +45,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Chen Clan Ancestral Hall, Guangzhou",
-      "lat": 23.126,
-      "lon": 113.246
+      "lat": 23.12976,
+      "lon": 113.24049,
+      "verified": {
+        "source": "overture",
+        "id": "c2e149b6-12ff-482f-99ca-6246eae6ee27",
+        "name": "Chen Clan Ancestral Hall",
+        "distanceM": 702,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.126,
+        "authorLon": 113.246
+      }
     },
     {
       "id": "pick-can-shamian-island",
@@ -53,8 +73,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Shamian Island, Guangzhou",
-      "lat": 23.108,
-      "lon": 113.242
+      "lat": 23.10857,
+      "lon": 113.24313,
+      "verified": {
+        "source": "overture",
+        "id": "11993d92-f469-477b-94c9-b8801437f883",
+        "name": "沙面蘭桂坊",
+        "distanceM": 132,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 23.108,
+        "authorLon": 113.242
+      }
     },
     {
       "id": "pick-can-yongqingfang",
@@ -70,7 +100,8 @@
       "costCad": 0,
       "mapsQuery": "Yongqingfang, Guangzhou",
       "lat": 23.121,
-      "lon": 113.243
+      "lon": 113.243,
+      "verified": null
     },
     {
       "id": "pick-can-shangxiajiu",
@@ -84,8 +115,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Shangxiajiu Pedestrian Street, Guangzhou",
-      "lat": 23.118,
-      "lon": 113.245
+      "lat": 23.11717,
+      "lon": 113.24257,
+      "verified": {
+        "source": "overture",
+        "id": "299c159d-6fb4-406e-bf93-f233b2632f9b",
+        "name": "上下九步行街",
+        "distanceM": 265,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.118,
+        "authorLon": 113.245
+      }
     },
     {
       "id": "pick-can-beijing-road",
@@ -101,8 +142,18 @@
         "nightlife"
       ],
       "mapsQuery": "Beijing Road Pedestrian Street, Guangzhou",
-      "lat": 23.125,
-      "lon": 113.27
+      "lat": 23.12497,
+      "lon": 113.2634,
+      "verified": {
+        "source": "overture",
+        "id": "8d080042-9c16-438c-a123-66937db8b32a",
+        "name": "廣州北京路步行街",
+        "distanceM": 674,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 23.125,
+        "authorLon": 113.27
+      }
     },
     {
       "id": "pick-can-yuexiu-park",
@@ -119,8 +170,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Yuexiu Park, Guangzhou",
-      "lat": 23.14,
-      "lon": 113.266
+      "lat": 23.14083,
+      "lon": 113.26373,
+      "verified": {
+        "source": "overture",
+        "id": "152c2c5c-8fa8-4ae0-b25d-e444ad0f2913",
+        "name": "越秀公园",
+        "distanceM": 250,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.14,
+        "authorLon": 113.266
+      }
     },
     {
       "id": "pick-can-nanyue-king-museum",
@@ -137,8 +198,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Nanyue King Mausoleum Museum, Guangzhou",
-      "lat": 23.139,
-      "lon": 113.262
+      "lat": 23.14044,
+      "lon": 113.25555,
+      "verified": {
+        "source": "overture",
+        "id": "7d72b7c5-3d7e-4a3c-8129-45b1a85922ab",
+        "name": "Museum of the Mausoleum of the Nanyue King",
+        "distanceM": 678,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.139,
+        "authorLon": 113.262
+      }
     },
     {
       "id": "pick-can-guangdong-museum",
@@ -156,8 +227,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Guangdong Museum, Guangzhou",
-      "lat": 23.115,
-      "lon": 113.326
+      "lat": 23.11469,
+      "lon": 113.32618,
+      "verified": {
+        "source": "overture",
+        "id": "59625ead-1b39-4353-a7d3-79eaafd37c97",
+        "name": "Guangdong Museum",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.115,
+        "authorLon": 113.326
+      }
     },
     {
       "id": "pick-can-six-banyan-temple",
@@ -172,8 +253,18 @@
       "goodFor": [],
       "costCad": 1,
       "mapsQuery": "Temple of the Six Banyan Trees, Guangzhou",
-      "lat": 23.13,
-      "lon": 113.261
+      "lat": 23.13068,
+      "lon": 113.2548,
+      "verified": {
+        "source": "overture",
+        "id": "9c3f6fa6-519c-40a7-9293-ebfdd23bf450",
+        "name": "六榕寺",
+        "distanceM": 639,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.13,
+        "authorLon": 113.261
+      }
     },
     {
       "id": "pick-can-guangxiao-temple",
@@ -188,8 +279,18 @@
       "goodFor": [],
       "costCad": 1,
       "mapsQuery": "Guangxiao Temple, Guangzhou",
-      "lat": 23.132,
-      "lon": 113.256
+      "lat": 23.13149,
+      "lon": 113.25092,
+      "verified": {
+        "source": "overture",
+        "id": "4ec8901f-94a9-42b5-8aac-9861fc967d1d",
+        "name": "Guangxiao Temple",
+        "distanceM": 523,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.132,
+        "authorLon": 113.256
+      }
     },
     {
       "id": "pick-can-sacred-heart-cathedral",
@@ -205,7 +306,8 @@
       "costCad": 0,
       "mapsQuery": "Sacred Heart Cathedral, Guangzhou",
       "lat": 23.117,
-      "lon": 113.268
+      "lon": 113.268,
+      "verified": null
     },
     {
       "id": "pick-can-baiyun-mountain",
@@ -223,7 +325,8 @@
       "costCad": 1,
       "mapsQuery": "Baiyun Mountain, Guangzhou",
       "lat": 23.17,
-      "lon": 113.296
+      "lon": 113.296,
+      "verified": null
     },
     {
       "id": "pick-can-pearl-river-cruise",
@@ -243,7 +346,8 @@
       "costCad": 20,
       "mapsQuery": "Pearl River Night Cruise, Guangzhou",
       "lat": 23.117,
-      "lon": 113.273
+      "lon": 113.273,
+      "verified": null
     },
     {
       "id": "pick-can-huacheng-square",
@@ -261,8 +365,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Huacheng Square, Guangzhou",
-      "lat": 23.119,
-      "lon": 113.324
+      "lat": 23.11908,
+      "lon": 113.31904,
+      "verified": {
+        "source": "overture",
+        "id": "f0f0b761-3ce0-433b-944d-849b97cac534",
+        "name": "Huacheng Square",
+        "distanceM": 507,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.119,
+        "authorLon": 113.324
+      }
     },
     {
       "id": "pick-can-opera-house",
@@ -279,7 +393,8 @@
       ],
       "mapsQuery": "Guangzhou Opera House, Guangzhou",
       "lat": 23.116,
-      "lon": 113.321
+      "lon": 113.321,
+      "verified": null
     },
     {
       "id": "pick-can-panxi-restaurant",
@@ -296,8 +411,18 @@
         "families"
       ],
       "mapsQuery": "Panxi Restaurant, Guangzhou",
-      "lat": 23.126,
-      "lon": 113.236
+      "lat": 23.12155,
+      "lon": 113.23622,
+      "verified": {
+        "source": "overture",
+        "id": "3e60719a-b449-489e-b14c-95a2da041c41",
+        "name": "泮溪酒家",
+        "distanceM": 495,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.126,
+        "authorLon": 113.236
+      }
     },
     {
       "id": "pick-can-taotaoju",
@@ -314,8 +439,18 @@
         "families"
       ],
       "mapsQuery": "Taotaoju, Guangzhou",
-      "lat": 23.119,
-      "lon": 113.249
+      "lat": 23.11603,
+      "lon": 113.23714,
+      "verified": {
+        "source": "overture",
+        "id": "111175b8-b791-4968-9920-568fe3394316",
+        "name": "陶陶居",
+        "distanceM": 1257,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.119,
+        "authorLon": 113.249
+      }
     },
     {
       "id": "pick-can-guangzhou-restaurant",
@@ -332,8 +467,18 @@
         "families"
       ],
       "mapsQuery": "Guangzhou Restaurant, Guangzhou",
-      "lat": 23.12,
-      "lon": 113.248
+      "lat": 23.1188,
+      "lon": 113.26054,
+      "verified": {
+        "source": "overture",
+        "id": "c1635f46-d869-459d-b850-c72fea8bb3d1",
+        "name": "Guangzhou Hotel",
+        "distanceM": 1289,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.12,
+        "authorLon": 113.248
+      }
     },
     {
       "id": "pick-can-qingping-market",
@@ -348,7 +493,8 @@
       "goodFor": [],
       "mapsQuery": "Qingping Market, Guangzhou",
       "lat": 23.112,
-      "lon": 113.245
+      "lon": 113.245,
+      "verified": null
     },
     {
       "id": "pick-can-dongshankou",
@@ -362,8 +508,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Dongshankou, Guangzhou",
-      "lat": 23.126,
-      "lon": 113.297
+      "lat": 23.1241,
+      "lon": 113.295,
+      "verified": {
+        "source": "overture",
+        "id": "7e6b02af-71ac-403a-8d75-18e9dddba8bf",
+        "name": "东山口站",
+        "distanceM": 294,
+        "score": 0.806,
+        "release": "2026-12-16.0",
+        "authorLat": 23.126,
+        "authorLon": 113.297
+      }
     },
     {
       "id": "pick-can-xiaozhou-village",
@@ -378,8 +534,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Xiaozhou Village, Guangzhou",
-      "lat": 23.063,
-      "lon": 113.364
+      "lat": 23.05634,
+      "lon": 113.35853,
+      "verified": {
+        "source": "overture",
+        "id": "1fe6fa92-6efc-4e50-8690-9ad785f1c5cd",
+        "name": "小洲村",
+        "distanceM": 929,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.063,
+        "authorLon": 113.364
+      }
     },
     {
       "id": "pick-can-huangpu-academy",
@@ -395,7 +561,8 @@
       "costCad": 0,
       "mapsQuery": "Whampoa Military Academy, Guangzhou",
       "lat": 23.09,
-      "lon": 113.414
+      "lon": 113.414,
+      "verified": null
     },
     {
       "id": "pick-can-chimelong-safari",
@@ -412,8 +579,18 @@
       ],
       "costCad": 60,
       "mapsQuery": "Chimelong Safari Park, Guangzhou",
-      "lat": 23.003,
-      "lon": 113.326
+      "lat": 23.00578,
+      "lon": 113.30688,
+      "verified": {
+        "source": "overture",
+        "id": "bbe00ab9-3df1-4a9c-ada6-d9c6952e311a",
+        "name": "Chimelong Safari",
+        "distanceM": 1982,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.003,
+        "authorLon": 113.326
+      }
     },
     {
       "id": "pick-can-foshan-ancestral-temple",
@@ -428,8 +605,18 @@
       "goodFor": [],
       "costCad": 4,
       "mapsQuery": "Foshan Ancestral Temple, Guangzhou",
-      "lat": 23.034,
-      "lon": 113.111
+      "lat": 23.03158,
+      "lon": 113.10799,
+      "verified": {
+        "source": "overture",
+        "id": "19901c09-f900-4f79-a12a-bdd11761f321",
+        "name": "佛山祖庙",
+        "distanceM": 408,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.034,
+        "authorLon": 113.111
+      }
     }
   ],
   "areas": [

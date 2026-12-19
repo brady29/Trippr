@@ -17,7 +17,8 @@
       "costCad": 32,
       "mapsQuery": "Trinity College and the Book of Kells, Dublin",
       "lat": 53.344,
-      "lon": -6.257
+      "lon": -6.257,
+      "verified": null
     },
     {
       "id": "pick-dub-guinness-storehouse",
@@ -34,8 +35,18 @@
       ],
       "costCad": 40,
       "mapsQuery": "Guinness Storehouse, Dublin",
-      "lat": 53.342,
-      "lon": -6.287
+      "lat": 53.34182,
+      "lon": -6.28643,
+      "verified": {
+        "source": "overture",
+        "id": "a2675686-eb1b-420d-9026-93911716b3cc",
+        "name": "Sky Bar, Guinness Storehouse",
+        "distanceM": 43,
+        "score": 0.923,
+        "release": "2026-12-16.0",
+        "authorLat": 53.342,
+        "authorLon": -6.287
+      }
     },
     {
       "id": "pick-dub-kilmainham-gaol",
@@ -51,8 +62,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "Kilmainham Gaol, Dublin",
-      "lat": 53.342,
-      "lon": -6.31
+      "lat": 53.3419,
+      "lon": -6.30939,
+      "verified": {
+        "source": "overture",
+        "id": "fa66e7fc-adc2-4641-b563-5b3b3b188b5d",
+        "name": "Kilmainham Gaol",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.342,
+        "authorLon": -6.31
+      }
     },
     {
       "id": "pick-dub-national-museum-archaeology",
@@ -70,8 +91,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Ard-Mhúsaem na hÉireann, Dublin",
-      "lat": 53.34,
-      "lon": -6.255
+      "lat": 53.34033,
+      "lon": -6.25509,
+      "verified": {
+        "source": "overture",
+        "id": "56263c09-dc73-41c6-a09d-9e0c53953d8f",
+        "name": "National Museum of Ireland - Archaeology",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.34,
+        "authorLon": -6.255
+      }
     },
     {
       "id": "pick-dub-national-gallery",
@@ -87,8 +118,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "National Gallery of Ireland, Dublin",
-      "lat": 53.341,
-      "lon": -6.252
+      "lat": 53.34073,
+      "lon": -6.25212,
+      "verified": {
+        "source": "overture",
+        "id": "20c53aab-ed03-4470-a25d-a8e1da188550",
+        "name": "National Gallery of Ireland",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.341,
+        "authorLon": -6.252
+      }
     },
     {
       "id": "pick-dub-chester-beatty",
@@ -105,7 +146,8 @@
       "costCad": 0,
       "mapsQuery": "Chester Beatty, Dublin",
       "lat": 53.342,
-      "lon": -6.267
+      "lon": -6.267,
+      "verified": null
     },
     {
       "id": "pick-dub-dublin-castle",
@@ -121,8 +163,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "Dublin Castle, Dublin",
-      "lat": 53.343,
-      "lon": -6.267
+      "lat": 53.34283,
+      "lon": -6.26742,
+      "verified": {
+        "source": "overture",
+        "id": "5126ebcb-0002-4e53-9661-e7afbe5c3977",
+        "name": "Dublin Castle",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.343,
+        "authorLon": -6.267
+      }
     },
     {
       "id": "pick-dub-st-patricks",
@@ -138,8 +190,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "St Patrick's Cathedral, Dublin",
-      "lat": 53.34,
-      "lon": -6.271
+      "lat": 53.33935,
+      "lon": -6.2714,
+      "verified": {
+        "source": "overture",
+        "id": "ec36359d-581d-4407-b7ad-680639a153c9",
+        "name": "St Patrick's Cathedral",
+        "distanceM": 77,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.34,
+        "authorLon": -6.271
+      }
     },
     {
       "id": "pick-dub-epic",
@@ -156,8 +218,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "EPIC The Irish Emigration Museum, Dublin",
-      "lat": 53.348,
-      "lon": -6.248
+      "lat": 53.34834,
+      "lon": -6.24816,
+      "verified": {
+        "source": "overture",
+        "id": "e9c11b91-7ebb-4c49-90ee-c3485701bd4b",
+        "name": "EPIC The Irish Emigration Museum",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.348,
+        "authorLon": -6.248
+      }
     },
     {
       "id": "pick-dub-phoenix-park",
@@ -173,8 +245,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Phoenix Park, Dublin",
-      "lat": 53.356,
-      "lon": -6.33
+      "lat": 53.35587,
+      "lon": -6.32982,
+      "verified": {
+        "source": "overture",
+        "id": "bb9c4875-999b-4df7-a1f5-1735a21a2a7e",
+        "name": "Phoenix Park",
+        "distanceM": 19,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.356,
+        "authorLon": -6.33
+      }
     },
     {
       "id": "pick-dub-st-stephens-green",
@@ -190,8 +272,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "St Stephen's Green, Dublin",
-      "lat": 53.338,
-      "lon": -6.259
+      "lat": 53.33697,
+      "lon": -6.26089,
+      "verified": {
+        "source": "overture",
+        "id": "d8373b3d-2c49-439b-8f68-0fbdeb86c5a8",
+        "name": "90 St Stephen's Green",
+        "distanceM": 170,
+        "score": 0.938,
+        "release": "2026-12-16.0",
+        "authorLat": 53.338,
+        "authorLon": -6.259
+      }
     },
     {
       "id": "pick-dub-howth-cliff-walk",
@@ -207,8 +299,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Howth Cliff Walk, Dublin",
-      "lat": 53.389,
-      "lon": -6.074
+      "lat": 53.38838,
+      "lon": -6.06363,
+      "verified": {
+        "source": "overture",
+        "id": "019ccab3-09d9-423d-b9c4-576a0536bd80",
+        "name": "Howth Cliff Walk",
+        "distanceM": 691,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.389,
+        "authorLon": -6.074
+      }
     },
     {
       "id": "pick-dub-killiney-hill",
@@ -225,8 +327,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Killiney Hill, Dublin",
-      "lat": 53.267,
-      "lon": -6.112
+      "lat": 53.26559,
+      "lon": -6.11192,
+      "verified": {
+        "source": "overture",
+        "id": "7417eb9f-6741-4c53-b6fe-2c4ed552fbee",
+        "name": "Killiney Hill",
+        "distanceM": 157,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.267,
+        "authorLon": -6.112
+      }
     },
     {
       "id": "pick-dub-glendalough",
@@ -243,9 +355,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Gleann Dá Loch, Dublin",
-      "lat": 53.011,
-      "lon": -6.327,
-      "dayTrip": true
+      "lat": 53.01144,
+      "lon": -6.32577,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "f40a5a44-dfb5-44e0-83a0-2a9cce11363b",
+        "name": "The Glendalough Hotel",
+        "distanceM": 96,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.011,
+        "authorLon": -6.327
+      }
     },
     {
       "id": "pick-dub-newgrange",
@@ -259,9 +381,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Sí an Bhrú, Dublin",
-      "lat": 53.694,
-      "lon": -6.475,
-      "dayTrip": true
+      "lat": 53.69468,
+      "lon": -6.47548,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "5be86a3c-5bf3-4787-a405-b3d199986700",
+        "name": "Newgrange",
+        "distanceM": 82,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.694,
+        "authorLon": -6.475
+      }
     },
     {
       "id": "pick-dub-moore-street",
@@ -274,8 +406,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Moore Street Market, Dublin",
-      "lat": 53.35,
-      "lon": -6.263
+      "lat": 53.35065,
+      "lon": -6.26292,
+      "verified": {
+        "source": "overture",
+        "id": "777c6939-57be-4443-a7aa-340ed247d698",
+        "name": "Moore Street Market",
+        "distanceM": 72,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.35,
+        "authorLon": -6.263
+      }
     },
     {
       "id": "pick-dub-leo-burdock",
@@ -288,8 +430,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Leo Burdock, Dublin",
-      "lat": 53.342,
-      "lon": -6.27
+      "lat": 53.34298,
+      "lon": -6.26997,
+      "verified": {
+        "source": "overture",
+        "id": "55a38540-a351-4ffe-84fd-89e171e6571f",
+        "name": "Leo Burdock",
+        "distanceM": 109,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.342,
+        "authorLon": -6.27
+      }
     },
     {
       "id": "pick-dub-bewleys",
@@ -304,8 +456,18 @@
         "rain"
       ],
       "mapsQuery": "Bewley's Grafton Street Café, Dublin",
-      "lat": 53.342,
-      "lon": -6.26
+      "lat": 53.34169,
+      "lon": -6.26023,
+      "verified": {
+        "source": "overture",
+        "id": "259dbcad-8a21-4c33-95ce-3b782f63c09c",
+        "name": "Bewley's Grafton Street",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.342,
+        "authorLon": -6.26
+      }
     },
     {
       "id": "pick-dub-brazen-head",
@@ -321,8 +483,18 @@
         "rain"
       ],
       "mapsQuery": "The Brazen Head, Dublin",
-      "lat": 53.345,
-      "lon": -6.276
+      "lat": 53.34491,
+      "lon": -6.27627,
+      "verified": {
+        "source": "overture",
+        "id": "f3080e61-b6de-4857-8e79-b3e89a3faf70",
+        "name": "The Brazen Head",
+        "distanceM": 20,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.345,
+        "authorLon": -6.276
+      }
     },
     {
       "id": "pick-dub-long-hall",
@@ -338,8 +510,18 @@
         "rain"
       ],
       "mapsQuery": "The Long Hall, Dublin",
-      "lat": 53.342,
-      "lon": -6.265
+      "lat": 53.34169,
+      "lon": -6.26529,
+      "verified": {
+        "source": "overture",
+        "id": "baafc3c1-cfeb-497d-9ad6-cf3ba3eb8c18",
+        "name": "The Long Hall",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.342,
+        "authorLon": -6.265
+      }
     },
     {
       "id": "pick-dub-teeling-distillery",
@@ -356,7 +538,8 @@
       "costCad": 30,
       "mapsQuery": "Teeling Whiskey Distillery, Dublin",
       "lat": 53.338,
-      "lon": -6.277
+      "lon": -6.277,
+      "verified": null
     },
     {
       "id": "pick-dub-temple-bar",
@@ -371,8 +554,18 @@
         "nightlife"
       ],
       "mapsQuery": "Temple Bar, Dublin",
-      "lat": 53.345,
-      "lon": -6.264
+      "lat": 53.34552,
+      "lon": -6.26357,
+      "verified": {
+        "source": "overture",
+        "id": "b451281f-85d6-4aa8-8f85-df129a4680a1",
+        "name": "Temple Bar",
+        "distanceM": 65,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.345,
+        "authorLon": -6.264
+      }
     },
     {
       "id": "pick-dub-grafton-street",
@@ -385,8 +578,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Grafton Street, Dublin",
-      "lat": 53.341,
-      "lon": -6.26
+      "lat": 53.34323,
+      "lon": -6.25932,
+      "verified": {
+        "source": "overture",
+        "id": "8958513b-a359-4b37-850c-0b6ef07c93ad",
+        "name": "Grafton Street",
+        "distanceM": 252,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.341,
+        "authorLon": -6.26
+      }
     },
     {
       "id": "pick-dub-croke-park",
@@ -402,8 +605,18 @@
         "views"
       ],
       "mapsQuery": "Croke Park, Dublin",
-      "lat": 53.361,
-      "lon": -6.251
+      "lat": 53.36074,
+      "lon": -6.25122,
+      "verified": {
+        "source": "overture",
+        "id": "ff1ef254-03fa-4454-9bc8-46aa217e9490",
+        "name": "Croke Park",
+        "distanceM": 33,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.361,
+        "authorLon": -6.251
+      }
     }
   ],
   "areas": [

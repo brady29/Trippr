@@ -18,8 +18,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Catedral de Mallorca, Palma",
-      "lat": 39.5675,
-      "lon": 2.6483
+      "lat": 39.56762,
+      "lon": 2.64923,
+      "verified": {
+        "source": "overture",
+        "id": "8bfe3c69-b9eb-46aa-b921-c7cf250a8956",
+        "name": "Cabildo de la Catedral de Mallorca",
+        "distanceM": 81,
+        "score": 0.821,
+        "release": "2026-12-16.0",
+        "authorLat": 39.5675,
+        "authorLon": 2.6483
+      }
     },
     {
       "id": "pick-pal-almudaina",
@@ -36,8 +46,18 @@
       ],
       "costCad": 13,
       "mapsQuery": "Palau Reial de l'Almudaina, Palma",
-      "lat": 39.5678,
-      "lon": 2.6465
+      "lat": 39.56773,
+      "lon": 2.64683,
+      "verified": {
+        "source": "overture",
+        "id": "3338b685-d656-45d5-93a6-7074d15689d1",
+        "name": "Royal Palace of La Almudaina",
+        "distanceM": 30,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.5678,
+        "authorLon": 2.6465
+      }
     },
     {
       "id": "pick-pal-bellver-castle",
@@ -55,7 +75,8 @@
       "costCad": 6,
       "mapsQuery": "Castell de Bellver, Palma",
       "lat": 39.5638,
-      "lon": 2.6195
+      "lon": 2.6195,
+      "verified": null
     },
     {
       "id": "pick-pal-arab-baths",
@@ -70,8 +91,18 @@
       "goodFor": [],
       "costCad": 5,
       "mapsQuery": "Banys Àrabs, Palma",
-      "lat": 39.5677,
-      "lon": 2.6537
+      "lat": 39.56677,
+      "lon": 2.65107,
+      "verified": {
+        "source": "overture",
+        "id": "f0369d60-5a75-4cbb-b3ba-23bcc7404a6f",
+        "name": "Banys Àrabs",
+        "distanceM": 248,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.5677,
+        "authorLon": 2.6537
+      }
     },
     {
       "id": "pick-pal-es-baluard",
@@ -89,8 +120,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Es Baluard Museu d'Art Contemporani de Palma, Palma",
-      "lat": 39.5703,
-      "lon": 2.64
+      "lat": 39.57024,
+      "lon": 2.64133,
+      "verified": {
+        "source": "overture",
+        "id": "cdff0145-743a-4b8e-82a0-4a97f849c068",
+        "name": "Es Baluard Museu dArt Contemporani de Palma",
+        "distanceM": 114,
+        "score": 0.886,
+        "release": "2026-12-16.0",
+        "authorLat": 39.5703,
+        "authorLon": 2.64
+      }
     },
     {
       "id": "pick-pal-fundacio-miro",
@@ -107,8 +148,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "Fundació Pilar i Joan Miró a Mallorca, Palma",
-      "lat": 39.5547,
-      "lon": 2.608
+      "lat": 39.55495,
+      "lon": 2.60979,
+      "verified": {
+        "source": "overture",
+        "id": "d0f43d5b-94cb-4c95-a54e-01f52662cad5",
+        "name": "Fundació Miró Mallorca",
+        "distanceM": 156,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 39.5547,
+        "authorLon": 2.608
+      }
     },
     {
       "id": "pick-pal-basilica-sant-francesc",
@@ -125,8 +176,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Basílica de Sant Francesc, Palma",
-      "lat": 39.569,
-      "lon": 2.654
+      "lat": 39.56861,
+      "lon": 2.65308,
+      "verified": {
+        "source": "overture",
+        "id": "7831bc16-3e86-4b46-bb3d-b30d4bdcfb24",
+        "name": "Basílica de Sant Francesc",
+        "distanceM": 90,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.569,
+        "authorLon": 2.654
+      }
     },
     {
       "id": "pick-pal-sa-llotja",
@@ -140,8 +201,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Sa Llotja, Palma",
-      "lat": 39.569,
-      "lon": 2.644
+      "lat": 39.56836,
+      "lon": 2.64446,
+      "verified": {
+        "source": "overture",
+        "id": "541645ab-1eb2-47f8-a4c2-54c5678195d9",
+        "name": "Sa Llotja",
+        "distanceM": 81,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.569,
+        "authorLon": 2.644
+      }
     },
     {
       "id": "pick-pal-parc-de-la-mar",
@@ -158,8 +229,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Parc de la Mar, Palma",
-      "lat": 39.566,
-      "lon": 2.649
+      "lat": 39.56586,
+      "lon": 2.64818,
+      "verified": {
+        "source": "overture",
+        "id": "7d390890-31ac-4902-abdc-91555332aaef",
+        "name": "Parc de la Mar",
+        "distanceM": 72,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.566,
+        "authorLon": 2.649
+      }
     },
     {
       "id": "pick-pal-passeig-des-born",
@@ -172,8 +253,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Passeig des Born, Palma",
-      "lat": 39.5705,
-      "lon": 2.646
+      "lat": 39.5696,
+      "lon": 2.64652,
+      "verified": {
+        "source": "overture",
+        "id": "7b15527d-8f60-4932-b771-01d6baaa9c0e",
+        "name": "Passeig des Born",
+        "distanceM": 109,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.5705,
+        "authorLon": 2.646
+      }
     },
     {
       "id": "pick-pal-mercat-olivar",
@@ -188,8 +279,18 @@
         "rain"
       ],
       "mapsQuery": "Mercat de l'Olivar, Palma",
-      "lat": 39.5733,
-      "lon": 2.6528
+      "lat": 39.57372,
+      "lon": 2.65343,
+      "verified": {
+        "source": "overture",
+        "id": "9d60d83e-c393-498c-8cad-abd6b51c5b6a",
+        "name": "Mercat de l'Olivar",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.5733,
+        "authorLon": 2.6528
+      }
     },
     {
       "id": "pick-pal-mercat-santa-catalina",
@@ -204,8 +305,18 @@
         "rain"
       ],
       "mapsQuery": "Mercat de Santa Catalina, Palma",
-      "lat": 39.5728,
-      "lon": 2.6385
+      "lat": 39.57126,
+      "lon": 2.63832,
+      "verified": {
+        "source": "overture",
+        "id": "3ee5e893-70c9-4a37-b13e-f6489ef0766b",
+        "name": "Mercat de Santa Catalina",
+        "distanceM": 172,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.5728,
+        "authorLon": 2.6385
+      }
     },
     {
       "id": "pick-pal-canjoan-de-saigo",
@@ -220,8 +331,18 @@
         "rain"
       ],
       "mapsQuery": "Ca'n Joan de s'Aigo, Palma",
-      "lat": 39.5705,
-      "lon": 2.653
+      "lat": 39.56995,
+      "lon": 2.65264,
+      "verified": {
+        "source": "overture",
+        "id": "edcb0af9-7d71-4ce9-b662-cc565e1f9937",
+        "name": "Ca'n Joan de s'Aigo",
+        "distanceM": 69,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.5705,
+        "authorLon": 2.653
+      }
     },
     {
       "id": "pick-pal-can-pere-antoni",
@@ -238,8 +359,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Platja de Can Pere Antoni, Palma",
-      "lat": 39.566,
-      "lon": 2.656
+      "lat": 39.56246,
+      "lon": 2.66228,
+      "verified": {
+        "source": "overture",
+        "id": "277031b4-158e-4d0d-9a40-a70e86d24210",
+        "name": "Platja de Can Pere Antoni",
+        "distanceM": 667,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.566,
+        "authorLon": 2.656
+      }
     },
     {
       "id": "pick-pal-cala-major",
@@ -255,8 +386,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cala Major, Palma",
-      "lat": 39.552,
-      "lon": 2.603
+      "lat": 39.55219,
+      "lon": 2.60671,
+      "verified": {
+        "source": "overture",
+        "id": "4e5f8b47-bb45-4a7b-bb81-94851f949191",
+        "name": "Cala Major",
+        "distanceM": 318,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.552,
+        "authorLon": 2.603
+      }
     },
     {
       "id": "pick-pal-soller-train",
@@ -275,7 +416,8 @@
       "mapsQuery": "Ferrocarril de Sóller",
       "dayTrip": true,
       "lat": 39.5762,
-      "lon": 2.654
+      "lon": 2.654,
+      "verified": null
     },
     {
       "id": "pick-pal-valldemossa",
@@ -291,8 +433,18 @@
       ],
       "mapsQuery": "Valldemossa",
       "dayTrip": true,
-      "lat": 39.7105,
-      "lon": 2.6225
+      "lat": 39.70994,
+      "lon": 2.62152,
+      "verified": {
+        "source": "overture",
+        "id": "f5b7f746-32ac-498b-9002-e2cdb2b8d58a",
+        "name": "Valldemossa",
+        "distanceM": 104,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.7105,
+        "authorLon": 2.6225
+      }
     },
     {
       "id": "pick-pal-cuevas-del-drach",
@@ -311,8 +463,18 @@
       "costCad": 35,
       "mapsQuery": "Coves del Drac",
       "dayTrip": true,
-      "lat": 39.535,
-      "lon": 3.33
+      "lat": 39.53572,
+      "lon": 3.33035,
+      "verified": {
+        "source": "overture",
+        "id": "f772984b-ebce-411c-be97-c6eebdd5ba3a",
+        "name": "Caves of Drach",
+        "distanceM": 86,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.535,
+        "authorLon": 3.33
+      }
     },
     {
       "id": "pick-pal-cap-de-formentor",
@@ -329,8 +491,18 @@
       "costCad": 0,
       "mapsQuery": "Cap de Formentor",
       "dayTrip": true,
-      "lat": 39.962,
-      "lon": 3.213
+      "lat": 39.96124,
+      "lon": 3.21213,
+      "verified": {
+        "source": "overture",
+        "id": "c3146f63-6f31-4564-a445-516e75b29549",
+        "name": "Cap de Formentor",
+        "distanceM": 112,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.962,
+        "authorLon": 3.213
+      }
     }
   ],
   "areas": [

@@ -17,8 +17,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Gyeongbokgung Palace, Seoul",
-      "lat": 37.58,
-      "lon": 126.977
+      "lat": 37.57962,
+      "lon": 126.97703,
+      "verified": {
+        "source": "overture",
+        "id": "b77f32cd-ea63-4047-af3d-dad2b5f59d26",
+        "name": "경복궁",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.58,
+        "authorLon": 126.977
+      }
     },
     {
       "id": "pick-sel-changdeokgung",
@@ -33,8 +43,18 @@
       "goodFor": [],
       "costCad": 8,
       "mapsQuery": "Changdeokgung Palace, Seoul",
-      "lat": 37.579,
-      "lon": 126.991
+      "lat": 37.57889,
+      "lon": 126.98961,
+      "verified": {
+        "source": "overture",
+        "id": "a91c94aa-c992-45ba-8e6e-df2860385b17",
+        "name": "창덕궁",
+        "distanceM": 123,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.579,
+        "authorLon": 126.991
+      }
     },
     {
       "id": "pick-sel-jongmyo",
@@ -49,8 +69,18 @@
       "goodFor": [],
       "costCad": 1,
       "mapsQuery": "Jongmyo Shrine, Seoul",
-      "lat": 37.575,
-      "lon": 126.994
+      "lat": 37.5746,
+      "lon": 126.99396,
+      "verified": {
+        "source": "overture",
+        "id": "b90044d4-e816-4d85-9d14-eb7860c82133",
+        "name": "종묘",
+        "distanceM": 44,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.575,
+        "authorLon": 126.994
+      }
     },
     {
       "id": "pick-sel-bukchon",
@@ -67,8 +97,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bukchon Hanok Village, Seoul",
-      "lat": 37.582,
-      "lon": 126.983
+      "lat": 37.57906,
+      "lon": 126.9864,
+      "verified": {
+        "source": "overture",
+        "id": "97ed7951-61c8-4fa6-b9a3-8ad6fb43aea0",
+        "name": "북촌한옥마을",
+        "distanceM": 444,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.582,
+        "authorLon": 126.983
+      }
     },
     {
       "id": "pick-sel-jogyesa",
@@ -83,8 +123,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Jogyesa Temple, Seoul",
-      "lat": 37.574,
-      "lon": 126.982
+      "lat": 37.57403,
+      "lon": 126.98232,
+      "verified": {
+        "source": "overture",
+        "id": "e909d13a-69b6-407c-a49a-820dbdb81bd0",
+        "name": "조계사",
+        "distanceM": 28,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.574,
+        "authorLon": 126.982
+      }
     },
     {
       "id": "pick-sel-insadong",
@@ -98,8 +148,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Insadong, Seoul",
-      "lat": 37.574,
-      "lon": 126.985
+      "lat": 37.57224,
+      "lon": 126.9869,
+      "verified": {
+        "source": "overture",
+        "id": "96c1a60a-d9fd-40ac-a90d-257e288a3608",
+        "name": "인사동",
+        "distanceM": 258,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.574,
+        "authorLon": 126.985
+      }
     },
     {
       "id": "pick-sel-national-museum",
@@ -117,8 +177,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "National Museum of Korea, Seoul",
-      "lat": 37.524,
-      "lon": 126.98
+      "lat": 37.52392,
+      "lon": 126.97875,
+      "verified": {
+        "source": "overture",
+        "id": "68d6d0a3-dea5-460d-bcbf-dfcfb9d80b9f",
+        "name": "국립중앙박물관",
+        "distanceM": 110,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.524,
+        "authorLon": 126.98
+      }
     },
     {
       "id": "pick-sel-ddp",
@@ -136,7 +206,17 @@
       "costCad": 0,
       "mapsQuery": "Dongdaemun Design Plaza, Seoul",
       "lat": 37.567,
-      "lon": 127.009
+      "lon": 127.00963,
+      "verified": {
+        "source": "overture",
+        "id": "49c65b82-e32f-4d03-a5da-ed0346fd85a1",
+        "name": "동대문디자인플라자",
+        "distanceM": 55,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.567,
+        "authorLon": 127.009
+      }
     },
     {
       "id": "pick-sel-namsan-tower",
@@ -154,8 +234,18 @@
       ],
       "costCad": 22,
       "mapsQuery": "N Seoul Tower, Seoul",
-      "lat": 37.551,
-      "lon": 126.988
+      "lat": 37.55886,
+      "lon": 126.99988,
+      "verified": {
+        "source": "overture",
+        "id": "9ee5e22b-726f-415b-a282-66831650a153",
+        "name": "N서울타워",
+        "distanceM": 1364,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.551,
+        "authorLon": 126.988
+      }
     },
     {
       "id": "pick-sel-seoul-sky",
@@ -173,8 +263,18 @@
       ],
       "costCad": 33,
       "mapsQuery": "Seoul Sky, Seoul",
-      "lat": 37.513,
-      "lon": 127.103
+      "lat": 37.51261,
+      "lon": 127.10239,
+      "verified": {
+        "source": "overture",
+        "id": "3b425d4e-b102-4ada-b27c-238a10245f8e",
+        "name": "Seoul Sky Cafe",
+        "distanceM": 70,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.513,
+        "authorLon": 127.103
+      }
     },
     {
       "id": "pick-sel-bukhansan",
@@ -191,8 +291,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bukhansan National Park, Seoul",
-      "lat": 37.659,
-      "lon": 126.978
+      "lat": 37.675,
+      "lon": 126.98199,
+      "verified": {
+        "source": "overture",
+        "id": "691d6126-2f09-458a-9029-ca6cddcbdd5f",
+        "name": "Bukhansan National Park",
+        "distanceM": 1813,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.659,
+        "authorLon": 126.978
+      }
     },
     {
       "id": "pick-sel-city-wall-naksan",
@@ -210,7 +320,8 @@
       "costCad": 0,
       "mapsQuery": "Seoul City Wall Naksan Trail, Seoul",
       "lat": 37.58,
-      "lon": 127.007
+      "lon": 127.007,
+      "verified": null
     },
     {
       "id": "pick-sel-yeouido-hangang",
@@ -228,8 +339,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Yeouido Hangang Park, Seoul",
-      "lat": 37.528,
-      "lon": 126.933
+      "lat": 37.52922,
+      "lon": 126.92937,
+      "verified": {
+        "source": "overture",
+        "id": "73f4231b-f26d-47cf-87a7-4c0c66fe0ab4",
+        "name": "Yeouido Hangang Park",
+        "distanceM": 348,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.528,
+        "authorLon": 126.933
+      }
     },
     {
       "id": "pick-sel-seoul-forest",
@@ -246,8 +367,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Seoul Forest, Seoul",
-      "lat": 37.544,
-      "lon": 127.037
+      "lat": 37.549,
+      "lon": 127.04171,
+      "verified": {
+        "source": "overture",
+        "id": "98d40855-1a07-44c4-af89-82cfc8eca4a3",
+        "name": "카페 서울숲",
+        "distanceM": 694,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.544,
+        "authorLon": 127.037
+      }
     },
     {
       "id": "pick-sel-gwangjang-market",
@@ -263,8 +394,18 @@
         "rain"
       ],
       "mapsQuery": "Gwangjang Market, Seoul",
-      "lat": 37.57,
-      "lon": 126.999
+      "lat": 37.57084,
+      "lon": 127.0016,
+      "verified": {
+        "source": "overture",
+        "id": "1ba40211-b3a0-483b-88e3-b2f3071a9af7",
+        "name": "Gwangjang Market",
+        "distanceM": 248,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.57,
+        "authorLon": 126.999
+      }
     },
     {
       "id": "pick-sel-noryangjin",
@@ -281,7 +422,8 @@
       ],
       "mapsQuery": "Noryangjin Fish Market, Seoul",
       "lat": 37.513,
-      "lon": 126.94
+      "lon": 126.94,
+      "verified": null
     },
     {
       "id": "pick-sel-mangwon-market",
@@ -297,8 +439,18 @@
         "rain"
       ],
       "mapsQuery": "Mangwon Market, Seoul",
-      "lat": 37.556,
-      "lon": 126.906
+      "lat": 37.55611,
+      "lon": 126.90623,
+      "verified": {
+        "source": "overture",
+        "id": "4c873bb3-d1fb-4fbf-8a23-4a6e729431ee",
+        "name": "망원시장",
+        "distanceM": 23,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.556,
+        "authorLon": 126.906
+      }
     },
     {
       "id": "pick-sel-tongin-market",
@@ -315,8 +467,18 @@
         "families"
       ],
       "mapsQuery": "Tongin Market, Seoul",
-      "lat": 37.58,
-      "lon": 126.97
+      "lat": 37.58075,
+      "lon": 126.97047,
+      "verified": {
+        "source": "overture",
+        "id": "524f4ee2-e4a3-46cd-a17b-d22976c0cd04",
+        "name": "통인시장",
+        "distanceM": 93,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.58,
+        "authorLon": 126.97
+      }
     },
     {
       "id": "pick-sel-ikseon-dong",
@@ -331,7 +493,8 @@
       "goodFor": [],
       "mapsQuery": "Ikseon-dong Hanok Street, Seoul",
       "lat": 37.574,
-      "lon": 126.99
+      "lon": 126.99,
+      "verified": null
     },
     {
       "id": "pick-sel-myeongdong",
@@ -345,8 +508,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Myeongdong, Seoul",
-      "lat": 37.563,
-      "lon": 126.985
+      "lat": 37.56525,
+      "lon": 126.98398,
+      "verified": {
+        "source": "overture",
+        "id": "8553a640-741e-474c-bbf4-45b7c1035265",
+        "name": "Myeongdong Pub",
+        "distanceM": 266,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.563,
+        "authorLon": 126.985
+      }
     },
     {
       "id": "pick-sel-seongsu",
@@ -360,8 +533,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Seongsu-dong, Seoul",
-      "lat": 37.544,
-      "lon": 127.056
+      "lat": 37.54248,
+      "lon": 127.06477,
+      "verified": {
+        "source": "overture",
+        "id": "276173a6-d4ad-4059-ad72-8caa8b571a6c",
+        "name": "성수",
+        "distanceM": 792,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 37.544,
+        "authorLon": 127.056
+      }
     },
     {
       "id": "pick-sel-hongdae",
@@ -377,8 +560,18 @@
         "nightlife"
       ],
       "mapsQuery": "Hongdae, Seoul",
-      "lat": 37.556,
-      "lon": 126.924
+      "lat": 37.55572,
+      "lon": 126.92162,
+      "verified": {
+        "source": "overture",
+        "id": "22a13b95-ef87-4321-a4c3-ebee91b4b4ed",
+        "name": "L7 hotel Hongdae",
+        "distanceM": 212,
+        "score": 0.875,
+        "release": "2026-12-16.0",
+        "authorLat": 37.556,
+        "authorLon": 126.924
+      }
     },
     {
       "id": "pick-sel-starfield-library",
@@ -396,8 +589,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Starfield Library, Seoul",
-      "lat": 37.51,
-      "lon": 127.06
+      "lat": 37.51012,
+      "lon": 127.06006,
+      "verified": {
+        "source": "overture",
+        "id": "0f4fb934-f799-4fb8-8a02-cb25cbb1ddac",
+        "name": "Starfield Library",
+        "distanceM": 15,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.51,
+        "authorLon": 127.06
+      }
     },
     {
       "id": "pick-sel-suwon-hwaseong",
@@ -414,9 +617,19 @@
       ],
       "costCad": 1,
       "mapsQuery": "Suwon Hwaseong Fortress, Seoul",
-      "lat": 37.287,
-      "lon": 127.012,
-      "dayTrip": true
+      "lat": 37.28369,
+      "lon": 127.01616,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "4491a64a-3fe8-4312-bb38-af9e12fa68ce",
+        "name": "Suwon Hwaseong Fortress",
+        "distanceM": 520,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.287,
+        "authorLon": 127.012
+      }
     },
     {
       "id": "pick-sel-imjingak",
@@ -432,7 +645,8 @@
       "mapsQuery": "Imjingak and the DMZ, Seoul",
       "lat": 37.889,
       "lon": 126.74,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     }
   ],
   "areas": [

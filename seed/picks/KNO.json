@@ -1,0 +1,373 @@
+{
+  "city": "KNO",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-kno-maimun-palace",
+      "title": "Maimun Palace",
+      "nameLocal": "Istana Maimun",
+      "category": "castle_palace",
+      "summary": "The 1888 yellow palace of the Deli sultans, blending Malay, Mughal and Italian styles; the family still lives in one wing.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Istana Maimun, Medan",
+      "lat": 3.5752,
+      "lon": 98.6837
+    },
+    {
+      "id": "pick-kno-masjid-raya",
+      "title": "Great Mosque of Medan",
+      "nameLocal": "Masjid Raya Al-Mashun",
+      "category": "place_of_worship",
+      "summary": "An octagonal 1909 mosque with Moorish arches and stained glass, a short walk from Maimun Palace.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Masjid Raya Al-Mashun, Medan",
+      "lat": 3.5752,
+      "lon": 98.6875
+    },
+    {
+      "id": "pick-kno-tjong-a-fie",
+      "title": "Tjong A Fie Mansion",
+      "category": "historic_site",
+      "summary": "The 1900 home of a Hakka tycoon, mixing Chinese, Malay and European design, with guided tours through its rooms.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Tjong A Fie Mansion, Medan",
+      "lat": 3.5853,
+      "lon": 98.6793
+    },
+    {
+      "id": "pick-kno-kesawan",
+      "title": "Kesawan",
+      "nameLocal": "Jalan Ahmad Yani",
+      "category": "historic_site",
+      "summary": "Medan's old main street of Dutch and Chinese shophouses, liveliest in the evening when the cafés open up.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Kesawan, Medan",
+      "lat": 3.588,
+      "lon": 98.679
+    },
+    {
+      "id": "pick-kno-sri-mariamman",
+      "title": "Sri Mariamman Temple",
+      "nameLocal": "Kuil Shri Mariamman",
+      "category": "temple_shrine",
+      "summary": "The city's oldest Hindu temple, from 1884, its gopuram crowded with painted deities in Kampung Keling.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Kuil Shri Mariamman, Medan",
+      "lat": 3.5873,
+      "lon": 98.6735
+    },
+    {
+      "id": "pick-kno-annai-velangkanni",
+      "title": "Graha Maria Annai Velangkanni",
+      "category": "place_of_worship",
+      "summary": "A Catholic shrine built in Indo-Mughal temple style, its tiers covered in colourful painted reliefs.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Graha Maria Annai Velangkanni, Medan",
+      "lat": 3.5615,
+      "lon": 98.6185
+    },
+    {
+      "id": "pick-kno-museum-sumut",
+      "title": "North Sumatra State Museum",
+      "nameLocal": "Museum Negeri Sumatera Utara",
+      "category": "museum",
+      "summary": "The provincial museum, strong on Batak culture: carved houses, ulos cloth and divination books written on bark.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Museum Negeri Sumatera Utara, Medan",
+      "lat": 3.5615,
+      "lon": 98.699
+    },
+    {
+      "id": "pick-kno-rahmat-wildlife-museum",
+      "title": "Rahmat International Wildlife Museum",
+      "category": "museum",
+      "summary": "A gallery of hundreds of mounted animals from around the world, collected by a local hunter.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Rahmat International Wildlife Museum, Medan",
+      "lat": 3.5778,
+      "lon": 98.6625
+    },
+    {
+      "id": "pick-kno-medan-post-office",
+      "title": "Medan Post Office",
+      "nameLocal": "Kantor Pos Medan",
+      "category": "historic_site",
+      "summary": "A 1911 colonial post office on Merdeka Square, still in use, with a domed hall and original fittings.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Kantor Pos Medan",
+      "lat": 3.5905,
+      "lon": 98.6782
+    },
+    {
+      "id": "pick-kno-merdeka-walk",
+      "title": "Merdeka Walk",
+      "category": "street_food",
+      "summary": "A line of food stalls and cafés along the edge of Merdeka Square, busy in the evening.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "mapsQuery": "Merdeka Walk, Medan",
+      "lat": 3.59,
+      "lon": 98.6775
+    },
+    {
+      "id": "pick-kno-selat-panjang",
+      "title": "Jalan Selat Panjang",
+      "category": "street_food",
+      "summary": "A Chinatown street of night stalls selling char kway teow, dim sum, satay and other Medan Chinese dishes.",
+      "durationMin": 60,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Jalan Selat Panjang, Medan",
+      "lat": 3.5885,
+      "lon": 98.6805
+    },
+    {
+      "id": "pick-kno-tip-top",
+      "title": "Tip Top Restaurant",
+      "category": "restaurant",
+      "summary": "A Kesawan café of 1934 with colonial-era décor, known for homemade ice cream and old-style Dutch dishes.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Tip Top Restaurant, Medan",
+      "lat": 3.5865,
+      "lon": 98.6795
+    },
+    {
+      "id": "pick-kno-ucok-durian",
+      "title": "Ucok Durian",
+      "category": "street_food",
+      "summary": "A famous open-air durian stall where you pick a fruit and they open it on the spot, at almost any hour.",
+      "durationMin": 45,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Ucok Durian, Medan",
+      "lat": 3.58,
+      "lon": 98.6625
+    },
+    {
+      "id": "pick-kno-bika-ambon-zulaikha",
+      "title": "Bika Ambon Zulaikha",
+      "category": "dessert_bakery",
+      "summary": "A busy shop on Jalan Mojopahit selling bika ambon, Medan's chewy honeycomb pandan cake, by the box.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Bika Ambon Zulaikha, Medan",
+      "lat": 3.588,
+      "lon": 98.662
+    },
+    {
+      "id": "pick-kno-pasar-petisah",
+      "title": "Pasar Petisah",
+      "category": "market",
+      "summary": "A big traditional market for fruit, spices and Batak ulos cloth, with snack stalls around its edges.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Pasar Petisah, Medan",
+      "lat": 3.59,
+      "lon": 98.664
+    },
+    {
+      "id": "pick-kno-sun-plaza",
+      "title": "Sun Plaza",
+      "category": "shopping",
+      "summary": "The city's best-known mall, with a big food court and cinemas, cool relief from Medan's heat.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Sun Plaza, Medan",
+      "lat": 3.583,
+      "lon": 98.672
+    },
+    {
+      "id": "pick-kno-berastagi",
+      "title": "Berastagi and Mount Sibayak",
+      "nameLocal": "Gunung Sibayak",
+      "category": "hike",
+      "summary": "Highland market town in Karo country, with a pre-dawn hike up the steaming Sibayak volcano and hot springs below.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Gunung Sibayak, Berastagi",
+      "lat": 3.193,
+      "lon": 98.51,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-kno-bukit-lawang",
+      "title": "Bukit Lawang",
+      "category": "nature_spot",
+      "summary": "A riverside village on the edge of Gunung Leuser National Park, with guided jungle walks to see Sumatran orangutans.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Bukit Lawang, Langkat",
+      "lat": 3.552,
+      "lon": 98.12,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-kno-sipiso-piso",
+      "title": "Sipiso-piso Waterfall",
+      "nameLocal": "Air Terjun Sipiso-piso",
+      "category": "nature_spot",
+      "summary": "A 120 m waterfall plunging off the plateau above the northern tip of Lake Toba, with a view down to the lake.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Air Terjun Sipiso-piso, Karo",
+      "lat": 2.917,
+      "lon": 98.52,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-kno-lake-toba",
+      "title": "Lake Toba at Parapat",
+      "nameLocal": "Danau Toba",
+      "category": "nature_spot",
+      "summary": "The world's largest volcanic lake, seen from the resort town of Parapat; ferries cross to Samosir island.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Parapat, Danau Toba",
+      "lat": 2.665,
+      "lon": 98.935,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-kno-kesawan",
+      "name": "Kesawan and Merdeka Square",
+      "vibes": [
+        "central",
+        "culture",
+        "food"
+      ],
+      "lat": 3.589,
+      "lon": 98.678
+    },
+    {
+      "id": "area-kno-kampung-keling",
+      "name": "Kampung Keling and Sun Plaza",
+      "vibes": [
+        "central",
+        "food"
+      ],
+      "lat": 3.584,
+      "lon": 98.673
+    },
+    {
+      "id": "area-kno-maimun",
+      "name": "Maimun and Jalan Sisingamangaraja",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 3.575,
+      "lon": 98.688
+    }
+  ]
+}

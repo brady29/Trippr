@@ -1,0 +1,238 @@
+{
+  "city": "IAO",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-iao-cloud-9",
+      "title": "Cloud 9",
+      "category": "sport_activity",
+      "summary": "The famous reef surf break, watched from the end of a long wooden boardwalk with a viewing tower at low tide.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cloud 9, Siargao (General Luna)",
+      "lat": 9.812,
+      "lon": 126.168
+    },
+    {
+      "id": "pick-iao-catangnan-bridge",
+      "title": "Catangnan Bridge",
+      "category": "viewpoint",
+      "summary": "A bridge over the mangrove channel on Tourism Road where locals gather to watch the sun go down.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Catangnan Bridge, Siargao (General Luna)",
+      "lat": 9.805,
+      "lon": 126.157
+    },
+    {
+      "id": "pick-iao-naked-island",
+      "title": "Naked Island",
+      "category": "beach",
+      "summary": "A bare sandbar with no shade at all, the first stop on the island-hopping trip from General Luna; bring a hat.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Naked Island, Siargao (General Luna)",
+      "lat": 9.758,
+      "lon": 126.168
+    },
+    {
+      "id": "pick-iao-daku-island",
+      "title": "Daku Island",
+      "category": "beach",
+      "summary": "The biggest island of the three-island trip, with palms, a village and grilled-seafood lunches on the beach.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Daku Island, Siargao (General Luna)",
+      "lat": 9.745,
+      "lon": 126.181
+    },
+    {
+      "id": "pick-iao-guyam-island",
+      "title": "Guyam Island",
+      "category": "beach",
+      "summary": "A tiny round island ringed by sand and palms, small enough to walk around in a few minutes.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Guyam Island, Siargao (General Luna)",
+      "lat": 9.772,
+      "lon": 126.172
+    },
+    {
+      "id": "pick-iao-gl-market",
+      "title": "General Luna Public Market",
+      "category": "market",
+      "summary": "The town market where boats land the day's fish; buy some and have a nearby eatery grill it.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "General Luna Public Market, Siargao (General Luna)",
+      "lat": 9.786,
+      "lon": 126.157
+    },
+    {
+      "id": "pick-iao-kermit",
+      "title": "Kermit Siargao",
+      "category": "restaurant",
+      "summary": "A surf resort's restaurant known island-wide for its wood-fired pizza and pasta; arrive early or expect a wait.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Kermit Siargao, Siargao (General Luna)",
+      "lat": 9.796,
+      "lon": 126.16
+    },
+    {
+      "id": "pick-iao-shaka",
+      "title": "Shaka Siargao",
+      "category": "cafe",
+      "summary": "A beachfront café near Cloud 9 for smoothie bowls and coffee after a dawn surf, looking straight at the waves.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Shaka Siargao, Siargao (General Luna)",
+      "lat": 9.808,
+      "lon": 126.166
+    },
+    {
+      "id": "pick-iao-mamas-grill",
+      "title": "Mama's Grill",
+      "category": "street_food",
+      "summary": "A roadside barbecue joint in General Luna with skewers of pork and chicken and a queue of surfers at dinner time.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mama's Grill, Siargao (General Luna)",
+      "lat": 9.791,
+      "lon": 126.158
+    },
+    {
+      "id": "pick-iao-maasin-river",
+      "title": "Maasin River",
+      "category": "nature_spot",
+      "summary": "A jade-green river where a leaning coconut palm makes a swing for jumping in; you can also paddle the mangroves.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Maasin River, Siargao (General Luna)",
+      "lat": 9.846,
+      "lon": 126.082,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-iao-magpupungko",
+      "title": "Magpupungko Rock Pools",
+      "category": "nature_spot",
+      "summary": "Natural tidal pools in a rock shelf at Pilar, only revealed at low tide; check the tide table before you ride up.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Magpupungko Rock Pools, Siargao (General Luna)",
+      "lat": 9.917,
+      "lon": 126.135,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-iao-pacifico-beach",
+      "title": "Pacifico Beach",
+      "category": "beach",
+      "summary": "A long, quiet beach on the northeast coast with its own surf break and few people, a scenic drive from General Luna.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Pacifico Beach, Siargao (General Luna)",
+      "lat": 9.985,
+      "lon": 126.1,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-iao-sugba-lagoon",
+      "title": "Sugba Lagoon",
+      "category": "nature_spot",
+      "summary": "A turquoise lagoon in the mangroves of Del Carmen with a diving board and paddleboards, reached by boat.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Sugba Lagoon, Siargao (General Luna)",
+      "lat": 9.876,
+      "lon": 125.987,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-iao-cloud-9",
+      "name": "Catangnan and Cloud 9",
+      "vibes": [
+        "beach",
+        "nightlife"
+      ],
+      "lat": 9.807,
+      "lon": 126.163
+    },
+    {
+      "id": "area-iao-town",
+      "name": "General Luna Town",
+      "vibes": [
+        "central",
+        "budget",
+        "food"
+      ],
+      "lat": 9.786,
+      "lon": 126.157
+    }
+  ]
+}

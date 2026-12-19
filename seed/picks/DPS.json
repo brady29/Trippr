@@ -1,0 +1,439 @@
+{
+  "city": "DPS",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-dps-uluwatu-temple",
+      "title": "Uluwatu Temple",
+      "nameLocal": "Pura Luhur Uluwatu",
+      "category": "temple_shrine",
+      "summary": "A sea temple on a 70 m cliff at the Bukit's tip; stay for the Kecak fire dance at sunset and keep sunglasses away from the monkeys.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Pura Luhur Uluwatu, Bali",
+      "lat": -8.829,
+      "lon": 115.085
+    },
+    {
+      "id": "pick-dps-tanah-lot",
+      "title": "Tanah Lot",
+      "nameLocal": "Pura Tanah Lot",
+      "category": "temple_shrine",
+      "summary": "A temple on a rock in the surf, reachable on foot only at low tide; the clifftop path gives the classic sunset silhouette.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Pura Tanah Lot, Bali",
+      "lat": -8.621,
+      "lon": 115.087
+    },
+    {
+      "id": "pick-dps-tirta-empul",
+      "title": "Tirta Empul",
+      "nameLocal": "Pura Tirta Empul",
+      "category": "temple_shrine",
+      "summary": "A spring-fed water temple where Balinese queue at carved spouts to bathe in holy water; sarongs are lent at the gate.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 6,
+      "mapsQuery": "Pura Tirta Empul, Tampaksiring, Bali",
+      "lat": -8.415,
+      "lon": 115.316,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-dps-besakih",
+      "title": "Besakih Temple",
+      "nameLocal": "Pura Besakih",
+      "category": "temple_shrine",
+      "summary": "Bali's mother temple, a terraced complex of over 80 shrines on the slopes of Mount Agung; go early before the clouds roll in.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Pura Besakih, Bali",
+      "lat": -8.374,
+      "lon": 115.452,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-dps-ulun-danu-beratan",
+      "title": "Ulun Danu Beratan Temple",
+      "nameLocal": "Pura Ulun Danu Beratan",
+      "category": "temple_shrine",
+      "summary": "A lake temple whose tiered shrines seem to float on Lake Beratan in the cool highlands near Bedugul.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Pura Ulun Danu Beratan, Bedugul, Bali",
+      "lat": -8.275,
+      "lon": 115.167,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-dps-ubud-palace",
+      "title": "Ubud Palace",
+      "nameLocal": "Puri Saren Agung",
+      "category": "castle_palace",
+      "summary": "The royal family's compound in the heart of Ubud, with carved gates and nightly Legong and Barong dance performances in the courtyard.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Puri Saren Agung, Ubud, Bali",
+      "lat": -8.507,
+      "lon": 115.263
+    },
+    {
+      "id": "pick-dps-monkey-forest",
+      "title": "Sacred Monkey Forest Sanctuary",
+      "nameLocal": "Mandala Suci Wenara Wana",
+      "category": "nature_spot",
+      "summary": "A shady forest of mossy temples and banyan roots home to hundreds of long-tailed macaques; leave food and loose items behind.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Sacred Monkey Forest Sanctuary, Ubud, Bali",
+      "lat": -8.519,
+      "lon": 115.259
+    },
+    {
+      "id": "pick-dps-goa-gajah",
+      "title": "Goa Gajah",
+      "nameLocal": "Pura Goa Gajah",
+      "category": "historic_site",
+      "summary": "The 11th-century Elephant Cave, its entrance carved as a demon's mouth, above bathing pools and a jungle stream.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 6,
+      "mapsQuery": "Goa Gajah, Bali",
+      "lat": -8.523,
+      "lon": 115.287
+    },
+    {
+      "id": "pick-dps-arma-museum",
+      "title": "ARMA Museum",
+      "nameLocal": "Agung Rai Museum of Art",
+      "category": "museum",
+      "summary": "Balinese painting from classical Kamasan scrolls to Walter Spies, set in gardens with frequent dance and gamelan classes.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "ARMA Museum, Ubud, Bali",
+      "lat": -8.52,
+      "lon": 115.263
+    },
+    {
+      "id": "pick-dps-bali-museum",
+      "title": "Bali Museum",
+      "nameLocal": "Museum Bali",
+      "category": "museum",
+      "summary": "Built in palace-and-temple style beside Denpasar's main square, with masks, textiles and ritual objects from across the island.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Museum Bali, Denpasar",
+      "lat": -8.657,
+      "lon": 115.218
+    },
+    {
+      "id": "pick-dps-campuhan-ridge",
+      "title": "Campuhan Ridge Walk",
+      "nameLocal": "Bukit Campuhan",
+      "category": "hike",
+      "summary": "An easy paved ridge path between two river valleys, starting by Pura Gunung Lebah; walk it at dawn for soft light and no heat.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Campuhan Ridge Walk, Ubud, Bali",
+      "lat": -8.503,
+      "lon": 115.254
+    },
+    {
+      "id": "pick-dps-tegallalang",
+      "title": "Tegallalang Rice Terraces",
+      "nameLocal": "Ceking Rice Terrace",
+      "category": "viewpoint",
+      "summary": "Steep subak-irrigated terraces north of Ubud; walk down into the paddies early, before the swings and tour buses arrive.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Tegallalang Rice Terrace, Bali",
+      "lat": -8.434,
+      "lon": 115.279,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-dps-mount-batur",
+      "title": "Mount Batur Sunrise Trek",
+      "nameLocal": "Gunung Batur",
+      "category": "hike",
+      "summary": "A two-hour night climb up an active volcano to watch the sun rise over Lake Batur and Mount Agung; guides are required.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Gunung Batur, Bali",
+      "lat": -8.242,
+      "lon": 115.375,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-dps-kelingking",
+      "title": "Kelingking Beach",
+      "nameLocal": "Pantai Kelingking",
+      "category": "viewpoint",
+      "summary": "Nusa Penida's T-Rex-shaped headland above a white cove; reach the island by fast boat from Sanur and wear real shoes for the steep path.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Kelingking Beach, Nusa Penida",
+      "lat": -8.751,
+      "lon": 115.474,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-dps-padang-padang",
+      "title": "Padang Padang Beach",
+      "nameLocal": "Pantai Padang Padang",
+      "category": "beach",
+      "summary": "A small cove reached through a crack in the cliffs, with calm swimming at low tide and a famous left-hand reef break.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 3,
+      "mapsQuery": "Pantai Padang Padang, Bali",
+      "lat": -8.811,
+      "lon": 115.103
+    },
+    {
+      "id": "pick-dps-sanur-beach",
+      "title": "Sanur Beach",
+      "nameLocal": "Pantai Sanur",
+      "category": "beach",
+      "summary": "A reef-sheltered beach with calm water and a long seaside path for walking or cycling; the east-facing shore is best at sunrise.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Pantai Sanur, Bali",
+      "lat": -8.68,
+      "lon": 115.264
+    },
+    {
+      "id": "pick-dps-kuta-beach",
+      "title": "Kuta Beach",
+      "nameLocal": "Pantai Kuta",
+      "category": "sport_activity",
+      "summary": "Long sandy beach with gentle beach-break waves where most of Bali learns to surf; lessons and board rental line the sand.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Pantai Kuta, Bali",
+      "lat": -8.718,
+      "lon": 115.169
+    },
+    {
+      "id": "pick-dps-pasar-badung",
+      "title": "Pasar Badung",
+      "category": "market",
+      "summary": "Denpasar's biggest traditional market, rebuilt in 2019: offerings, spices and fruit downstairs, temple cloth upstairs.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Pasar Badung, Denpasar",
+      "lat": -8.655,
+      "lon": 115.212
+    },
+    {
+      "id": "pick-dps-kedonganan-fish-market",
+      "title": "Kedonganan Fish Market",
+      "nameLocal": "Pasar Ikan Kedonganan",
+      "category": "market",
+      "summary": "Buy fish, prawns and squid straight off the boats, then have a stall next door grill them with sambal for a small fee.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Pasar Ikan Kedonganan, Bali",
+      "lat": -8.758,
+      "lon": 115.172
+    },
+    {
+      "id": "pick-dps-jimbaran-bay",
+      "title": "Jimbaran Bay Seafood Cafés",
+      "nameLocal": "Pantai Jimbaran",
+      "category": "street_food",
+      "summary": "Tables set out on the sand where a line of beach cafés grill the catch over coconut husks as the sun goes down.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Pantai Jimbaran, Bali",
+      "lat": -8.776,
+      "lon": 115.165
+    },
+    {
+      "id": "pick-dps-gianyar-night-market",
+      "title": "Gianyar Night Market",
+      "nameLocal": "Pasar Senggol Gianyar",
+      "category": "street_food",
+      "summary": "A local evening market known for babi guling, sate and Balinese sweets, a short drive east of Ubud.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Pasar Senggol Gianyar, Bali",
+      "lat": -8.539,
+      "lon": 115.326
+    },
+    {
+      "id": "pick-dps-ubud-art-market",
+      "title": "Ubud Art Market",
+      "nameLocal": "Pasar Seni Ubud",
+      "category": "shopping",
+      "summary": "Rows of stalls opposite Ubud Palace selling sarongs, baskets and carvings; haggle with a smile and arrive early for calm.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Pasar Seni Ubud, Bali",
+      "lat": -8.507,
+      "lon": 115.263
+    },
+    {
+      "id": "pick-dps-potato-head",
+      "title": "Potato Head Beach Club",
+      "category": "nightlife",
+      "summary": "Seminyak's long-running beach club, its façade built from old wooden shutters, with an infinity pool facing the sunset.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "nightlife",
+        "views"
+      ],
+      "mapsQuery": "Potato Head Beach Club, Seminyak, Bali",
+      "lat": -8.679,
+      "lon": 115.153
+    },
+    {
+      "id": "pick-dps-single-fin",
+      "title": "Single Fin",
+      "category": "bar",
+      "summary": "A surf bar on the cliff above the Uluwatu break; watch the sets roll in at sunset with a cold Bintang.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "views"
+      ],
+      "mapsQuery": "Single Fin, Uluwatu, Bali",
+      "lat": -8.815,
+      "lon": 115.088
+    },
+    {
+      "id": "pick-dps-waterbom",
+      "title": "Waterbom Bali",
+      "category": "theme_park",
+      "summary": "A tropical water park in Kuta with long slides and a lazy river under the palms, a good day out with children.",
+      "durationMin": 300,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 55,
+      "mapsQuery": "Waterbom Bali, Kuta",
+      "lat": -8.728,
+      "lon": 115.169
+    }
+  ]
+}

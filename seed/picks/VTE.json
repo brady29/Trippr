@@ -1,0 +1,292 @@
+{
+  "city": "VTE",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-vte-pha-that-luang",
+      "title": "Pha That Luang",
+      "nameLocal": "ພະທາດຫຼວງ",
+      "category": "temple_shrine",
+      "summary": "Laos's national symbol, a gold-covered stupa on the site of a 3rd-century shrine, flanked by two temples.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 1,
+      "mapsQuery": "Pha That Luang, Vientiane",
+      "lat": 17.976,
+      "lon": 102.634
+    },
+    {
+      "id": "pick-vte-patuxai",
+      "title": "Patuxai",
+      "nameLocal": "ປະຕູໄຊ",
+      "category": "monument",
+      "summary": "A concrete victory gate decorated with Lao motifs; climb to the top for a view down Lane Xang Avenue to the palace.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Patuxai, Vientiane",
+      "lat": 17.971,
+      "lon": 102.618
+    },
+    {
+      "id": "pick-vte-wat-si-saket",
+      "title": "Wat Si Saket",
+      "nameLocal": "ວັດສີສະເກດ",
+      "category": "temple_shrine",
+      "summary": "The city's oldest surviving temple, from 1818, its cloister walls lined with thousands of small Buddha images.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 1,
+      "mapsQuery": "Wat Si Saket, Vientiane",
+      "lat": 17.962,
+      "lon": 102.611
+    },
+    {
+      "id": "pick-vte-haw-phra-kaew",
+      "title": "Haw Phra Kaew",
+      "nameLocal": "ຫໍພະແກ້ວ",
+      "category": "museum",
+      "summary": "A former royal temple rebuilt as a museum of Buddhist art, across the road from Wat Si Saket.",
+      "durationMin": 40,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 1,
+      "mapsQuery": "Haw Phra Kaew, Vientiane",
+      "lat": 17.963,
+      "lon": 102.613
+    },
+    {
+      "id": "pick-vte-wat-si-muang",
+      "title": "Wat Si Muang",
+      "nameLocal": "ວັດສີເມືອງ",
+      "category": "temple_shrine",
+      "summary": "A busy temple built around the city pillar, where locals come to make offerings and ask for blessings.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Wat Si Muang, Vientiane",
+      "lat": 17.959,
+      "lon": 102.625
+    },
+    {
+      "id": "pick-vte-wat-ong-teu",
+      "title": "Wat Ong Teu",
+      "nameLocal": "ວັດອົງຕື້",
+      "category": "temple_shrine",
+      "summary": "A riverside-district temple housing a large bronze Buddha and a school for monks, walking distance from the night market.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Wat Ong Teu, Vientiane",
+      "lat": 17.965,
+      "lon": 102.606
+    },
+    {
+      "id": "pick-vte-that-dam",
+      "title": "That Dam",
+      "nameLocal": "ທາດດຳ",
+      "category": "monument",
+      "summary": "A weathered brick stupa, the Black Stupa, standing in a roundabout among cafés; legend says a naga guards it.",
+      "durationMin": 15,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "That Dam, Vientiane",
+      "lat": 17.966,
+      "lon": 102.611
+    },
+    {
+      "id": "pick-vte-cope-centre",
+      "title": "COPE Visitor Centre",
+      "nameLocal": "COPE",
+      "category": "museum",
+      "summary": "A free exhibit on unexploded bombs and the prosthetics made for their victims, run by a rehabilitation charity.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "COPE, Vientiane",
+      "lat": 17.969,
+      "lon": 102.623
+    },
+    {
+      "id": "pick-vte-buddha-park",
+      "title": "Buddha Park",
+      "nameLocal": "ວັດຊຽງຂວັນ",
+      "category": "park_garden",
+      "summary": "A riverside field of eccentric concrete Hindu and Buddhist statues, including a huge reclining Buddha, near the Friendship Bridge.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Buddha Park, Vientiane",
+      "lat": 17.912,
+      "lon": 102.765
+    },
+    {
+      "id": "pick-vte-chao-anouvong-park",
+      "title": "Chao Anouvong Park",
+      "nameLocal": "ສວນເຈົ້າອານຸວົງ",
+      "category": "park_garden",
+      "summary": "A riverside park with a statue of King Anouvong where Vientiane comes out at dusk for aerobics and sunset over the Mekong.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Chao Anouvong Park, Vientiane",
+      "lat": 17.962,
+      "lon": 102.604
+    },
+    {
+      "id": "pick-vte-night-market",
+      "title": "Mekong Riverside Night Market",
+      "nameLocal": "ຕະຫຼາດມືດ",
+      "category": "market",
+      "summary": "Red-tented evening stalls along the riverfront selling clothes and souvenirs, with food stalls nearby.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Mekong Riverside Night Market, Vientiane",
+      "lat": 17.963,
+      "lon": 102.603
+    },
+    {
+      "id": "pick-vte-talat-sao",
+      "title": "Talat Sao Morning Market",
+      "nameLocal": "ຕະຫຼາດເຊົ້າ",
+      "category": "shopping",
+      "summary": "The central shopping market for Lao silk, silver and gold, despite its name open all day.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Talat Sao Morning Market, Vientiane",
+      "lat": 17.966,
+      "lon": 102.614
+    },
+    {
+      "id": "pick-vte-khua-din-market",
+      "title": "Khua Din Market",
+      "nameLocal": "ຕະຫຼາດຂົວດິນ",
+      "category": "market",
+      "summary": "A local fresh market by the bus station, with stalls of herbs, river fish and khao piak noodle soup.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Khua Din Market, Vientiane",
+      "lat": 17.966,
+      "lon": 102.617
+    },
+    {
+      "id": "pick-vte-sok-pa-luang-sauna",
+      "title": "Wat Sok Pa Luang herbal sauna",
+      "nameLocal": "ວັດໂສກປ່າຫຼວງ",
+      "category": "onsen_spa",
+      "summary": "A forest temple whose herbal steam sauna and simple massage room are open to visitors, with herbal tea afterwards.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Wat Sok Pa Luang herbal sauna, Vientiane",
+      "lat": 17.937,
+      "lon": 102.63
+    },
+    {
+      "id": "pick-vte-nam-ngum",
+      "title": "Nam Ngum Reservoir",
+      "nameLocal": "ອ່າງເກັບນ້ຳງື່ມ",
+      "category": "nature_spot",
+      "summary": "A reservoir dotted with forested islands, where boat trips run from the jetty and fish restaurants line the shore.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Nam Ngum Reservoir",
+      "lat": 18.41,
+      "lon": 102.56,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-vte-riverside",
+      "name": "Chanthabouly riverside",
+      "vibes": [
+        "central",
+        "food",
+        "nightlife"
+      ],
+      "lat": 17.964,
+      "lon": 102.607
+    },
+    {
+      "id": "area-vte-sisattanak",
+      "name": "Sisattanak",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 17.952,
+      "lon": 102.62
+    },
+    {
+      "id": "area-vte-that-luang",
+      "name": "Around That Luang",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 17.975,
+      "lon": 102.63
+    }
+  ]
+}

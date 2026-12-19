@@ -1,0 +1,381 @@
+{
+  "city": "YQB",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-yqb-chateau-frontenac",
+      "title": "Château Frontenac",
+      "nameLocal": "Fairmont Le Château Frontenac",
+      "category": "landmark",
+      "summary": "Copper-roofed railway hotel of 1893 crowning the upper town; guided tours or a drink in the bar let non-guests in.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Château Frontenac, Quebec City",
+      "lat": 46.812,
+      "lon": -71.205
+    },
+    {
+      "id": "pick-yqb-dufferin-terrace",
+      "title": "Dufferin Terrace",
+      "nameLocal": "Terrasse Dufferin",
+      "category": "viewpoint",
+      "summary": "Boardwalk along the cliff below the Château over the St Lawrence; in winter a three-lane toboggan run starts here.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Dufferin Terrace, Quebec City",
+      "lat": 46.811,
+      "lon": -71.204
+    },
+    {
+      "id": "pick-yqb-petit-champlain",
+      "title": "Quartier Petit Champlain",
+      "nameLocal": "Rue du Petit-Champlain",
+      "category": "shopping",
+      "summary": "Narrow lower-town lane of craft shops and bistros; take the Breakneck Stairs or the funicular down from the terrace.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Quartier Petit Champlain, Quebec City",
+      "lat": 46.811,
+      "lon": -71.202
+    },
+    {
+      "id": "pick-yqb-place-royale",
+      "title": "Place Royale",
+      "category": "historic_site",
+      "summary": "Small square where Champlain founded the city in 1608, ringed by stone houses and Notre-Dame-des-Victoires church.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Place Royale, Quebec City",
+      "lat": 46.813,
+      "lon": -71.202
+    },
+    {
+      "id": "pick-yqb-fresque-des-quebecois",
+      "title": "Fresque des Québécois",
+      "category": "landmark",
+      "summary": "A trompe-l'œil mural over a whole building wall, packed with figures from four centuries of Québec history.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Fresque des Québécois, Quebec City",
+      "lat": 46.814,
+      "lon": -71.202
+    },
+    {
+      "id": "pick-yqb-citadelle",
+      "title": "La Citadelle of Québec",
+      "nameLocal": "La Citadelle de Québec",
+      "category": "historic_site",
+      "summary": "Star-shaped fortress still home to the Royal 22e Régiment; watch the summer changing of the guard on the parade square.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 20,
+      "mapsQuery": "La Citadelle of Québec, Quebec City",
+      "lat": 46.808,
+      "lon": -71.207
+    },
+    {
+      "id": "pick-yqb-plains-of-abraham",
+      "title": "Plains of Abraham",
+      "nameLocal": "Plaines d'Abraham",
+      "category": "park_garden",
+      "summary": "Battlefields Park, site of the 1759 battle, now lawns and paths along the cliff with cross-country skiing in winter.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Plains of Abraham, Quebec City",
+      "lat": 46.803,
+      "lon": -71.215
+    },
+    {
+      "id": "pick-yqb-mnbaq",
+      "title": "Musée national des beaux-arts du Québec",
+      "category": "gallery",
+      "summary": "Four pavilions of Québec art in Battlefields Park, including Jean-Paul Riopelle's work and the glass Pierre Lassonde pavilion.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Musée national des beaux-arts du Québec, Quebec City",
+      "lat": 46.801,
+      "lon": -71.224
+    },
+    {
+      "id": "pick-yqb-musee-de-la-civilisation",
+      "title": "Musée de la civilisation",
+      "category": "museum",
+      "summary": "Lower-town museum on Québec society and First Nations, with well-made temporary exhibitions.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Musée de la civilisation, Quebec City",
+      "lat": 46.815,
+      "lon": -71.202
+    },
+    {
+      "id": "pick-yqb-notre-dame-de-quebec",
+      "title": "Notre-Dame de Québec Basilica-Cathedral",
+      "nameLocal": "Basilique-cathédrale Notre-Dame de Québec",
+      "category": "place_of_worship",
+      "summary": "Seat of North America's oldest Catholic diocese, with a gilded baldachin and the crypt of the colony's governors.",
+      "durationMin": 40,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Notre-Dame de Québec Basilica-Cathedral, Quebec City",
+      "lat": 46.813,
+      "lon": -71.206
+    },
+    {
+      "id": "pick-yqb-parliament-building",
+      "title": "Parliament Building",
+      "nameLocal": "Hôtel du Parlement",
+      "category": "historic_site",
+      "summary": "Second Empire seat of the National Assembly with free guided tours and a facade lined with bronze historic figures.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parliament Building, Quebec City",
+      "lat": 46.808,
+      "lon": -71.214
+    },
+    {
+      "id": "pick-yqb-observatoire-de-la-capitale",
+      "title": "Observatoire de la Capitale",
+      "category": "viewpoint",
+      "summary": "Observation deck 221 m up on the 31st floor with views over the walled city, the river and the Laurentians.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Observatoire de la Capitale, Quebec City",
+      "lat": 46.808,
+      "lon": -71.216
+    },
+    {
+      "id": "pick-yqb-rue-saint-jean",
+      "title": "Rue Saint-Jean",
+      "category": "shopping",
+      "summary": "Lively street running out through Porte Saint-Jean, with J.A. Moisan, one of North America's oldest grocers.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Rue Saint-Jean and Porte Saint-Jean, Québec",
+      "lat": 46.811,
+      "lon": -71.215
+    },
+    {
+      "id": "pick-yqb-aux-anciens-canadiens",
+      "title": "Aux Anciens Canadiens",
+      "category": "restaurant",
+      "summary": "Traditional Québécois cooking such as tourtière, pea soup and maple pie in one of the city's oldest houses.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Aux Anciens Canadiens, Quebec City",
+      "lat": 46.812,
+      "lon": -71.207
+    },
+    {
+      "id": "pick-yqb-grand-marche",
+      "title": "Grand Marché de Québec",
+      "category": "market",
+      "summary": "Year-round market hall at ExpoCité with regional cheeses, ciders, maple products and Île d'Orléans produce.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Grand Marché de Québec, Quebec City",
+      "lat": 46.829,
+      "lon": -71.244
+    },
+    {
+      "id": "pick-yqb-rue-saint-joseph",
+      "title": "Rue Saint-Joseph Est",
+      "category": "restaurant",
+      "summary": "Saint-Roch's main street of bistros, microbreweries and cafés where locals eat, below the old town cliff.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Rue Saint-Joseph Est and Rue de la Couronne, Québec",
+      "lat": 46.815,
+      "lon": -71.225
+    },
+    {
+      "id": "pick-yqb-montmorency-falls",
+      "title": "Montmorency Falls",
+      "nameLocal": "Parc de la Chute-Montmorency",
+      "category": "nature_spot",
+      "summary": "Falls 30 m higher than Niagara with a cable car, a suspension bridge over the crest and a long cliff staircase.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Montmorency Falls, Quebec City",
+      "lat": 46.891,
+      "lon": -71.147
+    },
+    {
+      "id": "pick-yqb-ile-dorleans",
+      "title": "Île d'Orléans",
+      "category": "nature_spot",
+      "summary": "Island of farms, cideries, wineries and strawberry stands; drive the 67 km Chemin Royal loop round its six villages.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Île d'Orléans, Quebec City",
+      "lat": 46.917,
+      "lon": -71.0
+    },
+    {
+      "id": "pick-yqb-sainte-anne-de-beaupre",
+      "title": "Basilica of Sainte-Anne-de-Beaupré",
+      "nameLocal": "Basilique Sainte-Anne-de-Beaupré",
+      "category": "place_of_worship",
+      "summary": "Huge pilgrimage basilica on the north shore, covered inside in mosaics; combine it with Montmorency Falls.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Basilica of Sainte-Anne-de-Beaupré, Quebec City",
+      "dayTrip": true,
+      "lat": 47.024,
+      "lon": -70.928
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-yqb-old-quebec",
+      "name": "Old Québec (Vieux-Québec)",
+      "vibes": [
+        "central",
+        "culture"
+      ],
+      "lat": 46.812,
+      "lon": -71.208
+    },
+    {
+      "id": "area-yqb-saint-roch",
+      "name": "Saint-Roch",
+      "vibes": [
+        "food",
+        "nightlife",
+        "budget"
+      ],
+      "lat": 46.815,
+      "lon": -71.226
+    },
+    {
+      "id": "area-yqb-montcalm",
+      "name": "Montcalm",
+      "vibes": [
+        "quiet",
+        "culture",
+        "food"
+      ],
+      "lat": 46.803,
+      "lon": -71.227
+    },
+    {
+      "id": "area-yqb-saint-jean-baptiste",
+      "name": "Saint-Jean-Baptiste",
+      "vibes": [
+        "food",
+        "budget",
+        "quiet"
+      ],
+      "lat": 46.81,
+      "lon": -71.22
+    }
+  ]
+}

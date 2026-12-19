@@ -17,8 +17,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Torre de Belém, Lisbon",
-      "lat": 38.692,
-      "lon": -9.216
+      "lat": 38.69168,
+      "lon": -9.216,
+      "verified": {
+        "source": "overture",
+        "id": "b59d7b68-8e87-45a4-8c40-185baa1e4b9a",
+        "name": "Torre de Belém (Belém Tower)",
+        "distanceM": 36,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 38.692,
+        "authorLon": -9.216
+      }
     },
     {
       "id": "pick-lis-jeronimos",
@@ -35,8 +45,18 @@
       ],
       "costCad": 27,
       "mapsQuery": "Mosteiro dos Jerónimos, Lisbon",
-      "lat": 38.698,
-      "lon": -9.206
+      "lat": 38.69793,
+      "lon": -9.20657,
+      "verified": {
+        "source": "overture",
+        "id": "ee495395-584e-4a19-8cc7-0274a668ea40",
+        "name": "Jerónimos Monastery",
+        "distanceM": 50,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.698,
+        "authorLon": -9.206
+      }
     },
     {
       "id": "pick-lis-padrao",
@@ -54,7 +74,17 @@
       "costCad": 15,
       "mapsQuery": "Padrão dos Descobrimentos, Lisbon",
       "lat": 38.6936,
-      "lon": -9.2057
+      "lon": -9.20569,
+      "verified": {
+        "source": "overture",
+        "id": "3ff94be3-2221-4164-9b6a-55bfa60e33ae",
+        "name": "Miradouro do Padrão dos Descobrimentos",
+        "distanceM": 1,
+        "score": 0.807,
+        "release": "2026-12-16.0",
+        "authorLat": 38.6936,
+        "authorLon": -9.2057
+      }
     },
     {
       "id": "pick-lis-pasteis-de-belem",
@@ -69,8 +99,18 @@
         "rain"
       ],
       "mapsQuery": "Pastéis de Belém, Lisbon",
-      "lat": 38.6975,
-      "lon": -9.2032
+      "lat": 38.69748,
+      "lon": -9.20323,
+      "verified": {
+        "source": "overture",
+        "id": "4c1cbe10-4c77-48a0-b6a4-f510d9ff5c80",
+        "name": "Pastéis de Belém",
+        "distanceM": 3,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.6975,
+        "authorLon": -9.2032
+      }
     },
     {
       "id": "pick-lis-sao-jorge-castle",
@@ -88,8 +128,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Castelo de São Jorge, Lisbon",
-      "lat": 38.7139,
-      "lon": -9.1335
+      "lat": 38.71389,
+      "lon": -9.13347,
+      "verified": {
+        "source": "overture",
+        "id": "32dc611c-4ae7-428c-a6c4-9d86d0d3dad4",
+        "name": "Castelo de São Jorge",
+        "distanceM": 2,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.7139,
+        "authorLon": -9.1335
+      }
     },
     {
       "id": "pick-lis-alfama",
@@ -103,8 +153,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Alfama, Lisbon",
-      "lat": 38.7115,
-      "lon": -9.13
+      "lat": 38.71328,
+      "lon": -9.12551,
+      "verified": {
+        "source": "overture",
+        "id": "d7117fe5-d2b2-4e60-9ba2-ef052bb17b18",
+        "name": "Alfama Shop",
+        "distanceM": 437,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.7115,
+        "authorLon": -9.13
+      }
     },
     {
       "id": "pick-lis-senhora-do-monte",
@@ -121,7 +181,17 @@
       "costCad": 0,
       "mapsQuery": "Miradouro da Senhora do Monte, Lisbon",
       "lat": 38.719,
-      "lon": -9.1328
+      "lon": -9.13262,
+      "verified": {
+        "source": "overture",
+        "id": "33973879-8881-496c-afec-e1de5e0de0cb",
+        "name": "Miradouro da Senhora do Monte",
+        "distanceM": 16,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.719,
+        "authorLon": -9.1328
+      }
     },
     {
       "id": "pick-lis-sao-pedro-de-alcantara",
@@ -137,8 +207,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Miradouro de São Pedro de Alcântara, Lisbon",
-      "lat": 38.7155,
-      "lon": -9.144
+      "lat": 38.71525,
+      "lon": -9.14419,
+      "verified": {
+        "source": "overture",
+        "id": "f12d1f33-4397-4bb5-8f7a-caee060daf93",
+        "name": "Miradouro de São Pedro de Alcântara",
+        "distanceM": 32,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.7155,
+        "authorLon": -9.144
+      }
     },
     {
       "id": "pick-lis-tram-28",
@@ -156,8 +236,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Elétrico 28, Lisbon",
-      "lat": 38.716,
-      "lon": -9.1365
+      "lat": 38.71547,
+      "lon": -9.1372,
+      "verified": {
+        "source": "overture",
+        "id": "69cb85a1-056e-4f29-91fa-3926c7be99f7",
+        "name": "Tram 28E",
+        "distanceM": 85,
+        "score": 0.917,
+        "release": "2026-12-16.0",
+        "authorLat": 38.716,
+        "authorLon": -9.1365
+      }
     },
     {
       "id": "pick-lis-praca-do-comercio",
@@ -173,8 +263,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Praça do Comércio, Lisbon",
-      "lat": 38.7075,
-      "lon": -9.1365
+      "lat": 38.70773,
+      "lon": -9.13652,
+      "verified": {
+        "source": "overture",
+        "id": "ad8041e0-d77b-45b2-8b25-53b6eef9381d",
+        "name": "Praça do Comércio",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.7075,
+        "authorLon": -9.1365
+      }
     },
     {
       "id": "pick-lis-gulbenkian",
@@ -191,8 +291,18 @@
       ],
       "costCad": 20,
       "mapsQuery": "Museu Calouste Gulbenkian, Lisbon",
-      "lat": 38.7375,
-      "lon": -9.1545
+      "lat": 38.73778,
+      "lon": -9.1537,
+      "verified": {
+        "source": "overture",
+        "id": "f909205f-471e-4f35-b23a-5f5bd8eefbb7",
+        "name": "Calouste Gulbenkian Museum",
+        "distanceM": 76,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.7375,
+        "authorLon": -9.1545
+      }
     },
     {
       "id": "pick-lis-tile-museum",
@@ -209,8 +319,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Museu Nacional do Azulejo, Lisbon",
-      "lat": 38.7247,
-      "lon": -9.1137
+      "lat": 38.7249,
+      "lon": -9.11358,
+      "verified": {
+        "source": "overture",
+        "id": "1ccd6c94-105e-4073-8ca8-2c6fb5adfcfe",
+        "name": "Museu Nacional do Azulejo",
+        "distanceM": 24,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.7247,
+        "authorLon": -9.1137
+      }
     },
     {
       "id": "pick-lis-oceanarium",
@@ -228,8 +348,18 @@
       ],
       "costCad": 37,
       "mapsQuery": "Oceanário de Lisboa, Lisbon",
-      "lat": 38.7635,
-      "lon": -9.0937
+      "lat": 38.76349,
+      "lon": -9.09373,
+      "verified": {
+        "source": "overture",
+        "id": "dbea200f-8544-4fff-bc16-db09c6e65063",
+        "name": "Oceanário de Lisboa",
+        "distanceM": 2,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.7635,
+        "authorLon": -9.0937
+      }
     },
     {
       "id": "pick-lis-time-out-market",
@@ -245,8 +375,18 @@
         "rain"
       ],
       "mapsQuery": "Mercado da Ribeira, Lisbon",
-      "lat": 38.7068,
-      "lon": -9.1458
+      "lat": 38.70749,
+      "lon": -9.14588,
+      "verified": {
+        "source": "overture",
+        "id": "bc273310-c7ec-4694-8cd0-7b0642965d68",
+        "name": "Mercado da Ribeira",
+        "distanceM": 77,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.7068,
+        "authorLon": -9.1458
+      }
     },
     {
       "id": "pick-lis-cervejaria-ramiro",
@@ -259,8 +399,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Cervejaria Ramiro, Lisbon",
-      "lat": 38.7205,
-      "lon": -9.1355
+      "lat": 38.72026,
+      "lon": -9.13571,
+      "verified": {
+        "source": "overture",
+        "id": "9ecb81c2-a378-4bf7-9edd-667fcb78fa1b",
+        "name": "Cervejaria Ramiro",
+        "distanceM": 33,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.7205,
+        "authorLon": -9.1355
+      }
     },
     {
       "id": "pick-lis-ginjinha",
@@ -275,8 +425,18 @@
         "nightlife"
       ],
       "mapsQuery": "A Ginjinha, Lisbon",
-      "lat": 38.7142,
-      "lon": -9.1385
+      "lat": 38.71472,
+      "lon": -9.13916,
+      "verified": {
+        "source": "overture",
+        "id": "ddab17d2-29a1-488c-9119-ff014dc8ce88",
+        "name": "A Ginjinha",
+        "distanceM": 82,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.7142,
+        "authorLon": -9.1385
+      }
     },
     {
       "id": "pick-lis-tasca-do-chico",
@@ -291,8 +451,18 @@
         "nightlife"
       ],
       "mapsQuery": "Tasca do Chico, Lisbon",
-      "lat": 38.7125,
-      "lon": -9.1448
+      "lat": 38.71164,
+      "lon": -9.14414,
+      "verified": {
+        "source": "overture",
+        "id": "b1108583-992d-4747-b04b-2ce2caeb2696",
+        "name": "A Tasca do Chico",
+        "distanceM": 112,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.7125,
+        "authorLon": -9.1448
+      }
     },
     {
       "id": "pick-lis-bairro-alto",
@@ -307,8 +477,18 @@
         "nightlife"
       ],
       "mapsQuery": "Bairro Alto, Lisbon",
-      "lat": 38.713,
-      "lon": -9.1455
+      "lat": 38.71428,
+      "lon": -9.14505,
+      "verified": {
+        "source": "overture",
+        "id": "f543de5f-ac96-44bd-a33a-25a11cfecd75",
+        "name": "Bairro Alto",
+        "distanceM": 148,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.713,
+        "authorLon": -9.1455
+      }
     },
     {
       "id": "pick-lis-pink-street",
@@ -324,8 +504,18 @@
         "nightlife"
       ],
       "mapsQuery": "Rua Nova do Carvalho, Lisbon",
-      "lat": 38.707,
-      "lon": -9.144
+      "lat": 38.7072,
+      "lon": -9.14382,
+      "verified": {
+        "source": "overture",
+        "id": "ace04ca8-025b-4190-8a2e-9a771a2272d7",
+        "name": "Rua nova do Carvalho",
+        "distanceM": 27,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.707,
+        "authorLon": -9.144
+      }
     },
     {
       "id": "pick-lis-feira-da-ladra",
@@ -338,8 +528,18 @@
       "priceLevel": "free",
       "goodFor": [],
       "mapsQuery": "Feira da Ladra, Lisbon",
-      "lat": 38.7155,
-      "lon": -9.126
+      "lat": 38.71545,
+      "lon": -9.12581,
+      "verified": {
+        "source": "overture",
+        "id": "88ee494a-13b8-400f-97cc-ed27205440bb",
+        "name": "Feira da Ladra",
+        "distanceM": 17,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.7155,
+        "authorLon": -9.126
+      }
     },
     {
       "id": "pick-lis-lx-factory",
@@ -352,8 +552,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "LX Factory, Lisbon",
-      "lat": 38.7034,
-      "lon": -9.1785
+      "lat": 38.70347,
+      "lon": -9.17877,
+      "verified": {
+        "source": "overture",
+        "id": "7dda044f-a66a-4ffa-8baa-c38b2ba1260d",
+        "name": "LX Factory",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.7034,
+        "authorLon": -9.1785
+      }
     },
     {
       "id": "pick-lis-livraria-bertrand",
@@ -368,8 +578,18 @@
         "rain"
       ],
       "mapsQuery": "Livraria Bertrand, Lisbon",
-      "lat": 38.7108,
-      "lon": -9.1418
+      "lat": 38.71065,
+      "lon": -9.14113,
+      "verified": {
+        "source": "overture",
+        "id": "ee209dd9-28eb-4e04-b88e-04aec8e0de6a",
+        "name": "Livraria Bertrand",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.7108,
+        "authorLon": -9.1418
+      }
     },
     {
       "id": "pick-lis-pena-palace",
@@ -386,8 +606,18 @@
       ],
       "mapsQuery": "Palácio Nacional da Pena",
       "dayTrip": true,
-      "lat": 38.7876,
-      "lon": -9.3906
+      "lat": 38.79522,
+      "lon": -9.39109,
+      "verified": {
+        "source": "overture",
+        "id": "9e8fd0c1-8a77-4096-b3c2-eb1187f70a58",
+        "name": "Palácio Nacional da Pena",
+        "distanceM": 848,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.7876,
+        "authorLon": -9.3906
+      }
     },
     {
       "id": "pick-lis-cascais",
@@ -403,8 +633,18 @@
       ],
       "mapsQuery": "Cascais",
       "dayTrip": true,
-      "lat": 38.6979,
-      "lon": -9.4215
+      "lat": 38.69875,
+      "lon": -9.4214,
+      "verified": {
+        "source": "overture",
+        "id": "e693633d-0b69-49ec-882f-0f915d4c362f",
+        "name": "Cascais Hotel",
+        "distanceM": 94,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.6979,
+        "authorLon": -9.4215
+      }
     }
   ],
   "areas": [

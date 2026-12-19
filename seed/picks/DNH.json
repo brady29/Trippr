@@ -17,8 +17,18 @@
       ],
       "costCad": 48,
       "mapsQuery": "Mogao Caves, Dunhuang",
-      "lat": 40.042,
-      "lon": 94.809
+      "lat": 40.03722,
+      "lon": 94.80415,
+      "verified": {
+        "source": "overture",
+        "id": "fc995bd1-edd1-45f0-b7c2-0ecb6662f643",
+        "name": "莫高窟",
+        "distanceM": 673,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.042,
+        "authorLon": 94.809
+      }
     },
     {
       "id": "pick-dnh-mogao-digital-center",
@@ -34,8 +44,18 @@
         "rain"
       ],
       "mapsQuery": "Mogao Caves Digital Exhibition Center, Dunhuang",
-      "lat": 40.154,
-      "lon": 94.747
+      "lat": 40.1605,
+      "lon": 94.76598,
+      "verified": {
+        "source": "overture",
+        "id": "32df3386-9663-4e2e-9a76-c325c9ee9633",
+        "name": "莫高窟数字展示中心",
+        "distanceM": 1767,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.154,
+        "authorLon": 94.747
+      }
     },
     {
       "id": "pick-dnh-mingsha-crescent-lake",
@@ -53,8 +73,18 @@
       ],
       "costCad": 22,
       "mapsQuery": "Mingsha Mountain and Crescent Lake, Dunhuang",
-      "lat": 40.088,
-      "lon": 94.673
+      "lat": 40.09306,
+      "lon": 94.67543,
+      "verified": {
+        "source": "overture",
+        "id": "be089815-131a-48ca-85e9-6f5a42b7e6a8",
+        "name": "鸣沙山 月牙泉",
+        "distanceM": 599,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 40.088,
+        "authorLon": 94.673
+      }
     },
     {
       "id": "pick-dnh-shazhou-night-market",
@@ -71,8 +101,18 @@
         "families"
       ],
       "mapsQuery": "Shazhou Night Market, Dunhuang",
-      "lat": 40.142,
-      "lon": 94.665
+      "lat": 40.13913,
+      "lon": 94.66549,
+      "verified": {
+        "source": "overture",
+        "id": "e2a39bc7-b9e5-4cac-988d-9df3968e5e91",
+        "name": "沙洲夜市 Shazhou Night Market",
+        "distanceM": 322,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 40.142,
+        "authorLon": 94.665
+      }
     },
     {
       "id": "pick-dnh-dunhuang-museum",
@@ -89,8 +129,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Dunhuang Museum, Dunhuang",
-      "lat": 40.136,
-      "lon": 94.669
+      "lat": 40.14191,
+      "lon": 94.66756,
+      "verified": {
+        "source": "overture",
+        "id": "4ced8ee7-e58c-4476-9464-ae5fdfa9693f",
+        "name": "敦煌博物馆",
+        "distanceM": 668,
+        "score": 0.852,
+        "release": "2026-12-16.0",
+        "authorLat": 40.136,
+        "authorLon": 94.669
+      }
     },
     {
       "id": "pick-dnh-white-horse-pagoda",
@@ -105,7 +155,8 @@
       "goodFor": [],
       "mapsQuery": "White Horse Pagoda, Dunhuang",
       "lat": 40.125,
-      "lon": 94.652
+      "lon": 94.652,
+      "verified": null
     },
     {
       "id": "pick-dnh-dunhuang-danghe",
@@ -123,7 +174,8 @@
       "costCad": 0,
       "mapsQuery": "Danghe River Promenade, Dunhuang",
       "lat": 40.14,
-      "lon": 94.66
+      "lon": 94.66,
+      "verified": null
     },
     {
       "id": "pick-dnh-encore-dunhuang",
@@ -140,7 +192,8 @@
       ],
       "mapsQuery": "Encore Dunhuang, Dunhuang",
       "lat": 40.125,
-      "lon": 94.718
+      "lon": 94.718,
+      "verified": null
     },
     {
       "id": "pick-dnh-western-thousand-buddha-caves",
@@ -156,7 +209,8 @@
       "mapsQuery": "Western Thousand Buddha Caves, Dunhuang",
       "dayTrip": true,
       "lat": 40.035,
-      "lon": 94.414
+      "lon": 94.414,
+      "verified": null
     },
     {
       "id": "pick-dnh-yangguan",
@@ -173,8 +227,18 @@
       ],
       "mapsQuery": "Yangguan Pass, Dunhuang",
       "dayTrip": true,
-      "lat": 39.93,
-      "lon": 94.06
+      "lat": 39.93237,
+      "lon": 94.06078,
+      "verified": {
+        "source": "overture",
+        "id": "955f4039-426e-424b-b2b7-9a4c7659d47a",
+        "name": "阳关博物馆",
+        "distanceM": 271,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 39.93,
+        "authorLon": 94.06
+      }
     },
     {
       "id": "pick-dnh-yumen-pass",
@@ -191,8 +255,18 @@
       ],
       "mapsQuery": "Yumen Pass, Dunhuang",
       "dayTrip": true,
-      "lat": 40.355,
-      "lon": 93.866
+      "lat": 40.35217,
+      "lon": 93.86382,
+      "verified": {
+        "source": "overture",
+        "id": "1767def3-3065-439a-849a-5ff46e8e0b69",
+        "name": "Yumen Pass",
+        "distanceM": 365,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.355,
+        "authorLon": 93.866
+      }
     },
     {
       "id": "pick-dnh-han-great-wall",
@@ -210,7 +284,8 @@
       "mapsQuery": "Han Great Wall at Dunhuang, Dunhuang",
       "dayTrip": true,
       "lat": 40.37,
-      "lon": 93.75
+      "lon": 93.75,
+      "verified": null
     },
     {
       "id": "pick-dnh-yadan-geopark",
@@ -228,7 +303,8 @@
       "mapsQuery": "Dunhuang Yadan National Geopark, Dunhuang",
       "dayTrip": true,
       "lat": 40.5,
-      "lon": 93.1
+      "lon": 93.1,
+      "verified": null
     },
     {
       "id": "pick-dnh-yulin-caves",
@@ -244,7 +320,8 @@
       "mapsQuery": "Yulin Caves, Dunhuang",
       "dayTrip": true,
       "lat": 39.95,
-      "lon": 95.94
+      "lon": 95.94,
+      "verified": null
     }
   ],
   "areas": [

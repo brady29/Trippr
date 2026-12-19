@@ -1,0 +1,483 @@
+{
+  "city": "MEX",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-mex-zocalo",
+      "title": "Zócalo",
+      "nameLocal": "Plaza de la Constitución",
+      "category": "landmark",
+      "summary": "One of the world's largest squares, framed by the cathedral and the National Palace with its Diego Rivera murals.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Zócalo, Mexico City",
+      "lat": 19.433,
+      "lon": -99.133
+    },
+    {
+      "id": "pick-mex-templo-mayor",
+      "title": "Templo Mayor",
+      "nameLocal": "Museo del Templo Mayor",
+      "category": "historic_site",
+      "summary": "Excavated remains of the Aztecs' main temple in Tenochtitlan, with a museum holding the great Coyolxauhqui stone.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 7,
+      "mapsQuery": "Templo Mayor, Mexico City",
+      "lat": 19.435,
+      "lon": -99.132
+    },
+    {
+      "id": "pick-mex-metropolitan-cathedral",
+      "title": "Metropolitan Cathedral",
+      "nameLocal": "Catedral Metropolitana de la Ciudad de México",
+      "category": "place_of_worship",
+      "summary": "Latin America's largest cathedral, built over three centuries, with gilded altarpieces and a visibly tilting floor.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Metropolitan Cathedral, Mexico City",
+      "lat": 19.434,
+      "lon": -99.133
+    },
+    {
+      "id": "pick-mex-palacio-de-bellas-artes",
+      "title": "Palacio de Bellas Artes",
+      "category": "performance",
+      "summary": "Art nouveau and art deco palace with murals by Rivera and Siqueiros; the Ballet Folklórico performs here on weekends.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Palacio de Bellas Artes, Mexico City",
+      "lat": 19.435,
+      "lon": -99.141
+    },
+    {
+      "id": "pick-mex-museo-nacional-de-antropologia",
+      "title": "National Museum of Anthropology",
+      "nameLocal": "Museo Nacional de Antropología",
+      "category": "museum",
+      "summary": "Mexico's finest museum, with the Aztec Sun Stone and Maya and Olmec halls round a courtyard under a giant umbrella.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 8,
+      "mapsQuery": "National Museum of Anthropology, Mexico City",
+      "lat": 19.426,
+      "lon": -99.186
+    },
+    {
+      "id": "pick-mex-chapultepec-castle",
+      "title": "Chapultepec Castle",
+      "nameLocal": "Castillo de Chapultepec",
+      "category": "castle_palace",
+      "summary": "Hilltop palace of Emperor Maximilian, now the National History Museum, with terraces over Paseo de la Reforma.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Chapultepec Castle, Mexico City",
+      "lat": 19.42,
+      "lon": -99.182
+    },
+    {
+      "id": "pick-mex-museo-frida-kahlo",
+      "title": "Frida Kahlo Museum",
+      "nameLocal": "Museo Frida Kahlo",
+      "category": "museum",
+      "summary": "The cobalt-blue Casa Azul in Coyoacán where Frida Kahlo was born and died; tickets sell out, so book online ahead.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Frida Kahlo Museum, Mexico City",
+      "lat": 19.355,
+      "lon": -99.163
+    },
+    {
+      "id": "pick-mex-coyoacan",
+      "title": "Coyoacán",
+      "nameLocal": "Jardín Centenario",
+      "category": "historic_site",
+      "summary": "Colonial village-turned-borough of plazas, churros, cafés and the coyote fountain in Jardín Centenario.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Coyoacán, Mexico City",
+      "lat": 19.35,
+      "lon": -99.162
+    },
+    {
+      "id": "pick-mex-mercado-de-coyoacan",
+      "title": "Mercado de Coyoacán",
+      "category": "market",
+      "summary": "Neighbourhood market best known for its crisp seafood tostadas, piled with ceviche and shrimp at the counters.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Mercado de Coyoacán, Mexico City",
+      "lat": 19.352,
+      "lon": -99.163
+    },
+    {
+      "id": "pick-mex-xochimilco",
+      "title": "Xochimilco",
+      "nameLocal": "Embarcadero Nuevo Nativitas",
+      "category": "tour",
+      "summary": "Hire a painted trajinera to drift the Aztec-era canals while mariachi and food boats pull alongside.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "mapsQuery": "Xochimilco, Mexico City",
+      "lat": 19.258,
+      "lon": -99.099
+    },
+    {
+      "id": "pick-mex-teotihuacan",
+      "title": "Teotihuacan",
+      "nameLocal": "Zona Arqueológica de Teotihuacán",
+      "category": "historic_site",
+      "summary": "Ancient city of the Pyramids of the Sun and Moon on the Avenue of the Dead; arrive at opening before the heat.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Teotihuacan, Mexico City",
+      "dayTrip": true,
+      "lat": 19.692,
+      "lon": -98.844
+    },
+    {
+      "id": "pick-mex-mercado-de-san-juan",
+      "title": "Mercado de San Juan",
+      "category": "market",
+      "summary": "Chefs' market of exotic meats, cheeses, insects and imported produce, with tasting counters near the entrance.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado de San Juan, Mexico City",
+      "lat": 19.431,
+      "lon": -99.143
+    },
+    {
+      "id": "pick-mex-mercado-de-jamaica",
+      "title": "Mercado de Jamaica",
+      "category": "market",
+      "summary": "Enormous flower market with marigolds and wreaths stacked to the roof, plus food stalls on the edges.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado de Jamaica, Mexico City",
+      "lat": 19.409,
+      "lon": -99.122
+    },
+    {
+      "id": "pick-mex-churreria-el-moro",
+      "title": "Churrería El Moro",
+      "category": "dessert_bakery",
+      "summary": "Serving churros and thick hot chocolate on Eje Central since 1935; watch the dough piped into the fryer.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Churrería El Moro, Mexico City",
+      "lat": 19.432,
+      "lon": -99.142
+    },
+    {
+      "id": "pick-mex-contramar",
+      "title": "Contramar",
+      "category": "restaurant",
+      "summary": "Long-running Roma seafood lunch spot famous for tuna tostadas and red-and-green grilled fish; book ahead.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Contramar, Mexico City",
+      "lat": 19.419,
+      "lon": -99.165
+    },
+    {
+      "id": "pick-mex-la-opera-bar",
+      "title": "Bar La Ópera",
+      "category": "bar",
+      "summary": "Gilded 19th-century cantina with dark wood booths; the bullet hole in the ceiling is said to be Pancho Villa's.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Bar La Ópera, Mexico City",
+      "lat": 19.434,
+      "lon": -99.14
+    },
+    {
+      "id": "pick-mex-plaza-garibaldi",
+      "title": "Plaza Garibaldi",
+      "category": "nightlife",
+      "summary": "Mariachi bands in charro suits play for hire into the night; the Museo del Tequila y el Mezcal sits on the square.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Plaza Garibaldi, Mexico City",
+      "lat": 19.44,
+      "lon": -99.139
+    },
+    {
+      "id": "pick-mex-arena-mexico",
+      "title": "Arena México",
+      "category": "sports_venue",
+      "summary": "Cathedral of lucha libre, where masked wrestlers fly off the ropes several nights a week before a roaring crowd.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Arena México, Mexico City",
+      "lat": 19.425,
+      "lon": -99.152
+    },
+    {
+      "id": "pick-mex-torre-latinoamericana",
+      "title": "Torre Latinoamericana",
+      "category": "viewpoint",
+      "summary": "The 1956 tower's top-floor observation deck looks straight down on Bellas Artes and across the sprawling valley.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Torre Latinoamericana, Mexico City",
+      "lat": 19.434,
+      "lon": -99.141
+    },
+    {
+      "id": "pick-mex-parque-mexico",
+      "title": "Parque México",
+      "category": "park_garden",
+      "summary": "Art deco park at the heart of Condesa, with jacaranda-shaded paths, dog walkers and cafés around its oval.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parque México, Mexico City",
+      "lat": 19.412,
+      "lon": -99.169
+    },
+    {
+      "id": "pick-mex-museo-soumaya",
+      "title": "Museo Soumaya",
+      "category": "museum",
+      "summary": "Shimmering aluminium-tiled building in Polanco holding Carlos Slim's collection, including many Rodin bronzes.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Museo Soumaya, Mexico City",
+      "lat": 19.441,
+      "lon": -99.205
+    },
+    {
+      "id": "pick-mex-basilica-de-guadalupe",
+      "title": "Basilica of Our Lady of Guadalupe",
+      "nameLocal": "Basílica de Santa María de Guadalupe",
+      "category": "place_of_worship",
+      "summary": "Mexico's holiest shrine; a moving walkway passes under the cloak of Juan Diego in the round modern basilica.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Basilica of Our Lady of Guadalupe, Mexico City",
+      "lat": 19.485,
+      "lon": -99.118
+    },
+    {
+      "id": "pick-mex-ciudad-universitaria",
+      "title": "UNAM Central Library",
+      "nameLocal": "Biblioteca Central UNAM",
+      "category": "landmark",
+      "summary": "Juan O'Gorman's stone mosaic covers all four walls of this library at the UNESCO-listed university campus.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "UNAM Central Library, Mexico City",
+      "lat": 19.334,
+      "lon": -99.187
+    },
+    {
+      "id": "pick-mex-la-ciudadela",
+      "title": "Mercado de Artesanías La Ciudadela",
+      "category": "shopping",
+      "summary": "Covered craft market selling textiles, alebrijes, pottery and silver from across Mexico at fair prices.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado de Artesanías La Ciudadela, Mexico City",
+      "lat": 19.43,
+      "lon": -99.149
+    },
+    {
+      "id": "pick-mex-bazar-sabado",
+      "title": "Bazar del Sábado",
+      "category": "shopping",
+      "summary": "Saturday art and crafts market in San Ángel's Plaza San Jacinto, with painters selling in the square outside.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Bazar del Sábado, Mexico City",
+      "lat": 19.346,
+      "lon": -99.19
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-mex-centro-historico",
+      "name": "Centro Histórico",
+      "vibes": [
+        "central",
+        "culture",
+        "transit"
+      ],
+      "lat": 19.433,
+      "lon": -99.135
+    },
+    {
+      "id": "area-mex-roma-norte",
+      "name": "Roma Norte",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 19.417,
+      "lon": -99.162
+    },
+    {
+      "id": "area-mex-condesa",
+      "name": "Condesa",
+      "vibes": [
+        "food",
+        "quiet",
+        "nightlife"
+      ],
+      "lat": 19.412,
+      "lon": -99.172
+    },
+    {
+      "id": "area-mex-polanco",
+      "name": "Polanco",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 19.433,
+      "lon": -99.195
+    },
+    {
+      "id": "area-mex-coyoacan",
+      "name": "Coyoacán",
+      "vibes": [
+        "culture",
+        "quiet"
+      ],
+      "lat": 19.35,
+      "lon": -99.162
+    }
+  ]
+}

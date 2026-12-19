@@ -1,0 +1,290 @@
+{
+  "city": "KBV",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-kbv-railay-west",
+      "title": "Railay West Beach",
+      "nameLocal": "หาดไร่เลย์ตะวันตก",
+      "category": "beach",
+      "summary": "Car-free peninsula reached only by longtail from Ao Nang, with sheer limestone cliffs above a white-sand bay.",
+      "durationMin": 300,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Railay West Beach, Krabi",
+      "lat": 8.012,
+      "lon": 98.837
+    },
+    {
+      "id": "pick-kbv-phra-nang-beach",
+      "title": "Phra Nang Cave Beach",
+      "nameLocal": "หาดถ้ำพระนาง",
+      "category": "beach",
+      "summary": "Cliff-backed beach at Railay's tip with a fertility shrine in the cave and views of the islets offshore.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Phra Nang Cave Beach, Krabi",
+      "lat": 8.006,
+      "lon": 98.837
+    },
+    {
+      "id": "pick-kbv-railay-viewpoint",
+      "title": "Railay Viewpoint and Lagoon",
+      "category": "hike",
+      "summary": "Muddy rope scramble from the Railay walkway up to a lookout and down to an enclosed lagoon; wear proper shoes.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Railay Viewpoint and Lagoon, Krabi",
+      "lat": 8.009,
+      "lon": 98.838
+    },
+    {
+      "id": "pick-kbv-tonsai-beach",
+      "title": "Tonsai Beach",
+      "nameLocal": "หาดต้นไทร",
+      "category": "sport_activity",
+      "summary": "Climbers' bay next to Railay with hundreds of bolted routes on the limestone and laid-back bamboo bars.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Tonsai Beach, Krabi",
+      "lat": 8.017,
+      "lon": 98.83
+    },
+    {
+      "id": "pick-kbv-ao-nang-beach",
+      "title": "Ao Nang Beach",
+      "nameLocal": "หาดอ่าวนาง",
+      "category": "beach",
+      "summary": "Main resort beach, where longtails leave for Railay and the islands and the sun sets behind the karsts.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ao Nang Beach, Krabi",
+      "lat": 8.031,
+      "lon": 98.822
+    },
+    {
+      "id": "pick-kbv-tiger-cave-temple",
+      "title": "Tiger Cave Temple",
+      "nameLocal": "วัดถ้ำเสือ",
+      "category": "temple_shrine",
+      "summary": "Forest temple whose 1,260 steep steps climb to a Buddha-topped summit above Krabi's karsts; start early.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tiger Cave Temple, Krabi",
+      "lat": 8.125,
+      "lon": 98.926
+    },
+    {
+      "id": "pick-kbv-khao-khanap-nam",
+      "title": "Khao Khanap Nam",
+      "nameLocal": "เขาขนาบน้ำ",
+      "category": "nature_spot",
+      "summary": "Twin limestone peaks flanking the Krabi River by town, visited by longtail to see the cave inside.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Khao Khanap Nam, Krabi",
+      "lat": 8.069,
+      "lon": 98.902
+    },
+    {
+      "id": "pick-kbv-koh-poda",
+      "title": "Koh Poda",
+      "nameLocal": "เกาะปอดะ",
+      "category": "beach",
+      "summary": "Island off Ao Nang with a white-sand beach, the main stop on the four-islands longtail trip with Chicken Island.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Koh Poda, Krabi",
+      "lat": 7.972,
+      "lon": 98.808
+    },
+    {
+      "id": "pick-kbv-dragon-crest",
+      "title": "Dragon Crest (Khao Ngon Nak)",
+      "nameLocal": "เขางอนนาค",
+      "category": "hike",
+      "summary": "Steep jungle trail near Tubkaek beach to a rock ledge jutting out high above the Andaman coast.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Dragon Crest (Khao Ngon Nak), Krabi",
+      "lat": 8.069,
+      "lon": 98.753
+    },
+    {
+      "id": "pick-kbv-ao-thalane",
+      "title": "Ao Thalane",
+      "nameLocal": "อ่าวท่าเลน",
+      "category": "sport_activity",
+      "summary": "Mangrove channels between limestone walls north of Ao Nang, explored by sea kayak at high tide.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Ao Thalane, Krabi",
+      "lat": 8.159,
+      "lon": 98.746
+    },
+    {
+      "id": "pick-kbv-krabi-walking-street",
+      "title": "Krabi Town Walking Street",
+      "nameLocal": "ถนนคนเดินกระบี่",
+      "category": "market",
+      "summary": "Weekend-evening street market in Krabi Town with southern Thai snacks, crafts and a stage for local bands.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Krabi Town Walking Street, Krabi",
+      "lat": 8.064,
+      "lon": 98.916
+    },
+    {
+      "id": "pick-kbv-maharaj-market",
+      "title": "Maharaj Market",
+      "nameLocal": "ตลาดมหาราช",
+      "category": "market",
+      "summary": "Krabi Town's fresh market of fish, fruit and curry pastes, with breakfast stalls doing roti and khanom jeen.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Maharaj Market, Krabi",
+      "lat": 8.067,
+      "lon": 98.913
+    },
+    {
+      "id": "pick-kbv-emerald-pool",
+      "title": "Emerald Pool",
+      "nameLocal": "สระมรกต",
+      "category": "nature_spot",
+      "summary": "Spring-fed turquoise pool in lowland rainforest at Khlong Thom; come early and add the nearby hot-spring waterfall.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Emerald Pool, Krabi",
+      "lat": 7.925,
+      "lon": 99.278,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-kbv-hong-islands",
+      "title": "Hong Islands",
+      "nameLocal": "หมู่เกาะห้อง",
+      "category": "nature_spot",
+      "summary": "Island group north of Ao Nang with a lagoon walled in by cliffs, reached by speedboat or longtail.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Hong Islands, Krabi",
+      "lat": 8.226,
+      "lon": 98.682,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-kbv-phi-phi",
+      "title": "Phi Phi Islands",
+      "nameLocal": "หมู่เกาะพีพี",
+      "category": "nature_spot",
+      "summary": "Twin islands about 90 minutes by boat, with Maya Bay's cliffs and snorkelling in the clear water around Phi Phi Leh.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Phi Phi Islands, Krabi",
+      "lat": 7.74,
+      "lon": 98.77,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-kbv-krabi-town",
+      "name": "Krabi Town",
+      "vibes": [
+        "budget",
+        "food",
+        "transit"
+      ],
+      "lat": 8.064,
+      "lon": 98.917
+    },
+    {
+      "id": "area-kbv-klong-muang",
+      "name": "Klong Muang",
+      "vibes": [
+        "quiet",
+        "beach"
+      ],
+      "lat": 8.044,
+      "lon": 98.766
+    }
+  ]
+}

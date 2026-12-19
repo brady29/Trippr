@@ -1,0 +1,414 @@
+{
+  "city": "SUB",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-sub-house-of-sampoerna",
+      "title": "House of Sampoerna",
+      "category": "museum",
+      "summary": "A kretek cigarette museum in a 1862 Dutch orphanage; look down on the factory floor where women roll clove cigarettes by hand.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "House of Sampoerna, Surabaya",
+      "lat": -7.2311,
+      "lon": 112.7343
+    },
+    {
+      "id": "pick-sub-tugu-pahlawan",
+      "title": "Heroes Monument",
+      "nameLocal": "Tugu Pahlawan",
+      "category": "monument",
+      "summary": "A 41 m obelisk for the 1945 Battle of Surabaya, with an underground museum of the independence struggle.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Tugu Pahlawan, Surabaya",
+      "lat": -7.2457,
+      "lon": 112.7378
+    },
+    {
+      "id": "pick-sub-monkasel",
+      "title": "Submarine Monument",
+      "nameLocal": "Monumen Kapal Selam",
+      "category": "museum",
+      "summary": "A Soviet-built 1950s Indonesian navy submarine set on the riverbank, which you can walk through end to end.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Monumen Kapal Selam, Surabaya",
+      "lat": -7.2652,
+      "lon": 112.7502
+    },
+    {
+      "id": "pick-sub-sunan-ampel",
+      "title": "Sunan Ampel Mosque",
+      "nameLocal": "Masjid Sunan Ampel",
+      "category": "place_of_worship",
+      "summary": "A 15th-century mosque and saint's tomb reached through the lanes of the Arab quarter, selling dates, perfume and prayer beads.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Masjid Sunan Ampel, Surabaya",
+      "lat": -7.2302,
+      "lon": 112.7427
+    },
+    {
+      "id": "pick-sub-cheng-ho-mosque",
+      "title": "Cheng Ho Mosque",
+      "nameLocal": "Masjid Muhammad Cheng Hoo",
+      "category": "place_of_worship",
+      "summary": "A mosque in red-and-green Chinese temple style, honouring the Muslim admiral Zheng He.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Masjid Cheng Hoo, Surabaya",
+      "lat": -7.2518,
+      "lon": 112.748
+    },
+    {
+      "id": "pick-sub-al-akbar",
+      "title": "Al-Akbar National Mosque",
+      "nameLocal": "Masjid Nasional Al-Akbar",
+      "category": "place_of_worship",
+      "summary": "Indonesia's second-largest mosque, with a blue dome and a minaret lift to a viewing deck over south Surabaya.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Masjid Al-Akbar, Surabaya",
+      "lat": -7.3364,
+      "lon": 112.7155
+    },
+    {
+      "id": "pick-sub-hotel-majapahit",
+      "title": "Hotel Majapahit",
+      "category": "historic_site",
+      "summary": "The 1910 Oranje Hotel, where young Indonesians tore the blue strip off the Dutch flag in 1945; the colonial lobby and gardens remain.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Hotel Majapahit, Surabaya",
+      "lat": -7.261,
+      "lon": 112.7395
+    },
+    {
+      "id": "pick-sub-de-javasche-bank",
+      "title": "De Javasche Bank Museum",
+      "nameLocal": "Museum De Javasche Bank",
+      "category": "museum",
+      "summary": "A 1910 bank building in the old town with original vaults, scales and safes, and a guided tour in Indonesian or English.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Museum De Javasche Bank, Surabaya",
+      "lat": -7.2335,
+      "lon": 112.736
+    },
+    {
+      "id": "pick-sub-jalan-tunjungan",
+      "title": "Jalan Tunjungan",
+      "category": "shopping",
+      "summary": "The colonial shopping street of the city, with restored Art Deco frontages and cafés that come alive in the evening.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jalan Tunjungan, Surabaya",
+      "lat": -7.2615,
+      "lon": 112.7395
+    },
+    {
+      "id": "pick-sub-tunjungan-plaza",
+      "title": "Tunjungan Plaza",
+      "category": "shopping",
+      "summary": "One of Indonesia's largest malls, six linked buildings with a big food court, cinemas and department stores.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Tunjungan Plaza, Surabaya",
+      "lat": -7.2625,
+      "lon": 112.7385
+    },
+    {
+      "id": "pick-sub-suramadu",
+      "title": "Suramadu Bridge",
+      "nameLocal": "Jembatan Suramadu",
+      "category": "landmark",
+      "summary": "Indonesia's longest bridge, 5.4 km across the strait to Madura; cross by car for Madurese satay on the far side.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jembatan Suramadu, Surabaya",
+      "lat": -7.185,
+      "lon": 112.779
+    },
+    {
+      "id": "pick-sub-taman-bungkul",
+      "title": "Taman Bungkul",
+      "category": "park_garden",
+      "summary": "A lively central park around a saint's tomb, with a food court and a car-free morning on Sundays along Jalan Darmo.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Taman Bungkul, Surabaya",
+      "lat": -7.2913,
+      "lon": 112.7398
+    },
+    {
+      "id": "pick-sub-surabaya-zoo",
+      "title": "Surabaya Zoo",
+      "nameLocal": "Kebun Binatang Surabaya",
+      "category": "aquarium_zoo",
+      "summary": "One of Indonesia's oldest zoos, from 1916, with Komodo dragons and Sumatran tigers among its collection.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Kebun Binatang Surabaya",
+      "lat": -7.2965,
+      "lon": 112.7367
+    },
+    {
+      "id": "pick-sub-kenjeran",
+      "title": "Kenjeran Park",
+      "nameLocal": "Taman Kenjeran",
+      "category": "beach",
+      "summary": "A seafront park on the north coast with a Chinese temple, a large Buddha pagoda and smoked-fish stalls.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Pantai Kenjeran, Surabaya",
+      "lat": -7.24,
+      "lon": 112.798
+    },
+    {
+      "id": "pick-sub-wonorejo-mangrove",
+      "title": "Wonorejo Mangrove Ecotourism",
+      "nameLocal": "Ekowisata Mangrove Wonorejo",
+      "category": "nature_spot",
+      "summary": "Boardwalks and boat rides through the mangroves on the east coast, with herons and the odd monitor lizard.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Ekowisata Mangrove Wonorejo, Surabaya",
+      "lat": -7.309,
+      "lon": 112.825
+    },
+    {
+      "id": "pick-sub-rawon-setan",
+      "title": "Rawon Setan",
+      "category": "restaurant",
+      "summary": "A late-night institution for rawon, East Java's black beef soup darkened with keluak nuts.",
+      "durationMin": 45,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Rawon Setan, Surabaya",
+      "lat": -7.262,
+      "lon": 112.741
+    },
+    {
+      "id": "pick-sub-sate-klopo-ondomohen",
+      "title": "Sate Klopo Ondomohen",
+      "category": "restaurant",
+      "summary": "A decades-old satay house where the beef is coated in grated coconut before grilling, a Surabaya speciality.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Sate Klopo Ondomohen, Surabaya",
+      "lat": -7.264,
+      "lon": 112.7465
+    },
+    {
+      "id": "pick-sub-pasar-atom",
+      "title": "Pasar Atom",
+      "category": "market",
+      "summary": "A Chinatown-edge market mall known for its ground-floor stalls of dim sum, cakes and Surabaya snacks.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Pasar Atom, Surabaya",
+      "lat": -7.239,
+      "lon": 112.743
+    },
+    {
+      "id": "pick-sub-pasar-genteng",
+      "title": "Pasar Genteng",
+      "category": "market",
+      "summary": "A central market where people buy oleh-oleh: crackers, almond cookies and bags of the city's dried snacks.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Pasar Genteng, Surabaya",
+      "lat": -7.2605,
+      "lon": 112.7445
+    },
+    {
+      "id": "pick-sub-ciputra-waterpark",
+      "title": "Ciputra Waterpark",
+      "category": "theme_park",
+      "summary": "A big water park in west Surabaya with slides, a wave pool and a lazy river.",
+      "durationMin": 240,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Ciputra Waterpark, Surabaya",
+      "lat": -7.2955,
+      "lon": 112.64
+    },
+    {
+      "id": "pick-sub-trowulan",
+      "title": "Trowulan Majapahit Museum",
+      "nameLocal": "Museum Majapahit Trowulan",
+      "category": "museum",
+      "summary": "The site museum of the old Majapahit capital, with terracotta and temple ruins such as Candi Tikus scattered nearby.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 1,
+      "mapsQuery": "Museum Majapahit Trowulan, Mojokerto",
+      "lat": -7.556,
+      "lon": 112.383,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-sub-bromo",
+      "title": "Mount Bromo",
+      "nameLocal": "Gunung Bromo",
+      "category": "viewpoint",
+      "summary": "An active volcano in a sea of sand; leave in the small hours for sunrise from Penanjakan, then walk up to the crater rim.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Penanjakan, Bromo",
+      "lat": -7.9145,
+      "lon": 112.964,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-sub-tunjungan",
+      "name": "Tunjungan and Gubeng",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": -7.263,
+      "lon": 112.743
+    },
+    {
+      "id": "area-sub-darmo",
+      "name": "Darmo",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": -7.288,
+      "lon": 112.74
+    },
+    {
+      "id": "area-sub-ampel",
+      "name": "Ampel and Kota Lama",
+      "vibes": [
+        "culture",
+        "budget"
+      ],
+      "lat": -7.234,
+      "lon": 112.74
+    }
+  ]
+}

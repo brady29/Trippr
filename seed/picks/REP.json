@@ -1,0 +1,389 @@
+{
+  "city": "REP",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-rep-angkor-wat",
+      "title": "Angkor Wat",
+      "nameLocal": "អង្គរវត្ត",
+      "category": "temple_shrine",
+      "summary": "The 12th-century temple-mountain with 800 m of carved bas-reliefs; come for sunrise over the towers, then return at midday when crowds thin.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 50,
+      "mapsQuery": "Angkor Wat",
+      "lat": 13.413,
+      "lon": 103.867
+    },
+    {
+      "id": "pick-rep-bayon",
+      "title": "Bayon",
+      "nameLocal": "ប្រាសាទបាយ័ន",
+      "category": "temple_shrine",
+      "summary": "The centrepiece of Angkor Thom, crowded with over 200 serene stone faces gazing from its towers.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Bayon Temple",
+      "lat": 13.441,
+      "lon": 103.859
+    },
+    {
+      "id": "pick-rep-terrace-of-the-elephants",
+      "title": "Terrace of the Elephants",
+      "nameLocal": "ព្រះលានជល់ដំរី",
+      "category": "historic_site",
+      "summary": "A 300 m royal viewing platform in Angkor Thom lined with life-size carved elephants, next to the Terrace of the Leper King.",
+      "durationMin": 40,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Terrace of the Elephants, Siem Reap",
+      "lat": 13.445,
+      "lon": 103.859
+    },
+    {
+      "id": "pick-rep-ta-prohm",
+      "title": "Ta Prohm",
+      "nameLocal": "ប្រាសាទតាព្រហ្ម",
+      "category": "temple_shrine",
+      "summary": "A jungle temple left half-swallowed by silk-cotton and strangler fig roots, best early before the tour groups.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Ta Prohm, Siem Reap",
+      "lat": 13.435,
+      "lon": 103.889
+    },
+    {
+      "id": "pick-rep-preah-khan",
+      "title": "Preah Khan",
+      "nameLocal": "ប្រាសាទព្រះខ័ន",
+      "category": "temple_shrine",
+      "summary": "A sprawling, partly ruined temple of long corridors and trees growing through the roofs, quieter than Ta Prohm.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Preah Khan, Siem Reap",
+      "lat": 13.462,
+      "lon": 103.872
+    },
+    {
+      "id": "pick-rep-neak-pean",
+      "title": "Neak Pean",
+      "nameLocal": "ប្រាសាទនាគព័ន្ធ",
+      "category": "temple_shrine",
+      "summary": "A small shrine on an island in a square pool, reached by a boardwalk across a lake north of Preah Khan.",
+      "durationMin": 40,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Neak Pean, Siem Reap",
+      "lat": 13.463,
+      "lon": 103.896
+    },
+    {
+      "id": "pick-rep-phnom-bakheng",
+      "title": "Phnom Bakheng",
+      "nameLocal": "ភ្នំបាខែង",
+      "category": "viewpoint",
+      "summary": "A hilltop temple with a view of Angkor Wat's towers above the forest; visitor numbers are capped at sunset, so arrive early.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Phnom Bakheng, Siem Reap",
+      "lat": 13.424,
+      "lon": 103.856
+    },
+    {
+      "id": "pick-rep-srah-srang",
+      "title": "Srah Srang",
+      "nameLocal": "ស្រះស្រង់",
+      "category": "nature_spot",
+      "summary": "A royal bathing reservoir facing Banteay Kdei, with lion statues on the landing; a calm, less crowded sunrise spot.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Srah Srang, Siem Reap",
+      "lat": 13.43,
+      "lon": 103.899
+    },
+    {
+      "id": "pick-rep-banteay-srei",
+      "title": "Banteay Srei",
+      "nameLocal": "ប្រាសាទបន្ទាយស្រី",
+      "category": "temple_shrine",
+      "summary": "A small 10th-century temple in pink sandstone with the finest carving at Angkor, about 35 km out of town.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Banteay Srei",
+      "lat": 13.599,
+      "lon": 103.963,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-rep-beng-mealea",
+      "title": "Beng Mealea",
+      "nameLocal": "ប្រាសាទបឹងមាលា",
+      "category": "temple_shrine",
+      "summary": "A huge collapsed temple overrun by jungle, explored on wooden walkways over the fallen blocks.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 7,
+      "mapsQuery": "Beng Mealea",
+      "lat": 13.476,
+      "lon": 104.238,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-rep-phnom-kulen",
+      "title": "Phnom Kulen",
+      "nameLocal": "ភ្នំគូលែន",
+      "category": "nature_spot",
+      "summary": "A sacred plateau with a waterfall, a reclining Buddha and the River of a Thousand Lingas carved into the stream bed.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Phnom Kulen National Park",
+      "lat": 13.57,
+      "lon": 104.115,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-rep-kampong-phluk",
+      "title": "Kampong Phluk floating village",
+      "nameLocal": "កំពង់ភ្លុក",
+      "category": "tour",
+      "summary": "A Tonle Sap village of houses on tall stilts, visited by boat through flooded forest; water is highest from August to November.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Kampong Phluk floating village, Siem Reap",
+      "lat": 13.212,
+      "lon": 103.974
+    },
+    {
+      "id": "pick-rep-angkor-national-museum",
+      "title": "Angkor National Museum",
+      "nameLocal": "សារមន្ទីរជាតិអង្គរ",
+      "category": "museum",
+      "summary": "Galleries of Khmer sculpture and a hall of a thousand Buddhas, a good primer before visiting the temples.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 16,
+      "mapsQuery": "Angkor National Museum, Siem Reap",
+      "lat": 13.366,
+      "lon": 103.859
+    },
+    {
+      "id": "pick-rep-war-museum",
+      "title": "War Museum Cambodia",
+      "nameLocal": "សារមន្ទីរសង្គ្រាម",
+      "category": "museum",
+      "summary": "A field of tanks, artillery and aircraft from Cambodia's civil wars, with guides who often lived through them.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 7,
+      "mapsQuery": "War Museum Cambodia, Siem Reap",
+      "lat": 13.392,
+      "lon": 103.83
+    },
+    {
+      "id": "pick-rep-phare-circus",
+      "title": "Phare, The Cambodian Circus",
+      "category": "performance",
+      "summary": "Acrobatics, theatre and live music by graduates of a social-enterprise arts school, under a big top on the edge of town.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "mapsQuery": "Phare, The Cambodian Circus, Siem Reap",
+      "lat": 13.351,
+      "lon": 103.865
+    },
+    {
+      "id": "pick-rep-pub-street",
+      "title": "Pub Street",
+      "category": "nightlife",
+      "summary": "The neon-lit strip by the Old Market that closes to traffic at night, packed with bars, cheap beer and street food.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Pub Street, Siem Reap",
+      "lat": 13.355,
+      "lon": 103.855
+    },
+    {
+      "id": "pick-rep-old-market",
+      "title": "Old Market",
+      "nameLocal": "ផ្សារចាស់",
+      "category": "market",
+      "summary": "Psar Chas, the riverside market of silks, spices and souvenirs, with noodle and fresh juice stalls at its core.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Old Market, Siem Reap",
+      "lat": 13.353,
+      "lon": 103.856
+    },
+    {
+      "id": "pick-rep-psar-leu",
+      "title": "Psar Leu Market",
+      "nameLocal": "ផ្សារលើ",
+      "category": "market",
+      "summary": "The big local market on the edge of town, where residents shop for fish, fruit and prahok; few tourists come here.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Psar Leu Market, Siem Reap",
+      "lat": 13.35,
+      "lon": 103.874
+    },
+    {
+      "id": "pick-rep-artisans-angkor",
+      "title": "Artisans Angkor",
+      "category": "shopping",
+      "summary": "A craft school where you can watch young artisans carve stone and wood and lacquer, with a shop of their work.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Artisans Angkor, Siem Reap",
+      "lat": 13.353,
+      "lon": 103.853
+    },
+    {
+      "id": "pick-rep-wat-preah-prom-rath",
+      "title": "Wat Preah Prom Rath",
+      "nameLocal": "វត្តព្រះព្រហ្មរ័ត្ន",
+      "category": "temple_shrine",
+      "summary": "A riverside pagoda near the Old Market with murals of the Buddha's life and a boat-shaped shrine in its grounds.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Wat Preah Prom Rath, Siem Reap",
+      "lat": 13.357,
+      "lon": 103.858
+    },
+    {
+      "id": "pick-rep-royal-gardens",
+      "title": "Royal Independence Gardens",
+      "nameLocal": "សួនឯករាជ្យ",
+      "category": "park_garden",
+      "summary": "Shady lawns in front of the royal residence where fruit bats roost in the trees and locals gather at dusk.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Royal Independence Gardens, Siem Reap",
+      "lat": 13.362,
+      "lon": 103.857
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-rep-old-market",
+      "name": "Old Market and Pub Street",
+      "vibes": [
+        "central",
+        "nightlife",
+        "food"
+      ],
+      "lat": 13.354,
+      "lon": 103.855
+    },
+    {
+      "id": "area-rep-wat-bo",
+      "name": "Wat Bo",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 13.356,
+      "lon": 103.863
+    },
+    {
+      "id": "area-rep-sala-kamreuk",
+      "name": "Sala Kamreuk",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": 13.35,
+      "lon": 103.872
+    }
+  ]
+}

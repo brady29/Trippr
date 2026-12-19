@@ -19,7 +19,8 @@
       "costCad": 0,
       "mapsQuery": "Hongyadong, Chongqing",
       "lat": 29.564,
-      "lon": 106.579
+      "lon": 106.579,
+      "verified": null
     },
     {
       "id": "pick-ckg-jiefangbei",
@@ -35,8 +36,18 @@
         "nightlife"
       ],
       "mapsQuery": "Jiefangbei, Chongqing",
-      "lat": 29.557,
-      "lon": 106.577
+      "lat": 29.55719,
+      "lon": 106.57697,
+      "verified": {
+        "source": "overture",
+        "id": "eb3a0ec0-15d8-4248-8e76-aa5487fe3d6c",
+        "name": "Jeifangbei",
+        "distanceM": 22,
+        "score": 0.9,
+        "release": "2026-12-16.0",
+        "authorLat": 29.557,
+        "authorLon": 106.577
+      }
     },
     {
       "id": "pick-ckg-yangtze-cableway",
@@ -55,7 +66,8 @@
       "costCad": 5,
       "mapsQuery": "Yangtze River Cableway, Chongqing",
       "lat": 29.554,
-      "lon": 106.585
+      "lon": 106.585,
+      "verified": null
     },
     {
       "id": "pick-ckg-ciqikou",
@@ -72,8 +84,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Ciqikou Ancient Town, Chongqing",
-      "lat": 29.581,
-      "lon": 106.449
+      "lat": 29.58156,
+      "lon": 106.44803,
+      "verified": {
+        "source": "overture",
+        "id": "a7b52d30-e355-42aa-8ff3-5eaeb86bf438",
+        "name": "磁器口 Ciqikou Ancient Town",
+        "distanceM": 112,
+        "score": 0.9,
+        "release": "2026-12-16.0",
+        "authorLat": 29.581,
+        "authorLon": 106.449
+      }
     },
     {
       "id": "pick-ckg-liziba",
@@ -90,8 +112,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Liziba Station, Chongqing",
-      "lat": 29.553,
-      "lon": 106.534
+      "lat": 29.55555,
+      "lon": 106.53381,
+      "verified": {
+        "source": "overture",
+        "id": "3b88c40e-b765-4763-8a5f-2017520d5797",
+        "name": "Liziba Station",
+        "distanceM": 284,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.553,
+        "authorLon": 106.534
+      }
     },
     {
       "id": "pick-ckg-three-gorges-museum",
@@ -109,8 +141,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Three Gorges Museum, Chongqing",
-      "lat": 29.562,
-      "lon": 106.551
+      "lat": 29.56488,
+      "lon": 106.5472,
+      "verified": {
+        "source": "overture",
+        "id": "252ecac0-20e2-47b9-9f0b-590c5ca8cee5",
+        "name": "重庆中国三峡博物馆",
+        "distanceM": 488,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.562,
+        "authorLon": 106.551
+      }
     },
     {
       "id": "pick-ckg-peoples-assembly-hall",
@@ -125,8 +167,18 @@
       "goodFor": [],
       "costCad": 2,
       "mapsQuery": "Great Hall of the People, Chongqing",
-      "lat": 29.563,
-      "lon": 106.553
+      "lat": 29.5628,
+      "lon": 106.55299,
+      "verified": {
+        "source": "overture",
+        "id": "9b55cca7-4907-469f-bcea-607ca84c8201",
+        "name": "重庆",
+        "distanceM": 22,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 29.563,
+        "authorLon": 106.553
+      }
     },
     {
       "id": "pick-ckg-eling-park",
@@ -143,8 +195,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Eling Park, Chongqing",
-      "lat": 29.553,
-      "lon": 106.539
+      "lat": 29.55152,
+      "lon": 106.53276,
+      "verified": {
+        "source": "overture",
+        "id": "863a41c5-d5b3-4fa3-8f77-7640da8daa5b",
+        "name": "鹅岭公园",
+        "distanceM": 626,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.553,
+        "authorLon": 106.539
+      }
     },
     {
       "id": "pick-ckg-yikeshu",
@@ -162,7 +224,8 @@
       "costCad": 6,
       "mapsQuery": "Yikeshu Viewing Platform, Chongqing",
       "lat": 29.548,
-      "lon": 106.605
+      "lon": 106.605,
+      "verified": null
     },
     {
       "id": "pick-ckg-chaotianmen",
@@ -180,7 +243,8 @@
       "costCad": 0,
       "mapsQuery": "Chaotianmen, Chongqing",
       "lat": 29.566,
-      "lon": 106.588
+      "lon": 106.588,
+      "verified": null
     },
     {
       "id": "pick-ckg-two-rivers-cruise",
@@ -200,7 +264,8 @@
       "costCad": 25,
       "mapsQuery": "Two Rivers Night Cruise, Chongqing",
       "lat": 29.567,
-      "lon": 106.586
+      "lon": 106.586,
+      "verified": null
     },
     {
       "id": "pick-ckg-shibati",
@@ -216,7 +281,8 @@
       "costCad": 0,
       "mapsQuery": "Shibati, Chongqing",
       "lat": 29.553,
-      "lon": 106.573
+      "lon": 106.573,
+      "verified": null
     },
     {
       "id": "pick-ckg-huguang-guild-hall",
@@ -233,8 +299,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Huguang Guild Hall, Chongqing",
-      "lat": 29.56,
-      "lon": 106.587
+      "lat": 29.55971,
+      "lon": 106.58328,
+      "verified": {
+        "source": "overture",
+        "id": "f3343e68-8964-4316-a0e0-9afa11a82d2c",
+        "name": "湖广会馆",
+        "distanceM": 361,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.56,
+        "authorLon": 106.587
+      }
     },
     {
       "id": "pick-ckg-longmenhao",
@@ -251,8 +327,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Longmenhao Old Street, Chongqing",
-      "lat": 29.556,
-      "lon": 106.59
+      "lat": 29.55886,
+      "lon": 106.59097,
+      "verified": {
+        "source": "overture",
+        "id": "14b436d8-14b4-48ed-a995-50c0100ce0c1",
+        "name": "龙门浩老街",
+        "distanceM": 332,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.556,
+        "authorLon": 106.59
+      }
     },
     {
       "id": "pick-ckg-bayi-road",
@@ -268,8 +354,18 @@
         "nightlife"
       ],
       "mapsQuery": "Bayi Road Food Street, Chongqing",
-      "lat": 29.556,
-      "lon": 106.576
+      "lat": 29.5583,
+      "lon": 106.5735,
+      "verified": {
+        "source": "overture",
+        "id": "0ca26735-ba5a-4bbe-ae52-e56d8432269b",
+        "name": "重慶八一路好吃街",
+        "distanceM": 352,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 29.556,
+        "authorLon": 106.576
+      }
     },
     {
       "id": "pick-ckg-jiaochangkou-night-market",
@@ -285,8 +381,18 @@
         "nightlife"
       ],
       "mapsQuery": "Jiaochangkou Night Market, Chongqing",
-      "lat": 29.553,
-      "lon": 106.574
+      "lat": 29.55672,
+      "lon": 106.57034,
+      "verified": {
+        "source": "overture",
+        "id": "a11f5e76-70cb-4b46-8fb9-1aa014926c75",
+        "name": "较场口夜市",
+        "distanceM": 544,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.553,
+        "authorLon": 106.574
+      }
     },
     {
       "id": "pick-ckg-guanyinqiao",
@@ -303,7 +409,8 @@
       ],
       "mapsQuery": "Guanyinqiao, Chongqing",
       "lat": 29.575,
-      "lon": 106.531
+      "lon": 106.531,
+      "verified": null
     },
     {
       "id": "pick-ckg-jiujie",
@@ -319,8 +426,18 @@
         "nightlife"
       ],
       "mapsQuery": "Jiujie Bar Street, Chongqing",
-      "lat": 29.577,
-      "lon": 106.529
+      "lat": 29.5825,
+      "lon": 106.54139,
+      "verified": {
+        "source": "overture",
+        "id": "b91da7c3-59ea-4edc-8298-bbcdc81465bc",
+        "name": "九街",
+        "distanceM": 1345,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.577,
+        "authorLon": 106.529
+      }
     },
     {
       "id": "pick-ckg-huangjueping",
@@ -336,7 +453,8 @@
       "costCad": 0,
       "mapsQuery": "Huangjueping Graffiti Street, Chongqing",
       "lat": 29.495,
-      "lon": 106.523
+      "lon": 106.523,
+      "verified": null
     },
     {
       "id": "pick-ckg-chongqing-zoo",
@@ -353,8 +471,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Chongqing Zoo, Chongqing",
-      "lat": 29.508,
-      "lon": 106.511
+      "lat": 29.50406,
+      "lon": 106.50559,
+      "verified": {
+        "source": "overture",
+        "id": "6d070921-8118-4a76-898a-a8bcf0fcd951",
+        "name": "Chongqing Zoo",
+        "distanceM": 683,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.508,
+        "authorLon": 106.511
+      }
     },
     {
       "id": "pick-ckg-zhazidong",
@@ -370,7 +498,8 @@
       "costCad": 0,
       "mapsQuery": "Zhazidong Prison, Chongqing",
       "lat": 29.565,
-      "lon": 106.437
+      "lon": 106.437,
+      "verified": null
     },
     {
       "id": "pick-ckg-jinyun-mountain",
@@ -388,7 +517,8 @@
       "dayTrip": true,
       "mapsQuery": "Jinyun Mountain, Chongqing",
       "lat": 29.833,
-      "lon": 106.385
+      "lon": 106.385,
+      "verified": null
     },
     {
       "id": "pick-ckg-dazu-rock-carvings",
@@ -406,8 +536,18 @@
       "costCad": 26,
       "dayTrip": true,
       "mapsQuery": "Dazu Rock Carvings, Chongqing",
-      "lat": 29.752,
-      "lon": 105.795
+      "lat": 29.75461,
+      "lon": 105.79357,
+      "verified": {
+        "source": "overture",
+        "id": "6b0b97bd-4970-4d89-924e-41dc4ee54cee",
+        "name": "Dazu Rock Carvings 大足石刻",
+        "distanceM": 321,
+        "score": 0.855,
+        "release": "2026-12-16.0",
+        "authorLat": 29.752,
+        "authorLon": 105.795
+      }
     },
     {
       "id": "pick-ckg-wulong-karst",
@@ -425,7 +565,8 @@
       "dayTrip": true,
       "mapsQuery": "Wulong Three Natural Bridges, Chongqing",
       "lat": 29.434,
-      "lon": 107.797
+      "lon": 107.797,
+      "verified": null
     }
   ],
   "areas": [

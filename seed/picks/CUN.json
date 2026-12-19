@@ -1,0 +1,286 @@
+{
+  "city": "CUN",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-cun-playa-delfines",
+      "title": "Playa Delfines",
+      "category": "beach",
+      "summary": "Wide public beach in the Hotel Zone with no hotel in front, turquoise surf and the colourful Cancún letters sign.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Playa Delfines, Cancún",
+      "lat": 21.059,
+      "lon": -86.78
+    },
+    {
+      "id": "pick-cun-playa-langosta",
+      "title": "Playa Langosta",
+      "category": "beach",
+      "summary": "Calm bay-side beach with shallow water, gentler than the open Caribbean beaches; good for small children.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Playa Langosta, Cancún",
+      "lat": 21.144,
+      "lon": -86.79
+    },
+    {
+      "id": "pick-cun-playa-gaviota-azul",
+      "title": "Playa Gaviota Azul",
+      "category": "beach",
+      "summary": "Public beach near Punta Cancún with bright water and strong surf, steps from the Hotel Zone's party strip.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Playa Gaviota Azul, Cancún",
+      "lat": 21.134,
+      "lon": -86.744
+    },
+    {
+      "id": "pick-cun-museo-maya",
+      "title": "Museo Maya de Cancún",
+      "category": "museum",
+      "summary": "Modern museum of Maya finds from Quintana Roo, with the San Miguelito ruins in the jungle behind it.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Museo Maya de Cancún, Cancún",
+      "lat": 21.073,
+      "lon": -86.776
+    },
+    {
+      "id": "pick-cun-el-rey",
+      "title": "El Rey Archaeological Zone",
+      "nameLocal": "Zona Arqueológica El Rey",
+      "category": "historic_site",
+      "summary": "Small Maya site of stepped platforms in the Hotel Zone, patrolled by dozens of sunbathing iguanas.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 5,
+      "mapsQuery": "El Rey Archaeological Zone, Cancún",
+      "lat": 21.061,
+      "lon": -86.781
+    },
+    {
+      "id": "pick-cun-el-meco",
+      "title": "El Meco Archaeological Zone",
+      "nameLocal": "Zona Arqueológica El Meco",
+      "category": "historic_site",
+      "summary": "Quiet Maya ruins north of downtown with a 12 m pyramid, on the road toward the Isla Mujeres ferries.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 5,
+      "mapsQuery": "El Meco Archaeological Zone, Cancún",
+      "lat": 21.211,
+      "lon": -86.804
+    },
+    {
+      "id": "pick-cun-isla-mujeres",
+      "title": "Isla Mujeres",
+      "category": "nature_spot",
+      "summary": "Twenty-minute ferry from Puerto Juárez to a car-free island town and Playa Norte's shallow, glassy water.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Playa Norte, Isla Mujeres",
+      "lat": 21.262,
+      "lon": -86.75
+    },
+    {
+      "id": "pick-cun-mercado-28",
+      "title": "Mercado 28",
+      "category": "market",
+      "summary": "Downtown craft market of souvenir stalls with an inner courtyard of cheap Yucatecan and seafood restaurants.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado 28, Cancún",
+      "lat": 21.163,
+      "lon": -86.829
+    },
+    {
+      "id": "pick-cun-mercado-23",
+      "title": "Mercado 23",
+      "category": "market",
+      "summary": "Local produce and meat market where residents shop, with cheap cocinas serving breakfast and tacos.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mercado 23, Cancún",
+      "lat": 21.17,
+      "lon": -86.831
+    },
+    {
+      "id": "pick-cun-parque-de-las-palapas",
+      "title": "Parque de las Palapas",
+      "category": "street_food",
+      "summary": "Downtown square of food stalls selling marquesitas, esquites and tacos, busy with local families after dark.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Parque de las Palapas, Cancún",
+      "lat": 21.162,
+      "lon": -86.826
+    },
+    {
+      "id": "pick-cun-la-habichuela",
+      "title": "La Habichuela",
+      "category": "restaurant",
+      "summary": "Garden restaurant downtown since 1977, known for its cocobichuela curry served in a coconut.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "La Habichuela, Cancún",
+      "lat": 21.163,
+      "lon": -86.825
+    },
+    {
+      "id": "pick-cun-coco-bongo",
+      "title": "Coco Bongo",
+      "category": "nightlife",
+      "summary": "Theatre-club at Punta Cancún mixing acrobats, tribute shows and DJs until dawn; pre-book to skip the line.",
+      "durationMin": 240,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Coco Bongo, Cancún",
+      "lat": 21.134,
+      "lon": -86.747
+    },
+    {
+      "id": "pick-cun-plaza-la-isla",
+      "title": "La Isla Cancún",
+      "category": "shopping",
+      "summary": "Open-air mall on the Nichupté lagoon with canals, restaurants and an aquarium, cooler in the evening.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "mapsQuery": "La Isla Cancún, Cancún",
+      "lat": 21.111,
+      "lon": -86.762
+    },
+    {
+      "id": "pick-cun-puerto-morelos-reef",
+      "title": "Puerto Morelos Reef National Park",
+      "category": "sport_activity",
+      "summary": "Snorkel the barrier reef just offshore from a relaxed fishing village; local boat co-ops leave from the pier.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Puerto Morelos lighthouse, Puerto Morelos",
+      "dayTrip": true,
+      "lat": 20.847,
+      "lon": -86.873
+    },
+    {
+      "id": "pick-cun-chichen-itza",
+      "title": "Chichén Itzá",
+      "category": "historic_site",
+      "summary": "The great Maya city of El Castillo pyramid and ball court; pair it with a swim in Cenote Ik Kil on the way back.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Chichén Itzá, Cancún",
+      "dayTrip": true,
+      "lat": 20.684,
+      "lon": -88.569
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-cun-hotel-zone",
+      "name": "Hotel Zone (Zona Hotelera)",
+      "vibes": [
+        "beach",
+        "nightlife"
+      ],
+      "lat": 21.12,
+      "lon": -86.76
+    },
+    {
+      "id": "area-cun-downtown",
+      "name": "Downtown (El Centro)",
+      "vibes": [
+        "budget",
+        "food",
+        "transit"
+      ],
+      "lat": 21.163,
+      "lon": -86.827
+    },
+    {
+      "id": "area-cun-puerto-juarez",
+      "name": "Puerto Juárez and Playa Mujeres",
+      "vibes": [
+        "quiet",
+        "beach"
+      ],
+      "lat": 21.195,
+      "lon": -86.81
+    }
+  ]
+}

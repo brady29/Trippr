@@ -1,0 +1,384 @@
+{
+  "city": "YYC",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-yyc-calgary-tower",
+      "title": "Calgary Tower",
+      "category": "viewpoint",
+      "summary": "A 191 m tower with a glass-floor lookout; on clear days the Rockies line the western horizon.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Calgary Tower, Calgary",
+      "lat": 51.044,
+      "lon": -114.063
+    },
+    {
+      "id": "pick-yyc-studio-bell",
+      "title": "Studio Bell, National Music Centre",
+      "category": "museum",
+      "summary": "Curvy East Village building of instruments and recording gear you can play, plus Elton John's songwriting piano.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Studio Bell, National Music Centre, Calgary",
+      "lat": 51.045,
+      "lon": -114.052
+    },
+    {
+      "id": "pick-yyc-central-library",
+      "title": "Calgary Central Library",
+      "category": "landmark",
+      "summary": "Snøhetta's library wrapped in hexagonal windows, with a timber-arched atrium and a large children's area.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Calgary Central Library, Calgary",
+      "lat": 51.045,
+      "lon": -114.056
+    },
+    {
+      "id": "pick-yyc-heritage-park",
+      "title": "Heritage Park Historical Village",
+      "category": "historic_site",
+      "summary": "Rebuilt prairie town by the Glenmore Reservoir with a steam train, paddlewheeler and costumed interpreters.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Heritage Park Historical Village, Calgary",
+      "lat": 50.983,
+      "lon": -114.106
+    },
+    {
+      "id": "pick-yyc-calgary-zoo",
+      "title": "Calgary Zoo",
+      "category": "aquarium_zoo",
+      "summary": "Zoo on St. George's Island with Canadian Wilds, penguins and a dinosaur trail; ZOOLIGHTS glows in winter.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Calgary Zoo, Calgary",
+      "lat": 51.046,
+      "lon": -114.023
+    },
+    {
+      "id": "pick-yyc-princes-island-park",
+      "title": "Prince's Island Park",
+      "category": "park_garden",
+      "summary": "Island park on the Bow River beside downtown, joined to the river pathways and home to the summer folk festival.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Prince's Island Park, Calgary",
+      "lat": 51.054,
+      "lon": -114.07
+    },
+    {
+      "id": "pick-yyc-peace-bridge",
+      "title": "Peace Bridge",
+      "category": "landmark",
+      "summary": "Santiago Calatrava's red helix footbridge across the Bow, linking downtown's river path to Sunnyside.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Peace Bridge, Calgary",
+      "lat": 51.054,
+      "lon": -114.08
+    },
+    {
+      "id": "pick-yyc-stephen-avenue",
+      "title": "Stephen Avenue",
+      "category": "shopping",
+      "summary": "Pedestrian sandstone street of shops, patios and steakhouses; the Plus 15 skywalks connect from here in winter.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Stephen Avenue Walk, 8 Avenue SW, Calgary",
+      "lat": 51.046,
+      "lon": -114.066
+    },
+    {
+      "id": "pick-yyc-kensington-village",
+      "title": "Kensington",
+      "category": "cafe",
+      "summary": "Walkable cluster of cafés, bakeries, bookshops and the Plaza Theatre, just across the Bow from downtown.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Kensington Road NW and 10 Street NW, Calgary",
+      "lat": 51.053,
+      "lon": -114.088
+    },
+    {
+      "id": "pick-yyc-seventeenth-avenue",
+      "title": "17th Avenue SW",
+      "category": "bar",
+      "summary": "The Red Mile: pubs, cocktail bars and restaurants along 17th Avenue, wildest when the Flames are in the playoffs.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "17 Avenue SW and 8 Street SW, Calgary",
+      "lat": 51.038,
+      "lon": -114.08
+    },
+    {
+      "id": "pick-yyc-inglewood",
+      "title": "Inglewood",
+      "category": "shopping",
+      "summary": "Calgary's oldest neighbourhood: 9th Avenue SE has antique and record shops, craft breweries and music bars.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "9 Avenue SE, Inglewood, Calgary",
+      "lat": 51.038,
+      "lon": -114.03
+    },
+    {
+      "id": "pick-yyc-calgary-farmers-market",
+      "title": "Calgary Farmers' Market",
+      "category": "market",
+      "summary": "Large indoor market of Alberta beef, bison jerky, Saskatoon berry pies and food counters in an old hangar.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Calgary Farmers' Market, Calgary",
+      "lat": 50.986,
+      "lon": -114.048
+    },
+    {
+      "id": "pick-yyc-fish-creek-park",
+      "title": "Fish Creek Provincial Park",
+      "category": "park_garden",
+      "summary": "One of Canada's largest urban parks: a creek valley of trails and wildlife ending at Sikome Lake.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Fish Creek Provincial Park, Calgary",
+      "lat": 50.918,
+      "lon": -114.03
+    },
+    {
+      "id": "pick-yyc-nose-hill-park",
+      "title": "Nose Hill Park",
+      "category": "viewpoint",
+      "summary": "Open native grassland on a high plateau with 360-degree views of the skyline and the mountains.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Nose Hill Park, Calgary",
+      "lat": 51.115,
+      "lon": -114.11
+    },
+    {
+      "id": "pick-yyc-winsport",
+      "title": "Canada Olympic Park",
+      "category": "sport_activity",
+      "summary": "The 1988 Olympic site, now WinSport, with skiing and tubing in winter and mountain biking in summer.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Canada Olympic Park, Calgary",
+      "lat": 51.083,
+      "lon": -114.215
+    },
+    {
+      "id": "pick-yyc-saddledome",
+      "title": "Scotiabank Saddledome",
+      "category": "sports_venue",
+      "summary": "The Flames' saddle-roofed arena at Stampede Park; hockey nights fill the C-Train and 17th Avenue afterwards.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Scotiabank Saddledome, Calgary",
+      "lat": 51.037,
+      "lon": -114.052
+    },
+    {
+      "id": "pick-yyc-stampede-park",
+      "title": "Stampede Park",
+      "category": "landmark",
+      "summary": "Home of the Calgary Stampede each July, with rodeo, chuckwagon races, midway rides and pancake breakfasts.",
+      "durationMin": 300,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Stampede Park, Calgary",
+      "lat": 51.038,
+      "lon": -114.055
+    },
+    {
+      "id": "pick-yyc-banff-gondola",
+      "title": "Banff Gondola",
+      "category": "viewpoint",
+      "summary": "Ride up Sulphur Mountain for a boardwalk over six Rocky Mountain ranges, then soak at the Banff Upper Hot Springs.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 80,
+      "mapsQuery": "Banff Gondola, Calgary",
+      "dayTrip": true,
+      "lat": 51.149,
+      "lon": -115.574
+    },
+    {
+      "id": "pick-yyc-lake-louise",
+      "title": "Lake Louise",
+      "category": "nature_spot",
+      "summary": "Glacier-fed turquoise lake under Victoria Glacier; hike to the Lake Agnes Tea House or paddle in summer.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Lake Louise, Calgary",
+      "dayTrip": true,
+      "lat": 51.417,
+      "lon": -116.216
+    },
+    {
+      "id": "pick-yyc-royal-tyrrell-museum",
+      "title": "Royal Tyrrell Museum",
+      "category": "museum",
+      "summary": "Dinosaur museum set in the Drumheller badlands, with dozens of skeletons and the hoodoos nearby.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 24,
+      "mapsQuery": "Royal Tyrrell Museum, Calgary",
+      "dayTrip": true,
+      "lat": 51.479,
+      "lon": -112.789
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-yyc-downtown",
+      "name": "Downtown and East Village",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 51.045,
+      "lon": -114.06
+    },
+    {
+      "id": "area-yyc-beltline",
+      "name": "Beltline and 17th Avenue",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": 51.04,
+      "lon": -114.076
+    },
+    {
+      "id": "area-yyc-kensington",
+      "name": "Kensington and Hillhurst",
+      "vibes": [
+        "food",
+        "quiet"
+      ],
+      "lat": 51.053,
+      "lon": -114.09
+    },
+    {
+      "id": "area-yyc-inglewood",
+      "name": "Inglewood",
+      "vibes": [
+        "food",
+        "nightlife",
+        "culture"
+      ],
+      "lat": 51.038,
+      "lon": -114.03
+    }
+  ]
+}

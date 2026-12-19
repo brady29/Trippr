@@ -1,0 +1,210 @@
+{
+  "city": "PKZ",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-pkz-wat-luang",
+      "title": "Wat Luang",
+      "nameLocal": "ວັດຫຼວງ",
+      "category": "temple_shrine",
+      "summary": "Pakse's main temple on the Xe Don riverbank, with ornate carved gates, a monks' school and a quiet riverside setting.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Wat Luang, Pakse",
+      "lat": 15.116,
+      "lon": 105.786
+    },
+    {
+      "id": "pick-pkz-phou-salao",
+      "title": "Wat Phou Salao",
+      "nameLocal": "ວັດພູສະລາວ",
+      "category": "viewpoint",
+      "summary": "A hilltop temple with a large golden Buddha across the Mekong bridge; climb the stairs for views over the town and river.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Wat Phou Salao, Pakse",
+      "lat": 15.104,
+      "lon": 105.809
+    },
+    {
+      "id": "pick-pkz-dao-heuang-market",
+      "title": "Dao Heuang Market",
+      "nameLocal": "ຕະຫຼາດດາວເຮືອງ",
+      "category": "market",
+      "summary": "One of southern Laos's biggest markets, with Bolaven coffee, fresh produce and stalls of fried snacks and noodles.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Dao Heuang Market, Pakse",
+      "lat": 15.111,
+      "lon": 105.806
+    },
+    {
+      "id": "pick-pkz-lao-nippon-bridge",
+      "title": "Lao-Nippon Bridge",
+      "nameLocal": "ຂົວລາວ-ຍີ່ປຸ່ນ",
+      "category": "landmark",
+      "summary": "The long bridge over the Mekong on the edge of town; cross it for the road up to Wat Phou Salao and sunset views.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lao-Nippon Bridge, Pakse",
+      "lat": 15.108,
+      "lon": 105.812
+    },
+    {
+      "id": "pick-pkz-confluence",
+      "title": "Xe Don and Mekong confluence",
+      "category": "viewpoint",
+      "summary": "The point where the Xe Don meets the Mekong, which gave Pakse its name, with riverside eateries for sunset.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Pakse riverside",
+      "lat": 15.115,
+      "lon": 105.79
+    },
+    {
+      "id": "pick-pkz-wat-phou",
+      "title": "Vat Phou",
+      "nameLocal": "ວັດພູ",
+      "category": "historic_site",
+      "summary": "A UNESCO-listed Khmer temple that predates Angkor Wat, climbing a mountain slope above barays and a sacred spring.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Vat Phou, Champasak",
+      "lat": 14.849,
+      "lon": 105.822,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-pkz-don-daeng",
+      "title": "Don Daeng island",
+      "nameLocal": "ດອນແດງ",
+      "category": "nature_spot",
+      "summary": "A quiet Mekong island across from Champasak town, with village tracks for cycling and a sandy beach in the dry season.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Don Daeng, Champasak",
+      "lat": 14.89,
+      "lon": 105.835,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-pkz-tad-fane",
+      "title": "Tad Fane",
+      "nameLocal": "ຕາດຟານ",
+      "category": "nature_spot",
+      "summary": "Twin waterfalls dropping over 100 m into a forested gorge on the Bolaven Plateau, seen from a viewpoint at the top.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Tad Fane waterfall",
+      "lat": 15.188,
+      "lon": 106.12,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-pkz-tad-yuang",
+      "title": "Tad Yuang",
+      "nameLocal": "ຕາດເຍືອງ",
+      "category": "nature_spot",
+      "summary": "A wide Bolaven Plateau waterfall among coffee farms, where you can walk down to swim at its base.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Tad Yuang waterfall",
+      "lat": 15.18,
+      "lon": 106.13,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-pkz-bolaven-coffee",
+      "title": "Bolaven Plateau coffee farms",
+      "category": "tour",
+      "summary": "The highland around Paksong grows Laos's coffee; small farms show the beans from tree to cup on a plateau loop.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Paksong, Champasak",
+      "lat": 15.18,
+      "lon": 106.23,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-pkz-centre",
+      "name": "Town centre by the Xe Don",
+      "vibes": [
+        "central",
+        "food",
+        "budget"
+      ],
+      "lat": 15.12,
+      "lon": 105.785
+    },
+    {
+      "id": "area-pkz-mekong-riverside",
+      "name": "Mekong riverside",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 15.115,
+      "lon": 105.795
+    },
+    {
+      "id": "area-pkz-dao-heuang",
+      "name": "Near Dao Heuang Market",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 15.11,
+      "lon": 105.805
+    }
+  ]
+}

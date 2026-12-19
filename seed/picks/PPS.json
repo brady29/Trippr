@@ -1,0 +1,286 @@
+{
+  "city": "PPS",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-pps-underground-river",
+      "title": "Puerto Princesa Underground River",
+      "nameLocal": "Puerto Princesa Subterranean River",
+      "category": "nature_spot",
+      "summary": "A navigable river running through a limestone cave into the sea at Sabang, seen by paddle boat; book the permit ahead.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Puerto Princesa Subterranean River National Park, Sabang",
+      "lat": 10.193,
+      "lon": 118.926,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-pps-sabang-beach",
+      "title": "Sabang Beach",
+      "category": "beach",
+      "summary": "The long beach at the jump-off for the Underground River, with jungle behind it and quiet sand once the tour boats leave.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Sabang Beach, Puerto Princesa",
+      "lat": 10.199,
+      "lon": 118.91,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-pps-honda-bay",
+      "title": "Honda Bay",
+      "category": "nature_spot",
+      "summary": "A shallow bay of sandbars and small islands like Cowrie, Luli and Starfish, visited on island-hopping trips from Sta. Lourdes wharf.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Honda Bay, Puerto Princesa",
+      "lat": 9.87,
+      "lon": 118.8
+    },
+    {
+      "id": "pick-pps-nagtabon-beach",
+      "title": "Nagtabon Beach",
+      "category": "beach",
+      "summary": "A wide, quiet cove on the west coast over the mountains from the city, with simple cottages and a calm sunset.",
+      "durationMin": 300,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Nagtabon Beach, Puerto Princesa",
+      "lat": 9.935,
+      "lon": 118.62,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-pps-mitras-ranch",
+      "title": "Mitra's Ranch",
+      "category": "viewpoint",
+      "summary": "A hilltop ranch in Sta. Monica with horses and a lawn looking out over Honda Bay and the city.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Mitra's Ranch, Puerto Princesa",
+      "lat": 9.79,
+      "lon": 118.715
+    },
+    {
+      "id": "pick-pps-bakers-hill",
+      "title": "Baker's Hill",
+      "category": "dessert_bakery",
+      "summary": "A hillside bakery and garden of cartoon statues, known for hopia and its ube and cheese rolls to take away.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Baker's Hill, Puerto Princesa",
+      "lat": 9.786,
+      "lon": 118.718
+    },
+    {
+      "id": "pick-pps-baywalk",
+      "title": "Puerto Princesa Baywalk",
+      "category": "park_garden",
+      "summary": "A bayside promenade where families stroll at sunset and grill stalls set up at night for seafood and skewers.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Puerto Princesa Baywalk, Puerto Princesa",
+      "lat": 9.745,
+      "lon": 118.729
+    },
+    {
+      "id": "pick-pps-crocodile-farm",
+      "title": "Palawan Wildlife Rescue and Conservation Center",
+      "category": "aquarium_zoo",
+      "summary": "Known locally as the crocodile farm: a breeding centre for endangered crocodiles with a small zoo of Palawan wildlife.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Palawan Wildlife Rescue and Conservation Center, Puerto Princesa",
+      "lat": 9.706,
+      "lon": 118.668
+    },
+    {
+      "id": "pick-pps-iwahig",
+      "title": "Iwahig Prison and Penal Farm",
+      "category": "historic_site",
+      "summary": "An open prison farm founded in 1904 where inmates work the fields; visitors can see the old buildings and buy handicrafts.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Iwahig Prison and Penal Farm, Puerto Princesa",
+      "lat": 9.735,
+      "lon": 118.645
+    },
+    {
+      "id": "pick-pps-plaza-cuartel",
+      "title": "Plaza Cuartel",
+      "category": "historic_site",
+      "summary": "The ruins of a WWII garrison where American prisoners were massacred in 1944, now a garden with a memorial by the water.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Plaza Cuartel, Puerto Princesa",
+      "lat": 9.7395,
+      "lon": 118.7325
+    },
+    {
+      "id": "pick-pps-cathedral",
+      "title": "Immaculate Conception Cathedral",
+      "category": "place_of_worship",
+      "summary": "A Gothic-style cathedral with blue-and-white towers on the hill above the bay, beside Plaza Cuartel.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Immaculate Conception Cathedral, Puerto Princesa",
+      "lat": 9.7405,
+      "lon": 118.7335
+    },
+    {
+      "id": "pick-pps-palawan-museum",
+      "title": "Palawan Museum",
+      "category": "museum",
+      "summary": "A small museum by Mendoza Park on the island's ethnic groups, archaeology and early history.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Palawan Museum, Puerto Princesa",
+      "lat": 9.741,
+      "lon": 118.735
+    },
+    {
+      "id": "pick-pps-palawan-heritage-center",
+      "title": "Palawan Heritage Center",
+      "category": "museum",
+      "summary": "Digital displays and artefacts on Palawan's people, wildlife and history, inside the Provincial Capitol complex.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Palawan Heritage Center, Puerto Princesa",
+      "lat": 9.7445,
+      "lon": 118.7365
+    },
+    {
+      "id": "pick-pps-kalui",
+      "title": "Kalui Restaurant",
+      "category": "restaurant",
+      "summary": "A shoes-off seafood house on Rizal Avenue serving set meals of grilled fish, shellfish and fruit in a wooden, art-filled room.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Kalui Restaurant, Puerto Princesa",
+      "lat": 9.7425,
+      "lon": 118.7385
+    },
+    {
+      "id": "pick-pps-kinabuchs",
+      "title": "Kinabuchs Grill and Bar",
+      "category": "bar",
+      "summary": "A big open-air grill bar on Rizal Avenue, the easy place to try tamilok (mangrove woodworm) with a cold beer.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Kinabuchs Grill and Bar, Puerto Princesa",
+      "lat": 9.745,
+      "lon": 118.744
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-pps-city-proper",
+      "name": "City Proper (Rizal Avenue)",
+      "vibes": [
+        "central",
+        "food",
+        "transit"
+      ],
+      "lat": 9.743,
+      "lon": 118.738
+    },
+    {
+      "id": "area-pps-baywalk",
+      "name": "Baywalk and Cathedral area",
+      "vibes": [
+        "culture",
+        "quiet"
+      ],
+      "lat": 9.742,
+      "lon": 118.732
+    },
+    {
+      "id": "area-pps-santa-monica",
+      "name": "Sta. Monica",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": 9.783,
+      "lon": 118.73
+    }
+  ]
+}

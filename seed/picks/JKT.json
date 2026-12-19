@@ -1,0 +1,479 @@
+{
+  "city": "JKT",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-jkt-monas",
+      "title": "National Monument",
+      "nameLocal": "Monumen Nasional",
+      "category": "monument",
+      "summary": "The 132 m obelisk topped with a gold flame in Merdeka Square; ride the lift to the deck and see the history dioramas below.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Monumen Nasional, Jakarta",
+      "lat": -6.1754,
+      "lon": 106.8272
+    },
+    {
+      "id": "pick-jkt-istiqlal-mosque",
+      "title": "Istiqlal Mosque",
+      "nameLocal": "Masjid Istiqlal",
+      "category": "place_of_worship",
+      "summary": "Southeast Asia's largest mosque, with a vast white prayer hall; free guided tours for visitors start at the visitor desk.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Masjid Istiqlal, Jakarta",
+      "lat": -6.1702,
+      "lon": 106.831
+    },
+    {
+      "id": "pick-jkt-jakarta-cathedral",
+      "title": "Jakarta Cathedral",
+      "nameLocal": "Gereja Katedral Jakarta",
+      "category": "place_of_worship",
+      "summary": "A neo-Gothic cathedral from 1901 facing Istiqlal across the road, with a small museum of church history upstairs.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Gereja Katedral Jakarta",
+      "lat": -6.1693,
+      "lon": 106.8331
+    },
+    {
+      "id": "pick-jkt-national-museum",
+      "title": "National Museum of Indonesia",
+      "nameLocal": "Museum Nasional Indonesia",
+      "category": "museum",
+      "summary": "The archipelago's main collection of Hindu-Buddhist statues, ethnography and bronzes, in the 1868 Gedung Gajah.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Museum Nasional Indonesia, Jakarta",
+      "lat": -6.1764,
+      "lon": 106.8222
+    },
+    {
+      "id": "pick-jkt-museum-macan",
+      "title": "Museum MACAN",
+      "nameLocal": "Museum of Modern and Contemporary Art in Nusantara",
+      "category": "gallery",
+      "summary": "Indonesia's leading modern and contemporary art museum, with big international shows and a hands-on children's space.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Museum MACAN, Jakarta",
+      "lat": -6.1903,
+      "lon": 106.7672
+    },
+    {
+      "id": "pick-jkt-fatahillah-square",
+      "title": "Fatahillah Square",
+      "nameLocal": "Taman Fatahillah",
+      "category": "historic_site",
+      "summary": "The cobbled heart of old Batavia, ringed by Dutch-era buildings; rent a pastel bicycle and a straw hat to ride around it.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Taman Fatahillah, Jakarta",
+      "lat": -6.1352,
+      "lon": 106.8133
+    },
+    {
+      "id": "pick-jkt-jakarta-history-museum",
+      "title": "Jakarta History Museum",
+      "nameLocal": "Museum Sejarah Jakarta",
+      "category": "museum",
+      "summary": "The 1710 Batavia city hall, with VOC furniture, old maps and the water-flooded dungeons below.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Museum Sejarah Jakarta",
+      "lat": -6.1349,
+      "lon": 106.8133
+    },
+    {
+      "id": "pick-jkt-sunda-kelapa",
+      "title": "Sunda Kelapa Harbour",
+      "nameLocal": "Pelabuhan Sunda Kelapa",
+      "category": "historic_site",
+      "summary": "Jakarta's old port, where wooden pinisi schooners still unload timber by hand along the wharf.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Pelabuhan Sunda Kelapa, Jakarta",
+      "lat": -6.124,
+      "lon": 106.81
+    },
+    {
+      "id": "pick-jkt-dharma-bhakti",
+      "title": "Vihara Dharma Bhakti",
+      "category": "temple_shrine",
+      "summary": "Jakarta's oldest Chinese temple, from 1650, thick with incense and red lanterns in the heart of Glodok.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Vihara Dharma Bhakti, Glodok, Jakarta",
+      "lat": -6.143,
+      "lon": 106.8122
+    },
+    {
+      "id": "pick-jkt-petak-sembilan",
+      "title": "Petak Sembilan Market",
+      "nameLocal": "Pasar Petak Sembilan",
+      "category": "market",
+      "summary": "Glodok's Chinatown market lane of dried goods, herbal shops, live frogs and turtles, and stalls selling temple offerings.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Pasar Petak Sembilan, Jakarta",
+      "lat": -6.1428,
+      "lon": 106.8136
+    },
+    {
+      "id": "pick-jkt-kopi-es-tak-kie",
+      "title": "Kopi Es Tak Kie",
+      "category": "cafe",
+      "summary": "A coffee shop in Gang Gloria serving iced coffee since 1927; pair it with the noodles and bakmi from the alley stalls.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Kopi Es Tak Kie, Glodok, Jakarta",
+      "lat": -6.1438,
+      "lon": 106.8131
+    },
+    {
+      "id": "pick-jkt-cafe-batavia",
+      "title": "Café Batavia",
+      "category": "bar",
+      "summary": "A colonial-era building on Fatahillah Square with a wood-panelled upstairs bar hung with film-star portraits.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Cafe Batavia, Jakarta",
+      "lat": -6.1347,
+      "lon": 106.8137
+    },
+    {
+      "id": "pick-jkt-jalan-sabang",
+      "title": "Jalan Sabang",
+      "category": "street_food",
+      "summary": "A central street of warung and evening carts selling sate, nasi goreng and martabak, close to the Thamrin hotels.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Jalan H. Agus Salim, Sabang, Jakarta",
+      "lat": -6.1865,
+      "lon": 106.8255
+    },
+    {
+      "id": "pick-jkt-pecenongan",
+      "title": "Pecenongan Night Food Street",
+      "nameLocal": "Jalan Pecenongan",
+      "category": "street_food",
+      "summary": "A long-standing night street of seafood tents, Chinese-Indonesian dishes and thick martabak manis.",
+      "durationMin": 75,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Jalan Pecenongan, Jakarta",
+      "lat": -6.168,
+      "lon": 106.827
+    },
+    {
+      "id": "pick-jkt-pasar-santa",
+      "title": "Pasar Santa",
+      "category": "market",
+      "summary": "A neighbourhood market in Kebayoran Baru whose upper floor is packed with small coffee bars, record shops and food stalls.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Pasar Santa, Jakarta",
+      "lat": -6.2378,
+      "lon": 106.809
+    },
+    {
+      "id": "pick-jkt-tanah-abang",
+      "title": "Tanah Abang Market",
+      "nameLocal": "Pasar Tanah Abang",
+      "category": "shopping",
+      "summary": "Southeast Asia's biggest textile market, floor after floor of batik, fabric and Muslim fashion at wholesale prices.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Pasar Tanah Abang, Jakarta",
+      "lat": -6.187,
+      "lon": 106.813
+    },
+    {
+      "id": "pick-jkt-grand-indonesia",
+      "title": "Grand Indonesia",
+      "category": "shopping",
+      "summary": "A huge mall on the Bundaran HI roundabout, with a food hall of Indonesian regional dishes and the Thamrin skyline outside.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Grand Indonesia, Jakarta",
+      "lat": -6.1951,
+      "lon": 106.8197
+    },
+    {
+      "id": "pick-jkt-taman-suropati",
+      "title": "Taman Suropati",
+      "category": "park_garden",
+      "summary": "A shady park in leafy Menteng where young musicians practise violin on weekend mornings among the sculptures.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Taman Suropati, Jakarta",
+      "lat": -6.1993,
+      "lon": 106.8325
+    },
+    {
+      "id": "pick-jkt-taman-mini",
+      "title": "Taman Mini Indonesia Indah",
+      "category": "cultural_centre",
+      "summary": "A large park of traditional houses from every province, museums and gardens, refurbished in 2023; rent a bike to get around.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Taman Mini Indonesia Indah, Jakarta",
+      "lat": -6.3025,
+      "lon": 106.8952
+    },
+    {
+      "id": "pick-jkt-setu-babakan",
+      "title": "Setu Babakan Betawi Cultural Village",
+      "nameLocal": "Perkampungan Budaya Betawi Setu Babakan",
+      "category": "cultural_centre",
+      "summary": "A lakeside village keeping Betawi culture alive, with a small museum, weekend dance and kerak telor cooked on charcoal.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Setu Babakan, Jakarta",
+      "lat": -6.34,
+      "lon": 106.824
+    },
+    {
+      "id": "pick-jkt-ragunan-zoo",
+      "title": "Ragunan Zoo",
+      "nameLocal": "Kebun Binatang Ragunan",
+      "category": "aquarium_zoo",
+      "summary": "A big, green zoo in south Jakarta with orangutans and Komodo dragons; locals picnic here at weekends, so go on a weekday.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Kebun Binatang Ragunan, Jakarta",
+      "lat": -6.3125,
+      "lon": 106.8202
+    },
+    {
+      "id": "pick-jkt-dufan",
+      "title": "Dunia Fantasi",
+      "nameLocal": "Dufan Ancol",
+      "category": "theme_park",
+      "summary": "Jakarta's main amusement park in the Ancol seafront complex, with roller coasters and family rides by the bay.",
+      "durationMin": 300,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Dunia Fantasi, Ancol, Jakarta",
+      "lat": -6.1254,
+      "lon": 106.8336
+    },
+    {
+      "id": "pick-jkt-gbk",
+      "title": "Gelora Bung Karno Stadium",
+      "nameLocal": "Stadion Utama Gelora Bung Karno",
+      "category": "sports_venue",
+      "summary": "The national stadium in a large sports park where Jakarta comes to jog and cycle on weekend mornings.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Gelora Bung Karno, Jakarta",
+      "lat": -6.2183,
+      "lon": 106.8016
+    },
+    {
+      "id": "pick-jkt-bogor-botanical-gardens",
+      "title": "Bogor Botanical Gardens",
+      "nameLocal": "Kebun Raya Bogor",
+      "category": "park_garden",
+      "summary": "A 1817 botanical garden of giant trees, orchids and the presidential palace deer park, an hour south by KRL train.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Kebun Raya Bogor",
+      "lat": -6.5976,
+      "lon": 106.7997,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-jkt-pulau-pramuka",
+      "title": "Thousand Islands",
+      "nameLocal": "Kepulauan Seribu",
+      "category": "nature_spot",
+      "summary": "A chain of small coral islands north of the city, reached by boat from Marina Ancol, with snorkelling and a turtle hatchery on Pramuka.",
+      "durationMin": 660,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Pulau Pramuka, Kepulauan Seribu",
+      "lat": -5.745,
+      "lon": 106.614,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-jkt-menteng",
+      "name": "Menteng",
+      "vibes": [
+        "central",
+        "quiet",
+        "culture"
+      ],
+      "lat": -6.196,
+      "lon": 106.836
+    },
+    {
+      "id": "area-jkt-thamrin",
+      "name": "Thamrin and Bundaran HI",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": -6.193,
+      "lon": 106.823
+    },
+    {
+      "id": "area-jkt-kemang",
+      "name": "Kemang",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": -6.262,
+      "lon": 106.814
+    },
+    {
+      "id": "area-jkt-senopati",
+      "name": "Senopati and SCBD",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": -6.231,
+      "lon": 106.809
+    }
+  ]
+}

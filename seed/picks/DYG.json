@@ -16,8 +16,18 @@
         "views"
       ],
       "mapsQuery": "Tianmen Mountain, Zhangjiajie",
-      "lat": 29.05,
-      "lon": 110.483
+      "lat": 29.05256,
+      "lon": 110.47825,
+      "verified": {
+        "source": "overture",
+        "id": "e51bb63c-5359-48a5-8275-8af31da77fe8",
+        "name": "天门山 Tianmen Mountain",
+        "distanceM": 542,
+        "score": 0.882,
+        "release": "2026-12-16.0",
+        "authorLat": 29.05,
+        "authorLon": 110.483
+      }
     },
     {
       "id": "pick-dyg-tujia-folk-customs-park",
@@ -34,7 +44,8 @@
       ],
       "mapsQuery": "Tujia Folk Customs Park, Zhangjiajie",
       "lat": 29.137,
-      "lon": 110.493
+      "lon": 110.493,
+      "verified": null
     },
     {
       "id": "pick-dyg-forest-park",
@@ -52,8 +63,18 @@
       ],
       "dayTrip": true,
       "mapsQuery": "Zhangjiajie National Forest Park, Zhangjiajie",
-      "lat": 29.329,
-      "lon": 110.433
+      "lat": 29.31668,
+      "lon": 110.42976,
+      "verified": {
+        "source": "overture",
+        "id": "3f9f30e7-651c-4556-a071-29b4bee953ba",
+        "name": "Zhangjiajie National Forest Park",
+        "distanceM": 1406,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.329,
+        "authorLon": 110.433
+      }
     },
     {
       "id": "pick-dyg-golden-whip-stream",
@@ -71,8 +92,18 @@
       ],
       "dayTrip": true,
       "mapsQuery": "Golden Whip Stream, Zhangjiajie",
-      "lat": 29.333,
-      "lon": 110.45
+      "lat": 29.34414,
+      "lon": 110.46714,
+      "verified": {
+        "source": "overture",
+        "id": "ed9abed3-03b0-41ff-b0b7-ac0db17e49ba",
+        "name": "金鞭溪",
+        "distanceM": 2072,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.333,
+        "authorLon": 110.45
+      }
     },
     {
       "id": "pick-dyg-huangshizhai",
@@ -90,7 +121,8 @@
       "dayTrip": true,
       "mapsQuery": "Huangshizhai, Zhangjiajie",
       "lat": 29.317,
-      "lon": 110.432
+      "lon": 110.432,
+      "verified": null
     },
     {
       "id": "pick-dyg-yuanjiajie",
@@ -109,7 +141,8 @@
       "dayTrip": true,
       "mapsQuery": "Yuanjiajie, Zhangjiajie",
       "lat": 29.35,
-      "lon": 110.44
+      "lon": 110.44,
+      "verified": null
     },
     {
       "id": "pick-dyg-bailong-elevator",
@@ -127,8 +160,18 @@
       ],
       "dayTrip": true,
       "mapsQuery": "Bailong Elevator, Zhangjiajie",
-      "lat": 29.372,
-      "lon": 110.47
+      "lat": 29.34754,
+      "lon": 110.46761,
+      "verified": {
+        "source": "overture",
+        "id": "daf9db48-81f9-4941-b664-7ab4940cf363",
+        "name": "Bailong Elevator",
+        "distanceM": 2730,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.372,
+        "authorLon": 110.47
+      }
     },
     {
       "id": "pick-dyg-tianzi-mountain",
@@ -146,7 +189,8 @@
       "dayTrip": true,
       "mapsQuery": "Tianzi Mountain, Zhangjiajie",
       "lat": 29.39,
-      "lon": 110.46
+      "lon": 110.46,
+      "verified": null
     },
     {
       "id": "pick-dyg-yangjiajie",
@@ -164,7 +208,8 @@
       "dayTrip": true,
       "mapsQuery": "Yangjiajie, Zhangjiajie",
       "lat": 29.38,
-      "lon": 110.405
+      "lon": 110.405,
+      "verified": null
     },
     {
       "id": "pick-dyg-ten-mile-gallery",
@@ -183,7 +228,8 @@
       "dayTrip": true,
       "mapsQuery": "Ten-Mile Gallery, Zhangjiajie",
       "lat": 29.365,
-      "lon": 110.495
+      "lon": 110.495,
+      "verified": null
     },
     {
       "id": "pick-dyg-huanglong-cave",
@@ -201,8 +247,18 @@
       ],
       "dayTrip": true,
       "mapsQuery": "Huanglong Cave, Zhangjiajie",
-      "lat": 29.36,
-      "lon": 110.55
+      "lat": 29.34814,
+      "lon": 110.53675,
+      "verified": {
+        "source": "overture",
+        "id": "0072bfd2-67ff-4dc8-a1f8-ce18cb482df6",
+        "name": "黄龙洞",
+        "distanceM": 1841,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.36,
+        "authorLon": 110.55
+      }
     },
     {
       "id": "pick-dyg-baofeng-lake",
@@ -221,7 +277,8 @@
       "dayTrip": true,
       "mapsQuery": "Baofeng Lake, Zhangjiajie",
       "lat": 29.325,
-      "lon": 110.56
+      "lon": 110.56,
+      "verified": null
     },
     {
       "id": "pick-dyg-xibu-street",
@@ -240,8 +297,18 @@
       "costCad": 0,
       "dayTrip": true,
       "mapsQuery": "Xibu Street, Zhangjiajie",
-      "lat": 29.35,
-      "lon": 110.545
+      "lat": 29.34651,
+      "lon": 110.549,
+      "verified": {
+        "source": "overture",
+        "id": "774fc721-820d-4dae-afe7-3de9b00597bb",
+        "name": "溪布街",
+        "distanceM": 549,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.35,
+        "authorLon": 110.545
+      }
     },
     {
       "id": "pick-dyg-grand-canyon-glass-bridge",
@@ -258,8 +325,18 @@
       ],
       "dayTrip": true,
       "mapsQuery": "Zhangjiajie Grand Canyon Glass Bridge, Zhangjiajie",
-      "lat": 29.4,
-      "lon": 110.7
+      "lat": 29.39879,
+      "lon": 110.69579,
+      "verified": {
+        "source": "overture",
+        "id": "f3af09d4-411d-41a3-b78a-8af80a9e7f18",
+        "name": "Glass Bridge Zhangjiajie",
+        "distanceM": 430,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 29.4,
+        "authorLon": 110.7
+      }
     },
     {
       "id": "pick-dyg-furong-town",
@@ -277,7 +354,8 @@
       "dayTrip": true,
       "mapsQuery": "Furong Town, Zhangjiajie",
       "lat": 28.87,
-      "lon": 109.95
+      "lon": 109.95,
+      "verified": null
     }
   ],
   "areas": [

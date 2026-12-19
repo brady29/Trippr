@@ -1,0 +1,434 @@
+{
+  "city": "CMB",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-cmb-gangaramaya",
+      "title": "Gangaramaya Temple",
+      "category": "temple_shrine",
+      "summary": "A busy Buddhist temple crammed with statues, relics, gifts from devotees and even vintage cars, beside Beira Lake.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 3,
+      "mapsQuery": "Gangaramaya Temple, Colombo",
+      "lat": 6.9166,
+      "lon": 79.8564
+    },
+    {
+      "id": "pick-cmb-seema-malaka",
+      "title": "Seema Malaka",
+      "category": "temple_shrine",
+      "summary": "A meditation pavilion on Beira Lake designed by Geoffrey Bawa, lined with Buddha statues and lovely at dusk.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Seema Malaka, Colombo",
+      "lat": 6.9156,
+      "lon": 79.8573
+    },
+    {
+      "id": "pick-cmb-red-mosque",
+      "title": "Jami Ul-Alfar Mosque",
+      "category": "place_of_worship",
+      "summary": "The red-and-white candy-striped mosque of 1909 in the middle of Pettah; visitors are welcome outside prayer times.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Jami Ul-Alfar Mosque, Colombo",
+      "lat": 6.9384,
+      "lon": 79.8536
+    },
+    {
+      "id": "pick-cmb-wolvendaal-church",
+      "title": "Wolvendaal Church",
+      "category": "place_of_worship",
+      "summary": "A Dutch Reformed church of 1757 on a rise above Pettah, with thick walls and old tombstones set into the floor.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Wolvendaal Church, Colombo",
+      "lat": 6.943,
+      "lon": 79.858
+    },
+    {
+      "id": "pick-cmb-national-museum",
+      "title": "Colombo National Museum",
+      "category": "museum",
+      "summary": "Sri Lanka's oldest museum, in a white colonial building, with royal regalia of the Kandyan kings and ancient Buddhist sculpture.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Colombo National Museum, Colombo",
+      "lat": 6.9101,
+      "lon": 79.8608
+    },
+    {
+      "id": "pick-cmb-independence-hall",
+      "title": "Independence Memorial Hall",
+      "category": "monument",
+      "summary": "A stone hall modelled on Kandyan royal architecture, marking independence in 1948, in a park popular for evening walks.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Independence Memorial Hall, Colombo",
+      "lat": 6.904,
+      "lon": 79.868
+    },
+    {
+      "id": "pick-cmb-number-11",
+      "title": "Number 11 Geoffrey Bawa House",
+      "category": "museum",
+      "summary": "The architect Geoffrey Bawa's townhouse, four cottages joined into a maze of courtyards; seen on guided tours only.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Number 11, 33rd Lane, Colombo",
+      "lat": 6.8985,
+      "lon": 79.8545
+    },
+    {
+      "id": "pick-cmb-kelaniya",
+      "title": "Kelaniya Raja Maha Vihara",
+      "category": "temple_shrine",
+      "summary": "A revered riverside temple said to have been visited by the Buddha, with painted murals of the island's Buddhist history.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Kelaniya Raja Maha Vihara, Colombo",
+      "lat": 6.953,
+      "lon": 79.919
+    },
+    {
+      "id": "pick-cmb-lotus-tower",
+      "title": "Lotus Tower",
+      "category": "viewpoint",
+      "summary": "The tallest tower in South Asia, shaped like a lotus bud, with an observation deck over the city and the ocean.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Lotus Tower, Colombo",
+      "lat": 6.927,
+      "lon": 79.858
+    },
+    {
+      "id": "pick-cmb-galle-face-green",
+      "title": "Galle Face Green",
+      "category": "park_garden",
+      "summary": "A seafront lawn where families fly kites at sunset and stalls fry isso wade, crab cakes and kottu.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Galle Face Green, Colombo",
+      "lat": 6.925,
+      "lon": 79.845
+    },
+    {
+      "id": "pick-cmb-viharamahadevi-park",
+      "title": "Viharamahadevi Park",
+      "category": "park_garden",
+      "summary": "The city's largest park, with a golden Buddha statue, shady trees and fountains in front of the Town Hall.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Viharamahadevi Park, Colombo",
+      "lat": 6.913,
+      "lon": 79.862
+    },
+    {
+      "id": "pick-cmb-mount-lavinia",
+      "title": "Mount Lavinia Beach",
+      "category": "beach",
+      "summary": "A sandy beach south of the city with seafood restaurants on the sand and the colonial Mount Lavinia Hotel on the point.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mount Lavinia Beach, Colombo",
+      "lat": 6.832,
+      "lon": 79.863
+    },
+    {
+      "id": "pick-cmb-pettah-market",
+      "title": "Pettah Market",
+      "category": "market",
+      "summary": "A dense bazaar where each street sells one thing, from spices to fabric to electronics; go early before the crush.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Pettah Market, Colombo",
+      "lat": 6.937,
+      "lon": 79.852
+    },
+    {
+      "id": "pick-cmb-dutch-hospital",
+      "title": "Dutch Hospital Shopping Precinct",
+      "category": "shopping",
+      "summary": "One of the city's oldest buildings, a colonial hospital turned into a courtyard of shops, bars and restaurants in Fort.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Dutch Hospital Shopping Precinct, Colombo",
+      "lat": 6.9338,
+      "lon": 79.8437
+    },
+    {
+      "id": "pick-cmb-ministry-of-crab",
+      "title": "Ministry of Crab",
+      "category": "restaurant",
+      "summary": "A crab restaurant in the Dutch Hospital known for huge Sri Lankan lagoon crabs in pepper or garlic chilli sauce; book ahead.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Ministry of Crab, Colombo",
+      "lat": 6.9336,
+      "lon": 79.8438
+    },
+    {
+      "id": "pick-cmb-pilawoos",
+      "title": "Hotel de Pilawoos",
+      "category": "street_food",
+      "summary": "A late-night Galle Road canteen famous for cheese kottu chopped on a griddle; a local after-party staple.",
+      "durationMin": 45,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Hotel de Pilawoos, Colombo",
+      "lat": 6.902,
+      "lon": 79.853
+    },
+    {
+      "id": "pick-cmb-green-cabin",
+      "title": "Green Cabin",
+      "category": "restaurant",
+      "summary": "A Galle Road restaurant open since the 1940s, best for Dutch Burgher lamprais wrapped in banana leaf and a lunchtime rice and curry.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Green Cabin, Colombo",
+      "lat": 6.89,
+      "lon": 79.856
+    },
+    {
+      "id": "pick-cmb-gallery-cafe",
+      "title": "Paradise Road The Gallery Café",
+      "category": "restaurant",
+      "summary": "A restaurant in Geoffrey Bawa's former office, with a courtyard pool and a small gallery; the black pork curry is a favourite.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Paradise Road The Gallery Café, Colombo",
+      "lat": 6.8975,
+      "lon": 79.855
+    },
+    {
+      "id": "pick-cmb-barefoot",
+      "title": "Barefoot",
+      "category": "shopping",
+      "summary": "A shop and café known for its handwoven cottons in bright colours, plus books, toys and a garden café.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Barefoot, Colombo",
+      "lat": 6.892,
+      "lon": 79.856
+    },
+    {
+      "id": "pick-cmb-arcade-independence-square",
+      "title": "Arcade Independence Square",
+      "category": "shopping",
+      "summary": "Restored colonial buildings near Independence Hall turned into an open-air arcade of shops, cafés and a cinema.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Arcade Independence Square, Colombo",
+      "lat": 6.903,
+      "lon": 79.867
+    },
+    {
+      "id": "pick-cmb-galle-face-hotel",
+      "title": "Galle Face Hotel",
+      "category": "bar",
+      "summary": "An 1864 seafront hotel whose verandah bar is the classic spot for a sundowner as the flag is lowered at sunset.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Galle Face Hotel, Colombo",
+      "lat": 6.921,
+      "lon": 79.846
+    },
+    {
+      "id": "pick-cmb-premadasa-stadium",
+      "title": "R. Premadasa Stadium",
+      "category": "sports_venue",
+      "summary": "The country's biggest cricket ground, home to international matches; a home game brings a roaring, music-filled crowd.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "R. Premadasa Stadium, Colombo",
+      "lat": 6.94,
+      "lon": 79.872
+    },
+    {
+      "id": "pick-cmb-negombo-fish-market",
+      "title": "Negombo Fish Market",
+      "category": "market",
+      "summary": "A beach where fish are spread to dry in the sun and the morning catch is auctioned, near the old Dutch town of Negombo.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Lellama Fish Market, Negombo",
+      "lat": 7.212,
+      "lon": 79.837,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-cmb-galle-fort",
+      "title": "Galle Fort",
+      "category": "historic_site",
+      "summary": "A walled Dutch colonial town on a headland, a UNESCO site of ramparts, a lighthouse and lanes of shops and cafés.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Galle Fort, Colombo",
+      "lat": 6.027,
+      "lon": 80.217,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-cmb-fort",
+      "name": "Colombo Fort",
+      "vibes": [
+        "central",
+        "transit",
+        "culture"
+      ],
+      "lat": 6.934,
+      "lon": 79.845
+    },
+    {
+      "id": "area-cmb-kollupitiya",
+      "name": "Kollupitiya (Colombo 3)",
+      "vibes": [
+        "central",
+        "food",
+        "nightlife"
+      ],
+      "lat": 6.91,
+      "lon": 79.851
+    },
+    {
+      "id": "area-cmb-cinnamon-gardens",
+      "name": "Cinnamon Gardens (Colombo 7)",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 6.91,
+      "lon": 79.865
+    },
+    {
+      "id": "area-cmb-mount-lavinia",
+      "name": "Mount Lavinia",
+      "vibes": [
+        "beach",
+        "quiet",
+        "budget"
+      ],
+      "lat": 6.836,
+      "lon": 79.865
+    }
+  ]
+}

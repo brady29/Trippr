@@ -14,8 +14,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Balboa Park, San Diego",
-      "lat": 32.731,
-      "lon": -117.146
+      "lat": 32.7308,
+      "lon": -117.15894,
+      "verified": {
+        "source": "overture",
+        "id": "2ba35a51-71b4-40c6-b348-504d592244c0",
+        "name": "Balboa park",
+        "distanceM": 1210,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.731,
+        "authorLon": -117.146
+      }
     },
     {
       "id": "pick-san-san-diego-zoo",
@@ -31,8 +41,18 @@
       ],
       "costCad": 95,
       "mapsQuery": "San Diego Zoo, San Diego",
-      "lat": 32.735,
-      "lon": -117.149
+      "lat": 32.73604,
+      "lon": -117.151,
+      "verified": {
+        "source": "overture",
+        "id": "433cb969-3de2-42c2-9bb5-9b7fd37a769e",
+        "name": "San Diego Zoo",
+        "distanceM": 220,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.735,
+        "authorLon": -117.149
+      }
     },
     {
       "id": "pick-san-san-diego-museum-of-art",
@@ -48,8 +68,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "San Diego Museum of Art, San Diego",
-      "lat": 32.732,
-      "lon": -117.15
+      "lat": 32.73203,
+      "lon": -117.15048,
+      "verified": {
+        "source": "overture",
+        "id": "be346e48-c4ef-4e94-96dd-1cba39b6854a",
+        "name": "San Diego Museum of Art",
+        "distanceM": 45,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.732,
+        "authorLon": -117.15
+      }
     },
     {
       "id": "pick-san-fleet-science-center",
@@ -66,8 +96,18 @@
       ],
       "costCad": 35,
       "mapsQuery": "Fleet Science Center, San Diego",
-      "lat": 32.731,
-      "lon": -117.147
+      "lat": 32.73081,
+      "lon": -117.14698,
+      "verified": {
+        "source": "overture",
+        "id": "eca93375-d9f8-4a76-93d8-8d3c41a00107",
+        "name": "Fleet Science Center",
+        "distanceM": 21,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.731,
+        "authorLon": -117.147
+      }
     },
     {
       "id": "pick-san-uss-midway-museum",
@@ -84,8 +124,18 @@
       ],
       "costCad": 50,
       "mapsQuery": "USS Midway Museum, San Diego",
-      "lat": 32.714,
-      "lon": -117.175
+      "lat": 32.71379,
+      "lon": -117.17504,
+      "verified": {
+        "source": "overture",
+        "id": "f312c8fa-5cc9-46a2-a81e-75872e538dfe",
+        "name": "USS Midway Museum",
+        "distanceM": 23,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.714,
+        "authorLon": -117.175
+      }
     },
     {
       "id": "pick-san-old-town-state-historic-park",
@@ -101,8 +151,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Old Town San Diego State Historic Park, San Diego",
-      "lat": 32.754,
-      "lon": -117.197
+      "lat": 32.75491,
+      "lon": -117.19773,
+      "verified": {
+        "source": "overture",
+        "id": "53fd0154-d183-413f-8840-50c2b819267d",
+        "name": "Old Town San Diego State Historic Park",
+        "distanceM": 122,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.754,
+        "authorLon": -117.197
+      }
     },
     {
       "id": "pick-san-cabrillo-national-monument",
@@ -118,8 +178,18 @@
         "families"
       ],
       "mapsQuery": "Cabrillo National Monument, San Diego",
-      "lat": 32.672,
-      "lon": -117.241
+      "lat": 32.67244,
+      "lon": -117.24149,
+      "verified": {
+        "source": "overture",
+        "id": "d8aec035-4454-4a2a-a424-ec2530f83187",
+        "name": "Cabrillo National Park",
+        "distanceM": 67,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 32.672,
+        "authorLon": -117.241
+      }
     },
     {
       "id": "pick-san-sunset-cliffs",
@@ -135,8 +205,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Sunset Cliffs Natural Park, San Diego",
-      "lat": 32.716,
-      "lon": -117.255
+      "lat": 32.71798,
+      "lon": -117.25491,
+      "verified": {
+        "source": "overture",
+        "id": "5d98e148-3a07-4d05-ad02-b3e66a0674d6",
+        "name": "Sunset Cliffs Natural Park",
+        "distanceM": 220,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.716,
+        "authorLon": -117.255
+      }
     },
     {
       "id": "pick-san-la-jolla-cove",
@@ -153,8 +233,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "La Jolla Cove, San Diego",
-      "lat": 32.85,
-      "lon": -117.272
+      "lat": 32.83598,
+      "lon": -117.27272,
+      "verified": {
+        "source": "overture",
+        "id": "52a97ca3-adf3-4769-b95d-639ca934d7f9",
+        "name": "The Cove At La Jolla",
+        "distanceM": 1561,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.85,
+        "authorLon": -117.272
+      }
     },
     {
       "id": "pick-san-torrey-pines",
@@ -169,8 +259,18 @@
         "views"
       ],
       "mapsQuery": "Torrey Pines State Natural Reserve, San Diego",
-      "lat": 32.92,
-      "lon": -117.253
+      "lat": 32.92094,
+      "lon": -117.25146,
+      "verified": {
+        "source": "overture",
+        "id": "8663090b-4ba2-40a2-8d9a-a4fa98991745",
+        "name": "Torrey Pines State Natural Reserve",
+        "distanceM": 178,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.92,
+        "authorLon": -117.253
+      }
     },
     {
       "id": "pick-san-birch-aquarium",
@@ -188,7 +288,8 @@
       "costCad": 40,
       "mapsQuery": "Birch Aquarium at Scripps, San Diego",
       "lat": 32.866,
-      "lon": -117.251
+      "lon": -117.251,
+      "verified": null
     },
     {
       "id": "pick-san-coronado-beach",
@@ -205,8 +306,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Coronado Beach, San Diego",
-      "lat": 32.681,
-      "lon": -117.18
+      "lat": 32.68153,
+      "lon": -117.17786,
+      "verified": {
+        "source": "overture",
+        "id": "122fd990-cf1d-404e-ae71-756211a0d76b",
+        "name": "Coronado Beach/Hotel Coronado",
+        "distanceM": 208,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.681,
+        "authorLon": -117.18
+      }
     },
     {
       "id": "pick-san-ocean-beach-pier",
@@ -222,8 +333,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Ocean Beach Pier, San Diego",
-      "lat": 32.749,
-      "lon": -117.256
+      "lat": 32.74801,
+      "lon": -117.25288,
+      "verified": {
+        "source": "overture",
+        "id": "f8afece3-e6c8-45c7-a748-d314322d5064",
+        "name": "Ocean Beach Pier",
+        "distanceM": 312,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.749,
+        "authorLon": -117.256
+      }
     },
     {
       "id": "pick-san-belmont-park",
@@ -238,8 +359,18 @@
         "families"
       ],
       "mapsQuery": "Belmont Park, San Diego",
-      "lat": 32.771,
-      "lon": -117.252
+      "lat": 32.77074,
+      "lon": -117.25166,
+      "verified": {
+        "source": "overture",
+        "id": "d80e6beb-8df4-4919-809d-3dde873a7461",
+        "name": "Belmont Park",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.771,
+        "authorLon": -117.252
+      }
     },
     {
       "id": "pick-san-mission-san-diego",
@@ -253,8 +384,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Mission Basilica San Diego de Alcalá, San Diego",
-      "lat": 32.784,
-      "lon": -117.106
+      "lat": 32.7845,
+      "lon": -117.10633,
+      "verified": {
+        "source": "overture",
+        "id": "3456e4a8-1185-4885-945b-c38f3831f5e1",
+        "name": "Mission Basilica San Diego de Alcala",
+        "distanceM": 63,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.784,
+        "authorLon": -117.106
+      }
     },
     {
       "id": "pick-san-chicano-park",
@@ -268,8 +409,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Chicano Park, San Diego",
-      "lat": 32.7,
-      "lon": -117.142
+      "lat": 32.70004,
+      "lon": -117.14308,
+      "verified": {
+        "source": "overture",
+        "id": "2127e97c-e2de-40e0-bf11-afd458f87659",
+        "name": "Chicano Park",
+        "distanceM": 101,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.7,
+        "authorLon": -117.142
+      }
     },
     {
       "id": "pick-san-gaslamp-quarter",
@@ -284,8 +435,18 @@
         "nightlife"
       ],
       "mapsQuery": "Gaslamp Quarter, San Diego",
-      "lat": 32.712,
-      "lon": -117.16
+      "lat": 32.71193,
+      "lon": -117.16028,
+      "verified": {
+        "source": "overture",
+        "id": "880d422f-8025-4d3b-a5a4-5ddb761b3fac",
+        "name": "Gaslamp Quarter",
+        "distanceM": 27,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.712,
+        "authorLon": -117.16
+      }
     },
     {
       "id": "pick-san-petco-park",
@@ -300,8 +461,18 @@
         "families"
       ],
       "mapsQuery": "Petco Park, San Diego",
-      "lat": 32.707,
-      "lon": -117.157
+      "lat": 32.70754,
+      "lon": -117.15699,
+      "verified": {
+        "source": "overture",
+        "id": "6872e2e8-ba66-4373-ba8d-35c4d1d30511",
+        "name": "Petco Park",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.707,
+        "authorLon": -117.157
+      }
     },
     {
       "id": "pick-san-little-italy-mercato",
@@ -316,8 +487,18 @@
         "families"
       ],
       "mapsQuery": "Little Italy Mercato, San Diego",
-      "lat": 32.725,
-      "lon": -117.169
+      "lat": 32.72317,
+      "lon": -117.16847,
+      "verified": {
+        "source": "overture",
+        "id": "4fbb89fb-c3d2-4d73-b177-9e3ea26a7b85",
+        "name": "Little Italy Mercato",
+        "distanceM": 210,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.725,
+        "authorLon": -117.169
+      }
     },
     {
       "id": "pick-san-liberty-public-market",
@@ -333,8 +514,18 @@
         "families"
       ],
       "mapsQuery": "Liberty Public Market, San Diego",
-      "lat": 32.739,
-      "lon": -117.212
+      "lat": 32.74003,
+      "lon": -117.21101,
+      "verified": {
+        "source": "overture",
+        "id": "bbd5c683-c0c9-4d49-9ce1-4c2d831c7fca",
+        "name": "Liberty Public Market",
+        "distanceM": 147,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.739,
+        "authorLon": -117.212
+      }
     },
     {
       "id": "pick-san-convoy-street",
@@ -347,8 +538,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Convoy Street, San Diego",
-      "lat": 32.823,
-      "lon": -117.155
+      "lat": 32.82,
+      "lon": -117.15577,
+      "verified": {
+        "source": "overture",
+        "id": "58942f4d-8a8f-445b-9069-3d9d76383191",
+        "name": "Convoy Strength",
+        "distanceM": 342,
+        "score": 0.815,
+        "release": "2026-12-16.0",
+        "authorLat": 32.823,
+        "authorLon": -117.155
+      }
     },
     {
       "id": "pick-san-las-cuatro-milpas",
@@ -361,8 +562,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Las Cuatro Milpas, San Diego",
-      "lat": 32.7,
-      "lon": -117.15
+      "lat": 32.69963,
+      "lon": -117.14511,
+      "verified": {
+        "source": "overture",
+        "id": "6290f72a-7c71-4859-a001-03a67ee83aba",
+        "name": "Las Cuatro Milpas",
+        "distanceM": 459,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.7,
+        "authorLon": -117.15
+      }
     },
     {
       "id": "pick-san-hodads",
@@ -376,7 +587,8 @@
       "goodFor": [],
       "mapsQuery": "Hodad's, San Diego",
       "lat": 32.748,
-      "lon": -117.25
+      "lon": -117.25,
+      "verified": null
     },
     {
       "id": "pick-san-safari-park",
@@ -392,9 +604,19 @@
       ],
       "costCad": 95,
       "mapsQuery": "San Diego Zoo Safari Park, San Diego",
-      "lat": 33.097,
-      "lon": -116.996,
-      "dayTrip": true
+      "lat": 33.09535,
+      "lon": -116.99691,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "c66d02fd-c540-4868-a21d-1ef3f78fba2e",
+        "name": "San Diego Zoo Safari Park",
+        "distanceM": 202,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.097,
+        "authorLon": -116.996
+      }
     },
     {
       "id": "pick-san-julian",
@@ -407,9 +629,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Julian, San Diego",
-      "lat": 33.079,
-      "lon": -116.602,
-      "dayTrip": true
+      "lat": 33.07819,
+      "lon": -116.60172,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "48053f08-cbb5-4138-8824-c9fa60b16e3e",
+        "name": "Julian Cafe & Bakery",
+        "distanceM": 94,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.079,
+        "authorLon": -116.602
+      }
     }
   ],
   "areas": [

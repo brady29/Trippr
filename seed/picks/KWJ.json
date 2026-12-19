@@ -15,8 +15,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "May 18th National Cemetery, Gwangju",
-      "lat": 35.239,
-      "lon": 126.94
+      "lat": 35.23532,
+      "lon": 126.94014,
+      "verified": {
+        "source": "overture",
+        "id": "31d67862-384d-4470-94e9-b555b18931c3",
+        "name": "May 18th National Cemetery",
+        "distanceM": 410,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.239,
+        "authorLon": 126.94
+      }
     },
     {
       "id": "pick-kwj-democracy-square",
@@ -31,8 +41,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "5·18 Democracy Square, Gwangju",
-      "lat": 35.147,
-      "lon": 126.919
+      "lat": 35.14762,
+      "lon": 126.91905,
+      "verified": {
+        "source": "overture",
+        "id": "0add4cdc-98ab-4c6e-bec8-5c82d4ce38ed",
+        "name": "18 민주광장",
+        "distanceM": 69,
+        "score": 0.941,
+        "release": "2026-12-16.0",
+        "authorLat": 35.147,
+        "authorLon": 126.919
+      }
     },
     {
       "id": "pick-kwj-acc",
@@ -49,8 +69,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Asia Culture Center, Gwangju",
-      "lat": 35.146,
-      "lon": 126.92
+      "lat": 35.14693,
+      "lon": 126.91987,
+      "verified": {
+        "source": "overture",
+        "id": "c531ff4c-4513-46e5-90db-9ea200fde36d",
+        "name": "국립아시아문화전당",
+        "distanceM": 104,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.146,
+        "authorLon": 126.92
+      }
     },
     {
       "id": "pick-kwj-yangnim-dong",
@@ -66,7 +96,8 @@
       "costCad": 0,
       "mapsQuery": "Yangnim-dong and Penguin Village, Gwangju",
       "lat": 35.139,
-      "lon": 126.914
+      "lon": 126.914,
+      "verified": null
     },
     {
       "id": "pick-kwj-national-museum",
@@ -84,8 +115,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Gwangju National Museum, Gwangju",
-      "lat": 35.189,
-      "lon": 126.884
+      "lat": 35.18897,
+      "lon": 126.88317,
+      "verified": {
+        "source": "overture",
+        "id": "0b40327b-42fa-430d-a744-8957db61776f",
+        "name": "국립광주박물관",
+        "distanceM": 75,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.189,
+        "authorLon": 126.884
+      }
     },
     {
       "id": "pick-kwj-museum-of-art",
@@ -102,8 +143,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Gwangju Museum of Art, Gwangju",
-      "lat": 35.183,
-      "lon": 126.888
+      "lat": 35.18324,
+      "lon": 126.88571,
+      "verified": {
+        "source": "overture",
+        "id": "8284b63a-8aec-475a-9875-9b4c9a86bc3a",
+        "name": "광주시립미술관",
+        "distanceM": 210,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.183,
+        "authorLon": 126.888
+      }
     },
     {
       "id": "pick-kwj-mudeungsan",
@@ -121,7 +172,8 @@
       "costCad": 0,
       "mapsQuery": "Mudeungsan National Park, Gwangju",
       "lat": 35.128,
-      "lon": 126.968
+      "lon": 126.968,
+      "verified": null
     },
     {
       "id": "pick-kwj-soswaewon",
@@ -136,8 +188,18 @@
       "goodFor": [],
       "costCad": 2,
       "mapsQuery": "Soswaewon Garden, Gwangju",
-      "lat": 35.183,
-      "lon": 127.015
+      "lat": 35.18383,
+      "lon": 127.01207,
+      "verified": {
+        "source": "overture",
+        "id": "27699933-a053-41d5-9bc3-9e858a10def4",
+        "name": "소쇄원",
+        "distanceM": 282,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.183,
+        "authorLon": 127.015
+      }
     },
     {
       "id": "pick-kwj-juknokwon",
@@ -154,8 +216,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Juknokwon Bamboo Forest, Gwangju",
-      "lat": 35.326,
-      "lon": 126.986
+      "lat": 35.32479,
+      "lon": 126.98663,
+      "verified": {
+        "source": "overture",
+        "id": "987434f2-718e-4e12-9d04-dbf97cd795f6",
+        "name": "죽녹원",
+        "distanceM": 147,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.326,
+        "authorLon": 126.986
+      }
     },
     {
       "id": "pick-kwj-metasequoia-road",
@@ -173,7 +245,8 @@
       "costCad": 2,
       "mapsQuery": "Damyang Metasequoia Road, Gwangju",
       "lat": 35.329,
-      "lon": 127.003
+      "lon": 127.003,
+      "verified": null
     },
     {
       "id": "pick-kwj-daein-market",
@@ -189,8 +262,18 @@
         "nightlife"
       ],
       "mapsQuery": "Daein Market, Gwangju",
-      "lat": 35.153,
-      "lon": 126.919
+      "lat": 35.15317,
+      "lon": 126.91725,
+      "verified": {
+        "source": "overture",
+        "id": "a6bba646-6392-4dba-befa-46ade97fc3f7",
+        "name": "Daein Art Market",
+        "distanceM": 160,
+        "score": 0.88,
+        "release": "2026-12-16.0",
+        "authorLat": 35.153,
+        "authorLon": 126.919
+      }
     },
     {
       "id": "pick-kwj-songjeong-market",
@@ -204,8 +287,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Songjeong Station Market, Gwangju",
-      "lat": 35.138,
-      "lon": 126.792
+      "lat": 35.13682,
+      "lon": 126.79214,
+      "verified": {
+        "source": "overture",
+        "id": "85eed5d5-3246-4084-8a9e-2a947c1c1bfe",
+        "name": "1913 송정역 시장",
+        "distanceM": 132,
+        "score": 0.909,
+        "release": "2026-12-16.0",
+        "authorLat": 35.138,
+        "authorLon": 126.792
+      }
     },
     {
       "id": "pick-kwj-tteokgalbi-street",
@@ -220,7 +313,8 @@
       "goodFor": [],
       "mapsQuery": "Songjeong Tteokgalbi Street, Gwangju",
       "lat": 35.14,
-      "lon": 126.795
+      "lon": 126.795,
+      "verified": null
     },
     {
       "id": "pick-kwj-chungjang-ro",
@@ -234,8 +328,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Chungjang-ro, Gwangju",
-      "lat": 35.149,
-      "lon": 126.914
+      "lat": 35.15036,
+      "lon": 126.91345,
+      "verified": {
+        "source": "overture",
+        "id": "31ca3640-7ba0-40ae-ab05-9bdc0739c408",
+        "name": "충장로카페",
+        "distanceM": 159,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 35.149,
+        "authorLon": 126.914
+      }
     },
     {
       "id": "pick-kwj-dongmyeong-dong",
@@ -249,8 +353,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Dongmyeong-dong, Gwangju",
-      "lat": 35.147,
-      "lon": 126.927
+      "lat": 35.15006,
+      "lon": 126.9242,
+      "verified": {
+        "source": "overture",
+        "id": "12ccb069-4403-4d51-8fe2-75f838b43761",
+        "name": "동명동 티앗",
+        "distanceM": 425,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 35.147,
+        "authorLon": 126.927
+      }
     },
     {
       "id": "pick-kwj-champions-field",
@@ -267,8 +381,18 @@
         "nightlife"
       ],
       "mapsQuery": "Gwangju-Kia Champions Field, Gwangju",
-      "lat": 35.168,
-      "lon": 126.889
+      "lat": 35.1683,
+      "lon": 126.889,
+      "verified": {
+        "source": "overture",
+        "id": "570b1e11-85d0-4de8-a495-ef68eed9642b",
+        "name": "광주기아챔피언스필드",
+        "distanceM": 33,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.168,
+        "authorLon": 126.889
+      }
     }
   ],
   "areas": [

@@ -18,8 +18,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Orange Isle, Changsha",
-      "lat": 28.185,
-      "lon": 112.959
+      "lat": 28.1841,
+      "lon": 112.961,
+      "verified": {
+        "source": "overture",
+        "id": "60fdf804-137a-4c88-bd09-76167f65c7f1",
+        "name": "Orange Isle",
+        "distanceM": 220,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.185,
+        "authorLon": 112.959
+      }
     },
     {
       "id": "pick-csx-yuelu-mountain",
@@ -36,8 +46,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Yuelu Mountain, Changsha",
-      "lat": 28.185,
-      "lon": 112.935
+      "lat": 28.18705,
+      "lon": 112.93729,
+      "verified": {
+        "source": "overture",
+        "id": "40651143-9def-40ed-bd8d-67a4ae631c4e",
+        "name": "岳麓山",
+        "distanceM": 320,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.185,
+        "authorLon": 112.935
+      }
     },
     {
       "id": "pick-csx-aiwan-pavilion",
@@ -54,8 +74,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Aiwan Pavilion, Changsha",
-      "lat": 28.185,
-      "lon": 112.937
+      "lat": 28.18406,
+      "lon": 112.9325,
+      "verified": {
+        "source": "overture",
+        "id": "c84687af-388d-40a5-a6e2-50e294fb7b4f",
+        "name": "爱晚亭",
+        "distanceM": 453,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.185,
+        "authorLon": 112.937
+      }
     },
     {
       "id": "pick-csx-yuelu-academy",
@@ -72,8 +102,18 @@
       ],
       "costCad": 9,
       "mapsQuery": "Yuelu Academy, Changsha",
-      "lat": 28.182,
-      "lon": 112.941
+      "lat": 28.18385,
+      "lon": 112.93536,
+      "verified": {
+        "source": "overture",
+        "id": "dbff3d67-d928-4b8e-a90e-92a853af0c27",
+        "name": "岳麓书院",
+        "distanceM": 589,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.182,
+        "authorLon": 112.941
+      }
     },
     {
       "id": "pick-csx-hunan-museum",
@@ -92,7 +132,8 @@
       "costCad": 0,
       "mapsQuery": "Hunan Museum, Changsha",
       "lat": 28.211,
-      "lon": 112.993
+      "lon": 112.993,
+      "verified": null
     },
     {
       "id": "pick-csx-martyrs-park",
@@ -109,8 +150,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Martyrs' Park, Changsha",
-      "lat": 28.215,
-      "lon": 112.995
+      "lat": 28.21361,
+      "lon": 112.99183,
+      "verified": {
+        "source": "overture",
+        "id": "2a72f7ac-f112-4f21-a7fe-60822e31d64b",
+        "name": "烈士公园",
+        "distanceM": 347,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.215,
+        "authorLon": 112.995
+      }
     },
     {
       "id": "pick-csx-tianxin-pavilion",
@@ -127,8 +178,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Tianxin Pavilion, Changsha",
-      "lat": 28.187,
-      "lon": 112.981
+      "lat": 28.18747,
+      "lon": 112.97609,
+      "verified": {
+        "source": "overture",
+        "id": "3d0f7d51-c6ee-4234-88f3-c3883903e8c3",
+        "name": "天心阁 TianXin Pavilion",
+        "distanceM": 484,
+        "score": 0.882,
+        "release": "2026-12-16.0",
+        "authorLat": 28.187,
+        "authorLon": 112.981
+      }
     },
     {
       "id": "pick-csx-kaifu-temple",
@@ -143,8 +204,18 @@
       "goodFor": [],
       "costCad": 2,
       "mapsQuery": "Kaifu Temple, Changsha",
-      "lat": 28.226,
-      "lon": 112.982
+      "lat": 28.2239,
+      "lon": 112.977,
+      "verified": {
+        "source": "overture",
+        "id": "490102e7-66d1-4904-a0ba-88c37f0d6a9b",
+        "name": "Kaifu Temple",
+        "distanceM": 543,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.226,
+        "authorLon": 112.982
+      }
     },
     {
       "id": "pick-csx-taiping-street",
@@ -162,7 +233,8 @@
       "costCad": 0,
       "mapsQuery": "Taiping Street, Changsha",
       "lat": 28.195,
-      "lon": 112.97
+      "lon": 112.97,
+      "verified": null
     },
     {
       "id": "pick-csx-huogongdian",
@@ -179,8 +251,18 @@
         "families"
       ],
       "mapsQuery": "Huogongdian, Changsha",
-      "lat": 28.193,
-      "lon": 112.974
+      "lat": 28.19748,
+      "lon": 112.9982,
+      "verified": {
+        "source": "overture",
+        "id": "dc3252a1-b831-4101-b9d4-5760c83e20f9",
+        "name": "火宫殿",
+        "distanceM": 2423,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.193,
+        "authorLon": 112.974
+      }
     },
     {
       "id": "pick-csx-pozi-street",
@@ -198,7 +280,8 @@
       ],
       "mapsQuery": "Pozi Street, Changsha",
       "lat": 28.193,
-      "lon": 112.972
+      "lon": 112.972,
+      "verified": null
     },
     {
       "id": "pick-csx-nanmenkou",
@@ -214,8 +297,18 @@
         "nightlife"
       ],
       "mapsQuery": "Nanmenkou, Changsha",
-      "lat": 28.183,
-      "lon": 112.975
+      "lat": 28.18731,
+      "lon": 112.9697,
+      "verified": {
+        "source": "overture",
+        "id": "f4cf17d0-841f-4a5d-ab22-3c1d884cdf47",
+        "name": "南门口",
+        "distanceM": 706,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.183,
+        "authorLon": 112.975
+      }
     },
     {
       "id": "pick-csx-huangxing-road",
@@ -231,8 +324,18 @@
         "nightlife"
       ],
       "mapsQuery": "Huangxing Road Pedestrian Street, Changsha",
-      "lat": 28.195,
-      "lon": 112.977
+      "lat": 28.1934,
+      "lon": 112.97088,
+      "verified": {
+        "source": "overture",
+        "id": "7ee30297-bc0c-40c8-827c-67996ec198df",
+        "name": "长沙黄兴路步行街",
+        "distanceM": 626,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 28.195,
+        "authorLon": 112.977
+      }
     },
     {
       "id": "pick-csx-ifs-changsha",
@@ -249,8 +352,18 @@
         "views"
       ],
       "mapsQuery": "Changsha IFS, Changsha",
-      "lat": 28.197,
-      "lon": 112.979
+      "lat": 28.19586,
+      "lon": 112.97335,
+      "verified": {
+        "source": "overture",
+        "id": "77215b69-76a6-4df4-92c8-0dc50b290ba9",
+        "name": "长沙国际金融中心",
+        "distanceM": 568,
+        "score": 0.806,
+        "release": "2026-12-16.0",
+        "authorLat": 28.197,
+        "authorLon": 112.979
+      }
     },
     {
       "id": "pick-csx-jiefang-west-road",
@@ -267,7 +380,8 @@
       ],
       "mapsQuery": "Jiefang West Road, Changsha",
       "lat": 28.194,
-      "lon": 112.975
+      "lon": 112.975,
+      "verified": null
     },
     {
       "id": "pick-csx-du-fu-river-pavilion",
@@ -285,7 +399,8 @@
       "costCad": 0,
       "mapsQuery": "Du Fu River Pavilion, Changsha",
       "lat": 28.193,
-      "lon": 112.963
+      "lon": 112.963,
+      "verified": null
     },
     {
       "id": "pick-csx-meixi-lake-arts-centre",
@@ -303,7 +418,8 @@
       ],
       "mapsQuery": "Meixi Lake International Culture and Arts Centre, Changsha",
       "lat": 28.2,
-      "lon": 112.885
+      "lon": 112.885,
+      "verified": null
     },
     {
       "id": "pick-csx-tongguan-kiln",
@@ -321,7 +437,8 @@
       "dayTrip": true,
       "mapsQuery": "Tongguan Ancient Town, Changsha",
       "lat": 28.44,
-      "lon": 112.83
+      "lon": 112.83,
+      "verified": null
     },
     {
       "id": "pick-csx-shaoshan",
@@ -338,7 +455,8 @@
       "dayTrip": true,
       "mapsQuery": "Shaoshan, Changsha",
       "lat": 27.917,
-      "lon": 112.525
+      "lon": 112.525,
+      "verified": null
     },
     {
       "id": "pick-csx-mount-heng",
@@ -355,8 +473,18 @@
       ],
       "dayTrip": true,
       "mapsQuery": "Mount Heng, Changsha",
-      "lat": 27.27,
-      "lon": 112.7
+      "lat": 27.2548,
+      "lon": 112.65573,
+      "verified": {
+        "source": "overture",
+        "id": "ab6ffe0f-6905-4e1d-bb76-4736bcc69473",
+        "name": "衡山",
+        "distanceM": 4691,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.27,
+        "authorLon": 112.7
+      }
     }
   ],
   "areas": [

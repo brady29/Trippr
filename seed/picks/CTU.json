@@ -17,8 +17,18 @@
       ],
       "costCad": 11,
       "mapsQuery": "Chengdu Research Base of Giant Panda Breeding, Chengdu",
-      "lat": 30.735,
-      "lon": 104.146
+      "lat": 30.7353,
+      "lon": 104.14342,
+      "verified": {
+        "source": "overture",
+        "id": "ce01a467-e49b-464f-a6b5-94cbc91ff5e5",
+        "name": "Chengdu Research Base Of Giant Panda Breeding",
+        "distanceM": 249,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.735,
+        "authorLon": 104.146
+      }
     },
     {
       "id": "pick-ctu-wenshu-monastery",
@@ -35,8 +45,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Wenshu Monastery, Chengdu",
-      "lat": 30.675,
-      "lon": 104.073
+      "lat": 30.67784,
+      "lon": 104.07003,
+      "verified": {
+        "source": "overture",
+        "id": "bd7e950a-0db5-435c-9df3-108fc10c13bb",
+        "name": "文殊院",
+        "distanceM": 425,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.675,
+        "authorLon": 104.073
+      }
     },
     {
       "id": "pick-ctu-kuanzhai-alley",
@@ -53,8 +73,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Kuanzhai Alley, Chengdu",
-      "lat": 30.67,
-      "lon": 104.055
+      "lat": 30.6659,
+      "lon": 104.05223,
+      "verified": {
+        "source": "overture",
+        "id": "8366a111-b609-48ad-8391-30bc9ad77b13",
+        "name": "宽窄巷子",
+        "distanceM": 528,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.67,
+        "authorLon": 104.055
+      }
     },
     {
       "id": "pick-ctu-jinli",
@@ -71,8 +101,18 @@
         "nightlife"
       ],
       "mapsQuery": "Jinli Ancient Street, Chengdu",
-      "lat": 30.645,
-      "lon": 104.049
+      "lat": 30.64736,
+      "lon": 104.04735,
+      "verified": {
+        "source": "overture",
+        "id": "de39ddc9-0596-4b81-a595-174db701c92b",
+        "name": "锦里",
+        "distanceM": 307,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.645,
+        "authorLon": 104.049
+      }
     },
     {
       "id": "pick-ctu-wuhou-shrine",
@@ -87,8 +127,18 @@
       "goodFor": [],
       "costCad": 10,
       "mapsQuery": "Wuhou Shrine, Chengdu",
-      "lat": 30.646,
-      "lon": 104.047
+      "lat": 30.6474,
+      "lon": 104.04726,
+      "verified": {
+        "source": "overture",
+        "id": "f7834ce0-e3e2-4b27-bdc9-60b56b4590ec",
+        "name": "武侯祠",
+        "distanceM": 158,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.646,
+        "authorLon": 104.047
+      }
     },
     {
       "id": "pick-ctu-du-fu-cottage",
@@ -103,8 +153,18 @@
       "goodFor": [],
       "costCad": 10,
       "mapsQuery": "Du Fu Thatched Cottage, Chengdu",
-      "lat": 30.66,
-      "lon": 104.028
+      "lat": 30.65847,
+      "lon": 104.02883,
+      "verified": {
+        "source": "overture",
+        "id": "18a097b7-db1e-4bdb-8828-c500821ec1ac",
+        "name": "Thatched Cottage of Du Fu",
+        "distanceM": 188,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.66,
+        "authorLon": 104.028
+      }
     },
     {
       "id": "pick-ctu-peoples-park",
@@ -121,8 +181,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "People's Park, Chengdu",
-      "lat": 30.657,
-      "lon": 104.057
+      "lat": 30.65956,
+      "lon": 104.05609,
+      "verified": {
+        "source": "overture",
+        "id": "ffc9b65a-fea2-4cfd-b78d-1147a3d6ae35",
+        "name": "人民公園",
+        "distanceM": 298,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.657,
+        "authorLon": 104.057
+      }
     },
     {
       "id": "pick-ctu-jinsha-site-museum",
@@ -141,7 +211,8 @@
       "costCad": 14,
       "mapsQuery": "Jinsha Site Museum, Chengdu",
       "lat": 30.681,
-      "lon": 104.012
+      "lon": 104.012,
+      "verified": null
     },
     {
       "id": "pick-ctu-sichuan-museum",
@@ -158,8 +229,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Sichuan Museum, Chengdu",
-      "lat": 30.66,
-      "lon": 104.035
+      "lat": 30.66027,
+      "lon": 104.03433,
+      "verified": {
+        "source": "overture",
+        "id": "e8a149aa-b0e4-430e-911c-836702f0acbc",
+        "name": "四川博物院",
+        "distanceM": 70,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.66,
+        "authorLon": 104.035
+      }
     },
     {
       "id": "pick-ctu-chengdu-museum",
@@ -177,8 +258,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Chengdu Museum, Chengdu",
-      "lat": 30.66,
-      "lon": 104.064
+      "lat": 30.65245,
+      "lon": 104.07355,
+      "verified": {
+        "source": "overture",
+        "id": "54f13fcf-da7e-46be-b42f-e4c68f439a79",
+        "name": "Chengdu Branch",
+        "distanceM": 1241,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.66,
+        "authorLon": 104.064
+      }
     },
     {
       "id": "pick-ctu-qingyang-palace",
@@ -194,7 +285,8 @@
       "costCad": 2,
       "mapsQuery": "Qingyang Palace, Chengdu",
       "lat": 30.664,
-      "lon": 104.04
+      "lon": 104.04,
+      "verified": null
     },
     {
       "id": "pick-ctu-shufeng-yayun",
@@ -212,8 +304,18 @@
         "nightlife"
       ],
       "mapsQuery": "Shufeng Yayun Sichuan Opera, Chengdu",
-      "lat": 30.668,
-      "lon": 104.039
+      "lat": 30.66006,
+      "lon": 104.04601,
+      "verified": {
+        "source": "overture",
+        "id": "9c093576-5600-4542-bb43-6df7e1dd7236",
+        "name": "蜀风雅韵",
+        "distanceM": 1108,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.668,
+        "authorLon": 104.039
+      }
     },
     {
       "id": "pick-ctu-wangjiang-pavilion",
@@ -230,8 +332,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Wangjiang Pavilion Park, Chengdu",
-      "lat": 30.632,
-      "lon": 104.091
+      "lat": 30.63202,
+      "lon": 104.08989,
+      "verified": {
+        "source": "overture",
+        "id": "aaadd8a2-1a7c-4156-92a3-26b91ea39f95",
+        "name": "望江楼公园",
+        "distanceM": 106,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.632,
+        "authorLon": 104.091
+      }
     },
     {
       "id": "pick-ctu-taikoo-li",
@@ -248,7 +360,8 @@
       ],
       "mapsQuery": "Taikoo Li and Chunxi Road, Chengdu",
       "lat": 30.654,
-      "lon": 104.083
+      "lon": 104.083,
+      "verified": null
     },
     {
       "id": "pick-ctu-chen-mapo-tofu",
@@ -264,8 +377,18 @@
         "rain"
       ],
       "mapsQuery": "Chen Mapo Tofu, Chengdu",
-      "lat": 30.668,
-      "lon": 104.042
+      "lat": 30.6669,
+      "lon": 104.06641,
+      "verified": {
+        "source": "overture",
+        "id": "ffad95e5-206d-42ce-b236-4c29de70748e",
+        "name": "陈麻婆豆腐",
+        "distanceM": 2338,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.668,
+        "authorLon": 104.042
+      }
     },
     {
       "id": "pick-ctu-jianshe-road",
@@ -282,7 +405,8 @@
       ],
       "mapsQuery": "Jianshe Road Food Street, Chengdu",
       "lat": 30.672,
-      "lon": 104.11
+      "lon": 104.11,
+      "verified": null
     },
     {
       "id": "pick-ctu-kuixinglou-street",
@@ -299,7 +423,8 @@
       ],
       "mapsQuery": "Kuixinglou Street, Chengdu",
       "lat": 30.668,
-      "lon": 104.058
+      "lon": 104.058,
+      "verified": null
     },
     {
       "id": "pick-ctu-little-bar",
@@ -316,7 +441,8 @@
       ],
       "mapsQuery": "Little Bar, Chengdu",
       "lat": 30.633,
-      "lon": 104.061
+      "lon": 104.061,
+      "verified": null
     },
     {
       "id": "pick-ctu-jiuyanqiao",
@@ -334,7 +460,8 @@
       ],
       "mapsQuery": "Jiuyanqiao Bar Street, Chengdu",
       "lat": 30.64,
-      "lon": 104.089
+      "lon": 104.089,
+      "verified": null
     },
     {
       "id": "pick-ctu-eastern-suburb-memory",
@@ -350,7 +477,8 @@
       "costCad": 0,
       "mapsQuery": "Eastern Suburb Memory, Chengdu",
       "lat": 30.669,
-      "lon": 104.125
+      "lon": 104.125,
+      "verified": null
     },
     {
       "id": "pick-ctu-huanglongxi",
@@ -368,8 +496,18 @@
       "costCad": 0,
       "dayTrip": true,
       "mapsQuery": "Huanglongxi Ancient Town, Chengdu",
-      "lat": 30.316,
-      "lon": 103.972
+      "lat": 30.31749,
+      "lon": 103.97055,
+      "verified": {
+        "source": "overture",
+        "id": "fbaaa81d-d42a-4298-bdfb-eb90ddea757c",
+        "name": "黄龙溪古镇",
+        "distanceM": 216,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.316,
+        "authorLon": 103.972
+      }
     },
     {
       "id": "pick-ctu-dujiangyan",
@@ -387,8 +525,18 @@
       "costCad": 16,
       "dayTrip": true,
       "mapsQuery": "Dujiangyan Irrigation System, Chengdu",
-      "lat": 31.002,
-      "lon": 103.606
+      "lat": 31.00167,
+      "lon": 103.60528,
+      "verified": {
+        "source": "overture",
+        "id": "0ae772d0-4577-49b5-a2a6-6256ed3fe220",
+        "name": "Dujiangyan Irrigation System",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.002,
+        "authorLon": 103.606
+      }
     },
     {
       "id": "pick-ctu-mount-qingcheng",
@@ -405,8 +553,18 @@
       ],
       "dayTrip": true,
       "mapsQuery": "Mount Qingcheng, Chengdu",
-      "lat": 30.9,
-      "lon": 103.57
+      "lat": 30.89991,
+      "lon": 103.5703,
+      "verified": {
+        "source": "overture",
+        "id": "75ef6898-2851-439f-9318-662017eb3bc0",
+        "name": "青城山",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.9,
+        "authorLon": 103.57
+      }
     },
     {
       "id": "pick-ctu-leshan-giant-buddha",
@@ -424,8 +582,18 @@
       "costCad": 16,
       "dayTrip": true,
       "mapsQuery": "Leshan Giant Buddha, Chengdu",
-      "lat": 29.545,
-      "lon": 103.769
+      "lat": 29.54719,
+      "lon": 103.76916,
+      "verified": {
+        "source": "overture",
+        "id": "1e22f299-ab98-4b39-a2fe-0fad25d401cb",
+        "name": "Leshan Giant Buddha",
+        "distanceM": 244,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.545,
+        "authorLon": 103.769
+      }
     }
   ],
   "areas": [

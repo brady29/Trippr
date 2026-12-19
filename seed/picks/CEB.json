@@ -1,0 +1,397 @@
+{
+  "city": "CEB",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-ceb-magellans-cross",
+      "title": "Magellan's Cross",
+      "category": "monument",
+      "summary": "A wooden cross said to hold the one planted by Magellan's men in 1521, kept under a chapel with a painted ceiling.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Magellan's Cross, Cebu",
+      "lat": 10.2936,
+      "lon": 123.9019
+    },
+    {
+      "id": "pick-ceb-basilica-santo-nino",
+      "title": "Basilica Minore del Santo Niño",
+      "category": "place_of_worship",
+      "summary": "The country's oldest Catholic church site, home of the Santo Niño statue; candle sellers dance prayers in the courtyard.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Basilica Minore del Santo Niño, Cebu",
+      "lat": 10.2944,
+      "lon": 123.902
+    },
+    {
+      "id": "pick-ceb-fort-san-pedro",
+      "title": "Fort San Pedro",
+      "category": "historic_site",
+      "summary": "The smallest and oldest triangular Spanish fort in the country, with a garden courtyard and views from its walls.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Fort San Pedro, Cebu",
+      "lat": 10.2925,
+      "lon": 123.9055
+    },
+    {
+      "id": "pick-ceb-cebu-cathedral",
+      "title": "Cebu Metropolitan Cathedral",
+      "category": "place_of_worship",
+      "summary": "The seat of the archdiocese, a baroque-style church a short walk from the Santo Niño basilica.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Cebu Metropolitan Cathedral, Cebu",
+      "lat": 10.2958,
+      "lon": 123.9014
+    },
+    {
+      "id": "pick-ceb-casa-gorordo",
+      "title": "Casa Gorordo Museum",
+      "category": "museum",
+      "summary": "A restored 19th-century house in the Parian district showing how a well-off Cebuano family lived, with a café in the garden.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Casa Gorordo Museum, Cebu",
+      "lat": 10.2988,
+      "lon": 123.9047
+    },
+    {
+      "id": "pick-ceb-yap-sandiego",
+      "title": "Yap-Sandiego Ancestral House",
+      "category": "museum",
+      "summary": "One of the oldest houses in the Philippines, a 1670s coral-stone and hardwood home still filled with antiques.",
+      "durationMin": 40,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Yap-Sandiego Ancestral House, Cebu",
+      "lat": 10.2978,
+      "lon": 123.905
+    },
+    {
+      "id": "pick-ceb-heritage-monument",
+      "title": "Heritage of Cebu Monument",
+      "category": "monument",
+      "summary": "A large sculpture in the Parian plaza depicting key moments in Cebu's history, from Lapu-Lapu to the Santo Niño.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Heritage of Cebu Monument, Cebu",
+      "lat": 10.2985,
+      "lon": 123.9054
+    },
+    {
+      "id": "pick-ceb-museo-sugbo",
+      "title": "Museo Sugbo",
+      "category": "museum",
+      "summary": "The provincial museum in a former coral-stone jail, with galleries on Cebu from pre-colonial trade to the war years.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Museo Sugbo, Cebu",
+      "lat": 10.302,
+      "lon": 123.906
+    },
+    {
+      "id": "pick-ceb-taoist-temple",
+      "title": "Cebu Taoist Temple",
+      "category": "temple_shrine",
+      "summary": "A colourful hillside temple in Beverly Hills with dragon roofs, steep stairs and a view over the city.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cebu Taoist Temple, Cebu",
+      "lat": 10.3365,
+      "lon": 123.8885
+    },
+    {
+      "id": "pick-ceb-temple-of-leah",
+      "title": "Temple of Leah",
+      "category": "landmark",
+      "summary": "A Roman-style temple built in the hills of Busay as a monument to love, with statues and a sweeping city view.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Temple of Leah, Cebu",
+      "lat": 10.3705,
+      "lon": 123.8725
+    },
+    {
+      "id": "pick-ceb-tops-lookout",
+      "title": "Tops Lookout",
+      "category": "viewpoint",
+      "summary": "A mountaintop viewpoint in Busay for the city lights and the islands beyond; go at dusk and take a jacket.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Tops Lookout, Cebu",
+      "lat": 10.374,
+      "lon": 123.87
+    },
+    {
+      "id": "pick-ceb-sirao-garden",
+      "title": "Sirao Flower Garden",
+      "category": "park_garden",
+      "summary": "A mountain garden of celosia flowers and photo props in the cool highlands above the city.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Sirao Flower Garden, Cebu",
+      "lat": 10.4005,
+      "lon": 123.8665
+    },
+    {
+      "id": "pick-ceb-plaza-independencia",
+      "title": "Plaza Independencia",
+      "category": "park_garden",
+      "summary": "A shady park next to Fort San Pedro with an obelisk to Legazpi, a calm spot between the downtown sights.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Plaza Independencia, Cebu",
+      "lat": 10.2935,
+      "lon": 123.9065
+    },
+    {
+      "id": "pick-ceb-mactan-shrine",
+      "title": "Mactan Shrine",
+      "nameLocal": "Liberty Shrine",
+      "category": "monument",
+      "summary": "The Lapu-Lapu statue and the marker of the 1521 battle where Magellan fell, with seafood grills just outside.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Mactan Shrine, Cebu",
+      "lat": 10.311,
+      "lon": 124.0155
+    },
+    {
+      "id": "pick-ceb-carbon-market",
+      "title": "Carbon Market",
+      "category": "market",
+      "summary": "The city's oldest and biggest market, for mangoes, dried fish, flowers and street food; go early and keep valuables close.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Carbon Market, Cebu",
+      "lat": 10.2925,
+      "lon": 123.8985
+    },
+    {
+      "id": "pick-ceb-taboan-market",
+      "title": "Taboan Public Market",
+      "category": "market",
+      "summary": "The place locals buy dried danggit and squid to take home, with dozens of stalls letting you taste before buying.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Taboan Public Market, Cebu",
+      "lat": 10.294,
+      "lon": 123.892
+    },
+    {
+      "id": "pick-ceb-larsian",
+      "title": "Larsian BBQ",
+      "category": "street_food",
+      "summary": "A sprawling barbecue market by Fuente Osmeña: pick skewers of pork, chicken and innards and eat them with puso hanging rice.",
+      "durationMin": 60,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Larsian BBQ, Cebu",
+      "lat": 10.3105,
+      "lon": 123.8925
+    },
+    {
+      "id": "pick-ceb-sugbo-mercado",
+      "title": "Sugbo Mercado",
+      "category": "street_food",
+      "summary": "An evening food market at IT Park with dozens of stalls for lechon, grilled seafood, desserts and drinks.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Sugbo Mercado, Cebu",
+      "lat": 10.3305,
+      "lon": 123.906
+    },
+    {
+      "id": "pick-ceb-ayala-center",
+      "title": "Ayala Center Cebu",
+      "category": "shopping",
+      "summary": "A large mall in the business park with a garden terrace of restaurants and cafés, an easy escape from the heat.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Ayala Center Cebu, Cebu",
+      "lat": 10.318,
+      "lon": 123.905
+    },
+    {
+      "id": "pick-ceb-sm-seaside",
+      "title": "SM Seaside City Cebu",
+      "category": "shopping",
+      "summary": "A huge seaside mall on the South Road Properties with a skating rink and a roof deck that looks across the water.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "SM Seaside City Cebu, Cebu",
+      "lat": 10.282,
+      "lon": 123.881
+    },
+    {
+      "id": "pick-ceb-kawasan-falls",
+      "title": "Kawasan Falls",
+      "category": "nature_spot",
+      "summary": "Turquoise pools and cascades in Badian, best combined with canyoneering down the river from upstream.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Kawasan Falls, Cebu",
+      "lat": 9.8065,
+      "lon": 123.374,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-ceb-moalboal",
+      "title": "Panagsama Beach",
+      "category": "sport_activity",
+      "summary": "Moalboal's dive village, where you can snorkel off the shore into a huge sardine run and spot sea turtles.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Panagsama Beach, Moalboal",
+      "lat": 9.945,
+      "lon": 123.37,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-ceb-cebu-business-park",
+      "name": "Cebu Business Park",
+      "vibes": [
+        "central",
+        "food",
+        "transit"
+      ],
+      "lat": 10.318,
+      "lon": 123.905
+    },
+    {
+      "id": "area-ceb-downtown",
+      "name": "Downtown and Colon",
+      "vibes": [
+        "culture",
+        "budget"
+      ],
+      "lat": 10.296,
+      "lon": 123.9
+    },
+    {
+      "id": "area-ceb-mactan",
+      "name": "Mactan Island",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 10.3,
+      "lon": 124.01
+    }
+  ]
+}

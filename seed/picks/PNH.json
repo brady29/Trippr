@@ -1,0 +1,380 @@
+{
+  "city": "PNH",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-pnh-royal-palace",
+      "title": "Royal Palace and Silver Pagoda",
+      "nameLocal": "ព្រះបរមរាជវាំង",
+      "category": "castle_palace",
+      "summary": "The king's residence with its golden throne hall and the Silver Pagoda, floored with silver tiles; cover shoulders and knees.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "costCad": 14,
+      "mapsQuery": "Royal Palace Phnom Penh",
+      "lat": 11.564,
+      "lon": 104.931
+    },
+    {
+      "id": "pick-pnh-national-museum",
+      "title": "National Museum of Cambodia",
+      "nameLocal": "សារមន្ទីរជាតិ",
+      "category": "museum",
+      "summary": "A red terracotta building holding the world's best collection of Khmer sculpture around a quiet lotus courtyard.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 14,
+      "mapsQuery": "National Museum of Cambodia, Phnom Penh",
+      "lat": 11.566,
+      "lon": 104.929
+    },
+    {
+      "id": "pick-pnh-tuol-sleng",
+      "title": "Tuol Sleng Genocide Museum",
+      "nameLocal": "សារមន្ទីរឧក្រិដ្ឋកម្មប្រល័យពូជសាសន៍ទួលស្លែង",
+      "category": "museum",
+      "summary": "The school that became the Khmer Rouge's S-21 prison; the audio guide carries the survivors' stories.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Tuol Sleng Genocide Museum, Phnom Penh",
+      "lat": 11.549,
+      "lon": 104.918
+    },
+    {
+      "id": "pick-pnh-choeung-ek",
+      "title": "Choeung Ek Genocidal Center",
+      "nameLocal": "ជើងឯក",
+      "category": "monument",
+      "summary": "The Killing Fields memorial where a glass stupa holds thousands of skulls; the audio guide is quiet and moving.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 8,
+      "mapsQuery": "Choeung Ek Genocidal Center, Phnom Penh",
+      "lat": 11.484,
+      "lon": 104.902
+    },
+    {
+      "id": "pick-pnh-wat-phnom",
+      "title": "Wat Phnom",
+      "nameLocal": "វត្តភ្នំ",
+      "category": "temple_shrine",
+      "summary": "The hilltop pagoda that gave the city its name, with a stupa, giant clock and locals praying for luck.",
+      "durationMin": 40,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 1,
+      "mapsQuery": "Wat Phnom, Phnom Penh",
+      "lat": 11.576,
+      "lon": 104.923
+    },
+    {
+      "id": "pick-pnh-wat-ounalom",
+      "title": "Wat Ounalom",
+      "nameLocal": "វត្តឧណ្ណាលោម",
+      "category": "temple_shrine",
+      "summary": "Seat of Cambodian Buddhism since the 15th century, facing the river, with a stupa said to hold a hair of the Buddha.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Wat Ounalom, Phnom Penh",
+      "lat": 11.571,
+      "lon": 104.93
+    },
+    {
+      "id": "pick-pnh-wat-langka",
+      "title": "Wat Langka",
+      "nameLocal": "វត្តលង្កា",
+      "category": "temple_shrine",
+      "summary": "A pagoda near the Independence Monument that holds free meditation sessions open to visitors several evenings a week.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Wat Langka, Phnom Penh",
+      "lat": 11.553,
+      "lon": 104.929
+    },
+    {
+      "id": "pick-pnh-independence-monument",
+      "title": "Independence Monument",
+      "nameLocal": "វិមានឯករាជ្យ",
+      "category": "monument",
+      "summary": "A lotus-shaped tower from 1958 marking independence from France, lit up at night in the middle of a grassy boulevard.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Independence Monument, Phnom Penh",
+      "lat": 11.556,
+      "lon": 104.928
+    },
+    {
+      "id": "pick-pnh-sisowath-quay",
+      "title": "Sisowath Quay",
+      "nameLocal": "មាត់ទន្លេ",
+      "category": "park_garden",
+      "summary": "The riverfront promenade where the Tonle Sap meets the Mekong, busy at dusk with aerobics classes and food carts.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sisowath Quay, Phnom Penh",
+      "lat": 11.569,
+      "lon": 104.931
+    },
+    {
+      "id": "pick-pnh-sunset-cruise",
+      "title": "Mekong sunset cruise",
+      "category": "tour",
+      "summary": "Boats from the riverside docks cruise past the palace and the Chroy Changvar peninsula as the sun goes down.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Sisowath Quay boat dock, Phnom Penh",
+      "lat": 11.574,
+      "lon": 104.928
+    },
+    {
+      "id": "pick-pnh-bophana-center",
+      "title": "Bophana Audiovisual Resource Center",
+      "category": "cultural_centre",
+      "summary": "Film and sound archive founded by Rithy Panh, with free screenings of Cambodian films and documentaries.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bophana Audiovisual Resource Center, Phnom Penh",
+      "lat": 11.57,
+      "lon": 104.926
+    },
+    {
+      "id": "pick-pnh-central-market",
+      "title": "Central Market",
+      "nameLocal": "ផ្សារធំថ្មី",
+      "category": "market",
+      "summary": "Phsar Thmei, an art deco dome with four arms of stalls selling jewellery, clothes and food under a yellow roof.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Central Market, Phnom Penh",
+      "lat": 11.57,
+      "lon": 104.921
+    },
+    {
+      "id": "pick-pnh-russian-market",
+      "title": "Russian Market",
+      "nameLocal": "ផ្សារទួលទំពូង",
+      "category": "market",
+      "summary": "Tuol Tom Poung market, a hot tin-roofed maze of crafts, factory-surplus clothes, spare parts and food stalls.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Russian Market, Phnom Penh",
+      "lat": 11.54,
+      "lon": 104.918
+    },
+    {
+      "id": "pick-pnh-orussey-market",
+      "title": "Orussey Market",
+      "nameLocal": "ផ្សារអូរឫស្សី",
+      "category": "market",
+      "summary": "A big local market on several floors where residents buy food, fabric and household goods; the food stalls are cheap.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Orussey Market, Phnom Penh",
+      "lat": 11.569,
+      "lon": 104.915
+    },
+    {
+      "id": "pick-pnh-night-market",
+      "title": "Phnom Penh Night Market",
+      "nameLocal": "ផ្សាររាត្រី",
+      "category": "street_food",
+      "summary": "Riverside weekend evenings: clothing stalls, a stage and a mat-seating food area serving grilled meats and noodles.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Phnom Penh Night Market, Phnom Penh",
+      "lat": 11.575,
+      "lon": 104.926
+    },
+    {
+      "id": "pick-pnh-elephant-bar",
+      "title": "Elephant Bar",
+      "category": "bar",
+      "summary": "The colonial-era bar of the 1929 Raffles Hotel Le Royal, with cocktails and a long happy hour in old-world surroundings.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Elephant Bar, Phnom Penh",
+      "lat": 11.577,
+      "lon": 104.918
+    },
+    {
+      "id": "pick-pnh-aeon-mall",
+      "title": "AEON Mall Phnom Penh",
+      "category": "shopping",
+      "summary": "A large air-conditioned mall near the river with a cinema, supermarket and a food court of Cambodian and Japanese stalls.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "AEON Mall Phnom Penh, Phnom Penh",
+      "lat": 11.549,
+      "lon": 104.933
+    },
+    {
+      "id": "pick-pnh-koh-dach",
+      "title": "Koh Dach silk island",
+      "nameLocal": "កោះដាច់",
+      "category": "nature_spot",
+      "summary": "A rural Mekong island of weaving villages and fruit farms, reached by ferry; cycle between the looms.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Koh Dach silk island, Phnom Penh",
+      "lat": 11.65,
+      "lon": 104.95
+    },
+    {
+      "id": "pick-pnh-oudong",
+      "title": "Oudong",
+      "nameLocal": "ឧដុង្គ",
+      "category": "historic_site",
+      "summary": "The former royal capital, a hill of stupas holding royal relics, with a climb of 500 steps and wide views over rice fields.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Oudong Mountain",
+      "lat": 11.825,
+      "lon": 104.741,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-pnh-phnom-tamao",
+      "title": "Phnom Tamao Wildlife Rescue Centre",
+      "nameLocal": "មជ្ឈមណ្ឌលសង្គ្រោះសត្វព្រៃភ្នំតាម៉ៅ",
+      "category": "aquarium_zoo",
+      "summary": "A rescue centre caring for tigers, elephants, gibbons and sun bears in forest enclosures south of the city.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Phnom Tamao Wildlife Rescue Center",
+      "lat": 11.278,
+      "lon": 104.803,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-pnh-riverside",
+      "name": "Riverside / Daun Penh",
+      "vibes": [
+        "central",
+        "nightlife",
+        "food"
+      ],
+      "lat": 11.57,
+      "lon": 104.929
+    },
+    {
+      "id": "area-pnh-bkk1",
+      "name": "BKK1",
+      "vibes": [
+        "food",
+        "quiet"
+      ],
+      "lat": 11.552,
+      "lon": 104.924
+    },
+    {
+      "id": "area-pnh-tuol-tom-poung",
+      "name": "Tuol Tom Poung",
+      "vibes": [
+        "food",
+        "budget"
+      ],
+      "lat": 11.54,
+      "lon": 104.918
+    }
+  ]
+}

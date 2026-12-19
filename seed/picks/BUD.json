@@ -18,7 +18,8 @@
       ],
       "mapsQuery": "Hungarian Parliament Building, Budapest",
       "lat": 47.507,
-      "lon": 19.046
+      "lon": 19.046,
+      "verified": null
     },
     {
       "id": "pick-bud-buda-castle",
@@ -35,8 +36,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Buda Castle, Budapest",
-      "lat": 47.496,
-      "lon": 19.04
+      "lat": 47.49619,
+      "lon": 19.03961,
+      "verified": {
+        "source": "overture",
+        "id": "b2012a61-d51d-4897-9cea-1ec5c24ad62d",
+        "name": "Buda Castle",
+        "distanceM": 36,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.496,
+        "authorLon": 19.04
+      }
     },
     {
       "id": "pick-bud-fishermans-bastion",
@@ -53,8 +64,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Fisherman's Bastion, Budapest",
-      "lat": 47.502,
-      "lon": 19.035
+      "lat": 47.50204,
+      "lon": 19.03457,
+      "verified": {
+        "source": "overture",
+        "id": "caf4aeb0-9cae-41f5-b75b-48039e5fcc7c",
+        "name": "Fisherman's Bastion",
+        "distanceM": 33,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.502,
+        "authorLon": 19.035
+      }
     },
     {
       "id": "pick-bud-matthias-church",
@@ -71,8 +92,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Matthias Church, Budapest",
-      "lat": 47.502,
-      "lon": 19.034
+      "lat": 47.50195,
+      "lon": 19.03421,
+      "verified": {
+        "source": "overture",
+        "id": "5f026e98-72e5-4527-a1ab-eab58d6d108c",
+        "name": "Mátyás Templom",
+        "distanceM": 17,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.502,
+        "authorLon": 19.034
+      }
     },
     {
       "id": "pick-bud-st-stephens-basilica",
@@ -90,8 +121,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "St. Stephen's Basilica, Budapest",
-      "lat": 47.501,
-      "lon": 19.054
+      "lat": 47.49712,
+      "lon": 19.0595,
+      "verified": {
+        "source": "overture",
+        "id": "9d71b6cb-ff01-4a48-87b8-768ca5fbfa4a",
+        "name": "St Stephen Basilica",
+        "distanceM": 597,
+        "score": 0.971,
+        "release": "2026-12-16.0",
+        "authorLat": 47.501,
+        "authorLon": 19.054
+      }
     },
     {
       "id": "pick-bud-opera",
@@ -107,8 +148,18 @@
         "rain"
       ],
       "mapsQuery": "Hungarian State Opera, Budapest",
-      "lat": 47.503,
-      "lon": 19.058
+      "lat": 47.50362,
+      "lon": 19.06355,
+      "verified": {
+        "source": "overture",
+        "id": "86c5deba-6d7e-4643-9ebb-6ffec71770ee",
+        "name": "Magyar Állami Operaház III. Emelet",
+        "distanceM": 422,
+        "score": 0.816,
+        "release": "2026-12-16.0",
+        "authorLat": 47.503,
+        "authorLon": 19.058
+      }
     },
     {
       "id": "pick-bud-dohany-synagogue",
@@ -124,8 +175,18 @@
         "rain"
       ],
       "mapsQuery": "Dohány Street Synagogue, Budapest",
-      "lat": 47.496,
-      "lon": 19.061
+      "lat": 47.49593,
+      "lon": 19.06064,
+      "verified": {
+        "source": "overture",
+        "id": "59e93e08-e64a-4b27-b07a-223fe2cfa198",
+        "name": "Dohány Street Synagogue",
+        "distanceM": 28,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.496,
+        "authorLon": 19.061
+      }
     },
     {
       "id": "pick-bud-shoes-danube",
@@ -140,8 +201,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Shoes on the Danube Bank, Budapest",
-      "lat": 47.505,
-      "lon": 19.045
+      "lat": 47.50397,
+      "lon": 19.0449,
+      "verified": {
+        "source": "overture",
+        "id": "eba71ff0-a94e-4dcd-bce8-be823514e284",
+        "name": "Shoes on the Danube Bank",
+        "distanceM": 114,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.505,
+        "authorLon": 19.045
+      }
     },
     {
       "id": "pick-bud-house-of-terror",
@@ -158,8 +229,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "House of Terror, Budapest",
-      "lat": 47.507,
-      "lon": 19.065
+      "lat": 47.50686,
+      "lon": 19.06517,
+      "verified": {
+        "source": "overture",
+        "id": "7c7cdd43-2e12-4163-baff-5d43693e9c71",
+        "name": "House of Terror Museum",
+        "distanceM": 20,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.507,
+        "authorLon": 19.065
+      }
     },
     {
       "id": "pick-bud-museum-fine-arts",
@@ -176,8 +257,18 @@
       ],
       "costCad": 20,
       "mapsQuery": "Museum of Fine Arts, Budapest",
-      "lat": 47.516,
-      "lon": 19.076
+      "lat": 47.5159,
+      "lon": 19.07674,
+      "verified": {
+        "source": "overture",
+        "id": "14c09a43-a2d3-4271-adec-502e253b0cb8",
+        "name": "Szépművészeti Múzeum",
+        "distanceM": 57,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.516,
+        "authorLon": 19.076
+      }
     },
     {
       "id": "pick-bud-hospital-in-the-rock",
@@ -193,8 +284,18 @@
         "rain"
       ],
       "mapsQuery": "Hospital in the Rock, Budapest",
-      "lat": 47.501,
-      "lon": 19.033
+      "lat": 47.50078,
+      "lon": 19.03143,
+      "verified": {
+        "source": "overture",
+        "id": "49a664a3-625e-40ba-a2ff-5e1c676be02d",
+        "name": "Hospital in the Rock",
+        "distanceM": 120,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.501,
+        "authorLon": 19.033
+      }
     },
     {
       "id": "pick-bud-heroes-square",
@@ -209,8 +310,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Heroes' Square, Budapest",
-      "lat": 47.515,
-      "lon": 19.078
+      "lat": 47.51444,
+      "lon": 19.07694,
+      "verified": {
+        "source": "overture",
+        "id": "9485d7f3-4b47-4580-b60f-f9966ea4f3c0",
+        "name": "Hősök tere",
+        "distanceM": 101,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.515,
+        "authorLon": 19.078
+      }
     },
     {
       "id": "pick-bud-chain-bridge",
@@ -227,8 +338,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Széchenyi Chain Bridge, Budapest",
-      "lat": 47.499,
-      "lon": 19.044
+      "lat": 47.49896,
+      "lon": 19.05127,
+      "verified": {
+        "source": "overture",
+        "id": "cd994f6d-01a7-4da0-9bba-9dc08703e4d1",
+        "name": "Széchenyi Lánchíd",
+        "distanceM": 546,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.499,
+        "authorLon": 19.044
+      }
     },
     {
       "id": "pick-bud-gellert-hill",
@@ -245,8 +366,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Gellért Hill, Budapest",
-      "lat": 47.487,
-      "lon": 19.045
+      "lat": 47.48478,
+      "lon": 19.05209,
+      "verified": {
+        "source": "overture",
+        "id": "93299017-b298-4bb1-a984-4f3b85de1117",
+        "name": "Gellért Hill Cave",
+        "distanceM": 587,
+        "score": 0.846,
+        "release": "2026-12-16.0",
+        "authorLat": 47.487,
+        "authorLon": 19.045
+      }
     },
     {
       "id": "pick-bud-margaret-island",
@@ -263,8 +394,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Margaret Island, Budapest",
-      "lat": 47.527,
-      "lon": 19.048
+      "lat": 47.52503,
+      "lon": 19.04668,
+      "verified": {
+        "source": "overture",
+        "id": "e8800e41-f826-4a5f-b867-dda8a9e54cdf",
+        "name": "Margit-sziget",
+        "distanceM": 240,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.527,
+        "authorLon": 19.048
+      }
     },
     {
       "id": "pick-bud-normafa",
@@ -282,8 +423,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Normafa, Budapest",
-      "lat": 47.507,
-      "lon": 18.962
+      "lat": 47.5033,
+      "lon": 18.9658,
+      "verified": {
+        "source": "overture",
+        "id": "83ec45db-0362-42b0-b514-88528884ff9a",
+        "name": "Normafa Park",
+        "distanceM": 501,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.507,
+        "authorLon": 18.962
+      }
     },
     {
       "id": "pick-bud-szechenyi-bath",
@@ -300,7 +451,8 @@
       ],
       "mapsQuery": "Széchenyi Thermal Bath, Budapest",
       "lat": 47.519,
-      "lon": 19.082
+      "lon": 19.082,
+      "verified": null
     },
     {
       "id": "pick-bud-rudas-bath",
@@ -316,8 +468,18 @@
         "rain"
       ],
       "mapsQuery": "Rudas Baths, Budapest",
-      "lat": 47.489,
-      "lon": 19.047
+      "lat": 47.48919,
+      "lon": 19.04784,
+      "verified": {
+        "source": "overture",
+        "id": "613c2a16-b150-4020-9b73-32977cbbc176",
+        "name": "Rudas Gyógyfürdő",
+        "distanceM": 67,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.489,
+        "authorLon": 19.047
+      }
     },
     {
       "id": "pick-bud-szimpla-kert",
@@ -334,7 +496,8 @@
       ],
       "mapsQuery": "Szimpla Kert, Budapest",
       "lat": 47.497,
-      "lon": 19.063
+      "lon": 19.063,
+      "verified": null
     },
     {
       "id": "pick-bud-gozsdu-udvar",
@@ -350,8 +513,18 @@
         "nightlife"
       ],
       "mapsQuery": "Gozsdu Udvar, Budapest",
-      "lat": 47.498,
-      "lon": 19.06
+      "lat": 47.49876,
+      "lon": 19.05881,
+      "verified": {
+        "source": "overture",
+        "id": "88fd961f-7608-40e5-9888-953f4bc93aa1",
+        "name": "Cafe Vian Gozsdu Udvar",
+        "distanceM": 123,
+        "score": 0.846,
+        "release": "2026-12-16.0",
+        "authorLat": 47.498,
+        "authorLon": 19.06
+      }
     },
     {
       "id": "pick-bud-great-market-hall",
@@ -367,8 +540,18 @@
         "rain"
       ],
       "mapsQuery": "Great Market Hall, Budapest",
-      "lat": 47.487,
-      "lon": 19.058
+      "lat": 47.48722,
+      "lon": 19.05825,
+      "verified": {
+        "source": "overture",
+        "id": "d122006a-05f8-41fb-be97-4714080a0fac",
+        "name": "Great market hall",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.487,
+        "authorLon": 19.058
+      }
     },
     {
       "id": "pick-bud-new-york-cafe",
@@ -384,8 +567,18 @@
         "rain"
       ],
       "mapsQuery": "New York Café, Budapest",
-      "lat": 47.499,
-      "lon": 19.071
+      "lat": 47.49872,
+      "lon": 19.07045,
+      "verified": {
+        "source": "overture",
+        "id": "f8e68d0e-cc54-4343-8833-cd24769a2123",
+        "name": "New York Café",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.499,
+        "authorLon": 19.071
+      }
     },
     {
       "id": "pick-bud-gerbeaud",
@@ -401,8 +594,18 @@
         "rain"
       ],
       "mapsQuery": "Gerbeaud, Budapest",
-      "lat": 47.497,
-      "lon": 19.051
+      "lat": 47.49693,
+      "lon": 19.05019,
+      "verified": {
+        "source": "overture",
+        "id": "4edf7b26-bb7b-4728-afa3-559a764e0651",
+        "name": "Café Gerbeaud",
+        "distanceM": 61,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.497,
+        "authorLon": 19.051
+      }
     },
     {
       "id": "pick-bud-szentendre",
@@ -420,8 +623,18 @@
       "costCad": 0,
       "mapsQuery": "Szentendre, Szentendre",
       "dayTrip": true,
-      "lat": 47.669,
-      "lon": 19.076
+      "lat": 47.66765,
+      "lon": 19.07665,
+      "verified": {
+        "source": "overture",
+        "id": "9753ff19-a4b0-4197-acbb-4d3bdabf61d0",
+        "name": "Szentendre",
+        "distanceM": 158,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.669,
+        "authorLon": 19.076
+      }
     },
     {
       "id": "pick-bud-esztergom",
@@ -438,8 +651,18 @@
       ],
       "mapsQuery": "Esztergom Basilica, Esztergom",
       "dayTrip": true,
-      "lat": 47.798,
-      "lon": 18.735
+      "lat": 47.79924,
+      "lon": 18.73734,
+      "verified": {
+        "source": "overture",
+        "id": "b24c8a67-3698-4f0e-9e22-7e9f20fff9f3",
+        "name": "Esztergomi Bazilika Kupola",
+        "distanceM": 223,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 47.798,
+        "authorLon": 18.735
+      }
     }
   ],
   "areas": [

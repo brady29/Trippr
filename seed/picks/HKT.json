@@ -1,0 +1,411 @@
+{
+  "city": "HKT",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-hkt-big-buddha",
+      "title": "Big Buddha",
+      "nameLocal": "พระพุทธมิ่งมงคลเอกนาคคีรี",
+      "category": "temple_shrine",
+      "summary": "45-metre white marble Buddha on the Nakkerd Hills between Chalong and Kata, with sea views over the south of the island.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Big Buddha, Phuket",
+      "lat": 7.828,
+      "lon": 98.313
+    },
+    {
+      "id": "pick-hkt-wat-chalong",
+      "title": "Wat Chalong",
+      "nameLocal": "วัดฉลอง",
+      "category": "temple_shrine",
+      "summary": "Phuket's busiest temple, whose tall chedi is said to hold a bone fragment of the Buddha; firecrackers pop out back.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Wat Chalong, Phuket",
+      "lat": 7.847,
+      "lon": 98.337
+    },
+    {
+      "id": "pick-hkt-old-town",
+      "title": "Phuket Old Town (Thalang Road)",
+      "nameLocal": "ถนนถลาง",
+      "category": "historic_site",
+      "summary": "Pastel Sino-Portuguese shophouses along Thalang, Dibuk and Soi Romanee, with cafés and old tin-mining mansions.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Phuket Old Town (Thalang Road), Phuket",
+      "lat": 7.886,
+      "lon": 98.388
+    },
+    {
+      "id": "pick-hkt-thaihua-museum",
+      "title": "Phuket Thaihua Museum",
+      "nameLocal": "พิพิธภัณฑ์ภูเก็ตไทยหัว",
+      "category": "museum",
+      "summary": "Former Chinese school on Krabi Road telling the story of Phuket's Hokkien tin miners, their food and wedding customs.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Phuket Thaihua Museum, Phuket",
+      "lat": 7.886,
+      "lon": 98.385
+    },
+    {
+      "id": "pick-hkt-jui-tui-shrine",
+      "title": "Jui Tui Shrine",
+      "nameLocal": "ศาลเจ้าจุ้ยตุ่ย",
+      "category": "temple_shrine",
+      "summary": "Red-lanterned Taoist shrine in the old town that sits at the heart of the Vegetarian Festival each October.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Jui Tui Shrine, Phuket",
+      "lat": 7.883,
+      "lon": 98.385
+    },
+    {
+      "id": "pick-hkt-khao-rang",
+      "title": "Khao Rang Viewpoint",
+      "nameLocal": "จุดชมวิวเขารัง",
+      "category": "viewpoint",
+      "summary": "Hill just north-west of Phuket Town with a lookout over the old town rooftops and Chalong Bay.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Khao Rang Viewpoint, Phuket",
+      "lat": 7.889,
+      "lon": 98.375
+    },
+    {
+      "id": "pick-hkt-promthep-cape",
+      "title": "Promthep Cape",
+      "nameLocal": "แหลมพรหมเทพ",
+      "category": "viewpoint",
+      "summary": "Headland at the island's southern tip where crowds gather for sunset over the Andaman Sea and the islets offshore.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Promthep Cape, Phuket",
+      "lat": 7.762,
+      "lon": 98.306
+    },
+    {
+      "id": "pick-hkt-karon-viewpoint",
+      "title": "Karon Viewpoint",
+      "nameLocal": "จุดชมวิวกะรน",
+      "category": "viewpoint",
+      "summary": "Roadside lookout over the three bays of Kata Noi, Kata and Karon, best in the late-afternoon light.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Karon Viewpoint, Phuket",
+      "lat": 7.802,
+      "lon": 98.305
+    },
+    {
+      "id": "pick-hkt-patong-beach",
+      "title": "Patong Beach",
+      "nameLocal": "หาดป่าตอง",
+      "category": "beach",
+      "summary": "Phuket's busiest beach, a 3 km arc of sand lined with hotels, with watersports by day and Bangla Road behind it.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Patong Beach, Phuket",
+      "lat": 7.896,
+      "lon": 98.296
+    },
+    {
+      "id": "pick-hkt-kata-beach",
+      "title": "Kata Beach",
+      "nameLocal": "หาดกะตะ",
+      "category": "beach",
+      "summary": "Family-friendly bay on the south-west coast with calm swimming in the dry season and beginner surf in the monsoon.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kata Beach, Phuket",
+      "lat": 7.82,
+      "lon": 98.298
+    },
+    {
+      "id": "pick-hkt-nai-harn-beach",
+      "title": "Nai Harn Beach",
+      "nameLocal": "หาดในหาน",
+      "category": "beach",
+      "summary": "Sheltered bay in the far south backed by a lake and park, less built-up than the west-coast resort beaches.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Nai Harn Beach, Phuket",
+      "lat": 7.776,
+      "lon": 98.304
+    },
+    {
+      "id": "pick-hkt-surin-beach",
+      "title": "Surin Beach",
+      "nameLocal": "หาดสุรินทร์",
+      "category": "beach",
+      "summary": "Steep, clean beach on the upmarket north-west coast, with casuarina shade and beach clubs at either end.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Surin Beach, Phuket",
+      "lat": 7.976,
+      "lon": 98.278
+    },
+    {
+      "id": "pick-hkt-gibbon-project",
+      "title": "Gibbon Rehabilitation Project",
+      "nameLocal": "โครงการคืนชะนีสู่ป่า",
+      "category": "nature_spot",
+      "summary": "Small centre beside Bang Pae Waterfall in Khao Phra Thaeo forest that rehabilitates rescued gibbons for release.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Gibbon Rehabilitation Project, Phuket",
+      "lat": 8.045,
+      "lon": 98.394
+    },
+    {
+      "id": "pick-hkt-banzaan-market",
+      "title": "Banzaan Fresh Market",
+      "nameLocal": "ตลาดบางลาสด",
+      "category": "market",
+      "summary": "Patong's covered fresh market, where upstairs stalls will cook the seafood you pick downstairs.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Banzaan Fresh Market, Phuket",
+      "lat": 7.892,
+      "lon": 98.3
+    },
+    {
+      "id": "pick-hkt-lard-yai",
+      "title": "Phuket Walking Street (Lard Yai)",
+      "nameLocal": "ถนนคนเดินหลาดใหญ่",
+      "category": "market",
+      "summary": "Sunday-evening market on Thalang Road with local snacks, crafts and performers among the old shophouses.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Phuket Walking Street (Lard Yai), Phuket",
+      "lat": 7.885,
+      "lon": 98.387
+    },
+    {
+      "id": "pick-hkt-mee-ton-poe",
+      "title": "Mee Ton Poe",
+      "nameLocal": "หมี่ต้นโพธิ์",
+      "category": "restaurant",
+      "summary": "Noodle shop by the clock-tower roundabout known since 1946 for Hokkien mee fried with egg and seafood.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mee Ton Poe, Phuket",
+      "lat": 7.888,
+      "lon": 98.391
+    },
+    {
+      "id": "pick-hkt-raya-restaurant",
+      "title": "Raya Restaurant",
+      "nameLocal": "ร้านอาหารระย้า",
+      "category": "restaurant",
+      "summary": "Old-town restaurant in a 1920s mansion on Dibuk Road, best known for its Phuket crab curry with rice noodles.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Raya Restaurant, Phuket",
+      "lat": 7.886,
+      "lon": 98.391
+    },
+    {
+      "id": "pick-hkt-bangla-road",
+      "title": "Bangla Road",
+      "nameLocal": "ถนนบางลา",
+      "category": "nightlife",
+      "summary": "Pedestrian strip off Patong Beach of neon bars, clubs and touts that only really gets going after 10pm.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Bangla Road, Phuket",
+      "lat": 7.893,
+      "lon": 98.299
+    },
+    {
+      "id": "pick-hkt-simon-cabaret",
+      "title": "Simon Cabaret",
+      "nameLocal": "ไซม่อน คาบาเร่ต์",
+      "category": "performance",
+      "summary": "Long-running ladyboy cabaret in Patong with sequinned costumes, big sets and lip-synced show tunes.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Simon Cabaret, Phuket",
+      "lat": 7.885,
+      "lon": 98.289
+    },
+    {
+      "id": "pick-hkt-phang-nga-bay",
+      "title": "Phang Nga Bay",
+      "nameLocal": "อ่าวพังงา",
+      "category": "nature_spot",
+      "summary": "Bay of limestone karsts north-east of the island, toured by longtail or sea canoe to James Bond Island and Koh Panyee.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Phang Nga Bay, Phuket",
+      "lat": 8.275,
+      "lon": 98.501,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-hkt-phi-phi",
+      "title": "Phi Phi Islands",
+      "nameLocal": "หมู่เกาะพีพี",
+      "category": "nature_spot",
+      "summary": "Twin islands about two hours by boat, with Maya Bay's cliffs and snorkelling in the clear water around Phi Phi Leh.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Phi Phi Islands, Phuket",
+      "lat": 7.74,
+      "lon": 98.77,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-hkt-patong",
+      "name": "Patong",
+      "vibes": [
+        "nightlife",
+        "beach",
+        "food"
+      ],
+      "lat": 7.896,
+      "lon": 98.299
+    },
+    {
+      "id": "area-hkt-kata-karon",
+      "name": "Kata and Karon",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 7.825,
+      "lon": 98.298
+    },
+    {
+      "id": "area-hkt-old-town",
+      "name": "Phuket Old Town",
+      "vibes": [
+        "culture",
+        "food",
+        "budget"
+      ],
+      "lat": 7.885,
+      "lon": 98.389
+    },
+    {
+      "id": "area-hkt-kamala",
+      "name": "Kamala",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 7.95,
+      "lon": 98.283
+    }
+  ]
+}

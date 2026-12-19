@@ -18,7 +18,8 @@
       "costCad": 0,
       "mapsQuery": "Römerberg, Frankfurt",
       "lat": 50.111,
-      "lon": 8.682
+      "lon": 8.682,
+      "verified": null
     },
     {
       "id": "pick-fra-new-old-town",
@@ -33,8 +34,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "New Old Town, Frankfurt",
-      "lat": 50.111,
-      "lon": 8.684
+      "lat": 50.1108,
+      "lon": 8.68402,
+      "verified": {
+        "source": "overture",
+        "id": "bcbdccce-8572-4c3a-8920-6865656f882e",
+        "name": "Neue Altstadt",
+        "distanceM": 22,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.111,
+        "authorLon": 8.684
+      }
     },
     {
       "id": "pick-fra-kaiserdom",
@@ -51,8 +62,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Frankfurt Cathedral, Frankfurt",
-      "lat": 50.111,
-      "lon": 8.685
+      "lat": 50.11069,
+      "lon": 8.68541,
+      "verified": {
+        "source": "overture",
+        "id": "d3663c50-32f3-41af-b7cd-04c970af3432",
+        "name": "Kaiserdom St. Bartholomäus",
+        "distanceM": 45,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.111,
+        "authorLon": 8.685
+      }
     },
     {
       "id": "pick-fra-staedel",
@@ -69,8 +90,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Städel Museum, Frankfurt",
-      "lat": 50.103,
-      "lon": 8.674
+      "lat": 50.1032,
+      "lon": 8.67386,
+      "verified": {
+        "source": "overture",
+        "id": "735e9384-c37c-47d3-883d-8a3bebba6e3b",
+        "name": "Städel Museum",
+        "distanceM": 24,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.103,
+        "authorLon": 8.674
+      }
     },
     {
       "id": "pick-fra-senckenberg",
@@ -89,7 +120,8 @@
       "costCad": 20,
       "mapsQuery": "Senckenberg Natural History Museum, Frankfurt",
       "lat": 50.118,
-      "lon": 8.652
+      "lon": 8.652,
+      "verified": null
     },
     {
       "id": "pick-fra-goethe-house",
@@ -106,8 +138,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Goethe House, Frankfurt",
-      "lat": 50.111,
-      "lon": 8.678
+      "lat": 50.1113,
+      "lon": 8.67763,
+      "verified": {
+        "source": "overture",
+        "id": "5651d36d-9e51-43a9-a081-f826b4cc59e2",
+        "name": "Goethe House",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.111,
+        "authorLon": 8.678
+      }
     },
     {
       "id": "pick-fra-mmk",
@@ -124,8 +166,18 @@
       ],
       "costCad": 18,
       "mapsQuery": "Museum of Modern Art, Frankfurt",
-      "lat": 50.112,
-      "lon": 8.685
+      "lat": 50.11189,
+      "lon": 8.68476,
+      "verified": {
+        "source": "overture",
+        "id": "b7907451-cc3f-4d80-b264-c776a0be3d21",
+        "name": "MMK Museum für Moderne Kunst",
+        "distanceM": 21,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.112,
+        "authorLon": 8.685
+      }
     },
     {
       "id": "pick-fra-alte-oper",
@@ -141,8 +193,18 @@
         "rain"
       ],
       "mapsQuery": "Alte Oper, Frankfurt",
-      "lat": 50.116,
-      "lon": 8.672
+      "lat": 50.11602,
+      "lon": 8.67189,
+      "verified": {
+        "source": "overture",
+        "id": "4ae850de-0e6e-4099-a3fd-e05ec2cf0d6d",
+        "name": "Alte Oper",
+        "distanceM": 8,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.116,
+        "authorLon": 8.672
+      }
     },
     {
       "id": "pick-fra-main-tower",
@@ -160,7 +222,8 @@
       "costCad": 15,
       "mapsQuery": "Main Tower, Frankfurt",
       "lat": 50.113,
-      "lon": 8.672
+      "lon": 8.672,
+      "verified": null
     },
     {
       "id": "pick-fra-eiserner-steg",
@@ -177,8 +240,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Iron Footbridge, Frankfurt",
-      "lat": 50.108,
-      "lon": 8.687
+      "lat": 50.10872,
+      "lon": 8.6811,
+      "verified": {
+        "source": "overture",
+        "id": "e9c23311-85d0-4f07-910d-066c75e44d96",
+        "name": "Eiserner Steg Coffee & Drinks",
+        "distanceM": 428,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 50.108,
+        "authorLon": 8.687
+      }
     },
     {
       "id": "pick-fra-palmengarten",
@@ -196,8 +269,18 @@
       ],
       "costCad": 13,
       "mapsQuery": "Palmengarten, Frankfurt",
-      "lat": 50.124,
-      "lon": 8.657
+      "lat": 50.12352,
+      "lon": 8.65594,
+      "verified": {
+        "source": "overture",
+        "id": "eb71bea2-161e-497f-a67c-f195948ff65c",
+        "name": "Palmengarten",
+        "distanceM": 93,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.124,
+        "authorLon": 8.657
+      }
     },
     {
       "id": "pick-fra-nizza-park",
@@ -214,8 +297,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Nizza Garden, Frankfurt",
-      "lat": 50.106,
-      "lon": 8.672
+      "lat": 50.10723,
+      "lon": 8.6695,
+      "verified": {
+        "source": "overture",
+        "id": "8f75aeac-f10d-48d3-aa64-4c77a4b1c2c8",
+        "name": "Hotel Nizza",
+        "distanceM": 224,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.106,
+        "authorLon": 8.672
+      }
     },
     {
       "id": "pick-fra-frankfurt-zoo",
@@ -232,8 +325,18 @@
       ],
       "costCad": 20,
       "mapsQuery": "Frankfurt Zoo, Frankfurt",
-      "lat": 50.117,
-      "lon": 8.7
+      "lat": 50.1164,
+      "lon": 8.69939,
+      "verified": {
+        "source": "overture",
+        "id": "3a968b6e-919c-4390-a863-b762b48d798c",
+        "name": "Zoo Frankfurt",
+        "distanceM": 80,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.117,
+        "authorLon": 8.7
+      }
     },
     {
       "id": "pick-fra-grosser-feldberg",
@@ -250,8 +353,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Großer Feldberg, Frankfurt",
-      "lat": 50.232,
-      "lon": 8.457
+      "lat": 50.23381,
+      "lon": 8.45796,
+      "verified": {
+        "source": "overture",
+        "id": "a9aa05d8-62f0-42be-a82f-f540b9ca11ed",
+        "name": "Großer Feldberg",
+        "distanceM": 213,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.232,
+        "authorLon": 8.457
+      }
     },
     {
       "id": "pick-fra-kleinmarkthalle",
@@ -268,7 +381,8 @@
       ],
       "mapsQuery": "Kleinmarkthalle, Frankfurt",
       "lat": 50.113,
-      "lon": 8.684
+      "lon": 8.684,
+      "verified": null
     },
     {
       "id": "pick-fra-adolf-wagner",
@@ -282,8 +396,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Apfelwein Wagner, Frankfurt",
-      "lat": 50.101,
-      "lon": 8.682
+      "lat": 50.10054,
+      "lon": 8.68192,
+      "verified": {
+        "source": "overture",
+        "id": "cbb35488-92c8-4936-9763-bf5a4dba2adf",
+        "name": "Apfelwein Wagner",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.101,
+        "authorLon": 8.682
+      }
     },
     {
       "id": "pick-fra-fressgass",
@@ -297,8 +421,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Fressgass, Frankfurt",
-      "lat": 50.115,
-      "lon": 8.675
+      "lat": 50.11448,
+      "lon": 8.67497,
+      "verified": {
+        "source": "overture",
+        "id": "f50a1810-d095-4317-8017-2f50d3ebbfb5",
+        "name": "Freßgass",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.115,
+        "authorLon": 8.675
+      }
     },
     {
       "id": "pick-fra-berger-strasse",
@@ -312,8 +446,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Berger Straße, Frankfurt",
-      "lat": 50.124,
-      "lon": 8.7
+      "lat": 50.12341,
+      "lon": 8.70233,
+      "verified": {
+        "source": "overture",
+        "id": "18df3642-be98-495d-b712-8cfffec2ce94",
+        "name": "Berger Straße",
+        "distanceM": 178,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.124,
+        "authorLon": 8.7
+      }
     },
     {
       "id": "pick-fra-zeil",
@@ -329,8 +473,18 @@
         "rain"
       ],
       "mapsQuery": "Zeil, Frankfurt",
-      "lat": 50.114,
-      "lon": 8.687
+      "lat": 50.11498,
+      "lon": 8.69242,
+      "verified": {
+        "source": "overture",
+        "id": "7e7faa38-2918-4ee4-b46f-e3a7af8538ce",
+        "name": "Hotel Zeil",
+        "distanceM": 402,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.114,
+        "authorLon": 8.687
+      }
     },
     {
       "id": "pick-fra-deutsche-bank-park",
@@ -344,8 +498,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Deutsche Bank Park, Frankfurt",
-      "lat": 50.069,
-      "lon": 8.645
+      "lat": 50.06856,
+      "lon": 8.64544,
+      "verified": {
+        "source": "overture",
+        "id": "a1a30421-1e3c-49d1-8a43-38e0b8e3f567",
+        "name": "Deutsche Bank Park",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.069,
+        "authorLon": 8.645
+      }
     },
     {
       "id": "pick-fra-heidelberg-castle",
@@ -363,8 +527,18 @@
       "costCad": 15,
       "mapsQuery": "Heidelberg Castle, Heidelberg",
       "dayTrip": true,
-      "lat": 49.41,
-      "lon": 8.715
+      "lat": 49.41055,
+      "lon": 8.71583,
+      "verified": {
+        "source": "overture",
+        "id": "bf449f76-f73b-4ad9-a794-aab1e44cb357",
+        "name": "Heidelberger Schloss",
+        "distanceM": 86,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.41,
+        "authorLon": 8.715
+      }
     },
     {
       "id": "pick-fra-niederwald-monument",
@@ -381,8 +555,18 @@
       ],
       "mapsQuery": "Niederwald Monument, Rüdesheim am Rhein",
       "dayTrip": true,
-      "lat": 49.981,
-      "lon": 7.903
+      "lat": 49.98108,
+      "lon": 7.89988,
+      "verified": {
+        "source": "overture",
+        "id": "720cde92-ba70-418b-bb54-b1fa53c8b401",
+        "name": "Niederwald Monument",
+        "distanceM": 223,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.981,
+        "authorLon": 7.903
+      }
     }
   ],
   "areas": [

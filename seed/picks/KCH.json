@@ -1,0 +1,307 @@
+{
+  "city": "KCH",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-kch-waterfront",
+      "title": "Kuching Waterfront",
+      "category": "viewpoint",
+      "summary": "Riverside promenade facing the Astana and Fort Margherita, busiest at sunset when the river taxis cross.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kuching Waterfront, Kuching",
+      "lat": 1.558,
+      "lon": 110.348
+    },
+    {
+      "id": "pick-kch-darul-hana-bridge",
+      "title": "Darul Hana Bridge",
+      "nameLocal": "Jambatan Darul Hana",
+      "category": "landmark",
+      "summary": "S-shaped pedestrian bridge across the Sarawak River, lit up at night, linking the waterfront to the north bank.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Darul Hana Bridge, Kuching",
+      "lat": 1.561,
+      "lon": 110.347
+    },
+    {
+      "id": "pick-kch-fort-margherita",
+      "title": "Fort Margherita",
+      "nameLocal": "Kubu Margherita",
+      "category": "historic_site",
+      "summary": "White 1879 fort built by Rajah Charles Brooke on the north bank, now a museum of the Brooke era.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Fort Margherita, Kuching",
+      "lat": 1.562,
+      "lon": 110.349
+    },
+    {
+      "id": "pick-kch-borneo-cultures-museum",
+      "title": "Borneo Cultures Museum",
+      "nameLocal": "Muzium Budaya Borneo",
+      "category": "museum",
+      "summary": "Large modern museum of Sarawak's peoples, crafts and history, with a children's gallery on the top floor.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Borneo Cultures Museum, Kuching",
+      "lat": 1.555,
+      "lon": 110.344
+    },
+    {
+      "id": "pick-kch-old-courthouse",
+      "title": "Old Courthouse",
+      "category": "historic_site",
+      "summary": "Colonnaded 1874 courthouse complex of the Brooke rajahs, now a heritage centre with cafés.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Old Courthouse, Kuching",
+      "lat": 1.558,
+      "lon": 110.346
+    },
+    {
+      "id": "pick-kch-tua-pek-kong",
+      "title": "Tua Pek Kong Temple",
+      "nameLocal": "大伯公庙",
+      "category": "temple_shrine",
+      "summary": "Colourful Chinese temple facing the river, said to be the oldest in Kuching, with incense drifting over the road.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Tua Pek Kong Temple, Kuching",
+      "lat": 1.557,
+      "lon": 110.349
+    },
+    {
+      "id": "pick-kch-main-bazaar",
+      "title": "Main Bazaar",
+      "category": "shopping",
+      "summary": "Row of old shophouses along the waterfront selling Iban textiles, beadwork, pepper and Sarawak handicrafts.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Main Bazaar, Kuching",
+      "lat": 1.558,
+      "lon": 110.347
+    },
+    {
+      "id": "pick-kch-carpenter-street",
+      "title": "Carpenter Street",
+      "nameLocal": "Jalan Carpenter",
+      "category": "historic_site",
+      "summary": "Old Chinatown street of shophouses, small temples and kopitiams just behind the Main Bazaar.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Carpenter Street, Kuching",
+      "lat": 1.557,
+      "lon": 110.346
+    },
+    {
+      "id": "pick-kch-india-street",
+      "title": "India Street",
+      "nameLocal": "Jalan India",
+      "category": "shopping",
+      "summary": "Pedestrian mall of textile and spice shops leading to a tiny mosque hidden in the lane behind.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "India Street, Kuching",
+      "lat": 1.558,
+      "lon": 110.343
+    },
+    {
+      "id": "pick-kch-old-mosque",
+      "title": "Kuching Old Mosque",
+      "nameLocal": "Masjid Bandaraya Kuching",
+      "category": "place_of_worship",
+      "summary": "Gold-domed former state mosque on a small hill above the river, rebuilt in 1968 on an older site.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Kuching Old Mosque, Kuching",
+      "lat": 1.559,
+      "lon": 110.342
+    },
+    {
+      "id": "pick-kch-great-cat",
+      "title": "Great Cat of Kuching",
+      "category": "landmark",
+      "summary": "Kitsch white cat statue at the Padungan roundabout, the city's favourite photo stop for its feline name.",
+      "durationMin": 15,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Great Cat of Kuching, Kuching",
+      "lat": 1.555,
+      "lon": 110.355
+    },
+    {
+      "id": "pick-kch-top-spot",
+      "title": "Top Spot Food Court",
+      "category": "street_food",
+      "summary": "Rooftop seafood food court on a car park, where you pick fish, prawns and midin fern from the stalls' displays.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Top Spot Food Court, Kuching",
+      "lat": 1.556,
+      "lon": 110.352
+    },
+    {
+      "id": "pick-kch-choon-hui",
+      "title": "Choon Hui Cafe",
+      "category": "restaurant",
+      "summary": "Corner coffee shop famous for Sarawak laksa, with prawns and omelette strips in a spiced coconut broth.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Choon Hui Cafe, Kuching",
+      "lat": 1.551,
+      "lon": 110.355
+    },
+    {
+      "id": "pick-kch-satok-market",
+      "title": "Satok Weekend Market",
+      "nameLocal": "Pasar Satok",
+      "category": "market",
+      "summary": "Weekend market where Dayak traders bring jungle ferns, wild fruit, rice and handicrafts to town.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Satok Weekend Market, Kuching",
+      "lat": 1.549,
+      "lon": 110.335
+    },
+    {
+      "id": "pick-kch-semenggoh",
+      "title": "Semenggoh Wildlife Centre",
+      "nameLocal": "Pusat Hidupan Liar Semenggoh",
+      "category": "nature_spot",
+      "summary": "Forest reserve where semi-wild orangutans come down to feeding platforms twice a day; sightings are not guaranteed.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Semenggoh Wildlife Centre, Kuching",
+      "lat": 1.4,
+      "lon": 110.315,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-kch-bako",
+      "title": "Bako National Park",
+      "nameLocal": "Taman Negara Bako",
+      "category": "hike",
+      "summary": "Coastal park reached by boat, with trails through heath forest and a good chance of proboscis monkeys.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Bako National Park, Kuching",
+      "lat": 1.717,
+      "lon": 110.466,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-kch-sarawak-cultural-village",
+      "title": "Sarawak Cultural Village",
+      "nameLocal": "Kampung Budaya Sarawak",
+      "category": "cultural_centre",
+      "summary": "Living museum at Damai of full-size Iban, Bidayuh and Orang Ulu longhouses, with a daily dance show.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Sarawak Cultural Village, Kuching",
+      "lat": 1.749,
+      "lon": 110.316,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-kch-chinatown",
+      "name": "Carpenter Street and Main Bazaar",
+      "vibes": [
+        "culture",
+        "food",
+        "budget"
+      ],
+      "lat": 1.557,
+      "lon": 110.346
+    },
+    {
+      "id": "area-kch-padungan",
+      "name": "Padungan",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 1.553,
+      "lon": 110.356
+    }
+  ]
+}

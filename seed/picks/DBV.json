@@ -17,8 +17,18 @@
       ],
       "costCad": 60,
       "mapsQuery": "Gradske zidine, Dubrovnik",
-      "lat": 42.641,
-      "lon": 18.108
+      "lat": 42.64189,
+      "lon": 18.10584,
+      "verified": {
+        "source": "overture",
+        "id": "0f4af857-2648-4d5a-abf0-5e2e03e7b9a3",
+        "name": "Citywall",
+        "distanceM": 203,
+        "score": 0.867,
+        "release": "2026-12-16.0",
+        "authorLat": 42.641,
+        "authorLon": 18.108
+      }
     },
     {
       "id": "pick-dbv-stradun",
@@ -32,8 +42,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Stradun, Dubrovnik",
-      "lat": 42.641,
-      "lon": 18.109
+      "lat": 42.64111,
+      "lon": 18.11005,
+      "verified": {
+        "source": "overture",
+        "id": "edc9583d-1c78-463e-b417-7f56dc4128b5",
+        "name": "Stradun",
+        "distanceM": 87,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.641,
+        "authorLon": 18.109
+      }
     },
     {
       "id": "pick-dbv-rectors-palace",
@@ -50,8 +70,18 @@
       ],
       "costCad": 22,
       "mapsQuery": "Knežev dvor, Dubrovnik",
-      "lat": 42.64,
-      "lon": 18.111
+      "lat": 42.64027,
+      "lon": 18.11083,
+      "verified": {
+        "source": "overture",
+        "id": "f373968b-9b2d-430a-bf7c-46a699aa9da9",
+        "name": "Knežev dvor",
+        "distanceM": 33,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.64,
+        "authorLon": 18.111
+      }
     },
     {
       "id": "pick-dbv-lovrijenac",
@@ -67,8 +97,18 @@
         "views"
       ],
       "mapsQuery": "Tvrđava Lovrijenac, Dubrovnik",
-      "lat": 42.64,
-      "lon": 18.104
+      "lat": 42.64113,
+      "lon": 18.10439,
+      "verified": {
+        "source": "overture",
+        "id": "75c0701c-cb24-4190-8df9-bbbcb9daf3a9",
+        "name": "Fort Lovrijenac",
+        "distanceM": 129,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.64,
+        "authorLon": 18.104
+      }
     },
     {
       "id": "pick-dbv-franciscan-monastery",
@@ -86,7 +126,8 @@
       "costCad": 9,
       "mapsQuery": "Franjevački samostan, Dubrovnik",
       "lat": 42.642,
-      "lon": 18.107
+      "lon": 18.107,
+      "verified": null
     },
     {
       "id": "pick-dbv-cathedral",
@@ -104,7 +145,8 @@
       "costCad": 0,
       "mapsQuery": "Katedrala Uznesenja Blažene Djevice Marije, Dubrovnik",
       "lat": 42.64,
-      "lon": 18.11
+      "lon": 18.11,
+      "verified": null
     },
     {
       "id": "pick-dbv-war-photo",
@@ -120,8 +162,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "War Photo Limited, Dubrovnik",
-      "lat": 42.642,
-      "lon": 18.108
+      "lat": 42.6416,
+      "lon": 18.10868,
+      "verified": {
+        "source": "overture",
+        "id": "062593d8-7a59-440c-912b-69251b6f7796",
+        "name": "War Photo Limited",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.642,
+        "authorLon": 18.108
+      }
     },
     {
       "id": "pick-dbv-cable-car",
@@ -139,8 +191,18 @@
       ],
       "costCad": 40,
       "mapsQuery": "Žičara Dubrovnik, Dubrovnik",
-      "lat": 42.642,
-      "lon": 18.112
+      "lat": 42.64294,
+      "lon": 18.11158,
+      "verified": {
+        "source": "overture",
+        "id": "c4c6ba5a-e4bb-4bdc-bc6e-4a72d3fcd0ea",
+        "name": "Dubrovnik Cable Car",
+        "distanceM": 110,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.642,
+        "authorLon": 18.112
+      }
     },
     {
       "id": "pick-dbv-lokrum",
@@ -157,7 +219,8 @@
       "costCad": 40,
       "mapsQuery": "Lokrum, Dubrovnik",
       "lat": 42.626,
-      "lon": 18.121
+      "lon": 18.121,
+      "verified": null
     },
     {
       "id": "pick-dbv-banje-beach",
@@ -175,8 +238,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Plaža Banje, Dubrovnik",
-      "lat": 42.641,
-      "lon": 18.115
+      "lat": 42.64167,
+      "lon": 18.11723,
+      "verified": {
+        "source": "overture",
+        "id": "620e5ead-b0ca-4b13-9712-a81e0774911f",
+        "name": "Banje Beach",
+        "distanceM": 197,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.641,
+        "authorLon": 18.115
+      }
     },
     {
       "id": "pick-dbv-lapad-bay",
@@ -193,8 +266,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Uvala Lapad, Dubrovnik",
-      "lat": 42.656,
-      "lon": 18.076
+      "lat": 42.65506,
+      "lon": 18.06976,
+      "verified": {
+        "source": "overture",
+        "id": "e2f0154f-48e2-4647-b534-a8f3b42c9675",
+        "name": "Plaža Uvala Lapad",
+        "distanceM": 521,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 42.656,
+        "authorLon": 18.076
+      }
     },
     {
       "id": "pick-dbv-buza",
@@ -211,8 +294,18 @@
         "nightlife"
       ],
       "mapsQuery": "Buža, Dubrovnik",
-      "lat": 42.639,
-      "lon": 18.11
+      "lat": 42.63916,
+      "lon": 18.10853,
+      "verified": {
+        "source": "overture",
+        "id": "f0d0bc93-83a3-4fc1-a83a-406f7cddc7b3",
+        "name": "Buža Bar",
+        "distanceM": 122,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.639,
+        "authorLon": 18.11
+      }
     },
     {
       "id": "pick-dbv-gunduliceva-market",
@@ -226,8 +319,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Gundulićeva poljana, Dubrovnik",
-      "lat": 42.64,
-      "lon": 18.11
+      "lat": 42.64027,
+      "lon": 18.10996,
+      "verified": {
+        "source": "overture",
+        "id": "27ebf7f3-e937-4043-8b6c-c63c30c153bf",
+        "name": "Gundulićeva poljana",
+        "distanceM": 30,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.64,
+        "authorLon": 18.11
+      }
     },
     {
       "id": "pick-dbv-gruz-market",
@@ -241,8 +344,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Gruška tržnica, Dubrovnik",
-      "lat": 42.66,
-      "lon": 18.085
+      "lat": 42.65633,
+      "lon": 18.08867,
+      "verified": {
+        "source": "overture",
+        "id": "c00c5bdd-1bd6-45a5-bc6d-850e73dc7157",
+        "name": "Gruz Market",
+        "distanceM": 506,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.66,
+        "authorLon": 18.085
+      }
     },
     {
       "id": "pick-dbv-trsteno-arboretum",
@@ -260,9 +373,19 @@
       ],
       "costCad": 15,
       "mapsQuery": "Arboretum Trsteno, Dubrovnik",
-      "lat": 42.711,
-      "lon": 17.979,
-      "dayTrip": true
+      "lat": 42.71357,
+      "lon": 17.97709,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "71f43e0b-b1da-4c5b-9663-e8628d098ada",
+        "name": "Arboretum Trsteno",
+        "distanceM": 326,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.711,
+        "authorLon": 17.979
+      }
     },
     {
       "id": "pick-dbv-cavtat",
@@ -277,9 +400,19 @@
         "views"
       ],
       "mapsQuery": "Cavtat, Dubrovnik",
-      "lat": 42.581,
-      "lon": 18.218,
-      "dayTrip": true
+      "lat": 42.58157,
+      "lon": 18.22133,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "96da7412-43bd-44f1-93bc-a8586f48faff",
+        "name": "Hotel Cavtat",
+        "distanceM": 280,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.581,
+        "authorLon": 18.218
+      }
     },
     {
       "id": "pick-dbv-ston",
@@ -294,9 +427,19 @@
         "views"
       ],
       "mapsQuery": "Ston, Dubrovnik",
-      "lat": 42.838,
-      "lon": 17.696,
-      "dayTrip": true
+      "lat": 42.8378,
+      "lon": 17.69637,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "62c56d74-b0ca-4ac4-975e-91d4ee1a5016",
+        "name": "Ston",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.838,
+        "authorLon": 17.696
+      }
     },
     {
       "id": "pick-dbv-kotor",
@@ -311,9 +454,19 @@
         "views"
       ],
       "mapsQuery": "Kotor, Dubrovnik",
-      "lat": 42.425,
-      "lon": 18.771,
-      "dayTrip": true
+      "lat": 42.42466,
+      "lon": 18.77123,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "dc2d57fe-7ab2-4fce-8246-fb1366213d96",
+        "name": "Kotor",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.425,
+        "authorLon": 18.771
+      }
     }
   ],
   "areas": [

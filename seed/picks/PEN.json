@@ -1,0 +1,422 @@
+{
+  "city": "PEN",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-pen-penang-hill",
+      "title": "Penang Hill",
+      "nameLocal": "Bukit Bendera",
+      "category": "viewpoint",
+      "summary": "Hill above George Town reached by a steep funicular, with cooler air, colonial bungalows and views over the strait.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 13,
+      "mapsQuery": "Penang Hill, George Town, Penang",
+      "lat": 5.424,
+      "lon": 100.27
+    },
+    {
+      "id": "pick-pen-kek-lok-si",
+      "title": "Kek Lok Si Temple",
+      "nameLocal": "極樂寺",
+      "category": "temple_shrine",
+      "summary": "Hillside Buddhist temple complex at Air Itam with a seven-tier pagoda and a giant bronze Guanyin under a pavilion.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Kek Lok Si Temple, George Town, Penang",
+      "lat": 5.4,
+      "lon": 100.274
+    },
+    {
+      "id": "pick-pen-khoo-kongsi",
+      "title": "Khoo Kongsi",
+      "nameLocal": "邱公司",
+      "category": "historic_site",
+      "summary": "Lavish Hokkien clan house of 1906 hidden inside a square of terrace houses, covered in carved and gilded beams.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 6,
+      "mapsQuery": "Khoo Kongsi, George Town, Penang",
+      "lat": 5.414,
+      "lon": 100.337
+    },
+    {
+      "id": "pick-pen-blue-mansion",
+      "title": "Cheong Fatt Tze Mansion",
+      "nameLocal": "張弼士故居",
+      "category": "historic_site",
+      "summary": "Indigo courtyard mansion of a 19th-century tycoon, seen on guided tours that explain its feng shui layout.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Cheong Fatt Tze Mansion, George Town, Penang",
+      "lat": 5.421,
+      "lon": 100.335
+    },
+    {
+      "id": "pick-pen-peranakan-mansion",
+      "title": "Pinang Peranakan Mansion",
+      "category": "museum",
+      "summary": "Green-painted Straits Chinese mansion filled with carved teak, beadwork and jewellery of the Baba-Nyonya.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Pinang Peranakan Mansion, George Town, Penang",
+      "lat": 5.418,
+      "lon": 100.339
+    },
+    {
+      "id": "pick-pen-armenian-street",
+      "title": "Armenian Street",
+      "nameLocal": "Lebuh Armenian",
+      "category": "historic_site",
+      "summary": "Heritage street of shophouses and clan temples where many of the city's best-known wall murals are painted.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Armenian Street, George Town, Penang",
+      "lat": 5.415,
+      "lon": 100.337
+    },
+    {
+      "id": "pick-pen-clan-jetties",
+      "title": "Clan Jetties",
+      "category": "historic_site",
+      "summary": "Stilt villages built over the water by Chinese clans, with Chew Jetty the largest and most walkable.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Clan Jetties, George Town, Penang",
+      "lat": 5.412,
+      "lon": 100.342
+    },
+    {
+      "id": "pick-pen-fort-cornwallis",
+      "title": "Fort Cornwallis",
+      "nameLocal": "Kota Cornwallis",
+      "category": "historic_site",
+      "summary": "Star-shaped fort at the spot where Francis Light landed in 1786, with old cannons on the ramparts.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 6,
+      "mapsQuery": "Fort Cornwallis, George Town, Penang",
+      "lat": 5.421,
+      "lon": 100.344
+    },
+    {
+      "id": "pick-pen-kapitan-keling-mosque",
+      "title": "Kapitan Keling Mosque",
+      "nameLocal": "Masjid Kapitan Keling",
+      "category": "place_of_worship",
+      "summary": "Indian Muslim mosque of 1801 on the Street of Harmony, with yellow domes and a single minaret.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Kapitan Keling Mosque, George Town, Penang",
+      "lat": 5.417,
+      "lon": 100.337
+    },
+    {
+      "id": "pick-pen-wat-chaiya",
+      "title": "Wat Chayamangkalaram",
+      "category": "temple_shrine",
+      "summary": "Thai temple housing a 33-metre gilded reclining Buddha, across the road from the Burmese temple at Pulau Tikus.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Wat Chayamangkalaram, George Town, Penang",
+      "lat": 5.432,
+      "lon": 100.312
+    },
+    {
+      "id": "pick-pen-dhammikarama",
+      "title": "Dhammikarama Burmese Temple",
+      "category": "temple_shrine",
+      "summary": "Penang's oldest Burmese temple, founded in 1803, with white elephants at the gate and a standing Buddha inside.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Dhammikarama Burmese Temple, George Town, Penang",
+      "lat": 5.432,
+      "lon": 100.313
+    },
+    {
+      "id": "pick-pen-botanic-gardens",
+      "title": "Penang Botanic Gardens",
+      "nameLocal": "Taman Botani Pulau Pinang",
+      "category": "park_garden",
+      "summary": "Victorian gardens in a valley with a waterfall, a fern house and long-tailed macaques; popular for morning walks.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Penang Botanic Gardens, George Town, Penang",
+      "lat": 5.437,
+      "lon": 100.29
+    },
+    {
+      "id": "pick-pen-penang-national-park",
+      "title": "Penang National Park",
+      "nameLocal": "Taman Negara Pulau Pinang",
+      "category": "hike",
+      "summary": "Coastal rainforest at Teluk Bahang with trails to Monkey Beach and the turtle beach of Pantai Kerachut.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Penang National Park, George Town, Penang",
+      "lat": 5.462,
+      "lon": 100.205
+    },
+    {
+      "id": "pick-pen-batu-ferringhi",
+      "title": "Batu Ferringhi Beach",
+      "nameLocal": "Pantai Batu Ferringhi",
+      "category": "beach",
+      "summary": "The island's resort strip of sand on the north coast, with watersports by day and a night market along the road.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Batu Ferringhi Beach, George Town, Penang",
+      "lat": 5.475,
+      "lon": 100.25
+    },
+    {
+      "id": "pick-pen-entopia",
+      "title": "Entopia",
+      "category": "aquarium_zoo",
+      "summary": "Butterfly and insect centre at Teluk Bahang with a big walk-through garden and indoor exhibits for wet days.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Entopia, George Town, Penang",
+      "lat": 5.447,
+      "lon": 100.217
+    },
+    {
+      "id": "pick-pen-tropical-spice-garden",
+      "title": "Tropical Spice Garden",
+      "category": "park_garden",
+      "summary": "Hillside garden of spice plants and jungle trails on the coast road near Teluk Bahang, with a cooking school.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Tropical Spice Garden, George Town, Penang",
+      "lat": 5.468,
+      "lon": 100.238
+    },
+    {
+      "id": "pick-pen-gurney-drive",
+      "title": "Gurney Drive Hawker Centre",
+      "nameLocal": "Medan Selera Gurney Drive",
+      "category": "street_food",
+      "summary": "Seafront hawker centre for char kway teow, rojak and laksa, busiest in the evening as the sea breeze picks up.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Gurney Drive Hawker Centre, George Town, Penang",
+      "lat": 5.438,
+      "lon": 100.309
+    },
+    {
+      "id": "pick-pen-new-lane",
+      "title": "New Lane Hawker Stalls",
+      "nameLocal": "Lorong Baru",
+      "category": "street_food",
+      "summary": "Evening street of hawker stalls off Macalister Road known for char kway teow, lor bak and duck koay chap.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "New Lane Hawker Stalls, George Town, Penang",
+      "lat": 5.414,
+      "lon": 100.33
+    },
+    {
+      "id": "pick-pen-chulia-street",
+      "title": "Chulia Street Night Hawkers",
+      "nameLocal": "Lebuh Chulia",
+      "category": "street_food",
+      "summary": "Evening hawker carts along the old backpacker street, famous for wonton mee eaten on the pavement.",
+      "durationMin": 60,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Chulia Street Night Hawkers, George Town, Penang",
+      "lat": 5.418,
+      "lon": 100.335
+    },
+    {
+      "id": "pick-pen-air-itam-laksa",
+      "title": "Penang Air Itam Laksa",
+      "category": "restaurant",
+      "summary": "Roadside stall below Kek Lok Si serving sour, fish-based assam laksa since the 1950s.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Penang Air Itam Laksa, George Town, Penang",
+      "lat": 5.4,
+      "lon": 100.277
+    },
+    {
+      "id": "pick-pen-toh-soon-cafe",
+      "title": "Toh Soon Cafe",
+      "category": "cafe",
+      "summary": "Alley coffee stall toasting bread over charcoal for kaya toast, soft-boiled eggs and strong Hainanese coffee.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Toh Soon Cafe, George Town, Penang",
+      "lat": 5.418,
+      "lon": 100.333
+    },
+    {
+      "id": "pick-pen-chowrasta-market",
+      "title": "Chowrasta Market",
+      "nameLocal": "Pasar Chowrasta",
+      "category": "market",
+      "summary": "Old covered market on Penang Road for nutmeg products, pickled fruit and local snacks, with secondhand books upstairs.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Chowrasta Market, George Town, Penang",
+      "lat": 5.42,
+      "lon": 100.332
+    },
+    {
+      "id": "pick-pen-love-lane",
+      "title": "Love Lane",
+      "nameLocal": "Lorong Love",
+      "category": "nightlife",
+      "summary": "Narrow heritage lane of guesthouses and bars that becomes the old town's liveliest drinking street at night.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Love Lane, George Town, Penang",
+      "lat": 5.418,
+      "lon": 100.336
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-pen-gurney",
+      "name": "Gurney Drive",
+      "vibes": [
+        "food",
+        "quiet"
+      ],
+      "lat": 5.437,
+      "lon": 100.31
+    },
+    {
+      "id": "area-pen-batu-ferringhi",
+      "name": "Batu Ferringhi",
+      "vibes": [
+        "beach"
+      ],
+      "lat": 5.474,
+      "lon": 100.25
+    },
+    {
+      "id": "area-pen-tanjung-bungah",
+      "name": "Tanjung Bungah",
+      "vibes": [
+        "quiet",
+        "beach"
+      ],
+      "lat": 5.465,
+      "lon": 100.284
+    }
+  ]
+}

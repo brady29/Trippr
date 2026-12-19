@@ -1,0 +1,498 @@
+{
+  "city": "BKK",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-bkk-grand-palace",
+      "title": "Grand Palace",
+      "nameLocal": "พระบรมมหาราชวัง",
+      "category": "castle_palace",
+      "summary": "Walled former royal residence holding Wat Phra Kaew and the Emerald Buddha; shoulders and knees must be covered.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "costCad": 20,
+      "mapsQuery": "Grand Palace, Bangkok",
+      "lat": 13.75,
+      "lon": 100.491
+    },
+    {
+      "id": "pick-bkk-wat-pho",
+      "title": "Wat Pho",
+      "nameLocal": "วัดโพธิ์",
+      "category": "temple_shrine",
+      "summary": "Temple of the 46-metre gilded Reclining Buddha, with a long-running Thai massage school in its grounds.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 12,
+      "mapsQuery": "Wat Pho, Bangkok",
+      "lat": 13.746,
+      "lon": 100.493
+    },
+    {
+      "id": "pick-bkk-wat-arun",
+      "title": "Wat Arun",
+      "nameLocal": "วัดอรุณราชวราราม",
+      "category": "temple_shrine",
+      "summary": "Riverside temple whose central prang is studded with porcelain; cross on the shuttle ferry from Tha Tien pier.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Wat Arun, Bangkok",
+      "lat": 13.744,
+      "lon": 100.489
+    },
+    {
+      "id": "pick-bkk-chao-phraya-express-boat",
+      "title": "Chao Phraya Express Boat",
+      "nameLocal": "เรือด่วนเจ้าพระยา",
+      "category": "tour",
+      "summary": "Commuter boats running past temples and palaces on the river; the orange-flag line is the cheapest way to sightsee.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Chao Phraya Express Boat, Bangkok",
+      "lat": 13.719,
+      "lon": 100.513
+    },
+    {
+      "id": "pick-bkk-jim-thompson-house",
+      "title": "Jim Thompson House",
+      "nameLocal": "บ้านจิมทอมป์สัน",
+      "category": "museum",
+      "summary": "Teak houses joined together by the American silk trader who vanished in 1967, filled with his Asian art; visits are guided.",
+      "durationMin": 75,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Jim Thompson House, Bangkok",
+      "lat": 13.749,
+      "lon": 100.528
+    },
+    {
+      "id": "pick-bkk-national-museum",
+      "title": "Bangkok National Museum",
+      "nameLocal": "พิพิธภัณฑสถานแห่งชาติ พระนคร",
+      "category": "museum",
+      "summary": "Thailand's largest museum, in a former palace by Sanam Luang, with Thai art from prehistory to gilded royal funeral chariots.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Bangkok National Museum, Bangkok",
+      "lat": 13.757,
+      "lon": 100.492
+    },
+    {
+      "id": "pick-bkk-golden-mount",
+      "title": "Wat Saket (Golden Mount)",
+      "nameLocal": "วัดสระเกศ",
+      "category": "temple_shrine",
+      "summary": "Hilltop golden chedi reached by some 300 steps past bells and gongs, with a breezy view over the old city's rooftops.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Wat Saket (Golden Mount), Bangkok",
+      "lat": 13.754,
+      "lon": 100.507
+    },
+    {
+      "id": "pick-bkk-erawan-shrine",
+      "title": "Erawan Shrine",
+      "nameLocal": "ศาลท้าวมหาพรหม",
+      "category": "temple_shrine",
+      "summary": "Busy Hindu shrine to Brahma at the Ratchaprasong junction, where worshippers pay troupes of dancers to give thanks.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Erawan Shrine, Bangkok",
+      "lat": 13.744,
+      "lon": 100.54
+    },
+    {
+      "id": "pick-bkk-talat-noi",
+      "title": "Talat Noi",
+      "nameLocal": "ตลาดน้อย",
+      "category": "historic_site",
+      "summary": "Riverside Chinese quarter of shophouses, street art and car-parts workshops around the old So Heng Tai mansion.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Talat Noi, Bangkok",
+      "lat": 13.733,
+      "lon": 100.513
+    },
+    {
+      "id": "pick-bkk-bacc",
+      "title": "Bangkok Art and Culture Centre",
+      "nameLocal": "หอศิลปวัฒนธรรมแห่งกรุงเทพมหานคร",
+      "category": "gallery",
+      "summary": "Spiral-ramped art centre opposite MBK showing Thai contemporary art for free, with small cafés and craft shops.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bangkok Art and Culture Centre, Bangkok",
+      "lat": 13.747,
+      "lon": 100.53
+    },
+    {
+      "id": "pick-bkk-lumpini-park",
+      "title": "Lumpini Park",
+      "nameLocal": "สวนลุมพินี",
+      "category": "park_garden",
+      "summary": "Central park with a boating lake, open-air gym and wild monitor lizards; mornings bring joggers and tai chi groups.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lumpini Park, Bangkok",
+      "lat": 13.731,
+      "lon": 100.541
+    },
+    {
+      "id": "pick-bkk-benjakitti-park",
+      "title": "Benjakitti Forest Park",
+      "nameLocal": "สวนป่าเบญจกิติ",
+      "category": "park_garden",
+      "summary": "Wetland park of raised skywalks over ponds and reeds, set against the Sukhumvit skyline; lovely around sunset.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Benjakitti Forest Park, Bangkok",
+      "lat": 13.731,
+      "lon": 100.557
+    },
+    {
+      "id": "pick-bkk-mahanakhon-skywalk",
+      "title": "King Power Mahanakhon SkyWalk",
+      "nameLocal": "คิง เพาเวอร์ มหานคร",
+      "category": "viewpoint",
+      "summary": "Glass-floored rooftop deck 314 metres up the pixelated tower in Silom, looking out over the river and the whole city.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 38,
+      "mapsQuery": "King Power Mahanakhon SkyWalk, Bangkok",
+      "lat": 13.723,
+      "lon": 100.528
+    },
+    {
+      "id": "pick-bkk-chatuchak",
+      "title": "Chatuchak Weekend Market",
+      "nameLocal": "ตลาดนัดจตุจักร",
+      "category": "market",
+      "summary": "Weekend market of some 15,000 stalls selling clothes, plants, ceramics and snacks; go early before the heat builds.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Chatuchak Weekend Market, Bangkok",
+      "lat": 13.8,
+      "lon": 100.55
+    },
+    {
+      "id": "pick-bkk-or-tor-kor",
+      "title": "Or Tor Kor Market",
+      "nameLocal": "ตลาด อ.ต.ก.",
+      "category": "market",
+      "summary": "Spotless covered market beside Chatuchak known for premium fruit, curry pastes and cooked Thai dishes to eat on the spot.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Or Tor Kor Market, Bangkok",
+      "lat": 13.798,
+      "lon": 100.548
+    },
+    {
+      "id": "pick-bkk-yaowarat",
+      "title": "Yaowarat Road",
+      "nameLocal": "ถนนเยาวราช",
+      "category": "street_food",
+      "summary": "Chinatown's main street fills with food stalls after dark, from grilled seafood and noodles to bird's-nest soup.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Yaowarat Road, Bangkok",
+      "lat": 13.74,
+      "lon": 100.51
+    },
+    {
+      "id": "pick-bkk-thipsamai",
+      "title": "Thipsamai Pad Thai",
+      "nameLocal": "ทิพย์สมัย ผัดไทยประตูผี",
+      "category": "restaurant",
+      "summary": "Pad thai institution by the old Ghost Gate since 1966, frying noodles over high flames; queues are normal at dinner.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Thipsamai Pad Thai, Bangkok",
+      "lat": 13.753,
+      "lon": 100.505
+    },
+    {
+      "id": "pick-bkk-sky-bar-lebua",
+      "title": "Sky Bar at Lebua",
+      "nameLocal": "สกายบาร์ เลอบัว",
+      "category": "bar",
+      "summary": "Open-air bar on the 63rd floor of State Tower above the river bend, with a dress code and pricey cocktails.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "nightlife"
+      ],
+      "mapsQuery": "Sky Bar at Lebua, Bangkok",
+      "lat": 13.721,
+      "lon": 100.517
+    },
+    {
+      "id": "pick-bkk-iconsiam",
+      "title": "ICONSIAM",
+      "nameLocal": "ไอคอนสยาม",
+      "category": "shopping",
+      "summary": "Riverside mall whose ground-floor SookSiam recreates a floating market with street food from every Thai region.",
+      "durationMin": 150,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "ICONSIAM, Bangkok",
+      "lat": 13.727,
+      "lon": 100.51
+    },
+    {
+      "id": "pick-bkk-mbk-center",
+      "title": "MBK Center",
+      "nameLocal": "เอ็ม บี เค เซ็นเตอร์",
+      "category": "electronics",
+      "summary": "Eight floors of phones, gadgets, repairs and souvenirs with a food court, linked by skywalk to National Stadium BTS.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "MBK Center, Bangkok",
+      "lat": 13.745,
+      "lon": 100.53
+    },
+    {
+      "id": "pick-bkk-khao-san-road",
+      "title": "Khao San Road",
+      "nameLocal": "ถนนข้าวสาร",
+      "category": "nightlife",
+      "summary": "Backpacker street of bars, street snacks and cocktail buckets that peaks after 10pm; Soi Rambuttri next door is calmer.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Khao San Road, Bangkok",
+      "lat": 13.759,
+      "lon": 100.497
+    },
+    {
+      "id": "pick-bkk-rajadamnern-stadium",
+      "title": "Rajadamnern Stadium",
+      "nameLocal": "เวทีมวยราชดำเนิน",
+      "category": "sports_venue",
+      "summary": "Thailand's oldest Muay Thai stadium, opened in 1945, with fight cards on most evenings and a loud ringside crowd.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Rajadamnern Stadium, Bangkok",
+      "lat": 13.758,
+      "lon": 100.508
+    },
+    {
+      "id": "pick-bkk-ayutthaya",
+      "title": "Ayutthaya Historical Park",
+      "nameLocal": "อุทยานประวัติศาสตร์พระนครศรีอยุธยา",
+      "category": "historic_site",
+      "summary": "Ruined temples of the old Siamese capital 80 km north; hire a bicycle to link Wat Mahathat and Wat Chaiwatthanaram.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Ayutthaya Historical Park, Bangkok",
+      "lat": 14.356,
+      "lon": 100.568,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-bkk-damnoen-saduak",
+      "title": "Damnoen Saduak Floating Market",
+      "nameLocal": "ตลาดน้ำดำเนินสะดวก",
+      "category": "market",
+      "summary": "Canal market of paddle boats selling noodles and fruit, about 100 km west; arrive before 9am to beat the tour buses.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Damnoen Saduak Floating Market, Bangkok",
+      "lat": 13.519,
+      "lon": 99.959,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-bkk-maeklong-railway-market",
+      "title": "Maeklong Railway Market",
+      "nameLocal": "ตลาดร่มหุบ",
+      "category": "market",
+      "summary": "Market in Samut Songkhram where vendors pull back their awnings as the train rolls through the stalls several times a day.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Maeklong Railway Market, Bangkok",
+      "lat": 13.407,
+      "lon": 100.001,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-bkk-sukhumvit",
+      "name": "Sukhumvit (Asok to Thong Lo)",
+      "vibes": [
+        "central",
+        "transit",
+        "nightlife",
+        "food"
+      ],
+      "lat": 13.735,
+      "lon": 100.565
+    },
+    {
+      "id": "area-bkk-siam",
+      "name": "Siam and Ratchaprasong",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 13.745,
+      "lon": 100.534
+    },
+    {
+      "id": "area-bkk-silom",
+      "name": "Silom and Sathorn",
+      "vibes": [
+        "transit",
+        "nightlife",
+        "food"
+      ],
+      "lat": 13.725,
+      "lon": 100.53
+    },
+    {
+      "id": "area-bkk-banglamphu",
+      "name": "Banglamphu (Khao San)",
+      "vibes": [
+        "budget",
+        "culture",
+        "nightlife"
+      ],
+      "lat": 13.76,
+      "lon": 100.498
+    },
+    {
+      "id": "area-bkk-riverside",
+      "name": "Riverside (Charoen Krung)",
+      "vibes": [
+        "culture",
+        "quiet",
+        "food"
+      ],
+      "lat": 13.724,
+      "lon": 100.514
+    }
+  ]
+}

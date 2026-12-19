@@ -1,0 +1,319 @@
+{
+  "city": "TAG",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-tag-chocolate-hills",
+      "title": "Chocolate Hills",
+      "category": "viewpoint",
+      "summary": "More than a thousand grassy domes that turn brown in the dry season; climb to the viewing deck at Carmen for the panorama.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Chocolate Hills Complex, Carmen, Bohol",
+      "lat": 9.829,
+      "lon": 124.14,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-tag-tarsier-sanctuary",
+      "title": "Philippine Tarsier Sanctuary",
+      "category": "aquarium_zoo",
+      "summary": "A forest reserve in Corella run by the Tarsier Foundation, where guides point out the tiny primates in silence.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Philippine Tarsier Foundation, Corella, Bohol",
+      "lat": 9.687,
+      "lon": 123.95
+    },
+    {
+      "id": "pick-tag-loboc-river",
+      "title": "Loboc River",
+      "category": "nature_spot",
+      "summary": "A jungle-lined green river cruised on floating restaurants with a buffet lunch and local singers on board.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Loboc River Cruise, Bohol",
+      "lat": 9.637,
+      "lon": 124.031
+    },
+    {
+      "id": "pick-tag-man-made-forest",
+      "title": "Bilar Man-Made Forest",
+      "category": "park_garden",
+      "summary": "A two-kilometre stretch of road under tall mahogany trees planted decades ago, usually a stop on the way to the Chocolate Hills.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bilar Man-Made Forest, Bohol",
+      "lat": 9.702,
+      "lon": 124.111,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-tag-sevilla-hanging-bridge",
+      "title": "Sevilla Bamboo Hanging Bridge",
+      "category": "nature_spot",
+      "summary": "A swaying bamboo footbridge over the Loboc River, a short countryside stop on the island tour loop.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Sevilla Bamboo Hanging Bridge, Bohol (Tagbilaran)",
+      "lat": 9.705,
+      "lon": 124.046
+    },
+    {
+      "id": "pick-tag-baclayon-church",
+      "title": "Baclayon Church",
+      "category": "place_of_worship",
+      "summary": "One of the oldest stone churches in the country, built of coral blocks, with a museum of religious art in the convent.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Baclayon Church, Bohol (Tagbilaran)",
+      "lat": 9.622,
+      "lon": 123.912
+    },
+    {
+      "id": "pick-tag-blood-compact",
+      "title": "Blood Compact Shrine",
+      "category": "monument",
+      "summary": "A bronze sculpture marking the 1565 friendship pact between Legazpi and the chieftain Sikatuna, on the coast road east of the city.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Blood Compact Shrine, Bohol (Tagbilaran)",
+      "lat": 9.63,
+      "lon": 123.878
+    },
+    {
+      "id": "pick-tag-dauis-church",
+      "title": "Dauis Church",
+      "category": "place_of_worship",
+      "summary": "A coral-stone church across the bridge from Tagbilaran, with painted ceilings and a well said to hold fresh water beside the altar.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Dauis Church, Bohol (Tagbilaran)",
+      "lat": 9.625,
+      "lon": 123.865
+    },
+    {
+      "id": "pick-tag-panglao-church",
+      "title": "Panglao Church and Watchtower",
+      "category": "historic_site",
+      "summary": "A ruined colonial church beside a hexagonal stone watchtower built to look out for raiders, in Panglao town.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Panglao Church and Watchtower, Bohol (Tagbilaran)",
+      "lat": 9.579,
+      "lon": 123.745
+    },
+    {
+      "id": "pick-tag-national-museum-bohol",
+      "title": "National Museum Bohol",
+      "category": "museum",
+      "summary": "Galleries in the old Provincial Capitol on Bohol's archaeology, crafts and natural history.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "National Museum Bohol, Bohol (Tagbilaran)",
+      "lat": 9.6475,
+      "lon": 123.8535
+    },
+    {
+      "id": "pick-tag-hinagdanan-cave",
+      "title": "Hinagdanan Cave",
+      "category": "nature_spot",
+      "summary": "A small cave on Panglao lit by holes in its roof, with a clear underground pool you can swim in.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Hinagdanan Cave, Bohol (Tagbilaran)",
+      "lat": 9.623,
+      "lon": 123.799
+    },
+    {
+      "id": "pick-tag-alona-beach",
+      "title": "Alona Beach",
+      "category": "beach",
+      "summary": "Panglao's main beach, a strip of dive shops, restaurants and bars along white sand; quieter in the early morning.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Alona Beach, Bohol (Tagbilaran)",
+      "lat": 9.549,
+      "lon": 123.774
+    },
+    {
+      "id": "pick-tag-dumaluan-beach",
+      "title": "Dumaluan Beach",
+      "category": "beach",
+      "summary": "A broad, calm beach on Panglao's south coast, less crowded than Alona and good for swimming.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Dumaluan Beach, Bohol (Tagbilaran)",
+      "lat": 9.548,
+      "lon": 123.81
+    },
+    {
+      "id": "pick-tag-napaling",
+      "title": "Napaling Reef",
+      "category": "sport_activity",
+      "summary": "Steps lead down from the cliffs to a reef wall where huge schools of sardines swirl just off the shore.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Napaling Reef, Bohol (Tagbilaran)",
+      "lat": 9.552,
+      "lon": 123.756
+    },
+    {
+      "id": "pick-tag-balicasag",
+      "title": "Balicasag Island",
+      "category": "sport_activity",
+      "summary": "A small island marine sanctuary with a reef wall, sea turtles and clear water, reached by early boat from Panglao.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Balicasag Island, Bohol (Tagbilaran)",
+      "lat": 9.517,
+      "lon": 123.684,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-tag-bohol-bee-farm",
+      "title": "Bohol Bee Farm",
+      "category": "restaurant",
+      "summary": "An organic farm and cliffside restaurant on Panglao with flower salads, honey-based dishes and homemade ice cream.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Bohol Bee Farm, Bohol (Tagbilaran)",
+      "lat": 9.574,
+      "lon": 123.786
+    },
+    {
+      "id": "pick-tag-island-city-mall",
+      "title": "Island City Mall",
+      "category": "shopping",
+      "summary": "Bohol's main mall in Tagbilaran, handy for supplies, a pharmacy, cash and a food court.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Island City Mall, Bohol (Tagbilaran)",
+      "lat": 9.669,
+      "lon": 123.866
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-tag-tagbilaran",
+      "name": "Tagbilaran City",
+      "vibes": [
+        "central",
+        "transit",
+        "budget"
+      ],
+      "lat": 9.65,
+      "lon": 123.855
+    },
+    {
+      "id": "area-tag-dumaluan",
+      "name": "Dumaluan and Bolod",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 9.548,
+      "lon": 123.81
+    },
+    {
+      "id": "area-tag-loboc",
+      "name": "Loboc",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 9.637,
+      "lon": 124.031
+    }
+  ]
+}

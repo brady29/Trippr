@@ -17,8 +17,18 @@
         "families"
       ],
       "mapsQuery": "Dongdamen Night Market, Hualien",
-      "lat": 23.976,
-      "lon": 121.611
+      "lat": 23.97292,
+      "lon": 121.60981,
+      "verified": {
+        "source": "overture",
+        "id": "e775cc0c-0273-422a-bd68-31a21af89bf4",
+        "name": "Dongdamen Night Market",
+        "distanceM": 363,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.976,
+        "authorLon": 121.611
+      }
     },
     {
       "id": "pick-hun-qixingtan",
@@ -36,8 +46,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Qixingtan Beach, Hualien",
-      "lat": 24.029,
-      "lon": 121.626
+      "lat": 24.02664,
+      "lon": 121.63028,
+      "verified": {
+        "source": "overture",
+        "id": "78e251f5-be07-4cb5-8ce1-581b58d6f3d5",
+        "name": "七星潭",
+        "distanceM": 508,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.029,
+        "authorLon": 121.626
+      }
     },
     {
       "id": "pick-hun-coastal-bikeway",
@@ -56,7 +76,8 @@
       "costCad": 0,
       "mapsQuery": "Hualien Coastal Bikeway, Hualien",
       "lat": 23.98,
-      "lon": 121.618
+      "lon": 121.618,
+      "verified": null
     },
     {
       "id": "pick-hun-pine-garden",
@@ -73,8 +94,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Pine Garden, Hualien",
-      "lat": 23.981,
-      "lon": 121.616
+      "lat": 23.98257,
+      "lon": 121.61549,
+      "verified": {
+        "source": "overture",
+        "id": "8701ba7d-e0ea-46f5-9b12-00c2bcbf0db6",
+        "name": "松園別館",
+        "distanceM": 182,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.981,
+        "authorLon": 121.616
+      }
     },
     {
       "id": "pick-hun-cultural-park",
@@ -89,8 +120,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Hualien Cultural and Creative Industries Park, Hualien",
-      "lat": 23.974,
-      "lon": 121.609
+      "lat": 23.97222,
+      "lon": 121.60638,
+      "verified": {
+        "source": "overture",
+        "id": "8e1561e8-e2ae-47ce-9a62-ccb81ad10325",
+        "name": "花蓮",
+        "distanceM": 332,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 23.974,
+        "authorLon": 121.609
+      }
     },
     {
       "id": "pick-hun-railway-park",
@@ -107,8 +148,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Hualien Railway Culture Park, Hualien",
-      "lat": 23.977,
-      "lon": 121.608
+      "lat": 23.97441,
+      "lon": 121.61074,
+      "verified": {
+        "source": "overture",
+        "id": "df424e99-8d74-484d-90c4-78d47b2dde2e",
+        "name": "花蓮鐵道文化園區",
+        "distanceM": 401,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.977,
+        "authorLon": 121.608
+      }
     },
     {
       "id": "pick-hun-meilun-park",
@@ -123,8 +174,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Meilun Mountain Park, Hualien",
-      "lat": 23.987,
-      "lon": 121.612
+      "lat": 23.99312,
+      "lon": 121.61446,
+      "verified": {
+        "source": "overture",
+        "id": "b7d6511b-b3f4-4cca-9641-ab7ae01f863f",
+        "name": "Meiluen Mountain Park",
+        "distanceM": 725,
+        "score": 0.968,
+        "release": "2026-12-16.0",
+        "authorLat": 23.987,
+        "authorLon": 121.612
+      }
     },
     {
       "id": "pick-hun-jing-si-hall",
@@ -141,8 +202,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Tzu Chi Jing Si Hall, Hualien",
-      "lat": 23.993,
-      "lon": 121.59
+      "lat": 23.9945,
+      "lon": 121.59156,
+      "verified": {
+        "source": "overture",
+        "id": "a427f55d-bfee-4351-bed9-4b0ad1ddec19",
+        "name": "花蓮慈濟靜思堂",
+        "distanceM": 230,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 23.993,
+        "authorLon": 121.59
+      }
     },
     {
       "id": "pick-hun-whale-watching",
@@ -159,7 +230,8 @@
       ],
       "mapsQuery": "Hualien Port Whale Watching, Hualien",
       "lat": 23.983,
-      "lon": 121.63
+      "lon": 121.63,
+      "verified": null
     },
     {
       "id": "pick-hun-gongzheng-baozi",
@@ -173,8 +245,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Gongzheng Baozi, Hualien",
-      "lat": 23.977,
-      "lon": 121.606
+      "lat": 23.97721,
+      "lon": 121.60912,
+      "verified": {
+        "source": "overture",
+        "id": "28b27707-d516-4924-b48b-a1373d9c0f93",
+        "name": "公正包子",
+        "distanceM": 317,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.977,
+        "authorLon": 121.606
+      }
     },
     {
       "id": "pick-hun-yexiang-wonton",
@@ -188,8 +270,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Yexiang Wonton, Hualien",
-      "lat": 23.976,
-      "lon": 121.606
+      "lat": 23.97467,
+      "lon": 121.60402,
+      "verified": {
+        "source": "overture",
+        "id": "2454a908-121f-476f-87df-5781a4c165ff",
+        "name": "液香扁食",
+        "distanceM": 250,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.976,
+        "authorLon": 121.606
+      }
     },
     {
       "id": "pick-hun-taroko-gorge",
@@ -206,9 +298,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Taroko Gorge, Hualien",
-      "lat": 24.159,
-      "lon": 121.62,
-      "dayTrip": true
+      "lat": 24.15782,
+      "lon": 121.62241,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "7181c6e4-0cbd-42f8-98b9-deca22bc5342",
+        "name": "太魯閣國家公園",
+        "distanceM": 278,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.159,
+        "authorLon": 121.62
+      }
     },
     {
       "id": "pick-hun-liyu-lake",
@@ -225,9 +327,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Liyu Lake, Hualien",
-      "lat": 23.928,
-      "lon": 121.508,
-      "dayTrip": true
+      "lat": 23.93179,
+      "lon": 121.50729,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "a2fcd781-ba20-455c-9a38-f87bedd3427b",
+        "name": "鯉魚潭 Liyu Lake",
+        "distanceM": 428,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 23.928,
+        "authorLon": 121.508
+      }
     },
     {
       "id": "pick-hun-farglory-ocean-park",
@@ -244,9 +356,19 @@
       ],
       "costCad": 39,
       "mapsQuery": "Farglory Ocean Park, Hualien",
-      "lat": 23.893,
-      "lon": 121.6,
-      "dayTrip": true
+      "lat": 23.90126,
+      "lon": 121.60352,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "32f5c399-677c-491d-b3ce-069e42df22d4",
+        "name": "遠雄海洋公園",
+        "distanceM": 986,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.893,
+        "authorLon": 121.6
+      }
     },
     {
       "id": "pick-hun-shitiping",
@@ -263,9 +385,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Shitiping, Hualien",
-      "lat": 23.484,
-      "lon": 121.51,
-      "dayTrip": true
+      "lat": 23.48524,
+      "lon": 121.51021,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "00aa8178-bee0-43d6-9ee4-a95505704b6d",
+        "name": "石梯坪",
+        "distanceM": 140,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.484,
+        "authorLon": 121.51
+      }
     }
   ],
   "areas": [

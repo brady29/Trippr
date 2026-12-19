@@ -1,0 +1,452 @@
+{
+  "city": "YTO",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-yto-cn-tower",
+      "title": "CN Tower",
+      "category": "landmark",
+      "summary": "The 553 m tower's glass floor and lookout face the lake and Toronto Islands; a sunset time slot gives day and night views.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 50,
+      "mapsQuery": "CN Tower, Toronto",
+      "lat": 43.643,
+      "lon": -79.387
+    },
+    {
+      "id": "pick-yto-royal-ontario-museum",
+      "title": "Royal Ontario Museum",
+      "category": "museum",
+      "summary": "Dinosaur halls, world cultures and natural history fill this museum behind its angular crystal-shaped extension.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 26,
+      "mapsQuery": "Royal Ontario Museum, Toronto",
+      "lat": 43.668,
+      "lon": -79.395
+    },
+    {
+      "id": "pick-yto-art-gallery-of-ontario",
+      "title": "Art Gallery of Ontario",
+      "category": "gallery",
+      "summary": "Frank Gehry's remodel holds a deep Canadian collection, Group of Seven landscapes and a twisting wooden staircase.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Art Gallery of Ontario, Toronto",
+      "lat": 43.654,
+      "lon": -79.393
+    },
+    {
+      "id": "pick-yto-st-lawrence-market",
+      "title": "St. Lawrence Market",
+      "category": "market",
+      "summary": "Historic market hall of butchers, cheese counters and bakers; the peameal bacon sandwich is the classic order.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "St. Lawrence Market, Toronto",
+      "lat": 43.649,
+      "lon": -79.372
+    },
+    {
+      "id": "pick-yto-kensington-market",
+      "title": "Kensington Market",
+      "category": "market",
+      "summary": "Tight blocks of vintage shops, cheesemongers, empanada counters and cafés in Victorian houses next to Chinatown.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Kensington Market, Toronto",
+      "lat": 43.655,
+      "lon": -79.401
+    },
+    {
+      "id": "pick-yto-distillery-district",
+      "title": "Distillery District",
+      "category": "historic_site",
+      "summary": "Car-free cobbled lanes of restored Victorian distillery buildings with galleries, cafés and a winter Christmas market.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Distillery District, Toronto",
+      "lat": 43.65,
+      "lon": -79.359
+    },
+    {
+      "id": "pick-yto-toronto-island-park",
+      "title": "Toronto Island Park",
+      "category": "park_garden",
+      "summary": "A short ferry from Jack Layton Terminal reaches beaches, bike paths and the best skyline view across the harbour.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Centre Island, Toronto Island Park, Toronto",
+      "lat": 43.621,
+      "lon": -79.378
+    },
+    {
+      "id": "pick-yto-high-park",
+      "title": "High Park",
+      "category": "park_garden",
+      "summary": "Large west-end park with Grenadier Pond, oak savannah trails, a small free zoo and cherry blossoms in early May.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "High Park, Toronto",
+      "lat": 43.646,
+      "lon": -79.463
+    },
+    {
+      "id": "pick-yto-scarborough-bluffs",
+      "title": "Bluffer's Park",
+      "category": "viewpoint",
+      "summary": "Pale glacial cliffs rise 90 m above Lake Ontario at this east-end beach park; walk the shore below the Scarborough Bluffs.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bluffer's Park, Toronto",
+      "lat": 43.706,
+      "lon": -79.234
+    },
+    {
+      "id": "pick-yto-casa-loma",
+      "title": "Casa Loma",
+      "category": "castle_palace",
+      "summary": "Gothic Revival mansion of 1914 with towers, secret passages, a long tunnel to its stables and terraced gardens.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Casa Loma, Toronto",
+      "lat": 43.678,
+      "lon": -79.409
+    },
+    {
+      "id": "pick-yto-ripleys-aquarium",
+      "title": "Ripley's Aquarium of Canada",
+      "category": "aquarium_zoo",
+      "summary": "Walk through a moving-sidewalk shark tunnel beside the CN Tower; a jellyfish gallery and touch pools keep kids busy.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 49,
+      "mapsQuery": "Ripley's Aquarium of Canada, Toronto",
+      "lat": 43.642,
+      "lon": -79.386
+    },
+    {
+      "id": "pick-yto-hockey-hall-of-fame",
+      "title": "Hockey Hall of Fame",
+      "category": "museum",
+      "summary": "The Stanley Cup sits in an old bank hall here, alongside jerseys, goalie masks and shooting and goalie games.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Hockey Hall of Fame, Toronto",
+      "lat": 43.647,
+      "lon": -79.377
+    },
+    {
+      "id": "pick-yto-aga-khan-museum",
+      "title": "Aga Khan Museum",
+      "category": "museum",
+      "summary": "Islamic art from Spain to China in a white Fumihiko Maki building, with reflecting pools in a formal garden.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Aga Khan Museum, Toronto",
+      "lat": 43.725,
+      "lon": -79.332
+    },
+    {
+      "id": "pick-yto-bata-shoe-museum",
+      "title": "Bata Shoe Museum",
+      "category": "museum",
+      "summary": "Four floors of footwear history, from Egyptian sandals to celebrity boots, in a building shaped like a shoebox.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 16,
+      "mapsQuery": "Bata Shoe Museum, Toronto",
+      "lat": 43.667,
+      "lon": -79.4
+    },
+    {
+      "id": "pick-yto-chinatown",
+      "title": "Chinatown",
+      "category": "street_food",
+      "summary": "Spadina Avenue around Dundas is lined with dim sum halls, bakeries, noodle shops and grocers spilling onto the pavement.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Spadina Avenue and Dundas Street West, Toronto",
+      "lat": 43.653,
+      "lon": -79.398
+    },
+    {
+      "id": "pick-yto-greektown-danforth",
+      "title": "Greektown on the Danforth",
+      "category": "restaurant",
+      "summary": "Danforth Avenue between Chester and Pape is packed with Greek tavernas, souvlaki counters and patios.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Danforth Avenue and Logan Avenue, Toronto",
+      "lat": 43.678,
+      "lon": -79.35
+    },
+    {
+      "id": "pick-yto-ossington-avenue",
+      "title": "Ossington Avenue",
+      "category": "bar",
+      "summary": "A short strip of cocktail bars, wine bars and restaurants that fills up late, just north of Queen Street West.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Ossington Avenue, Toronto",
+      "lat": 43.649,
+      "lon": -79.42
+    },
+    {
+      "id": "pick-yto-queen-street-west",
+      "title": "Queen Street West",
+      "category": "shopping",
+      "summary": "Independent boutiques, record shops and street art run west from Spadina past Trinity Bellwoods Park.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Queen Street West and Bathurst Street, Toronto",
+      "lat": 43.647,
+      "lon": -79.405
+    },
+    {
+      "id": "pick-yto-evergreen-brick-works",
+      "title": "Evergreen Brick Works",
+      "category": "park_garden",
+      "summary": "Former brickyard in the Don Valley turned into trails, ponds and a Saturday farmers' market in the old kiln halls.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Evergreen Brick Works, Toronto",
+      "lat": 43.685,
+      "lon": -79.365
+    },
+    {
+      "id": "pick-yto-allan-gardens",
+      "title": "Allan Gardens Conservatory",
+      "category": "park_garden",
+      "summary": "Victorian glass palm house and greenhouses full of tropical plants and cacti, a warm refuge on a cold day.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Allan Gardens Conservatory, Toronto",
+      "lat": 43.662,
+      "lon": -79.375
+    },
+    {
+      "id": "pick-yto-harbourfront-centre",
+      "title": "Harbourfront Centre",
+      "category": "cultural_centre",
+      "summary": "Lakeside arts centre with free galleries, summer festivals and an outdoor skating rink by the water in winter.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Harbourfront Centre, Toronto",
+      "lat": 43.639,
+      "lon": -79.382
+    },
+    {
+      "id": "pick-yto-nathan-phillips-square",
+      "title": "Nathan Phillips Square",
+      "category": "landmark",
+      "summary": "City Hall's curved towers frame the square, its lit-up Toronto sign and a reflecting pool that becomes a winter rink.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Nathan Phillips Square, Toronto",
+      "lat": 43.652,
+      "lon": -79.384
+    },
+    {
+      "id": "pick-yto-rogers-centre",
+      "title": "Rogers Centre",
+      "category": "sports_venue",
+      "summary": "Home of the Blue Jays, with a retractable roof right under the CN Tower; baseball season runs April to September.",
+      "durationMin": 210,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Rogers Centre, Toronto",
+      "lat": 43.641,
+      "lon": -79.389
+    },
+    {
+      "id": "pick-yto-niagara-falls",
+      "title": "Niagara Falls",
+      "category": "nature_spot",
+      "summary": "Horseshoe Falls thunders beside Table Rock; take the boat to the base, then sample wine at Niagara-on-the-Lake.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Table Rock Centre, Niagara Falls, Ontario",
+      "dayTrip": true,
+      "lat": 43.079,
+      "lon": -79.078
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-yto-downtown",
+      "name": "Downtown and Entertainment District",
+      "vibes": [
+        "central",
+        "transit",
+        "nightlife"
+      ],
+      "lat": 43.646,
+      "lon": -79.388
+    },
+    {
+      "id": "area-yto-yorkville-annex",
+      "name": "Yorkville and the Annex",
+      "vibes": [
+        "culture",
+        "quiet",
+        "transit"
+      ],
+      "lat": 43.67,
+      "lon": -79.395
+    },
+    {
+      "id": "area-yto-queen-west",
+      "name": "Queen West and Trinity Bellwoods",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 43.647,
+      "lon": -79.414
+    },
+    {
+      "id": "area-yto-leslieville",
+      "name": "Leslieville",
+      "vibes": [
+        "food",
+        "quiet"
+      ],
+      "lat": 43.663,
+      "lon": -79.333
+    }
+  ]
+}

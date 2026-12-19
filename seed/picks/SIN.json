@@ -1,0 +1,469 @@
+{
+  "city": "SIN",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-sin-gardens-by-the-bay",
+      "title": "Gardens by the Bay",
+      "category": "park_garden",
+      "summary": "Waterfront gardens of Supertree groves and two glass conservatories; the free light show plays twice nightly.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Gardens by the Bay, Singapore",
+      "lat": 1.282,
+      "lon": 103.864
+    },
+    {
+      "id": "pick-sin-marina-bay-sands-skypark",
+      "title": "Marina Bay Sands SkyPark Observation Deck",
+      "category": "viewpoint",
+      "summary": "Deck on the ship-shaped roof of the 57-storey hotel looking over the bay, the city and the strait.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 34,
+      "mapsQuery": "Marina Bay Sands SkyPark Observation Deck, Singapore",
+      "lat": 1.284,
+      "lon": 103.861
+    },
+    {
+      "id": "pick-sin-merlion-park",
+      "title": "Merlion Park",
+      "category": "landmark",
+      "summary": "Waterside park at the mouth of the Singapore River with the spouting Merlion and views of Marina Bay Sands.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Merlion Park, Singapore",
+      "lat": 1.287,
+      "lon": 103.854
+    },
+    {
+      "id": "pick-sin-botanic-gardens",
+      "title": "Singapore Botanic Gardens",
+      "category": "park_garden",
+      "summary": "World Heritage gardens with rainforest trails, swan lake and the National Orchid Garden; free entry outside the orchids.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Singapore Botanic Gardens, Singapore",
+      "lat": 1.315,
+      "lon": 103.816
+    },
+    {
+      "id": "pick-sin-national-gallery",
+      "title": "National Gallery Singapore",
+      "category": "gallery",
+      "summary": "Southeast Asian art in the old Supreme Court and City Hall, with rooftop bars looking over the Padang.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 23,
+      "mapsQuery": "National Gallery Singapore, Singapore",
+      "lat": 1.29,
+      "lon": 103.852
+    },
+    {
+      "id": "pick-sin-asian-civilisations-museum",
+      "title": "Asian Civilisations Museum",
+      "category": "museum",
+      "summary": "Riverside museum of pan-Asian trade and faith, anchored by a 9th-century shipwreck's cargo of Tang ceramics.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 23,
+      "mapsQuery": "Asian Civilisations Museum, Singapore",
+      "lat": 1.288,
+      "lon": 103.851
+    },
+    {
+      "id": "pick-sin-buddha-tooth-relic",
+      "title": "Buddha Tooth Relic Temple",
+      "nameLocal": "佛牙寺龙华院",
+      "category": "temple_shrine",
+      "summary": "Five-storey Tang-style temple in Chinatown with a relic stupa of solid gold and a rooftop orchid garden.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Buddha Tooth Relic Temple, Singapore",
+      "lat": 1.281,
+      "lon": 103.844
+    },
+    {
+      "id": "pick-sin-sri-mariamman",
+      "title": "Sri Mariamman Temple",
+      "category": "temple_shrine",
+      "summary": "Singapore's oldest Hindu temple, founded in 1827, with a gopuram crowded with painted deities in Chinatown.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Sri Mariamman Temple, Singapore",
+      "lat": 1.283,
+      "lon": 103.845
+    },
+    {
+      "id": "pick-sin-sultan-mosque",
+      "title": "Sultan Mosque",
+      "nameLocal": "Masjid Sultan",
+      "category": "place_of_worship",
+      "summary": "Golden-domed mosque at the heart of Kampong Glam, with visitors welcome outside prayer times.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Sultan Mosque, Singapore",
+      "lat": 1.302,
+      "lon": 103.859
+    },
+    {
+      "id": "pick-sin-haji-lane",
+      "title": "Haji Lane",
+      "category": "shopping",
+      "summary": "Narrow Kampong Glam lane of murals, independent boutiques and small bars that comes alive in the evening.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Haji Lane, Singapore",
+      "lat": 1.301,
+      "lon": 103.859
+    },
+    {
+      "id": "pick-sin-maxwell-food-centre",
+      "title": "Maxwell Food Centre",
+      "category": "street_food",
+      "summary": "Chinatown hawker centre famous for Tian Tian Hainanese chicken rice and dozens of other cheap stalls.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Maxwell Food Centre, Singapore",
+      "lat": 1.28,
+      "lon": 103.845
+    },
+    {
+      "id": "pick-sin-lau-pa-sat",
+      "title": "Lau Pa Sat",
+      "category": "street_food",
+      "summary": "Victorian cast-iron market hall of hawker stalls; at night the street beside it becomes a row of satay grills.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "mapsQuery": "Lau Pa Sat, Singapore",
+      "lat": 1.281,
+      "lon": 103.85
+    },
+    {
+      "id": "pick-sin-chinatown-complex",
+      "title": "Chinatown Complex Food Centre",
+      "category": "street_food",
+      "summary": "Singapore's largest hawker centre, upstairs from a wet market, with more than 200 stalls including craft beer.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Chinatown Complex Food Centre, Singapore",
+      "lat": 1.282,
+      "lon": 103.843
+    },
+    {
+      "id": "pick-sin-tiong-bahru-market",
+      "title": "Tiong Bahru Market",
+      "category": "market",
+      "summary": "Wet market and hawker centre in a 1930s Art Deco estate known for chwee kueh and lor mee at breakfast.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Tiong Bahru Market, Singapore",
+      "lat": 1.285,
+      "lon": 103.832
+    },
+    {
+      "id": "pick-sin-old-airport-road",
+      "title": "Old Airport Road Food Centre",
+      "category": "street_food",
+      "summary": "Big neighbourhood hawker centre on the old airfield, loved by locals for char kway teow, rojak and satay bee hoon.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Old Airport Road Food Centre, Singapore",
+      "lat": 1.308,
+      "lon": 103.886
+    },
+    {
+      "id": "pick-sin-tekka-centre",
+      "title": "Tekka Centre",
+      "category": "market",
+      "summary": "Little India's market and hawker centre for biryani, dosa and teh tarik, with sari tailors upstairs.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Tekka Centre, Singapore",
+      "lat": 1.306,
+      "lon": 103.851
+    },
+    {
+      "id": "pick-sin-singapore-zoo",
+      "title": "Singapore Zoo",
+      "category": "aquarium_zoo",
+      "summary": "Open-concept zoo on a reservoir in the north, with orangutans roaming free in the trees above the paths.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 65,
+      "mapsQuery": "Singapore Zoo, Singapore",
+      "lat": 1.404,
+      "lon": 103.793
+    },
+    {
+      "id": "pick-sin-night-safari",
+      "title": "Night Safari",
+      "category": "aquarium_zoo",
+      "summary": "Nocturnal wildlife park beside the zoo, toured by tram and on walking trails after dark.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 70,
+      "mapsQuery": "Night Safari, Singapore",
+      "lat": 1.402,
+      "lon": 103.788
+    },
+    {
+      "id": "pick-sin-macritchie-treetop-walk",
+      "title": "MacRitchie TreeTop Walk",
+      "category": "hike",
+      "summary": "Suspension bridge 25 metres up in the rainforest canopy on a long loop around MacRitchie Reservoir.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "MacRitchie TreeTop Walk, Singapore",
+      "lat": 1.348,
+      "lon": 103.812
+    },
+    {
+      "id": "pick-sin-henderson-waves",
+      "title": "Henderson Waves",
+      "category": "hike",
+      "summary": "Wavy timber footbridge high above Henderson Road on the Southern Ridges walk between Mount Faber and Kent Ridge.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Henderson Waves, Singapore",
+      "lat": 1.276,
+      "lon": 103.815
+    },
+    {
+      "id": "pick-sin-siloso-beach",
+      "title": "Siloso Beach",
+      "category": "beach",
+      "summary": "Sentosa's liveliest beach, with volleyball nets, beach bars and calm, if not crystal-clear, water.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Siloso Beach, Singapore",
+      "lat": 1.255,
+      "lon": 103.811
+    },
+    {
+      "id": "pick-sin-universal-studios",
+      "title": "Universal Studios Singapore",
+      "category": "theme_park",
+      "summary": "Theme park on Sentosa with movie-themed rides and shows across seven zones.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Universal Studios Singapore, Singapore",
+      "lat": 1.254,
+      "lon": 103.824
+    },
+    {
+      "id": "pick-sin-clarke-quay",
+      "title": "Clarke Quay",
+      "category": "nightlife",
+      "summary": "Restored riverside warehouses packed with bars, clubs and riverfront dining, busiest late on weekends.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Clarke Quay, Singapore",
+      "lat": 1.289,
+      "lon": 103.846
+    },
+    {
+      "id": "pick-sin-jewel-changi",
+      "title": "Jewel Changi Airport",
+      "category": "shopping",
+      "summary": "Glass-domed mall at the airport around the 40-metre Rain Vortex indoor waterfall and a terraced forest valley.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jewel Changi Airport, Singapore",
+      "lat": 1.36,
+      "lon": 103.989
+    },
+    {
+      "id": "pick-sin-pulau-ubin",
+      "title": "Pulau Ubin",
+      "category": "nature_spot",
+      "summary": "Rustic island off Changi reached by bumboat, explored by rented bike to the Chek Jawa wetlands boardwalk.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Pulau Ubin, Singapore",
+      "lat": 1.405,
+      "lon": 103.96,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-sin-marina-bay",
+      "name": "Marina Bay and Civic District",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 1.287,
+      "lon": 103.855
+    },
+    {
+      "id": "area-sin-chinatown",
+      "name": "Chinatown",
+      "vibes": [
+        "food",
+        "culture"
+      ],
+      "lat": 1.282,
+      "lon": 103.844
+    },
+    {
+      "id": "area-sin-kampong-glam",
+      "name": "Kampong Glam and Bugis",
+      "vibes": [
+        "culture",
+        "budget",
+        "nightlife"
+      ],
+      "lat": 1.3,
+      "lon": 103.857
+    },
+    {
+      "id": "area-sin-orchard",
+      "name": "Orchard Road",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 1.304,
+      "lon": 103.832
+    },
+    {
+      "id": "area-sin-sentosa",
+      "name": "Sentosa",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 1.25,
+      "lon": 103.83
+    }
+  ]
+}

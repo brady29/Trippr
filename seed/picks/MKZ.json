@@ -1,0 +1,324 @@
+{
+  "city": "MKZ",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-mkz-jonker-walk",
+      "title": "Jonker Walk Night Market",
+      "nameLocal": "Jonker Street",
+      "category": "market",
+      "summary": "Weekend-night market along Jonker Street with street food, trinkets and karaoke from a stage at one end.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "mapsQuery": "Jonker Walk Night Market, Melaka",
+      "lat": 2.195,
+      "lon": 102.247
+    },
+    {
+      "id": "pick-mkz-christ-church",
+      "title": "Christ Church Melaka",
+      "category": "place_of_worship",
+      "summary": "Red-painted Dutch church of 1753 on the square, with hand-hewn ceiling beams and a fountain in front.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Christ Church Melaka, Melaka",
+      "lat": 2.194,
+      "lon": 102.249
+    },
+    {
+      "id": "pick-mkz-stadthuys",
+      "title": "Stadthuys",
+      "category": "museum",
+      "summary": "Dutch town hall of the 1650s, now a history museum covering the Portuguese, Dutch and British eras.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Stadthuys, Melaka",
+      "lat": 2.194,
+      "lon": 102.249
+    },
+    {
+      "id": "pick-mkz-st-pauls-hill",
+      "title": "St Paul's Hill",
+      "nameLocal": "Bukit St. Paul",
+      "category": "historic_site",
+      "summary": "Hill behind the Dutch Square topped by the roofless ruins of a Portuguese church of 1521.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "St Paul's Hill, Melaka",
+      "lat": 2.193,
+      "lon": 102.25
+    },
+    {
+      "id": "pick-mkz-a-famosa",
+      "title": "A Famosa",
+      "nameLocal": "Porta de Santiago",
+      "category": "historic_site",
+      "summary": "Lone surviving gate of the 16th-century Portuguese fortress, at the foot of St Paul's Hill.",
+      "durationMin": 15,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "A Famosa, Melaka",
+      "lat": 2.192,
+      "lon": 102.251
+    },
+    {
+      "id": "pick-mkz-sultanate-palace",
+      "title": "Melaka Sultanate Palace Museum",
+      "nameLocal": "Muzium Istana Kesultanan Melaka",
+      "category": "castle_palace",
+      "summary": "Wooden replica of a 15th-century sultan's palace built without nails, telling the story of the Malacca court.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Melaka Sultanate Palace Museum, Melaka",
+      "lat": 2.192,
+      "lon": 102.251
+    },
+    {
+      "id": "pick-mkz-baba-nyonya-museum",
+      "title": "Baba & Nyonya Heritage Museum",
+      "category": "museum",
+      "summary": "Peranakan family townhouse on Heeren Street, shown by guided tour amid carved screens and mother-of-pearl furniture.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Baba & Nyonya Heritage Museum, Melaka",
+      "lat": 2.196,
+      "lon": 102.246
+    },
+    {
+      "id": "pick-mkz-cheng-hoon-teng",
+      "title": "Cheng Hoon Teng Temple",
+      "nameLocal": "青云亭",
+      "category": "temple_shrine",
+      "summary": "Malaysia's oldest working Chinese temple, from the 1640s, with ornate roof carvings and halls for three faiths.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Cheng Hoon Teng Temple, Melaka",
+      "lat": 2.197,
+      "lon": 102.247
+    },
+    {
+      "id": "pick-mkz-kampung-kling-mosque",
+      "title": "Kampung Kling Mosque",
+      "nameLocal": "Masjid Kampung Kling",
+      "category": "place_of_worship",
+      "summary": "Mosque of 1748 mixing Sumatran tiered roofs, a pagoda-like minaret and English and Portuguese tiles.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Kampung Kling Mosque, Melaka",
+      "lat": 2.197,
+      "lon": 102.247
+    },
+    {
+      "id": "pick-mkz-bukit-china",
+      "title": "Bukit China",
+      "category": "historic_site",
+      "summary": "Hill of old Chinese graves, some from the Ming era, now a shady walking spot above the town.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bukit China, Melaka",
+      "lat": 2.199,
+      "lon": 102.255
+    },
+    {
+      "id": "pick-mkz-villa-sentosa",
+      "title": "Villa Sentosa",
+      "category": "museum",
+      "summary": "Family-run Malay house museum in Kampung Morten, a stilt village on the river north of the centre.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Villa Sentosa, Melaka",
+      "lat": 2.203,
+      "lon": 102.248
+    },
+    {
+      "id": "pick-mkz-portuguese-settlement",
+      "title": "Portuguese Settlement",
+      "nameLocal": "Kampung Portugis",
+      "category": "historic_site",
+      "summary": "Seaside community of Kristang-speaking descendants of the Portuguese, with seafood stalls at the square at dusk.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Portuguese Settlement, Melaka",
+      "lat": 2.181,
+      "lon": 102.268
+    },
+    {
+      "id": "pick-mkz-straits-mosque",
+      "title": "Malacca Straits Mosque",
+      "nameLocal": "Masjid Selat Melaka",
+      "category": "place_of_worship",
+      "summary": "Mosque built on stilts on Pulau Melaka, at its most photogenic at high tide and sunset.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Malacca Straits Mosque, Melaka",
+      "lat": 2.182,
+      "lon": 102.24
+    },
+    {
+      "id": "pick-mkz-river-cruise",
+      "title": "Melaka River Cruise",
+      "category": "tour",
+      "summary": "Boat ride along the Malacca River past painted houses, old warehouses and Kampung Morten, best after dark.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Melaka River Cruise, Melaka",
+      "lat": 2.19,
+      "lon": 102.247
+    },
+    {
+      "id": "pick-mkz-taming-sari",
+      "title": "Menara Taming Sari",
+      "category": "viewpoint",
+      "summary": "Revolving gyro tower lifting a ring-shaped cabin 80 metres up for a view over the town and the strait.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Menara Taming Sari, Melaka",
+      "lat": 2.19,
+      "lon": 102.248
+    },
+    {
+      "id": "pick-mkz-chung-wah",
+      "title": "Chung Wah",
+      "nameLocal": "中华茶室",
+      "category": "restaurant",
+      "summary": "Corner coffee shop near Jonker Street serving Hainanese chicken rice moulded into balls, often with a queue.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Chung Wah, Melaka",
+      "lat": 2.195,
+      "lon": 102.248
+    },
+    {
+      "id": "pick-mkz-capitol-satay",
+      "title": "Capitol Satay Celup",
+      "category": "restaurant",
+      "summary": "Shop where you dip skewers of meat, seafood and vegetables into a shared pot of bubbling peanut sauce.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Capitol Satay Celup, Melaka",
+      "lat": 2.198,
+      "lon": 102.252
+    },
+    {
+      "id": "pick-mkz-jonker-88",
+      "title": "Jonker 88",
+      "category": "dessert_bakery",
+      "summary": "Jonker Street shop for Nyonya laksa and durian cendol, crowded on weekends.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Jonker 88, Melaka",
+      "lat": 2.196,
+      "lon": 102.246
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-mkz-banda-hilir",
+      "name": "Banda Hilir",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 2.187,
+      "lon": 102.253
+    },
+    {
+      "id": "area-mkz-klebang",
+      "name": "Klebang",
+      "vibes": [
+        "quiet",
+        "beach"
+      ],
+      "lat": 2.214,
+      "lon": 102.198
+    }
+  ]
+}

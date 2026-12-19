@@ -16,8 +16,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Forsyth Park, Savannah",
-      "lat": 32.067,
-      "lon": -81.095
+      "lat": 32.06754,
+      "lon": -81.09621,
+      "verified": {
+        "source": "overture",
+        "id": "f368e52b-6e1b-447a-a9c3-21ae48cfb326",
+        "name": "Forsyth Park",
+        "distanceM": 128,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.067,
+        "authorLon": -81.095
+      }
     },
     {
       "id": "pick-sav-johnson-square",
@@ -33,8 +43,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Johnson Square, Savannah",
-      "lat": 32.08,
-      "lon": -81.091
+      "lat": 32.07995,
+      "lon": -81.09161,
+      "verified": {
+        "source": "overture",
+        "id": "624a22b5-d93c-4a33-9408-00b091b0e71b",
+        "name": "Johnson Square",
+        "distanceM": 57,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.08,
+        "authorLon": -81.091
+      }
     },
     {
       "id": "pick-sav-river-street",
@@ -50,8 +70,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "River Street, Savannah",
-      "lat": 32.081,
-      "lon": -81.09
+      "lat": 32.08166,
+      "lon": -81.09023,
+      "verified": {
+        "source": "overture",
+        "id": "96d58ef4-852c-4faf-ac63-777b1f86f265",
+        "name": "River Street",
+        "distanceM": 76,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.081,
+        "authorLon": -81.09
+      }
     },
     {
       "id": "pick-sav-bonaventure-cemetery",
@@ -65,8 +95,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Bonaventure Cemetery, Savannah",
-      "lat": 32.044,
-      "lon": -81.047
+      "lat": 32.04525,
+      "lon": -81.05065,
+      "verified": {
+        "source": "overture",
+        "id": "e22fc58c-ca70-43f4-97bf-d92d99a89613",
+        "name": "Bonaventure Cemetery",
+        "distanceM": 371,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.044,
+        "authorLon": -81.047
+      }
     },
     {
       "id": "pick-sav-cathedral-st-john",
@@ -82,8 +122,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cathedral of St. John the Baptist, Savannah",
-      "lat": 32.075,
-      "lon": -81.09
+      "lat": 32.07335,
+      "lon": -81.09103,
+      "verified": {
+        "source": "overture",
+        "id": "64a4e128-c7ad-4e53-9af0-d880ea9fef38",
+        "name": "The Cathedral Basilica of St. John the Baptist",
+        "distanceM": 207,
+        "score": 0.846,
+        "release": "2026-12-16.0",
+        "authorLat": 32.075,
+        "authorLon": -81.09
+      }
     },
     {
       "id": "pick-sav-owens-thomas-house",
@@ -99,8 +149,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "Owens–Thomas House & Slave Quarters, Savannah",
-      "lat": 32.077,
-      "lon": -81.089
+      "lat": 32.07738,
+      "lon": -81.0894,
+      "verified": {
+        "source": "overture",
+        "id": "8130aa66-6dcb-44dc-958b-6b8c3128c924",
+        "name": "Owens-thomas House & Slave Quarters",
+        "distanceM": 57,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.077,
+        "authorLon": -81.089
+      }
     },
     {
       "id": "pick-sav-telfair-academy",
@@ -117,7 +177,8 @@
       "costCad": 30,
       "mapsQuery": "Telfair Academy, Savannah",
       "lat": 32.079,
-      "lon": -81.096
+      "lon": -81.096,
+      "verified": null
     },
     {
       "id": "pick-sav-mercer-williams-house",
@@ -134,7 +195,8 @@
       "costCad": 20,
       "mapsQuery": "Mercer Williams House Museum, Savannah",
       "lat": 32.071,
-      "lon": -81.095
+      "lon": -81.095,
+      "verified": null
     },
     {
       "id": "pick-sav-juliette-gordon-low-birthplace",
@@ -151,8 +213,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "Juliette Gordon Low Birthplace, Savannah",
-      "lat": 32.076,
-      "lon": -81.094
+      "lat": 32.07705,
+      "lon": -81.09241,
+      "verified": {
+        "source": "overture",
+        "id": "f4535318-8a7c-461b-b25f-c80d71897b48",
+        "name": "Juliette Gordon Low Birthplace Museum",
+        "distanceM": 190,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.076,
+        "authorLon": -81.094
+      }
     },
     {
       "id": "pick-sav-scad-museum-of-art",
@@ -168,8 +240,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "SCAD Museum of Art, Savannah",
-      "lat": 32.077,
-      "lon": -81.1
+      "lat": 32.07767,
+      "lon": -81.09949,
+      "verified": {
+        "source": "overture",
+        "id": "56aef7f1-7f31-44b3-8373-5bb2db6bd2a3",
+        "name": "SCAD Museum of Art",
+        "distanceM": 89,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.077,
+        "authorLon": -81.1
+      }
     },
     {
       "id": "pick-sav-wormsloe",
@@ -183,8 +265,18 @@
       "goodFor": [],
       "costCad": 15,
       "mapsQuery": "Wormsloe State Historic Site, Savannah",
-      "lat": 31.982,
-      "lon": -81.071
+      "lat": 31.98013,
+      "lon": -81.06927,
+      "verified": {
+        "source": "overture",
+        "id": "f90ce10e-3992-454d-86a6-bfdf56f54a22",
+        "name": "Wormsloe State Historic Site",
+        "distanceM": 264,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.982,
+        "authorLon": -81.071
+      }
     },
     {
       "id": "pick-sav-fort-pulaski",
@@ -200,8 +292,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Fort Pulaski National Monument, Savannah",
-      "lat": 32.027,
-      "lon": -80.89
+      "lat": 32.02709,
+      "lon": -80.8905,
+      "verified": {
+        "source": "overture",
+        "id": "beb6f6c5-fb2f-46a0-9e41-3bb927ef6167",
+        "name": "Fort Pulaski National Monument",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.027,
+        "authorLon": -80.89
+      }
     },
     {
       "id": "pick-sav-tybee-island-light",
@@ -218,9 +320,19 @@
       ],
       "costCad": 15,
       "mapsQuery": "Tybee Island Light Station, Savannah",
-      "lat": 32.022,
-      "lon": -80.845,
-      "dayTrip": true
+      "lat": 32.02232,
+      "lon": -80.84572,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "a74316c0-aa9a-43ac-bf02-5892a33329ee",
+        "name": "Tybee Island Light Station & Museum",
+        "distanceM": 76,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.022,
+        "authorLon": -80.845
+      }
     },
     {
       "id": "pick-sav-mrs-wilkes",
@@ -235,8 +347,18 @@
         "families"
       ],
       "mapsQuery": "Mrs. Wilkes' Dining Room, Savannah",
-      "lat": 32.076,
-      "lon": -81.095
+      "lat": 32.07242,
+      "lon": -81.09593,
+      "verified": {
+        "source": "overture",
+        "id": "93203b82-5848-476d-a9c9-33dd6a4bce57",
+        "name": "Mrs. Wilkes Dining Room",
+        "distanceM": 407,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.076,
+        "authorLon": -81.095
+      }
     },
     {
       "id": "pick-sav-leopolds-ice-cream",
@@ -251,8 +373,18 @@
         "families"
       ],
       "mapsQuery": "Leopold's Ice Cream, Savannah",
-      "lat": 32.078,
-      "lon": -81.09
+      "lat": 32.07841,
+      "lon": -81.08931,
+      "verified": {
+        "source": "overture",
+        "id": "cb90dbb9-69c1-4545-9868-157863c4442e",
+        "name": "Leopold's Ice Cream",
+        "distanceM": 79,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.078,
+        "authorLon": -81.09
+      }
     },
     {
       "id": "pick-sav-olde-pink-house",
@@ -265,8 +397,18 @@
       "priceLevel": "$$$",
       "goodFor": [],
       "mapsQuery": "The Olde Pink House, Savannah",
-      "lat": 32.08,
-      "lon": -81.091
+      "lat": 32.07961,
+      "lon": -81.08982,
+      "verified": {
+        "source": "overture",
+        "id": "77be6023-5a54-445c-a45f-4d8d0b4c69fb",
+        "name": "The Olde Pink House",
+        "distanceM": 119,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.08,
+        "authorLon": -81.091
+      }
     },
     {
       "id": "pick-sav-city-market",
@@ -281,8 +423,18 @@
         "nightlife"
       ],
       "mapsQuery": "City Market, Savannah",
-      "lat": 32.081,
-      "lon": -81.095
+      "lat": 32.08081,
+      "lon": -81.09461,
+      "verified": {
+        "source": "overture",
+        "id": "45ec8d98-7fc1-4cbe-90be-0fdc2aff94e4",
+        "name": "Cafe at City Market",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.081,
+        "authorLon": -81.095
+      }
     },
     {
       "id": "pick-sav-broughton-street",
@@ -295,8 +447,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Broughton Street, Savannah",
-      "lat": 32.079,
-      "lon": -81.093
+      "lat": 32.07901,
+      "lon": -81.09178,
+      "verified": {
+        "source": "overture",
+        "id": "2e2ff401-cbd3-4a3c-9d6f-be3cfb9d344b",
+        "name": "Broughton Street",
+        "distanceM": 115,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.079,
+        "authorLon": -81.093
+      }
     },
     {
       "id": "pick-sav-plant-riverside",
@@ -311,8 +473,18 @@
         "nightlife"
       ],
       "mapsQuery": "Plant Riverside District, Savannah",
-      "lat": 32.082,
-      "lon": -81.098
+      "lat": 32.08387,
+      "lon": -81.09653,
+      "verified": {
+        "source": "overture",
+        "id": "c339d19f-6fff-453f-a911-66a675ef29a0",
+        "name": "Plant Riverside District",
+        "distanceM": 250,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.082,
+        "authorLon": -81.098
+      }
     },
     {
       "id": "pick-sav-grayson-stadium",
@@ -327,8 +499,18 @@
         "families"
       ],
       "mapsQuery": "Grayson Stadium, Savannah",
-      "lat": 32.044,
-      "lon": -81.072
+      "lat": 32.04446,
+      "lon": -81.07837,
+      "verified": {
+        "source": "overture",
+        "id": "643c778a-3290-4db5-80a4-136e0320997a",
+        "name": "Grayson Stadium",
+        "distanceM": 602,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.044,
+        "authorLon": -81.072
+      }
     },
     {
       "id": "pick-sav-skidaway-island-state-park",
@@ -344,8 +526,18 @@
       ],
       "costCad": 7,
       "mapsQuery": "Skidaway Island State Park, Savannah",
-      "lat": 31.947,
-      "lon": -81.052
+      "lat": 31.94936,
+      "lon": -81.05364,
+      "verified": {
+        "source": "overture",
+        "id": "1d589795-68dc-4afc-b554-4d13983a2b29",
+        "name": "Skidaway Island State Park",
+        "distanceM": 305,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.947,
+        "authorLon": -81.052
+      }
     }
   ],
   "areas": [
